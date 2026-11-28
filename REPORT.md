@@ -249,8 +249,9 @@ an input) and `run_v3.py` (source code only: `lean_table` and the lines that set
 open `items.jsonl`, `stripped.jsonl`, `readings*.json`, the verdict files or `V3_RESULTS.md`; a `git grep -l`
 listed some of their names, nothing of their contents. The existing tests and `paper_numbers.py` read the
 verdict and readings files when they run; I looked only at the generated keys they print (the counts quoted
-above). No file under `benchmark/outside_v3/` or any other benchmark directory changed. There is no
-`benchmark/outside_v4`.
+above). No file under `benchmark/outside_v3/` or any other benchmark directory changed.
+`benchmark/outside_v4/` arrived with the rebase onto main; I did not open, read or change anything in it (a
+`git diff --stat` listed its file names, and its schema test runs in the suite).
 
 ## Commits (oldest first)
 
