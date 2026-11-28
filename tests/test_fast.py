@@ -308,6 +308,29 @@ def test_malformed_transcript_is_what_the_cli_prints_now(capsys):
     assert sorted(same) == ["data/kepler-earth.json", "lean", theory]      # only physverify/ changed between them
 
 
+def test_transcripts_are_tied_to_history_by_their_trees():
+    """The commit a sidecar names may predate a rebase; its git object ids do not change. The code the "after"
+    and kepler transcripts ran at (lean/, physverify/, the theory, the data file) is that of one commit on
+    HEAD's history, the one that changed the judge's verdict, and the "before" transcript ran at its parent."""
+    import subprocess
+    git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+
+    def at(c, paths):
+        try:
+            return dict(zip(paths, git("rev-parse", *(f"{c}:{p}" for p in paths))))
+        except subprocess.CalledProcessError:       # a commit older than one of the files
+            return None
+    _, after = _receipt("ill-dimensioned-example-after-malformed-fix")
+    _, before = _receipt("ill-dimensioned-example-before-malformed-fix")
+    _, kepler = _receipt("kepler-wrong-dimension")
+    paths = list(after["trees"])
+    fix = [c for c in git("log", "--first-parent", "--format=%H", "HEAD", "--", "physverify/judge.py")
+           if at(c, paths) == after["trees"]]
+    assert len(fix) == 1
+    assert at(fix[0] + "^", paths) == before["trees"]
+    assert at(fix[0], list(kepler["trees"])) == kepler["trees"]
+
+
 def test_kepler_transcript_lists_the_obligations_the_judge_builds(monkeypatch):
     """What can be compared without Lean: the findings of the kepler-wrong-dimension transcript carry the tool,
     guarantee, claim and assumptions of the obligations the judge builds now, in its order. That Lean accepts

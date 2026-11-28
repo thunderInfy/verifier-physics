@@ -116,7 +116,8 @@ verbatim) with a `.json` sidecar (the command, exit code, commit and git object 
 Mathlib versions, date), written by `tools/judge_receipt.py` on a machine with Lean built: Kepler's
 law with a² against the Earth data, and the ill-dimensioned example before and after the report's
 verdict became `MALFORMED` (the "before" file records the old headline, `NOT_REFUTED`). The tests
-compare them with what the judge prints now.
+compare them with what the judge prints now. The commit a sidecar names may predate a rebase; its
+git object ids tie the run to a commit on main's history, and a test checks that.
 
 ## Derivation checking: Euler–Lagrange equations
 
