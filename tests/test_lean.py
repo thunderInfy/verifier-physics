@@ -41,6 +41,19 @@ def test_false_theories_refuted(name, tool):
     assert any(f.status == REFUTED and f.tool == tool for f in r.findings)
 
 
+def test_kepler_wrong_dimension_transcript_is_what_the_cli_prints_now(capsys):
+    """theories/receipts/kepler-wrong-dimension.txt (a real run, tools/judge_receipt.py) is, byte for byte, what
+    the CLI prints now, verdict line included, with the recorded exit code. The verdict needs Lean, so the
+    comparison is here; tests/test_fast.py compares what does not."""
+    from physverify.__main__ import main
+    side = json.loads((ROOT / "theories" / "receipts" / "kepler-wrong-dimension.json").read_text())
+    txt = (ROOT / "theories" / "receipts" / "kepler-wrong-dimension.txt").read_text()
+    theory, data = side["command"].split()[-2:]
+    code = main([str(ROOT / theory), str(ROOT / data)])
+    assert capsys.readouterr().out == txt and code == side["exit_code"] == 1
+    assert txt.splitlines()[0] == "## Kepler's third law with a² instead of a³: REFUTED"
+
+
 @pytest.mark.parametrize("name", ["brans-dicke-omega-le-1000", "nordstrom-scalar",
                                   "photon-anisotropic-1e-16"])
 def test_statistically_excluded(name):

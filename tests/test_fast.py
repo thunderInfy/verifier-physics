@@ -279,6 +279,54 @@ def test_ill_dimensioned_theory_is_malformed_not_a_physics_verdict():
     assert main([str(T / "ill-dimensioned-example.json")]) == 3
 
 
+def _receipt(name):
+    """A judge transcript (theories/receipts/, written by tools/judge_receipt.py on the Lean machine) and its
+    sidecar; the transcript is the bytes the sidecar hashed."""
+    import hashlib
+    import json
+    raw = (T / "receipts" / f"{name}.txt").read_bytes()
+    side = json.loads((T / "receipts" / f"{name}.json").read_text())
+    assert side["transcript"] == f"{name}.txt" and hashlib.sha256(raw).hexdigest() == side["transcript_sha256"]
+    return raw.decode(), side
+
+
+def test_malformed_transcript_is_what_the_cli_prints_now(capsys):
+    """The transcript of the ill-dimensioned example recorded after the fix is, byte for byte, what the CLI
+    prints now, with the same exit code (MALFORMED needs no Lean). The transcript recorded before the fix, kept
+    as a record of the old headline, differs from it in the verdict word and in the exit code only."""
+    from physverify.__main__ import main
+    after, side = _receipt("ill-dimensioned-example-after-malformed-fix")
+    theory, data = side["command"].split()[-2:]
+    assert side["command"] == f"python3 -m physverify {theory} {data}"
+    code = main([str(ROOT / theory), str(ROOT / data)])
+    assert capsys.readouterr().out == after and code == side["exit_code"] == 3
+    assert after.splitlines()[0].endswith(": MALFORMED")
+    before, old = _receipt("ill-dimensioned-example-before-malformed-fix")
+    assert (old["command"], old["exit_code"]) == (side["command"], 0) and old["note"].startswith("BEFORE the MALFORMED fix")
+    assert before != after and before == after.replace(": MALFORMED\n", ": NOT_REFUTED\n", 1)
+    same = [k for k in side["trees"] if side["trees"][k] == old["trees"][k]]
+    assert sorted(same) == ["data/kepler-earth.json", "lean", theory]      # only physverify/ changed between them
+
+
+def test_kepler_transcript_lists_the_obligations_the_judge_builds(monkeypatch):
+    """What can be compared without Lean: the findings of the kepler-wrong-dimension transcript carry the tool,
+    guarantee, claim and assumptions of the obligations the judge builds now, in its order. That Lean accepts
+    them (the REFUTED statuses and the verdict line) is compared in tests/test_lean.py."""
+    from physverify import judge as J, registry
+    from physverify.planner import plan
+    txt, side = _receipt("kepler-wrong-dimension")
+    theory, data = side["command"].split()[-2:]
+    monkeypatch.setattr(J.lean_backend, "check", lambda s, p: J.lean_backend.LeanResult(False, set(), "no Lean here"))
+    th, ev = load_theory(ROOT / theory), registry.load([str(ROOT / data)], registry.DEFAULT_ALPHA)
+    r = J.judge(th, ev, plan(th, ev))
+    lines = txt.splitlines()
+    heads = [ln for ln in lines if ln.startswith("- [")]
+    assert len(heads) == 2 and heads == [f"- [REFUTED] ({f.tool}, {f.guarantee}) {f.claim}" for f in r.findings]
+    assert [ln[len("    assumes: "):] for ln in lines if ln.startswith("    assumes: ")] == \
+        [a for f in r.findings for a in f.assumptions]
+    assert lines[0].startswith(f"## {th.name}: ")
+
+
 def test_malformed_wins_over_a_refutation(monkeypatch):
     """MALFORMED takes precedence over every other verdict: a refutation found on an ill-dimensioned theory
     is not the headline."""

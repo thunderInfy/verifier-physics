@@ -1,0 +1,24 @@
+{
+ "command": "python3 -m physverify theories/kepler-wrong-dimension.json data/kepler-earth.json",
+ "exit_code": 1,
+ "transcript": "kepler-wrong-dimension.txt",
+ "transcript_sha256": "d3549b2c87483f6eb9790a481b931500f7dc09ba5431e0986446196f564a78a4",
+ "streams": "stdout and stderr, one pipe, verbatim",
+ "commit": "abb0f910c62faf50da39d8e14c98db10b99f0b5b",
+ "trees": {
+  "lean": "45be5a936fbb04faf2df5ae1d0d35d6917e39185",
+  "physverify": "3cef7bb57f10ebf2cc2221aa3ddf5e3e0abb9c9a",
+  "theories/kepler-wrong-dimension.json": "c11bf2abf40742ed891869d5bc21802e3e15f37f",
+  "data/kepler-earth.json": "036450f56b453310b0cabee71a565e1938b9abd1"
+ },
+ "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+ "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
+ "lean_version": "Lean (version 4.30.0-rc1, x86_64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)",
+ "python": "3.12.3",
+ "packages": {
+  "mpmath": "1.4.1",
+  "numpy": "2.5.5"
+ },
+ "host": "lean-build",
+ "date": "2026-11-28"
+}

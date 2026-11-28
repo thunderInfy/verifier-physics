@@ -108,7 +108,15 @@ pendulum, general relativity, Brans-Dicke with ω ≥ 40000, Lorentz-invariant e
 false ones that should be: Kepler's law with a² or 2π², a 1/r⁴ force, a 1/r²·¹ force, the linear
 pendulum at 90°, Brans-Dicke with ω ≤ 1000, Nordström's scalar gravity, and an anisotropic
 vacuum. The linear pendulum restricted to small angles is reported as `OUT_OF_REGIME` for the
-90° data rather than rejected.
+90° data rather than rejected. `ill-dimensioned-example.json` adds a length to a time and is
+`MALFORMED`.
+
+`theories/receipts/` keeps transcripts of real runs of the judge, each a `.txt` (stdout and stderr,
+verbatim) with a `.json` sidecar (the command, exit code, commit and git object ids, Lean and
+Mathlib versions, date), written by `tools/judge_receipt.py` on a machine with Lean built: Kepler's
+law with a² against the Earth data, and the ill-dimensioned example before and after the report's
+verdict became `MALFORMED` (the "before" file records the old headline, `NOT_REFUTED`). The tests
+compare them with what the judge prints now.
 
 ## Derivation checking: Euler–Lagrange equations
 

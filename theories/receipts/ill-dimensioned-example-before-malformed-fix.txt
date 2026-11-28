@@ -1,0 +1,2 @@
+## Position as v t + t (adds a length to a time): NOT_REFUTED
+- [MALFORMED] (contract) law position: add of L and T in ((v * t) + t)

@@ -1,0 +1,25 @@
+{
+ "command": "python3 -m physverify theories/ill-dimensioned-example.json data/kepler-earth.json",
+ "exit_code": 0,
+ "transcript": "ill-dimensioned-example-before-malformed-fix.txt",
+ "transcript_sha256": "b9a8e3cc4499944533c5ad81847d6c524cf0197e9543abb9877290a32b64fd57",
+ "streams": "stdout and stderr, one pipe, verbatim",
+ "note": "BEFORE the MALFORMED fix (run at the parent commit of the fix): documents the old headline, NOT_REFUTED over a MALFORMED finding. Superseded by ill-dimensioned-example-after-malformed-fix.",
+ "commit": "c42b5bbafa632d0d011395ab90722b755d6f5f41",
+ "trees": {
+  "lean": "45be5a936fbb04faf2df5ae1d0d35d6917e39185",
+  "physverify": "be9bba71574ff2e12bee5e18ad6c37ae689d54fc",
+  "theories/ill-dimensioned-example.json": "3ea515e4bb23e51d71f3cb0be5ab01cf6589bece",
+  "data/kepler-earth.json": "036450f56b453310b0cabee71a565e1938b9abd1"
+ },
+ "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+ "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
+ "lean_version": "Lean (version 4.30.0-rc1, x86_64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)",
+ "python": "3.12.3",
+ "packages": {
+  "mpmath": "1.4.1",
+  "numpy": "2.5.5"
+ },
+ "host": "lean-build",
+ "date": "2026-11-28"
+}

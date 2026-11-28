@@ -1,0 +1,11 @@
+## Kepler's third law with a² instead of a³: REFUTED
+- [REFUTED] (dimension, proven) law kepler3 ((T)^(2) = (((4 * (pi)^(2)) * (a)^(2)) / GM)) is not dimensionally homogeneous
+    assumes: unit-covariance: laws of nature do not depend on the choice of units
+    assumes: non-degeneracy: the law holds somewhere with non-zero sides
+    via: PhysVerify.Law.dimMismatch_refutes
+    Lean kernel accepted; axioms: Classical.choice, Quot.sound, propext. lhs T^2 vs rhs L^-1 T^2
+- [REFUTED] (algebra, proven) law kepler3 fails everywhere in the box of evidence kepler-earth
+    assumes: hard bounds of kepler-earth contain the true values (NASA NSSDCA fact sheet https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html; https://ssd.jpl.nasa.gov/astro_par.html (DE440 heliocentric GM = 132712440041279419000.0000000); retrieved 2026-10-31)
+    assumes: kepler-earth: GM_sun is the DE440 value (JPL), and DE440 is fitted with a general-relativistic N-body model: these data are not independent of gravitational theory
+    via: (direct: the law contradicts the evidence box)
+    Lean kernel accepted; axioms: Classical.choice, Quot.sound, propext. lhs ∈ [9.76096e+14, 1.01593e+15], rhs ∈ [6657.26, 6657.37]
