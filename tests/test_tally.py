@@ -1,12 +1,13 @@
 """benchmark/tally.py, the canonical cross-bench tally: it runs no checker, and its rows equal what the results files
 state (V2_RESULTS.md, POSTHOC_NARROWING.md, HELDOUT_RESULTS.md, DEV_RESULTS.md, parsed from their text) and the
-bench keys of papers/scheme-claims/numbers.tex. Bench v3 is held out: its row is `not scored`."""
+bench keys of papers/scheme-claims/numbers.tex; bench v3's rows equal V3_RESULTS.md's, and adding them changed no
+other bench's row."""
 import functools
+import hashlib
 import importlib.util
+import json
 import re
 from pathlib import Path
-
-import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 B = ROOT / "benchmark"
@@ -51,9 +52,11 @@ def test_no_checker_runs(monkeypatch):
     def boom(*a, **k):
         raise AssertionError("the tally ran the checker")
     m = _load()
-    for name in ("run_dev", "run_heldout", "run_v2"):
+    for name in ("run_dev", "run_heldout", "run_v2", "run_v3"):
         monkeypatch.setattr(m._mod(name), "run", boom, raising=False)
-    monkeypatch.setattr(m._mod("run_v2"), "pin_run", boom)
+    for name in ("run_v2", "run_v3"):
+        monkeypatch.setattr(m._mod(name), "pin_run", boom)
+        monkeypatch.setattr(m._mod(name), "run_pin", boom)
     monkeypatch.setattr(schemes, "check", boom)
     monkeypatch.setattr(reconstruction, "check_claim", boom)
     assert len(m.all_rows()) == len(rows())
@@ -61,21 +64,61 @@ def test_no_checker_runs(monkeypatch):
 
 def test_outcomes_add_up_and_labels():
     for r in rows():
-        if r["bench"] == "v3":
-            continue
         assert sum(r["outcomes"].values()) == 2 * r["items"], r
         assert r["level"] == ("instance" if r["rule"] == "off" else "sentence")
-        frozen = r["split"] == "heldout" and r["rule"] == "off" and r["expected"] in ("frozen", "P")
-        assert r["label"] == ("frozen" if frozen else "post-hoc"), r
+        if r["bench"] == "v3":
+            frozen = r["expected"] == "P" and r["set"] == "all" and r["rule"] in ("off", T.V3_RULE)
+            assert r["label"] == ("frozen" if frozen else T.V3_SENSITIVITY), r
+        else:
+            frozen = r["split"] == "heldout" and r["rule"] == "off" and r["expected"] in ("frozen", "P")
+            assert r["label"] == ("frozen" if frozen else "post-hoc"), r
         assert r["files"] and all(re.fullmatch(r"[0-9a-f]{64}", h) for h in r["files"].values())
 
 
-def test_v3_is_not_scored_and_not_read():
-    (v3,) = [r for r in rows() if r["bench"] == "v3"]
-    assert v3["label"] == "not scored" and v3["files"] == {} and v3["outcomes"] is None
-    assert "verdicts_*.json" in v3["why"]
-    with pytest.raises(NotImplementedError):
-        T.v3_adapter({}, None)
+# the non-v3 rows as they were before v3 was added to the tally (62 rows, sha256 of their sorted JSON)
+NON_V3 = (62, "734bf2c6f8d00272acc67743d9751bbd8fee8762bdd22312a0f1b6791f634a59")
+
+
+def test_adding_v3_changes_no_other_bench():
+    other = [r for r in rows() if r["bench"] != "v3"]
+    assert (len(other), hashlib.sha256(json.dumps(other, sort_keys=True).encode()).hexdigest()) == NON_V3
+
+
+def test_v3_rows_match_v3_results_md():
+    R = T._mod("run_v3")
+    text = (B / "outside_v3" / "V3_RESULTS.md").read_text()
+    lines = {}
+    for line in text.splitlines():
+        c = [x.strip() for x in line.strip("|").split("|")]
+        if len(c) == len(R.HEAD) and c[1] in ("NEW", "OLD"):
+            lines.setdefault((c[0], c[1], c[2], c[3], c[4]), c)
+    pins = {"NEW": R.NEW, "OLD": R.OLD}
+    want = [("HEADLINE", "all 69", "rule 5", "P", "P", "all"),
+            ("instance level (pre-rule, secondary)", "all 69", "instance", "P", "P", "all"),
+            ("sensitivity: Yee apart", f"without {R.YEE}", "rule 5", "P", "P", f"without {R.YEE}"),
+            ("sensitivity: Yee apart", f"{R.YEE} only", "rule 5", "P", "P", f"{R.YEE} only"),
+            ("sensitivity: without O-C", f"without {R.OC}", "rule 5", "P", "P", f"without {R.OC}"),
+            ("sensitivity: nontrivial", "all 69", "rule 5", "P, AM257 FALSE -> TRUE", "nontrivial", "all")]
+    for p, commit in pins.items():
+        for name, s, scoring, exp_md, exp, tset in want:
+            c = lines[(name if name != "HEADLINE" or p == "NEW" else "OLD pin", p, s, scoring, exp_md)]
+            r = find(bench="v3", pin=commit, expected=exp, set=tset, rule="off" if scoring == "instance" else T.V3_RULE)
+            o = r["outcomes"]
+            assert c[6] == f"{r['statable']}/{r['items']}" and int(c[9]) == r["decided_readings"]
+            assert [int(c[i]) for i in (10, 11, 12, 15, 16, 18, 19)] == [
+                r["decided_fields"], o["MATCH"], o["WRONG"] + o["BUG"], o["SPEC_ERROR"], o["NOT_STATABLE"], o["GAP"],
+                o["UNSCORED"]], (p, name, s)
+
+
+def test_v3_adapter_reads_no_checker_and_has_v2s_shape():
+    R = T._mod("run_v3")
+    V = R.verdict_files()
+    for v in V.values():
+        assert {"pin", "checker_commit", "checker_root", "physverify_file", "lean_store", "readings_commits",
+                "translation_commit", "a1"} <= set(v)
+        assert all({"id", "index", "fields", "verdict", "components", "sentence_verdict"} <= set(r)
+                   for r in v["a1"]["readings"])
+    assert T.v3_adapter(V, R) == T.v3_rows()
 
 
 # ---------------------------------------------------------------- against the results files

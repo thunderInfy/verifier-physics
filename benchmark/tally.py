@@ -2,9 +2,9 @@
 
 The canonical cross-bench tally: one row per (bench, split, pin, expected values, item set, narrowing rule), every
 count read off the stored verdict and reading files with the benches' own scorers (run_dev, run_heldout, run_v2,
-posthoc, physverify/schemes/narrowing.py). No checker runs here: each scorer's `evaluate` gets the verdicts the
-checker stored (dev_readings.json's components, heldout_verdicts.json's rows, v2's verdicts_*.json). Quote these
-numbers, not hand counts; paper_numbers.py reads its bench counts from here.
+posthoc, run_v3, physverify/schemes/narrowing.py). No checker runs here: each scorer's `evaluate` gets the verdicts
+the checker stored (dev_readings.json's components, heldout_verdicts.json's rows, v2's and v3's verdicts_*.json).
+Quote these numbers, not hand counts; paper_numbers.py reads its bench counts from here.
 
 Columns. items; statable (items with a formal reading, the scorer's `stated`); readings; decided readings (verdict
 VERIFIED, REFUTED or REFUTED_EMPIRICALLY); decided fields (MATCH + WRONG); and the scorers' own outcome names,
@@ -13,9 +13,11 @@ level: `instance` with the narrowing rule off (a narrowed reading's verdict is a
 `sentence` with it on (narrowing.for_reading maps it to the sentence by the quantifier). label: `frozen` is the
 preregistered scoring of blind readings; `post-hoc` is anything computed after the bench's expected values were
 seen (the narrowing re-score, revised expected values, and every dev row: the dev readers saw the expected values).
+Bench v3 was scored under rule 5 (the narrowing polarity rule, preregistered: rule `rule 5`, level sentence) as its
+frozen headline; its instance-level row (rule off) is `frozen` too, and its sensitivity rows (Yee apart, without
+O-C, AM257 'nontrivial') are labelled `sensitivity (fixed before scoring, after the freeze)`.
 
-Not tallied (each needs a checker run, or is not a score of the bench): see NOT_TALLIED. Bench v3 is held out and
-being scored: its row says `not scored` and nothing under benchmark/outside_v3 is read (v3_rows).
+Not tallied (each needs a checker run, or is not a score of the bench): see NOT_TALLIED.
 """
 
 from __future__ import annotations
@@ -30,7 +32,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-V1, V2 = HERE / "outside", HERE / "outside_v2"
+V1, V2, V3 = HERE / "outside", HERE / "outside_v2", HERE / "outside_v3"
 FIELDS = ("alone", "with_hypotheses")
 OUTCOMES = ("MATCH", "WRONG", "GAP", "UNSCORED", "SPEC_ERROR", "NOT_STATABLE", "BUG")   # the scorers' names
 COUNTS = ("items", "statable", "readings", "decided_readings", "decided_fields")
@@ -47,10 +49,10 @@ _MODS: dict = {}
 
 
 def _mod(name: str):
-    """The scorers, loaded once: run_dev, run_heldout, run_v2, posthoc."""
+    """The scorers, loaded once: run_dev, run_heldout, run_v2, posthoc, run_v3."""
     if name not in _MODS:
         path = {"run_dev": V1 / "run_dev.py", "run_heldout": V1 / "run_heldout.py", "run_v2": V2 / "run_v2.py",
-                "posthoc": V2 / "posthoc.py"}[name]
+                "posthoc": V2 / "posthoc.py", "run_v3": V3 / "run_v3.py"}[name]
         _MODS[name] = _load(path, f"tally_{name}")
     return _MODS[name]
 
@@ -221,26 +223,56 @@ def v2_rows() -> list[dict]:
     return out
 
 
-# ---------------------------------------------------------------- v3 (held out: not read)
+# ---------------------------------------------------------------- v3 (verdicts_old.json, verdicts_new.json)
 
 V3_SHAPE = ("same as v2's verdicts_*.json: {pin, checker_commit, checker_root, physverify_file, lean_store, "
             "readings_commits, translation_commit, a1: {groups: {key: {claim: {verdict, ...}}}, readings: [{id, "
-            "index, fields, verdict, components}]}}")
+            "index, fields, verdict, components}]}}, plus each reading's rule-5 `sentence_verdict`")
+V3_RULE = "rule 5"          # the preregistered narrowing polarity rule (run_v3.rule5), sentence level
+V3_SENSITIVITY = "sensitivity (fixed before scoring, after the freeze)"
 
 
 def v3_adapter(verdicts: dict, scorer) -> list[dict]:
-    """To be filled in by the v3 scorer once v3 is scored and frozen. Expected input: one verdict file per pin,
-    of the shape V3_SHAPE (same as v2's verdicts_*.json), and a scorer module with v2's interface (items(),
-    load(name), evaluate(data, run, its, exp, narrowing_rule, narrowed), tally(rows, row)); the body would then be
-    v2_rows' loop. Nothing under benchmark/outside_v3 is read until then."""
-    raise NotImplementedError("bench v3 is not scored yet")
+    """v3's rows from its verdict files, {pin: verdicts_*.json}, scored by run_v3 (v2's interface: items(),
+    load(name), evaluate(data, run, its, exp, narrowing_rule), tally(rows, row), plus expected_P, sensitivity,
+    reread, set_aside, only). Rows: rule 5 and the instance level (rule off) on all 69 items with the frozen
+    values (label `frozen`), and the sensitivity rows of SENSITIVITY.json (label V3_SENSITIVITY). No checker runs."""
+    R = scorer
+    its, a1 = R.items(), R.load("readings.json")
+    P = R.expected_P(its)
+    sens = {s["name"]: s for s in R.sensitivity()}
+    NT, _ = R.reread(P, sens["nontrivial"])
+    base = [R.HERE / "readings.json", R.HERE / "items.jsonl"]
+    out = []
+    for pin in ("NEW", "OLD"):
+        V = verdicts[pin]
+        files = sha256(R.HERE / f"verdicts_{pin.lower()}.json", *base)
+        rows = R.evaluate(a1, V["a1"], its, P)
+        sets = [("P", "all", V3_RULE, rows, "frozen", "A1's blind readings, frozen expected values (row P), rule 5, "
+                 "as V3_RESULTS.md's headline"),
+                ("P", "all", "off", R.evaluate(a1, V["a1"], its, P, narrowing_rule=False), "frozen",
+                 "instance level (pre-rule), the secondary row of V3_RESULTS.md"),
+                ("P", f"without {R.YEE}", V3_RULE, R.set_aside(rows, sens["yee_apart"]), V3_SENSITIVITY,
+                 "Yee apart: " + sens["yee_apart"]["label"]),
+                ("P", f"{R.YEE} only", V3_RULE, R.only(rows, sens["yee_apart"]), V3_SENSITIVITY,
+                 "Yee apart: " + sens["yee_apart"]["label"]),
+                ("P", f"without {R.OC}", V3_RULE, R.set_aside(rows, sens["without_oc"]), V3_SENSITIVITY,
+                 "without O-C: " + sens["without_oc"]["label"]),
+                ("nontrivial", "all", V3_RULE, R.evaluate(a1, V["a1"], its, NT), V3_SENSITIVITY,
+                 "nontrivial: " + sens["nontrivial"]["label"])]
+        for exp, s, rule, sub, label, why in sets:
+            t = R.tally(sub)
+            counts = {"items": t["items"], "statable": t["stated"], "statable_by_field": t["stated_by_field"],
+                      "readings": t["readings"], "decided_readings": t["decided_readings"],
+                      "verdicts": dict(sorted(Counter(a["verdict"] for r in sub for a in r["readings"]).items()))}
+            f = {**files, **(sha256(R.HERE / "SENSITIVITY.json") if label == V3_SENSITIVITY else {})}
+            out.append(_row("v3", "heldout", V["checker_commit"], exp, s, rule, label, why, counts, sub, f))
+    return out
 
 
 def v3_rows() -> list[dict]:
-    return [{"bench": "v3", "split": "heldout", "pin": None, "expected": None, "set": "all", "rule": None,
-             "level": None, "label": "not scored", "why": "being scored by another worker and held out; nothing "
-             "under benchmark/outside_v3 is read here. Verdict files expected: " + V3_SHAPE,
-             **{k: None for k in COUNTS}, "statable_by_field": None, "verdicts": None, "outcomes": None, "outcomes_by_field": None, "files": {}}]
+    R = _mod("run_v3")
+    return v3_adapter(R.verdict_files(), R)
 
 
 NOT_TALLIED = [
@@ -250,8 +282,9 @@ NOT_TALLIED = [
      "not stored either: posthoc_tvd.table() runs the checker on posthoc_tvd/ specs"),
     ("the v1 heldout erratum candidate and override demo, the v2 override demo",
      "single checker diagnostics, not scores of the bench (stored in heldout_verdicts.json / verdicts_new.json)"),
-    ("reader A2's readings (v1 heldout and v2 reading sensitivity)",
-     "a second reader's sensitivity check, not part of either headline (HELDOUT_RESULTS.md, V2_RESULTS.md)"),
+    ("reader A2's readings (v1 heldout, v2 and v3 reading sensitivity)",
+     "a second reader's sensitivity check, not part of any headline (HELDOUT_RESULTS.md, V2_RESULTS.md, "
+     "V3_RESULTS.md)"),
     ("v1 dev at earlier checker states (first run 93b591c and the four re-scores)",
      "only the current dev_readings.json is a verdict file; paper_numbers.outside_dev_first_run reads 93b591c's"),
 ]
