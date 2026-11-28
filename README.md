@@ -812,6 +812,7 @@ entropy verdicts read `proven (Lean); semi-discrete inequality only, time steppi
 | monotonicity, tvd_harten, depth_positivity_exact VERIFIED | per sign cell, every fact the check certifies: `p >= 0` on `{a_j >= 0}` | proven (Lean, per cell; cover in exact Python) |
 | tv_increase, max_principle_violation, monotonicity, entropy_stability REFUTED | the negated claim (`TVD`, `LocalMaxPrinciple`, `MonotoneOn3` or `MonotoneVec`, `Q >= 0`) | proven (Lean) |
 | steady_nonentropy_step (both forms) REFUTED | the step identities H(window) = centre value (or equal interface fluxes) for every lam > 0, and uL < uR, f'(uL) < f'(uR) | proven (Lean) |
+| monotone_class VERIFIED (claim `tvd_monotone_class`) | the class claim under the spec's conditions: for all parameters meeting them, every N, every flux F with `Harten.FluxBounds F a_lo a_hi b_lo b_hi` and all periodic u, `TV (consStep F lam u) <= TV u`. Proven through `Harten.tvd_monotone_class_meaning`; the step "the conditions imply its four inequalities" is one `linear_combination` per inequality with the check's Farkas multipliers written out (Python finds the certificate, Lean checks it). A strict condition is a strict hypothesis, used through its weak form | proven (Lean) |
 
 What carries the weight, proven once in `Scheme.lean`:
 - `conserves_of_telescoping`: if `H(a, b, c, d, e) - c = Phi(b, c, d, e) - Phi(a, b, c, d)` on the
