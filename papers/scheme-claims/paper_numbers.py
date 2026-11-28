@@ -25,7 +25,7 @@ B = ROOT / "benchmark" / "scheme-claims"
 HERE = Path(__file__).resolve().parent
 # the measured Lean runs the paper reads, each named: a newer store next to them must not move the paper
 PAPER_STORE = HERE / "lean_measured_b2cafbe.json"   # the paper's pin (the held-out commit): every Lean number
-MAIN_STORE = HERE / "lean_measured_fdcdddd.json"    # the "re-measured on main" sentences only
+MAIN_STORE = HERE / "lean_measured_991f974.json"    # the "re-measured on main" sentences only
 FIXED_STORE = HERE / "lean_measured_fee9d14.json"   # the run at which the pin's two failures were first accepted
 
 
@@ -985,6 +985,18 @@ def outside_v3() -> dict:
     out["named verdicts compared OLD -> NEW"] = str(v["pin_diff"]["verdicts"])
     out["kernel-checked verdicts at NEW"] = str(sum(x["NEW"] == "kernel-checked" for x in v["lean"]))
     out["Lean status at NEW"] = ", ".join(f"{x['claim']}: {x['verdict']} ({x['guarantee']}), {x['NEW']}" for x in v["lean"])
+    # the same named verdicts in the measured run on main: since the pin the class spec's claim is stated in Lean
+    # (lean_cert.class_obligations) and the spec is a unit of measure_lean.py (kind "classes"); the verdict files
+    # of the scored run are not rewritten
+    main = _measure_lean().load_store(MAIN_STORE)["specs"]
+
+    def on_main(x: dict) -> list:
+        unit = main.get(f"benchmark/outside_v3/specs/{x['spec']}", {"claims": []})
+        return [c for c in unit["claims"] if c["claim"] == x["claim"] and c["verdict"] == x["verdict"]
+                and c["guarantee"] == "proven (Lean)" and "lean_check" in c]
+    out["kernel-checked verdicts on main"] = str(sum(bool(on_main(x)) for x in v["lean"]))
+    out["Lean status on main"] = ", ".join(f"{x['claim']}: {c['verdict']} ({c['guarantee']}), by {c['lean_check']}"
+                                           for x in v["lean"] for c in on_main(x))
     # the readers
     a1, a2 = R.load("readings.json")["items"], R.load("readings_a2.json")["items"]
     out["A1 items"], out["A1 stated"] = str(len(a1)), str(sum(bool(e["readings"]) for e in a1))
@@ -1318,7 +1330,8 @@ NUMBERS = {
     "v3.stated.sentence": ("outside_v3", "stated readings that state the sentence",
                            lambda v: {"0": "Neither", "1": "One", "2": "Both"}[v]),
     "v3.compared": ("outside_v3", "named verdicts compared OLD -> NEW"),
-    "v3.lean.kernel": ("outside_v3", "kernel-checked verdicts at NEW"),
+    "v3.lean.kernel": ("outside_v3", "kernel-checked verdicts on main"),
+    "v3.lean.kernel.pin": ("outside_v3", "kernel-checked verdicts at NEW"),
     "v3.a1.stated": ("outside_v3", "A1 stated"),
     "v3.a1.unformalised": ("outside_v3", "A1 unformalised"),
     **{f"v3.a1.gap.{k}": ("outside_v3", f"A1 gap primary {r}")

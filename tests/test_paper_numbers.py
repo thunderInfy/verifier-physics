@@ -158,10 +158,10 @@ def test_numbers_check_recomputes_when_an_input_changes(tmp_path):
 
 def test_lean_stores_are_named_explicitly():
     """The paper's Lean numbers read named stores, never "the latest": the pin (b2cafbe), the re-measurement on
-    main (fdcdddd) and the run that first accepted the pin's two failures (fee9d14). A newer lean_measured_*.json
+    main (991f974) and the run that first accepted the pin's two failures (fee9d14). A newer lean_measured_*.json
     next to them does not move the paper."""
     pn = _paper_numbers()
-    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_fdcdddd.json"
+    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_991f974.json"
     assert pn.FIXED_STORE.name == "lean_measured_fee9d14.json"
     assert _measure_lean().PAPER_STORE == pn.PAPER_STORE
     src = (PAPER / "paper_numbers.py").read_text()
@@ -473,12 +473,13 @@ def test_v3_headline_and_three_blind_sets():
     assert int(_out("outside_heldout")["clean gap primary scheme-class"]) == 22
 
 
-def test_v3_class_instance_is_exact_python_under_a_lean_class_theorem():
+def test_v3_class_instance_is_replayed_in_lean_on_main_not_at_the_pin():
     """The trust level Section sec:v3 states for the instance-level MATCH: the class theorem
     PhysVerify.Harten.tvd_monotone_class_meaning is accepted by Lean on the standard axioms (the registry run of
-    the measured store on main), while the verdict on the v3 class spec is exact Python with no Lean statement
-    (the verdict file's own Lean status), and the scheme layer's Lean statement generator and planner do not name
-    the kind."""
+    the measured store on main). At the pin the verdict on the v3 class spec was exact Python with no Lean
+    statement (the verdict file's own Lean status, unchanged). On main the checker states the class claim for
+    that spec, with the spec's conditions as hypotheses, and the measured store has it accepted on the standard
+    axioms, proven through the class theorem by `linear_combination` with written-out coefficients."""
     from physverify.lean_backend import STD_AXIOMS
     pn = _paper_numbers()
     reg = json.loads(pn.MAIN_STORE.read_text())["registry"]["theorems"]["tvd_monotone_class"]
@@ -491,22 +492,41 @@ def test_v3_class_instance_is_exact_python_under_a_lean_class_theorem():
     new = json.loads((ROOT / "benchmark" / "outside_v3" / "verdicts_new.json").read_text())
     (group,) = new["a1"]["groups"].values()
     assert group["tvd_monotone_class"]["lean_detail"] == "no Lean statement for the deciding checks"
-    # since the pin the scheme layer states the class claim per spec (lean_cert.class_obligations); the pinned
-    # verdict file above is not rewritten
-    assert "def class_obligations" in (ROOT / "physverify" / "schemes" / "lean_cert.py").read_text()
+    # on main: the spec is a unit of the measured store, its one theorem is the statement the judge writes now
+    assert (t["kernel-checked verdicts on main"], t["Lean status on main"]) == \
+        ("1", "tvd_monotone_class: VERIFIED (proven (Lean)), by monotone_class")
+    from physverify import schemes
+    from physverify.schemes import lean_cert
+    store = json.loads(pn.MAIN_STORE.read_text())
+    unit = store["specs"]["benchmark/outside_v3/specs/three-point-monotone-flux-class.json"]
+    assert unit["kind"] == "classes" and unit["statuses"] == {"accepted": 1}
+    assert unit["checks"] == [{"check": "monotone_class", "status": "VERIFIED", "guarantee": "proven (Lean)",
+                               "lean": "1 theorems accepted"}]
+    ((name, sha),) = unit["theorems"]
+    th = store["theorems"][sha]
+    assert (name, th["status"], th["exit"]) == ("s0_monotone_class", "accepted", 0) and set(th["axioms"]) <= STD_AXIOMS
+    spec = schemes.load(ROOT / "benchmark" / "outside_v3" / "specs" / "three-point-monotone-flux-class.json")
+    (r,) = schemes.check(spec)["checks"]
+    ((_, stmt, proof),) = lean_cert.class_obligations(spec, r, "s0")
+    # the store keys a theorem by the sha of the file Lean compiled: the one certify writes for this theorem now
+    from physverify import lean_backend
+    text = (f"import PhysVerify.Scheme\nopen PhysVerify PhysVerify.Scheme\n\n{lean_cert.PREAMBLE}\n"
+            + lean_backend._theorem(name, stmt, proof) + "\n")
+    assert _measure_lean().sha(text) == sha
+    assert "PhysVerify.Harten.tvd_monotone_class_meaning" in proof and proof.count("linear_combination") == 4
 
 
 def test_lean_status_vocabulary():
     """The paper's Lean vocabulary (accepted / tactic failure / heartbeat cap / found false) covers every theorem
     of the pinned run (b2cafbe), of the run that fixed its two failures (fee9d14) and of the current one on
-    main (fdcdddd), and Lean found no statement false: the pin has one tactic failure and one heartbeat cap, the
+    main (991f974), and Lean found no statement false: the pin has one tactic failure and one heartbeat cap, the
     later two none."""
     out = _out("lean_current")
     for name, bad in (("b2cafbe", [1, 1, 0]), ("fixed", [0, 0, 0]), ("main", [0, 0, 0])):
         n = [int(out[f"{name}: {k}"]) for k in ("accepted", "tactic failure", "heartbeat cap", "found false")]
         assert sum(n) == int(out[f"{name}: theorems"]) and n[1:] == bad, (name, n)
         assert out[f"{name}: timeout status"] == "0"
-    assert (out["b2cafbe: theorems"], out["fixed: theorems"], out["main: theorems"]) == ("598", "600", "684")
+    assert (out["b2cafbe: theorems"], out["fixed: theorems"], out["main: theorems"]) == ("598", "600", "686")
     assert out["b2cafbe: not accepted"] == "s0_consistency_0, s0_tvd_harten"
     assert out["main: not accepted"] == out["fixed: not accepted"] == "none"
     assert out["main: registry meanings accepted"] == "16/16"
@@ -514,7 +534,7 @@ def test_lean_status_vocabulary():
     assert (out["main: reconstruction specs"], out["main: reconstruction theorems"]) == ("8", "84")
     assert out["main: reconstruction accepted"] == out["main: reconstruction theorems"]
     assert (out["main: reconstruction order claims labelled"], out["main: reconstruction order claims decided"]) == ("69", "70")
-    assert (out["main: file commit"], out["fixed: file commit"]) == ("fdcdddd", "fee9d14")
+    assert (out["main: file commit"], out["fixed: file commit"]) == ("991f974", "fee9d14")
     assert out["main: machine"] == out["fixed: machine"] == out["b2cafbe: machine"]
 
 

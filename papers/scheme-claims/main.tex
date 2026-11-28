@@ -1300,9 +1300,15 @@ That match rests on \code{tvd\_monotone\_class}, and through it on a class theor
 \code{tvd\_monotone\_class\_meaning}: if conditions $K$ on the bounds and $\lambda$ imply four stated
 inequalities, then every three-point conservative scheme whose flux has difference quotients within the bounds
 is TVD. That theorem is proven in Lean (it is accepted in the measured run, on the standard axioms). The step
-for this spec, that its conditions $K$ do imply the four inequalities, is a Farkas certificate found and
-replayed in exact Python. It has no Lean statement and has not been replayed in Lean. Named verdicts behind the stated readings:
-\rn{v3.compared}; kernel-checked among them: \rn{v3.lean.kernel}.\repro{tests/test_paper_numbers.py::test_v3_class_instance_is_exact_python_under_a_lean_class_theorem}
+for this spec, that its conditions $K$ do imply the four inequalities, is a Farkas certificate found in exact
+Python. In the scored run it was replayed in Python only and had no Lean statement. Named verdicts behind the
+stated readings: \rn{v3.compared}; kernel-checked among them at the pin: \rn{v3.lean.kernel.pin}. Since then
+the checker also states the class claim for this spec in Lean, with the spec's conditions as hypotheses, and
+proves it through the class theorem with the certificate's multipliers written out: for each inequality Lean
+checks one identity in those multipliers. Python still finds the certificate and reads the conditions from the
+spec. In the measured run on main (\code{lean\_measured\_\rn{lean.main.commit}.json}) Lean accepts that theorem
+on the standard axioms; kernel-checked there: \rn{v3.lean.kernel} of \rn{v3.compared}. The scores above and the
+verdict files of the scored run are unchanged.\repro{tests/test_paper_numbers.py::test_v3_class_instance_is_replayed_in_lean_on_main_not_at_the_pin}
 
 \paragraph{One confound in the scoring.} The polarity rule needs to know whether the parameter a reading
 narrowed is the one the collector's quantifier describes. That judgement was ours: the scorer made it, one
