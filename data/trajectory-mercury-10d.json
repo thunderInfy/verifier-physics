@@ -1,6 +1,7 @@
 {
  "id": "trajectory-mercury-10d",
  "source": "JPL Horizons DE440 heliocentric ecliptic J2000 vectors 2024-01-01 and 2024-01-11: https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND='199'&OBJ_DATA='NO'&EPHEM_TYPE='VECTORS'&CENTER='500@10'&START_TIME='2024-01-01'&STOP_TIME='2024-01-11'&STEP_SIZE='10d'&OUT_UNITS='KM-S'&REF_PLANE='ECLIPTIC'&VEC_TABLE='2'&CSV_FORMAT='YES'; retrieved 2026-10-31",
+ "caveats": ["positions and velocities are from JPL Horizons (DE440), fitted with a general-relativistic N-body model, and GM_sun is the DE440 value: these data are not independent of gravitational theory"],
  "kind": "hard_bounds",
  "raw": {
   "state0_km_kms": [

@@ -73,6 +73,7 @@ class Evidence:
     gauss: dict[str, tuple[Fraction, Fraction]] = field(default_factory=dict)  # value, sigma
     family: str = ""
     stat: dict = field(default_factory=dict)  # set by registry.compile: alpha, K, z
+    caveats: list[str] = field(default_factory=list)  # the file's "caveats": every verdict using it lists them
 
     @property
     def statistical(self) -> bool:
@@ -141,6 +142,6 @@ def load_evidence(spec: dict | str | Path) -> Evidence:
         id=spec["id"], source=spec.get("source", ""), kind=kind,
         dims={k: units.parse_dim(v["dim"]) for k, v in q.items()},
         bounds={k: _bounds(v["bounds"]) for k, v in q.items() if "bounds" in v},
-        extra={k: v for k, v in spec.items() if k not in ("id", "source", "kind", "quantities")},
-        gauss=gauss, family=spec.get("family", ""),
+        extra={k: v for k, v in spec.items() if k not in ("id", "source", "kind", "quantities", "caveats")},
+        gauss=gauss, family=spec.get("family", ""), caveats=[str(c) for c in spec.get("caveats", [])],
     )

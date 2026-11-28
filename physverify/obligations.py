@@ -56,6 +56,9 @@ def build(kind: str, args: dict, th: Theory, evidence: dict[str, Evidence]) -> O
             f"family {ev.family!r}: Bonferroni box value ± {float(ev.stat['z']):.4g}σ over all "
             f"K = {ev.stat['K']} measurements ⇒ all true values inside with prob ≥ 1 − α = "
             f"{float(1 - ev.stat['alpha']):.4g}"]
+    if not ob.skip:     # every caveat of every data file the obligation uses (e.g. how the data were fitted)
+        ob.assumptions += [f"{e}: {c}" for e in ob.evidence if e in evidence for c in evidence[e].caveats
+                           if f"{e}: {c}" not in ob.assumptions]
     return ob
 
 

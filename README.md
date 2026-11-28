@@ -17,6 +17,7 @@ $ uv run python -m physverify theories/power-law-2.1.json data/trajectory-mercur
     assumes: hard bounds of trajectory-mercury-10d contain the true values (JPL Horizons DE440 ...)
     assumes: well-posedness: Safe on every step box ⇒ unique solutions (PhysVerify.wellPosed_exists / wellPosed_unique)
     assumes: mpmath interval arithmetic is correctly outward-rounded
+    assumes: trajectory-mercury-10d: positions and velocities are from JPL Horizons (DE440), fitted with a general-relativistic N-body model, and GM_sun is the DE440 value: these data are not independent of gravitational theory
     replayed 200 steps: x(t_obs) ∈ [-5.70789e+10, -5.70727e+10], observed [-5.89517e+10, -5.89507e+10]
 ```
 
@@ -94,7 +95,9 @@ Kepler periods get ±1% because the other planets shift a planet's two-body peri
 Mercury's position after 10 days gets ±500 km, about ten times the pull of Venus over that time.
 Will's table of post-Newtonian limits gives no confidence level, so those limits are read as 1σ;
 the file says so. Ephemeris data are fitted with general-relativistic N-body models, so they are
-not fully independent of gravitational theory.
+not fully independent of gravitational theory. The files that use DE440 (its GM_sun or its Horizons vectors)
+say so in a `caveats` field, and every verdict that uses a data file lists that file's caveats among its
+assumptions.
 
 ## Example theories
 

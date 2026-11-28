@@ -1,6 +1,7 @@
 {
  "id": "orbit-halley",
  "source": "JPL SBDB https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=1P&full-prec=1 (epoch JD 2439875.5); retrieved 2026-10-31",
+ "caveats": ["GM_sun is the DE440 value (JPL), and DE440 is fitted with a general-relativistic N-body model: these data are not independent of gravitational theory"],
  "kind": "hard_bounds",
  "raw": {
   "q_au": "0.5748638313743413",

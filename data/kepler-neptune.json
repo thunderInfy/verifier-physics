@@ -1,6 +1,7 @@
 {
  "id": "kepler-neptune",
  "source": "NASA NSSDCA fact sheet https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html; https://ssd.jpl.nasa.gov/astro_par.html (DE440 heliocentric GM = 132712440041279419000.0000000); retrieved 2026-10-31",
+ "caveats": ["GM_sun is the DE440 value (JPL), and DE440 is fitted with a general-relativistic N-body model: these data are not independent of gravitational theory"],
  "kind": "hard_bounds",
  "raw": {
   "semimajor_axis_1e6km": "4514.953",
