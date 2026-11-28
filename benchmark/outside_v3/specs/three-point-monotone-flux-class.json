@@ -1,0 +1,16 @@
+{
+ "name": "Every three-point conservative scheme v_i = u_i - lam (F(u_i, u_i+1) - F(u_i-1, u_i)) whose flux has difference quotients dF/da in [a_lo, a_hi] (a_lo >= 0), dF/db in [b_lo, b_hi] (b_hi <= 0) and lam (a_hi - b_lo) <= 1 is TVD",
+ "named_claims": [
+  "tvd_monotone_class"
+ ],
+ "claims": {
+  "tvd_monotone_class": {
+   "conditions": [
+    "a_lo >= 0",
+    "b_hi <= 0",
+    "lam >= 0",
+    "lam*(a_hi - b_lo) <= 1"
+   ]
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "about": "The three sensitivity rows of the v3 run, as rules over item ids, fixed before the first checker run (rule 3b of phase B) and written without opening items.jsonl. run_v3.py reads the rows only from this file and reports how many ids (and fields) each rule hit. A rule selects the ids that start with `prefix`; `action` is `set_aside` (the ids are dropped from the row) or `reread` (each expected field of a selected id whose frozen value is `from` is set to `to`; ids with no such field are not hit). Sensitivity rows, labelled as such: they were fixed before scoring, after the freeze.",
+ "rows": [
+  {
+   "name": "nontrivial",
+   "label": "the shu_am257_notes 'at most first order' items read as 'nontrivial scheme' (FALSE -> TRUE)",
+   "prefix": "shu_am257_notes:",
+   "action": "reread",
+   "from": "FALSE",
+   "to": "TRUE",
+   "team_count": 5
+  },
+  {
+   "name": "yee_apart",
+   "label": "the yee_1989_tvd_tm items (all UNSURE) set apart",
+   "prefix": "yee_1989_tvd_tm:",
+   "action": "set_aside",
+   "team_count": 10
+  },
+  {
+   "name": "without_oc",
+   "label": "the osher_chakravarthy_1983_entropy items set aside (a paper cited from memory before the freeze, never read)",
+   "prefix": "osher_chakravarthy_1983_entropy:",
+   "action": "set_aside",
+   "team_count": 13
+  }
+ ]
+}
