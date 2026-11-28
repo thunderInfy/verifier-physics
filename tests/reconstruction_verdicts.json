@@ -1,0 +1,2541 @@
+{
+ "cell-average/gl-k1-lf-advection.json": [
+  {
+   "claim": "cell_average_max_principle",
+   "kept": [
+    "um1r",
+    "u0l",
+    "u0r",
+    "up1l"
+   ],
+   "dropped": [
+    {
+     "hypothesis": "ubar",
+     "as": {
+      "u0l": "1/2",
+      "u0r": "1/2"
+     }
+    }
+   ],
+   "weights": {
+    "um1r": "lam",
+    "u0l": "1/2",
+    "u0r": "1/2 + -lam",
+    "up1l": "0"
+   },
+   "verdict": "VERIFIED",
+   "reason": "the update is sum_i mu_i(lam) H_i, an identity in the polynomial coefficients, with every mu_i(lam) >= 0 on [0, 1/2] (exact: ['p = 0', 'square-free decomposition + Sturm']) and sum_i mu_i = 1: a convex combination of the hypotheses"
+  },
+  {
+   "claim": "cell_average_max_principle",
+   "kept": [
+    "um1r",
+    "u0l",
+    "u0r",
+    "up1l"
+   ],
+   "dropped": [
+    {
+     "hypothesis": "ubar",
+     "as": {
+      "u0l": "1/2",
+      "u0r": "1/2"
+     }
+    }
+   ],
+   "weights": {
+    "um1r": "lam",
+    "u0l": "1/2",
+    "u0r": "1/2 + -lam",
+    "up1l": "0"
+   },
+   "verdict": "REFUTED",
+   "lam": "3/4",
+   "m": "0",
+   "M": "1",
+   "polynomials": {
+    "-1": "1*y^0 + 0*y^1",
+    "0": "1/2*y^0 + -1*y^1",
+    "1": "1*y^0 + 0*y^1"
+   },
+   "hypothesis_values": {
+    "um1r": "1",
+    "u0l": "1",
+    "u0r": "0",
+    "up1l": "1",
+    "ubar": "1/2"
+   },
+   "update_value": "5/4",
+   "reason": "the weight of u0r is -1/4 < 0; at lam = 3/4, with these polynomials every hypothesis is in [0, 1] and the update is 5/4 (checked by direct evaluation)"
+  }
+ ],
+ "cell-average/gl-k2-edges-only.json": [
+  {
+   "claim": "cell_average_max_principle",
+   "kept": [
+    "um1r",
+    "u0l",
+    "u0r",
+    "up1l",
+    "ubar"
+   ],
+   "dropped": [],
+   "weights": {
+    "um1r": "lam",
+    "u0l": "0",
+    "u0r": "-lam",
+    "up1l": "0",
+    "ubar": "1"
+   },
+   "verdict": "REFUTED",
+   "lam": "1/18",
+   "m": "0",
+   "M": "1",
+   "polynomials": {
+    "-1": "1*y^0 + 0*y^1 + 0*y^2",
+    "0": "5/4*y^0 + -1*y^1 + -3*y^2",
+    "1": "1*y^0 + 0*y^1 + 0*y^2"
+   },
+   "hypothesis_values": {
+    "um1r": "1",
+    "u0l": "1",
+    "u0r": "0",
+    "up1l": "1",
+    "ubar": "1"
+   },
+   "update_value": "19/18",
+   "reason": "the weight of u0r is -1/18 < 0; at lam = 1/18, with these polynomials every hypothesis is in [0, 1] and the update is 19/18 (checked by direct evaluation)"
+  }
+ ],
+ "cell-average/gl-k2-lf-a2.json": [
+  {
+   "claim": "cell_average_max_principle",
+   "kept": [
+    "um1r",
+    "u0l",
+    "u0c",
+    "u0r",
+    "up1l"
+   ],
+   "dropped": [
+    {
+     "hypothesis": "ubar",
+     "as": {
+      "u0l": "1/6",
+      "u0c": "2/3",
+      "u0r": "1/6"
+     }
+    }
+   ],
+   "weights": {
+    "um1r": "(3/2)*lam",
+    "u0l": "1/6 + (-1/2)*lam",
+    "u0c": "2/3",
+    "u0r": "1/6 + (-3/2)*lam",
+    "up1l": "(1/2)*lam"
+   },
+   "verdict": "VERIFIED",
+   "reason": "the update is sum_i mu_i(lam) H_i, an identity in the polynomial coefficients, with every mu_i(lam) >= 0 on [0, 1/9] (exact: ['square-free decomposition + Sturm']) and sum_i mu_i = 1: a convex combination of the hypotheses"
+  },
+  {
+   "claim": "cell_average_max_principle",
+   "kept": [
+    "um1r",
+    "u0l",
+    "u0c",
+    "u0r",
+    "up1l"
+   ],
+   "dropped": [
+    {
+     "hypothesis": "ubar",
+     "as": {
+      "u0l": "1/6",
+      "u0c": "2/3",
+      "u0r": "1/6"
+     }
+    }
+   ],
+   "weights": {
+    "um1r": "(3/2)*lam",
+    "u0l": "1/6 + (-1/2)*lam",
+    "u0c": "2/3",
+    "u0r": "1/6 + (-3/2)*lam",
+    "up1l": "(1/2)*lam"
+   },
+   "verdict": "REFUTED",
+   "lam": "1/8",
+   "m": "0",
+   "M": "1",
+   "polynomials": {
+    "-1": "1*y^0 + 0*y^1 + 0*y^2",
+    "0": "1*y^0 + -1*y^1 + -2*y^2",
+    "1": "1*y^0 + 0*y^1 + 0*y^2"
+   },
+   "hypothesis_values": {
+    "um1r": "1",
+    "u0l": "1",
+    "u0c": "1",
+    "u0r": "0",
+    "up1l": "1",
+    "ubar": "5/6"
+   },
+   "update_value": "49/48",
+   "reason": "the weight of u0r is -1/48 < 0; at lam = 1/8, with these polynomials every hypothesis is in [0, 1] and the update is 49/48 (checked by direct evaluation)"
+  }
+ ],
+ "cell-average/gl-k2-lf-advection.json": [
+  {
+   "claim": "cell_average_max_principle",
+   "kept": [
+    "um1r",
+    "u0l",
+    "u0c",
+    "u0r",
+    "up1l"
+   ],
+   "dropped": [
+    {
+     "hypothesis": "ubar",
+     "as": {
+      "u0l": "1/6",
+      "u0c": "2/3",
+      "u0r": "1/6"
+     }
+    }
+   ],
+   "weights": {
+    "um1r": "lam",
+    "u0l": "1/6",
+    "u0c": "2/3",
+    "u0r": "1/6 + -lam",
+    "up1l": "0"
+   },
+   "verdict": "VERIFIED",
+   "reason": "the update is sum_i mu_i(lam) H_i, an identity in the polynomial coefficients, with every mu_i(lam) >= 0 on [0, 1/6] (exact: ['p = 0', 'square-free decomposition + Sturm']) and sum_i mu_i = 1: a convex combination of the hypotheses"
+  },
+  {
+   "claim": "cell_average_max_principle",
+   "kept": [
+    "um1r",
+    "u0l",
+    "u0c",
+    "u0r",
+    "up1l"
+   ],
+   "dropped": [
+    {
+     "hypothesis": "ubar",
+     "as": {
+      "u0l": "1/6",
+      "u0c": "2/3",
+      "u0r": "1/6"
+     }
+    }
+   ],
+   "weights": {
+    "um1r": "lam",
+    "u0l": "1/6",
+    "u0c": "2/3",
+    "u0r": "1/6 + -lam",
+    "up1l": "0"
+   },
+   "verdict": "REFUTED",
+   "lam": "7/40",
+   "m": "0",
+   "M": "1",
+   "polynomials": {
+    "-1": "1*y^0 + 0*y^1 + 0*y^2",
+    "0": "1*y^0 + -1*y^1 + -2*y^2",
+    "1": "1*y^0 + 0*y^1 + 0*y^2"
+   },
+   "hypothesis_values": {
+    "um1r": "1",
+    "u0l": "1",
+    "u0c": "1",
+    "u0r": "0",
+    "up1l": "1",
+    "ubar": "5/6"
+   },
+   "update_value": "121/120",
+   "reason": "the weight of u0r is -1/120 < 0; at lam = 7/40, with these polynomials every hypothesis is in [0, 1] and the update is 121/120 (checked by direct evaluation)"
+  }
+ ],
+ "cell-average/gl-k2-xstar-form.json": [
+  {
+   "claim": "cell_average_max_principle",
+   "kept": [
+    "(ubar - u0l/6 - u0r/6)/(2/3)",
+    "u0l",
+    "u0r",
+    "um1r",
+    "up1l"
+   ],
+   "dropped": [],
+   "weights": {
+    "(ubar - u0l/6 - u0r/6)/(2/3)": "2/3",
+    "u0l": "1/6",
+    "u0r": "1/6 + -lam",
+    "um1r": "lam",
+    "up1l": "0"
+   },
+   "verdict": "VERIFIED",
+   "reason": "the update is sum_i mu_i(lam) H_i, an identity in the polynomial coefficients, with every mu_i(lam) >= 0 on [0, 1/6] (exact: ['p = 0', 'square-free decomposition + Sturm']) and sum_i mu_i = 1: a convex combination of the hypotheses"
+  },
+  {
+   "claim": "cell_average_max_principle",
+   "kept": [
+    "(ubar - u0l/6 - u0r/6)/(2/3)",
+    "u0l",
+    "u0r",
+    "um1r",
+    "up1l"
+   ],
+   "dropped": [],
+   "weights": {
+    "(ubar - u0l/6 - u0r/6)/(2/3)": "2/3",
+    "u0l": "1/6",
+    "u0r": "1/6 + -lam",
+    "um1r": "lam",
+    "up1l": "0"
+   },
+   "verdict": "REFUTED",
+   "lam": "1/4",
+   "m": "0",
+   "M": "1",
+   "polynomials": {
+    "-1": "1*y^0 + 0*y^1 + 0*y^2",
+    "0": "1*y^0 + -1*y^1 + -2*y^2",
+    "1": "1*y^0 + 0*y^1 + 0*y^2"
+   },
+   "hypothesis_values": {
+    "(ubar - u0l/6 - u0r/6)/(2/3)": "1",
+    "u0l": "1",
+    "u0r": "0",
+    "um1r": "1",
+    "up1l": "1"
+   },
+   "update_value": "13/12",
+   "reason": "the weight of u0r is -1/12 < 0; at lam = 1/4, with these polynomials every hypothesis is in [0, 1] and the update is 13/12 (checked by direct evaluation)"
+  }
+ ],
+ "cell-average/gl-k3-lf-advection.json": [
+  {
+   "claim": "cell_average_max_principle",
+   "kept": [
+    "um1r",
+    "u0l",
+    "u0c",
+    "u0r",
+    "up1l"
+   ],
+   "dropped": [
+    {
+     "hypothesis": "ubar",
+     "as": {
+      "u0l": "1/6",
+      "u0c": "2/3",
+      "u0r": "1/6"
+     }
+    }
+   ],
+   "weights": {
+    "um1r": "lam",
+    "u0l": "1/6",
+    "u0c": "2/3",
+    "u0r": "1/6 + -lam",
+    "up1l": "0"
+   },
+   "verdict": "VERIFIED",
+   "reason": "the update is sum_i mu_i(lam) H_i, an identity in the polynomial coefficients, with every mu_i(lam) >= 0 on [0, 1/6] (exact: ['p = 0', 'square-free decomposition + Sturm']) and sum_i mu_i = 1: a convex combination of the hypotheses"
+  },
+  {
+   "claim": "cell_average_max_principle",
+   "kept": [
+    "um1r",
+    "u0l",
+    "u0c",
+    "u0r",
+    "up1l"
+   ],
+   "dropped": [
+    {
+     "hypothesis": "ubar",
+     "as": {
+      "u0l": "1/6",
+      "u0c": "2/3",
+      "u0r": "1/6"
+     }
+    }
+   ],
+   "weights": {
+    "um1r": "lam",
+    "u0l": "1/6",
+    "u0c": "2/3",
+    "u0r": "1/6 + -lam",
+    "up1l": "0"
+   },
+   "verdict": "REFUTED",
+   "lam": "3/16",
+   "m": "0",
+   "M": "1",
+   "polynomials": {
+    "-1": "1*y^0 + 0*y^1 + 0*y^2 + 0*y^3",
+    "0": "1*y^0 + -1*y^1 + -2*y^2 + 0*y^3",
+    "1": "1*y^0 + 0*y^1 + 0*y^2 + 0*y^3"
+   },
+   "hypothesis_values": {
+    "um1r": "1",
+    "u0l": "1",
+    "u0c": "1",
+    "u0r": "0",
+    "up1l": "1",
+    "ubar": "5/6"
+   },
+   "update_value": "49/48",
+   "reason": "the weight of u0r is -1/48 < 0; at lam = 3/16, with these polynomials every hypothesis is in [0, 1] and the update is 49/48 (checked by direct evaluation)"
+  }
+ ],
+ "cell-average/gl-k4-too-few-points.json": [
+  {
+   "claim": "cell_average_max_principle",
+   "kept": [
+    "um1r",
+    "u0l",
+    "u0c",
+    "u0r",
+    "up1l",
+    "ubar"
+   ],
+   "dropped": [],
+   "weights": {
+    "um1r": "lam",
+    "u0l": "0",
+    "u0c": "0",
+    "u0r": "-lam",
+    "up1l": "0",
+    "ubar": "1"
+   },
+   "verdict": "REFUTED",
+   "lam": "1/36",
+   "m": "0",
+   "M": "1",
+   "polynomials": {
+    "-1": "1*y^0 + 0*y^1 + 0*y^2 + 0*y^3 + 0*y^4",
+    "0": "1*y^0 + -1*y^1 + 3*y^2 + 0*y^3 + -20*y^4",
+    "1": "1*y^0 + 0*y^1 + 0*y^2 + 0*y^3 + 0*y^4"
+   },
+   "hypothesis_values": {
+    "um1r": "1",
+    "u0l": "1",
+    "u0c": "1",
+    "u0r": "0",
+    "up1l": "1",
+    "ubar": "1"
+   },
+   "update_value": "37/36",
+   "reason": "the weight of u0r is -1/36 < 0; at lam = 1/36, with these polynomials every hypothesis is in [0, 1] and the update is 37/36 (checked by direct evaluation)"
+  }
+ ],
+ "eno/eno1.json": [
+  {
+   "claim": "eno_sign_property",
+   "verdict": "VERIFIED",
+   "branches": 1,
+   "systems": 4,
+   "reason": "each of the 4 failing systems over the 1 non-empty selection branches is infeasible (Fourier–Motzkin, exact, strictness tracked)"
+  },
+  {
+   "claim": "eno_jump_ratio_at_most",
+   "verdict": "VERIFIED",
+   "branches": 1,
+   "systems": 2,
+   "reason": "each of the 2 failing systems over the 1 non-empty selection branches is infeasible (Fourier–Motzkin, exact, strictness tracked)",
+   "sup_ratio": "1"
+  }
+ ],
+ "eno/eno2-tie-left.json": [
+  {
+   "claim": "eno_sign_property",
+   "verdict": "VERIFIED",
+   "branches": 14,
+   "systems": 56,
+   "reason": "each of the 56 failing systems over the 14 non-empty selection branches is infeasible (Fourier–Motzkin, exact, strictness tracked)"
+  },
+  {
+   "claim": "eno_jump_ratio_at_most",
+   "verdict": "VERIFIED",
+   "branches": 14,
+   "systems": 28,
+   "reason": "each of the 28 failing systems over the 14 non-empty selection branches is infeasible (Fourier–Motzkin, exact, strictness tracked)",
+   "sup_ratio": "2"
+  },
+  {
+   "claim": "eno_jump_ratio_at_most",
+   "verdict": "REFUTED",
+   "data": {
+    "w_-1": "3/2",
+    "w_0": "0",
+    "w_1": "2",
+    "w_2": "1"
+   },
+   "jump": "13/4",
+   "difference": "2",
+   "stencils": {
+    "cell i": [
+     -1,
+     0
+    ],
+    "cell i+1": [
+     1,
+     2
+    ]
+   },
+   "reason": "for these data (D > 0, J > 3/2 D) the jump is 13/4 and w_(i+1) - w_i = 2 (stencils [-1, 0], [1, 2] relative to i, checked by direct evaluation)",
+   "sup_ratio": "2"
+  }
+ ],
+ "eno/eno2-tie-right.json": [
+  {
+   "claim": "eno_sign_property",
+   "verdict": "VERIFIED",
+   "branches": 14,
+   "systems": 56,
+   "reason": "each of the 56 failing systems over the 14 non-empty selection branches is infeasible (Fourier–Motzkin, exact, strictness tracked)"
+  },
+  {
+   "claim": "eno_jump_ratio_at_most",
+   "verdict": "VERIFIED",
+   "branches": 14,
+   "systems": 28,
+   "reason": "each of the 28 failing systems over the 14 non-empty selection branches is infeasible (Fourier–Motzkin, exact, strictness tracked)",
+   "sup_ratio": "2"
+  }
+ ],
+ "eno/eno3-tie-left.json": [
+  {
+   "claim": "eno_sign_property",
+   "verdict": "VERIFIED",
+   "branches": 88,
+   "systems": 352,
+   "reason": "each of the 352 failing systems over the 88 non-empty selection branches is infeasible (Fourier–Motzkin, exact, strictness tracked)"
+  },
+  {
+   "claim": "eno_jump_ratio_at_most",
+   "verdict": "VERIFIED",
+   "branches": 88,
+   "systems": 176,
+   "reason": "each of the 176 failing systems over the 88 non-empty selection branches is infeasible (Fourier–Motzkin, exact, strictness tracked)",
+   "sup_ratio": "7/2"
+  },
+  {
+   "claim": "eno_jump_ratio_at_most",
+   "verdict": "REFUTED",
+   "data": {
+    "w_-2": "3/28",
+    "w_-1": "185/126",
+    "w_0": "0",
+    "w_1": "19/9",
+    "w_2": "1",
+    "w_3": "0"
+   },
+   "jump": "1297/288",
+   "difference": "19/9",
+   "stencils": {
+    "cell i": [
+     -2,
+     0
+    ],
+    "cell i+1": [
+     1,
+     3
+    ]
+   },
+   "reason": "for these data (D > 0, J > 2 D) the jump is 1297/288 and w_(i+1) - w_i = 19/9 (stencils [-2, 0], [1, 3] relative to i, checked by direct evaluation)",
+   "sup_ratio": "7/2"
+  }
+ ],
+ "eno/fixed-central3.json": [
+  {
+   "claim": "eno_sign_property",
+   "verdict": "REFUTED",
+   "data": {
+    "w_-2": "0",
+    "w_-1": "-4",
+    "w_0": "0",
+    "w_1": "1",
+    "w_2": "0",
+    "w_3": "0"
+   },
+   "jump": "-1/8",
+   "difference": "1",
+   "stencils": {
+    "cell i": [
+     -1,
+     1
+    ],
+    "cell i+1": [
+     0,
+     2
+    ]
+   },
+   "reason": "for these data (D > 0, J < 0) the jump is -1/8 and w_(i+1) - w_i = 1 (stencils [-1, 1], [0, 2] relative to i, checked by direct evaluation)"
+  }
+ ],
+ "eno/fixed-upwind2.json": [
+  {
+   "claim": "eno_sign_property",
+   "verdict": "REFUTED",
+   "data": {
+    "w_-1": "-2",
+    "w_0": "0",
+    "w_1": "1",
+    "w_2": "0"
+   },
+   "jump": "-1/2",
+   "difference": "1",
+   "stencils": {
+    "cell i": [
+     -1,
+     0
+    ],
+    "cell i+1": [
+     0,
+     1
+    ]
+   },
+   "reason": "for these data (D > 0, J < 0) the jump is -1/2 and w_(i+1) - w_i = 1 (stencils [-1, 0], [0, 1] relative to i, checked by direct evaluation)"
+  }
+ ],
+ "limiter/cell-k4.json": [
+  {
+   "claim": "limiter_accuracy",
+   "verdict": "UNKNOWN",
+   "reason": "degrees above 3 are not decided"
+  }
+ ],
+ "limiter/edges-only-k2.json": [
+  {
+   "claim": "limiter_keeps_average",
+   "verdict": "VERIFIED",
+   "reason": "the centre is the average functional, so avg(p~) = c + theta (avg p - c) = avg p identically in the coefficients of p"
+  },
+  {
+   "claim": "limiter_bounds",
+   "verdict": "VERIFIED",
+   "conditions": {
+    "upper and lower terms in theta": true,
+    "average in [m, M] assumed": true,
+    "`on` dominated by the extrema set at degree 2": true
+   },
+   "reason": "theta >= 0 is at most |M - ubar|/|M_x - ubar| and |m - ubar|/|m_x - ubar|, ubar is in [m, M], and every point of `on` has p between m_x and M_x, so p~ = ubar + theta (p - ubar) is in [m, M] there (module docstring)"
+  },
+  {
+   "claim": "limiter_bounds",
+   "verdict": "REFUTED",
+   "conditions": {
+    "upper and lower terms in theta": true,
+    "average in [m, M] assumed": true,
+    "`on` dominated by the extrema set at degree 2": false
+   },
+   "witness": {
+    "p": "-1/16*y^0 + 1/2*y^1 + -1*y^2",
+    "m": "-2",
+    "M": "-1/8",
+    "theta": "1/4",
+    "y": "1/4",
+    "limited_value": "-7/64"
+   },
+   "reason": "this datum (exact evaluation) has p~(y) outside [m, M] at a point y of `on`"
+  },
+  {
+   "claim": "limiter_accuracy",
+   "verdict": "REFUTED",
+   "conditions": {
+    "term 1 in theta": true,
+    "average a non-negative combination of the values on S": false
+   },
+   "witness": {
+    "p": "1/2*y^0 + 0*y^1 + -6*y^2",
+    "m": "-2",
+    "M": "1/2",
+    "theta": "1/2",
+    "overshoot": "0",
+    "sup_difference_at_least": "1/2"
+   },
+   "reason": "this datum lies in [m, M] on the whole cell (overshoot 0, certified by Sturm) but theta != 1, so p~ != p and no constant C works"
+  }
+ ],
+ "limiter/typo-centre-value-k2.json": [
+  {
+   "claim": "limiter_keeps_average",
+   "verdict": "REFUTED",
+   "witness": {
+    "p": "0*y^0 + 0*y^1 + 1*y^2",
+    "m": "-2",
+    "M": "0",
+    "theta": "0",
+    "average_p": "1/12",
+    "average_limited": "0"
+   },
+   "reason": "the centre is not the average: with this datum avg(p~) != avg(p) (exact evaluation)"
+  },
+  {
+   "claim": "limiter_bounds",
+   "verdict": "UNKNOWN",
+   "reason": "only the limiter centred at the average is decided for the bounds"
+  },
+  {
+   "claim": "limiter_accuracy",
+   "verdict": "UNKNOWN",
+   "reason": "only the limiter centred at the average is decided for the accuracy"
+  }
+ ],
+ "limiter/typo-no-lower-k2.json": [
+  {
+   "claim": "limiter_keeps_average",
+   "verdict": "VERIFIED",
+   "reason": "the centre is the average functional, so avg(p~) = c + theta (avg p - c) = avg p identically in the coefficients of p"
+  },
+  {
+   "claim": "limiter_bounds",
+   "verdict": "REFUTED",
+   "conditions": {
+    "upper and lower terms in theta": false,
+    "average in [m, M] assumed": true,
+    "`on` dominated by the extrema set at degree 2": true
+   },
+   "witness": {
+    "p": "0*y^0 + 1*y^1 + 0*y^2",
+    "m": "-1/4",
+    "M": "1/2",
+    "theta": "1",
+    "y": "-1/2",
+    "limited_value": "-1/2"
+   },
+   "reason": "this datum (exact evaluation) has p~(y) outside [m, M] at a point y of `on`"
+  },
+  {
+   "claim": "limiter_accuracy",
+   "verdict": "VERIFIED",
+   "conditions": {
+    "term 1 in theta": true,
+    "average a non-negative combination of the values on S": true
+   },
+   "C": "3",
+   "C_method": "moment certificate (Markov-Lukacs, Sturm)",
+   "C_lower": "3",
+   "C_lower_witness": "1/12 + (1/3)*y + -y^2",
+   "newton_cotes": {
+    "nodes": [
+     "-1/2",
+     "0",
+     "1/2"
+    ],
+    "weights": [
+     "1/6",
+     "2/3",
+     "1/6"
+    ],
+    "max_L_bounds": [
+     "1",
+     "1",
+     "1"
+    ]
+   },
+   "reason": "max_I |p~ - p| <= 3 * max_I dist(p, [m, M]) for every p of degree <= 2 and all m <= M (module docstring; the constant is certified by Sturm); the hypothesis ubar in [m, M] is not used"
+  }
+ ],
+ "limiter/typo-no-one-k2.json": [
+  {
+   "claim": "limiter_keeps_average",
+   "verdict": "VERIFIED",
+   "reason": "the centre is the average functional, so avg(p~) = c + theta (avg p - c) = avg p identically in the coefficients of p"
+  },
+  {
+   "claim": "limiter_bounds",
+   "verdict": "VERIFIED",
+   "conditions": {
+    "upper and lower terms in theta": true,
+    "average in [m, M] assumed": true,
+    "`on` dominated by the extrema set at degree 2": true
+   },
+   "reason": "theta >= 0 is at most |M - ubar|/|M_x - ubar| and |m - ubar|/|m_x - ubar|, ubar is in [m, M], and every point of `on` has p between m_x and M_x, so p~ = ubar + theta (p - ubar) is in [m, M] there (module docstring)"
+  },
+  {
+   "claim": "limiter_accuracy",
+   "verdict": "REFUTED",
+   "conditions": {
+    "term 1 in theta": false,
+    "average a non-negative combination of the values on S": true
+   },
+   "witness": {
+    "p": "0*y^0 + 1*y^1 + 0*y^2",
+    "m": "-2",
+    "M": "1",
+    "theta": "2",
+    "overshoot": "0",
+    "sup_difference_at_least": "1/2"
+   },
+   "reason": "this datum lies in [m, M] on the whole cell (overshoot 0, certified by Sturm) but theta != 1, so p~ != p and no constant C works"
+  }
+ ],
+ "limiter/zs-cell-k1.json": [
+  {
+   "claim": "limiter_keeps_average",
+   "verdict": "VERIFIED",
+   "reason": "the centre is the average functional, so avg(p~) = c + theta (avg p - c) = avg p identically in the coefficients of p"
+  },
+  {
+   "claim": "limiter_bounds",
+   "verdict": "VERIFIED",
+   "conditions": {
+    "upper and lower terms in theta": true,
+    "average in [m, M] assumed": true,
+    "`on` dominated by the extrema set at degree 1": true
+   },
+   "reason": "theta >= 0 is at most |M - ubar|/|M_x - ubar| and |m - ubar|/|m_x - ubar|, ubar is in [m, M], and every point of `on` has p between m_x and M_x, so p~ = ubar + theta (p - ubar) is in [m, M] there (module docstring)"
+  },
+  {
+   "claim": "limiter_bounds",
+   "verdict": "REFUTED",
+   "conditions": {
+    "upper and lower terms in theta": true,
+    "average in [m, M] assumed": false,
+    "`on` dominated by the extrema set at degree 1": true
+   },
+   "witness": {
+    "p": "0*y^0 + 1*y^1",
+    "m": "-2",
+    "M": "-2",
+    "theta": "1",
+    "y": "-1/2",
+    "limited_value": "-1/2"
+   },
+   "reason": "this datum (exact evaluation) has p~(y) outside [m, M] at a point y of `on`"
+  },
+  {
+   "claim": "limiter_accuracy",
+   "verdict": "VERIFIED",
+   "conditions": {
+    "term 1 in theta": true,
+    "average a non-negative combination of the values on S": true
+   },
+   "C": "1",
+   "C_method": "Newton-Cotes",
+   "C_lower": "1",
+   "C_lower_witness": "y",
+   "newton_cotes": {
+    "nodes": [
+     "-1/2",
+     "1/2"
+    ],
+    "weights": [
+     "1/2",
+     "1/2"
+    ],
+    "max_L_bounds": [
+     "1",
+     "1"
+    ]
+   },
+   "reason": "max_I |p~ - p| <= 1 * max_I dist(p, [m, M]) for every p of degree <= 1 and all m <= M (module docstring; the constant is certified by Sturm); the hypothesis ubar in [m, M] is not used"
+  }
+ ],
+ "limiter/zs-cell-k2.json": [
+  {
+   "claim": "limiter_keeps_average",
+   "verdict": "VERIFIED",
+   "reason": "the centre is the average functional, so avg(p~) = c + theta (avg p - c) = avg p identically in the coefficients of p"
+  },
+  {
+   "claim": "limiter_bounds",
+   "verdict": "VERIFIED",
+   "conditions": {
+    "upper and lower terms in theta": true,
+    "average in [m, M] assumed": true,
+    "`on` dominated by the extrema set at degree 2": true
+   },
+   "reason": "theta >= 0 is at most |M - ubar|/|M_x - ubar| and |m - ubar|/|m_x - ubar|, ubar is in [m, M], and every point of `on` has p between m_x and M_x, so p~ = ubar + theta (p - ubar) is in [m, M] there (module docstring)"
+  },
+  {
+   "claim": "limiter_bounds",
+   "verdict": "REFUTED",
+   "conditions": {
+    "upper and lower terms in theta": true,
+    "average in [m, M] assumed": false,
+    "`on` dominated by the extrema set at degree 2": true
+   },
+   "witness": {
+    "p": "0*y^0 + 1*y^1 + 0*y^2",
+    "m": "-2",
+    "M": "-2",
+    "theta": "1",
+    "y": "-1/2",
+    "limited_value": "-1/2"
+   },
+   "reason": "this datum (exact evaluation) has p~(y) outside [m, M] at a point y of `on`"
+  },
+  {
+   "claim": "limiter_accuracy",
+   "verdict": "VERIFIED",
+   "conditions": {
+    "term 1 in theta": true,
+    "average a non-negative combination of the values on S": true
+   },
+   "C": "3",
+   "C_method": "moment certificate (Markov-Lukacs, Sturm)",
+   "C_lower": "3",
+   "C_lower_witness": "1/12 + (1/3)*y + -y^2",
+   "newton_cotes": {
+    "nodes": [
+     "-1/2",
+     "0",
+     "1/2"
+    ],
+    "weights": [
+     "1/6",
+     "2/3",
+     "1/6"
+    ],
+    "max_L_bounds": [
+     "1",
+     "1",
+     "1"
+    ]
+   },
+   "reason": "max_I |p~ - p| <= 3 * max_I dist(p, [m, M]) for every p of degree <= 2 and all m <= M (module docstring; the constant is certified by Sturm); the hypothesis ubar in [m, M] is not used"
+  },
+  {
+   "claim": "limiter_accuracy",
+   "verdict": "VERIFIED",
+   "conditions": {
+    "term 1 in theta": true,
+    "average a non-negative combination of the values on S": true
+   },
+   "C": "3",
+   "C_method": "moment certificate (Markov-Lukacs, Sturm)",
+   "C_lower": "3",
+   "C_lower_witness": "1/12 + (1/3)*y + -y^2",
+   "newton_cotes": {
+    "nodes": [
+     "-1/2",
+     "0",
+     "1/2"
+    ],
+    "weights": [
+     "1/6",
+     "2/3",
+     "1/6"
+    ],
+    "max_L_bounds": [
+     "1",
+     "1",
+     "1"
+    ]
+   },
+   "reason": "max_I |p~ - p| <= 3 * max_I dist(p, [m, M]) for every p of degree <= 2 and all m <= M (module docstring; the constant is certified by Sturm); the hypothesis ubar in [m, M] is not used"
+  }
+ ],
+ "limiter/zs-cell-k3.json": [
+  {
+   "claim": "limiter_keeps_average",
+   "verdict": "VERIFIED",
+   "reason": "the centre is the average functional, so avg(p~) = c + theta (avg p - c) = avg p identically in the coefficients of p"
+  },
+  {
+   "claim": "limiter_bounds",
+   "verdict": "VERIFIED",
+   "conditions": {
+    "upper and lower terms in theta": true,
+    "average in [m, M] assumed": true,
+    "`on` dominated by the extrema set at degree 3": true
+   },
+   "reason": "theta >= 0 is at most |M - ubar|/|M_x - ubar| and |m - ubar|/|m_x - ubar|, ubar is in [m, M], and every point of `on` has p between m_x and M_x, so p~ = ubar + theta (p - ubar) is in [m, M] there (module docstring)"
+  },
+  {
+   "claim": "limiter_bounds",
+   "verdict": "REFUTED",
+   "conditions": {
+    "upper and lower terms in theta": true,
+    "average in [m, M] assumed": false,
+    "`on` dominated by the extrema set at degree 3": true
+   },
+   "witness": {
+    "p": "0*y^0 + 1*y^1 + 0*y^2 + 0*y^3",
+    "m": "-2",
+    "M": "-2",
+    "theta": "1",
+    "y": "-1/2",
+    "limited_value": "-1/2"
+   },
+   "reason": "this datum (exact evaluation) has p~(y) outside [m, M] at a point y of `on`"
+  },
+  {
+   "claim": "limiter_accuracy",
+   "verdict": "VERIFIED",
+   "conditions": {
+    "term 1 in theta": true,
+    "average a non-negative combination of the values on S": true
+   },
+   "C": "5",
+   "C_method": "moment certificate (Markov-Lukacs, Sturm)",
+   "C_lower": "5",
+   "C_lower_witness": "1/24 + (-1/2)*y^2 + -y^3",
+   "newton_cotes": {
+    "nodes": [
+     "-1/2",
+     "-1/6",
+     "1/6",
+     "1/2"
+    ],
+    "weights": [
+     "1/8",
+     "3/8",
+     "3/8",
+     "1/8"
+    ],
+    "max_L_bounds": [
+     "1",
+     "110956999/104857600",
+     "110956999/104857600",
+     "1"
+    ]
+   },
+   "reason": "max_I |p~ - p| <= 5 * max_I dist(p, [m, M]) for every p of degree <= 3 and all m <= M (module docstring; the constant is certified by Sturm); the hypothesis ubar in [m, M] is not used"
+  }
+ ],
+ "limiter/zs-gl-k1.json": [
+  {
+   "claim": "limiter_keeps_average",
+   "verdict": "VERIFIED",
+   "reason": "the centre is the average functional, so avg(p~) = c + theta (avg p - c) = avg p identically in the coefficients of p"
+  },
+  {
+   "claim": "limiter_bounds",
+   "verdict": "VERIFIED",
+   "conditions": {
+    "upper and lower terms in theta": true,
+    "average in [m, M] assumed": true,
+    "`on` dominated by the extrema set at degree 1": true
+   },
+   "reason": "theta >= 0 is at most |M - ubar|/|M_x - ubar| and |m - ubar|/|m_x - ubar|, ubar is in [m, M], and every point of `on` has p between m_x and M_x, so p~ = ubar + theta (p - ubar) is in [m, M] there (module docstring)"
+  },
+  {
+   "claim": "limiter_bounds",
+   "verdict": "VERIFIED",
+   "conditions": {
+    "upper and lower terms in theta": true,
+    "average in [m, M] assumed": true,
+    "`on` dominated by the extrema set at degree 1": true
+   },
+   "reason": "theta >= 0 is at most |M - ubar|/|M_x - ubar| and |m - ubar|/|m_x - ubar|, ubar is in [m, M], and every point of `on` has p between m_x and M_x, so p~ = ubar + theta (p - ubar) is in [m, M] there (module docstring)"
+  },
+  {
+   "claim": "limiter_accuracy",
+   "verdict": "VERIFIED",
+   "conditions": {
+    "term 1 in theta": true,
+    "average a non-negative combination of the values on S": true
+   },
+   "C": "1",
+   "C_method": "Newton-Cotes",
+   "C_lower": "1",
+   "C_lower_witness": "y",
+   "newton_cotes": {
+    "nodes": [
+     "-1/2",
+     "1/2"
+    ],
+    "weights": [
+     "1/2",
+     "1/2"
+    ],
+    "max_L_bounds": [
+     "1",
+     "1"
+    ]
+   },
+   "reason": "max_I |p~ - p| <= 1 * max_I dist(p, [m, M]) for every p of degree <= 1 and all m <= M (module docstring; the constant is certified by Sturm); the hypothesis ubar in [m, M] is not used",
+   "weights_on_S": [
+    "1/2",
+    "1/2"
+   ]
+  }
+ ],
+ "limiter/zs-gl-k2.json": [
+  {
+   "claim": "limiter_keeps_average",
+   "verdict": "VERIFIED",
+   "reason": "the centre is the average functional, so avg(p~) = c + theta (avg p - c) = avg p identically in the coefficients of p"
+  },
+  {
+   "claim": "limiter_bounds",
+   "verdict": "VERIFIED",
+   "conditions": {
+    "upper and lower terms in theta": true,
+    "average in [m, M] assumed": true,
+    "`on` dominated by the extrema set at degree 2": true
+   },
+   "reason": "theta >= 0 is at most |M - ubar|/|M_x - ubar| and |m - ubar|/|m_x - ubar|, ubar is in [m, M], and every point of `on` has p between m_x and M_x, so p~ = ubar + theta (p - ubar) is in [m, M] there (module docstring)"
+  },
+  {
+   "claim": "limiter_bounds",
+   "verdict": "REFUTED",
+   "conditions": {
+    "upper and lower terms in theta": true,
+    "average in [m, M] assumed": true,
+    "`on` dominated by the extrema set at degree 2": false
+   },
+   "witness": {
+    "p": "-1/16*y^0 + 1/2*y^1 + -1*y^2",
+    "m": "-2",
+    "M": "-1/8",
+    "theta": "1/4",
+    "y": "1/4",
+    "limited_value": "-7/64"
+   },
+   "reason": "this datum (exact evaluation) has p~(y) outside [m, M] at a point y of `on`"
+  },
+  {
+   "claim": "limiter_accuracy",
+   "verdict": "VERIFIED",
+   "conditions": {
+    "term 1 in theta": true,
+    "average a non-negative combination of the values on S": true
+   },
+   "C": "3",
+   "C_method": "moment certificate (Markov-Lukacs, Sturm)",
+   "C_lower": "3",
+   "C_lower_witness": "1/12 + (1/3)*y + -y^2",
+   "newton_cotes": {
+    "nodes": [
+     "-1/2",
+     "0",
+     "1/2"
+    ],
+    "weights": [
+     "1/6",
+     "2/3",
+     "1/6"
+    ],
+    "max_L_bounds": [
+     "1",
+     "1",
+     "1"
+    ]
+   },
+   "reason": "max_I |p~ - p| <= 3 * max_I dist(p, [m, M]) for every p of degree <= 2 and all m <= M (module docstring; the constant is certified by Sturm); the hypothesis ubar in [m, M] is not used",
+   "weights_on_S": [
+    "1/6",
+    "2/3",
+    "1/6"
+   ]
+  }
+ ],
+ "limiter/zs-gl-k3.json": [
+  {
+   "claim": "limiter_keeps_average",
+   "verdict": "VERIFIED",
+   "reason": "the centre is the average functional, so avg(p~) = c + theta (avg p - c) = avg p identically in the coefficients of p"
+  },
+  {
+   "claim": "limiter_bounds",
+   "verdict": "VERIFIED",
+   "conditions": {
+    "upper and lower terms in theta": true,
+    "average in [m, M] assumed": true,
+    "`on` dominated by the extrema set at degree 3": true
+   },
+   "reason": "theta >= 0 is at most |M - ubar|/|M_x - ubar| and |m - ubar|/|m_x - ubar|, ubar is in [m, M], and every point of `on` has p between m_x and M_x, so p~ = ubar + theta (p - ubar) is in [m, M] there (module docstring)"
+  },
+  {
+   "claim": "limiter_bounds",
+   "verdict": "REFUTED",
+   "conditions": {
+    "upper and lower terms in theta": true,
+    "average in [m, M] assumed": true,
+    "`on` dominated by the extrema set at degree 3": false
+   },
+   "witness": {
+    "p": "-1/16*y^0 + 1/2*y^1 + -1*y^2 + 0*y^3",
+    "m": "-2",
+    "M": "-1/8",
+    "theta": "1/4",
+    "y": "1/4",
+    "limited_value": "-7/64"
+   },
+   "reason": "this datum (exact evaluation) has p~(y) outside [m, M] at a point y of `on`"
+  },
+  {
+   "claim": "limiter_accuracy",
+   "verdict": "VERIFIED",
+   "conditions": {
+    "term 1 in theta": true,
+    "average a non-negative combination of the values on S": true
+   },
+   "C": "5",
+   "C_method": "moment certificate (Markov-Lukacs, Sturm)",
+   "C_lower": "5",
+   "C_lower_witness": "1/24 + (-1/2)*y^2 + -y^3",
+   "newton_cotes": {
+    "nodes": [
+     "-1/2",
+     "-1/6",
+     "1/6",
+     "1/2"
+    ],
+    "weights": [
+     "1/8",
+     "3/8",
+     "3/8",
+     "1/8"
+    ],
+    "max_L_bounds": [
+     "1",
+     "110956999/104857600",
+     "110956999/104857600",
+     "1"
+    ]
+   },
+   "reason": "max_I |p~ - p| <= 5 * max_I dist(p, [m, M]) for every p of degree <= 3 and all m <= M (module docstring; the constant is certified by Sturm); the hypothesis ubar in [m, M] is not used",
+   "weights_on_S": [
+    "1/6",
+    "2/3",
+    "1/6"
+   ]
+  }
+ ],
+ "weno3-js-fd.json": [
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 12,
+   "assumptions": [
+    "eps + beta_0 = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_1 = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_0 (shifted) = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^0 (1/1000000 + ...), > 0 by form"
+   ],
+   "leading_order": "3",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^2 of E vanish identically in the jet (f_1..f_0 = 0, f_1 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 12,
+   "assumptions": [
+    "eps + beta_0 = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_0 (shifted) = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^2 (f1^2 + ...), > 0 by form"
+   ],
+   "leading_order": "3",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^2 of E vanish identically in the jet (f_1..f_0 = 0, f_1 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 13,
+   "assumptions": [
+    "eps + beta_0 = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_0 (shifted) = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^2 (f1^2 + ...), > 0 by form"
+   ],
+   "leading_order": "3",
+   "verdict": "REFUTED",
+   "k": "3",
+   "coefficient": "-31/432",
+   "jet": {
+    "f^(0)": "0",
+    "f^(1)": "1",
+    "f^(2)": "1/2",
+    "f^(3)": "1/3",
+    "f^(4)": "1/4"
+   },
+   "reason": "for this jet the error is -31/432 dx^3 + o(dx^3), and 3 < 4"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 10,
+   "assumptions": [
+    "eps + beta_0 = dx^4 (1/4*f2^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^4 (1/4*f2^2 + ...), > 0 by form",
+    "eps + beta_0 (shifted) = dx^4 (9/4*f2^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^4 (1/4*f2^2 + ...), > 0 by form"
+   ],
+   "leading_order": "1",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^0 of E vanish identically in the jet (f_1..f_1 = 0, f_2 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 11,
+   "assumptions": [
+    "eps + beta_0 = dx^4 (1/4*f2^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^4 (1/4*f2^2 + ...), > 0 by form",
+    "eps + beta_0 (shifted) = dx^4 (9/4*f2^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^4 (1/4*f2^2 + ...), > 0 by form"
+   ],
+   "leading_order": "1",
+   "verdict": "REFUTED",
+   "k": "1",
+   "coefficient": "-80/489",
+   "jet": {
+    "f^(0)": "0",
+    "f^(1)": "0",
+    "f^(2)": "1"
+   },
+   "reason": "for this jet the error is -80/489 dx^1 + o(dx^1), and 1 < 2"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 12,
+   "assumptions": [
+    "eps + beta_0 = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_1 = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_0 (shifted) = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^0 (1/1000000 + ...), > 0 by form"
+   ],
+   "leading_order": "3",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^2 of E vanish identically in the jet (f_1..f_1 = 0, f_2 != 0, the others free), given the positive leading terms"
+  }
+ ],
+ "weno5-js-fd-typo.json": [
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 13,
+   "assumptions": [
+    "eps + beta_0 = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_1 = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_2 = dx^0 (1/1000000 + ...), > 0 by form"
+   ],
+   "leading_order": "5",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^4 of E vanish identically in the jet (f_1..f_0 = 0, f_1 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 11,
+   "assumptions": [
+    "eps + beta_0 = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^2 (4/3*f1^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^2 (f1^2 + ...), > 0 by form"
+   ],
+   "leading_order": "3",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^2 of E vanish identically in the jet (f_1..f_0 = 0, f_1 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 12,
+   "assumptions": [
+    "eps + beta_0 = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^2 (4/3*f1^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^2 (f1^2 + ...), > 0 by form"
+   ],
+   "leading_order": "3",
+   "verdict": "REFUTED",
+   "k": "3",
+   "coefficient": "-7/708",
+   "jet": {
+    "f^(0)": "0",
+    "f^(1)": "1",
+    "f^(2)": "1/2",
+    "f^(3)": "1/3"
+   },
+   "reason": "for this jet the error is -7/708 dx^3 + o(dx^3), and 3 < 4"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 13,
+   "assumptions": [
+    "eps + beta_0 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^4 (13/12*f2^2 + ...), > 0 by form"
+   ],
+   "leading_order": "5",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^4 of E vanish identically in the jet (f_1..f_1 = 0, f_2 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 11,
+   "assumptions": [
+    "eps + beta_0 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_0 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^4 (29/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form"
+   ],
+   "leading_order": "2",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^1 of E vanish identically in the jet (f_1..f_1 = 0, f_2 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 12,
+   "assumptions": [
+    "eps + beta_0 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_0 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^4 (29/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form"
+   ],
+   "leading_order": "2",
+   "verdict": "REFUTED",
+   "k": "2",
+   "coefficient": "27/3557",
+   "jet": {
+    "f^(0)": "0",
+    "f^(1)": "0",
+    "f^(2)": "1",
+    "f^(3)": "1/2"
+   },
+   "reason": "for this jet the error is 27/3557 dx^2 + o(dx^2), and 2 < 3"
+  }
+ ],
+ "weno5-js-fd.json": [
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 13,
+   "assumptions": [
+    "eps + beta_0 = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_1 = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_2 = dx^0 (1/1000000 + ...), > 0 by form"
+   ],
+   "leading_order": "5",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^4 of E vanish identically in the jet (f_1..f_0 = 0, f_1 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 14,
+   "assumptions": [
+    "eps + beta_0 = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_1 = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_2 = dx^0 (1/1000000 + ...), > 0 by form"
+   ],
+   "leading_order": "5",
+   "verdict": "REFUTED",
+   "k": "5",
+   "coefficient": "-1/300",
+   "jet": {
+    "f^(0)": "0",
+    "f^(1)": "1",
+    "f^(2)": "1/2",
+    "f^(3)": "1/3",
+    "f^(4)": "1/4",
+    "f^(5)": "1/5"
+   },
+   "reason": "for this jet the error is -1/300 dx^5 + o(dx^5), and 5 < 6"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 14,
+   "assumptions": [
+    "eps + beta_0 = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_1 = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_2 = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_0 (shifted) = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^0 (1/1000000 + ...), > 0 by form"
+   ],
+   "leading_order": "5",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^4 of E vanish identically in the jet (f_1..f_0 = 0, f_1 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 14,
+   "assumptions": [
+    "eps + beta_0 = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_0 (shifted) = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^2 (f1^2 + ...), > 0 by form"
+   ],
+   "leading_order": "5",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^4 of E vanish identically in the jet (f_1..f_0 = 0, f_1 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 14,
+   "assumptions": [
+    "eps + beta_0 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_0 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form"
+   ],
+   "leading_order": "3",
+   "verdict": "REFUTED",
+   "k": "3",
+   "coefficient": "-3/250",
+   "jet": {
+    "f^(0)": "0",
+    "f^(1)": "0",
+    "f^(2)": "1",
+    "f^(3)": "1/2"
+   },
+   "reason": "for this jet the error is -3/250 dx^3 + o(dx^3), and 3 < 5"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 13,
+   "assumptions": [
+    "eps + beta_0 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_0 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form"
+   ],
+   "leading_order": "3",
+   "verdict": "REFUTED",
+   "k": "3",
+   "coefficient": "-3/250",
+   "jet": {
+    "f^(0)": "0",
+    "f^(1)": "0",
+    "f^(2)": "1",
+    "f^(3)": "1/2"
+   },
+   "reason": "for this jet the error is -3/250 dx^3 + o(dx^3), and 3 < 4"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 12,
+   "assumptions": [
+    "eps + beta_0 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_0 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form"
+   ],
+   "leading_order": "3",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^2 of E vanish identically in the jet (f_1..f_1 = 0, f_2 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 12,
+   "assumptions": [
+    "eps + beta_0 = dx^4 (1 + 13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^4 (1 + 13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^4 (1 + 13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_0 (shifted) = dx^4 (1 + 25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^4 (1 + 25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^4 (1 + 25/12*f2^2 + ...), > 0 by form"
+   ],
+   "leading_order": "3",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^2 of E vanish identically in the jet (f_1..f_1 = 0, f_2 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 13,
+   "assumptions": [
+    "eps + beta_0 = dx^4 (1 + 13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^4 (1 + 13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^4 (1 + 13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_0 (shifted) = dx^4 (1 + 25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^4 (1 + 25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^4 (1 + 25/12*f2^2 + ...), > 0 by form"
+   ],
+   "leading_order": "3",
+   "verdict": "REFUTED",
+   "k": "3",
+   "coefficient": "-3/370",
+   "jet": {
+    "f^(0)": "0",
+    "f^(1)": "0",
+    "f^(2)": "1",
+    "f^(3)": "1/2"
+   },
+   "reason": "for this jet the error is -3/370 dx^3 + o(dx^3), and 3 < 4"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 14,
+   "assumptions": [
+    "eps + beta_0 = dx^2 (1 + ...), > 0 by form",
+    "eps + beta_1 = dx^2 (1 + ...), > 0 by form",
+    "eps + beta_2 = dx^2 (1 + ...), > 0 by form",
+    "eps + beta_0 (shifted) = dx^2 (1 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^2 (1 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^2 (1 + ...), > 0 by form"
+   ],
+   "leading_order": "5",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^4 of E vanish identically in the jet (f_1..f_1 = 0, f_2 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 14,
+   "assumptions": [
+    "eps + beta_0 = dx^2 (1 + f1^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^2 (1 + f1^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^2 (1 + f1^2 + ...), > 0 by form",
+    "eps + beta_0 (shifted) = dx^2 (1 + f1^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^2 (1 + f1^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^2 (1 + f1^2 + ...), > 0 by form"
+   ],
+   "leading_order": "5",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^4 of E vanish identically in the jet (f_1..f_0 = 0, f_1 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 14,
+   "assumptions": [
+    "eps + beta_0 = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_1 = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_2 = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_0 (shifted) = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^0 (1/1000000 + ...), > 0 by form"
+   ],
+   "leading_order": "5",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^4 of E vanish identically in the jet (f_1..f_1 = 0, f_2 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 13,
+   "assumptions": [
+    "eps + beta_0 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^4 (13/12*f2^2 + ...), > 0 by form"
+   ],
+   "leading_order": "5",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^4 of E vanish identically in the jet (f_1..f_1 = 0, f_2 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 14,
+   "assumptions": [
+    "eps + beta_0 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^4 (13/12*f2^2 + ...), > 0 by form"
+   ],
+   "leading_order": "5",
+   "verdict": "REFUTED",
+   "k": "5",
+   "coefficient": "-349/15600",
+   "jet": {
+    "f^(0)": "0",
+    "f^(1)": "0",
+    "f^(2)": "1",
+    "f^(3)": "1/2",
+    "f^(4)": "1/3",
+    "f^(5)": "1/4"
+   },
+   "reason": "for this jet the error is -349/15600 dx^5 + o(dx^5), and 5 < 6"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 11,
+   "assumptions": [
+    "eps + beta_0 = dx^6 (43/36*f3^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^6 (1/36*f3^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^6 (43/36*f3^2 + ...), > 0 by form"
+   ],
+   "leading_order": "3",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^2 of E vanish identically in the jet (f_1..f_2 = 0, f_3 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 12,
+   "assumptions": [
+    "eps + beta_0 = dx^6 (43/36*f3^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^6 (1/36*f3^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^6 (43/36*f3^2 + ...), > 0 by form"
+   ],
+   "leading_order": "3",
+   "verdict": "REFUTED",
+   "k": "3",
+   "coefficient": "462/5549",
+   "jet": {
+    "f^(0)": "0",
+    "f^(1)": "0",
+    "f^(2)": "0",
+    "f^(3)": "1"
+   },
+   "reason": "for this jet the error is 462/5549 dx^3 + o(dx^3), and 3 < 4"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 11,
+   "assumptions": [
+    "eps + beta_0 = dx^6 (43/36*f3^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^6 (1/36*f3^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^6 (43/36*f3^2 + ...), > 0 by form",
+    "eps + beta_0 (shifted) = dx^6 (157/36*f3^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^6 (55/36*f3^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^6 (1/36*f3^2 + ...), > 0 by form"
+   ],
+   "leading_order": "2",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^1 of E vanish identically in the jet (f_1..f_2 = 0, f_3 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 12,
+   "assumptions": [
+    "eps + beta_0 = dx^6 (43/36*f3^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^6 (1/36*f3^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^6 (43/36*f3^2 + ...), > 0 by form",
+    "eps + beta_0 (shifted) = dx^6 (157/36*f3^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^6 (55/36*f3^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^6 (1/36*f3^2 + ...), > 0 by form"
+   ],
+   "leading_order": "2",
+   "verdict": "REFUTED",
+   "k": "2",
+   "coefficient": "103393998045/621045728053",
+   "jet": {
+    "f^(0)": "0",
+    "f^(1)": "0",
+    "f^(2)": "0",
+    "f^(3)": "1"
+   },
+   "reason": "for this jet the error is 103393998045/621045728053 dx^2 + o(dx^2), and 2 < 3"
+  }
+ ],
+ "weno5-js-fv.json": [
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 13,
+   "assumptions": [
+    "eps + beta_0 = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_1 = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_2 = dx^0 (1/1000000 + ...), > 0 by form"
+   ],
+   "leading_order": "5",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^4 of E vanish identically in the jet (f_1..f_0 = 0, f_1 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 14,
+   "assumptions": [
+    "eps + beta_0 = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_1 = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_2 = dx^0 (1/1000000 + ...), > 0 by form"
+   ],
+   "leading_order": "5",
+   "verdict": "REFUTED",
+   "k": "5",
+   "coefficient": "-1/300",
+   "jet": {
+    "f^(0)": "0",
+    "f^(1)": "1",
+    "f^(2)": "1/2",
+    "f^(3)": "1/3",
+    "f^(4)": "1/4",
+    "f^(5)": "1/5"
+   },
+   "reason": "for this jet the error is -1/300 dx^5 + o(dx^5), and 5 < 6"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 13,
+   "assumptions": [
+    "eps + beta_0 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^4 (13/12*f2^2 + ...), > 0 by form"
+   ],
+   "leading_order": "5",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^4 of E vanish identically in the jet (f_1..f_1 = 0, f_2 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 12,
+   "assumptions": [
+    "eps + beta_0 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_0 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form"
+   ],
+   "leading_order": "3",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^2 of E vanish identically in the jet (f_1..f_1 = 0, f_2 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 13,
+   "assumptions": [
+    "eps + beta_0 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_0 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form"
+   ],
+   "leading_order": "3",
+   "verdict": "REFUTED",
+   "k": "3",
+   "coefficient": "-3/250",
+   "jet": {
+    "f^(0)": "0",
+    "f^(1)": "0",
+    "f^(2)": "1",
+    "f^(3)": "1/2"
+   },
+   "reason": "for this jet the error is -3/250 dx^3 + o(dx^3), and 3 < 4"
+  }
+ ],
+ "weno5-linear.json": [
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 13,
+   "assumptions": [],
+   "leading_order": "5",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^4 of E vanish identically in the jet (f_1..f_0 = 0, f_1 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 14,
+   "assumptions": [],
+   "leading_order": "5",
+   "verdict": "REFUTED",
+   "k": "5",
+   "coefficient": "-1/300",
+   "jet": {
+    "f^(0)": "0",
+    "f^(1)": "1",
+    "f^(2)": "1/2",
+    "f^(3)": "1/3",
+    "f^(4)": "1/4",
+    "f^(5)": "1/5"
+   },
+   "reason": "for this jet the error is -1/300 dx^5 + o(dx^5), and 5 < 6"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 13,
+   "assumptions": [],
+   "leading_order": "5",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^4 of E vanish identically in the jet (f_1..f_1 = 0, f_2 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 13,
+   "assumptions": [],
+   "leading_order": "5",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^4 of E vanish identically in the jet (f_1..f_2 = 0, f_3 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 14,
+   "assumptions": [],
+   "leading_order": "5",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^4 of E vanish identically in the jet (f_1..f_0 = 0, f_1 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 15,
+   "assumptions": [],
+   "leading_order": "5",
+   "verdict": "REFUTED",
+   "k": "5",
+   "coefficient": "-1/360",
+   "jet": {
+    "f^(0)": "0",
+    "f^(1)": "1",
+    "f^(2)": "1/2",
+    "f^(3)": "1/3",
+    "f^(4)": "1/4",
+    "f^(5)": "1/5",
+    "f^(6)": "1/6"
+   },
+   "reason": "for this jet the error is -1/360 dx^5 + o(dx^5), and 5 < 6"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 14,
+   "assumptions": [],
+   "leading_order": "5",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^4 of E vanish identically in the jet (f_1..f_1 = 0, f_2 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 14,
+   "assumptions": [],
+   "leading_order": "5",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^4 of E vanish identically in the jet (f_1..f_2 = 0, f_3 != 0, the others free), given the positive leading terms"
+  }
+ ],
+ "weno5-m-fd.json": [
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 14,
+   "assumptions": [
+    "eps + beta_0 = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^2 (f1^2 + ...), > 0 by form",
+    "mapped weights: D'(0) > 0, since every A_k(0) >= 0 by form, sum_k A_k(0) = D(0) > 0, sum d_k = 1 and 0 < d_k < 4/5",
+    "eps + beta_0 (shifted) = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^2 (f1^2 + ...), > 0 by form"
+   ],
+   "leading_order": "5",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^4 of E vanish identically in the jet (f_1..f_0 = 0, f_1 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 15,
+   "assumptions": [
+    "eps + beta_0 = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^2 (f1^2 + ...), > 0 by form",
+    "mapped weights: D'(0) > 0, since every A_k(0) >= 0 by form, sum_k A_k(0) = D(0) > 0, sum d_k = 1 and 0 < d_k < 4/5",
+    "eps + beta_0 (shifted) = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^2 (f1^2 + ...), > 0 by form"
+   ],
+   "leading_order": "5",
+   "verdict": "REFUTED",
+   "k": "5",
+   "coefficient": "-1/360",
+   "jet": {
+    "f^(0)": "0",
+    "f^(1)": "1",
+    "f^(2)": "1/2",
+    "f^(3)": "1/3",
+    "f^(4)": "1/4",
+    "f^(5)": "1/5",
+    "f^(6)": "1/6"
+   },
+   "reason": "for this jet the error is -1/360 dx^5 + o(dx^5), and 5 < 6"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 14,
+   "assumptions": [
+    "eps + beta_0 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "mapped weights: D'(0) > 0, since every A_k(0) >= 0 by form, sum_k A_k(0) = D(0) > 0, sum d_k = 1 and 0 < d_k < 4/5",
+    "eps + beta_0 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form"
+   ],
+   "leading_order": "5",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^4 of E vanish identically in the jet (f_1..f_1 = 0, f_2 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 15,
+   "assumptions": [
+    "eps + beta_0 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "mapped weights: D'(0) > 0, since every A_k(0) >= 0 by form, sum_k A_k(0) = D(0) > 0, sum d_k = 1 and 0 < d_k < 4/5",
+    "eps + beta_0 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form"
+   ],
+   "leading_order": "5",
+   "verdict": "REFUTED",
+   "k": "5",
+   "coefficient": "-45203/6562500",
+   "jet": {
+    "f^(0)": "0",
+    "f^(1)": "0",
+    "f^(2)": "1",
+    "f^(3)": "1/2",
+    "f^(4)": "1/3",
+    "f^(5)": "1/4",
+    "f^(6)": "1/5"
+   },
+   "reason": "for this jet the error is -45203/6562500 dx^5 + o(dx^5), and 5 < 6"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 14,
+   "assumptions": [
+    "eps + beta_0 = dx^4 (1 + 13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^4 (1 + 13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^4 (1 + 13/12*f2^2 + ...), > 0 by form",
+    "mapped weights: D'(0) > 0, since every A_k(0) >= 0 by form, sum_k A_k(0) = D(0) > 0, sum d_k = 1 and 0 < d_k < 4/5",
+    "eps + beta_0 (shifted) = dx^4 (1 + 25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^4 (1 + 25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^4 (1 + 25/12*f2^2 + ...), > 0 by form"
+   ],
+   "leading_order": "5",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^4 of E vanish identically in the jet (f_1..f_1 = 0, f_2 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 13,
+   "assumptions": [
+    "eps + beta_0 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "mapped weights: D'(0) > 0, since every A_k(0) >= 0 by form, sum_k A_k(0) = D(0) > 0, sum d_k = 1 and 0 < d_k < 4/5"
+   ],
+   "leading_order": "5",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^4 of E vanish identically in the jet (f_1..f_1 = 0, f_2 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 14,
+   "assumptions": [
+    "eps + beta_0 = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_1 = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_2 = dx^0 (1/1000000 + ...), > 0 by form",
+    "mapped weights: D'(0) > 0, since every A_k(0) >= 0 by form, sum_k A_k(0) = D(0) > 0, sum d_k = 1 and 0 < d_k < 4/5",
+    "eps + beta_0 (shifted) = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^0 (1/1000000 + ...), > 0 by form"
+   ],
+   "leading_order": "5",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^4 of E vanish identically in the jet (f_1..f_0 = 0, f_1 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 11,
+   "assumptions": [
+    "eps + beta_0 = dx^6 (43/36*f3^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^6 (1/36*f3^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^6 (43/36*f3^2 + ...), > 0 by form",
+    "mapped weights: D'(0) > 0, since every A_k(0) >= 0 by form, sum_k A_k(0) = D(0) > 0, sum d_k = 1 and 0 < d_k < 4/5",
+    "eps + beta_0 (shifted) = dx^6 (157/36*f3^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^6 (55/36*f3^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^6 (1/36*f3^2 + ...), > 0 by form"
+   ],
+   "leading_order": "2",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^1 of E vanish identically in the jet (f_1..f_2 = 0, f_3 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 12,
+   "assumptions": [
+    "eps + beta_0 = dx^6 (43/36*f3^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^6 (1/36*f3^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^6 (43/36*f3^2 + ...), > 0 by form",
+    "mapped weights: D'(0) > 0, since every A_k(0) >= 0 by form, sum_k A_k(0) = D(0) > 0, sum d_k = 1 and 0 < d_k < 4/5",
+    "eps + beta_0 (shifted) = dx^6 (157/36*f3^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^6 (55/36*f3^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^6 (1/36*f3^2 + ...), > 0 by form"
+   ],
+   "leading_order": "2",
+   "verdict": "REFUTED",
+   "k": "2",
+   "coefficient": "49552236427820634768676125745650076799500135015755564840/298731061444963676000372857951887562455433150892719885183",
+   "jet": {
+    "f^(0)": "0",
+    "f^(1)": "0",
+    "f^(2)": "0",
+    "f^(3)": "1"
+   },
+   "reason": "for this jet the error is 49552236427820634768676125745650076799500135015755564840/298731061444963676000372857951887562455433150892719885183 dx^2 + o(dx^2), and 2 < 3"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 11,
+   "assumptions": [
+    "eps + beta_0 = dx^6 (43/36*f3^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^6 (1/36*f3^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^6 (43/36*f3^2 + ...), > 0 by form",
+    "mapped weights: D'(0) > 0, since every A_k(0) >= 0 by form, sum_k A_k(0) = D(0) > 0, sum d_k = 1 and 0 < d_k < 4/5"
+   ],
+   "leading_order": "3",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^2 of E vanish identically in the jet (f_1..f_2 = 0, f_3 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 12,
+   "assumptions": [
+    "eps + beta_0 = dx^6 (43/36*f3^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^6 (1/36*f3^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^6 (43/36*f3^2 + ...), > 0 by form",
+    "mapped weights: D'(0) > 0, since every A_k(0) >= 0 by form, sum_k A_k(0) = D(0) > 0, sum d_k = 1 and 0 < d_k < 4/5"
+   ],
+   "leading_order": "3",
+   "verdict": "REFUTED",
+   "k": "3",
+   "coefficient": "517262987708544/6246309167461823",
+   "jet": {
+    "f^(0)": "0",
+    "f^(1)": "0",
+    "f^(2)": "0",
+    "f^(3)": "1"
+   },
+   "reason": "for this jet the error is 517262987708544/6246309167461823 dx^3 + o(dx^3), and 3 < 4"
+  }
+ ],
+ "weno5-z-fd.json": [
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 13,
+   "assumptions": [
+    "eps + beta_0 = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^2 (f1^2 + ...), > 0 by form",
+    "beta_0 - beta_2 = dx^5 (-13/3*f2*f3 + f1*f4 + ...), of order at least that of every eps + beta_k, so D(0) >= (sum d_k) prod_j Bt_j(0)^q > 0 in each sign branch"
+   ],
+   "leading_order": "5",
+   "branch_orders": {
+    "beta_0 - beta_2 > 0 at x_{i+1/2}": "5",
+    "beta_0 - beta_2 < 0 at x_{i+1/2}": "5"
+   },
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^4 of E vanish identically in the jet (f_1..f_0 = 0, f_1 != 0, the others free) in every sign branch of tau, given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 14,
+   "assumptions": [
+    "eps + beta_0 = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^2 (f1^2 + ...), > 0 by form",
+    "beta_0 - beta_2 = dx^5 (-13/3*f2*f3 + f1*f4 + ...), of order at least that of every eps + beta_k, so D(0) >= (sum d_k) prod_j Bt_j(0)^q > 0 in each sign branch"
+   ],
+   "leading_order": "5",
+   "branch_orders": {
+    "beta_0 - beta_2 > 0 at x_{i+1/2}": "5",
+    "beta_0 - beta_2 < 0 at x_{i+1/2}": "5"
+   },
+   "branch": "beta_0 - beta_2 > 0 at x_{i+1/2}",
+   "verdict": "REFUTED",
+   "k": "5",
+   "coefficient": "-1/30",
+   "jet": {
+    "f^(0)": "-1/2",
+    "f^(1)": "-2",
+    "f^(2)": "2",
+    "f^(3)": "-2",
+    "f^(4)": "3",
+    "f^(5)": "2",
+    "f^(6)": "-1/2",
+    "f^(7)": "1/2",
+    "f^(8)": "1",
+    "f^(9)": "-2",
+    "f^(10)": "-1/2",
+    "f^(11)": "1/2",
+    "f^(12)": "-1/2",
+    "f^(13)": "1",
+    "f^(14)": "2"
+   },
+   "reason": "for this jet the error is -1/30 dx^5 + o(dx^5), and 5 < 6 (the jet lies in this sign branch: there beta_i - beta_j has these eventual signs)"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 14,
+   "assumptions": [
+    "eps + beta_0 = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^2 (f1^2 + ...), > 0 by form",
+    "beta_0 - beta_2 = dx^5 (-13/3*f2*f3 + f1*f4 + ...), of order at least that of every eps + beta_k, so D(0) >= (sum d_k) prod_j Bt_j(0)^q > 0 in each sign branch",
+    "eps + beta_0 (shifted) = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^2 (f1^2 + ...), > 0 by form",
+    "beta_0 - beta_2 (shifted) = dx^5 (-13/3*f2*f3 + f1*f4 + ...), of order at least that of every eps + beta_k, so D(0) >= (sum d_k) prod_j Bt_j(0)^q > 0 in each sign branch"
+   ],
+   "leading_order": "5",
+   "branch_orders": {
+    "beta_0 - beta_2 > 0 at x_{i+1/2}, beta_0 - beta_2 > 0 at x_{i-1/2}": "5",
+    "beta_0 - beta_2 > 0 at x_{i+1/2}, beta_0 - beta_2 < 0 at x_{i-1/2}": "5",
+    "beta_0 - beta_2 < 0 at x_{i+1/2}, beta_0 - beta_2 > 0 at x_{i-1/2}": "5",
+    "beta_0 - beta_2 < 0 at x_{i+1/2}, beta_0 - beta_2 < 0 at x_{i-1/2}": "5"
+   },
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^4 of E vanish identically in the jet (f_1..f_0 = 0, f_1 != 0, the others free) in every sign branch of tau, given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 15,
+   "assumptions": [
+    "eps + beta_0 = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^2 (f1^2 + ...), > 0 by form",
+    "beta_0 - beta_2 = dx^5 (-13/3*f2*f3 + f1*f4 + ...), of order at least that of every eps + beta_k, so D(0) >= (sum d_k) prod_j Bt_j(0)^q > 0 in each sign branch",
+    "eps + beta_0 (shifted) = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^2 (f1^2 + ...), > 0 by form",
+    "beta_0 - beta_2 (shifted) = dx^5 (-13/3*f2*f3 + f1*f4 + ...), of order at least that of every eps + beta_k, so D(0) >= (sum d_k) prod_j Bt_j(0)^q > 0 in each sign branch"
+   ],
+   "leading_order": "5",
+   "branch_orders": {
+    "beta_0 - beta_2 > 0 at x_{i+1/2}, beta_0 - beta_2 > 0 at x_{i-1/2}": "5",
+    "beta_0 - beta_2 > 0 at x_{i+1/2}, beta_0 - beta_2 < 0 at x_{i-1/2}": "5",
+    "beta_0 - beta_2 < 0 at x_{i+1/2}, beta_0 - beta_2 > 0 at x_{i-1/2}": "5",
+    "beta_0 - beta_2 < 0 at x_{i+1/2}, beta_0 - beta_2 < 0 at x_{i-1/2}": "5"
+   },
+   "branch": "beta_0 - beta_2 > 0 at x_{i+1/2}, beta_0 - beta_2 > 0 at x_{i-1/2}",
+   "verdict": "REFUTED",
+   "k": "5",
+   "coefficient": "1/30",
+   "jet": {
+    "f^(0)": "-1",
+    "f^(1)": "3",
+    "f^(2)": "-1",
+    "f^(3)": "3",
+    "f^(4)": "1",
+    "f^(5)": "1/2",
+    "f^(6)": "-2",
+    "f^(7)": "-2",
+    "f^(8)": "-1/2",
+    "f^(9)": "1",
+    "f^(10)": "1/2",
+    "f^(11)": "-2",
+    "f^(12)": "-1/2",
+    "f^(13)": "1",
+    "f^(14)": "-1/2",
+    "f^(15)": "2"
+   },
+   "reason": "for this jet the error is 1/30 dx^5 + o(dx^5), and 5 < 6 (the jet lies in this sign branch: there beta_i - beta_j has these eventual signs)"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 13,
+   "assumptions": [
+    "eps + beta_0 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "beta_0 - beta_2 = dx^5 (-13/3*f2*f3 + ...), of order at least that of every eps + beta_k, so D(0) >= (sum d_k) prod_j Bt_j(0)^q > 0 in each sign branch"
+   ],
+   "leading_order": "5",
+   "branch_orders": {
+    "beta_0 - beta_2 > 0 at x_{i+1/2}": "5",
+    "beta_0 - beta_2 < 0 at x_{i+1/2}": "5"
+   },
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^4 of E vanish identically in the jet (f_1..f_1 = 0, f_2 != 0, the others free) in every sign branch of tau, given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 13,
+   "assumptions": [
+    "eps + beta_0 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "beta_0 - beta_2 = dx^5 (-13/3*f2*f3 + ...), of order at least that of every eps + beta_k, so D(0) >= (sum d_k) prod_j Bt_j(0)^q > 0 in each sign branch",
+    "eps + beta_0 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form",
+    "beta_0 - beta_2 (shifted) = dx^5 (-13/3*f2*f3 + ...), of order at least that of every eps + beta_k, so D(0) >= (sum d_k) prod_j Bt_j(0)^q > 0 in each sign branch"
+   ],
+   "leading_order": "4",
+   "branch_orders": {
+    "beta_0 - beta_2 > 0 at x_{i+1/2}, beta_0 - beta_2 > 0 at x_{i-1/2}": "4",
+    "beta_0 - beta_2 > 0 at x_{i+1/2}, beta_0 - beta_2 < 0 at x_{i-1/2}": "4",
+    "beta_0 - beta_2 < 0 at x_{i+1/2}, beta_0 - beta_2 > 0 at x_{i-1/2}": "4",
+    "beta_0 - beta_2 < 0 at x_{i+1/2}, beta_0 - beta_2 < 0 at x_{i-1/2}": "4"
+   },
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^3 of E vanish identically in the jet (f_1..f_1 = 0, f_2 != 0, the others free) in every sign branch of tau, given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 14,
+   "assumptions": [
+    "eps + beta_0 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "beta_0 - beta_2 = dx^5 (-13/3*f2*f3 + ...), of order at least that of every eps + beta_k, so D(0) >= (sum d_k) prod_j Bt_j(0)^q > 0 in each sign branch",
+    "eps + beta_0 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form",
+    "beta_0 - beta_2 (shifted) = dx^5 (-13/3*f2*f3 + ...), of order at least that of every eps + beta_k, so D(0) >= (sum d_k) prod_j Bt_j(0)^q > 0 in each sign branch"
+   ],
+   "leading_order": "4",
+   "branch_orders": {
+    "beta_0 - beta_2 > 0 at x_{i+1/2}, beta_0 - beta_2 > 0 at x_{i-1/2}": "4",
+    "beta_0 - beta_2 > 0 at x_{i+1/2}, beta_0 - beta_2 < 0 at x_{i-1/2}": "4",
+    "beta_0 - beta_2 < 0 at x_{i+1/2}, beta_0 - beta_2 > 0 at x_{i-1/2}": "4",
+    "beta_0 - beta_2 < 0 at x_{i+1/2}, beta_0 - beta_2 < 0 at x_{i-1/2}": "4"
+   },
+   "branch": "beta_0 - beta_2 > 0 at x_{i+1/2}, beta_0 - beta_2 > 0 at x_{i-1/2}",
+   "verdict": "REFUTED",
+   "k": "4",
+   "coefficient": "-312/3125",
+   "jet": {
+    "f^(0)": "-1/2",
+    "f^(1)": "0",
+    "f^(2)": "2",
+    "f^(3)": "-2",
+    "f^(4)": "3",
+    "f^(5)": "2",
+    "f^(6)": "-1/2",
+    "f^(7)": "1/2",
+    "f^(8)": "1",
+    "f^(9)": "-2",
+    "f^(10)": "-1/2",
+    "f^(11)": "1/2",
+    "f^(12)": "-1/2",
+    "f^(13)": "1",
+    "f^(14)": "2"
+   },
+   "reason": "for this jet the error is -312/3125 dx^4 + o(dx^4), and 4 < 5 (the jet lies in this sign branch: there beta_i - beta_j has these eventual signs)"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 14,
+   "assumptions": [
+    "eps + beta_0 = dx^3 (1 + ...), > 0 by form",
+    "eps + beta_1 = dx^3 (1 + ...), > 0 by form",
+    "eps + beta_2 = dx^3 (1 + ...), > 0 by form",
+    "beta_0 - beta_2 = dx^5 (-13/3*f2*f3 + ...), of order at least that of every eps + beta_k, so D(0) >= (sum d_k) prod_j Bt_j(0)^q > 0 in each sign branch",
+    "eps + beta_0 (shifted) = dx^3 (1 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^3 (1 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^3 (1 + ...), > 0 by form",
+    "beta_0 - beta_2 (shifted) = dx^5 (-13/3*f2*f3 + ...), of order at least that of every eps + beta_k, so D(0) >= (sum d_k) prod_j Bt_j(0)^q > 0 in each sign branch"
+   ],
+   "leading_order": "5",
+   "branch_orders": {
+    "beta_0 - beta_2 > 0 at x_{i+1/2}, beta_0 - beta_2 > 0 at x_{i-1/2}": "5",
+    "beta_0 - beta_2 > 0 at x_{i+1/2}, beta_0 - beta_2 < 0 at x_{i-1/2}": "5",
+    "beta_0 - beta_2 < 0 at x_{i+1/2}, beta_0 - beta_2 > 0 at x_{i-1/2}": "5",
+    "beta_0 - beta_2 < 0 at x_{i+1/2}, beta_0 - beta_2 < 0 at x_{i-1/2}": "5"
+   },
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^4 of E vanish identically in the jet (f_1..f_1 = 0, f_2 != 0, the others free) in every sign branch of tau, given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 14,
+   "assumptions": [
+    "eps + beta_0 = dx^4 (1 + 13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^4 (1 + 13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^4 (1 + 13/12*f2^2 + ...), > 0 by form",
+    "beta_0 - beta_2 = dx^5 (-13/3*f2*f3 + ...), of order at least that of every eps + beta_k, so D(0) >= (sum d_k) prod_j Bt_j(0)^q > 0 in each sign branch",
+    "eps + beta_0 (shifted) = dx^4 (1 + 25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^4 (1 + 25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^4 (1 + 25/12*f2^2 + ...), > 0 by form",
+    "beta_0 - beta_2 (shifted) = dx^5 (-13/3*f2*f3 + ...), of order at least that of every eps + beta_k, so D(0) >= (sum d_k) prod_j Bt_j(0)^q > 0 in each sign branch"
+   ],
+   "leading_order": "4",
+   "branch_orders": {
+    "beta_0 - beta_2 > 0 at x_{i+1/2}, beta_0 - beta_2 > 0 at x_{i-1/2}": "4",
+    "beta_0 - beta_2 > 0 at x_{i+1/2}, beta_0 - beta_2 < 0 at x_{i-1/2}": "4",
+    "beta_0 - beta_2 < 0 at x_{i+1/2}, beta_0 - beta_2 > 0 at x_{i-1/2}": "4",
+    "beta_0 - beta_2 < 0 at x_{i+1/2}, beta_0 - beta_2 < 0 at x_{i-1/2}": "4"
+   },
+   "branch": "beta_0 - beta_2 > 0 at x_{i+1/2}, beta_0 - beta_2 > 0 at x_{i-1/2}",
+   "verdict": "REFUTED",
+   "k": "4",
+   "coefficient": "-39/490",
+   "jet": {
+    "f^(0)": "-1/2",
+    "f^(1)": "0",
+    "f^(2)": "2",
+    "f^(3)": "-2",
+    "f^(4)": "3",
+    "f^(5)": "2",
+    "f^(6)": "-1/2",
+    "f^(7)": "1/2",
+    "f^(8)": "1",
+    "f^(9)": "-2",
+    "f^(10)": "-1/2",
+    "f^(11)": "1/2",
+    "f^(12)": "-1/2",
+    "f^(13)": "1",
+    "f^(14)": "2"
+   },
+   "reason": "for this jet the error is -39/490 dx^4 + o(dx^4), and 4 < 5 (the jet lies in this sign branch: there beta_i - beta_j has these eventual signs)"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 14,
+   "assumptions": [
+    "eps + beta_0 = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_1 = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_2 = dx^0 (1/1000000 + ...), > 0 by form",
+    "beta_0 - beta_2 = dx^5 (-13/3*f2*f3 + ...), of order at least that of every eps + beta_k, so D(0) >= (sum d_k) prod_j Bt_j(0)^q > 0 in each sign branch",
+    "eps + beta_0 (shifted) = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^0 (1/1000000 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^0 (1/1000000 + ...), > 0 by form",
+    "beta_0 - beta_2 (shifted) = dx^5 (-13/3*f2*f3 + ...), of order at least that of every eps + beta_k, so D(0) >= (sum d_k) prod_j Bt_j(0)^q > 0 in each sign branch"
+   ],
+   "leading_order": "5",
+   "branch_orders": {
+    "beta_0 - beta_2 > 0 at x_{i+1/2}, beta_0 - beta_2 > 0 at x_{i-1/2}": "5",
+    "beta_0 - beta_2 > 0 at x_{i+1/2}, beta_0 - beta_2 < 0 at x_{i-1/2}": "5",
+    "beta_0 - beta_2 < 0 at x_{i+1/2}, beta_0 - beta_2 > 0 at x_{i-1/2}": "5",
+    "beta_0 - beta_2 < 0 at x_{i+1/2}, beta_0 - beta_2 < 0 at x_{i-1/2}": "5"
+   },
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^4 of E vanish identically in the jet (f_1..f_1 = 0, f_2 != 0, the others free) in every sign branch of tau, given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 11,
+   "assumptions": [
+    "eps + beta_0 = dx^6 (43/36*f3^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^6 (1/36*f3^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^6 (43/36*f3^2 + ...), > 0 by form",
+    "beta_0 - beta_2 = dx^7 (-103/36*f3*f4 + ...), of order at least that of every eps + beta_k, so D(0) >= (sum d_k) prod_j Bt_j(0)^q > 0 in each sign branch",
+    "eps + beta_0 (shifted) = dx^6 (157/36*f3^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^6 (55/36*f3^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^6 (1/36*f3^2 + ...), > 0 by form",
+    "beta_0 - beta_2 (shifted) = dx^6 (13/3*f3^2 + ...), of order at least that of every eps + beta_k, so D(0) >= (sum d_k) prod_j Bt_j(0)^q > 0 in each sign branch"
+   ],
+   "leading_order": "2",
+   "branch_orders": {
+    "beta_0 - beta_2 > 0 at x_{i+1/2}, beta_0 - beta_2 > 0 at x_{i-1/2}": "2",
+    "beta_0 - beta_2 < 0 at x_{i+1/2}, beta_0 - beta_2 > 0 at x_{i-1/2}": "2"
+   },
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^1 of E vanish identically in the jet (f_1..f_2 = 0, f_3 != 0, the others free) in every sign branch of tau, given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 14,
+   "assumptions": [
+    "eps + beta_0 = dx^6 (43/36*f3^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^6 (1/36*f3^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^6 (43/36*f3^2 + ...), > 0 by form",
+    "beta_0 - beta_2 = dx^7 (-103/36*f3*f4 + ...), of order at least that of every eps + beta_k, so D(0) >= (sum d_k) prod_j Bt_j(0)^q > 0 in each sign branch",
+    "eps + beta_0 (shifted) = dx^6 (157/36*f3^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^6 (55/36*f3^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^6 (1/36*f3^2 + ...), > 0 by form",
+    "beta_0 - beta_2 (shifted) = dx^6 (13/3*f3^2 + ...), of order at least that of every eps + beta_k, so D(0) >= (sum d_k) prod_j Bt_j(0)^q > 0 in each sign branch"
+   ],
+   "leading_order": "2",
+   "branch_orders": {
+    "beta_0 - beta_2 > 0 at x_{i+1/2}, beta_0 - beta_2 > 0 at x_{i-1/2}": "2",
+    "beta_0 - beta_2 < 0 at x_{i+1/2}, beta_0 - beta_2 > 0 at x_{i-1/2}": "2"
+   },
+   "branch": "beta_0 - beta_2 > 0 at x_{i+1/2}, beta_0 - beta_2 > 0 at x_{i-1/2}",
+   "verdict": "REFUTED",
+   "k": "2",
+   "coefficient": "81666/2141531",
+   "jet": {
+    "f^(0)": "3",
+    "f^(1)": "0",
+    "f^(2)": "0",
+    "f^(3)": "1/2",
+    "f^(4)": "-2",
+    "f^(5)": "-1/2",
+    "f^(6)": "1",
+    "f^(7)": "1/2",
+    "f^(8)": "1/2",
+    "f^(9)": "3",
+    "f^(10)": "3",
+    "f^(11)": "-1/2",
+    "f^(12)": "1/2",
+    "f^(13)": "-1/2",
+    "f^(14)": "1"
+   },
+   "reason": "for this jet the error is 81666/2141531 dx^2 + o(dx^2), and 2 < 5 (the jet lies in this sign branch: there beta_i - beta_j has these eventual signs)"
+  }
+ ],
+ "weno5-z2-fd.json": [
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 14,
+   "assumptions": [
+    "eps + beta_0 = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^2 (f1^2 + ...), > 0 by form",
+    "beta_0 - beta_2 = dx^5 (-13/3*f2*f3 + f1*f4 + ...), of order at least that of every eps + beta_k, so D(0) >= (sum d_k) prod_j Bt_j(0)^q > 0 in each sign branch",
+    "eps + beta_0 (shifted) = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^2 (f1^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^2 (f1^2 + ...), > 0 by form",
+    "beta_0 - beta_2 (shifted) = dx^5 (-13/3*f2*f3 + f1*f4 + ...), of order at least that of every eps + beta_k, so D(0) >= (sum d_k) prod_j Bt_j(0)^q > 0 in each sign branch"
+   ],
+   "leading_order": "5",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^4 of E vanish identically in the jet (f_1..f_0 = 0, f_1 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 14,
+   "assumptions": [
+    "eps + beta_0 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "beta_0 - beta_2 = dx^5 (-13/3*f2*f3 + ...), of order at least that of every eps + beta_k, so D(0) >= (sum d_k) prod_j Bt_j(0)^q > 0 in each sign branch",
+    "eps + beta_0 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form",
+    "beta_0 - beta_2 (shifted) = dx^5 (-13/3*f2*f3 + ...), of order at least that of every eps + beta_k, so D(0) >= (sum d_k) prod_j Bt_j(0)^q > 0 in each sign branch"
+   ],
+   "leading_order": "5",
+   "verdict": "VERIFIED",
+   "reason": "the coefficients of dx^0 .. dx^4 of E vanish identically in the jet (f_1..f_1 = 0, f_2 != 0, the others free), given the positive leading terms"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 15,
+   "assumptions": [
+    "eps + beta_0 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^4 (13/12*f2^2 + ...), > 0 by form",
+    "beta_0 - beta_2 = dx^5 (-13/3*f2*f3 + ...), of order at least that of every eps + beta_k, so D(0) >= (sum d_k) prod_j Bt_j(0)^q > 0 in each sign branch",
+    "eps + beta_0 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^4 (25/12*f2^2 + ...), > 0 by form",
+    "beta_0 - beta_2 (shifted) = dx^5 (-13/3*f2*f3 + ...), of order at least that of every eps + beta_k, so D(0) >= (sum d_k) prod_j Bt_j(0)^q > 0 in each sign branch"
+   ],
+   "leading_order": "5",
+   "verdict": "REFUTED",
+   "k": "5",
+   "coefficient": "-15293/937500",
+   "jet": {
+    "f^(0)": "0",
+    "f^(1)": "0",
+    "f^(2)": "1",
+    "f^(3)": "1/2",
+    "f^(4)": "1/3",
+    "f^(5)": "1/4",
+    "f^(6)": "1/5"
+   },
+   "reason": "for this jet the error is -15293/937500 dx^5 + o(dx^5), and 5 < 6"
+  },
+  {
+   "claim": "reconstruction_order_p",
+   "jet_order": 14,
+   "assumptions": [
+    "eps + beta_0 = dx^6 (43/36*f3^2 + ...), > 0 by form",
+    "eps + beta_1 = dx^6 (1/36*f3^2 + ...), > 0 by form",
+    "eps + beta_2 = dx^6 (43/36*f3^2 + ...), > 0 by form",
+    "beta_0 - beta_2 = dx^7 (-103/36*f3*f4 + ...), of order at least that of every eps + beta_k, so D(0) >= (sum d_k) prod_j Bt_j(0)^q > 0 in each sign branch",
+    "eps + beta_0 (shifted) = dx^6 (157/36*f3^2 + ...), > 0 by form",
+    "eps + beta_1 (shifted) = dx^6 (55/36*f3^2 + ...), > 0 by form",
+    "eps + beta_2 (shifted) = dx^6 (1/36*f3^2 + ...), > 0 by form",
+    "beta_0 - beta_2 (shifted) = dx^6 (13/3*f3^2 + ...), of order at least that of every eps + beta_k, so D(0) >= (sum d_k) prod_j Bt_j(0)^q > 0 in each sign branch"
+   ],
+   "leading_order": "2",
+   "verdict": "REFUTED",
+   "k": "2",
+   "coefficient": "226680567984/2724065163917",
+   "jet": {
+    "f^(0)": "0",
+    "f^(1)": "0",
+    "f^(2)": "0",
+    "f^(3)": "1"
+   },
+   "reason": "for this jet the error is 226680567984/2724065163917 dx^2 + o(dx^2), and 2 < 5"
+  }
+ ]
+}
