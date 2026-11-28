@@ -7,6 +7,8 @@
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs,longtable,array,tabularx}
 \usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks]{hyperref}
 \usepackage{url}
@@ -294,6 +296,22 @@ checker, with expected values fixed before any checker run (Section~\ref{sec:out
   sentence, can only verify an existential one, and says nothing when the quantifier is not recorded)
   it decides \rn{posthoc.decided} (Section~\ref{sec:v2}).
 \end{itemize}
+Figure~\ref{fig:funnel} shows where the sentences drop out, one row per benchmark, with the development half
+we tuned on as the last row.\repro{paper_numbers.py::funnel}
+
+\begin{figure}[ht]\centering
+\input{funnel_figure.tex}
+\caption{From sentences to matches, per benchmark. \emph{Stated}: sentences for which the reader wrote a
+formal reading. \emph{Fields decided}: expected values (TRUE or FALSE; each sentence has two, alone and with
+hypotheses) on which the checker's verdict is decisive; \emph{matched}: those that agree with the expected
+value. The bar under each count shows it as a share of the sentences (first two columns) or of two fields per
+sentence (last two). The two wrong fields of the v2 first score are one reading error, where the checker's
+verdict was right for the instance the reader chose. The post-hoc row rescores the same frozen verdicts under
+the narrowing rule adopted after seeing them (Section~\ref{sec:posthoc}); the last row is the development
+half, read by us with the expected values in view and tuned on, so it measures fit, not prediction. Every
+count is generated from the benchmarks' result files.}\label{fig:funnel}
+\end{figure}
+
 The decisions are not the result; the coverage is. Most of these sentences are about classes of schemes,
 systems, two space dimensions and time stepping, which a spec of one scalar scheme cannot state. Two
 things follow. The checker needs claims stated over a class of schemes, with the scheme as a variable
@@ -320,21 +338,44 @@ checker corrected us (Section~\ref{sec:corrected}).
 
 We state the limits first, because they bound every result that follows.
 
-\begin{figure}[ht]\centering\small
-\newcommand{\tbox}[2]{\fbox{\parbox[c]{2.9cm}{\centering\textbf{#1}\\[2pt]{\footnotesize #2}}}}
-\tbox{search}{exact checks' search, proof planner: \emph{untrusted}}
-$\to$ \tbox{witness}{identity, Farkas weights, Bernstein list, counterexample}
-$\to$ \tbox{small checker}{exact replay in Python \code{Fraction}: \emph{trusted}}
-$\to$ \tbox{Lean kernel}{replays the certificate: \emph{kernel-checked}}
-\\[6pt]
-{\footnotesize Trusted side inputs: the spec (the reading of the sentence, by a person), the relation table
-\code{claims.py}, the Lean statement generator \code{lean\_cert.py}, and the theorems behind the table rows
-(premises, not proved by us).}
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=0.55cm,
+  chain/.style={draw, rounded corners=2pt, align=center, text width=3.15cm, minimum height=1.75cm, inner sep=3pt},
+  side/.style={draw, dashed, align=left, text width=3.15cm, inner sep=3pt},
+  stop/.style={align=left, text width=3.15cm, inner sep=2pt},
+  arr/.style={-{Stealth[length=5pt]}, thick}]
+\node[chain,fill=black!4] (search) {\textbf{search}\\[2pt] the checks' searches (LP, cell splitting,
+  counterexample hunt), the Lean proof planner\\[2pt] \emph{untrusted}};
+\node[chain,right=of search] (wit) {\textbf{witness}\\[2pt] an identity, Farkas weights, Bernstein
+  coefficients, a Sturm count, or an exact counterexample};
+\node[chain,right=of wit, fill=black!10] (py) {\textbf{small checker}\\[2pt] replays the witness in exact
+  Python \code{Fraction} arithmetic\\[2pt] \emph{trusted}};
+\node[chain,right=of py, fill=black!18] (lean) {\textbf{Lean kernel}\\[2pt] replays the certificate against a
+  statement written from the spec\\[2pt] \emph{kernel-checked}};
+\draw[arr] (search) -- (wit); \draw[arr] (wit) -- (py); \draw[arr] (py) -- (lean);
+\node[stop, below=0.3cm of wit.south west, anchor=north west, text width=7.0cm] (pystop) {\textbf{label ``exact''.} Many verdicts stop here: truncation order,
+  von Neumann stability, hyperbolicity, the entropy check's \V{} cells, the five-point monotone cells, the
+  shock studies' scope checks, and the reconstruction, ENO and scaling-limiter kinds, which have no Lean
+  statement. A failed Lean proof also leaves a verdict here.};
+\node[stop, below=0.3cm of lean] (leanstop) {\textbf{label ``proven (Lean)''}, or ``proven (Lean, per cell;
+  cover in exact Python)'' when the cell cover was checked only in Python.};
+\node[stop, below=0.3cm of search] (emp) {\textbf{label ``empirical''.} The float64 studies have no witness
+  and enter no checker: at best \NR, never \V.};
+\node[side, above=0.45cm of py, xshift=-0.35cm, text width=10.9cm] (inputs) {\textbf{trusted side inputs, checked
+  by neither}: the reading itself (a person's spec of the sentence, its relation to the named claim, any bridge
+  lemma); the data files (specs, benchmark records, expected values); the relation table \code{claims.py}; the
+  Lean statement generator \code{lean\_cert.py}; and the theorems behind the table's rows (Crandall--Majda,
+  Lax--Wendroff, Harten, Tadmor, \ldots), printed on every verdict's assumption list and not proved by us.};
+\draw[arr, dashed] (inputs.south -| py.north) -- (py.north);
+\draw[arr, dashed] (inputs.south -| lean.north) -- (lean.north);\end{tikzpicture}
 \caption{The trust chain. The search may be wrong; its output counts only once a checker confirms the
-witness. A verdict rests on the kernel if Lean replayed its certificate, and on exact Python otherwise. The
-side inputs are trusted for every verdict.}\label{fig:trust}
+witness. Not every \V{} is proved in Lean: a verdict rests on the kernel only if Lean replayed its
+certificate, and on exact Python otherwise (the notes under the boxes say which verdicts stop where). The side
+inputs are trusted for every verdict, Lean-labelled or not.}\label{fig:trust}
 \end{figure}
-Figure~\ref{fig:trust} shows the chain.
+Figure~\ref{fig:trust} shows the chain. On our own benchmark, \rn{benchlean.label} of the
+\rn{benchlean.decisive} decisive verdicts carry a Lean label in the pinned run, \rn{benchlean.percell} of them
+per cell; the others stop at the exact-Python step or are empirical (Appendix~\ref{app:glossary}).
 
 \paragraph{The trust table.} This is the table from the repository README, copied verbatim. It
 covers the whole verifier, of which the scheme checker is one part.
@@ -478,6 +519,18 @@ automatically would hit this first.\repro{paper_numbers.py::bench_counts}
 % ====================================================================================================
 \section{The judge}\label{sec:judge}
 
+\paragraph{A check that fails, and a claim that holds.} Roe's scheme for Burgers' equation, with Harten's
+entropy fix, is run through Tadmor's entropy test for the quadratic entropy $u^2/2$. The test fails, exactly,
+at $(u_L, u_R) = (-1, 1)$. Yet in the rarefaction study the scheme converges to the rarefaction fan, which is
+the entropy solution; the entropy fix was designed to do that. Both results are right. Tadmor's inequality is a \emph{sufficient}
+condition for ``the method-of-lines scheme selects the entropy solution'', not a necessary one: passing it
+proves the claim, failing it proves nothing about the claim. Reported as the verdict on the claim, the test's
+raw \R{} would have said that Harten's fix picks the wrong solution. The judge stops that. A table says, for
+every claim, which checks bear on it and in which direction, and only that table turns check results into a
+verdict. Here the method-of-lines claim is \U, and the fully discrete entropy claim is \NR{} from the rarefaction study
+alone.\repro{tests/test_schemes.py::test_harten_is_not_refuted_by_tadmor} The rest of this section describes
+the table in general.
+
 \paragraph{Checks and guarantees.} A \emph{check} is a function of the spec that returns a status
 (\V, \R, \NR, \RE, \U, \NA), a witness and a list of assumptions. Each check has a \emph{guarantee},
 fixed in the table and not read from the check's result: \emph{exact} (rational arithmetic, decides
@@ -506,14 +559,6 @@ The verdicts form a small lattice:
 \V, \R{} (exact) \qquad \NR, \RE{} (empirical) \qquad \U \qquad \IC.
 \end{center}
 The benchmark adds \UF{} for readings no named claim expresses.
-
-\paragraph{Why a failed sufficient check decides nothing.} Tadmor's entropy inequality for the
-quadratic entropy is sufficient for ``the method-of-lines scheme selects the entropy solution'', not
-necessary. Roe's scheme with Harten's entropy fix fails it exactly (at $(u_L, u_R) = (-1, 1)$), yet on
-rarefaction data it converges to the fan. Reported as a verdict on the claim, the raw \R{} would have
-said that Harten's fix picks the wrong solution. Through the table, the claim is \U, and the fully
-discrete entropy claim is \NR{} from the rarefaction study
-alone.\repro{tests/test_schemes.py::test_harten_is_not_refuted_by_tadmor}
 
 \paragraph{Preconditions.} The Crandall--Majda row for \code{selects\_entropy\_solution} requires
 conservation and consistency to be exactly verified. The quasilinear upwind scheme for Burgers,
@@ -596,6 +641,9 @@ numbers, replayed by evaluating the scheme's own expression:
   \rn{cert.lw.tvbefore} to
   \rn{cert.lw.tvafter}. A test replays it with the textbook ratio form
   of the limiter.\repro{tests/test_limiters.py::test_tv_increase_replays_with_the_textbook_formula}
+  Figure~\ref{fig:lwtv} draws the step: the bump moves right into cell 1 (the grid is periodic), and the
+  scheme leaves a negative value in the cell behind it. The lower peak takes some variation away; the new
+  minimum adds more.\repro{paper_numbers.py::lw_tv}
 \item \emph{The frozen jump $1 \mid 0$.} For the quasilinear upwind scheme on Burgers, the four
   windows across the step $1 \mid 0$ satisfy $H(1,1,1) = H(1,1,0) = 1$ and $H(1,0,0) = H(0,0,0) = 0$ as
   identities in $\lambda$. So the computed solution is the same stationary jump on every grid. But
@@ -616,6 +664,14 @@ numbers, replayed by evaluating the scheme's own expression:
   entropy variable of $\eta = u^2/2$, $q$ its entropy flux and $\psi = vf - q$ the entropy potential. So the mathematical entropy $u^2/2$ increases across the interface,
   whereas entropy stability requires it to dissipate. (Exact, semi-discrete only.)\repro{tests/test_schemes.py::test_roe_entropy_counterexample}
 \end{itemize}
+
+\begin{figure}[ht]\centering
+\input{lw_tv_figure.tex}
+\caption{The checker's counterexample to ``Lax--Wendroff is TVD'': one step on a periodic grid of six cells.
+Left, the cell values before (light) and after (dark). Right, the total variation before and after, each bar
+stacked from the jumps $|u_{i+1} - u_i|$ at the six interfaces; the dashed line marks the old total. All
+values are the checker's exact rationals, drawn from its witness.}\label{fig:lwtv}
+\end{figure}
 
 \paragraph{The Lean replay.} The exact certificates are replayed in Lean 4 \cite{lean4} with Mathlib
 \cite{mathlib2020}. The judge writes each statement from the spec; an untrusted planner writes only
@@ -1126,13 +1182,18 @@ programming with Farkas certificates, or an exact counterexample) and \code{ssp\
 The kinds move the gap rather than the score, because in these sentences the class statement sits inside a
 larger one (a two-dimensional scheme, a system, a specific limited DG method).
 
-\paragraph{Harten class kinds.} Later we added two TVD kinds whose object is a class of schemes:
-\code{tvd\_monotone\_class} (every three-point conservative scheme whose flux has difference quotients in
-stated bounds, under stated polynomial conditions on the bounds and $\lambda$; Farkas certificates over the
-conditions and their pairwise products) and \code{tvd\_limiter\_class} (every flux-limited scheme whose
-limiter meets stated piecewise bounds, for $0 \le \nu \le \nu_{\max}$; Sturm sequences on every piece). Their
-Lean meaning theorems quantify over the flux and the limiter. Sweby's region is sufficient, not necessary, so
-a limiter class outside it is \U{} unless an exact counterexample is found. Read post hoc, the ``monotone
+\paragraph{Harten class kinds.} Later still, also after the second benchmark was scored, we added two TVD
+kinds whose object is a class of schemes. They have not been measured out of sample: a third blind benchmark
+is collected and sealed, and not yet scored. \code{tvd\_monotone\_class} decides ``every three-point
+conservative scheme whose flux has difference quotients in stated bounds is TVD'', under stated polynomial
+conditions on the bounds and $\lambda$: it looks for a Farkas certificate that the conditions, with their
+pairwise products, imply the inequalities that make such a scheme monotone, hence TVD. That is sound but not
+complete: a certificate proves the class claim, while a failed search gives \U, and \R{} needs a member of the
+class (a linear flux at the bounds) whose total variation rises exactly in one step.
+\code{tvd\_limiter\_class} decides ``every flux-limited scheme whose limiter meets stated piecewise bounds is
+TVD for $0 \le \nu \le \nu_{\max}$'' by Sturm sequences on every piece, showing that the bounds imply the
+hypotheses of the class theorem (Sweby's region at $\nu_{\max} = 1$, a larger one for smaller $\nu_{\max}$). Their Lean meaning theorems quantify over the flux and the limiter. Sweby's region is sufficient, not
+necessary, so a limiter class outside it is \U{} unless an exact counterexample is found. Read post hoc, the ``monotone
 schemes are TVD'' sentences of the dev items become statable and \V, but each reading narrows the sentence
 (three points, uniform flux bounds), so under the narrowing rule they stay gaps; no dev item states a limiter
 class.\repro{tests/test_harten_class.py::test_posthoc_tvd_readings}
@@ -1197,8 +1258,8 @@ check sees the instability.\repro{tests/test_schemes.py::test_ftcs_study_can_mis
 
 \paragraph{Where a WENO order drops, and where it does not.} At a critical point of WENO5-JS, one face
 value keeps fifth order; the difference of two drops to third. That is the first of two findings of the
-reconstruction checker (\code{reconstruction\_order\_p}, \code{physverify/reconstruction.py}) changed what we wrote
-about WENO orders.
+reconstruction checker (\code{reconstruction\_order\_p}, \code{physverify/reconstruction.py}) that changed what
+we wrote about WENO orders.
 
 First, the loss to order 3 of WENO5-JS at a first-order critical point ($f' = 0 \ne f''$), with
 $\epsilon = 0$ or $\epsilon \propto \Delta x^4$, holds for the flux difference

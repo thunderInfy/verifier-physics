@@ -919,6 +919,127 @@ def outside_v2_posthoc() -> dict:
     return out
 
 
+FUNNEL_TEX = HERE / "funnel_figure.tex"
+
+
+def _funnel_rows() -> list:
+    """The funnel figure's rows, read from benchmark/tally.py (the same rows the text's outside_* numbers come from;
+    tests/test_paper_numbers.py checks that they agree): (label, note, sentences, stated sentences, decided fields,
+    matched fields, wrong fields). Decided and matched count scored fields (expected TRUE or FALSE; two per sentence
+    at most)."""
+    T = _tally()
+    held, v2 = T.heldout_rows(), T.v2_rows()
+    new = _v2().NEW
+
+    def row(label, note, r):
+        c = _tally_counts(r)
+        return label, note, c["items"], c["stated"], c["decided_fields"], c["match"], c["wrong"]
+
+    return [row("first benchmark, held-out, clean", "frozen, scored once",
+                T.find(held, set="without both contaminated sources", rule="off")),
+            row("first benchmark, held-out, all", "incl.\\ two contaminated sources", T.find(held, set="all", rule="off")),
+            row("second benchmark, clean", "frozen first score",
+                T.find(v2, pin=new, expected="P", set="clean", rule="off")),
+            row("second benchmark, clean", "post hoc: narrowing rule",
+                T.find(v2, pin=new, expected="P", set="clean", rule="on, annotated")),
+            row("first benchmark, dev half", "tuned on, non-blind readers", T.find(T.dev_rows(), rule="off"))]
+
+
+def funnel() -> dict:
+    """The funnel figure (funnel_figure.tex): per benchmark row, sentences -> stated -> decided fields -> matched
+    fields, and the wrong fields, from benchmark/tally.py."""
+    return {f"{r[0]} ({r[1]})": f"{r[2]} sentences -> {r[3]} stated -> {r[4]} fields decided -> {r[5]} matched; "
+                                f"{r[6]} wrong" for r in _funnel_rows()}
+
+
+def _funnel_tex(rows: list | None = None) -> str:
+    """A TikZ picture: one row per benchmark, four boxes (sentences, stated, decided, matched) joined by arrows.
+    Under each count a bar shows it as a share of what it could be: the sentences for the first two, two fields per
+    sentence for the last two. main.tex inputs funnel_figure.tex inside a figure."""
+    rows = rows if rows is not None else _funnel_rows()
+    W, X = 1.8, (4.4, 6.9, 9.4, 11.9)           # bar width (cm) and the boxes' x positions
+    out = ["% generated from the outside benchmarks' results by `paper_numbers.py --write-table`; do not edit",
+           "\\begin{tikzpicture}[x=1cm,y=1cm,font=\\small]"]
+    heads = ("sentences", "stated", "fields decided", "fields matched")
+    for x, t in zip(X, heads):
+        out.append(f"\\node[font=\\footnotesize\\bfseries] at ({x},0.55) {{{t}}};")
+    out.append(f"\\node[font=\\footnotesize\\bfseries,anchor=west] at ({X[-1] + 1.15},0.55) {{wrong}};")
+    for k, (label, note, items, stated, decided, match, wrong) in enumerate(rows):
+        y = -1.05 * k
+        out.append(f"\\node[anchor=east,align=right,font=\\footnotesize] at ({X[0] - W / 2 - 0.1:.2f},{y:.2f}) "
+                   f"{{{label}\\\\[-1pt]{{\\itshape {note}}}}};")
+        for i, (x, n, den) in enumerate(zip(X, (items, stated, decided, match), (items, items, 2 * items, 2 * items))):
+            out.append(f"\\node[font=\\bfseries] at ({x},{y + 0.12}) {{{n}}};")
+            out.append(f"\\draw[black!25,fill=black!8] ({x - W / 2:.3f},{y - 0.28:.3f}) rectangle "
+                       f"({x + W / 2:.3f},{y - 0.16:.3f});")
+            if n:
+                out.append(f"\\fill[black!60] ({x - W / 2:.3f},{y - 0.28:.3f}) rectangle "
+                           f"({x - W / 2 + W * n / den:.3f},{y - 0.16:.3f});")
+            if i:
+                out.append(f"\\draw[->,black!50] ({X[i - 1] + W / 2 + 0.1:.3f},{y + 0.12:.3f}) -- "
+                           f"({x - W / 2 - 0.1:.3f},{y + 0.12:.3f});")
+        out.append(f"\\node[anchor=west] at ({X[-1] + 1.15},{y + 0.12}) {{{wrong}}};")
+    return "\n".join(out + ["\\end{tikzpicture}"]) + "\n"
+
+
+LW_TV_TEX = HERE / "lw_tv_figure.tex"
+
+
+def lw_tv() -> dict:
+    """The Lax-Wendroff TV increase drawn in lw_tv_figure.tex: the checker's own witness (limiters.tv_increase on
+    schemes/limiters/broken-advection-lw-flux-form-tvd.json), and the jumps |u_{i+1} - u_i| on the periodic grid
+    before and after the step, summed in Fractions (their sums are the witness's TV values)."""
+    w = limiters.tv_increase(load(S / "limiters" / "broken-advection-lw-flux-form-tvd.json"))["witness"]
+    u, v = ([Fraction(x) for x in w[k]] for k in ("periodic state u^n", "u^{n+1}"))
+    jumps = lambda z: [abs(z[(i + 1) % len(z)] - z[i]) for i in range(len(z))]
+    assert str(sum(jumps(u))) == w["TV(u^n)"] and str(sum(jumps(v))) == w["TV(u^{n+1})"]
+    return {"nu": w["nu"], "u^n": ", ".join(map(str, u)), "u^{n+1}": ", ".join(map(str, v)),
+            "jumps before": ", ".join(map(str, jumps(u))), "jumps after": ", ".join(map(str, jumps(v))),
+            "TV before": w["TV(u^n)"], "TV after": w["TV(u^{n+1})"]}
+
+
+def _lw_tv_tex(t: dict | None = None) -> str:
+    """Two TikZ panels: the cell values before and after one Lax-Wendroff step (paired bars), and the total
+    variation as two stacked bars of the interface jumps. Every value is printed from lw_tv()."""
+    t = t or lw_tv()
+    u, v, ju, jv = ([Fraction(x) for x in t[k].split(", ")] for k in ("u^n", "u^{n+1}", "jumps before", "jumps after"))
+    frac = lambda q: f"${'-' if q < 0 else ''}\\tfrac{{{abs(q.numerator)}}}{{{q.denominator}}}$" \
+        if q.denominator != 1 else f"${q}$"
+    H, B = 2.6, 0.32                               # cm per unit of u; bar width (cm)
+    out = ["% generated from the checker's witness by `paper_numbers.py --write-table`; do not edit",
+           "\\begin{tikzpicture}[x=1cm,y=1cm,font=\\footnotesize]",
+           f"\\draw[black!40] (0.2,0) -- ({len(u) + 0.8},0);",
+           f"\\node[anchor=south] at ({(len(u) + 1) / 2},{H * 1.12:.3f}) {{\\small cell values, $\\nu = {t['nu']}$}};"]
+    for i, (a, b) in enumerate(zip(u, v), start=1):
+        out.append(f"\\fill[black!30] ({i - B:.3f},0) rectangle ({i:.3f},{H * float(a):.3f});")
+        out.append(f"\\fill[black!75] ({i:.3f},0) rectangle ({i + B:.3f},{H * float(b):.3f});")
+        if b:
+            out.append(f"\\node[anchor={'north' if b < 0 else 'south'},font=\\scriptsize] at ({i + B / 2:.3f},"
+                       f"{H * float(b):.3f}) {{{frac(b)}}};")
+        out.append(f"\\node[anchor=north,black!60] at ({i},{-0.75}) {{$i={i}$}};")
+    out += [f"\\fill[black!30] (0.4,{H * 1.02:.3f}) rectangle (0.65,{H * 1.08:.3f}); "
+            f"\\node[anchor=west] at (0.65,{H * 1.05:.3f}) {{$u^n$}};",
+            f"\\fill[black!75] (1.5,{H * 1.02:.3f}) rectangle (1.75,{H * 1.08:.3f}); "
+            f"\\node[anchor=west] at (1.75,{H * 1.05:.3f}) {{$u^{{n+1}}$}};"]
+    x0, G = len(u) + 2.3, 1.2                      # the TV panel: origin, cm per unit of TV
+    out.append(f"\\begin{{scope}}[shift={{({x0},0)}}]")
+    out.append(f"\\draw[black!40] (-0.3,0) -- (3.3,0);")
+    out.append(f"\\node[anchor=south] at (1.5,{H * 1.12:.3f}) {{\\small total variation $\\sum_i |u_{{i+1}} - u_i|$}};")
+    for x, js, total, shade in ((0.6, ju, t["TV before"], 30), (2.2, jv, t["TV after"], 75)):
+        y = Fraction(0)
+        for j in js:
+            if j:
+                out.append(f"\\filldraw[draw=white,fill=black!{shade}] ({x - 0.35:.3f},{G * float(y):.3f}) rectangle "
+                           f"({x + 0.35:.3f},{G * float(y + j):.3f});")
+                y += j
+        out.append(f"\\node[anchor=south] at ({x},{G * float(y):.3f}) {{{frac(Fraction(total))}}};")
+    out.append(f"\\draw[dashed,black!50] (0.1,{G * float(Fraction(t['TV before'])):.3f}) -- "
+               f"(2.7,{G * float(Fraction(t['TV before'])):.3f});")
+    out += ["\\node[anchor=north] at (0.6,-0.75) {before};", "\\node[anchor=north] at (2.2,-0.75) {after};",
+            "\\end{scope}", "\\end{tikzpicture}"]
+    return "\n".join(out) + "\n"
+
+
 def lean_current() -> dict:
     """The current measured Lean run on main (MAIN_STORE, the store whose Lean key is HEAD's; keys "main: ..."),
     beside the paper's pinned run (b2cafbe) and the run that first accepted the pin's two failures (FIXED_STORE,
@@ -1282,6 +1403,8 @@ if __name__ == "__main__":
         BENCH_COUNTS_TEX.write_text(_bench_counts_tex(rows))
         LEAN_TEX.write_text(_lean_measured_tex())
         V2_TOPIC_TEX.write_text(_v2_topic_tex())
+        FUNNEL_TEX.write_text(_funnel_tex())
+        LW_TV_TEX.write_text(_lw_tv_tex())
         NUMBERS_TEX.write_text(_numbers_tex({"outside_dev": outside}))
         sys.exit(0)
     for name in sys.argv[1:] or ALL:

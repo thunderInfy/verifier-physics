@@ -340,10 +340,30 @@ def test_generated_tables_match_their_sources():
     assert (PAPER / "lean_measured_table.tex").read_text() == pn._lean_measured_tex(), hint
     assert (PAPER / "outside_property_table.tex").read_text() == pn._outside_property_tex(_out("outside_dev")), hint
     assert (PAPER / "v2_topic_table.tex").read_text() == pn._v2_topic_tex(), hint
+    assert (PAPER / "funnel_figure.tex").read_text() == pn._funnel_tex(), hint
+    assert (PAPER / "lw_tv_figure.tex").read_text() == pn._lw_tv_tex(), hint
     tex = (PAPER / "main.tex").read_text()
     for name in ("bench_table", "bench_counts_table", "lean_measured_table", "outside_property_table",
-                 "v2_topic_table"):
+                 "v2_topic_table", "funnel_figure", "lw_tv_figure"):
         assert "\\input{" + name + ".tex}" in tex
+
+
+def test_funnel_agrees_with_the_text():
+    """The funnel figure reads benchmark/tally.py's rows; each count equals the number the text quotes for it
+    (outside_heldout, outside_v2, outside_dev). The post-hoc row is v2's clean items under the annotated narrowing
+    rule; the text quotes that rule over all v2 items (outside_v2_posthoc), so the clean row is at most that."""
+    h, v, p, d = (_out(fn) for fn in ("outside_heldout", "outside_v2", "outside_v2_posthoc", "outside_dev"))
+    held_clean, held_all, v2, post, dev = _paper_numbers()._funnel_rows()
+    for row, t, pre in ((held_clean, h, "without both contaminated sources: "), (held_all, h, "all: "),
+                        (v2, v, "clean: ")):
+        assert row[2:] == tuple(int(t[pre + k]) for k in ("items", "stated", "decided_fields", "match", "wrong")), row
+    assert post[2:4] == v2[2:4]
+    assert all(0 <= x <= int(p[f"annotated: {k}"]) for x, k in zip(post[4:], ("decided_fields", "match", "wrong")))
+    n = lambda k: int(d.get(k, 0))
+    fields = ("alone", "with_hypotheses")
+    assert dev[2:] == (n("items, dev"), n("stated"),
+                       sum(n(f"score {f} MATCH") + n(f"score {f} WRONG") for f in fields),
+                       sum(n(f"score {f} MATCH") for f in fields), sum(n(f"score {f} WRONG") for f in fields))
 
 
 def test_out_of_sample_headline():
