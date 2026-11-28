@@ -1,0 +1,12 @@
+jiang_shu_1993_dg_cell_entropy:01
+jiang_shu_1993_dg_cell_entropy:02
+shu_osher_1988_eno2:02
+ranocha_etal_2020_rrk_entropy:05
+ranocha_etal_2020_rrk_entropy:13
+osher_chakravarthy_1983_entropy:04
+osher_chakravarthy_1983_entropy:13
+yee_1989_tvd_tm:01
+yee_1989_tvd_tm:03
+shu_am257_notes:04
+shu_am257_notes:11
+yang_xiong_qiu_xu_2014_mpp_fv:02
