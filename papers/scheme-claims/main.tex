@@ -240,9 +240,9 @@ accepted: the pinned run's two failures (Section~\ref{sec:certs}) were fixed by 
 accepted in the run at \code{\rn{lean.fixed.commit}} (\rn{lean.fixed.accepted} of \rn{lean.fixed.theorems}).
 
 \medskip\noindent
-That is the whole pipeline: a sentence, a formal reading, an exact check that returns a witness, a
-fixed table that turns the check into a verdict, and a replay of the witness by an independent
-checker. The rest of the paper describes each step in general.
+The rest of the paper describes each of these steps in general: the formal reading of a sentence, the
+exact check that returns a witness, the fixed table that turns the check into a verdict, and the replay of
+the witness by an independent checker.
 
 % ====================================================================================================
 \section{Introduction}\label{sec:intro}
@@ -322,9 +322,9 @@ half, read by us with the expected values in view and tuned on, so it measures f
 count is generated from the benchmarks' result files.}\label{fig:funnel}
 \end{figure}
 
-The decisions are not the result; the coverage is. Most of these sentences are about classes of schemes,
+The result of these three runs is their coverage. Most of these sentences are about classes of schemes,
 systems, two space dimensions and time stepping, which a spec of one scalar scheme cannot state. Two
-things follow. The checker needs claims stated over a class of schemes, with the scheme as a variable
+things follow: the checker needs claims stated over a class of schemes, with the scheme as a variable
 (Lean can carry the quantifier, and the Python checks certify that a scheme belongs to the class); and it
 needs readers who state the sentence rather than an instance of it. The third benchmark measured a first
 step of the first kind: two class kinds for TVD made \rn{v3.new.stated} of its \rn{v3.items} sentences
@@ -537,10 +537,10 @@ automatically would hit this first.\repro{paper_numbers.py::bench_counts}
 \paragraph{A check that fails, and a claim that holds.} Roe's scheme for Burgers' equation, with Harten's
 entropy fix, is run through Tadmor's entropy test for the quadratic entropy $u^2/2$. The test fails, exactly,
 at $(u_L, u_R) = (-1, 1)$. Yet in the rarefaction study the scheme converges to the rarefaction fan, which is
-the entropy solution; the entropy fix was designed to do that. Both results are right. Tadmor's inequality is a \emph{sufficient}
+the entropy solution; the entropy fix was designed to do that. Both results are right, because Tadmor's inequality is a \emph{sufficient}
 condition for ``the method-of-lines scheme selects the entropy solution'', not a necessary one: passing it
 proves the claim, failing it proves nothing about the claim. Reported as the verdict on the claim, the test's
-raw \R{} would have said that Harten's fix picks the wrong solution. The judge stops that. A table says, for
+raw \R{} would have said that Harten's fix picks the wrong solution. The judge prevents this: a table says, for
 every claim, which checks bear on it and in which direction, and only that table turns check results into a
 verdict. Here the method-of-lines claim is \U, and the fully discrete entropy claim is \NR{} from the rarefaction study
 alone.\repro{tests/test_schemes.py::test_harten_is_not_refuted_by_tadmor} The rest of this section describes
@@ -827,7 +827,7 @@ unsettled); the verdict and result are from
 \input{bench_table.tex}
 \end{longtable}}
 
-\paragraph{The gaps, plainly.} From \code{GAPS.md}, ranked by how often we think such claims appear
+\paragraph{The gaps.} From \code{GAPS.md}, ranked by how often we think such claims appear
 (our judgement, not a measurement):
 \begin{itemize}
 \item \emph{Global order of nonlinear and limited schemes} (C12 reading 1, C18 reading 1). Refinement
@@ -884,7 +884,7 @@ schemes for conservation laws; the full list is in \code{SOURCES.md}.
   from the development run go to \code{ERRATA\_PROPOSED.md} for the team to decide. There are none so
   far.
 \end{itemize}
-\textbf{Two halves, two kinds of number.} The development half was read by us, with the expected
+\textbf{The two halves give two kinds of number.} The development half was read by us, with the expected
 values in view, and we then tuned the checker on it: its numbers (this subsection) measure fit, not
 prediction. The held-out half was read by blind readers and scored once, with the checker frozen at a
 commit fixed in advance (Section~\ref{sec:heldout}); that is the out-of-sample number.
@@ -960,7 +960,7 @@ reason & primary & any & what it would take \\ \midrule
 One reason, \code{family\_unspecified}, marks a gap in the source rather than in the checker: the
 source fixes a parameter numerically ($\epsilon = 10^{-6}$ in a WENO weight) and leaves open how it
 scales with $\Delta x$, and the sentence's truth depends on that scaling, so no single reading is the
-sentence's. The low coverage is the main result, not a failure to look. The development sources are mostly about
+sentence's. The low coverage is the main result of this half: the development sources are mostly about
 high-order reconstruction, two-dimensional meshes and theorems over classes of schemes, and a spec
 cannot say any of these today.
 
@@ -1011,12 +1011,12 @@ shortened.\repro{paper_numbers.py::outside_naive_readings}
   \rn{naive.mfa.after} in one step at $\nu = 1$. This expected value
   measures a literal reading, and \code{ERRATA\_PROPOSED.md} discusses it and leaves it as it is.
 \end{itemize}
-The two cases show where outside claims go wrong: in reading the claim, not in checking it. A named
+In these two cases the claim goes wrong in the reading, not in the checking: a named
 claim can be true of the scheme while the formula the paper prints is false (or, in the second case,
 while the sentence says more than the property). Without a claim kind for the printed object, here an
 identity for a stated numerical entropy flux, the checker cannot see the formula at all; that is why
 we added \code{stated\_identity}. A person
-choosing a reading by the property the paper means would get a confident, exact, wrong-scored verdict.
+choosing a reading by the property the paper means would get an exact verdict that is scored wrong.
 
 \paragraph{The formaliser was not blind.} The sentences and expected values were fixed blind, but we
 wrote the readings having read every expected value and justification. In
@@ -1160,8 +1160,8 @@ Standalone exact scripts (\code{errata\_checks.py}, rational arithmetic, outside
 \rn{v2.errata} of them with explicit counterexamples: one forward-Euler step of a
 central scheme that raises the maximum, a two-stage Runge--Kutta method with a negative coefficient that
 increases the total variation, and a sum-preserving map whose flux form forces a discontinuous numerical
-flux, so that it is not conservative in the source's own sense.\repro{paper_numbers.py::outside_v2} Exact checks of this kind refute printed statements read without
-their unstated conditions. These are scripts, not verifier output, and they are not counted in any score.
+flux, so that it is not conservative in the source's own sense.\repro{paper_numbers.py::outside_v2}
+These are scripts, not verifier output, and they are not counted in any score.
 
 \subsection{Post-hoc: the narrowing polarity rule and the SSP class kinds}\label{sec:posthoc}
 
@@ -1185,7 +1185,7 @@ universal in its sentence. Under the rule the frozen first score moves
 \code{barsukow\_uzh\_notes:13} moves from wrong to a gap in both fields
 (\rn{posthoc.wrong2gap}): the checker decides
 \rn{posthoc.decided} fields.\repro{tests/test_narrowing.py::test_v2_p_row_under_the_rule}
-This is the cost of scoring instance evidence honestly: a blind reader who narrows a universal sentence can
+It follows that a blind reader who narrows a universal sentence can
 only refute it.
 
 \paragraph{SSP class kinds.} After the first score we added two claim kinds that take a class of
@@ -1282,7 +1282,7 @@ instance of a universal sentence is \NR, so neither reading decides its sentence
 carries an unformalised part (the theorem's other properties), so even its instance verdict is \U; the second
 is the instance-level match above.
 
-That match has this trust level. \code{tvd\_monotone\_class} rests on a class theorem,
+That match rests on \code{tvd\_monotone\_class}, and through it on a class theorem,
 \code{tvd\_monotone\_class\_meaning}: if conditions $K$ on the bounds and $\lambda$ imply four stated
 inequalities, then every three-point conservative scheme whose flux has difference quotients within the bounds
 is TVD. That theorem is proven in Lean (it is accepted in the measured run, on the standard axioms). The step
@@ -1542,9 +1542,9 @@ replay of the class instances, so that the step from a spec's conditions to the 
 theorem is kernel-checked and not exact Python. Fourth, further class kinds, built to the policy. Only then is
 the fourth set read and scored, once.
 
-\paragraph{Exact conservation certificates for update maps.} This paragraph is here because the claim kind
-it describes is the same mechanism (an exact identity, refuted at a rational point, replayed through a
-meaning theorem) applied to time-stepping maps, which is where the outside benchmarks point. Another layer of the repository already
+\paragraph{Exact conservation certificates for update maps.} The outside benchmarks point to time-stepping
+maps, and another layer of the repository already applies the mechanism of this paper to them (an exact
+identity, refuted at a rational point, replayed through a meaning theorem). It
 gives exact certificates of the same kind for explicit update maps $z' = \Phi(z)$ of mechanical
 systems: the claim kind \code{update\_conserves} says $J(\Phi(z)) = J(z)$ for every $z$ in the domain,
 decided by an exact rational-function identity or refuted at a rational point, and replayed in Lean

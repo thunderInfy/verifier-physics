@@ -1,0 +1,69 @@
+"""papers/scheme-claims/tools/prose_invariants.py (a guard for prose-only edits of the paper): a smoke test on the
+current main.tex, and three small cases showing what a comparison catches."""
+import importlib.util
+import re
+from pathlib import Path
+
+PAPER = Path(__file__).resolve().parent.parent / "papers" / "scheme-claims"
+
+
+def _tool():
+    s = importlib.util.spec_from_file_location("prose_invariants", PAPER / "tools" / "prose_invariants.py")
+    m = importlib.util.module_from_spec(s)
+    s.loader.exec_module(m)
+    return m
+
+
+P = _tool()
+
+
+def test_extractor_runs_on_the_paper():
+    tex = (PAPER / "main.tex").read_text()
+    got = P.extract(tex)
+    assert list(got)[0] == "abstract" and {"sec:intro", "sec:trust", "sec:outside", "sec:v3", "sec:outlook",
+                                           "app:glossary"} <= set(got)
+    assert all(set(v) == set(P.LISTS) for v in got.values())
+    body = re.sub(r"(?<!\\)%.*", "", tex)
+    body = body[body.index("\\begin{abstract}"):]
+    # every generated number and marker of the body is in exactly one section's list
+    assert sum(len(v["rn"]) for v in got.values()) == len(re.findall(r"\\(?:rn|repro)\{", body))
+    assert sum(len(v["refs"]) for v in got.values()) == len(re.findall(r"\\(?:ref|eqref|cite|label)\{", body))
+    assert "not" in got["sec:v3"]["bounds"] and "blind" in got["sec:v3"]["labels"]
+    assert "frozen" in got["sec:v3"]["labels"] and "sensitivity" in got["sec:v3"]["labels"]
+    assert got["sec:v3"]["numbers"] == []                      # the new section types no number
+    assert "31f2218" in got["sec:corrected"]["hashes"]
+    text, summary = P.compare(tex, tex)
+    assert summary["differences"] == 0 and summary["identical"] == summary["lists"] == len(got) * len(P.LISTS)
+
+
+BEFORE = r"""\begin{abstract}
+The check is exact and does not verify the claim; it decides 3 of 10 fields at commit \code{abc1234}
+(Section~\ref{sec:a}). Every verdict is \V{} or \R.
+\end{abstract}
+\section{One}\label{sec:a}
+A pass is tested, not proven. It holds for $x \le 1$ only.
+"""
+
+
+def test_dropped_negation_number_and_label_are_listed_with_their_sentences():
+    after = BEFORE.replace("does not verify", "does verify").replace("3 of 10", "3 of 11").replace(
+        "tested, not proven", "proven")
+    text, summary = P.compare(BEFORE, after)
+    assert summary["unjustified"] == summary["differences"] >= 5
+    for line in ("-not", "-10", "+11", "-tested", "The check is exact and does not verify the claim",
+                 "The check is exact and does verify the claim", "      before: ", "      after : "):
+        assert line in text, line
+    # a note justifies a difference; a note that matches nothing is reported
+    _, s2 = P.compare(BEFORE, after, {"abstract | bounds | -not": "x", "abstract | bounds | -nothing": "y"})
+    assert s2["unjustified"] == summary["unjustified"] - 1 and s2["stale_notes"] == 1
+
+
+def test_rewording_that_keeps_every_token_is_clean_and_a_reorder_is_seen():
+    reworded = BEFORE.replace("A pass is tested, not proven.", "Passing is tested, not proven.")
+    assert P.compare(BEFORE, reworded)[1]["differences"] == 0
+    swapped = BEFORE.replace("A pass is tested, not proven.", "A pass is not proven, only tested.").replace(
+        "$x \\le 1$ only", "$x \\le 1$")
+    text, summary = P.compare(BEFORE, swapped)
+    assert summary["differences"] >= 1 and "order differs" in text
+    changed_math = BEFORE.replace("$x \\le 1$", "$x < 1$")
+    assert "math" in P.compare(BEFORE, changed_math)[0]

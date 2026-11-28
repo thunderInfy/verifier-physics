@@ -1,0 +1,143 @@
+Prose pass over papers/scheme-claims/main.tex after the third-benchmark section (humanizer skill, file mode).
+Produced by:
+  uv run python papers/scheme-claims/tools/prose_invariants.py compare BEFORE.tex papers/scheme-claims/main.tex \
+      --notes papers/scheme-claims/prose_invariants_v3pass.notes.json
+BEFORE: main.tex of the content commit (the parent of the prose commit), git blob 9f05e1e151f2f1ff13005309b28d29363d7da58b
+AFTER:  main.tex of the prose commit, git blob 6cef868e23db4a8fa14848607b2a45907107a7bb
+The lists compared per section: rn, refs, code, hashes, math, opaque, macros, numbers, labels, bounds (see the tool's docstring).
+Every difference below carries its justification ("why"); the target was none. After the differences, every
+sentence that was reworded is listed with the sentence that replaced it, including those that changed no list.
+Paragraphs in which the skill found no pattern were left as they were.
+
+# prose invariants: BEFORE -> AFTER
+
+== sec:intro
+  bounds: 38 -> 37 tokens
+    -not   [6 before, 5 after]
+      before: The decisions are not the result; the coverage is.
+      after : The result of these three runs is their coverage.
+      why: 'The decisions are not the result; the coverage is.' became 'The result of these three runs is their coverage.': a staged contrast; the claim (coverage is the result) is kept, and the next paragraph still says that nothing decided means no accuracy is measured.
+
+== sec:dev
+  bounds: 55 -> 54 tokens
+    -not   [12 before, 11 after]
+      before: The low coverage is the main result, not a failure to look.
+      after : The low coverage is the main result of this half: the development sources are mostly about high-order reconstruction, two-dimensional meshes and theorems over classes of schemes, and a spec cannot say any of these today.
+      before: \end{itemize} The two cases show where outside claims go wrong: in reading the claim, not in checking it.
+      after : \end{itemize} In these two cases the claim goes wrong in the reading, not in the checking: a named claim can be true of the scheme while the formula the paper prints is false (or, in the second case, while the sentence says more than the property).
+      why: 'The low coverage is the main result, not a failure to look.' became 'The low coverage is the main result of this half: ...': the negative half answered an objection the paper does not raise; the claim (low coverage is the result) is kept.
+
+== sec:v2
+  labels: 28 -> 26 tokens
+    -exact   [3 before, 2 after]
+      before: Exact checks of this kind refute printed statements read without their unstated conditions.
+      after : Re-deriving the expected values after the freeze, we found printed statements that fail when read without conditions the source leaves unstated.
+      why: Sentence cut: 'Exact checks of this kind refute printed statements read without their unstated conditions.' It restated the two sentences that open the same paragraph (statements that fail without unstated conditions; standalone exact scripts confirm them with counterexamples), which stay. The caveat after it ('These are scripts, not verifier output, and they are not counted in any score.') stays.
+    -refute   [1 before, 0 after]
+      before: Exact checks of this kind refute printed statements read without their unstated conditions.
+      after : Re-deriving the expected values after the freeze, we found printed statements that fail when read without conditions the source leaves unstated.
+      why: Same cut sentence; the paragraph still says the scripts confirm the failures 'with explicit counterexamples'.
+  bounds: 25 -> 24 tokens
+    -without   [2 before, 1 after]
+      before: Exact checks of this kind refute printed statements read without their unstated conditions.
+      after : Re-deriving the expected values after the freeze, we found printed statements that fail when read without conditions the source leaves unstated.
+      why: Same cut sentence; 'read without conditions the source leaves unstated' stays in the paragraph's first sentence.
+
+# every reworded sentence (BEFORE sentence absent from AFTER, and the closest AFTER sentence)
+
+== sec:example
+  before: \medskip\noindent That is the whole pipeline: a sentence, a formal reading, an exact check that returns a witness, a fixed table that turns the check into a verdict, and a replay of the witness by an independent checker.
+  after : \medskip\noindent The rest of the paper describes each of these steps in general: the formal reading of a sentence, the exact check that returns a witness, the fixed table that turns the check into a verdict, and the replay of the witness by an independent checker.
+
+== sec:example
+  before: The rest of the paper describes each step in general.
+  after : \medskip\noindent The rest of the paper describes each of these steps in general: the formal reading of a sentence, the exact check that returns a witness, the fixed table that turns the check into a verdict, and the replay of the witness by an independent checker.
+
+== sec:intro
+  before: The decisions are not the result; the coverage is.
+  after : The result of these three runs is their coverage.
+
+== sec:intro
+  before: Two things follow.
+  after : Two things follow: the checker needs claims stated over a class of schemes, with the scheme as a variable (Lean can carry the quantifier, and the Python checks certify that a scheme belongs to the class); and it needs readers who state the sentence rather than an instance of it.
+
+== sec:intro
+  before: The checker needs claims stated over a class of schemes, with the scheme as a variable (Lean can carry the quantifier, and the Python checks certify that a scheme belongs to the class); and it needs readers who state the sentence rather than an instance of it.
+  after : Two things follow: the checker needs claims stated over a class of schemes, with the scheme as a variable (Lean can carry the quantifier, and the Python checks certify that a scheme belongs to the class); and it needs readers who state the sentence rather than an instance of it.
+
+== sec:judge
+  before: Both results are right.
+  after : Both results are right, because Tadmor's inequality is a \emph{sufficient} condition for ``the method-of-lines scheme selects the entropy solution'', not a necessary one: passing it proves the claim, failing it proves nothing about the claim.
+
+== sec:judge
+  before: Tadmor's inequality is a \emph{sufficient} condition for ``the method-of-lines scheme selects the entropy solution'', not a necessary one: passing it proves the claim, failing it proves nothing about the claim.
+  after : Both results are right, because Tadmor's inequality is a \emph{sufficient} condition for ``the method-of-lines scheme selects the entropy solution'', not a necessary one: passing it proves the claim, failing it proves nothing about the claim.
+
+== sec:judge
+  before: The judge stops that.
+  after : The judge prevents this: a table says, for every claim, which checks bear on it and in which direction, and only that table turns check results into a verdict.
+
+== sec:judge
+  before: A table says, for every claim, which checks bear on it and in which direction, and only that table turns check results into a verdict.
+  after : The judge prevents this: a table says, for every claim, which checks bear on it and in which direction, and only that table turns check results into a verdict.
+
+== sec:bench
+  before: \paragraph{The gaps, plainly.}
+  after : \paragraph{The gaps.}
+
+== sec:outside
+  before: \end{itemize} \textbf{Two halves, two kinds of number.}
+  after : \end{itemize} \textbf{The two halves give two kinds of number.}
+
+== sec:dev
+  before: The low coverage is the main result, not a failure to look.
+  after : The low coverage is the main result of this half: the development sources are mostly about high-order reconstruction, two-dimensional meshes and theorems over classes of schemes, and a spec cannot say any of these today.
+
+== sec:dev
+  before: The development sources are mostly about high-order reconstruction, two-dimensional meshes and theorems over classes of schemes, and a spec cannot say any of these today.
+  after : The low coverage is the main result of this half: the development sources are mostly about high-order reconstruction, two-dimensional meshes and theorems over classes of schemes, and a spec cannot say any of these today.
+
+== sec:dev
+  before: \end{itemize} The two cases show where outside claims go wrong: in reading the claim, not in checking it.
+  after : \end{itemize} In these two cases the claim goes wrong in the reading, not in the checking: a named claim can be true of the scheme while the formula the paper prints is false (or, in the second case, while the sentence says more than the property).
+
+== sec:dev
+  before: A named claim can be true of the scheme while the formula the paper prints is false (or, in the second case, while the sentence says more than the property).
+  after : \end{itemize} In these two cases the claim goes wrong in the reading, not in the checking: a named claim can be true of the scheme while the formula the paper prints is false (or, in the second case, while the sentence says more than the property).
+
+== sec:dev
+  before: A person choosing a reading by the property the paper means would get a confident, exact, wrong-scored verdict.
+  after : A person choosing a reading by the property the paper means would get an exact verdict that is scored wrong.
+
+== sec:v2
+  before: Exact checks of this kind refute printed statements read without their unstated conditions.
+  after : Re-deriving the expected values after the freeze, we found printed statements that fail when read without conditions the source leaves unstated.
+
+== sec:posthoc
+  before: This is the cost of scoring instance evidence honestly: a blind reader who narrows a universal sentence can only refute it.
+  after : It follows that a blind reader who narrows a universal sentence can only refute it.
+
+== sec:v3
+  before: That match has this trust level.
+  after : That match rests on \code{tvd\_monotone\_class}, and through it on a class theorem, \code{tvd\_monotone\_class\_meaning}: if conditions $K$ on the bounds and $\lambda$ imply four stated inequalities, then every three-point conservative scheme whose flux has difference quotients within the bounds is TVD.
+
+== sec:v3
+  before: \code{tvd\_monotone\_class} rests on a class theorem, \code{tvd\_monotone\_class\_meaning}: if conditions $K$ on the bounds and $\lambda$ imply four stated inequalities, then every three-point conservative scheme whose flux has difference quotients within the bounds is TVD.
+  after : That match rests on \code{tvd\_monotone\_class}, and through it on a class theorem, \code{tvd\_monotone\_class\_meaning}: if conditions $K$ on the bounds and $\lambda$ imply four stated inequalities, then every three-point conservative scheme whose flux has difference quotients within the bounds is TVD.
+
+== sec:outlook
+  before: This paragraph is here because the claim kind it describes is the same mechanism (an exact identity, refuted at a rational point, replayed through a meaning theorem) applied to time-stepping maps, which is where the outside benchmarks point.
+  after : The outside benchmarks point to time-stepping maps, and another layer of the repository already applies the mechanism of this paper to them (an exact identity, refuted at a rational point, replayed through a meaning theorem).
+
+== sec:outlook
+  before: Another layer of the repository already gives exact certificates of the same kind for explicit update maps $z' = \Phi(z)$ of mechanical systems: the claim kind \code{update\_conserves} says $J(\Phi(z)) = J(z)$ for every $z$ in the domain, decided by an exact rational-function identity or refuted at a rational point, and replayed in Lean through the meaning theorem \code{update\_conserves\_meaning}.
+  after : It gives exact certificates of the same kind for explicit update maps $z' = \Phi(z)$ of mechanical systems: the claim kind \code{update\_conserves} says $J(\Phi(z)) = J(z)$ for every $z$ in the domain, decided by an exact rational-function identity or refuted at a rational point, and replayed in Lean through the meaning theorem \code{update\_conserves\_meaning}.
+
+# summary
+sections compared: 20
+sentences reworded: 22
+lists compared (sections x 10): 200
+lists identical: 196
+differences: 5
+unjustified: 0
+notes that match no difference: 0

@@ -1,0 +1,7 @@
+{
+ "sec:intro | bounds | -not": "'The decisions are not the result; the coverage is.' became 'The result of these three runs is their coverage.': a staged contrast; the claim (coverage is the result) is kept, and the next paragraph still says that nothing decided means no accuracy is measured.",
+ "sec:dev | bounds | -not": "'The low coverage is the main result, not a failure to look.' became 'The low coverage is the main result of this half: ...': the negative half answered an objection the paper does not raise; the claim (low coverage is the result) is kept.",
+ "sec:v2 | labels | -exact": "Sentence cut: 'Exact checks of this kind refute printed statements read without their unstated conditions.' It restated the two sentences that open the same paragraph (statements that fail without unstated conditions; standalone exact scripts confirm them with counterexamples), which stay. The caveat after it ('These are scripts, not verifier output, and they are not counted in any score.') stays.",
+ "sec:v2 | labels | -refute": "Same cut sentence; the paragraph still says the scripts confirm the failures 'with explicit counterexamples'.",
+ "sec:v2 | bounds | -without": "Same cut sentence; 'read without conditions the source leaves unstated' stays in the paragraph's first sentence."
+}
