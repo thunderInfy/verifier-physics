@@ -163,6 +163,15 @@ def scheme_paths() -> list[Path]:
     return sorted(S.glob("*.json")) + sorted(S.glob("*/*.json"))
 
 
+def class_paths() -> list[Path]:
+    """The class specs: benchmark/classes, and the one class spec each outside benchmark reads its 'monotone
+    flux => TVD' sentences with (post hoc in v1 and v2; the v3 spec is the one behind its instance-level match)."""
+    B = ROOT / "benchmark"
+    return sorted((B / "classes").glob("*.json")) + [B / "outside" / "posthoc_tvd" / "monotone-flux-class.json",
+                                                    B / "outside_v2" / "posthoc_tvd" / "monotone-flux-class.json",
+                                                    B / "outside_v3" / "specs" / "three-point-monotone-flux-class.json"]
+
+
 def _groups(data: dict, components) -> dict:
     groups: dict = {}
     for c in components(data):
@@ -213,6 +222,11 @@ def units() -> list[tuple[str, str, object]]:
     rd = run_dev()
     for key, spec in bench_specs(rd.SPECS, rd.load(), rd.components):
         out.append((f"benchmark/outside {key}", "outside", scheme(spec)))
+
+    # the class specs (no scheme: the flux or the limiter is a variable). tvd_monotone_class VERIFIED is replayed
+    # (lean_cert.class_obligations); the limiter class and the refuted specs state no theorem
+    for p in class_paths():
+        out.append((str(p.relative_to(ROOT)), "classes", scheme(schemes.load(p))))
 
     def judged(path):
         def go():

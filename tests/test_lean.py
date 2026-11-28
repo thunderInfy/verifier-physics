@@ -552,6 +552,58 @@ def test_harten_wrong_coefficient_is_rejected():
     assert v["guarantee"] == lean_cert.LEAN_CELLS
 
 
+# ---------------------------------------------------------------- TVD for a class of fluxes
+# `-k monotone_class`: the class claim of every spec with a VERIFIED tvd_monotone_class, proven through
+# `Harten.tvd_monotone_class_meaning` with the check's Farkas multipliers written out (no search).
+
+CLASS_SPECS = [ROOT / "benchmark/classes/monotone-flux-class.json",
+               ROOT / "benchmark/outside/posthoc_tvd/monotone-flux-class.json",
+               ROOT / "benchmark/outside_v2/posthoc_tvd/monotone-flux-class.json",
+               ROOT / "benchmark/outside_v3/specs/three-point-monotone-flux-class.json"]
+
+
+def _class_spec(*conditions):
+    return {"name": "class", "named_claims": ["tvd_monotone_class"],
+            "claims": {"tvd_monotone_class": {"conditions": list(conditions)}}}
+
+
+def test_monotone_class_replays_in_lean():
+    """Every dev class spec, and one with strict inequalities and equalities (a strict condition is a strict
+    hypothesis of the statement, used through its weak form; an equality row enters with a signed factor)."""
+    specs = [schemes.load(p) for p in CLASS_SPECS]
+    specs.append(_class_spec("a_lo > 0", "a_hi = L", "b_lo = -L", "b_hi < 0", "lam > 0", "lam*L <= 1/2"))
+    pairs = [(s, schemes.check(s)) for s in specs]
+    results = lean_cert.certify(pairs)
+    assert sorted(results) == [f"s{i}_monotone_class" for i in range(len(specs))]
+    for name, res in results.items():
+        assert res.ok and res.axioms <= lean_backend.STD_AXIOMS, (name, res.axioms, res.log[-2000:])
+    for spec, rep in pairs:
+        (r,), (v,) = rep["checks"], rep["claims"]
+        assert (r["status"], r["guarantee"], r["lean"]) == (checks.VERIFIED, lean_cert.LEAN, "1 theorems accepted")
+        assert (v["verdict"], v["guarantee"], v["lean_check"]) == ("VERIFIED", lean_cert.LEAN, "monotone_class")
+
+
+@pytest.mark.parametrize("old,new", [("(1 : ℝ) * h5 + ", "(2 : ℝ) * h5 + "),         # a wrong multiplier
+                                     (" + (1 : ℝ) * (mul_nonneg h2 h4)", ""),       # a missing row
+                                     ("(mul_nonneg h1 h4)", "(mul_nonneg h1 h3)")])  # another row's product
+def test_monotone_class_wrong_certificate_is_rejected(old, new):
+    """Lean does not repair a certificate: with a multiplier changed, a row dropped or a row swapped the
+    theorem is rejected and the verdict keeps its status and its exact-Python guarantee."""
+    def bad(spec, r):
+        proof = lean_planner.class_proof(spec, r)
+        assert old in proof
+        return proof.replace(old, new, 1)
+    planner = types.SimpleNamespace(**{k: getattr(lean_planner, k) for k in dir(lean_planner) if not k.startswith("__")})
+    planner.class_proof = bad
+    spec = schemes.load(CLASS_SPECS[0])
+    rep = schemes.check(spec)
+    results = lean_cert.certify([(spec, rep)], planner=planner)
+    assert not results["s0_monotone_class"].ok
+    (r,), (v,) = rep["checks"], rep["claims"]
+    assert (r["status"], r["guarantee"], r["lean"]) == (checks.VERIFIED, checks.EXACT, "not proven: s0_monotone_class")
+    assert v["verdict"] == "VERIFIED" and "lean_check" not in v and not v["guarantee"].startswith("proven (Lean")
+
+
 # ---------------------------------------------------------------- variational integrators
 # Claim files in benchmark/variational/ (physverify/variational.py), certificates in
 # PhysVerify.Discrete. Skipped cleanly where there is no Lean toolchain or no Mathlib build.

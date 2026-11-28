@@ -1,6 +1,8 @@
 """TVD claims about a class of schemes (physverify/schemes/harten_class.py): the flux or the limiter is a
 variable. Every outcome of both kinds, the replay of certificates and counterexamples, and the example specs
-in benchmark/classes (class specs: no scheme, so not under schemes/). No Lean (the class theorems are in lean/PhysVerify/Harten.lean)."""
+in benchmark/classes (class specs: no scheme, so not under schemes/). No Lean is run here (the class theorems are
+in lean/PhysVerify/Harten.lean; the per-spec Lean statement and proof of tvd_monotone_class are checked as text
+here and compiled in tests/test_lean.py)."""
 
 from fractions import Fraction
 from pathlib import Path
@@ -201,3 +203,129 @@ def test_posthoc_tvd_readings():
     for r in rows:
         assert r["instance verdict"] == "VERIFIED" and r["sentence verdict (rule)"] == "NOT_REFUTED"
         assert set(r["score"].values()) == {"MATCH"} and set(r["score under the narrowing rule"].values()) == {"GAP"}
+
+
+# ---------------------------------------------------------------- the Lean replay of tvd_monotone_class
+# The statement and proof text only (no Lean here); tests/test_lean.py compiles them.
+
+CLASS_SPECS = [ROOT / "benchmark/classes/monotone-flux-class.json",
+               ROOT / "benchmark/outside/posthoc_tvd/monotone-flux-class.json",
+               ROOT / "benchmark/outside_v2/posthoc_tvd/monotone-flux-class.json",
+               ROOT / "benchmark/outside_v3/specs/three-point-monotone-flux-class.json"]
+SEARCH = ("linarith", "positivity", "polyrith", "simp", "norm_num", "decide", "omega", "aesop", "ring")
+EQ_STRICT = ["a_lo > 0", "a_hi = L", "b_lo = -L", "b_hi < 0", "lam > 0", "lam*L <= 1/2"]
+
+
+def _class_spec(*conditions):
+    return {"name": "class", "named_claims": ["tvd_monotone_class"],
+            "claims": {"tvd_monotone_class": {"conditions": list(conditions)}}}
+
+
+def _fake_lean(monkeypatch, ok):
+    """certify with Lean replaced by a recorder that accepts (or rejects) every theorem."""
+    from physverify import lean_backend
+    seen = []
+
+    def batch(items, **kw):
+        seen.extend(items)
+        return {n: lean_backend.LeanResult(ok, set(lean_backend.STD_AXIOMS), "") for n, _, _ in items}
+    monkeypatch.setattr(lean_backend, "check_batch", batch)
+    return seen
+
+
+def test_every_verified_class_spec_states_the_class_claim_in_lean():
+    """Each dev spec with a VERIFIED tvd_monotone_class gets one Lean theorem: the class claim itself, with the
+    spec's conditions as hypotheses, proven through the class theorem."""
+    from physverify.schemes import lean_cert
+    for path in CLASS_SPECS:
+        spec = schemes.load(path)
+        (r,) = schemes.check(spec)["checks"]
+        assert r["status"] == "VERIFIED", path
+        ((name, stmt, proof),) = lean_cert.class_obligations(spec, r, "s0")
+        assert name == "s0_monotone_class"
+        n = len(spec["claims"]["tvd_monotone_class"]["conditions"])
+        head, tail = stmt.split("∀ (N : ℕ) [NeZero N] (F : ℝ → ℝ → ℝ), ")
+        assert head.count(" → ") == n and head.startswith("∀ (") and "v_lam v_a_lo v_a_hi v_b_lo v_b_hi : ℝ), " in head
+        assert tail == ("PhysVerify.Harten.FluxBounds F v_a_lo v_a_hi v_b_lo v_b_hi → ∀ u : ZMod N → ℝ, "
+                        "PhysVerify.Harten.TV (PhysVerify.Harten.consStep F v_lam u) ≤ PhysVerify.Harten.TV u")
+        assert H.LEAN_MONOTONE in proof
+
+
+def test_class_statement_keeps_strict_and_equal_conditions():
+    from physverify.schemes import lean_cert
+    stmt = lean_cert.class_statement(_class_spec(*EQ_STRICT))
+    assert stmt.startswith("∀ (v_L v_lam v_a_lo v_a_hi v_b_lo v_b_hi : ℝ), 0 < (v_a_lo) → "
+                           "((-1 : ℝ) * v_L + v_a_hi) = 0 → (v_L + v_b_lo) = 0 → 0 < ((-1 : ℝ) * v_b_hi) → "
+                           "0 < (v_lam) → 0 ≤ ((-1 : ℝ) * v_L * v_lam + ((1 : ℝ) / 2)) → ")
+
+
+@pytest.mark.parametrize("conds", [STANDARD, ["a_lo >= 0", "b_hi <= 0", "lam >= 0", "lam*(a_hi - b_lo) <= 1"],
+                                   EQ_STRICT,
+                                   ["a_lo >= 0", "a_hi <= 3", "b_lo >= -2", "b_hi <= 0", "lam >= 0", "lam <= 1/7"]])
+def test_lean_proof_carries_exactly_the_python_multipliers(conds):
+    """The Lean proof of each target is one `linear_combination` whose coefficients are the certificate's
+    multipliers, one term per multiplier and in its order (an equality row with the opposite sign, as the
+    identity needs); each term's proof is the row the multiplier belongs to; no tactic that searches."""
+    from physverify.schemes import lean_cert, lean_planner, poly as P
+    spec = _class_spec(*conds)
+    (r,) = schemes.check(spec)["checks"]
+    assert r["status"] == "VERIFIED"
+    C = lean_cert.class_layout(spec)
+    products, rows = H.products(C["conds"]), lean_planner.class_rows(C)
+    by_label = dict(zip((lab for lab, _, _ in products), rows, strict=True))
+    proof = lean_planner.class_proof(spec, r)
+    lines = [ln.strip()[2:] for ln in proof.splitlines() if ln.strip().startswith("· ")]
+    assert len(lines) == 4 and all(ln.startswith("linear_combination ") for ln in lines)
+    for (label, _), line in zip(H.monotone_targets(), lines, strict=True):
+        cert = r["witness"]["farkas"][label]
+        assert H.replay_farkas(spec["claims"]["tvd_monotone_class"], label, cert)
+        terms = line[len("linear_combination "):].split(" + ")
+        assert len(terms) == len(cert["multipliers"])
+        for term, (row, y) in zip(terms, cert["multipliers"].items(), strict=True):
+            kind, h, factor = by_label[row]
+            y = Fraction(y)
+            assert y > 0 or kind == "eq"
+            assert term == (f"{lean_cert.rat(y)} * {h}" if kind == "le" else
+                            f"{lean_cert.rat(-y)} * {factor} * {h}" if factor else f"{lean_cert.rat(-y)} * {h}")
+    assert not any(t in proof.replace("linear_combination", "") for t in SEARCH), proof
+    # the proof terms are the rows: a product row is mul_nonneg of its two conditions, an equality row its equality
+    for (_, p, rel), (kind, h, _) in zip(products, rows, strict=True):
+        assert (kind == "eq") == (rel == "=")
+        if h.startswith("(mul_nonneg "):
+            i, k = (int(x[1:]) for x in h[len("(mul_nonneg "):-1].split())
+            assert p == P.mul(C["conds"][i][0], C["conds"][k][0])
+
+
+def test_certify_labels_a_verified_class_only_when_lean_accepts(monkeypatch):
+    from physverify.schemes import checks, lean_cert
+    spec = schemes.load(CLASS_SPECS[0])
+    for ok, label in ((True, lean_cert.LEAN), (False, checks.EXACT)):
+        seen = _fake_lean(monkeypatch, ok)
+        rep = schemes.check(spec)
+        lean_cert.certify([(spec, rep)])
+        assert [n for n, _, _ in seen] == ["s0_monotone_class"]
+        (r,), (v,) = rep["checks"], rep["claims"]
+        assert (r["status"], r["guarantee"], v["verdict"]) == ("VERIFIED", label, "VERIFIED")
+        assert v["guarantee"] == (lean_cert.LEAN if ok else "exact")
+        assert v.get("lean_check") == ("monotone_class" if ok else None)
+        assert r["lean"] == ("1 theorems accepted" if ok else "not proven: s0_monotone_class")
+
+
+@pytest.mark.parametrize("conds,status", [
+    (STANDARD[:-1], "REFUTED"),                                   # the CFL condition dropped
+    (STANDARD[:-1] + ["lam*(L1 + L2) <= 2"], "REFUTED"),          # twice the CFL bound
+    (["lam*a_lo*b_hi >= 0"], "UNKNOWN"),
+])
+def test_no_lean_certificate_when_the_conditions_do_not_imply_the_targets(monkeypatch, conds, status):
+    """A K that does not imply a target yields no Lean theorem at all (even with a Lean that would accept
+    anything), and the verdict is what it was: REFUTED by its exact counterexample, or UNKNOWN."""
+    from physverify.schemes import lean_cert
+    seen = _fake_lean(monkeypatch, True)
+    spec = _class_spec(*conds)
+    rep = schemes.check(spec)
+    before = [(r["status"], r["guarantee"]) for r in rep["checks"]]
+    assert before[0][0] == status
+    lean_cert.certify([(spec, rep)])
+    assert seen == [] and [(r["status"], r["guarantee"]) for r in rep["checks"]] == before
+    assert "lean" not in rep["checks"][0] and "lean_check" not in rep["claims"][0]
+    assert not rep["claims"][0]["guarantee"].startswith("proven (Lean")

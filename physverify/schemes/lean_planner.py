@@ -205,6 +205,74 @@ def cell_proof(p, atoms: list, hint) -> str:
     return head + "positivity"
 
 
+# ---------------------------------------------------------------- TVD for a class of fluxes
+
+def class_rows(C: dict) -> list:
+    """One entry per row of `harten_class.products(conds)`, in its order: ("le", proof term of 0 <= row,
+    None) for an inequality row, ("eq", the equality hypothesis, the Lean factor it is multiplied by or
+    None) for an equality row. h<i> is condition i; a strict one is used through g<i> = le_of_lt h<i>."""
+    from . import harten_class as HC
+    conds, names = C["conds"], C["names"]
+    le = lambda i: f"g{i}" if conds[i][1] == ">" else f"h{i}"
+    out = [("eq", f"h{i}", None) if r == "=" else ("le", le(i), None) for i, (_, r) in enumerate(conds)]
+    aff = [i for i, (p, _) in enumerate(conds) if HC._degree(p) <= 1]
+    for a, i in enumerate(aff):
+        for k in aff[a:]:
+            if conds[i][1] == "=":
+                out.append(("eq", f"h{i}", poly_lean(conds[k][0], names)))
+            elif conds[k][1] == "=":
+                out.append(("eq", f"h{k}", poly_lean(conds[i][0], names)))
+            else:
+                out.append(("le", f"(mul_nonneg {le(i)} {le(k)})", None))
+    for i in aff:
+        if conds[i][1] == "=":
+            out += [("eq", f"h{i}", names[v]) for v in sorted(set().union(*(P.variables(q) for q, _ in conds)))]
+    return out
+
+
+def class_combination(C: dict, cert: dict) -> str:
+    """`linear_combination` text for one target from its Farkas certificate: every multiplier of the
+    certificate, as it is, on its row's proof (target = remainder + sum y_j row_j, so with rows 0 <= row_j
+    and row_j = 0 the coefficient of an equality is -y_j times its factor). No search."""
+    from . import harten_class as HC
+    by_label = dict(zip((lab for lab, _, _ in HC.products(C["conds"])), class_rows(C), strict=True))
+    terms = []
+    for label, y in cert["multipliers"].items():
+        kind, h, factor = by_label[label]
+        y = Fraction(y)
+        if kind == "le":
+            terms.append(f"{rat(y)} * {h}")
+        else:
+            terms.append(f"{rat(-y)} * {factor} * {h}" if factor else f"{rat(-y)} * {h}")
+    return "linear_combination " + (" + ".join(terms) or "0")
+
+
+def class_proof(spec: dict, r: dict) -> str:
+    """Proof of `lean_cert.class_statement`: `Harten.tvd_monotone_class_meaning` with K the spec's
+    conditions, and its hypothesis hK (K implies the four targets) from the check's certificates."""
+    from . import harten_class as HC
+    from .lean_cert import class_layout
+    C = class_layout(spec)
+    names, n = C["names"], len(C["conds"])
+    hs = [f"h{i}" for i in range(n)]
+    bounds = " ".join(names[b] for b in HC.BOUNDS)
+    certs = r["witness"]["farkas"]
+    weak = [f"have g{i} := le_of_lt h{i}" for i, (_, rel) in enumerate(C["conds"]) if rel == ">"]
+    tup = "⟨" + ", ".join(hs) + "⟩" if n > 1 else "h0"
+    lines = [f"intro {' '.join(names.values())} {' '.join(hs)} N _ F hF u",
+             "exact PhysVerify.Harten.tvd_monotone_class_meaning (α := ℝ) (N := N)",
+             f"  (K := fun ({bounds} : ℝ) => {' ∧ '.join(C['lean'])})",
+             "  (by",
+             f"    intro {bounds} hk",
+             f"    obtain {tup} := hk",
+             *["    " + w for w in weak],
+             "    refine ⟨?_, ?_, ?_, ?_⟩",
+             *[f"    · {class_combination(C, certs[label])}" for label, _ in HC.monotone_targets()],
+             "  )",
+             f"  {tup} hF u"]
+    return "\n".join(lines)
+
+
 # ---------------------------------------------------------------- TVD through Harten's lemma
 
 def _sqrt_terms(e: E, names: dict, prefix: str = "s") -> tuple[list, E]:

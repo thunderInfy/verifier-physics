@@ -491,8 +491,9 @@ def test_v3_class_instance_is_exact_python_under_a_lean_class_theorem():
     new = json.loads((ROOT / "benchmark" / "outside_v3" / "verdicts_new.json").read_text())
     (group,) = new["a1"]["groups"].values()
     assert group["tvd_monotone_class"]["lean_detail"] == "no Lean statement for the deciding checks"
-    for f in ("lean_cert.py", "lean_planner.py"):
-        assert "tvd_monotone_class" not in (ROOT / "physverify" / "schemes" / f).read_text(), f
+    # since the pin the scheme layer states the class claim per spec (lean_cert.class_obligations); the pinned
+    # verdict file above is not rewritten
+    assert "def class_obligations" in (ROOT / "physverify" / "schemes" / "lean_cert.py").read_text()
 
 
 def test_lean_status_vocabulary():

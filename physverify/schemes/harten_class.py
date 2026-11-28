@@ -17,7 +17,10 @@ holds for the class as soon as K implies
 which make the scheme monotone (`monotone3_of_bounds`), so TVD (`monotone_tvd`). The targets
 are quadratic, so "K implies it" is decided by a Farkas certificate over the conditions and their
 pairwise products (each product of two conditions >= 0 is >= 0), monomials taken as LP variables
-(exactlp.py, exact rationals); the certificate is replayed as an identity. That is sound but not
+(exactlp.py, exact rationals); the certificate is replayed as an identity. A VERIFIED is also stated
+in Lean per spec (lean_cert.class_statement: the class claim under the spec's own conditions) and
+proven through the class theorem with the certificate's multipliers written out (lean_planner.
+class_proof), so the step "K implies the four inequalities" is replayed by Lean, not searched. That is sound but not
 complete for quadratics, so a target with no certificate is not yet refuted: the LP's point gives
 parameters, kept only if they meet K exactly (true products) and violate the target, and then the
 linear fluxes F(a, b) = p a + q b with p in {a_lo, a_hi}, q in {b_lo, b_hi} (members of the class)
