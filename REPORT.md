@@ -1,7 +1,12 @@
 # w0180: Lean replay of tvd_monotone_class instances; MALFORMED verdict fix; judge transcripts
 
-Branch `work/w0180-lean-replay-of-tvd-monotone-class-instan`, on top of main `31de1f0` (main has not moved, so
-no rebase was needed). Not pushed.
+Branch `work/w0180-lean-replay-of-tvd-monotone-class-instan`, rebased onto current main `557dc0e` (main gained
+the bench v4 files while I worked; nothing of mine overlaps them). Not pushed.
+
+Hashes: the rebase renamed my commits. The measured store and the transcript sidecars were made before it and
+name the old hashes; they are tied to the code by git object ids, which the rebase kept. Old -> new:
+`c42b5bb` -> `3fa9c2c` (example theory), `abb0f91` -> `392c3ff` (the MALFORMED fix), `991f974` -> `0830584`
+(the Lean emitter, the measured commit).
 
 ## 1. Lean replay of `tvd_monotone_class`
 
@@ -109,7 +114,7 @@ process per theorem, 6 in parallel, 2026-11-28 (jobs 21:56 to 22:11 UTC; no time
 
 All 684 theorem files of `fdcdddd` are in the new store (same shas) and accepted again; the two new ones are the
 class theorems above. Every claim's (verdict, guarantee) of the 123 shared specs is unchanged. Measured commit
-`991f974153f03c976e1b28dce5820381df20c4b6`; Lean `leanprover/lean4:v4.30.0-rc1`, Mathlib
+`991f974153f03c976e1b28dce5820381df20c4b6` (now `0830584` on the rebased branch, same trees); Lean `leanprover/lean4:v4.30.0-rc1`, Mathlib
 `f369f66ea08e49c46a2fffaceb6699e6bef11555`; key trees:
 
 ```
@@ -166,7 +171,7 @@ No number, hash, citation or formula elsewhere moved. Humanizer pass over the ch
 "checks it and does not search for it" contrast was rewritten as a plain statement of what Lean checks; no
 claim, number or label changed by that pass.
 
-## 2. MALFORMED wins the theory verdict (own commit, `abb0f91`)
+## 2. MALFORMED wins the theory verdict (own commit, now `392c3ff`, was `abb0f91`)
 
 - Reproduced first: `theories/ill-dimensioned-example.json` (one law, `x = v*t + t`: a length plus a time) gave
   a `[MALFORMED] (contract)` finding under the headline `NOT_REFUTED`, exit code 0. Two tests failed on that.
@@ -187,7 +192,7 @@ Each is a `.txt` (stdout and stderr through one pipe, verbatim) plus a `.json` s
 sha256 of the transcript, commit, git object ids of `lean`, `physverify`, the theory and the data file, Lean
 toolchain and version, Mathlib rev, Python and package versions, host, date).
 
-| file | commit it ran at | exit | verdict line (verbatim) |
+| file | commit it ran at (as the sidecar records it) | exit | verdict line (verbatim) |
 |---|---|---|---|
 | `theories/receipts/kepler-wrong-dimension.txt` | `abb0f910c62faf50da39d8e14c98db10b99f0b5b` | 1 | `## Kepler's third law with a² instead of a³: REFUTED` |
 | `theories/receipts/ill-dimensioned-example-before-malformed-fix.txt` | `c42b5bbafa632d0d011395ab90722b755d6f5f41` (parent of the fix) | 0 | `## Position as v t + t (adds a length to a time): NOT_REFUTED` |
@@ -202,6 +207,9 @@ and the law against the Earth box).
 Tests:
 - fast: the "after" transcript is byte for byte what the CLI prints now, with the same exit code; the "before"
   one differs from it in the verdict word only; the two sidecars differ in the `physverify` tree only;
+- fast: the sidecars' git object ids are those of one commit on HEAD's history (the one that changed the
+  judge, now `392c3ff`) for the "after" and kepler runs, and of its parent for the "before" run. This is the
+  rebase-safe link; the old hashes in the sidecars are no longer on the branch;
 - fast: the kepler transcript's findings carry the tool, guarantee, claim and assumptions of the obligations
   the judge builds now (Lean stubbed out, so statuses are not compared there);
 - `tests/test_lean.py::test_kepler_wrong_dimension_transcript_is_what_the_cli_prints_now`: the whole kepler
@@ -246,14 +254,17 @@ above). No file under `benchmark/outside_v3/` or any other benchmark directory c
 
 ## Commits (oldest first)
 
-- `c42b5bb` theories/ill-dimensioned-example.json
-- `abb0f91` judge: MALFORMED wins the verdict; CLI exits 3; tests; README sentence
-- `991f974` tvd_monotone_class in Lean per spec (statement, planner proof, tests, measure_lean class units)
-- `b1e72ad` judge transcripts as receipts, `tools/judge_receipt.py`, tests, README paragraph
-- `69d6e1c` measured store `lean_measured_991f974.json`; main store bumped; v3 sentence and keys; test renamed
-- `61fa679` numbers.tex regenerated
-- `e14ea21` README: the monotone_class row in the table of Lean statements
-- (this report)
+- `3fa9c2c` theories/ill-dimensioned-example.json
+- `392c3ff` judge: MALFORMED wins the verdict; CLI exits 3; tests; README sentence
+- `0830584` tvd_monotone_class in Lean per spec (statement, planner proof, tests, measure_lean class units)
+- `5accd29` judge transcripts as receipts, `tools/judge_receipt.py`, tests, README paragraph
+- `e20d48a` measured store `lean_measured_991f974.json`; main store bumped; v3 sentence and keys; test renamed
+- `a20b4b7` numbers.tex regenerated
+- `c66c5e9` README: the monotone_class row in the table of Lean statements
+- `86141aa` this report (first version)
+- `d2a6c37` receipts: the test that ties the transcripts to history by object ids
+- `4cb98de` numbers.tex: data commit after the rebase (only `data.commit` moved, to `e20d48a`)
+- (this report, final)
 
 Files changed: `physverify/judge.py`, `physverify/__main__.py`, `physverify/schemes/{lean_cert,lean_planner,
 harten_class}.py`, `papers/scheme-claims/{measure_lean.py,paper_numbers.py,main.tex,numbers.tex,
@@ -262,11 +273,10 @@ lean_measured_991f974.json}`, `tests/{test_fast,test_harten_class,test_lean,test
 
 ## Test results
 
-- Merge gate, `uv run pytest -q tests/ --ignore=tests/test_lean.py`, on the tree with every code, store and
-  paper commit (`61fa679`): **1235 passed, 1 skipped** (27 min; the machine was shared). After it only
-  `README.md` (one table row) and this report changed; the three test files that read the README
-  (`test_claimkinds`, `test_conserved_receipt`, and `test_fast` / `test_harten_class` for good measure) were
-  re-run after that edit: 79 passed.
+- Merge gate, `uv run pytest -q tests/ --ignore=tests/test_lean.py`, on the final tree rebased onto main
+  `557dc0e` (at `4cb98de`; only this report changed after it): **1240 passed, 1 skipped** (18 min). Before
+  the rebase the same suite gave 1235 passed, 1 skipped; the difference is main's bench v4 schema tests and
+  the receipt-history test.
 - Lean, against lean-build (`PHYSVERIFY_LEAN=vm`), `tests/test_lean.py -k "monotone_class or
   kepler_wrong_dimension or false_theories_refuted or harten_builds"`: **10 passed, 1 failed**. Passed:
   `test_monotone_class_replays_in_lean`, the three `test_monotone_class_wrong_certificate_is_rejected` cases,
@@ -286,9 +296,13 @@ lean_measured_991f974.json}`, `tests/{test_fast,test_harten_class,test_lean,test
    so I left it; it needs a decision.
 2. **Exit code.** A MALFORMED report now exits 3 (it exited 0). That follows the existing code for a theory file
    that does not load, but it is a behaviour change beyond the headline; say if 0 should be kept.
-3. **Receipt commits and a rebase.** The sidecars name commits `c42b5bb` and `abb0f91`. If the branch is rebased
-   before the merge those hashes become unreachable; the git object ids in `trees` stay valid (same convention
-   as the measured stores). Main had not moved when I finished, so a fast-forward keeps them.
+3. **Receipt commits and the rebase.** The sidecars name commits `c42b5bb` and `abb0f91`, which the rebase
+   replaced (`3fa9c2c`, `392c3ff`). I did not re-run the transcripts to refresh a hash that another rebase
+   would stale again; the git object ids in `trees` are what ties them to history, and
+   `tests/test_fast.py::test_transcripts_are_tied_to_history_by_their_trees` checks it. The store's name and
+   `commit` (`991f974`) are in the same position, as its convention allows (`commit_with_key`). If you want
+   the blog post to quote a reachable hash, quote `392c3ff` (after) and `3fa9c2c` (before), valid as long as
+   main does not move again before the merge.
 4. **My mistakes on the way, none affecting a result.**
    - Two VM sessions overlapped once: the first one's exit released the lease and stopped lean-build under the
      second, which then waited and completed after a restart. The receipts in the repository are from a later
