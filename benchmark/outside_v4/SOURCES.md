@@ -37,6 +37,40 @@ collection (`pending` / `done`) so an interrupted run can continue from the next
 
 10 sampled sources: 8 `paper`, 2 `notes`.
 
+## Read for the known-false set only (not sampled for `items.jsonl`)
+
+Added after the sampled sources were collected. The refutation is cited inside the `known_false.jsonl` row; only the
+original carries a `source_id`.
+
+| id | type | topic | citation | URL read | accessed | status | notes |
+|---|---|---|---|---|---|---|---|
+| `kurganov_noelle_petrova_2001_cu` | paper | central-upwind schemes, local speeds of propagation, systems | A. Kurganov, S. Noelle and G. Petrova, *Semidiscrete central-upwind schemes for hyperbolic conservation laws and Hamilton–Jacobi equations*, SIAM J. Sci. Comput. 23 (2001) 707–740. | https://www.math.umd.edu/~tadmor/centpack/publications/files/Kur-Noe-Ptr_semidiscrete_CU_SISC2001-centpack.pdf | yes | done | Publisher PDF on a coauthor's site. A different work from the v2 source `kurganov_tadmor_2000_central`. |
+| (refutation) | paper | maximum wave speed in the Euler Riemann problem | J.-L. Guermond and B. Popov, *Fast estimation from above of the maximum wave speed in the Riemann problem for the Euler equations*, arXiv:1511.02756v2; published in J. Comput. Phys. 321 (2016). | https://arxiv.org/pdf/1511.02756v2 | yes | read | A different work from the v2 source `guermond_popov_2016_invariant_domains`. |
+
+### Where we looked for published refutations (fewer than the 3–5 aimed for)
+
+Only one pair was confirmed with both texts read and the refuted claim actually printed in the original. Candidates
+checked and rejected:
+
+- Badsi, Berthon and Martaud, SMAI-JCM erratum (2023, https://smai-jcm.centre-mersenne.org/item/10.5802/smai-jcm.103.pdf)
+  to their SMAI-JCM paper (https://smai-jcm.centre-mersenne.org/item/10.5802/smai-jcm.94.pdf); both opened. The
+  erratum says Lemma 4.3 is "wrong", but what it refutes is a step of the proof; the printed lemma (a constant C
+  depending on the sequence) holds for every nonzero compactly supported sequence when 0 is in the state set and is
+  vacuous otherwise, so no printed claim is shown false.
+- Sun and Shu (2017), RK4 not strongly stable (https://intlpress.com/site/pub/files/_fulltext/journals/amsa/2017/0002/0002/AMSA-2017-0002-0002-a003.pdf),
+  and Tadmor (2002, https://math.umd.edu/~tadmor/pub/linear-stability/Tadmor.SIAM-02.pdf); both opened. The earlier
+  work left the fourth-order case as an open question, so nothing printed is refuted.
+- Ranocha, arXiv:1811.11601, strong stability of SSP methods for nonlinear operators; opened. It targets no printed
+  claim.
+- Abgrall and Karni (2010), comment on path-conservative schemes (https://www.math.u-bordeaux.fr/~rabgrall/mes_papiers/JCP_229_8_2010.pdf);
+  opened. The Lax–Wendroff-type statement it addresses was published as a conjecture.
+- Delestre et al. (arXiv:1206.4986), limitation of hydrostatic reconstruction; opened. It shows large errors in a
+  regime but contradicts no printed theorem.
+- A helper search also rejected: WENO-NS accuracy claims (the later counterexample lies outside the claim's
+  hypotheses; both paywalled); AUSM+ "carbuncle-free" (claim is numerical only; no open refutation); Lax–Friedrichs
+  positivity for MHD (earlier works only presumed it); Kurganov–Petrova 2007, Kolb 2014, Breuß 2004 (no printed claim
+  contradicted).
+
 ## Dropped or not selected
 
 | candidate | reason |
