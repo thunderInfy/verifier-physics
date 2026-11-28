@@ -1,0 +1,3 @@
+{"name": "Position as v t + t (adds a length to a time)", "framework": "newtonian-mechanics",
+ "symbols": {"x": {"dim": "L"}, "t": {"dim": "T"}, "v": {"dim": "L T^-1"}},
+ "laws": [{"name": "position", "lhs": "x", "rhs": "v*t + t"}]}
