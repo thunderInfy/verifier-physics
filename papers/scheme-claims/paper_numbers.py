@@ -1194,6 +1194,19 @@ def lean_current() -> dict:
         if reg:
             r = reg["theorems"].values()
             out[f"{name}: registry meanings accepted"] = f"{sum(t['status'] == 'accepted' for t in r)}/{len(r)}"
+        # the reconstruction order claims (physverify/reconstruction_lean.py), measured since the main store of
+        # this file: coefficient identities, labelled "coefficient identities Lean-checked", not "proven (Lean)"
+        rec = [s for s in store["specs"].values() if s["kind"] == "reconstruction"]
+        if rec:
+            hs = {h for s in rec for _, h in s["theorems"]}
+            claims = [c for s in rec for c in s["claims"] if c["claim"] == "reconstruction_order_p"]
+            decided = [c for c in claims if c["verdict"] in ("VERIFIED", "REFUTED")]
+            out[f"{name}: reconstruction specs"] = str(len(rec))
+            out[f"{name}: reconstruction theorems"] = str(len(hs))
+            out[f"{name}: reconstruction accepted"] = str(sum(store["theorems"][h]["status"] == "accepted" for h in hs))
+            out[f"{name}: reconstruction order claims decided"] = str(len(decided))
+            out[f"{name}: reconstruction order claims labelled"] = str(
+                sum(c.get("guarantee") == "coefficient identities Lean-checked" for c in decided))
     return out
 
 
@@ -1424,6 +1437,11 @@ NUMBERS = {
     "lean.main.theorems": ("lean_current", "main: theorems"),
     "lean.main.accepted": ("lean_current", "main: accepted"),
     "lean.main.registry": ("lean_current", "main: registry meanings accepted"),
+    "lean.main.recon.specs": ("lean_current", "main: reconstruction specs"),
+    "lean.main.recon.theorems": ("lean_current", "main: reconstruction theorems"),
+    "lean.main.recon.accepted": ("lean_current", "main: reconstruction accepted"),
+    "lean.main.recon.decided": ("lean_current", "main: reconstruction order claims decided"),
+    "lean.main.recon.labelled": ("lean_current", "main: reconstruction order claims labelled"),
     "lean.fixed.commit": ("lean_current", "fixed: file commit"),
     "lean.fixed.theorems": ("lean_current", "fixed: theorems"),
     "lean.fixed.accepted": ("lean_current", "fixed: accepted"),

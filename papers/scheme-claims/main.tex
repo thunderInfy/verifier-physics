@@ -784,6 +784,20 @@ on the same machine (\rn{lean.main.machine}), has
 \rn{lean.main.accepted} accepted, and
 \rn{lean.main.registry} meaning theorems of the claim-kind registry on the standard
 axioms only.\repro{tests/test_paper_numbers.py::test_lean_measurement_covers_every_meaning_theorem_of_the_registry}
+Two of those are new to the reconstruction layer: the weak sign property of ENO interpolation of orders 1--3
+(either tie rule, all data), and the convex-combination step behind \code{cell\_average\_max\_principle}.
+The same store also replays the order verdicts of \code{benchmark/reconstruction/}
+(\code{physverify/reconstruction\_lean.py}). For each \V{} claim and sign branch, Lean checks by \code{ring},
+starting from the spec's candidates, linear weights and indicators, that the coefficients of the cleared
+numerator below the claimed order vanish for every Taylor jet, that each $\epsilon + \beta_k$ has the order the
+check found, and that the denominator's leading term is the polynomial the check showed positive. For each \R{}
+claim it checks the refuting coefficient at the witness's jet, by \code{norm\_num}. On the
+\rn{lean.main.recon.specs} order specs that is \rn{lean.main.recon.theorems} theorems,
+\rn{lean.main.recon.accepted} accepted, and \rn{lean.main.recon.labelled} of the
+\rn{lean.main.recon.decided} decided order claims carry the label ``coefficient identities Lean-checked''.
+That label is weaker than ``proven (Lean)'', and \code{reconstruction\_order\_p} keeps no meaning theorem:
+the series model and the clearing of the weights, the truncation of the jet, positivity by form and the
+WENO-Z sign branches stay in exact Python. None of this enters the pinned numbers above.
 Not yet replayed, so these verdicts keep the exact-Python
 label: consistency of a flux recovered from an update (no spec in the corpus needs it), the cells of the
 five-point monotonicity check (nothing in the corpus is \V{} there), the entropy check's \V{} cells,
@@ -1732,7 +1746,8 @@ benchmark, \rn{outsidelean.label} of the
 \rn{outsidelean.decided} decided dev readings carry a Lean label
 (\rn{outsidelean.percell} of them per cell);
 \rn{outsidelean.pythononly} rest on claim kinds checked in Python only
-(reconstruction order, the scaling limiter, ENO), which have no Lean statement.
+(reconstruction order, the scaling limiter, ENO), which have no Lean statement in that run (the
+order claims of our own reconstruction specs are replayed on main, Section~\ref{sec:certs}; the dev readings are not).
 Only \rn{benchlean.meaning} of the \rn{benchlean.decisive} verdicts rest
 entirely on claim kinds with a meaning theorem. For the rest, even a Lean-labelled verdict says that a
 certificate is correct, while the step from the certificate to the claim's English gloss is ours.

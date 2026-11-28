@@ -393,6 +393,8 @@ def _weights(R: dict, jet: Jet, shift: int, n: int, eps, pivot: int, notes: list
             raise Unknown("the linear weights sum to 0")
         return [sconst(d, n, nv) for d in R["d"]], sconst(sum(R["d"]), n, nv)
     B, Bt, es = _indicators(R, jet, shift, n, eps, pivot, notes)
+    if ctx is not None:
+        ctx.setdefault("es", {})[shift] = es
     q = R["power"]
     powers = [spow(b, q, n, nv) for b in Bt]
     if R["kind"] == "z":
@@ -532,8 +534,11 @@ def _branch_label(R: dict, sig: tuple) -> str:
                      for g, at in zip(sig, ("x_{i+1/2}", "x_{i-1/2}")))
 
 
-def decide(R: dict, C: dict) -> dict:
-    """The verdict of one claim on one parsed reconstruction (see the module docstring)."""
+def decide(R: dict, C: dict, record: dict | None = None) -> dict:
+    """The verdict of one claim on one parsed reconstruction (see the module docstring). `record`, if given,
+    receives what the decision rested on, for the Lean replay (physverify/reconstruction_lean.py): L, the
+    orders e_k of eps + beta_k per stencil shift, and per sign branch the leading terms D(0) of the weight
+    denominators."""
     p, form, ncp, eps = C["p"], C["form"], C["ncp"], C["eps"]
     if R["kind"] != "linear" and eps == "missing":
         raise ValueError(f"a {R['kind']} claim must name its eps scaling ('0' or {{c, m}})")
@@ -561,6 +566,8 @@ def decide(R: dict, C: dict) -> dict:
             cap = max(e.cap, cap + L)
         except Unknown as e:
             return {"verdict": UNKNOWN, "reason": str(e)}
+    if record is not None:
+        record.update(L=L, es=ctx.get("es", {}), branches=[(sig, [D[0] for D in Ds]) for sig, _, Ds in branches])
     shift = 0 if form == "point" else 1  # E = N / D or N / (dx D+ D-)
     orders = []
     for _, N, _ in branches:

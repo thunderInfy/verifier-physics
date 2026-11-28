@@ -1707,6 +1707,22 @@ the zero polynomial; no jet is sampled. REFUTED gives a rational jet, the order 
 coefficient. Tests re-check every REFUTED witness, and every eps = 0 VERIFIED row on sampled jets, by evaluating
 the formulas directly at rational dx.
 
+**Lean replay of the coefficient identities** (`physverify/reconstruction_lean.py`, judge;
+`physverify/reconstruction_planner.py`, planner; `lean/PhysVerify/Recon.lean`). A statement writes the stencil values,
+the target and eps as lists of Taylor coefficients in t = dx^(1/L) (`Recon.add`, `sub`, `scale`, `mul`: truncated
+power series), builds every quantity from the spec's own q_k, d_k and beta_k with the checker's clearing of the
+weights (B_k = eps + beta_k = t^e_k Bt_k, the cleared numerators and denominator, WENO-Z's tau in one sign branch,
+WENO-M's mapped weights), and states the result. VERIFIED, one theorem per sign branch: every coefficient of the
+numerator below dx^p (dx^(p+1) for the difference) is 0 for all real jets, each B_k (and tau) has the order the
+check found, and the denominator's leading term is the polynomial the check showed positive. REFUTED: at the
+witness's jet, the numerator's first non-zero coefficient over the denominators' (positive) leading terms is the
+stated rational. The planner supplies only intermediate values; every product is checked by `ring` (VERIFIED) or
+`norm_num` (REFUTED). What stays in exact Python: the series model and the clearing (that these lists are the
+expansions of R - T and of the weights), the truncation argument, positivity by form, the WENO-Z sign branches
+and the WENO-M conditions. So the label is "coefficient identities Lean-checked", not "proven (Lean)", and
+`reconstruction_order_p` keeps no meaning theorem. The measured run on main (`papers/scheme-claims/measure_lean.py`,
+kind `reconstruction`) covers the order specs of `benchmark/reconstruction/`; see the paper's numbers.
+
 `uv run python -m physverify.reconstruction` runs `benchmark/reconstruction/` (70 claims, expected verdicts
 committed before the checker supported them: 43 for v1, 27 WENO-Z/M rows for v2; all 70 agree, including the 7
 marked unsure). Leading orders for WENO5-JS (Jiang–Shu indicators), flux
@@ -1793,6 +1809,17 @@ non-strict linear inequalities, decided by Fourier–Motzkin elimination over th
 a rational solution, re-checked by recomputing the ENO choices directly. Results: the sign property holds for
 k = 1, 2, 3 with either tie rule and fails for the linear stencils {i-1, i} and {i-1, i, i+1}. The exact supremum
 of J / D is 1, 2 and 7/2 for k = 1, 2, 3 (7/2 is our computed maximum, not a published constant). k >= 4 is UNKNOWN: 4^6 branch pairs, and the elimination takes minutes.
+
+Both kinds have a Lean meaning theorem (`lean/PhysVerify/Recon.lean`), on the standard axioms.
+`PhysVerify.Eno.eno_sign_meaning` proves the weak sign property itself for ENO of orders 1, 2 and 3 with either tie
+rule, over all data in any linearly ordered field (the interpolants written out, a case split over the stencil
+choices, `linarith` per case; `tests/test_eno_lean_defs.py` checks the Lean interpolants against `eno.py`). It is
+the claim, not a replay of the elimination: the fixed-stencil specs (REFUTED) are not covered, nor is the ratio
+bound. Choosing the stencil on a tie by either side would be false at order 3 (data w = (0, -3/4, 0, 1/4, 1, 0)
+from w_{i-2}), which is why the theorem follows the tie rule. `PhysVerify.CellAverage.cell_average_max_principle_meaning`
+states what VERIFIED rests on: a combination sum_i mu_i H_i with mu_i >= 0 and sum_i mu_i = 1 of values in
+[m, M] is in [m, M]. That the update is that combination, and that the mu_i(lam) are >= 0 on the range, stays the
+exact Python check.
 
 ### The scaling limiter
 
@@ -1982,8 +2009,8 @@ Params gives where each layer reads a parameter (see `params` in the module docs
 | `update_conserves` | the explicit update map z' = Phi(z) conserves J exactly (for a straight-line kernel, Phi is exec prog, run by Lean: kernel_conserves_meaning) | for all z in D: J(Phi(z)) = J(z); so along every orbit in D, J(z_N) = J(z_0) | variational | none | `update_conserves_meaning` |
 | `update_conserves_order_p` | the explicit update map (or kernel) conserves J to order at least p, per step: the drift of one step is O(h^{p+1}); nothing is claimed about orbits over a time T | for all z in D: J(Phi(z)) - J(z) = h^{p+1} R(z, h) with R a polynomial, so \|J(Phi(z)) - J(z)\| <= M h^{p+1} wherever \|R\| <= M (on every compact set some M works) | variational | p: `claims[].p` | `update_order_meaning` |
 | `reconstruction_order_p` | a WENO-type reconstruction (or its conservative difference) is accurate to order at least p, in the stated regime (f' != 0, or a critical point of order n_cp) and for the stated eps = c dx^m | for every smooth f in the regime: reconstruction - exact value = O(dx^p) (form point), or the difference of the errors at x_{i+1/2} and x_{i-1/2}, over dx, = O(dx^p) (form flux_difference); at least p | reconstruction | p: `claims[].p`; form: `claims[].form?`; regime: `claims[].regime`; n_cp: `claims[].n_cp?`; eps: `claims[].eps?` | gloss only |
-| `cell_average_max_principle` | one cell-average step fed by polynomials of degree <= k keeps the new average in [m, M] whenever the stated point values (or other linear functionals) of the polynomials lie in [m, M] | for every lam = dt/dx in the claimed range, all polynomials of degree <= k per cell and all m <= M: every hypothesis in [m, M] => the updated average in [m, M] | reconstruction | lam: `claims[].lam` | gloss only |
-| `eno_sign_property` | the jump of an ENO interpolation of point values at x_{i+1/2} has the sign of w_{i+1} - w_i (weak form: zero allowed, and zero where the difference is zero) | for all real data w: (w^-_{i+1} - w^+_i)(w_{i+1} - w_i) >= 0, and w^-_{i+1} = w^+_i where w_{i+1} = w_i | reconstruction | none | gloss only |
+| `cell_average_max_principle` | one cell-average step fed by polynomials of degree <= k keeps the new average in [m, M] whenever the stated point values (or other linear functionals) of the polynomials lie in [m, M] | for every lam = dt/dx in the claimed range, all polynomials of degree <= k per cell and all m <= M: every hypothesis in [m, M] => the updated average in [m, M] | reconstruction | lam: `claims[].lam` | `cell_average_max_principle_meaning` |
+| `eno_sign_property` | the jump of an ENO interpolation of point values at x_{i+1/2} has the sign of w_{i+1} - w_i (weak form: zero allowed, and zero where the difference is zero) | for all real data w: (w^-_{i+1} - w^+_i)(w_{i+1} - w_i) >= 0, and w^-_{i+1} = w^+_i where w_{i+1} = w_i | reconstruction | none | `eno_sign_meaning` |
 | `eno_jump_ratio_at_most` | the jump of an ENO interpolation of point values is at most c times the jump of the data | for all real data w with w_{i+1} != w_i: (w^-_{i+1} - w^+_i) / (w_{i+1} - w_i) <= c | reconstruction | c: `claims[].c` | gloss only |
 | `limiter_keeps_average` | the scaling limiter p~ = c + theta (p - c) keeps the cell average of a polynomial of degree <= k | for all polynomials p of degree <= k on the cell and all m <= M (c in [m, M] if assumed): avg(p~) = avg(p) | reconstruction | average_in_bounds: `claims[].average_in_bounds?` | gloss only |
 | `limiter_bounds` | the scaling limiter puts p~ in [m, M] at the stated points (or on the whole cell) | for all polynomials p of degree <= k and all m <= M (ubar in [m, M] if assumed): m <= p~(y) <= M for every y in `on` | reconstruction | on: `claims[].on`; average_in_bounds: `claims[].average_in_bounds?` | gloss only |

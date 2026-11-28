@@ -48,7 +48,8 @@ WORK = ROOT / "lean" / "build_certs" / "measure"
 # what a theorem's text and its fate depend on: the Lean project (toolchain and Mathlib rev included), the
 # judges and planners that write the statements and proofs, and the checks whose witnesses the planners use
 KEY_PATHS = ("lean", "physverify/lean_backend.py", "physverify/schemes", "physverify/tools", "physverify/variational.py",
-             "physverify/kernel.py", "physverify/expr.py", "physverify/derivation.py")
+             "physverify/kernel.py", "physverify/expr.py", "physverify/derivation.py", "physverify/reconstruction.py",
+             "physverify/reconstruction_lean.py", "physverify/reconstruction_planner.py")
 HOST = {"name": "lean-build", "machine": "GCP e2-standard-8", "cpus": 8, "ram_gb": 32}   # unless host.json says
 LIMIT_S = 1200          # per theorem; the README's warm full pass is about 1 s per theorem
 RETRY_S = 3600          # one retry, for the superbee TVD theorem only
@@ -59,24 +60,29 @@ def _git(*args: str) -> str:
     return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
 
 
-def lean_key(rev: str = "HEAD") -> dict:
-    """Git object ids of KEY_PATHS at `rev`, with the Lean toolchain and the Mathlib rev spelled out."""
+def lean_key(rev: str = "HEAD", paths: tuple = KEY_PATHS) -> dict:
+    """Git object ids of `paths` (KEY_PATHS) at `rev`, with the Lean toolchain and the Mathlib rev spelled out."""
     manifest = json.loads(_git("show", f"{rev}:lean/lake-manifest.json"))
     mathlib = next(p["rev"] for p in manifest["packages"] if p["name"] == "mathlib")
     return {"lean_toolchain": _git("show", f"{rev}:lean/lean-toolchain"), "mathlib_rev": mathlib,
-            "trees": {p: _git("rev-parse", f"{rev}:{p}") for p in KEY_PATHS}}
+            "trees": {p: _git("rev-parse", f"{rev}:{p}") for p in paths}}
 
 
 def commit_with_key(key: dict, rev: str = "HEAD", cap: int = 300) -> str | None:
     """The commit on `rev`'s first-parent history where the code a store measured (its key's trees) begins:
-    the oldest commit of the run of commits whose KEY_PATHS trees are exactly key["trees"], or None. A rebase
-    keeps the trees of unchanged code, so a store collected on a branch is found again on main after the merge
-    (its `commit` may then be unreachable; `file_commit` only names the file). Cheap: only the commits that
-    touch KEY_PATHS (at most `cap`) are compared, each with one rev-parse."""
-    for c in _git("log", "--first-parent", f"-n{cap}", "--format=%H", rev, "--", *KEY_PATHS).split():
-        trees = dict(zip(KEY_PATHS, _git("rev-parse", *(f"{c}:{p}" for p in KEY_PATHS)).split()))
+    the oldest commit of the run of commits whose key paths have exactly key["trees"], or None. The paths are
+    the store's own (KEY_PATHS when it was collected; reconstruction's files joined later). A rebase keeps the
+    trees of unchanged code, so a store collected on a branch is found again on main after the merge (its
+    `commit` may then be unreachable; `file_commit` only names the file). Cheap: only the commits that touch
+    those paths (at most `cap`) are compared, each with one rev-parse."""
+    paths = tuple(key["trees"])
+    for c in _git("log", "--first-parent", f"-n{cap}", "--format=%H", rev, "--", *paths).split():
+        try:
+            trees = dict(zip(paths, _git("rev-parse", *(f"{c}:{p}" for p in paths)).split()))
+        except subprocess.CalledProcessError:       # a path not there yet: older than the store's code
+            continue
         if trees == key["trees"]:
-            return c if lean_key(c) == key else None
+            return c if lean_key(c, paths) == key else None
     return None
 
 
@@ -217,6 +223,19 @@ def units() -> list[tuple[str, str, object]]:
     for d in ("variational", "kernels"):
         for p in sorted((ROOT / "benchmark" / d).glob("*.json")):
             out.append((str(p.relative_to(ROOT)), d, judged(p)))
+
+    def recon(path):
+        def go():
+            from physverify import reconstruction, reconstruction_lean
+            spec = json.loads(path.read_text())
+            results = reconstruction.check(spec)["claims"]
+            reconstruction_lean.certify([(spec, results)])
+            return {"claims": [{k: r[k] for k in ("claim", "verdict", "guarantee", "lean") if k in r} for r in results]}
+        return go
+
+    # the order claims (reconstruction_order_p): coefficient identities, physverify/reconstruction_lean.py
+    for p in sorted((ROOT / "benchmark" / "reconstruction").glob("*.json")):
+        out.append((str(p.relative_to(ROOT)), "reconstruction", recon(p)))
     return out
 
 

@@ -277,7 +277,8 @@ def test_lean_measurements_match_their_commits():
         assert c is not None, f"{p.name}: no commit on HEAD's first-parent history has the code it measured"
         assert git("merge-base", "--is-ancestor", c, "HEAD") == 0, (p.name, c)
         if git("merge-base", "--is-ancestor", store["file_commit"], "HEAD") == 0:
-            assert ml.lean_key(store["file_commit"]) == store["key"], (p.name, "file_commit has other code")
+            assert ml.lean_key(store["file_commit"], tuple(store["key"]["trees"])) == store["key"], \
+                (p.name, "file_commit has other code")
         assert all(s["key"] == store["key"] for s in store["specs"].values()), p.name
         assert {"name", "machine", "cpus", "ram_gb"} <= set(store["host"]), p.name
         used = {h for s in store["specs"].values() for _, h in s["theorems"]}
