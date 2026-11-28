@@ -42,7 +42,8 @@ named after: no Lean theorem relates the lists to E as a function of dx); the tr
 enters only with t^(nL), so the jet of degree K decides the coefficients computed for every smooth f);
 positivity by form of D0 and of each Bt_k(0); for WENO-Z the sign branches (|beta_i - beta_j| = sigma
 (beta_i - beta_j) for small dx, and that the branches cover every f); for WENO-M A_k(0) >= 0 and
-0 < d_k < 4/5; for a refutation, that the jet lies in its branch. The guarantee is therefore LABEL, never
+0 < d_k < 4/5; for a refutation, that the jet lies in its branch. A claim whose weight denominators exceed
+MAX_TERMS monomials is not stated (one, see there). The guarantee is therefore LABEL, never
 "proven (Lean)": the claim kind keeps no Lean meaning theorem (physverify/claimkinds.py).
 """
 
@@ -61,6 +62,10 @@ LABEL = "coefficient identities Lean-checked"
 MODULE = "PhysVerify.Recon"
 PREAMBLE = "set_option linter.all false\nset_option maxHeartbeats 40000000"
 CLAIM = "reconstruction_order_p"
+# Not stated above this many monomials in a branch's weight denominators (the check's own series): Lean's `ring`
+# needs about 30 GB for the one claim beyond it (WENO-M, difference, n_cp = 1, eps = dx^4: 1168 monomials; the
+# next largest has 196), more than the Lean machine has. Such a claim keeps its exact-Python label.
+MAX_TERMS = 500
 
 
 class Unsupported(Exception):
@@ -262,6 +267,9 @@ def obligations(rec: dict, claim: dict, result: dict, tag: str, planner=None) ->
     record: dict = {}
     if R.decide(Rc, C, record) != result:
         raise Unsupported("the decision does not replay")      # not expected: decide is deterministic
+    if record["terms"] > MAX_TERMS:
+        raise Unsupported(f"the weight denominators have {record['terms']} monomials, more than the {MAX_TERMS} "
+                          "we state (beyond the Lean machine's memory for `ring`)")
     L, p, diff = record["L"], C["p"], C["form"] == "flux_difference"
     shifts = (0, -1) if diff else (0,)
     es = {sh: record["es"].get(sh, []) for sh in shifts}

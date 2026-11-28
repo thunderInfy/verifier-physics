@@ -567,7 +567,8 @@ def decide(R: dict, C: dict, record: dict | None = None) -> dict:
         except Unknown as e:
             return {"verdict": UNKNOWN, "reason": str(e)}
     if record is not None:
-        record.update(L=L, es=ctx.get("es", {}), branches=[(sig, [D[0] for D in Ds]) for sig, _, Ds in branches])
+        record.update(L=L, es=ctx.get("es", {}), branches=[(sig, [D[0] for D in Ds]) for sig, _, Ds in branches],
+                      terms=max(sum(len(c) for D in Ds for c in D) for _, _, Ds in branches))
     shift = 0 if form == "point" else 1  # E = N / D or N / (dx D+ D-)
     orders = []
     for _, N, _ in branches:

@@ -7,8 +7,10 @@ come from lean_measured_b2cafbe.json (PAPER_STORE), the run at the heldout pin; 
 Lean key is the same.
 
 Every spec the paper's numbers draw on is run through the checker's own Lean path: `lean_cert.certify`
-for the scheme specs (schemes/, our claims benchmark, the dev readings of the outside benchmark) and
-`variational.judge_file` for the update-map, variational and kernel files. Nothing here states a theorem
+for the scheme specs (schemes/, our claims benchmark, the dev readings of the outside benchmark),
+`variational.judge_file` for the update-map, variational and kernel files, and `reconstruction_lean.certify` for
+the order specs of benchmark/reconstruction/ (kind "reconstruction": coefficient identities, whose label is not
+"proven (Lean)"; the outside benchmark's reconstruction readings are not replayed). Nothing here states a theorem
 or decides a label: inside `Replay`, `lean_backend.check_batch` is split into one file per theorem
 (the real `check_batch` on a one-item list, so each theorem is attributed exactly as in a batch), and
 `lean_backend._run`, the one place Lean is called, answers from the store. A theorem not in the store

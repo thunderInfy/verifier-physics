@@ -37,9 +37,16 @@ def _obligations(name, j, planner):
     return r, RL.obligations(s["reconstruction"], s["claims"][j], r, "t", planner)
 
 
+TOO_LARGE = {("weno5-m-fd", 4)}       # weight denominators above RL.MAX_TERMS monomials: not stated
+
+
 @pytest.mark.parametrize("name,j", CASES)
 def test_order_verdict_is_stated_and_the_planner_meets_it(name, j):
     Spy.plans = []
+    if (name, j) in TOO_LARGE:
+        with pytest.raises(RL.Unsupported, match="monomials"):
+            _obligations(name, j, Spy)
+        return
     r, obs = _obligations(name, j, Spy)
     if r["verdict"] not in (R.VERIFIED, R.REFUTED):
         assert obs == []
@@ -48,7 +55,7 @@ def test_order_verdict_is_stated_and_the_planner_meets_it(name, j):
     if r["verdict"] == R.REFUTED:
         assert len(obs) == 1
     for (kind, plan), (_, stmt, _) in zip(Spy.plans, obs):
-        env, _ = RP.values(plan)
+        env = RP.values(plan)[0]
         N = env["N"][0]
         for _, t in plan["defs"]:            # each `.tail` drops coefficients the statement says are 0
             if t[0] == "tail":
