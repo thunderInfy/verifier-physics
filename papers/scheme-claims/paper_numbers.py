@@ -459,12 +459,16 @@ def _run_dev():
     return rd
 
 
+def _tally():
+    return _load_module(ROOT / "benchmark" / "tally.py", "pn_tally")
+
+
 def outside_dev() -> dict:
-    """The dev half of the outside benchmark (benchmark/outside/run_dev.py summary; about 5 s). The heldout
-    half is never run here."""
+    """The dev half of the outside benchmark (benchmark/outside/run_dev.py summary), scored by benchmark/tally.py
+    from the verdicts stored in dev_readings.json (tests/test_outside_dev.py checks that they are the checker's
+    now). The heldout half is never run here."""
     rd = _run_dev()
-    data, items = rd.load(), rd.dev_items()
-    rows = rd.evaluate(data, items, rd.run(data))
+    data, items, rows = _tally().dev_scored()
     s = rd.summary(rows)
     all_items = [json.loads(x) for x in (ROOT / "benchmark" / "outside" / "items.jsonl").read_text().splitlines()]
     out = {"items, all": str(len(all_items)), "sources, all": str(len({i["source_id"] for i in all_items})),
@@ -797,13 +801,16 @@ def _load_module(path: Path, name: str):
 def outside_heldout() -> dict:
     """The held-out half of the outside benchmark, scored once at the pin b2cafbe (benchmark/outside/
     heldout_verdicts.json, which HELDOUT_RESULTS.md renders; tests/test_outside_heldout.py checks the record).
-    Nothing is re-run: the frozen tallies are read as stored."""
+    Nothing is re-run: the counts are benchmark/tally.py's frozen rows, scored from the stored verdicts."""
     v = json.loads((ROOT / "benchmark" / "outside" / "heldout_verdicts.json").read_text())
     out = {"pin": v["pin"]["checker"][:7], "contaminated sources": ", ".join(v["contaminated"]),
            "contaminated items": str(len(v["contaminated_items"]))}
-    for row, t in v["headline"].items():
+    T = _tally()
+    rows = T.heldout_rows()
+    for s in T.HELDOUT_SETS:
+        c = _tally_counts(T.find(rows, set=s, rule="off"))
         for k in ("items", "stated", "readings", "decided_readings", "decided_fields", "match", "wrong", "spec_error"):
-            out[f"{row}: {k}"] = str(t[k])
+            out[f"{s}: {k}"] = str(c[k])
     a = v["agreement"]
     out["agreement: subset items"] = str(a["items"])
     out["agreement: same statable items"] = f"{a['same_statable_items']}/{a['items']}"
@@ -825,6 +832,15 @@ def outside_heldout() -> dict:
     return out
 
 
+def _tally_counts(row: dict) -> dict:
+    """A benchmark/tally.py row under the names of the scorers' own tallies (wrong counts BUG too, as theirs do)."""
+    o = row["outcomes"]
+    return {"items": row["items"], "stated": row["statable"], "readings": row["readings"],
+            "decided_readings": row["decided_readings"], "decided_fields": row["decided_fields"], "match": o["MATCH"],
+            "wrong": o["WRONG"] + o["BUG"], "spec_error": o["SPEC_ERROR"], "not_statable": o["NOT_STATABLE"],
+            "gap": o["GAP"], "unscored": o["UNSCORED"]}
+
+
 def _v2():
     return _load_module(ROOT / "benchmark" / "outside_v2" / "run_v2.py", "pn_run_v2")
 
@@ -834,13 +850,15 @@ def outside_v2() -> dict:
     verdicts_old.json; V2_RESULTS.md renders it): row P at NEW, clean / contaminated, per topic, the OLD -> NEW
     verdict differences, reader agreement, the SSP split and the exact errata checks. About 10 s."""
     from collections import Counter
-    R = _v2()
+    R, T = _v2(), _tally()
     v = R.compute()
     out = {"NEW": R.NEW[:7], "OLD": R.OLD[:7], "frozen": R.FROZEN}
-    for s in ("clean", "contaminated", "all"):
-        for k, x in v["headline"]["NEW/P"][s].items():
-            if not isinstance(x, dict):
-                out[f"{s}: {k}"] = str(x)
+    rows = T.v2_rows()
+    for s in T.V2_SETS:
+        out.update({f"{s}: {k}": str(x) for k, x in _tally_counts(
+            T.find(rows, pin=R.NEW, expected="P", set=s, rule="off")).items()})
+        for k in ("match_narrowed", "wrong_checker", "wrong_reading"):      # classifications, not outcomes: run_v2's
+            out[f"{s}: {k}"] = str(v["headline"]["NEW/P"][s][k])
     out["OLD/P = NEW/P"] = str(v["headline"]["OLD/P"] == v["headline"]["NEW/P"])
     out["OLD -> NEW verdicts compared"] = str(v["pin_diff"]["verdicts"])
     out["OLD -> NEW verdicts changed"] = str(len(v["pin_diff"]["components"]) + len(v["pin_diff"]["readings"]))
@@ -881,10 +899,13 @@ def outside_v2_posthoc() -> dict:
     kinds on the posthoc specs. Not a result: written after the frozen verdicts were seen."""
     P = _load_module(ROOT / "benchmark" / "outside_v2" / "posthoc.py", "pn_posthoc")
     n = P.narrowing()["P"]
-    out = {}
-    for variant in ("before", "unrecorded", "annotated"):
-        for k, x in n[variant].items():
-            out[f"{variant}: {k}"] = str(x)
+    T, out = _tally(), {}
+    rows = T.v2_rows()
+    for variant, rule in (("before", "off"), ("unrecorded", "on"), ("annotated", "on, annotated")):
+        c = _tally_counts(T.find(rows, pin=_v2().NEW, expected="P", set="all", rule=rule))
+        for k in ("match", "wrong", "gap", "unscored", "decided_fields"):
+            out[f"{variant}: {k}"] = str(c[k])
+        out[f"{variant}: match_narrowed"] = str(n[variant]["match_narrowed"])     # a classification: posthoc's
     for m, k in n["moves"].items():
         out[f"moved {m}"] = str(k)
     out["moved items"] = ", ".join(dict.fromkeys(m["id"] for m in n["moved"]))
@@ -1184,7 +1205,8 @@ def _numbers(outputs: dict | None = None) -> dict:
 CODE = ("physverify", "schemes", "data", "lean", "pyproject.toml", "uv.lock",
         *(str(p.relative_to(ROOT)) for p in [Path(__file__).resolve(), HERE / "measure_lean.py",
                                              *sorted(HERE.glob("lean_measured_*.json"))]))
-_OUTSIDE = ("benchmark/scheme-claims", "benchmark/outside", "benchmark/outside_v2", "benchmark/reconstruction")
+_OUTSIDE = ("benchmark/scheme-claims", "benchmark/outside", "benchmark/outside_v2", "benchmark/reconstruction",
+            "benchmark/tally.py")
 READS = {"bench_counts": ("benchmark/scheme-claims",), "bench_lean_labels": ("benchmark/scheme-claims",),
          **{fn: _OUTSIDE for fn in ("outside_dev", "outside_dev_first_run", "outside_naive_readings",
                                      "outside_lean_labels", "outside_heldout", "outside_v2", "outside_v2_posthoc")}}

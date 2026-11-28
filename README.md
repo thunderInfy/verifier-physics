@@ -1522,6 +1522,14 @@ theorem turns a refinement study into a proof). `GAPS.md` there ranks the gaps. 
 remaining ones are order of accuracy and entropy claims for nonlinear schemes, and stability claims
 that need a global parameter or a regime the spec cannot state.
 
+The outside benchmarks (`benchmark/outside`, dev and held-out halves, and `benchmark/outside_v2`) have one
+canonical tally: `uv run python benchmark/tally.py [--json]`. It prints every bench's score in the same shape
+(items, statable, decided, MATCH / WRONG / GAP / UNSCORED / SPEC_ERROR / NOT_STATABLE) per pin, expected-value row,
+item set and narrowing rule, labelled `frozen` or `post-hoc`, with the sha256 of each verdict and reading file. It
+re-scores the stored verdicts with the benches' own scorers and runs no checker. Quote it rather than counting
+by hand; `paper_numbers.py` reads its bench counts from it, and `tests/test_tally.py` checks it against the
+results files.
+
 ### Printed formulas: stated identities
 
 The other checks decide properties of a scheme. They say nothing about whether a formula a paper
