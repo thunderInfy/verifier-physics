@@ -126,4 +126,11 @@ readings and runs no checker.
 
 ## Readings commits
 
-(recorded by phase B)
+Recorded by phase B. Each is the last commit touching its file, and the file on main equals it byte for byte
+(asserted by `run_v3.frozen_errors()` and `tests/test_outside_v3_scores.py`):
+
+- `readings.json` (reader A1, all 69 items): `2fd0e96796370e47cc6e2036cd2c02ea6aec2cf9` (rebased from 8cbaacb).
+- `readings_a2.json` (reader A2, the 12 items of subset_a2.txt): `8eeef01de59b67598c91ad0dc173472838051098`
+  (rebased from 86179cc).
+
+Spec translation, label check and SENSITIVITY.json, before the first checker run: `0a6f383`.

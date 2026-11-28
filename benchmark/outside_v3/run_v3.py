@@ -785,7 +785,24 @@ CONFOUNDS = [
 
 
 # written after the first run; nothing here changes a score
-POSTHOC: list[str] = ["(to be written after the first run)"]
+POSTHOC = [
+    "Written after the first run, from its verdicts; nothing here changes a score or a rule.",
+    "",
+    "- Under rule 5, a reading with states_sentence false over a universal quantifier gives at most NOT_REFUTED "
+    "(GAP), so on v3 a sentence can be decided only by a reading that states it whole, or by an instance that is "
+    "REFUTED. Both of A1's readings are narrowed and universal, so the headline's 0 decided fields follow from the "
+    "readings' labels, not from the checker: its one named verdict (tvd_monotone_class on A1's class) is VERIFIED.",
+    "- `shu_am257_notes:02`'s instance verdict is UNKNOWN only because A1 put parts 1-3 (unformalized) in the same "
+    "reading as part 4; its formal component is VERIFIED. A reading per part would give part 4 the same instance "
+    "verdict as `:09`, and still NOT_REFUTED at sentence level.",
+    "- The 'flux f' parameter of A2's `shu_am257_notes:04` reading is not in the item's quantified_over, so rule 5 "
+    "gives UNKNOWN for it. Had it been taken as universal, the sentence verdict would come from an instance verdict "
+    "of NOT_REFUTED, which does not decide either. A collector field naming every quantified parameter would remove "
+    "this judgment.",
+    "- The class kinds decide TVD only. Most AM257 sentences A1 left unformalized are class theorems about order "
+    "bounds, entropy inequalities or monotonicity preservation, which no kind states (the coverage per property "
+    "tag above).",
+]
 
 
 def _table(head: list[str], rows: list[list]) -> list[str]:
@@ -852,7 +869,7 @@ def render(v: dict | None = None) -> str:
          f"{_phrase(n['without_yee'])}.", "",
          f"**Without the {v['sensitivity_hits']['without_oc']['items']} `{OC}` items (cited from memory before the "
          f"freeze, never read): {_phrase(n['without_oc'])}.**", "",
-         f"At OLD (`{OLD[:7]}`), the same: {_phrase(o['all'])}.", "",
+         f"At OLD (`{OLD[:7]}`), all {o['all']['items']} items, rule 5, row P: {_phrase(o['all'])}.", "",
          "Coverage (stated/N) does not depend on the expected values; they only move MATCH, WRONG, GAP and UNSCORED. "
          "Fields count twice per item (alone, with hypotheses), so MATCH + WRONG + SPEC_ERROR + NOT_STATABLE + GAP + "
          f"UNSCORED = 2 x items. ERRATA.md has {v['errata_rows']} entries, so there is no (E) row: every row uses the "
