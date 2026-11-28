@@ -4,6 +4,7 @@ Usage (from the repo root):
   python tools/mutate.py enumerate      # count every mutation site, draw the seeded sample -> sample.json
   python tools/mutate.py baseline       # clean per-test-file runtimes and the module -> test files map
   python tools/mutate.py run [-j 2]     # run the sampled mutants (resumable; appends to results.jsonl)
+  python tools/mutate.py retry [-j 2]   # amendment 1: re-run each TIMEOUT once with the longer limit
   python tools/mutate.py report         # write MUTATION_RESULTS.md from results.jsonl
 
 The plan, its caveats and the outcome definitions are in benchmark/mutation/MUTATION_PLAN.md. A mutant
@@ -292,10 +293,10 @@ def drop_tree(tree: Path):
     tree.parent.rmdir()
 
 
-def phases(base: dict, ident: str):
+def phases(base: dict, ident: str, factor: float = 3, least: float = 60.0):
     """(args, timeout) for the two runs of a mutant: the non-pinned tests that reach it, then the pinned ones."""
     files = sorted(base["runs"][ident], key=lambda t: (base["seconds"][t], t))
-    cost = lambda fs: max(60.0, 3 * sum(base["seconds"][t] for t in fs))
+    cost = lambda fs: max(least, factor * sum(base["seconds"][t] for t in fs))
     plain = [t for t in files if t not in PINNED_FILES]
     pinned = [t for t in files if t in PINNED_FILES]
     mixed = [p for p in PINNED_TESTS if p.split("::")[0].split("/")[1] in plain]
@@ -303,7 +304,7 @@ def phases(base: dict, ident: str):
             ([f"tests/{t}" for t in pinned] + mixed, cost(pinned + [p.split("::")[0].split("/")[1] for p in mixed])))
 
 
-def run_one(tree: Path, ident: str, base: dict) -> dict:
+def run_one(tree: Path, ident: str, base: dict, retry: bool = False) -> dict:
     path, src, s = site_of(tree, ident)
     mutated, t0 = apply(src, s), time.time()
     rec = {"id": ident, "orig": src.split("\n")[s["line"] - 1].strip(), "mut": mutated.split("\n")[s["line"] - 1].strip(),
@@ -319,7 +320,8 @@ def run_one(tree: Path, ident: str, base: dict) -> dict:
             ok = False
         if not ok:
             return {**rec, "outcome": "ERROR", "seconds": round(time.time() - t0, 1)}
-        (plain, t_plain), (pinned, t_pinned) = phases(base, ident)
+        (plain, t_plain), (pinned, t_pinned) = phases(base, ident, *(RETRY if retry else ()))
+        rec["retry"] = retry
         rec["not_executed"] = not base["runs"][ident]       # no test runs the mutated statement: survives unrun
         status, first, kill = "pass", None, "check"
         if any(not a.startswith("--") for a in plain):
@@ -332,6 +334,14 @@ def run_one(tree: Path, ident: str, base: dict) -> dict:
                 "timeout_in": kill if outcome == "TIMEOUT" else None, "seconds": round(time.time() - t0, 1)}
     finally:
         (tree / path).write_text(src)
+
+
+RETRY = (10, 600.0)      # amendment 1: a TIMEOUT is re-run once with 10 times the clean runtime, at least 600 s
+
+
+def final(rows: list[dict]) -> list[dict]:
+    """One record per mutant: the re-run of a TIMEOUT (amendment 1) replaces its first record."""
+    return list({r["id"]: r for r in rows}.values())
 
 
 def check_plan() -> tuple[dict, str]:
@@ -348,7 +358,7 @@ def load_results() -> tuple[dict | None, list[dict]]:
     return (rows[0] if rows else None), rows[1:]
 
 
-def cmd_run(jobs: int):
+def cmd_run(jobs: int, retry: bool = False):
     plan, digest = check_plan()
     base = json.loads((OUT / "baseline.json").read_text())
     head, rows = load_results()
@@ -357,6 +367,9 @@ def cmd_run(jobs: int):
     else:
         assert head["sample_sha256"] == digest, "results.jsonl belongs to another sample"
     todo = [i for i in plan["sample"] if i not in {r["id"] for r in rows}]
+    if retry:
+        assert not todo, "the first pass is not finished"
+        todo = [r["id"] for r in final(rows) if r["outcome"] == "TIMEOUT" and not r.get("retry")]
     lock, t0 = threading.Lock(), time.time()
     print(f"{len(todo)} mutants to run, {len(rows)} done", flush=True)
 
@@ -368,7 +381,7 @@ def cmd_run(jobs: int):
                     if not todo:
                         return
                     ident = todo.pop(0)
-                rec = run_one(tree, ident, base)
+                rec = run_one(tree, ident, base, retry)
                 with lock:
                     with (OUT / "results.jsonl").open("a") as f:
                         f.write(json.dumps(rec) + "\n")
@@ -428,7 +441,10 @@ def cmd_report():
     plan, digest = check_plan()
     head, rows = load_results()
     assert head and head["sample_sha256"] == digest
-    assert {r["id"] for r in rows} <= set(plan["sample"]) and len(rows) == len({r["id"] for r in rows})
+    first_timeouts = sum(r["outcome"] == "TIMEOUT" and not r.get("retry") for r in rows)
+    retried = [r for r in rows if r.get("retry")]
+    rows = final(rows)
+    assert {r["id"] for r in rows} <= set(plan["sample"])
     S = summary(plan, rows)
     T = S["total"]
     posthoc_file = OUT / "survivors_posthoc.json"
@@ -450,7 +466,11 @@ def cmd_report():
           f"Of {T['run']} mutants run: {T['killed']} KILLED ({T['check']} a check noticed, {T['pinned_only']} only pinned-result tests), "
           f"{T['survived']} SURVIVED, {T['timeout']} TIMEOUT, {T['error']} ERROR.", "",
           f"Of the {T['survived']} survivors, {T['not_executed']} sit in a statement that no test executes (they were not run: "
-          "no test can see them); the others ran and every test passed.", ""]
+          "no test can see them); the others ran and every test passed.", "",
+          f"In the first pass {first_timeouts} mutants hit the preregistered limit (3 times the clean runtime). Under amendment 1 of the "
+          f"plan (committed before any re-run) each was re-run once with 10 times the clean runtime; {len(retried)} re-runs are "
+          "recorded: " + ", ".join(f"{sum(r['outcome'] == o for r in retried)} {o}" for o in ("KILLED", "SURVIVED", "TIMEOUT"))
+          + ". The counts here use the re-run where there is one; `results.jsonl` keeps both records.", ""]
     scored = T["killed"] + T["survived"]
     if scored:
         L += [f"Mutation score, KILLED / (KILLED + SURVIVED): {T['killed']}/{scored} = {100 * T['killed'] / scored:.1f}%; "
@@ -495,8 +515,8 @@ def main(argv):
         (OUT / "sample.json").write_text(json.dumps(draw(), indent=1) + "\n")
     elif argv[:1] == ["baseline"]:
         cmd_baseline()
-    elif argv[:1] == ["run"]:
-        cmd_run(int(argv[2]) if argv[1:2] == ["-j"] else 2)
+    elif argv[:1] in (["run"], ["retry"]):
+        cmd_run(int(argv[2]) if argv[1:2] == ["-j"] else 2, argv[0] == "retry")
     elif argv[:1] == ["report"]:
         cmd_report()
     else:

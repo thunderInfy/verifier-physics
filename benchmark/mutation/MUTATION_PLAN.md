@@ -202,3 +202,26 @@ this task.
 - The sample is 300 of 6820 sites; per-module counts are small (10 to 38) and the per-module rates are
   rough.
 - An equivalent mutant cannot be killed by any test; the survivor count is an upper bound on the holes.
+
+## Amendment 1 (timeouts), written while the first pass was running
+
+Committed after the first 19 of the 300 mutants had finished and before any re-run. What we saw: 7 of
+those 19 were TIMEOUT, and one of them (`physverify/schemes/poly.py:180:52:const_minus1`, `a[0]` to `a[(-1)]`
+on a one-element list) cannot change behaviour at all. The cause is the machine, not the mutants: the
+baseline was timed with the machine nearly idle, and the first pass runs two mutants at a time while other
+jobs load both CPUs (load average above 6 on 2 CPUs), so an unchanged run already takes about 3 times its
+baseline. The weakness was listed above; it is worse than we expected.
+
+What changes, and what does not:
+
+- The first pass continues unchanged under the preregistered rule (3 times the clean runtime, at least
+  60 s), and its records stay in `results.jsonl`.
+- After it ends, each mutant whose first-pass outcome is TIMEOUT is re-run once (`tools/mutate.py retry`),
+  same tests, same order, with 10 times the clean runtime and at least 600 s per run. The re-run's record is
+  appended with `"retry": true`. Mutants that were KILLED, SURVIVED or ERROR are not re-run.
+- The report counts the re-run's outcome where there is one, and says how many first-pass timeouts there
+  were and what they became. A mutant that times out again stays TIMEOUT, counted apart as before.
+- The sample, the operators, the test selection and the kill split are unchanged.
+
+This cannot move a mutant between KILLED and SURVIVED: it only decides mutants that the first pass left
+undecided. It was prompted by seeing outcomes, so it is an amendment and is labelled as one in the results.
