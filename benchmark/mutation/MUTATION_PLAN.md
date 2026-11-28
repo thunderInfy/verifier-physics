@@ -1,0 +1,204 @@
+# Mutation run over the exact checkers: plan (preregistered)
+
+Committed before the first mutant ran. The run answers one question: of a seeded sample of deliberately
+broken versions of the exact checkers, how many does the fast test suite (the merge gate) catch?
+
+Two caveats, which the results repeat:
+
+- A mutation score measures the tests, not the checker's soundness.
+- Killed only by a pinned-result test means the suite failed, not that the checker noticed.
+
+And a third limit of scope: the Lean path and the tamper tests of `tests/test_lean.py` (outside the merge
+gate) are not run by this harness.
+
+## Tool
+
+`tools/mutate.py`, standard library only. `enumerate` draws the sample, `baseline` times the clean suite and
+builds the module-to-tests map, `run` runs the mutants, `report` writes `MUTATION_RESULTS.md`.
+
+## Operators
+
+One mutation per mutant: exactly one token of one target file is replaced.
+
+| group | mutation |
+|---|---|
+| cmp | `<` to `<=` or `>`; `<=` to `<` or `>=`; `>` to `>=` or `<`; `>=` to `>` or `<=`; `==` to `!=`; `!=` to `==` |
+| arith | binary `+` to `-` and `-` to `+` (also `+=`, `-=`); a unary minus removed |
+| const | an integer constant n to n+1, and to n-1 (two mutants per constant; booleans are not constants here) |
+| minmax | the name `min` to `max` and `max` to `min` |
+| bool | `and` to `or`, `or` to `and` (one site per operator token); a `not` removed |
+| rel | the names `SUFFICIENT` and `NECESSARY` swapped, `EXACT` and `EMPIRICAL` swapped (where they are read) |
+
+`rel` is our addition to the operator list we were given. The relation table of `schemes/claims.py` is data
+(rows of names), which none of the five syntactic operators touches, so without it the "bribed row" case
+(a row of the trusted table says more than its check proves) would not be sampled at all. It has 89 sites.
+
+Skipped everywhere: docstrings, string literals and f-strings (and `+` or `%` applied to a string literal,
+`"...".format(...)`), `print(...)` and `logging` calls, type annotations, `__all__`, and everything inside an
+`if __name__ == "__main__":` block. `is`, `in` and their negations are not mutated. `*`, `/`, `//`, `**` are
+not mutated (not in the operator list).
+
+## Targets
+
+The sample was drawn at commit `31de1f0b787c0d81de73219fa1b4c2d4cd82aa38` (main at the time). `sample.json`
+records the sha256 of each target file; the tool refuses to run if a target differs.
+
+| module | arith | bool | cmp | const | minmax | rel | sites | sampled |
+|---|---|---|---|---|---|---|---|---|
+| physverify/schemes/exactlp.py | 39 | 7 | 38 | 70 | 0 | 0 | 154 | 10 |
+| physverify/schemes/poly.py | 16 | 23 | 48 | 160 | 0 | 0 | 247 | 10 |
+| physverify/schemes/univariate.py | 42 | 15 | 55 | 166 | 3 | 0 | 281 | 12 |
+| physverify/schemes/checks.py | 133 | 66 | 91 | 586 | 14 | 1 | 891 | 38 |
+| physverify/schemes/harten_class.py | 81 | 98 | 141 | 472 | 8 | 0 | 800 | 34 |
+| physverify/schemes/harten.py | 61 | 42 | 76 | 364 | 11 | 0 | 554 | 24 |
+| physverify/schemes/limiters.py | 132 | 50 | 122 | 568 | 18 | 0 | 890 | 38 |
+| physverify/schemes/ssp.py | 77 | 31 | 125 | 374 | 14 | 0 | 621 | 27 |
+| physverify/schemes/ssp_class.py | 34 | 23 | 59 | 152 | 3 | 0 | 271 | 12 |
+| physverify/schemes/claims.py | 5 | 9 | 12 | 18 | 0 | 88 | 132 | 10 |
+| physverify/reconstruction.py | 105 | 50 | 118 | 394 | 8 | 0 | 675 | 29 |
+| physverify/cellaverage.py | 28 | 25 | 57 | 178 | 0 | 0 | 288 | 12 |
+| physverify/eno.py | 92 | 33 | 74 | 240 | 2 | 0 | 441 | 19 |
+| physverify/limiter.py | 82 | 36 | 102 | 344 | 11 | 0 | 575 | 25 |
+| total | 927 | 508 | 1118 | 4086 | 92 | 89 | 6820 | 300 |
+
+(The table is a rendering of `sample.json`; `tests/test_mutation_tool.py` re-enumerates and compares while the
+target files are unchanged.)
+
+Exact modules left out, and why:
+
+- `physverify/schemes/linear.py`, `identity.py`, `fixedjump.py`, `shockspeed.py`, `narrowing.py` and the exact
+  parts of `systems.py`: exact checks, but not on the list we were asked to start from; left out only to keep
+  300 mutants meaningful per module on two CPUs. The score says nothing about them.
+- `physverify/expr.py` (the expression parser every checker reads through): same reason. A mutant there
+  would be a wrong parser, a different question.
+- `physverify/variational.py`, `kernel.py`, `derivation.py`, `conserved.py`, `claims.py` (top level), `units.py`:
+  the theory and variational layers, a different part of the project.
+- `physverify/claimkinds.py`: a table of strings; no operator here has a site in it that changes a meaning.
+- `physverify/reconstruction_lean.py`, `reconstruction_planner.py`, `schemes/lean_cert.py`, `lean_planner.py`,
+  `lean_backend.py`: the Lean path, whose judge is the Lean kernel; not run by this harness.
+- `convergence.py`, `shock.py`, `entropy.py`: empirical (floating-point) studies, not exact checkers.
+
+## Sample
+
+All sites of the targets are enumerated (6820), then 300 are drawn with seed `20261128`: each module gets a
+share in proportion to its site count, with at least 10 (largest-remainder rounding), and its mutants are
+drawn by `random.Random(f"{seed}:{path}").sample(...)` from its sites in file order. The sampled ids
+(`file:line:col:operator`, 1-based line, 0-based character column of the replaced token) are in `sample.json`.
+The sample is drawn once: `enumerate` refuses to overwrite it, and it will not be re-drawn after results exist.
+
+A consequence to keep in mind: 60% of all sites are integer constants, so about half of the sample is
+off-by-one constants (155 of 300; cmp 64, arith 36, bool 30, rel 10, minmax 5).
+
+## Running a mutant
+
+A throwaway `git worktree` of HEAD under the system temp directory (one per parallel worker, two workers),
+with its own environment (`uv sync`, so `physverify` there is that tree's copy). The mutant's one file is
+rewritten there, the tests run, and the file is restored. Nothing mutated is written to the branch's
+worktree. No bytecode cache is written (`PYTHONDONTWRITEBYTECODE=1`, `-p no:cacheprovider`).
+
+### Which tests run for a module
+
+Each mutant runs the test files that depend on its module; `tests/test_lean.py` never runs. The map is in
+`baseline.json` (`deps`), built on the unmutated tree as the union of:
+
+1. Static imports, followed transitively: a test file, `tests/conftest.py` (pytest imports it for every test
+   file), the modules they import (function-level imports included) and the packages' `__init__.py`.
+   Because `conftest.py` imports `physverify.schemes`, whose `__init__` imports nearly every scheme module,
+   every test file depends on every `physverify/schemes/` target by this rule. That is deliberate: it is what
+   Python does, and a mutant that breaks at import time breaks every test file.
+2. The blind spot of (1) is code loaded without an import statement. Test files that use `importlib` (scripts
+   loaded by path), `subprocess`, `__import__`, `runpy` or `exec(` are listed by hand in the tool (`DYNAMIC`)
+   and run for every target: test_conserved_receipt, test_harten_class, test_heldout_stripped, test_kernel,
+   test_narrowing, test_outside_dev, test_outside_heldout, test_outside_v2_pin, test_outside_v2_scores,
+   test_outside_v3_pin, test_outside_v3_scores, test_paper_numbers, test_prose_invariants, test_tally.
+   The tool fails if a test file matching that pattern is missing from the list. (The scripts those tests
+   load were not read to narrow this; running them for every module is the safe side.)
+3. A runtime cross-check: during the baseline each test file runs alone and the `physverify` modules loaded
+   at the end are recorded; a target loaded by a test file that (1) and (2) missed is added
+   (`added_by_runtime_check` in `baseline.json`).
+
+What can still be missed: a test file that reaches a target only through a child Python process and is not
+in the list of (2). We found none (the `subprocess` calls in the tests run `git` and a C compiler).
+
+### Narrowing by execution (our addition, to make the run affordable)
+
+Running every dependent test file for every mutant costs about ten minutes per survivor on this machine. So
+the baseline also records, per test file run alone on the unmutated tree, which lines of the target files it
+executes (`sys.monitoring` line events; the wrapper is `RECORDER` in the tool). A mutant then runs only the
+dependent test files that execute at least one line of the smallest statement containing the mutated token
+(for a token in the header of an `if`, `for`, `def`, ... that is the whole compound statement, which errs
+toward running more). The list per sampled mutant is `runs` in `baseline.json`, committed with this plan.
+
+The argument: a test run that never executes the mutated statement does the same thing with and without the
+mutant. It needs the run to be deterministic, so the baseline and every mutant run set `PYTHONHASHSEED=0`.
+Its blind spots: code run in a child Python process (not traced; none found, as above), and a test whose
+path through the checker differs from run to run for a reason other than hash order (none known: the
+checkers seed their `random.Random`).
+
+A mutant whose statement no test executes is recorded as SURVIVED without running any test, marked
+`not_executed`, and reported as such: no test can see it, which is a finding about the tests' coverage.
+The import check for ERROR still runs for it.
+
+### Two runs per mutant, and the split of the kills
+
+The tests are split into **pinned-result tests**, which compare against stored benchmark verdicts or numbers,
+and all the others. Pinned-result tests, exactly:
+
+- whole files: test_claims_bench, test_claims_bench_order, test_conserved_receipt, test_heldout_stripped,
+  test_outside_bench_schema, test_outside_dev, test_outside_heldout, test_outside_v2_pin,
+  test_outside_v2_schema, test_outside_v2_scores, test_outside_v3_pin, test_outside_v3_schema,
+  test_outside_v3_scores, test_paper_numbers, test_reconstruction_verdicts, test_tally;
+- single tests: `test_reconstruction.py::test_bench_verdicts_are_the_committed_expectations`, and
+  `test_bench_verdicts_are_the_committed_ones` in test_cellaverage.py, test_eno.py and test_scaling_limiter.py
+  (each compares the verdicts on `benchmark/reconstruction/` with the `expect` field stored in the spec).
+
+Tests such as test_schemes.py, which assert expected verdicts written in the test itself next to replays of
+witnesses, count as "other": this line is drawn by file, mechanically, and is coarse.
+
+For each mutant:
+
+1. Run every non-pinned test selected for the mutant (see above; `-x -q`, files in order of clean runtime,
+   cheapest first; the single pinned tests above deselected). If one fails: **KILLED, a check noticed**; the first
+   failing test id is recorded.
+2. Only if all of them pass, run the selected pinned-result tests. If one fails: **KILLED, only pinned-result tests**
+   (the suite failed; no other test noticed). If all pass: **SURVIVED**.
+
+This is the brief's "when the first failure is a pinned-result test, re-run with the pinned-result tests
+deselected", done in the other order to save time: the non-pinned run comes first, so the split is the same
+(a mutant is "only pinned" exactly when nothing else kills it) and no mutant needs a third run. The recorded
+"first failing test" is the first in this order, not in the suite's default order.
+
+Outcomes:
+
+- **KILLED**: a test fails (or a test file fails at collection), split as above.
+- **SURVIVED**: both runs pass (or no test executes the mutated statement, marked `not_executed`).
+- **TIMEOUT**: a run exceeds 3 times the clean runtime of its file set (sum of the per-file baseline times,
+  at least 60 s). Counted apart, not as killed.
+- **ERROR**: the mutated file does not compile, or `import <module>` fails in a fresh interpreter. Counted
+  apart.
+
+The mutation score reported is KILLED / (KILLED + SURVIVED), next to the same ratio with only the kills a
+check noticed in the numerator. TIMEOUT and ERROR are reported and left out of both.
+
+Results are appended to `results.jsonl` as each mutant finishes (first line: the sha256 of `sample.json`); a
+rerun skips finished mutants. `MUTATION_RESULTS.md` is generated from it. If the run cannot finish, the
+report is labelled partial and lists the ids not run. No survivor is dropped.
+
+## After the run (post-hoc, by hand, labelled as such)
+
+Each survivor is read and classed as (a) an equivalent mutant, (b) unreachable or dead code, or (c) a real
+hole: a wrong checker that no fast test catches. With more than about 40 survivors, a seeded random 40
+(`random.Random(20261128).sample(sorted(survivor ids), 40)`) are classed and the rest are listed unclassed.
+Every (c) gets a failing test first, committed as xfail-strict with its reason; the checker is not changed in
+this task.
+
+## Known weaknesses of the method
+
+- Baseline times are taken with one process; mutants run two at a time on a shared two-CPU machine, so a
+  slow mutant near 3 times the clean time may be a TIMEOUT that more patience would have decided.
+- The narrowing by execution rests on determinism of the test runs. If a test's path varied between runs,
+  a kill could be missed and counted as a survivor (the score would then be too low, not too high).
+- The tool is about twice the length we were asked for (the report writer and the narrowing).
+- The sample is 300 of 6820 sites; per-module counts are small (10 to 38) and the per-module rates are
+  rough.
+- An equivalent mutant cannot be killed by any test; the survivor count is an upper bound on the holes.
