@@ -604,7 +604,9 @@ def compute() -> dict:
         out["t"][p] = {"all": tally(rows), "without_yee": tally(set_aside(rows, sens["yee_apart"])),
                        "yee_only": tally(only(rows, sens["yee_apart"])),
                        "without_oc": tally(set_aside(rows, sens["without_oc"])),
-                       "nontrivial": tally(ntr), "instance": tally(inst)}
+                       "nontrivial": tally(ntr), "instance": tally(inst),
+                       # rendering only, added after scoring: the instance-level row without the O-C items
+                       "instance_without_oc": tally(set_aside(inst, sens["without_oc"]))}
     rows = out["rows"]["NEW"]
     out["sensitivity_hits"] = {
         "nontrivial": {"items": len({i for i, _ in nt_hit}), "fields": len(nt_hit),
@@ -815,6 +817,11 @@ HEAD = ["row", "pin", "set", "scoring", "expected", "items", "stated", "alone", 
         "TIMEOUT", "GAP", "UNSCORED"]
 
 
+# One row added after scoring (rendering only: computed from the same verdict files, which a test pins by their
+# git blob ids; no checker run, no score of another row changes).
+ADDED_ROW = f"instance level (pre-rule, secondary), without {OC} [row added after scoring; same verdict files]"
+
+
 def _line(name: str, pin: str, s: str, scoring: str, exp: str, x: dict) -> list:
     return [name, pin, s, scoring, exp, x["items"], f"{x['stated']}/{x['items']}", x["stated_by_field"]["alone"],
             x["stated_by_field"]["with_hypotheses"], x["decided_readings"], x["decided_fields"], x["match"],
@@ -837,6 +844,8 @@ def result_rows(v: dict) -> list[list]:
                 _line("sensitivity: without O-C", pin, f"without {OC}", "rule 5", "P", t[pin]["without_oc"])]
     for pin in ("NEW", "OLD"):
         out.append(_line("instance level (pre-rule, secondary)", pin, "all 69", "instance", "P", t[pin]["instance"]))
+    for pin in ("NEW", "OLD"):
+        out.append(_line(ADDED_ROW, pin, f"without {OC}", "instance", "P", t[pin]["instance_without_oc"]))
     return out
 
 
@@ -885,6 +894,10 @@ def render(v: dict | None = None) -> str:
           f"'without O-C' {h['without_oc']['items']} ({h['without_oc']['team_count']}).", "",
           "The instance-level row scores each reading's verdict on its own instance, before rule 5 (as v2's frozen "
           "scoring did): it is a secondary row, not a score of the sentences.", "",
+          f"Row added after scoring; same verdict files: the instance-level row without the `{OC}` items (the last "
+          "two rows of the table) was not in the first rendering. It is computed from verdicts_new.json and "
+          "verdicts_old.json as they were first written (a test asserts their git blob ids); no checker ran for it.",
+          "",
           "### WRONG, each classed", ""]
     wr = [(r["id"], f) for r in v["rows"]["NEW"] for f in FIELDS if r["score"][f] in ("WRONG", "BUG")]
     for i, f in wr:

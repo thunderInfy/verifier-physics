@@ -919,6 +919,128 @@ def outside_v2_posthoc() -> dict:
     return out
 
 
+def _v3():
+    return _load_module(ROOT / "benchmark" / "outside_v3" / "run_v3.py", "pn_run_v3")
+
+
+def _git_ok(*args: str) -> bool:
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True).returncode == 0
+
+
+def _git_out(*args: str) -> str:
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+
+
+V3_GAPS = ("scheme-class", "not-checkable", "illegible", "reconstruction", "system")
+
+
+def outside_v3() -> dict:
+    """Bench v3 (benchmark/outside_v3/), scored once, frozen: every count from benchmark/tally.py's v3 rows and
+    run_v3.compute() (both read verdicts_new.json and verdicts_old.json; V3_RESULTS.md renders them), the readers'
+    counts from readings.json and readings_a2.json, and the commits of the protocol from the scorer's constants and
+    git (the freeze, the rule, the class kinds, the translation commit on this history and as the verdict files
+    record it, the first commit holding a verdict file). No checker runs."""
+    from collections import Counter
+    R, T = _v3(), _tally()
+    v = R.compute()
+    V = R.verdict_files()
+    rows = T.v3_rows()
+    kinds_commit = R.RANGE[0][0]
+    assert {"tvd_monotone_class", "tvd_limiter_class"} == R.RANGE[0][2]
+    paths = [f"benchmark/outside_v3/{f}" for f in R.VERDICT_FILES]
+    first_run = _git_out("log", "--reverse", "--format=%H", "--", *paths).split()[0]
+    translation = R.translation_commit()
+    prov = json.loads((R.HERE / "V3_PROVENANCE.json").read_text())["translation_commit"]
+    out = {"items": str(len(R.items())), "sources": str(len(v["stats"]["per_source"])),
+           "frozen": R.FROZEN[:7], "NEW": R.NEW[:7], "OLD": R.OLD[:7], "rule commit": R.RULE_COMMIT,
+           "class kinds commit": kinds_commit,
+           "freeze is an ancestor of the class kinds": str(_git_ok("merge-base", "--is-ancestor", R.FROZEN, kinds_commit)),
+           "freeze is the OLD pin": str(R.FROZEN == R.OLD),
+           "class kinds are in NEW": str(_git_ok("merge-base", "--is-ancestor", kinds_commit, R.NEW)),
+           "rule is an ancestor of the freeze": str(_git_ok("merge-base", "--is-ancestor", R.RULE_COMMIT, R.FROZEN)),
+           "translation commit": translation[:7],
+           "translation commit recorded in the verdict files": V["NEW"]["translation_commit"][:7],
+           "recorded translation commit is the same at both pins":
+               str(V["NEW"]["translation_commit"] == V["OLD"]["translation_commit"] == prov["recorded"]),
+           "translation trees match V3_PROVENANCE.json":
+               str(all(_git_out("rev-parse", f"{translation}:{path}") == tree for path, tree in prov["trees"].items())),
+           "first run commit": first_run[:7],
+           "translation precedes the first run":
+               str(translation != first_run and _git_ok("merge-base", "--is-ancestor", translation, first_run)),
+           "timeout set": ", ".join(f"{p} {V[p]['timeout']}" for p in ("NEW", "OLD")),
+           "timeout fields": str(sum(v["t"][p][k]["timeout"] for p in ("NEW", "OLD") for k in v["t"][p])),
+           "NEW rerun byte-identical": str(v["rerun_identical"]),
+           "errata rows": str(v["errata_rows"])}
+    sets = {"all": dict(expected="P", set="all", rule=T.V3_RULE),
+            "without O-C": dict(expected="P", set=f"without {R.OC}", rule=T.V3_RULE),
+            "without Yee": dict(expected="P", set=f"without {R.YEE}", rule=T.V3_RULE),
+            "nontrivial": dict(expected="nontrivial", set="all", rule=T.V3_RULE),
+            "instance": dict(expected="P", set="all", rule="off")}
+    phrase = {"all": "all", "without O-C": "without_oc", "without Yee": "without_yee", "nontrivial": "nontrivial"}
+    for pin, commit in (("NEW", R.NEW), ("OLD", R.OLD)):
+        for name, want in sets.items():
+            row = T.find(rows, bench="v3", pin=commit, **want)
+            c = _tally_counts(row)
+            out.update({f"{pin} {name}: {k}": str(x) for k, x in c.items()})
+            out[f"{pin} {name}: label"] = row["label"]
+            if name in phrase:        # the row as V3_RESULTS.md words it (run_v3._phrase); the two must agree
+                t = v["t"][pin][phrase[name]]
+                assert (t["items"], t["stated"], t["decided_fields"], t["match"], t["wrong"]) == (
+                    c["items"], c["stated"], c["decided_fields"], c["match"], c["wrong"]), (pin, name)
+                out[f"{pin} {name}: as V3_RESULTS.md"] = R._phrase(t)
+        # the row added after scoring (rendering only): instance level without the O-C items
+        t = v["t"][pin]["instance_without_oc"]
+        out.update({f"{pin} instance without O-C: {k}": str(t[k]) for k in ("items", "stated", "decided_fields",
+                                                                         "match", "wrong")})
+    h = v["sensitivity_hits"]
+    out["O-C items"], out["Yee items"] = str(h["without_oc"]["items"]), str(h["yee_apart"]["items"])
+    out["nontrivial items re-read"] = str(h["nontrivial"]["items"])
+    # the stated readings (NEW, A1)
+    stated = [(r["id"], a) for r in v["rows"]["NEW"] for a in r["readings"]]
+    out["stated ids"] = ", ".join(i for i, _ in stated)
+    out["stated readings: claim kinds"] = ", ".join(sorted({x["claim"] for _, a in stated for x in a["components"]
+                                                           if "claim" in x}))
+    out["stated readings that state the sentence"] = str(sum(bool(a["states_sentence"]) for _, a in stated))
+    out["stated readings: sentence verdicts"] = ", ".join(a["verdict"] for _, a in stated)
+    out["stated readings: instance verdicts"] = ", ".join(a["instance_verdict"] for _, a in stated)
+    out["named verdicts compared OLD -> NEW"] = str(v["pin_diff"]["verdicts"])
+    out["kernel-checked verdicts at NEW"] = str(sum(x["NEW"] == "kernel-checked" for x in v["lean"]))
+    out["Lean status at NEW"] = ", ".join(f"{x['claim']}: {x['verdict']} ({x['guarantee']}), {x['NEW']}" for x in v["lean"])
+    # the readers
+    a1, a2 = R.load("readings.json")["items"], R.load("readings_a2.json")["items"]
+    out["A1 items"], out["A1 stated"] = str(len(a1)), str(sum(bool(e["readings"]) for e in a1))
+    out["A1 unformalised"] = str(sum(not e["readings"] for e in a1))
+    c = Counter(R.primary(u["reasons"]) for e in a1 for u in e["unformalized"])
+    out["A1 unformalised entries"] = str(sum(c.values()))
+    for r, k in c.most_common():
+        out[f"A1 gap primary {r}"] = str(k)
+    assert set(c) == set(V3_GAPS), sorted(c)
+    out["A2 items"], out["A2 stated"] = str(len(a2)), str(sum(bool(e["readings"]) for e in a2))
+    a = v["agreement"]
+    out["agreement: same statable items"] = f"{a['same_statable_items']}/{a['items']}"
+    out["agreement: same statable fields"] = f"{a['same_statable_fields']}/{a['fields']}"
+    out["agreement: same primary reason"] = f"{a['same_primary_reason']}/{a['both_unformalized_fields']}"
+    out["agreement: fields both formalized"] = str(a["both_formalized_fields"])
+    out["agreement: disagreements"] = str(len(a["disagreements"]))
+    out["agreement: disagreements from the policy ambiguity"] = str(a["policy_disagreements"])
+    # the most frequent primary reason of A1's unformalised entries, per blind set (v1 held-out and v2: clean items)
+    out["most frequent primary gap, v3"] = c.most_common(1)[0][0]
+    held = json.loads((ROOT / "benchmark" / "outside" / "heldout_verdicts.json").read_text())
+    h1 = json.loads((ROOT / "benchmark" / "outside" / "heldout_readings.json").read_text())["items"]
+    ch = Counter(_run_dev().primary(u["reasons"]) for e in h1 if e["id"] not in set(held["contaminated_items"])
+                 for u in e["unformalized"])
+    out["most frequent primary gap, v1 held-out clean"] = ch.most_common(1)[0][0]
+    R2 = _v2()
+    its2, dirty2 = R2.items(), set(R2.CONTAMINATED)
+    c2 = Counter(min(u["reasons"], key=R2.REASONS.index) for e in R2.load("readings.json")["items"]
+                 if its2[e["id"]]["source_id"] not in dirty2 for u in e["unformalized"])
+    out["most frequent primary gap, v2 clean"] = c2.most_common(1)[0][0]
+    for name, cc in (("v1 held-out clean", ch), ("v2 clean", c2), ("v3", c)):
+        (top, k), (_, k2) = cc.most_common(2)
+        out[f"primary gap counts, {name}"] = f"{top} {k} of {sum(cc.values())}, next {k2}"
+    return out
+
+
 FUNNEL_TEX = HERE / "funnel_figure.tex"
 
 
@@ -928,7 +1050,7 @@ def _funnel_rows() -> list:
     matched fields, wrong fields). Decided and matched count scored fields (expected TRUE or FALSE; two per sentence
     at most)."""
     T = _tally()
-    held, v2 = T.heldout_rows(), T.v2_rows()
+    held, v2, v3 = T.heldout_rows(), T.v2_rows(), T.v3_rows()
     new = _v2().NEW
 
     def row(label, note, r):
@@ -942,6 +1064,8 @@ def _funnel_rows() -> list:
                 T.find(v2, pin=new, expected="P", set="clean", rule="off")),
             row("second benchmark, clean", "post hoc: narrowing rule",
                 T.find(v2, pin=new, expected="P", set="clean", rule="on, annotated")),
+            row("third benchmark, all", "frozen, narrowing rule",
+                T.find(v3, pin=_v3().NEW, expected="P", set="all", rule=T.V3_RULE)),
             row("first benchmark, dev half", "tuned on, non-blind readers", T.find(T.dev_rows(), rule="off"))]
 
 
@@ -1083,7 +1207,12 @@ def product_rule() -> dict:
 
 
 # the benchmark records and measured Lean runs the numbers read; Appendix A names the last commit that changed them
-DATA = ("benchmark/scheme-claims", "benchmark/outside", "benchmark/outside_v2",
+# Of bench v3 only the files the numbers read (items, readings, verdicts, sensitivity rules), not its scorer or the
+# rendered V3_RESULTS.md: a rendering change does not move a number.
+V3_DATA = tuple(f"benchmark/outside_v3/{f}" for f in ("items.jsonl", "readings.json", "readings_a2.json",
+                                                      "verdicts_new.json", "verdicts_old.json",
+                                                      "verdicts_new_rerun.json", "SENSITIVITY.json"))
+DATA = ("benchmark/scheme-claims", "benchmark/outside", "benchmark/outside_v2", *V3_DATA,
         str(PAPER_STORE.relative_to(ROOT)), str(MAIN_STORE.relative_to(ROOT)))
 
 
@@ -1163,6 +1292,53 @@ NUMBERS = {
     "posthoc.match2gap": ("outside_v2_posthoc", "moved MATCH -> GAP"),
     "posthoc.wrong2gap": ("outside_v2_posthoc", "moved WRONG -> GAP"),
     "posthoc.ssp.statable": ("outside_v2_posthoc", "too narrow, now statable"),
+    # the third blind benchmark (frozen before the Harten class kinds, scored once under the narrowing rule)
+    "v3.items": ("outside_v3", "items"),
+    "v3.sources": ("outside_v3", "sources"),
+    "v3.freeze": ("outside_v3", "frozen"),
+    "v3.old": ("outside_v3", "OLD"),
+    "v3.new": ("outside_v3", "NEW"),
+    "v3.rule": ("outside_v3", "rule commit"),
+    "v3.kinds.commit": ("outside_v3", "class kinds commit"),
+    "v3.translation": ("outside_v3", "translation commit"),
+    "v3.translation.recorded": ("outside_v3", "translation commit recorded in the verdict files"),
+    "v3.firstrun": ("outside_v3", "first run commit"),
+    "v3.timeouts": ("outside_v3", "timeout fields"),
+    "v3.headline": ("outside_v3", "NEW all: as V3_RESULTS.md"),
+    "v3.old.headline": ("outside_v3", "OLD all: as V3_RESULTS.md"),
+    "v3.nooc.headline": ("outside_v3", "NEW without O-C: as V3_RESULTS.md"),
+    "v3.noyee.headline": ("outside_v3", "NEW without Yee: as V3_RESULTS.md"),
+    "v3.nontrivial.headline": ("outside_v3", "NEW nontrivial: as V3_RESULTS.md"),
+    "v3.new.stated": ("outside_v3", "NEW all: stated"),
+    "v3.new.decided": ("outside_v3", "NEW all: decided_fields"),
+    "v3.new.wrong": ("outside_v3", "NEW all: wrong"),
+    "v3.old.stated": ("outside_v3", "OLD all: stated"),
+    "v3.old.notstatable": ("outside_v3", "OLD all: not_statable"),
+    "v3.oc.items": ("outside_v3", "O-C items"),
+    "v3.yee.items": ("outside_v3", "Yee items"),
+    "v3.nontrivial.items": ("outside_v3", "nontrivial items re-read"),
+    "v3.instance.decidedreadings": ("outside_v3", "NEW instance: decided_readings"),
+    "v3.instance.match": ("outside_v3", "NEW instance: match"),
+    "v3.instance.wrong": ("outside_v3", "NEW instance: wrong"),
+    "v3.instance.nooc.stated": ("outside_v3", "NEW instance without O-C: stated"),
+    "v3.instance.nooc.items": ("outside_v3", "NEW instance without O-C: items"),
+    "v3.instance.nooc.match": ("outside_v3", "NEW instance without O-C: match"),
+    "v3.stated.sentence": ("outside_v3", "stated readings that state the sentence",
+                           lambda v: {"0": "Neither", "1": "One", "2": "Both"}[v]),
+    "v3.compared": ("outside_v3", "named verdicts compared OLD -> NEW"),
+    "v3.lean.kernel": ("outside_v3", "kernel-checked verdicts at NEW"),
+    "v3.a1.stated": ("outside_v3", "A1 stated"),
+    "v3.a1.unformalised": ("outside_v3", "A1 unformalised"),
+    **{f"v3.a1.gap.{k}": ("outside_v3", f"A1 gap primary {r}")
+       for k, r in (("class", "scheme-class"), ("notcheckable", "not-checkable"), ("illegible", "illegible"),
+                    ("reconstruction", "reconstruction"), ("system", "system"))},
+    "v3.a2.stated": ("outside_v3", "A2 stated"),
+    "v3.a2.items": ("outside_v3", "A2 items"),
+    "v3.agree.statable": ("outside_v3", "agreement: same statable items"),
+    "v3.agree.reason": ("outside_v3", "agreement: same primary reason"),
+    "v3.agree.both": ("outside_v3", "agreement: fields both formalized"),
+    "v3.agree.disagreements": ("outside_v3", "agreement: disagreements"),
+    "v3.agree.policy": ("outside_v3", "agreement: disagreements from the policy ambiguity"),
     # the outside benchmark as collected, and its development half (tuned on)
     "outside.items": ("outside_dev", "items, all"),
     "outside.sources": ("outside_dev", "sources, all"),
@@ -1326,11 +1502,12 @@ def _numbers(outputs: dict | None = None) -> dict:
 CODE = ("physverify", "schemes", "data", "lean", "pyproject.toml", "uv.lock",
         *(str(p.relative_to(ROOT)) for p in [Path(__file__).resolve(), HERE / "measure_lean.py",
                                              *sorted(HERE.glob("lean_measured_*.json"))]))
-_OUTSIDE = ("benchmark/scheme-claims", "benchmark/outside", "benchmark/outside_v2", "benchmark/reconstruction",
-            "benchmark/tally.py")
+_OUTSIDE = ("benchmark/scheme-claims", "benchmark/outside", "benchmark/outside_v2", "benchmark/outside_v3",
+            "benchmark/reconstruction", "benchmark/tally.py")
 READS = {"bench_counts": ("benchmark/scheme-claims",), "bench_lean_labels": ("benchmark/scheme-claims",),
          **{fn: _OUTSIDE for fn in ("outside_dev", "outside_dev_first_run", "outside_naive_readings",
-                                     "outside_lean_labels", "outside_heldout", "outside_v2", "outside_v2_posthoc")}}
+                                     "outside_lean_labels", "outside_heldout", "outside_v2", "outside_v2_posthoc",
+                                     "outside_v3")}}
 ALWAYS = {"data_commit"}        # reads git history, not files: recomputed every time (a git log)
 _SKIP = {"__pycache__", ".lake", ".pytest_cache", ".git", "build_certs"}     # caches and Lean scratch (.gitignore)
 

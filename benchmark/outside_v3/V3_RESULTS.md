@@ -34,10 +34,14 @@ Coverage (stated/N) does not depend on the expected values; they only move MATCH
 | sensitivity: without O-C | OLD | without osher_chakravarthy_1983_entropy | rule 5 | P | 56 | 0/56 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 66 | 42 |
 | instance level (pre-rule, secondary) | NEW | all 69 | instance | P | 69 | 2/69 | 2 | 2 | 1 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 89 | 47 |
 | instance level (pre-rule, secondary) | OLD | all 69 | instance | P | 69 | 0/69 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 87 | 47 |
+| instance level (pre-rule, secondary), without osher_chakravarthy_1983_entropy [row added after scoring; same verdict files] | NEW | without osher_chakravarthy_1983_entropy | instance | P | 56 | 2/56 | 2 | 2 | 1 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 68 | 42 |
+| instance level (pre-rule, secondary), without osher_chakravarthy_1983_entropy [row added after scoring; same verdict files] | OLD | without osher_chakravarthy_1983_entropy | instance | P | 56 | 0/56 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 66 | 42 |
 
 Sensitivity rows are labelled: they were fixed before scoring (SENSITIVITY.json, in the translation commit), after the freeze. Hits of each rule (the team's count in brackets): 'nontrivial' 5 items, 10 fields (5 items; ids `shu_am257_notes:04`, `shu_am257_notes:07`, `shu_am257_notes:08`, `shu_am257_notes:10`, `shu_am257_notes:11`); 'Yee apart' 10 (10); 'without O-C' 13 (13).
 
 The instance-level row scores each reading's verdict on its own instance, before rule 5 (as v2's frozen scoring did): it is a secondary row, not a score of the sentences.
+
+Row added after scoring; same verdict files: the instance-level row without the `osher_chakravarthy_1983_entropy` items (the last two rows of the table) was not in the first rendering. It is computed from verdicts_new.json and verdicts_old.json as they were first written (a test asserts their git blob ids); no checker ran for it.
 
 ### WRONG, each classed
 

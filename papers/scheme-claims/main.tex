@@ -90,9 +90,12 @@ one flux where the sentence speaks of every flux). Its frozen first score was
 on instances; the \rn{v2.clean.wrong} wrong fields come from one reading error, where the
 checker's verdict was right for the instance the reader chose. Under a rule we adopted after seeing that
 score (a pass on one instance of a claim about a whole class counts only as not refuted), it decides
-\rn{posthoc.decided}. These sentences are mostly about whole classes of schemes,
-systems, two space dimensions and time stepping. What's needed next is two things: claims stated over a
-class of schemes, and readers who state the sentence rather than an instance. On the development half of the first outside benchmark, readings we wrote after
+\rn{posthoc.decided}. A third blind benchmark of \rn{v3.items} sentences was frozen before we wrote our
+TVD claim kinds over a class of schemes, and scored once under that rule: the checker states \rn{v3.new.stated},
+both narrowed, and decides \rn{v3.new.decided}. With nothing decided, its accuracy on published sentences is
+still untested. These sentences are mostly about whole classes of schemes,
+systems, two space dimensions and time stepping. What's needed next is a fixed policy for reading sentences
+about a class, claim kinds built to it, and readers who state the sentence rather than an instance. On the development half of the first outside benchmark, readings we wrote after
 seeing the expected values decide \rn{dev.decided} of
 \rn{dev.readings} correctly; we then tuned the checker on these sentences, and
 before tuning it could state \rn{dev.first.stated} of them. On our own benchmark it decides
@@ -277,7 +280,7 @@ The design follows the idea of certifying algorithms \cite{mcconnell2011}: the s
 complicated and untrusted, as long as its output carries a witness that a simple checker can confirm.
 
 \paragraph{The result out of sample.} Out of sample, at the level of the sentence, the checker decides
-none of the sentences as printed, and no certificate it issued was false. We measured this twice, on sentences
+none of the sentences as printed, and no certificate it issued was false. We measured this three times, on sentences
 copied verbatim from published papers, reports and lecture notes by collectors who had not looked at the
 checker, with expected values fixed before any checker run (Section~\ref{sec:outside}).
 \begin{itemize}
@@ -295,6 +298,10 @@ checker, with expected values fixed before any checker run (Section~\ref{sec:out
   checker's verdict is right for the instance read). Under the rule we adopted after seeing that score (an instance can only refute a universal
   sentence, can only verify an existential one, and says nothing when the quantifier is not recorded)
   it decides \rn{posthoc.decided} (Section~\ref{sec:v2}).
+\item \emph{A third blind benchmark} of \rn{v3.items} sentences, frozen before the TVD claim kinds over classes
+  of schemes were written and scored once with that rule fixed in advance: it states \rn{v3.new.stated}, both
+  through one of the new class kinds and both narrowed, and decides \rn{v3.new.decided}; the checker before
+  those kinds states \rn{v3.old.stated} (Section~\ref{sec:v3}).
 \end{itemize}
 Figure~\ref{fig:funnel} shows where the sentences drop out, one row per benchmark, with the development half
 we tuned on as the last row.\repro{paper_numbers.py::funnel}
@@ -307,7 +314,10 @@ hypotheses) on which the checker's verdict is decisive; \emph{matched}: those th
 value. The bar under each count shows it as a share of the sentences (first two columns) or of two fields per
 sentence (last two). The two wrong fields of the v2 first score are one reading error, where the checker's
 verdict was right for the instance the reader chose. The post-hoc row rescores the same frozen verdicts under
-the narrowing rule adopted after seeing them (Section~\ref{sec:posthoc}); the last row is the development
+the narrowing rule adopted after seeing them (Section~\ref{sec:posthoc}). The third benchmark's row is
+scored under that rule from the start, so it counts sentence-level decisions, while the frozen rows above it
+count decisions on instances; it has no contaminated set, and one of its sources had been cited from memory
+(Section~\ref{sec:v3}). The last row is the development
 half, read by us with the expected values in view and tuned on, so it measures fit, not prediction. Every
 count is generated from the benchmarks' result files.}\label{fig:funnel}
 \end{figure}
@@ -316,7 +326,10 @@ The decisions are not the result; the coverage is. Most of these sentences are a
 systems, two space dimensions and time stepping, which a spec of one scalar scheme cannot state. Two
 things follow. The checker needs claims stated over a class of schemes, with the scheme as a variable
 (Lean can carry the quantifier, and the Python checks certify that a scheme belongs to the class); and it
-needs readers who state the sentence rather than an instance of it. What the exact checks can do on such
+needs readers who state the sentence rather than an instance of it. The third benchmark measured a first
+step of the first kind: two class kinds for TVD made \rn{v3.new.stated} of its \rn{v3.items} sentences
+statable, and both readings narrowed their sentence, so nothing was decided. With no sentence decided, these
+benchmarks say nothing yet about how often a decision would be right. What the exact checks can do on such
 sentences shows elsewhere: standalone exact scripts of the same kind refute
 \rn{v2.errata} printed statements of the second benchmark when they are read without
 conditions the source leaves unstated. That is a capability, shown by scripts outside the verifier, and
@@ -452,8 +465,10 @@ checks and the table are consistent with our reading of the literature on these 
 not an error rate on claims from published papers. The outside benchmark (Section~\ref{sec:outside})
 addresses this in part. Its sentences and expected values were fixed blind. The readings of its
 development half were written by us, knowing the expected values, and we tuned the checker on them; its
-held-out half and the second outside benchmark were read blind, and there the checker decides none of the
-clean sentences (Sections~\ref{sec:heldout} and~\ref{sec:v2}).
+held-out half and the second and third outside benchmarks were read blind, and there the checker decides none
+of the clean sentences at the level of the sentence (Sections~\ref{sec:heldout}, \ref{sec:v2}
+and~\ref{sec:v3}). So the outside benchmarks bound coverage; they do not yet measure how often a decision
+on a published sentence is right.
 
 \paragraph{Scope.} One space dimension. Scalar conservation laws, plus $2\times2$ systems for
 hyperbolicity, conservation, consistency and depth positivity (shallow water). Three-point stencils,
@@ -1183,8 +1198,10 @@ The kinds move the gap rather than the score, because in these sentences the cla
 larger one (a two-dimensional scheme, a system, a specific limited DG method).
 
 \paragraph{Harten class kinds.} Later still, also after the second benchmark was scored, we added two TVD
-kinds whose object is a class of schemes. They have not been measured out of sample: a third blind benchmark
-is collected and sealed, and not yet scored. \code{tvd\_monotone\_class} decides ``every three-point
+kinds whose object is a class of schemes. A third blind benchmark was frozen before they were written, and
+it has now been scored (Section~\ref{sec:v3}): both readings stated there use \code{tvd\_monotone\_class},
+and no reading names \code{tvd\_limiter\_class}, which is therefore still not measured out of sample.
+\code{tvd\_monotone\_class} decides ``every three-point
 conservative scheme whose flux has difference quotients in stated bounds is TVD'', under stated polynomial
 conditions on the bounds and $\lambda$: it looks for a Farkas certificate that the conditions, with their
 pairwise products, imply the inequalities that make such a scheme monotone, hence TVD. That is sound but not
@@ -1197,6 +1214,129 @@ necessary, so a limiter class outside it is \U{} unless an exact counterexample 
 schemes are TVD'' sentences of the dev items become statable and \V, but each reading narrows the sentence
 (three points, uniform flux bounds), so under the narrowing rule they stay gaps; no dev item states a limiter
 class.\repro{tests/test_harten_class.py::test_posthoc_tvd_readings}
+
+\subsection{A third blind benchmark}\label{sec:v3}
+
+\paragraph{Why it exists.} Once we had looked at the verdicts of the held-out half and of the second
+benchmark, both had become development data: the narrowing rule and the class kinds of
+Section~\ref{sec:posthoc} were written with those verdicts in view. A third benchmark
+(\code{benchmark/outside\_v3/}, \rn{v3.items} sentences from \rn{v3.sources} further sources, all held out)
+was therefore collected blind and frozen at commit \code{\rn{v3.freeze}} \emph{before} the Harten class kinds
+were written. The freeze is an ancestor of the commit that added those kinds, \code{\rn{v3.kinds.commit}}, and
+the narrowing polarity rule (commit \code{\rn{v3.rule}}) is an ancestor of the
+freeze.\repro{tests/test_paper_numbers.py::test_v3_protocol_order}
+
+\paragraph{Protocol.} The sampling rule is that of the first two benchmarks. Two blind readers saw only the
+sentence, the scheme, the hypotheses, their locations and the collector's quantifier kind; reader A1 read every
+sentence and only A1's readings count, and reader A2 read a subset of \rn{v3.a2.items} for agreement. The
+scorer's translation of the readers' draft specs and the file of sensitivity rows
+(\code{SENSITIVITY.json}) were committed at \code{\rn{v3.translation}}, before the first commit that holds a
+verdict file, \code{\rn{v3.firstrun}}. The verdict files record the translation commit by the hash it had
+before its branch was rebased, \code{\rn{v3.translation.recorded}}; \code{V3\_PROVENANCE.json} ties the two
+together by the git tree ids of the specs and of \code{SENSITIVITY.json}, which a rebase does not
+change.\repro{tests/test_outside_v3_scores.py::test_specs_and_sensitivity_equal_the_translation_commit_which_precedes_the_first_run}
+The readings were scored once, at two pins: \code{\rn{v3.old}}, the freeze itself, where the class kinds do not
+exist, and \code{\rn{v3.new}}, which has them. Each pin ran in its own process from a detached checkout. No
+timeout was set at either pin, and the files count \rn{v3.timeouts} timed-out fields. The run at the newer pin
+was repeated, and the two verdict files are byte-identical.\repro{tests/test_outside_v3_scores.py::test_new_twice_gives_identical_verdict_files_and_seeds_are_recorded}
+Scoring is at the level of the sentence, under the narrowing polarity rule of Section~\ref{sec:posthoc}, which
+for this benchmark was fixed in advance: a narrowed reading of a universal sentence can refute it and cannot
+verify it.
+
+\paragraph{The frozen result.} \emph{Coverage} is the number of sentences with a stated reading over the number
+of sentences; decisions are counted in fields, two per sentence. At the newer pin, over all \rn{v3.items}
+sentences, with the frozen expected values: \textbf{\rn{v3.headline}}. At the older pin, the checker before the
+class kinds: \rn{v3.old.headline}; the \rn{v3.old.notstatable} fields of the two stated sentences are scored
+as not statable there. One source, a report by Osher and Chakravarthy, was not fully unseen: its journal
+version had been cited from memory in our own benchmark before the freeze (claim \code{C18}, for the fact that
+TVD schemes drop to first order at smooth extrema). Nothing in the repository quotes it and we had not read it,
+but the fact bears on its sentences, so we give the row without its \rn{v3.oc.items} sentences next to the
+headline: \rn{v3.nooc.headline}.
+
+Three sensitivity rows were fixed before scoring, after the freeze (they are in the translation commit). Each
+is labelled so in the results file, and none is a headline.\repro{paper_numbers.py::outside_v3}
+\begin{itemize}
+\item \emph{Without the one source cited from memory} (sensitivity, fixed before scoring, after the freeze):
+  the row just given.
+\item \emph{Without the \rn{v3.yee.items} sentences of one technical memorandum, all of them expected UNSURE}
+  (sensitivity, fixed before scoring, after the freeze): \rn{v3.noyee.headline}.
+\item \emph{With \rn{v3.nontrivial.items} sentences of one set of lecture notes re-read} (sensitivity, fixed
+  before scoring, after the freeze). Their ``at most first order'' statements are frozen FALSE on a single
+  counterexample, the exact shift at unit CFL number; the row reads them as statements about non-trivial schemes,
+  which makes them TRUE: \rn{v3.nontrivial.headline}.
+\end{itemize}
+A secondary row, not a score of the sentences, scores each reading's verdict on its own instance, as the
+second benchmark's first score did: at the newer pin \rn{v3.instance.decidedreadings} reading is decided and
+\rn{v3.instance.match} fields match, with \rn{v3.instance.wrong} wrong; without the source cited from memory it
+is \rn{v3.instance.nooc.stated} of \rn{v3.instance.nooc.items} stated and \rn{v3.instance.nooc.match} matched
+fields (this last row was added to the results file after scoring, from the same verdict
+files).\repro{tests/test_outside_v3_scores.py::test_added_instance_row_without_oc_is_last_labelled_and_from_the_same_verdicts}
+
+\paragraph{The two stated readings.} Both are A1's, both are on sentences of the lecture notes
+(\code{shu\_am257\_notes:02}, a theorem that monotone schemes are TVD among other properties, and
+\code{shu\_am257\_notes:09}, Harten's lemma), and both use the new class kind \code{tvd\_monotone\_class} on one
+class spec. \rn{v3.stated.sentence} of them states its sentence: each narrows it, to three-point schemes in one
+case and to increments that are flux difference quotients in the other, and each sentence is universal over
+what was narrowed. The checker's verdict on the class is \V. Under the polarity rule a \V{} on a narrowed
+instance of a universal sentence is \NR, so neither reading decides its sentence. The first reading also
+carries an unformalised part (the theorem's other properties), so even its instance verdict is \U; the second
+is the instance-level match above.
+
+That match has this trust level. \code{tvd\_monotone\_class} rests on a class theorem,
+\code{tvd\_monotone\_class\_meaning}: if conditions $K$ on the bounds and $\lambda$ imply four stated
+inequalities, then every three-point conservative scheme whose flux has difference quotients within the bounds
+is TVD. That theorem is proven in Lean (it is accepted in the measured run, on the standard axioms). The step
+for this spec, that its conditions $K$ do imply the four inequalities, is a Farkas certificate found and
+replayed in exact Python. It has no Lean statement and has not been replayed in Lean. Named verdicts behind the stated readings:
+\rn{v3.compared}; kernel-checked among them: \rn{v3.lean.kernel}.\repro{tests/test_paper_numbers.py::test_v3_class_instance_is_exact_python_under_a_lean_class_theorem}
+
+\paragraph{One confound in the scoring.} The polarity rule needs to know whether the parameter a reading
+narrowed is the one the collector's quantifier describes. That judgement was ours: the scorer made it, one
+line per parameter, after the translation commit and before the first checker run, with the frozen items
+open. \code{V3\_RESULTS.md} lists the other confounds. Two bear on the stated readings: the class kind was
+built after the freeze by people who knew that a freeze existed (they saw none of its content), and A1's class
+spec follows the form of an example class spec that was written with access to the checker.
+
+\paragraph{Slips.} The readers and the scorer recorded what each saw that it should not have.
+\begin{itemize}
+\item Reader A2 searched the repository for two field names, with the third benchmark's directory excluded.
+  The search printed matching lines of the development results, of the second benchmark's results and of two
+  readings files of the first benchmark. A2 also opened the source of the second benchmark's scorer, and did not
+  run it.
+\item Reader A1 searched the development readings file for field names.
+\item A process listing printed the command lines of other sessions, among them A2's brief (not A2's readings).
+\item The job that set up the pins and the readers' view printed the start of one item and the source list. It
+  wrote no readings.
+\item The job that built the class kinds was told that a freeze existed, and one of its logs showed the freeze
+  commit's message and the names of the benchmark's files, without item text or source names.
+\item The scorer translated the drafts blind to verdicts and to the frozen items, but it was not a blind reader:
+  its brief named three facts about the expected values (that the \rn{v3.nontrivial.items} FALSE values above
+  rest on one counterexample, that the \rn{v3.yee.items} memorandum sentences are all UNSURE, and that one
+  source had been cited from memory).
+\end{itemize}
+
+\paragraph{The readers.} A1 stated \rn{v3.a1.stated} of the \rn{v3.items} sentences and left
+\rn{v3.a1.unformalised} unformalised. By primary reason: \rn{v3.a1.gap.class} are statements about a class of
+schemes, \rn{v3.a1.gap.notcheckable} are not checkable as stated, \rn{v3.a1.gap.illegible} depend on a
+formula that is illegible in the scan, \rn{v3.a1.gap.reconstruction} are about high-order reconstruction or
+polynomial data and \rn{v3.a1.gap.system} are about systems. A2 stated \rn{v3.a2.stated} of its \rn{v3.a2.items}. The
+two readers made the same stated-or-not decision on \rn{v3.agree.statable} sentences and gave the same primary
+reason on \rn{v3.agree.reason} fields both left unformalised. They formalised \rn{v3.agree.both} fields in
+common, so their agreement on claim kinds is not measured here. Of their \rn{v3.agree.disagreements}
+disagreements, \rn{v3.agree.policy} are the two fields of one sentence about monotone schemes, which A1 left
+unformalised as a class statement and A2 narrowed to the upwind scheme. The reading rules did not say which is
+right, and we did not resolve it before scoring; the readings stand as written.
+
+\paragraph{Reading of the result (interpretation).} Three blind sets now agree. On none of them did the checker
+give a wrong verdict: the two wrong fields in the first score of the second benchmark were a reader's
+narrowing, on which the checker's verdict was right. And on none does it decide a clean sentence as the
+literature writes it, once an instance is scored as an instance. The most frequent primary reason for an
+unformalised sentence in all three is that it is about a \emph{class} of
+schemes.\repro{tests/test_paper_numbers.py::test_v3_headline_and_three_blind_sets} The first kinds built for that gap made \rn{v3.new.stated} of
+\rn{v3.items} new sentences statable and decided none, because the readings that used them still narrowed.
+Accuracy out of sample is therefore still untested at the level of the sentence: \rn{v3.new.decided} decided
+fields means \rn{v3.new.decided} chances to be wrong. The \rn{v3.new.wrong} wrong fields of this run are not a
+soundness result.
 
 % ====================================================================================================
 \section{When the checker corrected us}\label{sec:corrected}
@@ -1379,17 +1519,28 @@ different (positivity, maximum principles, invariant domains), so new checks are
 \paragraph{Reward signals.} A checker that never certifies a false claim can grade a model that writes
 schemes and claims about them. A verdict of \U{} or \NR{} must earn nothing, or a model learns to write
 claims nothing can decide. Out of sample the checker now decides almost nothing
-(Section~\ref{sec:heldout}, Section~\ref{sec:v2}), so as a grader it would mostly return \U; our own
+(Section~\ref{sec:heldout}, Section~\ref{sec:v2}, Section~\ref{sec:v3}), so as a grader it would mostly return \U; our own
 benchmark also needs adversarial entries before it can support that use.
 
-\paragraph{What the outside benchmarks ask for.} In both held-out runs the largest gap is claims about
+\paragraph{What the outside benchmarks ask for.} In all three blind runs the largest gap is claims about
 classes of schemes (``a monotone scheme is TVD'', ``every SSP method keeps the bound'').
 These need statements in which the scheme is a variable: Lean carries the quantifier over the class, and
-the exact Python checks certify that a given scheme belongs to the class. The SSP class kinds of
-Section~\ref{sec:posthoc} are a first case. The second need is a reading step that states the sentence
+the exact Python checks certify that a given scheme belongs to the class. The SSP and Harten class kinds of
+Section~\ref{sec:posthoc} are first cases; on the third benchmark the Harten kinds made \rn{v3.new.stated} of
+\rn{v3.items} sentences statable and decided none (Section~\ref{sec:v3}). The second need is a reading step that states the sentence
 rather than an instance, and records its quantifier when it does narrow, so that the narrowing rule can
 use it. The next gaps are systems, several space dimensions and time
 stepping.\repro{paper_numbers.py::outside_heldout}
+
+\paragraph{The order of the next work (planned, not done).} The third benchmark showed that a class kind does
+not help while the rule for reading a class sentence is open: the two readers disagreed on exactly that, and
+the readings that used the kind narrowed. We therefore plan the next steps in this order, and claim no result
+for any of them. First, a fourth blind set is collected and frozen before any of the rest is written. Second,
+a preregistered policy for reading sentences about a class of schemes, developed on the first two outside
+benchmarks, with the agreement of two readers measured on them before any claim kind is built. Third, a Lean
+replay of the class instances, so that the step from a spec's conditions to the hypotheses of the class
+theorem is kernel-checked and not exact Python. Fourth, further class kinds, built to the policy. Only then is
+the fourth set read and scored, once.
 
 \paragraph{Exact conservation certificates for update maps.} This paragraph is here because the claim kind
 it describes is the same mechanism (an exact identity, refuted at a rational point, replayed through a
@@ -1427,7 +1578,8 @@ run with \code{uv run python papers/scheme-claims/paper\_numbers.py} \textit{nam
 checker returns.
 ``(see text)'' marks a sentence whose numbers all come from one target. The numbers are computed
 by the checker of current main from the benchmark records and the measured Lean runs (the files under
-\code{benchmark/scheme-claims/}, \code{benchmark/outside/} and \code{benchmark/outside\_v2/}, and the two
+\code{benchmark/scheme-claims/}, \code{benchmark/outside/} and \code{benchmark/outside\_v2/}, the items,
+readings, verdict files and sensitivity rules of \code{benchmark/outside\_v3/}, and the two
 \code{lean\_measured} files named above) as of commit \code{\rn{data.commit}}, the last commit that changed
 them. The merge gate is
 \code{uv run pytest -q tests/ --ignore=tests/test\_lean.py}.
@@ -1552,7 +1704,8 @@ table in the paper drifts from it.\repro{tests/test_paper_numbers.py::test_claim
 Of the \rn{kinds} kinds, \rn{kinds.meaning} have a
 Lean meaning theorem; of the \rn{kinds.schemes} kinds used for schemes, only
 \rn{kinds.schemes.meaning} do (\code{conservative}, \code{positive\_under\_cfl},
-\code{ssp\_preserves} and \code{ssp\_class\_preserves}).
+\code{ssp\_preserves}, \code{ssp\_class\_preserves}, \code{tvd\_monotone\_class} and
+\code{tvd\_limiter\_class}).
 
 A Lean \emph{label} on a verdict is a different thing: it says that the certificate behind the verdict
 was replayed by the kernel, against a statement the judge wrote from the spec. In the measured Lean

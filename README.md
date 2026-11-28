@@ -1826,8 +1826,9 @@ exact evaluation, and for accuracy, d = 0 is certified by Sturm while theta != 1
 verdict is UNKNOWN. Results: every Zhang–Shu claim is VERIFIED for k = 1, 2, 3 (cell and Gauss–Lobatto). The bounds
 fail without ubar in [m, M]. The Gauss–Lobatto limiter bounds the points but not the whole cell for k = 2, 3 (it
 does for k = 1). Dropping the 1 breaks the accuracy, dropping the lower term breaks the bounds, scaling about p(0)
-breaks the average, and the two cell ends alone break the accuracy for k = 2. The accuracy clause does not need
-ubar in [m, M], which the sources assume.
+breaks the average, and the two cell ends alone break the accuracy for k = 2. With only the two cell ends the
+k = 2 whole-cell bound fails too (`edges-only-k2`: REFUTED at an exact datum; the bound at the two ends themselves
+holds). The accuracy clause does not need ubar in [m, M], which the sources assume.
 
 ## Class theorems
 

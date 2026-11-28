@@ -350,10 +350,14 @@ def test_generated_tables_match_their_sources():
 
 def test_funnel_agrees_with_the_text():
     """The funnel figure reads benchmark/tally.py's rows; each count equals the number the text quotes for it
-    (outside_heldout, outside_v2, outside_dev). The post-hoc row is v2's clean items under the annotated narrowing
-    rule; the text quotes that rule over all v2 items (outside_v2_posthoc), so the clean row is at most that."""
+    (outside_heldout, outside_v2, outside_v3, outside_dev). The post-hoc row is v2's clean items under the
+    annotated narrowing rule; the text quotes that rule over all v2 items (outside_v2_posthoc), so the clean row is
+    at most that. The v3 row is its frozen headline row (all items, rule 5, the NEW pin)."""
     h, v, p, d = (_out(fn) for fn in ("outside_heldout", "outside_v2", "outside_v2_posthoc", "outside_dev"))
-    held_clean, held_all, v2, post, dev = _paper_numbers()._funnel_rows()
+    held_clean, held_all, v2, post, v3, dev = _paper_numbers()._funnel_rows()
+    t = _out("outside_v3")
+    assert v3[2:] == tuple(int(t["NEW all: " + k]) for k in ("items", "stated", "decided_fields", "match", "wrong")), v3
+    assert t["NEW all: label"] == "frozen"
     for row, t, pre in ((held_clean, h, "without both contaminated sources: "), (held_all, h, "all: "),
                         (v2, v, "clean: ")):
         assert row[2:] == tuple(int(t[pre + k]) for k in ("items", "stated", "decided_fields", "match", "wrong")), row
@@ -384,6 +388,110 @@ def test_out_of_sample_headline():
     p = _out("outside_v2_posthoc")
     assert p["annotated: decided_fields"] == p["unrecorded: decided_fields"] == "0"
     assert p["moved MATCH -> GAP"] == "14" and p["moved WRONG -> GAP"] == "2"
+
+
+def _v3_section() -> str:
+    tex = _tex_sources()["main.tex"]
+    a = tex.index("\\subsection{A third blind benchmark}\\label{sec:v3}")
+    return tex[a:tex.index("\\section{", a)]
+
+
+def test_v3_section_prints_no_literal_digit():
+    """The no-typed-number rule, extended to the third benchmark's subsection: outside \\rn{KEY}, code spans,
+    references and markers it holds no digit at all, so every count, fraction and commit hash in it is generated
+    (the older sections still have typed digits in formulas, item names and dates)."""
+    text = _v3_section()
+    assert text.count("\\rn{") > 40
+    for pat in (r"\\rn\{[^}]*\}", r"\\(?:code|ref|label|repro)\{[^{}]*\}"):
+        text = re.sub(pat, "", text)
+    assert "\\code{" not in text and "\\rn{" not in text
+    text = re.sub(r"\bA[12]\b", "", text)                    # the two readers' names, as in the other sections
+    bad =[text[max(0, m.start() - 40):m.end() + 20] for m in re.finditer(r"\d", text)]
+    assert not bad, bad
+
+
+def test_v3_protocol_order():
+    """What Section sec:v3 says about the order of events, from git and the scorer's constants: the freeze is the
+    OLD pin and an ancestor of the commit that added the Harten class kinds, which is in the NEW pin; the narrowing
+    rule is an ancestor of the freeze; the translation commit on this history precedes the first commit with a
+    verdict file, has the tree ids of V3_PROVENANCE.json, and the verdict files record its pre-rebase hash; no
+    timeout was set at either pin and no field timed out; the NEW run repeated byte-identical."""
+    t = _out("outside_v3")
+    for k in ("freeze is an ancestor of the class kinds", "freeze is the OLD pin", "class kinds are in NEW",
+              "rule is an ancestor of the freeze", "translation precedes the first run",
+              "translation trees match V3_PROVENANCE.json", "recorded translation commit is the same at both pins",
+              "NEW rerun byte-identical"):
+        assert t[k] == "True", k
+    assert (t["frozen"], t["OLD"], t["NEW"], t["rule commit"], t["class kinds commit"]) == (
+        "52bcced", "52bcced", "9dcb0f4", "4056527", "c12bcf1")
+    assert (t["translation commit"], t["first run commit"]) == ("2d23f7c", "f6d8136")      # both on main
+    assert t["translation commit recorded in the verdict files"] == "0a6f383" != t["translation commit"]
+    assert t["timeout set"] == "NEW None, OLD None" and t["timeout fields"] == "0"
+    assert t["errata rows"] == "0"
+
+
+def test_v3_headline_and_three_blind_sets():
+    """The third blind benchmark's frozen rows as the paper prints them: each row's wording is a line of
+    V3_RESULTS.md, the counts are the verdict files' (through benchmark/tally.py), the sensitivity rows carry
+    their label, and in each of the three blind sets the most frequent primary reason of an unformalised entry
+    is scheme-class. 0 decided fields at sentence level, so 0 MATCH and 0 WRONG: no accuracy is measured."""
+    t = _out("outside_v3")
+    md = (ROOT / "benchmark" / "outside_v3" / "V3_RESULTS.md").read_text()
+    assert f"**At NEW (`9dcb0f4`), all 69 items, rule 5, row P: {t['NEW all: as V3_RESULTS.md']}.**" in md
+    assert f"At OLD (`52bcced`), all 69 items, rule 5, row P: {t['OLD all: as V3_RESULTS.md']}." in md
+    assert f"never read): {t['NEW without O-C: as V3_RESULTS.md']}.**" in md
+    assert f"(all UNSURE): {t['NEW without Yee: as V3_RESULTS.md']}." in md
+    assert (t["items"], t["sources"], t["NEW all: stated"], t["OLD all: stated"]) == ("69", "8", "2", "0")
+    for pin in ("NEW", "OLD"):
+        for row in ("all", "without O-C", "without Yee", "nontrivial"):
+            assert [t[f"{pin} {row}: {k}"] for k in ("decided_fields", "match", "wrong")] == ["0", "0", "0"]
+            assert t[f"{pin} {row}: label"] == ("frozen" if row == "all" else
+                                                "sensitivity (fixed before scoring, after the freeze)")
+    assert (t["NEW without O-C: items"], t["NEW without O-C: stated"], t["O-C items"]) == ("56", "2", "13")
+    assert (t["NEW without Yee: items"], t["NEW without Yee: stated"], t["Yee items"]) == ("59", "2", "10")
+    assert t["OLD all: not_statable"] == "4" and t["nontrivial items re-read"] == "5"
+    # the secondary, instance-level row, and the row added after scoring
+    assert [t[f"NEW instance: {k}"] for k in ("stated", "decided_readings", "match", "wrong")] == ["2", "1", "2", "0"]
+    assert [t[f"NEW instance without O-C: {k}"] for k in ("items", "stated", "match", "wrong")] == ["56", "2", "2", "0"]
+    assert t["OLD instance: match"] == "0"
+    # the stated readings: one class kind, both narrowed, neither decides its sentence
+    assert t["stated ids"] == "shu_am257_notes:02, shu_am257_notes:09"
+    assert t["stated readings: claim kinds"] == "tvd_monotone_class"
+    assert t["stated readings that state the sentence"] == "0"
+    assert t["stated readings: sentence verdicts"] == "UNKNOWN, NOT_REFUTED"
+    assert t["stated readings: instance verdicts"] == "UNKNOWN, VERIFIED"
+    # the readers
+    assert (t["A1 stated"], t["A1 unformalised"], t["A1 unformalised entries"]) == ("2", "67", "67")
+    assert [t[f"A1 gap primary {r}"] for r in _paper_numbers().V3_GAPS] == ["30", "17", "11", "7", "2"]
+    assert (t["A2 stated"], t["A2 items"]) == ("1", "12")
+    assert (t["agreement: same statable items"], t["agreement: same primary reason"]) == ("11/12", "21/22")
+    assert (t["agreement: fields both formalized"], t["agreement: disagreements"],
+            t["agreement: disagreements from the policy ambiguity"]) == ("0", "3", "2")
+    for name in ("v1 held-out clean", "v2 clean", "v3"):
+        assert t[f"most frequent primary gap, {name}"] == "scheme-class", name
+    assert int(_out("outside_heldout")["clean gap primary scheme-class"]) == 22
+
+
+def test_v3_class_instance_is_exact_python_under_a_lean_class_theorem():
+    """The trust level Section sec:v3 states for the instance-level MATCH: the class theorem
+    PhysVerify.Harten.tvd_monotone_class_meaning is accepted by Lean on the standard axioms (the registry run of
+    the measured store on main), while the verdict on the v3 class spec is exact Python with no Lean statement
+    (the verdict file's own Lean status), and the scheme layer's Lean statement generator and planner do not name
+    the kind."""
+    from physverify.lean_backend import STD_AXIOMS
+    pn = _paper_numbers()
+    reg = json.loads(pn.MAIN_STORE.read_text())["registry"]["theorems"]["tvd_monotone_class"]
+    assert reg["theorem"] == "PhysVerify.Harten.tvd_monotone_class_meaning" and reg["status"] == "accepted"
+    assert set(reg["axioms"]) <= STD_AXIOMS
+    assert "theorem tvd_monotone_class_meaning" in (ROOT / "lean" / "PhysVerify" / "Harten.lean").read_text()
+    t = _out("outside_v3")
+    assert t["Lean status at NEW"] == "tvd_monotone_class: VERIFIED (exact), Python-only"
+    assert (t["kernel-checked verdicts at NEW"], t["named verdicts compared OLD -> NEW"]) == ("0", "1")
+    new = json.loads((ROOT / "benchmark" / "outside_v3" / "verdicts_new.json").read_text())
+    (group,) = new["a1"]["groups"].values()
+    assert group["tvd_monotone_class"]["lean_detail"] == "no Lean statement for the deciding checks"
+    for f in ("lean_cert.py", "lean_planner.py"):
+        assert "tvd_monotone_class" not in (ROOT / "physverify" / "schemes" / f).read_text(), f
 
 
 def test_lean_status_vocabulary():

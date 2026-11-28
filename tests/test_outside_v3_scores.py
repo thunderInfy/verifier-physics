@@ -276,3 +276,49 @@ def test_headline_rows_in_rule7_order():
                          ("HEADLINE", "NEW", f"without {R.OC}")]
     assert names[3][:2] == ("OLD pin", "OLD")
     assert names[-1][0].startswith("instance level")
+
+
+# ---------------------------------------------------------------- the row added after scoring (rendering only)
+
+# git blob ids of the verdict files at 3d4a8a3 (on main before the row was added): the row reads these very bytes
+VERDICT_BLOBS = {"verdicts_new.json": "81c95ee5b7e178a903b5559a1b1b387b60c17150",
+                 "verdicts_old.json": "1bada0f926f1e5ea44d4b5fb13f05c4148e14f16",
+                 "verdicts_new_rerun.json": "81c95ee5b7e178a903b5559a1b1b387b60c17150"}
+
+
+def test_verdict_files_are_byte_unchanged_since_the_first_run():
+    """The three verdict files are the blobs main had at 3d4a8a3 (a git blob id is the sha1 of a 'blob <size>'
+    header, a zero byte and the file's bytes), so the row added after scoring renders the first run's verdicts."""
+    import hashlib
+    assert set(VERDICT_BLOBS) == set(R.VERDICT_FILES)
+    for name, blob in VERDICT_BLOBS.items():
+        data = (D / name).read_bytes()
+        assert hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest() == blob, name
+        assert R.git("rev-parse", f"3d4a8a3:benchmark/outside_v3/{name}").decode().strip() == blob, name
+
+
+def test_added_instance_row_without_oc_is_last_labelled_and_from_the_same_verdicts():
+    v = R.compute()
+    rows = R.result_rows(v)
+    added = [r for r in rows if r[0] == R.ADDED_ROW]
+    assert rows[-2:] == added and [r[1] for r in added] == ["NEW", "OLD"]
+    assert "row added after scoring; same verdict files" in R.ADDED_ROW and R.OC in R.ADDED_ROW
+    assert R.ADDED_ROW.startswith("instance level (pre-rule, secondary), without ")
+    assert all(r[2] == f"without {R.OC}" and r[3] == "instance" for r in added)
+    H = R.HEAD
+    full = {r[1]: r for r in rows if r[0] == "instance level (pre-rule, secondary)"}
+    for pin, r in zip(("NEW", "OLD"), added):
+        # the instance-level rows of the first rendering, minus the O-C items
+        inst = [x for x in v["rows"][f"{pin}/instance"] if x["source"] != R.OC]
+        assert r == R._line(R.ADDED_ROW, pin, f"without {R.OC}", "instance", "P", R.tally(inst))
+        assert r[H.index("items")] == len(inst) == (v["t"][pin]["all"]["items"]
+                                                    - v["sensitivity_hits"]["without_oc"]["items"])
+        # no O-C item has a reading, so stated, decided, MATCH and WRONG are those of the all-items instance row
+        for col in ("stated", "decided fields", "MATCH", "WRONG"):
+            assert str(r[H.index(col)]).split("/")[0] == str(full[pin][H.index(col)]).split("/")[0], (pin, col)
+    text = (D / "V3_RESULTS.md").read_text()
+    assert text.count("[row added after scoring; same verdict files]") == 2
+    # every line of the first rendering (main at 3d4a8a3) is still there, in order: the row only adds lines
+    before = R.git("show", "3d4a8a3:benchmark/outside_v3/V3_RESULTS.md").decode().splitlines()
+    now = iter(text.splitlines())
+    assert all(line in now for line in before)
