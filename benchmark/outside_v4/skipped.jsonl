@@ -35,3 +35,4 @@
 {"location": "p. 44, Sec. 7", "sentence": "We propose a special quadrature which gives us a very natural extension of the method in [22] to triangular meshes.", "reason": "no property asserted", "source_id": "zhang_xia_shu_2012_triangles"}
 {"location": "p. 44, Sec. 7", "sentence": "The implementation is quite easy.", "reason": "too vague; not a listed property", "source_id": "zhang_xia_shu_2012_triangles"}
 {"location": "p. 44, Sec. 7", "sentence": "The positivity preserving limiter is easy to implement and purely local.", "reason": "implementation property, not a listed property", "source_id": "zhang_xia_shu_2012_triangles"}
+{"location": "p. 5, Sec. 2, Lemma 2.1 (Classical solution)", "sentence": "Let u ∈ C1 (R × R+ ) be a weak solution. Then it is a classical solution.", "reason": "property of the PDE, not of a numerical scheme", "source_id": "chandrashekar_2019_dg_notes"}
