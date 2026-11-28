@@ -134,3 +134,14 @@ Recorded by phase B. Each is the last commit touching its file, and the file on 
   (rebased from 86179cc).
 
 Spec translation, label check and SENSITIVITY.json, before the first checker run: `0a6f383`.
+
+The verdict files record `translation_commit` = `0a6f383850ac11b14d0f7583b525ddeef247f266`, the hash before the
+branch was rebased onto main. A rebase changes commit ids but not trees, so the translation commit is identified by
+the git tree ids of its paths, read at `0a6f383` (also in `V3_PROVENANCE.json`):
+
+- `benchmark/outside_v3/specs`: `e3a03b30456cac4bcd497a6047939a60060658a9`
+- `benchmark/outside_v3/SENSITIVITY.json`: `553fc8596fad2be9c59cdcd5aae4dd542d55db39`
+
+`tests/test_outside_v3_scores.py` finds the translation commit on the current history by its subject, asserts these
+trees at it and at HEAD, and accepts a recorded `translation_commit` that is either that commit or `0a6f383`. The
+readings commits above are on main already, so a rebase of the scoring branch leaves them unchanged.

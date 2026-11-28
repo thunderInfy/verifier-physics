@@ -6,6 +6,7 @@ verdict files, so later work on main does not break the record."""
 import copy
 import importlib.util
 import json
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -60,17 +61,37 @@ def test_freeze_check_catches_a_changed_readings_file(tmp_path, monkeypatch):
 
 
 def test_specs_and_sensitivity_equal_the_translation_commit_which_precedes_the_first_run():
+    """The verdict files name the translation commit by its hash before the rebase onto main (V3_PIN.md); a rebase
+    keeps trees, so the commit found on this history is matched to the recorded one by the tree ids of its paths."""
+    prov = json.loads((D / "V3_PROVENANCE.json").read_text())["translation_commit"]
     tc = R.translation_commit()
     assert tc
-    for p in ("benchmark/outside_v3/specs/", "benchmark/outside_v3/SENSITIVITY.json"):
+    for p, tree in prov["trees"].items():
+        assert R.full(f"{tc}:{p}") == tree
+        assert R.full(f"HEAD:{p}") == tree
         assert not R.git("diff", "--name-only", tc, "HEAD", "--", p).strip()
+    # SENSITIVITY.json first appears in the translation commit
+    assert R.git("log", "--reverse", "--format=%H", "HEAD", "--", "benchmark/outside_v3/SENSITIVITY.json").split()[0].decode() == tc
     first = first_verdicts_commit()
     R.git("merge-base", "--is-ancestor", tc, first)          # raises if not an ancestor
     assert tc != first
     # no verdicts file exists at the translation commit
     assert not R.git("ls-tree", "--name-only", tc, "benchmark/outside_v3/").decode().count("verdicts_")
-    for v in (verdicts("new"), verdicts("old")):
-        assert v["translation_commit"] == tc
+    assert prov["recorded"] in (D / "V3_PIN.md").read_text()
+    for name in R.VERDICT_FILES:
+        assert json.loads((D / name).read_text())["translation_commit"] in (tc, prov["recorded"]), name
+    if _exists(prov["recorded"]):
+        # the pre-rebase commit is still in this clone (a fresh clone of main lacks it): its trees are the recorded ones
+        for p, tree in prov["trees"].items():
+            assert R.full(f"{prov['recorded']}:{p}") == tree
+
+
+def _exists(rev: str) -> bool:
+    try:
+        R.git("cat-file", "-e", f"{rev}^{{commit}}")
+        return True
+    except subprocess.CalledProcessError:
+        return False
 
 
 def test_translated_spec_is_the_draft_verbatim():
