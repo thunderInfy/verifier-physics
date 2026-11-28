@@ -1,0 +1,98 @@
+{
+ "about": "Checker output for the v3 readings at one pin (run_v3.py --checker-root); scores are computed from this file by run_v3.py --render.",
+ "pin": "OLD",
+ "checker_commit": "52bcced6a365513c09d54a26b0115498319bfac6",
+ "checker_root_head": "52bcced6a365513c09d54a26b0115498319bfac6",
+ "checker_root": "/tmp/w0146-pin-old",
+ "physverify_file": "/tmp/w0146-pin-old/physverify/__init__.py",
+ "narrowing_file": "/tmp/w0146-pin-old/physverify/schemes/narrowing.py",
+ "lean_store": "papers/scheme-claims/lean_measured_f09a5cb.json",
+ "readings_commits": {
+  "readings.json": "2fd0e96796370e47cc6e2036cd2c02ea6aec2cf9",
+  "readings_a2.json": "8eeef01de59b67598c91ad0dc173472838051098"
+ },
+ "translation_commit": "0a6f383850ac11b14d0f7583b525ddeef247f266",
+ "timeout": null,
+ "seed": {
+  "PYTHONHASHSEED": "0",
+  "random.seed": 0,
+  "checker": "internal fixed seeds (random.Random(<constant>) in the scheme and reconstruction layers)"
+ },
+ "a1": {
+  "groups": {
+   "[\"benchmark/outside_v3/specs/three-point-monotone-flux-class.json\", {}, {\"conditions\": [\"a_lo >= 0\", \"b_hi <= 0\", \"lam >= 0\", \"lam*(a_hi - b_lo) <= 1\"]}]": {
+    "tvd_monotone_class": {
+     "verdict": "NOT_STATABLE",
+     "guarantee": "",
+     "detail": "claim kind tvd_monotone_class does not exist at this pin",
+     "lean": "n/a",
+     "lean_detail": ""
+    }
+   }
+  },
+  "readings": [
+   {
+    "id": "shu_am257_notes:02",
+    "index": 0,
+    "fields": [
+     "alone",
+     "with_hypotheses"
+    ],
+    "verdict": "NOT_STATABLE",
+    "states_sentence": false,
+    "quantifier_kind": "universal",
+    "rule5_narrowed": [
+     {
+      "param": "stencil (p, q) of the monotone scheme",
+      "quantifier": "universal",
+      "reader_quantifier": "universal",
+      "quantified_over": "monotone scheme"
+     }
+    ],
+    "sentence_verdict": "NOT_STATABLE",
+    "timeout": false,
+    "components": [
+     {
+      "key": "[\"benchmark/outside_v3/specs/three-point-monotone-flux-class.json\", {}, {\"conditions\": [\"a_lo >= 0\", \"b_hi <= 0\", \"lam >= 0\", \"lam*(a_hi - b_lo) <= 1\"]}]",
+      "claim": "tvd_monotone_class",
+      "named": "NOT_STATABLE",
+      "reading": "NOT_STATABLE"
+     },
+     {
+      "named": "UNFORMALIZED",
+      "reading": "UNFORMALIZED"
+     }
+    ]
+   },
+   {
+    "id": "shu_am257_notes:09",
+    "index": 0,
+    "fields": [
+     "alone",
+     "with_hypotheses"
+    ],
+    "verdict": "NOT_STATABLE",
+    "states_sentence": false,
+    "quantifier_kind": "universal",
+    "rule5_narrowed": [
+     {
+      "param": "increment coefficients C, D",
+      "quantifier": "universal",
+      "reader_quantifier": "universal",
+      "quantified_over": "scheme in incremental form"
+     }
+    ],
+    "sentence_verdict": "NOT_STATABLE",
+    "timeout": false,
+    "components": [
+     {
+      "key": "[\"benchmark/outside_v3/specs/three-point-monotone-flux-class.json\", {}, {\"conditions\": [\"a_lo >= 0\", \"b_hi <= 0\", \"lam >= 0\", \"lam*(a_hi - b_lo) <= 1\"]}]",
+      "claim": "tvd_monotone_class",
+      "named": "NOT_STATABLE",
+      "reading": "NOT_STATABLE"
+     }
+    ]
+   }
+  ]
+ }
+}

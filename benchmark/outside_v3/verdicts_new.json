@@ -1,0 +1,242 @@
+{
+ "about": "Checker output for the v3 readings at one pin (run_v3.py --checker-root); scores are computed from this file by run_v3.py --render.",
+ "pin": "NEW",
+ "checker_commit": "9dcb0f480d762497f697f9164177e133443803dc",
+ "checker_root_head": "9dcb0f480d762497f697f9164177e133443803dc",
+ "checker_root": "/tmp/w0146-pin-new",
+ "physverify_file": "/tmp/w0146-pin-new/physverify/__init__.py",
+ "narrowing_file": "/tmp/w0146-pin-new/physverify/schemes/narrowing.py",
+ "lean_store": "papers/scheme-claims/lean_measured_dcb4d09.json",
+ "readings_commits": {
+  "readings.json": "2fd0e96796370e47cc6e2036cd2c02ea6aec2cf9",
+  "readings_a2.json": "8eeef01de59b67598c91ad0dc173472838051098"
+ },
+ "translation_commit": "0a6f383850ac11b14d0f7583b525ddeef247f266",
+ "timeout": null,
+ "seed": {
+  "PYTHONHASHSEED": "0",
+  "random.seed": 0,
+  "checker": "internal fixed seeds (random.Random(<constant>) in the scheme and reconstruction layers)"
+ },
+ "a1": {
+  "groups": {
+   "[\"benchmark/outside_v3/specs/three-point-monotone-flux-class.json\", {}, {\"conditions\": [\"a_lo >= 0\", \"b_hi <= 0\", \"lam >= 0\", \"lam*(a_hi - b_lo) <= 1\"]}]": {
+    "tvd_monotone_class": {
+     "verdict": "VERIFIED",
+     "guarantee": "exact",
+     "detail": "",
+     "lean": "Python-only",
+     "lean_detail": "no Lean statement for the deciding checks",
+     "lean_guarantee": "exact"
+    }
+   }
+  },
+  "readings": [
+   {
+    "id": "shu_am257_notes:02",
+    "index": 0,
+    "fields": [
+     "alone",
+     "with_hypotheses"
+    ],
+    "verdict": "UNKNOWN",
+    "states_sentence": false,
+    "quantifier_kind": "universal",
+    "rule5_narrowed": [
+     {
+      "param": "stencil (p, q) of the monotone scheme",
+      "quantifier": "universal",
+      "reader_quantifier": "universal",
+      "quantified_over": "monotone scheme"
+     }
+    ],
+    "sentence_verdict": "UNKNOWN",
+    "timeout": false,
+    "components": [
+     {
+      "key": "[\"benchmark/outside_v3/specs/three-point-monotone-flux-class.json\", {}, {\"conditions\": [\"a_lo >= 0\", \"b_hi <= 0\", \"lam >= 0\", \"lam*(a_hi - b_lo) <= 1\"]}]",
+      "claim": "tvd_monotone_class",
+      "named": "VERIFIED",
+      "reading": "VERIFIED"
+     },
+     {
+      "named": "UNFORMALIZED",
+      "reading": "UNFORMALIZED"
+     }
+    ]
+   },
+   {
+    "id": "shu_am257_notes:09",
+    "index": 0,
+    "fields": [
+     "alone",
+     "with_hypotheses"
+    ],
+    "verdict": "VERIFIED",
+    "states_sentence": false,
+    "quantifier_kind": "universal",
+    "rule5_narrowed": [
+     {
+      "param": "increment coefficients C, D",
+      "quantifier": "universal",
+      "reader_quantifier": "universal",
+      "quantified_over": "scheme in incremental form"
+     }
+    ],
+    "sentence_verdict": "NOT_REFUTED",
+    "timeout": false,
+    "components": [
+     {
+      "key": "[\"benchmark/outside_v3/specs/three-point-monotone-flux-class.json\", {}, {\"conditions\": [\"a_lo >= 0\", \"b_hi <= 0\", \"lam >= 0\", \"lam*(a_hi - b_lo) <= 1\"]}]",
+      "claim": "tvd_monotone_class",
+      "named": "VERIFIED",
+      "reading": "VERIFIED"
+     }
+    ]
+   }
+  ]
+ },
+ "a2": {
+  "groups": {
+   "[\"benchmark/outside/specs/upwind-advection.json\", {\"claims\": {\"monotone_cfl\": \"1\"}}, {}]": {
+    "monotone_under_cfl": {
+     "verdict": "VERIFIED",
+     "guarantee": "exact",
+     "detail": "",
+     "lean": "kernel-checked",
+     "lean_detail": "proven (Lean, per cell; cover in exact Python)",
+     "lean_guarantee": "proven (Lean, per cell; cover in exact Python)"
+    }
+   },
+   "[\"benchmark/outside/specs/upwind-advection.json\", {\"claims\": {\"consistent_order\": 2}}, {}]": {
+    "consistent_order_p": {
+     "verdict": "REFUTED",
+     "guarantee": "exact",
+     "detail": "",
+     "lean": "Python-only",
+     "lean_detail": "no Lean statement for the deciding checks",
+     "lean_guarantee": "exact"
+    }
+   }
+  },
+  "readings": [
+   {
+    "id": "shu_am257_notes:04",
+    "index": 0,
+    "fields": [
+     "alone",
+     "with_hypotheses"
+    ],
+    "verdict": "NOT_REFUTED",
+    "states_sentence": false,
+    "quantifier_kind": "universal",
+    "rule5_narrowed": [
+     {
+      "param": "scheme",
+      "quantifier": "universal",
+      "reader_quantifier": "universal",
+      "quantified_over": "monotone scheme"
+     },
+     {
+      "param": "flux f",
+      "quantifier": null,
+      "reader_quantifier": "universal",
+      "quantified_over": null
+     }
+    ],
+    "sentence_verdict": "UNKNOWN",
+    "timeout": false,
+    "components": [
+     {
+      "key": "[\"benchmark/outside/specs/upwind-advection.json\", {\"claims\": {\"monotone_cfl\": \"1\"}}, {}]",
+      "claim": "monotone_under_cfl",
+      "named": "VERIFIED",
+      "reading": "NOT_REFUTED"
+     },
+     {
+      "key": "[\"benchmark/outside/specs/upwind-advection.json\", {\"claims\": {\"consistent_order\": 2}}, {}]",
+      "claim": "consistent_order_p",
+      "named": "REFUTED",
+      "reading": "VERIFIED"
+     }
+    ]
+   }
+  ]
+ },
+ "override_demo": {
+  "component": {
+   "spec": "benchmark/outside/specs/upwind-advection.json",
+   "override": {
+    "claims": {
+     "von_neumann_cfl": [
+      "0",
+      "2"
+     ]
+    }
+   },
+   "claim": "von_neumann_stable_under_cfl"
+  },
+  "merged_claims": {
+   "von_neumann_cfl": [
+    "0",
+    "2"
+   ],
+   "positive_cfl": [
+    "0",
+    "1"
+   ]
+  },
+  "base_claims": {
+   "von_neumann_cfl": [
+    "0",
+    "1"
+   ],
+   "positive_cfl": [
+    "0",
+    "1"
+   ]
+  },
+  "merged": "REFUTED",
+  "base": "VERIFIED",
+  "a2_merged_claims": [
+   {
+    "claim": "monotone_under_cfl",
+    "override": {
+     "claims": {
+      "monotone_cfl": "1"
+     }
+    },
+    "merged_claims": {
+     "von_neumann_cfl": [
+      "0",
+      "1"
+     ],
+     "positive_cfl": [
+      "0",
+      "1"
+     ],
+     "monotone_cfl": "1"
+    }
+   },
+   {
+    "claim": "consistent_order_p",
+    "override": {
+     "claims": {
+      "consistent_order": 2
+     }
+    },
+    "merged_claims": {
+     "von_neumann_cfl": [
+      "0",
+      "1"
+     ],
+     "positive_cfl": [
+      "0",
+      "1"
+     ],
+     "consistent_order": 2
+    }
+   }
+  ]
+ }
+}
