@@ -1,0 +1,1083 @@
+{
+ "about": "Formal readings of the v3 outside benchmark (stripped.jsonl), reader pass A1, made blind: without any checker output and without the expected values. Same format as benchmark/outside_v2/readings.json, one entry per item in stripped.jsonl order, plus `states_sentence` on every reading (true: the reading, if decided, decides the sentence as printed; false: a narrowed instance or sub-check, with `narrowing` saying what was narrowed and `narrowed` giving each narrowed parameter with the sentence's quantifier over it, as in benchmark/outside/README.md). No `actual` and no `score` (nothing was run). The reader could not add spec files, so each reading has `spec: null` and `spec_needed`; the drafts are in `specs` below, keyed by the path (relative to benchmark/) phase B should write. Reasons are from the taxonomy in benchmark/outside/README.md, primary first. Reading rule kept from dev/v2: a theorem about every scheme with a property is not narrowed to one scheme; it gets a class kind where one exists (tvd_monotone_class, tvd_limiter_class, ssp_class_preserves, ssp_coefficient) and is otherwise unformalised as scheme-class.",
+ "items": [
+  {
+   "id": "jiang_shu_1993_dg_cell_entropy:01",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "scheme-class",
+      "reconstruction",
+      "claim-kind-missing"
+     ],
+     "note": "a cell entropy inequality (square entropy) for every semi-discrete DG method of degree r with any monotone or E-flux, and the convergence it implies (with a TVB limiter, convex f); DG evolves polynomials, and there is no claim kind for a cell entropy inequality of a DG method. Not narrowed to r = 0: that is a first-order finite-volume scheme, outside the 'high order' class the sentence names"
+    }
+   ]
+  },
+  {
+   "id": "jiang_shu_1993_dg_cell_entropy:02",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "scheme-class",
+      "multi-d",
+      "reconstruction",
+      "claim-kind-missing"
+     ],
+     "note": "as :01, for every DG (or Hermite finite-difference) method in multi space dimensions on arbitrary triangulations"
+    }
+   ]
+  },
+  {
+   "id": "jiang_shu_1993_dg_cell_entropy:03",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "not-checkable",
+      "reconstruction",
+      "time-stepping",
+      "claim-kind-missing"
+     ],
+     "note": "'can be designed' is existential wording about limiters as projections P with condition (3.8), for the theta scheme with theta >= 1/2; no claim kind for preservation of a cell entropy inequality by a limiter"
+    }
+   ]
+  },
+  {
+   "id": "shu_osher_1988_eno2:01",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "not-checkable",
+      "reconstruction"
+     ],
+     "note": "'sharper shock transitions, improved overall accuracy, lower computational cost than previous implementation': comparisons with no defined property, backed by numerical experiments"
+    }
+   ]
+  },
+  {
+   "id": "shu_osher_1988_eno2:02",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "not-checkable",
+      "reconstruction"
+     ],
+     "note": "'seems preferred', 'half as expensive', 'better resolution', 'seems always to converge to the correct entropy solution': cost and resolution comparisons and a hedged report of experiments (the source says no proof exists)"
+    }
+   ]
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:01",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "scheme-class",
+      "time-stepping",
+      "claim-kind-missing"
+     ],
+     "note": "relaxation of every Runge-Kutta method enforces conservation or dissipation of any convex functional of an ODE in a Hilbert space; no claim kind for functional conservation/dissipation by a time integrator"
+    }
+   ]
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:02",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "not-checkable",
+      "scheme-class",
+      "time-stepping",
+      "claim-kind-missing"
+     ],
+     "note": "'other desirable stability and efficiency properties are preserved' names no definite property (SSP holds for 'many SSP methods' only 'as long as gamma_n deviates not too much from unity'); low storage is an implementation property"
+    }
+   ]
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:03",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "scheme-class",
+      "time-stepping",
+      "claim-kind-missing"
+     ],
+     "note": "Theorem 2.2: the relaxation method built on every RK method is conservative for every smooth convex eta"
+    }
+   ]
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:04",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "scheme-class",
+      "time-stepping",
+      "claim-kind-missing"
+     ],
+     "note": "Theorem 2.2: dissipation preserving for every RK method with b_i >= 0 and gamma_n >= 0"
+    }
+   ]
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:05",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "scheme-class",
+      "time-stepping",
+      "claim-kind-missing"
+     ],
+     "note": "Lemma 2.3, for every RK method with sum b_i a_ij > 0: r'(0) < 0 for small dt; no claim kind for the relaxation function r"
+    }
+   ]
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:06",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "scheme-class",
+      "time-stepping",
+      "claim-kind-missing"
+     ],
+     "note": "Lemma 2.5, for every RK method with sum b_i (a_ij - b_j) < 0: r'(1) > 0 for small dt"
+    }
+   ]
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:07",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "scheme-class",
+      "time-stepping",
+      "claim-kind-missing"
+     ],
+     "note": "Theorem 2.7: existence of a positive root of r for every RK method meeting the coefficient conditions, small dt"
+    }
+   ]
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:08",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "scheme-class",
+      "time-stepping",
+      "claim-kind-missing"
+     ],
+     "note": "Theorem 2.10: orders p - 1 (IDT) and p (RRK) for every order-p RK method with gamma_n = 1 + O(dt^{p-1}); consistent_order_p is for PDE schemes and variational integrators, not ODE time integrators"
+    }
+   ]
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:09",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "scheme-class",
+      "time-stepping",
+      "claim-kind-missing"
+     ],
+     "note": "Theorem 2.11: an O(dt^p) quadrature identity for the stages of every order-p RK method and every smooth psi"
+    }
+   ]
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:10",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "scheme-class",
+      "time-stepping",
+      "claim-kind-missing"
+     ],
+     "note": "Corollary 2.12: r(1) = O(dt^{p+1}) for every order-p RK method and smooth eta"
+    }
+   ]
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:11",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "scheme-class",
+      "time-stepping",
+      "claim-kind-missing"
+     ],
+     "note": "Theorem 2.14: orders p - 1 (IDT) and p (RRK) under the conditions of Theorem 2.7, for every order-p RK method"
+    }
+   ]
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:12",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "scheme-class",
+      "time-stepping",
+      "claim-kind-missing"
+     ],
+     "note": "Proposition 2.16: for a general smooth eta and every RK method of order p >= 2, a positive root gamma_n = 1 + O(dt^{p-1}) and the orders p - 1, p (relation symbol before 0 read as '!=' per the item)"
+    }
+   ]
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:13",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "scheme-class",
+      "time-stepping",
+      "claim-kind-missing"
+     ],
+     "note": "conclusion: any RK method, made to preserve the time evolution of an arbitrary functional, keeps linear covariance, accuracy and stability; a statement over every RK method with no claim kind for functional evolution or covariance"
+    }
+   ]
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:14",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "not-checkable",
+      "time-stepping"
+     ],
+     "note": "'there are additional insights such as the possibility to add entropy dissipation': existential and descriptive"
+    }
+   ]
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:15",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "not-checkable",
+      "system",
+      "multi-d",
+      "time-stepping"
+     ],
+     "note": "'the first discretization for computational fluid dynamics' with these properties is a claim about the literature; the semi-discretization (Euler/Navier-Stokes on unstructured grids) is not defined in the sampled parts"
+    }
+   ]
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:01",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "illegible",
+      "scheme-class",
+      "claim-kind-missing"
+     ],
+     "note": "the constructed scheme (3.6)/(3.10) (ratios (3.5), conditions (3.8)) is largely illegible in the OCR; the claim covers every E flux and limiter meeting (3.8); semi-discrete second order (away from critical points) has no claim kind. tvd_limiter_class does not apply: its class is the fully discrete Sweby form with the nu (1 - nu)/2 factor, not this semi-discrete form"
+    }
+   ]
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:02",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "illegible",
+      "scheme-class",
+      "claim-kind-missing"
+     ],
+     "note": "the ACR flux (4.5), (4.6), (4.10), (4.11) is largely illegible; the entropy inequality (4.8) for V = w^2/2 is for every ACR choice meeting the inequalities"
+    }
+   ]
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:03",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "illegible",
+      "scheme-class"
+     ],
+     "note": "convergence to the entropy solution (selects_entropy_solution_semidiscrete) of the ACR scheme (4.12), whose right-hand side is illegible, for every admissible ACR choice"
+    }
+   ]
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:04",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "illegible",
+      "system",
+      "scheme-class"
+     ],
+     "note": "systems: Sec. VI scheme (6.15) mostly illegible; conditional entropy inequality for limits"
+    }
+   ]
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:05",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "scheme-class",
+      "claim-kind-missing"
+     ],
+     "note": "Lemma (2.2): maximum and minimum principles for every semi-discrete incremental scheme (2.8) with C, D >= 0 Lipschitz; no class kind for semi-discrete incremental schemes (tvd_monotone_class is a fully discrete three-point flux class, and TVD, not the max principle). Strict signs read as '<=' per the item"
+    }
+   ]
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:06",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "scheme-class",
+      "claim-kind-missing"
+     ],
+     "note": "Lemma (2.3): every scheme of type (2.8) is at most first order at nonsonic critical points; an upper bound on semi-discrete order at critical points over a class has no claim kind"
+    }
+   ]
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:07",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "illegible",
+      "scheme-class",
+      "claim-kind-missing"
+     ],
+     "note": "(3.11) is illegible; existence of a convergent subsequence (compactness) has no claim kind (limit_is_weak_solution is conditional on convergence); the function spaces in the statement come from a garbled OCR line"
+    }
+   ]
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:08",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "illegible",
+      "scheme-class",
+      "claim-kind-missing"
+     ],
+     "note": "the flux (3.10) is illegible; second order except at isolated zeros of h_1 w_x or h_0 w_x is order away from critical points, which has no claim kind"
+    }
+   ]
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:09",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "illegible",
+      "scheme-class"
+     ],
+     "note": "the right-hand side of (4.12) is illegible; entropy inequality of limits for every ACR choice meeting (4.6), (4.11)"
+    }
+   ]
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:10",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "illegible",
+      "scheme-class"
+     ],
+     "note": "as :03 (Theorem (4.1) statement)"
+    }
+   ]
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:11",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "illegible",
+      "claim-kind-missing"
+     ],
+     "note": "discrete shock ansatz (5.3) and scheme (4.12) are illegible; no claim kind for existence of discrete shock profiles"
+    }
+   ]
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:12",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "illegible",
+      "system",
+      "scheme-class"
+     ],
+     "note": "(6.11) is illegible; convergence for linear hyperbolic systems"
+    }
+   ]
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:13",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "illegible",
+      "system"
+     ],
+     "note": "(6.15) and the ACR coefficients are illegible; conditional entropy inequality for systems"
+    }
+   ]
+  },
+  {
+   "id": "yee_1989_tvd_tm:01",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "not-checkable",
+      "system",
+      "multi-d"
+     ],
+     "note": "observation from steady hypersonic computations; 'current pacing item' is a judgement"
+    }
+   ]
+  },
+  {
+   "id": "yee_1989_tvd_tm:02",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "not-checkable",
+      "system"
+     ],
+     "note": "'converges faster' from preliminary test problems; the procedures are not defined in the sampled text"
+    }
+   ]
+  },
+  {
+   "id": "yee_1989_tvd_tm:03",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "not-checkable",
+      "system",
+      "multi-d"
+     ],
+     "note": "report of preliminary numerical results for equilibrium real gases"
+    }
+   ]
+  },
+  {
+   "id": "yee_1989_tvd_tm:04",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "not-checkable",
+      "system"
+     ],
+     "note": "comparison of two flux-vector splittings ('advantages ... remain', 'slightly less dissipation') with no defined property"
+    }
+   ]
+  },
+  {
+   "id": "yee_1989_tvd_tm:05",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "not-checkable",
+      "system"
+     ],
+     "note": "'gives results very similar to': a comparison of numerical results"
+    }
+   ]
+  },
+  {
+   "id": "yee_1989_tvd_tm:06",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "not-checkable",
+      "system"
+     ],
+     "note": "'better results for contact discontinuities': a comparison of numerical results"
+    }
+   ]
+  },
+  {
+   "id": "yee_1989_tvd_tm:07",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "not-checkable",
+      "system",
+      "illegible"
+     ],
+     "note": "'better stability', 'similar shock resolution', 'less CPU time', 'less sensitive to boundary treatments': comparisons; the limiter displays are illegible"
+    }
+   ]
+  },
+  {
+   "id": "yee_1989_tvd_tm:08",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "not-checkable",
+      "illegible",
+      "system"
+     ],
+     "note": "'the most accurate' among limiters (4.33c)-(4.33e), from test problems; the limiter formulas are illegible"
+    }
+   ]
+  },
+  {
+   "id": "yee_1989_tvd_tm:09",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "not-checkable",
+      "illegible",
+      "system"
+     ],
+     "note": "'very similar', 'very accurate', 'too compressive, causing slight oscillations': numerical observations; limiters illegible"
+    }
+   ]
+  },
+  {
+   "id": "yee_1989_tvd_tm:10",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "not-checkable",
+      "illegible",
+      "system"
+     ],
+     "note": "'better shock resolution' between two limiters in the MUSCL approach: numerical comparison; limiter (4.34e) illegible"
+    }
+   ]
+  },
+  {
+   "id": "perthame_shu_1993_positivity:01",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "scheme-class",
+      "system",
+      "reconstruction"
+     ],
+     "note": "positivity of density and pressure (Euler) for every scheme (2.4) whose first-order building block and reconstruction are positivity preserving"
+    }
+   ]
+  },
+  {
+   "id": "perthame_shu_1993_positivity:02",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "system",
+      "reconstruction",
+      "claim-kind-missing"
+     ],
+     "note": "limitation of quadratic reconstructions of rho, rho u, E for positive nodal density and pressure; limiter_bounds is a scalar scaling limiter and pressure is a nonlinear function of the conserved variables"
+    }
+   ]
+  },
+  {
+   "id": "perthame_shu_1993_positivity:03",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "scheme-class",
+      "system",
+      "reconstruction"
+     ],
+     "note": "Theorem 1: for every flux h meeting Assumption 1 and every reconstruction with positive nodal values; V_j's normalisation is illegible"
+    }
+   ]
+  },
+  {
+   "id": "perthame_shu_1993_positivity:04",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "system",
+      "reconstruction",
+      "claim-kind-missing"
+     ],
+     "note": "Proposition 2: an existence statement about limiting three quadratic polynomials so that means are kept and nodal density and pressure are positive (Euler variables)"
+    }
+   ]
+  },
+  {
+   "id": "perthame_shu_1993_positivity:05",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "scheme-class",
+      "multi-d",
+      "system"
+     ],
+     "note": "Theorem 3: 2D first-order scheme on triangles, every flux meeting (3.5)-(3.6) and Assumption 1"
+    }
+   ]
+  },
+  {
+   "id": "perthame_shu_1993_positivity:06",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "scheme-class",
+      "multi-d",
+      "system",
+      "reconstruction"
+     ],
+     "note": "Theorem 4: 2D second-order edge-value scheme, every flux meeting Assumption 1 and every reconstruction meeting (4.2); CFL (4.4) garbled"
+    }
+   ]
+  },
+  {
+   "id": "perthame_shu_1993_positivity:07",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "scheme-class",
+      "multi-d",
+      "system",
+      "reconstruction"
+     ],
+     "note": "conclusion restating Theorems 1, 3, 4 ('a general framework is established')"
+    }
+   ]
+  },
+  {
+   "id": "shu_am257_notes:01",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "scheme-class"
+     ],
+     "note": "the Lax-Wendroff theorem, about every conservative scheme with a Lipschitz consistent flux; per the dev/v2 rule it is not narrowed to an instance (limit_is_weak_solution of one scheme), and no class kind expresses it"
+    }
+   ]
+  },
+  {
+   "id": "shu_am257_notes:02",
+   "readings": [
+    {
+     "field": "both",
+     "reading": "part 4 of the theorem for three-point monotone schemes: every conservative scheme u_j^{n+1} = u_j - lam (fhat(u_j, u_j+1) - fhat(u_j-1, u_j)) with fhat non-decreasing in its first argument, non-increasing in its second and lam (fhat_1 - fhat_2) <= 1 is TVD",
+     "states_sentence": false,
+     "narrowing": "Definition 8's stencil (p, q) narrowed to three-point schemes fhat(u_j, u_j+1), the case the notes spell out after Definition 8; the monotonicity condition lam (fhat_1 - fhat_2) <= 1 read with global bounds on the flux difference quotients (dF/da in [a_lo, a_hi], dF/db in [b_lo, b_hi], lam (a_hi - b_lo) <= 1), which is what makes G non-decreasing in u_j for a Lipschitz flux; '||G(u)||_BV <= ||u||_BV' read as TV(u^{n+1}) <= TV(u^n) on periodic grids. Parts 1-3 (order preservation, local maximum principle, L1 contraction) are left unformalised: no class kind expresses them (local_max_principle_under_cfl is per scheme)",
+     "narrowed": [
+      {
+       "param": "stencil (p, q) of the monotone scheme",
+       "quantifier": "universal"
+      }
+     ],
+     "instance_from_justification": false,
+     "formalization": [
+      {
+       "spec": null,
+       "spec_needed": "a class spec (no pde or scheme block) at outside_v3/specs/three-point-monotone-flux-class.json with the tvd_monotone_class conditions [\"a_lo >= 0\", \"b_hi <= 0\", \"lam >= 0\", \"lam*(a_hi - b_lo) <= 1\"]; draft in `specs`. We may not add files under benchmark/, so phase B writes it",
+       "claim": "tvd_monotone_class",
+       "relation": "same",
+       "params": {
+        "conditions": [
+         "a_lo >= 0",
+         "b_hi <= 0",
+         "lam >= 0",
+         "lam*(a_hi - b_lo) <= 1"
+        ]
+       }
+      },
+      {
+       "unformalized": "parts 1-3: order preservation u <= v => G(u) <= G(v), local maximum principle and L1 contraction of every monotone scheme; no class kind (scheme-class, claim-kind-missing)"
+      }
+     ]
+    }
+   ],
+   "unformalized": []
+  },
+  {
+   "id": "shu_am257_notes:03",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "scheme-class",
+      "claim-kind-missing"
+     ],
+     "note": "every monotone conservative scheme satisfies the cell entropy inequality for every Kruzhkov entropy; no class kind for entropy inequalities, and entropy_stable_tadmor is a semi-discrete two-point flux property"
+    }
+   ]
+  },
+  {
+   "id": "shu_am257_notes:04",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "scheme-class",
+      "claim-kind-missing"
+     ],
+     "note": "Godunov's theorem for every monotone scheme; an upper bound on order over a class has no claim kind (the class kinds decide TVD only)"
+    }
+   ]
+  },
+  {
+   "id": "shu_am257_notes:05",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "scheme-class",
+      "claim-kind-missing"
+     ],
+     "note": "every TVD scheme is monotonicity-preserving; no claim kind for monotonicity preservation"
+    }
+   ]
+  },
+  {
+   "id": "shu_am257_notes:06",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "scheme-class",
+      "claim-kind-missing"
+     ],
+     "note": "for every linear scheme, monotonicity-preserving implies monotone (c_l >= 0); no claim kind for the implication"
+    }
+   ]
+  },
+  {
+   "id": "shu_am257_notes:07",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "scheme-class",
+      "claim-kind-missing"
+     ],
+     "note": "every linear monotonicity-preserving or TVD scheme is at most first order; no class kind for an order bound"
+    }
+   ]
+  },
+  {
+   "id": "shu_am257_notes:08",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "scheme-class",
+      "claim-kind-missing"
+     ],
+     "note": "every linear scheme with c_l >= 0 is at most first order (Godunov); no class kind for an order bound"
+    }
+   ]
+  },
+  {
+   "id": "shu_am257_notes:09",
+   "readings": [
+    {
+     "field": "both",
+     "reading": "Harten's lemma for the three-point conservative schemes whose increments are the flux difference quotients: C_{j+1/2} = -(F(u_j, u_j+1) - F(u_j, u_j)) / Delta_+ u_j, D_{j-1/2} = (F(u_j, u_j) - F(u_j-1, u_j)) / Delta_- u_j; with C >= 0, D >= 0 and 1 - lam (C + D) >= 0 as uniform bounds, the scheme is TVD",
+     "states_sentence": false,
+     "narrowing": "the lemma allows any increment coefficients C_{j+1/2}, D_{j-1/2} (functions of the whole state, e.g. the data-dependent coefficients of limited wide-stencil schemes); narrowed to three-point conservative schemes with the natural increments (difference quotients of the flux F in its second and first arguments), so C >= 0 is dF/db <= b_hi <= 0, D >= 0 is dF/da >= a_lo >= 0, and the pointwise 1 - lam (C_{j+1/2} + D_{j+1/2}) >= 0 is strengthened to the uniform lam (a_hi - b_lo) <= 1 (the class kind takes box bounds). Signs read as '>=' per the item. Other reading, not taken: the whole lemma, which needs a class kind over arbitrary incremental coefficients (none exists)",
+     "narrowed": [
+      {
+       "param": "increment coefficients C, D",
+       "quantifier": "universal"
+      }
+     ],
+     "instance_from_justification": false,
+     "formalization": [
+      {
+       "spec": null,
+       "spec_needed": "a class spec (no pde or scheme block) at outside_v3/specs/three-point-monotone-flux-class.json with the tvd_monotone_class conditions [\"a_lo >= 0\", \"b_hi <= 0\", \"lam >= 0\", \"lam*(a_hi - b_lo) <= 1\"]; draft in `specs`. We may not add files under benchmark/, so phase B writes it",
+       "claim": "tvd_monotone_class",
+       "relation": "same",
+       "params": {
+        "conditions": [
+         "a_lo >= 0",
+         "b_hi <= 0",
+         "lam >= 0",
+         "lam*(a_hi - b_lo) <= 1"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "unformalized": []
+  },
+  {
+   "id": "shu_am257_notes:10",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "scheme-class",
+      "claim-kind-missing"
+     ],
+     "note": "every TVD scheme is at most first order near smooth extrema; truncation_order_smooth_data is per scheme and no class kind bounds the order"
+    }
+   ]
+  },
+  {
+   "id": "shu_am257_notes:11",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "scheme-class",
+      "multi-d"
+     ],
+     "note": "Goodman-LeVeque: every 2D TVD scheme on a Cartesian grid is at most first order"
+    }
+   ]
+  },
+  {
+   "id": "yang_xiong_qiu_xu_2014_mpp_fv:01",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "reconstruction",
+      "time-stepping",
+      "claim-kind-missing"
+     ],
+     "note": "the MPP flux limiter keeps the (2k+1)-th order of the FV RK WENO scheme for linear advection without extra time-step restriction; WENO reconstruction with third-order RK, and no claim kind for 'the limiter changes the flux by O(dx^{2k+1} + dt^p)'"
+    }
+   ]
+  },
+  {
+   "id": "yang_xiong_qiu_xu_2014_mpp_fv:02",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "reconstruction",
+      "time-stepping",
+      "claim-kind-missing"
+     ],
+     "note": "the limiter's modification of the RK-integrated WENO flux is O(dx^3 + dt^3) for nonlinear convection under CFL 1 - lam L >= 0; same gaps as :01"
+    }
+   ]
+  },
+  {
+   "id": "yang_xiong_qiu_xu_2014_mpp_fv:03",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "reconstruction",
+      "time-stepping",
+      "claim-kind-missing"
+     ],
+     "note": "Lemma 3.1: a sufficient condition (3.8) for the limiter estimate (3.7) in case (b) of (2.9); a truncation-analysis implication about the limited RK WENO flux, no claim kind"
+    }
+   ]
+  },
+  {
+   "id": "yang_xiong_qiu_xu_2014_mpp_fv:04",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "reconstruction",
+      "time-stepping",
+      "claim-kind-missing"
+     ],
+     "note": "Theorem 3.4: (3.6) implies (3.7) for f' of one sign, lam max|f'| <= 1 and the Godunov first-order flux"
+    }
+   ]
+  },
+  {
+   "id": "yang_xiong_qiu_xu_2014_mpp_fv:05",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "reconstruction",
+      "time-stepping",
+      "claim-kind-missing"
+     ],
+     "note": "Theorem 3.6: (3.7) with k = 1, p = 3 for a monotone first-order flux under 1 - lam L >= 0"
+    }
+   ]
+  },
+  {
+   "id": "yang_xiong_qiu_xu_2014_mpp_fv:06",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "not-checkable",
+      "reconstruction",
+      "time-stepping"
+     ],
+     "note": "'we have successfully generalized the MPP flux limiters to the high order FV RK WENO schemes' describes the work"
+    }
+   ]
+  },
+  {
+   "id": "yang_xiong_qiu_xu_2014_mpp_fv:07",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "reconstruction",
+      "time-stepping",
+      "claim-kind-missing"
+     ],
+     "note": "high order accuracy and the MPP property of the limited FV RK WENO scheme with Godunov first-order flux for f' of one sign; cell_average_max_principle is a polynomial-fed cell-average step, not the flux-limited RK scheme"
+    }
+   ]
+  },
+  {
+   "id": "yang_xiong_qiu_xu_2014_mpp_fv:08",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": [
+      "reconstruction",
+      "time-stepping",
+      "claim-kind-missing"
+     ],
+     "note": "as :05 (conclusion restating Theorem 3.6), with the convection-diffusion case asserted without details"
+    }
+   ]
+  }
+ ],
+ "specs": {
+  "outside_v3/specs/three-point-monotone-flux-class.json": {
+   "name": "Every three-point conservative scheme v_i = u_i - lam (F(u_i, u_i+1) - F(u_i-1, u_i)) whose flux has difference quotients dF/da in [a_lo, a_hi] (a_lo >= 0), dF/db in [b_lo, b_hi] (b_hi <= 0) and lam (a_hi - b_lo) <= 1 is TVD",
+   "named_claims": [
+    "tvd_monotone_class"
+   ],
+   "claims": {
+    "tvd_monotone_class": {
+     "conditions": [
+      "a_lo >= 0",
+      "b_hi <= 0",
+      "lam >= 0",
+      "lam*(a_hi - b_lo) <= 1"
+     ]
+    }
+   }
+  }
+ }
+}
