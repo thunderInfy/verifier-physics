@@ -4,7 +4,11 @@ jobs:
   fast:
     runs-on: ubuntu-latest
     steps:
+      # Full history: the tests read old commits (frozen benchmark items, the Lean stores' tree keys and
+      # ancestors, the paper numbers' data commit). The default depth-1 checkout has none of them.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: astral-sh/setup-uv@v6
       - run: uv sync
       # Same command as the merge gate: every test file except the Lean end-to-end tests (no Lean here).
