@@ -1,0 +1,169 @@
+{
+ "about": "Independent formal readings (reader A2) of the 12 items of subset_a2.txt, made blind: under benchmark/outside_v3/ only stripped.jsonl, subset_a2.txt, SOURCES.md and strip_v3.py were opened, with no expected values, justifications, properties, checker verdicts or other readings seen. Format as benchmark/outside_v2/readings_a2.json (fields alone / with_hypotheses, or both; `alone` = the sentence with the hypotheses marked standing in stripped.jsonl, `with_hypotheses` = with every hypothesis listed), without `actual` and `score` (nothing was run). Each field is covered either by readings or by one `unformalized` entry with reasons from the taxonomy in benchmark/outside/README.md (first reason primary). Every reading carries `states_sentence` (true = it decides the sentence as printed, false = a narrowed instance or sub-check, with `narrowing` saying what was narrowed) and a `narrowed` list giving the sentence's quantifier over each narrowed parameter. Spec paths are relative to the repository root. `instance_from_justification` is false throughout, as no justification was read.",
+ "items": [
+  {
+   "id": "jiang_shu_1993_dg_cell_entropy:01",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": ["scheme-class", "reconstruction", "claim-kind-missing"],
+     "note": "a theorem about every semi-discrete DG method of degree r with any Lipschitz monotone flux or E-flux: a cell entropy inequality for U = u^2/2. No class kind covers DG or E-fluxes, and the only instance a five-point spec can hold (r = 0, a first-order finite-volume scheme) is outside the sentence's 'high order' class, so no narrowing is an instance of it; a semi-discrete cell entropy inequality for piecewise polynomials has no named claim. The convergence clause also needs a TVB limiter (Sec. 2 remark), which the sentence leaves out"
+    }
+   ]
+  },
+  {
+   "id": "jiang_shu_1993_dg_cell_entropy:02",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": ["scheme-class", "multi-d", "reconstruction", "claim-kind-missing"],
+     "note": "the cell entropy inequality for the square entropy for every DG method (any degree, any monotone or E-flux) on arbitrary triangulations in several space dimensions; the source omits the multi-D derivation. The Hermite finite-difference equivalent (2.14)-(2.15) is illegible in the scan, but the main claim about DG does not depend on it, so illegible is not the primary reason"
+    }
+   ]
+  },
+  {
+   "id": "shu_osher_1988_eno2:02",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": ["not-checkable", "reconstruction", "time-stepping"],
+     "note": "a hedged recommendation ('seems preferred', 'seems always to converge') resting on cost and resolution comparisons and numerical observation (Sec. 5); the source says theoretical stability is not available. The scheme is ENO with sonic switching and TVD Runge-Kutta stepping, beyond a five-point update"
+    }
+   ]
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:05",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": ["scheme-class", "time-stepping", "claim-kind-missing"],
+     "note": "a lemma about every Runge-Kutta method with sum_{i,j} b_i a_ij > 0 and every smooth f, eta with eta''(u^n)(f_0, f_0) > 0: the sign of r'(0) for the relaxation function (2.4) at small dt. No claim kind speaks of the relaxation function or of a functional's derivative along an RK step (ssp_class_preserves is about convex sets)"
+    }
+   ]
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:13",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": ["scheme-class", "time-stepping", "claim-kind-missing"],
+     "note": "a summary over 'any Runge-Kutta method' and 'an arbitrary functional': relaxation keeps the functional's evolution, linear covariance, accuracy and stability. The listed hypotheses narrow it (a positive root needs order >= 2 conditions and small dt; SSP kept only for many methods and gamma_n near 1), and 'stability properties' is vague. Relaxation RK is not among the methods ssp_preserves or ssp_class_preserves accept, and no kind expresses functional preservation or order retention under relaxation"
+    }
+   ]
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:04",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "alone",
+     "reasons": ["not-checkable", "illegible", "system"],
+     "note": "alone, the hypotheses are only 'some minor technical hypotheses', so the content is not definite; the extension is also 'formal'. The scheme (6.15) for systems is illegible in the scan"
+    },
+    {
+     "fields": "with_hypotheses",
+     "reasons": ["illegible", "system"],
+     "note": "with Theorem (6.2): for some ACR coefficients, if the computed solutions have small oscillation and linearly degenerate eigenvalues stay away from zero, bounded a.e. limits satisfy the entropy inequality (1.7), for a general hyperbolic system. The ACR terms and (6.14)-(6.18) are illegible, and the hypotheses bear on the computed solutions, not on the scheme"
+    }
+   ]
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:13",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": ["illegible", "system"],
+     "note": "Theorem (6.2) for the semi-discrete ACR scheme (6.15) for general systems with an entropy pair: existence of ACR coefficients such that, under (a) small oscillation and (b) linearly degenerate eigenvalues bounded away from zero, bounded a.e. limits satisfy (1.7). The coefficient names and the displays (6.14)-(6.18) are illegible, so the scheme cannot be written; a general system is beyond the shallow-water specs"
+    }
+   ]
+  },
+  {
+   "id": "yee_1989_tvd_tm:01",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": ["not-checkable", "system", "multi-d", "time-stepping"],
+     "note": "an observation on steady-state convergence rates of implicit TVD methods for hypersonic and viscous flows ('in general slower'), plus a research-priority remark"
+    }
+   ]
+  },
+  {
+   "id": "yee_1989_tvd_tm:03",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": ["not-checkable", "system", "multi-d"],
+     "note": "a report of preliminary numerical results (shock-tube and blunt-body problems for equilibrium real gases) that the resolution was not affected by the equation of state 'for a wide range of flow conditions'"
+    }
+   ]
+  },
+  {
+   "id": "shu_am257_notes:04",
+   "readings": [
+    {
+     "field": "both",
+     "reading": "the first-order upwind scheme for u_t + u_x = 0, a monotone conservative scheme for lam |f'(u)| <= 1, is not consistent to second order",
+     "states_sentence": false,
+     "narrowing": "the class 'monotone schemes' (every conservative monotone scheme for every scalar flux f) narrowed to one member: the upwind scheme with f(u) = u, monotone for nu in [0, 1]; 'at most first-order accurate' read as 'not consistent to order 2' in the truncation-error sense (consistent_order_p negated with p = 2). No class kind exists for an order bound (tvd_monotone_class and tvd_limiter_class are about TVD). Caveat: at nu = 1 upwind is the exact shift, so the reading relies on the order check taking nu generic, as the sentence (Godunov's theorem) does; the standing hypothesis (conservative monotone scheme, scalar law) adds nothing, so alone and with_hypotheses coincide",
+     "narrowed": [
+      {"param": "scheme", "quantifier": "universal"},
+      {"param": "flux f", "quantifier": "universal"}
+     ],
+     "instance_from_justification": false,
+     "formalization": [
+      {
+       "spec": "benchmark/outside/specs/upwind-advection.json",
+       "override": {
+        "claims": {"monotone_cfl": "1"}
+       },
+       "claim": "monotone_under_cfl",
+       "relation": "necessary",
+       "bridge": "membership: the instance is a monotone scheme under its CFL condition, so the sentence covers it"
+      },
+      {
+       "spec": "benchmark/outside/specs/upwind-advection.json",
+       "override": {
+        "claims": {"consistent_order": 2}
+       },
+       "claim": "consistent_order_p",
+       "negated": true,
+       "relation": "necessary",
+       "bridge": "an instance of a universal statement: if this monotone scheme were second-order consistent, the sentence would be false; its failing to be order 2 is instance evidence only"
+      }
+     ]
+    }
+   ],
+   "unformalized": []
+  },
+  {
+   "id": "shu_am257_notes:11",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": ["scheme-class", "multi-d", "claim-kind-missing"],
+     "note": "a theorem (Goodman and LeVeque) about every conservative TVD scheme on a 2D Cartesian grid, with the 2D total variation, which the notes do not print; there are no 2D specs, and no class kind bounds an order of accuracy"
+    }
+   ]
+  },
+  {
+   "id": "yang_xiong_qiu_xu_2014_mpp_fv:02",
+   "readings": [],
+   "unformalized": [
+    {
+     "fields": "both",
+     "reasons": ["reconstruction", "time-stepping", "claim-kind-missing"],
+     "note": "the size, O(dx^3 + dt^3), of the change the MPP flux limiter makes to the time-integrated high-order WENO flux of a finite-volume Runge-Kutta scheme, for general nonlinear convection-dominated problems, with no extra time-step constraint. The hypotheses narrow it (Theorem 3.6: pure convection, third-order RK, CFL 1 - lam L >= 0, lam max|f'| <= 1; convection-diffusion only claimed in Remark 3.7). limiter_accuracy is about the scaling limiter on polynomials, not a flux limiter, so no claim kind fits"
+    }
+   ]
+  }
+ ]
+}
