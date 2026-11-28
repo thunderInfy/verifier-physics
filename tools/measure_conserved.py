@@ -131,8 +131,8 @@ def table(rec: dict) -> str:
     rows += ["", f"{len(rec['claims'])} claims: {n['VERIFIED']} VERIFIED, {n['REFUTED']} REFUTED, {n['UNKNOWN']} UNKNOWN, "
              f"{bad} wrong. Every accepted theorem depends on {', '.join(axioms)} only. Measured at commit "
              f"`{rec['commit'][:7]}` on {h['name'].split('.')[0]} ({h['machine']}, {h['cpus']} vCPU, {h['ram_gb']} GB; "
-             f"{h['lean_version'].split(',')[0]}, Mathlib `{h['mathlib_rev'][:7]}`), one Lean process per theorem "
-             f"(import included): `claims/conserved/receipts/lean_measured_{rec['commit'][:7]}.json`."]
+             f"Lean {re.search(r'version ([^,]+)', h['lean_version'])[1]}, Mathlib `{h['mathlib_rev'][:7]}`), one Lean "
+             f"process per theorem (import included): `claims/conserved/receipts/lean_measured_{rec['commit'][:7]}.json`."]
     return "\n".join(rows)
 
 

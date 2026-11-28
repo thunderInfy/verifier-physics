@@ -1,0 +1,440 @@
+{
+ "commit": "fdcdddd6f2f55cacf435afe7e794a48ae5d51e6b",
+ "measured": "2026-11-28",
+ "key": {
+  "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
+  "trees": {
+   "lean": "45be5a936fbb04faf2df5ae1d0d35d6917e39185",
+   "physverify/lean_backend.py": "24d3d53dd4939d0c90e2581b54c3d9e20ce0c3b1",
+   "physverify/claims.py": "ed49e067c24994ababaf40a9ba65f70e18d77ce2",
+   "physverify/conserved.py": "9ad1cf5de985d1e597ff72f5295b0a4134ae2c68",
+   "physverify/derivation.py": "adc3374cf5ec564c3e448d22b00c62420d970f91",
+   "physverify/expr.py": "fea19c916ad076967d9b06d0ac6cd1d9a8e6b922",
+   "physverify/lean_terms.py": "789bf946a3318265b5603fcaae0cb1fad7fe2348",
+   "physverify/theory.py": "0bb1bb72083123c544b86ed84c109243f3052d90",
+   "physverify/units.py": "b8252a143604491baada4f6bbb1adb15a3afb605",
+   "physverify/tools": "5c01b8b88325d2f3cd17c59216e8715ddf72e5ad",
+   "claims/conserved/constraint-multiplier-position.json": "6d78456dcc1d6b8f0f588b03022228db3d5585a8",
+   "claims/conserved/coupled-oscillators-energy.json": "f1ebf67754655800ccab822f19418bbbfbe4b186",
+   "claims/conserved/coupled-oscillators-one-energy.json": "472ea843641f9fffd0b39e54e84e1389c211f74f",
+   "claims/conserved/kepler-angular-momentum-wrong-power.json": "487196637ba91986f6b22e5e7707f2bebb3d1955",
+   "claims/conserved/kepler-angular-momentum.json": "977521c7808121959654e3d073cbb9822a83a146",
+   "claims/conserved/kepler-energy-wrong-potential-sign.json": "d247cc11de1372ae093afe99b5c855b46eaa0ae0",
+   "claims/conserved/kepler-energy.json": "acdfb4f785682fd82871f1fbe29d32c01bb4a0ff",
+   "claims/conserved/kepler-lrl-x.json": "85489b56c35093e9543b03311f6647be772e5c30",
+   "claims/conserved/magnetic-canonical-momentum.json": "2ed06ee3ab6ba8506000958234f2958a92ac360b",
+   "claims/conserved/magnetic-kinetic-momentum.json": "01fdec57c68f9b564c0ce3a59cc3de5b4be38c22",
+   "claims/conserved/pendulum-energy-over-length.json": "3e515fb23845675a87acb67b115d9d7e374f29b9",
+   "claims/conserved/pendulum-energy-wrong-sign.json": "77d8b917f23f7ccd408f5f2d342afcde7091bd59",
+   "claims/conserved/pendulum-energy.json": "bc5d17ed7dcefb6c38c3f676aa86a116276085c8"
+  }
+ },
+ "host": {
+  "name": "lean-build.us-central1-a.c.quetic-explainer.internal",
+  "machine": "GCP e2-standard-8",
+  "cpus": 8,
+  "ram_gb": 32,
+  "mem_total_gib": 31.3,
+  "lean_version": "Lean (version 4.30.0-rc1, x86_64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)",
+  "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555"
+ },
+ "runner": "python -m physverify.claims claims/conserved/ (physverify/claims.check_claim)",
+ "claims": [
+  {
+   "file": "constraint-multiplier-position",
+   "truth": true,
+   "expect": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "theorems": []
+  },
+  {
+   "file": "coupled-oscillators-energy",
+   "truth": true,
+   "expect": "VERIFIED",
+   "verdict": "VERIFIED",
+   "theorems": [
+    {
+     "kind": "verified",
+     "sha": "83ce42a16f4a220063d1",
+     "status": "accepted",
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "seconds": 10.43
+    }
+   ]
+  },
+  {
+   "file": "coupled-oscillators-one-energy",
+   "truth": false,
+   "expect": "REFUTED",
+   "verdict": "REFUTED",
+   "theorems": [
+    {
+     "kind": "refuted",
+     "sha": "b52f95497c2d58c1562b",
+     "status": "accepted",
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "seconds": 12.17
+    }
+   ]
+  },
+  {
+   "file": "kepler-angular-momentum-wrong-power",
+   "truth": false,
+   "expect": "REFUTED",
+   "verdict": "REFUTED",
+   "theorems": [
+    {
+     "kind": "refuted",
+     "sha": "de916989778c4546d6b8",
+     "status": "accepted",
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "seconds": 9.86
+    }
+   ]
+  },
+  {
+   "file": "kepler-angular-momentum",
+   "truth": true,
+   "expect": "VERIFIED",
+   "verdict": "VERIFIED",
+   "theorems": [
+    {
+     "kind": "verified",
+     "sha": "f5bd5698f8098ddf78ab",
+     "status": "accepted",
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "seconds": 8.62
+    }
+   ]
+  },
+  {
+   "file": "kepler-energy-wrong-potential-sign",
+   "truth": false,
+   "expect": "REFUTED",
+   "verdict": "REFUTED",
+   "theorems": [
+    {
+     "kind": "refuted",
+     "sha": "46c017ee2bf9d4a857e5",
+     "status": "accepted",
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "seconds": 12.18
+    }
+   ]
+  },
+  {
+   "file": "kepler-energy",
+   "truth": true,
+   "expect": "VERIFIED",
+   "verdict": "VERIFIED",
+   "theorems": [
+    {
+     "kind": "verified",
+     "sha": "f9ad1811dc027be28b9c",
+     "status": "accepted",
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "seconds": 7.67
+    }
+   ]
+  },
+  {
+   "file": "kepler-lrl-x",
+   "truth": true,
+   "expect": "VERIFIED",
+   "verdict": "VERIFIED",
+   "theorems": [
+    {
+     "kind": "verified",
+     "sha": "b4729715d785c03a335e",
+     "status": "accepted",
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "seconds": 9.82
+    }
+   ]
+  },
+  {
+   "file": "magnetic-canonical-momentum",
+   "truth": true,
+   "expect": "VERIFIED",
+   "verdict": "VERIFIED",
+   "theorems": [
+    {
+     "kind": "verified",
+     "sha": "04bee51506018bbb5bee",
+     "status": "accepted",
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "seconds": 7.88
+    }
+   ]
+  },
+  {
+   "file": "magnetic-kinetic-momentum",
+   "truth": false,
+   "expect": "REFUTED",
+   "verdict": "REFUTED",
+   "theorems": [
+    {
+     "kind": "refuted",
+     "sha": "119072fcd020481ecf32",
+     "status": "accepted",
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "seconds": 9.11
+    }
+   ]
+  },
+  {
+   "file": "pendulum-energy-over-length",
+   "truth": null,
+   "expect": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "theorems": [
+    {
+     "kind": "verified",
+     "sha": "b68f7551cf63e15894d0",
+     "status": "rejected",
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+     ],
+     "seconds": 9.53
+    }
+   ]
+  },
+  {
+   "file": "pendulum-energy-wrong-sign",
+   "truth": false,
+   "expect": "REFUTED",
+   "verdict": "REFUTED",
+   "theorems": [
+    {
+     "kind": "refuted",
+     "sha": "54693afbf9b736bd8d41",
+     "status": "accepted",
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "seconds": 12.23
+    }
+   ]
+  },
+  {
+   "file": "pendulum-energy",
+   "truth": true,
+   "expect": "VERIFIED",
+   "verdict": "VERIFIED",
+   "theorems": [
+    {
+     "kind": "verified",
+     "sha": "09bc171d2b2c576ea649",
+     "status": "accepted",
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "seconds": 8.66
+    }
+   ]
+  }
+ ],
+ "theorems": {
+  "04bee51506018bbb5bee": {
+   "status": "accepted",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "exit": 0,
+   "seconds": 7.88,
+   "peak_rss_mb": 3044,
+   "limit_s": 1200,
+   "log": "'physverify_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "09bc171d2b2c576ea649": {
+   "status": "accepted",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "exit": 0,
+   "seconds": 8.66,
+   "peak_rss_mb": 3044,
+   "limit_s": 1200,
+   "log": "'physverify_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "119072fcd020481ecf32": {
+   "status": "accepted",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "exit": 0,
+   "seconds": 9.11,
+   "peak_rss_mb": 3043,
+   "limit_s": 1200,
+   "log": "'physverify_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "46c017ee2bf9d4a857e5": {
+   "status": "accepted",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "exit": 0,
+   "seconds": 12.18,
+   "peak_rss_mb": 3048,
+   "limit_s": 1200,
+   "log": "'physverify_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "54693afbf9b736bd8d41": {
+   "status": "accepted",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "exit": 0,
+   "seconds": 12.23,
+   "peak_rss_mb": 3047,
+   "limit_s": 1200,
+   "log": "'physverify_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "83ce42a16f4a220063d1": {
+   "status": "accepted",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "exit": 0,
+   "seconds": 10.43,
+   "peak_rss_mb": 3068,
+   "limit_s": 1200,
+   "log": "'physverify_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "b4729715d785c03a335e": {
+   "status": "accepted",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "exit": 0,
+   "seconds": 9.82,
+   "peak_rss_mb": 3068,
+   "limit_s": 1200,
+   "log": "'physverify_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "b52f95497c2d58c1562b": {
+   "status": "accepted",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "exit": 0,
+   "seconds": 12.17,
+   "peak_rss_mb": 3064,
+   "limit_s": 1200,
+   "log": "'physverify_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "b68f7551cf63e15894d0": {
+   "status": "rejected",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext",
+    "sorryAx"
+   ],
+   "exit": 1,
+   "seconds": 9.53,
+   "peak_rss_mb": 3054,
+   "limit_s": 1200,
+   "log": "/home/quetictech/office/cto/w0132/run/jobs_conserved/b68f7551cf63e15894d0.lean:18:2: error: unsolved goals\n/home/quetictech/office/cto/w0132/run/jobs_conserved/b68f7551cf63e15894d0.lean:19:283: error: linarith failed to find a contradiction\n/home/quetictech/office/cto/w0132/run/jobs_conserved/b68f7551cf63e15894d0.lean:20:2: error: unsolved goals\n'physverify_certificate' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+  },
+  "de916989778c4546d6b8": {
+   "status": "accepted",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "exit": 0,
+   "seconds": 9.86,
+   "peak_rss_mb": 3049,
+   "limit_s": 1200,
+   "log": "'physverify_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "f5bd5698f8098ddf78ab": {
+   "status": "accepted",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "exit": 0,
+   "seconds": 8.62,
+   "peak_rss_mb": 3047,
+   "limit_s": 1200,
+   "log": "'physverify_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "f9ad1811dc027be28b9c": {
+   "status": "accepted",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "exit": 0,
+   "seconds": 7.67,
+   "peak_rss_mb": 3056,
+   "limit_s": 1200,
+   "log": "'physverify_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  }
+ }
+}

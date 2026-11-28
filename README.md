@@ -297,24 +297,30 @@ one oscillator (false); the constraint example above (true, expected `UNKNOWN`);
 energy divided by `l` with `l` left out of the domain (ill-posed, `UNKNOWN`: at `l = 0` Lean's
 `x/0 = 0` would make `dQ/dt = 0`).
 
-```
-$ uv run python -m physverify.claims claims/conserved/
-|  constraint-multiplier-position         |  true   |  UNKNOWN   |  UNKNOWN   |   0s |
-|  coupled-oscillators-energy             |  true   |  VERIFIED  |  VERIFIED  |  14s |
-|  coupled-oscillators-one-energy         |  false  |  REFUTED   |  REFUTED   |  17s |
-|  kepler-angular-momentum-wrong-power    |  false  |  REFUTED   |  REFUTED   |  13s |
-|  kepler-angular-momentum                |  true   |  VERIFIED  |  VERIFIED  |  11s |
-|  kepler-energy-wrong-potential-sign     |  false  |  REFUTED   |  REFUTED   |  15s |
-|  kepler-energy                          |  true   |  VERIFIED  |  VERIFIED  |  13s |
-|  kepler-lrl-x                           |  true   |  VERIFIED  |  VERIFIED  |  13s |
-|  magnetic-canonical-momentum            |  true   |  VERIFIED  |  VERIFIED  |  11s |
-|  magnetic-kinetic-momentum              |  false  |  REFUTED   |  REFUTED   |  14s |
-|  pendulum-energy-over-length            |  ill    |  UNKNOWN   |  UNKNOWN   |  16s |
-|  pendulum-energy-wrong-sign             |  false  |  REFUTED   |  REFUTED   |  18s |
-|  pendulum-energy                        |  true   |  VERIFIED  |  VERIFIED  |  30s |
+`uv run python -m physverify.claims claims/conserved/` judges them. The table below is its measured run
+(`tools/measure_conserved.py`: the same judge, every Lean call answered from a receipt of theorems run one per
+file on the Lean machine; `tests/test_conserved_receipt.py` checks the table against the receipt and the receipt
+against the code):
 
-13 claims: 6 VERIFIED, 5 REFUTED, 2 UNKNOWN, 0 wrong
-```
+<!-- conserved-lean:begin -->
+| claim | truth | expected | verdict | Lean theorems: kind, status, Lean s |
+|---|---|---|---|---|
+| constraint-multiplier-position | true | UNKNOWN | UNKNOWN | none (no Lean call) |
+| coupled-oscillators-energy | true | VERIFIED | VERIFIED | verified: accepted, 10 s |
+| coupled-oscillators-one-energy | false | REFUTED | REFUTED | refuted: accepted, 12 s |
+| kepler-angular-momentum-wrong-power | false | REFUTED | REFUTED | refuted: accepted, 10 s |
+| kepler-angular-momentum | true | VERIFIED | VERIFIED | verified: accepted, 9 s |
+| kepler-energy-wrong-potential-sign | false | REFUTED | REFUTED | refuted: accepted, 12 s |
+| kepler-energy | true | VERIFIED | VERIFIED | verified: accepted, 8 s |
+| kepler-lrl-x | true | VERIFIED | VERIFIED | verified: accepted, 10 s |
+| magnetic-canonical-momentum | true | VERIFIED | VERIFIED | verified: accepted, 8 s |
+| magnetic-kinetic-momentum | false | REFUTED | REFUTED | refuted: accepted, 9 s |
+| pendulum-energy-over-length | ill | UNKNOWN | UNKNOWN | verified: rejected, 10 s |
+| pendulum-energy-wrong-sign | false | REFUTED | REFUTED | refuted: accepted, 12 s |
+| pendulum-energy | true | VERIFIED | VERIFIED | verified: accepted, 9 s |
+
+13 claims: 6 VERIFIED, 5 REFUTED, 2 UNKNOWN, 0 wrong. Every accepted theorem depends on Classical.choice, Quot.sound, propext only. Measured at commit `fdcdddd` on lean-build (GCP e2-standard-8, 8 vCPU, 32 GB; Lean 4.30.0-rc1, Mathlib `f369f66`), one Lean process per theorem (import included): `claims/conserved/receipts/lean_measured_fdcdddd.json`.
+<!-- conserved-lean:end -->
 
 Measured on our 2-CPU / 7–8 GB VMs, with other jobs running alongside:
 
