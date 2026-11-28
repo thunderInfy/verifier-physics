@@ -2,7 +2,8 @@
 
 Rejects a theory only when a candidate's certificate re-checks against an obligation the
 judge built itself, and that obligation's guarantee is allowed by policy. A failed,
-timed-out or unsupported certificate is UNKNOWN — never a rejection.
+timed-out or unsupported certificate is UNKNOWN — never a rejection. A theory with an
+ill-dimensioned law is MALFORMED (the input breaks the contract), ahead of any other finding.
 """
 
 from __future__ import annotations
@@ -69,7 +70,9 @@ def judge(th: Theory, evidence: list[Evidence], candidates: list[Candidate],
                                 ob.assumptions, ob.evidence, detail if not ok else
                                 f"{detail}. {c.note}".strip(), cert))
     statuses = {f.status for f in findings}
-    verdict = REFUTED if REFUTED in statuses else EXCLUDED if EXCLUDED in statuses else NOT_REFUTED
+    # an ill-typed law breaks the contract: no verdict on the physics, whatever else was found
+    verdict = (MALFORMED if MALFORMED in statuses else REFUTED if REFUTED in statuses
+               else EXCLUDED if EXCLUDED in statuses else NOT_REFUTED)
     return Report(th.name, verdict, findings)
 
 

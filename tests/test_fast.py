@@ -263,3 +263,30 @@ def test_judge_statement_is_independent_of_planner():
     assert "Expr.eval env (.lit (0 : ℚ)) < Expr.eval env (.var 5)" in s   # domain m > 0
     # the same atoms in syntactic form, for `DomainForm` (D is open)
     assert "DomainForm 1 " in s and "(.lt (.lit (0 : ℚ)) (.var 5) : Atom)" in s
+
+
+def test_ill_dimensioned_theory_is_malformed_not_a_physics_verdict():
+    """A law that adds a length to a time breaks the contract: the report's verdict is MALFORMED, whatever
+    else was found (here nothing), and the CLI exits 3 as it does for a file that does not load."""
+    from physverify.__main__ import main
+    from physverify.core import MALFORMED
+    from physverify.judge import judge, render
+    th = load_theory(T / "ill-dimensioned-example.json")
+    r = judge(th, [], [])
+    assert [f.status for f in r.findings] == [MALFORMED] and "add of L and T" in r.findings[0].claim
+    assert r.verdict == MALFORMED
+    assert render(r).splitlines()[0] == f"## {th.name}: MALFORMED"
+    assert main([str(T / "ill-dimensioned-example.json")]) == 3
+
+
+def test_malformed_wins_over_a_refutation(monkeypatch):
+    """MALFORMED takes precedence over every other verdict: a refutation found on an ill-dimensioned theory
+    is not the headline."""
+    from physverify import judge as J
+    from physverify.core import MALFORMED, PROVEN, REFUTED
+    th = load_theory(T / "ill-dimensioned-example.json")
+    ob = J.obligations.Obligation(claim="c", guarantee=PROVEN, assumptions=[], evidence=[], statement="True")
+    monkeypatch.setattr(J.obligations, "build", lambda *a: ob)
+    monkeypatch.setattr(J.lean_backend, "check", lambda s, p: J.lean_backend.LeanResult(True, set(), ""))
+    r = J.judge(th, [], [Candidate("dimension", "dim_mismatch", {"law": "position"}, "decide")])
+    assert {f.status for f in r.findings} == {MALFORMED, REFUTED} and r.verdict == MALFORMED

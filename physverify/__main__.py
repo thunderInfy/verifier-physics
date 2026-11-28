@@ -30,7 +30,7 @@ def main(argv: list[str]) -> int:
     evidence = registry.load(args[1:], alpha)
     report = judge(th, evidence, plan(th, evidence))
     print(json.dumps(asdict(report), indent=2, default=str) if as_json else render(report))
-    return {"REFUTED": 1, "EXCLUDED": 4}.get(report.verdict, 0)
+    return {"REFUTED": 1, "MALFORMED": 3, "EXCLUDED": 4}.get(report.verdict, 0)
 
 
 if __name__ == "__main__":
