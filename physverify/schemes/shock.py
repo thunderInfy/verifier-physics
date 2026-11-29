@@ -42,6 +42,7 @@ from fractions import Fraction
 
 import numpy as np
 
+from ..defined import as_written, denominator_nodes
 from . import checks, poly as P
 from .convergence import (EMPIRICAL, NOT_REFUTED, REFUTED_EMPIRICALLY, UNKNOWN, UndefinedState, _steps, evaluator,
                           transmissive, unknown_row)
@@ -55,14 +56,23 @@ LABEL = ("Riemann problem on [0, 1], jump at x0, transmissive (constant-extrapol
 
 
 def rh_speed(spec: dict, uL: Fraction, uR: Fraction) -> Fraction:
-    """Rankine-Hugoniot speed from the PDE flux, exactly. Raises P.Undecided when the flux has no rational value
-    at a state (an irrational square root, or a denominator of the flux that is 0 there)."""
-    f = P.from_expr(checks.pde_flux(spec))
+    """Rankine-Hugoniot speed from the PDE flux, exactly. Raises P.Undecided when the flux, as written, has no
+    rational value at uL or uR: a symbol other than u, an irrational square root, or a denominator it writes
+    that is 0 there. The denominators are asked one by one before the normal form is evaluated: f*(u/u)
+    normalises to f, which has a value at u = 0, and the flux as written has none."""
+    e = checks.pde_flux(spec)
+    f = P.from_expr(e)
+    if P.variables(f) - {"u"}:
+        raise P.Undecided(f"the PDE flux has free symbols {sorted(P.variables(f) - {'u'})}: no Rankine-Hugoniot speed")
+    undefined = (f"the PDE flux is undefined at a state of the Riemann problem (uL, uR) = ({uL}, {uR}): it divides "
+                 "by 0 there")
     try:
+        for d in denominator_nodes(e):
+            if any(P.evaluate(P.from_expr(d), {"u": x}) == 0 for x in (uL, uR)):
+                raise P.Undecided(f"{undefined} (the denominator {as_written(d)})")
         fL, fR = P.evaluate(f, {"u": uL}), P.evaluate(f, {"u": uR})
-    except ZeroDivisionError:
-        raise P.Undecided(f"the PDE flux {P.show(f)} is undefined at a state of the Riemann problem (uL, uR) = "
-                          f"({uL}, {uR}): it divides by 0 there") from None
+    except (ZeroDivisionError, KeyError):                    # KeyError: a denominator in another symbol
+        raise P.Undecided(undefined) from None
     if fL is None or fR is None:
         raise P.Undecided("flux is not rational at uL or uR")
     return (fL - fR) / (uL - uR)
