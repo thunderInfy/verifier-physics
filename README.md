@@ -45,6 +45,8 @@ installed, the result is `UNKNOWN` and the theory is not rejected.
 | Class theorems (Harten's lemma, monotone ⇒ TVD) | proven in Lean; `harten_tvd_of_form` backs the TVD verdicts certified in Harten's form with general C, D (through `Scheme.tvd_of_incremental`); the others are not used by verdicts | `lean/PhysVerify/Harten.lean` |
 | Scheme statements for Lean (from the spec) | yes | `physverify/schemes/lean_cert.py` |
 | Scheme proofs for Lean (from the witness) | no | `physverify/schemes/lean_planner.py` |
+| Exact scheme checks. "Exact" means exact rational arithmetic, not checked code: a verdict labelled `exact` that Lean has not replayed rests on this Python | yes (trusted; tested, not proven) | `physverify/schemes/`: `checks.py`, `linear.py`, `systems.py`, `limiters.py`, `harten.py`, `fixedjump.py`, `shockspeed.py`, `identity.py`, `ssp.py`, `ssp_class.py`, `harten_class.py`, with the helpers `poly.py`, `univariate.py`, `exactlp.py` |
+| Relation table: which check bears on which claim, in which direction and under which theorem. A wrong row can give a wrong verdict whose evidence line names the wrong rule | yes (trusted; tested, not proven) | `physverify/schemes/claims.py` |
 | Interval replay checker for trajectories | validated numerics | `physverify/tools/enclosure.py` |
 | Tools and planner that search for proofs | no | `physverify/tools/`, `physverify/planner.py` |
 

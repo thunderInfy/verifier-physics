@@ -180,11 +180,13 @@ we tuned on as the last row.\repro{paper_numbers.py::funnel}
 
 \begin{figure}[ht]\centering
 \input{funnel_figure.tex}
-\caption{From sentences to matches, per benchmark. \emph{Stated}: sentences for which the reader wrote a
+\caption{From sentences to matches, per benchmark: each row is one benchmark or one scoring of it, and each
+column is a count that can only shrink from left to right. The reader should see that few sentences of the
+blind rows are stated, and that under the narrowing rule none of them is decided. \emph{Stated}: sentences for which the reader wrote a
 formal reading. \emph{Fields decided}: expected values (TRUE or FALSE; each sentence has two, alone and with
 hypotheses) on which the checker's verdict is decisive; \emph{matched}: those that agree with the expected
 value. The bar under each count shows it as a share of the sentences (first two columns) or of two fields per
-sentence (last two). The two wrong fields of the v2 first score are one reading error, where the checker's
+sentence (last two). The two wrong fields of the second benchmark's first score are one reading error, where the checker's
 verdict was right for the instance the reader chose. The post-hoc row rescores the same frozen verdicts under
 the narrowing rule adopted after seeing them (Section~\ref{sec:posthoc}). The third benchmark's row is
 scored under that rule from the start, so it counts sentence-level decisions, while the frozen rows above it
@@ -246,7 +248,8 @@ Mathlib, and on the Python that writes the Lean statement from the spec (\code{l
 could make Lean prove the wrong statement. A verdict labelled ``exact'' has not been replayed by Lean. It
 rests on the exact checks in \code{physverify/schemes/} (\code{checks.py}, \code{linear.py},
 \code{systems.py}, \code{limiters.py} and their sibling modules, on the normal form of \code{poly.py}),
-which run in Python \code{Fraction} arithmetic outside Lean. Every verdict, Lean-labelled or not, also rests
+which run in Python \code{Fraction} arithmetic outside Lean. ``Exact'' means exact arithmetic: the code of
+these checks is tested and not proven. Every verdict, Lean-labelled or not, also rests
 on the relation table \code{claims.py}, on the theorems behind its rows, and on the person who chose the
 formal reading of the sentence. Nothing checks a reading except review.
 
@@ -588,9 +591,11 @@ numbers, replayed by evaluating the scheme's own expression:
 
 \begin{figure}[ht]\centering
 \input{lw_tv_figure.tex}
-\caption{The checker's counterexample to ``Lax--Wendroff is TVD'': one step on a periodic grid of six cells.
+\caption{The checker's counterexample to ``Lax--Wendroff is TVD'' (total variation diminishing: the sum of the
+jumps between neighbouring cells never grows in a step). The figure shows one step on a periodic grid of six cells.
 Left, the cell values before (light) and after (dark). Right, the total variation before and after, each bar
-stacked from the jumps $|u_{i+1} - u_i|$ at the six interfaces; the dashed line marks the old total. All
+stacked from the jumps $|u_{i+1} - u_i|$ at the six interfaces; the dashed line marks the old total. The bar after
+the step rises over the dashed line, so the total variation grew and the claim is refuted. All
 values are the checker's exact rationals, drawn from its witness.}\label{fig:lwtv}
 \end{figure}
 
@@ -1388,7 +1393,7 @@ above.
 \node[chain,right=of search] (wit) {\textbf{witness}\\[2pt] an identity, Farkas weights, Bernstein
   coefficients, a Sturm count, or an exact counterexample};
 \node[chain,right=of wit, fill=black!10] (py) {\textbf{small checker}\\[2pt] replays the witness in exact
-  Python \code{Fraction} arithmetic\\[2pt] \emph{trusted}};
+  Python \code{Fraction} arithmetic, or computes the answer directly where a check has no witness\\[2pt] \emph{trusted}};
 \node[chain,right=of py, fill=black!18] (lean) {\textbf{Lean kernel}\\[2pt] replays the certificate against a
   statement written from the spec\\[2pt] \emph{kernel-checked}};
 \draw[arr] (search) -- (wit); \draw[arr] (wit) -- (py); \draw[arr] (py) -- (lean);
@@ -1407,8 +1412,13 @@ above.
   Lax--Wendroff, Harten, Tadmor, \ldots), printed on every verdict's assumption list and not proved by us.};
 \draw[arr, dashed] (inputs.south -| py.north) -- (py.north);
 \draw[arr, dashed] (inputs.south -| lean.north) -- (lean.north);\end{tikzpicture}
-\caption{The trust chain. The search may be wrong; its output counts only once a checker confirms the
-witness. Not every \V{} is proved in Lean: a verdict rests on the kernel only if Lean replayed its
+\caption{The trust chain from an untrusted search to the Lean kernel, left to right; the shading darkens as
+the checker gets smaller. The reader should see where a verdict stops: the text under each box names the
+label a verdict carries if it stops there. The search may be wrong; its output counts only once a checker
+confirms the witness. Some exact checks have no witness to replay and compute their answer directly in exact
+arithmetic, so for them the search and the small checker are the same code: truncation order, hyperbolicity,
+consistency (which Lean also replays), \code{stated\_identity}, reconstruction order, the Lipschitz check, the scope checks of the
+Lax--Richtmyer and shock-study rows, and every Sturm count. Not every \V{} is proved in Lean: a verdict rests on the kernel only if Lean replayed its
 certificate, and on exact Python otherwise (the notes under the boxes say which verdicts stop where). The side
 inputs are trusted for every verdict, Lean-labelled or not.}\label{fig:trust}
 \end{figure}
@@ -1416,8 +1426,8 @@ Figure~\ref{fig:trust} shows the chain. On our own benchmark, \rn{benchlean.labe
 \rn{benchlean.decisive} decisive verdicts carry a Lean label in the pinned run, \rn{benchlean.percell} of them
 per cell; the others stop at the exact-Python step or are empirical (Appendix~\ref{app:glossary}).
 
-\paragraph{The trust table.} This is the table from the repository README, copied verbatim. It
-covers the whole verifier, of which the scheme checker is one part.
+\paragraph{The trust table.} This is the table from the repository README, without its row for the Lean class
+theorems (Section~\ref{sec:posthoc}). It covers the whole verifier, of which the scheme checker is one part.
 
 \begin{center}\small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{6.6cm}@{}}
@@ -1429,13 +1439,15 @@ Judge & yes & \code{physverify/judge.py} \\
 Lean definitions and theorems & kernel-checked & \code{lean/PhysVerify/} \\
 Scheme statements for Lean (from the spec) & yes & \code{physverify/schemes/lean\_cert.py} \\
 Scheme proofs for Lean (from the witness) & no & \code{physverify/schemes/lean\_planner.py} \\
+Exact scheme checks (``exact'' means exact arithmetic, not checked code) & yes (trusted; tested, not proven) & \code{physverify/schemes/}: \code{checks.py}, \code{linear.py}, \code{systems.py}, \code{limiters.py} and the other exact checks \\
+Relation table (which check bears on which claim) & yes (trusted; tested, not proven) & \code{physverify/schemes/claims.py} \\
 Interval replay checker for trajectories & validated numerics & \code{physverify/tools/enclosure.py} \\
 Tools and planner that search for proofs & no & \code{physverify/tools/}, \code{physverify/planner.py} \\
 \bottomrule
 \end{tabular}
 \end{center}
-The two scheme rows are the Lean replay: the statement generator is trusted, the proof planner is not.
-For the scheme checker itself, the other trusted pieces are the exact checks in
+The two rows for Lean scheme statements and proofs are the Lean replay: the statement generator is trusted,
+the proof planner is not. For the scheme checker itself, the other trusted pieces are the exact checks in
 \code{physverify/schemes/} (a verdict that Lean has not replayed rests on Python \code{Fraction}
 arithmetic) and the relation table in \code{claims.py}. The \code{stated\_identity} kind, which
 checks that a formula a source prints satisfies its defining identity (an entropy pair, a cell entropy
@@ -1467,6 +1479,21 @@ entropy-conservative fluxes) or an exponential comes out \U, never
   None of them is formalised by us.
 \item \textbf{Empirical studies} run in float64 on chosen data and grids.
 \end{itemize}
+
+\paragraph{What a wrong trusted piece does.} An independent reader of this repository ran a sabotage
+experiment on throwaway copies of commit \code{557dc0e}. Its report is not in this repository. The counts in
+this paragraph are typed from that report: they are reported, and they are not generated or reproduced by a
+target here. The experiment found three failure modes. (i) A flipped sign in an exact check gives a wrong
+verdict that still carries the label ``exact''. Three flips were tried, one each in the truncation-order,
+von Neumann and hyperbolicity checks. Over the three flips the checker returned 4 false \V{} and returned
+\R{} for 9 true claims. The checker reports nothing when this happens. The tests that pin benchmark verdicts
+fail, and they are the only thing that does. Those tests catch a change made after the verdicts were pinned.
+They do not catch an error that was present when the verdicts were pinned. (ii) The test that fingerprints
+the stored Lean run catches a Lean statement that has changed since that run. It does not catch a statement
+that was wrong from the start. (iii) A wrong row in the relation table can give a false \V{} whose printed
+evidence line names the wrong rule. The defence against that is a person who reads the line. Three changes
+picked by a rule are not a sweep of the trusted code. Throughout this paper ``exact'' means exact arithmetic:
+the code of the exact checks and of the relation table is tested and not proven.
 
 \paragraph{The semi-discrete caveat.} Tadmor's entropy check \cite{tadmor1987,tadmor2003} certifies
 an inequality for the semi-discrete scheme (the method of lines, with exact time integration). It says
@@ -1608,14 +1635,18 @@ rather than an instance, and records its quantifier when it does narrow, so that
 use it. The next gaps are systems, several space dimensions and time
 stepping.\repro{paper_numbers.py::outside_heldout}
 
-\paragraph{The order of the next work (planned, not done).} The third benchmark showed that a class kind does
+\paragraph{The order of the next work (planned; one step partly done).} The third benchmark showed that a class kind does
 not help while the rule for reading a class sentence is open: the two readers disagreed on exactly that, and
-the readings that used the kind narrowed. We therefore plan the next steps in this order, and claim no result
-for any of them. First, a fourth blind set is collected and frozen before any of the rest is written. Second,
+the readings that used the kind narrowed. We therefore plan the next steps in this order. We claim no result
+for any of them, except the part of the third that is marked done. First, a fourth blind set is collected and frozen before any of the rest is written. Second,
 a preregistered policy for reading sentences about a class of schemes, developed on the first two outside
 benchmarks, with the agreement of two readers measured on them before any claim kind is built. Third, a Lean
 replay of the class instances, so that the step from a spec's conditions to the hypotheses of the class
-theorem is kernel-checked and not exact Python. Fourth, further class kinds, built to the policy. Only then is
+theorem is kernel-checked and not exact Python. This step is now done for \code{tvd\_monotone\_class}: in
+the measured run on main (\code{lean\_measured\_\rn{lean.main.commit}.json}) Lean accepts the class claim
+for the class spec of the third benchmark's readings (Section~\ref{sec:v3}). It is not done for
+\code{tvd\_limiter\_class}. That kind decides by Sturm counts, and a Sturm count cannot be replayed as an
+identity, so its replay needs Bernstein certificates. Fourth, further class kinds, built to the policy. Only then is
 the fourth set read and scored, once.
 
 \paragraph{Exact conservation certificates for update maps.} The outside benchmarks point to time-stepping
@@ -1645,7 +1676,10 @@ of this paper, for example to discrete entropy for a fully discrete scheme, is o
 
 \section{Reproducing the numbers}\label{app:repro}
 
-Every number in the paper carries a marker [$k$]. The table lists each marker, the page it is on, the
+Every number the paper reports as a result carries a marker [$k$]. A marker printed by a generated key
+carries its number with it: the digits come from \code{numbers.tex}. Some markers are attached to a sentence
+instead and show as ``(see text)'' in the table. Such a marker points at a target that reproduces the
+sentence's numbers, while the digits in the sentence are typed by hand. The table lists each marker, the page it is on, the
 number, and the test or function that reproduces it. A target
 \code{tests/}\textit{file}\code{.py::}\textit{test} is a pytest test, run with
 \code{uv run pytest -q 'tests/}\textit{file}\code{.py::}\textit{test}\code{'}. A target
