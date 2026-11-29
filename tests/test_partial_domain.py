@@ -63,9 +63,6 @@ def test_a_removable_singularity_is_not_refuted_by_a_nan():
     assert {v["claim"]: v["verdict"] for v in rep["claims"]}["positive_depth_under_cfl"] == "UNKNOWN"
 
 
-@pytest.mark.xfail(strict=True, reason="B*(uR/uR) gets exactly B's rows: consistency, conservation, entropy_stability "
-                   "and monotonicity VERIFIED, none with a word about uR. poly.inverse accepts a single variable as "
-                   "a Laurent monomial ('assumed non-zero', in its docstring only) and the quotient cancels")
 def test_a_cancelled_denominator_is_named_scalar_scheme():
     from physverify import schemes
     rep = schemes.check(probed(BURGERS, FLUX, times("uR/uR")))
