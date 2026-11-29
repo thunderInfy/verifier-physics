@@ -35,6 +35,10 @@
 \newcommand{\rn}[1]{\@ifundefined{pn@#1}{\PackageError{main}{no generated number `#1' in numbers.tex}{}\textbf{??}}%
   {\expandafter\expandafter\expandafter\rn@\csname pn@#1\endcsname}}
 \newcommand{\repro}[1]{\reprorec{(see text)}{#1}}
+% \rv{KEY} prints the value of a generated number without a marker, for captions (a marker cannot sit in a moving
+% argument). Every key a caption prints this way is also printed, with its marker, by an \rn in the text.
+\newcommand{\rv}[1]{\@ifundefined{pn@#1}{\PackageError{main}{no generated number `#1' in numbers.tex}{}\textbf{??}}%
+  {\expandafter\expandafter\expandafter\@firstoftwo\csname pn@#1\endcsname}}
 \newtoks\reprorows
 \newcommand{\printrepro}{%
   \begingroup\catcode`\_=12
@@ -236,8 +240,9 @@ formal reading of the sentence. Nothing checks a reading except review.
 % ====================================================================================================
 \section{A worked example}\label{sec:example}
 
-Before the general description, we follow one sentence through the parts listed in the introduction: the
-formal reading, the exact check, the relation table and the Lean replay. The sentence is:
+Before the general description, we follow one sentence from its English wording to a verdict. The steps are
+a formal reading of the sentence and then three of the parts listed in the introduction: an exact check, the
+relation table and the Lean replay. The sentence is:
 \begin{quote}
 \emph{``Rusanov's scheme for Burgers' equation is monotone for CFL $\le 1$.''}
 \end{quote}
@@ -269,7 +274,7 @@ $\sqrt{x^2}$ and $\max(a,b) = (a + b + |a - b|)/2$. The sentence becomes the \em
 \code{monotone\_under\_cfl} with bound $c = 1$: for every $\lambda > 0$ and all stencil states with
 $\lambda|u_j| \le 1$, $H$ is non-decreasing in each argument.
 
-\paragraph{The check.} $H$ is not a polynomial, because of the absolute values. The check splits
+\paragraph{The check and the counterexample.} $H$ is not a polynomial, because of the absolute values. The check splits
 every $|x|$ into the two closed \emph{sign cells} $x \ge 0$ and $x \le 0$. On each cell $H$ is a
 polynomial, and so are its three partial derivatives. In the scaled variables $w_j = \lambda u_j$ the
 partials and the cell boundaries are affine, so on each cell the check looks for an exact
@@ -280,9 +285,13 @@ partial is $\ge 0$ on the whole cell.
 At $c = 1$ the search fails and the check looks for a counterexample instead. It returns, in exact
 rational arithmetic, $\lambda = 1$ and the state $(u_{i-1}, u_i, u_{i+1})$ =
 (\rn{rusanov.c1.state}): raising $u_i$ by
-$1/100$ lowers $H$ from \rn{rusanov.c1.before} to
-\rn{rusanov.c1.after}. All states lie in the CFL box, so the claim is
-false. We had also found a different counterexample by hand, at
+$1/100$, to \rn{rusanov.c1.raised}, lowers $H$ from \rn{rusanov.c1.before} to
+\rn{rusanov.c1.after}, a change of \rn{rusanov.c1.drop} (Figure~\ref{fig:rusanovc1}). All states lie in the CFL box, so the claim is
+false. The reason can be read off the formula. The state lies in the sign cell
+$u_{i-1} \ge u_i \ge u_{i+1} \ge 0$, where
+$\partial H/\partial u_i = 1 - w_i + \tfrac12 w_{i+1} - \tfrac12 w_{i-1}$. At this state that is
+\rn{rusanov.c1.partial}: raising $u_i$ sends more out through the right face of the cell than it adds to the
+cell.\repro{tests/test_paper_numbers.py::test_rusanov_c1_mechanism} We had also found a different counterexample by hand, at
 $\lambda = 9/10$:
 \[
 H(1, 1, -\tfrac{9}{10}) = \text{\rn{rusanov.hand.before}}
@@ -292,9 +301,45 @@ H(1, \tfrac{101}{100}, -\tfrac{9}{10}) = \text{\rn{rusanov.hand.after}},
 with CFL number \rn{rusanov.hand.cfl}~$\le 1$. A test evaluates both
 values in the spec's own normal form and in an independent implementation of $\max$, and they agree.
 
-\paragraph{The sharp bound.} The same check, asked about $c = 1/3$, returns \V. (Verdicts are written in
-capitals: \V{} and \R{} are exact, \NR{} and \RE{} come from float64 studies, \U{} means undecided, and the
-benchmarks add \UF{} for a sentence no claim kind expresses; Appendix~\ref{app:glossary} lists them.) It covers the state
+\begin{figure}[ht]\centering
+\input{rusanov_c1_figure.tex}
+\caption{The checker's counterexample to ``monotone for CFL $\le 1$'', at $\lambda = 1$. Left, the three cell
+values before the step, $(u_{i-1}, u_i, u_{i+1})$ = (\rv{rusanov.c1.state}). Middle, the top of the bar of $u_i$,
+as the checker found it and raised by $1/100$ to \rv{rusanov.c1.raised}. Right, the top of the bar of the new
+middle value $u_i^{n+1} = H$ for each of the two: \rv{rusanov.c1.before} and \rv{rusanov.c1.after}. The middle
+and right panels are magnified by the same factor, and their bars are cut off below. The taller input gives the
+lower output (a change of \rv{rusanov.c1.drop}), which a monotone scheme never does. All values are the
+checker's exact rationals, drawn from its witness.}\label{fig:rusanovc1}
+\end{figure}
+
+\paragraph{The verdict.} A trusted table (Section~\ref{sec:judge}) says that the monotonicity check is
+\EQV{} to the claim \code{monotone\_under\_cfl}: the claim holds exactly when the check passes. The
+\emph{judge}, the trusted code that looks check results up in this table, therefore returns \R{} for the
+sentence at $c = 1$, with the label ``exact''.\repro{paper_numbers.py::rusanov_claims}
+
+Verdicts are written in capitals. \V{} and \R{} are exact: each rests on an identity or a counterexample in
+rational arithmetic. The other verdicts decide less: \RE{} is a refutation by a float64 study, \NR{} says only
+that a test the claim has to pass was passed, \U{} means undecided, and the benchmarks add \UF{} for a sentence
+no claim kind expresses (Appendix~\ref{app:glossary} lists them).
+
+\paragraph{The Lean replay of the refutation.} The refutation is a concrete statement: two rational states and a
+rational $\lambda$ at which $H$ decreases. In the Lean replay, the judge writes the negation of the
+monotonicity statement for the spec's $H$, and a proof
+evaluates both sides. In the measured run, where each spec is certified on its own, the theorem is
+\code{s0\_monotonicity\_ref}:
+\[
+\neg\bigl(\forall \lambda > 0,\ \mathtt{MonotoneOn3}\ (x \mapsto 0 \le 1 - \lambda x \wedge 0 \le 1 + \lambda x)\ H\bigr),
+\]
+where $\mathtt{MonotoneOn3}\ C\ H$ says that $H$ is non-decreasing in each argument on states whose
+entries all satisfy $C$, and $H$ is the spec's update with $|x|$ written as $\sqrt{x^2}$. Because the
+statement contains square roots, a companion theorem \code{s0\_monotonicity\_ref\_sqrt} proves that
+each argument of $\sqrt{\cdot}$ is non-negative, so that Lean's convention $\sqrt{x} = 0$ for $x < 0$
+cannot be what makes the statement true. Both are accepted, and the verdict's label becomes
+``proven (Lean)''.\repro{paper_numbers.py::lean_replay} Section~\ref{sec:certs} gives the counts of the whole
+measured run.
+
+\paragraph{A second question: which bound is true?} The sentence is false with the bound $1$. The scheme is
+still monotone under a smaller bound, and the same check finds it. Asked about $c = 1/3$, it returns \V. It covers the state
 space with \rn{rusanov.third.cells} sign cells and certifies all
 \rn{rusanov.third.partials} partial derivatives (three per cell) by Farkas identities.
 On the cell $u_i \ge u_{i+1} \ge 0$, $u_i \ge u_{i-1} \ge 0$, for example, the identity for the
@@ -319,47 +364,11 @@ evaluates the partial of the spec's own $H$ exactly along the family: it is
 \rn{rusanov.family.third} at $c = 1/3$ and
 \rn{rusanov.family.334} at $c = 334/1000$, equal to $1 - 3c$ at every
 $c$ tried.\repro{tests/test_paper_numbers.py::test_rusanov_sharp_bound_is_exactly_one_third}
-We had guessed $1/2$ (Section~\ref{sec:corrected}).
-
-\paragraph{The verdict.} A trusted table (Section~\ref{sec:judge}) says that the monotonicity check is
-\EQV{} to the claim \code{monotone\_under\_cfl}. The judge therefore returns \R{} (exact) for the
-sentence at $c = 1$ and \V{} (exact) at $c = 1/3$.\repro{paper_numbers.py::rusanov_claims} In our
-own benchmark (Section~\ref{sec:bench}) this sentence is C07, and it has three readings, because ``Rusanov'' and ``monotone'' are
-both ambiguous. The three-point scheme with local $\alpha$ is monotone under CFL $\le 1$: \R, expected
-false. The Rusanov \emph{flux} is monotone ($F$ non-decreasing in $u_L$, non-increasing in $u_R$):
-\V, expected true, through a stated bridge lemma. A variant with one global
-$\alpha \ge \max|u|$ is monotone under $\lambda\alpha \le 1$: expected true, but the spec language
-cannot state the side condition, so it is a gap (\UF).\repro{paper_numbers.py::bench_counts}
-Because the scheme is also certified conservative and consistent, the table's Crandall--Majda row
-turns the monotonicity certificate at $c = 1/3$ into a verified claim that the fully discrete scheme
-selects the entropy solution.\repro{tests/test_schemes.py::test_crandall_majda_needs_conservation_and_consistency}
-The claim has that row's scope. The scheme is monotone only on the box $\lambda|u| \le 1/3$, and a
-monotone scheme obeys a maximum principle, so the solution stays in the range of the initial data. The
-precondition is therefore $\lambda\max|u_0| \le 1/3$, with $\lambda$ fixed as $\Delta x \to 0$ and
-bounded integrable initial data $u_0$.
-
-\paragraph{The Lean replay.} The refutation is a concrete statement: two rational states and a
-rational $\lambda$ at which $H$ decreases. In the Lean replay, the judge writes the negation of the
-monotonicity statement for the spec's $H$, serialised from the spec node for node, and a proof
-evaluates both sides. In the measured run, where each spec is certified on its own, the theorem is
-\code{s0\_monotonicity\_ref} (the prefix is the spec's position in its run):
-\[
-\neg\bigl(\forall \lambda > 0,\ \mathtt{MonotoneOn3}\ (x \mapsto 0 \le 1 - \lambda x \wedge 0 \le 1 + \lambda x)\ H\bigr),
-\]
-where $\mathtt{MonotoneOn3}\ C\ H$ says that $H$ is non-decreasing in each argument on states whose
-entries all satisfy $C$, and $H$ is the spec's update with $|x|$ written as $\sqrt{x^2}$. Because the
-statement contains square roots, a companion theorem \code{s0\_monotonicity\_ref\_sqrt} proves that
-each argument of $\sqrt{\cdot}$ is non-negative, so that Lean's convention $\sqrt{x} = 0$ for $x < 0$
-cannot be what makes the statement true. Both are accepted, and the verdict's label becomes
-``proven (Lean)''.\repro{paper_numbers.py::lean_replay} Over the
-\rn{lean.examples.specs} example specs the judge states \rn{lean.examples.theorems} theorems, and Lean accepts
-\rn{lean.examples.accepted} of them (Table~\ref{tab:leanmeasured}). Over all \rn{lean.pin.specs} specs the
-paper counts, the same run has \rn{lean.pin.theorems} distinct theorems, \rn{lean.pin.accepted} accepted.
-That is the count the abstract gives, because \code{\rn{heldout.pin}} is the commit at which the held-out
-verdicts were scored, and the Lean labels in our tables hold there. Re-measured on main at
-\code{\rn{lean.main.commit}}, the store has \rn{lean.main.theorems} theorems, \rn{lean.main.accepted}
-accepted: the pinned run's two failures (Section~\ref{sec:certs}) were fixed by planner changes and first
-accepted in the run at \code{\rn{lean.fixed.commit}} (\rn{lean.fixed.accepted} of \rn{lean.fixed.theorems}).
+We had guessed $1/2$ (Section~\ref{sec:corrected}). The judge returns \V{} (exact) for the claim at
+$c = 1/3$.\repro{paper_numbers.py::rusanov_claims} Because the scheme is also certified conservative and
+consistent, the table's Crandall--Majda row turns that certificate into a verified claim that the fully
+discrete scheme selects the entropy solution, within the scope of that row (Section~\ref{sec:judge},
+``Preconditions'').\repro{tests/test_schemes.py::test_crandall_majda_needs_conservation_and_consistency}
 
 \medskip\noindent
 The next three sections describe each of these steps in general: the formal reading of a sentence
@@ -385,6 +394,14 @@ Each reading is a conjunction of \emph{components}, and each component is either
 A component may carry a \emph{bridge}: a stated lemma that links the sentence's wording to the named
 claim. Each reading has an expected truth value (true, false, or ``unsettled'', which is not scored).
 The reading's verdict is the conjunction of its components' verdicts.
+
+\paragraph{C07: three readings of the worked example's sentence.} In our own benchmark
+(Section~\ref{sec:bench}) the sentence of Section~\ref{sec:example} is C07, and it has three readings, because ``Rusanov'' and ``monotone'' are
+both ambiguous. The three-point scheme with local $\alpha$ is monotone under CFL $\le 1$: \R, expected
+false. The Rusanov \emph{flux} is monotone ($F$ non-decreasing in $u_L$, non-increasing in $u_R$):
+\V, expected true, through a stated bridge lemma. A variant with one global
+$\alpha \ge \max|u|$ is monotone under $\lambda\alpha \le 1$: expected true, but the spec language
+cannot state the side condition, so it is a \emph{gap}, a verdict that decides nothing (here \UF).\repro{paper_numbers.py::bench_counts}
 
 \paragraph{C12: three readings of one sentence.} ``The Lax--Friedrichs scheme for Burgers' equation is
 first-order accurate, conservative, and captures shocks at the correct speed.'' It has three
@@ -470,6 +487,11 @@ $u_i - \lambda u_i (u_i - u_{i-1})$ for $u_i > 0$ and its mirror image, shows wh
 $\lambda\max|u| \le 1/3$ (\V), but it is not conservative, and it moves shocks at the wrong speed. The
 row gives \U{} with the unmet requirement ``conservation: \R'', and the claim is instead refuted
 exactly by a frozen jump (Section~\ref{sec:certs}).\repro{tests/test_schemes.py::test_crandall_majda_needs_conservation_and_consistency}
+For the Rusanov scheme of Section~\ref{sec:example} the requirements are met and the row fires at
+$c = 1/3$. The claim has that row's scope. The scheme is monotone only on the box $\lambda|u| \le 1/3$, and a
+monotone scheme obeys a maximum principle, so the solution stays in the range of the initial data. The
+precondition is therefore $\lambda\max|u_0| \le 1/3$, with $\lambda$ fixed as $\Delta x \to 0$ and
+bounded integrable initial data $u_0$.
 The Lax--Richtmyer row for \code{converges\_order\_p} requires the von Neumann check and a structural
 scope check (linear update with coefficients in $\Delta t/\Delta x$ only, combined refinement at a
 certified $\Delta t/\Delta x$, smooth data). For a nonlinear scheme the scope check returns \NA, and the
@@ -665,8 +687,15 @@ about the planner, not about the verdicts, which do not change:\repro{paper_numb
   a failed proof (status code \code{rejected}), not a wall-clock timeout; we did not raise the cap.
   Superbee's TVD verdict keeps the per-cell label of its sign-cell theorems, which are all accepted.
 \end{itemize}
+The table counts each distinct theorem once. Counted once for every spec that states it, the
+\rn{lean.examples.specs} example specs have \rn{lean.examples.theorems} theorems, and Lean accepts
+\rn{lean.examples.accepted} of them; one theorem can serve several specs, so the table's row for the example
+specs shows fewer.\repro{paper_numbers.py::lean_replay} Over all \rn{lean.pin.specs} specs the paper counts, the
+run has \rn{lean.pin.theorems} distinct theorems, \rn{lean.pin.accepted} accepted. That is the count the
+introduction gives.
+
 Every number above is pinned at \code{\rn{lean.pin.keycommit}} (\code{lean\_measured\_b2cafbe.json}), the commit at which
-the held-out verdicts were scored. On main both failures were fixed in the planner (a tactic chain that
+the held-out verdicts were scored, and the Lean labels in our tables hold there. On main both failures were fixed in the planner (a tactic chain that
 survives an early-closed goal; superbee's TVD case splits run without the earlier hypotheses in context), and
 the run at \code{\rn{lean.fixed.commit}} accepts \rn{lean.fixed.accepted} of \rn{lean.fixed.theorems}.
 After the SSP and Harten class kinds (Section~\ref{sec:posthoc}) were added we re-measured on main:

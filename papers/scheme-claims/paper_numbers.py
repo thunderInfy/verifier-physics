@@ -98,6 +98,69 @@ def rusanov_sharp_family() -> dict:
     return out
 
 
+def rusanov_c1_mechanism() -> dict:
+    """Why the checker's pair at c = 1 decreases. The state lies in the sign cell u_{i-1} >= u_i >= u_{i+1} >= 0,
+    where alpha is u_{i-1} at the left face and u_i at the right one, so dH/du_i = 1 - w_i + w_{i+1}/2 - w_{i-1}/2
+    (w = lam u) and H is quadratic in u_i with second derivative -lam. Everything is evaluated exactly from the
+    spec's own update (`_rusanov_du0`) and compared with the closed form and with the witness's two values of H."""
+    r = checks.monotonicity(_with("burgers-rusanov", monotone_cfl="1"))
+    w = _counterexample(r)
+    um1, u0, up1 = map(Fraction, w["state"].split(", "))
+    lam, by = Fraction(w["lam"]), Fraction(w["by"])
+    d = _rusanov_du0(um1, u0, up1, lam)
+    return {"state": w["state"], "lam": str(lam), "raised": w["raised"], "by": str(by), "raised u_i": str(u0 + by),
+            "H before": w["H before"], "H after": w["H after"],
+            "both states in the cell u_{i-1} >= u_i >= u_{i+1} >= 0": str(um1 >= u0 + by > u0 >= up1 >= 0),
+            "dH/du_i at the state": str(d),
+            "closed form 1 - w_i + w_{i+1}/2 - w_{i-1}/2": str(1 - lam * u0 + lam * up1 / 2 - lam * um1 / 2),
+            "H after - H before": str(Fraction(w["H after"]) - Fraction(w["H before"])),
+            "dH/du_i * by - lam * by^2 / 2": str(d * by - lam * by * by / 2),
+            "outflow through the right face, d/du_i": str(lam * (Fraction(3, 2) * u0 - up1 / 2)),
+            "inflow through the left face, d/du_i": str(lam * (u0 / 2 - um1 / 2))}
+
+
+RUSANOV_C1_TEX = HERE / "rusanov_c1_figure.tex"
+
+
+def _rusanov_c1_tex(t: dict | None = None) -> str:
+    """Three TikZ panels for the checker's counterexample at c = 1: the three cell values before the step (full
+    scale), the top of the middle bar with u_i as found and raised, and the top of the bar of the new middle value
+    H for each. The last two panels share one magnification and their bars are cut off below. Every value is
+    printed from rusanov_c1_mechanism()."""
+    t = t or rusanov_c1_mechanism()
+    um1, u0, up1 = map(Fraction, t["state"].split(", "))
+    u1, h0, h1 = Fraction(t["raised u_i"]), Fraction(t["H before"]), Fraction(t["H after"])
+    frac = lambda q: f"$\\tfrac{{{q.numerator}}}{{{q.denominator}}}$"
+    change = lambda q: f"${'+' if q > 0 else '-'}\\tfrac{{{abs(q.numerator)}}}{{{q.denominator}}}$"
+    S, W, Z = 2.6, 0.32, 150                       # cm per unit (full scale); half bar width (cm); cm per unit (tops)
+    top = S * 1.22
+    out = ["% generated from the checker's witness by `paper_numbers.py --write-table`; do not edit",
+           "\\begin{tikzpicture}[x=1cm,y=1cm,font=\\footnotesize]",
+           "\\draw[black!40] (0.3,0) -- (3.7,0);",
+           f"\\node[anchor=south] at (2,{top:.3f}) {{\\small the three cells before the step}};"]
+    for x, v, name in ((1, um1, "$u_{i-1}$"), (2, u0, "$u_i$"), (3, up1, "$u_{i+1}$")):
+        out.append(f"\\fill[black!30] ({x - W:.3f},0) rectangle ({x + W:.3f},{S * float(v):.3f});")
+        out.append(f"\\node[anchor=south,font=\\scriptsize] at ({x},{S * float(v):.3f}) {{{frac(v)}}};")
+        out.append(f"\\node[anchor=north,black!60] at ({x},-0.08) {{{name}}};")
+    for x0, title, a, b in ((5.6, "$u_i^n$ before the step", u0, u1), (10.6, "$u_i^{n+1} = H$ after the step", h0, h1)):
+        base = min(a, b) - Fraction(1, 200)        # the bars are cut off here
+        ya, yb = (float((v - base) * Z) for v in (a, b))
+        out.append(f"\\begin{{scope}}[shift={{({x0},0)}}]")
+        out.append(f"\\node[anchor=south,align=center] at (1.35,{top - 0.42:.3f}) "
+                   f"{{\\small {title}\\\\[-1pt]{{\\scriptsize top of the bar, magnified}}}};")
+        for x, y, shade, v in ((0.6, ya, 30, a), (2.1, yb, 75, b)):
+            out.append(f"\\fill[black!{shade}] ({x - W:.3f},0.12) rectangle ({x + W:.3f},{y:.3f});")
+            out.append(f"\\fill[black!{shade}] ({x - W:.3f},-0.02) rectangle ({x + W:.3f},0.06);")
+            out.append(f"\\node[anchor=south,font=\\scriptsize] at ({x},{y:.3f}) {{{frac(v)}}};")
+        out.append(f"\\draw[dashed,black!50] (0.2,{ya:.3f}) -- (2.85,{ya:.3f});")
+        out.append(f"\\draw[-{{Stealth[length=4pt]}}] (2.85,{ya:.3f}) -- (2.85,{yb:.3f}) "
+                   f"node[midway,anchor=west,font=\\scriptsize] {{{change(b - a)}}};")
+        out.append("\\node[anchor=north,black!60] at (0.6,-0.08) {as found};")
+        out.append("\\node[anchor=north,black!60] at (2.1,-0.08) {$u_i$ raised};")
+        out.append("\\end{scope}")
+    return "\n".join(out + ["\\end{tikzpicture}"]) + "\n"
+
+
 def rusanov_cell_example() -> dict:
     """One of the 32 certified cells at c = 1/3: the first whose u0-partial is not affine-trivial."""
     r = checks.monotonicity(_with("burgers-rusanov", monotone_cfl="1/3"))
@@ -1468,6 +1531,9 @@ NUMBERS = {
     "rusanov.c1.state": ("rusanov_bounds", "c=1 state", _m),
     "rusanov.c1.before": ("rusanov_bounds", "c=1 H before", _m),
     "rusanov.c1.after": ("rusanov_bounds", "c=1 H after", _m),
+    "rusanov.c1.raised": ("rusanov_c1_mechanism", "raised u_i", _m),
+    "rusanov.c1.partial": ("rusanov_c1_mechanism", "dH/du_i at the state", _m),
+    "rusanov.c1.drop": ("rusanov_c1_mechanism", "H after - H before", _m),
     "rusanov.third.cells": ("rusanov_bounds", "c=1/3 cells"),
     "rusanov.third.partials": ("rusanov_bounds", "c=1/3 partials certified"),
     "rusanov.hand.before": ("rusanov_hand_pair", "H(1, 1, -9/10)", _tfrac),
@@ -1609,6 +1675,7 @@ if __name__ == "__main__":
         V2_TOPIC_TEX.write_text(_v2_topic_tex())
         FUNNEL_TEX.write_text(_funnel_tex())
         LW_TV_TEX.write_text(_lw_tv_tex())
+        RUSANOV_C1_TEX.write_text(_rusanov_c1_tex())
         NUMBERS_TEX.write_text(_numbers_tex({"outside_dev": outside}))
         sys.exit(0)
     for name in sys.argv[1:] or ALL:

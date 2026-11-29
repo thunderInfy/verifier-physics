@@ -1,0 +1,40 @@
+% generated from the checker's witness by `paper_numbers.py --write-table`; do not edit
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\draw[black!40] (0.3,0) -- (3.7,0);
+\node[anchor=south] at (2,3.172) {\small the three cells before the step};
+\fill[black!30] (0.680,0) rectangle (1.320,2.535);
+\node[anchor=south,font=\scriptsize] at (1,2.535) {$\tfrac{39}{40}$};
+\node[anchor=north,black!60] at (1,-0.08) {$u_{i-1}$};
+\fill[black!30] (1.680,0) rectangle (2.320,2.470);
+\node[anchor=south,font=\scriptsize] at (2,2.470) {$\tfrac{19}{20}$};
+\node[anchor=north,black!60] at (2,-0.08) {$u_i$};
+\fill[black!30] (2.680,0) rectangle (3.320,0.065);
+\node[anchor=south,font=\scriptsize] at (3,0.065) {$\tfrac{1}{40}$};
+\node[anchor=north,black!60] at (3,-0.08) {$u_{i+1}$};
+\begin{scope}[shift={(5.6,0)}]
+\node[anchor=south,align=center] at (1.35,2.752) {\small $u_i^n$ before the step\\[-1pt]{\scriptsize top of the bar, magnified}};
+\fill[black!30] (0.280,0.12) rectangle (0.920,0.750);
+\fill[black!30] (0.280,-0.02) rectangle (0.920,0.06);
+\node[anchor=south,font=\scriptsize] at (0.6,0.750) {$\tfrac{19}{20}$};
+\fill[black!75] (1.780,0.12) rectangle (2.420,2.250);
+\fill[black!75] (1.780,-0.02) rectangle (2.420,0.06);
+\node[anchor=south,font=\scriptsize] at (2.1,2.250) {$\tfrac{24}{25}$};
+\draw[dashed,black!50] (0.2,0.750) -- (2.85,0.750);
+\draw[-{Stealth[length=4pt]}] (2.85,0.750) -- (2.85,2.250) node[midway,anchor=west,font=\scriptsize] {$+\tfrac{1}{100}$};
+\node[anchor=north,black!60] at (0.6,-0.08) {as found};
+\node[anchor=north,black!60] at (2.1,-0.08) {$u_i$ raised};
+\end{scope}
+\begin{scope}[shift={(10.6,0)}]
+\node[anchor=south,align=center] at (1.35,2.752) {\small $u_i^{n+1} = H$ after the step\\[-1pt]{\scriptsize top of the bar, magnified}};
+\fill[black!30] (0.280,0.12) rectangle (0.920,1.395);
+\fill[black!30] (0.280,-0.02) rectangle (0.920,0.06);
+\node[anchor=south,font=\scriptsize] at (0.6,1.395) {$\tfrac{2433}{3200}$};
+\fill[black!75] (1.780,0.12) rectangle (2.420,0.750);
+\fill[black!75] (1.780,-0.02) rectangle (2.420,0.06);
+\node[anchor=south,font=\scriptsize] at (2.1,0.750) {$\tfrac{60481}{80000}$};
+\draw[dashed,black!50] (0.2,1.395) -- (2.85,1.395);
+\draw[-{Stealth[length=4pt]}] (2.85,1.395) -- (2.85,0.750) node[midway,anchor=west,font=\scriptsize] {$-\tfrac{43}{10000}$};
+\node[anchor=north,black!60] at (0.6,-0.08) {as found};
+\node[anchor=north,black!60] at (2.1,-0.08) {$u_i$ raised};
+\end{scope}
+\end{tikzpicture}

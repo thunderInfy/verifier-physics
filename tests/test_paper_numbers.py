@@ -271,6 +271,30 @@ def test_bench_scored_readings_are_all_but_the_unsettled_one():
     assert int(out["readings"]) == int(out["scored"]) + int(out["unscored"])
 
 
+def test_rusanov_c1_mechanism():
+    """The reason the worked example gives for the checker's pair at c = 1, from the spec's own update in exact
+    Fractions: both states lie in the sign cell u_{i-1} >= u_i >= u_{i+1} >= 0, the partial dH/du_i there is
+    1 - w_i + w_{i+1}/2 - w_{i-1}/2 = -17/40 at the state, and since H is quadratic in u_i with second derivative
+    -lam, the printed drop of H is exactly dH/du_i * 1/100 - (1/100)^2 / 2. The outflow through the right face
+    grows faster than the cell value (113/80 > 1). The figure draws these values."""
+    from fractions import Fraction
+    pn = _paper_numbers()
+    t, b = _out("rusanov_c1_mechanism"), _out("rusanov_bounds")
+    assert (t["state"], t["lam"], t["raised"], t["by"]) == ("39/40, 19/20, 1/40", "1", "u0", "1/100")
+    assert (t["H before"], t["H after"]) == (b["c=1 H before"], b["c=1 H after"]) == ("2433/3200", "60481/80000")
+    assert t["both states in the cell u_{i-1} >= u_i >= u_{i+1} >= 0"] == "True" and t["raised u_i"] == "24/25"
+    assert t["dH/du_i at the state"] == t["closed form 1 - w_i + w_{i+1}/2 - w_{i-1}/2"] == "-17/40"
+    assert t["H after - H before"] == t["dH/du_i * by - lam * by^2 / 2"] == "-43/10000"
+    out, inn = (Fraction(t[f"{k}, d/du_i"]) for k in ("outflow through the right face", "inflow through the left face"))
+    assert out == Fraction(113, 80) > 1 and 1 - out + inn == Fraction(t["dH/du_i at the state"])
+    tex = pn._rusanov_c1_tex(t)
+    for q in ("39}{40", "19}{20", "1}{40", "24}{25", "2433}{3200", "60481}{80000", "+\\tfrac{1}{100}", "-\\tfrac{43}{10000}"):
+        assert q in tex, q
+    # the caption prints its values without markers (\rv); each of them is also printed with a marker by an \rn
+    rv = re.findall(r"\\rv\{([^}]+)\}", _tex_sources()["main.tex"])
+    assert rv and set(rv) <= set(_rn_keys()), rv
+
+
 def _measure_lean():
     import importlib.util
     spec = importlib.util.spec_from_file_location("measure_lean", PAPER / "measure_lean.py")
@@ -366,9 +390,10 @@ def test_generated_tables_match_their_sources():
     assert (PAPER / "v2_topic_table.tex").read_text() == pn._v2_topic_tex(), hint
     assert (PAPER / "funnel_figure.tex").read_text() == pn._funnel_tex(), hint
     assert (PAPER / "lw_tv_figure.tex").read_text() == pn._lw_tv_tex(), hint
+    assert (PAPER / "rusanov_c1_figure.tex").read_text() == pn._rusanov_c1_tex(_out("rusanov_c1_mechanism")), hint
     tex = (PAPER / "main.tex").read_text()
     for name in ("bench_table", "bench_counts_table", "lean_measured_table", "outside_property_table",
-                 "v2_topic_table", "funnel_figure", "lw_tv_figure"):
+                 "v2_topic_table", "funnel_figure", "lw_tv_figure", "rusanov_c1_figure"):
         assert "\\input{" + name + ".tex}" in tex
 
 
