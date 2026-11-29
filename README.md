@@ -2049,7 +2049,7 @@ each param's key: the layer's code reads it, and every spec (and every benchmark
 its override) that names the claim declares it, unless the key is marked optional.
 
 <!-- claim-kinds:begin -->
-Kinds with a Lean meaning theorem have a proven semantics; the rest have a gloss only (a reading a person chose, checked by review). The meaning theorem is proved once, for the kind: whether a given run replays its certificate in Lean is shown by the label of that run's verdict.
+Kinds with a Lean meaning theorem have a proven semantics; the rest have a gloss only (a sentence we wrote for the kind; nothing checks it against the code, and no specialist reviewed it). The meaning theorem is proved once, for the kind: whether a given run replays its certificate in Lean is shown by the label of that run's verdict.
 
 Params gives where each layer reads a parameter (see `params` in the module docstring; `?` marks an optional key).
 
@@ -2135,6 +2135,10 @@ To check certificates on a remote GCP machine instead, set `PHYSVERIFY_LEAN=vm` 
   vector entropy variables are out of scope, as are summed fully discrete identities and entropies
   outside the rational fragment (exp, log).
 - The orbit check is deliberately weak. A 1/r³ force, the borderline case, is not rejected.
+- Every benchmark under `benchmark/` was collected, read and scored by automated language-model sessions of
+  one family of models. No specialist checked a reading or an expected answer, and "blind" means an
+  instruction in a session's brief. `benchmark/WHO_READ_WHAT.md` says, per set, which roles were separate and
+  what each could see (added 2026-11-29; true of each set since it was made).
 - Two steps are assumptions rather than Lean proofs: the radial equation of motion for a central
   force, and the translation from a theory file to the Lean expression. Both are listed on every
   result that depends on them.

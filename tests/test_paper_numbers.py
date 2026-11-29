@@ -686,3 +686,28 @@ def test_lean_labels_come_from_the_measured_run():
     out = _out("bench_lean_labels")
     assert int(out["decisive with a Lean label"]) <= int(out["projected (every stated theorem accepted): decisive with a Lean label"])
     assert out["theorems stated"] == out["projected: theorems stated"]
+
+
+def test_the_repository_says_who_the_readers_are():
+    """The paper's paragraph "Who collected, read and scored" and benchmark/WHO_READ_WHAT.md say the same thing:
+    every collector, reader and scorer was an automated language-model session of one family of models, no
+    specialist checked a reading or an expected answer, and blind means an instruction in a brief. Neither names a
+    model, a vendor or a version, and the paper no longer says that a person chose or reviews a reading. The note
+    is outside the data the numbers read (paper_numbers.DATA), so it moves no data commit."""
+    note = (ROOT / "benchmark" / "WHO_READ_WHAT.md").read_text()
+    tex = _tex_sources()["main.tex"]
+    flat = lambda t: re.sub(r"\s+", " ", t)
+    for text in (flat(note), flat(tex)):
+        assert "automated language-model session" in text and "one family of models" in text
+        assert re.search(r"No human specialist read the sentences, checked a reading,? or checked an expected answer", text)
+        assert "Nothing but that instruction stopped it" in text
+    assert "Added 2026-11-29, after the fact" in note and "since the set was made" in note
+    for d in ("scheme-claims", "outside", "outside_v2", "outside_v3", "outside_v4", "policy_dev"):
+        assert f"`{d}/" in note, d
+    assert note.count("not recorded") + note.count("Not recorded") >= 10
+    for text in (note, tex, (ROOT / "README.md").read_text()):
+        for word in ("a person chose", "A person chooses", "a person's spec", "is checked by review", "except review",
+                     "a person who reads"):
+            assert word not in text, word
+    assert not any(str(ROOT / "benchmark" / "WHO_READ_WHAT.md").endswith(d) or d == "benchmark" for d in _paper_numbers().DATA)
+    assert "\\label{par:who}" in tex and tex.index("\\label{par:who}") < tex.index("\\label{tab:names}")

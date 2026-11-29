@@ -81,7 +81,8 @@ verdict. A positive or negative verdict comes with a certificate, an exact ident
 counterexample that anyone can replay, and the proof checker Lean replays part of the certificates. We tested
 the checker on three sets of sentences copied from published sources by collectors who had not seen it, with
 the expected answers fixed before any run: \rn{heldout.clean.items}, \rn{v2.clean.items} and \rn{v3.items}
-sentences. Readers who did not know the expected answers could write \rn{heldout.clean.stated},
+sentences. The collectors, the readers and the scorers were automated language-model sessions of one family of
+models, not specialists, and no specialist checked a reading or an expected answer. Readers who did not know the expected answers could write \rn{heldout.clean.stated},
 \rn{v2.clean.stated} and \rn{v3.new.stated} of them in the checker's formal language, and each of these only in
 part or as a special case of the sentence (one flux, say, where the sentence speaks of every flux). Where the
 checker gave a verdict on such a special case, it agreed with the expected answer, apart from one case in which
@@ -144,9 +145,38 @@ glossary of the terms.
 was split into two halves that were treated differently. Table~\ref{tab:names} gives each a fixed name, which the
 rest of the paper uses.
 
+\paragraph{Who collected, read and scored.}\label{par:who} Every collector, every reader (A1 and A2 below, and the
+two readers of the reading-policy measurement of Section~\ref{sec:policy}), every author of a reading policy and
+every scorer in every benchmark of this paper was an automated language-model session: one run of a language
+model, started fresh with a written brief. All of them were sessions of one family of models. No human specialist
+read the sentences, checked a reading or checked an expected answer. (The repository records one human act in the
+benchmarks: a team member's check of how one sign is printed in one source, footnote in Section~\ref{sec:dev}. It
+is a transcription check, not a reading and not an expected answer.) The roles:
+\begin{itemize}
+\item a \emph{collector} copied sentences from the sources and fixed the expected answer of each, with a citation
+  or an argument;
+\item a \emph{reader} wrote the formal reading of each sentence, or the reason why it has none;
+\item a \emph{scorer} turned the readers' drafts into files the checker can run, ran the checker and compared its
+  verdicts with the expected answers;
+\item \emph{blind} means that the session was given the sentences with the answers removed, and that its brief told
+  it which other files not to open. Nothing but that instruction stopped it. That is why
+  Section~\ref{sec:v3} has a list of slips.
+\end{itemize}
+Where this paper says that ``we'' wrote something in a benchmark (our benchmark, the readings of the development
+half), sessions of the same kind wrote it, to our briefs and with the checker's code in view: ``we'' there marks
+that the writer was not blind, not that a person wrote it. Three things follow, and they bear on every number below.
+The agreement of two sessions of one model family overstates the agreement of independent readers, since the two
+can share a misreading. An expected answer is what one session concluded from the literature, and no one
+independent checked its citations. And ``blind'' is a statement about a brief, not about a barrier.
+Section~\ref{sec:trust} lists this among the limits, and \code{benchmark/WHO\_READ\_WHAT.md} says for each set
+which roles were separate sessions and what each could see, as far as the repository records
+it.\repro{tests/test_paper_numbers.py::test_the_repository_says_who_the_readers_are}
+
 \begin{table}[ht]\small
 \caption{The benchmarks and their names. Outside set 1 was split by source into two halves. A \emph{clean}
-sentence comes from a source we had not read while building the checker.}\label{tab:names}
+sentence comes from a source we had not read while building the checker. Collectors and readers are automated
+language-model sessions, and ``we'' in the third column means sessions that were not blind (see ``Who collected,
+read and scored'' above).}\label{tab:names}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
 name (sentences) & who chose the sentences & who wrote the readings & was the checker changed afterwards & what its number can show \\ \midrule
@@ -162,7 +192,7 @@ outside set 2 (\rn{v2.all.items}, of which \rn{v2.clean.items} clean) & collecto
   score; the rule for special cases was adopted after it & coverage, and verdicts on special cases of
   the sentences \\ \addlinespace
 outside set 3 (\rn{v3.items}) & collectors who had not seen the checker & readers who did not see the expected
-  values & two claim kinds were added after the freeze, by people who had not seen the sentences; scored once &
+  values & two claim kinds were added after the freeze, by a session that had not been shown the sentences; scored once &
   coverage at the level of the sentence, under a rule fixed in advance \\
 \bottomrule
 \end{tabularx}
@@ -280,8 +310,9 @@ rests on the exact checks in \code{physverify/schemes/} (\code{checks.py}, \code
 \code{systems.py}, \code{limiters.py} and their sibling modules, on the normal form of \code{poly.py}),
 which run in Python \code{Fraction} arithmetic outside Lean. ``Exact'' means exact arithmetic: the code of
 these checks is tested and not proven. Every verdict, Lean-labelled or not, also rests
-on the relation table \code{claims.py}, on the theorems behind its rows, and on the person who chose the
-formal reading of the sentence. Nothing checks a reading except review.
+on the relation table \code{claims.py}, on the theorems behind its rows, and on the formal reading of the
+sentence, which a language-model session chose. Nothing checks a reading: no specialist reviewed one, and where two
+sessions read the same sentence we report how often they agreed.
 
 % ====================================================================================================
 \section{A worked example}\label{sec:example}
@@ -337,7 +368,7 @@ false. The reason can be read off the formula. The state lies in the sign cell
 $u_{i-1} \ge u_i \ge u_{i+1} \ge 0$, where
 $\partial H/\partial u_i = 1 - w_i + \tfrac12 w_{i+1} - \tfrac12 w_{i-1}$. At this state that is
 \rn{rusanov.c1.partial}: raising $u_i$ sends more out through the right face of the cell than it adds to the
-cell.\repro{tests/test_paper_numbers.py::test_rusanov_c1_mechanism} We had also found a different counterexample by hand, at
+cell.\repro{tests/test_paper_numbers.py::test_rusanov_c1_mechanism} Before the check existed we had found a different counterexample without it, at
 $\lambda = 9/10$:
 \[
 H(1, 1, -\tfrac{9}{10}) = \text{\rn{rusanov.hand.before}}
@@ -480,7 +511,7 @@ gap.\repro{paper_numbers.py::bench_counts}
 
 \paragraph{Formula dependence.} C17 shows that the reading step includes the choice of formula.
 Godunov's flux for Burgers, transcribed literally with nested $\max$, gives \U{} for consistency and
-entropy stability: the normaliser leaves $\sqrt{u^4/4}$ instead of $u^2/2$. Rewritten by hand as
+entropy stability: the normaliser leaves $\sqrt{u^4/4}$ instead of $u^2/2$. Rewritten by us as
 $\max(a, -b)^2/2$, the same flux is \V. \U{} is not a wrong verdict, but a model formalising claims
 automatically would hit this first.\repro{paper_numbers.py::bench_counts}
 
@@ -1029,8 +1060,8 @@ In these two cases the claim goes wrong in the reading, not in the checking: a n
 claim can be true of the scheme while the formula the paper prints is false (or, in the second case,
 while the sentence says more than the property). Without a claim kind for the printed object, here an
 identity for a stated numerical entropy flux, the checker cannot see the formula at all; that is why
-we added \code{stated\_identity}. A person
-choosing a reading by the property the paper means would get an exact verdict that is scored wrong.
+we added \code{stated\_identity}. A reader, of whatever kind, who chooses
+a reading by the property the paper means gets an exact verdict that is scored wrong.
 
 \paragraph{The formaliser was not blind.} The sentences and expected values were fixed blind, but we
 wrote the readings having read every expected value and justification. In
@@ -1193,9 +1224,11 @@ table as everything else (\code{physverify/schemes/narrowing.py}; stated in both
 \item for an existential sentence (stable for some small enough CFL number) it is \SUF: it can only verify;
 \item if the quantifier is not recorded, the result is \U.
 \end{itemize}
-A1's readings record no quantifier, and without one the rule gives \U{} for every reading. We therefore marked
-the quantifier of each narrowed parameter by hand, and every one is universal (``for every'') in its sentence.
-The scores are the same either way. In later runs a reading records the quantifier itself. Under the rule the frozen first score moves
+A1's readings record no quantifier, and without one the rule gives \U{} for every reading. The quantifier of
+each narrowed parameter was therefore marked afterwards, by a session of ours that had the frozen verdicts in view
+(not a blind reader), and every one is universal (``for every'') in its sentence.
+The scores are the same either way: with the quantifier unrecorded the rule gives \U, with it marked universal an
+instance \V{} gives \NR, and both are gaps. In later runs a reading records the quantifier itself. Under the rule the frozen first score moves
 \rn{posthoc.match2gap} matches to gaps (\NR), and the reading error
 \code{barsukow\_uzh\_notes:13} moves from wrong to a gap in both fields
 (\rn{posthoc.wrong2gap}): the checker decides
@@ -1316,7 +1349,8 @@ verdict files of the scored run are unchanged.\repro{tests/test_paper_numbers.py
 narrowed is the one the collector's quantifier describes. That judgement was ours: the scorer made it, one
 line per parameter, after the translation commit and before the first checker run, with the frozen items
 open. \code{V3\_RESULTS.md} lists the other confounds. Two bear on the stated readings: the class kind was
-built after the freeze by people who knew that a freeze existed (they saw none of its content), and A1's class
+built after the freeze by a session whose brief said that a freeze existed (it was shown none of its content;
+see the slips below), and A1's class
 spec follows the form of an example class spec that was written with access to the checker.
 
 \paragraph{Slips.} The readers and the scorer recorded what each saw that it should not have.
@@ -1367,11 +1401,11 @@ We list the places where we were wrong and the checker, or a rule we adopted bec
 Each item points to the commit or test that records it.
 
 \paragraph{Rusanov's monotone bound.} We expected C07 (``monotone under CFL $\le 1$'') to be true; it
-appeared in our task notes as an example of a true claim. A hand computation produced the
+appeared in our task notes as an example of a true claim. A computation made without the checker produced the
 counterexample at $\lambda = 9/10$ in Section~\ref{sec:example}. We then estimated the sharp bound as
 $1/2$. The monotonicity check refuted $1/2$ with an exact pair and certified
 $1/3$.\repro{tests/test_schemes.py::test_rusanov_monotone_bound_is_one_third} The Rusanov spec
-added with the check already claimed the sharp $1/3$ (commit \code{31f2218}); the hand-found pair
+added with the check already claimed the bound $1/3$ (commit \code{31f2218}); the pair found without the checker
 became a regression test (commit \code{7decba5}).
 
 \paragraph{A ``broken'' centred scheme that was conservative.} For the first shallow-water specs we
@@ -1450,7 +1484,7 @@ orientation ($h = \Delta x$, candidate stencils $k = 0, 1, 2$, face at $x_{i+1/2
 A test reads the indicators' expansion and the candidate errors from the module's series and checks
 the weights' first-order terms, the cross-term and the checker's leading order
 5.\repro{tests/test_reconstruction_zm.py::test_original_measurement_cancellation_identity} The step
-from the indicators to the weights is a hand derivation: the test evaluates its formula, and does not
+from the indicators to the weights is a derivation we wrote out, which no checker ran: the test evaluates its formula, and does not
 derive it from the series. The report's argument on p.~7 uses the condition $w_k - d_k = O(h^2)$,
 (2.14), which is sufficient for fifth order, so failing it does not refute fifth order; here the
 cancellation gives it instead. The report's numerical tables (at $\epsilon = 10^{-6}$) are
@@ -1496,7 +1530,7 @@ above.
 \node[stop, below=0.3cm of search] (emp) {\textbf{label ``empirical''.} The float64 studies have no witness
   and enter no checker: at best \NR, never \V.};
 \node[side, above=0.45cm of py, xshift=-0.35cm, text width=10.9cm] (inputs) {\textbf{trusted side inputs, checked
-  by neither}: the reading itself (a person's spec of the sentence, its relation to the named claim, any bridge
+  by neither}: the reading itself (a language-model session's spec of the sentence, its relation to the named claim, any bridge
   lemma); the data files (specs, benchmark records, expected values); the relation table \code{claims.py}; the
   Lean statement generator \code{lean\_cert.py}; and the theorems behind the table's rows (Crandall--Majda,
   Lax--Wendroff, Harten, Tadmor, \ldots), printed on every verdict's assumption list and not proved by us.};
@@ -1560,9 +1594,11 @@ entropy-conservative fluxes) or an exponential comes out \U, never
   non-negative partials on closed covering cells is non-decreasing; Harten's lemma).
 \item \textbf{Statement generation.} Python writes the Lean statement from the spec (the update, the
   fluxes, the binders, the domain). A bug there could make Lean prove the wrong statement.
-\item \textbf{The claim-reading step.} A person chooses the formal reading of an English sentence, the
-  relation between the reading and the named claim, and any bridge lemma that connects them. This is
-  formalisation, and nothing checks it except review.
+\item \textbf{The claim-reading step.} A language-model session chooses the formal reading of an English
+  sentence, the relation between the reading and the named claim, and any bridge lemma that connects them. This is
+  formalisation, and nothing checks it: no specialist reviewed any reading in this paper. Where a second session
+  read the same sentences, their agreement is reported, and it is the agreement of two sessions of one model
+  family.
 \item \textbf{Relaxations.} The exact depth-positivity check for shallow water replaces
   $\lambda\sqrt{g h_j}$ by a free variable $z_j \ge 0$ and forgets $z_j^2 = \lambda^2 g h_j$. A
   weaker hypothesis gives a stronger theorem, so this is sound, but the relaxation is argued on paper.
@@ -1572,9 +1608,10 @@ entropy-conservative fluxes) or an exponential comes out \U, never
 \item \textbf{Empirical studies} run in float64 on chosen data and grids.
 \end{itemize}
 
-\paragraph{What a wrong trusted piece does.} A separate team ran a sabotage experiment on this checker. That
-team writes explanations of this project and has read access to the repository; its members work alongside us
-and are not external reviewers. The experiment used throwaway copies of commit \code{557dc0e}, which is later
+\paragraph{What a wrong trusted piece does: a first sabotage experiment.} A separate team ran a sabotage
+experiment on this checker. That team writes explanations of this project and has read access to the repository;
+its members work alongside us, are automated sessions of the same model family as ours, and are not external
+reviewers. The experiment used throwaway copies of commit \code{557dc0e}, which is later
 than \code{\rn{heldout.pin}}, the commit at which the held-out verdicts were scored and the Lean numbers of this
 paper are pinned, and later than the pins of outside sets 2 and 3. Its records
 are in a private repository that we can read and a reader of this paper cannot. Every count in this paragraph
@@ -1604,8 +1641,9 @@ run. It does not catch a statement that was wrong from the start.
 
 (iii) Two edits of the relation table were tried. One gave \U{} and the other gave a false \V; the second
 edit was chosen after the result of the first had been seen. So a wrong row in the relation table can give a
-false \V{} whose printed evidence line names the wrong rule. The defence against that is a person who reads the
-line.
+false \V{} whose printed evidence line names the wrong rule. The only defence against that is a reader of the
+printed line, and nobody reads those lines routinely now: the verdicts of this paper were compared with expected
+answers by scripts, and no specialist read their evidence lines.
 
 Three changes picked by a rule are not a sweep of the trusted code. Throughout this paper ``exact'' means exact
 arithmetic: the code of the exact checks and of the relation table is tested and not proven.
@@ -1623,9 +1661,15 @@ the caveat to ``semi-discrete only''.
 
 \paragraph{We wrote our benchmark.} The main threat to validity is that we wrote our benchmark: the
 \rn{bench.sentences} sentences, their
-\rn{bench.readings} readings and the expected truth values. We tried to phrase
-the sentences as papers do and fixed each expected value before running the checker on it, with a
-citation or an argument, but we also built the checker. Its blind spots and ours may coincide. A
+\rn{bench.readings} readings and the expected truth values. An automated session wrote all three, the same
+kind of session that built the checker, and no one independent checked the citations or arguments it gave for the
+expected values. Earlier versions of this paper said that the sentences were phrased as papers phrase them and
+that each expected value was fixed before the checker ran on it. Both statements are told to us: they are that
+session's report of its own procedure, with no record in the repository. In particular,
+the first commit that holds the benchmark (\code{59b277d}) already holds the runner and records a first score in
+its message, so commit order does not show that the values came first. The outside sets differ in exactly this:
+there a freeze commit precedes the first checker run (Section~\ref{sec:outside}). The checker's blind spots and
+the benchmark's may coincide. A
 sentence that a checker of this kind would get wrong is, almost by construction, one we would be less
 likely to write. In one case, C07, the expected value differs from the one first written in our task
 notes, because of the counterexample in Section~\ref{sec:example}. ``\rn{bench.wrong} wrong'' is evidence that the
@@ -1637,6 +1681,28 @@ set 1 (held-out half) and outside sets 2 and 3 were read blind, and there the ch
 of the clean sentences at the level of the sentence (Sections~\ref{sec:heldout}, \ref{sec:v2}
 and~\ref{sec:v3}). So the outside sets bound coverage; they do not yet measure how often a decision
 on a published sentence is right.
+
+\paragraph{All readers are sessions of one model family.} Every collector, reader and scorer was an automated
+language-model session, all of one family of models, and no specialist checked any reading or any expected answer
+(Section~\ref{sec:intro}, ``Who collected, read and scored''). What this does to each blind number:
+\begin{itemize}
+\item \emph{Sentences stated} (\rn{heldout.clean.stated} of \rn{heldout.clean.items}, \rn{v2.clean.stated} of
+  \rn{v2.clean.items}, \rn{v3.new.stated} of \rn{v3.items}). Each is what one session, A1, could write. Another
+  kind of reader might state more sentences or fewer; the counts are not a property of the sentences alone.
+\item \emph{Fields decided, matched and wrong.} A match says that the checker's verdict on a session's reading
+  agrees with the answer another session fixed. If the collector's answer is wrong, or the reading and the answer
+  share a misreading of the sentence, a match can be a shared error and a ``wrong'' can be a correct verdict. No
+  one independent checked either side.
+\item \emph{Reader agreement} (Sections~\ref{sec:heldout}, \ref{sec:v2}, \ref{sec:v3} and~\ref{sec:policy}).
+  Two sessions of one family are not independent readers. Their agreement overstates what two independent readers
+  would reach, by an amount we have not measured; their disagreement is still evidence that a rule is unclear.
+\item \emph{Blind.} It was an instruction in a brief. The slips of Section~\ref{sec:v3} are the ones the sessions
+  reported or their logs showed; an unreported one would not be in the list. The model family may also have seen
+  the published sources in training, which no brief can exclude; ``clean'' means only that the source was not
+  read while the checker was built.
+\item \emph{Zero wrong verdicts by the checker.} It rests on the comparison with those expected answers and on
+  few decided fields (Section~\ref{sec:v3}); it is not a check by a specialist.
+\end{itemize}
 
 \paragraph{Scope.} One space dimension. Scalar conservation laws, plus $2\times2$ systems for
 hyperbolicity, conservation, consistency and depth positivity (shallow water). Three-point stencils,
@@ -1799,7 +1865,7 @@ of this paper, for example to discrete entropy for a fully discrete scheme, is o
 Every number the paper reports as a result carries a marker [$k$]. A marker printed by a generated key
 carries its number with it: the digits come from \code{numbers.tex}. Some markers are attached to a sentence
 instead and show as ``(see text)'' in the table. Such a marker points at a target that reproduces the
-sentence's numbers, while the digits in the sentence are typed by hand. The table lists each marker, the page it is on, the
+sentence's numbers, while the digits in the sentence are typed into the text, not generated. The table lists each marker, the page it is on, the
 number, and the test or function that reproduces it. A target
 \code{tests/}\textit{file}\code{.py::}\textit{test} is a pytest test, run with
 \code{uv run pytest -q 'tests/}\textit{file}\code{.py::}\textit{test}\code{'}. A target
@@ -1894,7 +1960,8 @@ readings these last kinds made possible are the ones flagged \code{tuned\_on}.
   claim-kind registry (Table~\ref{tab:kinds}).
 \item[Meaning theorem] A Lean theorem that turns an accepted certificate into the claim's mathematical
   statement (for \code{conservative}: the total is conserved on every periodic grid). A kind without one
-  has a gloss only: its reading was chosen by a person and is checked by review.
+  has a gloss only: its meaning is the sentence we wrote for it in the registry, and nothing checks that
+  sentence against the code (no specialist reviewed it).
 \item[Reading] One formal meaning of an English sentence: a conjunction of named claims on specs, with
   relations and bridges.
 \item[Reading choices] Where a sentence's wording admits more than one formal meaning, the reading
