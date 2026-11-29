@@ -36,7 +36,7 @@ import numpy as np
 from ..expr import E, lit, parse, substitute, var, variables as expr_variables
 from . import checks, poly as P
 from .checks import NOT_APPLICABLE, REFUTED, UNKNOWN, VERIFIED, result
-from .convergence import EMPIRICAL, NOT_REFUTED, REFUTED_EMPIRICALLY, _steps, evaluator
+from .convergence import EMPIRICAL, NOT_REFUTED, REFUTED_EMPIRICALLY, UNDEFINED, UndefinedState, _steps, evaluator
 
 SLOTS = ("m1", "0", "p1")
 
@@ -417,13 +417,19 @@ def _l1_verdict(rows: list) -> tuple[str, str]:
     return UNKNOWN, msg + " (inconclusive)"
 
 
-def riemann_studies(spec: dict, grids=GRIDS) -> list[dict]:
+def riemann_studies(spec: dict, grids=None) -> list[dict]:
     """Two empirical checks from one set of runs: depth_positivity (min h > 0 at every step, on every
     grid and dt/dx, with the observed CFL number at most the claimed one) and riemann_l1 (the L1 error
     against the exact solution falls at observed order >= ORDER on the last two grids). Each case runs
     at every dt/dx in `lams` (default 2/5 and 37/100: one deliberately incommensurate, so that a
-    result tied to a lucky ratio of dt to dx does not pass)."""
+    result tied to a lucky ratio of dt to dx does not pass).
+
+    Neither row is decided by a number that is not finite. A run that reaches a state where a denominator
+    the scheme writes is 0 (`convergence.UndefinedState`) makes both rows UNKNOWN with that reason; a NaN or
+    an infinity from anything else (overflow, a square root of a negative number) is UNKNOWN for that run,
+    in both rows. Only a finite h <= 0 refutes positivity."""
     c = spec["claims"]["riemann"]
+    grids = GRIDS if grids is None else grids
     g, x0 = Fraction(c["g"]), Fraction(c.get("x0", "1/2"))
     lams, cfl = [Fraction(v) for v in c.get("lams", LAMS)], Fraction(c["cfl"])
     cases = c["cases"]
@@ -446,16 +452,24 @@ def riemann_studies(spec: dict, grids=GRIDS) -> list[dict]:
                     _emp("riemann_l1", UNKNOWN, l1_claim, f"{k.get('name')}: waves leave [0, 1] before T")]
         hs, us = star_state(*case, float(g))
         for lam in [Fraction(v) for v in k["lams"]] if "lams" in k else lams:
-            rows = [run(Hs, case, float(g), float(x0), float(T), float(lam), n) for n in grids]
             name = f"{k.get('name', 'case')}, dt/dx = {lam}"
+            try:
+                rows = [run(Hs, case, float(g), float(x0), float(T), float(lam), n) for n in grids]
+            except UndefinedState as ex:
+                why = f"{UNDEFINED}{ex} ({name})"
+                return [_emp("depth_positivity", UNKNOWN, pos_claim, why), _emp("riemann_l1", UNKNOWN, l1_claim, why)]
             over = [r["N"] for r in rows if r["cfl"] > cfl]
-            neg = [r for r in rows if r["bad_step"] is not None or not r["finite"]]
+            wild = [r for r in rows if not (r["finite"] and math.isfinite(r["min_h"]))]
+            neg = [r for r in rows if r["bad_step"] is not None and r not in wild]
             low = min(r["min_h"] for r in rows)
             if neg and not over:
-                pos.append((REFUTED_EMPIRICALLY, f"{name}: h <= 0 or not finite at N = {[r['N'] for r in neg]} "
+                pos.append((REFUTED_EMPIRICALLY, f"{name}: h <= 0 at N = {[r['N'] for r in neg]} "
                             f"(step {neg[0]['bad_step']}, min h {neg[0]['min_h']:.3g})"))
             elif over:
                 pos.append((UNKNOWN, f"{name}: observed CFL number above {cfl} at N = {over}, outside the claim"))
+            elif wild:
+                pos.append((UNKNOWN, f"{name}: the solution is not finite at N = {[r['N'] for r in wild]} (from step "
+                            f"{wild[0]['bad_step']}): a NaN or an infinity is not a depth, so it refutes nothing"))
             else:
                 pos.append((NOT_REFUTED, f"{name}: min h = {low:.6g} > 0 over all steps and grids "
                             f"(observed CFL at most {max(r['cfl'] for r in rows):.3f})"))
@@ -808,10 +822,13 @@ def depth_positivity_exact(spec: dict, cfl=None) -> dict:
                   "and no exact counterexample found", wit, assumptions)
 
 
-def check_all(spec: dict) -> list[dict]:
-    out = [hyperbolicity(spec), consistency(spec), conservation(spec)]
+def check_all(spec: dict, riemann_grids=None, run=None) -> list[dict]:
+    """Every check of a system spec. `run(f, *args)` (default: call f) returns the rows of one checker as a
+    list; `schemes.check` passes its own, which turns a checker's late exception into an UNKNOWN row."""
+    run = run or (lambda f, *args: out if isinstance(out := f(*args), list) else [out])
+    out = run(hyperbolicity, spec) + run(consistency, spec) + run(conservation, spec)
     if "riemann" in spec.get("claims", {}):
-        out += riemann_studies(spec)
+        out += run(riemann_studies, spec, riemann_grids)
     if "positive_depth_under_cfl" in spec.get("named_claims", []):
-        out.append(depth_positivity_exact(spec))
+        out += run(depth_positivity_exact, spec)
     return out

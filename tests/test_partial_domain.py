@@ -53,10 +53,6 @@ def _row(rep: dict, check: str) -> dict:
     return next(r for r in rep["checks"] if r["check"] == check)
 
 
-@pytest.mark.xfail(strict=True, reason="depth_positivity answers REFUTED_EMPIRICALLY ('h <= 0 or not finite at N = [100, "
-                   "200, 400, 800] (step 1, min h nan)') and the claim positive_depth_under_cfl with it: at step 1 the "
-                   "constant regions of the dam break have hR - hL = 0, the flux is 0/0 = NaN there, and "
-                   "systems.riemann_studies counts 'not finite' as a failure of positivity")
 def test_a_removable_singularity_is_not_refuted_by_a_nan():
     """Shallow water, Rusanov, depth flux B*(D/D) with D = hR - hL: equal to B wherever it is defined, so nothing
     it does on a grid can refute what B satisfies."""
