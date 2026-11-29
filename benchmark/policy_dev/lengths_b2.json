@@ -1,0 +1,1902 @@
+{
+ "reader": "b2",
+ "lengths": {
+  "jiang_shu_1995_weno:01": {
+   "id": 22,
+   "sentence": 130,
+   "scheme": 956,
+   "hypotheses": 501,
+   "location": 25
+  },
+  "jiang_shu_1995_weno:02": {
+   "id": 22,
+   "sentence": 289,
+   "scheme": 685,
+   "hypotheses": 480,
+   "location": 25
+  },
+  "jiang_shu_1995_weno:03": {
+   "id": 22,
+   "sentence": 97,
+   "scheme": 266,
+   "hypotheses": 658,
+   "location": 25
+  },
+  "jiang_shu_1995_weno:04": {
+   "id": 22,
+   "sentence": 440,
+   "scheme": 441,
+   "hypotheses": 591,
+   "location": 30
+  },
+  "jiang_shu_1995_weno:05": {
+   "id": 22,
+   "sentence": 309,
+   "scheme": 336,
+   "hypotheses": 472,
+   "location": 39
+  },
+  "jiang_shu_1995_weno:06": {
+   "id": 22,
+   "sentence": 109,
+   "scheme": 159,
+   "hypotheses": 250,
+   "location": 39
+  },
+  "zhang_shu_2010_maxprinciple:01": {
+   "id": 30,
+   "sentence": 118,
+   "scheme": 938,
+   "hypotheses": 629,
+   "location": 26
+  },
+  "zhang_shu_2010_maxprinciple:02": {
+   "id": 30,
+   "sentence": 98,
+   "scheme": 499,
+   "hypotheses": 334,
+   "location": 26
+  },
+  "zhang_shu_2010_maxprinciple:03": {
+   "id": 30,
+   "sentence": 276,
+   "scheme": 474,
+   "hypotheses": 458,
+   "location": 26
+  },
+  "zhang_shu_2010_maxprinciple:04": {
+   "id": 30,
+   "sentence": 47,
+   "scheme": 217,
+   "hypotheses": 87,
+   "location": 26
+  },
+  "zhang_shu_2010_maxprinciple:05": {
+   "id": 30,
+   "sentence": 145,
+   "scheme": 429,
+   "hypotheses": 145,
+   "location": 28
+  },
+  "zhang_shu_2010_maxprinciple:06": {
+   "id": 30,
+   "sentence": 80,
+   "scheme": 234,
+   "hypotheses": 292,
+   "location": 26
+  },
+  "zhang_shu_2010_maxprinciple:07": {
+   "id": 30,
+   "sentence": 248,
+   "scheme": 392,
+   "hypotheses": 274,
+   "location": 33
+  },
+  "zhang_shu_2010_maxprinciple:08": {
+   "id": 30,
+   "sentence": 167,
+   "scheme": 258,
+   "hypotheses": 74,
+   "location": 27
+  },
+  "zhang_shu_2010_maxprinciple:09": {
+   "id": 30,
+   "sentence": 328,
+   "scheme": 359,
+   "hypotheses": 393,
+   "location": 27
+  },
+  "zhang_shu_2010_maxprinciple:10": {
+   "id": 30,
+   "sentence": 135,
+   "scheme": 519,
+   "hypotheses": 347,
+   "location": 29
+  },
+  "zhang_shu_2010_maxprinciple:11": {
+   "id": 30,
+   "sentence": 166,
+   "scheme": 300,
+   "hypotheses": 282,
+   "location": 45
+  },
+  "zhang_shu_2010_maxprinciple:12": {
+   "id": 30,
+   "sentence": 241,
+   "scheme": 275,
+   "hypotheses": 237,
+   "location": 45
+  },
+  "zhang_shu_2010_maxprinciple:13": {
+   "id": 30,
+   "sentence": 259,
+   "scheme": 363,
+   "hypotheses": 201,
+   "location": 45
+  },
+  "zhang_shu_2010_maxprinciple:14": {
+   "id": 30,
+   "sentence": 185,
+   "scheme": 205,
+   "hypotheses": 139,
+   "location": 45
+  },
+  "zhang_shu_2010_maxprinciple:15": {
+   "id": 30,
+   "sentence": 104,
+   "scheme": 184,
+   "hypotheses": 323,
+   "location": 49
+  },
+  "zhang_shu_2010_maxprinciple:16": {
+   "id": 30,
+   "sentence": 74,
+   "scheme": 208,
+   "hypotheses": 161,
+   "location": 46
+  },
+  "zhang_shu_2010_maxprinciple:17": {
+   "id": 30,
+   "sentence": 76,
+   "scheme": 220,
+   "hypotheses": 110,
+   "location": 46
+  },
+  "zhang_shu_2010_maxprinciple:18": {
+   "id": 30,
+   "sentence": 177,
+   "scheme": 212,
+   "hypotheses": 87,
+   "location": 46
+  },
+  "zhang_shu_2011_survey:01": {
+   "id": 24,
+   "sentence": 185,
+   "scheme": 687,
+   "hypotheses": 315,
+   "location": 26
+  },
+  "zhang_shu_2011_survey:02": {
+   "id": 24,
+   "sentence": 206,
+   "scheme": 65,
+   "hypotheses": 123,
+   "location": 26
+  },
+  "zhang_shu_2011_survey:03": {
+   "id": 24,
+   "sentence": 274,
+   "scheme": 310,
+   "hypotheses": 98,
+   "location": 26
+  },
+  "zhang_shu_2011_survey:04": {
+   "id": 24,
+   "sentence": 151,
+   "scheme": 537,
+   "hypotheses": 156,
+   "location": 29
+  },
+  "zhang_shu_2011_survey:05": {
+   "id": 24,
+   "sentence": 83,
+   "scheme": 236,
+   "hypotheses": 142,
+   "location": 27
+  },
+  "zhang_shu_2011_survey:06": {
+   "id": 24,
+   "sentence": 172,
+   "scheme": 237,
+   "hypotheses": 335,
+   "location": 29
+  },
+  "zhang_shu_2011_survey:07": {
+   "id": 24,
+   "sentence": 162,
+   "scheme": 537,
+   "hypotheses": 141,
+   "location": 34
+  },
+  "zhang_shu_2011_survey:08": {
+   "id": 24,
+   "sentence": 343,
+   "scheme": 492,
+   "hypotheses": 142,
+   "location": 30
+  },
+  "zhang_shu_2011_survey:09": {
+   "id": 24,
+   "sentence": 196,
+   "scheme": 354,
+   "hypotheses": 106,
+   "location": 30
+  },
+  "zhang_shu_2011_survey:10": {
+   "id": 24,
+   "sentence": 238,
+   "scheme": 384,
+   "hypotheses": 118,
+   "location": 30
+  },
+  "zhang_shu_2011_survey:11": {
+   "id": 24,
+   "sentence": 253,
+   "scheme": 254,
+   "hypotheses": 74,
+   "location": 30
+  },
+  "zhang_shu_2011_survey:12": {
+   "id": 24,
+   "sentence": 266,
+   "scheme": 395,
+   "hypotheses": 166,
+   "location": 30
+  },
+  "zhang_shu_2011_survey:13": {
+   "id": 24,
+   "sentence": 126,
+   "scheme": 271,
+   "hypotheses": 186,
+   "location": 28
+  },
+  "zhang_shu_2011_survey:14": {
+   "id": 24,
+   "sentence": 156,
+   "scheme": 334,
+   "hypotheses": 191,
+   "location": 29
+  },
+  "zhang_shu_2011_survey:15": {
+   "id": 24,
+   "sentence": 149,
+   "scheme": 218,
+   "hypotheses": 245,
+   "location": 29
+  },
+  "tadmor_1987_viscosity:01": {
+   "id": 24,
+   "sentence": 201,
+   "scheme": 519,
+   "hypotheses": 468,
+   "location": 15
+  },
+  "tadmor_1987_viscosity:02": {
+   "id": 24,
+   "sentence": 193,
+   "scheme": 759,
+   "hypotheses": 581,
+   "location": 15
+  },
+  "tadmor_1987_viscosity:03": {
+   "id": 24,
+   "sentence": 137,
+   "scheme": 555,
+   "hypotheses": 119,
+   "location": 44
+  },
+  "tadmor_1987_viscosity:04": {
+   "id": 24,
+   "sentence": 134,
+   "scheme": 405,
+   "hypotheses": 250,
+   "location": 49
+  },
+  "tadmor_1987_viscosity:05": {
+   "id": 24,
+   "sentence": 215,
+   "scheme": 193,
+   "hypotheses": 256,
+   "location": 50
+  },
+  "tadmor_1987_viscosity:06": {
+   "id": 24,
+   "sentence": 101,
+   "scheme": 249,
+   "hypotheses": 237,
+   "location": 53
+  },
+  "heoc_1986_eno3:01": {
+   "id": 17,
+   "sentence": 177,
+   "scheme": 882,
+   "hypotheses": 966,
+   "location": 18
+  },
+  "heoc_1986_eno3:02": {
+   "id": 17,
+   "sentence": 225,
+   "scheme": 554,
+   "hypotheses": 670,
+   "location": 18
+  },
+  "heoc_1986_eno3:03": {
+   "id": 17,
+   "sentence": 157,
+   "scheme": 355,
+   "hypotheses": 2,
+   "location": 18
+  },
+  "osher_tadmor_1985_convergence:01": {
+   "id": 32,
+   "sentence": 237,
+   "scheme": 932,
+   "hypotheses": 640,
+   "location": 14
+  },
+  "osher_tadmor_1985_convergence:02": {
+   "id": 32,
+   "sentence": 141,
+   "scheme": 572,
+   "hypotheses": 512,
+   "location": 14
+  },
+  "osher_tadmor_1985_convergence:05": {
+   "id": 32,
+   "sentence": 82,
+   "scheme": 347,
+   "hypotheses": 273,
+   "location": 62
+  },
+  "osher_tadmor_1985_convergence:09": {
+   "id": 32,
+   "sentence": 68,
+   "scheme": 249,
+   "hypotheses": 325,
+   "location": 68
+  },
+  "harten_1982_highres:01": {
+   "id": 22,
+   "sentence": 162,
+   "scheme": 816,
+   "hypotheses": 667,
+   "location": 15
+  },
+  "harten_1982_highres:02": {
+   "id": 22,
+   "sentence": 30,
+   "scheme": 414,
+   "hypotheses": 2,
+   "location": 21
+  },
+  "harten_1982_highres:03": {
+   "id": 22,
+   "sentence": 46,
+   "scheme": 218,
+   "hypotheses": 2,
+   "location": 22
+  },
+  "harten_1982_highres:04": {
+   "id": 22,
+   "sentence": 167,
+   "scheme": 280,
+   "hypotheses": 2,
+   "location": 16
+  },
+  "harten_1982_highres:05": {
+   "id": 22,
+   "sentence": 201,
+   "scheme": 314,
+   "hypotheses": 2,
+   "location": 16
+  },
+  "harten_1982_highres:06": {
+   "id": 22,
+   "sentence": 114,
+   "scheme": 388,
+   "hypotheses": 192,
+   "location": 16
+  },
+  "harten_1982_highres:08": {
+   "id": 22,
+   "sentence": 169,
+   "scheme": 161,
+   "hypotheses": 111,
+   "location": 16
+  },
+  "harten_1982_highres:10": {
+   "id": 22,
+   "sentence": 205,
+   "scheme": 211,
+   "hypotheses": 2,
+   "location": 20
+  },
+  "harten_1982_highres:11": {
+   "id": 22,
+   "sentence": 171,
+   "scheme": 127,
+   "hypotheses": 410,
+   "location": 20
+  },
+  "harten_1982_highres:12": {
+   "id": 22,
+   "sentence": 204,
+   "scheme": 290,
+   "hypotheses": 166,
+   "location": 16
+  },
+  "mfa_oslo_notes:01": {
+   "id": 17,
+   "sentence": 91,
+   "scheme": 272,
+   "hypotheses": 328,
+   "location": 28
+  },
+  "mfa_oslo_notes:02": {
+   "id": 17,
+   "sentence": 75,
+   "scheme": 230,
+   "hypotheses": 235,
+   "location": 28
+  },
+  "mfa_oslo_notes:03": {
+   "id": 17,
+   "sentence": 144,
+   "scheme": 403,
+   "hypotheses": 236,
+   "location": 26
+  },
+  "mfa_oslo_notes:04": {
+   "id": 17,
+   "sentence": 47,
+   "scheme": 204,
+   "hypotheses": 224,
+   "location": 26
+  },
+  "mfa_oslo_notes:05": {
+   "id": 17,
+   "sentence": 235,
+   "scheme": 226,
+   "hypotheses": 115,
+   "location": 26
+  },
+  "mfa_oslo_notes:06": {
+   "id": 17,
+   "sentence": 177,
+   "scheme": 357,
+   "hypotheses": 185,
+   "location": 30
+  },
+  "mfa_oslo_notes:07": {
+   "id": 17,
+   "sentence": 238,
+   "scheme": 304,
+   "hypotheses": 155,
+   "location": 28
+  },
+  "mfa_oslo_notes:08": {
+   "id": 17,
+   "sentence": 126,
+   "scheme": 302,
+   "hypotheses": 164,
+   "location": 28
+  },
+  "mfa_oslo_notes:09": {
+   "id": 17,
+   "sentence": 76,
+   "scheme": 209,
+   "hypotheses": 164,
+   "location": 28
+  },
+  "mfa_oslo_notes:10": {
+   "id": 17,
+   "sentence": 139,
+   "scheme": 419,
+   "hypotheses": 251,
+   "location": 46
+  },
+  "mfa_oslo_notes:11": {
+   "id": 17,
+   "sentence": 79,
+   "scheme": 210,
+   "hypotheses": 168,
+   "location": 46
+  },
+  "mfa_oslo_notes:12": {
+   "id": 17,
+   "sentence": 252,
+   "scheme": 366,
+   "hypotheses": 80,
+   "location": 50
+  },
+  "mfa_oslo_notes:13": {
+   "id": 17,
+   "sentence": 158,
+   "scheme": 163,
+   "hypotheses": 80,
+   "location": 51
+  },
+  "mfa_oslo_notes:14": {
+   "id": 17,
+   "sentence": 146,
+   "scheme": 384,
+   "hypotheses": 248,
+   "location": 29
+  },
+  "mfa_oslo_notes:15": {
+   "id": 17,
+   "sentence": 158,
+   "scheme": 285,
+   "hypotheses": 197,
+   "location": 29
+  },
+  "mfa_oslo_notes:16": {
+   "id": 17,
+   "sentence": 57,
+   "scheme": 361,
+   "hypotheses": 520,
+   "location": 44
+  },
+  "mfa_oslo_notes:17": {
+   "id": 17,
+   "sentence": 60,
+   "scheme": 333,
+   "hypotheses": 380,
+   "location": 27
+  },
+  "mfa_oslo_notes:18": {
+   "id": 17,
+   "sentence": 102,
+   "scheme": 328,
+   "hypotheses": 567,
+   "location": 29
+  },
+  "mfa_oslo_notes:19": {
+   "id": 17,
+   "sentence": 49,
+   "scheme": 507,
+   "hypotheses": 317,
+   "location": 26
+  },
+  "mfa_oslo_notes:20": {
+   "id": 17,
+   "sentence": 135,
+   "scheme": 353,
+   "hypotheses": 131,
+   "location": 29
+  },
+  "fjordholm_mishra_tadmor_2012_tecno:01": {
+   "id": 37,
+   "sentence": 98,
+   "scheme": 981,
+   "hypotheses": 416,
+   "location": 16
+  },
+  "fjordholm_mishra_tadmor_2012_tecno:02": {
+   "id": 37,
+   "sentence": 256,
+   "scheme": 407,
+   "hypotheses": 248,
+   "location": 33
+  },
+  "fjordholm_mishra_tadmor_2012_tecno:03": {
+   "id": 37,
+   "sentence": 464,
+   "scheme": 317,
+   "hypotheses": 389,
+   "location": 43
+  },
+  "fjordholm_mishra_tadmor_2012_tecno:04": {
+   "id": 37,
+   "sentence": 371,
+   "scheme": 382,
+   "hypotheses": 177,
+   "location": 31
+  },
+  "fjordholm_mishra_tadmor_2012_tecno:05": {
+   "id": 37,
+   "sentence": 355,
+   "scheme": 314,
+   "hypotheses": 416,
+   "location": 17
+  },
+  "fjordholm_mishra_tadmor_2012_tecno:06": {
+   "id": 37,
+   "sentence": 106,
+   "scheme": 397,
+   "hypotheses": 198,
+   "location": 56
+  },
+  "fjordholm_mishra_tadmor_2012_tecno:07": {
+   "id": 37,
+   "sentence": 112,
+   "scheme": 136,
+   "hypotheses": 129,
+   "location": 56
+  },
+  "fjordholm_mishra_tadmor_2012_tecno:08": {
+   "id": 37,
+   "sentence": 65,
+   "scheme": 409,
+   "hypotheses": 103,
+   "location": 21
+  },
+  "fjordholm_mishra_tadmor_2012_tecno:09": {
+   "id": 37,
+   "sentence": 200,
+   "scheme": 348,
+   "hypotheses": 426,
+   "location": 19
+  },
+  "fjordholm_mishra_tadmor_2012_tecno:10": {
+   "id": 37,
+   "sentence": 122,
+   "scheme": 505,
+   "hypotheses": 450,
+   "location": 19
+  },
+  "fjordholm_mishra_tadmor_2012_tecno:11": {
+   "id": 37,
+   "sentence": 75,
+   "scheme": 269,
+   "hypotheses": 232,
+   "location": 17
+  },
+  "fjordholm_mishra_tadmor_2012_tecno:12": {
+   "id": 37,
+   "sentence": 451,
+   "scheme": 549,
+   "hypotheses": 335,
+   "location": 19
+  },
+  "fjordholm_mishra_tadmor_2012_tecno:13": {
+   "id": 37,
+   "sentence": 249,
+   "scheme": 155,
+   "hypotheses": 225,
+   "location": 29
+  },
+  "fjordholm_mishra_tadmor_2012_tecno:14": {
+   "id": 37,
+   "sentence": 86,
+   "scheme": 111,
+   "hypotheses": 205,
+   "location": 29
+  },
+  "fjordholm_mishra_tadmor_2012_tecno:15": {
+   "id": 37,
+   "sentence": 120,
+   "scheme": 135,
+   "hypotheses": 184,
+   "location": 34
+  },
+  "fjordholm_mishra_tadmor_2012_tecno:16": {
+   "id": 37,
+   "sentence": 79,
+   "scheme": 151,
+   "hypotheses": 351,
+   "location": 29
+  },
+  "fjordholm_mishra_tadmor_2012_tecno:17": {
+   "id": 37,
+   "sentence": 152,
+   "scheme": 160,
+   "hypotheses": 231,
+   "location": 29
+  },
+  "shu1997_icase_notes:01": {
+   "id": 22,
+   "sentence": 152,
+   "scheme": 881,
+   "hypotheses": 416,
+   "location": 37
+  },
+  "shu1997_icase_notes:02": {
+   "id": 22,
+   "sentence": 141,
+   "scheme": 363,
+   "hypotheses": 562,
+   "location": 41
+  },
+  "shu1997_icase_notes:03": {
+   "id": 22,
+   "sentence": 177,
+   "scheme": 338,
+   "hypotheses": 970,
+   "location": 41
+  },
+  "shu1997_icase_notes:04": {
+   "id": 22,
+   "sentence": 126,
+   "scheme": 255,
+   "hypotheses": 456,
+   "location": 41
+  },
+  "shu1997_icase_notes:05": {
+   "id": 22,
+   "sentence": 161,
+   "scheme": 273,
+   "hypotheses": 764,
+   "location": 41
+  },
+  "gottlieb_shu_1998_tvdrk:01": {
+   "id": 26,
+   "sentence": 281,
+   "scheme": 686,
+   "hypotheses": 225,
+   "location": 15
+  },
+  "gottlieb_shu_1998_tvdrk:02": {
+   "id": 26,
+   "sentence": 133,
+   "scheme": 512,
+   "hypotheses": 268,
+   "location": 16
+  },
+  "gottlieb_shu_1998_tvdrk:03": {
+   "id": 26,
+   "sentence": 169,
+   "scheme": 469,
+   "hypotheses": 351,
+   "location": 16
+  },
+  "gottlieb_shu_1998_tvdrk:04": {
+   "id": 26,
+   "sentence": 227,
+   "scheme": 338,
+   "hypotheses": 388,
+   "location": 22
+  },
+  "gottlieb_shu_1998_tvdrk:05": {
+   "id": 26,
+   "sentence": 275,
+   "scheme": 240,
+   "hypotheses": 313,
+   "location": 22
+  },
+  "gottlieb_shu_1998_tvdrk:06": {
+   "id": 26,
+   "sentence": 134,
+   "scheme": 325,
+   "hypotheses": 221,
+   "location": 22
+  },
+  "gottlieb_shu_1998_tvdrk:07": {
+   "id": 26,
+   "sentence": 156,
+   "scheme": 264,
+   "hypotheses": 198,
+   "location": 35
+  },
+  "gottlieb_shu_1998_tvdrk:08": {
+   "id": 26,
+   "sentence": 146,
+   "scheme": 363,
+   "hypotheses": 253,
+   "location": 35
+  },
+  "gottlieb_shu_1998_tvdrk:09": {
+   "id": 26,
+   "sentence": 132,
+   "scheme": 243,
+   "hypotheses": 280,
+   "location": 35
+  },
+  "gottlieb_shu_tadmor_2001_ssp:01": {
+   "id": 31,
+   "sentence": 288,
+   "scheme": 622,
+   "hypotheses": 411,
+   "location": 15
+  },
+  "gottlieb_shu_tadmor_2001_ssp:02": {
+   "id": 31,
+   "sentence": 299,
+   "scheme": 246,
+   "hypotheses": 328,
+   "location": 16
+  },
+  "gottlieb_shu_tadmor_2001_ssp:03": {
+   "id": 31,
+   "sentence": 567,
+   "scheme": 409,
+   "hypotheses": 225,
+   "location": 16
+  },
+  "gottlieb_shu_tadmor_2001_ssp:04": {
+   "id": 31,
+   "sentence": 548,
+   "scheme": 208,
+   "hypotheses": 220,
+   "location": 16
+  },
+  "gottlieb_shu_tadmor_2001_ssp:05": {
+   "id": 31,
+   "sentence": 170,
+   "scheme": 258,
+   "hypotheses": 272,
+   "location": 22
+  },
+  "gottlieb_shu_tadmor_2001_ssp:06": {
+   "id": 31,
+   "sentence": 396,
+   "scheme": 184,
+   "hypotheses": 148,
+   "location": 22
+  },
+  "gottlieb_shu_tadmor_2001_ssp:07": {
+   "id": 31,
+   "sentence": 171,
+   "scheme": 358,
+   "hypotheses": 403,
+   "location": 22
+  },
+  "gottlieb_shu_tadmor_2001_ssp:08": {
+   "id": 31,
+   "sentence": 217,
+   "scheme": 163,
+   "hypotheses": 292,
+   "location": 40
+  },
+  "gottlieb_shu_tadmor_2001_ssp:09": {
+   "id": 31,
+   "sentence": 233,
+   "scheme": 116,
+   "hypotheses": 221,
+   "location": 41
+  },
+  "gottlieb_shu_tadmor_2001_ssp:10": {
+   "id": 31,
+   "sentence": 141,
+   "scheme": 205,
+   "hypotheses": 107,
+   "location": 23
+  },
+  "gottlieb_shu_tadmor_2001_ssp:11": {
+   "id": 31,
+   "sentence": 69,
+   "scheme": 359,
+   "hypotheses": 155,
+   "location": 23
+  },
+  "gottlieb_shu_tadmor_2001_ssp:12": {
+   "id": 31,
+   "sentence": 129,
+   "scheme": 294,
+   "hypotheses": 121,
+   "location": 23
+  },
+  "gottlieb_shu_tadmor_2001_ssp:13": {
+   "id": 31,
+   "sentence": 87,
+   "scheme": 337,
+   "hypotheses": 129,
+   "location": 23
+  },
+  "gottlieb_shu_tadmor_2001_ssp:14": {
+   "id": 31,
+   "sentence": 102,
+   "scheme": 309,
+   "hypotheses": 107,
+   "location": 23
+  },
+  "gottlieb_shu_tadmor_2001_ssp:15": {
+   "id": 31,
+   "sentence": 100,
+   "scheme": 400,
+   "hypotheses": 107,
+   "location": 23
+  },
+  "gottlieb_shu_tadmor_2001_ssp:16": {
+   "id": 31,
+   "sentence": 356,
+   "scheme": 243,
+   "hypotheses": 315,
+   "location": 26
+  },
+  "gottlieb_shu_tadmor_2001_ssp:17": {
+   "id": 31,
+   "sentence": 83,
+   "scheme": 281,
+   "hypotheses": 114,
+   "location": 23
+  },
+  "gottlieb_shu_tadmor_2001_ssp:18": {
+   "id": 31,
+   "sentence": 80,
+   "scheme": 161,
+   "hypotheses": 98,
+   "location": 23
+  },
+  "gottlieb_shu_tadmor_2001_ssp:19": {
+   "id": 31,
+   "sentence": 225,
+   "scheme": 238,
+   "hypotheses": 353,
+   "location": 36
+  },
+  "zhang_shu_2010_euler_positivity:01": {
+   "id": 34,
+   "sentence": 178,
+   "scheme": 943,
+   "hypotheses": 506,
+   "location": 26
+  },
+  "zhang_shu_2010_euler_positivity:02": {
+   "id": 34,
+   "sentence": 83,
+   "scheme": 264,
+   "hypotheses": 196,
+   "location": 26
+  },
+  "zhang_shu_2010_euler_positivity:03": {
+   "id": 34,
+   "sentence": 100,
+   "scheme": 230,
+   "hypotheses": 274,
+   "location": 26
+  },
+  "zhang_shu_2010_euler_positivity:04": {
+   "id": 34,
+   "sentence": 202,
+   "scheme": 446,
+   "hypotheses": 217,
+   "location": 28
+  },
+  "zhang_shu_2010_euler_positivity:05": {
+   "id": 34,
+   "sentence": 84,
+   "scheme": 379,
+   "hypotheses": 79,
+   "location": 27
+  },
+  "zhang_shu_2010_euler_positivity:06": {
+   "id": 34,
+   "sentence": 225,
+   "scheme": 504,
+   "hypotheses": 160,
+   "location": 29
+  },
+  "zhang_shu_2010_euler_positivity:07": {
+   "id": 34,
+   "sentence": 239,
+   "scheme": 218,
+   "hypotheses": 148,
+   "location": 45
+  },
+  "zhang_shu_2010_euler_positivity:08": {
+   "id": 34,
+   "sentence": 176,
+   "scheme": 142,
+   "hypotheses": 269,
+   "location": 45
+  },
+  "zhang_shu_2010_euler_positivity:09": {
+   "id": 34,
+   "sentence": 343,
+   "scheme": 321,
+   "hypotheses": 213,
+   "location": 45
+  },
+  "tadmor_2003_acta:01": {
+   "id": 19,
+   "sentence": 443,
+   "scheme": 624,
+   "hypotheses": 452,
+   "location": 16
+  },
+  "tadmor_2003_acta:02": {
+   "id": 19,
+   "sentence": 172,
+   "scheme": 476,
+   "hypotheses": 554,
+   "location": 16
+  },
+  "tadmor_2003_acta:03": {
+   "id": 19,
+   "sentence": 56,
+   "scheme": 408,
+   "hypotheses": 272,
+   "location": 16
+  },
+  "tadmor_2003_acta:04": {
+   "id": 19,
+   "sentence": 242,
+   "scheme": 562,
+   "hypotheses": 432,
+   "location": 47
+  },
+  "tadmor_2003_acta:05": {
+   "id": 19,
+   "sentence": 216,
+   "scheme": 521,
+   "hypotheses": 330,
+   "location": 54
+  },
+  "tadmor_2003_acta:06": {
+   "id": 19,
+   "sentence": 179,
+   "scheme": 266,
+   "hypotheses": 244,
+   "location": 17
+  },
+  "tadmor_2003_acta:07": {
+   "id": 19,
+   "sentence": 260,
+   "scheme": 524,
+   "hypotheses": 322,
+   "location": 21
+  },
+  "tadmor_2003_acta:08": {
+   "id": 19,
+   "sentence": 314,
+   "scheme": 319,
+   "hypotheses": 271,
+   "location": 19
+  },
+  "tadmor_2003_acta:09": {
+   "id": 19,
+   "sentence": 155,
+   "scheme": 468,
+   "hypotheses": 461,
+   "location": 24
+  },
+  "tadmor_2003_acta:10": {
+   "id": 19,
+   "sentence": 190,
+   "scheme": 500,
+   "hypotheses": 318,
+   "location": 19
+  },
+  "tadmor_2003_acta:11": {
+   "id": 19,
+   "sentence": 200,
+   "scheme": 268,
+   "hypotheses": 426,
+   "location": 57
+  },
+  "tadmor_2003_acta:12": {
+   "id": 19,
+   "sentence": 287,
+   "scheme": 325,
+   "hypotheses": 367,
+   "location": 19
+  },
+  "tadmor_2003_acta:13": {
+   "id": 19,
+   "sentence": 508,
+   "scheme": 287,
+   "hypotheses": 379,
+   "location": 21
+  },
+  "tadmor_2003_acta:14": {
+   "id": 19,
+   "sentence": 464,
+   "scheme": 294,
+   "hypotheses": 204,
+   "location": 19
+  },
+  "tadmor_2003_acta:15": {
+   "id": 19,
+   "sentence": 102,
+   "scheme": 341,
+   "hypotheses": 312,
+   "location": 21
+  },
+  "tadmor_2003_acta:16": {
+   "id": 19,
+   "sentence": 138,
+   "scheme": 93,
+   "hypotheses": 115,
+   "location": 21
+  },
+  "tadmor_2003_acta:17": {
+   "id": 19,
+   "sentence": 436,
+   "scheme": 260,
+   "hypotheses": 263,
+   "location": 21
+  },
+  "tadmor_2003_acta:18": {
+   "id": 19,
+   "sentence": 137,
+   "scheme": 99,
+   "hypotheses": 108,
+   "location": 21
+  },
+  "tadmor_2003_acta:19": {
+   "id": 19,
+   "sentence": 237,
+   "scheme": 355,
+   "hypotheses": 235,
+   "location": 21
+  },
+  "tadmor_2003_acta:20": {
+   "id": 19,
+   "sentence": 294,
+   "scheme": 576,
+   "hypotheses": 384,
+   "location": 26
+  },
+  "tadmor_2003_acta:21": {
+   "id": 19,
+   "sentence": 374,
+   "scheme": 381,
+   "hypotheses": 404,
+   "location": 21
+  },
+  "tadmor_2003_acta:22": {
+   "id": 19,
+   "sentence": 151,
+   "scheme": 362,
+   "hypotheses": 190,
+   "location": 55
+  },
+  "tadmor_2003_acta:23": {
+   "id": 19,
+   "sentence": 139,
+   "scheme": 346,
+   "hypotheses": 297,
+   "location": 16
+  },
+  "tadmor_2003_acta:24": {
+   "id": 19,
+   "sentence": 203,
+   "scheme": 316,
+   "hypotheses": 455,
+   "location": 16
+  },
+  "henrick_aslam_powers_2005_mapped:01": {
+   "id": 35,
+   "sentence": 90,
+   "scheme": 789,
+   "hypotheses": 466,
+   "location": 16
+  },
+  "henrick_aslam_powers_2005_mapped:02": {
+   "id": 35,
+   "sentence": 146,
+   "scheme": 535,
+   "hypotheses": 266,
+   "location": 16
+  },
+  "henrick_aslam_powers_2005_mapped:03": {
+   "id": 35,
+   "sentence": 262,
+   "scheme": 616,
+   "hypotheses": 332,
+   "location": 16
+  },
+  "henrick_aslam_powers_2005_mapped:04": {
+   "id": 35,
+   "sentence": 166,
+   "scheme": 192,
+   "hypotheses": 231,
+   "location": 16
+  },
+  "henrick_aslam_powers_2005_mapped:05": {
+   "id": 35,
+   "sentence": 131,
+   "scheme": 298,
+   "hypotheses": 348,
+   "location": 16
+  },
+  "henrick_aslam_powers_2005_mapped:06": {
+   "id": 35,
+   "sentence": 113,
+   "scheme": 304,
+   "hypotheses": 156,
+   "location": 28
+  },
+  "henrick_aslam_powers_2005_mapped:07": {
+   "id": 35,
+   "sentence": 77,
+   "scheme": 324,
+   "hypotheses": 206,
+   "location": 28
+  },
+  "henrick_aslam_powers_2005_mapped:08": {
+   "id": 35,
+   "sentence": 209,
+   "scheme": 276,
+   "hypotheses": 273,
+   "location": 28
+  },
+  "henrick_aslam_powers_2005_mapped:09": {
+   "id": 35,
+   "sentence": 147,
+   "scheme": 233,
+   "hypotheses": 330,
+   "location": 28
+  },
+  "henrick_aslam_powers_2005_mapped:10": {
+   "id": 35,
+   "sentence": 284,
+   "scheme": 141,
+   "hypotheses": 394,
+   "location": 28
+  },
+  "henrick_aslam_powers_2005_mapped:11": {
+   "id": 35,
+   "sentence": 94,
+   "scheme": 217,
+   "hypotheses": 119,
+   "location": 28
+  },
+  "hu_adams_shu_2013_pp_flux_limiter:01": {
+   "id": 36,
+   "sentence": 131,
+   "scheme": 1208,
+   "hypotheses": 595,
+   "location": 27
+  },
+  "hu_adams_shu_2013_pp_flux_limiter:02": {
+   "id": 36,
+   "sentence": 234,
+   "scheme": 357,
+   "hypotheses": 198,
+   "location": 27
+  },
+  "hu_adams_shu_2013_pp_flux_limiter:03": {
+   "id": 36,
+   "sentence": 147,
+   "scheme": 284,
+   "hypotheses": 421,
+   "location": 27
+  },
+  "hu_adams_shu_2013_pp_flux_limiter:04": {
+   "id": 36,
+   "sentence": 236,
+   "scheme": 306,
+   "hypotheses": 196,
+   "location": 27
+  },
+  "hu_adams_shu_2013_pp_flux_limiter:05": {
+   "id": 36,
+   "sentence": 142,
+   "scheme": 81,
+   "hypotheses": 188,
+   "location": 45
+  },
+  "hu_adams_shu_2013_pp_flux_limiter:06": {
+   "id": 36,
+   "sentence": 183,
+   "scheme": 14,
+   "hypotheses": 64,
+   "location": 49
+  },
+  "hu_adams_shu_2013_pp_flux_limiter:07": {
+   "id": 36,
+   "sentence": 147,
+   "scheme": 14,
+   "hypotheses": 143,
+   "location": 45
+  },
+  "borges_costa_don_2006_wenoz:01": {
+   "id": 30,
+   "sentence": 368,
+   "scheme": 1241,
+   "hypotheses": 364,
+   "location": 27
+  },
+  "borges_costa_don_2006_wenoz:02": {
+   "id": 30,
+   "sentence": 170,
+   "scheme": 125,
+   "hypotheses": 226,
+   "location": 27
+  },
+  "borges_costa_don_2006_wenoz:03": {
+   "id": 30,
+   "sentence": 115,
+   "scheme": 36,
+   "hypotheses": 145,
+   "location": 42
+  },
+  "borges_costa_don_2006_wenoz:04": {
+   "id": 30,
+   "sentence": 162,
+   "scheme": 422,
+   "hypotheses": 160,
+   "location": 38
+  },
+  "ketcheson_2019_relaxation_rk:01": {
+   "id": 31,
+   "sentence": 145,
+   "scheme": 772,
+   "hypotheses": 342,
+   "location": 27
+  },
+  "ketcheson_2019_relaxation_rk:02": {
+   "id": 31,
+   "sentence": 123,
+   "scheme": 218,
+   "hypotheses": 404,
+   "location": 27
+  },
+  "ketcheson_2019_relaxation_rk:03": {
+   "id": 31,
+   "sentence": 127,
+   "scheme": 156,
+   "hypotheses": 289,
+   "location": 22
+  },
+  "ketcheson_2019_relaxation_rk:04": {
+   "id": 31,
+   "sentence": 323,
+   "scheme": 184,
+   "hypotheses": 164,
+   "location": 24
+  },
+  "ketcheson_2019_relaxation_rk:05": {
+   "id": 31,
+   "sentence": 404,
+   "scheme": 297,
+   "hypotheses": 233,
+   "location": 26
+  },
+  "ketcheson_2019_relaxation_rk:06": {
+   "id": 31,
+   "sentence": 178,
+   "scheme": 52,
+   "hypotheses": 86,
+   "location": 24
+  },
+  "ketcheson_2019_relaxation_rk:07": {
+   "id": 31,
+   "sentence": 462,
+   "scheme": 59,
+   "hypotheses": 214,
+   "location": 28
+  },
+  "ketcheson_2019_relaxation_rk:08": {
+   "id": 31,
+   "sentence": 98,
+   "scheme": 156,
+   "hypotheses": 140,
+   "location": 76
+  },
+  "ketcheson_2019_relaxation_rk:09": {
+   "id": 31,
+   "sentence": 78,
+   "scheme": 237,
+   "hypotheses": 209,
+   "location": 27
+  },
+  "ketcheson_2019_relaxation_rk:10": {
+   "id": 31,
+   "sentence": 168,
+   "scheme": 186,
+   "hypotheses": 53,
+   "location": 25
+  },
+  "ketcheson_2019_relaxation_rk:11": {
+   "id": 31,
+   "sentence": 147,
+   "scheme": 331,
+   "hypotheses": 218,
+   "location": 27
+  },
+  "ketcheson_2019_relaxation_rk:12": {
+   "id": 31,
+   "sentence": 188,
+   "scheme": 15,
+   "hypotheses": 173,
+   "location": 38
+  },
+  "ketcheson_2019_relaxation_rk:13": {
+   "id": 31,
+   "sentence": 103,
+   "scheme": 63,
+   "hypotheses": 112,
+   "location": 38
+  },
+  "ketcheson_2019_relaxation_rk:14": {
+   "id": 31,
+   "sentence": 95,
+   "scheme": 89,
+   "hypotheses": 84,
+   "location": 38
+  },
+  "ketcheson_2019_relaxation_rk:15": {
+   "id": 31,
+   "sentence": 220,
+   "scheme": 181,
+   "hypotheses": 93,
+   "location": 38
+  },
+  "kurganov_tadmor_2000_central:01": {
+   "id": 31,
+   "sentence": 85,
+   "scheme": 657,
+   "hypotheses": 228,
+   "location": 29
+  },
+  "kurganov_tadmor_2000_central:02": {
+   "id": 31,
+   "sentence": 181,
+   "scheme": 81,
+   "hypotheses": 76,
+   "location": 29
+  },
+  "kurganov_tadmor_2000_central:03": {
+   "id": 31,
+   "sentence": 197,
+   "scheme": 33,
+   "hypotheses": 139,
+   "location": 29
+  },
+  "kurganov_tadmor_2000_central:04": {
+   "id": 31,
+   "sentence": 239,
+   "scheme": 568,
+   "hypotheses": 198,
+   "location": 29
+  },
+  "kurganov_tadmor_2000_central:05": {
+   "id": 31,
+   "sentence": 173,
+   "scheme": 72,
+   "hypotheses": 87,
+   "location": 29
+  },
+  "kurganov_tadmor_2000_central:06": {
+   "id": 31,
+   "sentence": 233,
+   "scheme": 198,
+   "hypotheses": 362,
+   "location": 30
+  },
+  "kurganov_tadmor_2000_central:07": {
+   "id": 31,
+   "sentence": 452,
+   "scheme": 430,
+   "hypotheses": 351,
+   "location": 30
+  },
+  "kurganov_tadmor_2000_central:08": {
+   "id": 31,
+   "sentence": 622,
+   "scheme": 576,
+   "hypotheses": 307,
+   "location": 33
+  },
+  "kurganov_tadmor_2000_central:09": {
+   "id": 31,
+   "sentence": 180,
+   "scheme": 344,
+   "hypotheses": 159,
+   "location": 30
+  },
+  "kurganov_tadmor_2000_central:10": {
+   "id": 31,
+   "sentence": 265,
+   "scheme": 309,
+   "hypotheses": 149,
+   "location": 30
+  },
+  "chandrashekar_2013_kep_es:01": {
+   "id": 28,
+   "sentence": 150,
+   "scheme": 671,
+   "hypotheses": 221,
+   "location": 27
+  },
+  "chandrashekar_2013_kep_es:02": {
+   "id": 28,
+   "sentence": 251,
+   "scheme": 23,
+   "hypotheses": 89,
+   "location": 27
+  },
+  "chandrashekar_2013_kep_es:03": {
+   "id": 28,
+   "sentence": 129,
+   "scheme": 760,
+   "hypotheses": 224,
+   "location": 27
+  },
+  "chandrashekar_2013_kep_es:04": {
+   "id": 28,
+   "sentence": 145,
+   "scheme": 97,
+   "hypotheses": 213,
+   "location": 27
+  },
+  "chandrashekar_2013_kep_es:05": {
+   "id": 28,
+   "sentence": 110,
+   "scheme": 46,
+   "hypotheses": 97,
+   "location": 27
+  },
+  "chandrashekar_2013_kep_es:06": {
+   "id": 28,
+   "sentence": 129,
+   "scheme": 642,
+   "hypotheses": 315,
+   "location": 27
+  },
+  "chandrashekar_2013_kep_es:07": {
+   "id": 28,
+   "sentence": 121,
+   "scheme": 450,
+   "hypotheses": 257,
+   "location": 27
+  },
+  "chandrashekar_2013_kep_es:08": {
+   "id": 28,
+   "sentence": 97,
+   "scheme": 153,
+   "hypotheses": 131,
+   "location": 27
+  },
+  "chandrashekar_2013_kep_es:09": {
+   "id": 28,
+   "sentence": 108,
+   "scheme": 135,
+   "hypotheses": 88,
+   "location": 28
+  },
+  "chandrashekar_2013_kep_es:10": {
+   "id": 28,
+   "sentence": 112,
+   "scheme": 40,
+   "hypotheses": 64,
+   "location": 51
+  },
+  "chandrashekar_2013_kep_es:11": {
+   "id": 28,
+   "sentence": 83,
+   "scheme": 111,
+   "hypotheses": 72,
+   "location": 51
+  },
+  "chandrashekar_2013_kep_es:12": {
+   "id": 28,
+   "sentence": 180,
+   "scheme": 11,
+   "hypotheses": 97,
+   "location": 51
+  },
+  "chandrashekar_2013_kep_es:13": {
+   "id": 28,
+   "sentence": 98,
+   "scheme": 112,
+   "hypotheses": 234,
+   "location": 51
+  },
+  "chandrashekar_2013_kep_es:14": {
+   "id": 28,
+   "sentence": 133,
+   "scheme": 137,
+   "hypotheses": 98,
+   "location": 51
+  },
+  "chandrashekar_2013_kep_es:15": {
+   "id": 28,
+   "sentence": 180,
+   "scheme": 185,
+   "hypotheses": 134,
+   "location": 51
+  },
+  "guermond_popov_2016_invariant_domains:01": {
+   "id": 40,
+   "sentence": 204,
+   "scheme": 1070,
+   "hypotheses": 483,
+   "location": 27
+  },
+  "guermond_popov_2016_invariant_domains:02": {
+   "id": 40,
+   "sentence": 97,
+   "scheme": 39,
+   "hypotheses": 346,
+   "location": 27
+  },
+  "guermond_popov_2016_invariant_domains:03": {
+   "id": 40,
+   "sentence": 111,
+   "scheme": 200,
+   "hypotheses": 267,
+   "location": 27
+  },
+  "guermond_popov_2016_invariant_domains:04": {
+   "id": 40,
+   "sentence": 136,
+   "scheme": 114,
+   "hypotheses": 145,
+   "location": 27
+  },
+  "guermond_popov_2016_invariant_domains:05": {
+   "id": 40,
+   "sentence": 522,
+   "scheme": 346,
+   "hypotheses": 403,
+   "location": 33
+  },
+  "guermond_popov_2016_invariant_domains:06": {
+   "id": 40,
+   "sentence": 373,
+   "scheme": 127,
+   "hypotheses": 204,
+   "location": 33
+  },
+  "guermond_popov_2016_invariant_domains:07": {
+   "id": 40,
+   "sentence": 288,
+   "scheme": 283,
+   "hypotheses": 162,
+   "location": 29
+  },
+  "chen_shu_2017_esdg:01": {
+   "id": 21,
+   "sentence": 312,
+   "scheme": 199,
+   "hypotheses": 317,
+   "location": 29
+  },
+  "chen_shu_2017_esdg:02": {
+   "id": 21,
+   "sentence": 110,
+   "scheme": 11,
+   "hypotheses": 96,
+   "location": 29
+  },
+  "chen_shu_2017_esdg:03": {
+   "id": 21,
+   "sentence": 237,
+   "scheme": 645,
+   "hypotheses": 429,
+   "location": 29
+  },
+  "chen_shu_2017_esdg:04": {
+   "id": 21,
+   "sentence": 252,
+   "scheme": 117,
+   "hypotheses": 183,
+   "location": 30
+  },
+  "chen_shu_2017_esdg:05": {
+   "id": 21,
+   "sentence": 110,
+   "scheme": 197,
+   "hypotheses": 260,
+   "location": 30
+  },
+  "chen_shu_2017_esdg:06": {
+   "id": 21,
+   "sentence": 197,
+   "scheme": 143,
+   "hypotheses": 178,
+   "location": 30
+  },
+  "chen_shu_2017_esdg:07": {
+   "id": 21,
+   "sentence": 261,
+   "scheme": 275,
+   "hypotheses": 202,
+   "location": 30
+  },
+  "chen_shu_2017_esdg:08": {
+   "id": 21,
+   "sentence": 31,
+   "scheme": 112,
+   "hypotheses": 141,
+   "location": 32
+  },
+  "chen_shu_2017_esdg:09": {
+   "id": 21,
+   "sentence": 145,
+   "scheme": 388,
+   "hypotheses": 212,
+   "location": 32
+  },
+  "chen_shu_2017_esdg:10": {
+   "id": 21,
+   "sentence": 336,
+   "scheme": 179,
+   "hypotheses": 121,
+   "location": 33
+  },
+  "chen_shu_2017_esdg:11": {
+   "id": 21,
+   "sentence": 51,
+   "scheme": 227,
+   "hypotheses": 299,
+   "location": 30
+  },
+  "chen_shu_2017_esdg:12": {
+   "id": 21,
+   "sentence": 92,
+   "scheme": 512,
+   "hypotheses": 159,
+   "location": 30
+  },
+  "chen_shu_2017_esdg:13": {
+   "id": 21,
+   "sentence": 352,
+   "scheme": 636,
+   "hypotheses": 293,
+   "location": 30
+  },
+  "chen_shu_2017_esdg:14": {
+   "id": 21,
+   "sentence": 144,
+   "scheme": 301,
+   "hypotheses": 181,
+   "location": 30
+  },
+  "chen_shu_2017_esdg:15": {
+   "id": 21,
+   "sentence": 393,
+   "scheme": 491,
+   "hypotheses": 330,
+   "location": 28
+  },
+  "cockburn_shu_2001_rkdg_review:01": {
+   "id": 32,
+   "sentence": 394,
+   "scheme": 428,
+   "hypotheses": 284,
+   "location": 29
+  },
+  "cockburn_shu_2001_rkdg_review:02": {
+   "id": 32,
+   "sentence": 164,
+   "scheme": 218,
+   "hypotheses": 304,
+   "location": 29
+  },
+  "cockburn_shu_2001_rkdg_review:03": {
+   "id": 32,
+   "sentence": 339,
+   "scheme": 232,
+   "hypotheses": 211,
+   "location": 51
+  },
+  "cockburn_shu_2001_rkdg_review:04": {
+   "id": 32,
+   "sentence": 145,
+   "scheme": 592,
+   "hypotheses": 156,
+   "location": 59
+  },
+  "cockburn_shu_2001_rkdg_review:05": {
+   "id": 32,
+   "sentence": 161,
+   "scheme": 297,
+   "hypotheses": 88,
+   "location": 59
+  },
+  "cockburn_shu_2001_rkdg_review:06": {
+   "id": 32,
+   "sentence": 224,
+   "scheme": 161,
+   "hypotheses": 278,
+   "location": 66
+  },
+  "cockburn_shu_2001_rkdg_review:07": {
+   "id": 32,
+   "sentence": 245,
+   "scheme": 137,
+   "hypotheses": 111,
+   "location": 39
+  },
+  "barsukow_uzh_notes:01": {
+   "id": 21,
+   "sentence": 253,
+   "scheme": 253,
+   "hypotheses": 93,
+   "location": 27
+  },
+  "barsukow_uzh_notes:02": {
+   "id": 21,
+   "sentence": 91,
+   "scheme": 334,
+   "hypotheses": 159,
+   "location": 27
+  },
+  "barsukow_uzh_notes:03": {
+   "id": 21,
+   "sentence": 184,
+   "scheme": 199,
+   "hypotheses": 272,
+   "location": 27
+  },
+  "barsukow_uzh_notes:04": {
+   "id": 21,
+   "sentence": 678,
+   "scheme": 177,
+   "hypotheses": 288,
+   "location": 56
+  },
+  "barsukow_uzh_notes:05": {
+   "id": 21,
+   "sentence": 197,
+   "scheme": 335,
+   "hypotheses": 206,
+   "location": 29
+  },
+  "barsukow_uzh_notes:06": {
+   "id": 21,
+   "sentence": 149,
+   "scheme": 311,
+   "hypotheses": 78,
+   "location": 29
+  },
+  "barsukow_uzh_notes:07": {
+   "id": 21,
+   "sentence": 81,
+   "scheme": 68,
+   "hypotheses": 204,
+   "location": 29
+  },
+  "barsukow_uzh_notes:08": {
+   "id": 21,
+   "sentence": 423,
+   "scheme": 204,
+   "hypotheses": 345,
+   "location": 29
+  },
+  "barsukow_uzh_notes:09": {
+   "id": 21,
+   "sentence": 72,
+   "scheme": 96,
+   "hypotheses": 81,
+   "location": 29
+  },
+  "barsukow_uzh_notes:10": {
+   "id": 21,
+   "sentence": 34,
+   "scheme": 272,
+   "hypotheses": 84,
+   "location": 29
+  },
+  "barsukow_uzh_notes:11": {
+   "id": 21,
+   "sentence": 384,
+   "scheme": 208,
+   "hypotheses": 245,
+   "location": 29
+  },
+  "barsukow_uzh_notes:12": {
+   "id": 21,
+   "sentence": 541,
+   "scheme": 124,
+   "hypotheses": 105,
+   "location": 31
+  },
+  "barsukow_uzh_notes:13": {
+   "id": 21,
+   "sentence": 350,
+   "scheme": 237,
+   "hypotheses": 219,
+   "location": 23
+  },
+  "barsukow_uzh_notes:14": {
+   "id": 21,
+   "sentence": 122,
+   "scheme": 127,
+   "hypotheses": 100,
+   "location": 31
+  },
+  "barsukow_uzh_notes:15": {
+   "id": 21,
+   "sentence": 50,
+   "scheme": 127,
+   "hypotheses": 210,
+   "location": 31
+  }
+ }
+}
