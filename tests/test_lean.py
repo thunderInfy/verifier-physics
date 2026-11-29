@@ -987,6 +987,11 @@ def test_harten_builds_and_instances_use_standard_axioms():
     """PhysVerify.Harten builds, and instances over ℚ and ℝ, on grids of 1, 2 and 7 cells, rest
     only on the standard axioms (so no theorem they use has a sorry)."""
     import subprocess
+    from lean_local import has_local_mathlib
+    if not has_local_mathlib(lean_backend.LEAN_DIR):
+        # `needs_lean` lets PHYSVERIFY_LEAN=vm through without a local build, but the `lake build` below is local
+        pytest.skip("runs `lake build` on this machine, which has no local Mathlib build "
+                    f"(PHYSVERIFY_LEAN={lean_backend.MODE}): build {HARTEN_MOD} where Mathlib is built")
     r = subprocess.run(["lake", "build", HARTEN_MOD], cwd=lean_backend.LEAN_DIR,
                        env=lean_backend._env(), capture_output=True, text=True, timeout=1800)
     assert r.returncode == 0, (r.stdout + r.stderr)[-3000:]

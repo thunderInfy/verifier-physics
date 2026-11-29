@@ -449,3 +449,17 @@ def test_cli_on_an_ill_dimensioned_theory_prints_the_contract_finding_only(tmp_p
         f"## {KEPLER_ILL['name']}: MALFORMED",
         "- [MALFORMED] (contract) law kepler3: add of L and T in (a + T)"]
     assert "algebra" not in out
+
+
+def test_local_lake_build_is_skipped_without_a_local_mathlib(tmp_path):
+    """The condition tests/test_lean.py uses before a local `lake build` (the Harten module test), so that
+    selecting that test with PHYSVERIFY_LEAN=vm cannot start a Mathlib compile on a machine without a build:
+    it does not look at the mode, only at lean/.lake/packages/mathlib being there."""
+    from lean_local import has_local_mathlib
+    assert not has_local_mathlib(tmp_path)
+    (tmp_path / ".lake/packages/mathlib").mkdir(parents=True)
+    assert has_local_mathlib(tmp_path)
+    # the test that builds locally asks before it calls lake (read, not run: it is a Lean test)
+    src = (ROOT / "tests" / "test_lean.py").read_text()
+    body = src[src.index("def test_harten_builds_and_instances_use_standard_axioms"):]
+    assert 0 < body.index("if not has_local_mathlib(lean_backend.LEAN_DIR):") < body.index("pytest.skip(") < body.index('"lake", "build"')
