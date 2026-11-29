@@ -262,6 +262,15 @@ def test_rusanov_sharp_bound_is_exactly_one_third():
     assert pn._rusanov_du0(um1, u0, up1) == 1 - 2 * u0 + (um1 + up1) / 2 < 0
 
 
+def test_bench_scored_readings_are_all_but_the_unsettled_one():
+    """Our benchmark: 44 readings, 43 of them scored (expected true or false), one unsettled and not scored. The
+    paper's "of N scored readings" is the scored count, and match + gap + wrong add up to it."""
+    out = _out("bench_counts")
+    assert (out["readings"], out["scored"], out["unscored"]) == ("44", "43", "1")
+    assert int(out["scored"]) == sum(int(out[k]) for k in ("match", "gap", "WRONG", "BUG"))
+    assert int(out["readings"]) == int(out["scored"]) + int(out["unscored"])
+
+
 def _measure_lean():
     import importlib.util
     spec = importlib.util.spec_from_file_location("measure_lean", PAPER / "measure_lean.py")

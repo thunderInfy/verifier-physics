@@ -70,46 +70,26 @@
 \maketitle
 
 \begin{abstract}
-Papers in computational physics make claims about their numerical schemes: the scheme is
-conservative, second order, monotone under a CFL condition, total-variation diminishing, entropy
-stable, or it moves shocks at the right speed. Reviewers check these claims by reading. We describe
-a checker that takes a scheme's update formula and a claim about it and returns a verdict. A
-positive or negative verdict comes with a certificate: an exact identity (a telescoping sum, a
-Farkas combination, non-negative Bernstein coefficients) or an exact rational counterexample that
-anyone can replay. A small trusted table says how each check bears on each claim (sufficient,
-necessary or equivalent, with stated preconditions), so a failed sufficient check never refutes and
-a passed necessary check never verifies. The error-prone step is reading the claim, not checking it.
-Out of sample, the checker decides none of the sentences as printed, and no certificate it issued was
-false. On \rn{heldout.clean.items} sentences from published sources we never read while
-building it, with expected values fixed before any run, it can state a formal reading for
-\rn{heldout.clean.stated} and decides \rn{heldout.clean.decided}. On a
-second blind benchmark of \rn{v2.clean.items} such sentences it states
-\rn{v2.clean.stated}, every one \emph{narrowed to an instance} (the reading fixes, say,
-one flux where the sentence speaks of every flux). Its frozen first score was
-\rn{v2.clean.match} matches and \rn{v2.clean.wrong} wrong fields, all
-on instances; the \rn{v2.clean.wrong} wrong fields come from one reading error, where the
-checker's verdict was right for the instance the reader chose. Under a rule we adopted after seeing that
-score (a pass on one instance of a claim about a whole class counts only as not refuted), it decides
-\rn{posthoc.decided}. A third blind benchmark of \rn{v3.items} sentences was frozen before we wrote our
-TVD claim kinds over a class of schemes, and scored once under that rule: the checker states \rn{v3.new.stated},
-both narrowed, and decides \rn{v3.new.decided}. With nothing decided, its accuracy on published sentences is
-still untested. These sentences are mostly about whole classes of schemes,
-systems, two space dimensions and time stepping. What's needed next is a fixed policy for reading sentences
-about a class, claim kinds built to it, and readers who state the sentence rather than an instance. On the development half of the first outside benchmark, readings we wrote after
-seeing the expected values decide \rn{dev.decided} of
-\rn{dev.readings} correctly; we then tuned the checker on these sentences, and
-before tuning it could state \rn{dev.first.stated} of them. On our own benchmark it decides
-\rn{bench.match} of \rn{bench.readings} readings correctly and
-\rn{bench.wrong} wrongly; we wrote those sentences and their expected values.
-The exact checks run in Python with rational arithmetic, and the checker turns its verdicts into
-\rn{lean.pin.theorems} distinct Lean theorems (measured at commit \code{\rn{lean.pin.commit}}, whose verifier
-code, \code{physverify/}, \code{lean/} and the specs, is identical to \code{\rn{lean.pin.keycommit}}'s). In
-that pinned run Lean accepts \rn{lean.pin.accepted}; \rn{lean.pin.tactic} proof fails a tactic,
-\rn{lean.pin.heartbeat} exceeds the heartbeat cap, and Lean finds none false (on main, after planner fixes,
-Lean accepts \rn{lean.main.accepted} of \rn{lean.main.theorems}). \rn{benchlean.label} of the
-\rn{benchlean.decisive} decisive verdicts on our benchmark are also proved in Lean
-(for \rn{benchlean.percell} of them Lean proves each case separately, and exact
-Python checks that the cases cover every input); the others stand on the exact Python check alone.
+Papers in computational physics make claims about their numerical schemes: the scheme conserves what it
+transports, it is second-order accurate, it creates no new oscillations. Reviewers check these claims by
+reading. We describe a checker that takes a scheme's update formula and a claim about it and returns a
+verdict. A positive or negative verdict comes with a certificate, an exact identity or an exact rational
+counterexample that anyone can replay, and the proof checker Lean replays part of the certificates. We tested
+the checker on three sets of sentences copied from published sources by collectors who had not seen it, with
+the expected answers fixed before any run: \rn{heldout.clean.items}, \rn{v2.clean.items} and \rn{v3.items}
+sentences. Readers who did not know the expected answers could write \rn{heldout.clean.stated},
+\rn{v2.clean.stated} and \rn{v3.new.stated} of them in the checker's formal language, and each of these only in
+part or as a special case of the sentence (one flux, say, where the sentence speaks of every flux). Where the
+checker gave a verdict on such a special case, it agreed with the expected answer, apart from one case in which
+the reader had picked a special case on which the sentence's claim holds although the sentence is false. A
+special case cannot verify a statement about every scheme. Counted by that rule, which we adopted after seeing
+the second set's first score and fixed in advance for the third, the checker decided none of these sentences
+as printed. Apart from that one reading, no verdict it gave contradicted an expected
+value, and Lean found none of the replayed certificates false: every error we saw came from reading the claim,
+none from checking it. So we measured coverage, not accuracy, and how often a decision on a published sentence
+would be right is still untested. On a benchmark that we wrote ourselves the checker decides \rn{bench.match}
+of \rn{bench.scored} scored readings correctly and \rn{bench.wrong} wrongly; that number shows agreement with
+its authors and says nothing about published claims.
 \end{abstract}
 
 % ====================================================================================================
@@ -637,7 +617,8 @@ is reached; timeouts depend on the machine. The run was measured on
 \rn{lean.run.measured}, with
 \rn{lean.run.versions}, on
 \rn{lean.run.host}, six theorems at a
-time. The results, with every theorem's status, axioms and time, are in
+time. The commit of the run, \code{\rn{lean.pin.commit}}, has the same verifier code (\code{physverify/},
+\code{lean/} and the specs) as \code{\rn{lean.pin.keycommit}}, the commit the results file is named after. The results, with every theorem's status, axioms and time, are in
 \code{lean\_measured\_b2cafbe.json}; a test fails if the Lean project, the judges, the planners or the
 checks differ from those of the commit it names.\repro{tests/test_paper_numbers.py::test_lean_measurements_match_their_commits}
 Table~\ref{tab:leanmeasured} gives the counts.\repro{tests/test_paper_numbers.py::test_generated_tables_match_their_sources}

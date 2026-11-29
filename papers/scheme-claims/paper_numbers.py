@@ -143,6 +143,7 @@ def bench_counts() -> dict:
         out[f"match {v}"] = n(lambda r, v=v: r["score"] == "match" and r["verdict"] == v)
     for v in ("UNFORMALIZED", "UNKNOWN", "NOT_REFUTED"):
         out[f"gap {v}"] = n(lambda r, v=v: r["score"] == "gap" and r["verdict"] == v)
+    out["scored"] = n(lambda r: r["score"] != "unscored")
     out["readings per sentence"] = ", ".join(f"{i['id']}:{len(i['readings'])}" for i in data["claims"])
     return out
 
@@ -1395,6 +1396,7 @@ NUMBERS = {
     # our own benchmark
     "bench.sentences": ("bench_counts", "sentences"),
     "bench.readings": ("bench_counts", "readings"),
+    "bench.scored": ("bench_counts", "scored"),
     "bench.match": ("bench_counts", "match"),
     "bench.wrong": ("bench_counts", "WRONG"),
     "bench.gap": ("bench_counts", "gap"),
