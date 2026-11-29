@@ -1,5 +1,5 @@
-"""Last-bit tests of the assumption "mpmath interval arithmetic is correctly outward-rounded",
-for the interval operations that `physverify/tools/enclosure.py` performs.
+"""Last-bit tests of what `physverify/tools/enclosure.py` assumes of mpmath's interval arithmetic
+(the line it prints with every verdict, `enclosure.ASSUMED`), for the operations the module performs.
 
 Ran against mpmath 1.4.1 (the version pinned in `uv.lock`), pure-Python backend. Nothing here
 says anything about another version. These are tests, not a proof.
@@ -8,9 +8,17 @@ RESULT. For +, -, *, /, integer powers, sqrt, pi, sin, cos, the conversions and 
 helpers, no endpoint was found on the wrong side. For `iv.exp` and `iv.log` the assumption is
 FALSE as stated: the upper endpoint can lie below the true value (by 2.2e-4 ulp at most in the
 cases found; the lower endpoint was never found wrong). The rational power the module builds
-from them, `iv.exp(q * iv.log(x))`, inherits it. The reduced cases are the `test_known_*` tests
-at the end (expected failures, strict); the broad tests assert for exp, log and rational powers
-only what holds (see KNOWN_UPPER_SHORTFALL_ULP) and count every wrong-direction endpoint.
+from them, `iv.exp(q * iv.log(x))`, inherits it.
+
+WHAT THE MODULE DOES ABOUT IT (a stopgap, not a proof). `enclosure.ieval` multiplies every exp and
+log result by `enclosure._pad()` = [1 - 2**(4 - prec), 1 + 2**(4 - prec)]: 8 to 16 ulp outward at
+both ends. So every exp, log and rational-power argument below is checked twice: the raw mpmath
+call, where the lower endpoint must be sound and the upper endpoint may be short by less than
+KNOWN_UPPER_SHORTFALL_ULP (each such case is counted), and the padded call through `ieval`, which
+must contain the true value with NO allowance. The reduced cases of the fault are at the end:
+`test_raw_exp_and_log_fault_is_still_in_mpmath` asserts the raw fault itself (so that another
+mpmath is noticed), and the `test_padded_*` tests check the same arguments through `ieval`.
+That the raw error never exceeds the pad is tested here, not proven.
 
 The reference never uses mpmath's floating point. It is Python `int` and `Fraction` only:
 
@@ -233,8 +241,8 @@ def _check(op, p, x, ex_lo, ex_hi, what=""):
     _record(op, "exact", p, *_excess(L, U, ex_lo, ex_hi, p))
 
 
-# FOUND BY THESE TESTS in mpmath 1.4.1 (the `test_known_*` cases at the end are the reduced
-# examples): the UPPER endpoint of iv.exp and iv.log can lie BELOW the true value. In every case
+# FOUND BY THESE TESTS in mpmath 1.4.1 (the reduced examples are at the end of the
+# file): the UPPER endpoint of iv.exp and iv.log can lie BELOW the true value. In every case
 # seen the shortfall is under 2.2e-4 ulp (about 2**-12); the lower endpoint was never found on
 # the wrong side.
 # So for exp, log and the rational power built from them the broad tests assert what holds:
@@ -249,6 +257,20 @@ def _record_shortfall(op: str, p: int, miss: F):
     s["cases"] += 1
     s["wrong_direction"] = s.get("wrong_direction", 0) + 1
     s["max_shortfall_ulp"] = max(s.get("max_shortfall_ulp", 0.0), float(miss))
+
+
+PADDED = {"exp": 0, "log": 0}     # exp / log evaluations checked through `enclosure.ieval`, all precisions
+DONE: set = set()                 # the tests that add to PADDED and ran to the end, as (name, prec)
+_X = E("var", name="x")
+
+
+def _check_padded(fn: str, tag: str, p: int, x, inf_ref, sup_ref, what=""):
+    """exp or log as the module evaluates it (`ieval`, padded): contains the reference, no allowance."""
+    assert iv.prec == p
+    r = enclosure.ieval(E("app", (_X,), fn), {"x": x})
+    assert ref_encloses(lo(r), hi(r), inf_ref, sup_ref), f"padded {fn} at prec {p}: [{lo(r)}, {hi(r)}] {what}"
+    _record(f"{fn}{tag} (padded)", "enclosure", p, *_excess(lo(r), hi(r), inf_ref[0], sup_ref[1], p))
+    PADDED[fn] += 1
 
 
 def _check_ref(op, p, x, inf_ref, sup_ref, what="", known_shortfall=False):
@@ -697,9 +719,11 @@ _REF = {"exp": _exp_ref, "log": _log_ref}
 
 def _mono_case(fn: str, p: int, a: F, b: F, tag=""):
     """exp or log (increasing) on [a, b]: lower endpoint against the reference at a, upper at b.
-    The upper endpoint may show the known shortfall (see KNOWN_UPPER_SHORTFALL_ULP)."""
-    r = getattr(iv, fn)(_exact(a, b))
-    _check_ref(fn + tag, p, r, _REF[fn](a), _REF[fn](b), what=("on", a, b), known_shortfall=True)
+    Raw mpmath: the upper endpoint may show the known shortfall (see KNOWN_UPPER_SHORTFALL_ULP).
+    Through `ieval` (padded): both endpoints, no allowance."""
+    x, ra, rb = _exact(a, b), _REF[fn](a), _REF[fn](b)
+    _check_ref(fn + tag, p, getattr(iv, fn)(x), ra, rb, what=("on", a, b), known_shortfall=True)
+    _check_padded(fn, tag, p, x, ra, rb, what=("on", a, b))
 
 
 def _trig_case(fn: str, p: int, a: F, b: F, tag=""):
@@ -777,10 +801,12 @@ def test_exp_log(prec):
     log). The reference is narrower than 2**-300 relative, so a wrong-direction endpoint of any
     size above that is detected.
 
-    Asserted: the lower endpoint is <= the reference lower bound of f(a), with no allowance.
-    For the upper endpoint see KNOWN_UPPER_SHORTFALL_ULP: mpmath 1.4.1 does return upper
-    endpoints below the true value (reduced cases: `test_known_*`), so here an upper endpoint
-    may be short by less than 2**-10 ulp, and each such case is counted."""
+    Asserted of the raw mpmath call: the lower endpoint is <= the reference lower bound of f(a),
+    with no allowance. For the upper endpoint see KNOWN_UPPER_SHORTFALL_ULP: mpmath 1.4.1 does
+    return upper endpoints below the true value, so here an upper endpoint may be short by less
+    than 2**-10 ulp, and each such case is counted.
+    Asserted of the padded call through `enclosure.ieval`, on the same arguments: it contains the
+    reference at both endpoints, with no allowance (see `_mono_case`)."""
     rng = random.Random(1618 + prec)
     for _ in range(150):
         a, b = (max(min(v, F(64)), F(-64)) for v in _interval(rng, prec, emax=5))
@@ -799,6 +825,7 @@ def test_exp_log(prec):
     for fn, a in (("exp", F(0)), ("log", F(1))):          # the two exact values
         r = getattr(iv, fn)(_exact(a, a))
         assert lo(r) <= (fn == "exp") <= hi(r)
+    DONE.add(("test_exp_log", prec))
 
 
 def test_exp_log_short_arguments(prec):
@@ -807,9 +834,10 @@ def test_exp_log_short_arguments(prec):
     This is where the wrong-direction upper endpoints of mpmath 1.4.1 are dense: the function is
     evaluated with about 14 to 20 guard bits and no error bound, and for such arguments the
     truncated value is often exactly a float, which directed rounding then leaves in place
-    although the true value is slightly larger. Same assertions as `test_exp_log`; the count of
-    wrong-direction upper endpoints is recorded and must be nonzero (if it is zero, mpmath has
-    changed and the `test_known_*` cases will say so too)."""
+    although the true value is slightly larger. Same assertions as `test_exp_log`, raw and
+    padded; the count of wrong-direction upper endpoints of the raw call is recorded and must be
+    nonzero (if it is zero, mpmath has changed, and
+    `test_raw_exp_and_log_fault_is_still_in_mpmath` will say so too)."""
     for k in range(8, prec + 8):
         for m in (1, 3, 255):
             x = F(m, 2**k)
@@ -818,6 +846,7 @@ def test_exp_log_short_arguments(prec):
                     _mono_case(fn, prec, a, a, tag=" (short argument)")
     for fn in ("exp", "log"):
         assert STATS[f"{fn} (short argument)@{prec}"].get("wrong_direction", 0) > 0
+    DONE.add(("test_exp_log_short_arguments", prec))
 
 
 def test_sin_cos(prec):
@@ -893,7 +922,7 @@ def test_near_float_hard_cases():
     within 2**-13 ulp of a 64-bit float. Each is checked against the rational reference, and its
     distance to the nearest float is recomputed here exactly. Assertions as in the broad tests:
     strict for sin and cos; for exp and log the lower endpoint strictly and the upper endpoint
-    up to the known shortfall."""
+    up to the known shortfall, and the padded call through `ieval` strictly."""
     iv.prec = 64
     for fn, mans in NEAR_FLOAT_CASES.items():
         assert len(mans) >= 5
@@ -906,15 +935,19 @@ def test_near_float_hard_cases():
             worst = min(worst, d)
             r = getattr(iv, fn)(_exact(x, x))
             _check_ref(fn + " (near a float)", 64, r, ref, ref, what=("at x =", x), known_shortfall=fn in _REF)
+            if fn in _REF:
+                _check_padded(fn, " (near a float)", 64, _exact(x, x), ref, ref, what=("at x =", x))
         SEARCH[fn] = {"seed": SEARCH_SEED, "searched": SEARCHED[fn], "kept": len(mans), "nearest_ulp": float(worst),
                       "wrong_direction_found": len(WRONG_DIRECTION_FOUND[fn])}
+    DONE.add(("test_near_float_hard_cases", 64))
 
 
 def test_near_float_search():
     """A smaller search inside the test run: 150 seeded 64-bit arguments per function in
     [1, 2); every one is checked, and the distance of the true value from the nearest float is
     recorded (the closest of 150 is about 1/150 ulp, so this run is unlikely to meet a
-    wrong-direction endpoint; the large search above did)."""
+    wrong-direction endpoint; the large search above did). exp and log also through `ieval`
+    (padded), with no allowance."""
     iv.prec = 64
     rng = random.Random(SEARCH_SEED)
     for fn in ("exp", "log", "sin", "cos"):
@@ -925,8 +958,11 @@ def test_near_float_search():
             worst = min(worst, _dist_to_float(ref, 64))
             r = getattr(iv, fn)(_exact(x, x))
             _check_ref(fn + " (searched)", 64, r, ref, ref, what=("at x =", x), known_shortfall=fn in _REF)
+            if fn in _REF:
+                _check_padded(fn, " (searched)", 64, _exact(x, x), ref, ref, what=("at x =", x))
         assert worst < F(1, 20)
         SEARCH[fn + " (in-test)"] = {"searched": 150, "nearest_ulp": float(worst)}
+    DONE.add(("test_near_float_search", 64))
 
 
 def _root_shortfall(U: F, v_hi: F, r: int, p: int) -> F:
@@ -942,25 +978,30 @@ def _root_shortfall(U: F, v_hi: F, r: int, p: int) -> F:
 
 
 def test_rational_powers(prec):
-    """x ** (p/r) as the module computes it, `iv.exp(_ivq(p/r) * iv.log(x))`, through
-    `enclosure.ieval` (kind rpow), on 300 seeded positive boxes in [2**-40, 2**40] with
-    |p| <= 9, 2 <= r <= 9. EXACT, no series: L <= x**(p/r) is L**r <= x**p in Fractions.
-    This is three rounded operations, so several ulps of width are expected.
+    """x ** (p/r) on 300 seeded positive boxes in [2**-40, 2**40] with |p| <= 9, 2 <= r <= 9.
+    EXACT, no series: L <= x**(p/r) is L**r <= x**p in Fractions.
 
-    Asserted: the lower endpoint exactly; the upper endpoint up to the known shortfall of
-    exp and log (KNOWN_UPPER_SHORTFALL_ULP), each shortfall counted. Reduced failing case:
-    `test_known_rational_power_upper_endpoint_below_true_value`."""
+    As the module computes it, through `enclosure.ieval` (kind rpow, exp and log padded): both
+    endpoints, no allowance. The pad is applied twice (to the log and to the result), so the
+    interval is tens of ulp wide or more; the width is recorded, not asserted.
+    Unpadded, `iv.exp(_ivq(p/r) * iv.log(x))`, on the same boxes: the lower endpoint exactly; the
+    upper endpoint up to the known shortfall of exp and log (KNOWN_UPPER_SHORTFALL_ULP), each
+    shortfall counted. Reduced case: `test_padded_rational_power_contains_the_true_value`."""
     rng = random.Random(1729 + prec)
     for _ in range(300):
         a, b = _interval(rng, prec, emax=40)
         a, b = sorted((abs(a), abs(b)))
         q = F(rng.choice([n for n in range(-9, 10) if n]), rng.randint(2, 9))
-        r = enclosure.ieval(E("rpow", (E("var", name="x"),), q=q), {"x": _exact(a, b)})
-        L, U = lo(r), hi(r)
         v_lo, v_hi = sorted((a ** q.numerator, b ** q.numerator))
+        op = "x ** (p/r)" + ("" if a == b else " (box)")
+        r = enclosure.ieval(E("rpow", (_X,), q=q), {"x": _exact(a, b)})
+        L, U = lo(r), hi(r)
+        assert root_encloses(L, U, v_lo, v_hi, q.denominator), f"padded [{a}, {b}] ** {q} at prec {prec}: [{L}, {U}]"
+        _record(op + " (padded)", "exact", prec, *(((U - L) / _ulp(L, prec),) if a == b else ()))
+        r = iv.exp(enclosure._ivq(q) * iv.log(_exact(a, b)))
+        L, U = lo(r), hi(r)
         what = f"[{a}, {b}] ** {q} at prec {prec}: [{L}, {U}]"
         assert L > 0 and L ** q.denominator <= v_lo, what
-        op = "x ** (p/r)" + ("" if a == b else " (box)")
         miss = _root_shortfall(U, v_hi, q.denominator, prec)
         if miss:
             assert miss < KNOWN_UPPER_SHORTFALL_ULP, what
@@ -973,7 +1014,8 @@ def test_rational_powers(prec):
 
 def test_ieval_dispatch_matches_direct_calls():
     """`enclosure.ieval` calls exactly the mpmath operations tested above: for each expression
-    kind the result is identical (same endpoints) to the direct call."""
+    kind the result is identical (same endpoints) to the direct call. For exp, log and the
+    rational power it is the direct call times `enclosure._pad()`; sin and cos are not padded."""
     rng = random.Random(8)
     v, w = E("var", name="x"), E("var", name="y")
     for _ in range(100):
@@ -985,8 +1027,13 @@ def test_ieval_dispatch_matches_direct_calls():
         assert same(E("add", (v, w)), x + y) and same(E("sub", (v, w)), x - y)
         assert same(E("mul", (v, w)), x * y) and same(E("neg", (v,)), -x)
         assert same(E("div", (w, v)), y / x) and same(E("sqrt", (v,)), iv.sqrt(x))
-        for fn in ("sin", "cos", "exp", "log"):
+        pad = enclosure._pad()
+        for fn in ("sin", "cos"):
             assert same(E("app", (v,), fn), getattr(iv, fn)(x))
+        for fn in ("exp", "log"):
+            assert same(E("app", (v,), fn), getattr(iv, fn)(x) * pad)
+        q = F(rng.randint(-9, 9) or 1, rng.randint(2, 9))
+        assert same(E("rpow", (v,), q=q), iv.exp(enclosure._ivq(q) * (iv.log(x) * pad)) * pad)
         assert same(E("lit", q=F(7, 3)), iv.mpf(7) / iv.mpf(3)) and same(E("pi"), +iv.pi)
     with pytest.raises(enclosure.Unsafe):
         enclosure.ieval(E("div", (v, w)), {"x": iv.mpf(1), "y": iv.mpf([0, 1])})
@@ -1206,73 +1253,143 @@ def test_control_inward_rounded_fakes_are_rejected(prec):
         ref_encloses(F(1), F(3), (F(0), F(2)), (F(0), F(2)))
 
 
-# ------------------------------------------------------------------ the violations found
+# ------------------------------------------------------------------ the violations found, and the pad
 #
 # mpmath 1.4.1, pure-Python backend. `mpi_exp` and `mpi_log` take the lower endpoint from
 # `mpf_exp` / `mpf_ln` rounded down and the upper endpoint rounded up, but those functions
 # compute a truncated fixed-point value with 14 to 20 guard bits and round THAT in the asked
 # direction, without an error bound. When a float lies between the computed and the true
 # value (or equals the computed value), the "rounded up" result is that float, which is
-# below the true value. Each test below states the property that should hold and is expected
-# to fail; strict, so a version of mpmath that fixes it turns these into errors to be removed.
+# below the true value.
+#
+# `enclosure.ieval` therefore multiplies every exp and log result by `enclosure._pad()`. The first
+# test below asserts the raw fault itself (plainly: if another mpmath changes it, this fails and
+# the pad and the printed assumption are to be looked at again). The `test_padded_*` tests state,
+# for each reduced case, the property the raw call fails, and check it through `ieval` with no
+# allowance.
 
-_KNOWN = "mpmath 1.4.1: upper endpoint below the true value (wrong-direction rounding); "
+def _app(fn: str, x):
+    return enclosure.ieval(E("app", (_X,), fn), {"x": x})
 
 
-@pytest.mark.xfail(strict=True, reason=_KNOWN + "at prec 64 iv.exp(2**-63) is the point 1 + 2**-63, and "
-                   "exp(x) > 1 + x; short by about 2**-64 ulp")
-def test_known_exp_upper_endpoint_below_true_value():
-    """Needs no reference: exp(x) > 1 + x for every x != 0, so the upper endpoint of
-    exp(2**-63) must be above 1 + 2**-63."""
+def test_raw_exp_and_log_fault_is_still_in_mpmath():
+    """The fault the pad is there for, as mpmath 1.4.1 has it at 64 bits. Needs no reference:
+    exp(x) > 1 + x for x != 0, and iv.exp(2**-63) is the point 1 + 2**-63; log(1 + t) > t - t*t/2
+    for t > 0, and the upper endpoint of iv.log(1 + 2**-63) is exactly 2**-63 - 2**-127. And at an
+    ordinary full-mantissa argument (the first one the seeded search found): the upper endpoint
+    of iv.exp is below the rational reference."""
+    assert mpmath.__version__ == "1.4.1", "the printed assumption names mpmath 1.4.1; re-run the tests and re-read it"
     iv.prec = 64
     x = F(1, 2**63)
     r = iv.exp(_exact(x, x))
-    assert lo(r) <= 1 + x                         # holds
-    assert hi(r) > 1 + x                          # fails: hi(r) == 1 + 2**-63
+    assert lo(r) <= 1 + x and hi(r) == 1 + x                 # the upper endpoint is below exp(x)
+    r = iv.log(_exact(1 + x, 1 + x))
+    assert lo(r) <= x - x * x / 2 and hi(r) == x - x * x / 2    # the upper endpoint is below log(1 + x)
+    x = F(WRONG_DIRECTION_FOUND["exp"][0], 2**63)
+    r = iv.exp(_exact(x, x))
+    assert lo(r) <= _exp_ref(x)[0] and hi(r) < _exp_ref(x)[0]
 
 
-@pytest.mark.xfail(strict=True, reason=_KNOWN + "at prec 64 iv.log(1 + 2**-63) has upper endpoint "
-                   "2**-63 - 2**-127 exactly, and log(1 + t) > t - t*t/2; short by about 2**-65 ulp")
-def test_known_log_upper_endpoint_below_true_value():
-    """Needs no reference: log(1 + t) > t - t**2/2 for t > 0."""
+def test_pad_is_exact_and_moves_both_endpoints_outward(prec):
+    """`enclosure._pad()` is exactly [1 - 2**(4 - prec), 1 + 2**(4 - prec)] at the working precision
+    (also when the precision changes after a first call). A product with it contains the exact
+    product range and moves BOTH endpoints outward by 8 to 18 ulp, for positive, negative and
+    mixed-sign boxes, 300 seeded; an endpoint that is exactly 0 stays 0."""
+    e = F(2) ** (4 - prec)
+    P = enclosure._pad()
+    assert (lo(P), hi(P)) == (1 - e, 1 + e)
+    rng = random.Random(77 + prec)
+    for _ in range(300):
+        a, b = _interval(rng, prec, emax=40)
+        y = _exact(a, b) * P
+        _check("x * pad", prec, y, a - e * abs(a), b + e * abs(b))
+        assert 8 * _ulp(a, prec) <= a - lo(y) <= 18 * _ulp(a, prec), (a, b)
+        assert 8 * _ulp(b, prec) <= hi(y) - b <= 18 * _ulp(b, prec), (a, b)
+    z = _exact(F(0), F(0)) * P
+    assert (lo(z), hi(z)) == (0, 0)
+    z = _exact(F(0), F(1)) * P
+    assert lo(z) == 0 and hi(z) == 1 + e
+
+
+def test_padded_log_of_arguments_below_one_and_the_two_exact_values(prec):
+    """A relative pad on a negative result: for 100 seeded boxes inside (0, 1) the raw log is
+    negative at both ends, and the padded one (through `ieval`) is strictly wider at BOTH ends,
+    still negative, and contains the reference. For a box around 1 (log from negative to
+    positive) both ends move outward too. The two exact values: log(1) is the point 0 before and
+    after padding (the pad is relative, 0 stays 0, and 0 is the true value); exp(0) is the point
+    1 before and [1 - 2**(4 - prec), 1 + 2**(4 - prec)] after, which contains 1."""
+    rng = random.Random(99 + prec)
+    for _ in range(100):
+        a, b = sorted(abs(v) for v in _interval(rng, prec, emax=30))
+        k = _flog2(b) + 1
+        a, b = a / F(2) ** max(k, 1), b / F(2) ** max(k, 1)          # now 0 < a <= b < 1
+        assert 0 < a <= b < 1
+        x = _exact(a, b)
+        raw, pad = iv.log(x), _app("log", x)
+        assert lo(pad) < lo(raw) < 0 and hi(raw) < hi(pad) < 0, (a, b)
+        assert ref_encloses(lo(pad), hi(pad), _log_ref(a), _log_ref(b))
+    x = _exact(F(1, 2), F(4))
+    raw, pad = iv.log(x), _app("log", x)
+    assert lo(pad) < lo(raw) < 0 < hi(raw) < hi(pad)
+    one = _app("log", _exact(F(1), F(1)))
+    assert (lo(one), hi(one)) == (0, 0)
+    e = F(2) ** (4 - prec)
+    zero = _app("exp", _exact(F(0), F(0)))
+    assert (lo(zero), hi(zero)) == (1 - e, 1 + e)
+
+
+def test_padded_exp_contains_the_true_value():
+    """Was an expected failure of the raw call. 1 + x < exp(x) < 1 + x + x*x for 0 < x < 1, so
+    the interval for exp(2**-63) must reach from 1 + x or below to 1 + x + x*x or above."""
+    iv.prec = 64
+    x = F(1, 2**63)
+    r = _app("exp", _exact(x, x))
+    assert lo(r) <= 1 + x and hi(r) >= 1 + x + x * x
+
+
+def test_padded_log_contains_the_true_value():
+    """Was an expected failure of the raw call. t - t*t/2 < log(1 + t) < t for t > 0."""
     iv.prec = 64
     t = F(1, 2**63)
-    r = iv.log(_exact(1 + t, 1 + t))
-    assert lo(r) <= t - t * t / 2                 # holds
-    assert hi(r) > t - t * t / 2                  # fails: hi(r) == 2**-63 - 2**-127
+    r = _app("log", _exact(1 + t, 1 + t))
+    assert lo(r) <= t - t * t / 2 and hi(r) >= t
 
 
-@pytest.mark.xfail(strict=True, reason=_KNOWN + "at prec 64 [1 - 2**-62, 1] ** (-1/2) through enclosure.ieval "
-                   "has upper endpoint U = 1 + 2**-63, and U*U < 1 / (1 - 2**-62)")
-def test_known_rational_power_upper_endpoint_below_true_value():
-    """The module's own path (`ieval`, kind rpow, as `parse("x^(-1/2)")` gives it), decided
-    exactly: the upper endpoint U must satisfy U**2 >= 1 / a for the box [a, 1]."""
+def test_padded_rational_power_contains_the_true_value():
+    """Was an expected failure. The module's own path (`ieval`, kind rpow, as `parse("x^(-1/2)")`
+    gives it), decided exactly: for the box [a, 1] with a = 1 - 2**-62 the lower endpoint L must
+    satisfy L**2 <= 1 and the upper endpoint U must satisfy U**2 >= 1 / a. (Unpadded, U was
+    1 + 2**-63, and U*U < 1 / a.)"""
     iv.prec = 64
     a = 1 - F(1, 2**62)
-    r = enclosure.ieval(parse("x^(-1/2)"), {"x": _exact(a, F(1))})
-    assert lo(r) ** 2 <= 1                        # holds
-    assert hi(r) ** 2 >= 1 / a                    # fails: hi(r) == 1 + 2**-63
+    x = _exact(a, F(1))
+    raw = iv.exp(enclosure._ivq(F(-1, 2)) * iv.log(x))
+    assert hi(raw) == 1 + F(1, 2**63) and hi(raw) ** 2 < 1 / a          # the raw fault, still there
+    r = enclosure.ieval(parse("x^(-1/2)"), {"x": x})
+    assert 0 < lo(r) and lo(r) ** 2 <= 1 and hi(r) ** 2 >= 1 / a
 
 
-@pytest.mark.xfail(strict=True, reason=_KNOWN + "iv.exp at ordinary 64-bit arguments in [1, 2) found by the "
-                   "seeded search, see WRONG_DIRECTION_FOUND; short by 1e-5 to 2.2e-4 ulp each")
-def test_known_exp_wrong_direction_at_ordinary_arguments():
-    """Not only short arguments: full 64-bit mantissas too (about 1 in 10000 of those searched).
-    Strict containment of the rational reference, which fails at the upper endpoint for the
-    first argument listed. (For log the search found no such argument among those it tried;
-    its known cases are the short arguments.)"""
+def test_padded_exp_at_the_arguments_the_search_found_wrong():
+    """Was an expected failure of the raw call. Not only short arguments: full 64-bit mantissas
+    too. The seeded search (seed 20261129, arguments x = m / 2**63 in [1, 2), 64 bits) found the
+    upper endpoint of iv.exp below the true value at 12 of the 100000 arguments it tried, and at
+    0 of 100000 for each of log, sin and cos (so the known cases of log are the short
+    arguments). Here: through `ieval`, the padded interval strictly contains the rational
+    reference at all 12."""
+    assert (SEARCH_SEED, SEARCHED, {fn: len(m) for fn, m in WRONG_DIRECTION_FOUND.items()}) == \
+        (20261129, dict.fromkeys(("exp", "log", "sin", "cos"), 100000), {"exp": 12, "log": 0, "sin": 0, "cos": 0})
     iv.prec = 64
-    x = F(WRONG_DIRECTION_FOUND["exp"][0], 2**63)
-    ref = _exp_ref(x)
-    r = iv.exp(_exact(x, x))
-    assert lo(r) <= ref[0]                        # holds
-    assert hi(r) >= ref[1]                        # fails
+    for m in WRONG_DIRECTION_FOUND["exp"]:
+        x = F(m, 2**63)
+        ref = _exp_ref(x)
+        _check_padded("exp", " (found by search)", 64, _exact(x, x), ref, ref, what=("at x =", x))
+    DONE.add(("test_padded_exp_at_the_arguments_the_search_found_wrong", 64))
 
 
 def test_known_wrong_direction_list_is_as_recorded():
-    """Every argument the search recorded as a wrong-direction case is one here too (certainly
-    below the reference at the upper endpoint, lower endpoint sound, shortfall below the stated
-    bound), and log, sin and cos have none recorded. Keeps the list honest."""
+    """Every argument the search recorded as a wrong-direction case is one here too for the raw
+    call (certainly below the reference at the upper endpoint, lower endpoint sound, shortfall
+    below the stated bound), and log, sin and cos have none recorded. Keeps the list honest."""
     iv.prec = 64
     for fn, mans in WRONG_DIRECTION_FOUND.items():
         for m in mans:
@@ -1285,3 +1402,32 @@ def test_known_wrong_direction_list_is_as_recorded():
             _record_shortfall(fn + " (found by search)", 64, miss)
     assert len(WRONG_DIRECTION_FOUND["exp"]) >= 5
     assert not WRONG_DIRECTION_FOUND["log"] and not WRONG_DIRECTION_FOUND["sin"] and not WRONG_DIRECTION_FOUND["cos"]
+
+
+# ------------------------------------------------------------------ the printed assumption
+
+_COUNTED = ({(name, p) for name in ("test_exp_log", "test_exp_log_short_arguments") for p in PRECS}
+            | {(name, 64) for name in ("test_near_float_hard_cases", "test_near_float_search",
+                                       "test_padded_exp_at_the_arguments_the_search_found_wrong")})
+
+
+def test_assumption_line_says_what_is_assumed():
+    """The line printed with every verdict of the tool: it names the version, the operations taken
+    to enclose, exp and log as padded and not enclosing, and claims no proof."""
+    s = enclosure.ASSUMED
+    assert s.startswith("mpmath 1.4.1 interval arithmetic: + - * / integer powers sqrt sin cos pi enclose the true result;")
+    assert "exp and log do not always" in s and "padded" in s and s.endswith("not proven)")
+    assert not any(w in s.lower() for w in ("proved", "rigorous", "correctly"))
+
+
+def test_assumption_line_counts_what_the_tests_check():
+    """The number in the printed line is the number of exp and log evaluations this file checks
+    through `enclosure.ieval` against the rational references with no allowance: one per function,
+    argument (a point or a box) and precision, counted by `_check_padded` as the tests above run.
+    Not counted: the rational powers, the reduced cases that need no reference, and the raw
+    exp/log calls of the Mercury replay. Needs the whole file to have run (skipped otherwise)."""
+    if DONE != _COUNTED:
+        pytest.skip("counts the cases of the whole file; run the file without deselecting tests")
+    n = sum(PADDED.values())
+    assert n == enclosure.IV_TESTED, PADDED
+    assert f"tested at the last bit on {n} arguments in tests/test_iv_rounding.py" in enclosure.ASSUMED

@@ -16,9 +16,9 @@ $ uv run python -m physverify theories/power-law-2.1.json data/trajectory-mercur
   is inside the observed box {'x': 'x1', 'y': 'y1', 'z': 'z1'} at t = 864000
     assumes: hard bounds of trajectory-mercury-10d contain the true values (JPL Horizons DE440 ...)
     assumes: well-posedness: Safe on every step box ⇒ unique solutions (PhysVerify.wellPosed_exists / wellPosed_unique)
-    assumes: mpmath interval arithmetic is correctly outward-rounded
+    assumes: mpmath 1.4.1 interval arithmetic: + - * / integer powers sqrt sin cos pi enclose the true result; exp and log do not always: their endpoints are taken to be off by at most a relative 2**(4 - prec), 8 to 16 ulp, and are padded by that margin (tested at the last bit on 3907 arguments in tests/test_iv_rounding.py, not proven)
     assumes: trajectory-mercury-10d: positions and velocities are from JPL Horizons (DE440), fitted with a general-relativistic N-body model, and GM_sun is the DE440 value: these data are not independent of gravitational theory
-    replayed 200 steps: x(t_obs) ∈ [-5.70789e+10, -5.70727e+10], observed [-5.89517e+10, -5.89507e+10]
+    replayed 200 steps: x(t_obs) ≈ [-5.70789e+10, -5.70727e+10], observed [-5.89517e+10, -5.89507e+10]
 ```
 
 Mercury ends up about 1.9 million km from where an inverse-2.1 force would put it after 10 days,
@@ -26,16 +26,34 @@ while the allowed error is 500 km. Newtonian gravity passes the same check.
 
 `validated-numeric` means the verdict comes from interval arithmetic replayed by the judge, not
 from a Lean proof, and the line about mpmath is an assumption. `tests/test_iv_rounding.py` tests
-that assumption at the last bit for the operations the enclosure uses (mpmath 1.4.1, at 53, 64
-and 113 bits), against references in exact rational arithmetic: `+ - * /`, integer powers and
-sqrt by exact containment; pi, sin, cos, exp and log against rigorous rational enclosures on the
-ranges stated in the file. For the field operations, integer powers, sqrt, pi, sin and cos no
-endpoint was found on the wrong side. For exp and log the assumption as printed is false: the
-upper endpoint can lie below the true value, by up to 2.2e-4 of a unit in the last place in the
-cases found, and rational powers such as the `(r/r0)^(-1/10)` above are computed from exp and
-log. The file keeps reduced cases as expected failures. In the first 20 steps of the replay
-above, which the same file re-checks call by call, no exp or log endpoint is on the wrong side.
-This is tested, not proven.
+it at the last bit for the operations the enclosure uses (mpmath 1.4.1, at 53, 64 and 113 bits),
+against references in exact rational arithmetic: `+ - * /`, integer powers and sqrt by exact
+containment; pi, sin, cos, exp and log against rigorous rational enclosures on the ranges stated
+in the file.
+
+What was found. For the field operations, integer powers, sqrt, pi, sin and cos no endpoint was
+on the wrong side. For exp and log mpmath 1.4.1 does return wrong endpoints: the upper endpoint
+can lie below the true value, by up to 2.2e-4 of a unit in the last place in the cases found. A
+seeded search at 64 bits met this at 12 of 100,000 arguments of exp in [1, 2) and at 0 of 100,000
+of log; the short-argument tests in the file (few significant bits) meet it for both. Rational
+powers such as the `(r/r0)^(-1/10)` above are computed from exp and log.
+
+What the code does. The evaluator widens every exp and log result at both ends by a relative
+2^(4 − prec), which is 8 to 16 units in the last place (2^-60 at the 64 bits it runs with), and
+the printed line says so. This is a stopgap. The file checks the padded evaluation on the same
+arguments with no allowance (3907 evaluations of exp and log, and the rational powers exactly),
+and keeps one test asserting that the raw mpmath fault is still there.
+
+What remains an assumption. That no endpoint of mpmath's exp or log is further off than the pad,
+and that the other operations enclose. Both are tested, not proven. The replacement we intend
+for exp and log is our own evaluation in exact rationals with a proved remainder.
+
+The refutation above was first produced by the unpadded code. We have no bound on how one wrong
+endpoint would propagate through 200 steps, so we do not argue from the size of the error. What
+we checked is the calls: a one-off replay of all 200 steps, outside the test suite, compared
+every exp and log result with the references, and 0 of 21,600 endpoints were on the wrong side
+(the suite repeats this for the first 5 steps). With the padded code the verdict is the same,
+the printed box agrees to the digits shown, and the verdict no longer depends on that count.
 
 ## How it decides
 

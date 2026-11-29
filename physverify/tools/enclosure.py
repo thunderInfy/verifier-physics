@@ -18,8 +18,13 @@ A check that was tried and decided nothing still leaves a finding (UNKNOWN): the
 certificate whose search closed even when it does not separate ("enclosure overlaps the observation"), and a
 report `{"not_closed": [200, 800]}` when the search closed for no step count ("interval search did not close").
 
-Guarantee: VALIDATED (not a Lean proof): it trusts mpmath's outward-rounded interval
-arithmetic and this file's ~100-line checker.
+Guarantee: VALIDATED (not a Lean proof): it trusts this file's ~100-line checker and mpmath 1.4.1 interval
+arithmetic. For + - * /, integer powers, sqrt, sin, cos and pi the trust is that the result encloses the true
+one (tested at the last bit in tests/test_iv_rounding.py; no wrong endpoint found). For exp and log that is
+FALSE in mpmath 1.4.1: the upper endpoint can lie below the true value (by 2.2e-4 ulp at most in the cases
+found). A stopgap, not a proof: `ieval` widens every exp and log result by a relative 2**(4 - prec) (see `_pad`),
+and what is then trusted is that no endpoint of mpmath's exp and log is further off than that. sin and cos are not
+padded. The intended replacement is our own exp and log in exact rationals with a proved remainder.
 """
 
 from __future__ import annotations
@@ -34,7 +39,7 @@ from ..theory import Evidence, Theory
 from .binding import bind
 
 NAME = "enclosure"
-iv.prec = 64  # outward rounded; rigour does not depend on precision, only tightness
+iv.prec = 64  # working precision, in bits; what is trusted of mpmath at this precision: see ASSUMED
 
 
 # ------------------------------------------------------------------ trusted interval kernel
@@ -46,6 +51,28 @@ class Unsafe(Exception):
 def _ivq(q) -> iv.mpf:
     q = Fraction(q)
     return iv.mpf(q.numerator) / iv.mpf(q.denominator)
+
+
+def _pad() -> iv.mpf:
+    """[1 - 2**(4 - prec), 1 + 2**(4 - prec)] at the working precision, endpoints exact: 8 to 16 ulp of whatever
+    it multiplies, at every precision. Multiplying by it moves both endpoints outward, whatever their signs."""
+    p = iv.prec
+    if p not in _PADS:
+        _PADS[p] = 1 + iv.mpf([-1, 1]) * iv.mpf(2) ** (4 - p)
+    return _PADS[p]
+
+
+_PADS: dict[int, iv.mpf] = {}
+
+
+# Printed with every verdict of this tool. The count is the number of exp and log evaluations that
+# tests/test_iv_rounding.py checks through `ieval` (one per function, argument box and precision);
+# `test_assumption_line_counts_what_the_tests_check` fails if it is not the number the tests reach.
+IV_TESTED = 3907
+ASSUMED = ("mpmath 1.4.1 interval arithmetic: + - * / integer powers sqrt sin cos pi enclose the true result; exp and "
+           "log do not always: their endpoints are taken to be off by at most a relative 2**(4 - prec), 8 to 16 ulp, and are "
+           f"padded by that margin (tested at the last bit on {IV_TESTED} arguments in tests/test_iv_rounding.py, not "
+           "proven)")
 
 
 def ieval(e: E, env: dict[str, iv.mpf]) -> iv.mpf:
@@ -68,10 +95,12 @@ def ieval(e: E, env: dict[str, iv.mpf]) -> iv.mpf:
         return x ** int(e.q)
     if k in ("sqrt", "rpow"):
         if x.a <= 0: raise Unsafe(f"{k} of possibly non-positive argument in {e!r}")
-        return iv.sqrt(x) if k == "sqrt" else iv.exp(_ivq(e.q) * iv.log(x))
+        if k == "sqrt": return iv.sqrt(x)
+        return iv.exp(_ivq(e.q) * (iv.log(x) * _pad())) * _pad()        # exp and log are padded, see ASSUMED
     if k == "app":
         if e.name == "log" and x.a <= 0: raise Unsafe(f"log of possibly non-positive argument")
-        return {"sin": iv.sin, "cos": iv.cos, "exp": iv.exp, "log": iv.log}[e.name](x)
+        if e.name in ("exp", "log"): return getattr(iv, e.name)(x) * _pad()
+        return {"sin": iv.sin, "cos": iv.cos}[e.name](x)
     raise ValueError(k)
 
 
@@ -165,7 +194,7 @@ def obligation(args, th: Theory, evidence: dict[str, Evidence]):
         if v in th.regime:
             (lo, hi), (rlo, rhi) = ev.bounds[q], th.regime[v]
             if lo < rlo or hi > rhi:
-                return Obligation(f"initial {v} ∈ [{float(lo):.4g}, {float(hi):.4g}] is outside the "
+                return Obligation(f"initial {v} ≈ [{float(lo):.4g}, {float(hi):.4g}] is outside the "
                                   f"theory's regime [{float(rlo):.4g}, {float(rhi):.4g}]",
                                   "", [], [ev.id], skip="OUT_OF_REGIME")
     return Obligation(
@@ -175,7 +204,7 @@ def obligation(args, th: Theory, evidence: dict[str, Evidence]):
         assumptions=[f"hard bounds of {ev.id} contain the true values ({ev.source})",
                      "well-posedness: Safe on every step box ⇒ unique solutions "
                      "(PhysVerify.wellPosed_exists / wellPosed_unique)",
-                     "mpmath interval arithmetic is correctly outward-rounded"],
+                     ASSUMED],
         evidence=[ev.id],
         numeric={"theory": th, "evidence": ev},
     )
@@ -205,7 +234,7 @@ def check_certificate(numeric: dict, cert) -> tuple[bool, str]:
     for v, (lo, hi) in obs.items():
         o = _box(lo, hi)
         if X[v].b < o.a or o.b < X[v].a:
-            return True, (f"replayed {len(boxes)} steps: {v}(t_obs) ∈ [{float(X[v].a):.6g}, "
+            return True, (f"replayed {len(boxes)} steps: {v}(t_obs) ≈ [{float(X[v].a):.6g}, "
                           f"{float(X[v].b):.6g}], observed [{float(lo):.6g}, {float(hi):.6g}]")
     return False, "enclosure overlaps the observation (no conclusion)"
 

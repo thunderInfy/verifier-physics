@@ -50,7 +50,7 @@ def test_the_refutation_is_what_it_was():
     r, (c,) = _judge("pendulum-linear", PENDULUM)
     assert r.verdict == REFUTED and [(f.tool, f.status, f.guarantee) for f in r.findings] == [("enclosure", REFUTED, VALIDATED)]
     assert len(c.proof["boxes"]) == 200 and c.note == "200 Taylor-2 steps"
-    assert r.findings[0].detail.startswith("replayed 200 steps: th(t_obs) ∈ [")
+    assert r.findings[0].detail.startswith("replayed 200 steps: th(t_obs) ≈ [")
 
 
 def test_an_observed_box_wide_enough_to_overlap_gives_unknown_with_the_checkers_message():
@@ -143,7 +143,7 @@ def test_the_mercury_verdicts_are_what_they_were():
     th = load_theory(ROOT / "theories/power-law-2.1.json")
     r = J.judge(th, ev, [c for c in plan(th, ev) if c.tool == "enclosure"])
     assert r.verdict == REFUTED and [f.status for f in r.findings] == [REFUTED]
-    assert r.findings[0].detail.startswith("replayed 200 steps: x(t_obs) ∈ [-5.70789e+10, -5.70727e+10], "
+    assert r.findings[0].detail.startswith("replayed 200 steps: x(t_obs) ≈ [-5.70789e+10, -5.70727e+10], "
                                            "observed [-5.89517e+10, -5.89507e+10]")
     th = load_theory(ROOT / "theories/newton-gravity.json")
     r = J.judge(th, ev, [c for c in plan(th, ev) if c.tool == "enclosure"])
