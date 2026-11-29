@@ -24,7 +24,8 @@ The residual LHS - RHS is brought to N/Dn with N, Dn in the normal form of poly.
 is allowed here: N/Dn = 0 iff N = 0 where Dn != 0). VERIFIED: N normalises to 0, so the identity holds
 wherever every denominator is non-zero. REFUTED: an exact rational point inside the domain, with
 Dn != 0, where N/Dn != 0 (for the amplification form, a rational nu and a rational point z = ((1 - t^2)
-+ 2 t i)/(1 + t^2) on the unit circle, evaluated in exact complex rationals). UNKNOWN: anything outside
++ 2 t i)/(1 + t^2) on the unit circle, evaluated in exact complex rationals); every denominator the
+residual writes is non-zero at the point, also one that cancelled (1/(1/x) at x = 0). UNKNOWN: anything outside
 the fragment (exp, log, non-integer powers, ...), or a non-zero N with no witness found. No verdict
 rests on a floating-point number.
 """
@@ -34,7 +35,7 @@ from __future__ import annotations
 from fractions import Fraction
 from itertools import product
 
-from ..defined import why_undefined
+from ..defined import denominator_nodes, why_undefined
 from ..expr import E, diff, lit, substitute, var, variables
 from . import checks, linear, poly as P
 from .checks import NOT_APPLICABLE, REFUTED, UNKNOWN, VERIFIED, result
@@ -176,8 +177,10 @@ def _inside(dom, pt) -> bool:
     return True
 
 
-def _witness(N, Dn, dom, names):
-    """An exact rational point inside the domain with Dn != 0 and N != 0, or None."""
+def _witness(N, Dn, dom, names, written=()):
+    """An exact rational point inside the domain with Dn != 0 and N != 0, or None. `written`: (n, d) for each
+    denominator n/d the residual writes; the point must have n != 0 and d != 0 for each of them. Dn != 0 alone
+    does not say that: 1/(1/x) has Dn = 1, and it has no value at x = 0."""
     names = sorted(names)
     grid = (dict(zip(names, vs)) for vs in product(VALUES, repeat=len(names))) if len(names) <= 5 else iter(())
     for pt in [*grid, *checks._points(names)]:
@@ -185,11 +188,18 @@ def _witness(N, Dn, dom, names):
             continue
         try:
             n, d = P.evaluate(N, pt), P.evaluate(Dn, pt)
+            if not all(P.evaluate(a, pt) and P.evaluate(b, pt) for a, b in written):
+                continue                               # a written denominator is 0 (or irrational) here
         except ZeroDivisionError:                      # a monomial denominator vanishes here
             continue
         if n and d:
             return pt, n / d
     return None
+
+
+def _written_denominators(e: E) -> list[tuple[P.Poly, P.Poly]]:
+    """(n, d) with D = n/d for every denominator D that e writes (`defined.denominator_nodes`)."""
+    return [rational(d) for d in denominator_nodes(e)]
 
 
 # ---------------------------------------------------------------- the amplification form
@@ -268,6 +278,7 @@ def stated_identity(spec: dict) -> dict:
         lhs, rhs, words = _sides(spec, form)
         claim = f"stated identity ({form}): {words}, for all states in the stated domain"
         N, Dn, divides = reduced(_sub(lhs, rhs))
+        written = _written_denominators(_sub(lhs, rhs))
         dom = _domain(spec)
     except P.Undecided as ex:
         return result("stated_identity", UNKNOWN, claim, str(ex))
@@ -280,7 +291,10 @@ def stated_identity(spec: dict) -> dict:
     if "lam" in P.variables(N) | P.variables(Dn):
         dom.append((P.var("lam"), P.const(1), True))
         assumptions.append("lam = dt/dx > 0")
-    hit = _witness(N, Dn, dom, P.variables(N) | P.variables(Dn))
+    names = P.variables(N) | P.variables(Dn)
+    for a, b in written:               # a variable that cancelled from the residual still has to be non-zero
+        names |= P.variables(a) | P.variables(b)
+    hit = _witness(N, Dn, dom, names, written)
     if hit is None:
         return result("stated_identity", UNKNOWN, claim, "non-zero residual but no witness found in the domain",
                       wit, assumptions)
