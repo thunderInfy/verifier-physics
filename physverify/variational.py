@@ -47,7 +47,7 @@ from pathlib import Path
 from typing import ClassVar
 
 from . import claimkinds, units
-from .defined import why_undefined
+from .defined import denominators, why_undefined
 from .derivation import REFUTED, UNKNOWN, VERIFIED, Result, find_witness, lean_point
 from .expr import E, diff, lit, parse, simplify, substitute, to_lean, var, variables
 from .theory import Malformed
@@ -513,6 +513,17 @@ def order_verdict(c: VClaim, coeffs: dict[int, list[Poly]], labels: list[str], w
     return VERIFIED, f"{EXACT_PY}: {what} has vanishing coefficients below h^{top}{tail}"
 
 
+def on_the_domain(exprs) -> str:
+    """The assumption an exact order verdict carries when the expressions it read divide by something that is
+    not a non-zero constant (the step h, a mass, a coordinate): '; assumes: every denominator the spec writes
+    is non-zero: h, q', or '' when they divide by constants only. `to_poly` inverts a monomial and cancels it
+    (h/h = 1, q/q = 1), so the verdict is about the states and parameters where the expressions, as written,
+    have a value. A refuting point has every variable non-zero (`_nonzero_point`), and a monomial is the only
+    denominator `to_poly` accepts, so the point lies where they all do."""
+    dens = list(dict.fromkeys(d for e in exprs if e is not None for d in denominators(e)))
+    return f"; assumes: every denominator the spec writes is non-zero: {', '.join(dens)}" if dens else ""
+
+
 def judge_order(I: Integrator, c: VClaim) -> Result:
     if c.kind == "update_conserves_order_p":
         return judge_update_order(I, c)
@@ -526,6 +537,7 @@ def judge_order(I: Integrator, c: VClaim) -> Result:
         return res
     res.verdict, res.detail = order_verdict(c, coeffs, I.coords,
                                             "(1/h)·DEL + EL with q_j = q(t + (j-1)h)")
+    res.detail += on_the_domain([I.ld, I.lagrangian])
     res.seconds = time.monotonic() - t0
     return res
 
@@ -750,6 +762,7 @@ def judge_update_order(U: UpdateMap, c: VClaim) -> Result:
             res.detail = "outside v1: J(Φ(z)) − J(z) has negative powers of h"
         else:
             res.verdict, res.detail = order_verdict(c, coeffs, ["J"], "J(Φ(z)) − J(z)", lowest=1)
+            res.detail += on_the_domain([*U.phi, c.quantity])
     res.seconds = time.monotonic() - t0
     return res
 

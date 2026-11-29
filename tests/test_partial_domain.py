@@ -71,9 +71,6 @@ def test_a_cancelled_denominator_is_named_scalar_scheme():
     assert all(LINE + "uR" in r["assumptions"] for r in exact), [r["check"] for r in exact if LINE + "uR" not in r["assumptions"]]
 
 
-@pytest.mark.xfail(strict=True, reason="an update map whose step is written p_new*(q/q) keeps update_conserves_order_p "
-                   "VERIFIED with the same detail as without the factor: variational._p_inv_monomial inverts the "
-                   "monomial q and to_poly cancels it; the Result has no assumption about q")
 def test_a_cancelled_denominator_is_named_update_map():
     from physverify import variational as V
     spec = _json(UPDATE_MAP)
