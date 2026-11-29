@@ -219,6 +219,37 @@ plausible readings we rejected because they would have been wrong verdicts
 (Section~\ref{sec:outside}, ``Two readings that would have been wrong''), and the places where the
 checker corrected us (Section~\ref{sec:corrected}).
 
+\paragraph{Contributions.}
+\begin{itemize}
+\item A checker for claims about a scheme's update formula. A \V{} or \R{} verdict carries an exact
+  certificate, and a trusted relation table keeps a failed sufficient check from refuting and a passed
+  necessary check from verifying (Sections~\ref{sec:judge} and~\ref{sec:certs}).
+\item A Lean replay of the certificates. In the pinned run Lean accepts \rn{lean.pin.accepted} of
+  \rn{lean.pin.theorems} distinct theorems and finds \rn{lean.pin.false} false (Section~\ref{sec:certs}).
+\item Three blind sets of sentences from published sources, with expected values fixed before any run, and
+  the measurement reported above: the checker decides none of their clean sentences as printed
+  (Section~\ref{sec:outside}).
+\item A record of the places where the checker corrected us (Section~\ref{sec:corrected}).
+\end{itemize}
+
+\paragraph{What is not claimed.} We claim no accuracy on published sentences. With no sentence decided, the
+blind benchmarks say nothing yet about how often a decision would be right. The \rn{bench.wrong} wrong
+verdicts on our own benchmark are not an error rate on claims from published papers, because we wrote that
+benchmark. Not every \V{} is proved in Lean: a verdict rests on the kernel only if Lean replayed its
+certificate, and on exact Python otherwise. The theorems behind the table's rows are premises, and none of
+them is formalised by us. The scope is one space dimension: scalar conservation laws, plus $2\times2$
+systems for hyperbolicity, conservation, consistency and depth positivity (Section~\ref{sec:trust}).
+
+\paragraph{What is trusted.} Every verdict rests on a trusted base, which Section~\ref{sec:trust} and
+Figure~\ref{fig:trust} give in full. A verdict labelled ``proven (Lean)'' rests on the Lean kernel and
+Mathlib, and on the Python that writes the Lean statement from the spec (\code{lean\_cert.py}); a bug there
+could make Lean prove the wrong statement. A verdict labelled ``exact'' has not been replayed by Lean. It
+rests on the exact checks in \code{physverify/schemes/} (\code{checks.py}, \code{linear.py},
+\code{systems.py}, \code{limiters.py} and their sibling modules, on the normal form of \code{poly.py}),
+which run in Python \code{Fraction} arithmetic outside Lean. Every verdict, Lean-labelled or not, also rests
+on the relation table \code{claims.py}, on the theorems behind its rows, and on the person who chose the
+formal reading of the sentence. Nothing checks a reading except review.
+
 % ====================================================================================================
 \section{A worked example}\label{sec:example}
 
@@ -1534,7 +1565,23 @@ non-conservative schemes converge to wrong solutions, which our shock-speed stud
 for the quasilinear upwind scheme.
 
 % ====================================================================================================
-\section{Outlook}\label{sec:outlook}
+\section{Conclusions and outlook}\label{sec:outlook}
+
+We built a checker that returns a verdict on a claim about a numerical scheme, with an exact certificate for
+each \V{} and \R. On our own benchmark it decides \rn{bench.match} of \rn{bench.readings} readings correctly
+and \rn{bench.wrong} wrongly. We wrote that benchmark, so the number shows that the checks and the table are
+consistent with our reading of the literature. In the pinned Lean run the kernel accepts
+\rn{lean.pin.accepted} of the \rn{lean.pin.theorems} theorems the judge states and finds \rn{lean.pin.false}
+false, and \rn{benchlean.label} of the \rn{benchlean.decisive} decisive verdicts on our benchmark carry a
+Lean label. On the three blind sets the result is coverage. Of their \rn{heldout.clean.items},
+\rn{v2.clean.items} and \rn{v3.items} sentences from published sources, the checker could state
+\rn{heldout.clean.stated}, \rn{v2.clean.stated} and \rn{v3.new.stated}. At the level of the printed sentence
+it decided \rn{heldout.clean.decided}, \rn{posthoc.decided} and \rn{v3.new.decided} fields, and the checker's
+wrong verdicts number \rn{heldout.clean.wrong}, \rn{v2.clean.wrongchecker} and \rn{v3.new.wrong}. The second
+set's count of decided fields is under the narrowing rule we adopted after its frozen first score, which had
+\rn{v2.clean.match} matches on instances and \rn{v2.clean.wrong} wrong fields from one reading error
+(Section~\ref{sec:v2}). With nothing decided, accuracy on published sentences is still untested. The limits
+of Section~\ref{sec:trust} apply to every number in this paragraph. The rest of this section is outlook.
 
 \paragraph{Systems beyond $2\times2$.} Hyperbolicity is decided by the discriminant for $2\times2$
 systems only, and entropy stability is not ported to systems (it needs vector entropy variables and an
