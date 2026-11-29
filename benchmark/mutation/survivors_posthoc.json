@@ -227,7 +227,8 @@
   "why": "For 0 < cfl <= 1 the test of the coefficients on [0, cfl] is replaced by their value at 0. Run: central flux with forward Euler, cfl 1/2: ssp_linear is REFUTED in the original and VERIFIED in the mutant (the claim then reads INCONSISTENT because another check still refutes).",
   "slug": "ssp-583-const_plus1",
   "test_file": "test_narrowing.py",
-  "test": "tests/test_mutation_holes.py::test_hole[ssp-583-const_plus1]"
+  "test": "tests/test_mutation_holes.py::test_closed_hole[ssp-583-const_plus1]",
+  "closed_since": "tests/test_narrowing.py::test_mutation_central_flux_with_forward_euler_is_refuted_below_cfl_one"
  },
  "physverify/schemes/ssp.py:628:12:cmp_eq_ne": {
   "class": "hole",
@@ -235,7 +236,8 @@
   "why": "The search for a violation tests the growth of total variation for the wrong properties. Run: central flux, tvd, cfl 1/2: REFUTED in the original, UNKNOWN in the mutant; and for positivity a step that keeps positivity is REFUTED as 'TV grows' by the mutant (shown on an update that is not a consistent scheme).",
   "slug": "ssp-628-cmp_eq_ne",
   "test_file": "test_narrowing.py",
-  "test": "tests/test_mutation_holes.py::test_hole[ssp-628-cmp_eq_ne]"
+  "test": "tests/test_mutation_holes.py::test_closed_hole[ssp-628-cmp_eq_ne]",
+  "closed_since": "tests/test_narrowing.py::test_mutation_each_property_is_judged_by_its_own_violation"
  },
  "physverify/schemes/ssp.py:682:21:const_plus1": {
   "class": "hole",
@@ -243,7 +245,8 @@
   "why": "The count in the UNKNOWN message doubles: 'no violation among 1500 (state, nu) pairs' where 750 were tried (run). No verdict changes; the number the result states is false.",
   "slug": "ssp-682-const_plus1",
   "test_file": "test_narrowing.py",
-  "test": "tests/test_mutation_holes.py::test_hole[ssp-682-const_plus1]"
+  "test": "tests/test_mutation_holes.py::test_closed_hole[ssp-682-const_plus1]",
+  "closed_since": "tests/test_narrowing.py::test_mutation_failed_search_states_the_number_of_pairs_it_tried"
  },
  "physverify/schemes/ssp_class.py:150:17:const_plus1": {
   "class": "equivalent",
