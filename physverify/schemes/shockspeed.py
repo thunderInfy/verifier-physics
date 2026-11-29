@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from fractions import Fraction
 
+from ..defined import why_undefined
 from ..expr import intern, to_str, variables
 from . import checks, limiters, poly as P
 from .checks import NOT_APPLICABLE, UNKNOWN, VERIFIED, result
@@ -82,9 +83,12 @@ def flux_lipschitz(spec: dict) -> dict:
                           "three-point one, so no flux is recovered from it")
         what = ("three-point update H, so the flux F(a, b) = f(a) + (a - H(a, a, b))/lam it has if it is conservative "
                 "and consistent (every row using this check also requires those)")
-        bad = _lipschitz(intern(checks.pde_flux(spec)), {})
+        bad = why_undefined(checks.pde_flux(spec)) or _lipschitz(intern(checks.pde_flux(spec)), {})
         if bad:
             return result("flux_lipschitz", UNKNOWN, claim, f"the PDE flux is not covered by the rules at {bad!r}")
+    why = why_undefined(e)           # the rules pass any factor free of the states, 1/0 and 0^(-1) included
+    if why:
+        return result("flux_lipschitz", UNKNOWN, claim, f"the {what} is defined at no state ({why}); this decides nothing")
     bad = _lipschitz(intern(e), {})
     if bad:
         return result("flux_lipschitz", UNKNOWN, claim,
