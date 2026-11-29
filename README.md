@@ -817,6 +817,20 @@ the only one up to a constant. Square roots (so |u| = sqrt(u^2)) and division by
 as dt/dx are supported. Anything else (sin, division by a sum) gives `UNKNOWN`, and so does a
 non-zero normal form with no exact counterexample found.
 
+Denominators. A spec that divides by something identically zero (`1/(uL - uL)`) has a value at no
+state and is not judged: one `UNKNOWN` row, `defined` (tests/test_division_by_zero.py). A spec that
+divides by something that is 0 at some states only (`m^2/h`, `(uL - uR)/(2*lam)`, `1/uR`) is judged
+on the states where it is defined, and says so: every exact `VERIFIED` or `REFUTED` row, and every
+named claim it decides, carries `assumes: every denominator the spec writes is non-zero: ...` with
+the denominators named, because the normal form cancels a monomial denominator (`uR/uR` is 1 to
+it). A `REFUTED` row is kept only where the witness is known to lie where the spec is defined
+(consistency, stated identities; any check when the denominators are monomials in dt/dx and in
+variables the domain declares positive); otherwise it is `UNKNOWN` and says what was found. A
+grid study stops at a state where a written denominator is 0 and answers `UNKNOWN` ("the scheme is
+undefined at a state the study reaches"), and no study verdict rests on a NaN or an infinity
+(tests/test_partial_domain.py). The line names the denominators of the whole spec, and it does not
+see what is not written as a division (`log(u)` at `u <= 0`, a root of a negative number).
+
 ### Lean certificates for the exact scheme checks
 
 ```

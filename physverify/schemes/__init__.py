@@ -105,9 +105,10 @@ _AT_ZERO_CFL = re.compile(r"\b(?:nu|lam) = 0(?![\d./])")           # a witness p
 def partial_domain(spec: dict) -> tuple[list[str], list[str]]:
     """(the denominators the spec writes that are not non-zero constants, as text; those of them that may be 0
     at a state a refuting witness uses). The second list leaves out a denominator that is a monomial in
-    variables every witness search keeps non-zero: lam = dt/dx (> 0 in every search) and, for a system, the
-    variables its domain declares positive (h, g and their stencil copies). Anything else (a state variable,
-    a sum, something outside the fragment of `defined`) is on it."""
+    variables the witness searches keep non-zero: lam = dt/dx (taken to be > 0 at every witness; what backs
+    that is said in `_on_the_domain`) and, for a system, the variables its domain declares positive (h, g and
+    their stencil copies; the system searches draw them positive). Anything else (a state variable, a sum,
+    something outside the fragment of `defined`) is on it."""
     nodes: dict = {}
     for _, e in expressions(spec):
         for d in denominator_nodes(e):
