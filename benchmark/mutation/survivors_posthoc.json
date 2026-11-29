@@ -69,7 +69,8 @@
   "why": "The total change over a periodic state is returned with the wrong sign. Callers only test it for non-zero, so the verdict stays, but the REFUTED conservation result then states the change with the wrong sign in its text and witness (run: -1249/36 against 1249/36), a number that no longer replays.",
   "slug": "checks-145-arith_add_sub",
   "test_file": "test_stated_identity.py",
-  "test": "tests/test_mutation_holes.py::test_hole[checks-145-arith_add_sub]"
+  "test": "tests/test_mutation_holes.py::test_closed_hole[checks-145-arith_add_sub]",
+  "closed_since": "tests/test_stated_identity.py::test_mutation_stated_total_change_has_the_right_sign"
  },
  "physverify/schemes/checks.py:564:31:bool_or_and": {
   "class": "hole",

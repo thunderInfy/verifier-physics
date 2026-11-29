@@ -91,3 +91,22 @@ def test_missing_block_is_not_applicable():
     spec = load(S / "entropy-pair-burgers.json")
     del spec["claims"]["stated_identity"]
     assert identity.stated_identity(spec)["status"] == checks.NOT_APPLICABLE
+
+
+def test_mutation_stated_total_change_has_the_right_sign():
+    """Exact witness for a hole of the mutation run (benchmark/mutation/survivors_posthoc.json, post hoc). It
+    tests checks.periodic_change and the number a REFUTED conservation result states; it sits here because
+    this is the cheapest file that runs that line. The update u0 + lam*um1 adds lam*u_{i-1} to cell i, so on a
+    periodic grid the total changes by lam * sum(u). Derived: state (1, 2, 3), lam = 1/2 gives +3, and (-1, 0)
+    with lam = 2 gives -2. The update is not in flux form, so conservation is REFUTED, and the `sum_change` it
+    states must be lam * sum(state) for the state and lam it reports, sign included."""
+    from physverify.expr import parse
+    from physverify.schemes import poly
+    H = poly.from_expr(parse("u0 + lam*um1"))
+    assert checks.periodic_change(H, [Fraction(1), Fraction(2), Fraction(3)], Fraction(1, 2)) == 3
+    assert checks.periodic_change(H, [Fraction(-1), Fraction(0)], Fraction(2)) == -2
+    r = checks.conservation({"name": "source term", "pde": {"flux": "u"}, "scheme": {"update": "u0 + lam*um1"}})
+    w = r["witness"]
+    assert r["status"] == checks.REFUTED
+    total = Fraction(w["lam"]) * sum(Fraction(x) for x in w["state"])
+    assert Fraction(w["sum_change"]) == total != 0 and f"total changes by {total} " in r["detail"]
