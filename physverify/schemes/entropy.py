@@ -24,6 +24,7 @@ from fractions import Fraction
 
 import numpy as np
 
+from ..defined import denominators
 from ..expr import parse
 from . import checks, poly as P
 from .convergence import (EMPIRICAL, NOT_REFUTED, REFUTED_EMPIRICALLY, UNKNOWN, UndefinedState, _steps, evaluator,
@@ -84,6 +85,11 @@ def study(spec: dict, grids=GRIDS) -> dict:
         burgers = False
     if not burgers:
         return checks.result("entropy_rarefaction", UNKNOWN, claim, "the exact fan is only implemented for Burgers' u^2/2")
+    dens = denominators(checks.pde_flux(spec))
+    if dens:                                  # (u^2/2)*(u/u) normalises to u^2/2 and has no value at u = 0
+        return checks.result("entropy_rarefaction", UNKNOWN, claim, "the exact fan is only implemented for Burgers' "
+                             f"u^2/2, defined at every state; this flux divides by {', '.join(dens)}, and the fan "
+                             "may pass through a state where it has no value")
     H = checks.update(spec)
     table, statuses, details = [], [], []
     for k in c["cases"]:
