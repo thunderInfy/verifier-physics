@@ -173,3 +173,62 @@ def test_bad_specs_are_unknown():
     for bad in ({**rec, "theta": ["2"]}, {**rec, "extrema_over": ["1"]}, {**rec, "degree": -1}):
         assert LIM.check_claim(bad, {"claim": "limiter_accuracy"})["verdict"] == "UNKNOWN"
     assert LIM.check_claim(rec, {"claim": "limiter_bounds"})["verdict"] == "UNKNOWN"  # no `on`
+
+
+# ---- exact witnesses for holes found by the mutation run (benchmark/mutation/survivors_posthoc.json, post hoc).
+# Each expected verdict is derived by hand in the docstring and the datum is re-evaluated with this file's own
+# `limit` and `ev`, not copied from the checker's output.
+
+def test_mutation_unknown_or_missing_theta_term_is_a_bad_spec():
+    """theta is a non-empty list of terms from "1", "upper", "lower" (the spec format). A list with another term,
+    or the empty list, names no limiter, so no claim about it has a verdict: UNKNOWN, bad spec. In particular
+    ["upper", "lower", "typo"] must not be read as ["upper", "lower"], for which bounds on the cell are VERIFIED.
+    Expected value: from the spec format, not from a run."""
+    rec = {"degree": 2, "extrema_over": "cell"}
+    for theta in (["upper", "lower", "typo"], []):
+        r = LIM.check_claim({**rec, "theta": theta}, {"claim": "limiter_bounds", "on": "cell"})
+        assert r["verdict"] == "UNKNOWN" and r["reason"].startswith("bad spec: theta"), theta
+    assert LIM.check_claim({**rec, "theta": ["upper", "lower"]}, {"claim": "limiter_bounds", "on": "cell"})["verdict"] == "VERIFIED"
+
+
+def test_mutation_degree_one_bounds_off_the_extrema_set_are_refuted():
+    """Degree 1, extrema over {0}, both ratio terms, bounds claimed on the whole cell. Derived: p = y has average
+    0 = p(0), so M_x = m_x = c = 0, both ratio terms have a zero denominator and are left out, theta = 1, p~ = p.
+    With m = M = 0 (so c is in [m, M]) p~(1/2) = 1/2 > M: the claim is false, REFUTED; and {0} does not dominate
+    the cell at degree 1. At degree 0, p is the constant c, p~ = c is in [m, M] everywhere: VERIFIED for any `on`."""
+    rec = {"degree": 1, "theta": ["upper", "lower"], "extrema_over": ["0"]}
+    scaled, shift, th, c = limit(rec, [F(0), F(1)], F(0), F(0))
+    assert (th, c) == (1, 0) and ev(scaled, H) + shift == H > 0     # the datum breaks the claim at y = 1/2
+    assert LIM.check_claim(rec, {"claim": "limiter_bounds", "on": "cell"})["verdict"] == "REFUTED"
+    assert not LIM.dominated("cell", [F(0)], 1)
+    assert LIM.check_claim({**rec, "degree": 0}, {"claim": "limiter_bounds", "on": ["1/4"]})["verdict"] == "VERIFIED"
+    assert LIM.dominated([F(1, 4)], [F(0)], 0)
+
+
+def test_mutation_bounds_at_minus_one_third_between_extrema_points_are_refuted():
+    """Degree 2, extrema over {-1/2, -1/4, 0, 1/4, 1/2}, both ratio terms, bounds claimed at y = -1/3 (not in the
+    set). Derived: p = -(y + 1/3)^2 = -1/9 - 2y/3 - y^2 has average -1/9 - 1/12 = -7/36 and the values
+    -1/36, -1/144, -1/9, -49/144, -25/36 on the set, so M_x = -1/144, m_x = -25/36. With M = M_x and m = m_x both
+    ratios are 1, theta = 1, p~ = p, and p~(-1/3) = 0 > M = -1/144: the claim is false, REFUTED."""
+    S = ["-1/2", "-1/4", "0", "1/4", "1/2"]
+    rec = {"degree": 2, "theta": ["upper", "lower"], "extrema_over": S}
+    p, m, M = [F(-1, 9), F(-2, 3), F(-1)], F(-25, 36), F(-1, 144)
+    assert avg(p) == F(-7, 36) and extrema(p, S) == (M, m)
+    scaled, shift, th, c = limit(rec, p, m, M)
+    assert th == 1 and m <= c <= M and ev(scaled, F(-1, 3)) + shift == 0 > M
+    assert LIM.check_claim(rec, {"claim": "limiter_bounds", "on": ["-1/3"]})["verdict"] == "REFUTED"
+
+
+def test_mutation_accuracy_with_two_extrema_points_and_no_term_one_is_refuted():
+    """Degree 1, extrema over {1/4, 1/2}, theta = min(upper, lower) without the term 1. Derived: p = -y has
+    c = average = 0, M_x = p(1/4) = -1/4, m_x = p(1/2) = -1/2. With m = -1, M = 1/2: m <= p <= M on the whole cell
+    (p is in [-1/2, 1/2]), so the overshoot d is 0; upper = (1/2)/(1/4) = 2, lower = 1/(1/2) = 2, theta = 2 and
+    p~ = -2y != p. No C has max |p~ - p| = 1/2 <= C * 0: the accuracy claim is false, REFUTED. (Here the average is
+    2 p(1/4) - p(1/2), one weight negative: the branch of the refutation search that no other test reaches.)"""
+    rec = {"degree": 1, "theta": ["upper", "lower"], "extrema_over": ["1/4", "1/2"]}
+    p, m, M = [F(0), F(-1)], F(-1), H
+    scaled, shift, th, c = limit(rec, p, m, M)
+    assert (th, c) == (2, 0) and all(m <= ev(p, y) <= M for y in (-H, H))        # p is linear: the ends suffice
+    assert abs(ev(scaled, H) + shift - ev(p, H)) == H
+    r = LIM.check_claim(rec, {"claim": "limiter_accuracy"})
+    assert r["verdict"] == "REFUTED" and r["witness"]["overshoot"] == "0" and F(r["witness"]["theta"]) != 1

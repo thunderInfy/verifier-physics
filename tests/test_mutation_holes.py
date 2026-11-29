@@ -52,10 +52,11 @@ class StillOpen(Exception):
     """No test of the named file fails with the mutant applied."""
 
 
-def suite_fails_with(ident: str, test_file: str, tmp_path: Path, mutate: bool = True) -> bool:
-    """Whether `tests/<test_file>` fails when the module of the mutant `ident` is imported with the mutant's line
-    (with `mutate=False`: with its own source, through the same hook). The line is found by its text (the file
-    may have changed since the sample was drawn); the test is skipped if that text is no longer there exactly once."""
+def suite_fails_with(ident: str, target: str, tmp_path: Path, mutate: bool = True) -> bool:
+    """Whether `target` (a file of tests/, or one test of it as `tests/<file>::<test>`) fails when the module of the
+    mutant `ident` is imported with the mutant's line (with `mutate=False`: with its own source, through the same
+    hook). The line is found by its text (the file may have changed since the sample was drawn); the test is
+    skipped if that text is no longer there exactly once."""
     path, rec = ident.rsplit(":", 3)[0], ROWS[ident]
     lines = (ROOT / path).read_text().split("\n")
     at = [n for n, line in enumerate(lines) if line.strip() == rec["orig"]]
@@ -66,7 +67,7 @@ def suite_fails_with(ident: str, test_file: str, tmp_path: Path, mutate: bool = 
         lines[at[0]] = line[:len(line) - len(line.lstrip())] + rec["mut"]
     (tmp_path / "mutant.py").write_text("\n".join(lines))
     run = subprocess.run([sys.executable, "-c", RUNNER, path[:-3].replace("/", "."), str(ROOT / path), str(tmp_path / "mutant.py"),
-                          "-x", "-q", "-p", "no:cacheprovider", f"tests/{test_file}"],
+                          "-x", "-q", "-p", "no:cacheprovider", target if "::" in target else f"tests/{target}"],
                          cwd=ROOT, capture_output=True, text=True, timeout=1800,
                          env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONHASHSEED": "0"})
     if run.returncode not in (0, 1, 2):          # 1: a test failed; 2: a test file failed at collection
@@ -91,9 +92,22 @@ def test_every_hole_has_its_test_here():
 
 @pytest.mark.parametrize("ident", [pytest.param(i, id=h["slug"]) for i, h in CLOSED.items()])
 def test_closed_hole(ident, tmp_path):
-    """A hole of the run's commit that a test added to the named file since then catches: it stays caught."""
-    assert suite_fails_with(ident, CLOSED[ident]["test_file"], tmp_path)
+    """A hole of the run's commit that a test added to the named file since then catches: it stays caught. Only
+    that one test (`closed_since`) is run with the mutant applied, not its whole file: it is the test that closes
+    the hole, and running one test keeps this file fast. `test_closing_tests_pass_on_the_real_code` is the other
+    half: the same tests pass without a mutant, so a failure here is the mutant's doing."""
     assert (ROOT / CLOSED[ident]["closed_since"].split("::")[0]).name == CLOSED[ident]["test_file"]
+    assert suite_fails_with(ident, CLOSED[ident]["closed_since"], tmp_path)
+
+
+def test_closing_tests_pass_on_the_real_code():
+    """Every `closed_since` test exists and passes on the unmutated code (one child process for all of them), so
+    `test_closed_hole` cannot pass because a closing test is broken or was renamed away (pytest exits 4 on an id
+    that matches nothing, which fails here)."""
+    ids = sorted({h["closed_since"] for h in CLOSED.values()})
+    run = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *ids], cwd=ROOT, capture_output=True,
+                         text=True, timeout=1800, env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONHASHSEED": "0"})
+    assert run.returncode == 0, run.stdout[-3000:] + run.stderr[-2000:]
 
 
 @pytest.mark.parametrize("ident", [pytest.param(i, id=h["slug"]) for i, h in OPEN.items()])

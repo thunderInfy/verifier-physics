@@ -20,7 +20,8 @@
   "why": "The validation of the limiter's term list is switched off: an unknown term or an empty list is accepted and silently ignored. Run: theta = ['upper', 'lower', 'typo'] with a bounds claim on the cell is UNKNOWN (bad spec) in the original and VERIFIED in the mutant.",
   "slug": "limiter-167-bool_or_and",
   "test_file": "test_scaling_limiter.py",
-  "test": "tests/test_mutation_holes.py::test_hole[limiter-167-bool_or_and]"
+  "test": "tests/test_mutation_holes.py::test_closed_hole[limiter-167-bool_or_and]",
+  "closed_since": "tests/test_scaling_limiter.py::test_mutation_unknown_or_missing_theta_term_is_a_bad_spec"
  },
  "physverify/limiter.py:201:59:const_minus1": {
   "class": "hole",
@@ -28,7 +29,8 @@
   "why": "One of the trial polynomials of the refutation search peaks at -1/2 instead of -1/3. Run: degree 2, extrema over {-1/2, -1/4, 0, 1/4, 1/2}, bounds claimed at the point -1/3: REFUTED in the original, UNKNOWN in the mutant. A found refutation is still exact.",
   "slug": "limiter-201-const_minus1",
   "test_file": "test_scaling_limiter.py",
-  "test": "tests/test_mutation_holes.py::test_hole[limiter-201-const_minus1]"
+  "test": "tests/test_mutation_holes.py::test_closed_hole[limiter-201-const_minus1]",
+  "closed_since": "tests/test_scaling_limiter.py::test_mutation_bounds_at_minus_one_third_between_extrema_points_are_refuted"
  },
  "physverify/limiter.py:211:14:const_minus1": {
   "class": "equivalent",
@@ -41,7 +43,8 @@
   "why": "`dominated` returns True for every degree-1 spec without looking at where the bounds are claimed. Run: degree 1, extrema over {0}, bounds claimed on the whole cell: REFUTED in the original, VERIFIED in the mutant (and degree 0 goes from VERIFIED to UNKNOWN).",
   "slug": "limiter-264-const_plus1",
   "test_file": "test_scaling_limiter.py",
-  "test": "tests/test_mutation_holes.py::test_hole[limiter-264-const_plus1]"
+  "test": "tests/test_mutation_holes.py::test_closed_hole[limiter-264-const_plus1]",
+  "closed_since": "tests/test_scaling_limiter.py::test_mutation_degree_one_bounds_off_the_extrema_set_are_refuted"
  },
  "physverify/limiter.py:415:41:const_minus1": {
   "class": "hole",
@@ -49,7 +52,8 @@
   "why": "Never executed by a test, but reachable: the accuracy claim with extrema over two points. Run: extrema over {1/4, 1/2}: REFUTED in the original; the mutant divides by zero and the exception leaves check_claim.",
   "slug": "limiter-415-const_minus1",
   "test_file": "test_scaling_limiter.py",
-  "test": "tests/test_mutation_holes.py::test_hole[limiter-415-const_minus1]"
+  "test": "tests/test_mutation_holes.py::test_closed_hole[limiter-415-const_minus1]",
+  "closed_since": "tests/test_scaling_limiter.py::test_mutation_accuracy_with_two_extrema_points_and_no_term_one_is_refuted"
  },
  "physverify/reconstruction.py:727:58:bool_or_and": {
   "class": "hole",
