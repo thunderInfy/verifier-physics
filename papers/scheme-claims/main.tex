@@ -770,9 +770,11 @@ Every number above is pinned at \code{\rn{lean.pin.keycommit}} (\code{lean\_meas
 the held-out verdicts were scored, and the Lean labels in our tables hold there. On main both failures were fixed in the planner (a tactic chain that
 survives an early-closed goal; superbee's TVD case splits run without the earlier hypotheses in context), and
 the run at \code{\rn{lean.fixed.commit}} accepts \rn{lean.fixed.accepted} of \rn{lean.fixed.theorems}.
-After the SSP (strong-stability-preserving time stepping) and Harten class kinds (Section~\ref{sec:posthoc}) were added we re-measured on main:
-\code{lean\_measured\_\rn{lean.main.commit}.json}, run on \rn{lean.main.measured}
-on the same machine (\rn{lean.main.machine}), has
+After the SSP (strong-stability-preserving time stepping) and Harten class kinds (Section~\ref{sec:posthoc}) were added we re-measured on main at
+\code{\rn{lean.main.measured.commit}} (\code{lean\_measured\_\rn{lean.main.carried.from}.json}, run on \rn{lean.main.measured}
+on the same machine (\rn{lean.main.machine})). The store for the current main,
+\code{lean\_measured\_\rn{lean.main.commit}.json}, is carried from it: theorem texts identical to that run; not
+re-run. It has
 \rn{lean.main.specs} specs, \rn{lean.main.theorems} distinct theorems,
 \rn{lean.main.accepted} accepted, and
 \rn{lean.main.registry} meaning theorems of the claim-kind registry (Appendix~\ref{app:glossary}) on the standard
@@ -1305,7 +1307,8 @@ stated readings: \rn{v3.compared}; kernel-checked among them at the pin: \rn{v3.
 the checker also states the class claim for this spec in Lean, with the spec's conditions as hypotheses, and
 proves it through the class theorem with the certificate's multipliers written out: for each inequality Lean
 checks one identity in those multipliers. Python still finds the certificate and reads the conditions from the
-spec. In the measured run on main (\code{lean\_measured\_\rn{lean.main.commit}.json}) Lean accepts that theorem
+spec. In the run measured on main at \code{\rn{lean.main.measured.commit}} (carried unchanged into
+\code{lean\_measured\_\rn{lean.main.commit}.json}) Lean accepts that theorem
 on the standard axioms; kernel-checked there: \rn{v3.lean.kernel} of \rn{v3.compared}. The scores above and the
 verdict files of the scored run are unchanged.\repro{tests/test_paper_numbers.py::test_v3_class_instance_is_replayed_in_lean_on_main_not_at_the_pin}
 
@@ -1759,7 +1762,8 @@ a preregistered policy for reading sentences about a class of schemes, developed
 the agreement of two readers measured on them before any claim kind is built. Third, a Lean
 replay of the class instances, so that the step from a spec's conditions to the hypotheses of the class
 theorem is kernel-checked and not exact Python. This step is now done for \code{tvd\_monotone\_class}: in
-the measured run on main (\code{lean\_measured\_\rn{lean.main.commit}.json}) Lean accepts the class claim
+the run measured on main at \code{\rn{lean.main.measured.commit}} (carried unchanged into
+\code{lean\_measured\_\rn{lean.main.commit}.json}) Lean accepts the class claim
 for the class spec of the readings of outside set 3 (Section~\ref{sec:v3}). It is not done for
 \code{tvd\_limiter\_class}. That kind decides by Sturm counts, and a Sturm count cannot be replayed as an
 identity, so its replay needs Bernstein certificates. Fourth, further class kinds, built to the policy. Only then is
@@ -1805,9 +1809,10 @@ checker returns.
 ``(see text)'' marks a sentence whose numbers all come from one target. The numbers are computed
 by the checker of current main from the benchmark records and the measured Lean runs (the files under
 \code{benchmark/scheme-claims/}, \code{benchmark/outside/} and \code{benchmark/outside\_v2/}, the items,
-readings, verdict files and sensitivity rules of \code{benchmark/outside\_v3/}, and two measured Lean runs:
-\code{lean\_measured\_\rn{lean.pin.keycommit}.json} for the pinned numbers and
-\code{lean\_measured\_\rn{lean.main.commit}.json} for the sentences about main) as of commit \code{\rn{data.commit}}, the last commit that changed
+readings, verdict files and sensitivity rules of \code{benchmark/outside\_v3/}, and two Lean stores:
+\code{lean\_measured\_\rn{lean.pin.keycommit}.json}, a measured run, for the pinned numbers and
+\code{lean\_measured\_\rn{lean.main.commit}.json} for the sentences about main, carried from the run at
+\code{\rn{lean.main.measured.commit}}: theorem texts identical to that run; not re-run) as of commit \code{\rn{data.commit}}, the last commit that changed
 them. Two more files are read and are not in that list: \code{lean\_measured\_\rn{lean.fixed.commit}.json}, the
 run that first accepted the two failed proofs of the pinned run, and the freeze record of
 \code{benchmark/outside\_v4/}. The merge gate is

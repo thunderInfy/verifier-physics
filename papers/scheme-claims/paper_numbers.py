@@ -1598,10 +1598,10 @@ NUMBERS = {
 NUMBERS_TEX = HERE / "numbers.tex"
 
 
-# Generated for a sentence the paper does not have yet ("theorem texts identical to the run measured at <commit>; not
-# re-run", for a MAIN_STORE that was carried): defined in numbers.tex, used by no \rn. The test that every key is
-# printed excepts exactly these, so the list has to shrink when the sentence is written.
-NOT_YET_PRINTED = ("lean.main.measured.commit", "lean.main.carried.from")
+# Keys generated for a sentence the paper does not have yet: defined in numbers.tex, used by no \rn. The test that
+# every key is printed excepts exactly these, so the list has to shrink when the sentence is written. Empty now:
+# the two keys of a carried MAIN_STORE (lean.main.measured.commit, lean.main.carried.from) are printed.
+NOT_YET_PRINTED = ()
 
 
 def _value(key: str, output: dict) -> str:

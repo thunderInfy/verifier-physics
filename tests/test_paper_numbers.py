@@ -88,13 +88,15 @@ def test_no_number_is_typed_into_an_rn():
 def test_every_rn_key_is_one_paper_numbers_defines():
     """Every key an \\rn uses is an entry of paper_numbers.NUMBERS (and numbers.tex defines it); every entry is
     used, so the table holds nothing the paper does not print, except the keys paper_numbers.NOT_YET_PRINTED
-    names (generated for a sentence still to be written: where the main store's theorems were measured when the
-    store was carried). Exactly those are unused: writing the sentence means removing them from that list."""
+    names (generated for a sentence still to be written). Exactly those are unused: writing the sentence means
+    removing them from that list. The list is empty now: the paper prints where the main store's theorems were
+    measured and which store it was carried from."""
     pn = _paper_numbers()
     used = set(_rn_keys())
     assert not used - set(pn.NUMBERS), sorted(used - set(pn.NUMBERS))
     assert set(pn.NUMBERS) - used == set(pn.NOT_YET_PRINTED), sorted(set(pn.NUMBERS) - used)
-    assert set(pn.NOT_YET_PRINTED) == {"lean.main.measured.commit", "lean.main.carried.from"}
+    assert set(pn.NOT_YET_PRINTED) == set()
+    assert {"lean.main.measured.commit", "lean.main.carried.from"} <= used
     defined = re.findall(r"^\\pnset\{([^}]+)\}", (PAPER / "numbers.tex").read_text(), re.M)
     assert defined == list(pn.NUMBERS), "numbers.tex is not NUMBERS: " + HINT
 
