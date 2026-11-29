@@ -5,13 +5,21 @@ studies (`convergence.py`, `shock.py`, `entropy.py`) that the spec asks for. It 
 {"checks": [raw result dicts], "claims": [one verdict per named claim]}. The spec declares its
 named claims (`named_claims`); the trusted table in `claims.py` decides what each check result
 means for them.
+
+A spec that writes an expression which divides by something identically zero (1/(uL - uL), 0^(-1)) is
+not judged: such an expression has a value at no state. `check` then returns one UNKNOWN row (`defined`,
+naming the field and the subexpression) and UNKNOWN for every named claim (`undefined`, below).
 """
 
 from __future__ import annotations
 
 import json
+import re
+from fractions import Fraction
 from pathlib import Path
 
+from ..defined import why_undefined
+from ..expr import lit, parse, substitute
 from . import checks, claims, convergence, entropy, fixedjump, identity, limiters, linear, shock, shockspeed, ssp, systems
 from . import harten_class, ssp_class
 
@@ -23,9 +31,53 @@ def load(path) -> dict:
     return json.loads(Path(path).read_text())
 
 
+_RELATION = re.compile(r"<=|>=|!=|<|>|=")
+
+
+def undefined(spec: dict) -> list[str]:
+    """Why the spec cannot be judged at all: every expression it writes (in pde, scheme, claims or params) that
+    divides by something identically zero (`defined.why_undefined`), as 'where: why'. Such an expression has a
+    value at no state. The exact checks answer UNKNOWN for it one by one, but the grid studies would run it in
+    floating point, where 1/(1/0) is 0 and 1/0 an exception; so `check` asks here first, of every string of the
+    spec that parses as an expression (the two sides of a condition 'lhs <= rhs' apart), with the spec's
+    params put in. A string that is no expression (a method name, an interval) is not our business here."""
+    params, out = {}, []
+    for k, v in spec.get("params", {}).items():
+        try:
+            params[k] = lit(Fraction(v))
+        except (ValueError, ZeroDivisionError) as ex:
+            out.append(f"params.{k}: {v!r} is not a number ({ex})")
+
+    def walk(x, where):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                walk(v, f"{where}.{k}")
+        elif isinstance(x, (list, tuple)):
+            for i, v in enumerate(x):
+                walk(v, f"{where}[{i}]")
+        elif isinstance(x, str):
+            for part in _RELATION.split(x):
+                try:
+                    e = substitute(parse(part), params)
+                except Exception:                        # noqa: BLE001 (not an expression)
+                    continue
+                why = why_undefined(e)
+                if why:
+                    out.append(f"{where}: {why}")
+    for key in ("pde", "scheme", "claims"):
+        walk(spec.get(key, {}), key)
+    return out
+
+
 def check(spec: dict, shock_grids=shock.GRIDS, rarefaction_grids=entropy.GRIDS) -> dict:
     names = spec.get("named_claims", [])
     claims.validate(names)
+    why = undefined(spec)
+    if why:                                               # defined at no state: nothing is run, nothing is decided
+        row = checks.result("defined", checks.UNKNOWN, "every expression of the spec is defined at some state",
+                            "; ".join(why))
+        return {"checks": [row], "claims": [{**v, "detail": "not judged: " + row["detail"]}
+                                            for v in claims.judge(names, [row])]}
     if names and set(names) <= set(CLASS_ONLY):          # claims about a class (coefficients, fluxes, limiters): no scheme
         out = [f(spec) for n, f in CLASS_ONLY.items() if n in names]
         return {"checks": out, "claims": claims.judge(names, out)}
