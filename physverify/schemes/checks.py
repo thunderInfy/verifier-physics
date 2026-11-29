@@ -417,25 +417,28 @@ def entropy_stability(spec: dict) -> dict:
                             "psi = v*f - q": P.show(psi), "q' - eta'*f'": "0"},
            "F_star = [psi]/[v]": P.show(Fstar), "Q": P.show(Q)}
     cons = _cfl_atoms(spec)
-    D = P.divide_difference(Q, "uL", "uR", 2)
-    cert = None if D is None else certify_nonneg(D, cons)
-    if cert:
-        wit.update({"D = Q/(uR - uL)^2": P.show(D), "certificate": cert})
-        return _entropy_result(VERIFIED, claim, "Q = (uR - uL)^2 * D with D >= 0 (certificate below)", wit, assumptions)
-    rows, failed = [], []
-    for Fc, atoms in cells:
-        Qc = P.scale(P.mul(jv, P.add(Fc, Fstar, -1)), -1)
-        Dc = P.divide_difference(Qc, "uL", "uR", 2)
-        target = Dc if Dc is not None else Qc
-        c = certify_nonneg(target, atoms + cons)
-        row = {"cell": [_show_atom(a) for a in atoms + cons], "F": P.show(Fc), "Q": P.show(Qc)}
-        if Dc is not None:
-            row["D = Q/(uR - uL)^2"] = P.show(Dc)
-        else:
-            row["certified"] = "Q itself (not divisible by (uR - uL)^2 on this cell)"
-        rows.append({**row, "certificate": c or "none found"})
-        if c is None:
-            failed.append(len(rows) - 1)
+    try:        # divide_difference puts uR = uL + h into Q: a flux with 1/uR is then outside the fragment
+        D = P.divide_difference(Q, "uL", "uR", 2)
+        cert = None if D is None else certify_nonneg(D, cons)
+        if cert:
+            wit.update({"D = Q/(uR - uL)^2": P.show(D), "certificate": cert})
+            return _entropy_result(VERIFIED, claim, "Q = (uR - uL)^2 * D with D >= 0 (certificate below)", wit, assumptions)
+        rows, failed = [], []
+        for Fc, atoms in cells:
+            Qc = P.scale(P.mul(jv, P.add(Fc, Fstar, -1)), -1)
+            Dc = P.divide_difference(Qc, "uL", "uR", 2)
+            target = Dc if Dc is not None else Qc
+            c = certify_nonneg(target, atoms + cons)
+            row = {"cell": [_show_atom(a) for a in atoms + cons], "F": P.show(Fc), "Q": P.show(Qc)}
+            if Dc is not None:
+                row["D = Q/(uR - uL)^2"] = P.show(Dc)
+            else:
+                row["certified"] = "Q itself (not divisible by (uR - uL)^2 on this cell)"
+            rows.append({**row, "certificate": c or "none found"})
+            if c is None:
+                failed.append(len(rows) - 1)
+    except P.Undecided as ex:
+        return result("entropy_stability", UNKNOWN, claim, str(ex), wit, assumptions)
     wit["cells"] = rows
     if not failed:
         return _entropy_result(VERIFIED, claim, f"Q >= 0 certified on each of {len(rows)} sign cells (they cover the plane)",
@@ -446,7 +449,10 @@ def entropy_stability(spec: dict) -> dict:
     for pt in pts:
         if pt["lam"] == 0 or any(P.evaluate(a, pt) < 0 for a in cons):
             continue
-        val = P.evaluate(Q, pt)
+        try:
+            val = P.evaluate(Q, pt)
+        except ZeroDivisionError:              # the flux divides by 0 at this point: it is no state of the scheme
+            continue
         if val is not None and val < 0:
             pt = {k: v for k, v in pt.items() if k != "lam" or "lam" in P.variables(Q)}
             wit["counterexample"] = {"point": _fmt(pt), "Q": str(val), "F": str(P.evaluate(F, pt)),

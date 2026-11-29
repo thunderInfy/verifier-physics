@@ -95,9 +95,6 @@ def test_no_crash_truncation_smooth_data():
     assert _row(rep, "truncation_smooth_data")["status"] == "UNKNOWN"
 
 
-@pytest.mark.xfail(strict=True, raises=Exception, reason="schemes.check raises poly.Undecided('division by a sum is "
-                   "outside the polynomial fragment') from checks.entropy_stability: divide_difference(Q, 'uL', "
-                   "'uR', 2) substitutes uR = uL + h into 1/uR after the try block has ended")
 def test_no_crash_entropy_stability():
     from physverify import schemes
     rep = schemes.check(probed(BURGERS, FLUX, plus("1/uR")))
