@@ -210,8 +210,8 @@ outside set 1 (development half), which we tuned on, as the last row.\repro{pape
 \begin{figure}[ht]\centering
 \input{funnel_figure.tex}
 \caption{From sentences to matches, per outside set: each row is one set or one scoring of it, and each
-column is a count that can only shrink from left to right. The reader should see that few sentences of the
-blind rows are stated, and that under the narrowing rule none of them is decided. \emph{Stated}: sentences for which the reader wrote a
+column is a count that can only shrink from left to right. Few sentences in the blind rows are stated, and
+under the narrowing rule none is decided. \emph{Stated}: sentences for which the reader wrote a
 formal reading. \emph{Fields decided}: expected values (TRUE or FALSE; each sentence has two, alone and with
 hypotheses) on which the checker's verdict is decisive; \emph{matched}: those that agree with the expected
 value. The bar under each count shows it as a share of the sentences (first two columns) or of two fields per
@@ -243,8 +243,9 @@ We also report two in-sample numbers, and label them as such. On outside set 1 (
 decides
 \rn{dev.decided} of \rn{dev.readings} readings, none wrongly.
 We changed the checker after seeing these sentences, so this number measures fit, not prediction; before
-tuning it could state \rn{dev.first.stated} of the \rn{dev.items} sentences. On our benchmark there
-are \rn{bench.wrong} wrong verdicts among \rn{bench.readings} readings; since we wrote it, that number
+tuning it could state \rn{dev.first.stated} of the \rn{dev.items} sentences. Our benchmark has
+\rn{bench.readings} readings, of which \rn{bench.scored} are scored (the other one is a reading whose truth is
+unsettled), and there are \rn{bench.wrong} wrong verdicts among the scored ones; since we wrote it, that number
 shows less than it seems (Section~\ref{sec:trust}). The most useful in-sample finding is the pair of
 plausible readings we rejected because they would have been wrong verdicts
 (Section~\ref{sec:outside}, ``Two readings that would have been wrong''), and the places where the
@@ -364,7 +365,8 @@ sentence at $c = 1$, with the label ``exact''.\repro{paper_numbers.py::rusanov_c
 
 Verdicts are written in capitals. \V{} and \R{} are exact: each rests on an identity or a counterexample in
 rational arithmetic. The other verdicts decide less: \RE{} is a refutation by a float64 study, \NR{} says only
-that a test the claim has to pass was passed, \U{} means undecided, and the benchmarks add \UF{} for a sentence
+that a test the claim has to pass was passed, or that a numerical study found nothing against it, \U{} means
+undecided, and the benchmarks add \UF{} for a sentence
 no claim kind expresses (Appendix~\ref{app:glossary} lists them).
 
 \paragraph{The Lean replay of the refutation.} The refutation is a concrete statement: two rational states and a
@@ -529,10 +531,17 @@ A ``verified'' from an empirical check is downgraded to ``not refuted''. \U{} an
 Over all rows for one claim, any refutation refutes and any verification verifies. If both happen the
 verdict is \IC. That means a bug in a check, a spec or the table, never a result about the physics: the
 command line exits with code 3 and the tests fail.\repro{tests/test_schemes.py::test_contradictory_evidence_is_inconsistent_and_loud}
-The verdicts form a small lattice:
-\begin{center}\small
-\V, \R{} (exact) \qquad \NR, \RE{} (empirical) \qquad \U \qquad \IC.
-\end{center}
+The verdicts, as a list:
+\begin{itemize}
+\item \V{} and \R: exact, from an identity or an exact counterexample;
+\item \RE: a refutation by an empirical check;
+\item \NR: no row verifies or refutes, and some check has passed without proving the claim. That check is the
+  check of a \NEC{} row, exact or empirical, which the claim requires, or an empirical check that passed under
+  another relation. The verdict carries the label ``empirical'' in every case, also when the check that passed
+  was exact;\repro{tests/test_paper_numbers.py::test_not_refuted_is_a_passed_necessary_check_or_an_empirical_pass}
+\item \U: nothing bears on the claim either way;
+\item \IC: a bug, as above.
+\end{itemize}
 Our benchmark adds \UF{} for readings no named claim expresses.
 
 \paragraph{Preconditions.} The Crandall--Majda row for \code{selects\_entropy\_solution} requires
@@ -887,7 +896,7 @@ schemes for conservation laws; the full list is in \code{SOURCES.md}.
   far.
 \end{itemize}
 \textbf{The two halves give two kinds of number.} The development half was read by us, with the expected
-values in view, and we then tuned the checker on it: its numbers (this subsection) measure fit, not
+values in view, and we then tuned the checker on it: its numbers (Section~\ref{sec:dev}) measure fit, not
 prediction. The held-out half was read by blind readers and scored once, with the checker frozen at a
 commit fixed in advance (Section~\ref{sec:heldout}); that is the out-of-sample number.
 
@@ -933,7 +942,7 @@ of the \rn{dev.readings} readings are decided:
 \rn{outsidelean.decided} also carry a Lean label, \rn{outsidelean.percell} of them per cell). The
 \rn{dev.undecided} undecided reading is \code{tecno:02}'s (expected UNSURE):
 the \code{stated\_identity} kind, which checks a formula a source prints against its defining identity
-(Section~\ref{sec:trust}), verifies its entropy-conservation clause, but its second-order clause has no
+(introduced below, under ``Two readings that would have been wrong''), verifies its entropy-conservation clause, but its second-order clause has no
 claim kind, so the conjunction is \U. In the first run the two readings of one sentence of Harten's
 report \cite{harten1983} (a three-point scheme with viscosity $Q(x) = x^2 + 1/4$ on linear advection)
 were \U{} because of checker limits, not hard cases: one coefficient, $(\nu - 1/2)^2/2$, has a double
@@ -1166,13 +1175,14 @@ increases the total variation, and a sum-preserving map whose flux form forces a
 flux, so that it is not conservative in the source's own sense.\repro{paper_numbers.py::outside_v2}
 These are scripts, not verifier output, and they are not counted in any score.
 
-\subsection{Post-hoc: the narrowing polarity rule and the SSP class kinds}\label{sec:posthoc}
+\subsection{Post-hoc: the narrowing rule and the SSP class kinds}\label{sec:posthoc}
 
 \textbf{Everything in this subsection was written after the frozen verdicts of outside set 2 were
 seen. It is not a result.} No frozen file was changed; the scores are recomputed in memory
 (\code{benchmark/outside\_v2/posthoc.py}, \code{POSTHOC\_NARROWING.md}, \code{POSTHOC\_SSP.md}).
 
-\paragraph{The narrowing polarity rule.} A narrowed reading's verdict is about an instance. How it bears on
+\paragraph{The narrowing rule.} An example can refute ``every'' and can never prove it. A narrowed reading's
+verdict is about an instance, that is, about an example. How it bears on
 the sentence depends on the sentence's quantifier over the narrowed parameter, through the same relation
 table as everything else (\code{physverify/schemes/narrowing.py}; stated in both benchmarks' READMEs):
 \begin{itemize}
@@ -1181,9 +1191,9 @@ table as everything else (\code{physverify/schemes/narrowing.py}; stated in both
 \item for an existential sentence (stable for some small enough CFL number) it is \SUF: it can only verify;
 \item if the quantifier is not recorded, the result is \U.
 \end{itemize}
-The rule is opt-in for future runs. A1's readings record no quantifier, so as written the rule gives \U{} for
-every one; annotating the quantifiers by hand gives the same scores, because every parameter A1 narrowed is
-universal in its sentence. Under the rule the frozen first score moves
+A1's readings record no quantifier, and without one the rule gives \U{} for every reading. We therefore marked
+the quantifier of each narrowed parameter by hand, and every one is universal (``for every'') in its sentence.
+The scores are the same either way. In later runs a reading records the quantifier itself. Under the rule the frozen first score moves
 \rn{posthoc.match2gap} matches to gaps (\NR), and the reading error
 \code{barsukow\_uzh\_notes:13} moves from wrong to a gap in both fields
 (\rn{posthoc.wrong2gap}): the checker decides
@@ -1226,7 +1236,7 @@ Section~\ref{sec:posthoc} were written with those verdicts in view. Outside set 
 (\code{benchmark/outside\_v3/}, \rn{v3.items} sentences from \rn{v3.sources} further sources, all held out)
 was therefore collected blind and frozen at commit \code{\rn{v3.freeze}} \emph{before} the Harten class kinds
 were written. The freeze is an ancestor of the commit that added those kinds, \code{\rn{v3.kinds.commit}}, and
-the narrowing polarity rule (commit \code{\rn{v3.rule}}) is an ancestor of the
+the narrowing rule (commit \code{\rn{v3.rule}}) is an ancestor of the
 freeze.\repro{tests/test_paper_numbers.py::test_v3_protocol_order}
 
 \paragraph{Protocol.} The sampling rule is that of outside sets 1 and 2. Two blind readers saw only the
@@ -1242,7 +1252,7 @@ The readings were scored once, at two pins: \code{\rn{v3.old}}, the freeze itsel
 exist, and \code{\rn{v3.new}}, which has them. Each pin ran in its own process from a detached checkout. No
 timeout was set at either pin, and the files count \rn{v3.timeouts} timed-out fields. The run at the newer pin
 was repeated, and the two verdict files are byte-identical.\repro{tests/test_outside_v3_scores.py::test_new_twice_gives_identical_verdict_files_and_seeds_are_recorded}
-Scoring is at the level of the sentence, under the narrowing polarity rule of Section~\ref{sec:posthoc}, which
+Scoring is at the level of the sentence, under the narrowing rule of Section~\ref{sec:posthoc}, which
 for this benchmark was fixed in advance: a narrowed reading of a universal sentence can refute it and cannot
 verify it.
 
@@ -1280,7 +1290,7 @@ files).\repro{tests/test_outside_v3_scores.py::test_added_instance_row_without_o
 \code{shu\_am257\_notes:09}, Harten's lemma), and both use the new class kind \code{tvd\_monotone\_class} on one
 class spec. \rn{v3.stated.sentence} of them states its sentence: each narrows it, to three-point schemes in one
 case and to increments that are flux difference quotients in the other, and each sentence is universal over
-what was narrowed. The checker's verdict on the class is \V. Under the polarity rule a \V{} on a narrowed
+what was narrowed. The checker's verdict on the class is \V. Under the narrowing rule a \V{} on a narrowed
 instance of a universal sentence is \NR, so neither reading decides its sentence. The first reading also
 carries an unformalised part (the theorem's other properties), so even its instance verdict is \U; the second
 is the instance-level match above.
@@ -1299,7 +1309,7 @@ spec. In the measured run on main (\code{lean\_measured\_\rn{lean.main.commit}.j
 on the standard axioms; kernel-checked there: \rn{v3.lean.kernel} of \rn{v3.compared}. The scores above and the
 verdict files of the scored run are unchanged.\repro{tests/test_paper_numbers.py::test_v3_class_instance_is_replayed_in_lean_on_main_not_at_the_pin}
 
-\paragraph{One confound in the scoring.} The polarity rule needs to know whether the parameter a reading
+\paragraph{One confound in the scoring.} The narrowing rule needs to know whether the parameter a reading
 narrowed is the one the collector's quantifier describes. That judgement was ours: the scorer made it, one
 line per parameter, after the translation commit and before the first checker run, with the frozen items
 open. \code{V3\_RESULTS.md} lists the other confounds. Two bear on the stated readings: the class kind was
@@ -1490,7 +1500,7 @@ above.
 \draw[arr, dashed] (inputs.south -| py.north) -- (py.north);
 \draw[arr, dashed] (inputs.south -| lean.north) -- (lean.north);\end{tikzpicture}
 \caption{The trust chain from an untrusted search to the Lean kernel, left to right; the shading darkens as
-the checker gets smaller. The reader should see where a verdict stops: the text under each box names the
+the checker gets smaller. The text under each box names the
 label a verdict carries if it stops there. The search may be wrong; its output counts only once a checker
 confirms the witness. Some exact checks have no witness to replay and compute their answer directly in exact
 arithmetic, so for them the search and the small checker are the same code: truncation order, hyperbolicity,
@@ -1503,8 +1513,10 @@ Figure~\ref{fig:trust} shows the chain. On our benchmark, \rn{benchlean.label} o
 \rn{benchlean.decisive} decisive verdicts carry a Lean label in the pinned run, \rn{benchlean.percell} of them
 per cell; the others stop at the exact-Python step or are empirical (Appendix~\ref{app:glossary}).
 
-\paragraph{The trust table.} This is the table from the repository README, without its row for the Lean class
-theorems (Section~\ref{sec:posthoc}). It covers the whole verifier, of which the scheme checker is one part.
+\paragraph{The trust table.} This table is abridged from the README's table. The row for the Lean class
+theorems (Section~\ref{sec:posthoc}) is left out, and two rows are shortened: the README lists every module of
+the exact checks, and says of the relation table that a wrong row can give a wrong verdict whose evidence line
+names the wrong rule. It covers the whole verifier, of which the scheme checker is one part.
 
 \begin{center}\small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{6.6cm}@{}}
@@ -1614,7 +1626,7 @@ citation or an argument, but we also built the checker. Its blind spots and ours
 sentence that a checker of this kind would get wrong is, almost by construction, one we would be less
 likely to write. In one case, C07, the expected value differs from the one first written in our task
 notes, because of the counterexample in Section~\ref{sec:example}. ``\rn{bench.wrong} wrong'' is evidence that the
-checks and the table are consistent with our reading of the literature on these \rn{bench.readings} readings. It is
+checks and the table are consistent with our reading of the literature on the \rn{bench.scored} scored readings. It is
 not an error rate on claims from published papers. The outside sets (Section~\ref{sec:outside})
 address this in part. Their sentences and expected values were fixed blind. The readings of outside set 1
 (development half) were written by us, knowing the expected values, and we tuned the checker on them; outside
@@ -1695,8 +1707,8 @@ for the quasilinear upwind scheme.
 \section{Conclusions and outlook}\label{sec:outlook}
 
 We built a checker that returns a verdict on a claim about a numerical scheme, with an exact certificate for
-each \V{} and \R. On our benchmark it decides \rn{bench.match} of \rn{bench.readings} readings correctly
-and \rn{bench.wrong} wrongly. We wrote that benchmark, so the number shows that the checks and the table are
+each \V{} and \R. Our benchmark has \rn{bench.readings} readings, \rn{bench.scored} of them scored;
+the checker decides \rn{bench.match} of the scored readings correctly and \rn{bench.wrong} wrongly. We wrote that benchmark, so the number shows that the checks and the table are
 consistent with our reading of the literature. In the pinned Lean run the kernel accepts
 \rn{lean.pin.accepted} of the \rn{lean.pin.theorems} theorems the judge states and finds \rn{lean.pin.false}
 false, and \rn{benchlean.label} of the \rn{benchlean.decisive} decisive verdicts on our benchmark carry a
@@ -1735,12 +1747,16 @@ rather than an instance, and records its quantifier when it does narrow, so that
 use it. The next gaps are systems, several space dimensions and time
 stepping.\repro{paper_numbers.py::outside_heldout}
 
-\paragraph{The order of the next work (planned; one step partly done).} Outside set 3 showed that a class kind does
+\paragraph{The order of the next work (planned; the first step done, the third partly).} Outside set 3 showed that a class kind does
 not help while the rule for reading a class sentence is open: the two readers disagreed on exactly that, and
 the readings that used the kind narrowed. We therefore plan the next steps in this order. We claim no result
-for any of them, except the part of the third that is marked done. First, a fourth blind set is collected and frozen before any of the rest is written. Second,
-a preregistered policy for reading sentences about a class of schemes, developed on the first two outside
-benchmarks, with the agreement of two readers measured on them before any claim kind is built. Third, a Lean
+from any of them; the first is done, and so is the part of the third that is marked. First, a fourth blind set
+is collected and frozen. This is done: \code{benchmark/outside\_v4/} holds \rn{v4.items} sentences from
+\rn{v4.sources} sources, with their expected values frozen. This repository holds no reading, spec or verdict
+for it: it is not scored, and we claim no result from it.\repro{tests/test_paper_numbers.py::test_v4_is_frozen_and_neither_read_nor_scored}
+Second,
+a preregistered policy for reading sentences about a class of schemes, developed on outside sets 1 and 2, with
+the agreement of two readers measured on them before any claim kind is built. Third, a Lean
 replay of the class instances, so that the step from a spec's conditions to the hypotheses of the class
 theorem is kernel-checked and not exact Python. This step is now done for \code{tvd\_monotone\_class}: in
 the measured run on main (\code{lean\_measured\_\rn{lean.main.commit}.json}) Lean accepts the class claim
@@ -1789,9 +1805,12 @@ checker returns.
 ``(see text)'' marks a sentence whose numbers all come from one target. The numbers are computed
 by the checker of current main from the benchmark records and the measured Lean runs (the files under
 \code{benchmark/scheme-claims/}, \code{benchmark/outside/} and \code{benchmark/outside\_v2/}, the items,
-readings, verdict files and sensitivity rules of \code{benchmark/outside\_v3/}, and the two
-\code{lean\_measured} files named above) as of commit \code{\rn{data.commit}}, the last commit that changed
-them. The merge gate is
+readings, verdict files and sensitivity rules of \code{benchmark/outside\_v3/}, and two measured Lean runs:
+\code{lean\_measured\_\rn{lean.pin.keycommit}.json} for the pinned numbers and
+\code{lean\_measured\_\rn{lean.main.commit}.json} for the sentences about main) as of commit \code{\rn{data.commit}}, the last commit that changed
+them. Two more files are read and are not in that list: \code{lean\_measured\_\rn{lean.fixed.commit}.json}, the
+run that first accepted the two failed proofs of the pinned run, and the freeze record of
+\code{benchmark/outside\_v4/}. The merge gate is
 \code{uv run pytest -q tests/ --ignore=tests/test\_lean.py}.
 
 \printrepro
@@ -1807,7 +1826,7 @@ exact test for non-negativity of a polynomial in one variable (square-free part 
 the positivity check, and a row for the linear TVD equivalence (a linear update with
 $\sum_k c_k = 1$ is TVD for all data iff every $c_k \ge 0$); together they closed the two checker gaps
 on one sentence of Harten's report, without changing any reading, spec or expected value. Then the
-\code{stated\_identity} kind (Section~\ref{sec:trust}) gave readings to two sentences that needed a
+\code{stated\_identity} kind (Section~\ref{sec:dev}, ``Two readings that would have been wrong'') gave readings to two sentences that needed a
 claim about a formula the source prints (an entropy flux, an entropy-conservative flux). Next, the
 \code{reconstruction\_order\_p} kind (the exact order of a WENO-type reconstruction in a stated
 regime and $\epsilon$ scaling) gave a reading to one WENO sentence (with its hypotheses). Last, we
@@ -1888,13 +1907,14 @@ readings these last kinds made possible are the ones flagged \code{tuned\_on}.
 \item[Guarantee] Exact (rational arithmetic, identity or counterexample) or empirical (float64 study).
 \item[SUFFICIENT, NECESSARY, EQUIVALENT] How a check bears on a claim: its pass implies the claim; the
   claim implies its pass; both.
-\item[Verdicts] \V, \R{} (exact); \NR, \RE{} (empirical); \U{} (nothing decisive); \IC{} (a bug); and in the
+\item[Verdicts] \V, \R{} (exact); \RE{} (refuted by an empirical study); \NR{} (a check that the claim requires
+  has passed, exactly or empirically, or an empirical study has passed; nothing is proved); \U{} (nothing decisive); \IC{} (a bug); and in our
   benchmark \UF{} (no named claim expresses the reading).
 \item[Match, gap, wrong] A decisive verdict that agrees with the expected truth; a non-decisive one; a
   decisive one that disagrees.
 \item[Narrowed, instance] A reading that fixes a parameter the sentence leaves free (one flux for ``every
   flux'', $c = 1$ for every advection speed) is narrowed to an instance. Its verdict is about the instance;
-  under the narrowing polarity rule it can only refute a universal sentence and only verify an existential
+  under the narrowing rule it can only refute a universal sentence and only verify an existential
   one.
 \item[Contaminated source] A source we had read while building the checker. Its sentences are reported
   apart from the clean ones.
@@ -1932,9 +1952,11 @@ decides the verdict on its own, so the other deciding checks may stay exact Pyth
 (truncation order, von Neumann stability, the frozen jump, the Lipschitz and scope checks of the shock
 rows, consistency of a recovered flux, the entropy check's \V{} cells) or are empirical (one \RE), and keep
 their exact-Python or empirical label. We count a \V{} reading if all its components carry a Lean label, and a \R{}
-reading if one of its refuting components does. The judge states
-\rn{benchlean.stated} theorems for the benchmark's specs, and Lean accepts
-\rn{benchlean.accepted}; the two others are the pinned run's two failures above.
+reading if one of its refuting components does. Counted once for every spec that states it, the judge states
+\rn{benchlean.stated} theorems for our benchmark's specs, and Lean accepts
+\rn{benchlean.accepted} (Table~\ref{tab:leanmeasured} counts each distinct theorem once, so its row for our
+benchmark shows fewer); the two others are the two failed proofs of the pinned run
+(Section~\ref{sec:certs}, ``The measured run'').
 Taking every stated theorem as accepted, as an earlier version of this paper did, gives the same
 \rn{benchlean.projected}, but with \rn{benchlean.projected.percell} per
 cell: superbee's TVD verdict (C21) has only the per-cell label in the measured run. On outside set 1 (development half),

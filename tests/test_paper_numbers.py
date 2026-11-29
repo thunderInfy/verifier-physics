@@ -295,6 +295,37 @@ def test_rusanov_c1_mechanism():
     assert rv and set(rv) <= set(_rn_keys()), rv
 
 
+def test_v4_is_frozen_and_neither_read_nor_scored():
+    """The fourth outside set, as the outlook describes it: its freeze record is final, with 84 sentences from 10
+    sources, and the repository holds no reading, spec, verdict or result file for it. Only FROZEN.md and the
+    directory listing are read."""
+    t = _out("outside_v4")
+    assert (t["status"], t["items"], t["items, summed over the sources"], t["sources"]) == ("FINAL", "84", "84", "10")
+    assert t["reading, spec, verdict or result files"] == "0"
+    assert t["files"] == "ERRATA.md, FROZEN.md, README.md, SOURCES.md, items.jsonl, known_false.jsonl, skipped.jsonl"
+    assert subprocess.run(["git", "grep", "-l", "outside_v4", "--", "physverify", "benchmark/tally.py"], cwd=ROOT,
+                          capture_output=True, text=True).stdout == ""
+
+
+def test_not_refuted_is_a_passed_necessary_check_or_an_empirical_pass():
+    """What NOT_REFUTED means in the judge (physverify/schemes/claims.py), as the paper's list of verdicts says: a
+    passed check under a NECESSARY row, exact or empirical, or an empirical pass under another relation; the label
+    is "empirical" in every case, also when the passed check was exact. A failed check under a SUFFICIENT row is
+    UNKNOWN, not NOT_REFUTED."""
+    from physverify.schemes import claims as C
+    exact = next(k for k, v in C.GUARANTEE.items() if v == C.EXACT)
+    empirical = next(k for k, v in C.GUARANTEE.items() if v == C.EMPIRICAL)
+    one = lambda check, relation, status: C.judge_one("x", [{"check": check, "status": status}],
+                                                      {"x": ("a claim", [(check, relation, "a premise")])})
+    for check, relation, status in ((exact, C.NECESSARY, C.VERIFIED), (empirical, C.NECESSARY, C.NOT_REFUTED),
+                                    (empirical, C.EQUIVALENT, C.NOT_REFUTED), (empirical, C.SUFFICIENT, C.VERIFIED)):
+        v = one(check, relation, status)
+        assert (v["verdict"], v["guarantee"]) == (C.NOT_REFUTED, C.EMPIRICAL), (check, relation, v)
+    assert one(exact, C.SUFFICIENT, C.REFUTED)["verdict"] == C.UNKNOWN
+    assert one(exact, C.EQUIVALENT, C.VERIFIED)["verdict"] == C.VERIFIED
+    assert one(empirical, C.NECESSARY, C.REFUTED_EMPIRICALLY)["verdict"] == C.REFUTED_EMPIRICALLY
+
+
 def _measure_lean():
     import importlib.util
     spec = importlib.util.spec_from_file_location("measure_lean", PAPER / "measure_lean.py")

@@ -1175,6 +1175,21 @@ def _funnel_tex(rows: list | None = None) -> str:
     return "\n".join(out + ["\\end{tikzpicture}"]) + "\n"
 
 
+def outside_v4() -> dict:
+    """The fourth outside set (benchmark/outside_v4): what its freeze record says, and that this repository holds no
+    reading, spec or verdict for it. Only FROZEN.md and the directory listing are read, never an item."""
+    d = ROOT / "benchmark" / "outside_v4"
+    frozen = (d / "FROZEN.md").read_text()
+    rows = re.findall(r"^\| `(\w+)` \| (\d+) \| (\d+) \|$", frozen, re.M)
+    total = re.search(r"^\| \*\*total\*\* \| \*\*(\d+)\*\* \|", frozen, re.M).group(1)
+    names = sorted(p.name for p in d.iterdir())
+    return {"status": re.search(r"^Status: \*\*(\w+)\*\*", frozen, re.M).group(1), "items": total,
+            "items, summed over the sources": str(sum(int(n) for _, n, _ in rows)),
+            "sources": str(len(rows)), "files": ", ".join(names),
+            "reading, spec, verdict or result files": str(sum(bool(re.search(r"reading|verdict|spec|result", n, re.I))
+                                                              for n in names))}
+
+
 LW_TV_TEX = HERE / "lw_tv_figure.tex"
 
 
@@ -1470,6 +1485,9 @@ NUMBERS = {
     "naive.tecno.residual": ("outside_naive_readings", "tecno:04 stated_identity residual at (0, 0, 1)", _m),
     "naive.mfa.before": ("outside_naive_readings", "mfa:02 energy before"),
     "naive.mfa.after": ("outside_naive_readings", "mfa:02 energy after"),
+    # the fourth outside set: frozen, not read, not scored
+    "v4.items": ("outside_v4", "items"),
+    "v4.sources": ("outside_v4", "sources"),
     # our own benchmark
     "bench.sentences": ("bench_counts", "sentences"),
     "bench.readings": ("bench_counts", "readings"),
@@ -1614,7 +1632,8 @@ _OUTSIDE = ("benchmark/scheme-claims", "benchmark/outside", "benchmark/outside_v
 READS = {"bench_counts": ("benchmark/scheme-claims",), "bench_lean_labels": ("benchmark/scheme-claims",),
          **{fn: _OUTSIDE for fn in ("outside_dev", "outside_dev_first_run", "outside_naive_readings",
                                      "outside_lean_labels", "outside_heldout", "outside_v2", "outside_v2_posthoc",
-                                     "outside_v3")}}
+                                     "outside_v3")},
+         "outside_v4": ("benchmark/outside_v4",)}
 ALWAYS = {"data_commit"}        # reads git history, not files: recomputed every time (a git log)
 _SKIP = {"__pycache__", ".lake", ".pytest_cache", ".git", "build_certs"}     # caches and Lean scratch (.gitignore)
 
