@@ -184,7 +184,7 @@ Results are appended to `results.jsonl` as each mutant finishes (first line: the
 rerun skips finished mutants. `MUTATION_RESULTS.md` is generated from it. If the run cannot finish, the
 report is labelled partial and lists the ids not run. No survivor is dropped.
 
-## After the run (post-hoc, by hand, labelled as such)
+## After the run (post hoc, by one automated language-model session, not checked by a second reader; labelled as such)
 
 Each survivor is read and classed as (a) an equivalent mutant, (b) unreachable or dead code, or (c) a real
 hole: a wrong checker that no fast test catches. With more than about 40 survivors, a seeded random 40

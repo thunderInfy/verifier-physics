@@ -1,4 +1,4 @@
-"""The real holes found by the mutation run (benchmark/mutation/): survivors that were read by hand, post hoc, and
+"""The real holes found by the mutation run (benchmark/mutation/): survivors that were read post hoc (by an automated language-model session), and
 classed as a wrong checker that no fast test catches. One test per hole, marked xfail(strict=True): it runs one
 fast test file (the cheapest one that executes the mutated statement; for a statement no test executes, the
 module's own test file) in a child process in which the one module is imported with the mutant's token

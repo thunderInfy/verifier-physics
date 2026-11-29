@@ -646,7 +646,7 @@ def cmd_report():
         rs = [r for r in rows if r["outcome"] == outcome and (outcome != "KILLED" or r["kill"] == "pinned_only")]
         L += ["", f"## {title} ({len(rs)})", ""]
         if outcome == "SURVIVED" and rs:
-            L += ["Every survivor is listed. The reading after each one is post hoc, by hand, one reader's judgement.", ""]
+            L += ["Every survivor is listed. The reading after each one is post hoc, by one automated language-model session, not checked by a second reader.", ""]
         for r in rs:
             path, line, col, op = r["id"].rsplit(":", 3)
             L += [f"- `{path}:{line}` ({op}, col {col}; {host_of(r)})" + (f", first failing test `{r['first_fail']}`" if r["first_fail"] else "")
@@ -654,7 +654,7 @@ def cmd_report():
                   f"  - original: `{r['orig']}`", f"  - mutant:   `{r['mut']}`"]
             if r["id"] in posthoc and outcome == "SURVIVED":
                 h = posthoc[r["id"]]
-                L.append(f"  - post hoc, by hand ({batch_name(h)}): **{h['class']}** ({h['kind']}). {h['why']}"
+                L.append(f"  - post hoc, by one automated language-model session, not checked by a second reader ({batch_name(h)}): **{h['class']}** ({h['kind']}). {h['why']}"
                          + (f" {on_main(h)}" if "line_on_main" in h else "")
                          + (f" Test: `{h['test']}` (runs " + ("that one test" if h.get("closed_since") else f"`tests/{h['test_file']}`")
                             + " with the mutant applied)." if h.get("test") else "")
@@ -665,14 +665,15 @@ def cmd_report():
         done = [i for i in surv if i in posthoc]
         batches = sorted({batch_of(posthoc[i]) for i in done})
         of = {b: [i for i in done if batch_of(posthoc[i]) == b] for b in batches}
-        L += ["", "## Survivor classes (post hoc, by hand)", "",
+        L += ["", "## Survivor classes (post hoc, by one automated language-model session, not checked by a second reader)", "",
               f"Classified after the run, by reading the code: {len(done)} of {len(surv)} survivors"
               + (f"; the other {len(surv) - len(done)} are listed above unclassed." if len(done) < len(surv) else ".")
               + f" First batch: {len(of.get(1, []))}, the plan's seeded draw `random.Random({SEED}).sample(sorted(survivor ids), 40)`."
               + (f" Second batch: the {len(of[2])} survivors the draw left out, read afterwards with the same method and the same class "
                  "lines (entries with `\"batch\": 2` in `survivors_posthoc.json`; each records whether its line was still in the file on "
                  "main when it was read)." if 2 in of else "")
-              + " Neither reading is preregistered, and each is one reader's judgement.", "",
+              + " Neither reading is preregistered; each was made by one automated language-model session, not by a person, and was "
+              "not checked by a second reader.", "",
               "Every count below is a count \"of the N survivors read\". The first batch is a seeded sample of the survivors and the",
               "second is what that sample left out; no rate is extrapolated from the survivors read to survivors not read, or from",
               "this sample of 300 mutants to the other sites.", "", "How the classes were drawn:", "",
