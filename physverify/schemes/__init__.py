@@ -99,6 +99,7 @@ PROVES_ITS_DENOMINATORS = ("limiter_class",)
 # with every variable non-zero (checks._points, systems._points), where a monomial, the only denominator its
 # normal form accepts, is non-zero.
 WITNESS_WHERE_DEFINED = ("stated_identity", "consistency")
+_AT_ZERO_CFL = re.compile(r"\b(?:nu|lam) = 0(?![\d./])")           # a witness printed 'at nu = 0' or 'lam = 0'
 
 
 def partial_domain(spec: dict) -> tuple[list[str], list[str]]:
@@ -137,10 +138,17 @@ def _on_the_domain(spec: dict, rows: list[dict]) -> list[dict]:
     for r in rows:
         if r["status"] not in (checks.VERIFIED, checks.REFUTED) or r["check"] in PROVES_ITS_DENOMINATORS:
             out.append(r)
-        elif r["status"] == checks.REFUTED and risky and r["check"] not in WITNESS_WHERE_DEFINED:
+            continue
+        at_risk = risky
+        if r["status"] == checks.REFUTED and not risky and _AT_ZERO_CFL.search(r["detail"]):
+            # lam is taken to be non-zero at every witness. We have not read every search for it; the one way
+            # we know to get lam = 0 is a claimed range of nu = a*lam that starts at 0 (positivity, von Neumann),
+            # refuted at its end nu = 0. The row prints its point, so that case is caught by what it prints.
+            at_risk = [d for d in dens if "lam" in d]
+        if r["status"] == checks.REFUTED and at_risk and r["check"] not in WITNESS_WHERE_DEFINED:
             out.append(checks.result(
                 r["check"], checks.UNKNOWN, r["claim"],
-                f"not counted as a refutation: the spec divides by {', '.join(risky)}, which is 0 at some states, "
+                f"not counted as a refutation: the spec divides by {', '.join(at_risk)}, which is 0 at some states, "
                 f"and this check does not test that its witness lies where the spec is defined. What it found: "
                 f"{r['detail']}", r["witness"], r["assumptions"]))
         else:
