@@ -61,7 +61,8 @@
   "why": "Never executed by a test: the module's command-line entry point. With `and`, a run without arguments checks no file and exits 0, and a run with arguments ignores them and reads the default directory. No checker verdict changes; the command's result does. Run: main([]) prints only the table header in the mutant.",
   "slug": "reconstruction-727-bool_or_and",
   "test_file": "test_reconstruction.py",
-  "test": "tests/test_mutation_holes.py::test_hole[reconstruction-727-bool_or_and]"
+  "test": "tests/test_mutation_holes.py::test_closed_hole[reconstruction-727-bool_or_and]",
+  "closed_since": "tests/test_reconstruction.py::test_mutation_command_checks_the_files_it_is_given_and_counts_the_mismatches"
  },
  "physverify/schemes/checks.py:145:14:arith_add_sub": {
   "class": "hole",

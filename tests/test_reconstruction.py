@@ -177,3 +177,34 @@ def test_series_coefficients_match_direct_evaluation():
     jet = [F(v) for v in r["jet"].values()] + [F(0)] * 4
     e = R.direct_error(rec, c, jet, F(1, 2 ** 12)) * 2 ** 60
     assert abs(e - F(r["coefficient"])) < abs(F(r["coefficient"])) / 100
+
+
+def test_mutation_command_checks_the_files_it_is_given_and_counts_the_mismatches(tmp_path, capsys):
+    """Exact witness for holes of the mutation run in the command-line entry point (benchmark/mutation/
+    survivors_posthoc.json, post hoc; no test ran `main` before). The expected output follows from what the
+    command is for, not from a run: given one file with two claims, it prints the two header lines, one row per
+    claim of that file (and of no other), an empty line and the count line. A claim whose verdict differs from
+    its `expect` is marked WRONG and makes the exit code 1, unless its confidence is "unsure": then it is marked
+    UNSURE, counted apart, and the exit code stays 0. The `expect` fields are set here from the checker's own
+    verdicts, so "differs" is by construction and does not rest on the bench's expectations."""
+    base = SPECS["weno3-js-fd"]
+    claims = [{**c, "expect": RESULTS["weno3-js-fd", i]["verdict"], "confidence": "derived"}
+              for i, c in enumerate(base["claims"][:2])]
+    flipped = {**claims[0], "expect": "REFUTED" if claims[0]["expect"] != "REFUTED" else "VERIFIED"}
+
+    def run(name, cl):
+        (tmp_path / f"{name}.json").write_text(json.dumps({**base, "claims": cl}))
+        code = R.main([str(tmp_path / f"{name}.json")])
+        out = capsys.readouterr().out.splitlines()
+        assert len(out) == 6 and out[4] == "" and [line.startswith(f"| {name} |") for line in out] == [False, False, True, True, False, False]
+        return code, out[2], out[3], out[5]
+
+    assert run("agrees", claims) == (0, *run("agrees", claims)[1:3], "0 not as expected, 0 unsure expectations differ")
+    code, first, second, last = run("agrees", claims)
+    assert "WRONG" not in first + second and "UNSURE" not in first + second
+    code, first, second, last = run("differs", [flipped, claims[1]])
+    assert code == 1 and "(WRONG)" in first and "(WRONG)" not in second
+    assert last == "1 not as expected, 0 unsure expectations differ"
+    code, first, second, last = run("unsure", [{**flipped, "confidence": "unsure"}, claims[1]])
+    assert code == 0 and "(UNSURE, differs)" in first and "WRONG" not in first + second
+    assert last == "0 not as expected, 1 unsure expectations differ"
