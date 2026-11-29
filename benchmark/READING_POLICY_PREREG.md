@@ -141,4 +141,13 @@ fails when the file's hash is not the last entry. A readings file records the ha
 
 <!-- policy-hashes:begin -->
 - 2026-11-28 `692210aeb938dded2d6995d317b917c14501da200b2469adf1df57dfeec9fe82` first version, before any reading under it
+- 2026-11-29 `6af94bdf36be403655a7595e5666270320714cd9b3ad1ed238311dd5b0b7a2c0` the one revision allowed by section 3, after round 1 failed on the closed part: rules 1.7-1.10, 2.7-2.12, 3.4-3.6, 5.6-5.7, 6.1 and 7.1-7.4, three sentences on names in 4.2 and items 13-31 of the policy's section 7 were added; nothing was removed or renumbered
 <!-- policy-hashes:end -->
+
+The revision prints six items as examples that the first version did not print. They are listed here so that
+`tests/test_reading_policy_pin.py` can check them, and section 9 takes them out of the round-2 bar subset:
+
+<!-- new-examples:begin -->
+`fjordholm_mishra_tadmor_2012_tecno:09`, `gottlieb_shu_1998_tvdrk:04`, `harten_1982_highres:11`,
+`jiang_shu_1995_weno:03`, `mfa_oslo_notes:20`, `zhang_shu_2010_maxprinciple:13`
+<!-- new-examples:end -->

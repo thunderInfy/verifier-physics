@@ -62,5 +62,9 @@ def test_prereg_lists_exactly_the_items_the_policy_cites():
         else:
             source = token.rsplit(":", 1)[0]
             listed.add(token)
-    assert listed == cited
-    assert len(cited) == 18
+    assert len(listed) == 18
+    # the one revision (2026-11-29) prints six more items; the prereg lists them in a marked block
+    block = prereg.split("<!-- new-examples:begin -->", 1)[1].split("<!-- new-examples:end -->", 1)[0]
+    new = set(re.findall(r"`([^`]+)`", block))
+    assert len(new) == 6 and new <= ids and not (new & listed)
+    assert cited == listed | new

@@ -138,6 +138,11 @@ textbook sibling of the slope form.
 with no name printed in the sentence or the `scheme` field), or `other:<name as printed>`.
 `ssprk22` and `ssprk33` are the two- and three-stage Shu-Osher methods of order two and three; `weno_js`, `weno_m`
 and `weno_z` are the WENO schemes with the Jiang-Shu, mapped and Z weights.
+`tecno` is the entropy stable ENO scheme of that name (TeCNO); its family is `eno`. `lax_friedrichs`,
+`modified_lax_friedrichs`, `nessyahu_tadmor` and `kurganov_tadmor` are of family `central_scheme` (rule 2.8).
+The names `upwind`, `central_difference`, `lax_friedrichs`, `modified_lax_friedrichs`, `lax_wendroff`,
+`beam_warming`, `godunov` and `nessyahu_tadmor` name fully discrete explicit schemes; the other names fix no
+`time` (rule 2.10).
 
 `class_params`, always present:
 
@@ -258,6 +263,40 @@ limiter parameter): `universal` (a free symbol: "r-th order", "for every k", "ar
 when the hypotheses contain `smooth_solution` or `data_condition`; otherwise `not_applicable` when the property is
 `coefficient_condition`, `ssp_coefficient` or `representable_as`; otherwise `universal`.
 
+1.7 **Construction wording is a closed list.** The construction sentence of 1.1 is one whose verb, with the authors
+or the paper as its subject or in the passive, is construct, design, propose, present or develop ("we construct",
+"is proposed", "this paper presents a class of"). No other verb makes a construction sentence: "we use X, which
+leads to P schemes" and "X gives / yields / results in P schemes" have a generic subject and are `universal`. In a
+construction sentence `class_family` and `class_params` are filled from the sentence alone; the `scheme` field is
+not used for them (as in `zhang_shu_2010_maxprinciple:01` below).
+
+1.8 **`quantifier.params` is set once for each subject of a sentence.** It is `universal` when the sentence prints
+a letter with no value for the order, the polynomial degree, the number of stages or steps, or a real parameter of
+a limiter, a relaxation or a flux (r, k, m, θ, γ, ε), in the subject, in a condition or in a predicate. It is
+`listed` when the sentence prints a list of values for such a parameter, and then the hypothesis tag
+`parameter_range` is recorded. Every claim of the sentence with that subject gets the same value. These do not
+count: a letter that only the `scheme` or `hypotheses` field prints; a letter that is only an index or a
+summation bound in a displayed formula; a letter that belongs to a named member (rule 2.6); arrays of
+coefficients (α_ik, β_i, C_j, D_j), which are not parameters. Example:
+`fjordholm_mishra_tadmor_2012_tecno:09`, "Then the finite difference scheme with numerical flux (3.8) is (i)
+(k − 1)th-order accurate for smooth solutions, (ii) entropy stable [...]": k is printed in predicate (i), so
+`params` is `universal` on the order claim and on the entropy claim.
+
+1.9 **Which predicate a condition belongs to.** A condition placed before the first predicate applies to every
+predicate that follows it in the item ("If H, then P1 and P2"). A condition placed after the last of several
+conjoined predicates applies to all of them (`barsukow_uzh_notes:13` below: "is stable and second-order accurate
+[...] as long as"). A condition placed between two predicates applies only to the predicate before it: in "is
+convergent under the restriction (4.13), and is second order accurate" the restriction is recorded on the
+convergence claim alone, and in "(i) k-th order accurate for smooth solutions, (ii) entropy stable" the tag
+`smooth_solution` is on claim (i) alone.
+
+1.10 **An optimal method with its coefficient gives two claims.** A sentence that calls a method optimal (or the
+best) and also prints the value of its CFL coefficient gives two `ssp_coefficient` claims with the same subject
+and hypotheses: one with `claim: optimal_in_class`, one with `claim: value`. Example:
+`gottlieb_shu_1998_tvdrk:04`, "[...] the optimal second order TVD Runge-Kutta method (1.8) is given by [...] with
+a CFL coefficient c = 1 in (1.9)": two claims. A sentence that only gives the largest coefficient of a class and
+calls no method optimal gives one claim, `optimal_in_class`.
+
 Worked examples.
 
 `gottlieb_shu_tadmor_2001_ssp:12`: "For m ≥ 2, there is no m-step, mth-order SSP method with all nonnegative β_i,
@@ -347,6 +386,119 @@ particular", "including", "at least for r = 2, 3"), record one entry per named p
 `existential` one (the member can only verify it). Otherwise `sub_checks` is empty. Instances chosen later by a
 spec writer are not part of layer A.
 
+2.7 **When T3 is recorded.** Rule 2.5 applies exactly when the reader can quote neither a free element nor a
+fixed scheme. Look in the sentence and the `scheme` field (not the `hypotheses` field) for a free element:
+
+- (a) the subject of the sentence is plural, generic or quantified (the `universal` and `existential` wordings of
+  1.1: "schemes", "a monotone scheme", "any", "every", "there is"; also a bare singular with no article), or the
+  `scheme` field names the subject in the plural ("the X schemes", "the family of");
+- (b) a letter with no value stands for the order, the degree, the number of stages, steps or points, or a real
+  parameter of the scheme (r, k, m, s, θ, ε);
+- (c) a function or a set of coefficients of the scheme (numerical flux, limiter, slope, viscosity, weights,
+  reconstruction, time discretization) is mentioned with no formula, no equation number and no proper name, or
+  with a condition in place of a formula ("a Lipschitz numerical flux F", "slopes satisfying (4.6)");
+- (d) alternatives that are not named schemes of 4.2 are offered ("s = 2 or 3", "the TVD/TVB limiter", a table with
+  several rows).
+
+If one is found: scope `class`, no T3, and the item's `note` quotes it. If none is found and the subject has a
+name of 4.2 other than `unnamed`, or the `scheme` field prints the formula of its update (or of the limiter, flux or reconstruction
+that is the subject): scope `instance`. Otherwise (the scheme is given by equation numbers or by words only): scope
+`class` with T3, on every claim of that subject. T3 is recorded in no other case. Example:
+`harten_1982_highres:11`, "The scheme (4.8) in the constant coefficient case is convergent [...]", `scheme` field
+"System scheme (4.8) with A(u) = A constant": no free element can be quoted and no update is printed, so both
+claims are `class` with T3. In `mfa_oslo_notes:16` below the `scheme` field has "a differentiable (or Lipschitz)
+numerical flux F", which is (c): `class`, no T3.
+
+2.8 **Families by printed marks.** Rule 2.3 takes the first family that fits. A family fits when its mark is
+printed in the sentence, the `scheme` field or the `hypotheses` field:
+
+- `eno`, `weno`: the subject is called an ENO (WENO) scheme, reconstruction or interpolation, or a field says that
+  a reconstruction inside the scheme is ENO (WENO). The name TeCNO is a mark of `eno`. A mention as an example
+  ("finite volume schemes, e.g. WENO") is not a mark. In `fjordholm_mishra_tadmor_2012_tecno:09` (rule 1.8) the
+  `scheme` field has "TeCNO scheme [...] the k-th order ENO reconstruction": family `eno`, not
+  `conservative_scheme`.
+- `limiter_modified_scheme`: the sentence or a field says that a limiter of family 5 is applied to a DG, finite
+  volume or other base scheme ("with the limiter after every stage"), for whatever purpose. A slope or flux
+  limiter that is part of the scheme's own reconstruction (minmod slopes in a central or MUSCL-type scheme) is
+  not such a limiter.
+- `central_scheme`: one of the names `lax_friedrichs`, `modified_lax_friedrichs`, `nessyahu_tadmor`,
+  `kurganov_tadmor`, or the words "central scheme" for a scheme that is not the central difference scheme
+  (`central_difference`, family `linear_scheme`). A scheme of another family that only uses the Lax-Friedrichs
+  numerical flux keeps its family.
+- `viscosity_form_scheme`: the scheme or its flux is printed with a viscosity or dissipation coefficient or
+  matrix (Q, D, P; "numerical viscosity", "dissipation matrix").
+- `conservative_scheme`: a printed difference of numerical fluxes, or the words "conservative", "conservation
+  form", "finite volume", "numerical flux". An update u^{n+1} = H(...) with none of these is `general_scheme`.
+
+The family is that of the noun the property is predicated of: in "these fluxes lead to second order accurate
+schemes" the subject is the schemes, not the fluxes.
+
+2.9 **Several subjects or several problems.** Step 4 gives one pair per conjoined subject of a different family.
+In addition:
+
+- (i) subjects joined by "and" or "or" that each have a name of 4.2 other than `unnamed` give one `instance` claim each, whatever
+  their families ("if the flux is the Godunov flux or the HLL flux" gives two);
+- (ii) "DG or finite volume schemes" gives two claims, family `dg` and family `cell_average_scheme`; with a
+  limiter added (family `limiter_modified_scheme`), `base: dg` and `base: cell_average_scheme`. A member named
+  after one of them ("the finite volume scheme (e.g. ENO and WENO)") is a sub-check of that claim only;
+- (iii) problems joined by "and" or "or" that take different `problem` values give one claim per problem ("for
+  scalar conservation laws and symmetric hyperbolic systems" gives two).
+
+These multiply: two bases and two problems give four claims. Example: `zhang_shu_2010_maxprinciple:13`, "With the
+addition of the limiter in this paper [...] to the DG scheme or the finite volume scheme (e.g. ENO and WENO), then
+the numerical solutions will satisfy the maximum principle under suitable CFL condition": two claims, `base: dg`
+with no sub-check and `base: cell_average_scheme` with the sub-check.
+
+2.10 **`time`, by what is printed.** For families 5-19, look in the sentence, then in the `scheme` field (after
+rule 7.2), and take the first of these that applies. The `hypotheses` field is not used.
+
+1. The words "semi-discrete", "semidiscrete" or "method of lines"; or a printed time derivative of the discrete
+   unknown (du_j/dt = ...); or a printed spatial operator alone, with no update (an approximation of the
+   space-derivative term: a flux difference divided by Δx, L(u)): `semi_discrete`.
+2. The word "implicit"; or a printed update whose right-hand side contains the new time level; or backward Euler
+   or Crank-Nicolson named as the time stepping: `implicit`.
+3. The word "explicit"; or a printed update of the new time level from old ones (u^{n+1} = ...,
+   (u^{n+1} − u^n)/Δt + ... = 0); or forward Euler named as the time stepping; or the subject is a scheme (not a
+   numerical flux taken by itself) with one of the names that 4.2 lists as fully discrete explicit: `explicit`.
+4. Otherwise `unspecified`.
+
+A reconstruction, an interpolation, a limiter or a numerical flux whose formula is printed with no time derivative
+and no update is `unspecified`: it is not a spatial operator. A scheme known only by an equation number, or by a
+name that 4.2 does not list as explicit, with no update printed, is `unspecified`. "Runge-Kutta", "SSP" or "fully
+discrete" alone select nothing. One exception to the order: if a field prints both a semi-discrete form and an
+update, the one the subject of the sentence refers to is taken; if the sentence does not say, the one printed
+first. For families 1-4 the rule of 4.2 stands: only the
+words "explicit" and "implicit" count, a printed formula does not.
+
+2.11 **`problem` and `dimension`, by what is printed.** Rule 2.4 gives the order: the sentence, then the `scheme`
+field (after rule 7.2). The `hypotheses` field is not used for them.
+
+- `problem`: a named equation or system ("linear advection", "the Euler equations"), the word "scalar" or
+  "system(s)", or a printed PDE (u_t + a u_x = 0 is `linear_advection`). An update formula in which f(u) appears
+  is not a printed PDE.
+- Bare "conservation law(s)" or "hyperbolic conservation laws", or a printed u_t + f(u)_x = 0, with neither
+  "scalar" nor "system(s)" in the sentence or the `scheme` field: `scalar_conservation_law`, and the tie
+  `{"tie": "unlisted", "changes": {"class_params.problem": "hyperbolic_system"}}` is recorded with exactly this
+  `changes` object. If one of the two words is printed, its value is taken and no tie is recorded. If the field
+  prints both (a scalar scheme and its extension to systems), the bare wording rule applies.
+- `dimension`: a dimension word ("one-dimensional", "in 2D", "two space dimensions"; "multi-dimensional", "in
+  any space dimension", "in R^d" give `"any"`), or the number of space derivatives in a printed PDE (a divergence,
+  or a sum over an index with no stated range, gives `"any"`). Indices, flux differences and Δx, Δy in an update
+  or in a spatial operator do not count. Otherwise `"unspecified"`.
+
+Example: `jiang_shu_1995_weno:03`, "We also prove that, for conservation laws with smooth solutions, all WENO
+schemes are convergent." Neither word is in the sentence or the `scheme` field: `problem` is
+`scalar_conservation_law` with the tie above. (The printed example `kurganov_tadmor_2000_central:07` below has
+`dimension: 1`, which this rule does not give: it was taken from the `hypotheses` field. That example is older
+than this rule and is not a model for it.)
+
+2.12 **What a resolved reference brings.** The text that step 2 puts in place of a reference ("the scheme", "such
+methods") fixes `scope`, `class_family` and `instance_name`, and `time`, `problem` and `dimension` by rules 2.10
+and 2.11. Attributes and conditions found only in that text are not copied: no `points`, `order`, `stages`,
+`steps` or `degree`, no `premise:` tag and no hypothesis tag (rules 2.4 and 3.2). In `mfa_oslo_notes:19` below
+"the scheme" is a consistent three-point scheme in the `scheme` field, and neither `points` nor
+`premise:consistency` is recorded.
+
 Worked examples.
 
 `mfa_oslo_notes:14`: "Any consistent and conservative monotone three-point finite volume scheme (4.14) is TVD under
@@ -424,6 +576,24 @@ fixed table and by nothing else. None is flagged when `context_hypotheses` is pr
 
 Whoever later fixes a truth value decides what a flagged condition does to it. Layer A only says that the sentence
 is silent.
+
+3.4 **A premise about forward Euler.** "If forward Euler (with L) is TVD / strongly stable / stable /
+contractive", stated as a condition on a time integrator of families 1-4, is `premise:ssp`: forward Euler is
+itself of family 4, and for that family these words select the row `ssp` of 4.3. It is not `premise:tvd` and not
+`premise:stability`. A time-step restriction named inside the premise ("strongly stable under the CFL restriction
+(2.4)") is part of the premise and gets no tag of its own. The predicate "preserves the (strong) stability of
+forward Euler" is the property `ssp` itself and adds no premise. Example: `mfa_oslo_notes:20`, "If the discrete
+differential operator L is such that the forward Euler method (5.44) is TVD, then the Runge–Kutta method (5.47) is
+TVD": property `ssp`, hypotheses `["premise:ssp", "unstated:cfl"]`.
+
+3.5 **Mesh words.** A mesh type that the sentence attaches to the subject or to the claim ("on a rectangle", "on rectangular
+meshes", "on triangles", "on a uniform grid") is `mesh_condition`. A phrase that lifts a restriction ("for any
+triangulation", "in any space dimension", "for any choice of Δx") is not a condition and gets no tag.
+
+3.6 **A condition given only by an equation number** ("assume that (4.4) and (4.5) hold", "satisfying (3.2)") is
+tagged by what the `scheme` or `hypotheses` field of the item says that numbered condition is (a time-step bound:
+`cfl_bound`; a condition on coefficients: `coefficient_condition`; and so on). If neither field says, it is
+`other:<the phrase as printed>`.
 
 Worked examples. `mfa_oslo_notes:14` above records the three stated conditions. `barsukow_uzh_notes:13` above
 states no time-step bound and no smoothness, so both flags are set; earlier readers silently supplied "for small
@@ -544,6 +714,19 @@ extrema").
 5.5 A rate or order counts as stated only if the sentence prints it. An order that only the `scheme` field or the
 `hypotheses` field gives is not read into the sentence.
 
+5.6 **An order word with no number is not an order.** "Optimal order", "formal order", "design order", "full
+order", "expected order", or "the order of accuracy" with no number, no symbol and neither "high" nor "arbitrary"
+printed for it in the sentence: the pair is dropped by N5 of step 4, also when the sentence yields another claim.
+"High" and "arbitrary" keep rule 5.2.
+
+5.7 **A property row is selected by printed words.** A row of 4.3 fits only when the sentence, or the text that
+step 2 puts in place of a reference, prints one of its selecting words or an inflection of one. A symbol whose meaning only the `scheme` field gives selects no row: a
+displayed relation between such symbols is `stated_formula`. For `maximum_principle`, `bounds` is `global` when
+the printed bound is a fixed interval, or a minimum, maximum, supremum or L-infinity norm over all cells (of the
+initial data or of the previous time level); `stencil` when it is over a printed set of neighbours; `unspecified`
+when the sentence prints no bound and the equation it cites is not printed in the `scheme` field. For `in`: "in
+space", "spatial(ly)", "in the spatial variables" give `space`; "in time", "temporal(ly)" give `time`.
+
 Worked examples.
 
 `mfa_oslo_notes:19`: "Then the scheme is at least first-order accurate." "At least" is printed: no tie.
@@ -610,6 +793,9 @@ forbids reading a class sentence as an instance. The generic of rule 1.1 ("WENO 
 universal with no tie recorded, which is also the stronger reading. Any score computed from these readings should
 be reported with the number of claims carrying each tie.
 
+6.1 **Two ties are fixed by a test.** T3 is recorded exactly when rule 2.7 says so. The `unlisted` tie for bare
+"conservation laws" is recorded exactly when rule 2.11 says so, with the `changes` object printed there.
+
 Worked examples.
 
 `mfa_oslo_notes:04`: "The upwind scheme is thus conditionally stable." Tie T2. Two earlier readers split on exactly
@@ -652,6 +838,25 @@ with an illegible condition, or with an existential wording, got a reason code; 
 `class_params`; `family_unspecified` and `not-expressible` belong to the later step that writes a spec and fixes a
 truth value, which this policy does not cover.
 
+7.1 **Part of the sentence unresolved.** Step 2 stops the reading with `unresolved-reference` only when every
+(subject, predicate) pair of the sentence depends on an unresolved reference. If one pair is resolved, the pairs
+whose predicate is an unresolved reference are dropped in step 4 like N1-N5 and named in the `note`.
+
+7.2 **A field that points to another item.** "As item 01", "as in item 03", "(item 04)": the reader reads the
+`scheme` field of that item as if it were printed here. The other item's sentence and its `hypotheses` field are
+not used.
+
+7.3 **What resolves a reference to a property.** "This property", "the result", "the stability properties", "the
+above estimate" are resolved only if the `scheme` or `hypotheses` field of the item repeats that noun or its
+equation number and says what it is ("TVD means (4.58): ...", "maximum principle (5.4): ..."). A field that
+mentions properties while stating conditions does not resolve the reference.
+
+7.4 **N1 and N4, sharpened.** A comparative is kept, with property `coefficient_condition`, when it compares a
+named coefficient of the subject (weights, viscosity, a coefficient letter) with that of another scheme or with a
+number ("contains more viscosity than", "assigns larger weights than"). A comparative of behaviour or quality
+with no number is N1 ("less dissipative", "less restrictive", "better resolution"). A prescription ("should be of
+the form", "should be chosen as") is N4.
+
 ## 6. Layer B
 
 `benchmark/reading_layer_b.py` takes a layer-A claim and returns
@@ -693,6 +898,60 @@ is a candidate, not a verdict: a spec still has to be written and checked.
     instances, which is a choice and not a reading.
 12. **Tag vocabularies are drawn from the v1 and v2 sentences.** Sentences from other sub-fields will hit
     `other:` more often. That is a measured limit of the vocabulary, not a reading error.
+
+Items 13 to 31 were added in the one revision that followed the first agreement measurement. Each is our choice.
+None was chosen by which reading was more frequent, or by what a later step can use.
+
+13. **Construction verbs are a closed list** (rule 1.7). Rejected: letting "leads to", "gives" or "yields" count
+    as construction wording, because then the reader decides by feel whether a sentence announces a construction.
+14. **A construction sentence takes its family and class parameters from the sentence alone** (rule 1.7), as the
+    first version's printed example already did. Rejected: filling them from the `scheme` field, which describes
+    the schemes the paper builds and not the family the sentence names.
+15. **One `quantifier.params` per subject, from letters printed in the sentence** (rule 1.8). Rejected: one value
+    per predicate, which gives two claims about one class two different quantifiers over that class.
+16. **Where a condition stands decides which predicates it covers** (rule 1.9). Rejected: asking which predicates
+    the condition is needed for, which is a judgement about the mathematics.
+17. **"The optimal method, with coefficient c" is two claims** (rule 1.10). Rejected: one `optimal_in_class`
+    claim, which drops a printed number.
+18. **T3 only when neither a free element nor a fixed scheme can be quoted** (rule 2.7). This keeps the meaning of
+    rule 2.5 and makes "leave open" a test of what is printed. Rejected: T3 on every class claim whose subject is
+    a singular definite phrase, which contradicts two printed examples of the first version.
+19. **A family fits by a printed mark, and a scheme built on an ENO reconstruction is `eno`** (rule 2.8), because
+    rule 2.3 takes the first family that fits. Rejected: the family of the form the scheme is written in
+    (`conservative_scheme`), which ignores the order of the list.
+20. **Named schemes joined by "or" are read one by one; "DG or finite volume" is two claims** (rule 2.9), as
+    step 4 already does for subjects of different families. Rejected: one class claim over the listed names, and
+    one base for both, because each reads a class into the sentence that it does not print.
+21. **Several problems give several claims** (rule 2.9). Rejected: keeping the first problem only.
+22. **`time` is what is printed, or what a name of 4.2 fixes by definition, else `unspecified`** (rule 2.10).
+    The names are there because a printed example of the first version reads "the upwind scheme" as explicit.
+    Rejected: `explicit` for an unnamed "numerical method", and `semi_discrete` for a reconstruction or a flux,
+    because both add what the item does not print.
+23. **Bare "conservation laws" is read as scalar, with the system reading recorded as a tie** (rule 2.11). This
+    is the principle of rule 6: the scalar claim is the weaker one the text certainly makes. Rejected: the system
+    reading as primary. The bias is toward TRUE.
+24. **`problem` and `dimension` come from the sentence and the `scheme` field only** (rule 2.11). Rejected: the
+    `hypotheses` field as a source, which makes the reading depend on how much the collector copied (as item 6).
+    One printed example of the first version does not follow this, and the rule says so.
+25. **A resolved reference brings the scheme, not its attributes** (rule 2.12), as rules 2.4 and 3.2 already say.
+    Rejected: copying the attributes of the referent, for the reason of item 6.
+26. **"If forward Euler is TVD / strongly stable" is `premise:ssp`** (rule 3.4), because 4.3 selects a row by
+    wording and family. Rejected: `premise:tvd` or `premise:stability`, which make the reader decide which
+    stability the spatial operator has.
+27. **An order word with no number is dropped** (rule 5.6), by rule 5.5 and N5. Rejected: a form with a made-up
+    order word or an `other:` property, which two readers do not write alike.
+28. **A row of 4.3 needs its word in the sentence** (rule 5.7). Rejected: choosing the row from what a symbol
+    means in the `scheme` field.
+29. **A partly unresolved sentence keeps its resolved claims** (rule 7.1). Rejected: a reason code for the whole
+    item, which drops content the sentence states. **A property reference is resolved only by a field that names
+    it** (rule 7.3). Rejected: resolving it from properties the fields mention in passing.
+30. **A pointer to another item is followed to that item's `scheme` field and no further** (rule 7.2). Rejected:
+    not following it (the scheme is then unknown), and following it to the other item's sentence (the reading of
+    one item then depends on the reading of another).
+31. **A comparative of a named coefficient is kept; a comparative of behaviour is dropped; a prescription is
+    N4** (rule 7.4). The first follows the wording 4.3 already lists for `coefficient_condition`. Rejected:
+    dropping every comparative that prints no number. Mesh words and numbered conditions (rules 3.5, 3.6) follow
+    rule 3.1: what the sentence states is tagged. Rejected: leaving a mesh type untagged as part of the subject.
 
 ## Appendix
 
