@@ -266,8 +266,8 @@ def test_judge_statement_is_independent_of_planner():
 
 
 def test_ill_dimensioned_theory_is_malformed_not_a_physics_verdict():
-    """A law that adds a length to a time breaks the contract: the report's verdict is MALFORMED, whatever
-    else was found (here nothing), and the CLI exits 3 as it does for a file that does not load."""
+    """A law that adds a length to a time breaks the contract: the report's verdict is MALFORMED, with the
+    contract finding alone, and the CLI exits 3 as it does for a file that does not load."""
     from physverify.__main__ import main
     from physverify.core import MALFORMED
     from physverify.judge import judge, render
@@ -350,14 +350,102 @@ def test_kepler_transcript_lists_the_obligations_the_judge_builds(monkeypatch):
     assert lines[0].startswith(f"## {th.name}: ")
 
 
-def test_malformed_wins_over_a_refutation(monkeypatch):
-    """MALFORMED takes precedence over every other verdict: a refutation found on an ill-dimensioned theory
-    is not the headline."""
+KEPLER_ILL = {"name": "Kepler's third law with a time added to a length", "framework": "newtonian-mechanics",
+              "symbols": {"T": {"dim": "T"}, "a": {"dim": "L"}},
+              "laws": [{"name": "kepler3", "lhs": "T^2", "rhs": "a + T"}]}
+
+
+def _kepler_ill(tmp_path, **changes):
+    import json
+    path = tmp_path / "kepler-ill.json"
+    path.write_text(json.dumps({**KEPLER_ILL, **changes}))
+    return path
+
+
+def _raise(*a, **k):
+    raise AssertionError("an ill-dimensioned theory reached a later phase of the judge")
+
+
+def test_ill_dimensioned_theory_gets_no_obligations(tmp_path):
+    """The run that showed the defect: T^2 = a + T against the Earth data. The law can be evaluated in the box
+    (metres + seconds, a number that depends on the data file's units), so the algebra tool proposes a
+    candidate and the judge used to build and check its obligation. Now the only finding is the contract one."""
+    from physverify import registry
+    from physverify.core import MALFORMED
+    from physverify.judge import judge
+    th = load_theory(_kepler_ill(tmp_path))
+    ev = registry.load([str(D / "kepler-earth.json")], registry.DEFAULT_ALPHA)
+    cand = Candidate("algebra", "law_vs_evidence", {"law": "kepler3", "evidence": "kepler-earth"}, "decide")
+    r = judge(th, ev, [cand])
+    assert [(f.tool, f.status) for f in r.findings] == [("contract", MALFORMED)]
+    assert r.verdict == MALFORMED and r.not_evaluated == 1
+
+
+def test_malformed_short_circuits_the_judge(monkeypatch):
+    """A type error stops the judge as it stops a compiler: for an ill-dimensioned theory no obligation is
+    built and no checker is called, whatever candidates are passed; the report says how many were left."""
     from physverify import judge as J
-    from physverify.core import MALFORMED, PROVEN, REFUTED
+    from physverify.core import MALFORMED
+    from physverify.tools import enclosure as E
     th = load_theory(T / "ill-dimensioned-example.json")
-    ob = J.obligations.Obligation(claim="c", guarantee=PROVEN, assumptions=[], evidence=[], statement="True")
-    monkeypatch.setattr(J.obligations, "build", lambda *a: ob)
-    monkeypatch.setattr(J.lean_backend, "check", lambda s, p: J.lean_backend.LeanResult(True, set(), ""))
+    monkeypatch.setattr(J.obligations, "build", _raise)
+    monkeypatch.setattr(J.lean_backend, "check", _raise)
+    monkeypatch.setattr(E, "check_certificate", _raise)
+    monkeypatch.setattr(J, "_verify", _raise)
     r = J.judge(th, [], [Candidate("dimension", "dim_mismatch", {"law": "position"}, "decide")])
-    assert {f.status for f in r.findings} == {MALFORMED, REFUTED} and r.verdict == MALFORMED
+    assert [f.status for f in r.findings] == [MALFORMED] and r.verdict == MALFORMED
+    assert r.not_evaluated == 1
+    assert J.render(r).splitlines() == [
+        f"## {th.name}: MALFORMED",
+        "- [MALFORMED] (contract) law position: add of L and T in ((v * t) + t)",
+        "- 1 candidate(s) not evaluated: the theory is ill-dimensioned"]
+    assert J.render(J.judge(th, [], [])).splitlines()[1:] == J.render(r).splitlines()[1:2]    # none passed: no line
+
+
+def test_every_ill_dimensioned_law_is_reported(tmp_path):
+    from physverify.core import MALFORMED
+    from physverify.judge import judge
+    laws = KEPLER_ILL["laws"] + [{"name": "second", "lhs": "a", "rhs": "T + a^2"}]
+    r = judge(load_theory(_kepler_ill(tmp_path, laws=laws)), [], [])
+    assert [(f.status, f.claim.split(":")[0]) for f in r.findings] == [(MALFORMED, "law kepler3"), (MALFORMED, "law second")]
+    assert r.verdict == MALFORMED and r.not_evaluated == 0
+
+
+def test_planner_proposes_nothing_for_an_ill_dimensioned_theory(tmp_path, monkeypatch):
+    """The proposing tools evaluate the laws numerically; for an ill-dimensioned theory none of them runs."""
+    from physverify import planner, registry
+    th = load_theory(_kepler_ill(tmp_path))
+    ev = registry.load([str(D / "kepler-earth.json")], registry.DEFAULT_ALPHA)
+    assert algebra.propose(th, ev)              # the tool alone would propose: the number can be computed
+    called = []                                 # (the planner swallows a tool's exception, so record the calls)
+    for tool in planner.REGISTRY:
+        monkeypatch.setattr(tool, "propose", lambda *a, _n=tool.NAME: called.append(_n) or [])
+    assert planner.plan(th, ev) == [] and called == []
+    assert planner.plan(load_theory(T / "kepler-wrong-dimension.json"), ev) == [] and len(called) == len(planner.REGISTRY)
+
+
+def test_well_typed_theory_is_judged_as_before(monkeypatch):
+    """The short-circuit touches ill-dimensioned theories only: a well-typed one has every candidate
+    evaluated, `not_evaluated` 0 and no extra line."""
+    from physverify import judge as J, registry
+    from physverify.core import UNKNOWN
+    from physverify.planner import plan
+    monkeypatch.setattr(J.lean_backend, "check", lambda s, p: J.lean_backend.LeanResult(False, set(), "no Lean here"))
+    th = load_theory(T / "kepler-wrong-dimension.json")
+    ev = registry.load([str(D / "kepler-earth.json")], registry.DEFAULT_ALPHA)
+    cands = plan(th, ev)
+    r = J.judge(th, ev, cands)
+    assert len(cands) == 2 and [f.status for f in r.findings] == [UNKNOWN, UNKNOWN]
+    assert r.not_evaluated == 0 and "not evaluated" not in J.render(r)
+
+
+def test_cli_on_an_ill_dimensioned_theory_prints_the_contract_finding_only(tmp_path, capsys, monkeypatch):
+    from physverify import judge as J
+    from physverify.__main__ import main
+    monkeypatch.setattr(J.obligations, "build", _raise)
+    code = main([str(_kepler_ill(tmp_path)), str(D / "kepler-earth.json")])
+    out = capsys.readouterr().out
+    assert code == 3 and out.splitlines() == [
+        f"## {KEPLER_ILL['name']}: MALFORMED",
+        "- [MALFORMED] (contract) law kepler3: add of L and T in (a + T)"]
+    assert "algebra" not in out

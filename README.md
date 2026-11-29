@@ -66,8 +66,10 @@ a farthest point, and some force laws can't produce that.
 Possible outcomes are `REFUTED` (proven, under the listed assumptions), `EXCLUDED` (statistical,
 see below), `NOT_REFUTED`, `UNKNOWN`, `OUT_OF_REGIME` (the theory makes no claim about this data)
 and `MALFORMED` (the input breaks the format, which says nothing about the physics). A law with an
-ill-dimensioned expression, such as a length added to a time, makes the whole report `MALFORMED`,
-whatever else was found (exit code 3, as for a file that does not load).
+ill-dimensioned expression, such as a length added to a time, makes the whole report `MALFORMED`
+(exit code 3, as for a file that does not load), and nothing else is checked for such a theory: the
+report lists every ill-dimensioned expression, no tool runs and no candidate is evaluated, because a
+number computed from metres plus seconds depends on the units of the data file.
 
 ## Statistical evidence
 
