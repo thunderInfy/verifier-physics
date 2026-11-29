@@ -5,7 +5,13 @@ Usage (from the repo root):
   python tools/mutate.py baseline       # clean per-test-file runtimes and the module -> test files map
   python tools/mutate.py run [-j 2]     # run the sampled mutants (resumable; appends to results.jsonl)
   python tools/mutate.py retry [-j 2]   # amendment 1: re-run each TIMEOUT once with the longer limit
+  python tools/mutate.py hostcheck [-j 2]  # amendment 2: re-run a few first-pass rows on this host and compare
+  python tools/mutate.py external [-j 2]   # the rule-picked edits of external.json (not part of the sample)
   python tools/mutate.py report         # write MUTATION_RESULTS.md from results.jsonl
+
+Since amendment 2 the mutants run in a checkout of the commit the sample was drawn at (SAMPLE_COMMIT), and
+MUTATE_HOST names the machine: `baseline`, `run`, `retry`, `hostcheck` and `external` need it; every row
+records it, and the baseline measured on that host is kept in its own file.
 
 The plan, its caveats and the outcome definitions are in benchmark/mutation/MUTATION_PLAN.md. A mutant
 is one token of one target file replaced; it is applied only in a throwaway `git worktree` under the
@@ -58,6 +64,12 @@ WORD = {"<": "lt", "<=": "le", ">": "gt", ">=": "ge", "==": "eq", "!=": "ne", "+
         "-=": "sub"}
 SWAP = {"min": "max", "max": "min", "SUFFICIENT": "NECESSARY", "NECESSARY": "SUFFICIENT", "EXACT": "EMPIRICAL",
         "EMPIRICAL": "EXACT"}
+SAMPLE_COMMIT = "31de1f0b787c0d81de73219fa1b4c2d4cd82aa38"   # the sample was drawn here; mutants run in a checkout of it
+FIRST_HOST = "office VM (2 vCPU)"                # rows without a `host` field: the first pass, before amendment 2
+HOST = os.environ.get("MUTATE_HOST", "")
+host_of = lambda r: r.get("host", FIRST_HOST)
+host_baseline = lambda: OUT / f"baseline.{re.sub(r'[^a-z0-9]+', '_', HOST.lower()).strip('_')}.json"
+TREES = threading.Lock()                         # one `git worktree` / `uv sync` at a time
 sha = lambda data: hashlib.sha256(data if isinstance(data, bytes) else data.encode()).hexdigest()
 
 
@@ -283,13 +295,15 @@ def pytest(tree: Path, args: list[str], timeout: float, record: Path | None = No
 
 def make_tree() -> Path:
     tree = Path(tempfile.mkdtemp(prefix="mutate-")) / "tree"
-    subprocess.run(["git", "worktree", "add", "-q", "--detach", str(tree), "HEAD"], cwd=ROOT, check=True)
-    subprocess.run(["uv", "sync", "-q"], cwd=tree, check=True, env={k: v for k, v in os.environ.items() if k != "VIRTUAL_ENV"})
+    with TREES:
+        subprocess.run(["git", "worktree", "add", "-q", "--detach", str(tree), SAMPLE_COMMIT], cwd=ROOT, check=True)
+        subprocess.run(["uv", "sync", "-q"], cwd=tree, check=True, env={k: v for k, v in os.environ.items() if k != "VIRTUAL_ENV"})
     return tree
 
 
 def drop_tree(tree: Path):
-    subprocess.run(["git", "worktree", "remove", "--force", str(tree)], cwd=ROOT, check=True)
+    with TREES:
+        subprocess.run(["git", "worktree", "remove", "--force", str(tree)], cwd=ROOT, check=True)
     tree.parent.rmdir()
 
 
@@ -304,11 +318,11 @@ def phases(base: dict, ident: str, factor: float = 3, least: float = 60.0):
             ([f"tests/{t}" for t in pinned] + mixed, cost(pinned + [p.split("::")[0].split("/")[1] for p in mixed])))
 
 
-def run_one(tree: Path, ident: str, base: dict, retry: bool = False) -> dict:
+def run_one(tree: Path, ident: str, base: dict, retry: bool = False, extra: dict | None = None) -> dict:
     path, src, s = site_of(tree, ident)
     mutated, t0 = apply(src, s), time.time()
     rec = {"id": ident, "orig": src.split("\n")[s["line"] - 1].strip(), "mut": mutated.split("\n")[s["line"] - 1].strip(),
-           "first_fail": None, "kill": None, "not_executed": False}
+           "first_fail": None, "kill": None, "not_executed": False, "host": HOST, **(extra or {})}
     try:
         (tree / path).write_text(mutated)
         try:
@@ -340,38 +354,29 @@ RETRY = (10, 600.0)      # amendment 1: a TIMEOUT is re-run once with 10 times t
 
 
 def final(rows: list[dict]) -> list[dict]:
-    """One record per mutant: the re-run of a TIMEOUT (amendment 1) replaces its first record."""
+    """One record per mutant: a re-run of a TIMEOUT (amendments 1 and 2) replaces the record before it."""
     return list({r["id"]: r for r in rows}.values())
 
 
 def check_plan() -> tuple[dict, str]:
     raw = (OUT / "sample.json").read_bytes()
     plan = json.loads(raw)
-    stale = [p for p, h in plan["files"].items() if sha((ROOT / p).read_text()) != h]
-    assert not stale, f"target files changed since the sample was drawn: {stale}"
+    at = lambda p: subprocess.run(["git", "show", f"{SAMPLE_COMMIT}:{p}"], cwd=ROOT, capture_output=True, check=True).stdout
+    stale = [p for p, h in plan["files"].items() if sha(at(p)) != h]
+    assert not stale, f"target files at {SAMPLE_COMMIT} are not the ones the sample was drawn from: {stale}"
     return plan, sha(raw)
 
 
-def load_results() -> tuple[dict | None, list[dict]]:
-    f = OUT / "results.jsonl"
-    rows = [json.loads(x) for x in f.read_text().splitlines()] if f.exists() else []
-    return (rows[0] if rows else None), rows[1:]
+def load_base() -> dict:
+    """The committed test selection (`runs`, `deps`) with this host's clean runtimes (amendment 2)."""
+    assert HOST and HOST != FIRST_HOST, "set MUTATE_HOST to the name of this machine"
+    mine = json.loads(host_baseline().read_text())
+    return {**json.loads((OUT / "baseline.json").read_text()), "seconds": mine["seconds"], "external_runs": mine["external_runs"]}
 
 
-def cmd_run(jobs: int, retry: bool = False):
-    plan, digest = check_plan()
-    base = json.loads((OUT / "baseline.json").read_text())
-    head, rows = load_results()
-    if head is None:
-        (OUT / "results.jsonl").write_text(json.dumps({"sample_sha256": digest}) + "\n")
-    else:
-        assert head["sample_sha256"] == digest, "results.jsonl belongs to another sample"
-    todo = [i for i in plan["sample"] if i not in {r["id"] for r in rows}]
-    if retry:
-        assert not todo, "the first pass is not finished"
-        todo = [r["id"] for r in final(rows) if r["outcome"] == "TIMEOUT" and not r.get("retry")]
+def pool(todo: list, jobs: int, base: dict, out: Path, retry: bool = False, extra=lambda ident: {}):
+    """Run the mutants of `todo` in `jobs` throwaway trees, appending one record each to `out`."""
     lock, t0 = threading.Lock(), time.time()
-    print(f"{len(todo)} mutants to run, {len(rows)} done", flush=True)
 
     def worker():
         tree = make_tree()
@@ -381,32 +386,104 @@ def cmd_run(jobs: int, retry: bool = False):
                     if not todo:
                         return
                     ident = todo.pop(0)
-                rec = run_one(tree, ident, base, retry)
+                rec = run_one(tree, ident, base, retry, extra(ident))
                 with lock:
-                    with (OUT / "results.jsonl").open("a") as f:
+                    with out.open("a") as f:
                         f.write(json.dumps(rec) + "\n")
                     print(f"[{time.time() - t0:7.0f}s] {rec['outcome']:8} {rec['kill'] or '':11} {ident}  {rec['first_fail'] or ''}", flush=True)
         finally:
             drop_tree(tree)
-    threads = [threading.Thread(target=worker) for _ in range(jobs)]
+    threads = [threading.Thread(target=worker) for _ in range(min(jobs, len(todo)))]
     [t.start() for t in threads]
     [t.join() for t in threads]
     print("run finished", flush=True)
 
 
-def cmd_baseline():
-    tree = make_tree()
+def load_results() -> tuple[dict | None, list[dict]]:
+    f = OUT / "results.jsonl"
+    rows = [json.loads(x) for x in f.read_text().splitlines()] if f.exists() else []
+    return (rows[0] if rows else None), rows[1:]
+
+
+def cmd_run(jobs: int, retry: bool = False):
+    """Amendment 2: on this host, run the mutants that have no record, and once more those whose only record is
+    a TIMEOUT of another host (3 times this host's clean runtime); `retry` re-runs this host's TIMEOUTs at 10x."""
+    plan, digest = check_plan()
+    base = load_base()
+    head, rows = load_results()
+    assert head and head["sample_sha256"] == digest, "results.jsonl belongs to another sample"
+    last = {r["id"]: r for r in rows}
+    elsewhere = lambda i: last[i]["outcome"] == "TIMEOUT" and host_of(last[i]) != HOST
+    todo = [i for i in plan["sample"] if i not in last or elsewhere(i)]
+    if retry:
+        assert not todo, "the pass on this host is not finished"
+        todo = [i for i, r in last.items() if r["outcome"] == "TIMEOUT" and not r.get("retry")]
+    print(f"{len(todo)} mutants to run, {len(rows)} records", flush=True)
+    pool(todo, jobs, base, OUT / "results.jsonl", retry, lambda i: {"rehost": True} if i in last and host_of(last[i]) != HOST else {})
+
+
+def hostcheck_ids(rows: list[dict]) -> list[str]:
+    """Amendment 2: 5 of the first pass's KILLED rows, drawn with the plan's seed, and all its SURVIVED rows."""
+    first = [r for r in rows if host_of(r) == FIRST_HOST]
+    killed = sorted(r["id"] for r in first if r["outcome"] == "KILLED")
+    return sorted(random.Random(f"{SEED}:hostcheck").sample(killed, 5)) + sorted(r["id"] for r in first if r["outcome"] == "SURVIVED")
+
+
+def cmd_hostcheck(jobs: int):
+    check_plan()
+    out, rows = OUT / "host_check.jsonl", load_results()[1]
+    assert not out.exists(), "host_check.jsonl exists: the check is run once"
+    pool(hostcheck_ids(rows), jobs, load_base(), out)
+    was, same = {r["id"]: r for r in rows if host_of(r) == FIRST_HOST}, True
+    for r in (json.loads(x) for x in out.read_text().splitlines()):
+        ok = (r["outcome"], r["first_fail"], r["kill"]) == tuple(was[r["id"]][k] for k in ("outcome", "first_fail", "kill"))
+        same &= ok
+        print("same" if ok else "DIFFERENT", r["id"], r["outcome"], r["first_fail"], "| first pass:", was[r["id"]]["outcome"], was[r["id"]]["first_fail"])
+    print("hosts agree" if same else "HOSTS DISAGREE: stop")
+    sys.exit(0 if same else 1)
+
+
+def cmd_external(jobs: int):
+    """The rule-picked edits of external.json through the same harness. Not part of the sample or the score."""
+    base, out = load_base(), OUT / "external_results.jsonl"
+    base = {**base, "runs": base["external_runs"]}
+    read = lambda: [json.loads(x) for x in out.read_text().splitlines()] if out.exists() else []
+    done = {r["id"] for r in read()}
+    pool([e["id"] for e in json.loads((OUT / "external.json").read_text()) if e["id"] not in done], jobs, base, out)
+    pool([r["id"] for r in final(read()) if r["outcome"] == "TIMEOUT" and not r.get("retry")], jobs, base, out, True)
+
+
+def cmd_baseline(jobs: int = 1):
+    """The clean baseline. With MUTATE_HOST set (amendment 2) it is this host's own: `jobs` test files run at a
+    time (the load the mutants will run under), longest first, and it is written to the host's file; the
+    committed baseline.json of the first pass is never rewritten."""
+    out = host_baseline() if HOST else OUT / "baseline.json"
+    assert not out.exists(), f"{out.name} exists: the baseline is measured once per host"
+    first = json.loads((OUT / "baseline.json").read_text()) if HOST else None
+    trees = [make_tree() for _ in range(jobs)]
     try:
-        tests = sorted(p.name for p in (tree / "tests").glob("test_*.py") if p.name not in NEVER)
-        seconds, runtime, lines = {}, {}, {}
-        for t in tests:
-            t0, rec = time.time(), tree.parent / "modules.json"
-            status, first = pytest(tree, [f"tests/{t}"], 3600, rec)
-            assert status == "pass", f"clean tree fails {t}: {first}"
-            got = json.loads(rec.read_text())
-            seconds[t], runtime[t], lines[t] = round(time.time() - t0, 1), got["modules"], got["lines"]
-            rec.unlink()
-            print(f"{seconds[t]:7.1f}s  {t}", flush=True)
+        tests = sorted(p.name for p in (trees[0] / "tests").glob("test_*.py") if p.name not in NEVER)
+        todo = sorted(tests, key=lambda t: -first["seconds"][t]) if first else list(tests)
+        seconds, runtime, lines, lock = {}, {}, {}, threading.Lock()
+
+        def worker(tree):
+            while True:
+                with lock:
+                    if not todo:
+                        return
+                    t = todo.pop(0)
+                t0, rec = time.time(), tree.parent / "modules.json"
+                status, first_fail = pytest(tree, [f"tests/{t}"], 3600, rec)
+                assert status == "pass", f"clean tree fails {t}: {first_fail}"
+                got = json.loads(rec.read_text())
+                seconds[t], runtime[t], lines[t] = round(time.time() - t0, 1), got["modules"], got["lines"]
+                rec.unlink()
+                print(f"{seconds[t]:7.1f}s  {t}", flush=True)
+        threads = [threading.Thread(target=worker, args=(tree,)) for tree in trees]
+        [t.start() for t in threads]
+        [t.join() for t in threads]
+        assert sorted(seconds) == tests, "a clean test file did not pass"
+        tree = trees[0]
         static, full = deps(tree), deps(tree, runtime)
         added = {m: sorted(set(full[m]) - set(static[m])) for m in TARGETS if set(full[m]) - set(static[m])}
         runs = {}
@@ -414,10 +491,20 @@ def cmd_baseline():
             path, src, s = site_of(tree, ident)
             span = set(statement(src, s["line"]))
             runs[ident] = [t for t in full[path] if span & set(lines[t].get(path, []))]
-        (OUT / "baseline.json").write_text(json.dumps({"seconds": seconds, "deps": full, "added_by_runtime_check": added,
-                                                       "runs": runs}, indent=1) + "\n")
+        got = {"seconds": {t: seconds[t] for t in tests}, "deps": full, "added_by_runtime_check": added, "runs": runs}
+        if HOST:
+            # external edits (some in modules outside the targets): every test file that executes the statement
+            ext = {}
+            for e in json.loads((OUT / "external.json").read_text()):
+                path, src, s = site_of(tree, e["id"])
+                span = set(statement(src, s["line"]))
+                ext[e["id"]] = [t for t in tests if span & set(lines[t].get(path, []))]
+            got = {"host": HOST, "jobs": jobs, **got, "external_runs": ext,
+                   "same_runs_as_first_pass": runs == first["runs"], "same_deps_as_first_pass": full == first["deps"]}
+            print("runs equal to the committed baseline.json:", runs == first["runs"], "| deps equal:", full == first["deps"], flush=True)
+        out.write_text(json.dumps(got, indent=1) + "\n")
     finally:
-        drop_tree(tree)
+        [drop_tree(tree) for tree in trees]
 
 
 # ------------------------------------------------------------------ report
@@ -509,14 +596,19 @@ def cmd_report():
 
 
 def main(argv):
+    jobs = int(argv[2]) if argv[1:2] == ["-j"] else 2
     if argv[:1] == ["enumerate"]:
         assert not (OUT / "sample.json").exists(), "sample.json exists: the sample is drawn once"
         OUT.mkdir(parents=True, exist_ok=True)
         (OUT / "sample.json").write_text(json.dumps(draw(), indent=1) + "\n")
     elif argv[:1] == ["baseline"]:
-        cmd_baseline()
+        cmd_baseline(jobs if HOST else 1)
     elif argv[:1] in (["run"], ["retry"]):
-        cmd_run(int(argv[2]) if argv[1:2] == ["-j"] else 2, argv[0] == "retry")
+        cmd_run(jobs, argv[0] == "retry")
+    elif argv[:1] == ["hostcheck"]:
+        cmd_hostcheck(jobs)
+    elif argv[:1] == ["external"]:
+        cmd_external(jobs)
     elif argv[:1] == ["report"]:
         cmd_report()
     else:

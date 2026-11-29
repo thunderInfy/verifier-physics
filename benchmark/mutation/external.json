@@ -1,0 +1,32 @@
+[
+ {
+  "n": 1,
+  "id": "physverify/schemes/linear.py:68:43:arith_neg_drop",
+  "where": "truncation_terms",
+  "rule": "(-1)**j -> (+1)**j"
+ },
+ {
+  "n": 2,
+  "id": "physverify/schemes/linear.py:139:57:arith_neg_drop",
+  "where": "_chebyshev",
+  "rule": "the first arithmetic -1 -> +1"
+ },
+ {
+  "n": 3,
+  "id": "physverify/schemes/systems.py:137:59:arith_neg_drop",
+  "where": "hyperbolicity",
+  "rule": "the first arithmetic -1 -> +1 (the first arithmetic minus of the function flipped to plus)"
+ },
+ {
+  "n": 4,
+  "id": "physverify/schemes/exactlp.py:161:13:arith_add_sub",
+  "where": "farkas, the accumulation of the multipliers",
+  "rule": "+= -> -="
+ },
+ {
+  "n": 5,
+  "id": "physverify/schemes/claims.py:229:39:rel_NECESSARY_SUFFICIENT",
+  "where": "the relation table, row tv_increase of tvd_under_cfl",
+  "rule": "NECESSARY -> SUFFICIENT"
+ }
+]

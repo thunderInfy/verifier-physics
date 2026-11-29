@@ -225,3 +225,79 @@ What changes, and what does not:
 
 This cannot move a mutant between KILLED and SURVIVED: it only decides mutants that the first pass left
 undecided. It was prompted by seeing outcomes, so it is an amendment and is labelled as one in the results.
+
+## Amendment 2 (another host), 2026-11-29
+
+A deviation from the plan, made after 37 of the 300 mutants had run on the first machine and their outcomes
+had been seen (23 KILLED, 2 SURVIVED, 12 TIMEOUT; the rows are committed as they were). Committed before any
+mutant ran on the new host.
+
+The reason: a third of the first rows were TIMEOUT because the small machine (the office VM, 2 vCPU) was
+loaded by other jobs, and the full run there would have taken about 12 hours. The change was not chosen by
+looking at which mutants survived.
+
+What changes:
+
+- The remaining mutants run on another host, the build VM (8 vCPU, 32 GB), six at a time.
+- The clean baseline is measured again on that host by the same procedure, with six test files running at a
+  time (longest first), so that it is taken under the load the mutants run under. It is written to its own
+  file (`baseline.build_vm_8_vcpu.json`); `baseline.json` of the first pass is not rewritten. Timeouts on the
+  new host are defined against the new host's times with the preregistered factor: 3 times the clean runtime
+  of the file set, at least 60 s.
+- The test selection per mutant (`runs` in the committed `baseline.json`) is not changed. The new baseline
+  recomputes it, and the results say whether the two agree; the committed one is used either way.
+- Every result row records its host (`host`). The 37 first-pass rows have no such field and are read as
+  "office VM (2 vCPU)" (a default in the reader; the committed lines are not rewritten).
+- KILLED and SURVIVED do not depend on the host (same tests, same order, same tree); TIMEOUT does. So the
+  first-pass rows keep their KILLED and SURVIVED outcomes. The 12 first-pass TIMEOUT rows are re-run once on
+  the new host under its own 3x rule (`"rehost": true`). This REPLACES amendment 1's re-run "with 10 times
+  the clean runtime" on the loaded machine, which was never executed.
+- A mutant that times out on the new host (a first-pass TIMEOUT re-run there, or a new mutant) is re-run
+  once there with 10 times the clean runtime, at least 600 s (`"retry": true`), as amendment 1 intended. If
+  it times out again it stays TIMEOUT, in its own column, never folded into killed or survived.
+- The report counts the last record of each mutant; `results.jsonl` keeps all of them.
+
+Host-agreement check, before the run: 5 of the 23 first-pass KILLED rows, drawn by
+`random.Random("20261128:hostcheck").sample(sorted(ids), 5)`, and both first-pass SURVIVED rows are run again
+on the new host (`tools/mutate.py hostcheck`, records in `host_check.jsonl`, not in `results.jsonl`):
+
+- `physverify/schemes/checks.py:1016:15:bool_not_drop`
+- `physverify/schemes/exactlp.py:121:51:arith_add_sub`
+- `physverify/schemes/exactlp.py:59:22:arith_add_sub`
+- `physverify/schemes/univariate.py:175:22:const_minus1`
+- `physverify/schemes/univariate.py:30:22:cmp_eq_ne`
+- `physverify/schemes/exactlp.py:86:28:const_plus1` (SURVIVED)
+- `physverify/schemes/exactlp.py:88:19:arith_neg_drop` (SURVIVED)
+
+If the outcome, the kill class or the first failing test of any of the seven differs, the run stops there and
+that is what is reported.
+
+A second deviation, forced by the repository and independent of the outcomes: since the sample was drawn,
+`physverify/schemes/harten_class.py` has changed on main, so the per-file hashes of `sample.json` no longer
+match the branch's files. The sample is not re-drawn. Every mutant (first pass and new host alike) runs in a
+throwaway checkout of the commit the sample was drawn at, `31de1f0b787c0d81de73219fa1b4c2d4cd82aa38`: its
+checkers, its tests, its lock file. The tool's plan check now compares the recorded hashes with the files of
+that commit. The first pass ran on that commit plus the two commits that add the tool and
+this plan (files under tools/ and benchmark/mutation/ only), so checkers and tests are the same for all 300. The score therefore speaks about the checkers and tests of
+that commit, not about later ones.
+
+### External, rule-picked edits (not from the sample, not part of the score)
+
+Five edits that another team specified by rule are run through the same harness on the new host after the
+sample (`external.json`, `tools/mutate.py external`, records in `external_results.jsonl`): same two runs,
+same kill split, same timeout rule with one 10x retry. Each was located by reading the function named, before
+any of them ran:
+
+1. `physverify/schemes/linear.py`, `truncation_terms`, line 68: `(-1) ** j` to `(1) ** j`;
+2. `physverify/schemes/linear.py`, `_chebyshev`, line 139: the `-1` of `P.add(..., t0, -1)` to `1`;
+3. `physverify/schemes/systems.py`, `hyperbolicity`, line 137: the `-1` of the determinant,
+   `P.add(P.mul(a, d), P.mul(b, c), -1)`, to `1` (the first arithmetic minus of the function);
+4. `physverify/schemes/exactlp.py`, `farkas`, line 161: `y[j] += s * z` to `y[j] -= s * z`;
+5. `physverify/schemes/claims.py`, line 229, the row `("tv_increase", NECESSARY, ...)` of `tvd_under_cfl`:
+   `NECESSARY` to `SUFFICIENT`.
+
+`linear.py` and `systems.py` are not target modules, so 1 to 3 are outside the population of 6820; 4 and 5
+are in the population and not in the sample. For these five, the test files run are all those whose clean
+run executes the edited statement (the same narrowing; for a target module this is the same set as the
+plan's rule gives). They were specified at a later commit (557dc0e), at which `physverify/` is identical to
+the sample's commit; they run on the sample's commit like everything else.
