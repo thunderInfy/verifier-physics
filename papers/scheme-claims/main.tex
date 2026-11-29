@@ -113,6 +113,108 @@ Python checks that the cases cover every input); the others stand on the exact P
 \end{abstract}
 
 % ====================================================================================================
+\section{Introduction}\label{sec:intro}
+
+Compilers check code, and proof assistants check mathematics. Claims about numerical schemes in
+computational physics papers (``our scheme is conservative and second order, and it captures shocks
+at the right speed'') are checked by reviewers reading the paper. Many of these claims are statements
+about a finite formula: the update rule of the scheme. Conservation is an algebraic identity.
+Consistency and truncation order are statements about a Taylor expansion. Monotonicity, positivity and
+the total-variation-diminishing (TVD) property are inequalities over the states and the CFL number.
+Such statements can be decided, or at least certified one way or the other, by exact computation.
+
+Other claims are about limits as the grid is refined: convergence order, the speed of computed shocks,
+selection of the entropy solution. These follow from structural properties through classical theorems
+(Lax--Richtmyer \cite{laxrichtmyer1956}, Lax--Wendroff \cite{laxwendroff1960}, Crandall--Majda
+\cite{crandallmajda1980}, Harten \cite{harten1983}), or they can only be tested numerically.
+
+We built a checker that returns a verdict for a claim together with a certificate, and that keeps
+the two kinds of reasoning apart. Its parts:
+\begin{itemize}
+\item \textbf{Exact checks} on the update formula, in rational arithmetic, each returning a witness:
+  a recovered flux, a Farkas identity, a list of Bernstein coefficients, or an exact counterexample.
+\item \textbf{Empirical studies} (grid refinement, shock speed, convergence to a rarefaction fan),
+  labelled as such. An empirical pass never verifies a claim.
+\item \textbf{A trusted relation table} (\code{physverify/schemes/claims.py}) that says, for each named
+  claim, which checks bear on it, whether each is \SUF, \NEC{} or \EQV, which theorem the row rests
+  on, and which other checks must be exactly verified first.
+\item \textbf{Two benchmarks}: one we wrote, of sentences phrased as papers phrase them, and one of
+  sentences copied from published sources. Each sentence is split into formal readings and scored
+  against an expected truth value fixed in advance.
+\item \textbf{A Lean replay} of the exact certificates, so that the identities and counterexamples are
+  checked by a small kernel rather than by our Python (Section~\ref{sec:certs}).
+\end{itemize}
+The design follows the idea of certifying algorithms \cite{mcconnell2011}: the search can be
+complicated and untrusted, as long as its output carries a witness that a simple checker can confirm.
+
+\paragraph{The result out of sample.} Out of sample, at the level of the sentence, the checker decides
+none of the sentences as printed, and no certificate it issued was false. We measured this three times, on sentences
+copied verbatim from published papers, reports and lecture notes by collectors who had not looked at the
+checker, with expected values fixed before any checker run (Section~\ref{sec:outside}).
+\begin{itemize}
+\item \emph{The held-out half of the first outside benchmark}, scored once with the checker frozen at
+  commit \code{\rn{heldout.pin}}: of \rn{heldout.clean.items} sentences from sources we never read
+  while building the checker, it can state \rn{heldout.clean.stated} and decides
+  \rn{heldout.clean.decided}. All \rn{heldout.all.match} of its correct
+  decisions in the half are on two \emph{contaminated} sources, papers we had read while building the
+  checker (Section~\ref{sec:heldout}).
+\item \emph{A second blind benchmark} of \rn{v2.clean.items} clean sentences: it states
+  \rn{v2.clean.stated}, all of them narrowed to an instance. A reading
+  \emph{narrows} a sentence when it fixes a parameter the sentence leaves free, such as one flux for
+  ``every flux''. The frozen first score counts \rn{v2.clean.match} correct decisions
+  on these instances and \rn{v2.clean.wrong} wrong fields from one reading error (the
+  checker's verdict is right for the instance read). Under the rule we adopted after seeing that score (an instance can only refute a universal
+  sentence, can only verify an existential one, and says nothing when the quantifier is not recorded)
+  it decides \rn{posthoc.decided} (Section~\ref{sec:v2}).
+\item \emph{A third blind benchmark} of \rn{v3.items} sentences, frozen before the TVD claim kinds over classes
+  of schemes were written and scored once with that rule fixed in advance: it states \rn{v3.new.stated}, both
+  through one of the new class kinds and both narrowed, and decides \rn{v3.new.decided}; the checker before
+  those kinds states \rn{v3.old.stated} (Section~\ref{sec:v3}).
+\end{itemize}
+Figure~\ref{fig:funnel} shows where the sentences drop out, one row per benchmark, with the development half
+we tuned on as the last row.\repro{paper_numbers.py::funnel}
+
+\begin{figure}[ht]\centering
+\input{funnel_figure.tex}
+\caption{From sentences to matches, per benchmark. \emph{Stated}: sentences for which the reader wrote a
+formal reading. \emph{Fields decided}: expected values (TRUE or FALSE; each sentence has two, alone and with
+hypotheses) on which the checker's verdict is decisive; \emph{matched}: those that agree with the expected
+value. The bar under each count shows it as a share of the sentences (first two columns) or of two fields per
+sentence (last two). The two wrong fields of the v2 first score are one reading error, where the checker's
+verdict was right for the instance the reader chose. The post-hoc row rescores the same frozen verdicts under
+the narrowing rule adopted after seeing them (Section~\ref{sec:posthoc}). The third benchmark's row is
+scored under that rule from the start, so it counts sentence-level decisions, while the frozen rows above it
+count decisions on instances; it has no contaminated set, and one of its sources had been cited from memory
+(Section~\ref{sec:v3}). The last row is the development
+half, read by us with the expected values in view and tuned on, so it measures fit, not prediction. Every
+count is generated from the benchmarks' result files.}\label{fig:funnel}
+\end{figure}
+
+The result of these three runs is their coverage. Most of these sentences are about classes of schemes,
+systems, two space dimensions and time stepping, which a spec of one scalar scheme cannot state. Two
+things follow: the checker needs claims stated over a class of schemes, with the scheme as a variable
+(Lean can carry the quantifier, and the Python checks certify that a scheme belongs to the class); and it
+needs readers who state the sentence rather than an instance of it. The third benchmark measured a first
+step of the first kind: two class kinds for TVD made \rn{v3.new.stated} of its \rn{v3.items} sentences
+statable, and both readings narrowed their sentence, so nothing was decided. With no sentence decided, these
+benchmarks say nothing yet about how often a decision would be right. What the exact checks can do on such
+sentences shows elsewhere: standalone exact scripts of the same kind refute
+\rn{v2.errata} printed statements of the second benchmark when they are read without
+conditions the source leaves unstated. That is a capability, shown by scripts outside the verifier, and
+not a benchmark score.
+
+We also report two in-sample numbers, and label them as such. On the development half of the first
+outside benchmark, with readings we wrote after seeing the expected values, the checker decides
+\rn{dev.decided} of \rn{dev.readings} readings, none wrongly.
+We changed the checker after seeing these sentences, so this number measures fit, not prediction; before
+tuning it could state \rn{dev.first.stated} of the \rn{dev.items} sentences. On our own benchmark there
+are \rn{bench.wrong} wrong verdicts among \rn{bench.readings} readings; since we wrote it, that number
+shows less than it seems (Section~\ref{sec:trust}). The most useful in-sample finding is the pair of
+plausible readings we rejected because they would have been wrong verdicts
+(Section~\ref{sec:outside}, ``Two readings that would have been wrong''), and the places where the
+checker corrected us (Section~\ref{sec:corrected}).
+
+% ====================================================================================================
 \section{A worked example}\label{sec:example}
 
 We follow one sentence through the whole pipeline:
@@ -243,240 +345,6 @@ accepted in the run at \code{\rn{lean.fixed.commit}} (\rn{lean.fixed.accepted} o
 The rest of the paper describes each of these steps in general: the formal reading of a sentence, the
 exact check that returns a witness, the fixed table that turns the check into a verdict, and the replay of
 the witness by an independent checker.
-
-% ====================================================================================================
-\section{Introduction}\label{sec:intro}
-
-Compilers check code, and proof assistants check mathematics. Claims about numerical schemes in
-computational physics papers (``our scheme is conservative and second order, and it captures shocks
-at the right speed'') are checked by reviewers reading the paper. Many of these claims are statements
-about a finite formula: the update rule of the scheme. Conservation is an algebraic identity.
-Consistency and truncation order are statements about a Taylor expansion. Monotonicity, positivity and
-the total-variation-diminishing (TVD) property are inequalities over the states and the CFL number.
-Such statements can be decided, or at least certified one way or the other, by exact computation.
-
-Other claims are about limits as the grid is refined: convergence order, the speed of computed shocks,
-selection of the entropy solution. These follow from structural properties through classical theorems
-(Lax--Richtmyer \cite{laxrichtmyer1956}, Lax--Wendroff \cite{laxwendroff1960}, Crandall--Majda
-\cite{crandallmajda1980}, Harten \cite{harten1983}), or they can only be tested numerically.
-
-We built a checker that returns a verdict for a claim together with a certificate, and that keeps
-the two kinds of reasoning apart. Its parts:
-\begin{itemize}
-\item \textbf{Exact checks} on the update formula, in rational arithmetic, each returning a witness:
-  a recovered flux, a Farkas identity, a list of Bernstein coefficients, or an exact counterexample.
-\item \textbf{Empirical studies} (grid refinement, shock speed, convergence to a rarefaction fan),
-  labelled as such. An empirical pass never verifies a claim.
-\item \textbf{A trusted relation table} (\code{physverify/schemes/claims.py}) that says, for each named
-  claim, which checks bear on it, whether each is \SUF, \NEC{} or \EQV, which theorem the row rests
-  on, and which other checks must be exactly verified first.
-\item \textbf{Two benchmarks}: one we wrote, of sentences phrased as papers phrase them, and one of
-  sentences copied from published sources. Each sentence is split into formal readings and scored
-  against an expected truth value fixed in advance.
-\item \textbf{A Lean replay} of the exact certificates, so that the identities and counterexamples are
-  checked by a small kernel rather than by our Python (Section~\ref{sec:certs}).
-\end{itemize}
-The design follows the idea of certifying algorithms \cite{mcconnell2011}: the search can be
-complicated and untrusted, as long as its output carries a witness that a simple checker can confirm.
-
-\paragraph{The result out of sample.} Out of sample, at the level of the sentence, the checker decides
-none of the sentences as printed, and no certificate it issued was false. We measured this three times, on sentences
-copied verbatim from published papers, reports and lecture notes by collectors who had not looked at the
-checker, with expected values fixed before any checker run (Section~\ref{sec:outside}).
-\begin{itemize}
-\item \emph{The held-out half of the first outside benchmark}, scored once with the checker frozen at
-  commit \code{\rn{heldout.pin}}: of \rn{heldout.clean.items} sentences from sources we never read
-  while building the checker, it can state \rn{heldout.clean.stated} and decides
-  \rn{heldout.clean.decided}. All \rn{heldout.all.match} of its correct
-  decisions in the half are on two \emph{contaminated} sources, papers we had read while building the
-  checker (Section~\ref{sec:heldout}).
-\item \emph{A second blind benchmark} of \rn{v2.clean.items} clean sentences: it states
-  \rn{v2.clean.stated}, all of them narrowed to an instance. A reading
-  \emph{narrows} a sentence when it fixes a parameter the sentence leaves free, such as one flux for
-  ``every flux''. The frozen first score counts \rn{v2.clean.match} correct decisions
-  on these instances and \rn{v2.clean.wrong} wrong fields from one reading error (the
-  checker's verdict is right for the instance read). Under the rule we adopted after seeing that score (an instance can only refute a universal
-  sentence, can only verify an existential one, and says nothing when the quantifier is not recorded)
-  it decides \rn{posthoc.decided} (Section~\ref{sec:v2}).
-\item \emph{A third blind benchmark} of \rn{v3.items} sentences, frozen before the TVD claim kinds over classes
-  of schemes were written and scored once with that rule fixed in advance: it states \rn{v3.new.stated}, both
-  through one of the new class kinds and both narrowed, and decides \rn{v3.new.decided}; the checker before
-  those kinds states \rn{v3.old.stated} (Section~\ref{sec:v3}).
-\end{itemize}
-Figure~\ref{fig:funnel} shows where the sentences drop out, one row per benchmark, with the development half
-we tuned on as the last row.\repro{paper_numbers.py::funnel}
-
-\begin{figure}[ht]\centering
-\input{funnel_figure.tex}
-\caption{From sentences to matches, per benchmark. \emph{Stated}: sentences for which the reader wrote a
-formal reading. \emph{Fields decided}: expected values (TRUE or FALSE; each sentence has two, alone and with
-hypotheses) on which the checker's verdict is decisive; \emph{matched}: those that agree with the expected
-value. The bar under each count shows it as a share of the sentences (first two columns) or of two fields per
-sentence (last two). The two wrong fields of the v2 first score are one reading error, where the checker's
-verdict was right for the instance the reader chose. The post-hoc row rescores the same frozen verdicts under
-the narrowing rule adopted after seeing them (Section~\ref{sec:posthoc}). The third benchmark's row is
-scored under that rule from the start, so it counts sentence-level decisions, while the frozen rows above it
-count decisions on instances; it has no contaminated set, and one of its sources had been cited from memory
-(Section~\ref{sec:v3}). The last row is the development
-half, read by us with the expected values in view and tuned on, so it measures fit, not prediction. Every
-count is generated from the benchmarks' result files.}\label{fig:funnel}
-\end{figure}
-
-The result of these three runs is their coverage. Most of these sentences are about classes of schemes,
-systems, two space dimensions and time stepping, which a spec of one scalar scheme cannot state. Two
-things follow: the checker needs claims stated over a class of schemes, with the scheme as a variable
-(Lean can carry the quantifier, and the Python checks certify that a scheme belongs to the class); and it
-needs readers who state the sentence rather than an instance of it. The third benchmark measured a first
-step of the first kind: two class kinds for TVD made \rn{v3.new.stated} of its \rn{v3.items} sentences
-statable, and both readings narrowed their sentence, so nothing was decided. With no sentence decided, these
-benchmarks say nothing yet about how often a decision would be right. What the exact checks can do on such
-sentences shows elsewhere: standalone exact scripts of the same kind refute
-\rn{v2.errata} printed statements of the second benchmark when they are read without
-conditions the source leaves unstated. That is a capability, shown by scripts outside the verifier, and
-not a benchmark score.
-
-We also report two in-sample numbers, and label them as such. On the development half of the first
-outside benchmark, with readings we wrote after seeing the expected values, the checker decides
-\rn{dev.decided} of \rn{dev.readings} readings, none wrongly.
-We changed the checker after seeing these sentences, so this number measures fit, not prediction; before
-tuning it could state \rn{dev.first.stated} of the \rn{dev.items} sentences. On our own benchmark there
-are \rn{bench.wrong} wrong verdicts among \rn{bench.readings} readings; since we wrote it, that number
-shows less than it seems (Section~\ref{sec:trust}). The most useful in-sample finding is the pair of
-plausible readings we rejected because they would have been wrong verdicts
-(Section~\ref{sec:outside}, ``Two readings that would have been wrong''), and the places where the
-checker corrected us (Section~\ref{sec:corrected}).
-
-% ====================================================================================================
-\section{Limitations and what is trusted}\label{sec:trust}
-
-We state the limits first, because they bound every result that follows.
-
-\begin{figure}[ht]\centering
-\begin{tikzpicture}[font=\footnotesize, node distance=0.55cm,
-  chain/.style={draw, rounded corners=2pt, align=center, text width=3.15cm, minimum height=1.75cm, inner sep=3pt},
-  side/.style={draw, dashed, align=left, text width=3.15cm, inner sep=3pt},
-  stop/.style={align=left, text width=3.15cm, inner sep=2pt},
-  arr/.style={-{Stealth[length=5pt]}, thick}]
-\node[chain,fill=black!4] (search) {\textbf{search}\\[2pt] the checks' searches (LP, cell splitting,
-  counterexample hunt), the Lean proof planner\\[2pt] \emph{untrusted}};
-\node[chain,right=of search] (wit) {\textbf{witness}\\[2pt] an identity, Farkas weights, Bernstein
-  coefficients, a Sturm count, or an exact counterexample};
-\node[chain,right=of wit, fill=black!10] (py) {\textbf{small checker}\\[2pt] replays the witness in exact
-  Python \code{Fraction} arithmetic\\[2pt] \emph{trusted}};
-\node[chain,right=of py, fill=black!18] (lean) {\textbf{Lean kernel}\\[2pt] replays the certificate against a
-  statement written from the spec\\[2pt] \emph{kernel-checked}};
-\draw[arr] (search) -- (wit); \draw[arr] (wit) -- (py); \draw[arr] (py) -- (lean);
-\node[stop, below=0.3cm of wit.south west, anchor=north west, text width=7.0cm] (pystop) {\textbf{label ``exact''.} Many verdicts stop here: truncation order,
-  von Neumann stability, hyperbolicity, the entropy check's \V{} cells, the five-point monotone cells, the
-  shock studies' scope checks, and the reconstruction, ENO and scaling-limiter kinds, which have no Lean
-  statement. A failed Lean proof also leaves a verdict here.};
-\node[stop, below=0.3cm of lean] (leanstop) {\textbf{label ``proven (Lean)''}, or ``proven (Lean, per cell;
-  cover in exact Python)'' when the cell cover was checked only in Python.};
-\node[stop, below=0.3cm of search] (emp) {\textbf{label ``empirical''.} The float64 studies have no witness
-  and enter no checker: at best \NR, never \V.};
-\node[side, above=0.45cm of py, xshift=-0.35cm, text width=10.9cm] (inputs) {\textbf{trusted side inputs, checked
-  by neither}: the reading itself (a person's spec of the sentence, its relation to the named claim, any bridge
-  lemma); the data files (specs, benchmark records, expected values); the relation table \code{claims.py}; the
-  Lean statement generator \code{lean\_cert.py}; and the theorems behind the table's rows (Crandall--Majda,
-  Lax--Wendroff, Harten, Tadmor, \ldots), printed on every verdict's assumption list and not proved by us.};
-\draw[arr, dashed] (inputs.south -| py.north) -- (py.north);
-\draw[arr, dashed] (inputs.south -| lean.north) -- (lean.north);\end{tikzpicture}
-\caption{The trust chain. The search may be wrong; its output counts only once a checker confirms the
-witness. Not every \V{} is proved in Lean: a verdict rests on the kernel only if Lean replayed its
-certificate, and on exact Python otherwise (the notes under the boxes say which verdicts stop where). The side
-inputs are trusted for every verdict, Lean-labelled or not.}\label{fig:trust}
-\end{figure}
-Figure~\ref{fig:trust} shows the chain. On our own benchmark, \rn{benchlean.label} of the
-\rn{benchlean.decisive} decisive verdicts carry a Lean label in the pinned run, \rn{benchlean.percell} of them
-per cell; the others stop at the exact-Python step or are empirical (Appendix~\ref{app:glossary}).
-
-\paragraph{The trust table.} This is the table from the repository README, copied verbatim. It
-covers the whole verifier, of which the scheme checker is one part.
-
-\begin{center}\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{6.6cm}@{}}
-\toprule
-Piece & Trusted & Where \\ \midrule
-Theory and evidence format & yes & \code{physverify/theory.py} \\
-Obligations: statement, guarantee, assumptions & yes & \code{physverify/obligations.py} \\
-Judge & yes & \code{physverify/judge.py} \\
-Lean definitions and theorems & kernel-checked & \code{lean/PhysVerify/} \\
-Scheme statements for Lean (from the spec) & yes & \code{physverify/schemes/lean\_cert.py} \\
-Scheme proofs for Lean (from the witness) & no & \code{physverify/schemes/lean\_planner.py} \\
-Interval replay checker for trajectories & validated numerics & \code{physverify/tools/enclosure.py} \\
-Tools and planner that search for proofs & no & \code{physverify/tools/}, \code{physverify/planner.py} \\
-\bottomrule
-\end{tabular}
-\end{center}
-The two scheme rows are the Lean replay: the statement generator is trusted, the proof planner is not.
-For the scheme checker itself, the other trusted pieces are the exact checks in
-\code{physverify/schemes/} (a verdict that Lean has not replayed rests on Python \code{Fraction}
-arithmetic) and the relation table in \code{claims.py}. The \code{stated\_identity} kind, which
-checks that a formula a source prints satisfies its defining identity (an entropy pair, a cell entropy
-balance, a viscosity coefficient, an amplification factor), also trusts the rational normal form of
-\code{poly.py}, and has no Lean meaning theorem. It decides polynomial and rational identities only:
-an entropy with a logarithm (the physical entropy of the Euler equations, the logarithmic mean of
-entropy-conservative fluxes) or an exponential comes out \U, never
-\R.\repro{tests/test_stated_identity.py::test_unknown_names_its_reason}
-
-\paragraph{What stays outside the Lean kernel.} These steps are not checked by Lean:
-\begin{itemize}
-\item \textbf{The cell decomposition and its cover.} For the cell-based checks (monotonicity, TVD,
-  depth positivity) each cell's fact is a separate statement. Their label is
-  ``proven (Lean, per cell; cover in exact Python)'', so the label itself says what lies outside the
-  kernel. The argument that the cells cover the
-  state space, the pruning of lower-dimensional cells, and the derivation of each cell's polynomial are
-  exact Python. So is the step from the cell facts to the claim (a piecewise-polynomial $H$ with
-  non-negative partials on closed covering cells is non-decreasing; Harten's lemma).
-\item \textbf{Statement generation.} Python writes the Lean statement from the spec (the update, the
-  fluxes, the binders, the domain). A bug there could make Lean prove the wrong statement.
-\item \textbf{The claim-reading step.} A person chooses the formal reading of an English sentence, the
-  relation between the reading and the named claim, and any bridge lemma that connects them. This is
-  formalisation, and nothing checks it except review.
-\item \textbf{Relaxations.} The exact depth-positivity check for shallow water replaces
-  $\lambda\sqrt{g h_j}$ by a free variable $z_j \ge 0$ and forgets $z_j^2 = \lambda^2 g h_j$. A
-  weaker hypothesis gives a stronger theorem, so this is sound, but the relaxation is argued on paper.
-\item \textbf{The theorems behind the table rows.} Lax--Richtmyer, Lax--Wendroff, Crandall--Majda,
-  Harten's lemma and Tadmor's entropy theory are premises carried into each verdict as assumptions.
-  None of them is formalised by us.
-\item \textbf{Empirical studies} run in float64 on chosen data and grids.
-\end{itemize}
-
-\paragraph{The semi-discrete caveat.} Tadmor's entropy check \cite{tadmor1987,tadmor2003} certifies
-an inequality for the semi-discrete scheme (the method of lines, with exact time integration). It says
-nothing about forward-Euler time stepping. The checker writes this caveat into the label, and a claim
-decided by the check carries the caveats of every check it rests on, both in exact Python and after the
-Lean replay. On the Roe scheme without an entropy fix, the verdict on \code{entropy\_stable\_tadmor}
-is \R{} with the label ``exact; semi-discrete inequality only, time stepping not
-certified''.\repro{tests/test_lean_caveat.py::test_roe_entropy_verdicts_keep_the_caveat} When the Lean
-replay upgrades a verdict, the label becomes ``proven (Lean)'' followed by the same
-caveat.\repro{tests/test_lean_caveat.py::test_lean_upgrade_keeps_the_caveat} In the text we shorten
-the caveat to ``semi-discrete only''.
-
-\paragraph{The first benchmark is ours.} The main threat to validity is that we wrote the benchmark: the
-\rn{bench.sentences} sentences, their
-\rn{bench.readings} readings and the expected truth values. We tried to phrase
-the sentences as papers do and fixed each expected value before running the checker on it, with a
-citation or an argument, but we also built the checker. Its blind spots and ours may coincide. A
-sentence that a checker of this kind would get wrong is, almost by construction, one we would be less
-likely to write. In one case, C07, the expected value differs from the one first written in our task
-notes, because of the counterexample in Section~\ref{sec:example}. ``\rn{bench.wrong} wrong'' is evidence that the
-checks and the table are consistent with our reading of the literature on these \rn{bench.readings} readings. It is
-not an error rate on claims from published papers. The outside benchmark (Section~\ref{sec:outside})
-addresses this in part. Its sentences and expected values were fixed blind. The readings of its
-development half were written by us, knowing the expected values, and we tuned the checker on them; its
-held-out half and the second and third outside benchmarks were read blind, and there the checker decides none
-of the clean sentences at the level of the sentence (Sections~\ref{sec:heldout}, \ref{sec:v2}
-and~\ref{sec:v3}). So the outside benchmarks bound coverage; they do not yet measure how often a decision
-on a published sentence is right.
-
-\paragraph{Scope.} One space dimension. Scalar conservation laws, plus $2\times2$ systems for
-hyperbolicity, conservation, consistency and depth positivity (shallow water). Three-point stencils,
-and five-point stencils for limited schemes of linear advection. Polynomials, $|\cdot|$, $\min$,
-$\max$, $\mathrm{minmod}$, and square roots of even powers; division only by monomials, except in
-\code{stated\_identity}, which allows any rational function. Anything else
-returns \U, which is never a wrong verdict. Global order of accuracy for nonlinear schemes is
-empirical only.
 
 % ====================================================================================================
 \section{Claims and readings}\label{sec:readings}
@@ -1463,6 +1331,138 @@ the benchmark's recorded verdicts with the checker's was not on it. After the me
 test: C01 had become decidable and was still recorded as a gap. The fix re-recorded the benchmark
 (commit \code{0657f8d}), and since then the merge gate runs the suite on the tree rebased onto current
 main. No verdict was wrong; the record was stale.
+
+% ====================================================================================================
+\section{Limitations and what is trusted}\label{sec:trust}
+
+We state the limits first, because they bound every result that follows.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=0.55cm,
+  chain/.style={draw, rounded corners=2pt, align=center, text width=3.15cm, minimum height=1.75cm, inner sep=3pt},
+  side/.style={draw, dashed, align=left, text width=3.15cm, inner sep=3pt},
+  stop/.style={align=left, text width=3.15cm, inner sep=2pt},
+  arr/.style={-{Stealth[length=5pt]}, thick}]
+\node[chain,fill=black!4] (search) {\textbf{search}\\[2pt] the checks' searches (LP, cell splitting,
+  counterexample hunt), the Lean proof planner\\[2pt] \emph{untrusted}};
+\node[chain,right=of search] (wit) {\textbf{witness}\\[2pt] an identity, Farkas weights, Bernstein
+  coefficients, a Sturm count, or an exact counterexample};
+\node[chain,right=of wit, fill=black!10] (py) {\textbf{small checker}\\[2pt] replays the witness in exact
+  Python \code{Fraction} arithmetic\\[2pt] \emph{trusted}};
+\node[chain,right=of py, fill=black!18] (lean) {\textbf{Lean kernel}\\[2pt] replays the certificate against a
+  statement written from the spec\\[2pt] \emph{kernel-checked}};
+\draw[arr] (search) -- (wit); \draw[arr] (wit) -- (py); \draw[arr] (py) -- (lean);
+\node[stop, below=0.3cm of wit.south west, anchor=north west, text width=7.0cm] (pystop) {\textbf{label ``exact''.} Many verdicts stop here: truncation order,
+  von Neumann stability, hyperbolicity, the entropy check's \V{} cells, the five-point monotone cells, the
+  shock studies' scope checks, and the reconstruction, ENO and scaling-limiter kinds, which have no Lean
+  statement. A failed Lean proof also leaves a verdict here.};
+\node[stop, below=0.3cm of lean] (leanstop) {\textbf{label ``proven (Lean)''}, or ``proven (Lean, per cell;
+  cover in exact Python)'' when the cell cover was checked only in Python.};
+\node[stop, below=0.3cm of search] (emp) {\textbf{label ``empirical''.} The float64 studies have no witness
+  and enter no checker: at best \NR, never \V.};
+\node[side, above=0.45cm of py, xshift=-0.35cm, text width=10.9cm] (inputs) {\textbf{trusted side inputs, checked
+  by neither}: the reading itself (a person's spec of the sentence, its relation to the named claim, any bridge
+  lemma); the data files (specs, benchmark records, expected values); the relation table \code{claims.py}; the
+  Lean statement generator \code{lean\_cert.py}; and the theorems behind the table's rows (Crandall--Majda,
+  Lax--Wendroff, Harten, Tadmor, \ldots), printed on every verdict's assumption list and not proved by us.};
+\draw[arr, dashed] (inputs.south -| py.north) -- (py.north);
+\draw[arr, dashed] (inputs.south -| lean.north) -- (lean.north);\end{tikzpicture}
+\caption{The trust chain. The search may be wrong; its output counts only once a checker confirms the
+witness. Not every \V{} is proved in Lean: a verdict rests on the kernel only if Lean replayed its
+certificate, and on exact Python otherwise (the notes under the boxes say which verdicts stop where). The side
+inputs are trusted for every verdict, Lean-labelled or not.}\label{fig:trust}
+\end{figure}
+Figure~\ref{fig:trust} shows the chain. On our own benchmark, \rn{benchlean.label} of the
+\rn{benchlean.decisive} decisive verdicts carry a Lean label in the pinned run, \rn{benchlean.percell} of them
+per cell; the others stop at the exact-Python step or are empirical (Appendix~\ref{app:glossary}).
+
+\paragraph{The trust table.} This is the table from the repository README, copied verbatim. It
+covers the whole verifier, of which the scheme checker is one part.
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{6.6cm}@{}}
+\toprule
+Piece & Trusted & Where \\ \midrule
+Theory and evidence format & yes & \code{physverify/theory.py} \\
+Obligations: statement, guarantee, assumptions & yes & \code{physverify/obligations.py} \\
+Judge & yes & \code{physverify/judge.py} \\
+Lean definitions and theorems & kernel-checked & \code{lean/PhysVerify/} \\
+Scheme statements for Lean (from the spec) & yes & \code{physverify/schemes/lean\_cert.py} \\
+Scheme proofs for Lean (from the witness) & no & \code{physverify/schemes/lean\_planner.py} \\
+Interval replay checker for trajectories & validated numerics & \code{physverify/tools/enclosure.py} \\
+Tools and planner that search for proofs & no & \code{physverify/tools/}, \code{physverify/planner.py} \\
+\bottomrule
+\end{tabular}
+\end{center}
+The two scheme rows are the Lean replay: the statement generator is trusted, the proof planner is not.
+For the scheme checker itself, the other trusted pieces are the exact checks in
+\code{physverify/schemes/} (a verdict that Lean has not replayed rests on Python \code{Fraction}
+arithmetic) and the relation table in \code{claims.py}. The \code{stated\_identity} kind, which
+checks that a formula a source prints satisfies its defining identity (an entropy pair, a cell entropy
+balance, a viscosity coefficient, an amplification factor), also trusts the rational normal form of
+\code{poly.py}, and has no Lean meaning theorem. It decides polynomial and rational identities only:
+an entropy with a logarithm (the physical entropy of the Euler equations, the logarithmic mean of
+entropy-conservative fluxes) or an exponential comes out \U, never
+\R.\repro{tests/test_stated_identity.py::test_unknown_names_its_reason}
+
+\paragraph{What stays outside the Lean kernel.} These steps are not checked by Lean:
+\begin{itemize}
+\item \textbf{The cell decomposition and its cover.} For the cell-based checks (monotonicity, TVD,
+  depth positivity) each cell's fact is a separate statement. Their label is
+  ``proven (Lean, per cell; cover in exact Python)'', so the label itself says what lies outside the
+  kernel. The argument that the cells cover the
+  state space, the pruning of lower-dimensional cells, and the derivation of each cell's polynomial are
+  exact Python. So is the step from the cell facts to the claim (a piecewise-polynomial $H$ with
+  non-negative partials on closed covering cells is non-decreasing; Harten's lemma).
+\item \textbf{Statement generation.} Python writes the Lean statement from the spec (the update, the
+  fluxes, the binders, the domain). A bug there could make Lean prove the wrong statement.
+\item \textbf{The claim-reading step.} A person chooses the formal reading of an English sentence, the
+  relation between the reading and the named claim, and any bridge lemma that connects them. This is
+  formalisation, and nothing checks it except review.
+\item \textbf{Relaxations.} The exact depth-positivity check for shallow water replaces
+  $\lambda\sqrt{g h_j}$ by a free variable $z_j \ge 0$ and forgets $z_j^2 = \lambda^2 g h_j$. A
+  weaker hypothesis gives a stronger theorem, so this is sound, but the relaxation is argued on paper.
+\item \textbf{The theorems behind the table rows.} Lax--Richtmyer, Lax--Wendroff, Crandall--Majda,
+  Harten's lemma and Tadmor's entropy theory are premises carried into each verdict as assumptions.
+  None of them is formalised by us.
+\item \textbf{Empirical studies} run in float64 on chosen data and grids.
+\end{itemize}
+
+\paragraph{The semi-discrete caveat.} Tadmor's entropy check \cite{tadmor1987,tadmor2003} certifies
+an inequality for the semi-discrete scheme (the method of lines, with exact time integration). It says
+nothing about forward-Euler time stepping. The checker writes this caveat into the label, and a claim
+decided by the check carries the caveats of every check it rests on, both in exact Python and after the
+Lean replay. On the Roe scheme without an entropy fix, the verdict on \code{entropy\_stable\_tadmor}
+is \R{} with the label ``exact; semi-discrete inequality only, time stepping not
+certified''.\repro{tests/test_lean_caveat.py::test_roe_entropy_verdicts_keep_the_caveat} When the Lean
+replay upgrades a verdict, the label becomes ``proven (Lean)'' followed by the same
+caveat.\repro{tests/test_lean_caveat.py::test_lean_upgrade_keeps_the_caveat} In the text we shorten
+the caveat to ``semi-discrete only''.
+
+\paragraph{The first benchmark is ours.} The main threat to validity is that we wrote the benchmark: the
+\rn{bench.sentences} sentences, their
+\rn{bench.readings} readings and the expected truth values. We tried to phrase
+the sentences as papers do and fixed each expected value before running the checker on it, with a
+citation or an argument, but we also built the checker. Its blind spots and ours may coincide. A
+sentence that a checker of this kind would get wrong is, almost by construction, one we would be less
+likely to write. In one case, C07, the expected value differs from the one first written in our task
+notes, because of the counterexample in Section~\ref{sec:example}. ``\rn{bench.wrong} wrong'' is evidence that the
+checks and the table are consistent with our reading of the literature on these \rn{bench.readings} readings. It is
+not an error rate on claims from published papers. The outside benchmark (Section~\ref{sec:outside})
+addresses this in part. Its sentences and expected values were fixed blind. The readings of its
+development half were written by us, knowing the expected values, and we tuned the checker on them; its
+held-out half and the second and third outside benchmarks were read blind, and there the checker decides none
+of the clean sentences at the level of the sentence (Sections~\ref{sec:heldout}, \ref{sec:v2}
+and~\ref{sec:v3}). So the outside benchmarks bound coverage; they do not yet measure how often a decision
+on a published sentence is right.
+
+\paragraph{Scope.} One space dimension. Scalar conservation laws, plus $2\times2$ systems for
+hyperbolicity, conservation, consistency and depth positivity (shallow water). Three-point stencils,
+and five-point stencils for limited schemes of linear advection. Polynomials, $|\cdot|$, $\min$,
+$\max$, $\mathrm{minmod}$, and square roots of even powers; division only by monomials, except in
+\code{stated\_identity}, which allows any rational function. Anything else
+returns \U, which is never a wrong verdict. Global order of accuracy for nonlinear schemes is
+empirical only.
 
 % ====================================================================================================
 \section{Related work}\label{sec:related}
