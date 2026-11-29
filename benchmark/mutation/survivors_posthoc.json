@@ -203,7 +203,8 @@
   "why": "The depth bound of the bisection in nu no longer stops it. Run: for (nu - 1/3)^2 on [0, 1] the original returns None (no certificate) and the mutant does not return in 20 s; for (nu - 1/64)^2 the mutant returns a valid certificate the original refuses.",
   "slug": "limiters-996-bool_or_and",
   "test_file": "test_mono5.py",
-  "test": "tests/test_mutation_holes.py::test_hole[limiters-996-bool_or_and]"
+  "test": "tests/test_mutation_holes.py::test_closed_hole[limiters-996-bool_or_and]",
+  "closed_since": "tests/test_mono5.py::test_mutation_bisection_in_nu_stops_at_its_depth_bound"
  },
  "physverify/schemes/ssp.py:266:78:bool_and_or": {
   "class": "hole",

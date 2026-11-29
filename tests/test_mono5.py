@@ -212,3 +212,22 @@ def test_wide_windows():
     assert [t for _, _, t in checks.STEADY_STENCILS5] == ["L", "L", "L", "R", "R", "R"]
     assert [(a, b) for _, a, b in checks.STEADY_INTERFACES4] == [("LLLR", "LLLL"), ("LLRR", "LLLR"),
                                                                  ("LRRR", "LLRR"), ("RRRR", "LRRR")]
+
+
+def test_mutation_bisection_in_nu_stops_at_its_depth_bound():
+    """Exact witness for a hole of the mutation run (benchmark/mutation/survivors_posthoc.json, post hoc); a
+    function-level test of limiters.nonneg_in_nu, whose contract is: pieces with non-negative Bernstein
+    coefficients covering [lo, hi], or None when a sample is negative or bisection to MAX_DEPTH_NU = 5 finds no
+    certificate. Derived by hand for (nu - r)^2 on [0, 1]: its Bernstein coefficients on [a, b] are (a - r)^2,
+    (a - r)(b - r), (b - r)^2, so a piece is certified exactly when r is not in its interior. Halving [0, 1]
+    makes r = 1/32 an end point at depth 5: the six pieces [0, 1/32], [1/32, 1/16], ..., [1/2, 1]. r = 1/64
+    becomes an end point only at depth 6, beyond the bound: None (the polynomial is non-negative, the bounded
+    search just does not certify it). A bound that does not stop the bisection never returns for r = 1/3, which
+    is an end point at no depth; that input is not run here."""
+    sq = lambda r: [r * r, -2 * r, Fr(1)]
+    assert L.MAX_DEPTH_NU == 5
+    pieces = L.nonneg_in_nu(sq(Fr(1, 32)), Fr(0), Fr(1))
+    assert [(a, b) for a, b, _ in pieces] == [(Fr(0), Fr(1, 32))] + [(Fr(1, 2 ** k), Fr(2, 2 ** k)) for k in (5, 4, 3, 2, 1)]
+    assert all(coeffs == [(a - Fr(1, 32)) ** 2, (a - Fr(1, 32)) * (b - Fr(1, 32)), (b - Fr(1, 32)) ** 2] for a, b, coeffs in pieces)
+    assert L.nonneg_in_nu(sq(Fr(1, 64)), Fr(0), Fr(1)) is None
+    assert L.nonneg_in_nu([Fr(-1)], Fr(0), Fr(1)) is None and L.nonneg_in_nu([Fr(0), Fr(1), Fr(-1)], Fr(0), Fr(1)) is not None
