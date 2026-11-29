@@ -97,9 +97,6 @@ def test_no_crash_entropy_stability():
     assert _row(rep, "entropy_stability")["status"] == "UNKNOWN"
 
 
-@pytest.mark.xfail(strict=True, raises=Exception, reason="schemes.check raises ZeroDivisionError('Fraction(1, 0)') from "
-                   "shock.rh_speed: the PDE flux B + 1/u is evaluated exactly at the Riemann state uR = 0 of the "
-                   "shock study, and only poly.Undecided is caught around it")
 def test_no_crash_rh_speed():
     from physverify import schemes
     spec = probed(BURGERS, ("pde", "flux"), plus("1/u"), studies=True)

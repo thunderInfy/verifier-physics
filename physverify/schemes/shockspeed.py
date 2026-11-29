@@ -120,7 +120,7 @@ def shock_scope_monotone(spec: dict) -> dict:
         fp = P.derivative(P.from_expr(checks.pde_flux(spec)), "u")
     except P.Undecided as ex:
         return result(check, NOT_APPLICABLE, claim, str(ex))
-    if P.variables(fp) - {"u"} or any(x[0] != "v" or k > 1 for m in fp for x, k in m):
+    if P.variables(fp) - {"u"} or any(x[0] != "v" or not 0 <= k <= 1 for m in fp for x, k in m):   # u^(-2) is not affine
         return result(check, NOT_APPLICABLE, claim, f"f' = {P.show(fp)} is not affine in u")
     rows, why = [], []
     for uL, uR, lam in cases:
