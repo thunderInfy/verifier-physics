@@ -1410,6 +1410,48 @@ Accuracy out of sample is therefore still untested at the level of the sentence:
 fields means \rn{v3.new.decided} chances to be wrong. The \rn{v3.new.wrong} wrong fields of this run are not a
 soundness result.
 
+\subsection{The reading policy: do two readers write the same reading?}\label{sec:policy}
+
+Outside set 3 left a question open: when a sentence is about a class of schemes, does a reader state the class,
+or one member of it? The two readers of that set disagreed on exactly this. We therefore wrote a \emph{reading
+policy}, a set of rules for turning a sentence into a structured reading
+(\code{benchmark/READING\_POLICY.md}), from the sentences of outside sets 1 and 2, and measured whether two readers
+who follow it write the same reading of the same \rn{policy.items} sentences. Both readers were fresh
+language-model sessions of one model family; neither saw the other's file, the expected values or any earlier
+reading, by instruction.
+
+\paragraph{Round 1.} The bar was fixed in advance (\code{benchmark/READING\_POLICY\_PREREG.md}): on a subset of
+the items named beforehand, the two readers' complete readings must be identical on at least
+\rn{policy.bar.agreement} of the items, and Cohen's kappa must be at least \rn{policy.bar.kappa} on each of two
+fields, the property and the family of the class. Measured: the complete readings were identical on
+\rn{policy.agree} of \rn{policy.bar.items} items, \rn{policy.rate}, and the two kappas were
+\rn{policy.kappa.property} and \rn{policy.kappa.family}. By its own bar the policy failed (the result file says
+\rn{policy.result}).\repro{tests/test_paper_numbers.py::test_reading_policy_round_one_failed_its_bar}
+
+\paragraph{What a disagreement looks like.} One of the sentences (item
+\code{fjordholm\_mishra\_tadmor\_2012\_tecno:09}) reads: ``Then the finite difference scheme with numerical flux
+(3.8) is (i) $(k-1)$th-order accurate for smooth solutions, (ii) entropy stable---computed solutions satisfy the
+discrete entropy inequality (3.11).'' One reader filed the scheme under the class family
+\code{conservative\_scheme}, the other under \code{eno}; the scheme is a conservative flux built on an ENO
+reconstruction, and the policy did not say which family that is. On the entropy-stability part the first reader
+recorded the claim as holding for every value of the scheme's parameters, and the second recorded no quantifier.
+Neither reading is absurd, and they are not the same reading
+(\code{benchmark/policy\_dev/AGREEMENT\_NOTES.md} lists the most frequent patterns, after the fact).
+
+\paragraph{What the two readers were shown.} After the score was known we checked what had reached each reader.
+In each reader's session, \rn{policy.notwhole} of the \rn{policy.items} items had at least one field (the
+description of the scheme, the hypotheses or the location) that was not delivered whole, mostly because the
+reader's own display commands cut long fields; the sentence itself was whole for every item. This count was
+computed outside the repository from the session records, and cannot be reproduced from the repository. It does
+not change the result, and it is not evidence that the policy would have passed if the fields had been read in
+full.
+
+\paragraph{What comes next.} The preregistration allows one revision of the policy, made from the two development
+sets only, and then a second measurement with two fresh readers; both rounds are reported whatever the second
+gives. The revision and the amendment that fixes the rules of round 2 before any of its readers exists are in
+the repository (commits \code{2dec9f6} and \code{1971862}). Round 2 is under way under section 9 of the
+preregistration, and this paper reports no number from it.
+
 % ====================================================================================================
 \section{When the checker corrected us}\label{sec:corrected}
 
@@ -1994,16 +2036,19 @@ rather than an instance, and records its quantifier when it does narrow, so that
 use it. The next gaps are systems, several space dimensions and time
 stepping.\repro{paper_numbers.py::outside_heldout}
 
-\paragraph{The order of the next work (planned; the first step done, the third partly).} Outside set 3 showed that a class kind does
+\paragraph{The order of the next work (planned; the first step done, the second measured once, the third partly).} Outside set 3 showed that a class kind does
 not help while the rule for reading a class sentence is open: the two readers disagreed on exactly that, and
 the readings that used the kind narrowed. We therefore plan the next steps in this order. We claim no result
-from any of them; the first is done, and so is the part of the third that is marked. First, a fourth blind set
+from any of them beyond the failed first measurement of the second; the first is done, and so is the part of the
+third that is marked. First, a fourth blind set
 is collected and frozen. This is done: \code{benchmark/outside\_v4/} holds \rn{v4.items} sentences from
 \rn{v4.sources} sources, with their expected values frozen. This repository holds no reading, spec or verdict
 for it: it is not scored, and we claim no result from it.\repro{tests/test_paper_numbers.py::test_v4_is_frozen_and_neither_read_nor_scored}
 Second,
-a preregistered policy for reading sentences about a class of schemes, developed on outside sets 1 and 2, with
-the agreement of two readers measured on them before any claim kind is built. Third, a Lean
+a preregistered policy for reading sentences about a class of schemes, developed on outside sets 1 and 2, whose
+readers must agree before any further claim kind is built. Its first measurement is done, and the policy failed
+its bar (Section~\ref{sec:policy}); a second round, after the one revision the preregistration allows, is under
+way. Third, a Lean
 replay of the class instances, so that the step from a spec's conditions to the hypotheses of the class
 theorem is kernel-checked and not exact Python. This step is now done for \code{tvd\_monotone\_class}: in
 the run measured on main at \code{\rn{lean.main.measured.commit}} (carried unchanged into

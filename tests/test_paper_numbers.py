@@ -510,7 +510,7 @@ def test_out_of_sample_headline():
 def _v3_section() -> str:
     tex = _tex_sources()["main.tex"]
     a = tex.index("\\subsection{Outside set 3}\\label{sec:v3}")
-    return tex[a:tex.index("\\section{", a)]
+    return tex[a:min(tex.index("\\section{", a), tex.index("\\subsection{", a + 1))]    # up to the next (sub)section
 
 
 def test_v3_section_prints_no_literal_digit():
@@ -742,3 +742,25 @@ def test_hartens_lemma_is_formalised_and_four_premises_are_not():
     assert "None of them is formalised by us" not in tex and "none of\nthem is formalised by us" not in tex
     for name in ("harten\\_tvd\\_of\\_form", "monotone\\_tvd", "tvd\\_of\\_incremental", "ssp\\_tvd"):
         assert "\\code{" + name + "}" in tex, name
+
+
+def test_reading_policy_round_one_failed_its_bar():
+    """Section sec:policy, round 1 of the reading-policy measurement, as benchmark/policy_dev/agreement.json has
+    it: the bar (full-form agreement at least 80% on the bar subset, both kappas at least 0.7) was not met on
+    full-form agreement (133 of 219, 60.7%) and met on the kappas (0.914, 0.847), so the result is FAILED. The
+    paper says so in words, prints the bar before the measurement, and reports no number of round 2."""
+    t = _out("reading_policy")
+    assert (t["full-form agreement: items"], t["bar subset items"], t["full-form agreement (%)"]) == ("133", "219", "60.7")
+    assert (t["kappa property"], t["kappa class_family"], t["result"], t["items"]) == ("0.914", "0.847", "FAILED", "271")
+    assert (t["bar: full-form agreement at least (%)"], t["bar: kappa at least"]) == ("80", "0.7")
+    assert float(t["full-form agreement (%)"]) < float(t["bar: full-form agreement at least (%)"])
+    assert min(float(t["kappa property"]), float(t["kappa class_family"])) >= float(t["bar: kappa at least"])
+    assert t["items with a field not delivered whole, each reader"] == "260"
+    tex = _tex_sources()["main.tex"]
+    a = tex.index("\\label{sec:policy}")
+    sec = tex[a:tex.index("\\section{", a)]
+    assert sec.index("The bar was fixed in advance") < sec.index("\\rn{policy.agree}") < sec.index("the policy failed")
+    assert "not evidence that the policy would have passed" in " ".join(sec.split())
+    assert "reports no number from it" in " ".join(sec.split())
+    for other in ("score_round2", "round2", "261", "259"):       # nothing of round 2, and not its secondary endpoint
+        assert other not in sec, other
