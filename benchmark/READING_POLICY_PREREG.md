@@ -190,7 +190,10 @@ Neither (a) nor (b) is the bar.
 
 Two FRESH sessions. The blindness rules of section 1 apply. In addition neither reader may see: the round-1
 readings (`readings_a1.json`, `readings_a2.json`), the agreement files (`agreement.json`, `agreement_report.md`),
-`AGREEMENT_NOTES.md`, `REVISION_NOTES.md`, the scoring scripts and their tests, or this file.
+`AGREEMENT_NOTES.md`, `REVISION_NOTES.md`, the scoring scripts and their tests, or this file. Added 2026-11-29,
+before any round-2 reader existed: nor anything outside the repository that we keep about other sessions, nor
+`benchmark/policy_dev/delivery_check.py` and its test; and a reader may not search the web for an item's
+sentence or source.
 
 Round 1 lacked the following. They are requirements on the reader brief of round 2.
 
@@ -203,6 +206,21 @@ Round 1 lacked the following. They are requirements on the reader brief of round
   characters of Python's `json.dumps(value, ensure_ascii=False)`. The sidecar is not part of the readings file
   and not part of the compared form. The scorer checks every number against `stripped_all.jsonl` and reports
   every mismatch. A mismatch does not change the decision; it is printed beside it.
+- **Delivery check (ours, post hoc in kind, announced on 2026-11-29, before any round-2 reader existed).** The
+  length sidecar is the reader's own report, and the script a reader writes to print the fields also computes
+  the lengths. A correct sidecar is therefore evidence that the script ran over every item, nothing more. After
+  both readers have finished we will check from the raw record of each reader's session, which we keep outside
+  this repository, that for every item and every one of the five fields the complete text of the field was
+  delivered to the session in tool output. We report, per reader, the number of (item, field) pairs delivered
+  whole and list the others. The check is done by `benchmark/policy_dev/delivery_check.py`. The script existed,
+  and was run on the two round-1 readers, before any round-2 reader existed; it is tested on a synthetic record
+  (`tests/test_policy_dev_delivery.py`). Round 1, computed outside the repository from the two readers' session
+  records; not reproducible from this repository: of 1355 (item, field) pairs per reader (271 items, 5 fields),
+  a1 was delivered 829 whole and a2 969 whole, and in each session 260 of the 271 items had at least one field
+  not delivered whole (details at the end of `benchmark/policy_dev/AGREEMENT_NOTES.md`). The check shows that
+  the text reached the reader whole. It does not show attention. The session records are not public, so an
+  outside party cannot repeat this check; it is our statement. It does not change the decision of 9.1. The
+  readers are not told of this check.
 - **Separate scratch directories**, one per reader, that the other reader cannot list.
 - **Each reader's gap list is committed as a file** beside its readings (`gaps_<reader>.md`): the places where it
   found the policy underdetermined, in its own words.
@@ -293,6 +311,14 @@ In addition to section 6:
   or searched, and no test file of v3 or v4 was opened. Two things were seen. A directory listing of `benchmark/`
   showed the two directory names. One search over a fixed list of test files printed two lines of
   `tests/test_tally.py`, which say that the tally had 62 rows before v3 was added to it; the file was not opened.
+- (vi) Added 2026-11-29, before any round-2 reader existed. **The reviser, too, read cut fields.** As recorded in
+  (iv), the reviser saw `scheme` and `hypotheses` cut at 500 to 2000 characters for most items. The rules that
+  turn on those fields were therefore written from partial views of them.
+- (vii) Added 2026-11-29, before any round-2 number exists. **Round 2 changes two things at once against round
+  1**: the policy (revised) and the reading (every field delivered whole, by the requirement of 9.3; in round 1
+  most items had a field that was not, see the delivery check of 9.3). If agreement moves, this design cannot say
+  how much is due to the revised rules and how much to the readers having read the fields. We state this
+  confound in advance and will not attribute the difference to either.
 
 ### 9.7 After round 2
 

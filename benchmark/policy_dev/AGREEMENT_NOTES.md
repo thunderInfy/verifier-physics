@@ -222,7 +222,11 @@ in 7 aligned items, in both directions); two property rows fitting one sentence.
 - Reader a1 reports that it read every sentence in full but only the first 260 to 330 characters of the scheme
   field and the first 50 to 70 of the hypotheses field, with a keyword scan of the rest. Some of the differences in
   `class_params` and `hypotheses` may come from that and not from the policy. We did not try to separate the two.
-- Reader a2 reports one pass with no second look.
+  [Corrected 2026-11-29: this bullet speaks only of a1, and that is wrong. Reader a2 also worked from cut fields
+  and did not report it. In each of the two sessions 260 of the 271 items had at least one field that was not
+  delivered whole. See the section added at the end of this file.]
+- Reader a2 reports one pass with no second look. [Added 2026-11-29: the report does not mention that a2 worked
+  from a file with the scheme text cut and without the hypotheses; see the end of this file.]
 - The scratch files of both readers lay in a shared temporary directory. Each reader states that it opened nothing
   of the other's. We cannot check this from the repository.
 - Two claims with the same `property`, `class_family` and `polarity` keep the order in which the reader wrote
@@ -249,3 +253,63 @@ re-scored.
 8. The premise tag for "if forward Euler is TVD / strongly stable".
 9. "DG or finite volume schemes": one base or two claims.
 10. `problem` and `dimension` when no PDE is printed in the item.
+
+---
+
+## Added 2026-11-29, after the notes above: what the two readers were shown
+
+POST HOC, like Part 2, and written a day after it. It was done before any round-2 reader existed.
+
+### The check
+
+`benchmark/policy_dev/delivery_check.py` takes the items file and the record of one reader session (the stream of
+what the session was shown, which we keep outside this repository). For every item and each of its five fields
+(`id`, `sentence`, `scheme`, `hypotheses`, `location`) it asks whether the complete text of the field occurs in
+the tool output that the top-level session was shown, after any truncation by the tool. A field is
+
+- whole, when its text occurs there in one piece;
+- sliced, when it is covered from start to end by pieces of 200 or more characters, each of which occurs there;
+- partial, otherwise.
+
+Whitespace is ignored. The text is searched as it stands, as a JSON string literal and as a Python repr. For a
+field that is a list or an object, every string in it must pass. The script is tested on a synthetic record
+(`tests/test_policy_dev_delivery.py`). No session record is in this repository.
+
+### Round 1
+
+The numbers of this section were computed outside the repository from the two readers' session records; not
+reproducible from this repository. 271 items times 5 fields is 1355 (item, field) pairs per reader.
+
+| reader | whole | sliced | partial | `scheme` not whole | `hypotheses` not whole | `location` not whole |
+|---|---|---|---|---|---|---|
+| a1 | 829 | 2 | 524 | 210 items | 242 items | 74 items |
+| a2 | 969 | 1 | 385 | 125 items | 257 items | 4 items |
+
+The last three columns count sliced and partial together, so they add up to the sum of the two columns before
+them (526 for a1, 386 for a2). In each session, 260 of the 271 items had at least one field that was not
+delivered whole. `sentence` was delivered whole for all 271 items in both sessions.
+
+Read from the readers' own print commands in the records (also outside the repository):
+
+- a1's display script cut the scheme text at 450 characters and later at 300, and each hypothesis at 90 and later
+  at 60, and scanned the rest for keywords. a1 reported its truncation (the limitation bullet above gives the
+  figures of its report).
+- a2's first full print (about 41.5 KB) was shortened by the tool to a preview of about 2 KB. a2 then worked from
+  a compact file with the scheme text cut at 280 characters and no hypotheses, and printed the full fields for 17
+  chosen items only. a2's report ("one pass with no second look") did not mention this.
+
+### What it means
+
+Round 1 therefore measured two readers who mostly read the sentence, a truncated scheme and little of the
+hypotheses.
+
+This does NOT change round 1's FAILED, and it is NOT evidence that the policy would have passed if the fields had
+been read. It is the measured reason for the reading requirements of section 9.3 of the prereg.
+
+### Limits
+
+- Delivery is not attention. A text that reached the session whole may still not have been used.
+- Only strings are matched. A spelling of a field that the script does not foresee counts as not delivered. That
+  is why the readers' print commands were read as well: the cuts above are in the commands themselves.
+- The session records are not public. An outside party cannot repeat the count; it is our statement.
+- We did not try to say which of the 86 disagreements come from the cut fields and which from the policy.
