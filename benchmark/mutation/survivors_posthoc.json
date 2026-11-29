@@ -209,7 +209,8 @@
   "why": "The loop that brackets the first sign change stops too early. Run on first_sign_change only: for (1 - r)(r - 3/2)^2 the upper end is 5/4 in the original and 3/2 in the mutant, where the polynomial is 0 and not negative as promised. The exact coefficient is unchanged; a witness search that relies on the upper end can fail. Not shown through a tableau.",
   "slug": "ssp-266-bool_and_or",
   "test_file": "test_ssp_class.py",
-  "test": "tests/test_mutation_holes.py::test_hole[ssp-266-bool_and_or]"
+  "test": "tests/test_mutation_holes.py::test_closed_hole[ssp-266-bool_and_or]",
+  "closed_since": "tests/test_ssp_class.py::test_mutation_first_sign_change_ends_where_the_polynomial_is_negative"
  },
  "physverify/schemes/ssp.py:287:22:const_minus1": {
   "class": "equivalent",
@@ -259,7 +260,8 @@
   "why": "The last stage is left out of the stages tested for leaving the set. Run: the one-stage class with |beta| c <= alpha at c = 2 is REFUTED in the original (u_1 = -4 < 0) and UNKNOWN in the mutant.",
   "slug": "ssp_class-160-const_minus1",
   "test_file": "test_ssp_class.py",
-  "test": "tests/test_mutation_holes.py::test_hole[ssp_class-160-const_minus1]"
+  "test": "tests/test_mutation_holes.py::test_closed_hole[ssp_class-160-const_minus1]",
+  "closed_since": "tests/test_ssp_class.py::test_mutation_one_stage_class_with_printed_abs_ratio_is_refuted_at_its_only_stage"
  },
  "physverify/schemes/ssp_class.py:160:46:cmp_lt_gt": {
   "class": "hole",
@@ -267,7 +269,8 @@
   "why": "The stages tested are the positive ones. Run: the same one-stage class goes from REFUTED to UNKNOWN; for a three-stage class the verdict stays REFUTED but the witness text says 'u_2 = 1 < 0', which is false.",
   "slug": "ssp_class-160-cmp_lt_gt",
   "test_file": "test_ssp_class.py",
-  "test": "tests/test_mutation_holes.py::test_hole[ssp_class-160-cmp_lt_gt]"
+  "test": "tests/test_mutation_holes.py::test_closed_hole[ssp_class-160-cmp_lt_gt]",
+  "closed_since": "tests/test_ssp_class.py::test_mutation_one_stage_class_with_printed_abs_ratio_is_refuted_at_its_only_stage"
  },
  "physverify/schemes/ssp_class.py:295:24:cmp_le_lt": {
   "class": "hole",
@@ -275,6 +278,7 @@
   "why": "Comparing an exact value with an interval that starts at it is no longer decided. Run: C = 2/5 exactly against a method whose enclosure is [2/5, ...): '<=' is VERIFIED and '>' REFUTED in the original, both UNKNOWN in the mutant.",
   "slug": "ssp_class-295-cmp_le_lt",
   "test_file": "test_ssp_class.py",
-  "test": "tests/test_mutation_holes.py::test_hole[ssp_class-295-cmp_le_lt]"
+  "test": "tests/test_mutation_holes.py::test_closed_hole[ssp_class-295-cmp_le_lt]",
+  "closed_since": "tests/test_ssp_class.py::test_mutation_exact_value_against_an_enclosure_that_starts_at_it"
  }
 }
