@@ -78,7 +78,9 @@ Papers in computational physics make claims about their numerical schemes: the s
 transports, it is second-order accurate, it creates no new oscillations. Reviewers check these claims by
 reading. We describe a checker that takes a scheme's update formula and a claim about it and returns a
 verdict. A positive or negative verdict comes with a certificate, an exact identity or an exact rational
-counterexample that anyone can replay, and the proof checker Lean replays part of the certificates. We tested
+counterexample that anyone can replay, and the proof checker Lean replays part of the certificates. (Where a check
+splits the states into cases, the certificate is one identity per case; that the cases leave no gap is not
+certified.) We tested
 the checker on three sets of sentences copied from published sources by collectors who had not seen it, with
 the expected answers fixed before any run: \rn{heldout.clean.items}, \rn{v2.clean.items} and \rn{v3.items}
 sentences. The collectors, the readers and the scorers were automated language-model sessions of one family of
@@ -89,9 +91,11 @@ checker gave a verdict on such a special case, it agreed with the expected answe
 the reader had picked a special case on which the sentence's claim holds although the sentence is false. A
 special case cannot verify a statement about every scheme. Counted by that rule, which we adopted after seeing
 the second set's first score and fixed in advance for the third, the checker decided none of these sentences
-as printed. Apart from that one reading, no verdict it gave contradicted an expected
-value, and Lean found none of the replayed certificates false: every error we saw came from reading the claim,
-none from checking it. So we measured coverage, not accuracy, and how often a decision on a published sentence
+as printed. Apart from that one reading, no verdict it gave in these sets contradicted an expected
+value, and Lean found none of the replayed certificates false. So in these sets every error we saw came from
+reading a claim and none from checking it, on the few verdicts there were. Outside them, on 2026-11-29, our own
+sabotage testing found one false positive verdict that the checker itself produced, for a formula that divides
+by zero; it is fixed, and a related fault is open. So we measured coverage, not accuracy, and how often a decision on a published sentence
 would be right is still untested. On a benchmark that we wrote ourselves the checker decides \rn{bench.match}
 of \rn{bench.scored} scored readings correctly and \rn{bench.wrong} wrongly; that number shows agreement with
 its authors and says nothing about published claims.
@@ -208,8 +212,15 @@ the result of that run, kept as it came out.
 
 \paragraph{The result out of sample.} Out of sample, at the level of the sentence, the checker decides
 none of the sentences as printed. Apart from one reading error (the second item below), no verdict it gave
-contradicted an expected value, and Lean found none of the replayed certificates false. Every error we saw came
-from reading the claim, none from checking it. We measured this three times, on sentences
+in these sets contradicted an expected value, and Lean found none of the replayed certificates false. The verdicts
+this rests on are few: in the frozen scores the checker gave a decisive verdict on \rn{heldout.all.decided} fields
+of outside set 1 (held-out half), all on contaminated sources, on \rn{v2.clean.decided} fields of the clean
+sentences of outside set 2, and on \rn{v3.instance.decidedreadings} reading of outside set 3, every one of them on
+a special case of its sentence. Within those verdicts every error we saw came from reading the claim, none from
+checking it. The statement does not hold beyond them. On 2026-11-29 we found one false \V{} produced by the checker
+itself, by sabotage testing outside the benchmarks: a formula that divides by zero and so means nothing. It is
+fixed; a related fault and a rounding fault in the interval arithmetic of another tool are told in
+Section~\ref{sec:trust}. We measured coverage three times, on sentences
 copied verbatim from published papers, reports and lecture notes by collectors who had not looked at the
 checker, with expected values fixed before any checker run (Section~\ref{sec:outside}).
 \begin{itemize}
@@ -284,7 +295,9 @@ checker corrected us (Section~\ref{sec:corrected}).
 \paragraph{Contributions.}
 \begin{itemize}
 \item A checker for claims about a scheme's update formula. A \V{} or \R{} verdict carries an exact
-  certificate, and a trusted relation table keeps a failed sufficient check from refuting and a passed
+  certificate, checked in exact Python and for part of the verdicts replayed in Lean. Where a check splits the
+  state space into cells, the certificate is per cell, and that the cells cover the space is not certified
+  (Section~\ref{sec:trust}). A trusted relation table keeps a failed sufficient check from refuting and a passed
   necessary check from verifying (Sections~\ref{sec:judge} and~\ref{sec:certs}).
 \item A Lean replay of the certificates. In the pinned run Lean accepts \rn{lean.pin.accepted} of
   \rn{lean.pin.theorems} distinct theorems and finds \rn{lean.pin.false} false (Section~\ref{sec:certs}).
@@ -298,8 +311,9 @@ checker corrected us (Section~\ref{sec:corrected}).
 blind sets say nothing yet about how often a decision would be right. The \rn{bench.wrong} wrong
 verdicts on our benchmark are not an error rate on claims from published papers, because we wrote that
 benchmark. Not every \V{} is proved in Lean: a verdict rests on the kernel only if Lean replayed its
-certificate, and on exact Python otherwise. The theorems behind the table's rows are premises, and none of
-them is formalised by us. The scope is one space dimension: scalar conservation laws, plus $2\times2$
+certificate, and on exact Python otherwise. Four of the theorems behind the table's rows are premises that we
+have not formalised (Lax--Richtmyer, Lax--Wendroff, Crandall--Majda, Tadmor's entropy theory); Harten's lemma is
+proved in our Lean files (Section~\ref{sec:trust}). The scope is one space dimension: scalar conservation laws, plus $2\times2$
 systems for hyperbolicity, conservation, consistency and depth positivity (Section~\ref{sec:trust}).
 
 \paragraph{What is trusted.} Every verdict rests on a trusted base, which Section~\ref{sec:trust} and
@@ -617,7 +631,8 @@ claim & check (premise) & relation & guarantee \\ \midrule
 % ====================================================================================================
 \section{Certificates}\label{sec:certs}
 
-Each exact check returns a witness that a separate checker can replay. All of them work in
+Most exact checks return a witness that a separate checker can replay; a few compute their answer directly
+and have none (Figure~\ref{fig:trust} lists them). All of them work in
 \code{Fraction} arithmetic on a normal form of the update, in which $|x| = \sqrt{x^2}$ and the
 $\max$/$\min$ functions are written through $|\cdot|$, so no new primitive is needed.
 
@@ -645,7 +660,8 @@ at $\nu = 1$, $z = 0$.
 \paragraph{Farkas identities on sign cells.} For nonlinear and limited schemes, the update is
 piecewise polynomial. The check splits each $|x|$ lazily (only when the normal form needs its sign) and
 drops a cell only with a certificate that it lies in a hyperplane. The retained closed cells cover the
-state space. On each cell an inequality $p \ge 0$ is certified by an identity
+state space. That they do is the splitting code's own execution: the per-cell identities and the drop
+certificates are data a second program can check, and the cover is not. On each cell an inequality $p \ge 0$ is certified by an identity
 $p = r + \sum_j \mu_j a_j$ with $r, \mu_j \ge 0$ over the cell's defining inequalities
 $a_j \ge 0$ (Farkas' lemma \cite{farkas1902}); for TVD the multipliers $\mu_j(\nu)$ are polynomials in
 $\nu$, themselves certified by Bernstein coefficients on pieces of the $\nu$-range. Harten's incremental
@@ -1526,14 +1542,14 @@ above.
   shock studies' scope checks, and the reconstruction, ENO and scaling-limiter kinds, which have no Lean
   statement. A failed Lean proof also leaves a verdict here.};
 \node[stop, below=0.3cm of lean] (leanstop) {\textbf{label ``proven (Lean)''}, or ``proven (Lean, per cell;
-  cover in exact Python)'' when the cell cover was checked only in Python.};
+  cover in exact Python)'' when only the cells' facts are replayed. The cover has no certificate: it is the splitting code's own run.};
 \node[stop, below=0.3cm of search] (emp) {\textbf{label ``empirical''.} The float64 studies have no witness
   and enter no checker: at best \NR, never \V.};
 \node[side, above=0.45cm of py, xshift=-0.35cm, text width=10.9cm] (inputs) {\textbf{trusted side inputs, checked
   by neither}: the reading itself (a language-model session's spec of the sentence, its relation to the named claim, any bridge
   lemma); the data files (specs, benchmark records, expected values); the relation table \code{claims.py}; the
-  Lean statement generator \code{lean\_cert.py}; and the theorems behind the table's rows (Crandall--Majda,
-  Lax--Wendroff, Harten, Tadmor, \ldots), printed on every verdict's assumption list and not proved by us.};
+  Lean statement generator \code{lean\_cert.py}; and the theorems behind the table's rows that we have not
+  formalised (Lax--Richtmyer, Lax--Wendroff, Crandall--Majda, Tadmor), printed on the assumption list of every verdict that uses them.};
 \draw[arr, dashed] (inputs.south -| py.north) -- (py.north);
 \draw[arr, dashed] (inputs.south -| lean.north) -- (lean.north);\end{tikzpicture}
 \caption{The trust chain from an untrusted search to the Lean kernel, left to right; the shading darkens as
@@ -1550,28 +1566,52 @@ Figure~\ref{fig:trust} shows the chain. On our benchmark, \rn{benchlean.label} o
 \rn{benchlean.decisive} decisive verdicts carry a Lean label in the pinned run, \rn{benchlean.percell} of them
 per cell; the others stop at the exact-Python step or are empirical (Appendix~\ref{app:glossary}).
 
-\paragraph{The trust table.} This table is abridged from the README's table. The row for the Lean class
-theorems (Section~\ref{sec:posthoc}) is left out, and two rows are shortened: the README lists every module of
-the exact checks, and says of the relation table that a wrong row can give a wrong verdict whose evidence line
-names the wrong rule. It covers the whole verifier, of which the scheme checker is one part.
+\paragraph{The trust table.} Table~\ref{tab:trust} is abridged from the README's table, with one column added:
+how each piece has been tested, and the faults we know of. The row for the Lean class theorems
+(Section~\ref{sec:posthoc}) is left out, and the README lists every module of the exact checks. The table covers
+the whole verifier, of which the scheme checker is one part. ``Tested'' never means proven; the paragraphs after
+the table give the detail and the sources of the counts.
 
-\begin{center}\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{6.6cm}@{}}
+\begin{table}[ht]\footnotesize
+\caption{What is trusted, where it is, how it has been tested and which faults are known (2026-11-29). The mutation
+run and the two faults of that date are described below.}\label{tab:trust}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
-Piece & Trusted & Where \\ \midrule
-Theory and evidence format & yes & \code{physverify/theory.py} \\
-Obligations: statement, guarantee, assumptions & yes & \code{physverify/obligations.py} \\
-Judge & yes & \code{physverify/judge.py} \\
-Lean definitions and theorems & kernel-checked & \code{lean/PhysVerify/} \\
-Scheme statements for Lean (from the spec) & yes & \code{physverify/schemes/lean\_cert.py} \\
-Scheme proofs for Lean (from the witness) & no & \code{physverify/schemes/lean\_planner.py} \\
-Exact scheme checks (``exact'' means exact arithmetic, not checked code) & yes (trusted; tested, not proven) & \code{physverify/schemes/}: \code{checks.py}, \code{linear.py}, \code{systems.py}, \code{limiters.py} and the other exact checks \\
-Relation table (which check bears on which claim) & yes (trusted; tested, not proven) & \code{physverify/schemes/claims.py} \\
-Interval replay checker for trajectories & validated numerics & \code{physverify/tools/enclosure.py} \\
-Tools and planner that search for proofs & no & \code{physverify/tools/}, \code{physverify/planner.py} \\
+Piece & Trusted & Where & Tested how; known faults \\ \midrule
+Theory and evidence format & yes & \code{physverify/theory.py} & Unit tests only; not in the mutation run. No
+  fault known. \\ \addlinespace
+Obligations: statement, guarantee, assumptions & yes & \code{physverify/obligations.py} & Unit tests only; not in
+  the mutation run. No fault known. \\ \addlinespace
+Judge & yes & \code{physverify/judge.py} & Unit tests only; not in the mutation run. No fault known. \\ \addlinespace
+Lean definitions and theorems & kernel-checked & \code{lean/PhysVerify/} & The kernel checks every proof, and each
+  accepted theorem of the measured runs depends on the three standard axioms only. Whether a definition says what
+  we mean is not checked by the kernel: we read the statements, and nobody independent did. \\ \addlinespace
+Scheme statements for Lean (from the spec) & yes & \code{physverify/\allowbreak schemes/\allowbreak lean\_cert.py} & Tamper tests in
+  \code{tests/test\_lean.py} (outside the merge gate) and a fingerprint of the stored run. Not in the mutation run,
+  which runs no Lean. Known: with Lean replaced by a stand-in, a changed statement came out labelled
+  ``proven (Lean)'' (first experiment, (ii)). \\ \addlinespace
+Scheme proofs for Lean (from the witness) & no & \code{physverify/\allowbreak schemes/\allowbreak lean\_planner.py} & A wrong
+  proof costs a label, not a verdict. In the pinned run two proofs did not finish (Section~\ref{sec:certs}). \\ \addlinespace
+Exact scheme checks (``exact'' means exact arithmetic, not checked code) & yes (tested, not proven) &
+  \code{physverify/\allowbreak schemes/}: \code{checks.py}, \code{linear.py}, \code{systems.py}, \code{limiters.py} and the other
+  exact checks & Mutation run: of \rn{mutation.run} sampled faults the tests caught \rn{mutation.killed} and missed
+  \rn{mutation.survived}; \rn{mutation.holes} of the missed ones were read as real holes, and
+  \rn{mutation.holes.closed} of those now have a test. Known faults: a false \V{} for a formula that divides by an
+  identically zero expression (found 2026-11-29, fixed); a denominator that vanishes at some states is cancelled
+  without a word (open). \\ \addlinespace
+Relation table (which check bears on which claim) & yes (tested, not proven) & \code{physverify/\allowbreak schemes/\allowbreak claims.py} &
+  In the sample of the mutation run. First experiment, (iii): one of two edited rows gave a false \V{} whose
+  evidence line names the wrong rule. No wrong row is known on main. \\ \addlinespace
+Interval replay checker for trajectories & validated numerics, on a printed assumption &
+  \code{physverify/\allowbreak tools/\allowbreak enclosure.py} & Last-bit tests against exact rationals. The assumption printed until
+  2026-11-29 was false for the upper endpoints of exp and log (\rn{iv.search.exp} of \rn{iv.search.n} seeded
+  arguments of exp). The results are now padded outward: tested, not proven. \\ \addlinespace
+Tools and planner that search for proofs & no & \code{physverify/tools/}, \code{physverify/planner.py} & Their output
+  counts only if a checker accepts it. Known, fixed: a trajectory search that was tried and decided nothing printed
+  no line at all; it now leaves an \U{} finding (commit \code{cb81ebe}). \\
 \bottomrule
-\end{tabular}
-\end{center}
+\end{tabularx}
+\end{table}
 The two rows for Lean scheme statements and proofs are the Lean replay: the statement generator is trusted,
 the proof planner is not. For the scheme checker itself, the other trusted pieces are the exact checks in
 \code{physverify/schemes/} (a verdict that Lean has not replayed rests on Python \code{Fraction}
@@ -1588,10 +1628,16 @@ entropy-conservative fluxes) or an exponential comes out \U, never
 \item \textbf{The cell decomposition and its cover.} For the cell-based checks (monotonicity, TVD,
   depth positivity) each cell's fact is a separate statement. Their label is
   ``proven (Lean, per cell; cover in exact Python)'', so the label itself says what lies outside the
-  kernel. The argument that the cells cover the
-  state space, the pruning of lower-dimensional cells, and the derivation of each cell's polynomial are
-  exact Python. So is the step from the cell facts to the claim (a piecewise-polynomial $H$ with
-  non-negative partials on closed covering cells is non-decreasing; Harten's lemma).
+  kernel. That the cells cover the state space is not certified at all: no second program checks it. The
+  per-cell identities and the certificates for dropped lower-dimensional cells are data that can be replayed; the
+  cover is what the splitting code did when it ran. The derivation of each cell's polynomial is exact Python, and
+  so is the step from the cell facts to the claim (a piecewise-polynomial $H$ with non-negative partials on closed
+  covering cells is non-decreasing). One fault of the split would not stop a verdict: if two sign cells disagreed
+  where they overlap (forced in a test; no committed scheme does it), the sign-cell certificate of the TVD check
+  is \U{} with the message ``a bug in the sign-cell split'', and the check still prints \V{} for the minmod scheme
+  through its second certificate, which does not use the split. The detected bug then shows only as one witness
+  line under a \V. A test pins this behaviour and does not endorse
+  it.\repro{tests/test_limiters.py::test_overlap_disagreement_as_tvd_harten_prints_it}
 \item \textbf{Statement generation.} Python writes the Lean statement from the spec (the update, the
   fluxes, the binders, the domain). A bug there could make Lean prove the wrong statement.
 \item \textbf{The claim-reading step.} A language-model session chooses the formal reading of an English
@@ -1602,9 +1648,21 @@ entropy-conservative fluxes) or an exponential comes out \U, never
 \item \textbf{Relaxations.} The exact depth-positivity check for shallow water replaces
   $\lambda\sqrt{g h_j}$ by a free variable $z_j \ge 0$ and forgets $z_j^2 = \lambda^2 g h_j$. A
   weaker hypothesis gives a stronger theorem, so this is sound, but the relaxation is argued on paper.
-\item \textbf{The theorems behind the table rows.} Lax--Richtmyer, Lax--Wendroff, Crandall--Majda,
-  Harten's lemma and Tadmor's entropy theory are premises carried into each verdict as assumptions.
-  None of them is formalised by us.
+\item \textbf{The theorems behind the table rows.} Lax--Richtmyer, Lax--Wendroff, Crandall--Majda and
+  Tadmor's entropy theory are premises carried into each verdict as assumptions, and none of these four is
+  formalised by us. Harten's lemma is formalised (an earlier version of this paper said it was not).
+  \code{lean/PhysVerify/Harten.lean} has \code{harten\_tvd} and \code{harten\_tvd\_of\_form}: an update in
+  incremental form with $C, D \ge 0$ and $C + D \le 1$ does not raise the total variation on a periodic grid, over
+  an ordered field. It also has \code{monotone\_tvd}: a monotone three-point conservative scheme is TVD. (That is
+  not the Crandall--Majda theorem, which is about convergence to the entropy solution.) \code{Scheme.lean} has the
+  five-point real version the replay uses (\code{tvd\_of\_incremental}), the theorem that a telescoping update
+  conserves the total, and the maximum principle of a non-negative combination; \code{SSP.lean} has the
+  Shu--Osher convex-combination argument (\code{ssp\_tvd}) and SSPRK(3,3). We read the names and statements of
+  these theorems and not their proofs, which the kernel checks. So \code{tvd\_under\_cfl} has two Lean routes.
+  Where the check certifies Harten's form with general $C$ and $D$, the judge states the TVD claim itself, on
+  every periodic grid, and Lean proves it through \code{tvd\_of\_incremental}; the cells are not part of that
+  statement, so it does not rest on the Python cover. The per-cell label does rest on
+  it.\repro{tests/test_paper_numbers.py::test_hartens_lemma_is_formalised_and_four_premises_are_not}
 \item \textbf{Empirical studies} run in float64 on chosen data and grids.
 \end{itemize}
 
@@ -1647,6 +1705,119 @@ answers by scripts, and no specialist read their evidence lines.
 
 Three changes picked by a rule are not a sweep of the trusted code. Throughout this paper ``exact'' means exact
 arithmetic: the code of the exact checks and of the relation table is tested and not proven.
+
+\paragraph{A larger sabotage run.} We then ran a mutation test of our own over the exact checkers
+(\code{benchmark/mutation/}). A \emph{mutant} is a copy of the code with one small fault put in: a flipped sign, a
+changed comparison, a constant moved by one. The plan was committed before the first mutant ran, and it has
+three dated amendments made after results had been seen. Of the \rn{mutation.sites} places in \rn{mutation.modules}
+modules (the exact checks and the relation table) where such a fault can be put, \rn{mutation.run} were drawn with
+a fixed seed, and each was run against the tests in a checkout of commit \code{\rn{mutation.commit}}. The tests
+failed on \rn{mutation.killed} of the \rn{mutation.run} mutants; for \rn{mutation.killed.pinnedonly} of those the
+only tests that failed are tests that pin stored verdicts. They passed on \rn{mutation.survived}, and
+\rn{mutation.timeout} runs timed out. Of the \rn{mutation.survived} that passed, \rn{mutation.notexecuted} sit in
+a statement that no test executes. This measures the tests, not the checker. A caught mutant shows that a test
+would notice that fault. It does not show that the unchanged code is right.
+
+Each of the \rn{mutation.survived} survivors was then read, after the numbers of the run were frozen. Each
+reading was made by one automated language-model session and was not checked by a second reader. Of the
+\rn{mutation.survived}, \rn{mutation.equivalent} were read as changing no verdict on any input,
+\rn{mutation.dead} as dead code, and \rn{mutation.holes} as \emph{holes}: faults that change a verdict or make
+the output say something false, and that no test saw. For \rn{mutation.holes.input} of the \rn{mutation.holes}
+holes an input was run on which the mutant and the original differ (on \rn{mutation.holes.wrong} of them the
+mutant gives a wrong verdict). For the other \rn{mutation.holes.reading} the hole is argued by reading the code,
+and no such input was found. \rn{mutation.holes.closed} of the \rn{mutation.holes} holes now have a test in the
+suite that fails when the mutant is applied; \rn{mutation.holes.open} has none, because no input was found on
+which it differs. We claim no rate for the places that were not sampled, and the Lean path was not run. The
+rule-picked edits of the first experiment were run through the same harness, apart from the sample:
+\rn{mutation.external.run} of that experiment's seven edits could be scored this way (not the changed Lean
+statement, and not the table edit chosen after a result had been seen), and the tests caught all
+\rn{mutation.external.killed}. Three of them are in files the sample was not drawn
+from.\repro{paper_numbers.py::mutation} One of the session's readings turned up a fault in the unchanged code, which
+is the first of the two faults below.
+
+\paragraph{Two faults in the checking itself, found on 2026-11-29.} Earlier versions of this paper said that every
+error we had seen came from reading a claim and none from checking it. That is no longer true as a general
+statement. We found both faults by looking for them, outside the benchmarks, and neither changes a verdict that
+this paper reports. Each is told in the same four steps.
+
+\emph{First fault: a formula that means nothing was verified.}
+\begin{enumerate}
+\item \emph{The promise.} The scope paragraph below said of an input outside the checker's fragment that it
+  ``returns \U, which is never a wrong verdict''.
+\item \emph{An input to check by hand.} A flux-limited scheme for linear advection whose slope is written
+  \begin{center}\code{3*minmod(uR - uL, uL - uLL)/((uL - uL)\^{}(-1))}\end{center}
+  The bracket $u_L - u_L$ is zero, and its power $-1$ is $1/0$. So the slope divides by $1/0$: it has a value at
+  no state, and nothing is true or false of it. (Without the division the slope is three times minmod, which lies
+  outside Sweby's region, and the TVD claim is \R.)
+\item \emph{What the checker said.} \V{} for the check \code{tvd\_harten}, and so for the claim
+  \code{tvd\_under\_cfl}. One routine read $x/0^{-1}$ as $x\cdot 0 = 0$ and saw the plain upwind flux.
+\item \emph{How it was found, and whether it is fixed.} A session that was reading survivors of the mutation run
+  found it, in code that no mutant had touched. It is fixed in commit \code{540f739}: the answer is now \U, with
+  the message ``division by
+  0''.\repro{tests/test_harten_form.py::test_flux_dividing_by_a_negative_power_of_zero_is_not_verified}
+\end{enumerate}
+It was one of a family. A table test then put \rn{zero.spellings} spellings of a denominator that is identically
+zero ($1/0$, $1/(x - x)$, $0^{-1}$, zero only after simplification, nested, and others) into \rn{zero.fields}
+expression fields of scheme, class, reconstruction, variational, update-map, kernel and theory specs.
+\rn{zero.twice} of the fields are asked a second time, with the exact checks one by one, which makes
+\rn{zero.cases} cases.\repro{paper_numbers.py::zero_denominator_table} The table found the same fault at other
+entry points. They were closed one module at a time (commits \code{5c91d94}, \code{1eebf9b}, \code{cbe79e6},
+\code{33117cf}, \code{afe14a0} and \code{28492b6}), and one function, \code{physverify/defined.py}, now asks whether
+an expression has a value at any state before a checker touches it. Since commit \code{f8b8eaf} every case of
+the table answers \U{} or the spec is
+rejected.\repro{tests/test_division_by_zero.py::test_identically_zero_denominator_is_never_decided}
+The \rn{zero.cases} is the size of the table. It is not a count of wrong answers: how many of the cases were
+answered wrongly before the fixes is recorded nowhere in the repository, and we print no such number. Three
+limits. The fix is tested by a table and not proven, so a spelling outside the table is covered only as far as
+\code{defined.py} decides (quotients of polynomials with rational coefficients). The table covers verdicts
+decided in Python; a claim decided by a Lean certificate states ``no junk value'' inside its Lean statement
+and is exercised in \code{tests/test\_lean.py}, which is outside the merge gate. And no stored verdict moved: the
+verdicts recorded for every spec of the Lean store are the same before and after these
+commits.\repro{tests/test_paper_numbers.py::test_lean_stores_are_named_explicitly}
+
+\emph{Still open: a denominator that vanishes at some states.} Multiply the upwind flux of linear advection by a
+quotient that is $1$ wherever it is defined: \code{(a*uL)*(uL/uL)}. The flux is undefined at $u_L = 0$. At commit
+\code{3b40b1a} the checker cancels the quotient without a word: the seven exact claims of the spec stay \V{} with
+the label ``exact'', and no assumption $u_L \neq 0$ is printed.\repro{paper_numbers.py::partial_denominator} The
+behaviour we want is \V{} under a printed assumption, or \U. Two more cases of this kind were reported to us by
+the session that closed the family above, and no target here reproduces them: a factor $D/D$ that turns a grid
+study into not-a-number values and so into a false \RE, and three places where such an input raises an error
+that is not caught. None of this is fixed at that commit.
+
+\emph{Second fault: an interval that does not contain the true value.}
+\begin{enumerate}
+\item \emph{The promise.} Every verdict of the trajectory tool printed, as an assumption, ``mpmath interval
+  arithmetic is correctly outward-rounded'' (the wording until commit \code{3e47194}). An interval that is rounded
+  outward contains the true value.
+\item \emph{An input to check by hand.} Take $x = 2^{-63}$. Since $e^x = 1 + x + x^2/2 + \cdots$ and every further
+  term is positive, $e^x > 1 + x$.
+\item \emph{What the library returned.} At 64 bits, the interval that mpmath 1.4.1 returns for $e^x$ has the upper
+  endpoint $1 + 2^{-63}$ exactly. The true value lies above the interval, by more than $x^2/2 = 2^{-127}$. The
+  same happens for $\log(1 + x)$. The checker passed such intervals on, so the assumption it printed was false
+  for exp and log, and for the rational powers it computes from
+  them.\repro{tests/test_iv_rounding.py::test_raw_exp_and_log_fault_is_still_in_mpmath}
+\item \emph{How it was found, and whether it is fixed.} We wrote tests that compare the last bit of every
+  operation the tool uses with references in exact rational arithmetic. For $+$, $-$, $\times$, $\div$, integer
+  powers, square roots, $\pi$, sine and cosine they found no endpoint on the wrong side. For exp, a seeded search
+  at 64 bits found the upper endpoint below the true value at \rn{iv.search.exp} of \rn{iv.search.n} arguments in
+  $[1, 2)$; for log it found \rn{iv.search.log} of \rn{iv.search.n}, and log is wrong only at constructed
+  arguments with few significant bits. These are the counts of one search, not rates. The largest shortfall
+  found is \rn{iv.shortfall} of a unit in the last place. It is fixed by padding, not by a proof: since commit
+  \code{3e47194} the evaluator widens every result of exp and log outward by a relative $2^{4 - \mathrm{prec}}$
+  (8 to 16 units in the last place), and the printed line is now: ``\rn{iv.assumed}''. That no endpoint is
+  further off than the pad remains an
+  assumption.\repro{tests/test_iv_rounding.py::test_assumption_line_counts_what_the_tests_check}
+\end{enumerate}
+One stored verdict was produced by the unpadded code: the \R{} of an inverse-2.1 force law against Mercury's
+positions over ten days, which opens the repository's README and replays \rn{iv.mercury.steps} steps. We still
+believe it, for this reason: all \rn{iv.mercury.endpoints} endpoints of the exp and log results of that replay were
+compared once with exact rational references, outside the test suite, and none was on the wrong side. The suite
+repeats this for the first \rn{iv.mercury.suite}
+steps.\repro{tests/test_iv_rounding.py::test_mercury_replay_first_steps_meet_no_wrong_direction_endpoint}
+The one-off count is recorded in the test file and cannot be reproduced from the repository. With the padded
+code the verdict is the same. The shortfall above is many orders of magnitude smaller than the gap between the
+two boxes that this verdict separates. We state that as a size and do not offer it as the reason: we have no
+bound on how one wrong endpoint propagates through \rn{iv.mercury.steps} steps.
 
 \paragraph{The semi-discrete caveat.} Tadmor's entropy check \cite{tadmor1987,tadmor2003} certifies
 an inequality for the semi-discrete scheme (the method of lines, with exact time integration). It says
@@ -1708,9 +1879,11 @@ language-model session, all of one family of models, and no specialist checked a
 hyperbolicity, conservation, consistency and depth positivity (shallow water). Three-point stencils,
 and five-point stencils for limited schemes of linear advection. Polynomials, $|\cdot|$, $\min$,
 $\max$, $\mathrm{minmod}$, and square roots of even powers; division only by monomials, except in
-\code{stated\_identity}, which allows any rational function. Anything else
-returns \U, which is never a wrong verdict. Global order of accuracy for nonlinear schemes is
-empirical only.
+\code{stated\_identity}, which allows any rational function. Anything else is meant to return \U, which is
+never a wrong verdict. That promise failed once that we know of: until 2026-11-29 a formula that divides by an
+identically zero expression could come back \V{} (the first fault above, fixed), and a quotient whose denominator
+vanishes at some states is still cancelled without an assumption (open). Global order of accuracy for nonlinear
+schemes is empirical only.
 
 % ====================================================================================================
 \section{Related work}\label{sec:related}
@@ -1748,7 +1921,8 @@ same kind of polarity for each check.
 
 \paragraph{Certifying algorithms.} McConnell et al.\ \cite{mcconnell2011} describe programs that
 return a witness with each output, together with a simple checker for the witness. Our exact checks
-follow this pattern; the Lean replay plays the role of the checker.
+follow this pattern where they return a witness: a replay in exact Python, and for part of the verdicts in Lean,
+plays the role of the checker. The cover of a cell-based check is outside the pattern, since it has no witness.
 
 \paragraph{Benchmarks.} CFDLLMBench \cite{cfdllmbench2025} evaluates language models on CFD knowledge,
 numerical reasoning and solver workflows, scored by running code and comparing solutions. It does not
@@ -1788,7 +1962,11 @@ it decided \rn{heldout.clean.decided}, \rn{posthoc.decided} and \rn{v3.new.decid
 wrong verdicts number \rn{heldout.clean.wrong}, \rn{v2.clean.wrongchecker} and \rn{v3.new.wrong}. The count of decided fields of outside
 set 2 is under the narrowing rule we adopted after its frozen first score, which had
 \rn{v2.clean.match} matches on instances and \rn{v2.clean.wrong} wrong fields from one reading error
-(Section~\ref{sec:v2}). With nothing decided, accuracy on published sentences is still untested. The limits
+(Section~\ref{sec:v2}). With nothing decided, accuracy on published sentences is still untested. In these
+sets no error we saw came from the checking. Outside them, on 2026-11-29, we found by sabotage testing one false
+\V{} that the checker itself produced, for a formula that divides by an identically zero expression (fixed), a
+related fault that is still open, and an interval library whose exp and log can miss the true value (padded, not
+proven). All readers and scorers were language-model sessions of one model family. These and the other limits
 of Section~\ref{sec:trust} apply to every number in this paragraph. The rest of this section is outlook.
 
 \paragraph{Systems beyond $2\times2$.} Hyperbolicity is decided by the discriminant for $2\times2$

@@ -154,7 +154,10 @@ def test_numbers_check_recomputes_when_an_input_changes(tmp_path):
     ran.clear()
     differ, stale = copy._numbers_differing(text, compute)
     # every function that reads benchmark/outside/ (outside_v4 reads only its own directory's freeze record)
-    assert set(stale) == set(copy.READS) - {"bench_counts", "bench_lean_labels", "outside_v4"} | copy.ALWAYS == set(ran)
+    # (nor do the trust section's functions, which read benchmark/mutation, benchmark/policy_dev and two test files)
+    elsewhere = {"bench_counts", "bench_lean_labels", "outside_v4", "mutation", "zero_denominator_table", "iv_rounding",
+                 "reading_policy"}
+    assert set(stale) == set(copy.READS) - elsewhere | copy.ALWAYS == set(ran)
     assert differ == {"heldout.pin": (_out("outside_heldout")["pin"], "0000000")}
     edited = text.replace("\\pnset{bench.wrong}{0}", "\\pnset{bench.wrong}{1}")
     assert edited != text
@@ -711,3 +714,31 @@ def test_the_repository_says_who_the_readers_are():
             assert word not in text, word
     assert not any(str(ROOT / "benchmark" / "WHO_READ_WHAT.md").endswith(d) or d == "benchmark" for d in _paper_numbers().DATA)
     assert "\\label{par:who}" in tex and tex.index("\\label{par:who}") < tex.index("\\label{tab:names}")
+
+
+def test_hartens_lemma_is_formalised_and_four_premises_are_not():
+    """What the trust section says is in Lean, by name (the statements are read here, not the proofs): Harten's
+    lemma on a periodic grid and its form for a scheme (Harten.lean), monotone three-point conservative => TVD,
+    the five-point version the replay uses with conservation by telescoping and the maximum principle of a
+    non-negative combination (Scheme.lean), the Shu-Osher argument and SSPRK(3,3) (SSP.lean). The four theorems
+    the paper calls premises have no Lean file or theorem here. The statement generator's whole-statement TVD
+    route goes through tvd_of_incremental and says that the cells are not part of the statement."""
+    lean = {f.name: f.read_text() for f in (ROOT / "lean" / "PhysVerify").glob("*.lean")}
+    for file, names in (("Harten.lean", ("harten_tvd", "harten_tvd_of_form", "monotone_tvd")),
+                        ("Scheme.lean", ("tvd_of_incremental", "conserves_of_telescoping", "NonnegComb.max_principle")),
+                        ("SSP.lean", ("ssp_tvd", "ssprk33_tvd"))):
+        for name in names:
+            assert re.search(rf"^theorem {re.escape(name)}\b", lean[file], re.M), (file, name)
+    hform = lean["Harten.lean"][lean["Harten.lean"].index("theorem harten_tvd_of_form"):][:400]
+    assert "0 ≤ C u j" in hform and "0 ≤ D u j" in hform and "C u j + D u j ≤ 1" in hform and "TV (H u) ≤ TV u" in hform
+    everything = "\n".join(lean.values()).lower()
+    for premise in ("richtmyer", "wendroff", "crandall", "majda"):
+        assert premise not in everything, premise
+    assert not re.search(r"^theorem \S*tadmor", "\n".join(lean.values()), re.M | re.I)
+    cert = (ROOT / "physverify" / "schemes" / "lean_cert.py").read_text()
+    doc = cert[cert.index("def harten_obligations"):][:900]
+    assert "tvd_of_incremental" in doc and "the cells\n    are not part of the statement" in doc
+    tex = _tex_sources()["main.tex"]
+    assert "None of them is formalised by us" not in tex and "none of\nthem is formalised by us" not in tex
+    for name in ("harten\\_tvd\\_of\\_form", "monotone\\_tvd", "tvd\\_of\\_incremental", "ssp\\_tvd"):
+        assert "\\code{" + name + "}" in tex, name

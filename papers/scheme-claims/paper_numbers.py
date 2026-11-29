@@ -1313,6 +1313,136 @@ def product_rule() -> dict:
             "consistency": checks.consistency(spec)["status"]}
 
 
+def blind_totals() -> dict:
+    """The three blind sets taken together, from the funnel's rows (benchmark/tally.py): the clean sentences of
+    outside set 1 (held-out half) and of outside set 2 and all sentences of outside set 3, the sentences stated,
+    and the fields decided at the level of the sentence (for outside set 2 under the narrowing rule adopted after
+    its first score, the post hoc row). The abstract and the conclusion print these sums."""
+    held_clean, _, v2, post, v3, _ = _funnel_rows()
+    assert post[2:4] == v2[2:4]
+    return {"sentences": str(held_clean[2] + v2[2] + v3[2]), "stated": str(held_clean[3] + v2[3] + v3[3]),
+            "fields decided at sentence level": str(held_clean[4] + post[4] + v3[4])}
+
+
+# ---------------------------------------------------------------- what the trust section reports of our own tests
+
+def _test_module(name: str):
+    return _load_module(ROOT / "tests" / f"{name}.py", f"_paper_{name}")
+
+
+def mutation() -> dict:
+    """The mutation (sabotage) run over the exact checkers, read from its records in benchmark/mutation/ (the last
+    record of each mutant in results.jsonl, the post hoc survivor readings in survivors_posthoc.json, the
+    rule-picked external edits) and the commit the generated report names. Nothing is run. The survivor readings
+    were made by one automated language-model session each and not checked by a second reader (the report says so)."""
+    d = ROOT / "benchmark" / "mutation"
+    last = {r["id"]: r for r in map(json.loads, (d / "results.jsonl").read_text().splitlines()[1:])}
+    n = lambda **kw: sum(all(r.get(k) == v for k, v in kw.items()) for r in last.values())
+    post = json.loads((d / "survivors_posthoc.json").read_text())
+    survivors = {i for i, r in last.items() if r["outcome"] == "SURVIVED"}
+    assert set(post) == survivors, "a survivor has no reading, or a reading no survivor"
+    holes = [h for h in post.values() if h["class"] == "hole"]
+    by_reading = [h for h in holes if "no input found" in h["kind"]]
+    ext = [json.loads(x) for x in (d / "external_results.jsonl").read_text().splitlines()]
+    sample = json.loads((d / "sample.json").read_text())
+    commit = re.search(r"checkout of commit\s+`([0-9a-f]{40})`", (d / "MUTATION_RESULTS.md").read_text()).group(1)
+    return {"commit": commit[:7], "sites": str(sum(sum(v.values()) for v in sample["sites"].values())), "modules": str(len(sample["sites"])),
+            "mutants run": str(len(last)), "KILLED": str(n(outcome="KILLED")),
+            "KILLED only by pinned-result tests": str(n(outcome="KILLED", kill="pinned_only")),
+            "SURVIVED": str(len(survivors)), "TIMEOUT": str(n(outcome="TIMEOUT")),
+            "survivors in a statement no test executes": str(n(outcome="SURVIVED", not_executed=True)),
+            "survivors read": str(len(post)),
+            "read as equivalent": str(sum(h["class"] == "equivalent" for h in post.values())),
+            "read as dead code": str(sum(h["class"] == "dead" for h in post.values())),
+            "read as a hole": str(len(holes)),
+            "holes shown by an input": str(len(holes) - len(by_reading)),
+            "holes by reading only (no input found)": str(len(by_reading)),
+            "holes read as a wrong verdict, shown by an input": str(sum(h["kind"] == "wrong verdict" for h in holes)),
+            "holes with a test that fails on the mutant": str(sum("closed_since" in h for h in holes)),
+            "holes without one": str(sum("closed_since" not in h for h in holes)),
+            "external edits run": str(len(ext)), "external edits KILLED": str(sum(r["outcome"] == "KILLED" for r in ext))}
+
+
+def zero_denominator_table() -> dict:
+    """The size of the table test of tests/test_division_by_zero.py (its SPELLINGS and CASES; the test file is
+    imported, no case is run): spellings of an identically zero denominator, the cases (an expression field of a
+    spec at an entry point), and how many of the cases are a scheme field asked a second time with the exact
+    checks one by one. The rows are cases of a test, not wrong answers: how many of them were answered wrongly
+    before the fix is recorded nowhere in the repository."""
+    t = _test_module("test_division_by_zero")
+    twice = sum(name.endswith(" / exact checks alone") for name in t.CASES)
+    return {"spellings": str(len(t.SPELLINGS)), "cases": str(len(t.CASES)), "fields": str(len(t.CASES) - twice),
+            "fields asked twice": str(twice),
+            "spellings also put in as a factor": str(sum(naive == 1 for _, naive in t.SPELLINGS.values()))}
+
+
+def iv_rounding() -> dict:
+    """What tests/test_iv_rounding.py records of mpmath's interval rounding and what physverify/tools/enclosure.py
+    prints as its assumption (constants and docstrings are read; no test is run here): the seeded search, the
+    arguments at which the raw upper endpoint of iv.exp lies below the true value, the number of exp and log
+    evaluations checked through the padded evaluator, and the one-off replay of the Mercury refutation that the
+    test's docstring records (made outside the suite: not reproducible from the repository)."""
+    from physverify.tools import enclosure
+    t = _test_module("test_iv_rounding")
+    doc, mercury = t.__doc__, t.test_mercury_replay_first_steps_meet_no_wrong_direction_endpoint.__doc__
+    e, g = (int(x) for x in re.search(r"(\d+) exp and (\d+) log\s+calls", mercury).groups())
+    steps, of = re.search(r"the first (\d+) of its (\d+) steps", mercury).groups()
+    return {"assumption line": enclosure.ASSUMED, "mpmath": re.search(r"mpmath ([\d.]+)", enclosure.ASSUMED).group(1),
+            "padded evaluations checked": str(enclosure.IV_TESTED),
+            "search: arguments per function": str(t.SEARCHED["exp"]), "search: seed": str(t.SEARCH_SEED),
+            **{f"search: wrong upper endpoints, {fn}": str(len(t.WRONG_DIRECTION_FOUND[fn]))
+               for fn in ("exp", "log", "sin", "cos")},
+            "largest shortfall found (ulp)": re.search(r"by ([\d.e-]+) ulp at most", doc).group(1),
+            "Mercury replay: steps": of, "Mercury replay: steps repeated in the suite": steps,
+            "Mercury one-off replay: exp and log calls": str(e + g),
+            "Mercury one-off replay: endpoints": str(2 * (e + g))}
+
+
+def partial_denominator() -> dict:
+    """An OPEN fault, printed as the checker answers now (no key of NUMBERS reads this, so a fix does not make
+    numbers.tex stale: the paper's sentence names the commit it describes). The upwind flux of linear advection
+    multiplied by uL/uL, a quotient that is undefined at uL = 0 and equals 1 elsewhere: which claims of
+    schemes/advection-upwind.json are VERIFIED with the label "exact", and whether any printed assumption or
+    check line mentions the excluded state."""
+    spec = json.loads((S / "advection-upwind.json").read_text())
+    flux = f"({spec['scheme']['numerical_flux']})*(uL/uL)"
+    out = {"flux": flux}
+    for name, s in (("as committed", spec), ("with the factor uL/uL", {**spec, "scheme": {"numerical_flux": flux}})):
+        rep = check(s)
+        exact = [c for c in rep["claims"] if c["verdict"] == "VERIFIED" and c.get("guarantee") == "exact"]
+        text = json.dumps(rep, default=str)
+        out[f"{name}: claims VERIFIED (exact)"] = f"{len(exact)} of {len(rep['claims'])}"
+        out[f"{name}: other verdicts"] = ", ".join(f"{c['claim']} {c['verdict']}" for c in rep["claims"]
+                                                    if c not in exact) or "none"
+        out[f"{name}: the report mentions uL != 0 or a division"] = str(
+            any(w in text for w in ("uL != 0", "uL ≠ 0", "division", "denominator", "undefined")))
+    return out
+
+
+def reading_policy() -> dict:
+    """Round 1 of the reading-policy agreement measurement, from benchmark/policy_dev/agreement.json as compare.py
+    wrote it (the preregistered bar: READING_POLICY_PREREG.md, section 3), and the one count of the dated section
+    of AGREEMENT_NOTES.md on what the two reader sessions were shown (computed outside the repository; read from
+    the notes, not reproducible here). Round 2 is not read."""
+    d = ROOT / "benchmark" / "policy_dev"
+    a = json.loads((d / "agreement.json").read_text())
+    bar = a["sets"][a["bar"]["set"]]["full"]
+    notes = (d / "AGREEMENT_NOTES.md").read_text()
+    shown = re.search(r"In each session, (\d+) of the (\d+) items had at least one field that was not\s+delivered whole",
+                      notes)
+    assert shown and int(shown.group(2)) == a["n_items"]
+    pct = lambda x: f"{100 * x:.1f}".rstrip("0").rstrip(".")
+    return {"items": str(a["n_items"]), "bar subset items": str(a["bar"]["n"]),
+            "bar: full-form agreement at least (%)": pct(a["thresholds"]["full_form"]),
+            "bar: kappa at least": str(a["thresholds"]["kappa"]),
+            "full-form agreement: items": str(bar["full_form"]["n_agree"]),
+            "full-form agreement (%)": pct(bar["full_form"]["rate"]),
+            "kappa property": f"{bar['kappa']['property']['kappa']:.3f}",
+            "kappa class_family": f"{bar['kappa']['class_family']['kappa']:.3f}",
+            "result": a["bar"]["result"].upper(),
+            "items with a field not delivered whole, each reader": shown.group(1)}
+
+
 # the benchmark records and measured Lean runs the numbers read; Appendix A names the last commit that changed them
 # Of bench v3 only the files the numbers read (items, readings, verdicts, sensitivity rules), not its scorer or the
 # rendered V3_RESULTS.md: a rendering change does not move a number.
@@ -1347,6 +1477,17 @@ def _m(v: str) -> str:
 def _tfrac(v: str) -> str:
     a, b = v.split("/")
     return f"$\\tfrac{{{a}}}{{{b}}}$"
+
+
+def _thousands(v: str) -> str:
+    """100000 -> 100\\,000 (a thin space between the groups)."""
+    return f"{int(v):,}".replace(",", "\\,")
+
+
+def _sci(v: str) -> str:
+    """2.2e-4 -> $2.2\\cdot10^{-4}$."""
+    a, b = v.split("e")
+    return f"${a}\\cdot10^{{{int(b)}}}$"
 
 
 def _first(prefix: str):
@@ -1595,6 +1736,54 @@ NUMBERS = {
     "kinds.meaning": ("claim_kinds", "with a meaning theorem"),
     "kinds.schemes": ("claim_kinds", "scheme kinds"),
     "kinds.schemes.meaning": ("claim_kinds", "scheme kinds with a meaning theorem"),
+    # the three blind sets together (abstract, conclusion)
+    "blind.sentences": ("blind_totals", "sentences"),
+    "blind.stated": ("blind_totals", "stated"),
+    "blind.decided": ("blind_totals", "fields decided at sentence level"),
+    # the trust section: the mutation run, the zero-denominator table, the interval-rounding tests
+    "mutation.commit": ("mutation", "commit"),
+    "mutation.sites": ("mutation", "sites"),
+    "mutation.modules": ("mutation", "modules"),
+    "mutation.run": ("mutation", "mutants run"),
+    "mutation.killed": ("mutation", "KILLED"),
+    "mutation.killed.pinnedonly": ("mutation", "KILLED only by pinned-result tests"),
+    "mutation.survived": ("mutation", "SURVIVED"),
+    "mutation.timeout": ("mutation", "TIMEOUT"),
+    "mutation.notexecuted": ("mutation", "survivors in a statement no test executes"),
+    "mutation.equivalent": ("mutation", "read as equivalent"),
+    "mutation.dead": ("mutation", "read as dead code"),
+    "mutation.holes": ("mutation", "read as a hole"),
+    "mutation.holes.input": ("mutation", "holes shown by an input"),
+    "mutation.holes.reading": ("mutation", "holes by reading only (no input found)"),
+    "mutation.holes.wrong": ("mutation", "holes read as a wrong verdict, shown by an input"),
+    "mutation.holes.closed": ("mutation", "holes with a test that fails on the mutant"),
+    "mutation.holes.open": ("mutation", "holes without one"),
+    "mutation.external.run": ("mutation", "external edits run"),
+    "mutation.external.killed": ("mutation", "external edits KILLED"),
+    "zero.spellings": ("zero_denominator_table", "spellings"),
+    "zero.cases": ("zero_denominator_table", "cases"),
+    "zero.fields": ("zero_denominator_table", "fields"),
+    "zero.twice": ("zero_denominator_table", "fields asked twice"),
+    "iv.assumed": ("iv_rounding", "assumption line", lambda v: _tex(v)),
+    "iv.tested": ("iv_rounding", "padded evaluations checked"),
+    "iv.search.n": ("iv_rounding", "search: arguments per function", lambda v: _thousands(v)),
+    "iv.search.exp": ("iv_rounding", "search: wrong upper endpoints, exp"),
+    "iv.search.log": ("iv_rounding", "search: wrong upper endpoints, log"),
+    "iv.shortfall": ("iv_rounding", "largest shortfall found (ulp)", lambda v: _sci(v)),
+    "iv.mercury.steps": ("iv_rounding", "Mercury replay: steps"),
+    "iv.mercury.suite": ("iv_rounding", "Mercury replay: steps repeated in the suite"),
+    "iv.mercury.endpoints": ("iv_rounding", "Mercury one-off replay: endpoints", lambda v: _thousands(v)),
+    # the reading policy, round 1 (benchmark/policy_dev/agreement.json)
+    "policy.items": ("reading_policy", "items"),
+    "policy.bar.items": ("reading_policy", "bar subset items"),
+    "policy.bar.agreement": ("reading_policy", "bar: full-form agreement at least (%)", "{}\\%"),
+    "policy.bar.kappa": ("reading_policy", "bar: kappa at least"),
+    "policy.agree": ("reading_policy", "full-form agreement: items"),
+    "policy.rate": ("reading_policy", "full-form agreement (%)", "{}\\%"),
+    "policy.kappa.property": ("reading_policy", "kappa property"),
+    "policy.kappa.family": ("reading_policy", "kappa class_family"),
+    "policy.result": ("reading_policy", "result"),
+    "policy.notwhole": ("reading_policy", "items with a field not delivered whole, each reader"),
     # where they come from
     "data.commit": ("data_commit", "commit"),
 }
@@ -1636,7 +1825,10 @@ READS = {"bench_counts": ("benchmark/scheme-claims",), "bench_lean_labels": ("be
          **{fn: _OUTSIDE for fn in ("outside_dev", "outside_dev_first_run", "outside_naive_readings",
                                      "outside_lean_labels", "outside_heldout", "outside_v2", "outside_v2_posthoc",
                                      "outside_v3")},
-         "outside_v4": ("benchmark/outside_v4",)}
+         "outside_v4": ("benchmark/outside_v4",), "blind_totals": _OUTSIDE,
+         # the trust section's numbers: records and test files outside CODE
+         "mutation": ("benchmark/mutation",), "zero_denominator_table": ("tests/test_division_by_zero.py",),
+         "iv_rounding": ("tests/test_iv_rounding.py",), "reading_policy": ("benchmark/policy_dev",)}
 ALWAYS = {"data_commit"}        # reads git history, not files: recomputed every time (a git log)
 _SKIP = {"__pycache__", ".lake", ".pytest_cache", ".git", "build_certs"}     # caches and Lean scratch (.gitignore)
 
