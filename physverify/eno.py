@@ -28,6 +28,14 @@ iff some derived constraint reads 0 > 0 or 0 >= b > 0.
              the ENO choices recomputed from w with plain comparisons, J and D evaluated, the claim seen to fail.
 For the ratio, the witness also reports sup J / D over every branch (the maximum of J on the closure of
 branch and D = 1, by elimination), exact. Fraction arithmetic only; nothing is sampled.
+
+The cover (every data vector lies in at least one branch, and on every branch that contains it the branch's
+forms J and D are the real jump and difference) is by construction, checked on 24000 exact data sets including
+tie-heavy integer data (tests/test_eno.py), not proven in Lean.
+
+Orders 4 to 8 (`eno_jump_ratio_at_most`, selection "eno"): no enumeration. A one-parameter family of data, the
+tapered zigzag (`zigzag`, `zigzag_limit`, `zigzag_check`), gives a lower bound of sup J / D, so the claim is
+REFUTED by a member of the family when c is below that bound and UNKNOWN otherwise; never VERIFIED there.
 """
 
 from __future__ import annotations
@@ -45,7 +53,9 @@ VERIFIED, REFUTED, UNKNOWN = "VERIFIED", "REFUTED", "UNKNOWN"
 CLAIMS = ("eno_sign_property", "eno_jump_ratio_at_most")
 claimkinds.require("reconstruction", CLAIMS)
 BENCH = Path(__file__).resolve().parent.parent / "benchmark" / "reconstruction" / "eno"
-MAX_ORDER = 3  # k = 4 has 4^6 branch pairs and the elimination takes minutes: UNKNOWN beyond
+MAX_ORDER = 3  # k = 4 has 4^6 branch pairs and the elimination takes minutes: no enumeration beyond
+ZIGZAG_MAX_ORDER = 8  # the witness family (a lower bound only) is tried for MAX_ORDER < k <= this
+ZIGZAG_EPS = (Fraction(1, 10), Fraction(1, 100), Fraction(1, 10 ** 4), Fraction(1, 10 ** 6))
 
 
 # ---------------------------------------------------------------- linear forms on the data
@@ -334,6 +344,83 @@ def sup_ratio(k: int, sel, tie: str) -> str:
     return str(sup)
 
 
+# ---------------------------------------------------------------- orders above MAX_ORDER: a witness family
+
+def zigzag(k: int, eps: Fraction) -> dict:
+    """The tapered zigzag on j = -k+1 .. k: w_j = 1/2 +- (1 - eps dist_j)/2, + for odd j, with dist_j the
+    distance of j from the interface (-j for j <= 0, j - 1 for j >= 1). So w_0 = 0, w_1 = 1 (D = 1) and the
+    swing shrinks away from the interface, which sends the stencil of cell 0 to the left and that of cell 1 to
+    the right. The family was pointed out to us by an outside reader of this repository. It bounds sup J / D
+    from below only: it can refute a ratio bound and can never verify one."""
+    return {j: Fraction(1, 2) + (1 - eps * (-j if j <= 0 else j - 1)) * Fraction(1 if (j - 1) % 2 == 0 else -1, 2)
+            for j in range(-k + 1, k + 1)}
+
+
+def zigzag_limit(k: int) -> tuple:
+    """(stencils, J0, J1, e1), k >= 2: on the tapered zigzag with 0 < eps < e1 = 2 / (k - 1) the ENO stencils
+    are `stencils` for either tie rule, and J = J0 + (J1 - J0) eps / e1 with J1 < J0 and D = 1. So sup J / D >= J0
+    over all data, approached as eps -> 0 and not attained by the family on that interval.
+
+    Proven here, exactly, not sampled: every w_j is affine in eps, so every undivided difference is, and each
+    choice |A| < |B| is the sign of (B - A)(B + A), two affine functions of eps. An affine f has one strict sign
+    on the open interval iff f(0) f(e1) >= 0 and the two are not both 0; the sign is that of f(0) + f(e1). Both
+    factors having a strict sign, |A| != |B| on the interval and the tie rule is never used. Raises if a factor
+    changes sign or vanishes identically (then nothing is claimed)."""
+    g, e1, half = Grid(k), Fraction(2, k - 1), Fraction(1, 2)
+    ends = [[zigzag(k, e)[j] for j in g.idx] for e in (Fraction(0), e1)]
+    stencils = []
+    for cell in (0, 1):
+        a = b = cell
+        while b - a + 1 < k:
+            A, B = g.diff(a - 1, b), g.diff(a, b + 1)
+            signs = []
+            for f in (_lin((1, B), (-1, A)), _lin((1, B), (1, A))):
+                f0, f1 = _dot(f, ends[0]), _dot(f, ends[1])
+                if f0 * f1 < 0 or f0 == f1 == 0:
+                    raise AssertionError(f"order {k}: a stencil choice of the zigzag is not constant on (0, {e1})")
+                signs.append(f0 + f1 > 0)
+            a, b = (a - 1, b) if signs[0] == signs[1] else (a, b + 1)  # (B - A)(B + A) > 0: |A| < |B|, left
+        stencils.append((a, b))
+    J = _lin((1, g.interp(*stencils[1], half)), (-1, g.interp(*stencils[0], half)))
+    J0, J1 = _dot(J, ends[0]), _dot(J, ends[1])
+    if not J1 < J0 or any(w[g.idx.index(1)] - w[g.idx.index(0)] != 1 for w in ends):
+        raise AssertionError(f"order {k}: the zigzag's jump does not decrease in eps, or D != 1")
+    return stencils, J0, J1, e1
+
+
+def zigzag_check(k: int, tie: str, c: Fraction, why: str) -> dict:
+    """`eno_jump_ratio_at_most` c for ENO of order k > MAX_ORDER, by the witness family alone: REFUTED with a
+    member of the family whose J / D, by direct evaluation (`eno_values`), exceeds c; otherwise UNKNOWN (`why`,
+    then what the family reaches). One data vector with D != 0 and J / D > c refutes a claim over all data;
+    no number of them verifies it, so there is no VERIFIED here. The members tried are ZIGZAG_EPS and, when
+    c is below the bound J0 of `zigzag_limit`, the eps halfway to where the family's J crosses c."""
+    if k > ZIGZAG_MAX_ORDER:
+        return {"verdict": UNKNOWN, "reason": f"{why}; the witness family is tried up to order {ZIGZAG_MAX_ORDER} only"}
+    (s0, s1), J0, J1, e1 = zigzag_limit(k)
+    tried = list(ZIGZAG_EPS) + ([min(e1, (J0 - c) * e1 / (J0 - J1)) / 2] if c < J0 else [])
+    best = None
+    for eps in tried:
+        w = zigzag(k, eps)
+        wp, wm = eno_values(w, k, "eno", tie)
+        Jv, Dv = wm - wp, w[1] - w[0]
+        if not 0 < eps < e1 or Dv != 1 or Jv != J0 + (J1 - J0) * eps / e1:
+            raise AssertionError(f"order {k}, eps = {eps}: direct evaluation gives J = {Jv}, D = {Dv}, not the "
+                                 "zigzag's affine form")
+        if Jv / Dv > c:
+            return {"verdict": REFUTED, "data": {f"w_{j}": str(v) for j, v in w.items()}, "jump": str(Jv),
+                    "difference": str(Dv), "stencils": {"cell i": list(s0), "cell i+1": list(s1)},
+                    "eps": str(eps), "values": {"w^+_i": str(wp), "w^-_(i+1)": str(wm)}, "ratio": str(Jv / Dv),
+                    "reason": f"for these data (the tapered zigzag with eps = {eps}; D > 0, J > {c} D) the jump is "
+                              f"{Jv} and w_(i+1) - w_i = {Dv} (stencils {list(s0)}, {list(s1)} relative to i, "
+                              "checked by direct evaluation)"}
+        best = Jv / Dv if best is None else max(best, Jv / Dv)
+    if c < J0:
+        raise AssertionError(f"order {k}: c = {c} < {J0} and no member of the zigzag exceeds it")
+    return {"verdict": UNKNOWN, "sup_ratio_at_least": str(J0),
+            "reason": f"{why}; the witness family tried reaches J/D = {best} and does not exceed {c}; the witness "
+                      f"family gives sup J/D >= {J0}, approached as eps -> 0, not attained by it (0 < eps < {e1})"}
+
+
 def check_claim(rec: dict, claim: dict) -> dict:
     try:
         k, sel, tie = parse_spec(rec)
@@ -342,7 +429,10 @@ def check_claim(rec: dict, claim: dict) -> dict:
     except (KeyError, ValueError, TypeError) as e:
         return {"verdict": UNKNOWN, "reason": f"bad spec: {e}"}
     if k > MAX_ORDER:
-        return {"verdict": UNKNOWN, "reason": f"order {k} > {MAX_ORDER}: the branch enumeration is not attempted"}
+        why = f"order {k} > {MAX_ORDER}: the branch enumeration is not attempted"
+        if claim["claim"] == "eno_jump_ratio_at_most" and sel == "eno":  # not the sign property, not fixed stencils
+            return zigzag_check(k, tie, Fraction(str(claim["c"])), why)
+        return {"verdict": UNKNOWN, "reason": why}
     out = decide(k, sel, tie, claim)
     if claim["claim"] == "eno_jump_ratio_at_most":
         out["sup_ratio"] = sup_ratio(k, sel, tie)  # for the record; the verdict does not use it

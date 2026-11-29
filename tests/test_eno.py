@@ -1,6 +1,6 @@
 """ENO sign property and jump bound (physverify/eno.py): the bench's pre-committed verdicts, Fourier–Motzkin on
 small systems, and the VERIFIED claims against random data (a test oracle only; the verdicts do not sample).
-Fast (about 2 s)."""
+About 15 s, most of it the cover test at the end."""
 
 import json
 import random
@@ -95,3 +95,48 @@ def test_mutation_fixed_selection_with_another_key_or_a_non_integer_shift_is_a_b
         r = eno.check_claim({"order": 2, "selection": sel}, claim)
         assert r == {"verdict": "UNKNOWN", "reason": "bad spec: selection is 'eno' or {'fixed': r}"}, sel
     assert eno.check_claim({"order": 2, "selection": {"fixed": 1}}, claim)["verdict"] == "REFUTED"
+
+
+# ---- the cover the enumeration's verdicts rest on
+
+COVER_N = 6000  # data sets per (k, tie) case; 24000 in all
+
+
+@pytest.mark.parametrize("k,tie", [(2, "left"), (2, "right"), (3, "left"), (3, "right")])
+def test_branches_cover_the_data_and_carry_the_real_jump(k, tie):
+    """Every data vector lies in at least one piece of `branches()`, and on every piece that contains it the
+    piece's linear forms J and D are the real jump and difference (`eno_values`, plain comparisons). By
+    construction, checked here on COVER_N exact data sets per case, half of them small integers (ties
+    |A| = |B|, zeros and repeated values are common, so many lie on the boundary of several pieces) and half
+    multiples of 1/16; not proven in Lean. The constraints have integer coefficients (asserted), so each
+    distinct constraint form is evaluated once per data set, on 16 w in integers, and a piece is a list of
+    lookups; J and D are evaluated with `eno._dot` in fractions."""
+    g = eno.Grid(k)
+    forms, pieces = {}, []
+    for _, _, J, D, cons in eno.branches(g, "eno", tie):
+        assert all(x.denominator == 1 for f, _ in cons for x in f)
+        look = [2 * forms.setdefault(tuple(int(x) for x in f), len(forms)) + strict for f, strict in cons]
+        pieces.append((J, D, look))
+    assert len(pieces) == 16 ** (k - 1)
+    rnd = random.Random(1000 * k + (tie == "right"))
+    multi = 0
+    for n in range(COVER_N):
+        if n % 2 == 0:
+            w16 = [16 * rnd.randint(-2, 2) for _ in g.idx]
+        else:
+            w16 = [rnd.randint(-64, 64) for _ in g.idx]
+        w = [F(x, 16) for x in w16]
+        wd = dict(zip(g.idx, w))
+        wp, wm = eno.eno_values(wd, k, "eno", tie)
+        ok = []  # ok[2 i] : form i . w >= 0, ok[2 i + 1] : form i . w > 0
+        for f in forms:
+            v = sum(a * b for a, b in zip(f, w16))
+            ok += [v >= 0, v > 0]
+        inside = 0
+        for J, D, look in pieces:
+            if all(ok[t] for t in look):
+                inside += 1
+                assert eno._dot(J, w) == wm - wp and eno._dot(D, w) == wd[1] - wd[0], (k, tie, wd)
+        assert inside >= 1, (k, tie, wd)
+        multi += n % 2 == 0 and inside > 1
+    assert multi >= 100, multi  # the integer half does land on shared boundaries (A = B = 0 at some step)
