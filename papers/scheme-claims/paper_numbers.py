@@ -46,8 +46,17 @@ def rusanov_hand_pair() -> dict:
     H = P.from_expr(checks.update(load(S / "burgers-rusanov.json")))
     at = lambda *s: P.evaluate(H, dict(zip(("um1", "u0", "up1", "lam"), map(Fraction, s))))
     a, b = at(1, 1, "-9/10", "9/10"), at(1, "101/100", "-9/10", "9/10")
-    return {"H(1, 1, -9/10)": str(a), "H(1, 101/100, -9/10)": str(b), "decreases": str(b < a),
-            "lam*max|u|": str(Fraction(9, 10) * Fraction(101, 100))}
+    out = {"H(1, 1, -9/10)": str(a), "H(1, 101/100, -9/10)": str(b), "decreases": str(b < a),
+           "lam*max|u|": str(Fraction(9, 10) * Fraction(101, 100))}
+    # the two fluxes behind each value, from Rusanov's formula written out here (not the spec's normal form); the
+    # update rebuilt from them must be the spec's H
+    F = lambda x, y: (x * x / 2 + y * y / 2) / 2 - max(abs(x), abs(y)) * (y - x) / 2
+    lam, um1, up1 = Fraction(9, 10), Fraction(1), Fraction(-9, 10)
+    for name, u0, h in (("before", Fraction(1), a), ("after", Fraction(101, 100), b)):
+        left, right = F(um1, u0), F(u0, up1)
+        assert u0 - lam * (right - left) == h
+        out[f"left flux, {name}"], out[f"right flux, {name}"] = str(left), str(right)
+    return out
 
 
 def rusanov_bounds() -> dict:
@@ -96,6 +105,33 @@ def rusanov_sharp_family() -> dict:
     out["dH/du_i at the checker pair"] = str(_rusanov_du0(um1, u0, up1))
     out["closed form at the checker pair"] = str(1 - 2 * u0 + (um1 + up1) / 2)
     return out
+
+
+RUSANOV_SHARP_TEX = HERE / "rusanov_sharp_figure.tex"
+
+
+def _rusanov_sharp_tex(bounds: dict | None = None, family: dict | None = None) -> str:
+    """One TikZ plot for the worked example: the middle partial along the family w_i = c, w_{i+-1} = -c, which is
+    the line 1 - 3c, with the bounds the checker was asked about marked by its verdict. Every plotted value is the
+    spec's own partial (rusanov_sharp_family) and every verdict the check's (rusanov_bounds)."""
+    bounds, family = bounds or rusanov_bounds(), family or rusanov_sharp_family()
+    X, Y = 9.0, 1.3                                 # cm per unit of c, cm per unit of the partial
+    pt = lambda c, v: f"({X * float(c):.3f},{Y * float(v):.3f})"
+    out = ["% generated from the checker's verdicts by `paper_numbers.py --write-table`; do not edit",
+           "\\begin{tikzpicture}[font=\\footnotesize]",
+           f"\\draw[->,black!60] (0,0) -- ({X * 1.08:.2f},0) node[right] {{$c$}};",
+           f"\\draw[->,black!60] (0,{-2.15 * Y:.2f}) -- (0,{1.25 * Y:.2f}) node[above] {{$\\partial H/\\partial u_i = 1 - 3c$}};",
+           f"\\draw[thick] {pt(0, 1)} -- {pt(1, -2)};",
+           f"\\node[left] at {pt(0, 1)} {{$1$}}; \\node[left] at {pt(0, 0)} {{$0$}};"]
+    place = {"1/3": ("above right", "$\\tfrac13$"), "334/1000": ("below left", "$\\tfrac{334}{1000}$"),
+             "1/2": ("above right", "$\\tfrac12$"), "1": ("above right", "$1$")}
+    for c, (anchor, label) in place.items():
+        v, status = Fraction(family[f"dH/du_i at c={c}"]), bounds[f"c={c} status"]
+        assert v == 1 - 3 * Fraction(c)
+        mark = "fill=white" if status == checks.VERIFIED else "fill=black"
+        out.append(f"\\draw[{mark}] {pt(Fraction(c), v)} circle (2pt);")
+        out.append(f"\\node[{anchor}, align=left] at {pt(Fraction(c), v)} {{{label}: {VERDICT_TEX[status]}}};")
+    return "\n".join(out + ["\\end{tikzpicture}"]) + "\n"
 
 
 def rusanov_c1_mechanism() -> dict:
@@ -1146,9 +1182,10 @@ def funnel() -> dict:
 
 
 def _funnel_tex(rows: list | None = None) -> str:
-    """A TikZ picture: one row per benchmark, four boxes (sentences, stated, decided, matched) joined by arrows.
-    Under each count a bar shows it as a share of what it could be: the sentences for the first two, two fields per
-    sentence for the last two. main.tex inputs funnel_figure.tex inside a figure."""
+    """A TikZ picture: one row per benchmark, four boxes (sentences, stated, decided, matched). Under each count
+    a bar shows it as a share of what it could be: the sentences for the first two, two fields per sentence for the
+    last two. The unit changes there, so each half carries its unit as a label, a dashed line separates them and no
+    arrow crosses it. main.tex inputs funnel_figure.tex inside a figure."""
     rows = rows if rows is not None else _funnel_rows()
     W, X = 1.8, (4.4, 6.85, 9.3, 11.75)         # bar width (cm) and the boxes' x positions
     out = ["% generated from the outside benchmarks' results by `paper_numbers.py --write-table`; do not edit",
@@ -1157,6 +1194,12 @@ def _funnel_tex(rows: list | None = None) -> str:
     for x, t in zip(X, heads):
         out.append(f"\\node[font=\\footnotesize\\bfseries] at ({x},0.55) {{{t}}};")
     out.append(f"\\node[font=\\footnotesize\\bfseries,anchor=west] at ({X[-1] + 1.15},0.55) {{wrong}};")
+    # the unit changes between the second and the third column: a label over each half and a line between them
+    mid, bottom = (X[1] + X[2]) / 2, -1.05 * (len(rows) - 1) - 0.45
+    for a, b, unit in ((X[0], X[1], "counted in sentences"), (X[2], X[3], "counted in fields, two per sentence")):
+        out.append(f"\\draw[black!50] ({a - W / 2:.3f},0.9) -- ({b + W / 2:.3f},0.9);")
+        out.append(f"\\node[font=\\footnotesize\\itshape] at ({(a + b) / 2:.3f},1.12) {{{unit}}};")
+    out.append(f"\\draw[dashed,black!50] ({mid:.3f},1.3) -- ({mid:.3f},{bottom:.3f});")
     for k, (label, note, items, stated, decided, match, wrong) in enumerate(rows):
         y = -1.05 * k
         out.append(f"\\node[anchor=east,align=right,font=\\footnotesize] at ({X[0] - W / 2 - 0.1:.2f},{y:.2f}) "
@@ -1168,7 +1211,7 @@ def _funnel_tex(rows: list | None = None) -> str:
             if n:
                 out.append(f"\\fill[black!60] ({x - W / 2:.3f},{y - 0.28:.3f}) rectangle "
                            f"({x - W / 2 + W * n / den:.3f},{y - 0.16:.3f});")
-            if i:
+            if i and i != 2:                      # no arrow across the change of unit
                 out.append(f"\\draw[->,black!50] ({X[i - 1] + W / 2 + 0.1:.3f},{y + 0.12:.3f}) -- "
                            f"({x - W / 2 - 0.1:.3f},{y + 0.12:.3f});")
         out.append(f"\\node[anchor=west] at ({X[-1] + 1.15},{y + 0.12}) {{{wrong}}};")
@@ -1552,11 +1595,13 @@ NUMBERS = {
     "v3.translation.recorded": ("outside_v3", "translation commit recorded in the verdict files"),
     "v3.firstrun": ("outside_v3", "first run commit"),
     "v3.timeouts": ("outside_v3", "timeout fields"),
-    "v3.headline": ("outside_v3", "NEW all: as V3_RESULTS.md"),
-    "v3.old.headline": ("outside_v3", "OLD all: as V3_RESULTS.md"),
-    "v3.nooc.headline": ("outside_v3", "NEW without O-C: as V3_RESULTS.md"),
-    "v3.noyee.headline": ("outside_v3", "NEW without Yee: as V3_RESULTS.md"),
-    "v3.nontrivial.headline": ("outside_v3", "NEW nontrivial: as V3_RESULTS.md"),
+    # the rows of V3_RESULTS.md as counts (the results file keeps each row as one machine-readable line; the
+    # paper prints a table): sentences, stated, fields decided, matched, wrong
+    **{f"v3.row.{name}.{k}": ("outside_v3", f"{row}: {field}")
+       for name, row in (("new", "NEW all"), ("old", "OLD all"), ("nooc", "NEW without O-C"),
+                         ("noyee", "NEW without Yee"), ("nontrivial", "NEW nontrivial"))
+       for k, field in (("items", "items"), ("stated", "stated"), ("decided", "decided_fields"), ("match", "match"),
+                        ("wrong", "wrong"))},
     "v3.new.stated": ("outside_v3", "NEW all: stated"),
     "v3.new.decided": ("outside_v3", "NEW all: decided_fields"),
     "v3.new.wrong": ("outside_v3", "NEW all: wrong"),
@@ -1663,6 +1708,7 @@ NUMBERS = {
     # the measured Lean runs: PAPER_STORE (the pin) and MAIN_STORE (re-measured on main)
     "lean.pin.commit": ("lean_current", "b2cafbe: commit"),
     "lean.pin.keycommit": ("lean_current", "b2cafbe: file commit"),
+    "lean.pin.date": ("lean_current", "b2cafbe: measured"),
     "lean.pin.specs": ("lean_current", "b2cafbe: specs"),
     "lean.pin.theorems": ("lean_current", "b2cafbe: theorems"),
     "lean.pin.accepted": ("lean_current", "b2cafbe: accepted"),
@@ -1671,7 +1717,6 @@ NUMBERS = {
     "lean.pin.false": ("lean_current", "b2cafbe: found false"),
     "lean.pin.timeout": ("lean_current", "b2cafbe: timeout status"),
     "lean.main.commit": ("lean_current", "main: file commit"),
-    "lean.main.measured": ("lean_current", lambda o: f"{o['main: measured']} at commit {o['main: measured commit']}"),
     "lean.main.measured.commit": ("lean_current", "main: measured commit"),
     "lean.main.carried.from": ("lean_current", "main: carried from"),
     "lean.main.machine": ("lean_current", "main: machine", "a {}"),
@@ -1685,6 +1730,8 @@ NUMBERS = {
     "lean.main.recon.decided": ("lean_current", "main: reconstruction order claims decided"),
     "lean.main.recon.labelled": ("lean_current", "main: reconstruction order claims labelled"),
     "lean.fixed.commit": ("lean_current", "fixed: file commit"),
+    "lean.fixed.measured": ("lean_current", "fixed: measured"),
+    "lean.main.date": ("lean_current", "main: measured"),
     "lean.fixed.theorems": ("lean_current", "fixed: theorems"),
     "lean.fixed.accepted": ("lean_current", "fixed: accepted"),
     "lean.examples.specs": ("lean_replay", "specs"),
@@ -1715,6 +1762,10 @@ NUMBERS = {
     "rusanov.hand.before": ("rusanov_hand_pair", "H(1, 1, -9/10)", _tfrac),
     "rusanov.hand.after": ("rusanov_hand_pair", "H(1, 101/100, -9/10)", _tfrac),
     "rusanov.hand.cfl": ("rusanov_hand_pair", "lam*max|u|", _m),
+    "rusanov.hand.left.before": ("rusanov_hand_pair", "left flux, before", _tfrac),
+    "rusanov.hand.right.before": ("rusanov_hand_pair", "right flux, before", _tfrac),
+    "rusanov.hand.left.after": ("rusanov_hand_pair", "left flux, after", _tfrac),
+    "rusanov.hand.right.after": ("rusanov_hand_pair", "right flux, after", _tfrac),
     "rusanov.pair334.partial": ("rusanov_sharp_family", "dH/du_i at the checker pair", _m),
     "rusanov.family.third": ("rusanov_sharp_family", "dH/du_i at c=1/3"),
     "rusanov.family.334": ("rusanov_sharp_family", "dH/du_i at c=334/1000", _m),
@@ -1904,6 +1955,7 @@ if __name__ == "__main__":
         FUNNEL_TEX.write_text(_funnel_tex())
         LW_TV_TEX.write_text(_lw_tv_tex())
         RUSANOV_C1_TEX.write_text(_rusanov_c1_tex())
+        RUSANOV_SHARP_TEX.write_text(_rusanov_sharp_tex())
         NUMBERS_TEX.write_text(_numbers_tex({"outside_dev": outside}))
         sys.exit(0)
     for name in sys.argv[1:] or ALL:

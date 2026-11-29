@@ -260,7 +260,7 @@ def test_outside_naive_readings_would_be_wrong():
         assert items[i]["expected_alone"] == items[i]["expected_with_hypotheses"] == "FALSE"
 
 
-def test_rusanov_sharp_bound_is_exactly_one_third():
+def test_rusanov_family_partial_is_one_minus_three_c():
     """Along w_i = c, w_{i+-1} = -c the spec's own dH/du_i is 1 - 3c (exact Fractions): zero at c = 1/3,
     negative at c = 334/1000. The checker's refuting pair at 334/1000 lies in the same sign cell, where
     the closed form 1 - 2w_i + (w_{i-1} + w_{i+1})/2 is H's partial."""
@@ -440,9 +440,11 @@ def test_generated_tables_match_their_sources():
     assert (PAPER / "funnel_figure.tex").read_text() == pn._funnel_tex(), hint
     assert (PAPER / "lw_tv_figure.tex").read_text() == pn._lw_tv_tex(), hint
     assert (PAPER / "rusanov_c1_figure.tex").read_text() == pn._rusanov_c1_tex(_out("rusanov_c1_mechanism")), hint
+    assert (PAPER / "rusanov_sharp_figure.tex").read_text() == pn._rusanov_sharp_tex(
+        _out("rusanov_bounds"), _out("rusanov_sharp_family")), hint
     tex = (PAPER / "main.tex").read_text()
     for name in ("bench_table", "bench_counts_table", "lean_measured_table", "outside_property_table",
-                 "v2_topic_table", "funnel_figure", "lw_tv_figure", "rusanov_c1_figure"):
+                 "v2_topic_table", "funnel_figure", "lw_tv_figure", "rusanov_c1_figure", "rusanov_sharp_figure"):
         assert "\\input{" + name + ".tex}" in tex
 
 
@@ -659,14 +661,16 @@ def test_lean_status_vocabulary():
 
 
 def test_lean_table_separates_a_failed_proof_from_a_statement_proved_false():
-    """The measured-run table has a column for failed proofs and one for statements proved false: the store's
-    `rejected` theorems of the pinned run are the tactic failure and the heartbeat cap (failed proofs), none is of
-    another kind, and every row adds up to its theorems."""
+    """The measured-run table has a column for failed proofs and one for every other rejection (an extra axiom,
+    say; such a rejection would not show a statement false either, and the paper says so): the store's `rejected`
+    theorems of the pinned run are the tactic failure and the heartbeat cap (failed proofs), none is of another
+    kind, and every row adds up to its theorems. The key of the count keeps its old name, "found false"."""
     pn = _paper_numbers()
     out = _out("lean_current")
     tex = _tex_sources()["main.tex"]
-    assert " & & & & proof & proved & & & " in tex
-    assert "set & specs & theorems & accepted & failed & false & error & timeout & Lean s" in tex
+    assert " & & & & proof & other & & & " in tex
+    assert "set & specs & theorems & accepted & failed & rejection & error & timeout & Lean s" in tex
+    assert "proved false" not in tex and "none of the rejections is of a kind that says a statement is false" in " ".join(tex.split())
     rows = [[c.strip() for c in line.rstrip("\\ ").split("&")] for line in pn._lean_measured_tex().splitlines()
             if line.count("&") == 8]
     assert len(rows) == len(pn.LEAN_KINDS) + 1
@@ -764,3 +768,28 @@ def test_reading_policy_round_one_failed_its_bar():
     assert "reports no number from it" in " ".join(sec.split())
     for other in ("score_round2", "round2", "261", "259"):       # nothing of round 2, and not its secondary endpoint
         assert other not in sec, other
+
+
+def test_no_decision_in_the_blind_sets_is_empirical():
+    """The introduction's clause on what "decided" counts: a refutation by a float study would count as a decision,
+    and no verdict recorded for the blind sets is one (the verdict files of outside set 1 (held-out half) and of
+    outside sets 2 and 3 do not contain the status at all)."""
+    for rel in ("outside/heldout_verdicts.json", "outside_v2/verdicts_new.json", "outside_v2/verdicts_old.json",
+                "outside_v3/verdicts_new.json", "outside_v3/verdicts_old.json", "outside_v3/verdicts_new_rerun.json"):
+        text = (ROOT / "benchmark" / rel).read_text()
+        assert "pin" in text and len(text) > 500, rel
+        assert "REFUTED_EMPIRICALLY" not in text, rel
+
+
+def test_sharpness_of_one_third_is_printed_as_our_derivation_not_as_a_verdict():
+    """The worked example separates what the checker certified (1/3 VERIFIED; 334/1000, 1/2 and 1 REFUTED, each
+    exact) from the statement that every bound above 1/3 fails, which is a derivation no checker ran. The text
+    does not print "exactly" for the bound, and the figure's marks carry the checker's verdicts."""
+    b = _out("rusanov_bounds")
+    assert [b[f"c={c} status"] for c in ("1/3", "334/1000", "1/2", "1")] == ["VERIFIED", "REFUTED", "REFUTED", "REFUTED"]
+    tex = " ".join(_tex_sources()["main.tex"].split())
+    assert "bound is exactly" not in tex and "The sharp bound" not in tex
+    assert "It did not certify that \\emph{every} bound above $1/3$ fails" in tex
+    assert "a derivation of ours, which no checker ran" in tex
+    fig = (PAPER / "rusanov_sharp_figure.tex").read_text()
+    assert fig.count("\\V}") == 1 and fig.count("\\R}") == 3
