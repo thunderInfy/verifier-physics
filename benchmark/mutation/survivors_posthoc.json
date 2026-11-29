@@ -95,7 +95,8 @@
   "why": "The replay of a Farkas certificate accepts a remainder in [-1, 0), which proves nothing. The checkers' own certificates never have one (the solver is called only when the LP minimum is >= 0), but the replay functions take certificates from outside. Run: a forged certificate with remainder -1/2 for a class the checker refutes is rejected by the original replay and accepted by the mutant's.",
   "slug": "exactlp-174-const_minus1",
   "test_file": "test_harten_class.py",
-  "test": "tests/test_mutation_holes.py::test_hole[exactlp-174-const_minus1]"
+  "test": "tests/test_mutation_holes.py::test_closed_hole[exactlp-174-const_minus1]",
+  "closed_since": "tests/test_harten_class.py::test_mutation_forged_farkas_certificate_with_negative_remainder_is_rejected"
  },
  "physverify/schemes/harten.py:172:20:cmp_gt_ge": {
   "class": "hole",
@@ -153,7 +154,8 @@
   "why": "The root bound loses its +1, so a root of a denominator beyond max|c_i / c_n| on an unbounded piece is missed. Run: a bound whose denominator (3r^3 - r^2 - r - 1)^2 vanishes at r = 1 on [3/4, inf) is rejected by the original (UNKNOWN, malformed) and the class is VERIFIED by the mutant.",
   "slug": "harten_class-391-const_minus1",
   "test_file": "test_harten_class.py",
-  "test": "tests/test_mutation_holes.py::test_hole[harten_class-391-const_minus1]"
+  "test": "tests/test_mutation_holes.py::test_closed_hole[harten_class-391-const_minus1]",
+  "closed_since": "tests/test_harten_class.py::test_mutation_denominator_root_beyond_the_coefficient_ratios_is_seen"
  },
  "physverify/schemes/harten_class.py:518:49:const_plus1": {
   "class": "hole",
@@ -161,7 +163,8 @@
   "why": "The filter reads the wrong field of a piece, so a piece that starts at -inf is compared with a number. Run: one piece [1, inf) plus phi = 0 for r <= 0: REFUTED in the original (gap at r = 1/2), TypeError out of limiter_class in the mutant.",
   "slug": "harten_class-518-const_plus1",
   "test_file": "test_harten_class.py",
-  "test": "tests/test_mutation_holes.py::test_hole[harten_class-518-const_plus1]"
+  "test": "tests/test_mutation_holes.py::test_closed_hole[harten_class-518-const_plus1]",
+  "closed_since": "tests/test_harten_class.py::test_mutation_class_with_no_condition_on_zero_to_one_is_refuted"
  },
  "physverify/schemes/harten_class.py:674:65:const_plus1": {
   "class": "equivalent",

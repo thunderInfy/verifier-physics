@@ -329,3 +329,59 @@ def test_no_lean_certificate_when_the_conditions_do_not_imply_the_targets(monkey
     assert seen == [] and [(r["status"], r["guarantee"]) for r in rep["checks"]] == before
     assert "lean" not in rep["checks"][0] and "lean_check" not in rep["claims"][0]
     assert not rep["claims"][0]["guarantee"].startswith("proven (Lean")
+
+
+# ---- exact witnesses for holes found by the mutation run (benchmark/mutation/survivors_posthoc.json, post hoc)
+
+def test_mutation_forged_farkas_certificate_with_negative_remainder_is_rejected():
+    """A certificate 'target = remainder + sum y_j row_j' proves target >= 0 only if the remainder is >= 0.
+    Derived, on exactlp.replay directly: from x >= 0 the target x - 1/2 >= 0 does not follow (x = 0), and the only
+    multiplier that matches the x terms is y = 1, which leaves the remainder -1/2: no certificate. The target
+    x >= 0 itself has y = 1, remainder 0, and x + 1 >= 0 has remainder 1.
+    Through replay_farkas, for the class a_hi <= L1, b_lo >= -L2, lam >= 0, lam (L1 + L2) <= 3/2 and the target
+    lam (a_hi - b_lo) <= 1: the three rows 3/2 - lam L1 - lam L2, (L1 - a_hi) lam, (L2 + b_lo) lam sum to
+    3/2 - lam a_hi + lam b_lo = (1 - lam a_hi + lam b_lo) + 1/2, so with all multipliers 1 the remainder is -1/2.
+    The target is in fact false in the class (lam = 3/2, L1 = a_hi = 1, L2 = b_lo = 0 gives 3/2 > 1), so a
+    replay that accepts this certificate accepts a proof of a false statement."""
+    from physverify.schemes import exactlp
+    x, conds = {"x": Fraction(1)}, [(Fraction(0), {"x": Fraction(1)}, ">=")]
+    assert exactlp.replay(conds, (Fraction(-1, 2), x), ["x"], [Fraction(1)]) is None
+    assert exactlp.replay(conds, (Fraction(-1), x), ["x"], [Fraction(1)]) is None
+    assert exactlp.replay(conds, (Fraction(0), x), ["x"], [Fraction(1)]) == {"multipliers": [1], "remainder": 0}
+    assert exactlp.replay(conds, (Fraction(1), x), ["x"], [Fraction(1)]) == {"multipliers": [1], "remainder": 1}
+    wide = STANDARD[:-1] + ["lam*(L1 + L2) <= 3/2"]
+    rows = ["-L1*lam - L2*lam + 3/2 >= 0", "(L1 - a_hi) * (lam) >= 0", "(L2 + b_lo) * (lam) >= 0"]
+    assert set(rows) <= {lab for lab, _, _ in H.products([H.parse_condition(t) for t in wide])}    # not rejected for a label
+    forged = {"remainder": "-1/2", "multipliers": {k: "1" for k in rows}}
+    assert not H.replay_farkas({"conditions": wide}, "lam * (a_hi - b_lo) <= 1", forged)
+    r, cfg = mono(*wide)
+    assert r["status"] == "REFUTED" and H.replay_counterexample(r["witness"]["counterexample"], "monotone")
+
+
+def test_mutation_denominator_root_beyond_the_coefficient_ratios_is_seen():
+    """A bound of a piece must be defined on the piece. d(r) = 3r^3 - r^2 - r - 1 has d(1) = 3 - 1 - 1 - 1 = 0 and
+    1 is in [3/4, inf), while every |c_i / c_n| is 1/3 < 3/4: the root lies beyond the coefficient ratios, and only
+    the 1 + of the Cauchy bound (4/3 here) makes the search interval contain it. So `_no_root` is False on
+    [3/4, inf) and True on [5/4, inf) (for r >= 5/4: 3r^3 - r^2 - r - 1 >= r^2 (3r - 1) - r - 1 > 0), and a class
+    whose bound is 1/d^2 there is malformed: UNKNOWN, with the denominator named. Derived by hand."""
+    d = [Fraction(-1), Fraction(-1), Fraction(-1), Fraction(3)]
+    assert U_ev(d, Fraction(1)) == 0
+    assert not H._no_root(d, (Fraction(3, 4), True, H.INF, False))
+    assert H._no_root(d, (Fraction(5, 4), True, H.INF, False))
+    r, _ = lim(pieces=[{"on": "(0, 3/4]", "lo": "0", "hi": "2*r"},
+                       {"on": "[3/4, inf)", "lo": "0", "hi": "1/(3*r^3 - r^2 - r - 1)^2"}],
+               zero_for_nonpositive_r=True, nu_max="1")
+    assert r["status"] == "UNKNOWN" and "denominator" in r["detail"] and "not positive on [3/4, inf)" in r["detail"]
+
+
+def test_mutation_class_with_no_condition_on_zero_to_one_is_refuted():
+    """One piece [1, inf) with 0 <= phi <= 2, and phi = 0 for r <= 0: nothing bounds phi on (0, 1), so the class
+    contains limiters outside Sweby's region there and is REFUTED by an exact counterexample (the first piece
+    starts at 1, the uncovered gap ends there; the piece's upper end is infinite). The counterexample is not
+    pinned: it is recomputed from its own fields by replay_counterexample, its phi value at a ratio in (0, 1)
+    is above 2r, and TV grows."""
+    r, cfg = lim(pieces=[{"on": "[1, inf)", "lo": "0", "hi": "2"}], zero_for_nonpositive_r=True, nu_max="1")
+    assert r["status"] == "REFUTED"
+    ce = r["witness"]["counterexample"]
+    assert H.replay_counterexample(ce, "limiter", cfg) and Fraction(ce["TV(v)"]) > Fraction(ce["TV(u)"])
+    assert any(0 < Fraction(k) < 1 and Fraction(y) > 2 * Fraction(k) for k, y in ce["phi at the ratios of the data"].items())
