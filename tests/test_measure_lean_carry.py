@@ -105,7 +105,9 @@ def test_identical_theorem_texts_carry_with_their_original_records(ml):
                                                      "theorems re-run": 0}
     # the labels are HEAD's: the Lean one stays, the Python one is the renamed one; the diff counts exactly that
     assert [x["guarantee"] for x in new["specs"]["one"]["claims"]] == ["proven (Lean)", "exact, renamed"]
-    assert c["claims_changed"] == [{"from": ["REFUTED", "exact"], "to": ["REFUTED", "exact, renamed"], "count": 2}]
+    assert c["claims_changed"] == [{"from": ["REFUTED", "exact"], "to": ["REFUTED", "exact, renamed"], "count": 2,
+                                    "only_exact_label_reworded": False}]
+    assert c["checks_changed"] == []
     assert ml.claims_diff(old, new) == [(u, "consistent", ("REFUTED", "exact"), ("REFUTED", "exact, renamed"))
                                         for u in ("one", "two")]
 
@@ -213,6 +215,35 @@ def test_the_command_writes_nothing_when_it_refuses(ml, tmp_path, monkeypatch, c
     assert ml.carry(old_path, out) is True
     printed = capsys.readouterr().out
     assert "2 x  ['REFUTED', 'exact'] -> ['REFUTED', 'exact, renamed']" in printed and "0 re-run" in printed
+    assert "checks whose status or guarantee differs from lean_measured_aaaaaaa.json: 0" in printed
     written = json.loads(out.read_text())
     assert list(written)[:4] == ["commit", "file_commit", "carried", "measured"]
     assert ml.structure_problems(written, out.name) == []
+
+
+def test_the_diff_tells_a_reworded_exact_label_from_any_other_change(ml):
+    """The check rows a store records carry the checks' own label. Its earlier wording against the current one,
+    same status and caveats, is marked as a rewording; a changed status or another label is not."""
+    from physverify.schemes import checks
+    was, now = checks.EXACT_BEFORE_281c027, checks.EXACT
+    assert ml.only_exact_label_reworded(("VERIFIED", was), ("VERIFIED", now))
+    assert ml.only_exact_label_reworded(("REFUTED", was + "; a caveat"), ("REFUTED", now + "; a caveat"))
+    assert not ml.only_exact_label_reworded(("VERIFIED", was), ("REFUTED", now))
+    assert not ml.only_exact_label_reworded(("VERIFIED", was + "; a caveat"), ("VERIFIED", now))
+    assert not ml.only_exact_label_reworded(("VERIFIED", was), ("VERIFIED", "proven (Lean)"))
+    assert not ml.only_exact_label_reworded(None, ("VERIFIED", now))
+    old = _measured(ml)
+    old["specs"]["one"]["checks"] = [{"check": "consistency", "status": "VERIFIED", "guarantee": was, "lean": "not stated"}]
+
+    def with_check(label, status="VERIFIED"):
+        units = _units()
+        go = units[0][2]
+        units[0] = ("one", "schemes", lambda: {**go(), "checks": [{"check": "consistency", "status": status,
+                                                                  "guarantee": label, "lean": "not stated"}]})
+        return units
+    new, _ = _carry(ml, old, units=with_check(now))
+    assert new["carried"]["claims_changed"] == [] and new["carried"]["checks_changed"] == [
+        {"from": ["VERIFIED", was], "to": ["VERIFIED", now], "count": 1, "only_exact_label_reworded": True}]
+    assert ml.claims_diff(old, new, "checks") == [("one", "consistency", ("VERIFIED", was), ("VERIFIED", now))]
+    new, _ = _carry(ml, old, units=with_check(now, "REFUTED"))
+    assert [c["only_exact_label_reworded"] for c in new["carried"]["checks_changed"]] == [False]

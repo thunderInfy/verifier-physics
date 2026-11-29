@@ -174,3 +174,42 @@ def test_roe_entropy_verdicts_keep_the_caveat(checked):
                 assert v["guarantee"] == C.EXACT + "; " + SEMI, (name, v["claim"])
                 seen += 1
     assert seen
+
+
+FROZEN_WITH_THE_EARLIER_LABEL = ("benchmark/outside/heldout_verdicts.json", "benchmark/outside/HELDOUT_RESULTS.md",
+                                 *(f"papers/scheme-claims/lean_measured_{c}.json" for c in (
+                                     "991f974", "b2cafbe", "d8fb00a", "dcb4d09", "f09a5cb", "fdcdddd", "fee9d14")))
+
+
+def test_exact_label_says_not_replayed_and_the_earlier_wording_lives_only_in_frozen_records():
+    """The exact-Python label promises no Lean certificate: it says the verdict is not replayed in Lean. The
+    earlier wording ("... pending") is one named constant in checks.py, for reading result files recorded
+    before the rename; those files still carry it (they are records of runs at named commits, not rewritten).
+    It appears nowhere else in the package, the tests, the tools, the paper's scripts or the README."""
+    old = checks.EXACT_BEFORE_281c027
+    assert checks.EXACT == "exact (Python Fraction arithmetic; not replayed in Lean)" != old
+    assert old.startswith("exact (Python Fraction arithmetic; ") and old.endswith("pending)")
+    hits = []
+    for top in ("physverify", "tests", "tools", "schemes", "papers/scheme-claims"):
+        for f in sorted((ROOT / top).rglob("*")):
+            if f.suffix in (".py", ".md", ".tex", ".txt", ".sh") and "__pycache__" not in f.parts:
+                hits += [str(f.relative_to(ROOT))] * f.read_text(errors="replace").count(old)
+    hits += ["README.md"] * (ROOT / "README.md").read_text().count(old)
+    assert hits == ["physverify/schemes/checks.py"]
+    for rel in FROZEN_WITH_THE_EARLIER_LABEL:
+        text = (ROOT / rel).read_text()
+        assert old in text and checks.EXACT not in text, rel
+
+
+def test_is_exact_label_accepts_both_wordings_and_their_caveats():
+    old = checks.EXACT_BEFORE_281c027
+    for g in (checks.EXACT, old, checks.ENTROPY_EXACT, old + "; " + SEMI):
+        assert checks.is_exact_label(g), g
+    for g in ("", "exact", C.EXACT, L.LEAN, L.LEAN_CELLS, ENTROPY_LEAN, "exact (Python)", old + " and more",
+              checks.EXACT[:-1], "empirical"):
+        assert not checks.is_exact_label(g), g
+    # a record from before the rename: the held-out erratum candidate's entropy check
+    import json
+    e = json.loads((ROOT / "benchmark/outside/heldout_verdicts.json").read_text())["erratum_candidate"]
+    assert checks.is_exact_label(e["as_printed"]["guarantee"]) and e["as_printed"]["guarantee"] != checks.ENTROPY_EXACT
+    assert C.caveats(e["as_printed"]["guarantee"]) == C.caveats(checks.ENTROPY_EXACT) == [SEMI]

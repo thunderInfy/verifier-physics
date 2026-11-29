@@ -794,7 +794,7 @@ uv run python -m physverify.schemes schemes/*.json schemes/*/*.json --lean
 
 runs the checks, then kernel-checks their exact verdicts in one Lean run and upgrades the guarantee
 of each verdict whose theorems are all accepted. Lean never changes a verdict. If Lean is missing or
-a proof fails, the verdict keeps `exact (Python Fraction arithmetic; Lean certificate pending)`.
+a proof fails, the verdict keeps `exact (Python Fraction arithmetic; not replayed in Lean)`.
 The judge (`physverify/schemes/lean_cert.py`, trusted) writes every statement from the spec,
 serializing the update, the numerical flux and the PDE flux node for node as real expressions. The
 planner (`lean_planner.py`, untrusted) writes only the tactics, from the check's witness. The

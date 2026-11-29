@@ -339,7 +339,7 @@ CAVEAT = "; "      # separates a guarantee label from its caveats, as in checks.
 
 def caveats(guarantee: str) -> list[str]:
     """The caveats a guarantee label carries after its base, which is a word and an optional
-    parenthesised detail: "exact (Python Fraction arithmetic; Lean certificate pending); semi-discrete
+    parenthesised detail: "exact (Python Fraction arithmetic; not replayed in Lean); semi-discrete
     inequality only, time stepping not certified" carries one, "proven (Lean)" and "exact" none."""
     word = guarantee.split(CAVEAT, 1)[0]
     end = guarantee.index(")") + 1 if "(" in word else len(word)

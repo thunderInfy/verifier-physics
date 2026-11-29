@@ -49,7 +49,8 @@ answered from OLD, and
     top-level `carried` block: the store it came from and that store's key, the commit of the run that measured the
     theorems (`measured_commit`), `theorems_rerun: 0`, and the chain of earlier carries if OLD was itself carried.
     Theorems of OLD that HEAD no longer states are dropped and counted. The claims' verdicts and labels per spec
-    are recomputed at HEAD (they are Python's); the differences from OLD are printed and counted in the block.
+    (and the check rows with a Lean note) are recomputed at HEAD (they are Python's); the differences from OLD
+    are printed, per (verdict, guarantee) before -> after, and counted in the block.
 What a carried store shows: at HEAD the checker hands Lean, for every spec counted, exactly the files that the
 measured run compiled against the same lean/ tree, toolchain and Mathlib, and that run's recorded answers. What it
 does not show: that Lean was run at HEAD (it was not; nothing was re-run, and the times, host and date are those of
@@ -504,18 +505,28 @@ def record_problem(t: dict) -> str | None:
     return None
 
 
-def claims_diff(old: dict, new: dict) -> list[tuple]:
+def claims_diff(old: dict, new: dict, rows: str = "claims") -> list[tuple]:
     """(spec, claim, (verdict, guarantee) in old or None, the same in new or None) wherever the two stores'
-    specs record a different verdict or guarantee for a claim (matched by position within the spec)."""
-    pair = lambda c: c and (c["verdict"], c["guarantee"])
+    specs record a different verdict or guarantee for a claim (matched by position within the spec). With
+    rows="checks": the same for the check rows a spec records (those with a Lean note), (status, guarantee)."""
+    name, verdict = ("claim", "verdict") if rows == "claims" else ("check", "status")
+    pair = lambda c: c and (c[verdict], c["guarantee"])
     out = []
     for uid in dict.fromkeys([*old["specs"], *new["specs"]]):
-        a, b = (s["specs"].get(uid, {}).get("claims", []) for s in (old, new))
+        a, b = (s["specs"].get(uid, {}).get(rows, []) for s in (old, new))
         for i in range(max(len(a), len(b))):
             x, y = (c[i] if i < len(c) else None for c in (a, b))
-            if x is None or y is None or x["claim"] != y["claim"] or pair(x) != pair(y):
-                out.append((uid, (x or y)["claim"], pair(x), pair(y)))
+            if x is None or y is None or x[name] != y[name] or pair(x) != pair(y):
+                out.append((uid, (x or y)[name], pair(x), pair(y)))
     return out
+
+
+def only_exact_label_reworded(a, b) -> bool:
+    """Is (verdict, guarantee) a -> b the same verdict with the exact-Python label under its earlier and its
+    current wording (checks.is_exact_label) and the same caveats?"""
+    from physverify.schemes import checks, claims
+    return bool(a and b and a[0] == b[0] and checks.is_exact_label(a[1]) and checks.is_exact_label(b[1])
+                and claims.caveats(a[1]) == claims.caveats(b[1]))
 
 
 def carry_store(old: dict, old_name: str, key: dict, commit: str, unit_list: list, registry_now: dict,
@@ -562,17 +573,20 @@ def carry_store(old: dict, old_name: str, key: dict, commit: str, unit_list: lis
             "specs_dropped": sorted(set(old["specs"]) - set(specs)), "specs_new": sorted(set(specs) - set(old["specs"]))}
     new = {k: old[k] for k in ("measured", "host", "limits", "runs", "registry") if k in old}
     new.update(commit=commit, file_commit=commit, key=key, specs=specs, theorems=used)
-    changed: dict = {}
-    for _, _, a, b in claims_diff(old, new):
-        k = json.dumps([a, b], ensure_ascii=False)
-        changed[k] = changed.get(k, 0) + 1
+    def counted(rows: str) -> list:
+        changed: dict = {}
+        for _, _, a, b in claims_diff(old, new, rows):
+            k = json.dumps([a, b], ensure_ascii=False)
+            changed[k] = changed.get(k, 0) + 1
+        return [{"from": json.loads(k)[0], "to": json.loads(k)[1], "count": n,
+                 "only_exact_label_reworded": only_exact_label_reworded(*json.loads(k))} for k, n in changed.items()]
     dropped = link["theorems_dropped"]
     new["carried"] = {
         **link, "measured_commit": before.get("measured_commit", old["file_commit"]),
         "measured_store": before.get("measured_store", old_name), "theorems_rerun": 0,
         "note": "theorem texts identical; not re-run" + (f"; {dropped} theorems of {old_name} no longer stated, dropped"
                                                           if dropped else ""),
-        "claims_changed": [{"from": json.loads(k)[0], "to": json.loads(k)[1], "count": n} for k, n in changed.items()],
+        "claims_changed": counted("claims"), "checks_changed": counted("checks"),
         "chain": before.get("chain", []) + [link]}
     new["summary"] = summary(new)
     return new, []
@@ -590,13 +604,15 @@ def carry(old_path: Path, path: Path) -> bool:
               "run (collect, the Lean machine, ingest):")
         print("\n".join("  " + x for x in problems))
         return False
-    diff = claims_diff(old, new)
-    print(f"claims whose verdict or guarantee differs from {old_path.name}: {len(diff)}")
-    for c in new["carried"]["claims_changed"]:
-        print(f"  {c['count']:4d} x  {c['from']} -> {c['to']}")
-    for uid, claim, a, b in diff:
-        if a is None or b is None or a[0] != b[0]:
-            print(f"  VERDICT OR CLAIM LIST DIFFERS  {uid}  {claim}: {a} -> {b}")
+    for rows, what in (("claims", "verdict"), ("checks", "status")):
+        diff = claims_diff(old, new, rows)
+        print(f"{rows} whose {what} or guarantee differs from {old_path.name}: {len(diff)}")
+        for c in new["carried"][f"{rows}_changed"]:
+            print(f"  {c['count']:4d} x  {c['from']} -> {c['to']}"
+                  + ("   (the exact label reworded, nothing else)" if c["only_exact_label_reworded"] else ""))
+        for uid, claim, a, b in diff:
+            if a is None or b is None or a[0] != b[0]:
+                print(f"  {what.upper()} OR LIST OF {rows.upper()} DIFFERS  {uid}  {claim}: {a} -> {b}")
     _dump(new, path)
     c = new["carried"]
     print(f"carried {c['theorems_carried']} theorems ({c['theorems_dropped']} dropped, 0 re-run) for {len(new['specs'])} "

@@ -94,8 +94,9 @@ def test_every_wrong_is_classed_and_contaminated_sources_are_split_out(stored):
 
 
 def test_erratum_candidate_rests_on_an_exact_check(stored):
+    from physverify.schemes import checks      # the record has the label's wording at the pin
     e = stored["erratum_candidate"]
-    assert e["as_printed"]["check_status"] == "REFUTED" and e["as_printed"]["guarantee"].startswith("exact")
+    assert e["as_printed"]["check_status"] == "REFUTED" and checks.is_exact_label(e["as_printed"]["guarantee"])
     assert e["with_dv_factor"]["check_status"] == "VERIFIED"
     assert all(s["A2_score"] == "ERRATUM_CANDIDATE" for s in stored["a2_sensitivity"] if s["id"] == e["id"])
     assert "tadmor_2003_acta:17" in (B / "ERRATA_PROPOSED.md").read_text()
