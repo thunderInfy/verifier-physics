@@ -160,12 +160,22 @@ def test_numbers_check_recomputes_when_an_input_changes(tmp_path):
 
 
 def test_lean_stores_are_named_explicitly():
-    """The paper's Lean numbers read named stores, never "the latest": the pin (b2cafbe), the re-measurement on
-    main (991f974) and the run that first accepted the pin's two failures (fee9d14). A newer lean_measured_*.json
-    next to them does not move the paper."""
+    """The paper's Lean numbers read named stores, never "the latest": the pin (b2cafbe), the store on main
+    (1edb304) and the run that first accepted the pin's two failures (fee9d14). A newer lean_measured_*.json
+    next to them does not move the paper. The store on main was not measured at 1edb304: it is carried
+    (measure_lean.py carry) from the re-measurement on main at 991f974, whose theorem files the checker still
+    writes byte for byte; every record in it is that run's, none re-run."""
     pn = _paper_numbers()
-    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_991f974.json"
+    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_1edb304.json"
     assert pn.FIXED_STORE.name == "lean_measured_fee9d14.json"
+    main, run = (json.loads((PAPER / f"lean_measured_{c}.json").read_text()) for c in ("1edb304", "991f974"))
+    c = main["carried"]
+    assert (c["from"], c["measured_store"], c["theorems_rerun"]) == ("lean_measured_991f974.json",) * 2 + (0,)
+    assert c["from_key"] == run["key"] and c["measured_commit"] == run["file_commit"] and "carried" not in run
+    assert main["theorems"] == run["theorems"] and main["measured"] == run["measured"] and main["registry"] == run["registry"]
+    assert (c["theorems_carried"], c["theorems_dropped"], c["claims_changed"]) == (686, 0, [])
+    # the only labels that differ from the run's: six check rows whose exact-Python label was reworded
+    assert [(x["count"], x["only_exact_label_reworded"]) for x in c["checks_changed"]] == [(6, True)]
     assert _measure_lean().PAPER_STORE == pn.PAPER_STORE
     src = (PAPER / "paper_numbers.py").read_text()
     assert "load_store()" not in src and "store_paths" not in src
@@ -522,9 +532,9 @@ def test_v3_class_instance_is_replayed_in_lean_on_main_not_at_the_pin():
 
 def test_lean_status_vocabulary():
     """The paper's Lean vocabulary (accepted / tactic failure / heartbeat cap / found false) covers every theorem
-    of the pinned run (b2cafbe), of the run that fixed its two failures (fee9d14) and of the current one on
-    main (991f974), and Lean found no statement false: the pin has one tactic failure and one heartbeat cap, the
-    later two none."""
+    of the pinned run (b2cafbe), of the run that fixed its two failures (fee9d14) and of the current store on
+    main (1edb304, carried from the run measured at 991f974), and Lean found no statement false: the pin has one
+    tactic failure and one heartbeat cap, the later two none."""
     out = _out("lean_current")
     for name, bad in (("b2cafbe", [1, 1, 0]), ("fixed", [0, 0, 0]), ("main", [0, 0, 0])):
         n = [int(out[f"{name}: {k}"]) for k in ("accepted", "tactic failure", "heartbeat cap", "found false")]
@@ -538,7 +548,10 @@ def test_lean_status_vocabulary():
     assert (out["main: reconstruction specs"], out["main: reconstruction theorems"]) == ("8", "84")
     assert out["main: reconstruction accepted"] == out["main: reconstruction theorems"]
     assert (out["main: reconstruction order claims labelled"], out["main: reconstruction order claims decided"]) == ("69", "70")
-    assert (out["main: file commit"], out["fixed: file commit"]) == ("991f974", "fee9d14")
+    assert (out["main: file commit"], out["fixed: file commit"]) == ("1edb304", "fee9d14")
+    assert (out["main: measured commit"], out["main: carried from"]) == ("991f974", "991f974")
+    assert out["main: theorems re-run since the measured commit"] == "0"
+    assert (out["fixed: measured commit"], out["fixed: carried from"]) == ("fee9d14", "not carried")
     assert out["main: machine"] == out["fixed: machine"] == out["b2cafbe: machine"]
 
 
