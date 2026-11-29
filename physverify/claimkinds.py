@@ -343,7 +343,8 @@ def _cell(s: str) -> str:
 def table() -> str:
     """The README block between the markers, markers excluded."""
     rows = ["Kinds with a Lean meaning theorem have a proven semantics; the rest have a gloss only (a reading "
-            "a person chose, checked by review).", "",
+            "a person chose, checked by review). The meaning theorem is proved once, for the kind: whether a given "
+            "run replays its certificate in Lean is shown by the label of that run's verdict.", "",
             "Params gives where each layer reads a parameter (see `params` in the module docstring; `?` marks an "
             "optional key).", "",
             "| Name | Gloss | Quantifier | Layers | Params | Lean meaning |", "|---|---|---|---|---|---|"]
