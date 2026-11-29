@@ -117,8 +117,8 @@ def test_results_speak_only_about_the_preregistered_sample():
     assert all((r["outcome"] == "KILLED") == (r["kill"] in ("check", "pinned_only")) for r in rows)
     report, total = (OUT / "MUTATION_RESULTS.md").read_text(), M.summary(plan, rows)["total"]
     assert head["sample_sha256"] in report and ("**PARTIAL" in report) == (total["run"] < M.SAMPLE)
-    assert (f"Of {total['run']} mutants run: {total['killed']} KILLED ({total['check']} a check noticed, "
-            f"{total['pinned_only']} only pinned-result tests), {total['survived']} SURVIVED") in report
+    assert (f"Of {total['run']} mutants run: {total['killed']} KILLED ({total['check']} by a test outside the pinned-result "
+            f"tests, {total['pinned_only']} only by pinned-result tests), {total['survived']} SURVIVED") in report
     posthoc = json.loads((OUT / "survivors_posthoc.json").read_text())
     survivors = {r["id"] for r in rows if r["outcome"] == "SURVIVED"}
     assert set(posthoc) <= survivors and {h["class"] for h in posthoc.values()} <= {"equivalent", "dead", "hole"}

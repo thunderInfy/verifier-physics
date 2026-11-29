@@ -532,6 +532,12 @@ def read_jsonl(name: str) -> list[dict]:
     return [json.loads(x) for x in f.read_text().splitlines()] if f.exists() else []
 
 
+batch_of = lambda h: h.get("batch", 1)             # post-hoc readings: the seeded 40, then (batch 2) the other survivors
+batch_name = lambda h: "first batch" if batch_of(h) == 1 else "second batch"
+on_main = lambda h: ("The line was no longer in the file on main when this was read." if h["line_on_main"] is None
+                     else f"Line still on main when read (line {h['line_on_main']}).")
+
+
 def cmd_report():
     plan, digest = check_plan()
     head, raw = load_results()
@@ -558,20 +564,24 @@ def cmd_report():
     L += ["Read this with these caveats:", "",
           "- A mutation score measures the tests, not the checker's soundness.",
           "- Killed only by a pinned-result test means the suite failed, not that the checker noticed.",
-          "- The split of the kills is the plan's, by test file: \"a check noticed\" means a test outside the pinned-result",
-          "  tests failed. It was not recorded whether the checker itself raised or returned UNKNOWN or INCONSISTENT, so",
-          "  \"a check noticed\" is an upper bound on \"the checker itself noticed\".",
+          "- The split of the kills is the plan's, by test file. The plan's name for the first kind is \"a check noticed\";",
+          "  it means only that a test outside the pinned-result tests failed, and this file says it that way. It was not",
+          "  recorded whether the checker itself raised or returned UNKNOWN or INCONSISTENT, so that count is an upper bound",
+          "  on \"the checker itself noticed\".",
+          "- The survivor readings and the tests that close holes are post hoc: made after the numbers of the run were",
+          "  frozen. They change no number of the run.",
           "- Lean path not run. Not run by this harness: the Lean path and the tamper tests in tests/test_lean.py (outside the",
           "  merge gate): " + ", ".join(f"`{t}`" for t in lean) + ".", "",
           "## Totals", "",
-          f"Of {T['run']} mutants run: {T['killed']} KILLED ({T['check']} a check noticed, {T['pinned_only']} only pinned-result tests), "
+          f"Of {T['run']} mutants run: {T['killed']} KILLED ({T['check']} by a test outside the pinned-result tests, "
+          f"{T['pinned_only']} only by pinned-result tests), "
           f"{T['survived']} SURVIVED, {T['timeout']} TIMEOUT, {T['error']} ERROR.", "",
           f"Of the {T['survived']} survivors, {T['not_executed']} sit in a statement that no test executes (they were not run: "
           "no test can see them); the others ran and every test passed.", ""]
     scored = T["killed"] + T["survived"]
     if scored:
         L += [f"Mutation score, KILLED / (KILLED + SURVIVED): {pct(T['killed'], scored)}; "
-              f"counting only kills a check noticed: {pct(T['check'], scored)}. "
+              f"counting only kills by a test outside the pinned-result tests: {pct(T['check'], scored)}. "
               "TIMEOUT and ERROR are in neither numerator nor denominator.", ""]
 
     # ---- timeouts before and after the host change (amendments 1 and 2)
@@ -623,7 +633,7 @@ def cmd_report():
                       f"the first failing test too for {sum(key(r) == key(was[r['id']]) for r in c)} of {len(c)}."]
 
     L += ["", "## Per module", "",
-          "| module | sites | sampled | KILLED | a check noticed | only pinned-result tests | SURVIVED | of which never executed | TIMEOUT | ERROR | score | score, check-noticed kills only |",
+          "| module | sites | sampled | KILLED | by a test outside the pinned-result tests | only by pinned-result tests | SURVIVED | of which never executed | TIMEOUT | ERROR | score | score, kills by a test outside the pinned-result tests only |",
           "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     L += [f"| {p} | {v['sites']} | {v['sampled']} | {v['killed']} | {v['check']} | {v['pinned_only']} | {v['survived']} | {v['not_executed']} | "
           f"{v['timeout']} | {v['error']} | {pct(v['killed'], v['killed'] + v['survived'])} | {pct(v['check'], v['killed'] + v['survived'])} |" for p, v in S.items()]
@@ -644,39 +654,71 @@ def cmd_report():
                   f"  - original: `{r['orig']}`", f"  - mutant:   `{r['mut']}`"]
             if r["id"] in posthoc and outcome == "SURVIVED":
                 h = posthoc[r["id"]]
-                L.append(f"  - post hoc, by hand: **{h['class']}** ({h['kind']}). {h['why']}"
-                         + (f" Test: `{h['test']}` (runs `tests/{h['test_file']}` with the mutant applied)." if h.get("test") else "")
+                L.append(f"  - post hoc, by hand ({batch_name(h)}): **{h['class']}** ({h['kind']}). {h['why']}"
+                         + (f" {on_main(h)}" if "line_on_main" in h else "")
+                         + (f" Test: `{h['test']}` (runs " + ("that one test" if h.get("closed_since") else f"`tests/{h['test_file']}`")
+                            + " with the mutant applied)." if h.get("test") else "")
                          + (f" Caught since the run's commit by `{h['closed_since']}`." if h.get("closed_since") else ""))
     if posthoc:
         names = {"equivalent": "(a) equivalent mutant", "dead": "(b) unreachable or dead code", "hole": "(c) real hole"}
         surv = [r["id"] for r in rows if r["outcome"] == "SURVIVED"]
         done = [i for i in surv if i in posthoc]
+        batches = sorted({batch_of(posthoc[i]) for i in done})
+        of = {b: [i for i in done if batch_of(posthoc[i]) == b] for b in batches}
         L += ["", "## Survivor classes (post hoc, by hand)", "",
               f"Classified after the run, by reading the code: {len(done)} of {len(surv)} survivors"
-              + (f", the plan's seeded draw `random.Random({SEED}).sample(sorted(survivor ids), 40)`; the other {len(surv) - len(done)} are "
-                 "listed above unclassed." if len(done) < len(surv) else ".")
-              + " This classification is not preregistered and is one reader's judgement. How the classes were drawn:", "",
+              + (f"; the other {len(surv) - len(done)} are listed above unclassed." if len(done) < len(surv) else ".")
+              + f" First batch: {len(of.get(1, []))}, the plan's seeded draw `random.Random({SEED}).sample(sorted(survivor ids), 40)`."
+              + (f" Second batch: the {len(of[2])} survivors the draw left out, read afterwards with the same method and the same class "
+                 "lines (entries with `\"batch\": 2` in `survivors_posthoc.json`; each records whether its line was still in the file on "
+                 "main when it was read)." if 2 in of else "")
+              + " Neither reading is preregistered, and each is one reader's judgement.", "",
+              "Every count below is a count \"of the N survivors read\". The first batch is a seeded sample of the survivors and the",
+              "second is what that sample left out; no rate is extrapolated from the survivors read to survivors not read, or from",
+              "this sample of 300 mutants to the other sites.", "", "How the classes were drawn:", "",
               "- (a) equivalent: no input changes a verdict. Either nothing observable changes, or only a message, a diagnostic count or the",
               "  choice among equally valid witnesses changes and everything the output states is still true. The second kind is counted apart.",
               "- (b) dead: the mutated code cannot be reached or its result is not used.",
               "- (c) real hole: some input makes the mutant give a different verdict (a wrong one, or a lost one: UNKNOWN, an exception or no",
               "  return where the original decides), or state something false in its output. For every hole the input was run on the original",
               "  and on the mutant, unless its line says that no such input was found.", ""]
+        groups_ = [(f"first batch (of the {len(of[b])} read)" if b == 1 else f"second batch (of the {len(of[b])} read)", of[b]) for b in batches]
+        if len(batches) > 1:
+            groups_.append((f"both (of the {len(done)} survivors read)", done))
+        L += ["| class | " + " | ".join(g for g, _ in groups_) + " |", "|---|" + "---|" * len(groups_)]
+        for k, label in names.items():
+            L.append(f"| {label} | " + " | ".join(str(sum(posthoc[i]["class"] == k for i in ids)) for _, ids in groups_) + " |")
         for k, label in names.items():
             mine = [posthoc[i] for i in done if posthoc[i]["class"] == k]
-            kinds = sorted({h["kind"] for h in mine}, key=lambda x: -sum(h["kind"] == x for h in mine))
-            L.append(f"- {label}: {len(mine)}" + (" (" + "; ".join(f"{sum(h['kind'] == x for h in mine)} {x}" for x in kinds) + ")" if mine else ""))
+            for x in sorted({h["kind"] for h in mine}, key=lambda x: -sum(h["kind"] == x for h in mine)):
+                L.append(f"| {label}: {x} | " + " | ".join(str(sum(posthoc[i]["class"] == k and posthoc[i]["kind"] == x for i in ids)) for _, ids in groups_) + " |")
+        unrun = [i for i in done if posthoc[i].get("ran") is False]
+        if unrun:
+            L += ["", f"Of the second batch's readings, {len(unrun)} are argued by reading the code and were not run on the mutant; their lines "
+                  "above say so."]
+        gone = [i for i in done if "line_on_main" in posthoc[i] and posthoc[i]["line_on_main"] is None]
+        if 2 in of:
+            L += ["", f"The sample was drawn at `{SAMPLE_COMMIT[:7]}`. Of the second batch's {len(of[2])} mutated lines, "
+                  f"{len(of[2]) - len(gone)} were still in the file on main, unchanged, when read"
+                  + (" (" + ", ".join(f"`{i}`" for i in gone) + " not)" if gone else "") + "."]
         holes = [i for i in done if posthoc[i]["class"] == "hole"]
         if holes:
-            L += ["", "Real holes, each with a test marked `xfail(strict=True)` in `tests/test_mutation_holes.py`. The test runs the named fast test",
-                  "file in a child process that imports the one module with the mutant's token replaced, and asserts that the file fails; it",
-                  "passes, and strict xfail reports it, once a test that catches the mutant is added there. The checkers are not changed here.", ""]
-            L += [f"- `{i}` ({posthoc[i]['kind']}): {posthoc[i]['why']} Test: `{posthoc[i]['test']}`."
-                  + (f" CAUGHT since the run's commit by `{posthoc[i]['closed_since']}`; its test is a plain one that asserts it stays caught."
-                     if posthoc[i].get("closed_since") else "") for i in holes]
+            L += ["", "Real holes. Each has a test in `tests/test_mutation_holes.py`, which runs tests in a child process that imports the one",
+                  "module with the mutant's token replaced. For an OPEN hole the test is marked `xfail(strict=True)`: it runs the named fast",
+                  "test file and expects a failure there; it passes, and strict xfail reports it, once a test that catches the mutant is",
+                  "added. A hole is CLOSED when such a test exists (`closed_since`); its test here is then a plain one that runs that one",
+                  "test with the mutant applied and asserts that it fails. The closing tests pin behaviour on an exact witness; the",
+                  "checkers themselves are not changed.", ""]
+            L += [f"- `{i}` ({posthoc[i]['kind']}; {batch_name(posthoc[i])}): {posthoc[i]['why']}"
+                  + (f" {posthoc[i]['found_later']}" if posthoc[i].get("found_later") else "") + f" Test: `{posthoc[i]['test']}`."
+                  + (f" CLOSED by `{posthoc[i]['closed_since']}`." if posthoc[i].get("closed_since") else " OPEN."
+                     + (f" {posthoc[i]['open_because']}" if posthoc[i].get("open_because") else "")) for i in holes]
             closed = sum("closed_since" in posthoc[i] for i in holes)
-            L += ["", f"Of these {len(holes)} holes of the run's commit, {closed} is caught by a test added to main afterwards; {len(holes) - closed} are open "
-                  "on the commit this file was generated on."]
+            L += ["", f"Of the {len(done)} survivors read, {len(holes)} are holes of the run's commit. Closed by a test on the commit this file "
+                  f"was generated on: {closed}. Still open: {len(holes) - closed}."]
+            L += [f"Of the {len(ids)} read in the {'first' if b == 1 else 'second'} batch: {sum(posthoc[i]['class'] == 'hole' for i in ids)} holes, "
+                  f"{sum(posthoc[i]['class'] == 'hole' and 'closed_since' in posthoc[i] for i in ids)} closed."
+                  for b, ids in of.items() if len(batches) > 1]
 
     # ---- external, rule-picked edits
     ext, ext_rows = read_jsonl_json("external.json"), {r["id"]: r for r in read_jsonl("external_results.jsonl")}
@@ -691,15 +733,20 @@ def cmd_report():
                 all_ids[path] = {mid(path, s) for s in sites(src)}
             return i in all_ids[path]
         L += ["", "## External, rule-picked (not from the sample)", "",
-              "Five edits specified by rule by another team, located by reading the function named (plan, amendment 2), run through",
-              "the same harness: same two runs, same split, same time limits. They are NOT part of the sample or of any score above.", "",
+              "Five of the seven edits on another team's list, located by reading the function named (plan, amendment 2), run through",
+              "the same harness: same two runs, same split, same time limits. They are NOT part of the sample or of any score above.",
+              "The two of the seven that were not run, and why:", "",
+              "- a change to an emitted Lean statement: not scorable by this harness, which runs no Lean;",
+              "- an edit to a row of the relation table that was chosen after an earlier result had been seen: not rule-picked.", "",
+              "(The plan's amendment 2 says \"five edits that another team specified by rule\"; the list had seven, of which these five",
+              "are the rule-picked ones this harness can score.)", "",
               "| # | site | rule | in the population of 6820 | in the sample | outcome | kill | first failing test | test files run | host |", "|---|---|---|---|---|---|---|---|---|---|"]
         hb = [json.loads(f.read_text()) for f in sorted(OUT.glob("baseline.*.json"))]
         for e in ext:
             r = ext_rows.get(e["id"])
             path, line, col, op = e["id"].rsplit(":", 3)
             n_files = len(hb[0]["external_runs"][e["id"]]) if hb else "?"
-            kill = {"check": "a check noticed", "pinned_only": "only pinned-result tests", None: ""}[r["kill"]] if r else ""
+            kill = {"check": "a test outside the pinned-result tests", "pinned_only": "only pinned-result tests", None: ""}[r["kill"]] if r else ""
             L.append(f"| {e['n']} | `{path}:{line}`, {e['where']} | {e['rule']} | {'yes' if population(e['id']) else 'no (module not a target)'} | "
                      f"{'yes' if e['id'] in plan['sample'] else 'no'} | {r['outcome'] if r else 'NOT RUN'} | {kill} | "
                      + (f"`{r['first_fail']}`" if r and r["first_fail"] else "") + f" | {n_files} | {host_of(r) if r else ''} |")
