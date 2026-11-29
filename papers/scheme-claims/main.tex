@@ -130,8 +130,10 @@ the two kinds of reasoning apart. Its parts:
 \item \textbf{Benchmarks}: \emph{our benchmark}, which we wrote, of sentences phrased as papers phrase them,
   and three \emph{outside sets} of sentences copied from published sources (Table~\ref{tab:names}). Each
   sentence is split into formal readings and scored against an expected truth value fixed in advance.
-\item \textbf{A Lean replay} of the exact certificates, so that the identities and counterexamples are
-  checked by a small kernel rather than by our Python (Section~\ref{sec:certs}).
+\item \textbf{A Lean replay} of the exact certificates. Lean is a proof checker: a small program, its
+  \emph{kernel}, accepts a proof only if every step follows from the rules of logic. A proof that fails to go
+  through says nothing about whether the statement is true. The replay has the identities and counterexamples
+  checked by that kernel rather than by our Python (Section~\ref{sec:certs}).
 \end{itemize}
 The design follows the idea of certifying algorithms \cite{mcconnell2011}: the search can be
 complicated and untrusted, as long as its output carries a witness that a simple checker can confirm.
@@ -269,7 +271,7 @@ systems for hyperbolicity, conservation, consistency and depth positivity (Secti
 
 \paragraph{What is trusted.} Every verdict rests on a trusted base, which Section~\ref{sec:trust} and
 Figure~\ref{fig:trust} give in full. A verdict labelled ``proven (Lean)'' rests on the Lean kernel and
-Mathlib, and on the Python that writes the Lean statement from the spec (\code{lean\_cert.py}); a bug there
+Mathlib (Lean's library of mathematics), and on the Python that writes the Lean statement from the spec (\code{lean\_cert.py}); a bug there
 could make Lean prove the wrong statement. A verdict labelled ``exact'' has not been replayed by Lean. It
 rests on the exact checks in \code{physverify/schemes/} (\code{checks.py}, \code{linear.py},
 \code{systems.py}, \code{limiters.py} and their sibling modules, on the normal form of \code{poly.py}),
@@ -652,8 +654,8 @@ values are the checker's exact rationals, drawn from its witness.}\label{fig:lwt
 \end{figure}
 
 \paragraph{The Lean replay.} The exact certificates are replayed in Lean 4 \cite{lean4} with Mathlib
-\cite{mathlib2020}. The judge writes each statement from the spec; an untrusted planner writes only
-the tactics, from the check's witness. General lemmas (a telescoping update conserves the total on
+\cite{mathlib2020}. The judge writes each statement from the spec; an untrusted \emph{planner}, the code that looks for a proof,
+writes only the \emph{tactics} (the proof steps that Lean is asked to carry out), from the check's witness. General lemmas (a telescoping update conserves the total on
 every periodic grid; a polynomial with non-negative Bernstein coefficients is non-negative on its
 interval; Farkas combinations) are proved once. Lean never changes a verdict: a failed proof leaves the
 exact-Python label. Each verdict's statements are listed in Table~\ref{tab:leanscope}; a cell-based
@@ -682,10 +684,15 @@ and the update-map, variational and kernel files (\code{measure\_lean.py} next t
 checker's own Lean path runs unchanged; each theorem goes into its own file, exactly as the checker
 writes it, and runs under a wall-clock limit of
 \rn{lean.all.limit}. A theorem is \emph{accepted} if Lean reports no
-error in it and \code{\#print axioms} shows nothing beyond \code{propext}, \code{Classical.choice} and
+error in it and \code{\#print axioms} (Lean's list of the unproved assumptions a proof depends on) shows
+nothing beyond the three standard ones, \code{propext}, \code{Classical.choice} and
 \code{Quot.sound} (so \code{sorryAx} or \code{Lean.ofReduceBool} would count as a rejection),
 \emph{rejected} if Lean reports an error inside it or another axiom, and a \emph{timeout} if the limit
-is reached; timeouts depend on the machine. The run was measured on
+is reached; timeouts depend on the machine. The table splits the rejected theorems in two by Lean's message. In
+a \emph{failed proof} the proof did not go through: a tactic failed, or Lean stopped at its \emph{heartbeat cap}
+(Lean counts its own work in heartbeats and gives up on a proof that passes a set number of them). A failed
+proof says nothing about whether the statement is true. The column ``proved false'' holds every other
+rejection, and there is none. The run was measured on
 \rn{lean.run.measured}, with
 \rn{lean.run.versions}, on
 \rn{lean.run.host}, six theorems at a
@@ -698,14 +705,18 @@ Table~\ref{tab:leanmeasured} gives the counts.\repro{tests/test_paper_numbers.py
 \begin{table}[t]\small
 \caption{The measured Lean run, per set of specs: specs, distinct theorems, their status, and the sum of
 their wall times in seconds (each theorem is its own Lean process, so each time includes the import of
-\code{PhysVerify.Scheme} or the module it needs). Theorems shared by several sets count once
+\code{PhysVerify.Scheme} or the module it needs). ``Proof failed'' means that Lean could not complete the proof
+it was given, which says nothing about the statement; ``proved false'' counts the rejections of any other kind.
+Theorems shared by several sets count once
 in the last row. Generated from \code{lean\_measured\_b2cafbe.json}; the last line names the commit and the
 machine.}\label{tab:leanmeasured}
-\begin{tabular}{@{}lrrrrrrr@{}}
+{\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
 \toprule
-set & specs & theorems & accepted & rejected & error & timeout & Lean s \\ \midrule
+ & & & & proof & proved & & & \\
+set & specs & theorems & accepted & failed & false & error & timeout & Lean s \\ \midrule
 \input{lean_measured_table.tex}
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 Of the \rn{lean.all.theorems} distinct theorems, Lean accepts
@@ -714,9 +725,9 @@ Of the \rn{lean.all.theorems} distinct theorems, Lean accepts
 \rn{lean.all.wall} of wall time, plus one retry of
 \rn{lean.all.retry}; the median theorem takes
 \rn{lean.run.median}, and none needs more than
-\rn{lean.run.peak}. In words rather than the table's status codes: accepted
-\rn{lean.pin.accepted}, tactic failure \rn{lean.pin.tactic},
-exceeded the heartbeat cap \rn{lean.pin.heartbeat}, found false
+\rn{lean.run.peak}. By cause: accepted
+\rn{lean.pin.accepted}, proof failed at a tactic \rn{lean.pin.tactic},
+proof stopped at the heartbeat cap \rn{lean.pin.heartbeat}, proved false
 \rn{lean.pin.false}, wall-clock timeouts
 \rn{lean.pin.timeout}.\repro{tests/test_paper_numbers.py::test_lean_status_vocabulary} Lean
 refuted none of the statements; both failures of the pinned run are proofs the planner could not finish. They are findings
@@ -748,7 +759,7 @@ Every number above is pinned at \code{\rn{lean.pin.keycommit}} (\code{lean\_meas
 the held-out verdicts were scored, and the Lean labels in our tables hold there. On main both failures were fixed in the planner (a tactic chain that
 survives an early-closed goal; superbee's TVD case splits run without the earlier hypotheses in context), and
 the run at \code{\rn{lean.fixed.commit}} accepts \rn{lean.fixed.accepted} of \rn{lean.fixed.theorems}.
-After the SSP and Harten class kinds (Section~\ref{sec:posthoc}) were added we re-measured on main:
+After the SSP (strong-stability-preserving time stepping) and Harten class kinds (Section~\ref{sec:posthoc}) were added we re-measured on main:
 \code{lean\_measured\_\rn{lean.main.commit}.json}, run on \rn{lean.main.measured}
 on the same machine (\rn{lean.main.machine}), has
 \rn{lean.main.specs} specs, \rn{lean.main.theorems} distinct theorems,

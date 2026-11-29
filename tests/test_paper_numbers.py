@@ -609,6 +609,30 @@ def test_lean_status_vocabulary():
     assert out["main: machine"] == out["fixed: machine"] == out["b2cafbe: machine"]
 
 
+def test_lean_table_separates_a_failed_proof_from_a_statement_proved_false():
+    """The measured-run table has a column for failed proofs and one for statements proved false: the store's
+    `rejected` theorems of the pinned run are the tactic failure and the heartbeat cap (failed proofs), none is of
+    another kind, and every row adds up to its theorems."""
+    pn = _paper_numbers()
+    out = _out("lean_current")
+    tex = _tex_sources()["main.tex"]
+    assert " & & & & proof & proved & & & " in tex
+    assert "set & specs & theorems & accepted & failed & false & error & timeout & Lean s" in tex
+    rows = [[c.strip() for c in line.rstrip("\\ ").split("&")] for line in pn._lean_measured_tex().splitlines()
+            if line.count("&") == 8]
+    assert len(rows) == len(pn.LEAN_KINDS) + 1
+    for label, specs, theorems, accepted, failed, false, error, timeout, seconds in rows:
+        assert int(theorems) == sum(map(int, (accepted, failed, false, error, timeout))), label
+        assert false == "0", label
+    last = rows[-1]
+    assert last[0] == "all, distinct theorems" and last[2:5] == [out["b2cafbe: theorems"], out["b2cafbe: accepted"], "2"]
+    assert int(last[4]) == int(out["b2cafbe: tactic failure"]) + int(out["b2cafbe: heartbeat cap"])
+    assert int(last[5]) == int(out["b2cafbe: found false"]) == 0
+    assert pn._lean_failure({"message": "x: error: unsolved goals"}) == "tactic failure"
+    assert pn._lean_failure({"message": "(deterministic) timeout, maximum number of heartbeats (4000000)"}) == "heartbeat cap"
+    assert pn._lean_failure({"message": ""}) == pn._lean_failure({}) == "found false"
+
+
 def test_lean_labels_come_from_the_measured_run():
     """The benchmark's Lean labels are lean_cert's rule applied to the measured statuses: no theorem the
     judge states now is missing from lean_measured.json (that raises), and the measured share is at most

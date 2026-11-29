@@ -336,6 +336,14 @@ def lean_replay() -> dict:
     return out
 
 
+def _lean_failure(t: dict) -> str:
+    """Why a theorem of a measured run was not accepted, in the paper's words: "heartbeat cap" (Lean stopped at the
+    cap the judge's preamble sets), "tactic failure" (Lean reports an error in the proof) or "found false" (neither;
+    no theorem of the runs so far). The first two are failed proofs, which say nothing about the statement."""
+    msg = t.get("message") or ""
+    return "heartbeat cap" if "maximum number of heartbeats" in msg else "tactic failure" if "error:" in msg else "found false"
+
+
 def lean_replay_all() -> dict:
     """The whole measured run (lean_measured_b2cafbe.json, every spec the paper counts): distinct theorems by status,
     the run's wall time, and each theorem not accepted with its specs, its attempts and Lean's first error."""
@@ -617,14 +625,18 @@ LEAN_KINDS = {"schemes": "example specs", "bench": "our benchmark", "outside": "
 def _lean_measured_tex(store: dict | None = None) -> str:
     """The rows of the measured-run table, from lean_measured_b2cafbe.json: per spec set, the specs, the distinct
     theorems by status, and the sum of their wall times (each theorem is its own Lean process, import
-    included). Theorems shared by several sets count once in the last row."""
+    included). Theorems shared by several sets count once in the last row. The store's status `rejected` is split
+    into two columns by `_lean_failure`: "proof failed" (a tactic failure or the heartbeat cap) and "proved false"
+    (anything else), so that a failed proof is not printed as a rejected statement."""
     store = store or _measure_lean().load_store(PAPER_STORE)
     out = ["% generated from lean_measured_b2cafbe.json by `paper_numbers.py --write-table`; do not edit"]
     every: set = set()
 
     def row(label, specs, hs):
         th = [store["theorems"][h] for h in hs]
-        n = [sum(t["status"] == s for t in th) for s in ("accepted", "rejected", "error", "timeout")]
+        rej = [_lean_failure(t) for t in th if t["status"] == "rejected"]
+        n = [sum(t["status"] == "accepted" for t in th), sum(f != "found false" for f in rej),
+             sum(f == "found false" for f in rej), *(sum(t["status"] == s for t in th) for s in ("error", "timeout"))]
         return f"{label} & {len(specs)} & {len(th)} & " + " & ".join(map(str, n)) + f" & {sum(t['seconds'] for t in th):.0f} \\\\"
 
     for kind, label in LEAN_KINDS.items():
@@ -639,7 +651,7 @@ def _lean_measured_tex(store: dict | None = None) -> str:
     same = "" if store["file_commit"] == store["commit"] else \
         f" (Lean project, judges, planners and checks the same as at \\code{{{store['file_commit'][:7]}}})"
     name = f"lean\\_measured\\_{store['file_commit'][:7]}.json"
-    out += ["\\midrule", "\\multicolumn{8}{@{}p{\\linewidth}@{}}{\\footnotesize Every number above: commit "
+    out += ["\\midrule", "\\multicolumn{9}{@{}p{\\linewidth}@{}}{\\footnotesize Every number above: commit "
             f"\\code{{{store['commit'][:7]}}}{same}, on {h['name']} ({h['machine']}, {h['cpus']} vCPU, "
             f"{h['ram_gb']}\\,GB), Lean {k['lean_toolchain'].split(':v')[-1]}, Mathlib \\code{{{k['mathlib_rev'][:7]}}}; "
             f"file \\code{{{name}}}.}} \\\\"]
@@ -1247,8 +1259,8 @@ def lean_current() -> dict:
         out[f"{name}: theorems"] = str(len(th))
         out[f"{name}: accepted"] = str(sum(t["status"] == "accepted" for t in th))
         bad = [t for t in th if t["status"] != "accepted"]
-        cap = [t for t in bad if "maximum number of heartbeats" in (t.get("message") or "")]
-        tac = [t for t in bad if t not in cap and "error:" in (t.get("message") or "")]
+        cap = [t for t in bad if _lean_failure(t) == "heartbeat cap"]
+        tac = [t for t in bad if _lean_failure(t) == "tactic failure"]
         out[f"{name}: heartbeat cap"] = str(len(cap))
         out[f"{name}: tactic failure"] = str(len(tac))
         out[f"{name}: found false"] = str(len(bad) - len(cap) - len(tac))
