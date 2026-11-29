@@ -75,7 +75,11 @@ def study(spec: dict, grids=GRIDS) -> dict:
     lams = [Fraction(v) for v in c.get("lams", LAMS)]
     claim = "converges to the rarefaction fan (the entropy solution) on Riemann problems " + ", ".join(
         f"(uL, uR) = ({k['uL']}, {k['uR']})" for k in c["cases"])
-    if P.add(P.from_expr(checks.pde_flux(spec)), P.from_expr(parse("u^2/2")), -1):
+    try:
+        burgers = not P.add(P.from_expr(checks.pde_flux(spec)), P.from_expr(parse("u^2/2")), -1)
+    except P.Undecided:                       # a flux outside the polynomial fragment is not u^2/2
+        burgers = False
+    if not burgers:
         return checks.result("entropy_rarefaction", UNKNOWN, claim, "the exact fan is only implemented for Burgers' u^2/2")
     H = checks.update(spec)
     table, statuses, details = [], [], []
