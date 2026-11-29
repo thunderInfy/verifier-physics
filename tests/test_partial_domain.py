@@ -85,10 +85,6 @@ def test_a_cancelled_denominator_is_named_update_map():
     assert r.verdict == "UNKNOWN" or LINE + "q" in r.detail, (r.verdict, r.detail)
 
 
-@pytest.mark.xfail(strict=True, raises=Exception, reason="schemes.check raises poly.Undecided('division by a sum is "
-                   "outside the polynomial fragment') from limiters.truncation_smooth_data: the stencil of the "
-                   "smooth data is put into the cell polynomial, 1/uR becomes 1/(a polynomial in dx), and the "
-                   "P.subst call is outside the try block")
 def test_no_crash_truncation_smooth_data():
     from physverify import schemes
     rep = schemes.check(probed(SMOOTH, FLUX, plus("1/uR")))

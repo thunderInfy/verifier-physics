@@ -511,7 +511,10 @@ def tvd_harten(spec: dict) -> dict:
         if out["status"] == VERIFIED:
             out["detail"] += f"; also {how}"
         else:
-            out = result("tvd_harten", VERIFIED, out["claim"], how[0].upper() + how[1:],
+            # the second certificate is sufficient by itself and shares no code with the split; what the split
+            # ended with (a missing certificate, or an inconsistency it detected in itself) is said in the detail
+            out = result("tvd_harten", VERIFIED, out["claim"], how[0].upper() + how[1:]
+                         + (f"; the sign-cell certificate did not complete: {out['detail']}" if out["status"] == UNKNOWN else ""),
                          {"cells (upwind split)": out["detail"]},
                          [harten_assumption(), f"nu = a*dt/dx in [{r[0]}, {r[1]}]"])
     elif out["status"] != VERIFIED:
@@ -942,7 +945,11 @@ def truncation_smooth_data(spec: dict) -> dict:
             if hit is None:
                 continue
             cell, every = hit
-            Hc = P.subst(_in_nu(cell["poly"], a), stencil)
+            try:
+                Hc = P.subst(_in_nu(cell["poly"], a), stencil)
+            except P.Undecided as ex:        # the update divides by a state: on the stencil, by a polynomial in dx
+                return result("truncation_smooth_data", UNKNOWN, claim, f"the update at the smooth data U(x) = {d} is "
+                              f"not a Laurent polynomial in dx: {ex}", {"rows": rows})
             exact = P.subst(U, {"x": P.mul(DX, P.add(P.const(th), NU, -1))})        # U(theta dx - nu dx)
             tau = P.mul(P.add(exact, Hc, -1), P.inverse(P.scale(P.mul(NU, DX), 1 / a)))  # dt = (nu/a) dx
             if not tau:

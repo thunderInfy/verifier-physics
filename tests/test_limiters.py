@@ -141,12 +141,13 @@ def test_overlap_check_catches_disagreeing_cells():
 
 
 def test_overlap_disagreement_as_tvd_harten_prints_it(monkeypatch):
-    """Pins behaviour, does not endorse it. If two sign cells of the update disagreed on their overlap
-    (`_agree` False inside `_cells`; forced here, no committed scheme does it), the sign-cell certificate
-    of `tvd_harten` is UNKNOWN with the message "a bug in the sign-cell split". The check as a whole is
-    still VERIFIED for minmod, through the second certificate (general C, D read off the flux, harten.py),
-    which splits the interface flux itself and does not use `limiters._cells`. The disagreement is then
-    printed only as the witness line "cells (upwind split)", under a VERIFIED verdict."""
+    """If two sign cells of the update disagreed on their overlap (`_agree` False inside `_cells`; forced
+    here, no committed scheme does it), the sign-cell certificate of `tvd_harten` is UNKNOWN with the message
+    "a bug in the sign-cell split". The check as a whole is still VERIFIED for minmod, through the second
+    certificate (general C, D read off the flux, harten.py), which is sufficient by itself, splits the
+    interface flux itself and does not use `limiters._cells`. The inconsistency we detected is in the detail
+    line the reader sees under the verdict ("; the sign-cell certificate did not complete: ..."), not only
+    in the witness line "cells (upwind split)"."""
     from physverify.schemes import render
     spec = load(S / "advection-minmod.json")
     monkeypatch.setattr(L, "_agree", lambda c1, c2: False)
@@ -160,7 +161,9 @@ def test_overlap_disagreement_as_tvd_harten_prints_it(monkeypatch):
     r = L.tvd_harten(spec)
     assert r["status"] == checks.VERIFIED
     assert r["detail"] == ("Harten's form with general C, D read off the flux (upwind split, A(nu) = 0, "
-                           "B(nu) = nu + -nu^2): every condition decided exactly on [0, 1]")
+                           "B(nu) = nu + -nu^2): every condition decided exactly on [0, 1]"
+                           "; the sign-cell certificate did not complete: " + cells_only["detail"])
+    assert r["detail"].endswith("disagree where they overlap: a bug in the sign-cell split")
     assert r["witness"]["cells (upwind split)"] == cells_only["detail"]
     assert r["witness"]["incremental_form"]["verified"] is True
     lines = render(spec, {"checks": [r], "claims": []}).split("\n")
