@@ -247,3 +247,97 @@ def test_the_diff_tells_a_reworded_exact_label_from_any_other_change(ml):
     assert ml.claims_diff(old, new, "checks") == [("one", "consistency", ("VERIFIED", was), ("VERIFIED", now))]
     new, _ = _carry(ml, old, units=with_check(now, "REFUTED"))
     assert [c["only_exact_label_reworded"] for c in new["carried"]["checks_changed"]] == [False]
+
+
+# ---------------------------------------------------------------- a verdict that differs from the old store
+
+def _units_with(verdict: str = "REFUTED", label: str = "exact", claims=("conservative", "consistent")) -> list:
+    """`_units()` with the second claim's verdict, its label and the list of claims of spec "one" as given."""
+    def patched(go, first):
+        def run():
+            out = go()
+            out["claims"][1].update(verdict=verdict, guarantee=label)
+            if first:
+                out["claims"] = [dict(c, claim=n) for c, n in zip(out["claims"], claims)] + \
+                    [dict(claim=n, verdict="UNKNOWN", guarantee="") for n in claims[2:]]
+            return out
+        return run
+    return [(uid, kind, patched(go, uid == "one")) for uid, kind, go in _units()]
+
+
+def _command(ml, tmp_path, monkeypatch, units):
+    old_path, out = tmp_path / "lean_measured_aaaaaaa.json", tmp_path / "lean_measured_bbbbbbb.json"
+    old_path.write_text(json.dumps(_measured(ml)))
+    monkeypatch.setattr(ml, "lean_key", lambda *a: _key("3" * 40))
+    monkeypatch.setattr(ml, "_git", lambda *a: NEW_COMMIT)
+    monkeypatch.setattr(ml, "meaning_theorems", lambda: REGISTRY)
+    monkeypatch.setattr(ml, "units", lambda: units)
+    return old_path, out
+
+
+def test_a_verdict_that_differs_refuses_and_is_listed(ml, tmp_path, monkeypatch, capsys):
+    """Same theorem files, but HEAD decides one claim of each spec otherwise (REFUTED -> UNKNOWN): nothing is
+    written, the command says so and names every claim. The store itself can still be built (carry_store), which
+    is what --accept-verdict-changes writes."""
+    old_path, out = _command(ml, tmp_path, monkeypatch, _units_with(verdict="UNKNOWN", label=""))
+    assert ml.carry(old_path, out) is False and not out.exists()
+    printed = capsys.readouterr().out
+    assert "NOT carried: 2 verdicts or lists of claims differ from lean_measured_aaaaaaa.json" in printed
+    assert "nothing written" in printed and "--accept-verdict-changes" in printed and "real run" not in printed
+    for uid in ("one", "two"):
+        assert f"VERDICT OR LIST OF CLAIMS DIFFERS  {uid}  consistent: ('REFUTED', 'exact') -> ('UNKNOWN', '')" in printed
+
+
+def test_accepted_verdict_changes_are_carried_and_recorded(ml, tmp_path, monkeypatch, capsys):
+    old_path, out = _command(ml, tmp_path, monkeypatch, _units_with(verdict="UNKNOWN", label=""))
+    assert ml.carry(old_path, out, accept_verdict_changes=True) is True
+    printed = capsys.readouterr().out
+    assert "VERDICT OR LIST OF CLAIMS DIFFERS  one  consistent" in printed and "NOT carried" not in printed
+    assert "2 verdict differences accepted (--accept-verdict-changes)" in printed
+    written = json.loads(out.read_text())
+    assert written["carried"]["claims_changed"] == [{"from": ["REFUTED", "exact"], "to": ["UNKNOWN", ""], "count": 2,
+                                                     "only_exact_label_reworded": False}]
+    assert [c["verdict"] for c in written["specs"]["one"]["claims"]] == ["VERIFIED", "UNKNOWN"]
+    assert ml.structure_problems(written, out.name) == []
+
+
+def test_a_label_only_difference_is_carried_without_the_flag(ml, tmp_path, monkeypatch, capsys):
+    """The guarantee of a claim differs (a reworded label), every verdict and list of claims is the same: carried,
+    recorded, no flag needed."""
+    old_path, out = _command(ml, tmp_path, monkeypatch, _units_with(label="exact, renamed"))
+    assert ml.carry(old_path, out) is True
+    printed = capsys.readouterr().out
+    assert "DIFFERS" not in printed and "accepted" not in printed and "0 re-run" in printed
+    written = json.loads(out.read_text())
+    assert written["carried"]["claims_changed"] == [{"from": ["REFUTED", "exact"], "to": ["REFUTED", "exact, renamed"],
+                                                     "count": 2, "only_exact_label_reworded": False}]
+    assert ml.verdict_changes(_measured(ml), written) == []
+
+
+@pytest.mark.parametrize("claims,listed", [
+    (("conservative", "consistent", "tvd_under_cfl"), "one  tvd_under_cfl: None -> ('UNKNOWN', '')"),    # a claim more
+    (("conservative", "monotone_under_cfl"),                                                              # another claim
+     "one  consistent -> monotone_under_cfl: ('REFUTED', 'exact') -> ('REFUTED', 'exact')")])
+def test_a_list_of_claims_that_differs_refuses(ml, tmp_path, monkeypatch, capsys, claims, listed):
+    old_path, out = _command(ml, tmp_path, monkeypatch, _units_with(claims=claims))
+    assert ml.carry(old_path, out) is False and not out.exists()
+    printed = capsys.readouterr().out
+    assert "NOT carried: 1 verdicts or lists of claims differ" in printed
+    assert "VERDICT OR LIST OF CLAIMS DIFFERS  " + listed in printed
+
+
+def test_verdict_changes_reads_claims_and_check_rows_and_whole_specs(ml):
+    old = _measured(ml)
+    assert ml.verdict_changes(old, copy.deepcopy(old)) == []
+    new = copy.deepcopy(old)
+    new["specs"]["one"]["claims"][0]["guarantee"] = "another label"            # the label alone: no change
+    assert ml.verdict_changes(old, new) == []
+    new["specs"]["one"]["checks"] = [{"check": "consistency", "status": "VERIFIED", "guarantee": "exact"}]
+    assert ml.verdict_changes(old, new) == [("checks", "one", "consistency", None, ("VERIFIED", "exact"))]
+    both = copy.deepcopy(new)
+    both["specs"]["one"]["checks"][0]["status"] = "UNKNOWN"
+    assert ml.verdict_changes(new, both) == [("checks", "one", "consistency", ("VERIFIED", "exact"), ("UNKNOWN", "exact"))]
+    gone = copy.deepcopy(old)
+    del gone["specs"]["two"]                                                   # a spec with claims on one side only
+    assert ml.verdict_changes(old, gone) == [("claims", "two", "conservative", ("VERIFIED", "proven (Lean)"), None),
+                                             ("claims", "two", "consistent", ("REFUTED", "exact"), None)]

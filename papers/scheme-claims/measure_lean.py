@@ -1,5 +1,5 @@
 """Usage: uv run python papers/scheme-claims/measure_lean.py collect | ingest RESULTS | registry |
-       ingest-registry RESULTS | carry --from OLD_STORE | summary   [--store FILE]
+       ingest-registry RESULTS | carry --from OLD_STORE [--accept-verdict-changes] | summary   [--store FILE]
 
 A measured Lean run, stored in lean_measured_<commit>.json, one file per measured commit (the commit in
 the name and the store's `commit` field; FILE defaults to the one for HEAD). The paper's Lean-label numbers
@@ -44,6 +44,10 @@ answered from OLD, and
     status other than that of its last recorded attempt, or "accepted" beside a non-zero exit or a non-standard
     axiom), or if the lean/ tree, the toolchain, the Mathlib rev or the registry's `#print axioms` file differ.
     That case needs a real run (collect, the Lean machine, ingest);
+  - refuses too, writing nothing, exit 1, when the theorem files agree but a claim's verdict (a check row's status)
+    at HEAD differs from OLD's, or a spec's list of claims does (`verdict_changes`): each is listed. No Lean run is
+    needed then, but a moved verdict is to be looked at; `--accept-verdict-changes` carries all the same and the
+    differences stay recorded in the block. A difference of the guarantee alone (a reworded label) is no refusal;
   - otherwise writes lean_measured_<HEAD>.json: every theorem HEAD states with its ORIGINAL record (host, seconds,
     exit, axioms, attempts), the registry block, host, limits, runs and the `measured` date as they were, and a
     top-level `carried` block: the store it came from and that store's key, the commit of the run that measured the
@@ -521,6 +525,24 @@ def claims_diff(old: dict, new: dict, rows: str = "claims") -> list[tuple]:
     return out
 
 
+def verdict_changes(old: dict, new: dict) -> list[tuple]:
+    """(rows, spec, claim, old (verdict, guarantee) or None, new or None) wherever a claim's verdict (a check row's
+    status) differs between the two stores or the list of claims (check rows) of a spec does: a row on one side
+    only, another claim at the same position, a spec with rows that the other store does not have. A difference
+    of the guarantee alone (a reworded label) is not one. `carry` refuses on these unless told to accept them:
+    carrying is for the same answers under another commit id, and a moved verdict is a change to look at."""
+    out = []
+    for rows, name, verdict in (("claims", "claim", "verdict"), ("checks", "check", "status")):
+        for uid in dict.fromkeys([*old["specs"], *new["specs"]]):
+            a, b = (s["specs"].get(uid, {}).get(rows, []) for s in (old, new))
+            for i in range(max(len(a), len(b))):
+                x, y = (c[i] if i < len(c) else None for c in (a, b))
+                if x is None or y is None or x[name] != y[name] or x[verdict] != y[verdict]:
+                    said = (x or y)[name] if not (x and y) or x[name] == y[name] else f"{x[name]} -> {y[name]}"
+                    out.append((rows, uid, said, x and (x[verdict], x["guarantee"]), y and (y[verdict], y["guarantee"])))
+    return out
+
+
 def only_exact_label_reworded(a, b) -> bool:
     """Is (verdict, guarantee) a -> b the same verdict with the exact-Python label under its earlier and its
     current wording (checks.is_exact_label) and the same caveats?"""
@@ -592,8 +614,9 @@ def carry_store(old: dict, old_name: str, key: dict, commit: str, unit_list: lis
     return new, []
 
 
-def carry(old_path: Path, path: Path) -> bool:
-    """`carry --from OLD`: write the store for HEAD at `path`, or print what differs and write nothing."""
+def carry(old_path: Path, path: Path, accept_verdict_changes: bool = False) -> bool:
+    """`carry --from OLD`: write the store for HEAD at `path`, or print what differs and write nothing. A verdict
+    (or a list of claims) that differs from OLD is a refusal too, unless `accept_verdict_changes`."""
     old = load_store(old_path)
     if "key" not in old:
         raise SystemExit(f"{old_path}: not a measured store")
@@ -604,19 +627,27 @@ def carry(old_path: Path, path: Path) -> bool:
               "run (collect, the Lean machine, ingest):")
         print("\n".join("  " + x for x in problems))
         return False
+    moved = verdict_changes(old, new)
     for rows, what in (("claims", "verdict"), ("checks", "status")):
         diff = claims_diff(old, new, rows)
         print(f"{rows} whose {what} or guarantee differs from {old_path.name}: {len(diff)}")
         for c in new["carried"][f"{rows}_changed"]:
             print(f"  {c['count']:4d} x  {c['from']} -> {c['to']}"
                   + ("   (the exact label reworded, nothing else)" if c["only_exact_label_reworded"] else ""))
-        for uid, claim, a, b in diff:
-            if a is None or b is None or a[0] != b[0]:
+        for r, uid, claim, a, b in moved:
+            if r == rows:
                 print(f"  {what.upper()} OR LIST OF {rows.upper()} DIFFERS  {uid}  {claim}: {a} -> {b}")
+    if moved and not accept_verdict_changes:
+        print(f"NOT carried: {len(moved)} verdicts or lists of claims differ from {old_path.name} (listed above); "
+              "nothing written. The theorem files are the same, so this needs no Lean run, but a verdict that moved "
+              "is to be looked at first. To carry all the same: --accept-verdict-changes (the differences are then "
+              "recorded in the store's `carried` block).")
+        return False
     _dump(new, path)
     c = new["carried"]
     print(f"carried {c['theorems_carried']} theorems ({c['theorems_dropped']} dropped, 0 re-run) for {len(new['specs'])} "
-          f"specs from {old_path.name} to {path.name}; measured at {c['measured_commit'][:7]} on {new['measured']}")
+          f"specs from {old_path.name} to {path.name}; measured at {c['measured_commit'][:7]} on {new['measured']}"
+          + (f"; {len(moved)} verdict differences accepted (--accept-verdict-changes)" if moved else ""))
     return True
 
 
@@ -679,9 +710,11 @@ if __name__ == "__main__":
     elif cmd == "ingest-registry":
         ingest_registry(Path(args[1]), path)
     elif cmd == "carry":
+        accept = "--accept-verdict-changes" in args
+        args = [a for a in args if a != "--accept-verdict-changes"]
         if len(args) != 3 or args[1] != "--from":
-            raise SystemExit("usage: measure_lean.py carry --from lean_measured_<old>.json")
+            raise SystemExit("usage: measure_lean.py carry --from lean_measured_<old>.json [--accept-verdict-changes]")
         old = Path(args[2])
-        sys.exit(0 if carry(old if old.is_file() else HERE / old.name, path) else 1)
+        sys.exit(0 if carry(old if old.is_file() else HERE / old.name, path, accept) else 1)
     else:
         print(json.dumps(summary(load_store(path)), indent=1))
