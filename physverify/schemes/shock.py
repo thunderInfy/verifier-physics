@@ -43,7 +43,8 @@ from fractions import Fraction
 import numpy as np
 
 from . import checks, poly as P
-from .convergence import EMPIRICAL, NOT_REFUTED, REFUTED_EMPIRICALLY, UNKNOWN, _steps, evaluator, transmissive
+from .convergence import (EMPIRICAL, NOT_REFUTED, REFUTED_EMPIRICALLY, UNKNOWN, UndefinedState, _steps, evaluator,
+                          transmissive, unknown_row)
 
 TOL = 0.5
 LEVELS = (0.2, 0.5, 0.8)
@@ -54,9 +55,14 @@ LABEL = ("Riemann problem on [0, 1], jump at x0, transmissive (constant-extrapol
 
 
 def rh_speed(spec: dict, uL: Fraction, uR: Fraction) -> Fraction:
-    """Rankine-Hugoniot speed from the PDE flux, exactly."""
+    """Rankine-Hugoniot speed from the PDE flux, exactly. Raises P.Undecided when the flux has no rational value
+    at a state (an irrational square root, or a denominator of the flux that is 0 there)."""
     f = P.from_expr(checks.pde_flux(spec))
-    fL, fR = P.evaluate(f, {"u": uL}), P.evaluate(f, {"u": uR})
+    try:
+        fL, fR = P.evaluate(f, {"u": uL}), P.evaluate(f, {"u": uR})
+    except ZeroDivisionError:
+        raise P.Undecided(f"the PDE flux {P.show(f)} is undefined at a state of the Riemann problem (uL, uR) = "
+                          f"({uL}, {uR}): it divides by 0 there") from None
     if fL is None or fR is None:
         raise P.Undecided("flux is not rational at uL or uR")
     return (fL - fR) / (uL - uR)
@@ -82,7 +88,7 @@ def run(H, uL: float, uR: float, x0: float, T: float, lam: float, n: int) -> dic
     mass0 = float(np.sum(u)) * dx
     steps, dt = _steps(T, lam * dx)
     h = round(steps / 2)
-    ts, xs = [], []
+    ts, xs, ok = [], [], True
     with np.errstate(all="ignore"):
         for k in range(steps + 1):
             if k >= h:
@@ -90,8 +96,9 @@ def run(H, uL: float, uR: float, x0: float, T: float, lam: float, n: int) -> dic
                 xs.append([crossing(u, c, dx)[0] for c in levels])
             if k < steps:
                 u = f(transmissive(u).with_lam(dt / dx))
+                ok = ok and bool(np.all(np.isfinite(u)))     # at every step: a NaN can leave through the boundary
     ts, xs = np.array(ts), np.array(xs)
-    finite = bool(np.all(np.isfinite(u)) and np.all(np.isfinite(xs)))
+    finite = bool(ok and np.all(np.isfinite(xs)))
     late = list(np.polyfit(ts, xs, 1)[0]) if finite and len(ts) > 1 else [float("nan")] * len(LEVELS)
     _, nc = crossing(u, mid, dx)
     i = LEVELS.index(0.5)
@@ -140,7 +147,10 @@ def study(spec: dict, grids=GRIDS) -> dict:
             s = rh_speed(spec, uL, uR)
         except P.Undecided as ex:
             return checks.result("shock_speed", UNKNOWN, claim, str(ex))
-        rows = [run(H, float(uL), float(uR), float(x0), float(T), float(lam), n) for n in grids]
+        try:
+            rows = [run(H, float(uL), float(uR), float(x0), float(T), float(lam), n) for n in grids]
+        except UndefinedState as ex:
+            return unknown_row("shock_speed", claim, ex, f"Riemann problem (uL, uR) = ({uL}, {uR})")
         st, d = verdict(rows, float(s))
         lost = [r["N"] for r in rows if not r["finite"] or max(abs(r["ends"][0] - float(uL)), abs(r["ends"][1] - float(uR))) > 1e-6 * float(uL - uR)]
         if lost:
