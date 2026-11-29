@@ -648,11 +648,11 @@ def total_variation(u: list) -> Fraction:
 
 
 def _candidates():
-    """Periodic integer data: steps, spikes, steps with a shoulder, then a seeded random search."""
+    """Periodic integer data: steps (k = 1 is the spike), steps with a shoulder, then a seeded random
+    search. Pairwise distinct (tests/test_limiters.py)."""
     for n in (6, 8):
         for k in range(1, n // 2 + 1):
             yield [0] * (n - k) + [1] * k
-        yield [0] * (n - 1) + [1]
         yield [0] * (n - 2) + [1, 2]
         yield [0] * (n - 3) + [1, 2, 2]
         yield [0] * (n - 3) + [2, 1, 1]

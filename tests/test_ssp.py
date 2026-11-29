@@ -279,8 +279,9 @@ def test_readme_search_count_is_what_ssp_violation_prints(stem):
     assert tried == len(states) * 10
     readme = " ".join((ROOT / "README.md").read_text().split("### SSP time stepping", 1)[1]
                       .split("\n## ", 1)[0].split())
+    assert len(set(states)) == len(states)
     assert (f"`ssp_violation` tried {tried} (state, ν) pairs ({len(states)} periodic rational states from the "
-            f"candidate list, {len(set(states))} of them distinct, 10 values of ν ≤ 1/2)") in readme
+            "candidate list, all distinct, 10 values of ν ≤ 1/2)") in readme
     assert "9,000" not in readme
     # the three-cell example of test_rk4_upwind_three_cells_... as the README states it
     assert "the third stage is (3/4, −1/4, 1/2), with a negative cell, and the new step is (3/8, 1/4, 3/8)" in readme

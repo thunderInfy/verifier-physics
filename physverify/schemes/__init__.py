@@ -45,7 +45,7 @@ def undefined(spec: dict) -> list[str]:
     for k, v in spec.get("params", {}).items():
         try:
             params[k] = lit(Fraction(v))
-        except (ValueError, ZeroDivisionError) as ex:
+        except (ValueError, ZeroDivisionError, TypeError) as ex:      # TypeError: a list, a dict, null
             out.append(f"params.{k}: {v!r} is not a number ({ex})")
 
     def walk(x, where):

@@ -331,6 +331,11 @@ def test_a_scheme_spec_with_such_an_expression_is_not_judged_at_all(capsys, tmp_
     assert schemes.undefined(_set(adv, FLUX, adv["scheme"]["numerical_flux"] + " + uL/(a - 1)")) == [
         "scheme.numerical_flux: division by 0: (uL / (1 - 1)) divides by an expression that is identically zero"]
     assert [w.split(":")[0] for w in schemes.undefined({**adv, "params": {"a": "1/0"}})] == ["params.a"]
+    for bad in ([1, 2], {"value": "1"}, None):               # a param that is no number at all: reported, no crash
+        (why,) = schemes.undefined({**adv, "params": {"a": bad}})
+        assert why.startswith(f"params.a: {bad!r} is not a number (")
+        (row,) = schemes.check({**adv, "params": {"a": bad}})["checks"]
+        assert (row["check"], row["status"]) == ("defined", "UNKNOWN") and row["detail"] == why
     cls = _json("benchmark/classes/monotone-flux-class.json")
     why = schemes.undefined(_set(cls, ("claims", "tvd_monotone_class", "conditions", 0), "a_lo >= 0/(L1 - L1)"))
     assert len(why) == 1 and why[0].startswith("claims.tvd_monotone_class.conditions[0]: division by 0: (0 / (L1 - L1))")

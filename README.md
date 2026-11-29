@@ -1936,8 +1936,12 @@ replay states `TVD H` itself for every lam in the claimed range and proves it th
 `Scheme.tvd_of_incremental`, which is `harten_tvd_of_form` on `ZMod (k + 1)`, with the certificate's
 C and D (`lean_planner.harten_proof`). Replayed so far (`tests/test_lean.py -k harten`): minmod in Sweby
 form, Harten's Q(x) = x^2 + 1/4 scheme (`harten_1982_highres:05`, C, D > 0), first-order Lax-Friedrichs.
-Superbee's TVD theorem is stated but does not replay (rejected in the full pass; alone it did not finish
-in 20 minutes), so superbee keeps the per-cell label of its sign-cell theorems.
+Superbee is not in that test. For it we have a stored measurement, not a replay in the suite: the Lean
+store for main (`papers/scheme-claims/lean_measured_*.json`, the file `paper_numbers.MAIN_STORE` names; its
+records are those of the run at 991f974, carried since without a re-run) has, under
+`schemes/limiters/advection-superbee.json`, "TVD through Harten's lemma: 2 theorems accepted; cells: 100
+theorems accepted" for `tvd_harten` (the TVD theorem itself accepted in 110.53 s, standard axioms), and the
+label of `tvd_under_cfl` there is `proven (Lean)`.
 That theorem states TVD only, so it labels `tvd_under_cfl` and `correct_shock_speed` (whose row uses
 TVD) and not `local_max_principle_under_cfl`, which keeps the cell label where the sign-cell
 certificate also holds and replays, and is exact Python otherwise. `tvd_under_cfl` still has no
@@ -2027,8 +2031,8 @@ polynomial matters, and RK4's is positive here. That verdict is about the new st
 with upwind and RK4 at ν = 1 on three periodic cells, from u = (0, 0, 1) the third stage is
 (3/4, −1/4, 1/2), with a negative cell, and the new step is (3/8, 1/4, 3/8), with none. With
 MUSCL-minmod (nonlinear), RK4 and the negative-coefficient method stay UNKNOWN. For each of the two,
-`ssp_violation` tried 750 (state, ν) pairs (75 periodic rational states from the candidate list, 73 of
-them distinct, 10 values of ν ≤ 1/2) and found no TVD violation in one step, so the verifier has no
+`ssp_violation` tried 730 (state, ν) pairs (73 periodic rational states from the candidate list, all
+distinct, 10 values of ν ≤ 1/2) and found no TVD violation in one step, so the verifier has no
 concrete scheme-level witness for a non-SSP method. The verdicts are exact Python. The Lean theorem
 is the class statement behind the `ssp` check, not the claim itself, and no Lean theorem covers the
 `ssp_linear` route; the instances (C, the forward-Euler certificate) are not replayed in Lean yet.

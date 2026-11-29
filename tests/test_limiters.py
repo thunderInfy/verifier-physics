@@ -140,6 +140,46 @@ def test_overlap_check_catches_disagreeing_cells():
     assert L._agree(c1, c3) is True                        # |x| written as x and -x: equal on x = 0
 
 
+def test_overlap_disagreement_as_tvd_harten_prints_it(monkeypatch):
+    """Pins behaviour, does not endorse it. If two sign cells of the update disagreed on their overlap
+    (`_agree` False inside `_cells`; forced here, no committed scheme does it), the sign-cell certificate
+    of `tvd_harten` is UNKNOWN with the message "a bug in the sign-cell split". The check as a whole is
+    still VERIFIED for minmod, through the second certificate (general C, D read off the flux, harten.py),
+    which splits the interface flux itself and does not use `limiters._cells`. The disagreement is then
+    printed only as the witness line "cells (upwind split)", under a VERIFIED verdict."""
+    from physverify.schemes import render
+    spec = load(S / "advection-minmod.json")
+    monkeypatch.setattr(L, "_agree", lambda c1, c2: False)
+    monkeypatch.setattr(L, "_CACHE", {})        # an empty cache for this test; the session's is put back after
+    with pytest.raises(P.Undecided, match="disagree where they overlap: a bug in the sign-cell split"):
+        L._cells(checks.update(spec))
+    cells_only = L._tvd_cells(spec, Fr(0), Fr(1))
+    assert cells_only["status"] == checks.UNKNOWN
+    assert cells_only["detail"].startswith("cells [") and cells_only["detail"].endswith(
+        "disagree where they overlap: a bug in the sign-cell split")
+    r = L.tvd_harten(spec)
+    assert r["status"] == checks.VERIFIED
+    assert r["detail"] == ("Harten's form with general C, D read off the flux (upwind split, A(nu) = 0, "
+                           "B(nu) = nu + -nu^2): every condition decided exactly on [0, 1]")
+    assert r["witness"]["cells (upwind split)"] == cells_only["detail"]
+    assert r["witness"]["incremental_form"]["verified"] is True
+    lines = render(spec, {"checks": [r], "claims": []}).split("\n")
+    assert lines[1].startswith("- [VERIFIED] (tvd_harten")
+    assert lines[2] == "    " + r["detail"]
+    assert "    cells (upwind split): " + cells_only["detail"] in lines
+
+
+def test_tv_search_candidates_are_pairwise_distinct(reports):
+    """The candidate states of the TV-increase search (also used by `max_principle_violation` and
+    `ssp.ssp_violation`) are pairwise distinct, so the count a failed search prints counts no (state, nu)
+    pair twice: 73 states, and for minmod and superbee on [0, 1] 8 values of nu, 584 pairs."""
+    states = [tuple(data) for data in L._candidates()]
+    assert len(states) == len(set(states)) == 73
+    for n in ("advection-minmod", "advection-superbee"):
+        assert raw(reports[n], "tv_increase")["detail"] == \
+            f"no TV increase among {8 * len(states)} (state, nu) pairs; a failed search proves nothing"
+
+
 # ---------------------------------------------------------------- five-point stencils elsewhere
 
 def test_three_point_specs_are_untouched_by_the_wide_stencil():
