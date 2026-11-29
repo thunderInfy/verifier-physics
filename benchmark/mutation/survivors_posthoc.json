@@ -1,18 +1,90 @@
 {
+ "physverify/cellaverage.py:167:33:const_plus1": {
+  "class": "hole",
+  "kind": "lost verdict",
+  "why": "The row length is read from the second row, which does not exist when a single row is given, so the construction of a counterexample raises IndexError whenever exactly one hypothesis is kept. Run: cell_average_max_principle at degree 1 with the cell average as the only hypothesis and the edge value p(1/2) as the update: REFUTED in the original (p = 1/2 + 3y has average 1/2 and edge value 2); in the mutant the IndexError leaves check_claim. With two hypotheses both agree.",
+  "batch": 2,
+  "line_on_main": 167,
+  "ran": true,
+  "slug": "cellaverage-167-const_plus1",
+  "test_file": "test_scaling_limiter.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[cellaverage-167-const_plus1]",
+  "closed_since": "tests/test_scaling_limiter.py::test_mutation_one_hypothesis_with_the_update_outside_its_span_is_refuted"
+ },
  "physverify/cellaverage.py:289:44:bool_and_or": {
   "class": "equivalent",
   "kind": "nothing observable changes",
   "why": "The condition is a self-check on a counterexample the function has just built; by construction both conjuncts hold (the kept weights lie in [0, 1] and the value is outside), so `and` and `or` agree. Argued by reading, not run."
+ },
+ "physverify/cellaverage.py:355:21:const_plus1": {
+  "class": "hole",
+  "kind": "no verdict changes, but the output states something false or a command misbehaves",
+  "why": "Never executed by a test: the module's command-line entry point. Both counters start at 1, so a run in which every verdict is as expected prints '1 not as expected, 1 unsure expectations differ' and exits 1. No checker verdict changes; the command's result does. Run: main on one file with one claim whose expectation agrees: exit code 0 and '0 not as expected, 0 unsure' in the original, exit code 1 and '1 not as expected, 1 unsure' in the mutant.",
+  "batch": 2,
+  "line_on_main": 355,
+  "ran": true,
+  "slug": "cellaverage-355-const_plus1",
+  "test_file": "test_cellaverage.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[cellaverage-355-const_plus1]",
+  "closed_since": "tests/test_cellaverage.py::test_mutation_command_counts_mismatches_and_sets_the_exit_code"
+ },
+ "physverify/cellaverage.py:366:27:const_minus1": {
+  "class": "hole",
+  "kind": "no verdict changes, but the output states something false or a command misbehaves",
+  "why": "Never executed by a test: the module's command-line entry point. A run without a mismatch returns -1 where it returned 0 (exit status 255 for the caller). No checker verdict changes; the command's result does. Run: main on one file whose expectation agrees returns 0 in the original and -1 in the mutant.",
+  "batch": 2,
+  "line_on_main": 366,
+  "ran": true,
+  "slug": "cellaverage-366-const_minus1",
+  "test_file": "test_cellaverage.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[cellaverage-366-const_minus1]",
+  "closed_since": "tests/test_cellaverage.py::test_mutation_command_counts_mismatches_and_sets_the_exit_code"
+ },
+ "physverify/cellaverage.py:366:27:const_plus1": {
+  "class": "hole",
+  "kind": "no verdict changes, but the output states something false or a command misbehaves",
+  "why": "Never executed by a test: the module's command-line entry point. The exit code is 1 whether or not a verdict differs from its expectation. No checker verdict changes; the command's result does. Run: main on one file whose expectation agrees returns 0 in the original and 1 in the mutant.",
+  "batch": 2,
+  "line_on_main": 366,
+  "ran": true,
+  "slug": "cellaverage-366-const_plus1",
+  "test_file": "test_cellaverage.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[cellaverage-366-const_plus1]",
+  "closed_since": "tests/test_cellaverage.py::test_mutation_command_counts_mismatches_and_sets_the_exit_code"
  },
  "physverify/eno.py:109:22:const_plus1": {
   "class": "equivalent",
   "kind": "nothing observable changes",
   "why": "The constant only scales a homogeneous constraint (right-hand side 0) by 2; every consumer first normalises a constraint by its first non-zero entry, so the same constraint results."
  },
+ "physverify/eno.py:279:57:bool_and_or": {
+  "class": "hole",
+  "kind": "wrong verdict",
+  "why": "The validation of a fixed selection reads `A and B or C`: a dict with keys besides 'fixed' is accepted and read as its 'fixed' entry, and a shift that is not an integer is no longer rejected. Run: order 2 with selection {'fixed': 1, 'typo': 0} is UNKNOWN (bad spec) in the original for both claim kinds and is decided by the mutant (REFUTED, as for {'fixed': 1}); with {'fixed': 1.0} the original says bad spec and the mutant raises a TypeError that leaves check_claim.",
+  "batch": 2,
+  "line_on_main": 279,
+  "ran": true,
+  "slug": "eno-279-bool_and_or",
+  "test_file": "test_eno.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[eno-279-bool_and_or]",
+  "closed_since": "tests/test_eno.py::test_mutation_fixed_selection_with_another_key_or_a_non_integer_shift_is_a_bad_spec"
+ },
  "physverify/eno.py:64:41:arith_sub_add": {
   "class": "equivalent",
   "kind": "nothing observable changes",
   "why": "b - j and b + j have the same parity, so (-1) ** (b + j) is the same sign; for a negative exponent Python gives the float 1.0 or -1.0 and the product converts to the same Fraction."
+ },
+ "physverify/limiter.py:164:30:bool_or_and": {
+  "class": "hole",
+  "kind": "wrong verdict",
+  "why": "The validation of the degree is switched off for negative integers and for non-integer numbers. Run: degree -1 with extrema over the cell is UNKNOWN (bad spec) in the original for every claim; the mutant gives VERIFIED for limiter_keeps_average and for limiter_bounds on the cell, and VERIFIED for limiter_bounds also with degree 1.0 and 1.5. (The existing bad-spec test asks only the accuracy claim, where the mutant fails later and still says UNKNOWN.)",
+  "batch": 2,
+  "line_on_main": 164,
+  "ran": true,
+  "slug": "limiter-164-bool_or_and",
+  "test_file": "test_scaling_limiter.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[limiter-164-bool_or_and]",
+  "closed_since": "tests/test_scaling_limiter.py::test_mutation_negative_or_non_integer_degree_is_a_bad_spec"
  },
  "physverify/limiter.py:167:17:bool_or_and": {
   "class": "hole",
@@ -22,6 +94,18 @@
   "test_file": "test_scaling_limiter.py",
   "test": "tests/test_mutation_holes.py::test_closed_hole[limiter-167-bool_or_and]",
   "closed_since": "tests/test_scaling_limiter.py::test_mutation_unknown_or_missing_theta_term_is_a_bad_spec"
+ },
+ "physverify/limiter.py:201:56:const_minus1": {
+  "class": "hole",
+  "kind": "lost verdict",
+  "why": "The trial polynomial -(y + 1/3)^2 of the refutation search is replaced by a second copy of -y^2. Run: degree 2 (and 3), extrema over {-1/2, -1/4, 0, 1/4, 1/2}, bounds claimed at the point -1/3 (also at -3/8): REFUTED in the original, UNKNOWN in the mutant; over 36025 claims of a wider grid, 12 outputs differ, all bounds claimed at -1/3. A found refutation is still exact. Same witness as the hole at column 59 of this line.",
+  "batch": 2,
+  "line_on_main": 201,
+  "ran": true,
+  "slug": "limiter-201-56-const_minus1",
+  "test_file": "test_scaling_limiter.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[limiter-201-56-const_minus1]",
+  "closed_since": "tests/test_scaling_limiter.py::test_mutation_bounds_at_minus_one_third_between_extrema_points_are_refuted"
  },
  "physverify/limiter.py:201:59:const_minus1": {
   "class": "hole",
@@ -36,6 +120,14 @@
   "class": "equivalent",
   "kind": "nothing observable changes",
   "why": "The trial bound 0 is dropped from a set that regains it through the average or an extremum for every trial polynomial where it matters. Argued by cases; a differential run over 480 specs (degrees 0 to 3, six extrema sets, five point sets, four term lists, all claim kinds) gave identical outputs. Medium confidence."
+ },
+ "physverify/limiter.py:211:65:const_minus1": {
+  "class": "equivalent",
+  "kind": "same verdict on every input; only a message, a count or the choice among valid witnesses changes",
+  "why": "The trial bound -1/2 is dropped from the fixed values (it becomes a second -1); it returns for a trial polynomial only as one of its own values, their halves or doubles. Where it does not, the search takes another pair of bounds for the same polynomial. Run: 36025 claims (degrees 0 to 3, 15 extrema sets, 6 term lists, 4 centres, all claim kinds and 11 choices of `on`): 55 outputs differ; the ten that were looked at are REFUTED in both with another valid witness (m = -1/4, M = 1 where the original has m = -1/2, M = 2); a second run over 2592 of those claims (degrees 1 to 3, centre at the average, bounds and accuracy), comparing verdicts only, gave the same verdict everywhere. The other 45 differing outputs of the first run were not read. Medium confidence.",
+  "batch": 2,
+  "line_on_main": 211,
+  "ran": true
  },
  "physverify/limiter.py:264:12:const_plus1": {
   "class": "hole",
@@ -55,6 +147,54 @@
   "test": "tests/test_mutation_holes.py::test_closed_hole[limiter-415-const_minus1]",
   "closed_since": "tests/test_scaling_limiter.py::test_mutation_accuracy_with_two_extrema_points_and_no_term_one_is_refuted"
  },
+ "physverify/limiter.py:419:23:const_plus1": {
+  "class": "equivalent",
+  "kind": "nothing observable changes",
+  "why": "The loop runs once more, with j = k + 1; for that j the unit vector e has no entry 1, so v = 0, its average is 0 and the iteration is skipped (and it is reached only when no earlier j ended the loop). Argued by reading, not run.",
+  "batch": 2,
+  "line_on_main": 419,
+  "ran": false
+ },
+ "physverify/limiter.py:420:54:const_plus1": {
+  "class": "equivalent",
+  "kind": "nothing observable changes",
+  "why": "The unit vector e gets one more entry, always 0; every use pairs e with a vector of length k + 1 through zip, which ignores the extra entry. Argued by reading, not run.",
+  "batch": 2,
+  "line_on_main": 420,
+  "ran": false
+ },
+ "physverify/limiter.py:497:53:const_minus1": {
+  "class": "hole",
+  "kind": "no verdict changes, but the output states something false or a command misbehaves",
+  "why": "Never executed by a test: the module's command-line entry point. Called without an argument list it reads the program name as the first spec file. No checker verdict changes; the command fails. Run: main() with sys.argv = [program, one spec file] prints one row and returns 0 in the original; the mutant raises FileNotFoundError on the program name (with a real script path it would fail to parse the script as JSON).",
+  "batch": 2,
+  "line_on_main": 497,
+  "ran": true,
+  "slug": "limiter-497-const_minus1",
+  "test_file": "test_scaling_limiter.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[limiter-497-const_minus1]",
+  "closed_since": "tests/test_scaling_limiter.py::test_mutation_command_without_an_argument_list_reads_the_files_of_the_command_line"
+ },
+ "physverify/reconstruction.py:375:31:arith_add_sub": {
+  "class": "equivalent",
+  "kind": "nothing observable changes",
+  "why": "Never executed by a test, but reachable (eps + beta_k starting more than 8 orders up, e.g. WENO3 at a critical point with n_cp = 4 and eps = 0). The exception then asks for a cap below the current one, and the handler raises the cap by L per round until it suffices, where the original jumps there at once; the series are computed to a cap that gives the same jet order K = (cap - 1) // L, and the 'no non-zero term' limit is a multiple of L, so it is crossed by both or by neither. Run: 56 claims (WENO3-JS, WENO5-JS, WENO5-Z; n_cp 3 to 5; eps 0, dx^(19/2), dx^(25/3), dx^9; p 1 and 3; both forms), the raise reached 36 times in the original: identical results, only the caps asked for differ (more rounds).",
+  "batch": 2,
+  "line_on_main": 375,
+  "ran": true
+ },
+ "physverify/reconstruction.py:589:77:cmp_lt_le": {
+  "class": "hole",
+  "kind": "wrong verdict (possible by reading; no input found that shows it)",
+  "why": "The sign branches tried for a refutation include those whose error order is exactly p. Branches of order below p sort first, so the mutant differs only when no rational jet is found for any of them and one is found for a branch of order exactly p: the original then answers UNKNOWN and the mutant REFUTED with the reason 'p < p', which is false. Run: 656 claims on WENO-Z with an odd power (the only case with sign branches; three choices of tau, power 1 and 3, a three-point variant; n_cp 0 to 3; four eps scalings; both forms; p 0 to 7): identical outputs; in all of them every sign branch has the same order and a jet is always found. NO input was found on which the verdict changes, so the wrong verdict is not demonstrated.",
+  "batch": 2,
+  "line_on_main": 589,
+  "ran": true,
+  "slug": "reconstruction-589-cmp_lt_le",
+  "test_file": "test_reconstruction_zm.py",
+  "test": "tests/test_mutation_holes.py::test_hole[reconstruction-589-cmp_lt_le]",
+  "open_because": "No honest fast test exists: no input was found on which the mutant differs (it needs a reconstruction whose sign branches have different error orders, and none of the 656 claims run has one), so there is no witness to pin."
+ },
  "physverify/reconstruction.py:727:58:bool_or_and": {
   "class": "hole",
   "kind": "no verdict changes, but the output states something false or a command misbehaves",
@@ -62,6 +202,30 @@
   "slug": "reconstruction-727-bool_or_and",
   "test_file": "test_reconstruction.py",
   "test": "tests/test_mutation_holes.py::test_closed_hole[reconstruction-727-bool_or_and]",
+  "closed_since": "tests/test_reconstruction.py::test_mutation_command_checks_the_files_it_is_given_and_counts_the_mismatches"
+ },
+ "physverify/reconstruction.py:738:22:bool_not_drop": {
+  "class": "hole",
+  "kind": "no verdict changes, but the output states something false or a command misbehaves",
+  "why": "Never executed by a test at the run's commit: the module's command-line entry point. The count of unsure expectations that differ counts instead the unsure expectations that agree. No checker verdict changes; the number the command prints is false. Run: main on a file whose one claim differs from an expectation marked unsure prints '0 not as expected, 1 unsure expectations differ' in the original and '0 unsure' in the mutant; with an agreeing unsure expectation it is the other way round.",
+  "batch": 2,
+  "line_on_main": 738,
+  "ran": true,
+  "slug": "reconstruction-738-bool_not_drop",
+  "test_file": "test_reconstruction.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[reconstruction-738-bool_not_drop]",
+  "closed_since": "tests/test_reconstruction.py::test_mutation_command_checks_the_files_it_is_given_and_counts_the_mismatches"
+ },
+ "physverify/reconstruction.py:744:11:const_minus1": {
+  "class": "hole",
+  "kind": "no verdict changes, but the output states something false or a command misbehaves",
+  "why": "Never executed by a test at the run's commit: the module's command-line entry point. The exit code is 0 also when a verdict differs from its expectation. No checker verdict changes; the command's result does. Run: main on a file with one wrong expectation returns 1 in the original and 0 in the mutant.",
+  "batch": 2,
+  "line_on_main": 744,
+  "ran": true,
+  "slug": "reconstruction-744-const_minus1",
+  "test_file": "test_reconstruction.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[reconstruction-744-const_minus1]",
   "closed_since": "tests/test_reconstruction.py::test_mutation_command_checks_the_files_it_is_given_and_counts_the_mismatches"
  },
  "physverify/schemes/checks.py:145:14:arith_add_sub": {
@@ -546,6 +710,22 @@
   "test": "tests/test_mutation_holes.py::test_closed_hole[limiters-996-bool_or_and]",
   "closed_since": "tests/test_mono5.py::test_mutation_bisection_in_nu_stops_at_its_depth_bound"
  },
+ "physverify/schemes/poly.py:180:52:const_minus1": {
+  "class": "equivalent",
+  "kind": "nothing observable changes",
+  "why": "A sqrt node has exactly one argument, so a[-1] is a[0]. Run: normal forms, substitutions and values of 28 expressions with square roots under three sets of positive variables: identical outputs.",
+  "batch": 2,
+  "line_on_main": 180,
+  "ran": true
+ },
+ "physverify/schemes/poly.py:89:29:cmp_ge_le": {
+  "class": "equivalent",
+  "kind": "nothing observable changes",
+  "why": "A square-root atom is stored with exponent 1 only (it is created with 1, products reduce an exponent 2 at once, and division by a square root is refused), so the exponent k of a product is 1 or 2. For k = 2 both conditions hold; for k = 1 the mutant multiplies by the zeroth power, 1, and keeps the exponent 1 % 2 = 1. Run: normal forms, substitutions and values of 28 expressions with square roots and their powers up to 7: identical outputs.",
+  "batch": 2,
+  "line_on_main": 89,
+  "ran": true
+ },
  "physverify/schemes/ssp.py:255:21:cmp_lt_le": {
   "class": "hole",
   "kind": "lost verdict",
@@ -698,6 +878,14 @@
   "why": "The outer range starts at 0 instead of 1, and for i = 0 the inner range(i) is empty, so the list of names is the same. Run: names(s) for s = 1, 2, 3 and 242 class specs gave identical outputs.",
   "batch": 2,
   "line_on_main": 52,
+  "ran": true
+ },
+ "physverify/schemes/univariate.py:72:51:const_plus1": {
+  "class": "equivalent",
+  "kind": "nothing observable changes",
+  "why": "When the dividend has lower degree than the divisor the quotient list starts as [0] instead of []; the loop does not run and trim returns [] for both. Otherwise the length is at least 1 already. Run: divmod_ and gcd on all 116281 pairs of 341 polynomials of degree up to 3 (zero included): identical results.",
+  "batch": 2,
+  "line_on_main": 72,
   "ran": true
  }
 }

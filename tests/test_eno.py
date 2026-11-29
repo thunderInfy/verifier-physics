@@ -74,3 +74,24 @@ def test_sup_ratios():
 def test_order_four_is_not_attempted():
     out = eno.check_claim({"order": 4, "selection": "eno"}, {"claim": "eno_sign_property"})
     assert out["verdict"] == "UNKNOWN"
+
+
+# ---- exact witnesses for holes found in the second batch of the mutation run's survivors
+# (benchmark/mutation/survivors_posthoc.json, post hoc)
+
+
+def test_mutation_fixed_selection_with_another_key_or_a_non_integer_shift_is_a_bad_spec():
+    """Exact witness for a hole of the mutation run (post hoc, second batch). The selection is "eno" or
+    {"fixed": r} with r an integer (the spec format): a dict with a further key, or a shift that is not an
+    integer, names no reconstruction, so no claim about it has a verdict: UNKNOWN, bad spec. In particular
+    {"fixed": 1, "typo": 0} must not be read as {"fixed": 1}. Expected value: from the spec format, not from a
+    run. That {"fixed": 1} at order 2 is decided, and REFUTED, is derived by hand: both cells use their left
+    neighbour, so the two values at x_{i+1/2} are (3 w_i - w_{i-1})/2 and (w_i + w_{i+1})/2, their difference
+    is +-(w_{i+1} - 2 w_i + w_{i-1})/2, and with w_i = 0, w_{i+1} = 1 it is +-(1 + w_{i-1})/2, of either sign
+    (w_{i-1} = 3 or -3) while w_{i+1} - w_i = 1 > 0: the sign property fails."""
+    from physverify import eno
+    claim = {"claim": "eno_sign_property"}
+    for sel in ({"fixed": 1, "typo": 0}, {"fixed": 1.0}, {"fixed": "1"}):
+        r = eno.check_claim({"order": 2, "selection": sel}, claim)
+        assert r == {"verdict": "UNKNOWN", "reason": "bad spec: selection is 'eno' or {'fixed': r}"}, sel
+    assert eno.check_claim({"order": 2, "selection": {"fixed": 1}}, claim)["verdict"] == "REFUTED"

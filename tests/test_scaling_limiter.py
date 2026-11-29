@@ -232,3 +232,57 @@ def test_mutation_accuracy_with_two_extrema_points_and_no_term_one_is_refuted():
     assert abs(ev(scaled, H) + shift - ev(p, H)) == H
     r = LIM.check_claim(rec, {"claim": "limiter_accuracy"})
     assert r["verdict"] == "REFUTED" and r["witness"]["overshoot"] == "0" and F(r["witness"]["theta"]) != 1
+
+
+# ---- exact witnesses for holes found in the second batch of the mutation run's survivors
+# (benchmark/mutation/survivors_posthoc.json, post hoc)
+
+
+def test_mutation_one_hypothesis_with_the_update_outside_its_span_is_refuted():
+    """Exact witness for a hole of the mutation run (benchmark/mutation/survivors_posthoc.json, post hoc, second
+    batch): cell_average_max_principle with a single hypothesis. Degree 1 on one cell, p(y) = c0 + c1 y; the
+    hypothesis is the cell average a = c0 and the update is the edge value b = p(1/2) = c0 + c1/2. Derived by
+    hand: p = 1/2 + 3y has a = 1/2 in [0, 1] and b = 1/2 + 3/2 = 2 > 1, so the claim is false for every lam:
+    REFUTED. The datum the checker returns is re-evaluated here with the same two formulas (it need not be the
+    one above), not compared with a stored output."""
+    from fractions import Fraction as F
+    from physverify import cellaverage
+    rec = {"degree": 1, "values": {"a": [0, "avg"], "b": [0, "1/2"]}, "update": "b", "hypotheses": ["a"]}
+    assert F(1, 2) + F(3) * F(1, 2) == 2
+    r = cellaverage.check_claim(rec, {"claim": "cell_average_max_principle", "lam": ["0", "1"]})
+    assert r["verdict"] == "REFUTED"
+    c0, c1 = (F(term.split("*")[0]) for term in r["polynomials"]["0"].split(" + "))
+    assert 0 <= c0 <= 1 and not 0 <= c0 + c1 / 2 <= 1 and F(r["update_value"]) == c0 + c1 / 2
+
+
+def test_mutation_negative_or_non_integer_degree_is_a_bad_spec():
+    """Exact witness for a hole of the mutation run (post hoc, second batch). The degree is a non-negative
+    integer (the spec format); with -1, -2, 1.0 or 1.5 the spec names no polynomial space, so no claim about it
+    has a verdict: UNKNOWN, bad spec, for every claim kind. In particular not VERIFIED for limiter_keeps_average
+    and limiter_bounds on the cell, whose arguments never look at the degree. Expected value: from the spec
+    format, not from a run."""
+    from physverify import limiter
+    rec = {"theta": ["1", "upper", "lower"], "extrema_over": "cell"}
+    for degree in (-1, -2, 1.0, 1.5):
+        for claim in ({"claim": "limiter_keeps_average"}, {"claim": "limiter_bounds", "on": "cell"}, {"claim": "limiter_accuracy"}):
+            r = limiter.check_claim({**rec, "degree": degree}, claim)
+            assert r == {"verdict": "UNKNOWN", "reason": "bad spec: degree must be a non-negative integer"}, (degree, claim)
+    assert limiter.check_claim({**rec, "degree": 0}, {"claim": "limiter_keeps_average"})["verdict"] == "VERIFIED"
+
+
+def test_mutation_command_without_an_argument_list_reads_the_files_of_the_command_line(tmp_path, monkeypatch, capsys):
+    """Exact witness for a hole of the mutation run in the command-line entry point of physverify/limiter.py
+    (post hoc, second batch; no test ran this `main` before). Called without an argument list, the command checks
+    the files named after the program name on the command line, and not the program name itself. The claim's
+    verdict is derived: with the centre at the average, avg(p~) = c + theta (avg p - c) = avg p, VERIFIED. So one
+    file with that one claim and `expect` VERIFIED gives one row, no mismatch and exit code 0."""
+    import json, sys
+    from physverify import limiter
+    spec = {"reconstruction": {"degree": 0, "theta": ["1", "upper", "lower"], "extrema_over": "cell"},
+            "claims": [{"claim": "limiter_keeps_average", "expect": "VERIFIED"}]}
+    (tmp_path / "one.json").write_text(json.dumps(spec))
+    monkeypatch.setattr(sys, "argv", [str(tmp_path / "the-program-name-is-not-a-spec"), str(tmp_path / "one.json")])
+    assert limiter.main() == 0
+    out = capsys.readouterr().out.splitlines()
+    assert len(out) == 5 and out[2].startswith("| one | limiter_keeps_average") and "| VERIFIED | VERIFIED |" in out[2]
+    assert out[3:] == ["", "0 not as expected, 0 unsure expectations differ"]

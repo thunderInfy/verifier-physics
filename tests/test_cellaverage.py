@@ -98,3 +98,33 @@ def test_bad_specs_are_unknown():
     # not consistent: the update is 2 on constant data
     out = CA.check_claim({**rec, "update": "2*ubar"}, {"lam": ["0", "1"]})
     assert out["verdict"] == "UNKNOWN" and "constant data" in out["reason"]
+
+
+# ---- exact witnesses for holes found in the second batch of the mutation run's survivors
+# (benchmark/mutation/survivors_posthoc.json, post hoc)
+
+
+def test_mutation_command_counts_mismatches_and_sets_the_exit_code(tmp_path, capsys):
+    """Exact witness for three holes of the mutation run in the command-line entry point of
+    physverify/cellaverage.py (post hoc, second batch; no test ran this `main` before). One spec with one claim
+    whose true verdict is REFUTED (derived by hand: degree 1, hypothesis = cell average c0, update = p(1/2) =
+    c0 + c1/2; p = 1/2 + 3y has average 1/2 in [0, 1] and update 2). The expected lines follow from what the
+    command is for, not from a run: `expect` equal to the verdict gives no mismatch and exit code 0; a different
+    `expect` is counted as not as expected and gives exit code 1; a different `expect` marked unsure is counted
+    apart and the exit code stays 0."""
+    import json
+    from physverify import cellaverage
+    rec = {"degree": 1, "values": {"a": [0, "avg"], "b": [0, "1/2"]}, "update": "b", "hypotheses": ["a"]}
+    claim = {"claim": "cell_average_max_principle", "lam": ["0", "1"]}
+    assert cellaverage.check_claim(rec, claim)["verdict"] == "REFUTED"
+
+    def run(name, **extra):
+        (tmp_path / f"{name}.json").write_text(json.dumps({"reconstruction": rec, "claims": [{**claim, **extra}]}))
+        code = cellaverage.main([str(tmp_path / f"{name}.json")])
+        out = capsys.readouterr().out.splitlines()
+        assert len(out) == 5 and out[2].startswith(f"| {name} |") and out[3] == ""
+        return code, out[4]
+
+    assert run("agrees", expect="REFUTED") == (0, "0 not as expected, 0 unsure expectations differ")
+    assert run("differs", expect="VERIFIED") == (1, "1 not as expected, 0 unsure expectations differ")
+    assert run("unsure", expect="VERIFIED", confidence="unsure") == (0, "0 not as expected, 1 unsure expectations differ")
