@@ -171,8 +171,12 @@ KINDS: dict[str, dict] = {
     "ssp_preserves": {
         "gloss": "an explicit Runge-Kutta method with SSP coefficient C keeps a convex property (positivity, TVD, the "
                  "global maximum principle) that the spec's forward-Euler step keeps up to CFL cfl/C",
-        "quantifier": "for every state and every nu = a*dt/dx in [0, cfl]: every stage of the Runge-Kutta step, "
-                      "u^{n+1} included, has the property, given forward Euler has it on [0, cfl/C]",
+        "quantifier": "for every state and every nu = a*dt/dx in [0, cfl]: the new step u^{n+1} of the Runge-Kutta "
+                      "method has the property; intermediate stages may leave the set. Per check: ssp (the class "
+                      "theorem, needs C > 0 and forward Euler having the property on [0, cfl/C]) shows more, every "
+                      "stage and the new step; ssp_linear (linear schemes: the step is R(nu D) u, R the stability "
+                      "polynomial) decides the new step only; ssp_violation searches the new step only. The Lean "
+                      "theorem named here is the sufficient class theorem behind ssp, not the claim itself",
         "layers": ["schemes"], "meaning": "ssp_preserves_meaning",
         "params": {"method": {"schemes": "claims.ssp.method"}, "property": {"schemes": "claims.ssp.property"},
                    "cfl": {"schemes": "claims.ssp.cfl"}}},
