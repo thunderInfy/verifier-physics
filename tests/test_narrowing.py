@@ -164,3 +164,30 @@ def test_mutation_failed_search_states_the_number_of_pairs_it_tried():
     r = ssp.ssp_violation(_ssp_spec("a*uL", "tvd", "1"))
     n = 10 * len(list(limiters._candidates()))
     assert r["status"] == "UNKNOWN" and r["detail"].startswith(f"no violation among {n} (state, nu) pairs")
+
+
+# ---- exact witnesses for holes found in the second batch of the mutation run's survivors
+# (benchmark/mutation/survivors_posthoc.json, post hoc)
+
+
+def test_mutation_ssp_violation_sees_a_maximum_exceeded_when_the_minimum_is_kept():
+    """Pins behaviour (found by the mutation run, post hoc): the violation search for the maximum principle
+    reports a step that exceeds max(u) while staying above min(u). Witness: forward Euler on upwind plus a
+    bump B = 3/2 switched on only where the flux arguments (uLL, uL, uR, uRR) are exactly (0, 1, 2, 0)
+    (Lagrange polynomials on the values -2..2 of the search's states), claimed up to nu = 1/4. Derived by
+    hand at nu = 1/4 (the first nu tried) on u = [0, 0, 0, 0, 1, 2]: the upwind step gives
+    [1/2, 0, 0, 0, 3/4, 7/4]; the bump sits at the interface between cells 4 and 5, so cell 4 loses
+    nu*B = 3/8 and cell 5 gains 3/8: v = [1/2, 0, 0, 0, 3/8, 17/8]. Its range [0, 17/8] leaves [0, 2] at the
+    top only. The states tried before it have no such interface, and upwind keeps the range there."""
+    from physverify.schemes import ssp
+    delta = lambda x, c: "*".join(f"({x} - ({k}))/({c - k})" for k in range(-2, 3) if k != c)
+    bump = "*".join(f"({delta(x, c)})" for x, c in (("uLL", 0), ("uL", 1), ("uR", 2), ("uRR", 0)))
+    spec = {"name": "upwind with a bump on one stencil pattern", "pde": {"flux": "a*u"}, "params": {"a": "1"},
+            "scheme": {"numerical_flux": f"a*uL + 3/2*{bump}"},
+            "claims": {"ssp": {"method": "forward_euler", "property": "max_principle", "cfl": "1/4"}}}
+    r = ssp.ssp_violation(spec)
+    assert r["status"] == "REFUTED"
+    w = r["witness"]
+    assert (w["periodic state u^n"], w["nu"]) == (["0", "0", "0", "0", "1", "2"], "1/4")
+    assert w["u^{n+1}"] == ["1/2", "0", "0", "0", "3/8", "17/8"]
+    assert "leaves [0, 2]: its range is [0, 17/8]" in r["detail"]

@@ -259,3 +259,25 @@ def test_small_cfl_row():
     assert "max norm included" in row[2] and "eigenvectors" in row[2]
     nonlinear = _spec("burgers-lax-friedrichs")
     assert linear.von_neumann_small_cfl(nonlinear)["status"] == checks.NOT_APPLICABLE
+
+
+# ---- exact witnesses for holes found in the second batch of the mutation run's survivors
+# (benchmark/mutation/survivors_posthoc.json, post hoc)
+
+
+def test_mutation_entropy_production_only_near_lam_one_is_found():
+    """f = u with the entropy pair (u^2/2, u^2/2): v = u, psi = v f - q = u^2/2, so F* = [psi]/[v] = (uL + uR)/2.
+    The flux F = F* - d (uR - uL) with d = (lam - 1)^2 + uL^2 - 1/100 gives Q = -[v](F - F*) = d (uR - uL)^2,
+    and d < 0 exactly on the disc (lam - 1)^2 + uL^2 < 1/100: at lam = 1, uL = 0, uR = 1, Q = -1/100. So the
+    claim is REFUTED, and only by a point with lam within 1/10 of 1 and |uL| < 1/10. Derived by hand; the
+    reported point is replayed against d (uR - uL)^2."""
+    from fractions import Fraction
+    from physverify.schemes import checks
+    spec = {"name": "t", "pde": {"flux": "u"},
+            "scheme": {"numerical_flux": "(uL + uR)/2 - ((lam - 1)^2 + uL^2 - 1/100)*(uR - uL)"},
+            "claims": {"entropy_stability": {"eta": "u^2/2", "q": "u^2/2"}}}
+    r = checks.entropy_stability(spec)
+    assert r["status"] == checks.REFUTED
+    ce = r["witness"]["counterexample"]
+    uL, uR, lam = (Fraction(ce["point"][k]) for k in ("uL", "uR", "lam"))
+    assert Fraction(ce["Q"]) == ((lam - 1) ** 2 + uL ** 2 - Fraction(1, 100)) * (uR - uL) ** 2 < 0

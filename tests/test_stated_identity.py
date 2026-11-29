@@ -110,3 +110,51 @@ def test_mutation_stated_total_change_has_the_right_sign():
     assert r["status"] == checks.REFUTED
     total = Fraction(w["lam"]) * sum(Fraction(x) for x in w["state"])
     assert Fraction(w["sum_change"]) == total != 0 and f"total changes by {total} " in r["detail"]
+
+
+# ---- exact witnesses for holes found in the second batch of the mutation run's survivors
+# (benchmark/mutation/survivors_posthoc.json, post hoc)
+
+
+def test_mutation_wide_update_that_does_not_telescope_is_refuted():
+    """u_i^{n+1} = u_i + lam*u_{i-2} reads the five-point stencil and is not in flux form: summed over a periodic
+    grid the change is lam * sum_i u_i (each u_i appears once as u_{i-2}), e.g. 1 for the state (1, 0, 0) at
+    lam = 1. So conservation is REFUTED. Derived by hand, not read off the code; the reported witness is
+    replayed against the same formula."""
+    from fractions import Fraction
+    from physverify.schemes import checks
+    r = checks.conservation({"name": "t", "pde": {"flux": "u"}, "scheme": {"update": "u0 + lam*um2"}})
+    assert r["status"] == checks.REFUTED
+    w = r["witness"]
+    assert Fraction(w["sum_change"]) == Fraction(w["lam"]) * sum(Fraction(s) for s in w["state"]) != 0
+
+
+def test_mutation_consistency_search_never_divides_by_lam_zero():
+    """F(uL, uR) = uL + prod_c (uL - c) / lam against f(u) = u: F(u, u) - f(u) = prod_c (u - c) / lam, which is
+    not the zero function (at u = 0, lam = 1 it is the product of the eleven non-zero numbers -c), so the scheme
+    is inconsistent and the verdict is REFUTED. Derived by hand. The roots c are chosen so that a search whose
+    random points may have lam = 0 meets such a point before any point where the residual is non-zero, and
+    divides by zero there; the reported point is replayed against the formula."""
+    from fractions import Fraction
+    from physverify.schemes import checks
+    roots = [Fraction(x) for x in ("-9/2", "-5/2", "-2", "-1", "-1/4", "1", "5/4", "3/2", "8/3", "3", "8")]
+    flux = "uL + " + "*".join(f"(uL - ({c}))" for c in roots) + "/lam"
+    r = checks.consistency({"name": "t", "pde": {"flux": "u"}, "scheme": {"numerical_flux": flux}})
+    assert r["status"] == checks.REFUTED
+    u, lam = Fraction(r["witness"]["point"]["u"]), Fraction(r["witness"]["point"]["lam"])
+    value = Fraction(1)
+    for c in roots:
+        value *= u - c
+    assert lam != 0 and Fraction(r["witness"]["residual_value"]) == value / lam != 0
+
+
+def test_mutation_a_float_study_never_gives_an_exact_verdict():
+    """The claims table fixes the strength of each check itself and does not take it from the check's result:
+    entropy_rarefaction is a finite-grid float study, so whatever status a result of that check carries, the
+    claim it bears on can at most be REFUTED_EMPIRICALLY. Derived from the table's rule, not from the code's
+    output. (The check itself never returns REFUTED; the result here is made by hand.)"""
+    from physverify.schemes import claims as C
+    forged = [{"check": "entropy_rarefaction", "status": "REFUTED", "guarantee": "exact"}]
+    v = C.judge_one("selects_entropy_solution", forged)
+    assert (v["verdict"], v["guarantee"]) == (C.REFUTED_EMPIRICALLY, C.EMPIRICAL)
+    assert C.strength("entropy_rarefaction", "VERIFIED") == C.EMPIRICAL

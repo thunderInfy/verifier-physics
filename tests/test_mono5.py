@@ -231,3 +231,65 @@ def test_mutation_bisection_in_nu_stops_at_its_depth_bound():
     assert all(coeffs == [(a - Fr(1, 32)) ** 2, (a - Fr(1, 32)) * (b - Fr(1, 32)), (b - Fr(1, 32)) ** 2] for a, b, coeffs in pieces)
     assert L.nonneg_in_nu(sq(Fr(1, 64)), Fr(0), Fr(1)) is None
     assert L.nonneg_in_nu([Fr(-1)], Fr(0), Fr(1)) is None and L.nonneg_in_nu([Fr(0), Fr(1), Fr(-1)], Fr(0), Fr(1)) is not None
+
+
+# ---- exact witnesses for holes found in the second batch of the mutation run's survivors
+# (benchmark/mutation/survivors_posthoc.json, post hoc)
+
+
+def test_mutation_monotone_search_stays_inside_the_cfl_region():
+    """H = 3 um1 + up1 + u0 (2 - lam^2 um1^2) for Burgers' flux, CFL bound lam |u| <= 1. With w = lam u in [-1, 1]:
+    dH/dum1 = 3 - 2 w_0 w_m1 >= 1, dH/du0 = 2 - w_m1^2 >= 1, dH/dup1 = 1, so H is monotone on the region and
+    REFUTED would be a wrong verdict (derived by hand). Outside the region it is not: at lam = 1, u0 = 3,
+    dH/dum1 = 3 - 6 um1 < 0 for um1 > 1/2, so a search that leaves the box finds a decrease. The checker has no
+    certificate for these partials and answers UNKNOWN; that status is pinned from the code's output."""
+    from physverify.schemes import checks
+    spec = {"name": "t", "pde": {"flux": "u^2/2"}, "scheme": {"update": "3*um1 + up1 + u0*(2 - lam^2*um1^2)"},
+            "claims": {"monotone_cfl": "1"}}
+    r = checks.monotonicity(spec)
+    assert r["status"] == checks.UNKNOWN and "counterexample" not in r["witness"]
+
+
+def test_mutation_limiters_decreasing_pair_found_in_a_narrow_cell_away_from_the_positive_states():
+    """Pins behaviour (found by the mutation run, post hoc): the monotonicity refutation finds its pair of
+    states in a sign cell that has no small-integer point and no point with non-negative coordinates (the
+    exact LP for an interior point must allow negative coordinates). Witness: F(uL, uR) = uL - g with
+    g = max(0, min(-uR, 100*uR - uL)), a = 1, monotone claimed for nu <= 1/4. Derived by hand: where
+    up1 < 0, u0 < 101*up1 and um1 > 100*u0, g(u0, up1) = -up1 and g(um1, u0) = 0, so
+    H = u0 - nu*(u0 + up1 - um1), which decreases in up1 for every nu > 0: the scheme is not monotone, REFUTED.
+    Every cell where H decreases in an argument has u0 < 0 or up1 < 0. The reported pair is replayed here
+    from this definition of F, in Fractions, not from the checker's numbers."""
+    from fractions import Fraction
+    from physverify.schemes import limiters
+    spec = {"name": "upwind with a correction on a narrow cone", "pde": {"flux": "a*u"}, "params": {"a": "1"},
+            "scheme": {"numerical_flux": "a*uL - max(0, min(-uR, 100*uR - uL))"}, "claims": {"monotone_cfl": "1/4"}}
+    r = limiters.monotonicity_wide(spec)
+    assert r["status"] == "REFUTED"
+    ce = r["witness"]["counterexample"]
+    flux = lambda L, R: L - max(Fraction(0), min(-R, 100 * R - L))
+    H = lambda s, nu: s["u0"] - nu * (flux(s["u0"], s["up1"]) - flux(s["um1"], s["u0"]))
+    u, v = ({k: Fraction(x) for k, x in ce[w].items()} for w in ("u", "v"))
+    nu = Fraction(ce["nu"])
+    assert 0 < nu <= Fraction(1, 4) and all(u[k] <= v[k] for k in u) and sum(u[k] != v[k] for k in u) == 1
+    assert H(u, nu) > H(v, nu) and (str(H(u, nu)), str(H(v, nu))) == (ce["H(u)"], ce["H(v)"])
+
+
+def test_mutation_limiters_interior_point_found_on_the_last_of_its_tries():
+    """Pins behaviour (found by the mutation run, post hoc; function level, no verdict-level input was found):
+    `cone_interior` returns a point strictly inside a full-dimensional cell also when the only small-integer
+    point of the cell is the last one its seeded search tries. The cell is the open box of side 1 around the
+    integer point (3, 0, 5, 3, -5) (ten atoms, with constant terms, so the exact LP for homogeneous cones does
+    not apply): that point is its only integer point. The point is pinned from the search's seeded order (it is
+    the 64th and last draw for ten atoms and five names); that a point inside exists is plain."""
+    from fractions import Fraction
+    from physverify.schemes import checks, limiters
+    from physverify.schemes import poly as P
+    names = list(checks.STENCIL5)
+    centre = dict(zip(names, (3, 0, 5, 3, -5)))
+    half = P.const(Fraction(1, 2))
+    atoms = [P.add(P.add(P.var(x), P.const(Fraction(c)), s), half) if s == -1 else
+             P.add(P.add(P.const(Fraction(c)), P.var(x), -1), half) for x, c in centre.items() for s in (-1, 1)]
+    assert all(P.evaluate(a, {x: Fraction(c) for x, c in centre.items()}) == Fraction(1, 2) for a in atoms)
+    pt = limiters.cone_interior(atoms, names)
+    assert pt is not None and all(P.evaluate(a, pt) > 0 for a in atoms)
+    assert pt == centre

@@ -73,6 +73,30 @@
   "test": "tests/test_mutation_holes.py::test_closed_hole[checks-145-arith_add_sub]",
   "closed_since": "tests/test_stated_identity.py::test_mutation_stated_total_change_has_the_right_sign"
  },
+ "physverify/schemes/checks.py:158:7:bool_not_drop": {
+  "class": "hole",
+  "kind": "wrong verdict",
+  "why": "The branch that reports a five-point update as telescoping is taken when the telescoping residual is NOT zero. Run: the update u0 + lam*um2, whose total over a periodic grid changes by lam * sum u_i, is REFUTED in the original and VERIFIED in the mutant, with a 'spot check' in its own witness showing a non-zero change (-353/1260). A conservative five-point update (Beam-Warming) stays VERIFIED through the three-point branch.",
+  "batch": 2,
+  "line_on_main": 158,
+  "ran": true,
+  "slug": "checks-158-bool_not_drop",
+  "test_file": "test_stated_identity.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[checks-158-bool_not_drop]",
+  "closed_since": "tests/test_stated_identity.py::test_mutation_wide_update_that_does_not_telescope_is_refuted"
+ },
+ "physverify/schemes/checks.py:428:87:const_plus1": {
+  "class": "hole",
+  "kind": "lost verdict",
+  "why": "The grid of the entropy counterexample search loses lam = 1 (it holds lam = 2 twice). Run: the flux (uL + uR)/2 - ((lam - 1)^2 + uL^2 - 1/100)(uR - uL) for f = u with the entropy u^2/2 produces entropy only for lam within 1/10 of 1 and |uL| < 1/10: REFUTED in the original (Q = -1/100 at uL = 0, uR = 1, lam = 1), UNKNOWN in the mutant. A found refutation is still exact.",
+  "batch": 2,
+  "line_on_main": 428,
+  "ran": true,
+  "slug": "checks-428-const_plus1",
+  "test_file": "test_steady_smallnu.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[checks-428-const_plus1]",
+  "closed_since": "tests/test_steady_smallnu.py::test_mutation_entropy_production_only_near_lam_one_is_found"
+ },
  "physverify/schemes/checks.py:564:31:bool_or_and": {
   "class": "hole",
   "kind": "wrong verdict",
@@ -92,6 +116,50 @@
   "kind": "nothing observable changes",
   "why": "The changed index is evaluated only when the list has exactly one element (the `or` before it), and then m[-1] is m[0]."
  },
+ "physverify/schemes/checks.py:639:35:cmp_lt_le": {
+  "class": "equivalent",
+  "kind": "nothing observable changes",
+  "why": "A combination with a zero multiplier is skipped. The multipliers of a combination are unique (the solver needs independent columns), so dropping the atoms with multiplier zero gives a smaller combination with the same certificate, and smaller combinations are tried first: the original never returns from a combination that has a zero multiplier. Argued by reading; a differential run of certify_farkas over 3000 random affine targets and atom lists (2034 certificates found, many built with zero multipliers) gave identical outputs.",
+  "batch": 2,
+  "line_on_main": 639,
+  "ran": true
+ },
+ "physverify/schemes/checks.py:758:84:const_plus1": {
+  "class": "hole",
+  "kind": "wrong verdict",
+  "why": "The last sample of the decrease search is at twice the box width, outside the CFL region (and the box's upper corner is no longer sampled). Only the coordinate that is varied is tested against the box, so a state with another coordinate outside the region is accepted as a counterexample. Run: H = 3 um1 + up1 + u0 (2 - lam^2 um1^2) with Burgers' flux and lam |u| <= 1 has every partial >= 1 on the region; the original answers UNKNOWN (no certificate, no decrease found) and the mutant REFUTED, with the state (1/2, 3, -1) at lam = 1, where lam |u0| = 3.",
+  "batch": 2,
+  "line_on_main": 758,
+  "ran": true,
+  "slug": "checks-758-const_plus1",
+  "test_file": "test_mono5.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[checks-758-const_plus1]",
+  "closed_since": "tests/test_mono5.py::test_mutation_monotone_search_stays_inside_the_cfl_region"
+ },
+ "physverify/schemes/checks.py:80:61:const_minus1": {
+  "class": "hole",
+  "kind": "lost verdict",
+  "why": "The random points of the non-zero search may have a zero coordinate (and every later draw shifts). Mostly only the reported point changes, and it is still a valid one (run on four inconsistent updates: REFUTED in both, at another point). But a residual with lam in a denominator is then evaluated at lam = 0. Run: a declared flux uL + prod(uL - c)/lam whose eleven roots c are the u-values of the mutant's first points is REFUTED by the original (consistency) and raises ZeroDivisionError out of the check in the mutant. The input is built for this mutant's draw.",
+  "batch": 2,
+  "line_on_main": 80,
+  "ran": true,
+  "slug": "checks-80-const_minus1",
+  "test_file": "test_stated_identity.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[checks-80-const_minus1]",
+  "closed_since": "tests/test_stated_identity.py::test_mutation_consistency_search_never_divides_by_lam_zero"
+ },
+ "physverify/schemes/claims.py:38:85:rel_EMPIRICAL_EXACT": {
+  "class": "hole",
+  "kind": "wrong verdict",
+  "why": "The table that fixes each check's strength calls the float study entropy_rarefaction exact. The check itself only returns NOT_REFUTED, REFUTED_EMPIRICALLY or UNKNOWN, and for those nothing changes (run: strength and bear agree on every status the check returns). The table exists so that a check cannot label itself: for a result of that check carrying the status REFUTED, which only a result made outside the check has, judge_one gives REFUTED_EMPIRICALLY in the original and an exact REFUTED in the mutant (run). No verdict on a result the tree's own check produces changes.",
+  "batch": 2,
+  "line_on_main": 38,
+  "ran": true,
+  "slug": "claims-38-rel_EMPIRICAL_EXACT",
+  "test_file": "test_stated_identity.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[claims-38-rel_EMPIRICAL_EXACT]",
+  "closed_since": "tests/test_stated_identity.py::test_mutation_a_float_study_never_gives_an_exact_verdict"
+ },
  "physverify/schemes/exactlp.py:174:13:const_minus1": {
   "class": "hole",
   "kind": "wrong verdict",
@@ -100,6 +168,86 @@
   "test_file": "test_harten_class.py",
   "test": "tests/test_mutation_holes.py::test_closed_hole[exactlp-174-const_minus1]",
   "closed_since": "tests/test_harten_class.py::test_mutation_forged_farkas_certificate_with_negative_remainder_is_rejected"
+ },
+ "physverify/schemes/exactlp.py:63:36:cmp_eq_ne": {
+  "class": "equivalent",
+  "kind": "same verdict on every input; only a message, a count or the choice among valid witnesses changes",
+  "why": "The artificial columns of phase 1 start as the all-ones matrix minus the identity instead of the identity. Columns of the original variables and the right-hand side are transformed as before, and an artificial column is read only once no original column can enter. At that point either the phase-1 value is positive, and the problem is infeasible whatever the artificial columns hold, or it is zero and any further pivot is degenerate: the feasible point stays, the starting basis of phase 2 may differ, so another optimal vertex or ray of the same problem could be returned. Argued by reading (termination of those degenerate pivots in the mutant is not proven). Run: 400 and 1500 random LPs through minimize_affine and farkas (up to 7 rows) and 242 + 260 class specs through ssp_class gave identical outputs, so the possible change of vertex was not observed. Medium confidence.",
+  "batch": 2,
+  "line_on_main": 63,
+  "ran": true
+ },
+ "physverify/schemes/exactlp.py:86:28:const_plus1": {
+  "class": "hole",
+  "kind": "lost verdict (possible by reading; no input found that shows it)",
+  "why": "The ray returned for an unbounded LP has 2 in the entering column and the basic columns as for 1, so it is not a direction of the feasible set unless the entering column is zero. Run on minimize_affine: for min -2x - 2y over 2x + y >= 1 the mutant's 'ray' leads from the point to (-2, 3), outside the set; of 163 unbounded random LPs, 47 rays leave the set and 7 do not decrease the target (none in the original). The callers test every point they build from a ray before using it, so a refutation can be lost, never invented. Run: 242 + 260 class specs through ssp_class, the status is the same on all (five counterexamples are other valid ones); NO class whose verdict changes was found.",
+  "batch": 2,
+  "line_on_main": 86,
+  "ran": true,
+  "slug": "exactlp-86-const_plus1",
+  "test_file": "test_harten_class.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[exactlp-86-const_plus1]",
+  "closed_since": "tests/test_harten_class.py::test_mutation_lp_ray_is_a_ray"
+ },
+ "physverify/schemes/exactlp.py:88:19:arith_neg_drop": {
+  "class": "hole",
+  "kind": "lost verdict",
+  "why": "The ray returned for an unbounded LP has the wrong sign in the basic columns. Run on minimize_affine: for min -x over x >= 1, y >= 2, x = y the ray is (-1, -1) where it must be a positive multiple of (1, 1); of 163 unbounded random LPs, 79 rays leave the feasible set. Run on a class: one stage, c = 1, conditions beta_10 >= 0 and alpha_10 = 1 is REFUTED in the original (alpha = 1, beta = 2: u_1 = -1 < 0) and UNKNOWN in the mutant, whose points along the ray are not in the class.",
+  "batch": 2,
+  "line_on_main": 88,
+  "ran": true,
+  "slug": "exactlp-88-arith_neg_drop",
+  "test_file": "test_ssp_class.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[exactlp-88-arith_neg_drop]",
+  "closed_since": "tests/test_ssp_class.py::test_mutation_one_stage_class_without_the_ratio_condition_is_refuted"
+ },
+ "physverify/schemes/harten.py:108:31:const_minus1": {
+  "class": "hole",
+  "kind": "wrong verdict",
+  "why": "The sign of the zero polynomial is read as -1 instead of 0, so a denominator that vanishes identically under a square root is no longer rejected. Run: the slope 3 minmod(q, p) / sqrt(((uL - uL)^(-1))^2), which divides by |1/0| and is defined nowhere, is UNKNOWN in the original ('a denominator vanishes identically on a sign cell') and VERIFIED in the mutant, which reads the quotient as 0. For a zero numerator nothing changes; where the zero denominator is added instead of divided by, both give UNKNOWN with another message (run).",
+  "batch": 2,
+  "line_on_main": 108,
+  "ran": true,
+  "slug": "harten-108-const_minus1",
+  "test_file": "test_shock_speed_rows.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[harten-108-const_minus1]",
+  "closed_since": "tests/test_shock_speed_rows.py::test_mutation_flux_dividing_by_the_root_of_one_over_zero_is_not_verified"
+ },
+ "physverify/schemes/harten.py:131:27:const_plus1": {
+  "class": "hole",
+  "kind": "wrong verdict",
+  "why": "Never executed by a test, but reachable: a unary minus in the flux is read as multiplication by -2. Run: the slope 4 m + (-(m)) with m = minmod(uR - uL, uL - uLL), which is 3 m and outside the Sweby region (phi/r = 3), is UNKNOWN in the original (ranges [0, 3/2]) and VERIFIED by tvd_harten in the mutant (it sees 2 m, ranges [0, 1]).",
+  "batch": 2,
+  "line_on_main": 131,
+  "ran": true,
+  "slug": "harten-131-const_plus1",
+  "test_file": "test_harten_form.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[harten-131-const_plus1]",
+  "closed_since": "tests/test_harten_form.py::test_mutation_unary_minus_in_a_slope_is_minus_one_times_it"
+ },
+ "physverify/schemes/harten.py:146:96:arith_neg_drop": {
+  "class": "hole",
+  "kind": "lost verdict",
+  "why": "For a negative integer power the new denominator is n^q with q < 0 instead of n^(-q), which the polynomial type refuses for a sum. Run: van Leer's slope with its quotient written N * D^(-1) is VERIFIED by tvd_harten in the original (ranges [0, 1], as for N / D) and UNKNOWN in the mutant ('division by a sum is outside the polynomial fragment').",
+  "batch": 2,
+  "line_on_main": 146,
+  "ran": true,
+  "slug": "harten-146-arith_neg_drop",
+  "test_file": "test_univariate.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[harten-146-arith_neg_drop]",
+  "closed_since": "tests/test_univariate.py::test_mutation_van_leer_written_with_a_negative_power_is_verified"
+ },
+ "physverify/schemes/harten.py:168:47:const_minus1": {
+  "class": "hole",
+  "kind": "no verdict changes, but the output states something false or a command misbehaves",
+  "why": "The count of pruned sign cells starts at -1. No verdict reads it; the witness of every result of the Harten form then states one pruned cell too few (run: -1 for the upwind flux, which has no sign split, and 1 where 2 cells were pruned for minmod).",
+  "batch": 2,
+  "line_on_main": 168,
+  "ran": true,
+  "slug": "harten-168-const_minus1",
+  "test_file": "test_shock_speed_rows.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[harten-168-const_minus1]",
+  "closed_since": "tests/test_shock_speed_rows.py::test_mutation_interface_cell_counts_are_the_true_counts"
  },
  "physverify/schemes/harten.py:172:20:cmp_gt_ge": {
   "class": "hole",
@@ -119,6 +267,14 @@
   "test": "tests/test_mutation_holes.py::test_closed_hole[harten-333-const_minus1]",
   "closed_since": "tests/test_harten_form.py::test_mutation_extremum_far_out_is_found_with_coefficients_up_to_the_stated_size"
  },
+ "physverify/schemes/harten.py:346:48:const_plus1": {
+  "class": "equivalent",
+  "kind": "nothing observable changes",
+  "why": "The changed constant is the stand-in for the gcd when the numerator is zero; it is used only if its degree is positive, and the constants 1 and 2 both have degree 0. Run: _extremes with a zero numerator and tvd_harten on eleven slopes (one with the slope 0 * minmod) gave identical outputs.",
+  "batch": 2,
+  "line_on_main": 346,
+  "ran": true
+ },
  "physverify/schemes/harten.py:371:30:cmp_gt_ge": {
   "class": "equivalent",
   "kind": "nothing observable changes",
@@ -133,6 +289,22 @@
   "test": "tests/test_mutation_holes.py::test_closed_hole[harten_class-157-const_minus1]",
   "closed_since": "tests/test_harten_class.py::test_lean_proof_carries_exactly_the_python_multipliers"
  },
+ "physverify/schemes/harten_class.py:174:18:const_minus1": {
+  "class": "equivalent",
+  "kind": "same verdict on every input; only a message, a count or the choice among valid witnesses changes",
+  "why": "The data of a limiter counterexample start at -1 instead of 0, so every state is shifted by a constant. The step and the total variation do not change under a constant shift, so the same classes are refuted with the same TV numbers; the reported u and v are the shifted ones and still replay. Run: limiter_class on 276 classes (23 sets of pieces, with and without phi = 0 for r <= 0, six values of nu_max): the same status and reason text on all; the counterexample's u and v differ by -1 on the refuted ones.",
+  "batch": 2,
+  "line_on_main": 177,
+  "ran": true
+ },
+ "physverify/schemes/harten_class.py:180:14:const_plus1": {
+  "class": "equivalent",
+  "kind": "same verdict on every input; only a message, a count or the choice among valid witnesses changes",
+  "why": "The first data vector of the monotone counterexample search, a spike, becomes two spikes [1, 0, 1, 0, 0]. By the triangle inequality two spikes raise the total variation of a linear step only when one spike does, and the negative spike, which behaves as the spike, is still second in the list; so the same parameter points get a counterexample, with another u. Run: monotone_counterexample on 45927 parameter points: a counterexample at the same 11748 points; the reported data differ ([1, 0, 1, 0, 0] at 10557 points and [0, 0, -1, 0, 0] at 505 where the original reports [0, 0, 1, 0, 0]), all replayed.",
+  "batch": 2,
+  "line_on_main": 183,
+  "ran": true
+ },
  "physverify/schemes/harten_class.py:180:23:const_plus1": {
   "class": "equivalent",
   "kind": "same verdict on every input; only a message, a count or the choice among valid witnesses changes",
@@ -142,6 +314,14 @@
   "class": "equivalent",
   "kind": "nothing observable changes",
   "why": "The changed data vector is a shifted spike minus the spike; by linearity it can raise the total variation only when the spike, which is tried first, already does. Argued by reading, not run. Medium confidence."
+ },
+ "physverify/schemes/harten_class.py:180:89:const_plus1": {
+  "class": "equivalent",
+  "kind": "nothing observable changes",
+  "why": "The last data vector of the monotone counterexample search changes. It is never the one reported: a linear three-point step with coefficients (a, b, c), a + b + c = 1, raises the total variation of some periodic data only if a coefficient is negative, and then an earlier vector already shows it ([0, 1, 0, 1] when b < 0, where TV goes from 4 to 4|2b - 1|; [0, 0, 1, 1, 0, 0] when a < 0 or c < 0 with 0 <= b <= 1, where TV goes from 2 to 2 - 4a or 2 - 4c). Run: monotone_counterexample on 45927 parameter points gives identical outputs; neither version ever reports the last vector.",
+  "batch": 2,
+  "line_on_main": 183,
+  "ran": true
  },
  "physverify/schemes/harten_class.py:238:34:cmp_lt_le": {
   "class": "equivalent",
@@ -162,6 +342,30 @@
   "test": "tests/test_mutation_holes.py::test_closed_hole[harten_class-391-const_minus1]",
   "closed_since": "tests/test_harten_class.py::test_mutation_denominator_root_beyond_the_coefficient_ratios_is_seen"
  },
+ "physverify/schemes/harten_class.py:421:30:cmp_lt_le": {
+  "class": "equivalent",
+  "kind": "nothing observable changes",
+  "why": "The polynomial is trimmed, so its leading coefficient is not zero, and for a non-zero number '< 0' and '<= 0' are the same. Run: limiter_class on 276 classes gives identical outputs.",
+  "batch": 2,
+  "line_on_main": 424,
+  "ran": true
+ },
+ "physverify/schemes/harten_class.py:487:51:const_minus1": {
+  "class": "dead",
+  "kind": "the value is never used",
+  "why": "The changed constant is in the list `r`, a local name of limiter_targets that the function never reads. Run: limiter_class on 276 classes gives identical outputs.",
+  "batch": 2,
+  "line_on_main": 490,
+  "ran": true
+ },
+ "physverify/schemes/harten_class.py:491:106:const_minus1": {
+  "class": "equivalent",
+  "kind": "nothing observable changes",
+  "why": "limiter_targets would return its targets for nu_max in (-1, 0] too (and divide by zero at 0), but its only caller, limiter_class, has already returned UNKNOWN ('nu_max must be > 0') for nu_max <= 0. Run: limiter_class with nu_max = 0, -1/2, -1, -2, 1/1000 and 1 gives the same results; the function called directly with -1/2 or 0 differs.",
+  "batch": 2,
+  "line_on_main": 494,
+  "ran": true
+ },
  "physverify/schemes/harten_class.py:518:49:const_plus1": {
   "class": "hole",
   "kind": "lost verdict",
@@ -171,15 +375,67 @@
   "test": "tests/test_mutation_holes.py::test_closed_hole[harten_class-518-const_plus1]",
   "closed_since": "tests/test_harten_class.py::test_mutation_class_with_no_condition_on_zero_to_one_is_refuted"
  },
+ "physverify/schemes/harten_class.py:659:50:arith_neg_drop": {
+  "class": "hole",
+  "kind": "no verdict changes, but the output states something false or a command misbehaves",
+  "why": "Where K leaves phi unbounded at some r <= 0, the refutation of the target 'phi(r) >= 0' is tried with phi(r) = 1 instead of -1, a value that does not break that target. Run: Sweby's region on r > 0 with nothing stated for r <= 0, nu_max = 3/2: both REFUTED, the original with '(r <= 0: phi(r) >= 0 fails at r = -1: phi(r) = -1)', TV 2 -> 5/2, the mutant with '(r <= 0: phi(r) >= 0 fails at r = -1: phi(r) = 1)', TV 2 -> 11/2: a counterexample that replays, under a reason that is false as written. On 276 classes the status never changed (66 reason texts did, all with nu_max > 1); no lost verdict was found.",
+  "batch": 2,
+  "line_on_main": 662,
+  "ran": true,
+  "slug": "harten_class-659-arith_neg_drop",
+  "test_file": "test_harten_class.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[harten_class-659-arith_neg_drop]",
+  "closed_since": "tests/test_harten_class.py::test_mutation_limiter_class_gap_refutation_uses_a_value_that_breaks_the_named_bound"
+ },
+ "physverify/schemes/harten_class.py:670:77:const_plus1": {
+  "class": "equivalent",
+  "kind": "same verdict on every input; only a message, a count or the choice among valid witnesses changes",
+  "why": "Never executed by a test at the run's commit, but reachable (a piece without an upper bound). The value of phi tried where K gives no upper bound is 4 + 3/nu_max instead of 3 + 3/nu_max; both exceed 2, so the reason stays true, and the counterexample is another one that replays. Run: limiter_class on 276 classes: the same status on all, 26 refutations with the other value (phi(1) = 7 for 6, TV 4 -> 11/2 for 4 -> 5), including classes where a second piece caps phi between the two values. No class was found where only one of the two values gives a counterexample.",
+  "batch": 2,
+  "line_on_main": 673,
+  "ran": true
+ },
  "physverify/schemes/harten_class.py:674:65:const_plus1": {
   "class": "equivalent",
   "kind": "nothing observable changes",
   "why": "The changed factor multiplies the numerator of a lower-bound target, and both lower-bound targets have the numerator zero."
  },
+ "physverify/schemes/harten_class.py:698:69:const_minus1": {
+  "class": "equivalent",
+  "kind": "nothing observable changes",
+  "why": "The fourth ratio tried for nu_max > 1 when no hypothesis fails is -1 instead of 0, and it is never reached: the first ratio tried, r = 1, always gives a counterexample there. Its first data are u = [0, 0, 0, 1, 2, 2, 2, 2], phi(0) = 0 is forced by the two verified targets on r <= 0, so the cell after the jump down gets v_0 = 2 nu while v_1 = 0, and TV(v) >= 4 nu > 4 = TV(u) at nu = nu_max > 1 whatever phi(1) is. Run: limiter_class on 276 classes (138 with nu_max > 1) gives identical outputs.",
+  "batch": 2,
+  "line_on_main": 701,
+  "ran": true
+ },
  "physverify/schemes/harten_class.py:75:30:const_minus1": {
   "class": "equivalent",
   "kind": "nothing observable changes",
   "why": "The two differ only for a monomial with exponent exactly 0, and the polynomial type never stores one."
+ },
+ "physverify/schemes/limiters.py:1016:57:arith_neg_drop": {
+  "class": "hole",
+  "kind": "lost verdict",
+  "why": "The exact LP that finds an interior point of a sign cell loses the negative part of its variables, so it only finds points with non-negative coordinates. It is used when the 64 small-integer tries fail. Run: F = uL - max(0, min(-uR, 100*uR - uL)), monotone claimed for nu <= 1/4: REFUTED in the original (a decreasing pair inside a narrow cell with u0, up1 < 0) and UNKNOWN in the mutant ('no replayed decreasing pair found'); cone_interior on {-y > 0, 100*y - x > 0} returns (-101, -1) in the original and None in the mutant.",
+  "batch": 2,
+  "line_on_main": 1016,
+  "ran": true,
+  "slug": "limiters-1016-arith_neg_drop",
+  "test_file": "test_mono5.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[limiters-1016-arith_neg_drop]",
+  "closed_since": "tests/test_mono5.py::test_mutation_limiters_decreasing_pair_found_in_a_narrow_cell_away_from_the_positive_states"
+ },
+ "physverify/schemes/limiters.py:112:53:const_minus1": {
+  "class": "hole",
+  "kind": "lost verdict (possible by reading; no input found that shows it)",
+  "why": "The search for a small-integer interior point of a sign cell makes 63 tries instead of 64. In lower_dimensional a miss changes nothing (the exact search that follows finds no certificate for a full-dimensional cell). In cone_interior a miss falls back to the exact LP, which returns another interior point for a homogeneous cell and None for a cell with constant terms, and without a point the monotonicity refutation finds no pair. Run on the functions only: for the unit box around (3, 0, 5, 3, -5), the 64th draw for ten atoms, cone_interior returns that point in the original and None in the mutant; for a narrow homogeneous cone around the 64th draw for eight atoms both return a valid point, another one in the mutant. NO scheme whose verdict changes was found, so the verdict change is not demonstrated.",
+  "batch": 2,
+  "line_on_main": 112,
+  "ran": true,
+  "slug": "limiters-112-const_minus1",
+  "test_file": "test_mono5.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[limiters-112-const_minus1]",
+  "closed_since": "tests/test_mono5.py::test_mutation_limiters_interior_point_found_on_the_last_of_its_tries"
  },
  "physverify/schemes/limiters.py:238:95:cmp_ne_eq": {
   "class": "equivalent",
@@ -191,13 +447,95 @@
   "kind": "nothing observable changes",
   "why": "Only the order in which the pieces of a bisection are visited changes; each piece is handled independently and the accepted pieces are sorted before they are returned."
  },
+ "physverify/schemes/limiters.py:619:60:cmp_ge_gt": {
+  "class": "hole",
+  "kind": "lost verdict",
+  "why": "The exact evaluator returns no value for x^0 at x = 0, where the original gives 1 (as the polynomial normal form does), so every state on which such a factor has a zero base is skipped by the refutation searches. Run: the downwind flux written a*uR*(uL - uL)^0, TVD claimed on [0, 1]: tv_increase and max_principle_violation are REFUTED in the original (TV 2 -> 4 at nu = 1/2) and UNKNOWN in the mutant (no TV increase among 600 pairs); with a*uR*uL^0 both refute, on different states.",
+  "batch": 2,
+  "line_on_main": 619,
+  "ran": true,
+  "slug": "limiters-619-cmp_ge_gt",
+  "test_file": "test_univariate.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[limiters-619-cmp_ge_gt]",
+  "closed_since": "tests/test_univariate.py::test_mutation_limiters_zeroth_power_of_zero_is_one_in_the_exact_step"
+ },
+ "physverify/schemes/limiters.py:656:15:const_plus1": {
+  "class": "hole",
+  "kind": "lost verdict",
+  "why": "The candidate state [0, ..., 0, 1, 2] of the refutation searches becomes [1, ..., 1, 1, 2], which is the spike already in the list shifted by 1: the step with a shoulder is no longer tried. Run: upwind plus a bump that is switched on only where the flux arguments are (0, 1, 2, 0), TVD claimed on [0, 1]: REFUTED in the original (TV 4 -> 10 at nu = 1/2 on [0, 0, 0, 0, 1, 2]) and UNKNOWN in the mutant (no TV increase among 600 pairs). The witness scheme is built for the purpose; on the repository's schemes no verdict change is known.",
+  "batch": 2,
+  "line_on_main": 656,
+  "ran": true,
+  "slug": "limiters-656-const_plus1",
+  "test_file": "test_univariate.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[limiters-656-const_plus1]",
+  "closed_since": "tests/test_univariate.py::test_mutation_limiters_tv_search_tries_the_step_with_a_shoulder"
+ },
  "physverify/schemes/limiters.py:661:61:const_minus1": {
   "class": "hole",
   "kind": "lost verdict (possible by reading; no input found that shows it)",
   "why": "The list of random states of the TV-increase search changes (length 4 where it was 5, and every later draw shifts). Run: the lists differ and the reported state differs on three schemes, all still REFUTED. A scheme that only a dropped state refutes would become UNKNOWN; NO such scheme was found, so the verdict change is not demonstrated.",
   "slug": "limiters-661-const_minus1",
   "test_file": "test_univariate.py",
-  "test": "tests/test_mutation_holes.py::test_hole[limiters-661-const_minus1]"
+  "test": "tests/test_mutation_holes.py::test_closed_hole[limiters-661-const_minus1]",
+  "found_later": "Found after the first reading, with the second batch: a verdict-level input. Upwind plus a bump that is switched on only where the flux arguments (uLL, uL, uR, uRR) are (-2, -2, 1, 2), a pattern of the original's first random state [2, -1, -2, -2, 1] and of no state of the mutant, TVD claimed at nu = 1/2: REFUTED in the original (TV 8 -> 11 on that state) and UNKNOWN in the mutant. The witness scheme is built for the purpose; a differential run of tv_increase, max_principle_violation and ssp_violation over the repository's own specs (29 runs) showed no verdict change.",
+  "closed_since": "tests/test_univariate.py::test_mutation_limiters_tv_search_first_random_state_has_five_cells"
+ },
+ "physverify/schemes/limiters.py:661:70:const_plus1": {
+  "class": "hole",
+  "kind": "lost verdict",
+  "why": "A random candidate state has 9 cells where it had 8, and every later draw of the seeded generator shifts: 53 of the 76 candidate states change. Run: upwind plus a bump that is switched on only where the flux arguments are (-2, 2, -2, -2), a pattern of the original's state [-2, -1, -2, 2, 1, -2, 2, -2] and of no state of the mutant, TVD claimed on [0, 1]: REFUTED in the original (TV 18 -> 87 at nu = 1/2) and UNKNOWN in the mutant (no TV increase among 600 pairs). The witness scheme is built for the purpose; on the repository's schemes no verdict change is known.",
+  "batch": 2,
+  "line_on_main": 661,
+  "ran": true,
+  "slug": "limiters-661-const_plus1",
+  "test_file": "test_univariate.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[limiters-661-const_plus1]",
+  "closed_since": "tests/test_univariate.py::test_mutation_limiters_tv_search_random_states_are_the_seeded_ones"
+ },
+ "physverify/schemes/limiters.py:685:90:const_plus1": {
+  "class": "hole",
+  "kind": "lost verdict",
+  "why": "The sample nu = lo + 5/8 (hi - lo) of the TV-increase search is replaced by a second copy of 6/8, which is dropped: seven values of nu are tried where there were eight. Run: F = a*uL - g(lam)/144*(uR - uL) with g vanishing at the other seven samples and equal to -144 at 5/8 (upwind there, downwind at nu = 5/8), TVD claimed on [0, 1]: REFUTED in the original (TV 2 -> 9/2 at nu = 5/8) and UNKNOWN in the mutant (no TV increase among 525 pairs). The witness scheme is built for the purpose; on the repository's schemes no verdict change is known.",
+  "batch": 2,
+  "line_on_main": 685,
+  "ran": true,
+  "slug": "limiters-685-const_plus1",
+  "test_file": "test_univariate.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[limiters-685-const_plus1]",
+  "closed_since": "tests/test_univariate.py::test_mutation_limiters_tv_search_tries_nu_at_five_eighths_of_the_range"
+ },
+ "physverify/schemes/limiters.py:730:114:cmp_gt_ge": {
+  "class": "hole",
+  "kind": "wrong verdict",
+  "why": "The maximum-principle search also tries nu = 0 when a sample of the claimed range is 0, a step of length zero, which its own rule excludes (dt/dx = nu/a > 0). A scheme given by its numerical flux is the identity there, so nothing changes; an update given directly need not be. Run: the update u0 - a*lam*(u0 - um1) + (up1 - 2*u0 + um1) with the range [-1, 0] claimed: UNKNOWN in the original (no nu with dt > 0 to try) and REFUTED in the mutant, from a witness at nu = 0, lam = 0. The arithmetic of that witness is right; the verdict rests on a state the claim's reading excludes.",
+  "batch": 2,
+  "line_on_main": 730,
+  "ran": true,
+  "slug": "limiters-730-cmp_gt_ge",
+  "test_file": "test_univariate.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[limiters-730-cmp_gt_ge]",
+  "closed_since": "tests/test_univariate.py::test_mutation_limiters_max_principle_search_never_uses_a_step_of_length_zero"
+ },
+ "physverify/schemes/limiters.py:87:41:const_minus1": {
+  "class": "equivalent",
+  "kind": "nothing observable changes",
+  "why": "A negation has exactly one argument (every place that builds one gives it one), so a[-1] is a[0]. Run: the normal form of five expressions with negations, and tvd_harten and tv_increase on a minmod flux written with negations, are identical.",
+  "batch": 2,
+  "line_on_main": 87,
+  "ran": true
+ },
+ "physverify/schemes/limiters.py:902:43:const_minus1": {
+  "class": "hole",
+  "kind": "lost verdict",
+  "why": "When the lowest power of dx in a polynomial is dx^0, its coefficient is read as empty: the terms without dx are compared with -1 instead of 0. A truncation error with a dx^0 term is then reported with the coefficient 0 and is not refuted. Run: the inconsistent flux 2*a*uL with pointwise order 1 claimed: REFUTED in the original (tau = 1 on U = x: 'its dx^0 term is 1*dx^0 != 0') and UNKNOWN in the mutant ('tau = O(dx^1) on all 12 (data, placement) pairs tried', with the rows for U = x showing tau = 1 and 'its coefficient': 0).",
+  "batch": 2,
+  "line_on_main": 902,
+  "ran": true,
+  "slug": "limiters-902-const_minus1",
+  "test_file": "test_limiters.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[limiters-902-const_minus1]",
+  "closed_since": "tests/test_limiters.py::test_mutation_limiters_truncation_term_of_order_one_is_read_with_its_coefficient"
  },
  "physverify/schemes/limiters.py:996:35:bool_or_and": {
   "class": "hole",
@@ -207,6 +545,18 @@
   "test_file": "test_mono5.py",
   "test": "tests/test_mutation_holes.py::test_closed_hole[limiters-996-bool_or_and]",
   "closed_since": "tests/test_mono5.py::test_mutation_bisection_in_nu_stops_at_its_depth_bound"
+ },
+ "physverify/schemes/ssp.py:255:21:cmp_lt_le": {
+  "class": "hole",
+  "kind": "lost verdict",
+  "why": "The bisection for an irrational sign change stops one step early when an interval has width exactly EPS = 2^-64, which happens when the Cauchy bound of the entry is a power of two; the enclosure of C then has width EPS, not below it. Run: the two-stage tableau A = [[0, 0], [1/4, 0]], b = [3/4, 1] (binding entry 1 - 7r/4 + r^2/4, Cauchy bound 8): the enclosure is [lo, lo + 2^-65) in the original and [lo, lo + 2^-64) in the mutant, and the claim C < lo + 3/2^66 is VERIFIED in the original (and '>=' REFUTED) and UNKNOWN in the mutant.",
+  "batch": 2,
+  "line_on_main": 255,
+  "ran": true,
+  "slug": "ssp-255-cmp_lt_le",
+  "test_file": "test_ssp_class.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[ssp-255-cmp_lt_le]",
+  "closed_since": "tests/test_ssp_class.py::test_mutation_ssp_enclosure_is_narrower_than_eps_when_the_bisection_width_meets_it_exactly"
  },
  "physverify/schemes/ssp.py:266:78:bool_and_or": {
   "class": "hole",
@@ -227,6 +577,26 @@
   "kind": "same verdict on every input; only a message, a count or the choice among valid witnesses changes",
   "why": "The second scale tried when building a class witness is 4 instead of 3; when it is used the witness is another one that passes the same checks (run: stages [1, 2, -7] instead of [1, 3/2, -5])."
  },
+ "physverify/schemes/ssp.py:385:17:cmp_lt_le": {
+  "class": "hole",
+  "kind": "no verdict changes, but the output states something false or a command misbehaves",
+  "why": "When a class witness has a negative inner stage and F there is lowered until the new step leaves [0, inf) too, the loop accepts a new step that is exactly 0, which is still inside the set. Run: A = [[0, 0], [2, 0]], b = [1, 1/2] (C = 1/2, witness at dt/tau = 1): the original lowers F(-1) by 10 and reports the stages [1, -1, -9/2]; the mutant lowers it by 1 and reports [1, -1, 0] with 'is the new step: True'. C and the verdict of ssp_coefficient are unchanged; the witness no longer shows what it says.",
+  "batch": 2,
+  "line_on_main": 385,
+  "ran": true,
+  "slug": "ssp-385-cmp_lt_le",
+  "test_file": "test_ssp_class.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[ssp-385-cmp_lt_le]",
+  "closed_since": "tests/test_ssp_class.py::test_mutation_ssp_class_witness_pushed_to_the_new_step_makes_it_negative_not_zero"
+ },
+ "physverify/schemes/ssp.py:583:107:const_plus1": {
+  "class": "equivalent",
+  "kind": "nothing observable changes",
+  "why": "The changed branch runs only for cfl = 0 (a negative bound is rejected earlier). There every R_k(0) is 0 or 1, so the original always goes on; the mutant looks at R_k(1) instead and, when that is negative, falls through to the exact test of R_k on [0, 0], which passes. Run: ssp_linear and ssp_violation at cfl = 0 on 126 specs (seven fluxes, six methods, three properties) give identical outputs.",
+  "batch": 2,
+  "line_on_main": 583,
+  "ran": true
+ },
  "physverify/schemes/ssp.py:583:79:const_plus1": {
   "class": "hole",
   "kind": "wrong verdict",
@@ -235,6 +605,18 @@
   "test_file": "test_narrowing.py",
   "test": "tests/test_mutation_holes.py::test_closed_hole[ssp-583-const_plus1]",
   "closed_since": "tests/test_narrowing.py::test_mutation_central_flux_with_forward_euler_is_refuted_below_cfl_one"
+ },
+ "physverify/schemes/ssp.py:626:59:minmax_max_min": {
+  "class": "hole",
+  "kind": "lost verdict",
+  "why": "The maximum-principle test of the violation search no longer looks at max(v): a step that exceeds max(u) while staying above min(u) is not a violation any more. Run: forward Euler on upwind plus a bump on one stencil pattern, claimed up to nu = 1/4: REFUTED in the original (on [0, 0, 0, 0, 1, 2] at nu = 1/4 the range [0, 17/8] leaves [0, 2]) and UNKNOWN in the mutant (no violation among 750 pairs).",
+  "batch": 2,
+  "line_on_main": 626,
+  "ran": true,
+  "slug": "ssp-626-minmax_max_min",
+  "test_file": "test_narrowing.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[ssp-626-minmax_max_min]",
+  "closed_since": "tests/test_narrowing.py::test_mutation_ssp_violation_sees_a_maximum_exceeded_when_the_minimum_is_kept"
  },
  "physverify/schemes/ssp.py:628:12:cmp_eq_ne": {
   "class": "hole",
@@ -253,6 +635,30 @@
   "test_file": "test_narrowing.py",
   "test": "tests/test_mutation_holes.py::test_closed_hole[ssp-682-const_plus1]",
   "closed_since": "tests/test_narrowing.py::test_mutation_failed_search_states_the_number_of_pairs_it_tried"
+ },
+ "physverify/schemes/ssp_class.py:110:76:const_plus1": {
+  "class": "hole",
+  "kind": "no verdict changes, but the output states something false or a command misbehaves",
+  "why": "The hypothesis 'beta_ik >= 0' is handed to the LP as 2 * beta_ik >= 0. The two hold on the same classes, so the verdict stays (run: 242 and 260 class specs; in the differing cases inspected the status is the same, a REFUTED may name another valid counterexample). But the certificate printed under the label 'beta_10 >= 0' then proves twice the hypothesis: its multipliers and remainder are doubled (run: multiplier 2 where the hypothesis is one of the conditions itself) and do not replay against the hypothesis the label states.",
+  "batch": 2,
+  "line_on_main": 110,
+  "ran": true,
+  "slug": "ssp_class-110-const_plus1",
+  "test_file": "test_ssp_class.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[ssp_class-110-const_plus1]",
+  "closed_since": "tests/test_ssp_class.py::test_mutation_class_certificate_replays_against_the_hypothesis_it_is_printed_under"
+ },
+ "physverify/schemes/ssp_class.py:131:101:const_minus1": {
+  "class": "hole",
+  "kind": "no verdict changes, but the output states something false or a command misbehaves",
+  "why": "Every Shu-Osher stage is computed 1 too low (the sum starts at -1), and the error accumulates over the stages. Run: forward Euler from 1 with F(y) = -y at dt = 1/2 gives the stage -1/2 where it is 1/2; the REFUTED results of the class check keep their status on the specs run but state false stages (u_1 = -1 where the stage is 0; u_3 = -5/6 where it is -1/3). The test that replays counterexamples recomputes them with the same function, so it agrees with the mutant. By reading, a stage that is really >= 0 could be reported as < 0 and give a REFUTED with a counterexample that is none; no such class was found.",
+  "batch": 2,
+  "line_on_main": 131,
+  "ran": true,
+  "slug": "ssp_class-131-const_minus1",
+  "test_file": "test_ssp_class.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[ssp_class-131-const_minus1]",
+  "closed_since": "tests/test_ssp_class.py::test_mutation_shu_osher_stages_are_the_stages"
  },
  "physverify/schemes/ssp_class.py:150:17:const_plus1": {
   "class": "equivalent",
@@ -285,5 +691,13 @@
   "test_file": "test_ssp_class.py",
   "test": "tests/test_mutation_holes.py::test_closed_hole[ssp_class-295-cmp_le_lt]",
   "closed_since": "tests/test_ssp_class.py::test_mutation_exact_value_against_an_enclosure_that_starts_at_it"
+ },
+ "physverify/schemes/ssp_class.py:52:41:const_minus1": {
+  "class": "equivalent",
+  "kind": "nothing observable changes",
+  "why": "The outer range starts at 0 instead of 1, and for i = 0 the inner range(i) is empty, so the list of names is the same. Run: names(s) for s = 1, 2, 3 and 242 class specs gave identical outputs.",
+  "batch": 2,
+  "line_on_main": 52,
+  "ran": true
  }
 }

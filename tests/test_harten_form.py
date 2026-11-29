@@ -213,3 +213,40 @@ def test_mutation_extremum_far_out_is_found_with_coefficients_up_to_the_stated_s
     ranges = r["witness"]["incremental_form"]["ranges"]
     assert ranges["phi+"] == ranges["phi-"] == ["0", "1/2"] and ranges["xi+"] == ranges["xi-"] == ["0", f"1/{N}"]
     assert harten._rational_roots([Fr(-1), Fr(2 ** 37)]) == [Fr(1, 2 ** 37)]
+
+
+# ---- exact witnesses for holes found in the second batch of the mutation run's survivors
+# (benchmark/mutation/survivors_posthoc.json, post hoc)
+
+
+def _f2_sweby(slope):
+    return {"name": "t", "pde": {"flux": "a*u"}, "params": {"a": "1"},
+            "scheme": {"numerical_flux": f"a*uL + a/2*(1 - a*lam)*({slope})"}, "claims": {"tvd_cfl": ["0", "1"]}}
+
+
+def test_mutation_unary_minus_in_a_slope_is_minus_one_times_it():
+    """The slope 4 m + (-(m)) with m = minmod(uR - uL, uL - uLL) is 3 m, i.e. phi(r) = 3 min(1, r) for r > 0:
+    phi/r = 3 > 2 for 0 < r < 1, outside the Sweby region, so Harten's conditions cannot be certified (D >= 0
+    fails) and tvd_harten must not be VERIFIED. The limited slope of the form is L = 3 m / 2, so L/q and L/p
+    range over [0, 3/2]. Derived by hand (if the unary minus were read as -2, the slope would be 2 m, inside the
+    region, with ranges [0, 1]). UNKNOWN is what the sufficient-only check then answers."""
+    from physverify.schemes import checks, limiters
+    m = "minmod(uR - uL, uL - uLL)"
+    r = limiters.tvd_harten(_f2_sweby(f"4*{m} + (-({m}))"))
+    assert r["status"] == checks.UNKNOWN
+    assert all(r["witness"]["incremental_form"]["ranges"][fam] == ["0", "3/2"] for fam in ("phi+", "phi-", "xi+", "xi-"))
+
+
+@pytest.mark.xfail(strict=True, reason="FAULT IN THE CHECKER, not a hole of the suite (found post hoc while reading mutation "
+                   "survivors): harten._rational has no 'division by 0' check in its negative-power branch, so "
+                   "x / (0^(-1)) is read as x * 0 = 0 and the flux as plain upwind, which tvd_harten verifies")
+def test_flux_dividing_by_a_negative_power_of_zero_is_not_verified():
+    """The slope 3 minmod(q, p) / ((uL - uL)^(-1)) contains 0^(-1) = 1/0: the flux is defined at no state, so no
+    claim about it can be VERIFIED. Without the division the slope is 3 minmod(q, p), outside the Sweby region,
+    for which tvd_under_cfl is REFUTED; and with the same quotient spelt 1/(uL - uL) the check answers UNKNOWN
+    ('division by 0'). Today tvd_harten answers VERIFIED for the (..)^(-1) spelling, and the claim
+    tvd_under_cfl with it. The fix belongs in the checker (the same check the `div` branch has); when it is
+    made, this test passes and strict xfail asks for the marker to be removed."""
+    slope = "3*minmod(uR - uL, uL - uLL)/((uL - uL)^(-1))"
+    assert L.tvd_harten(sweby(slope))["status"] != "VERIFIED"
+    assert L.tvd_harten(sweby("3*minmod(uR - uL, uL - uLL)/(1/(uL - uL))"))["status"] == "UNKNOWN"

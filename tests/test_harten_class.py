@@ -385,3 +385,44 @@ def test_mutation_class_with_no_condition_on_zero_to_one_is_refuted():
     ce = r["witness"]["counterexample"]
     assert H.replay_counterexample(ce, "limiter", cfg) and Fraction(ce["TV(v)"]) > Fraction(ce["TV(u)"])
     assert any(0 < Fraction(k) < 1 and Fraction(y) > 2 * Fraction(k) for k, y in ce["phi at the ratios of the data"].items())
+
+
+# ---- exact witnesses for holes found in the second batch of the mutation run's survivors
+# (benchmark/mutation/survivors_posthoc.json, post hoc)
+
+
+def test_mutation_lp_ray_is_a_ray():
+    """An unbounded answer of the LP names a point and a ray; by definition every point + L * ray (L >= 0) must
+    stay feasible and the target must decrease along the ray. Checked here from the definition, on two LPs:
+    min -2x - 2y over 2x + y >= 1 (unbounded: x -> inf), and min -x over x >= 1, y >= 2, x = y (unbounded along
+    (1, 1), the only direction that keeps x = y)."""
+    from fractions import Fraction as F
+    from physverify.schemes import exactlp
+    lps = [([(F(-1), {"x": F(2), "y": F(1)}, ">=")], (F(0), {"x": F(-2), "y": F(-2)})),
+           ([(F(-1), {"x": F(1)}, ">="), (F(-2), {"y": F(1)}, ">="), (F(0), {"x": F(1), "y": F(-1)}, "=")], (F(0), {"x": F(-1)}))]
+    for conds, target in lps:
+        m = exactlp.minimize_affine(conds, target, ["x", "y"])
+        assert m["status"] == "unbounded"
+        for L in (0, 1, 7):
+            pt = {v: m["point"][v] + L * m["ray"][v] for v in ("x", "y")}
+            assert all(exactlp.holds(c, pt) for c in conds), (conds, L, pt)
+        assert sum(c * m["ray"][v] for v, c in target[1].items()) < 0
+    assert m["ray"]["x"] == m["ray"]["y"] > 0
+
+
+def test_mutation_limiter_class_gap_refutation_uses_a_value_that_breaks_the_named_bound():
+    """Pins behaviour (found by the mutation run, post hoc): where K leaves phi unbounded at some r <= 0, the
+    refutation of 'phi(r) >= 0' is built with a negative phi there, and says so. Witness: Sweby's region on
+    r > 0 with nothing stated for r <= 0, nu_max = 3/2. Derived by hand for u = [0, 0, 0, -1, 0, 0, 0, 0],
+    nu = 3/2, phi(-1) = -1, phi(0) = 0: the only non-zero increments are Delta_2 = -1 and Delta_3 = 1, with
+    ratios r_2 = 0 and r_3 = -1; nu (1 - nu)/2 = -3/8, so G_3 = (3/2)(-1) + (-3/8)(-1)(1) = -9/8 and every
+    other G is 0. Then v_3 = -1 + 9/8 = 1/8 and v_4 = 0 - 9/8 = -9/8: TV(v) = 1/8 + 5/4 + 9/8 = 5/2 > 2."""
+    from physverify.schemes import harten_class as H
+    cfg = {"pieces": [{"on": "(0, 1]", "lo": "0", "hi": "2*r"}, {"on": "[1, inf)", "lo": "0", "hi": "2"}], "nu_max": "3/2"}
+    r = H.limiter_class({"claims": {"tvd_limiter_class": cfg}})
+    assert r["status"] == "REFUTED"
+    assert "(r <= 0: phi(r) >= 0 fails at r = -1: phi(r) = -1) and one step at nu = 3/2 raises TV: 2 -> 5/2" in r["detail"]
+    ce = r["witness"]["counterexample"]
+    assert ce["phi at the ratios of the data"] == {"0": "0", "-1": "-1"}
+    assert (ce["u"], ce["v"]) == (["0", "0", "0", "-1", "0", "0", "0", "0"], ["0", "0", "0", "1/8", "-9/8", "0", "0", "0"])
+    assert H.replay_counterexample(ce, "limiter", cfg)

@@ -138,3 +138,35 @@ def test_mutation_sign_cell_search_gives_up_only_past_its_limit(monkeypatch):
         assert "more than 6 sign cells" in str(ex)
     monkeypatch.setattr(limiters, "MAX_CELLS", 1)
     assert harten._cells(parse("uL"))[1:] == (1, 0)
+
+
+# ---- exact witnesses for holes found in the second batch of the mutation run's survivors
+# (benchmark/mutation/survivors_posthoc.json, post hoc)
+
+
+def _f2_sweby(slope):
+    return {"name": "t", "pde": {"flux": "a*u"}, "params": {"a": "1"},
+            "scheme": {"numerical_flux": f"a*uL + a/2*(1 - a*lam)*({slope})"}, "claims": {"tvd_cfl": ["0", "1"]}}
+
+
+def test_mutation_flux_dividing_by_the_root_of_one_over_zero_is_not_verified():
+    """The slope 3 minmod(q, p) / sqrt(((uL - uL)^(-1))^2) divides by |1/0|: the flux is defined at no state, so
+    no verdict about it can be VERIFIED (derived). The Harten form answers UNKNOWN, 'a denominator vanishes
+    identically on a sign cell' (status and message pinned from the code's output). A reading that takes the
+    sign of the zero denominator as -1 turns 1/(1/0) into 0 and verifies the upwind flux instead."""
+    from physverify.schemes import checks, limiters
+    slope = "3*minmod(uR - uL, uL - uLL)/sqrt(((uL - uL)^(-1))^2)"
+    r = limiters.tvd_harten(_f2_sweby(slope))
+    assert r["status"] == checks.UNKNOWN and "a denominator vanishes identically on a sign cell" in r["detail"]
+
+
+def test_mutation_interface_cell_counts_are_the_true_counts():
+    """F = uL has no absolute value: one cell is explored and kept, none pruned. F = uL + |uR - uL| has one sign
+    split whose two half-planes are both full-dimensional: the root and two children are explored (3), two cells
+    kept, none pruned. Counted by hand."""
+    from fractions import Fraction
+    from physverify.expr import parse
+    from physverify.schemes import harten
+    pruned = "pruned (lower-dimensional, certified)"
+    assert harten.interface_cells(parse("uL"), Fraction(1))[1] == {"retained": 1, "explored": 1, pruned: 0}
+    assert harten.interface_cells(parse("uL + abs(uR - uL)"), Fraction(1))[1] == {"retained": 2, "explored": 3, pruned: 0}

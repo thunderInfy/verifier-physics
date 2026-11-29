@@ -340,3 +340,25 @@ def test_judge_never_inconsistent_on_limited_schemes(reports):
         assert not [v for v in rep["claims"] if v["verdict"] == C.INCONSISTENT], n
         assert verdicts(rep).get("consistent", C.VERIFIED) == C.VERIFIED
         assert verdicts(rep).get("conservative", C.VERIFIED) == C.VERIFIED
+
+
+# ---- exact witnesses for holes found in the second batch of the mutation run's survivors
+# (benchmark/mutation/survivors_posthoc.json, post hoc)
+
+
+def test_mutation_limiters_truncation_term_of_order_one_is_read_with_its_coefficient():
+    """Pins behaviour (found by the mutation run, post hoc): a local truncation error whose lowest power of
+    dx is dx^0 is reported with its coefficient. Witness: the inconsistent flux F = 2*a*uL (a = 1), claimed
+    pointwise order 1. Derived by hand: H = u0 - 2 nu (u0 - um1). On U(x) = x at x_i = 0 the stencil is
+    u_k = k dx, so H = -2 nu dx, the exact value is U(-nu dx) = -nu dx, and with dt = nu dx
+    tau = (-nu dx + 2 nu dx) / (nu dx) = 1: a dx^0 term with coefficient 1, so tau is not O(dx). (On the data
+    tried before it, U = 1 - x^2/2 and x^2/2 - 1, u0 - um1 is of order dx^2 and tau of order dx, so no
+    refutation there.)"""
+    from physverify.schemes import limiters
+    spec = {"name": "upwind with a doubled flux", "pde": {"flux": "a*u"}, "params": {"a": "1"},
+            "scheme": {"numerical_flux": "2*a*uL"}, "claims": {"smooth_truncation": {"order": 1}}}
+    r = limiters.truncation_smooth_data(spec)
+    assert r["status"] == "REFUTED"
+    row = r["witness"]["rows"][-1]
+    assert (row["data U(x)"], row["placement x_i = theta*dx"]) == ("x", "0")
+    assert (row["tau(dx)"], row["lowest power of dx"], row["its coefficient"], row["coefficient_at_nu"]) == ("1", 0, "1", "1")

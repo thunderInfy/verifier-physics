@@ -180,3 +180,149 @@ def test_mutation_coefficient_with_a_free_symbol_is_not_a_polynomial_in_nu():
             "scheme": {"update": "u0 - c*lam*(u0 - um1)"}, "claims": {"positive_cfl": ["0", "1"]}}
     r = checks.positivity(spec)
     assert r["status"] == checks.UNKNOWN and "not a polynomial in nu" in r["detail"]
+
+
+# ---- exact witnesses for holes found in the second batch of the mutation run's survivors
+# (benchmark/mutation/survivors_posthoc.json, post hoc)
+
+
+def _f2_sweby(slope):
+    return {"name": "t", "pde": {"flux": "a*u"}, "params": {"a": "1"},
+            "scheme": {"numerical_flux": f"a*uL + a/2*(1 - a*lam)*({slope})"}, "claims": {"tvd_cfl": ["0", "1"]}}
+
+
+def test_mutation_van_leer_written_with_a_negative_power_is_verified():
+    """van Leer's slope with its quotient written as N * D^(-1) instead of N / D is the same function, phi(r) =
+    2r/(1 + r) for r > 0: 0 <= phi <= 2 and phi/r <= 2, inside the Sweby region, so the scheme is TVD for nu in
+    [0, 1] and the Harten form verifies it with L/q, L/p in [0, 1] (L is half the slope). Derived: the same
+    values as for the N / D spelling, which tests/test_harten_form.py pins."""
+    from physverify.schemes import checks, limiters
+    slope = "((uR - uL)*abs(uL - uLL) + abs(uR - uL)*(uL - uLL))*(abs(uL - uLL) + abs(uR - uL))^(-1)"
+    r = limiters.tvd_harten(_f2_sweby(slope))
+    inc = r["witness"]["incremental_form"]
+    assert r["status"] == checks.VERIFIED and inc["verified"] and inc["form"] == "upwind"
+    assert all(inc["ranges"][fam] == ["0", "1"] for fam in ("phi+", "phi-", "xi+", "xi-"))
+
+
+def test_mutation_limiters_zeroth_power_of_zero_is_one_in_the_exact_step():
+    """Pins behaviour (found by the mutation run, post hoc): the exact evaluator gives x^0 = 1 also at x = 0,
+    as the polynomial normal form does (P.power(p, 0) = 1), so a factor (...)^0 in a flux does not hide states
+    from the refutation searches. Witness: the downwind flux F = a*uR*(uL - uL)^0 = a*uR. Derived by hand: on
+    the periodic state [0, 0, 0, 0, 0, 1] at nu = 1/2 the step v_i = u_i - (u_i+1 - u_i)/2 gives
+    [0, 0, 0, 0, -1/2, 3/2], total variation 4 against 2: TVD on [0, 1] is REFUTED."""
+    from fractions import Fraction
+    from physverify.expr import intern, parse
+    from physverify.schemes import limiters
+    assert limiters.evaluate(intern(parse("uL^0")), {"uL": Fraction(0)}) == 1
+    spec = {"name": "downwind with a zeroth power", "pde": {"flux": "a*u"}, "params": {"a": "1"},
+            "scheme": {"numerical_flux": "a*uR*(uL - uL)^0"}, "claims": {"tvd_cfl": ["0", "1"]}}
+    u = [Fraction(x) for x in (0, 0, 0, 0, 0, 1)]
+    v = limiters._step(None, u, Fraction(1, 2), intern(parse("uR*(uL - uL)^0")))
+    assert v == [0, 0, 0, 0, Fraction(-1, 2), Fraction(3, 2)]
+    assert (limiters.total_variation(u), limiters.total_variation(v)) == (2, 4)
+    assert limiters.tv_increase(spec)["status"] == "REFUTED"
+
+
+def test_mutation_limiters_tv_search_tries_the_step_with_a_shoulder():
+    """Pins behaviour (found by the mutation run, post hoc): the TV-increase search tries the periodic state
+    [0, 0, 0, 0, 1, 2]. Witness: upwind plus a bump B = 4 that is switched on only where the four flux
+    arguments (uLL, uL, uR, uRR) are exactly (0, 1, 2, 0), written with Lagrange polynomials on the values
+    -2..2 that the search's states take; on every other state of the search the scheme is upwind, which is
+    TVD for 0 <= nu <= 1. Derived by hand at nu = 1/2 (the first nu tried): on u = [0, 0, 0, 0, 1, 2] the
+    upwind step gives [1, 0, 0, 0, 1/2, 3/2]; the bump sits at the interface between cells 4 and 5 only, so
+    cell 4 loses nu*B = 2 and cell 5 gains 2: v = [1, 0, 0, 0, -3/2, 7/2], with total variation
+    1 + 0 + 0 + 3/2 + 5 + 5/2 = 10 against 4. So TVD on [0, 1] is REFUTED, on this state."""
+    from fractions import Fraction
+    from physverify.schemes import limiters
+    delta = lambda x, c: "*".join(f"({x} - ({k}))/({c - k})" for k in range(-2, 3) if k != c)
+    bump = "*".join(f"({delta(x, c)})" for x, c in (("uLL", 0), ("uL", 1), ("uR", 2), ("uRR", 0)))
+    spec = {"name": "upwind with a bump on one stencil pattern", "pde": {"flux": "a*u"}, "params": {"a": "1"},
+            "scheme": {"numerical_flux": f"a*uL + 4*{bump}"}, "claims": {"tvd_cfl": ["0", "1"]}}
+    r = limiters.tv_increase(spec)
+    assert r["status"] == "REFUTED"
+    w = r["witness"]
+    assert (w["periodic state u^n"], w["nu"]) == (["0", "0", "0", "0", "1", "2"], "1/2")
+    assert w["u^{n+1}"] == ["1", "0", "0", "0", "-3/2", "7/2"] and (w["TV(u^n)"], w["TV(u^{n+1})"]) == ("4", "10")
+
+
+def test_mutation_limiters_tv_search_random_states_are_the_seeded_ones():
+    """Pins behaviour (found by the mutation run, post hoc): the seeded random states of the TV-increase search
+    keep their lengths (5 to 8). Witness: upwind plus a bump B = 40 switched on only where the flux arguments
+    (uLL, uL, uR, uRR) are exactly (-2, 2, -2, -2) (Lagrange polynomials on -2..2), a pattern of the search's
+    state [-2, -1, -2, 2, 1, -2, 2, -2]. Elsewhere the scheme is upwind (TVD for 0 <= nu <= 1). The expected
+    step is recomputed here in Fractions from the definition, not read from the checker: upwind, then nu*B
+    moved across the one interface that shows the pattern. The state itself is pinned from the code's list."""
+    from fractions import Fraction
+    from physverify.schemes import limiters
+    pattern, B, nu = (-2, 2, -2, -2), 40, Fraction(1, 2)
+    delta = lambda x, c: "*".join(f"({x} - ({k}))/({c - k})" for k in range(-2, 3) if k != c)
+    bump = "*".join(f"({delta(x, c)})" for x, c in zip(("uLL", "uL", "uR", "uRR"), pattern))
+    spec = {"name": "upwind with a bump on one stencil pattern", "pde": {"flux": "a*u"}, "params": {"a": "1"},
+            "scheme": {"numerical_flux": f"a*uL + {B}*{bump}"}, "claims": {"tvd_cfl": ["0", "1"]}}
+    u = [Fraction(x) for x in (-2, -1, -2, 2, 1, -2, 2, -2)]
+    n = len(u)
+    flux = [u[i] + (B if (u[i - 1], u[i], u[(i + 1) % n], u[(i + 2) % n]) == pattern else 0) for i in range(n)]
+    v = [u[i] - nu * (flux[i] - flux[i - 1]) for i in range(n)]
+    tv = lambda w: sum(abs(w[(i + 1) % n] - w[i]) for i in range(n))
+    assert sum(f != x for f, x in zip(flux, u)) == 1 and tv(v) > tv(u)
+    r = limiters.tv_increase(spec)
+    assert r["status"] == "REFUTED"
+    w = r["witness"]
+    assert (w["periodic state u^n"], w["nu"]) == ([str(x) for x in u], "1/2")
+    assert w["u^{n+1}"] == [str(x) for x in v] and (w["TV(u^n)"], w["TV(u^{n+1})"]) == (str(tv(u)), str(tv(v)))
+
+
+def test_mutation_limiters_tv_search_tries_nu_at_five_eighths_of_the_range():
+    """Pins behaviour (found by the mutation run, post hoc): the TV-increase search samples nu at 5/8 of the
+    claimed range. Witness: F = a*uL - g(lam)/144 * (uR - uL) with g = prod (8*lam - t) over t = 1, 2, 3, 4, 6,
+    7, 8 (a = 1, so nu = lam). Derived by hand: g vanishes at the other seven samples k/8, where the scheme is
+    upwind (TVD); at nu = 5/8, g = 4*3*2*1*(-1)*(-2)*(-3) = -144, so F = uR, the downwind flux: on
+    u = [0, 0, 0, 0, 0, 1] the step v_i = u_i - 5/8 (u_i+1 - u_i) gives [0, 0, 0, 0, -5/8, 13/8], total
+    variation 5/8 + 9/4 + 13/8 = 9/2 against 2. So TVD on [0, 1] is REFUTED, at nu = 5/8."""
+    from physverify.schemes import limiters
+    g = "*".join(f"(8*lam - {t})" for t in (1, 2, 3, 4, 6, 7, 8))
+    spec = {"name": "upwind except at nu = 5/8", "pde": {"flux": "a*u"}, "params": {"a": "1"},
+            "scheme": {"numerical_flux": f"a*uL - {g}/144*(uR - uL)"}, "claims": {"tvd_cfl": ["0", "1"]}}
+    r = limiters.tv_increase(spec)
+    assert r["status"] == "REFUTED"
+    w = r["witness"]
+    assert (w["periodic state u^n"], w["nu"]) == (["0", "0", "0", "0", "0", "1"], "5/8")
+    assert w["u^{n+1}"] == ["0", "0", "0", "0", "-5/8", "13/8"] and (w["TV(u^n)"], w["TV(u^{n+1})"]) == ("2", "9/2")
+
+
+def test_mutation_limiters_max_principle_search_never_uses_a_step_of_length_zero():
+    """Pins behaviour (found by the mutation run, post hoc): the maximum-principle search only tries nu with
+    dt/dx = nu/a > 0. Witness: the update u0 - a*lam*(u0 - um1) + (up1 - 2*u0 + um1), which is not the identity
+    at lam = 0, with the range [-1, 0] claimed and a = 1. Derived by hand: the samples of the range are
+    -1 + t/8 for t = 1..8, all <= 0, so no nu has dt > 0 and the search has nothing to try: UNKNOWN. (At
+    nu = 0 the 'step' would be v_i = u_i+1 - u_i + u_i-1, which on [0, 0, 0, 0, 0, 1] gives v_5 = -1, outside
+    [0, 1]; a refutation built on it would rest on a step of length zero.)"""
+    from physverify.schemes import limiters
+    spec = {"name": "an update that is not the identity at dt = 0", "pde": {"flux": "a*u"}, "params": {"a": "1"},
+            "scheme": {"update": "u0 - a*lam*(u0 - um1) + (up1 - 2*u0 + um1)"}, "claims": {"tvd_cfl": ["-1", "0"]}}
+    r = limiters.max_principle_violation(spec)
+    assert (r["status"], r["detail"]) == ("UNKNOWN", "no violation found; a failed search proves nothing")
+
+
+def test_mutation_limiters_tv_search_first_random_state_has_five_cells():
+    """Pins behaviour (found by the mutation run, post hoc): the first seeded random state of the TV-increase
+    search is [2, -1, -2, -2, 1] (five cells; the lengths are drawn from 5 to 8). Witness: upwind plus a bump
+    B = 4 switched on only where the flux arguments (uLL, uL, uR, uRR) are exactly (-2, -2, 1, 2), written with
+    Lagrange polynomials on the values -2..2 that the search's states take; that pattern is in this state and
+    in no state tried before it, and elsewhere the scheme is upwind, which is TVD at nu = 1/2. Derived by
+    hand at nu = 1/2 (the only nu of the claimed range [1/2, 1/2]): on u = [2, -1, -2, -2, 1] the upwind step
+    v_i = (u_i + u_i-1)/2 gives [3/2, 1/2, -3/2, -2, -1/2]; the pattern sits at the interface between cells 3 and 4 only
+    ((u_2, u_3, u_4, u_0) = (-2, -2, 1, 2)), so cell 3 loses nu*B = 2 and cell 4 gains 2:
+    v = [3/2, 1/2, -3/2, -4, 3/2], with total variation 1 + 2 + 5/2 + 11/2 + 0 = 11 against
+    3 + 1 + 0 + 3 + 1 = 8. So TVD at nu = 1/2 is REFUTED, on this state. (The state is pinned from the code's
+    seeded list; the step and both total variations are derived.)"""
+    from physverify.schemes import limiters
+    delta = lambda x, c: "*".join(f"({x} - ({k}))/({c - k})" for k in range(-2, 3) if k != c)
+    bump = "*".join(f"({delta(x, c)})" for x, c in (("uLL", -2), ("uL", -2), ("uR", 1), ("uRR", 2)))
+    spec = {"name": "upwind with a bump on one stencil pattern", "pde": {"flux": "a*u"}, "params": {"a": "1"},
+            "scheme": {"numerical_flux": f"a*uL + 4*{bump}"}, "claims": {"tvd_cfl": ["1/2", "1/2"]}}
+    r = limiters.tv_increase(spec)
+    assert r["status"] == "REFUTED"
+    w = r["witness"]
+    assert (w["periodic state u^n"], w["nu"]) == (["2", "-1", "-2", "-2", "1"], "1/2")
+    assert w["u^{n+1}"] == ["3/2", "1/2", "-3/2", "-4", "3/2"] and (w["TV(u^n)"], w["TV(u^{n+1})"]) == ("8", "11")
