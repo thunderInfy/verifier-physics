@@ -47,6 +47,7 @@ from pathlib import Path
 from typing import ClassVar
 
 from . import claimkinds, units
+from .defined import why_undefined
 from .derivation import REFUTED, UNKNOWN, VERIFIED, Result, find_witness, lean_point
 from .expr import E, diff, lit, parse, simplify, substitute, to_lean, var, variables
 from .theory import Malformed
@@ -448,6 +449,12 @@ def el_exprs(I: Integrator) -> list[E]:
 def truncation(I: Integrator, p: int) -> dict[int, list[Poly]]:
     """Coefficients of h^e, e ≤ p, of (1/h)·DEL_k + EL_k with q_j = q(t + (j − 1)h), as
     polynomials in the jet (q, q̇, q̈, q⁽³⁾, …) at t; exact (Taylor expansion, rationals)."""
+    for e in (I.ld, I.lagrangian):
+        # asked of L_d and L as written: EL and DEL are built with `diff`, and the derivative of a term that
+        # divides by an identically zero expression (1/(x - x)) simplifies to 0, so the term would drop out
+        why = e is not None and why_undefined(e)
+        if why:
+            raise NotPolynomial(why)
     ld = to_poly(I.ld, {})
     a = max([0] + [-_hpow(m) for m in ld])           # L_d has h^-a at worst
     K = p + a + 1                                     # Taylor terms needed for exact h^≤p
