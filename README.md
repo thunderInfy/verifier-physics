@@ -1874,7 +1874,9 @@ is a union of two cones). On each branch, J and D are linear, so a failure is a 
 non-strict linear inequalities, decided by Fourier–Motzkin elimination over the rationals. A REFUTED witness is
 a rational solution, re-checked by recomputing the ENO choices directly. Results: the sign property holds for
 k = 1, 2, 3 with either tie rule and fails for the linear stencils {i-1, i} and {i-1, i, i+1}. The exact supremum
-of J / D is 1, 2 and 7/2 for k = 1, 2, 3 (7/2 is our computed maximum, not a published constant). k >= 4 is UNKNOWN: 4^6 branch pairs, and the elimination takes minutes.
+of J / D is 1, 2 and 7/2 for k = 1, 2, 3. k >= 4 is UNKNOWN in our checker: 4^6 branch pairs, and the elimination takes minutes.
+
+Corrected 2026-11-29. This paragraph used to say that 7/2 is "our computed maximum, not a published constant". That was wrong: it is published, as an upper bound. Fjordholm, Mishra and Tadmor, "ENO reconstruction and ENO interpolation are stable", Found. Comput. Math. 13 (2013) 139–159, arXiv:1112.1131, Theorem 4.5 with Table 2, gives the upper bounds c_p = 1, 2, 3.5, 6 for p = 1, 2, 3, 4 for ENO interpolation of point values on a uniform mesh. We computed 1, 2 and 7/2 by exact search without having read those constants, so the two routes agree at k = 1, 2, 3. Our computation adds that 7/2 is the maximum of J / D over the closure of a selection branch, so the bound cannot be lowered at order 3 for our two tie rules. That is not a new claim: the preprint says of these bounds that "it may be shown that these bounds are sharp", without a proof there. What we have not done: we read the arXiv version (v1), not the journal's; its selection rule extends the stencil to the right on a tie, and we have not compared it with our two tie rules beyond reading that. For k = 4 the published bound is 6 (the same Theorem 4.5); it is not computed by us, and no verdict here is taken from a cited theorem, so order 4 stays UNKNOWN.
 
 Both kinds have a Lean meaning theorem (`lean/PhysVerify/Recon.lean`), on the standard axioms.
 `PhysVerify.Eno.eno_sign_meaning` proves the weak sign property itself for ENO of orders 1, 2 and 3 with either tie

@@ -2088,7 +2088,14 @@ of the hypotheses, an exact identity with weights non-negative on the CFL range 
 Zhang and Shu's maximum-principle paper and their survey). \code{eno\_sign\_property} and
 \code{eno\_jump\_ratio\_at\_most} decide, for ENO interpolation of order 2 and 3 and all data, the sign
 property and a jump bound, by Fourier--Motzkin elimination over the finitely many polyhedral branches of
-the stencil selection (three sentences of the TeCNO paper). The same survey found one more WENO sentence
+the stencil selection (three sentences of the TeCNO paper). The exact suprema of the jump ratio that this
+gives, $2$ at order 2 and $7/2$ at order 3, equal the upper bounds $2$ and $3.5$ that Fjordholm, Mishra and Tadmor
+print for ENO interpolation of point values on a uniform mesh \cite{fjordholm2013eno} (their Theorem~4.5 and
+Table~2). We computed ours by exact search without having read theirs, so the number was reached by two
+routes.\repro{tests/test_eno.py::test_sup_ratios} Until 2026-11-29 the repository's README said that $7/2$ was not
+a published constant; that was wrong and is corrected there. Two things we have not done: we have not compared
+their rule for ties in the stencil selection with our two, and we read the preprint, not the journal version.
+Nor is sharpness our finding: the preprint says that the bounds are sharp, without a proof in that place. The same survey found one more WENO sentence
 the existing kind could already state. The next mechanism in the survey's ranking was Zhang and Shu's
 scaling limiter $\tilde p = \bar u + \theta (p - \bar u)$: \code{limiter\_keeps\_average},
 \code{limiter\_bounds} and \code{limiter\_accuracy} decide, for every polynomial of degree $k \le 3$, that

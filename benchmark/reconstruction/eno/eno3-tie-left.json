@@ -19,7 +19,7 @@
    "c": "4",
    "expect": "VERIFIED",
    "confidence": "unsure",
-   "why": "a guess at the bound for k = 3; we have not read the published constants"
+   "why": "a guess at the bound for k = 3, made before we had read the published constants. Added 2026-11-29: the published upper bound for ENO interpolation of point values of order 3 on a uniform mesh is 3.5 (Fjordholm, Mishra and Tadmor, ENO reconstruction and ENO interpolation are stable, Found. Comput. Math. 13 (2013) 139-159, Theorem 4.5 and Table 2; arXiv:1112.1131), so this row's bound 4 is weaker than the published one; the row itself is unchanged"
   },
   {
    "claim": "eno_jump_ratio_at_most",
