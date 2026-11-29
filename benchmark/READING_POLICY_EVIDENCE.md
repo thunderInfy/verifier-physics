@@ -32,7 +32,7 @@ reasons, and the instance is at most a sub-check.
 ## 2. Layer-B table
 
 The table in force is `ROWS` in `benchmark/reading_layer_b.py`, checked against `physverify/claimkinds.py` at sha256
-`9cff64f50bea15721af8fe5a13151af6225d0acc9a563b43241a484bd7392e58`. This copy is for reading;
+`0245423150b4515c576b71d7aa9006679ba77d32ca1c07ee2325364ce9b7342f`. This copy is for reading;
 `tests/test_reading_layer_b.py` checks that it lists the same rows. First match wins. Before the rows: a claim with
 `quantifier.scheme: existential` or with `direction` `necessary` or `equivalent` gets no kind. A claim no row
 matches gets `class_kind_missing` (scope class) or `claim-kind-missing` (scope instance). `polarity: negative`

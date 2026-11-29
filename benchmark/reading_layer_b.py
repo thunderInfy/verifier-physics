@@ -39,7 +39,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CLAIMKINDS = ROOT / "physverify" / "claimkinds.py"
 # sha256 of physverify/claimkinds.py when ROWS was last checked against it
-CLAIMKINDS_SHA256 = "9cff64f50bea15721af8fe5a13151af6225d0acc9a563b43241a484bd7392e58"
+CLAIMKINDS_SHA256 = "0245423150b4515c576b71d7aa9006679ba77d32ca1c07ee2325364ce9b7342f"
 
 CLASS_MISSING, INSTANCE_MISSING = "class_kind_missing", "claim-kind-missing"
 AT_LEAST = {"property_params.bound": ("at_least",)}
