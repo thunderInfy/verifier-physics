@@ -26,7 +26,8 @@ import numpy as np
 
 from ..expr import parse
 from . import checks, poly as P
-from .convergence import EMPIRICAL, NOT_REFUTED, REFUTED_EMPIRICALLY, UNKNOWN, _steps, evaluator, transmissive
+from .convergence import (EMPIRICAL, NOT_REFUTED, REFUTED_EMPIRICALLY, UNKNOWN, UndefinedState, _steps, evaluator,
+                          transmissive, unknown_row)
 
 ORDER = 0.3
 GRIDS = (200, 400, 800, 1600)
@@ -45,13 +46,15 @@ def run(H, uL: float, uR: float, x0: float, T: float, lam: float, n: int) -> dic
     x =(np.arange(n) + 0.5) * dx
     u = np.where(x < x0, uL, uR)
     steps, dt = _steps(T, lam * dx)
+    ok = True
     with np.errstate(all="ignore"):
         for _ in range(steps):
             u = f(transmissive(u).with_lam(dt / dx))
+            ok = ok and bool(np.all(np.isfinite(u)))         # at every step: a NaN can leave through the boundary
     d = np.abs(u - fan(x, T, uL, uR, x0))
     return {"N": n, "L1": float(np.sum(d) * dx), "Linf": float(np.max(d)),
             "max_jump": float(np.max(np.abs(np.diff(u)))), "ends": (float(u[0]), float(u[-1])),
-            "finite": bool(np.all(np.isfinite(u)))}
+            "finite": ok}
 
 
 def verdict(rows: list) -> tuple[str, str]:
@@ -88,7 +91,10 @@ def study(spec: dict, grids=GRIDS) -> dict:
         if not uL < uR:
             return checks.result("entropy_rarefaction", UNKNOWN, claim, f"({uL}, {uR}) is not rarefaction data")
         for lam in lams:
-            rows = [run(H, float(uL), float(uR), float(x0), float(T), float(lam), n) for n in grids]
+            try:
+                rows = [run(H, float(uL), float(uR), float(x0), float(T), float(lam), n) for n in grids]
+            except UndefinedState as ex:
+                return unknown_row("entropy_rarefaction", claim, ex, f"Riemann problem (uL, uR) = ({uL}, {uR})")
             st, d = verdict(rows)
             lost = [r["N"] for r in rows if not r["finite"]
                     or max(abs(r["ends"][0] - float(uL)), abs(r["ends"][1] - float(uR))) > 1e-6 * float(uR - uL)]
