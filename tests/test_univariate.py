@@ -158,3 +158,25 @@ def test_linear_tvd_lax_wendroff_refuted_with_box_data():
 def test_linear_rows_stay_out_of_nonlinear_schemes():
     _, rep = _report("schemes/limiters/advection-minmod.json")
     assert _raw(rep, "tvd_linear")["status"] == checks.NOT_APPLICABLE
+
+
+# ---- exact witnesses for holes found by the mutation run (benchmark/mutation/survivors_posthoc.json, post hoc)
+
+def test_mutation_coefficient_with_a_free_symbol_is_not_a_polynomial_in_nu():
+    """The update u0 - c*lam*(u0 - um1) with a = 1 has the coefficients 1 - c*nu (u0) and c*nu (um1), where c is
+    a symbol the spec does not fix. Derived: at c = 2, nu = 1 the step is -u0 + 2*um1, which sends the
+    non-negative state u0 = 1, um1 = 0 to -1; at c = 1 it is the upwind step, positive on [0, 1]. So "positive
+    for nu in [0, 1]" is neither true nor false of the spec as written, and the only sound verdict is UNKNOWN;
+    VERIFIED (what reading c as 1 gives) would be wrong. On the helper: c*nu, c and 1/nu are not polynomials in
+    nu alone (None), and 1 - nu + 3 nu^2 has the coefficients [1, -1, 3]."""
+    from physverify.expr import parse
+    from physverify.schemes import poly
+    coeffs = lambda text: checks.nu_coefficients(poly.from_expr(parse(text)))
+    assert coeffs("c*nu") is None and coeffs("c") is None and coeffs("1 - c*nu") is None and coeffs("1/nu") is None
+    assert coeffs("1 - nu + 3*nu^2") == [1, -1, 3]
+    step = lambda c, nu, u0, um1: u0 - c * nu * (u0 - um1)
+    assert step(2, 1, 1, 0) == -1 and all(step(1, Fr(j, 8), 1, 0) >= 0 and step(1, Fr(j, 8), 0, 1) >= 0 for j in range(9))
+    spec = {"name": "free symbol in the update", "pde": {"flux": "a*u"}, "params": {"a": "1"},
+            "scheme": {"update": "u0 - c*lam*(u0 - um1)"}, "claims": {"positive_cfl": ["0", "1"]}}
+    r = checks.positivity(spec)
+    assert r["status"] == checks.UNKNOWN and "not a polynomial in nu" in r["detail"]

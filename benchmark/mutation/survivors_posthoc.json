@@ -77,7 +77,8 @@
   "why": "A coefficient that contains a symbol other than nu is no longer rejected; the symbol is silently treated as 1. Run: positivity of u0 - c*lam*(u0 - um1) with c a free symbol on [0, 1]: UNKNOWN in the original, VERIFIED in the mutant, which is false at c = 2, nu = 1.",
   "slug": "checks-564-bool_or_and",
   "test_file": "test_univariate.py",
-  "test": "tests/test_mutation_holes.py::test_hole[checks-564-bool_or_and]"
+  "test": "tests/test_mutation_holes.py::test_closed_hole[checks-564-bool_or_and]",
+  "closed_since": "tests/test_univariate.py::test_mutation_coefficient_with_a_free_symbol_is_not_a_polynomial_in_nu"
  },
  "physverify/schemes/checks.py:564:42:const_plus1": {
   "class": "equivalent",

@@ -105,3 +105,62 @@ def test_posthoc_ssp_verdicts(ph):
         "gp-04-ssprk33.json": "VERIFIED", "kt-09-family-s2.json": "VERIFIED", "kt-09-family-s3.json": "VERIFIED"}
     assert [v for k, v in got.items() if k[0].startswith("ketcheson")] == ["VERIFIED"] * 3
     assert ph.ssprk33_third_order()
+
+
+# ---- exact witnesses for holes found by the mutation run (benchmark/mutation/survivors_posthoc.json, post hoc).
+# They test physverify/schemes/ssp.py and sit here because this is the cheapest file that runs those lines
+# (the file the run's record names for them).
+
+def _ssp_spec(flux, prop, cfl, method="forward_euler"):
+    return {"name": "mutation witness", "pde": {"flux": "a*u"}, "params": {"a": "1"}, "scheme": {"numerical_flux": flux},
+            "claims": {"ssp": {"method": method, "property": prop, "cfl": cfl}}}
+
+
+def _tv(u):
+    return sum(abs(u[i] - u[i - 1]) for i in range(len(u)))
+
+
+def test_mutation_central_flux_with_forward_euler_is_refuted_below_cfl_one():
+    """Central flux F = a (uL + uR)/2, a = 1, one forward-Euler step: v_i = u_i - (nu/2)(u_{i+1} - u_{i-1}), so
+    the weight of u_{i+1} is R_1(nu) = -nu/2 < 0 for every nu > 0 (it is 0 only at nu = 0). Derived by hand at
+    nu = 1/2 on the periodic state u = (0, 1, 1, 0): v = (-1/4, 3/4, 5/4, 1/4); TV(u) = 2 and
+    TV(v) = 1 + 1/2 + 1 + 1/2 = 3 > 2, min v = -1/4 < 0 = min u, max v = 5/4 > 1 = max u. So for cfl = 1/2 the
+    claims tvd, positivity and max_principle are all false: REFUTED by the linear check (R_1 < 0 on (0, 1/2],
+    not only its value 0 at nu = 0) and by the search for a violating step. Upwind, with weights 1 - nu and nu,
+    is the control: VERIFIED on [0, 1]."""
+    from fractions import Fraction as F
+    from physverify.schemes import ssp
+    u, nu = [F(0), F(1), F(1), F(0)], F(1, 2)
+    v = [u[i] - nu / 2 * (u[(i + 1) % 4] - u[i - 1]) for i in range(4)]
+    assert v == [F(-1, 4), F(3, 4), F(5, 4), F(1, 4)] and (_tv(u), _tv(v)) == (2, 3)
+    for prop in ("tvd", "positivity", "max_principle"):
+        central = _ssp_spec("a*(uL + uR)/2", prop, "1/2")
+        assert ssp.ssp_linear(central)["status"] == "REFUTED", prop
+        assert ssp.ssp_violation(central)["status"] == "REFUTED", prop
+        assert ssp.ssp_linear(_ssp_spec("a*uL", prop, "1"))["status"] == "VERIFIED", prop
+
+
+def test_mutation_each_property_is_judged_by_its_own_violation():
+    """On u = (0, 1, 0, 0) -> v = (1, 0, 1, 0): TV grows from 2 to 4 (derived: |0-0| + |1-0| + |0-1| + |0-0| = 2 and
+    1 + 1 + 1 + 1 = 4), min v = 0 is not negative, and v stays in [0, 1]. So this pair breaks tvd and neither
+    positivity nor the maximum principle. On u = (0, 1) -> v = (1/2, 1/2): TV falls, v is non-negative and inside
+    [0, 1]: nothing is broken."""
+    from fractions import Fraction as F
+    from physverify.schemes import ssp
+    u, v = [F(0), F(1), F(0), F(0)], [F(1), F(0), F(1), F(0)]
+    assert (_tv(u), _tv(v)) == (2, 4)
+    assert "TV grows from 2 to 4" in ssp._violates("tvd", u, v)
+    assert ssp._violates("positivity", u, v) == "" and ssp._violates("max_principle", u, v) == ""
+    assert all(ssp._violates(p, [F(0), F(1)], [F(1, 2), F(1, 2)]) == "" for p in ("tvd", "positivity", "max_principle"))
+
+
+def test_mutation_failed_search_states_the_number_of_pairs_it_tried():
+    """Upwind with forward Euler is TVD on [0, 1] (weights 1 - nu and nu, both >= 0), so the search for a
+    violating step fails and says how many (state, nu) pairs it tried. Derived: the search steps every candidate
+    state at the ten values nu = cfl * t/8 for t = 8, 4, 2, 1, 6, 7, 5, 3, then cfl/16 and cfl/32 (all distinct
+    and positive for cfl = 1), so the count is 10 times the number of candidate states (the length of the
+    candidate list, read here, not typed)."""
+    from physverify.schemes import limiters, ssp
+    r = ssp.ssp_violation(_ssp_spec("a*uL", "tvd", "1"))
+    n = 10 * len(list(limiters._candidates()))
+    assert r["status"] == "UNKNOWN" and r["detail"].startswith(f"no violation among {n} (state, nu) pairs")
