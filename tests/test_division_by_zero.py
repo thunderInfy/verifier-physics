@@ -241,14 +241,6 @@ def decided(out: dict) -> dict:
     return {k: v for k, v in out.items() if v in DECIDED}
 
 
-# The gaps this table found are closed one module per commit after this one; until the last of them the tests
-# that need the fixes are expected to fail (not strictly: the cases without a gap pass). Removed with the last fix.
-GAPS_OPEN = pytest.mark.xfail(strict=False, reason="gaps found by this table, closed in the commits that follow: "
-                              "schemes/identity.py, variational.py, schemes/__init__.py (grid studies), "
-                              "schemes/shockspeed.py, schemes/systems.py and schemes/entropy.py")
-
-
-@GAPS_OPEN
 @pytest.mark.parametrize("name", CASES)
 def test_identically_zero_denominator_is_never_decided(name):
     case = CASES[name]
@@ -319,7 +311,6 @@ def test_no_expression_written_in_the_repository_is_called_undefined():
     assert n > 10000
 
 
-@GAPS_OPEN
 def test_a_scheme_spec_with_such_an_expression_is_not_judged_at_all(capsys, tmp_path):
     """`schemes.check` asks first: one UNKNOWN row naming the field and the subexpression, every named claim
     UNKNOWN with the reason, no grid study run (they used to raise ZeroDivisionError on 1/0, and to answer
@@ -351,7 +342,6 @@ def test_a_scheme_spec_with_such_an_expression_is_not_judged_at_all(capsys, tmp_
     assert "no claim refuted" in out and "- [UNKNOWN] (defined) every expression of the spec is defined at some state" in out
 
 
-@GAPS_OPEN
 def test_flux_lipschitz_does_not_pass_a_state_free_division_by_zero():
     """The Lipschitz rules pass any factor free of the states; 1/0 and 0^(-1) are free of the states."""
     from physverify.schemes import shockspeed
@@ -362,7 +352,6 @@ def test_flux_lipschitz_does_not_pass_a_state_free_division_by_zero():
         assert r["status"] == "UNKNOWN" and "defined at no state" in r["detail"], bad
 
 
-@GAPS_OPEN
 @pytest.mark.parametrize("rel,path,term", [("schemes/burgers-rusanov.json", ("pde", "flux"), " + 1/(1 + u^2)"),
                                            ("schemes/systems/shallow-water-rusanov.json", ("pde", "flux", 1), " + 1/(h + 1)"),
                                            ("schemes/systems/broken-shallow-water-elliptic.json", ("pde", "flux", 1), " + 1/(h + 1)")])
