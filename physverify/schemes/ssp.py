@@ -9,8 +9,11 @@ maximum principle (a box [m, M]^N) and TVD (a sublevel set of the total variatio
 are instances, so the forward-Euler certificates of this package (`positivity`, `tvd_harten`,
 `tvd_linear`, `max_principle_linear`) carry over to the Runge-Kutta step at a CFL number C times theirs.
 
-The SSP coefficient C of a method. A method has many Shu-Osher forms; the best c over all of them is
-the radius of absolute monotonicity of its Butcher tableau. With K = [[A, 0], [b^T, 0]] ((s+1) x (s+1),
+The SSP coefficient C of a method. A method has many Shu-Osher forms; for an irreducible method the
+best c over all of them is the radius of absolute monotonicity R(A, b) of its Butcher tableau. The radius
+is Kraaijevanger's (BIT 31, 1991, contractivity of Runge-Kutta methods); that it is the best Shu-Osher
+ratio, with a form attaining it, is due to Ferracina and Spijker (Math. Comp. 74, 2005) and Higueras
+(J. Sci. Comput. 21, 2004), as reviewed in Gottlieb (J. Sci. Comput. 25, 2005, Section 5). With K = [[A, 0], [b^T, 0]] ((s+1) x (s+1),
 strictly lower triangular for an explicit method), let
 
     v(r) = (I + rK)^{-1} e,     P(r) = r K (I + rK)^{-1}.
@@ -25,9 +28,9 @@ coefficient is negative; otherwise the smallest positive root of odd multiplicit
 bisection), and C is the smallest of these. This is neither an LP nor a bisection on feasibility: it is
 exact root isolation on finitely many polynomials. C is reported exactly when that root is rational
 (it is found as the simplest rational in a shrinking isolating interval and checked to be a root);
-otherwise as a rational enclosure [lo, hi] of width below 2^-64. Kraaijevanger (1991) shows the set
-of r where v, P >= 0 is an interval, so C is his radius R(K); nothing below relies on that, because
-both ends are certified directly:
+otherwise as a rational enclosure [lo, hi] of width below 2^-64. Nothing below relies on the literature
+(neither on the identification of C with R(A, b) nor on the set of r with v, P >= 0 being an interval),
+because both ends are certified directly:
 
   - below: at r = C (or lo), alpha = [v + P_{.0} | P_{.k}], beta = P / r is an admissible Shu-Osher form
     of the same method (checked by converting it back to K) with ratio r, so the Lean lemma applies;
@@ -44,6 +47,13 @@ and runs the forward-Euler certificate on [0, cfl / C]. Two more checks bear on 
 the stability polynomial R(z) = sum_j gamma_j z^j of the forward-Euler operator, a linear scheme of
 its own), and `ssp_violation` searches exact rational states for one Runge-Kutta step that breaks the
 property, for any scheme in the exact fragment.
+
+The claim is about the new step u^{n+1}. Two different theorems stand behind the checks, and they give
+different things. `ssp` (the nonlinear SSP coefficient C, the convex-combination proof): every stage and
+the new step. `ssp_linear` (linear operators: the step is R(nu D) u, governed by the stability polynomial
+alone): the new step only; intermediate stages are not constrained and may leave the set (upwind with
+RK4 at nu = 1 on three cells from (0, 0, 1): the third stage is (3/4, -1/4, 1/2), the new step
+(3/8, 1/4, 3/8); tests/test_ssp.py). `ssp_violation`: the new step only (`rk_step`).
 """
 
 from __future__ import annotations
@@ -557,7 +567,8 @@ def _fe_linear(spec: dict):
 def ssp_linear(spec: dict) -> dict:
     """Exact for linear constant-coefficient schemes: expand R(nu D) in the shift, decide every coefficient
     R_k(nu) >= 0 on [0, cfl] (Bernstein, else square-free + Sturm); a negative one gives exact data on
-    which one Runge-Kutta step (computed stage by stage) breaks the property."""
+    which one Runge-Kutta step (computed stage by stage) breaks the property. The verdict is about the new
+    step u^{n+1}; intermediate stages are not constrained."""
     got, bad = _config(spec, "ssp_linear")
     if bad:
         return bad
@@ -589,7 +600,8 @@ def ssp_linear(spec: dict) -> dict:
         nu = d["counterexample"]["x"]
         return _linear_refutation(spec, K, a, R, k, nu, prop, claim, wit)
     return result("ssp_linear", VERIFIED, claim,
-                  f"every R_k(nu) >= 0 on [0, {cfl}] and sum_k R_k = 1: one step is a convex combination of shifts", wit,
+                  f"every R_k(nu) >= 0 on [0, {cfl}] and sum_k R_k = 1: one step is a convex combination of shifts "
+                  "(the verdict is about the new step u^{n+1}; intermediate stages are not constrained)", wit,
                   [_LINEAR_EQ])
 
 
@@ -665,8 +677,8 @@ def _linear_refutation(spec, K, a, R, k, nu, prop, claim, wit) -> dict:
 
 def ssp_violation(spec: dict) -> dict:
     """An exact refutation for any scheme in the fragment: a periodic rational state and a nu in (0, cfl]
-    whose Runge-Kutta step (stage by stage, Fraction arithmetic) breaks the property. A failed search
-    proves nothing."""
+    whose Runge-Kutta step (stage by stage, Fraction arithmetic) breaks the property. The search is about
+    the new step u^{n+1}; intermediate stages are not constrained. A failed search proves nothing."""
     from . import limiters
     got, bad = _config(spec, "ssp_violation")
     if bad:
