@@ -99,22 +99,49 @@ def test_committed_sample_is_the_draw_from_the_recorded_files():
 
 
 def test_results_speak_only_about_the_preregistered_sample():
-    """results.jsonl names the sample by content hash (this survives a rebase), has no id outside it and none
-    twice; MUTATION_RESULTS.md carries the same hash and the totals of results.jsonl."""
+    """results.jsonl names the sample by content hash (this survives a rebase) and has no id outside it. A mutant
+    has more than one record only as the amendments allow: a TIMEOUT followed by its re-run on the other host
+    or by its one 10x retry; a KILLED or SURVIVED record is never followed by another. MUTATION_RESULTS.md
+    carries the same hash and the totals of the last records."""
     raw = (OUT / "sample.json").read_bytes()
-    plan, (head, rows) = json.loads(raw), M.load_results()
+    plan, (head, every) = json.loads(raw), M.load_results()
     assert head == {"sample_sha256": hashlib.sha256(raw).hexdigest()}
-    ids = [r["id"] for r in rows]
-    assert set(ids) <= set(plan["sample"]) and len(ids) == len(set(ids))
+    rows = M.final(every)
+    assert {r["id"] for r in every} <= set(plan["sample"])
+    for i in {r["id"] for r in every}:
+        mine = [r for r in every if r["id"] == i]
+        assert all(r["outcome"] == "TIMEOUT" for r in mine[:-1]) and len(mine) <= 3, i
+        assert sum(bool(r.get("retry")) for r in mine) <= 1 and sum(bool(r.get("rehost")) for r in mine) <= 1, i
+    assert all("host" in r for r in every[37:]) and not any("host" in r for r in every[:37])
     assert {r["outcome"] for r in rows} <= {"KILLED", "SURVIVED", "TIMEOUT", "ERROR"}
     assert all((r["outcome"] == "KILLED") == (r["kill"] in ("check", "pinned_only")) for r in rows)
     report, total = (OUT / "MUTATION_RESULTS.md").read_text(), M.summary(plan, rows)["total"]
-    assert head["sample_sha256"] in report
+    assert head["sample_sha256"] in report and ("**PARTIAL" in report) == (total["run"] < M.SAMPLE)
     assert (f"Of {total['run']} mutants run: {total['killed']} KILLED ({total['check']} a check noticed, "
             f"{total['pinned_only']} only pinned-result tests), {total['survived']} SURVIVED") in report
     posthoc = json.loads((OUT / "survivors_posthoc.json").read_text())
     survivors = {r["id"] for r in rows if r["outcome"] == "SURVIVED"}
     assert set(posthoc) <= survivors and {h["class"] for h in posthoc.values()} <= {"equivalent", "dead", "hole"}
+    assert all(f"`{i.rsplit(':', 2)[0]}`" in report for i in survivors)          # no survivor is dropped
+    for h in posthoc.values():                                                    # every real hole names its test
+        if h["class"] == "hole":
+            name = h["test"].split("::")[1].split("[")[0]
+            assert f"def {name}(" in (ROOT / h["test"].split("::")[0]).read_text()
+
+
+def test_the_host_check_and_the_external_edits_are_what_the_plan_names():
+    """The host check re-ran the seven first-pass mutants the plan names, and the second check agrees with the
+    first pass in outcome, kill class and first failing test. The external edits are outside the sample."""
+    plan, (_, every) = json.loads((OUT / "sample.json").read_text()), M.load_results()
+    first = {r["id"]: r for r in every if "host" not in r}
+    text = (OUT / "MUTATION_PLAN.md").read_text()
+    for name in ("host_check.jsonl", "host_check_2.jsonl"):
+        got = [json.loads(x) for x in (OUT / name).read_text().splitlines()]
+        assert sorted(r["id"] for r in got) == sorted(M.hostcheck_ids(every)) and all(f"`{r['id']}`" in text for r in got)
+    assert all((r["outcome"], r["kill"], r["first_fail"]) == tuple(first[r["id"]][k] for k in ("outcome", "kill", "first_fail")) for r in got)
+    external = json.loads((OUT / "external.json").read_text())
+    done = {json.loads(x)["id"] for x in (OUT / "external_results.jsonl").read_text().splitlines()}
+    assert len(external) == 5 and done == {e["id"] for e in external} and not done & set(plan["sample"])
 
 
 def test_the_plan_was_committed_before_the_results():

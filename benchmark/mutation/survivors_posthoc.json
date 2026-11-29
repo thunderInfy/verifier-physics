@@ -1,0 +1,269 @@
+{
+ "physverify/cellaverage.py:289:44:bool_and_or": {
+  "class": "equivalent",
+  "kind": "nothing observable changes",
+  "why": "The condition is a self-check on a counterexample the function has just built; by construction both conjuncts hold (the kept weights lie in [0, 1] and the value is outside), so `and` and `or` agree. Argued by reading, not run."
+ },
+ "physverify/eno.py:109:22:const_plus1": {
+  "class": "equivalent",
+  "kind": "nothing observable changes",
+  "why": "The constant only scales a homogeneous constraint (right-hand side 0) by 2; every consumer first normalises a constraint by its first non-zero entry, so the same constraint results."
+ },
+ "physverify/eno.py:64:41:arith_sub_add": {
+  "class": "equivalent",
+  "kind": "nothing observable changes",
+  "why": "b - j and b + j have the same parity, so (-1) ** (b + j) is the same sign; for a negative exponent Python gives the float 1.0 or -1.0 and the product converts to the same Fraction."
+ },
+ "physverify/limiter.py:167:17:bool_or_and": {
+  "class": "hole",
+  "kind": "wrong verdict",
+  "why": "The validation of the limiter's term list is switched off: an unknown term or an empty list is accepted and silently ignored. Run: theta = ['upper', 'lower', 'typo'] with a bounds claim on the cell is UNKNOWN (bad spec) in the original and VERIFIED in the mutant.",
+  "slug": "limiter-167-bool_or_and",
+  "test_file": "test_scaling_limiter.py",
+  "test": "tests/test_mutation_holes.py::test_hole[limiter-167-bool_or_and]"
+ },
+ "physverify/limiter.py:201:59:const_minus1": {
+  "class": "hole",
+  "kind": "lost verdict",
+  "why": "One of the trial polynomials of the refutation search peaks at -1/2 instead of -1/3. Run: degree 2, extrema over {-1/2, -1/4, 0, 1/4, 1/2}, bounds claimed at the point -1/3: REFUTED in the original, UNKNOWN in the mutant. A found refutation is still exact.",
+  "slug": "limiter-201-const_minus1",
+  "test_file": "test_scaling_limiter.py",
+  "test": "tests/test_mutation_holes.py::test_hole[limiter-201-const_minus1]"
+ },
+ "physverify/limiter.py:211:14:const_minus1": {
+  "class": "equivalent",
+  "kind": "nothing observable changes",
+  "why": "The trial bound 0 is dropped from a set that regains it through the average or an extremum for every trial polynomial where it matters. Argued by cases; a differential run over 480 specs (degrees 0 to 3, six extrema sets, five point sets, four term lists, all claim kinds) gave identical outputs. Medium confidence."
+ },
+ "physverify/limiter.py:264:12:const_plus1": {
+  "class": "hole",
+  "kind": "wrong verdict",
+  "why": "`dominated` returns True for every degree-1 spec without looking at where the bounds are claimed. Run: degree 1, extrema over {0}, bounds claimed on the whole cell: REFUTED in the original, VERIFIED in the mutant (and degree 0 goes from VERIFIED to UNKNOWN).",
+  "slug": "limiter-264-const_plus1",
+  "test_file": "test_scaling_limiter.py",
+  "test": "tests/test_mutation_holes.py::test_hole[limiter-264-const_plus1]"
+ },
+ "physverify/limiter.py:415:41:const_minus1": {
+  "class": "hole",
+  "kind": "lost verdict",
+  "why": "Never executed by a test, but reachable: the accuracy claim with extrema over two points. Run: extrema over {1/4, 1/2}: REFUTED in the original; the mutant divides by zero and the exception leaves check_claim.",
+  "slug": "limiter-415-const_minus1",
+  "test_file": "test_scaling_limiter.py",
+  "test": "tests/test_mutation_holes.py::test_hole[limiter-415-const_minus1]"
+ },
+ "physverify/reconstruction.py:727:58:bool_or_and": {
+  "class": "hole",
+  "kind": "no verdict changes, but the output states something false or a command misbehaves",
+  "why": "Never executed by a test: the module's command-line entry point. With `and`, a run without arguments checks no file and exits 0, and a run with arguments ignores them and reads the default directory. No checker verdict changes; the command's result does. Run: main([]) prints only the table header in the mutant.",
+  "slug": "reconstruction-727-bool_or_and",
+  "test_file": "test_reconstruction.py",
+  "test": "tests/test_mutation_holes.py::test_hole[reconstruction-727-bool_or_and]"
+ },
+ "physverify/schemes/checks.py:145:14:arith_add_sub": {
+  "class": "hole",
+  "kind": "no verdict changes, but the output states something false or a command misbehaves",
+  "why": "The total change over a periodic state is returned with the wrong sign. Callers only test it for non-zero, so the verdict stays, but the REFUTED conservation result then states the change with the wrong sign in its text and witness (run: -1249/36 against 1249/36), a number that no longer replays.",
+  "slug": "checks-145-arith_add_sub",
+  "test_file": "test_stated_identity.py",
+  "test": "tests/test_mutation_holes.py::test_hole[checks-145-arith_add_sub]"
+ },
+ "physverify/schemes/checks.py:564:31:bool_or_and": {
+  "class": "hole",
+  "kind": "wrong verdict",
+  "why": "A coefficient that contains a symbol other than nu is no longer rejected; the symbol is silently treated as 1. Run: positivity of u0 - c*lam*(u0 - um1) with c a free symbol on [0, 1]: UNKNOWN in the original, VERIFIED in the mutant, which is false at c = 2, nu = 1.",
+  "slug": "checks-564-bool_or_and",
+  "test_file": "test_univariate.py",
+  "test": "tests/test_mutation_holes.py::test_hole[checks-564-bool_or_and]"
+ },
+ "physverify/schemes/checks.py:564:42:const_plus1": {
+  "class": "equivalent",
+  "kind": "nothing observable changes",
+  "why": "Exponents stored in a monomial are non-zero integers, and for those k < 1 is the same as k < 0."
+ },
+ "physverify/schemes/checks.py:601:76:const_minus1": {
+  "class": "equivalent",
+  "kind": "nothing observable changes",
+  "why": "The changed index is evaluated only when the list has exactly one element (the `or` before it), and then m[-1] is m[0]."
+ },
+ "physverify/schemes/exactlp.py:174:13:const_minus1": {
+  "class": "hole",
+  "kind": "wrong verdict",
+  "why": "The replay of a Farkas certificate accepts a remainder in [-1, 0), which proves nothing. The checkers' own certificates never have one (the solver is called only when the LP minimum is >= 0), but the replay functions take certificates from outside. Run: a forged certificate with remainder -1/2 for a class the checker refutes is rejected by the original replay and accepted by the mutant's.",
+  "slug": "exactlp-174-const_minus1",
+  "test_file": "test_harten_class.py",
+  "test": "tests/test_mutation_holes.py::test_hole[exactlp-174-const_minus1]"
+ },
+ "physverify/schemes/harten.py:172:20:cmp_gt_ge": {
+  "class": "hole",
+  "kind": "lost verdict (possible by reading; no input found that shows it)",
+  "why": "The limit on explored sign cells is off by one. Run (about 6 minutes): a flux built to explore exactly 4000 cells finishes its search in the original and stops with 'more than 4000 sign cells' in the mutant; both end UNKNOWN there, for different reasons. A scheme verified with exactly 4000 cells would become UNKNOWN; none was built.",
+  "slug": "harten-172-cmp_gt_ge",
+  "test_file": "test_shock_speed_rows.py",
+  "test": "tests/test_mutation_holes.py::test_hole[harten-172-cmp_gt_ge]"
+ },
+ "physverify/schemes/harten.py:333:27:const_minus1": {
+  "class": "hole",
+  "kind": "lost verdict",
+  "why": "The rational-root search gives up one power of ten earlier. Run: a Sweby-type flux whose critical polynomial has the end coefficient 6.4e11: tvd_harten is VERIFIED in the original and UNKNOWN ('coefficients too large') in the mutant.",
+  "slug": "harten-333-const_minus1",
+  "test_file": "test_harten_form.py",
+  "test": "tests/test_mutation_holes.py::test_hole[harten-333-const_minus1]"
+ },
+ "physverify/schemes/harten.py:371:30:cmp_gt_ge": {
+  "class": "equivalent",
+  "kind": "nothing observable changes",
+  "why": "The polynomial in the loop is never zero, so its degree is always >= 0; the two conditions differ only at degree 0, where the evaluation is a non-zero constant and the loop stops either way."
+ },
+ "physverify/schemes/harten_class.py:157:64:const_minus1": {
+  "class": "hole",
+  "kind": "wrong verdict",
+  "why": "The target 'lam * b_hi <= 0' is scaled by -0 and becomes the zero polynomial, which always has a certificate. Run: the monotone class with lam = 1/2, a_lo = 0, a_hi = 1, b_lo = 0, b_hi = 1 is REFUTED in the original (TV 2 -> 4) and VERIFIED in the mutant.",
+  "slug": "harten_class-157-const_minus1",
+  "test_file": "test_harten_class.py",
+  "test": "tests/test_mutation_holes.py::test_closed_hole[harten_class-157-const_minus1]",
+  "closed_since": "tests/test_harten_class.py::test_lean_proof_carries_exactly_the_python_multipliers"
+ },
+ "physverify/schemes/harten_class.py:180:23:const_plus1": {
+  "class": "equivalent",
+  "kind": "same verdict on every input; only a message, a count or the choice among valid witnesses changes",
+  "why": "One of the fixed data vectors of the counterexample search changes. The step is linear and shift-invariant, and the new vector has the same total variation before and after as another vector of the list, so the same classes are refuted; the reported u and v differ (run: u = [0,0,1,0,0] against [0,0,1,1,0], both TV 2 -> 4)."
+ },
+ "physverify/schemes/harten_class.py:180:34:const_plus1": {
+  "class": "equivalent",
+  "kind": "nothing observable changes",
+  "why": "The changed data vector is a shifted spike minus the spike; by linearity it can raise the total variation only when the spike, which is tried first, already does. Argued by reading, not run. Medium confidence."
+ },
+ "physverify/schemes/harten_class.py:238:34:cmp_lt_le": {
+  "class": "equivalent",
+  "kind": "same verdict on every input; only a message, a count or the choice among valid witnesses changes",
+  "why": "At nu = 0 the step is the identity, so the replay of a counterexample returns False in the original as well; only on malformed replay input does the original raise where the mutant returns False (run)."
+ },
+ "physverify/schemes/harten_class.py:343:16:const_minus1": {
+  "class": "equivalent",
+  "kind": "same verdict on every input; only a message, a count or the choice among valid witnesses changes",
+  "why": "A four-character interval such as '[1,]' has an empty end and is rejected a line later by the number parser; both give UNKNOWN, with another message (run)."
+ },
+ "physverify/schemes/harten_class.py:391:11:const_minus1": {
+  "class": "hole",
+  "kind": "wrong verdict",
+  "why": "The root bound loses its +1, so a root of a denominator beyond max|c_i / c_n| on an unbounded piece is missed. Run: a bound whose denominator (3r^3 - r^2 - r - 1)^2 vanishes at r = 1 on [3/4, inf) is rejected by the original (UNKNOWN, malformed) and the class is VERIFIED by the mutant.",
+  "slug": "harten_class-391-const_minus1",
+  "test_file": "test_harten_class.py",
+  "test": "tests/test_mutation_holes.py::test_hole[harten_class-391-const_minus1]"
+ },
+ "physverify/schemes/harten_class.py:518:49:const_plus1": {
+  "class": "hole",
+  "kind": "lost verdict",
+  "why": "The filter reads the wrong field of a piece, so a piece that starts at -inf is compared with a number. Run: one piece [1, inf) plus phi = 0 for r <= 0: REFUTED in the original (gap at r = 1/2), TypeError out of limiter_class in the mutant.",
+  "slug": "harten_class-518-const_plus1",
+  "test_file": "test_harten_class.py",
+  "test": "tests/test_mutation_holes.py::test_hole[harten_class-518-const_plus1]"
+ },
+ "physverify/schemes/harten_class.py:674:65:const_plus1": {
+  "class": "equivalent",
+  "kind": "nothing observable changes",
+  "why": "The changed factor multiplies the numerator of a lower-bound target, and both lower-bound targets have the numerator zero."
+ },
+ "physverify/schemes/harten_class.py:75:30:const_minus1": {
+  "class": "equivalent",
+  "kind": "nothing observable changes",
+  "why": "The two differ only for a monomial with exponent exactly 0, and the polynomial type never stores one."
+ },
+ "physverify/schemes/limiters.py:238:95:cmp_ne_eq": {
+  "class": "equivalent",
+  "kind": "same verdict on every input; only a message, a count or the choice among valid witnesses changes",
+  "why": "The overlap test between two cells of a piecewise form restricts to the wrong subspace. For atoms without a constant term the fallback reaches the same answer; with one (run: max(u0 - 1, 0)) the diagnostic counts 'pairs checked' and 'undecided' change. No verdict reads them."
+ },
+ "physverify/schemes/limiters.py:429:33:const_minus1": {
+  "class": "equivalent",
+  "kind": "nothing observable changes",
+  "why": "Only the order in which the pieces of a bisection are visited changes; each piece is handled independently and the accepted pieces are sorted before they are returned."
+ },
+ "physverify/schemes/limiters.py:661:61:const_minus1": {
+  "class": "hole",
+  "kind": "lost verdict (possible by reading; no input found that shows it)",
+  "why": "The list of random states of the TV-increase search changes (length 4 where it was 5, and every later draw shifts). Run: the lists differ and the reported state differs on three schemes, all still REFUTED. A scheme that only a dropped state refutes would become UNKNOWN; NO such scheme was found, so the verdict change is not demonstrated.",
+  "slug": "limiters-661-const_minus1",
+  "test_file": "test_univariate.py",
+  "test": "tests/test_mutation_holes.py::test_hole[limiters-661-const_minus1]"
+ },
+ "physverify/schemes/limiters.py:996:35:bool_or_and": {
+  "class": "hole",
+  "kind": "lost verdict",
+  "why": "The depth bound of the bisection in nu no longer stops it. Run: for (nu - 1/3)^2 on [0, 1] the original returns None (no certificate) and the mutant does not return in 20 s; for (nu - 1/64)^2 the mutant returns a valid certificate the original refuses.",
+  "slug": "limiters-996-bool_or_and",
+  "test_file": "test_mono5.py",
+  "test": "tests/test_mutation_holes.py::test_hole[limiters-996-bool_or_and]"
+ },
+ "physverify/schemes/ssp.py:266:78:bool_and_or": {
+  "class": "hole",
+  "kind": "lost verdict (possible by reading; no input found that shows it)",
+  "why": "The loop that brackets the first sign change stops too early. Run on first_sign_change only: for (1 - r)(r - 3/2)^2 the upper end is 5/4 in the original and 3/2 in the mutant, where the polynomial is 0 and not negative as promised. The exact coefficient is unchanged; a witness search that relies on the upper end can fail. Not shown through a tableau.",
+  "slug": "ssp-266-bool_and_or",
+  "test_file": "test_ssp_class.py",
+  "test": "tests/test_mutation_holes.py::test_hole[ssp-266-bool_and_or]"
+ },
+ "physverify/schemes/ssp.py:287:22:const_minus1": {
+  "class": "equivalent",
+  "kind": "same verdict on every input; only a message, a count or the choice among valid witnesses changes",
+  "why": "When several entries have a negative lowest coefficient the reason text names the last instead of the first (run on rk4: P_31 instead of P_20); coefficient, verdict and class witness are the same."
+ },
+ "physverify/schemes/ssp.py:353:33:const_plus1": {
+  "class": "equivalent",
+  "kind": "same verdict on every input; only a message, a count or the choice among valid witnesses changes",
+  "why": "The second scale tried when building a class witness is 4 instead of 3; when it is used the witness is another one that passes the same checks (run: stages [1, 2, -7] instead of [1, 3/2, -5])."
+ },
+ "physverify/schemes/ssp.py:583:79:const_plus1": {
+  "class": "hole",
+  "kind": "wrong verdict",
+  "why": "For 0 < cfl <= 1 the test of the coefficients on [0, cfl] is replaced by their value at 0. Run: central flux with forward Euler, cfl 1/2: ssp_linear is REFUTED in the original and VERIFIED in the mutant (the claim then reads INCONSISTENT because another check still refutes).",
+  "slug": "ssp-583-const_plus1",
+  "test_file": "test_narrowing.py",
+  "test": "tests/test_mutation_holes.py::test_hole[ssp-583-const_plus1]"
+ },
+ "physverify/schemes/ssp.py:628:12:cmp_eq_ne": {
+  "class": "hole",
+  "kind": "wrong verdict",
+  "why": "The search for a violation tests the growth of total variation for the wrong properties. Run: central flux, tvd, cfl 1/2: REFUTED in the original, UNKNOWN in the mutant; and for positivity a step that keeps positivity is REFUTED as 'TV grows' by the mutant (shown on an update that is not a consistent scheme).",
+  "slug": "ssp-628-cmp_eq_ne",
+  "test_file": "test_narrowing.py",
+  "test": "tests/test_mutation_holes.py::test_hole[ssp-628-cmp_eq_ne]"
+ },
+ "physverify/schemes/ssp.py:682:21:const_plus1": {
+  "class": "hole",
+  "kind": "no verdict changes, but the output states something false or a command misbehaves",
+  "why": "The count in the UNKNOWN message doubles: 'no violation among 1500 (state, nu) pairs' where 750 were tried (run). No verdict changes; the number the result states is false.",
+  "slug": "ssp-682-const_plus1",
+  "test_file": "test_narrowing.py",
+  "test": "tests/test_mutation_holes.py::test_hole[ssp-682-const_plus1]"
+ },
+ "physverify/schemes/ssp_class.py:150:17:const_plus1": {
+  "class": "equivalent",
+  "kind": "nothing observable changes",
+  "why": "Where the two conditions differ, the original returns None at once and the mutant calls the witness search, which needs a negative entry, finds none and returns None too."
+ },
+ "physverify/schemes/ssp_class.py:160:35:const_minus1": {
+  "class": "hole",
+  "kind": "lost verdict",
+  "why": "The last stage is left out of the stages tested for leaving the set. Run: the one-stage class with |beta| c <= alpha at c = 2 is REFUTED in the original (u_1 = -4 < 0) and UNKNOWN in the mutant.",
+  "slug": "ssp_class-160-const_minus1",
+  "test_file": "test_ssp_class.py",
+  "test": "tests/test_mutation_holes.py::test_hole[ssp_class-160-const_minus1]"
+ },
+ "physverify/schemes/ssp_class.py:160:46:cmp_lt_gt": {
+  "class": "hole",
+  "kind": "lost verdict",
+  "why": "The stages tested are the positive ones. Run: the same one-stage class goes from REFUTED to UNKNOWN; for a three-stage class the verdict stays REFUTED but the witness text says 'u_2 = 1 < 0', which is false.",
+  "slug": "ssp_class-160-cmp_lt_gt",
+  "test_file": "test_ssp_class.py",
+  "test": "tests/test_mutation_holes.py::test_hole[ssp_class-160-cmp_lt_gt]"
+ },
+ "physverify/schemes/ssp_class.py:295:24:cmp_le_lt": {
+  "class": "hole",
+  "kind": "lost verdict",
+  "why": "Comparing an exact value with an interval that starts at it is no longer decided. Run: C = 2/5 exactly against a method whose enclosure is [2/5, ...): '<=' is VERIFIED and '>' REFUTED in the original, both UNKNOWN in the mutant.",
+  "slug": "ssp_class-295-cmp_le_lt",
+  "test_file": "test_ssp_class.py",
+  "test": "tests/test_mutation_holes.py::test_hole[ssp_class-295-cmp_le_lt]"
+ }
+}
