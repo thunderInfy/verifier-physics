@@ -67,3 +67,16 @@ def test_rewording_that_keeps_every_token_is_clean_and_a_reorder_is_seen():
     assert summary["differences"] >= 1 and "order differs" in text
     changed_math = BEFORE.replace("$x \\le 1$", "$x < 1$")
     assert "math" in P.compare(BEFORE, changed_math)[0]
+
+
+def test_moved_section_is_a_difference_that_only_the_order_note_justifies():
+    two = BEFORE + "\\section{Two}\\label{sec:b}\nNothing here is proven.\n"
+    head, one, rest = two.partition("\\section{One}")
+    body, sep, last = rest.partition("\\section{Two}")
+    moved = head + sep + last + one + body
+    _, s = P.compare(two, moved)
+    assert s["differences"] == s["unjustified"] == 1 and s["identical"] == s["lists"]
+    _, s = P.compare(two, moved, {"sections | order": "moved"})
+    assert s["differences"] == 1 and s["unjustified"] == 0 and s["stale_notes"] == 0
+    _, s = P.compare(two, BEFORE, {"sections | order": "moved"})      # a dropped section is not an order change
+    assert s["unjustified"] >= 1 or s["stale_notes"] == 1

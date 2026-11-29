@@ -23,7 +23,8 @@ ordered lists:
 `compare` lists, per section and list, what differs between two files: tokens removed, tokens added, or the same
 tokens in another order. For each removed or added token it prints the sentence that held it and the closest
 sentence of the other file, so a reader can judge whether the claim moved or changed. A --notes file maps
-"SECTION | LIST | -TOKEN" or "SECTION | LIST | +TOKEN" (or "SECTION | LIST | order") to a one-line justification;
+"SECTION | LIST | -TOKEN" or "SECTION | LIST | +TOKEN" (or "SECTION | LIST | order", or "sections | order" when the same
+sections come in another order) to a one-line justification;
 a difference without one is marked UNJUSTIFIED and the exit status is 1.
 
 This is a guard, not a proof: equal lists do not show that two texts say the same thing, only that no number,
@@ -255,9 +256,16 @@ def compare(before: str, after: str, notes: dict | None = None) -> tuple[str, di
     n = Counter()
     reworded: list[str] = []
     if list(A) != list(B):
-        L += [f"SECTIONS DIFFER: before {list(A)}", f"                 after  {list(B)}", ""]
+        # the same sections in another order can be justified by the note "sections | order"; a section that
+        # appears or disappears cannot
+        why = notes.get("sections | order") if sorted(A) == sorted(B) else None
+        L += [f"SECTIONS DIFFER: before {list(A)}", f"                 after  {list(B)}",
+              f"  why: {why or 'UNJUSTIFIED'}", ""]
         n["differences"] += 1
-        n["unjustified"] += 1
+        if why:
+            used.add("sections | order")
+        else:
+            n["unjustified"] += 1
     for key in A:
         if key not in B:
             continue
