@@ -225,7 +225,7 @@ def test_the_diff_tells_a_reworded_exact_label_from_any_other_change(ml):
     """The check rows a store records carry the checks' own label. Its earlier wording against the current one,
     same status and caveats, is marked as a rewording; a changed status or another label is not."""
     from physverify.schemes import checks
-    was, now = checks.EXACT_BEFORE_281c027, checks.EXACT
+    was, now = checks.EXACT_BEFORE_3ba4846, checks.EXACT
     assert ml.only_exact_label_reworded(("VERIFIED", was), ("VERIFIED", now))
     assert ml.only_exact_label_reworded(("REFUTED", was + "; a caveat"), ("REFUTED", now + "; a caveat"))
     assert not ml.only_exact_label_reworded(("VERIFIED", was), ("REFUTED", now))

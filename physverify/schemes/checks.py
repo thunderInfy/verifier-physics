@@ -30,16 +30,18 @@ VERIFIED, REFUTED, UNKNOWN, NOT_APPLICABLE = "VERIFIED", "REFUTED", "UNKNOWN", "
 # by this package, not replayed in Lean (for most checks no replay exists or is planned; lean_cert.py upgrades
 # the label where one exists and Lean accepts it).
 EXACT = "exact (Python Fraction arithmetic; not replayed in Lean)"
-# The same label as it read up to commit 281c027 ("pending" promised a replay). Result files recorded before the
-# rename keep it and are not rewritten (the measured Lean stores, the held-out verdicts); code that reads a
-# recorded label goes through `is_exact_label`.
-EXACT_BEFORE_281c027 = "exact (Python Fraction arithmetic; Lean certificate pending)"
+# The same label as it read up to and including commit 3ba4846 on main ("pending" promised a replay). Result
+# files recorded before the rename keep it and are not rewritten (the measured Lean stores, the held-out
+# verdicts); code that reads a recorded label goes through `is_exact_label`.
+EXACT_BEFORE_3ba4846 = "exact (Python Fraction arithmetic; Lean certificate pending)"
 
 
 def is_exact_label(guarantee: str) -> bool:
     """Is this guarantee the exact-Python label, under its current or its earlier wording, with or without
     caveats after it ("; semi-discrete inequality only, ...")?"""
-    return any(guarantee == b or guarantee.startswith(b + "; ") for b in (EXACT, EXACT_BEFORE_281c027))
+    return any(guarantee == b or guarantee.startswith(b + "; ") for b in (EXACT, EXACT_BEFORE_3ba4846))
+
+
 STENCIL = ("um1", "u0", "up1")
 STENCIL5 = ("um2", "um1", "u0", "up1", "up2")                  # u_{i-2}, ..., u_{i+2}
 OFFSET5 = {name: k - 2 for k, name in enumerate(STENCIL5)}

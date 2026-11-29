@@ -186,7 +186,7 @@ def test_exact_label_says_not_replayed_and_the_earlier_wording_lives_only_in_fro
     earlier wording ("... pending") is one named constant in checks.py, for reading result files recorded
     before the rename; those files still carry it (they are records of runs at named commits, not rewritten).
     It appears nowhere else in the package, the tests, the tools, the paper's scripts or the README."""
-    old = checks.EXACT_BEFORE_281c027
+    old = checks.EXACT_BEFORE_3ba4846
     assert checks.EXACT == "exact (Python Fraction arithmetic; not replayed in Lean)" != old
     assert old.startswith("exact (Python Fraction arithmetic; ") and old.endswith("pending)")
     hits = []
@@ -202,7 +202,7 @@ def test_exact_label_says_not_replayed_and_the_earlier_wording_lives_only_in_fro
 
 
 def test_is_exact_label_accepts_both_wordings_and_their_caveats():
-    old = checks.EXACT_BEFORE_281c027
+    old = checks.EXACT_BEFORE_3ba4846
     for g in (checks.EXACT, old, checks.ENTROPY_EXACT, old + "; " + SEMI):
         assert checks.is_exact_label(g), g
     for g in ("", "exact", C.EXACT, L.LEAN, L.LEAN_CELLS, ENTROPY_LEAN, "exact (Python)", old + " and more",
