@@ -21,6 +21,13 @@ statements of a run go into one file checked by `lean_backend.check_batch`; a ve
 upgraded only if every theorem behind it is accepted, and otherwise stays the exact-Python label.
 Lean never changes a status, only the guarantee.
 
+Read-back. The printed claim takes its numbers from the spec; the statement is built here, separately. For
+the positivity family the statement text handed to Lean is parsed again by `lean_readback.py` (its own parser,
+no code shared with `positivity_statement`) and its range, nu = a*lam, lam > 0 and negation are compared
+exactly with the spec's claim. If they differ the guarantee is not upgraded and the detail says
+"statement read-back disagrees (a bug in lean_cert.py)"; if they agree and Lean accepts, the printed claim
+shows the range as read back. The other families have no read-back yet.
+
 Junk values: Lean has x/0 = 0 and sqrt(x) = 0 for x < 0. A statement is written only if every
 denominator is a monomial in variables that the statement assumes > 0 (lam = dt/dx, the spec's
 positive parameters and positive state components), so no division in it can be by 0; every sqrt
@@ -33,7 +40,7 @@ from fractions import Fraction
 
 from .. import lean_backend
 from ..expr import E, diff, substitute, var, variables
-from . import checks, poly as P, systems
+from . import checks, lean_readback, poly as P, systems
 
 LEAN = "proven (Lean)"
 PREAMBLE = "set_option linter.all false\nset_option maxHeartbeats 4000000"
@@ -505,7 +512,7 @@ def certify(pairs: list[tuple[dict, dict]], timeout: int | None = None, planner=
                     r["lean"] = f"{r['lean']}; not stated: {ex}" if r.get("lean") else f"not stated: {ex}"
                     continue
                 items += obs
-                owner.append((r, [n for n, _, _ in obs], label, make is harten_obligations))
+                owner.append((spec, r, [n for n, _, _ in obs], label, make is harten_obligations))
     # one file for the whole run; the limit grows with it (about 1 s per theorem when warm, 1.4 s on the first run
     # after a build, more under load: README, costs of a full pass)
     timeout = timeout or 600 + 10 * len(items)
@@ -513,11 +520,24 @@ def certify(pairs: list[tuple[dict, dict]], timeout: int | None = None, planner=
     # its sign cases (superbee: ten facts of nine square roots each), so the cap is 4M rather than 1M
     results = lean_backend.check_batch(items, preamble=PREAMBLE, timeout=timeout,
                                        module="PhysVerify.Scheme", opens="PhysVerify PhysVerify.Scheme") if items else {}
-    for r, names, label, tvd_only in owner:
+    stated = {n: s for n, s, _ in items}
+    for spec, r, names, label, tvd_only in owner:
         ok = names and all(results[n].ok for n in names)
         what = ("TVD through Harten's lemma: " if tvd_only else "cells: ") if _harten_form(r) else ""
         msg = what + (f"{len(names)} theorems accepted" if ok else "not proven: " + ", ".join(n for n in names if not results[n].ok))
         r["lean"] = f"{r['lean']}; {msg}" if what and r.get("lean") else msg
+        if r["check"] == "positivity" and names:
+            # the statement Lean was given, read back by a parser that shares nothing with positivity_statement,
+            # must say what the spec claims (range, nu = a*lam, lam > 0, negated or not); else no upgrade
+            said, differs = lean_readback.positivity_disagreement(spec, r["status"] == checks.REFUTED, stated[names[0]])
+            if differs:
+                note = f"{lean_readback.DISAGREES}: {differs}; the guarantee is not upgraded"
+                r["lean"] = f"{r['lean']}; {note}"
+                r["detail"] = f"{r['detail']}; {note}" if r.get("detail") else note
+                continue
+            if ok:
+                r["claim"] = checks.positivity_claim(said["lo"], said["hi"])      # the bounds Lean was given
+                r["read_back"] = lean_readback.positivity_line(said, names[0])
         if not ok:
             continue
         if not tvd_only and _harten_form(r):

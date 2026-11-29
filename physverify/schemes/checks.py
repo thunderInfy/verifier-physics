@@ -518,12 +518,18 @@ def linear_coefficients(spec: dict) -> tuple[Fraction, dict]:
     return a, coeffs
 
 
+def positivity_claim(lo: Fraction, hi: Fraction) -> str:
+    """The printed claim of the positivity check for the range [lo, hi] (from the spec; once Lean has accepted
+    the statement, from the bounds read back out of that statement: lean_readback.py)."""
+    return f"positivity: every coefficient c_k(nu) >= 0 for nu = a*dt/dx in [{lo}, {hi}]"
+
+
 def positivity(spec: dict) -> dict:
     cfl = spec.get("claims", {}).get("positive_cfl")
     if cfl is None:
         return result("positivity", NOT_APPLICABLE, "positivity", "no CFL range claimed")
     lo, hi = (Fraction(x) for x in cfl)
-    claim = f"positivity: every coefficient c_k(nu) >= 0 for nu = a*dt/dx in [{lo}, {hi}]"
+    claim = positivity_claim(lo, hi)
     try:
         a, coeffs = linear_coefficients(spec)
     except P.Undecided as ex:

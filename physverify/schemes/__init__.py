@@ -112,6 +112,8 @@ def render(spec: dict, report: dict) -> str:
     for r in results:
         g = f", {r['guarantee']}" if r["guarantee"] else ""
         lines.append(f"- [{r['status']}] ({r['check']}{g}) {r['claim']}")
+        if "read_back" in r:
+            lines.append(f"    {r['read_back']}")
         if r["detail"]:
             lines.append(f"    {r['detail']}")
         for a in r["assumptions"]:
