@@ -33,6 +33,7 @@ from itertools import product
 
 import numpy as np
 
+from ..defined import denominators
 from ..expr import E, lit, parse, substitute, var, variables as expr_variables
 from . import checks, poly as P
 from .checks import NOT_APPLICABLE, REFUTED, UNKNOWN, VERIFIED, result
@@ -363,10 +364,14 @@ LABEL = ("shallow-water Riemann problem on [0, 1], jump at the cell interface x0
 
 
 def _shallow_water(spec: dict) -> bool:
+    """Is the PDE flux the shallow-water one, defined wherever h != 0? A flux that normalises to it and writes
+    another denominator ((m^2/h + g h^2/2)*(m/m)) is not: the exact solution of a dam break has m = 0."""
     pde = spec["pde"]
     if pde.get("state") != ["h", "m"] or "g" not in pde.get("parameters", {}):
         return False
     try:
+        if any(d != "h" for a in pde["flux"] for d in denominators(parse(a))):
+            return False
         return all(not P.add(P.from_expr(parse(a)), P.from_expr(parse(b)), -1) for a, b in zip(pde["flux"], SW_FLUX))
     except P.Undecided:                       # a flux outside the polynomial fragment is not the shallow-water flux
         return False
