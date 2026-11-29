@@ -113,3 +113,28 @@ def test_flux_lipschitz_by_form():
         assert _lip(bad) == checks.UNKNOWN, bad
     assert _lip("u0 - lam*(u0^2 - um1^2)/2", update=True) == checks.VERIFIED
     assert _lip("u0 - lam*u0*(u0 - um2)", update=True) == checks.UNKNOWN          # five-point update, no flux
+
+
+def test_mutation_sign_cell_search_gives_up_only_past_its_limit(monkeypatch):
+    """Exact witness for a hole of the mutation run (benchmark/mutation/survivors_posthoc.json, post hoc); a
+    function-level test of harten._cells with the limit lowered, because a flux that explores exactly the real
+    limit of 4000 cells takes minutes. It sits here because this is the cheapest file that runs that line.
+    The search gives up when MORE than limiters.MAX_CELLS sign cells have been explored (internal nodes of the
+    split tree included). Derived: |uR - uL| + |uL - uLL| splits on the sign of uR - uL, then on the sign of
+    uL - uLL: 1 + 2 + 4 = 7 nodes explored, 4 cells kept, none pruned (the four sign patterns are all
+    full-dimensional). With the limit at 7 the search finishes; at 6 it gives up. An expression without a
+    split explores 1 node and finishes with the limit at 1."""
+    from physverify.expr import parse
+    from physverify.schemes import harten
+    G = parse("abs(uR - uL) + abs(uL - uLL)")
+    monkeypatch.setattr(limiters, "MAX_CELLS", 7)
+    cells, explored, pruned = harten._cells(G)
+    assert (len(cells), explored, pruned) == (4, 7, 0)
+    monkeypatch.setattr(limiters, "MAX_CELLS", 6)
+    try:
+        harten._cells(G)
+        raise AssertionError("7 cells explored with the limit at 6")
+    except limiters.TooMany as ex:
+        assert "more than 6 sign cells" in str(ex)
+    monkeypatch.setattr(limiters, "MAX_CELLS", 1)
+    assert harten._cells(parse("uL"))[1:] == (1, 0)

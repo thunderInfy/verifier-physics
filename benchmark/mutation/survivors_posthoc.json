@@ -105,7 +105,8 @@
   "why": "The limit on explored sign cells is off by one. Run (about 6 minutes): a flux built to explore exactly 4000 cells finishes its search in the original and stops with 'more than 4000 sign cells' in the mutant; both end UNKNOWN there, for different reasons. A scheme verified with exactly 4000 cells would become UNKNOWN; none was built.",
   "slug": "harten-172-cmp_gt_ge",
   "test_file": "test_shock_speed_rows.py",
-  "test": "tests/test_mutation_holes.py::test_hole[harten-172-cmp_gt_ge]"
+  "test": "tests/test_mutation_holes.py::test_closed_hole[harten-172-cmp_gt_ge]",
+  "closed_since": "tests/test_shock_speed_rows.py::test_mutation_sign_cell_search_gives_up_only_past_its_limit"
  },
  "physverify/schemes/harten.py:333:27:const_minus1": {
   "class": "hole",
@@ -113,7 +114,8 @@
   "why": "The rational-root search gives up one power of ten earlier. Run: a Sweby-type flux whose critical polynomial has the end coefficient 6.4e11: tvd_harten is VERIFIED in the original and UNKNOWN ('coefficients too large') in the mutant.",
   "slug": "harten-333-const_minus1",
   "test_file": "test_harten_form.py",
-  "test": "tests/test_mutation_holes.py::test_hole[harten-333-const_minus1]"
+  "test": "tests/test_mutation_holes.py::test_closed_hole[harten-333-const_minus1]",
+  "closed_since": "tests/test_harten_form.py::test_mutation_extremum_far_out_is_found_with_coefficients_up_to_the_stated_size"
  },
  "physverify/schemes/harten.py:371:30:cmp_gt_ge": {
   "class": "equivalent",

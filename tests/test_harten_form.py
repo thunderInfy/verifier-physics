@@ -194,3 +194,22 @@ def test_claim_verdicts_on_harten_q_are_unchanged(checked):
     v = {x["claim"]: x for x in rep["claims"]}
     assert v["tvd_under_cfl"]["verdict"] == "VERIFIED"
     assert set(v["tvd_under_cfl"]["decided_by"]) == {"tvd_harten", "tvd_linear"}
+
+
+def test_mutation_extremum_far_out_is_found_with_coefficients_up_to_the_stated_size():
+    """Exact witness for a hole of the mutation run (benchmark/mutation/survivors_posthoc.json, post hoc).
+    phi(r) = 2 N r / (N^2 + r^2) for r >= 0 (0 otherwise), N = 4001 (a prime): the limiter of
+    test_rational_extremum_inside_a_branch_is_found stretched by N. Derived by hand: phi <= 1 with equality at
+    r = N (N^2 + r^2 >= 2 N r), and phi / r = 2 N / (N^2 + r^2) < 2/N, the supremum, approached as r -> 0. So
+    phi/2 ranges over [0, 1/2], phi/(2r) over [0, 1/N], and the limiter is inside the Sweby region
+    (0 <= phi <= 2, phi <= 2r): TVD for nu in [0, 1], VERIFIED. The maximum is at a critical point, a root of
+    2N (N^2 - r^2), whose integer coefficient 2 N^3 = 128096024002 is between 10^11 and 10^12: inside the size the
+    rational-root search accepts. And on the helper: 2^37 x - 1 has the one rational root 2^-37."""
+    N = 4001
+    assert 10 ** 11 < 2 * N ** 3 == 128096024002 < 10 ** 12
+    slope = f"{N}*(abs(uL - uLL)*(uR - uL) + (uL - uLL)*abs(uR - uL))*abs(uR - uL)/((uL - uLL)^2 + {N * N}*(uR - uL)^2)"
+    r = L.tvd_harten(sweby(slope))
+    assert r["status"] == "VERIFIED"
+    ranges = r["witness"]["incremental_form"]["ranges"]
+    assert ranges["phi+"] == ranges["phi-"] == ["0", "1/2"] and ranges["xi+"] == ranges["xi-"] == ["0", f"1/{N}"]
+    assert harten._rational_roots([Fr(-1), Fr(2 ** 37)]) == [Fr(1, 2 ** 37)]
