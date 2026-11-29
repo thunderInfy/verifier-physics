@@ -146,6 +146,8 @@ the two kinds of reasoning apart. Its parts:
 \end{itemize}
 The design follows the idea of certifying algorithms \cite{mcconnell2011}: the search can be
 complicated and untrusted, as long as its output carries a witness that a simple checker can confirm.
+Section~\ref{sec:example} follows one sentence through these parts, and Appendix~\ref{app:glossary} is a
+glossary of the terms.
 
 \paragraph{The result out of sample.} Out of sample, at the level of the sentence, the checker decides
 none of the sentences as printed, and no certificate it issued was false. We measured this three times, on sentences
@@ -171,6 +173,8 @@ checker, with expected values fixed before any checker run (Section~\ref{sec:out
   through one of the new class kinds and both narrowed, and decides \rn{v3.new.decided}; the checker before
   those kinds states \rn{v3.old.stated} (Section~\ref{sec:v3}).
 \end{itemize}
+A \emph{claim kind} is a named property the checker can state, such as \code{monotone\_under\_cfl}. A
+\emph{class kind} is a claim kind whose object is a class of schemes (Section~\ref{sec:posthoc}).
 Figure~\ref{fig:funnel} shows where the sentences drop out, one row per benchmark, with the development half
 we tuned on as the last row.\repro{paper_numbers.py::funnel}
 
@@ -191,7 +195,8 @@ count is generated from the benchmarks' result files.}\label{fig:funnel}
 \end{figure}
 
 The result of these three runs is their coverage. Most of these sentences are about classes of schemes,
-systems, two space dimensions and time stepping, which a spec of one scalar scheme cannot state. Two
+systems, two space dimensions and time stepping, which a spec of one scalar scheme cannot state (a
+\emph{spec} is the JSON file that holds a scheme and the claims made about it; Section~\ref{sec:example}). Two
 things follow: the checker needs claims stated over a class of schemes, with the scheme as a variable
 (Lean can carry the quantifier, and the Python checks certify that a scheme belongs to the class); and it
 needs readers who state the sentence rather than an instance of it. The third benchmark measured a first
@@ -217,7 +222,8 @@ checker corrected us (Section~\ref{sec:corrected}).
 % ====================================================================================================
 \section{A worked example}\label{sec:example}
 
-We follow one sentence through the whole pipeline:
+Before the general description, we follow one sentence through the parts listed in the introduction: the
+formal reading, the exact check, the relation table and the Lean replay. The sentence is:
 \begin{quote}
 \emph{``Rusanov's scheme for Burgers' equation is monotone for CFL $\le 1$.''}
 \end{quote}
@@ -303,8 +309,8 @@ We had guessed $1/2$ (Section~\ref{sec:corrected}).
 
 \paragraph{The verdict.} A trusted table (Section~\ref{sec:judge}) says that the monotonicity check is
 \EQV{} to the claim \code{monotone\_under\_cfl}. The judge therefore returns \R{} (exact) for the
-sentence at $c = 1$ and \V{} (exact) at $c = 1/3$.\repro{paper_numbers.py::rusanov_claims} In the
-benchmark this sentence is C07, and it has three readings, because ``Rusanov'' and ``monotone'' are
+sentence at $c = 1$ and \V{} (exact) at $c = 1/3$.\repro{paper_numbers.py::rusanov_claims} In our
+own benchmark (Section~\ref{sec:bench}) this sentence is C07, and it has three readings, because ``Rusanov'' and ``monotone'' are
 both ambiguous. The three-point scheme with local $\alpha$ is monotone under CFL $\le 1$: \R, expected
 false. The Rusanov \emph{flux} is monotone ($F$ non-decreasing in $u_L$, non-increasing in $u_R$):
 \V, expected true, through a stated bridge lemma. A variant with one global
@@ -342,9 +348,10 @@ accepted: the pinned run's two failures (Section~\ref{sec:certs}) were fixed by 
 accepted in the run at \code{\rn{lean.fixed.commit}} (\rn{lean.fixed.accepted} of \rn{lean.fixed.theorems}).
 
 \medskip\noindent
-The rest of the paper describes each of these steps in general: the formal reading of a sentence, the
-exact check that returns a witness, the fixed table that turns the check into a verdict, and the replay of
-the witness by an independent checker.
+The next three sections describe each of these steps in general: the formal reading of a sentence
+(Section~\ref{sec:readings}), the fixed table that turns the check into a verdict (Section~\ref{sec:judge}),
+and the exact check that returns a witness, with the replay of the witness by an independent checker
+(Section~\ref{sec:certs}).
 
 % ====================================================================================================
 \section{Claims and readings}\label{sec:readings}
@@ -545,7 +552,7 @@ numbers, replayed by evaluating the scheme's own expression:
   Tadmor's quantity $Q$ is \rn{cert.roe.q}, that is,
   $[v]F - [\psi] = 2/3 > 0$, where $[\cdot]$ is the jump across the interface, $v = \eta'(u) = u$ is the
   entropy variable of $\eta = u^2/2$, $q$ its entropy flux and $\psi = vf - q$ the entropy potential. So the mathematical entropy $u^2/2$ increases across the interface,
-  whereas entropy stability requires it to dissipate. (Exact, semi-discrete only.)\repro{tests/test_schemes.py::test_roe_entropy_counterexample}
+  whereas entropy stability requires it to dissipate. (Exact, semi-discrete only; Section~\ref{sec:trust} explains this caveat.)\repro{tests/test_schemes.py::test_roe_entropy_counterexample}
 \end{itemize}
 
 \begin{figure}[ht]\centering
@@ -645,12 +652,12 @@ Every number above is pinned at \code{\rn{lean.pin.keycommit}} (\code{lean\_meas
 the held-out verdicts were scored. On main both failures were fixed in the planner (a tactic chain that
 survives an early-closed goal; superbee's TVD case splits run without the earlier hypotheses in context), and
 the run at \code{\rn{lean.fixed.commit}} accepts \rn{lean.fixed.accepted} of \rn{lean.fixed.theorems}.
-After the SSP and Harten class kinds were added we re-measured on main:
+After the SSP and Harten class kinds (Section~\ref{sec:posthoc}) were added we re-measured on main:
 \code{lean\_measured\_\rn{lean.main.commit}.json}, run on \rn{lean.main.measured}
 on the same machine (\rn{lean.main.machine}), has
 \rn{lean.main.specs} specs, \rn{lean.main.theorems} distinct theorems,
 \rn{lean.main.accepted} accepted, and
-\rn{lean.main.registry} meaning theorems of the claim-kind registry on the standard
+\rn{lean.main.registry} meaning theorems of the claim-kind registry (Appendix~\ref{app:glossary}) on the standard
 axioms only.\repro{tests/test_paper_numbers.py::test_lean_measurement_covers_every_meaning_theorem_of_the_registry}
 Two of those are new to the reconstruction layer: the weak sign property of ENO interpolation of orders 1--3
 (either tie rule, all data), and the convex-combination step behind \code{cell\_average\_max\_principle}.
@@ -812,7 +819,8 @@ of the \rn{dev.readings} readings are decided:
 (rational arithmetic; in the measured Lean run, \rn{outsidelean.label} of the
 \rn{outsidelean.decided} also carry a Lean label, \rn{outsidelean.percell} of them per cell). The
 \rn{dev.undecided} undecided reading is \code{tecno:02}'s (expected UNSURE):
-\code{stated\_identity} verifies its entropy-conservation clause, but its second-order clause has no
+the \code{stated\_identity} kind, which checks a formula a source prints against its defining identity
+(Section~\ref{sec:trust}), verifies its entropy-conservation clause, but its second-order clause has no
 claim kind, so the conjunction is \U. In the first run the two readings of one sentence of Harten's
 report \cite{harten1983} (a three-point scheme with viscosity $Q(x) = x^2 + 1/4$ on linear advection)
 were \U{} because of checker limits, not hard cases: one coefficient, $(\nu - 1/2)^2/2$, has a double
@@ -1335,7 +1343,8 @@ main. No verdict was wrong; the record was stale.
 % ====================================================================================================
 \section{Limitations and what is trusted}\label{sec:trust}
 
-We state the limits first, because they bound every result that follows.
+The introduction summarised the limits. This section states them in full, because they bound every result
+above.
 
 \begin{figure}[ht]\centering
 \begin{tikzpicture}[font=\footnotesize, node distance=0.55cm,
