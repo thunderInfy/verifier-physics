@@ -1156,7 +1156,8 @@ def _lw_tv_tex(t: dict | None = None) -> str:
 
 
 def lean_current() -> dict:
-    """The current measured Lean run on main (MAIN_STORE, the store whose Lean key is HEAD's; keys "main: ..."),
+    """The current Lean store on main (MAIN_STORE, the store whose Lean key is HEAD's; keys "main: ..."; measured
+    there, or carried from a measured run with identical theorem texts: "main: measured commit" names that run),
     beside the paper's pinned run (b2cafbe) and the run that first accepted the pin's two failures (FIXED_STORE,
     "fixed: ..."): distinct theorems by status, the failures named by kind (Lean's message: the heartbeat cap,
     or a tactic error), and the registry's meaning theorems by status."""
@@ -1169,6 +1170,12 @@ def lean_current() -> dict:
         out[f"{name}: commit"] = store["commit"][:7]
         out[f"{name}: file commit"] = store["file_commit"][:7]
         out[f"{name}: measured"] = store["measured"]
+        # a carried store (measure_lean.py carry) records no run of its own: its theorems, their date and host are
+        # those of the run at `measured commit`; Lean was not run again at `file commit`
+        carried = store.get("carried", {})
+        out[f"{name}: measured commit"] = carried.get("measured_commit", store["file_commit"])[:7]
+        out[f"{name}: carried from"] = carried["from"][len("lean_measured_"):-len(".json")] if carried else "not carried"
+        out[f"{name}: theorems re-run since the measured commit"] = str(carried["theorems_rerun"]) if carried else "all"
         out[f"{name}: machine"] = store["host"]["machine"]
         out[f"{name}: specs"] = str(len(store["specs"]))
         out[f"{name}: theorems"] = str(len(th))
@@ -1423,7 +1430,9 @@ NUMBERS = {
     "lean.pin.false": ("lean_current", "b2cafbe: found false"),
     "lean.pin.timeout": ("lean_current", "b2cafbe: timeout status"),
     "lean.main.commit": ("lean_current", "main: file commit"),
-    "lean.main.measured": ("lean_current", lambda o: f"{o['main: measured']} at commit {o['main: file commit']}"),
+    "lean.main.measured": ("lean_current", lambda o: f"{o['main: measured']} at commit {o['main: measured commit']}"),
+    "lean.main.measured.commit": ("lean_current", "main: measured commit"),
+    "lean.main.carried.from": ("lean_current", "main: carried from"),
     "lean.main.machine": ("lean_current", "main: machine", "a {}"),
     "lean.main.specs": ("lean_current", "main: specs"),
     "lean.main.theorems": ("lean_current", "main: theorems"),
@@ -1487,6 +1496,12 @@ NUMBERS = {
     "data.commit": ("data_commit", "commit"),
 }
 NUMBERS_TEX = HERE / "numbers.tex"
+
+
+# Generated for a sentence the paper does not have yet ("theorem texts identical to the run measured at <commit>; not
+# re-run", for a MAIN_STORE that was carried): defined in numbers.tex, used by no \rn. The test that every key is
+# printed excepts exactly these, so the list has to shrink when the sentence is written.
+NOT_YET_PRINTED = ("lean.main.measured.commit", "lean.main.carried.from")
 
 
 def _value(key: str, output: dict) -> str:

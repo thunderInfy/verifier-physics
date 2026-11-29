@@ -1,5 +1,5 @@
 """Usage: uv run python papers/scheme-claims/measure_lean.py collect | ingest RESULTS | registry |
-       ingest-registry RESULTS | summary   [--store FILE]
+       ingest-registry RESULTS | carry --from OLD_STORE | summary   [--store FILE]
 
 A measured Lean run, stored in lean_measured_<commit>.json, one file per measured commit (the commit in
 the name and the store's `commit` field; FILE defaults to the one for HEAD). The paper's Lean-label numbers
@@ -24,6 +24,8 @@ is written to lean/build_certs/measure/jobs/<sha>.lean, the exact file the check
     registry  write lean/build_certs/measure/registry.lean: `#print axioms` of the Lean meaning theorem
               of every claim kind that has one (physverify/claimkinds.py)
     ingest-registry  read RESULTS/registry.{log,exit,time} of that file into the store
+    carry --from OLD   write the store for HEAD from OLD without running Lean, when Lean would be given the very
+              same files: see "Carrying a store forward" below
     summary   print the counts
 
 Loop collect -> run the jobs on the Lean machine -> ingest until collect reports no pending theorem.
@@ -31,6 +33,28 @@ The status of a theorem: accepted (no error in it, `#print axioms` within propex
 Quot.sound), rejected (an error inside the declaration, or any other axiom, e.g. sorryAx or
 Lean.ofReduceBool), error (Lean failed outside the declaration: import, crash, out of memory) or
 timeout (the per-theorem wall-clock limit; host-dependent).
+
+Carrying a store forward. A store is tied to the code by its key (git tree ids of KEY_PATHS), so any edit under
+those paths, a docstring included, leaves HEAD without a store. What Lean's answer depends on is narrower: the text
+of each theorem file (imports, preamble, statement and proof, identified by its sha), the lean/ tree those files
+import, the toolchain and the Mathlib rev. `carry --from OLD` runs the enumeration of `collect` at HEAD with Lean
+answered from OLD, and
+  - refuses, writing nothing and naming what differs, if a theorem file HEAD writes is not in OLD (a changed
+    statement or proof, or a new theorem), if a theorem HEAD needs has no consistent measurement record in OLD (a
+    status other than that of its last recorded attempt, or "accepted" beside a non-zero exit or a non-standard
+    axiom), or if the lean/ tree, the toolchain, the Mathlib rev or the registry's `#print axioms` file differ.
+    That case needs a real run (collect, the Lean machine, ingest);
+  - otherwise writes lean_measured_<HEAD>.json: every theorem HEAD states with its ORIGINAL record (host, seconds,
+    exit, axioms, attempts), the registry block, host, limits, runs and the `measured` date as they were, and a
+    top-level `carried` block: the store it came from and that store's key, the commit of the run that measured the
+    theorems (`measured_commit`), `theorems_rerun: 0`, and the chain of earlier carries if OLD was itself carried.
+    Theorems of OLD that HEAD no longer states are dropped and counted. The claims' verdicts and labels per spec
+    are recomputed at HEAD (they are Python's); the differences from OLD are printed and counted in the block.
+What a carried store shows: at HEAD the checker hands Lean, for every spec counted, exactly the files that the
+measured run compiled against the same lean/ tree, toolchain and Mathlib, and that run's recorded answers. What it
+does not show: that Lean was run at HEAD (it was not; nothing was re-run, and the times, host and date are those of
+the original run), or anything about a theorem whose text changed (then it refuses). `collect` and `ingest`
+refuse to write into a carried store.
 """
 from __future__ import annotations
 
@@ -401,8 +425,12 @@ def meaning_theorems() -> dict[str, str]:
     return out
 
 
+def _registry_text(names) -> str:
+    return "import PhysVerify\n" + "".join(f"#print axioms {n}\n" for n in names)
+
+
 def registry_source() -> str:
-    return "import PhysVerify\n" + "".join(f"#print axioms {n}\n" for n in meaning_theorems().values())
+    return _registry_text(meaning_theorems().values())
 
 
 def ingest_registry(results: Path, path: Path) -> None:
@@ -425,6 +453,157 @@ def ingest_registry(results: Path, path: Path) -> None:
     print(json.dumps({k: v["status"] for k, v in reg.items()}, indent=1))
 
 
+def structure_problems(store: dict, name: str) -> list[str]:
+    """What is wrong with a store as a record, measured or carried (no git, no Lean): it is named after its
+    `file_commit`, every spec has the store's key, it names its host, every theorem a spec uses is there with a
+    status measured on that host, an accepted one with exit 0 and the standard axioms only. A carried store also
+    says so consistently: no theorem re-run, the last link of its chain is the store it came from, and the chain
+    starts at the store that was measured."""
+    from physverify.lean_backend import STD_AXIOMS
+    out = []
+    if name != f"lean_measured_{store['file_commit'][:7]}.json":
+        out.append(f"named {name}, file_commit {store['file_commit'][:7]}")
+    if not all(s["key"] == store["key"] for s in store["specs"].values()):
+        out.append("a spec has another key than the store")
+    if not {"name", "machine", "cpus", "ram_gb"} <= set(store["host"]):
+        out.append("host fields missing")
+    used = {h for s in store["specs"].values() for _, h in s["theorems"]}
+    out += [f"theorem {h} is used by a spec and not in the store" for h in sorted(used - set(store["theorems"]))]
+    for h in sorted(used & set(store["theorems"])):
+        t = store["theorems"][h]
+        if t["status"] not in STATUSES or t["host"] != store["host"]["name"]:
+            out.append(f"{t['name']} ({h}): status {t['status']!r} on host {t['host']!r}")
+        elif t["status"] == "accepted" and (t["exit"] != 0 or not set(t["axioms"]) <= STD_AXIOMS):
+            out.append(f"{t['name']} ({h}): accepted beside a non-zero exit or a non-standard axiom")
+    if "carried" in store:
+        c = store["carried"]
+        if c["theorems_rerun"] != 0 or not c["chain"] or c["chain"][-1]["from"] != c["from"] \
+                or c["chain"][0]["from"] != c["measured_store"] or c["to_commit"] != store["commit"] \
+                or c["measured_store"] != f"lean_measured_{c['measured_commit'][:7]}.json":
+            out.append("the carried block is not what carry writes")
+        if set(store["theorems"]) != used:
+            out.append("a carried store holds a theorem no spec uses")
+    return out
+
+
+# ---------------------------------------------------------------- carrying a store forward (no Lean run)
+
+def record_problem(t: dict) -> str | None:
+    """Why a theorem's record is not a consistent measurement (None if it is): `ingest` writes the status of the
+    last attempt, and "accepted" only for exit 0 with the standard axioms."""
+    from physverify.lean_backend import STD_AXIOMS
+    missing = [k for k in ("name", "status", "axioms", "exit", "seconds", "host", "attempts") if k not in t]
+    if missing:
+        return f"no {', '.join(missing)} in its record"
+    if t["status"] not in STATUSES:
+        return f"status {t['status']!r}"
+    if not t["attempts"] or t["attempts"][-1]["status"] != t["status"]:
+        return f"status {t['status']!r} is not that of its last measured attempt"
+    if t["status"] == "accepted" and (t["exit"] != 0 or not set(t["axioms"]) <= STD_AXIOMS):
+        return "accepted beside a non-zero exit or a non-standard axiom"
+    return None
+
+
+def claims_diff(old: dict, new: dict) -> list[tuple]:
+    """(spec, claim, (verdict, guarantee) in old or None, the same in new or None) wherever the two stores'
+    specs record a different verdict or guarantee for a claim (matched by position within the spec)."""
+    pair = lambda c: c and (c["verdict"], c["guarantee"])
+    out = []
+    for uid in dict.fromkeys([*old["specs"], *new["specs"]]):
+        a, b = (s["specs"].get(uid, {}).get("claims", []) for s in (old, new))
+        for i in range(max(len(a), len(b))):
+            x, y = (c[i] if i < len(c) else None for c in (a, b))
+            if x is None or y is None or x["claim"] != y["claim"] or pair(x) != pair(y):
+                out.append((uid, (x or y)["claim"], pair(x), pair(y)))
+    return out
+
+
+def carry_store(old: dict, old_name: str, key: dict, commit: str, unit_list: list, registry_now: dict,
+                today: str) -> tuple[dict | None, list[str]]:
+    """(the store for `commit` carried from `old`, []) or (None, what differs). `unit_list` is `units()` at
+    that commit, `key` its Lean key, `registry_now` its `meaning_theorems()`. Nothing is written here."""
+    problems = []
+    for what, a, b in (("Lean toolchain", old["key"]["lean_toolchain"], key["lean_toolchain"]),
+                       ("Mathlib rev", old["key"]["mathlib_rev"], key["mathlib_rev"]),
+                       ("lean/ tree", old["key"]["trees"].get("lean"), key["trees"].get("lean"))):
+        if a != b:
+            problems.append(f"{what}: {a} in {old_name}, {b} now")
+    reg_old = {k: t["theorem"] for k, t in old.get("registry", {}).get("theorems", {}).items()}
+    if reg_old != dict(registry_now) or _registry_text(reg_old.values()) != _registry_text(registry_now.values()):
+        names = ", ".join(f"{k}: {reg_old.get(k, 'absent')} in {old_name}, {registry_now.get(k, 'absent')} now"
+                          for k in sorted(set(reg_old) | set(registry_now)) if reg_old.get(k) != registry_now.get(k))
+        problems.append("registry (#print axioms of the meaning theorems): " + (names or "the order of the kinds differs"))
+    specs, used = {}, {}
+    for uid, kind, go in unit_list:
+        with Replay(old) as rp:
+            decided = go()
+        was = dict(old["specs"].get(uid, {}).get("theorems", []))
+        for name, h in rp.used:
+            if h in rp.pending:
+                problems.append(f"{uid}: theorem {name} ({h}) is not in {old_name}"
+                                + (f" (there {name} is {was[name]}: the text changed)" if name in was else
+                                   " (no theorem of that name for this spec there)"))
+            elif why := record_problem(old["theorems"][h]):
+                problems.append(f"{uid}: theorem {name} ({h}): {why}")
+            else:
+                used[h] = old["theorems"][h]
+        th = [old["theorems"][h] for _, h in rp.used if h in old["theorems"]]
+        specs[uid] = {"kind": kind, "commit": commit, "key": key, "theorems": [list(x) for x in rp.used],
+                      "lean_wall_s": round(sum(x.get("seconds", 0) for x in th), 1),
+                      "statuses": {s: sum(x.get("status") == s for x in th) for s in STATUSES
+                                   if any(x.get("status") == s for x in th)},
+                      **decided}
+    if problems:
+        return None, problems
+    was_used = {h for s in old["specs"].values() for _, h in s["theorems"]}
+    before = old.get("carried", {})
+    link = {"from": old_name, "from_commit": old["commit"], "from_key": old["key"], "to_commit": commit,
+            "date": today, "theorems_carried": len(used), "theorems_dropped": len(was_used - set(used)),
+            "specs_dropped": sorted(set(old["specs"]) - set(specs)), "specs_new": sorted(set(specs) - set(old["specs"]))}
+    new = {k: old[k] for k in ("measured", "host", "limits", "runs", "registry") if k in old}
+    new.update(commit=commit, file_commit=commit, key=key, specs=specs, theorems=used)
+    changed: dict = {}
+    for _, _, a, b in claims_diff(old, new):
+        k = json.dumps([a, b], ensure_ascii=False)
+        changed[k] = changed.get(k, 0) + 1
+    dropped = link["theorems_dropped"]
+    new["carried"] = {
+        **link, "measured_commit": before.get("measured_commit", old["file_commit"]),
+        "measured_store": before.get("measured_store", old_name), "theorems_rerun": 0,
+        "note": "theorem texts identical; not re-run" + (f"; {dropped} theorems of {old_name} no longer stated, dropped"
+                                                          if dropped else ""),
+        "claims_changed": [{"from": json.loads(k)[0], "to": json.loads(k)[1], "count": n} for k, n in changed.items()],
+        "chain": before.get("chain", []) + [link]}
+    new["summary"] = summary(new)
+    return new, []
+
+
+def carry(old_path: Path, path: Path) -> bool:
+    """`carry --from OLD`: write the store for HEAD at `path`, or print what differs and write nothing."""
+    old = load_store(old_path)
+    if "key" not in old:
+        raise SystemExit(f"{old_path}: not a measured store")
+    new, problems = carry_store(old, old_path.name, lean_key(), _git("rev-parse", "HEAD"), units(),
+                                meaning_theorems(), datetime.date.today().isoformat())
+    if new is None:
+        print(f"NOT carried: {len(problems)} differences from {old_path.name}; nothing written. These need a real "
+              "run (collect, the Lean machine, ingest):")
+        print("\n".join("  " + x for x in problems))
+        return False
+    diff = claims_diff(old, new)
+    print(f"claims whose verdict or guarantee differs from {old_path.name}: {len(diff)}")
+    for c in new["carried"]["claims_changed"]:
+        print(f"  {c['count']:4d} x  {c['from']} -> {c['to']}")
+    for uid, claim, a, b in diff:
+        if a is None or b is None or a[0] != b[0]:
+            print(f"  VERDICT OR CLAIM LIST DIFFERS  {uid}  {claim}: {a} -> {b}")
+    _dump(new, path)
+    c = new["carried"]
+    print(f"carried {c['theorems_carried']} theorems ({c['theorems_dropped']} dropped, 0 re-run) for {len(new['specs'])} "
+          f"specs from {old_path.name} to {path.name}; measured at {c['measured_commit'][:7]} on {new['measured']}")
+    return True
+
+
 def summary(store: dict) -> dict:
     used = {h for s in store["specs"].values() for _, h in s["theorems"]}
     th = {h: store["theorems"][h] for h in used}
@@ -434,6 +613,10 @@ def summary(store: dict) -> dict:
            "by kind": {k: sum(s["kind"] == k for s in store["specs"].values())
                        for k in dict.fromkeys(s["kind"] for s in store["specs"].values())}}
     out["not accepted"] = {t["name"]: t["status"] for t in th.values() if t["status"] != "accepted"}
+    if "carried" in store:        # no Lean run of its own: say whose records these are
+        c = store["carried"]
+        out["carried, not re-run"] = {"from": c["from"], "measured at commit": c["measured_commit"][:7],
+                                      "theorems re-run": c["theorems_rerun"]}
     return out
 
 
@@ -441,6 +624,9 @@ def _write(store: dict, path: Path, collected: bool = False) -> None:
     """Save the store; `collected`: the commit and Lean key are those of this collect run. `file_commit` is
     the commit the file is named after, informational: `commit` unless set by hand (b2cafbe, fee9d14: see
     file_commit_note there). What ties a store to the code is its key's trees (`commit_with_key`)."""
+    if "carried" in store:
+        raise SystemExit(f"{path.name} is a carried store (from {store['carried']['from']}): it records no run of its "
+                         "own and is not measured into; collect into a new store")
     if collected or "commit" not in store:
         store["commit"], store["key"] = _git("rev-parse", "HEAD"), lean_key()
     store.setdefault("file_commit", store["commit"])
@@ -449,8 +635,12 @@ def _write(store: dict, path: Path, collected: bool = False) -> None:
     store["limits"] = {"per_theorem_s": LIMIT_S, "retry_s": RETRY_S}
     store["summary"] = summary(store)
     store.setdefault("runs", {})
-    order = ["commit", "file_commit", "file_commit_note", "measured", "key", "host", "limits", "summary", "runs",
-             "registry", "specs", "theorems"]
+    _dump(store, path)
+
+
+def _dump(store: dict, path: Path) -> None:
+    order = ["commit", "file_commit", "file_commit_note", "carried", "measured", "key", "host", "limits", "summary",
+             "runs", "registry", "specs", "theorems"]
     path.write_text(json.dumps({k: store[k] for k in order if k in store}, indent=1, ensure_ascii=False) + "\n")
 
 
@@ -472,5 +662,10 @@ if __name__ == "__main__":
         print(f"wrote {WORK / 'registry.lean'}: {len(meaning_theorems())} theorems")
     elif cmd == "ingest-registry":
         ingest_registry(Path(args[1]), path)
+    elif cmd == "carry":
+        if len(args) != 3 or args[1] != "--from":
+            raise SystemExit("usage: measure_lean.py carry --from lean_measured_<old>.json")
+        old = Path(args[2])
+        sys.exit(0 if carry(old if old.is_file() else HERE / old.name, path) else 1)
     else:
         print(json.dumps(summary(load_store(path)), indent=1))

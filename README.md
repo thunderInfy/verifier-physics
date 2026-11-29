@@ -1745,6 +1745,19 @@ and the WENO-M conditions. So the label is "coefficient identities Lean-checked"
 `reconstruction_order_p` keeps no meaning theorem. The measured run on main (`papers/scheme-claims/measure_lean.py`,
 kind `reconstruction`) covers the order specs of `benchmark/reconstruction/`; see the paper's numbers.
 
+The measuring loop is `measure_lean.py collect`, the jobs on the Lean machine, then `ingest` (its docstring has the
+steps). A store is tied to a commit by the git tree ids of the code that writes the theorems, so an edit there that
+changes no theorem would still ask for a full run. `measure_lean.py carry --from lean_measured_<old>.json` covers
+that case without Lean: it runs every spec at HEAD with Lean answered from the old store, and writes a store for
+HEAD only if every theorem file HEAD writes is byte-identical to one the old run compiled, each with a consistent
+record, and the `lean/` tree, the toolchain, the Mathlib rev and the registry's `#print axioms` file are the same.
+Otherwise it writes nothing and names the theorems and paths that differ; those need a real run. A carried store
+keeps each theorem's original record (host, time, exit, axioms, date) and says at top level (`carried`) which store
+it came from, at which commit the theorems were measured, and that none was re-run. So it shows that the checker
+at HEAD states exactly the theorems Lean accepted in that run, against the same Lean project. It does not show a
+Lean run at HEAD, and its times are not new measurements. The verdicts and labels it records per spec are
+recomputed at HEAD, because Python decides them.
+
 `uv run python -m physverify.reconstruction` runs `benchmark/reconstruction/` (70 claims, expected verdicts
 committed before the checker supported them: 43 for v1, 27 WENO-Z/M rows for v2; all 70 agree, including the 7
 marked unsure). Leading orders for WENO5-JS (Jiang–Shu indicators), flux

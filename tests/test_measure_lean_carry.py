@@ -1,0 +1,218 @@
+"""`measure_lean.py carry`: a measured Lean store is carried to a later commit only when Lean would be handed the
+very same theorem files against the same lean/ tree, toolchain and Mathlib; then every theorem keeps its original
+measurement record and the store says it was not re-run. On a synthetic store of two specs and three theorems
+(no Lean, no git): the checker's own `lean_backend.check_batch` writes the files, `measure_lean.Replay` answers
+them from the store, as in `collect`."""
+import copy
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+
+from physverify import lean_backend
+
+PAPER = Path(__file__).resolve().parent.parent / "papers" / "scheme-claims"
+OLD_COMMIT, NEW_COMMIT, NEWER_COMMIT = "a" * 40, "b" * 40, "c" * 40
+REGISTRY = {"conservative": "PhysVerify.Scheme.conserves_of_telescoping", "del_equations": "PhysVerify.del_verified_meaning"}
+STD = ["Classical.choice", "Quot.sound", "propext"]
+
+
+@pytest.fixture(scope="module")
+def ml():
+    spec = importlib.util.spec_from_file_location("measure_lean", PAPER / "measure_lean.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _key(schemes: str, lean: str = "1" * 40) -> dict:
+    return {"lean_toolchain": "leanprover/lean4:v4.30.0-rc1", "mathlib_rev": "f" * 40,
+            "trees": {"lean": lean, "physverify/schemes": schemes}}
+
+
+def _units(proofs: dict | None = None, label: str = "exact") -> list:
+    """Two specs: "one" states t_a and t_b, "two" states t_c. A claim is "proven (Lean)" when its theorems are
+    accepted, else `label` (the Python label, which a commit may rename without touching a theorem)."""
+    proofs = {"t_a": "norm_num", "t_b": "simp", "t_c": "rfl", **(proofs or {})}
+
+    def unit(names):
+        def go():
+            res = lean_backend.check_batch([(n, f"({i} : Nat) = {i}", proofs[n]) for i, n in enumerate(names)],
+                                           preamble="set_option linter.all false")
+            ok = all(res[n].ok for n in names)
+            return {"claims": [{"claim": "conservative", "verdict": "VERIFIED", "guarantee": "proven (Lean)" if ok else label},
+                               {"claim": "consistent", "verdict": "REFUTED", "guarantee": label}]}
+        return go
+    return [("one", "schemes", unit(["t_a", "t_b"])), ("two", "bench", unit(["t_c"]))]
+
+
+def _measured(ml, extra_theorem: bool = False) -> dict:
+    """The store a real run would leave for `_units()` at OLD_COMMIT: every file `collect` would write, accepted."""
+    store = {"theorems": {}, "specs": {}}
+    key, host = _key("2" * 40), {"name": "lean-test", "machine": "test", "cpus": 8, "ram_gb": 32}
+    for uid, kind, go in _units():
+        with ml.Replay(store) as rp:
+            go()
+        for h, (src, _) in rp.pending.items():
+            name = dict((b, a) for a, b in rp.used)[h]
+            store["theorems"][h] = {
+                "name": name, "status": "accepted", "axioms": STD, "exit": 0, "seconds": 1.5, "peak_rss_mb": 2000,
+                "limit_s": 1200, "host": host["name"], "log": f"'{name}' depends on axioms: [propext]",
+                "attempts": [{"status": "accepted", "seconds": 1.5, "limit_s": 1200}]}
+        with ml.Replay(store) as rp:
+            decided = go()
+        assert not rp.pending
+        store["specs"][uid] = {"kind": kind, "commit": OLD_COMMIT, "key": key, "theorems": [list(x) for x in rp.used],
+                               "lean_wall_s": 1.5 * len(rp.used), "statuses": {"accepted": len(rp.used)}, **decided}
+    if extra_theorem:      # a theorem the old code stated for a spec that is no longer counted
+        store["theorems"]["0" * 20] = {**next(iter(store["theorems"].values())), "name": "t_gone"}
+        store["specs"]["gone"] = {"kind": "bench", "commit": OLD_COMMIT, "key": key, "theorems": [["t_gone", "0" * 20]],
+                                  "lean_wall_s": 1.5, "statuses": {"accepted": 1}, "claims": []}
+    store.update(commit=OLD_COMMIT, file_commit=OLD_COMMIT, key=key, host=host, measured="2026-11-28",
+                 limits={"per_theorem_s": 1200, "retry_s": 3600}, runs={"r1": {"host": host["name"], "theorems": 3}},
+                 registry={"exit": 0, "seconds": 9.0, "peak_rss_mb": 3000, "host": host["name"], "theorems": {
+                     k: {"theorem": v, "axioms": STD, "status": "accepted"} for k, v in REGISTRY.items()}})
+    store["summary"] = ml.summary(store)
+    return store
+
+
+def _carry(ml, old, units=None, key=None, commit=NEW_COMMIT, registry=None, name=None):
+    name = name or f"lean_measured_{old['file_commit'][:7]}.json"
+    return ml.carry_store(old, name, key or _key("3" * 40), commit, units or _units(), registry or REGISTRY, "2026-11-29")
+
+
+def test_identical_theorem_texts_carry_with_their_original_records(ml):
+    """The schemes tree changed (another key) and a Python label was renamed; the theorem files are the same.
+    The new store has every theorem's record untouched, the registry, host, runs and date of the run, the
+    claims as HEAD labels them, and says at top level that nothing was re-run."""
+    old = _measured(ml)
+    frozen = copy.deepcopy(old)
+    new, problems = _carry(ml, old, units=_units(label="exact, renamed"))
+    assert problems == [] and old == frozen
+    assert new["theorems"] == old["theorems"] and len(new["theorems"]) == 3
+    assert {k: new[k] for k in ("measured", "host", "limits", "runs", "registry")} == \
+        {k: old[k] for k in ("measured", "host", "limits", "runs", "registry")}
+    assert new["commit"] == new["file_commit"] == NEW_COMMIT and new["key"] == _key("3" * 40) != old["key"]
+    assert all(s["key"] == new["key"] and s["commit"] == NEW_COMMIT for s in new["specs"].values())
+    assert {u: s["theorems"] for u, s in new["specs"].items()} == {u: s["theorems"] for u, s in old["specs"].items()}
+    c = new["carried"]
+    assert (c["from"], c["from_key"], c["from_commit"]) == ("lean_measured_aaaaaaa.json", old["key"], OLD_COMMIT)
+    assert (c["theorems_rerun"], c["theorems_carried"], c["theorems_dropped"]) == (0, 3, 0)
+    assert c["note"] == "theorem texts identical; not re-run"
+    assert (c["measured_commit"], c["measured_store"]) == (OLD_COMMIT, "lean_measured_aaaaaaa.json")
+    assert new["summary"]["carried, not re-run"] == {"from": "lean_measured_aaaaaaa.json", "measured at commit": "aaaaaaa",
+                                                     "theorems re-run": 0}
+    # the labels are HEAD's: the Lean one stays, the Python one is the renamed one; the diff counts exactly that
+    assert [x["guarantee"] for x in new["specs"]["one"]["claims"]] == ["proven (Lean)", "exact, renamed"]
+    assert c["claims_changed"] == [{"from": ["REFUTED", "exact"], "to": ["REFUTED", "exact, renamed"], "count": 2}]
+    assert ml.claims_diff(old, new) == [(u, "consistent", ("REFUTED", "exact"), ("REFUTED", "exact, renamed"))
+                                        for u in ("one", "two")]
+
+
+def test_one_changed_proof_character_refuses_and_names_the_theorem(ml):
+    old = _measured(ml)
+    new, problems = _carry(ml, old, units=_units({"t_b": "simq"}))
+    assert new is None and len(problems) == 1
+    assert problems[0].startswith("one: theorem t_b (") and "is not in lean_measured_aaaaaaa.json" in problems[0]
+    assert "the text changed" in problems[0] and dict(old["specs"]["one"]["theorems"])["t_b"] in problems[0]
+
+
+def test_a_changed_lean_tree_toolchain_mathlib_or_registry_refuses(ml):
+    old = _measured(ml)
+    new, problems = _carry(ml, old, key=_key("3" * 40, lean="9" * 40))
+    assert new is None and problems == [f"lean/ tree: {'1' * 40} in lean_measured_aaaaaaa.json, {'9' * 40} now"]
+    for field, what in (("lean_toolchain", "Lean toolchain"), ("mathlib_rev", "Mathlib rev")):
+        new, problems = _carry(ml, old, key={**_key("3" * 40), field: "other"})
+        assert new is None and len(problems) == 1 and problems[0].startswith(what + ": ")
+    new, problems = _carry(ml, old, registry={**REGISTRY, "del_equations": "PhysVerify.another_meaning"})
+    assert new is None and len(problems) == 1 and "del_equations: PhysVerify.del_verified_meaning in" in problems[0]
+    new, problems = _carry(ml, old, registry=dict(reversed(REGISTRY.items())))      # the file's lines in another order
+    assert new is None and "order" in problems[0]
+
+
+def test_a_record_that_is_not_its_measurement_refuses(ml):
+    """A theorem HEAD needs whose status is not that of its last measured attempt (or accepted beside a failed
+    exit): refused, named. The same edit on a theorem HEAD no longer states does not matter."""
+    old = _measured(ml)
+    h = dict(old["specs"]["two"]["theorems"])["t_c"]
+    for edit in ({"status": "rejected"}, {"exit": 1}, {"axioms": STD + ["sorryAx"]}, {"status": "fine"}):
+        bad = copy.deepcopy(old)
+        bad["theorems"][h].update(edit)
+        new, problems = _carry(ml, bad)
+        assert new is None and len(problems) == 1 and problems[0].startswith(f"two: theorem t_c ({h}): "), edit
+    gone = _measured(ml, extra_theorem=True)
+    gone["theorems"]["0" * 20]["status"] = "rejected"
+    new, problems = _carry(ml, gone)
+    assert problems == [] and "0" * 20 not in new["theorems"]
+
+
+def test_theorems_no_longer_stated_are_dropped_and_counted(ml):
+    old = _measured(ml, extra_theorem=True)
+    new, problems = _carry(ml, old)
+    assert problems == [] and set(new["specs"]) == {"one", "two"} and len(new["theorems"]) == 3
+    c = new["carried"]
+    assert (c["theorems_dropped"], c["specs_dropped"]) == (1, ["gone"])
+    assert c["note"] == ("theorem texts identical; not re-run; 1 theorems of lean_measured_aaaaaaa.json no longer "
+                         "stated, dropped")
+
+
+def test_a_carried_store_passes_the_structural_checks_of_a_measured_one(ml):
+    """`structure_problems` is what test_paper_numbers runs on every committed store; it also catches a carried
+    store edited to claim a re-run or holding a theorem no spec uses."""
+    old = _measured(ml)
+    new, _ = _carry(ml, old)
+    assert ml.structure_problems(old, "lean_measured_aaaaaaa.json") == []
+    assert ml.structure_problems(new, "lean_measured_bbbbbbb.json") == []
+    assert ml.structure_problems(new, "lean_measured_aaaaaaa.json") != []
+    assert json.loads(json.dumps(new)) == new                      # what is written is what was built
+    for edit in (lambda s: s["carried"].update(theorems_rerun=3), lambda s: s["theorems"].update(x=dict(name="t_x")),
+                 lambda s: next(iter(s["theorems"].values())).update(host="elsewhere"),
+                 lambda s: next(iter(s["theorems"].values())).update(exit=1)):
+        bad = copy.deepcopy(new)
+        edit(bad)
+        assert ml.structure_problems(bad, "lean_measured_bbbbbbb.json") != []
+
+
+def test_a_carried_store_can_be_carried_again(ml):
+    """The chain of carries is kept oldest first, the measured commit stays the run's, and the records are still
+    the run's own."""
+    old = _measured(ml)
+    first, _ = _carry(ml, old)
+    second, problems = _carry(ml, first, key=_key("4" * 40), commit=NEWER_COMMIT)
+    assert problems == [] and second["theorems"] == old["theorems"] and second["measured"] == old["measured"]
+    c = second["carried"]
+    assert [(x["from"], x["to_commit"]) for x in c["chain"]] == [("lean_measured_aaaaaaa.json", NEW_COMMIT),
+                                                                 ("lean_measured_bbbbbbb.json", NEWER_COMMIT)]
+    assert c["chain"][0] == first["carried"]["chain"][0] and c["chain"][0]["from_key"] == old["key"]
+    assert (c["from"], c["from_key"]) == ("lean_measured_bbbbbbb.json", first["key"])
+    assert (c["measured_commit"], c["measured_store"], c["theorems_rerun"]) == (OLD_COMMIT, "lean_measured_aaaaaaa.json", 0)
+    assert ml.structure_problems(second, "lean_measured_ccccccc.json") == []
+
+
+def test_collect_and_ingest_do_not_write_into_a_carried_store(ml, tmp_path):
+    new, _ = _carry(ml, _measured(ml))
+    with pytest.raises(SystemExit, match="carried store"):
+        ml._write(new, tmp_path / "lean_measured_bbbbbbb.json")
+    assert not (tmp_path / "lean_measured_bbbbbbb.json").exists()
+
+
+def test_the_command_writes_nothing_when_it_refuses(ml, tmp_path, monkeypatch, capsys):
+    """`carry` end to end with the enumeration, key and registry of this test: a refusal prints the theorem and
+    leaves no file; success writes the store and prints the label diff."""
+    old_path, out = tmp_path / "lean_measured_aaaaaaa.json", tmp_path / "lean_measured_bbbbbbb.json"
+    old_path.write_text(json.dumps(_measured(ml)))
+    monkeypatch.setattr(ml, "lean_key", lambda *a: _key("3" * 40))
+    monkeypatch.setattr(ml, "_git", lambda *a: NEW_COMMIT)
+    monkeypatch.setattr(ml, "meaning_theorems", lambda: REGISTRY)
+    monkeypatch.setattr(ml, "units", lambda: _units({"t_a": "decide"}))
+    assert ml.carry(old_path, out) is False and not out.exists()
+    printed = capsys.readouterr().out
+    assert "NOT carried" in printed and "one: theorem t_a (" in printed and "nothing written" in printed
+    monkeypatch.setattr(ml, "units", lambda: _units(label="exact, renamed"))
+    assert ml.carry(old_path, out) is True
+    printed = capsys.readouterr().out
+    assert "2 x  ['REFUTED', 'exact'] -> ['REFUTED', 'exact, renamed']" in printed and "0 re-run" in printed
+    written = json.loads(out.read_text())
+    assert list(written)[:4] == ["commit", "file_commit", "carried", "measured"]
+    assert ml.structure_problems(written, out.name) == []
