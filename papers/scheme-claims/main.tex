@@ -1555,20 +1555,43 @@ entropy-conservative fluxes) or an exponential comes out \U, never
 \item \textbf{Empirical studies} run in float64 on chosen data and grids.
 \end{itemize}
 
-\paragraph{What a wrong trusted piece does.} An independent reader of this repository ran a sabotage
-experiment on throwaway copies of commit \code{557dc0e}. Its report is not in this repository. The counts in
-this paragraph are typed from that report: they are reported, and they are not generated or reproduced by a
-target here. The experiment found three failure modes. (i) A flipped sign in an exact check gives a wrong
-verdict that still carries the label ``exact''. Three flips were tried, one each in the truncation-order,
-von Neumann and hyperbolicity checks. Over the three flips the checker returned 4 false \V{} and returned
-\R{} for 9 true claims. The checker reports nothing when this happens. The tests that pin benchmark verdicts
-fail, and they are the only thing that does. Those tests catch a change made after the verdicts were pinned.
-They do not catch an error that was present when the verdicts were pinned. (ii) The test that fingerprints
-the stored Lean run catches a Lean statement that has changed since that run. It does not catch a statement
-that was wrong from the start. (iii) A wrong row in the relation table can give a false \V{} whose printed
-evidence line names the wrong rule. The defence against that is a person who reads the line. Three changes
-picked by a rule are not a sweep of the trusted code. Throughout this paper ``exact'' means exact arithmetic:
-the code of the exact checks and of the relation table is tested and not proven.
+\paragraph{What a wrong trusted piece does.} A separate team ran a sabotage experiment on this checker. That
+team writes explanations of this project and has read access to the repository; its members work alongside us
+and are not external reviewers. The experiment used throwaway copies of commit \code{557dc0e}, which is later
+than \code{\rn{heldout.pin}}, the commit at which the held-out verdicts were scored and the Lean numbers of this
+paper are pinned, and later than the pins of outside sets 2 and 3. Its records
+are in a private repository that we can read and a reader of this paper cannot. Every count in this paragraph
+is reported to us and typed from that report: none is generated or reproduced by a target here.
+
+The rule was written down before any change was run. Take the first three checks that Figure~\ref{fig:trust}
+lists as stopping at the label ``exact'' (truncation order, von Neumann stability, hyperbolicity), and in each
+turn the first minus sign of an arithmetic expression into a plus, one change at a time. Lean replays none of
+these three checks, so the experiment says nothing about whether Lean would catch a flipped sign in a check
+that it does replay.
+
+(i) A flipped sign in an exact check gives wrong verdicts that still carry the label ``exact''. As reported,
+the three changed checkers were re-run on 47, 47 and 18 claim verdicts (the nine linear advection specs for
+each of the first two changes, the four system specs for the third). That is 112 verdicts; the unchanged
+checker gives 186 over all 56 specs, so not every spec was re-run for every change. Among the 112, 4 were a
+false \V{} and 9 were \R{} for a true claim. Two more verdicts fell from \V{} to \NR{} and were not counted as
+wrong. Nothing was printed on the 13 wrong verdicts themselves; in one case a cross-check on a neighbouring
+claim disagreed and that claim came out \IC. Tests that pin verdicts failed in these three cases (12 of 159,
+20 of 159 and 9 of 68 tests in the test files that exercise the changed check; the full suite was not run on
+the changed copies). Those tests catch a change made after the verdicts were pinned. They do not catch an error
+that was present when the verdicts were pinned.
+
+(ii) A Lean statement was changed, and Lean was replaced by a stand-in that accepts everything. The verdict
+came out with the label ``proven (Lean)''. A Lean that accepts everything is outside what the design defends
+against. The test that fingerprints the stored Lean run catches a Lean statement that has changed since that
+run. It does not catch a statement that was wrong from the start.
+
+(iii) Two edits of the relation table were tried. One gave \U{} and the other gave a false \V; the second
+edit was chosen after the result of the first had been seen. So a wrong row in the relation table can give a
+false \V{} whose printed evidence line names the wrong rule. The defence against that is a person who reads the
+line.
+
+Three changes picked by a rule are not a sweep of the trusted code. Throughout this paper ``exact'' means exact
+arithmetic: the code of the exact checks and of the relation table is tested and not proven.
 
 \paragraph{The semi-discrete caveat.} Tadmor's entropy check \cite{tadmor1987,tadmor2003} certifies
 an inequality for the semi-discrete scheme (the method of lines, with exact time integration). It says
