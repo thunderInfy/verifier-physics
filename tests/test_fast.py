@@ -463,3 +463,16 @@ def test_local_lake_build_is_skipped_without_a_local_mathlib(tmp_path):
     src = (ROOT / "tests" / "test_lean.py").read_text()
     body = src[src.index("def test_harten_builds_and_instances_use_standard_axioms"):]
     assert 0 < body.index("if not has_local_mathlib(lean_backend.LEAN_DIR):") < body.index("pytest.skip(") < body.index('"lake", "build"')
+
+
+def test_render_prints_a_guarantee_only_for_a_certificate_that_checked():
+    """`[UNKNOWN] (dimension, proven)` put UNKNOWN and "proven" on one line. The bare guarantee is printed for
+    REFUTED and EXCLUDED findings only; for any other status it is the guarantee that was sought."""
+    from physverify.core import EXCLUDED, OUT_OF_REGIME, PROVEN, REFUTED, STATISTICAL, UNKNOWN, Finding
+    from physverify.judge import Report, render
+    line = lambda f: render(Report("t", "x", [f])).splitlines()[1]
+    unknown = line(Finding("dimension", UNKNOWN, "c", PROVEN, detail="certificate did not check"))
+    assert unknown == "- [UNKNOWN] (dimension; guarantee sought: proven) c" and ", proven)" not in unknown
+    assert line(Finding("dimension", REFUTED, "c", PROVEN)) == "- [REFUTED] (dimension, proven) c"
+    assert line(Finding("ppn", EXCLUDED, "c", STATISTICAL)) == "- [EXCLUDED] (ppn, statistical) c"
+    assert line(Finding("enclosure", OUT_OF_REGIME, "c")) == "- [OUT_OF_REGIME] (enclosure) c"      # no guarantee: as before

@@ -91,7 +91,10 @@ def judge(th: Theory, evidence: list[Evidence], candidates: list[Candidate],
 def render(r: Report) -> str:
     lines = [f"## {r.theory}: {r.verdict}"]
     for f in r.findings:
-        lines.append(f"- [{f.status}] ({f.tool}{', ' + f.guarantee if f.guarantee else ''}) {f.claim}")
+        # a guarantee is held only when the certificate checked; otherwise it is what was sought
+        g = "" if not f.guarantee else (f", {f.guarantee}" if f.status in (REFUTED, EXCLUDED)
+                                        else f"; guarantee sought: {f.guarantee}")
+        lines.append(f"- [{f.status}] ({f.tool}{g}) {f.claim}")
         if f.status in (REFUTED, EXCLUDED):
             for a in f.assumptions:
                 lines.append(f"    assumes: {a}")
