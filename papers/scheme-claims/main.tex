@@ -108,7 +108,7 @@ constant data; consistency and truncation order are statements about a Taylor ex
 positivity and the total-variation-diminishing (TVD) property, which says that the sum of the jumps between
 neighbouring cells never grows in a step, are inequalities over the states and the \emph{CFL number}, the
 number of cells a signal crosses in one time step.
-Such statements can be decided, or at least certified one way or the other, by exact computation.
+Such statements can often be certified one way or the other by exact computation.
 
 Other claims are about limits as the grid is refined: convergence order, the speed of computed shocks,
 selection of the entropy solution. These follow from structural properties through classical theorems
@@ -177,7 +177,9 @@ are frozen before any run on them, the checker is frozen at a commit before a sc
 the result of that run, kept as it came out.
 
 \paragraph{The result out of sample.} Out of sample, at the level of the sentence, the checker decides
-none of the sentences as printed, and no certificate it issued was false. We measured this three times, on sentences
+none of the sentences as printed. Apart from one reading error (the second item below), no verdict it gave
+contradicted an expected value, and Lean found none of the replayed certificates false. Every error we saw came
+from reading the claim, none from checking it. We measured this three times, on sentences
 copied verbatim from published papers, reports and lecture notes by collectors who had not looked at the
 checker, with expected values fixed before any checker run (Section~\ref{sec:outside}).
 \begin{itemize}
@@ -969,9 +971,9 @@ cannot say any of these today.
 \rn{dev.differ} of the \rn{dev.items} items (FALSE alone
 and TRUE with hypotheses on \rn{dev.differ.ft}). Almost always the dropped hypothesis
 is a CFL bound, a smoothness condition or convergence of the scheme.
-\rn{dev.differ.stated} of the \rn{dev.differ} are stated, and the checker gets every scored field of
-those nine right. On a dropped CFL bound it is reliable: the reading with the hypothesis verifies on
-the stated range and the reading without it is refuted on $[0, 2]$, both exactly. A dropped ``away from
+\rn{dev.differ.stated} of the \rn{dev.differ} are stated, and on those \rn{dev.differ.stated} items of this
+half the checker got every scored field right. Where the dropped hypothesis is a CFL bound, the reading with the
+hypothesis verifies on the stated range and the reading without it is refuted on $[0, 2]$, both exactly. A dropped ``away from
 extrema'' is half covered: the unqualified order claim is refuted at a smooth extremum, but the
 qualified one has no claim kind.\repro{paper_numbers.py::outside_dev}
 
@@ -1334,10 +1336,10 @@ disagreements, \rn{v3.agree.policy} are the two fields of one sentence about mon
 unformalised as a class statement and A2 narrowed to the upwind scheme. The reading rules did not say which is
 right, and we did not resolve it before scoring; the readings stand as written.
 
-\paragraph{Reading of the result (interpretation).} Three blind sets now agree. On none of them did the checker
-give a wrong verdict: the two wrong fields in the first score of outside set 2 were a reader's
-narrowing, on which the checker's verdict was right. And on none does it decide a clean sentence as the
-literature writes it, once an instance is scored as an instance. The most frequent primary reason for an
+\paragraph{Reading of the result (interpretation).} On none of the three blind sets does the checker decide a
+clean sentence as the literature writes it, once an instance is scored as an instance. On none of them did it
+give a wrong verdict either: the two wrong fields in the first score of outside set 2 were a reader's
+narrowing, on which the checker's verdict was right. The most frequent primary reason for an
 unformalised sentence in all three is that it is about a \emph{class} of
 schemes.\repro{tests/test_paper_numbers.py::test_v3_headline_and_three_blind_sets} The first kinds built for that gap made \rn{v3.new.stated} of
 \rn{v3.items} new sentences statable and decided none, because the readings that used them still narrowed.
@@ -1717,7 +1719,7 @@ bounds) are the natural next certificates.
 schemes the number of sign cells grows quickly with the stencil, and the claims papers make are
 different (positivity, maximum principles, invariant domains), so new checks are needed.
 
-\paragraph{Reward signals.} A checker that never certifies a false claim can grade a model that writes
+\paragraph{Reward signals.} A checker whose \V{} could be trusted could grade a model that writes
 schemes and claims about them. A verdict of \U{} or \NR{} must earn nothing, or a model learns to write
 claims nothing can decide. Out of sample the checker now decides almost nothing
 (Section~\ref{sec:heldout}, Section~\ref{sec:v2}, Section~\ref{sec:v3}), so as a grader it would mostly return \U; our own
