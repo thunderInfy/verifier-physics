@@ -14,6 +14,10 @@ Judge (trusted, `check_certificate`) replays it with rigorous interval arithmeti
     3. Taylor step: X_{k+1} = X_k + h·F(X_k) + h²/2 · (DF·F)(B_k)
   and finally X_n[observed] ∩ observed bounds = ∅, with every B_k inside the theory's regime.
 
+A check that was tried and decided nothing still leaves a finding (UNKNOWN): the planner hands over the finest
+certificate whose search closed even when it does not separate ("enclosure overlaps the observation"), and a
+report `{"not_closed": [200, 800]}` when the search closed for no step count ("interval search did not close").
+
 Guarantee: VALIDATED (not a Lean proof): it trusts mpmath's outward-rounded interval
 arithmetic and this file's ~100-line checker.
 """
@@ -178,6 +182,16 @@ def obligation(args, th: Theory, evidence: dict[str, Evidence]):
 
 
 def check_certificate(numeric: dict, cert) -> tuple[bool, str]:
+    """(True, what was replayed) only when the replayed enclosure misses the observed box. Everything else is
+    (False, why), which the judge records as UNKNOWN: a certificate that fails, an enclosure that overlaps the
+    observation, and the search's report that it has no certificate (`{"not_closed": [step counts]}`, see
+    `propose`). That report is not re-checked (a search that closes for no step count has nothing to replay);
+    it is answered False here whatever it says, so it can only add an UNKNOWN line, never a refutation."""
+    if isinstance(cert, dict) and "not_closed" in cert:
+        ns = cert["not_closed"]
+        if set(cert) == {"not_closed"} and isinstance(ns, list) and ns and all(type(n) is int and n > 0 for n in ns):
+            return False, f"interval search did not close for {' or '.join(map(str, ns))} steps (no conclusion)"
+        return False, "certificate failed: not a certificate and not a search report"
     th, ev = numeric["theory"], numeric["evidence"]
     sys_, P, X0, obs, t_obs = _setup(th, ev)
     try:
@@ -197,6 +211,8 @@ def check_certificate(numeric: dict, cert) -> tuple[bool, str]:
 
 
 # ------------------------------------------------------------------ untrusted planner
+
+STEPS = (200, 800)        # step counts tried, coarse first
 
 def _search(sys_: System, X0, P, h: Fraction, n: int, regime):
     H = _ivq(h)
@@ -232,7 +248,8 @@ def propose(th: Theory, evidence: list[Evidence]) -> list[Candidate]:
             # let the judge record that the theory makes no claim here
             out.append(Candidate(NAME, "trajectory_vs_evidence", {"evidence": ev.id}, None))
             continue
-        for n in (200, 800):
+        closed = None                                   # the finest step count whose search closed, with its boxes
+        for n in STEPS:
             h = t_obs / n
             try:
                 boxes = _search(sys_, X0, P, h, n, th.regime)
@@ -242,10 +259,15 @@ def propose(th: Theory, evidence: list[Evidence]) -> list[Candidate]:
                 continue
             cert = {"h": str(h), "boxes": boxes}
             ok, _ = check_certificate({"theory": th, "evidence": ev}, cert)
+            closed = (n, cert)
             if ok:
-                out.append(Candidate(NAME, "trajectory_vs_evidence", {"evidence": ev.id}, cert,
-                                     note=f"{n} Taylor-2 steps"))
                 break
+        # A check that was tried leaves a candidate whatever came of it, so the judge's report tells "tried, no
+        # conclusion" from "never tried": the separating certificate; else the finest one that closed (the
+        # checker replays it and says why it concludes nothing, usually that the enclosure overlaps the
+        # observation); else the report that no step count closed. Only the first can give REFUTED.
+        proof, note = (closed[1], f"{closed[0]} Taylor-2 steps") if closed else ({"not_closed": list(STEPS)}, "")
+        out.append(Candidate(NAME, "trajectory_vs_evidence", {"evidence": ev.id}, proof, note=note))
     return out
 
 

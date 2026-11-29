@@ -70,7 +70,7 @@ installed, the result is `UNKNOWN` and the theory is not rejected.
 | Dimensional consistency of each law | proven | `Law.dimMismatch_refutes`: a law whose sides have different units can't hold in every unit system |
 | Law against measured bounds | proven | `Bnd.*` interval lemmas |
 | Well-posedness of the equations of motion | proven theorem, checked on each box | `wellPosed_exists`, `wellPosed_unique` (Picard-Lindelöf) |
-| Trajectory against an observed position | validated numerics | Taylor enclosures replayed by the judge; uses well-posedness |
+| Trajectory against an observed position | validated numerics | Taylor enclosures replayed by the judge; uses well-posedness. A check that was tried and decided nothing is reported as `UNKNOWN`, with the reason: the enclosure overlaps the observation, or the interval search did not close for 200 or 800 steps |
 | Orbit existence | proven | `EccentricExcluded.refutes`: if r³f(r) is smaller at aphelion than at perihelion, no orbit has both |
 
 The orbit check is a weak form of the anthropic principle: planets and comets have a closest and

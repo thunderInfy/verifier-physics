@@ -82,7 +82,10 @@ def test_enclosure_checker_rejects_tampered_boxes():
 def test_true_pendulum_has_no_enclosure_refutation():
     th = load_theory(T / "pendulum-nonlinear.json")
     ev = load_evidence(D / "synthetic/pendulum-90deg-SYNTHETIC.json")
-    assert enclosure.propose(th, [ev]) == []
+    # the check was tried, so a candidate is handed over (tests/test_enclosure_undecided.py); it does not refute
+    (c,) = enclosure.propose(th, [ev])
+    assert enclosure.check_certificate({"theory": th, "evidence": ev}, c.proof) == \
+        (False, "enclosure overlaps the observation (no conclusion)")
 
 
 def test_enclosure_is_sound_on_true_dynamics():
