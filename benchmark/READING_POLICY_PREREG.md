@@ -319,6 +319,8 @@ In addition to section 6:
   most items had a field that was not, see the delivery check of 9.3). If agreement moves, this design cannot say
   how much is due to the revised rules and how much to the readers having read the fields. We state this
   confound in advance and will not attribute the difference to either.
+- (viii) Added 2026-11-29, before the scorer was run. **The readers knew that a delivery check existed and knew
+  the matching rule of the secondary endpoint** (see 9.9).
 
 ### 9.7 After round 2
 
@@ -355,3 +357,48 @@ The worker who scores round 2 may not edit any of these four files. Also frozen 
 `physverify/claimkinds.py` (no edit; new claim kinds wait until then) and the `ROWS` table of
 `benchmark/reading_layer_b.py`. If the scorer crashes on the round-2 files, the crash is reported and the fix is
 made in a dated amendment that shows the diff; no number is produced by an edited scorer without that.
+
+### 9.9 Correction to 9.3, dated 2026-11-29, written before the scorer was run
+
+Section 9.3 says "The readers are not told of this check". That sentence was not kept. The breach is ours, not
+the readers'.
+
+**What happened.** The tool that starts a reader session shows the session, without being asked, the subject
+lines of the five most recent commits of the branch it starts on. Both reader branches start at commit `5abb195`.
+The text is what this command prints:
+
+    git log -5 --format=%s 5abb195
+
+Those subjects say that a delivery check exists, that the secondary endpoint of 9.4 matches claims as multisets
+(with the round-1 post hoc figures), that the scorer is frozen, and that six example items are left out of the
+bar subset; they also list the rule numbers added in the revision. They contain no reading of any item.
+
+**What is recorded and what is not.**
+
+- Reader b2 reported the exposure itself, in `benchmark/policy_dev/gaps_b2.md` (section Slips). It names one item,
+  `guermond_popov_2016_invariant_domains:05`, where it says that the knowledge of multiset matching crossed its
+  mind and that it kept the form the policy's step 4 gives.
+- Reader b1 reports no slip. That b1 was shown the same lines is an inference from how the tool works (the same
+  start commit). The inference is strong, but it is NOT recorded: the session records we keep do not contain the
+  start-up text.
+- Whether either reader's reasoning used the lines cannot be answered from the records.
+- Round 1's readers were under the same mechanism, with the commit subjects of their day.
+
+**Two further slips reported by b2, after its readings were final.** It ran `git show --stat` on its own three
+paths, and `git log -2 --name-status`, which printed one earlier subject and four file names, no contents. That
+its readings were final by then: the readings file and the lengths file are byte-identical between its first
+commit and its final one. We checked this outside this repository; it is not reproducible from it, because the
+first commit is not on main. Reader b1 also ran `git show --stat` on its own three paths.
+
+**Also given at start-up.** Besides the five commit subjects, each session was given at start-up, by the tool and
+not by the brief, an instruction file from outside this repository and a five-line index of saved notes about this
+repository; neither says anything about the items, the policy or the scoring. Reader b2 also opened one of those
+notes (about commit authorship) after its readings were final; it did not list this among its slips.
+
+**Consequence, decided before any round-2 score exists.** Nothing is re-run. No reader is replaced. The scoring
+of 9.1 to 9.8 stands unchanged. A reader chosen after a slip was seen would be a worse departure than the slip.
+The limit is added to 9.6, as (viii): the readers knew that a delivery check existed and knew the matching rule
+of the secondary endpoint.
+
+**For later blind sessions** (the readers of `outside_v3` and `outside_v4`): the commit subjects on the main
+branch are part of what a reader sees. They are kept neutral while a blind session is pending.
