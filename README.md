@@ -24,6 +24,19 @@ $ uv run python -m physverify theories/power-law-2.1.json data/trajectory-mercur
 Mercury ends up about 1.9 million km from where an inverse-2.1 force would put it after 10 days,
 while the allowed error is 500 km. Newtonian gravity passes the same check.
 
+`validated-numeric` means the verdict comes from interval arithmetic replayed by the judge, not
+from a Lean proof, and the line about mpmath is an assumption. `tests/test_iv_rounding.py` tests
+that assumption at the last bit for the operations the enclosure uses (mpmath 1.4.1, at 53, 64
+and 113 bits), against references in exact rational arithmetic: `+ - * /`, integer powers and
+sqrt by exact containment; pi, sin, cos, exp and log against rigorous rational enclosures on the
+ranges stated in the file. For the field operations, integer powers, sqrt, pi, sin and cos no
+endpoint was found on the wrong side. For exp and log the assumption as printed is false: the
+upper endpoint can lie below the true value, by up to 2.2e-4 of a unit in the last place in the
+cases found, and rational powers such as the `(r/r0)^(-1/10)` above are computed from exp and
+log. The file keeps reduced cases as expected failures. In the first 20 steps of the replay
+above, which the same file re-checks call by call, no exp or log endpoint is on the wrong side.
+This is tested, not proven.
+
 ## How it decides
 
 A theory is a JSON file: symbols with their dimensions, laws, an optional central force, optional
