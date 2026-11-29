@@ -16,6 +16,14 @@ zero", as is every function application, and a product with a known-zero factor 
 than None is always right (wherever the subexpression is defined at all it divides by 0), and None means only
 that no identically zero denominator was found: a denominator that vanishes at some states, or one this
 fragment cannot normalise, is not reported. Exact arithmetic (Fraction); nothing is sampled.
+
+`denominators(e)` is the companion question, for a denominator that vanishes at SOME states: it lists what e
+divides by, as written (the right side of every quotient, the base of every negative power, wherever it stands:
+inside a square root or a function too), leaving out the ones that are a non-zero constant in the fragment above
+(2, 1/3, pi - 3). e is defined only where all of them are non-zero, so a verdict reached after cancelling or
+clearing one of them is a verdict about those states, and the checker has to say so. It does not see what is
+not written as a division: log(u) at u <= 0, a square root or a rational power of a negative number, and a
+denominator hidden in a name the spec does not spell out.
 """
 
 from __future__ import annotations
@@ -120,6 +128,43 @@ def _nf(e: E, memo: dict):
         out = None
     memo[id(e)] = (e, out)
     return out
+
+
+def _constant(d: E) -> bool:
+    """Is d a non-zero constant in the fragment (a rational function of pi alone, not the zero one)?"""
+    try:
+        nf = _nf(d, {})
+    except (_Undefined, RecursionError):
+        return False
+    return bool(nf and nf[0]) and all(v == "pi" for p in nf for m in p for v, _ in m)
+
+
+def as_written(d: E) -> str:
+    s = to_str(d)
+    return s[1:-1] if d.kind in ("add", "sub", "mul", "div") else s
+
+
+def denominator_nodes(e: E) -> list[E]:
+    """The subexpressions e divides by that are not non-zero constants, each once, in the order written."""
+    out: dict = {}
+
+    def walk(x: E):
+        for a in x.args:
+            walk(a)
+        d = x.args[1] if x.kind == "div" else x.args[0] if x.kind in ("powi", "rpow") and x.q < 0 else None
+        if d is not None and as_written(d) not in out and not _constant(d):
+            out[as_written(d)] = d
+    try:
+        walk(e)
+    except RecursionError:
+        pass
+    return list(out.values())
+
+
+def denominators(e: E) -> list[str]:
+    """`denominator_nodes(e)` as text: what must be non-zero for e, as written, to have a value (see the module
+    docstring for what is and is not seen)."""
+    return [as_written(d) for d in denominator_nodes(e)]
 
 
 def why_undefined(e: E) -> str | None:
