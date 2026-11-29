@@ -147,23 +147,29 @@ def _search(spec: dict, check: str, claim: str, shocks_only: bool) -> dict:
     tried = 0
     for found_by, pairs in (("shock-study pair", given), ("search over a small grid", grid)):
         for uL, uR in pairs:
-            fL, fR = P.evaluate(f, {"u": uL}), P.evaluate(f, {"u": uR})
+            # A pair at which the flux or the update divides by 0 (ZeroDivisionError from the exact evaluation
+            # of a negative power) is no state pair of the scheme as written: it is passed over, like a pair
+            # outside the fragment.
+            try:
+                fL, fR = P.evaluate(f, {"u": uL}), P.evaluate(f, {"u": uR})
+            except ZeroDivisionError:
+                continue
             if uL == uR or fL is None or fR is None or fL == fR:
                 continue
             try:
                 shock = lax_shock(f, uL, uR) if shocks_only else None
-            except P.Undecided:                              # f' of a |.|: not certified convex
+            except (P.Undecided, ZeroDivisionError):         # f' of a |.|: not certified convex
                 shock = None
             if shocks_only and shock is None:
                 continue
             tried += 1
             try:
                 ids = _identities(H, stencil, uL, uR)
-            except P.Undecided:
+                if any(ids.values()):
+                    continue
+                replay = _replay(H, f, stencil, uL, uR, lams)
+            except (P.Undecided, ZeroDivisionError):
                 continue
-            if any(ids.values()):
-                continue
-            replay = _replay(H, f, stencil, uL, uR, lams)
             if replay is None:                               # cannot happen if the normal forms are right
                 continue
             s = (fL - fR) / (uL - uR)
