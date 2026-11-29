@@ -151,7 +151,8 @@ def test_numbers_check_recomputes_when_an_input_changes(tmp_path):
     f.write_text(json.dumps(v))
     ran.clear()
     differ, stale = copy._numbers_differing(text, compute)
-    assert set(stale) == set(copy.READS) - {"bench_counts", "bench_lean_labels"} | copy.ALWAYS == set(ran)
+    # every function that reads benchmark/outside/ (outside_v4 reads only its own directory's freeze record)
+    assert set(stale) == set(copy.READS) - {"bench_counts", "bench_lean_labels", "outside_v4"} | copy.ALWAYS == set(ran)
     assert differ == {"heldout.pin": (_out("outside_heldout")["pin"], "0000000")}
     edited = text.replace("\\pnset{bench.wrong}{0}", "\\pnset{bench.wrong}{1}")
     assert edited != text
