@@ -593,9 +593,10 @@ def ssp_linear(spec: dict) -> dict:
                   [_LINEAR_EQ])
 
 
-def rk_step(spec: dict, K, u: list, lam: Fraction) -> list | None:
-    """One Runge-Kutta step on a periodic grid, stage by stage, with G(v) = H(v, lam = 1) - v (the update
-    is u + lam G(u)), in Fraction arithmetic; None outside the exact fragment."""
+def rk_stages(spec: dict, K, u: list, lam: Fraction) -> list | None:
+    """Every stage Y_0 = u^n, ..., Y_s = u^{n+1} of one Runge-Kutta step on a periodic grid, with
+    G(v) = H(v, lam = 1) - v (the update is u + lam G(u)), in Fraction arithmetic; None outside the exact
+    fragment."""
     from . import limiters
     from ..expr import intern
     H, flux = intern(checks.update(spec)), checks.numerical_flux(spec)
@@ -616,7 +617,14 @@ def rk_step(spec: dict, K, u: list, lam: Fraction) -> list | None:
             if g is None:
                 return None
             Gs.append(g)
-    return Y[-1]
+    return Y
+
+
+def rk_step(spec: dict, K, u: list, lam: Fraction) -> list | None:
+    """The new step u^{n+1} of one Runge-Kutta step (the last stage of `rk_stages`); None outside the
+    exact fragment."""
+    Y = rk_stages(spec, K, u, lam)
+    return None if Y is None else Y[-1]
 
 
 def _violates(prop: str, u: list, v: list) -> str:

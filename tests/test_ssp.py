@@ -187,6 +187,29 @@ def test_refutation_data_are_exact():
     assert [str(x) for x in v] == w["u^{n+1}"] and min(v) < 0
 
 
+@pytest.mark.parametrize("method", sorted(ssp.METHODS))
+def test_rk_stages_helper_ends_in_rk_step_for_every_tableau(method):
+    """`ssp.rk_stages` gives every stage Y_0 = u^n, ..., Y_s; `rk_step` is its last one, for each tableau of
+    ssp.METHODS (on upwind, exact Fractions). The helper only: no verdict is asserted here."""
+    spec = schemes.load(S / "advection-upwind-rk4.json")
+    K = ssp.method_K(method)[0]
+    u = [Fraction(x) for x in (0, 1, 3, -2, 5, 0, 0, 1, 2)]
+    for lam in (Fraction(3, 7), Fraction(1)):
+        Y = ssp.rk_stages(spec, K, u, lam)
+        assert len(Y) == len(K) and Y[0] == u
+        assert Y[-1] == ssp.rk_step(spec, K, u, lam)
+        assert all(isinstance(x, Fraction) for y in Y for x in y)
+
+
+def test_rk_stages_helper_third_stage_of_rk4_on_three_cells():
+    """Upwind + classical RK4 at nu = 1 on three periodic cells from (0, 0, 1): the helper's third stage is
+    (3/4, -1/4, 1/2) exactly."""
+    F = Fraction
+    spec = schemes.load(S / "advection-upwind-rk4.json")
+    Y = ssp.rk_stages(spec, ssp.method_K("rk4")[0], [F(0), F(0), F(1)], F(1))
+    assert Y[3] == [F(3, 4), F(-1, 4), F(1, 2)] and len(Y) == 5
+
+
 def test_rk_step_matches_the_stability_polynomial():
     """Stage by stage, RK4 on upwind is R(nu D) applied to the data."""
     spec = schemes.load(S / "advection-upwind-rk4.json")
