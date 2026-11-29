@@ -26,6 +26,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 D = Path(__file__).resolve().parent
@@ -150,15 +151,30 @@ def check_lengths(sidecar_path, reader: str, items_path) -> dict:
 
 # ------------------------------------------------------------------ secondary endpoint (section 9, point 4)
 
+def _entry_key(entry: dict) -> str:
+    """The key under which two lookup results are the same entry: their canonical JSON."""
+    return json.dumps(entry, sort_keys=True, ensure_ascii=False)
+
+
 def secondary_item(a: dict, b: dict, lookup=None) -> list:
     """The outcomes one item contributes, from the two item forms (`item_form`, canonical order).
 
     Both readers give a reason code: nothing (the item is outside the endpoint, as it is outside the bar).
     One gives a reason code: the other reader's number of claims (at least 1), all `disagree`.
     Different numbers of claims: max(n1, n2), all `disagree`.
-    Equal numbers: one outcome per pair of claims in the canonical order. A pair agrees when
-    lookup(claim 1) == lookup(claim 2) as whole returned dicts: `agree_kind` if that entry is a kind,
-    `agree_miss` if it is a missing-kind entry. Two misses with a different `why` disagree."""
+    Equal numbers n: n outcomes. `lookup` is applied to every claim on both sides, and the two lists of results
+    are matched as multisets (key: the canonical JSON of the returned dict). The number of agreements is the
+    size of the multiset intersection, so it does not depend on the order of the claims; the other claims are
+    `disagree`. A matched entry is `agree_kind` if it is a kind, `agree_miss` if it is a missing-kind entry.
+    Two misses with a different `why` have different keys and do not match.
+
+    The list is in the canonical order of reader 1's claims: a claim of reader 1 whose entry reader 2 still has
+    unmatched gives an agreement, any other gives `disagree`.
+
+    The first draft paired the claims by position in the canonical order. The position of a claim depends on the
+    other claims of the item and on fields the lookup never reads, so two claims sent to the same entry could be
+    compared with the wrong partner and counted as disagreements. Corrected on 2026-11-29, before this file was
+    frozen by a merge and before any round-2 reader existed."""
     lookup = layer_b.lookup if lookup is None else lookup
     ra, rb = "reason" in a, "reason" in b
     if ra and rb:
@@ -168,13 +184,16 @@ def secondary_item(a: dict, b: dict, lookup=None) -> list:
     na, nb = len(a["claims"]), len(b["claims"])
     if na != nb:
         return ["disagree"] * max(na, nb)
+    left = Counter(_entry_key(lookup(cb)) for cb in b["claims"])
     out = []
-    for ca, cb in zip(a["claims"], b["claims"]):
-        la, lb = lookup(ca), lookup(cb)
-        if la != lb:
-            out.append("disagree")
-        else:
+    for ca in a["claims"]:
+        la = lookup(ca)
+        key = _entry_key(la)
+        if left[key] > 0:
+            left[key] -= 1
             out.append("agree_miss" if la["kind"] in MISSING_KINDS else "agree_kind")
+        else:
+            out.append("disagree")
     return out
 
 
@@ -321,8 +340,8 @@ def report(out: dict, hashes: dict) -> str:
               f"closed part {cmp._frac(a['closed']['full_form'])}. Form or reason code: same decision on "
               f"{cmp._frac(out['decision']['agreement'])}, kappa {cmp._kappa(out['decision']['kappa'])}.",
               "", "## Secondary endpoint (reported beside the bar, not part of pass or fail)", "",
-              "Share of scored claims that both readers send to the same layer-B entry: "
-              "`lookup(claim of reader 1) == lookup(claim of reader 2)` as whole returned dicts.", ""]
+              "Share of scored claims that both readers send to the same layer-B entry: within an item, the "
+              "`lookup` results of the two readers are matched as multisets, whatever the order of the claims.", ""]
     for key, title in SUBSETS:
         lines.append(f"- {title}: {_sec(out['subsets'][key]['secondary'])}")
     lines += ["", "## Field lengths reported by the readers", ""]

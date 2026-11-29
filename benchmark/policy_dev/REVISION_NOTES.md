@@ -168,15 +168,32 @@ was scored.
 ## 7. The secondary endpoint on round 1 (measured, post hoc)
 
 Defined in prereg 9.4 and computed by `secondary` of `score_round2.py`: the share of scored claims that both
-readers send to the same layer-B entry. On the round-1 readings, claims paired in the total order:
+readers send to the same layer-B entry. Inside an item the entries of the two readers are matched as multisets,
+whatever the order of the claims. On the round-1 readings:
 
 | subset | claims | same entry | agree on a kind | agree on a miss | disagree |
 |---|---|---|---|---|---|
-| round-1 bar subset (219 items) | 291 | 259 (89.0%) | 32 | 227 | 32 |
-| the same minus the six new example items (213 items) | 281 | 253 (90.0%) | 31 | 222 | 28 |
+| round-1 bar subset (219 items) | 291 | 261 (89.7%) | 32 | 229 | 30 |
+| the same minus the six new example items (213 items) | 281 | 255 (90.7%) | 31 | 224 | 26 |
+
+The same two rows as the first draft of the endpoint counted them (position-paired, first draft: the claims of an
+item were compared pairwise in the sorted order):
+
+| subset | claims | same entry | agree on a kind | agree on a miss | disagree |
+|---|---|---|---|---|---|
+| round-1 bar subset (219 items), position-paired, first draft | 291 | 259 (89.0%) | 32 | 227 | 32 |
+| minus the six new example items (213 items), position-paired, first draft | 281 | 253 (90.0%) | 31 | 222 | 28 |
+
+The whole difference is one item, `guermond_popov_2016_invariant_domains:04`. Both readers give two claims with the same
+`property`, `class_family` and `polarity`, and both readers send one to the miss `no_row` and the other to the
+miss `existential_scheme`. The total order breaks that tie by the canonical JSON of the whole form, which holds
+fields the lookup never reads; the readers differ in such a field, so the two claims come out in the opposite
+order, and pairing by position counted 0 agreements of 2. That was an artefact of the pairing, not a disagreement between the
+readers. The definition was corrected on 2026-11-29, before the scorer was merged and before any round-2 reader
+existed (prereg 9.4). The correction was made after this round-1 value was seen, and it raises it by two claims.
 
 This is POST HOC: the endpoint was defined after round 1 was scored. It is not a result of the preregistration
-and it does not soften the failed bar. Note what it is made of: 227 of the 259 agreements are two readers
+and it does not soften the failed bar. Note what it is made of: 229 of the 261 agreements are two readers
 agreeing that the table has no row. The lookup never reads `hypotheses`, `alternative`, `quantifier.params`,
 `quantifier.data`, `sub_checks` or four of the `class_params` keys, which is where a large part of the round-1
 disagreement is.
@@ -187,12 +204,17 @@ disagreement is.
 
 It was run once on the round-1 files as a demonstration, with `--demo-policy-hash` (the round-1 policy hash),
 synthetic length sidecars (one with a deliberate wrong number) and `--out /tmp/...`. It printed
-`DEMONSTRATION, NOT A RESULT: FAILED`, the three subsets (213, 219 and 219 items), the secondary endpoint above
-and the one length mismatch. Nothing from that run is committed as a result.
+`DEMONSTRATION, NOT A RESULT: FAILED`, the three subsets (213, 219 and 219 items), the secondary endpoint as the
+first draft counted it (253/281 and 259/291) and the one length mismatch. After the correction of section 7 it
+was run once more the same way, with no length sidecars (each reader is then reported with all 271 items as
+mismatches). It printed the same line and 255/281 and 261/291. Nothing from either run is committed as a result.
 
-## 9. Doubts about the revision, found after the policy was committed (left as they are)
+## 9. Known faults of the revised policy, not fixed (one revision means one)
 
-The policy is not edited between its commit and the scoring of round 2. These are reported, not fixed.
+The preregistration allows one revision. The policy is not edited between its commit and the scoring of round 2,
+so what follows is reported and left as it is.
+
+### 9.1 Found in the new rules after the policy was committed
 
 - Rule 2.9 (ii) says that "DG or finite volume schemes" gives two claims. Three items say "a finite volume scheme
   or the scheme satisfied by the cell averages of a DG method" (`zhang_shu_2011_survey:10` to `:12`), which is the
@@ -201,19 +223,27 @@ The policy is not edited between its commit and the scoring of round 2. These ar
 - Rule 2.7 gives scope `instance` for `fjordholm_mishra_tadmor_2012_tecno:11`, where both round-1 readers wrote
   `class`. The rule is applied as written, but a reader who knows that the scheme has a free order may not follow
   it.
-- Rules 2.10 and 2.11 change `time`, `problem` or `dimension` on items where the two round-1 readers agreed with
-  each other (for example `jiang_shu_1995_weno:03`, `time`). A new rule can lower agreement where there was some.
+- Rules 2.10, 2.11 and 2.12 change fields on which the two round-1 readers agreed with each other: 2.10 and 2.11
+  change `time`, `problem` or `dimension` (for example `jiang_shu_1995_weno:03`, `time`), and 2.12 removes from
+  `gottlieb_shu_tadmor_2001_ssp:05` two hypothesis tags that both readers wrote. A new rule can lower agreement
+  where there was some.
 - Rule 2.11 says that one printed example of the first version (`kurganov_tadmor_2000_central:07`,
   `dimension: 1`) does not follow it. A reader may copy the example and not the rule.
+- The T3 test of rule 2.7 still turns on a judgement. Its case (c) is a function or a set of coefficients of the
+  scheme that is "mentioned with no formula, no equation number and no proper name". Two readers can disagree on
+  whether a symbol in the `scheme` field is a formula or a mention, and the rule gives no test for that.
+- Several rules rest on one or two items (1.7, 2.12, 3.5, 3.6, 7.1, 7.3, 7.4; section 5). They may decide those
+  items and nothing else.
 - Rule 1.8 lists which letters are parameters. The list is short and from these items.
 
-## 10. What we think is wrong in the first version, and left alone
+### 9.2 From the first version, left alone
 
 - The `unlisted` tie ("any other pair of plausible readings") asks the reader to judge what is plausible. It has
   no test. We did not restrict it, because that would change the meaning of an existing tag.
 - Section 1 of the policy says the `hypotheses` field is used to fill `class_params`, rule 2.4 says the `scheme`
   field, and the printed examples do both (`kurganov_tadmor_2000_central:07` takes the dimension from it,
-  `tadmor_1987_viscosity:02` does not take the problem from it). Rule 2.11 now takes one side.
+  `tadmor_1987_viscosity:02` does not take the problem from it). Rule 2.11 now takes one side; section 1 still
+  says the other.
 - Rule 1.4 makes `quantifier.cfl` `unstated` (and flags `unstated:cfl`) for a reconstruction or an interpolation
   whose `time` is `unspecified` and whose property is not on its list. A time-step condition has no meaning
   there. The validator enforces the list, so we left it.

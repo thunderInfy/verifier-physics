@@ -209,18 +209,34 @@ Round 1 lacked the following. They are requirements on the reader brief of round
 
 ### 9.4 A secondary endpoint (reported beside the bar; not part of pass or fail)
 
-Definition, by a function: the share of scored claims for which
-`lookup(claim of reader 1) == lookup(claim of reader 2)`, compared as whole returned dicts, where `lookup` is the
-function of `benchmark/reading_layer_b.py` with its `ROWS` table, at the file sha256 recorded in 9.8.
+Definition, by a function: the share of scored claims that both readers send to the same layer-B entry, where the
+entry of a claim is the whole dict returned by `lookup`, the function of `benchmark/reading_layer_b.py` with its
+`ROWS` table, at the file sha256 recorded in 9.8.
 
-- Claims are paired in the canonical order of `item_form`, on the same bar subset as the primary bar. The same
-  count is reported on the subsets (a) and (b).
-- Two misses with a different `why` DISAGREE.
+- Matching inside an item. For an item where both readers give the same number n of claims, `lookup` is applied to
+  every claim of each reader. That gives two lists of n entries. Two entries are the same when their canonical
+  JSON is the same (`json.dumps(entry, sort_keys=True, ensure_ascii=False)`). The number of agreements is the size
+  of the multiset intersection of the two lists: an entry that reader 1 has k times and reader 2 has m times
+  counts min(k, m) times. The other claims of the item are disagreements, so agreements plus disagreements is n.
+  The count does not depend on the order of the claims. A matched entry counts as "agree on a kind" or "agree on a
+  miss" according to the entry itself.
+- It is computed on the same bar subset as the primary bar. The same count is reported on the subsets (a) and (b).
+- Two misses with a different `why` are different entries: they do not match.
 - Denominator. An item where both readers give the same number of claims contributes that number of claims. An
   item where the numbers differ contributes max(n1, n2) claims, all disagreements. An item where one reader gives a
   reason code contributes the other reader's number of claims (at least 1), all disagreements. An item where both
   give a reason code is outside the endpoint, as it is outside the bar.
 - Three counts are reported: agree on a kind, agree on a miss, disagree.
+
+Correction, 2026-11-29. The first draft of this section paired the claims by position in the canonical order. The
+position of a claim depends on the other claims of the item and on fields that `lookup` never reads. When two
+readers differed in `property` or `class_family` on another claim, or in such a field, the order moved, and claims
+that both readers sent to the same entry were compared with the wrong partner and counted as disagreements. The
+multiset definition above replaced it on 2026-11-29, before this section was merged and before any round-2 reader
+existed. On the round-1 readings the difference is one item (`guermond_popov_2016_invariant_domains:04`, two
+claims with the same sort key and two different entries, in the opposite order for the two readers: 0 agreements
+when paired by position, 2 when matched), that is 261/291 against 259/291 on the round-1 bar subset. The primary bar
+compares whole item forms and is not affected.
 
 In prose only (the function above is the definition): at the recorded hash, `lookup` can read `scope`,
 `class_family`, `instance_name`, `property`, `polarity`, `direction`, `quantifier.scheme`, `quantifier.cfl`,
@@ -297,11 +313,16 @@ It computes the bar on the subset of 9.2, the variants (a) and (b), the secondar
 field-length check of 9.3, and it refuses to run when one of the four files below does not have the recorded
 sha256. `tests/test_policy_dev_round2.py` pins the same four hashes.
 
+What this does not protect. The scorer reads the recorded hashes from this file, and this file is protected only
+by the git history: someone who edits a frozen file and this list together is stopped by nothing but a reader of
+the history. The `--demo-policy-hash` flag marks its output as a demonstration, but nothing in code can stop
+someone editing an output file by hand afterwards.
+
 <!-- scorer-hashes:begin -->
 - `benchmark/policy_dev/compare.py` `6821212eba9b254b6e681dbc6406fbb10d0fdc31958983a7251475a4187cbecd`
 - `benchmark/reading_schema.py` `6756b159c59e0a780f0fc76906ce4df6db7a08e98f3aacc7085ff40072aaabd5`
 - `benchmark/reading_layer_b.py` `40e820aacd3a2fa31a46fbd4a1f942ec6c8164b789ff4b8d6053aa90b1a24077`
-- `benchmark/policy_dev/score_round2.py` `02657569d0baf7e54465c6b1b0da257182ba1808915ab7a95b493b6c1cc0ddc7`
+- `benchmark/policy_dev/score_round2.py` `38db7a716d0186b2ef2ef19178c3ca56d96f942ed13bedaa389215187c7804ef`
 <!-- scorer-hashes:end -->
 
 The worker who scores round 2 may not edit any of these four files. Also frozen until round 2 is scored:

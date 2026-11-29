@@ -113,9 +113,66 @@ def test_secondary_equal_numbers_of_claims():
     assert sc.secondary_item(iform(form(NO_ROW)), iform(form(EXISTENTIAL))) == ["disagree"]
     # a kind against a miss
     assert sc.secondary_item(iform(form(KIND)), iform(form(NO_ROW))) == ["disagree"]
-    # two claims each: one outcome per pair, in the canonical order
+    # two claims each: two outcomes, listed in the canonical order of reader 1's claims
     assert sc.secondary_item(iform(form(KIND, MONO)), iform(form(MONO, KIND))) == ["agree_miss", "agree_kind"]
     assert sc.secondary_item(iform(form(KIND, MONO)), iform(form(NO_ROW, MONO))) == ["agree_miss", "disagree"]
+
+
+def _zipped(a, b, lookup=None):
+    """The first draft of the endpoint: claims paired by position in the canonical order. Kept in the tests only,
+    to show what the multiset definition corrects. Returns the number of agreements."""
+    look = sc.layer_b.lookup if lookup is None else lookup
+    return sum(look(x) == look(y) for x, y in zip(a["claims"], b["claims"]))
+
+
+def test_secondary_does_not_depend_on_the_sort_position_of_a_claim():
+    # Both readers give MONO. On the other claim they differ in `property`, and that moves MONO from the first
+    # place (reader 1, beside a `tvd` claim) to the second (reader 2, beside a `conservation` claim).
+    other = claim(property="conservation", direction="necessary")           # a miss, why = direction
+    assert S.validate_claim(other) == [] and sc.layer_b.lookup(other)["why"] == "direction"
+    a, b = iform(form(MONO, KIND)), iform(form(MONO, other))
+    assert [c["property"] for c in a["claims"]] == ["monotone", "tvd"]
+    assert [c["property"] for c in b["claims"]] == ["conservation", "monotone"]
+    assert _zipped(a, b) == 0                                               # paired by position: no agreement
+    assert sc.secondary_item(a, b) == ["agree_miss", "disagree"]            # matched: 1 of 2
+    assert sorted(sc.secondary_item(b, a)) == ["agree_miss", "disagree"]
+    # the same with a kind as the shared claim
+    a, b = iform(form(KIND, EXISTENTIAL)), iform(form(KIND, other))
+    assert sorted(sc.secondary_item(a, b)) == sorted(sc.secondary_item(b, a)) == ["agree_kind", "disagree"]
+    # the same two entries on both sides, in the opposite order: both claims agree
+    by_direction = lambda c: {"kind": c["direction"]}
+    a = iform(form(claim(property="conservation", direction="necessary"), claim(property="monotone")))
+    b = iform(form(claim(property="conservation"), claim(property="monotone", direction="necessary")))
+    assert _zipped(a, b, by_direction) == 0
+    assert sc.secondary_item(a, b, by_direction) == ["agree_kind", "agree_kind"]
+
+
+def test_secondary_matches_multisets_not_sets():
+    # [x, x] against [x, y]: one agreement, not two. KIND and KIND_OTHER_HYP are two claims with the same entry.
+    xx, xy = iform(form(KIND, KIND_OTHER_HYP)), iform(form(KIND, MONO))
+    assert sorted(sc.secondary_item(xx, xy)) == sorted(sc.secondary_item(xy, xx)) == ["agree_kind", "disagree"]
+    assert sc.secondary_item(xx, xx) == ["agree_kind", "agree_kind"]
+    # the same on misses: NO_ROW and MONO are two claims with the same missing entry
+    mm, mk = iform(form(NO_ROW, MONO)), iform(form(NO_ROW, KIND))
+    assert sorted(sc.secondary_item(mm, mk)) == sorted(sc.secondary_item(mk, mm)) == ["agree_miss", "disagree"]
+    assert sc.secondary_item(mm, iform(form(MONO, NO_ROW))) == ["agree_miss", "agree_miss"]
+    # [x, x, y] against [x, y, y]: two agreements of three
+    one = lambda c: {"kind": c["property"]}
+    a = iform(form(claim(property="tvd"), claim(property="tvd", direction="necessary"), claim(property="monotone")))
+    b = iform(form(claim(property="tvd"), claim(property="monotone", direction="necessary"),
+                   claim(property="monotone")))
+    assert sorted(sc.secondary_item(a, b, one)) == ["agree_kind", "agree_kind", "disagree"]
+    # two misses with a different `why` have different keys
+    assert sc.secondary_item(iform(form(EXISTENTIAL, NO_ROW)), iform(form(NECESSARY, KIND))) == ["disagree"] * 2
+    # the key is the canonical JSON of the returned dict: the order of its keys does not matter
+    calls = []
+
+    def lookup(c):
+        calls.append(c)
+        pairs = [("kind", "k"), ("params", {"a": 1, "b": 2})]
+        return dict(pairs if len(calls) % 2 else pairs[::-1])
+    assert sc.secondary_item(iform(form(KIND)), iform(form(MONO)), lookup) == ["agree_kind"]
+    assert len(calls) == 2
 
 
 def test_secondary_different_numbers_of_claims_contribute_the_larger_number():
@@ -330,7 +387,8 @@ def test_new_examples_and_round1_bar_ids():
 def test_section_9_keeps_the_bar_and_says_what_is_frozen():
     section = " ".join(PREREG.read_text().split("## 9. Round 2", 1)[1].split())
     for phrase in ("UNCHANGED", "at least 80%", "at least 0.7", "no adjudicator", "not measurable",
-                   "lookup(claim of reader 1) == lookup(claim of reader 2)", "max(n1, n2)", "at least 1",
+                   "multiset intersection", "does not depend on the order", "paired the claims by position",
+                   "protected only by the git history", "max(n1, n2)", "at least 1",
                    "chosen after", "in-sample", "v4 remains the only clean test", "no third round",
                    "may not edit", "physverify/claimkinds.py", "lookup table of the development set"):
         assert phrase in section, phrase
@@ -380,19 +438,31 @@ def test_command_lines_do_not_overwrite_the_round1_record(capsys):
 # ------------------------------------------------------------------ numbers quoted in REVISION_NOTES.md
 
 def test_round1_numbers_quoted_in_the_revision_notes():
-    """POST HOC numbers of the notes: the secondary endpoint on the round-1 readings, in the total order."""
+    """POST HOC numbers of the notes: the secondary endpoint on the round-1 readings, claims matched as
+    multisets; and the value of the first draft, which paired them by position in the total order."""
     ids = cmp.item_ids()
     r1, r2 = (json.loads((D / f"readings_{k}.json").read_text()) for k in ("a1", "a2"))
     forms = dict(zip(ids, ((S.item_form(a), S.item_form(b)) for a, b in zip(r1["items"], r2["items"]))))
     bar = sc.round1_bar_ids()
     s = sc.secondary([forms[i] for i in bar])
-    assert (s["n"], s["n_agree"], s["agree_kind"], s["agree_miss"], s["disagree"]) == (291, 259, 32, 227, 32)
+    assert (s["n"], s["n_agree"], s["agree_kind"], s["agree_miss"], s["disagree"]) == (291, 261, 32, 229, 30)
     s = sc.secondary([forms[i] for i in bar if i not in NEW_EXAMPLES])
-    assert (s["n"], s["n_agree"], s["agree_kind"], s["agree_miss"], s["disagree"]) == (281, 253, 31, 222, 28)
+    assert (s["n"], s["n_agree"], s["agree_kind"], s["agree_miss"], s["disagree"]) == (281, 255, 31, 224, 26)
+    # position-paired (first draft): 259 and 253. The whole difference is one item of two claims.
+    equal = [i for i in bar if "claims" in forms[i][0] and "claims" in forms[i][1]
+             and len(forms[i][0]["claims"]) == len(forms[i][1]["claims"])]
+    assert sum(_zipped(*forms[i]) for i in equal) == 259
+    assert sum(_zipped(*forms[i]) for i in equal if i not in NEW_EXAMPLES) == 253
+    matched = {i: len(sc.secondary_item(*forms[i])) - sc.secondary_item(*forms[i]).count("disagree") for i in equal}
+    assert {i: (_zipped(*forms[i]), m) for i, m in matched.items() if m != _zipped(*forms[i])} == {
+        "guermond_popov_2016_invariant_domains:04": (0, 2)}
     assert sum(forms[i][0] == forms[i][1] for i in bar) == 133
     notes = (D / "REVISION_NOTES.md").read_text()
-    for phrase in ("259 (89.0%)", "253 (90.0%)", "15 for a1, 19 for a2, 21", "Nothing in this file predicts",
-                   "7217", "10780", "| 23 | 43 |", "lookup table of the development set"):
+    for phrase in ("261 (89.7%)", "255 (90.7%)", "259 (89.0%)", "253 (90.0%)", "position-paired, first draft",
+                   "guermond_popov_2016_invariant_domains:04", "229 of the 261",
+                   "Known faults of the revised policy, not fixed (one revision means one)",
+                   "15 for a1, 19 for a2, 21", "Nothing in this file predicts", "7217", "10780", "| 23 | 43 |",
+                   "lookup table of the development set"):
         assert phrase in notes, phrase
 
 
