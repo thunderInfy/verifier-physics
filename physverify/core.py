@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 
 # Guarantee labels, strongest first. Policy decides which may authorize a rejection.
 PROVEN = "proven"                        # Lean kernel-checked, standard axioms only
-VALIDATED = "validated-numeric"          # rigorous interval arithmetic, re-checked by the judge
+VALIDATED = "validated-numeric"          # interval arithmetic, re-checked by the judge; what is assumed of it is printed
 STATISTICAL = "statistical"              # separate channel; never "refuted" in the strict sense
 SCORE = "score-only"
 

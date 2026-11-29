@@ -5,7 +5,7 @@ evidence's initial box (for any parameter values in the evidence box) is inside 
 box at time t_obs.
 
 Planner (untrusted) searches for a certificate: a step size and one a-priori box per step.
-Judge (trusted, `check_certificate`) replays it with rigorous interval arithmetic:
+Judge (trusted, `check_certificate`) replays it with interval arithmetic (what is trusted of it: see "Guarantee" below):
 
   for each step k, with current enclosure X_k and a-priori box B_k:
     1. well-posedness: every right-hand side is `Safe` on B_k (step 4; by
