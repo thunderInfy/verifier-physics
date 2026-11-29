@@ -301,3 +301,45 @@ are in the population and not in the sample. For these five, the test files run 
 run executes the edited statement (the same narrowing; for a target module this is the same set as the
 plan's rule gives). They were specified at a later commit (557dc0e), at which `physverify/` is identical to
 the sample's commit; they run on the sample's commit like everything else.
+
+## Amendment 3 (the host check, and a fault of the tool it found), 2026-11-29
+
+Written after the host-agreement check of amendment 2 had run on the build VM (records in `host_check.jsonl`,
+committed as they are) and before any other mutant ran there.
+
+What the check gave: all seven mutants have the same outcome and the same kill class as in the first pass
+(5 KILLED by a non-pinned test, 2 SURVIVED). For two of the five KILLED, the first failing test is a different
+one:
+
+- `physverify/schemes/univariate.py:175:22:const_minus1`: `tests/test_cellaverage.py` on the build VM,
+  `tests/test_scaling_limiter.py` in the first pass;
+- `physverify/schemes/checks.py:1016:15:bool_not_drop`: `tests/test_mono5.py::test_muscl_roe_keeps_the_expansion_shock_exactly`
+  on the build VM, `tests/test_steady_smallnu.py::test_roe_semidiscrete_step_is_exact_and_replays` in the first pass.
+
+By amendment 2's own rule that is a difference, and the run does not go on from this check.
+
+The cause is a fault we put into the tool with amendment 2, not the host. The plan runs a mutant's test files
+"in order of clean runtime, cheapest first", and the run stops at the first failure (`-x`). The tool took
+that order from the baseline of the host it runs on, so with the build VM's baseline the files ran in another
+order than in the first pass (for 164 of the 300 mutants the order differs; this is computed from the two
+committed baseline files, without running anything). Amendment 2 says "same tests, same order"; the tool did
+not do that. In both mutants above, the file that failed first in the first pass comes first in the first
+pass's order, and the file that failed first on the build VM comes first in the build VM's order.
+
+What changes:
+
+- The order of the test files is, on every host, the first pass's: by the clean runtimes of the committed
+  `baseline.json`. Only the time limits use the host's own baseline. The tool is corrected to do this.
+- The host check is run again in full, the same seven mutants, with the corrected tool (records in
+  `host_check_2.jsonl`). If the outcome, the kill class or the first failing test of any of the seven still
+  differs from the first pass, the run stops and that is what is reported. It is not run a third time.
+- Nothing else changes: sample, operators, test selection, kill split, time limits.
+
+This is a deviation from the stop rule as written (it said stop, without a repeat). We repeat the check
+because the first one did not run the procedure amendment 2 describes, and because the correction has no
+freedom in it: the order is fixed by a file committed before the first mutant ran. A reader who does not
+accept the repeat should read the build VM's rows as "outcome and kill class agreed with the first pass on
+7 of 7 mutants, first failing test on 5 of 7 before the order was corrected". The order cannot change
+whether a mutant is KILLED or SURVIVED, or the kill class (every selected non-pinned file runs before any
+pinned test in either order); it can change which failing test is met first, and which run a time limit
+falls in.

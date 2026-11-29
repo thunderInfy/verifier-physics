@@ -309,7 +309,7 @@ def drop_tree(tree: Path):
 
 def phases(base: dict, ident: str, factor: float = 3, least: float = 60.0):
     """(args, timeout) for the two runs of a mutant: the non-pinned tests that reach it, then the pinned ones."""
-    files = sorted(base["runs"][ident], key=lambda t: (base["seconds"][t], t))
+    files = sorted(base["runs"][ident], key=lambda t: (base.get("order", base["seconds"])[t], t))   # the first pass's order on every host
     cost = lambda fs: max(least, factor * sum(base["seconds"][t] for t in fs))
     plain = [t for t in files if t not in PINNED_FILES]
     pinned = [t for t in files if t in PINNED_FILES]
@@ -368,10 +368,11 @@ def check_plan() -> tuple[dict, str]:
 
 
 def load_base() -> dict:
-    """The committed test selection (`runs`, `deps`) with this host's clean runtimes (amendment 2)."""
+    """The committed test selection (`runs`, `deps`) and file order (by the first pass's clean runtimes), with
+    this host's clean runtimes for the timeouts (amendments 2 and 3)."""
     assert HOST and HOST != FIRST_HOST, "set MUTATE_HOST to the name of this machine"
-    mine = json.loads(host_baseline().read_text())
-    return {**json.loads((OUT / "baseline.json").read_text()), "seconds": mine["seconds"], "external_runs": mine["external_runs"]}
+    first, mine = json.loads((OUT / "baseline.json").read_text()), json.loads(host_baseline().read_text())
+    return {**first, "order": first["seconds"], "seconds": mine["seconds"], "external_runs": mine["external_runs"]}
 
 
 def pool(todo: list, jobs: int, base: dict, out: Path, retry: bool = False, extra=lambda ident: {}):
@@ -432,7 +433,9 @@ def hostcheck_ids(rows: list[dict]) -> list[str]:
 def cmd_hostcheck(jobs: int):
     check_plan()
     out, rows = OUT / "host_check.jsonl", load_results()[1]
-    assert not out.exists(), "host_check.jsonl exists: the check is run once"
+    if out.exists():                 # amendment 3: the first check ran the files in another order; one repeat
+        out = OUT / "host_check_2.jsonl"
+    assert not out.exists(), "host_check_2.jsonl exists: the check is not run a third time"
     pool(hostcheck_ids(rows), jobs, load_base(), out)
     was, same = {r["id"]: r for r in rows if host_of(r) == FIRST_HOST}, True
     for r in (json.loads(x) for x in out.read_text().splitlines()):
