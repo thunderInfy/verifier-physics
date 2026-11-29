@@ -205,11 +205,15 @@ def conservation(spec: dict) -> dict:
     assumptions = ["lam = dt/dx != 0"] + _assumptions(sys)
     res = {c: P.show(r) for c, (_, r) in zip(sys["state"], tel)}
     if not any(r for _, r in tel):
+        try:
+            recovered = {c: P.show(_flux_from_phi(phi, sys, _norm(sys, f)))
+                         for c, (phi, _), f in zip(sys["state"], tel, sys["flux"])}
+        except P.Undecided as ex:            # the PDE flux is outside the fragment: no flux to show for the verdict
+            return result("conservation", UNKNOWN, claim, f"every component telescopes, but the flux it telescopes "
+                          f"to is fixed through the PDE flux, which is not normalised: {ex}")
         return result("conservation", VERIFIED, claim, "every component telescopes: q_i^{n+1} - q_i^n = "
                       "-lam*(F(q_i, q_{i+1}) - F(q_{i-1}, q_i))",
-                      {"recovered_flux": {c: P.show(_flux_from_phi(phi, sys, _norm(sys, f)))
-                                          for c, (phi, _), f in zip(sys["state"], tel, sys["flux"])},
-                       "residual_normal_form": res}, assumptions)
+                      {"recovered_flux": recovered, "residual_normal_form": res}, assumptions)
     rng = random.Random(2)
     names = sorted(sys["params"])
     for n in (3, 4, 5, 6):
@@ -362,7 +366,10 @@ def _shallow_water(spec: dict) -> bool:
     pde = spec["pde"]
     if pde.get("state") != ["h", "m"] or "g" not in pde.get("parameters", {}):
         return False
-    return all(not P.add(P.from_expr(parse(a)), P.from_expr(parse(b)), -1) for a, b in zip(pde["flux"], SW_FLUX))
+    try:
+        return all(not P.add(P.from_expr(parse(a)), P.from_expr(parse(b)), -1) for a, b in zip(pde["flux"], SW_FLUX))
+    except P.Undecided:                       # a flux outside the polynomial fragment is not the shallow-water flux
+        return False
 
 
 def run(Hs: list, case: tuple, g: float, x0: float, T: float, lam: float, n: int) -> dict:
