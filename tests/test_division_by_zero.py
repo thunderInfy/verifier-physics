@@ -7,6 +7,14 @@ Table-driven: SPELLINGS x CASES. A spelling J is put into a field of a spec whos
 (`1/((x - x)^(-1))` as x - x) or as 1 (`(x - x)/(x - x)`), which would leave the base verdict standing: that is
 the fault this file is about (found in harten._rational, whose negative-power branch had no division-by-0 check).
 
+What the count means. The table has 84 cases: 48 fields, 36 of them (the scheme specs) asked two ways, through
+`schemes.check` and with the exact checks alone. 84 is the size of the table, not a count of wrong answers; how
+many of the cases were answered wrongly before the fix was not recorded.
+
+How the first fault was found. While writing the test that kills the mutation survivor
+`physverify/schemes/harten.py:108:31:const_minus1`, an automated language-model session tried the neighbouring
+spelling without the square root on the unmutated code and got VERIFIED.
+
 Only verdicts decided in Python are covered here. The claims decided by a Lean certificate (derivations,
 conserved quantities, discrete Euler-Lagrange equations, exact conservation of an update map, a law against an
 evidence box) put "no junk value" inside the Lean statement and are exercised in tests/test_lean.py.
