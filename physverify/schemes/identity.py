@@ -34,6 +34,7 @@ from __future__ import annotations
 from fractions import Fraction
 from itertools import product
 
+from ..defined import why_undefined
 from ..expr import E, diff, lit, substitute, var, variables
 from . import checks, linear, poly as P
 from .checks import NOT_APPLICABLE, REFUTED, UNKNOWN, VERIFIED, result
@@ -64,6 +65,8 @@ def rational(e: E) -> tuple[P.Poly, P.Poly]:
         return P.mul(n1, d2), P.mul(d1, n2)
     if k == "powi":
         n, d = rational(a[0])
+        if e.q < 0 and not n:                         # 0^(-k) = 1/0: without this, 1/(0^(-1)) would be read as 0
+            raise P.Undecided("division by an expression that normalises to 0")
         return (P.power(n, e.q), P.power(d, e.q)) if e.q >= 0 else (P.power(d, -e.q), P.power(n, -e.q))
     return P.from_expr(e), P.const(1)                 # var, lit, sqrt; anything else raises Undecided
 
@@ -90,6 +93,16 @@ def _stated(spec: dict, key: str) -> E:
     lets = [(name, checks._expr(spec, s)) for name, s in _block(spec).get("let", {}).items()]
     for name, d in reversed(lets):                     # a later let may use an earlier one
         e = substitute(e, {name: d})
+    return _defined(e)
+
+
+def _defined(e: E) -> E:
+    """e, unless it divides by something identically zero (then it has a value at no state and no identity
+    about it is decided). Asked of every expression as the spec writes it, before `diff`: the derivative of
+    the "constant" 1/(u - u) simplifies to 0, which would let the term vanish from the residual."""
+    why = why_undefined(e)
+    if why:
+        raise P.Undecided(why)
     return e
 
 
@@ -107,13 +120,14 @@ def _mul(a: E, b: E) -> E:
 
 def _sides(spec: dict, form: str) -> tuple[E, E, str]:
     """(LHS, RHS, the identity in words) for a real form."""
-    f = checks.pde_flux(spec)
+    f = _defined(checks.pde_flux(spec))
     if form == "entropy_pair":
         eta, q = _stated(spec, "eta"), _stated(spec, "q")
         return diff(q, "u"), _mul(diff(eta, "u"), diff(f, "u")), "q'(u) = eta'(u) f'(u)"
     F = checks.numerical_flux(spec)
     if F is None:
         raise P.Undecided("no numerical flux declared (scheme.numerical_flux)")
+    _defined(F)
     if form == "entropy_balance":
         v = substitute(diff(_stated(spec, "eta"), "u"), {"u": var("u0")})
         Qh = _stated(spec, "entropy_flux")
