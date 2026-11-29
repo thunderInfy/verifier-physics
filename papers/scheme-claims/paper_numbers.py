@@ -1267,7 +1267,10 @@ def lean_current() -> dict:
         # those of the run at `measured commit`; Lean was not run again at `file commit`
         carried = store.get("carried", {})
         out[f"{name}: measured commit"] = carried.get("measured_commit", store["file_commit"])[:7]
-        out[f"{name}: carried from"] = carried["from"][len("lean_measured_"):-len(".json")] if carried else "not carried"
+        # "carried from": the store of that measured run (the paper prints it as the run's file). For a store carried
+        # more than once it is the store the chain of carries starts at, not the last link (`carried["from"]`)
+        out[f"{name}: carried from"] = (carried["measured_store"][len("lean_measured_"):-len(".json")] if carried
+                                        else "not carried")
         out[f"{name}: theorems re-run since the measured commit"] = str(carried["theorems_rerun"]) if carried else "all"
         out[f"{name}: machine"] = store["host"]["machine"]
         out[f"{name}: specs"] = str(len(store["specs"]))
