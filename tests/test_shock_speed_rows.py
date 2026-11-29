@@ -151,13 +151,21 @@ def _f2_sweby(slope):
 
 def test_mutation_flux_dividing_by_the_root_of_one_over_zero_is_not_verified():
     """The slope 3 minmod(q, p) / sqrt(((uL - uL)^(-1))^2) divides by |1/0|: the flux is defined at no state, so
-    no verdict about it can be VERIFIED (derived). The Harten form answers UNKNOWN, 'a denominator vanishes
-    identically on a sign cell' (status and message pinned from the code's output). A reading that takes the
-    sign of the zero denominator as -1 turns 1/(1/0) into 0 and verifies the upwind flux instead."""
-    from physverify.schemes import checks, limiters
+    no verdict about it can be VERIFIED (derived). The Harten form answers UNKNOWN.
+
+    When this test was written the inner (uL - uL)^(-1) was let through as 1/0 with a zero denominator, and the
+    square-root branch rejected it by the sign of that denominator: 'a denominator vanishes identically on a sign
+    cell'. A reading that takes the sign of the zero polynomial as -1 turned 1/(1/0) into 0 there and verified the
+    upwind flux instead. Since then harten._rational rejects the negative power of zero itself ('division by 0'),
+    so this flux no longer reaches the sign, and no denominator is the zero polynomial any more. The sign of the
+    zero polynomial is therefore pinned directly as well: 0, the value the square-root branch relies on."""
+    from fractions import Fraction
+
+    from physverify.schemes import checks, harten, limiters
     slope = "3*minmod(uR - uL, uL - uLL)/sqrt(((uL - uL)^(-1))^2)"
     r = limiters.tvd_harten(_f2_sweby(slope))
-    assert r["status"] == checks.UNKNOWN and "a denominator vanishes identically on a sign cell" in r["detail"]
+    assert r["status"] == checks.UNKNOWN and "division by 0" in r["detail"]
+    assert harten._sign({}, {}) == 0 and (harten._sign({(): Fraction(2)}, {}), harten._sign({(): Fraction(-2)}, {})) == (1, -1)
 
 
 def test_mutation_interface_cell_counts_are_the_true_counts():

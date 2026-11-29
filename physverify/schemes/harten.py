@@ -143,6 +143,8 @@ def _rational(e: E, assign: dict, memo: dict) -> tuple:
         out = (P.mul(n1, d2), P.mul(d1, n2))
     elif k == "powi":
         n, d = rec(a[0])
+        if e.q < 0 and not n:
+            raise P.Undecided("division by 0")
         out = (P.power(n, e.q), P.power(d, e.q)) if e.q >= 0 else (P.power(d, -e.q), P.power(n, -e.q))
     elif k == "sqrt":
         x = a[0]

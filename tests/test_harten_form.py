@@ -237,16 +237,14 @@ def test_mutation_unary_minus_in_a_slope_is_minus_one_times_it():
     assert all(r["witness"]["incremental_form"]["ranges"][fam] == ["0", "3/2"] for fam in ("phi+", "phi-", "xi+", "xi-"))
 
 
-@pytest.mark.xfail(strict=True, reason="FAULT IN THE CHECKER, not a hole of the suite (found post hoc while reading mutation "
-                   "survivors): harten._rational has no 'division by 0' check in its negative-power branch, so "
-                   "x / (0^(-1)) is read as x * 0 = 0 and the flux as plain upwind, which tvd_harten verifies")
 def test_flux_dividing_by_a_negative_power_of_zero_is_not_verified():
     """The slope 3 minmod(q, p) / ((uL - uL)^(-1)) contains 0^(-1) = 1/0: the flux is defined at no state, so no
     claim about it can be VERIFIED. Without the division the slope is 3 minmod(q, p), outside the Sweby region,
     for which tvd_under_cfl is REFUTED; and with the same quotient spelt 1/(uL - uL) the check answers UNKNOWN
-    ('division by 0'). Today tvd_harten answers VERIFIED for the (..)^(-1) spelling, and the claim
-    tvd_under_cfl with it. The fix belongs in the checker (the same check the `div` branch has); when it is
-    made, this test passes and strict xfail asks for the marker to be removed."""
+    ('division by 0'). Before the fix harten._rational had no such check in its negative-power branch, read
+    x / (0^(-1)) as x * 0 = 0 and the flux as plain upwind, and tvd_harten answered VERIFIED (found post hoc while
+    reading mutation survivors). Both spellings now answer UNKNOWN."""
     slope = "3*minmod(uR - uL, uL - uLL)/((uL - uL)^(-1))"
-    assert L.tvd_harten(sweby(slope))["status"] != "VERIFIED"
+    r = L.tvd_harten(sweby(slope))
+    assert r["status"] == "UNKNOWN" and "division by 0" in r["detail"]
     assert L.tvd_harten(sweby("3*minmod(uR - uL, uL - uLL)/(1/(uL - uL))"))["status"] == "UNKNOWN"
