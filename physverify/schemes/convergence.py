@@ -20,6 +20,7 @@ import math
 
 import numpy as np
 
+from ..defined import as_written, denominator_nodes
 from ..expr import E, intern
 from . import checks, poly as P
 
@@ -56,13 +57,35 @@ def ev(e: E, env: dict, memo: dict | None = None):
 
 
 _INFIX = {"add": "+", "sub": "-", "mul": "*", "div": "/"}
+UNDEFINED = "the scheme is undefined at a state the study reaches: "
+
+
+class UndefinedState(ArithmeticError):
+    """A study reached a state where a denominator the scheme writes is 0: the scheme has no value there. What
+    floating point makes of it (inf, NaN, or 0 for 1/(1/0)) says nothing about the scheme, so the study stops
+    and its row is UNKNOWN with this reason, never REFUTED_EMPIRICALLY and never NOT_REFUTED."""
+
+
+def _zero(t, what: str):
+    if np.any(t == 0):
+        raise UndefinedState(f"the denominator {what} is 0 there")
+
+
+def unknown_row(check: str, claim: str, ex: UndefinedState, where: str = "") -> dict:
+    """The row of a study that reached an undefined state."""
+    return checks.result(check, UNKNOWN, claim, UNDEFINED + str(ex) + (f" ({where})" if where else ""))
 
 
 def evaluator(e: E):
     """`lambda env: ev(e, env)`, compiled once: a straight-line function with one line per distinct
     subexpression of e, doing the same numpy operations on the same operands as ev (so the same values,
     bit for bit) without the per-node recursion. Studies call it once per time step. Expressions ev
-    would reject fall back to ev itself, so they fail exactly as before."""
+    would reject fall back to ev itself, so they fail exactly as before.
+
+    One thing is added to ev: every denominator e writes that is not a non-zero constant
+    (`defined.denominator_nodes`: the right side of a quotient, the base of a negative power) is compared
+    with 0 before it is divided by, and `UndefinedState` is raised if it is 0 in any cell. The values
+    returned are unchanged; a spec that divides by constants only pays nothing."""
     e = intern(e)
     order, index = [], {}
 
@@ -76,6 +99,7 @@ def evaluator(e: E):
     if any(x.kind not in _OPS | {"var", "lit", "pi"} or x.kind == "app" and x.name not in _F for x in order):
         return lambda env: ev(e, env)
     consts, lines = [], []
+    dens = {id(d): as_written(d) for d in denominator_nodes(e)}
     for i, x in enumerate(order):
         k, a = x.kind, [f"t{index[id(y)]}" for y in x.args]
         if k in ("lit", "powi", "rpow"):
@@ -85,7 +109,9 @@ def evaluator(e: E):
                else f"{a[0]} ** c[{len(consts) - 1}]" if k in ("powi", "rpow")
                else f"sqrt({a[0]})" if k == "sqrt" else f"F[{x.name!r}]({a[0]})")
         lines.append(f"    t{i} = {rhs}\n")
-    ns = {"c": consts, "pi": math.pi, "sqrt": np.sqrt, "F": _F}
+        if id(x) in dens:
+            lines.append(f"    zero(t{i}, {dens[id(x)]!r})\n")
+    ns = {"c": consts, "pi": math.pi, "sqrt": np.sqrt, "F": _F, "zero": _zero}
     exec("def f(env):\n" + "".join(lines) + f"    return t{len(order) - 1}\n", ns)
     return ns["f"]
 
@@ -185,6 +211,8 @@ def combined(H: E, problem: dict, T: float, lam: float, boundary: str = "periodi
                 u = _stencil(f, u, dt / dx)
             else:
                 u = f(transmissive(u).with_lam(dt / dx))
+            if not np.all(np.isfinite(u)):          # stop: a NaN must not leave through a transmissive boundary
+                break
         rows.append((n, *_errors(u, exact(problem, x, T), dx)))
     return rows
 
@@ -218,8 +246,8 @@ def orders(rows: list) -> list:
     out = []
     for (n0, a0, b0), (n1, a1, b1) in zip(rows, rows[1:]):
         r = math.log(n1 / n0)
-        out.append(tuple(math.log(e0 / e1) / r if e0 > 0 and e1 > 0 else float("nan")
-                         for e0, e1 in ((a0, a1), (b0, b1))))
+        out.append(tuple(math.log(e0 / e1) / r if 0 < e0 < math.inf and 0 < e1 < math.inf else float("nan")
+                         for e0, e1 in ((a0, a1), (b0, b1))))     # a NaN or an infinite error has no order
     return out
 
 
@@ -263,6 +291,20 @@ NORM_KEYS = {"order_l1": 0, "order_linf": 1}          # claims.order_l1 = {"comb
 
 
 def studies(spec: dict) -> list[dict]:
+    """The order studies the spec claims. If one of them reaches a state where the scheme is undefined
+    (`UndefinedState`), every study row is UNKNOWN with that reason: they all run the same update on the
+    same problem."""
+    try:
+        return _all_studies(spec)
+    except UndefinedState as ex:
+        claims, test = spec.get("claims", {}), spec["test"]
+        keys = [f"order/{k}" for k in ("combined", "space", "time") if k in claims.get("order", {})]
+        keys += [f"{key}/{k}" for key in NORM_KEYS for k in claims.get(key, {})]
+        return [unknown_row(k, f"{k.split('/')[1]} order on {test['problem']['kind']} to T = {test['T']}", ex)
+                for k in keys]
+
+
+def _all_studies(spec: dict) -> list[dict]:
     out = _studies(spec)
     test = spec["test"]
     boundary, grids = test.get("boundary", "periodic"), tuple(test.get("grids", GRIDS))
