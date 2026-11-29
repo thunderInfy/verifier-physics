@@ -610,7 +610,7 @@ def _outside_gaps_tex(numbers: dict | None = None) -> str:
 
 # ---------------------------------------------------------------- generated tables (main.tex inputs them)
 
-LEAN_KINDS = {"schemes": "example specs", "bench": "our benchmark", "outside": "outside, dev readings",
+LEAN_KINDS = {"schemes": "example specs", "bench": "our benchmark", "outside": "outside set 1 (development half)",
               "variational": "update maps, variational", "kernels": "kernels"}
 
 
@@ -1112,16 +1112,18 @@ def _funnel_rows() -> list:
         c = _tally_counts(r)
         return label, note, c["items"], c["stated"], c["decided_fields"], c["match"], c["wrong"]
 
-    return [row("first benchmark, held-out, clean", "frozen, scored once",
+    # the row labels are the fixed names of the paper's table of benchmarks (tab:names)
+    return [row("outside set 1 (held-out half)", "clean; frozen, scored once",
                 T.find(held, set="without both contaminated sources", rule="off")),
-            row("first benchmark, held-out, all", "incl.\\ two contaminated sources", T.find(held, set="all", rule="off")),
-            row("second benchmark, clean", "frozen first score",
+            row("outside set 1 (held-out half)", "all, incl.\\ two contaminated sources",
+                T.find(held, set="all", rule="off")),
+            row("outside set 2", "clean; frozen first score",
                 T.find(v2, pin=new, expected="P", set="clean", rule="off")),
-            row("second benchmark, clean", "post hoc: narrowing rule",
+            row("outside set 2", "clean; post hoc: narrowing rule",
                 T.find(v2, pin=new, expected="P", set="clean", rule="on, annotated")),
-            row("third benchmark, all", "frozen, narrowing rule",
+            row("outside set 3", "all; frozen, narrowing rule",
                 T.find(v3, pin=_v3().NEW, expected="P", set="all", rule=T.V3_RULE)),
-            row("first benchmark, dev half", "tuned on, non-blind readers", T.find(T.dev_rows(), rule="off"))]
+            row("outside set 1 (development half)", "tuned on, non-blind readers", T.find(T.dev_rows(), rule="off"))]
 
 
 def funnel() -> dict:
@@ -1136,7 +1138,7 @@ def _funnel_tex(rows: list | None = None) -> str:
     Under each count a bar shows it as a share of what it could be: the sentences for the first two, two fields per
     sentence for the last two. main.tex inputs funnel_figure.tex inside a figure."""
     rows = rows if rows is not None else _funnel_rows()
-    W, X = 1.8, (4.4, 6.9, 9.4, 11.9)           # bar width (cm) and the boxes' x positions
+    W, X = 1.8, (4.4, 6.85, 9.3, 11.75)         # bar width (cm) and the boxes' x positions
     out = ["% generated from the outside benchmarks' results by `paper_numbers.py --write-table`; do not edit",
            "\\begin{tikzpicture}[x=1cm,y=1cm,font=\\small]"]
     heads = ("sentences", "stated", "fields decided", "fields matched")

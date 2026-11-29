@@ -419,6 +419,25 @@ def test_funnel_agrees_with_the_text():
                        sum(n(f"score {f} MATCH") for f in fields), sum(n(f"score {f} WRONG") for f in fields))
 
 
+def test_benchmark_names_are_the_ones_of_the_names_table():
+    """The fixed names of the introduction's table (tab:names) are the row labels of the funnel figure and of the
+    measured-run table, and the old ordinal names are gone from the text and the generated files."""
+    pn = _paper_numbers()
+    names = ("our benchmark", "outside set 1 (development half)", "outside set 1 (held-out half)", "outside set 2",
+             "outside set 3")
+    tex = _tex_sources()
+    table = tex["main.tex"][tex["main.tex"].index("\\label{tab:names}"):]
+    table = table[:table.index("\\end{table}")]
+    for name in names:
+        assert name in table, name
+    assert {r[0] for r in pn._funnel_rows()} == set(names[1:])
+    assert set(pn.LEAN_KINDS.values()) & set(names) == {"our benchmark", "outside set 1 (development half)"}
+    for name, text in tex.items():
+        for old in ("first benchmark", "second benchmark", "third benchmark", "first outside benchmark",
+                    "second outside benchmark", "second blind benchmark", "third blind benchmark", "our own benchmark"):
+            assert old not in text, (name, old)
+
+
 def test_out_of_sample_headline():
     """The headline of the abstract and the introduction: out of sample, at sentence level, nothing is decided
     and nothing is certified wrong. v1 held-out (frozen at b2cafbe): on the 42 clean items 3 stated, 0 decided,
@@ -441,7 +460,7 @@ def test_out_of_sample_headline():
 
 def _v3_section() -> str:
     tex = _tex_sources()["main.tex"]
-    a = tex.index("\\subsection{A third blind benchmark}\\label{sec:v3}")
+    a = tex.index("\\subsection{Outside set 3}\\label{sec:v3}")
     return tex[a:tex.index("\\section{", a)]
 
 
@@ -455,6 +474,7 @@ def test_v3_section_prints_no_literal_digit():
         text = re.sub(pat, "", text)
     assert "\\code{" not in text and "\\rn{" not in text
     text = re.sub(r"\bA[12]\b", "", text)                    # the two readers' names, as in the other sections
+    text = re.sub(r"\boutside sets? [123](?: and [123])?\b", "", text, flags=re.I)     # the sets' fixed names (tab:names)
     bad =[text[max(0, m.start() - 40):m.end() + 20] for m in re.finditer(r"\d", text)]
     assert not bad, bad
 

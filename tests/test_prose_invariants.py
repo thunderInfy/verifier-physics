@@ -30,7 +30,9 @@ def test_extractor_runs_on_the_paper():
     assert sum(len(v["refs"]) for v in got.values()) == len(re.findall(r"\\(?:ref|eqref|cite|label)\{", body))
     assert "not" in got["sec:v3"]["bounds"] and "blind" in got["sec:v3"]["labels"]
     assert "frozen" in got["sec:v3"]["labels"] and "sensitivity" in got["sec:v3"]["labels"]
-    assert got["sec:v3"]["numbers"] == []                      # the new section types no number
+    # the section types no number: its only digits are those of the sets' fixed names (tab:names)
+    names = re.findall(r"outside sets? ([123])(?: and ([123]))?", dict(P.sections(tex))["sec:v3"], re.I)
+    assert sorted(got["sec:v3"]["numbers"]) == sorted(d for m in names for d in m if d)
     assert "31f2218" in got["sec:corrected"]["hashes"]
     text, summary = P.compare(tex, tex)
     assert summary["differences"] == 0 and summary["identical"] == summary["lists"] == len(got) * len(P.LISTS)
