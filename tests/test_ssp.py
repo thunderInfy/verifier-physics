@@ -200,6 +200,48 @@ def test_rk_step_matches_the_stability_polynomial():
     assert v == acc
 
 
+def test_rk4_upwind_three_cells_a_stage_is_negative_and_the_new_step_is_not():
+    """The claim `ssp_preserves` is about the new step u^{n+1}, not the intermediate stages. Upwind with
+    classical RK4 at nu = 1 on three periodic cells, from u = (0, 0, 1): the third stage has a negative
+    cell, the new step has none, and the spec (positivity up to nu = 1) is VERIFIED by `ssp_linear`, which
+    decides the one-step operator R(nu D). The class theorem behind `ssp` would give every stage, but RK4
+    has C = 0, so it does not apply.
+
+    The stages are computed here, from the tableau in ssp.METHODS and the spec's own update, the way
+    `ssp.rk_step` does it (G(v) = H(v, lam = 1) - v, stage Y_i = u + lam sum_{k<i} K_ik G(Y_k)); `rk_step`
+    returns only the last one, which is compared."""
+    from physverify.expr import intern
+    F = Fraction
+    spec = schemes.load(S / "advection-upwind-rk4.json")
+    assert spec["claims"]["ssp"] == {"method": "rk4", "property": "positivity", "cfl": "1"}
+    tab = ssp.METHODS["rk4"]["butcher"]
+    K = ssp.butcher_K(tab["A"], tab["b"])             # rows: the four stages, then the weights b
+    assert K == ssp.method_K("rk4")[0]
+    H, flux = intern(checks.update(spec)), checks.numerical_flux(spec)
+    flux = None if flux is None else intern(flux)
+    u, lam = [F(0), F(0), F(1)], F(1)                 # a = 1, so lam = nu = 1
+    Y, Gs = [], []
+    for i in range(len(K)):
+        y = list(u)
+        for k in range(i):
+            y = [x + lam * K[i][k] * g for x, g in zip(y, Gs[k])]
+        Y.append(y)
+        w = limiters._step(H, y, F(1), flux)
+        assert w is not None
+        Gs.append([x - z for x, z in zip(w, y)])
+    assert Y == [u,
+                 [F(1, 2), F(0), F(1, 2)],
+                 [F(0), F(1, 4), F(3, 4)],
+                 [F(3, 4), F(-1, 4), F(1, 2)],
+                 [F(3, 8), F(1, 4), F(3, 8)]]
+    assert min(Y[3]) < 0 <= min(Y[4])
+    assert ssp.rk_step(spec, K, u, lam) == Y[-1]
+    rep = schemes.check(spec)
+    status = {r["check"]: r["status"] for r in rep["checks"]}
+    assert status["ssp_linear"] == "VERIFIED" and status["ssp"] == "NOT_APPLICABLE"
+    assert {v["claim"]: v["verdict"] for v in rep["claims"]}["ssp_preserves"] == "VERIFIED"
+
+
 @pytest.mark.parametrize("stem", ["advection-muscl-minmod-rk4", "advection-muscl-minmod-negative-weights"])
 def test_readme_search_count_is_what_ssp_violation_prints(stem):
     """The README's count of (state, nu) pairs is parsed from the check's own detail, so it cannot drift:
