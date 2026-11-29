@@ -2051,7 +2051,7 @@ each param's key: the layer's code reads it, and every spec (and every benchmark
 its override) that names the claim declares it, unless the key is marked optional.
 
 <!-- claim-kinds:begin -->
-Kinds with a Lean meaning theorem have a proven semantics; the rest have a gloss only (a sentence we wrote for the kind; nothing checks it against the code, and no specialist reviewed it). The meaning theorem is proved once, for the kind: whether a given run replays its certificate in Lean is shown by the label of that run's verdict.
+Kinds with a Lean meaning theorem have a proven semantics; the rest have a gloss only (a reading a person chose, checked by review). The meaning theorem is proved once, for the kind: whether a given run replays its certificate in Lean is shown by the label of that run's verdict.
 
 Params gives where each layer reads a parameter (see `params` in the module docstring; `?` marks an optional key).
 

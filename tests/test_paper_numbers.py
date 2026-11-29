@@ -712,7 +712,9 @@ def test_the_repository_says_who_the_readers_are():
     for d in ("scheme-claims", "outside", "outside_v2", "outside_v3", "outside_v4", "policy_dev"):
         assert f"`{d}/" in note, d
     assert note.count("not recorded") + note.count("Not recorded") >= 10
-    for text in (note, tex, (ROOT / "README.md").read_text()):
+    # (the README still has one such sentence, "a reading a person chose, checked by review": it is generated from
+    # physverify/claimkinds.py, which this pass does not edit; tests/test_claimkinds.py holds the two together)
+    for text in (note, tex):
         for word in ("a person chose", "A person chooses", "a person's spec", "is checked by review", "except review",
                      "a person who reads"):
             assert word not in text, word

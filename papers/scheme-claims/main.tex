@@ -1982,8 +1982,9 @@ that is not caught. None of this is fixed at that commit.
   arguments with few significant bits. These are the counts of one search, not rates. The largest shortfall
   found is \rn{iv.shortfall} of a unit in the last place. It is fixed by padding, not by a proof: since commit
   \code{3e47194} the evaluator widens every result of exp and log outward by a relative $2^{4 - \mathrm{prec}}$
-  (8 to 16 units in the last place), and the printed line is now: ``\rn{iv.assumed}''. That no endpoint is
-  further off than the pad remains an
+  (8 to 16 units in the last place), and the printed line is now: ``\rn{iv.assumed}''. The tests check the
+  padded evaluation at \rn{iv.tested} evaluations of exp and log, with no allowance, and it contains the true
+  value at every one. That is a test, not a proof: that no endpoint is further off than the pad remains an
   assumption.\repro{tests/test_iv_rounding.py::test_assumption_line_counts_what_the_tests_check}
 \end{enumerate}
 One stored verdict was produced by the unpadded code: the \R{} of an inverse-2.1 force law against Mercury's
