@@ -1923,8 +1923,9 @@ are periodic; the whole-line versions in the literature (finite TV on ℤ) are n
 `lean/PhysVerify/SSP.lean` quantifies over the time stepper. An explicit Runge-Kutta method in
 Shu-Osher form has stages `u 0 = uⁿ`, `u i = Σ_{k<i} (α i k • u k + (Δt β i k) • F (u k))`; it is
 admissible when `α, β ≥ 0`, each row of `α` sums to 1 and `β i k = 0` wherever `α i k = 0`. Any
-convex set `S` of any vector space over a linearly ordered field, any map `F`. Proven, standard
-axioms only (built on our Lean VM in 4 s).
+convex set `S` of any vector space over a linearly ordered field, any map `F`. Proven. The stored Lean
+receipt `papers/scheme-claims/lean_measured_991f974.json` (block `registry`) records
+`ssp_preserves_meaning` as accepted, with the axioms `Classical.choice`, `Quot.sound` and `propext`.
 
 | Theorem | Hypotheses | Conclusion |
 |---|---|---|
@@ -1959,26 +1960,34 @@ As printed, the last row of SSPRK(5,4)'s `α` sums to 1 + 10⁻¹⁵, so we lowe
 
 The claim kind `ssp_preserves` (`claims.ssp`: `method`, `property` one of `positivity`, `tvd`,
 `max_principle`, and `cfl`) needs a semi-discrete scheme: a numerical flux free of `lam`, so that the
-update is a forward-Euler step `u_i + lam G(u)`. Three checks bear on it:
+update is a forward-Euler step `u_i + lam G(u)`. The claim is about the new step `u^{n+1}`: it has the
+property for every state and every ν in `[0, cfl]`. Three checks bear on it, and they rest on two
+different theorems:
 
 - `ssp` (SUFFICIENT): C as above, then the forward-Euler certificate (`positivity`, `tvd_harten` or
   `tvd_linear`, `tvd_harten` or `max_principle_linear`) on `[0, cfl / C]`. If C = 0 it is
-  NOT_APPLICABLE, with the class witness.
+  NOT_APPLICABLE, with the class witness. This is the class theorem (the convex-combination proof),
+  and it shows more than the claim: every stage and the new step have the property.
 - `ssp_linear` (EQUIVALENT, linear constant-coefficient schemes): the step is `R(ν D)`, R the
   stability polynomial, and every shift coefficient `R_k(ν) ≥ 0` on `[0, cfl]` is decided exactly.
-  A negative coefficient comes with data that one step, computed stage by stage, breaks.
-- `ssp_violation` (NECESSARY): an exact search over periodic rational states for a step that breaks
-  the property.
+  A negative coefficient comes with data that one step, computed stage by stage, breaks. This
+  decides the new step only; intermediate stages are not constrained.
+- `ssp_violation` (NECESSARY): an exact search over periodic rational states for a new step that
+  breaks the property. Intermediate stages are not looked at.
 
 On `schemes/ssp/`: SSPRK(3,3) with upwind keeps positivity up to ν = 1, and MUSCL with minmod
 slopes keeps TVD and the maximum principle up to ν = 1/2. SSPRK(5,4) with MUSCL is TVD up to ν = 3/4.
 These all go through the class theorem. Upwind with SSPRK(3,3) at ν = 3/2 is REFUTED. RK4 has C = 0,
 yet upwind with RK4 is still VERIFIED by `ssp_linear`: for linear schemes only the stability
-polynomial matters, and RK4's is positive here. With MUSCL-minmod (nonlinear), RK4 and the
-negative-coefficient method stay UNKNOWN. The search tried about 9,000 exact states with ν ≤ 1/2 and
-found no TVD violation in one step, so the verifier has no concrete scheme-level witness for a
-non-SSP method. The verdicts are exact Python. The Lean theorem is the class statement; the
-instances (C, the forward-Euler certificate) are not replayed in Lean yet.
+polynomial matters, and RK4's is positive here. That verdict is about the new step, not the stages:
+with upwind and RK4 at ν = 1 on three periodic cells, from u = (0, 0, 1) the third stage is
+(3/4, −1/4, 1/2), with a negative cell, and the new step is (3/8, 1/4, 3/8), with none. With
+MUSCL-minmod (nonlinear), RK4 and the negative-coefficient method stay UNKNOWN. For each of the two,
+`ssp_violation` tried 750 (state, ν) pairs (75 periodic rational states from the candidate list, 73 of
+them distinct, 10 values of ν ≤ 1/2) and found no TVD violation in one step, so the verifier has no
+concrete scheme-level witness for a non-SSP method. The verdicts are exact Python. The Lean theorem
+is the class statement behind the `ssp` check, not the claim itself, and no Lean theorem covers the
+`ssp_linear` route; the instances (C, the forward-Euler certificate) are not replayed in Lean yet.
 
 ## Claim kinds
 

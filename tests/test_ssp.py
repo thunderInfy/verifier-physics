@@ -1,13 +1,14 @@
 """SSP time stepping (physverify/schemes/ssp.py): exact SSP coefficients, their two certificates, and the
 claim `ssp_preserves` on the specs in schemes/ssp. No Lean (the class theorem is lean/PhysVerify/SSP.lean)."""
 
+import re
 from fractions import Fraction
 from pathlib import Path
 
 import pytest
 
 from physverify import schemes
-from physverify.schemes import checks, ssp
+from physverify.schemes import checks, limiters, ssp
 from physverify.schemes import univariate as U
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -197,6 +198,27 @@ def test_rk_step_matches_the_stability_polynomial():
         p = [-nu * (p[i] - p[i - 1]) for i in range(len(u))]                 # (nu D)^j u, D the upwind difference
         acc = [a + g * x for a, x in zip(acc, p)]
     assert v == acc
+
+
+@pytest.mark.parametrize("stem", ["advection-muscl-minmod-rk4", "advection-muscl-minmod-negative-weights"])
+def test_readme_search_count_is_what_ssp_violation_prints(stem):
+    """The README's count of (state, nu) pairs is parsed from the check's own detail, so it cannot drift:
+    every candidate state of limiters._candidates times 10 values of nu <= cfl = 1/2."""
+    spec = schemes.load(S / f"{stem}.json")
+    assert (spec["claims"]["ssp"]["property"], spec["claims"]["ssp"]["cfl"]) == ("tvd", "1/2")
+    r = ssp.ssp_violation(spec)
+    m = re.fullmatch(r"no violation among (\d+) \(state, nu\) pairs; a failed search proves nothing", r["detail"])
+    assert r["status"] == "UNKNOWN" and m
+    tried = int(m.group(1))
+    states = [tuple(Fraction(x) for x in data) for data in limiters._candidates()]
+    assert tried == len(states) * 10
+    readme = " ".join((ROOT / "README.md").read_text().split("### SSP time stepping", 1)[1]
+                      .split("\n## ", 1)[0].split())
+    assert (f"`ssp_violation` tried {tried} (state, ν) pairs ({len(states)} periodic rational states from the "
+            f"candidate list, {len(set(states))} of them distinct, 10 values of ν ≤ 1/2)") in readme
+    assert "9,000" not in readme
+    # the three-cell example of test_rk4_upwind_three_cells_... as the README states it
+    assert "the third stage is (3/4, −1/4, 1/2), with a negative cell, and the new step is (3/8, 1/4, 3/8)" in readme
 
 
 def test_forward_euler_form():
