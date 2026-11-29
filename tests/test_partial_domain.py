@@ -13,17 +13,30 @@ here put `base + 1/D` or `base*(D/D)` into a field of a spec whose claims are ot
 equal to the base wherever it is defined, so careless algebra (cancel D) and careless arithmetic (0/0 = NaN, read
 as a failure) both show.
 
-The open cases. The tests below marked xfail(strict) state what the code answered when this file was first
-committed, before any fix; each fix removes its marker.
+The open cases. The first six tests were committed before any fix (the commit whose subject begins "Denominators
+that vanish at some states: the open cases on main"; no id here, a rebase changes it) with xfail(strict) markers
+whose reasons state what the code answered then: a false REFUTED_EMPIRICALLY from a NaN, two silent
+cancellations, three exceptions out of `schemes.check`. Each fix removed its marker; the reasons are in that
+commit. Then the table (PROBES x the 48 fields of the neighbouring file) and tests of the pieces.
 
-Only verdicts decided in Python are covered. A claim decided by a Lean certificate states its own hypotheses in
-the Lean statement and is not asked here."""
+What is not covered. Only verdicts decided in Python are asked. A claim decided by a Lean certificate states its
+own hypotheses in the Lean statement and is not asked here (when Lean replays an order claim, the detail with
+the assumption is replaced by the Lean meaning). `defined.denominators` sees divisions only: log(u) at u <= 0, a
+root of a negative number, and a denominator inside a limiter or flux the spec names without spelling it out are
+not listed. The line names the denominators of the whole spec, not those of the one row. A REFUTED row of a
+check that does not test its witness is UNKNOWN when the spec divides by a state (see
+`schemes.WITNESS_WHERE_DEFINED`): a refutation that was right is lost there.
+
+`uv run python tests/test_partial_domain.py [case ...]` prints the table (case x probe -> answer)."""
 
 from __future__ import annotations
 
+import re
+
 import pytest
 
-from test_division_by_zero import FLUX, STUDIES, _get, _json, _set
+import test_division_by_zero as Z
+from test_division_by_zero import CASES, FLUX, STUDIES, _get, _json, _set
 
 BURGERS, SHALLOW = "schemes/burgers-rusanov.json", "schemes/systems/shallow-water-rusanov.json"
 SMOOTH = "schemes/limiters/broken-advection-minmod-second-order.json"
@@ -97,3 +110,339 @@ def test_no_crash_rh_speed():
     spec["claims"] = {k: v for k, v in spec["claims"].items() if k != "entropy_rarefaction"}
     rep = schemes.check(spec, (100, 200))
     assert _row(rep, "shock_speed")["status"] == "UNKNOWN"
+
+
+# ---------------------------------------------------------------- the table: PROBES x CASES
+# The cases of tests/test_division_by_zero.py (48 fields; the 36 scheme specs asked two ways). What the code
+# answered for each cell before the policy was implemented is not kept here; it is in the report of the work
+# and can be had again by running this file's table on the commit before the first fix (see the module docstring).
+
+# name: (D, written as the term 1/D, written as the factor D/D); x the case's variable, y a second one (the
+# constant 1 where the field has no second variable), c a symbol that is not a state (dt/dx for a scheme, the
+# step h for an integrator)
+PROBES = {
+    "sum of states": ("(y - x)", "1/(y - x)", "(y - x)/(y - x)"),
+    "single variable": ("x", "1/x", "x/x"),
+    "parameter times state": ("c*x", "1/(c*x)", "(c*x)/(c*x)"),
+    "sum, negative power": ("(y - x)", "(y - x)^(-1)", "(y - x)*(y - x)^(-1)"),
+    "single variable, negative power": ("x", "x^(-2)", "x^2*x^(-2)"),
+}
+PARTNER = {"uL": "uR", "u0": "up1", "hL": "hR", "v0": "v1", "x_0": "x_1", "q": "p"}
+EXACT_DECIDED = ("VERIFIED", "REFUTED", "INCONSISTENT")
+STUDY_DECIDED = ("REFUTED_EMPIRICALLY", "NOT_REFUTED", "SUSPICIOUS")
+SMALL = (100, 200)        # grids of the Riemann studies here: the policy is about what a study does, not its resolution
+# Results that need no assumption line. The limiter-class check proves every denominator of a bound positive on
+# its piece, or rejects the spec. The interval replay of a trajectory divides only by an interval that excludes 0
+# (enclosure.Unsafe otherwise), so its verdict is about a trajectory on which the theory is defined.
+PROVEN_NONZERO = ("limiter_class", "claim tvd_limiter_class", "0 enclosure")
+
+
+def variants(case):
+    """(probe, context, expression) for the case's field."""
+    base, x = _get(Z._spec(case), case[2]), case[3]
+    rel = next((r for r in (" >= ", " <= ", " = ", " > ", " < ") if r in base), None)
+    head, base = (base.split(rel, 1)[0] + rel, base.split(rel, 1)[1]) if rel else ("", base)
+    names = {"x": x, "y": PARTNER.get(x, "1"), "c": "h" if case[0] is Z.order else "lam"}
+    put = lambda t: re.sub(r"\b[xyc]\b", lambda m: names[m.group()], t)
+    for name, (_, term, factor) in PROBES.items():
+        yield name, "+", f"{head}({base}) + {put(term)}"
+        yield name, "*", f"{head}({base})*({put(factor)})"
+
+
+# how each entry point is asked; every answer: {result: (verdict, its line about denominators or None, detail)}
+
+def _line(texts) -> str | None:
+    return next((t[t.index(LINE):] for t in texts if LINE in t), None)
+
+
+def _rows(rep: dict) -> dict:
+    return {**{"claim " + v["claim"]: (v["verdict"], _line(v["assumes"]), v["detail"]) for v in rep["claims"]},
+            **{r["check"]: (r["status"], _line(r["assumptions"]), r["detail"]) for r in rep["checks"]}}
+
+
+def scheme(spec: dict) -> dict:
+    """physverify.schemes.check without the smooth-problem convergence study; the Riemann studies on SMALL."""
+    from physverify import schemes
+    return _rows(schemes.check({k: v for k, v in spec.items() if k != "test"}, SMALL, SMALL, SMALL))
+
+
+def exact_checks(spec: dict) -> dict:
+    """The exact rows, and the named claims judged from them alone (no grid study is run)."""
+    from physverify import schemes
+    spec = {k: v for k, v in spec.items() if k != "test"}
+    spec["claims"] = {k: v for k, v in spec.get("claims", {}).items() if k not in STUDIES}
+    if "riemann" in spec["claims"]:
+        spec["claims"]["riemann"] = {**spec["claims"]["riemann"], "cases": []}
+    rep = schemes.check(spec)
+    exact = [r for r in rep["checks"] if schemes.claims.GUARANTEE.get(r["check"]) == schemes.claims.EXACT]
+    return _rows({"checks": exact, "claims": schemes.claims.judge(spec.get("named_claims", []), exact)})
+
+
+def reconstruction(spec: dict) -> dict:
+    from physverify import reconstruction as R
+    return {f"{i} {r['claim']}": (r["verdict"], _line([str(r.get("detail", ""))]), str(r.get("detail", "")))
+            for i, r in enumerate(R.check(spec)["claims"])}
+
+
+def order(spec: dict) -> dict:
+    from physverify import kernel, variational as V
+    obj = kernel.load_kernel(spec) if kernel.is_kernel(spec) else V.load(spec)
+    out = {}
+    for i, c in enumerate(obj.claims):
+        if c.kind in V.ORDER_KINDS:
+            r = V.judge_order(obj, c)
+            out[f"{i} {c.kind}"] = (r.verdict, _line([r.detail]), r.detail)
+    return out
+
+
+def trajectory(spec: dict) -> dict:
+    return {k: (v, None, "") for k, v in Z.trajectory(spec).items()}
+
+
+ASK = {Z.scheme: scheme, Z.exact_checks: exact_checks, Z.reconstruction: reconstruction, Z.order: order,
+       Z.trajectory: trajectory}
+
+
+def answer(case, expr: str | None = None) -> dict:
+    """What the entry point says with `expr` in the field (None: the spec as it is). A rejected spec is 'BAD SPEC'."""
+    spec = Z._spec(case)
+    try:
+        out = ASK[case[0]](spec if expr is None else _set(spec, case[2], expr))
+    except (ValueError, KeyError) as ex:        # Malformed, NotPolynomial, a bad-spec error
+        if case[0] in (Z.scheme, Z.exact_checks):
+            raise                               # P3: `schemes.check` rejects no spec whose expressions parse
+        return {"spec": (f"BAD SPEC ({type(ex).__name__})", None, str(ex))}
+    # an order claim of the same file about another quantity does not read the field: its verdict stands as it
+    # is and names no denominator. A scheme row is never left out: every exact row of the report gets the line.
+    return {k: v for k, v in out.items() if case[0] is not Z.order or k not in case[4]}
+
+
+def faults(out: dict, d: str | None = None) -> dict:
+    """The answers the policy forbids. P1: an exact verdict without the assumption line, or with a line that
+    does not name the probe's denominator `d`. P2: a study verdict whose own detail shows a NaN or an infinity."""
+    bad = {}
+    for k, (verdict, line, detail) in out.items():
+        if verdict in EXACT_DECIDED and k not in PROVEN_NONZERO:
+            if line is None:
+                bad[k] = f"{verdict} without the assumption line"
+            elif d is not None and d not in line[len(LINE):].split(", "):
+                bad[k] = f"{verdict} with a line that does not name {d}: {line}"
+        if verdict in STUDY_DECIDED and re.search(r"\b(nan|inf)\b", detail):
+            bad[k] = f"{verdict} from a number that is not finite: {detail[:80]}"
+    return bad
+
+
+def written(case, probe: str) -> str:
+    """The probe's denominator as the assumption line names it (`defined.denominators` of the probe term)."""
+    from physverify.defined import denominators
+    from physverify.expr import parse
+    names = {"x": case[3], "y": PARTNER.get(case[3], "1"), "c": "h" if case[0] is Z.order else "lam"}
+    (d,) = denominators(parse(re.sub(r"\b[xyc]\b", lambda m: names[m.group()], PROBES[probe][1])))
+    return d
+
+
+# The test asks each of the 48 fields once. The second way of asking the 36 scheme specs ("/ exact checks alone",
+# which in the neighbouring file goes around the question `schemes.undefined`) is the same call here without the
+# grid studies; the printed table has it, the test does not repeat it.
+FIELDS = [name for name in CASES if not name.endswith("/ exact checks alone")]
+WEAKER = (("REFUTED_EMPIRICALLY", "REFUTED"), ("NOT_REFUTED", "VERIFIED"))       # (with D/D, unchanged): same side
+
+
+@pytest.mark.parametrize("name", FIELDS)
+def test_partial_domain_table(name):
+    """No exception (P3); no exact verdict without the line naming the probe's denominator (P1); no study
+    verdict from a number that is not finite (P2). With the factor D/D the answer is never one the base does not
+    get: a removable singularity can make a result UNKNOWN, or leave a named claim with its empirical evidence
+    only when the exact row is no longer counted (WEAKER), it cannot change VERIFIED into REFUTED or back.
+    The trajectory is asked with the first probe only (an interval replay of ten days takes 10 s; its verdict
+    needs no line, see PROVEN_NONZERO, so the other probes would only repeat 'no exception')."""
+    case = CASES[name]
+    base = answer(case)
+    assert any(v in EXACT_DECIDED + STUDY_DECIDED for v, _, _ in base.values()), "the unchanged spec decides nothing"
+    bad = {}
+    for probe, ctx, expr in variants(case):
+        if case[0] is Z.trajectory and probe != "sum of states":
+            continue
+        out = answer(case, expr)
+        got = faults(out, written(case, probe))
+        if ctx == "*":
+            got.update({k: f"{v[0]}, but the base has {base[k][0]}" for k, v in out.items()
+                        if k in base and v[0] in EXACT_DECIDED + STUDY_DECIDED
+                        and v[0] != base[k][0] and (v[0], base[k][0]) not in WEAKER})
+        if got:
+            bad[f"base {ctx} {probe}"] = got
+    assert not bad
+
+
+# ---------------------------------------------------------------- the pieces
+
+def test_denominators_lists_what_is_written_and_is_not_a_constant():
+    """`defined.denominators`: the right side of every quotient and the base of every negative power, as
+    written, inside a square root or a function too; not the non-zero constants (2, 1/3, pi - 3)."""
+    from physverify.defined import denominators
+    from physverify.expr import parse
+    assert denominators(parse("B*(uR/uR)")) == ["uR"]
+    assert denominators(parse("m^2/h + g*h^2/2")) == ["h"]
+    assert denominators(parse("(uL - uR)/(2*lam) + u/2 + u/(1/3) + 1/(pi - 3)")) == ["2 * lam"]
+    assert denominators(parse("(hR - hL)^(-2) + x^(-1/2) + sqrt(1/y) + exp(1/(1/z))")) == ["hR - hL", "x", "y", "z", "1 / z"]
+    assert denominators(parse("u^2/2 + sqrt(u^2) + log(u)")) == []          # log(u) at u <= 0 is not a division
+
+
+def test_the_float_evaluator_stops_at_a_zero_denominator():
+    """`convergence.evaluator` raises UndefinedState where a written denominator is 0 in some cell, before it
+    divides: also for 1/(1/D), which floating point would read as 0, and for a denominator that is a plain
+    number at run time (dt/dx). Elsewhere it returns what it returned before."""
+    import numpy as np
+    from physverify.expr import parse
+    from physverify.schemes.convergence import UndefinedState, ev, evaluator
+    u = {"uL": np.array([1.0, 2.0, 3.0]), "uR": np.array([2.0, 2.0, 5.0]), "lam": 0.5}
+    for text, d in (("uL*((uR - uL)/(uR - uL))", "uR - uL"), ("uL + 1/(1/(uR - uL))", "uR - uL"),
+                    ("uL + (uR - 2)^(-2)", "uR - 2"), ("uL/(lam - 1/2)", "lam - (1 / 2)")):
+        with pytest.raises(UndefinedState, match="the denominator " + re.escape(d) + " is 0 there"):
+            evaluator(parse(text))(u)
+    for text in ("uL*(uR/uR)", "uL + 1/(lam*uR)", "(uL - uR)/(2*lam)"):
+        assert np.array_equal(evaluator(parse(text))(u), ev(parse(text), u))
+
+
+def test_the_order_studies_stop_at_an_undefined_state():
+    """Upwind on the sine wave, flux B*(uL/uL): the first cell has u = sin(0) = 0, so the scheme has no value on
+    the initial data; every order row is UNKNOWN with the reason (the denominator is named in the stencil's
+    variables: uL at the interface i + 1/2 is u0). A denominator that never vanishes on the states the study
+    reaches (uL - 2, |u| <= 1) leaves the study to decide from finite numbers, here against the claim."""
+    from physverify.schemes import convergence
+    spec = _json("schemes/advection-upwind.json")
+    spec["test"]["grids"] = [25, 50, 100]
+    flux = spec["scheme"]["numerical_flux"]
+    rows = convergence.studies(_set(spec, FLUX, f"({flux})*(uL/uL)"))
+    assert [r["check"] for r in rows] == ["order/combined", "order/space", "order/time"]
+    assert all(r["status"] == "UNKNOWN" and r["detail"] == "the scheme is undefined at a state the study reaches: "
+               "the denominator u0 is 0 there" for r in rows)
+    rows = convergence.studies(_set(spec, FLUX, f"({flux}) + 1/(uL - 2)"))
+    assert rows[0]["status"] == "REFUTED_EMPIRICALLY" and "nan" not in rows[0]["detail"]
+
+
+def test_a_study_is_not_decided_when_the_pde_flux_has_no_value_at_a_state_of_its_reference_solution():
+    """The studies compare a run with an exact solution of the PDE. With the PDE flux written f*(u/u) the normal
+    form is f, but the flux has no value at u = 0, a state of the shock data (uR = 0) and of the rarefaction fan;
+    before, both studies ran and answered NOT_REFUTED. For shallow water, a flux that normalises to the
+    shallow-water one and writes a denominator other than h is not taken for it (a dam break has m = 0). A free
+    symbol in the PDE flux is UNKNOWN too (it raised KeyError out of `schemes.check`)."""
+    from physverify import schemes
+    rep = schemes.check(probed(BURGERS, ("pde", "flux"), times("u/u"), studies=True), SMALL, SMALL)
+    shock, fan = _row(rep, "shock_speed"), _row(rep, "entropy_rarefaction")
+    assert shock["status"] == "UNKNOWN" and shock["detail"].endswith("it divides by 0 there (the denominator u)")
+    assert fan["status"] == "UNKNOWN" and "this flux divides by u" in fan["detail"]
+    rep = schemes.check(probed(BURGERS, ("pde", "flux"), plus("1/(lam*u)"), studies=True), SMALL, SMALL)
+    assert _row(rep, "shock_speed")["detail"] == "the PDE flux has free symbols ['lam']: no Rankine-Hugoniot speed"
+    rep = schemes.check(probed(SHALLOW, ("pde", "flux", 1), times("m/m"), studies=True), SMALL, SMALL, SMALL)
+    assert {_row(rep, c)["status"] for c in ("depth_positivity", "riemann_l1", "depth_positivity_exact")} == {"UNKNOWN"}
+    rep = schemes.check(probed(SHALLOW, ("pde", "flux", 1), times("h/h"), studies=True), SMALL, SMALL, SMALL)
+    assert _row(rep, "depth_positivity")["status"] == "NOT_REFUTED"            # h > 0 is the stated domain
+
+
+def test_an_error_that_is_not_finite_has_no_order():
+    """An infinite or NaN error in the rows a verdict uses gives UNKNOWN (before: log(e0/inf) = log(0) raised
+    ValueError, and log(inf/e1) = inf read as superconvergence, SUSPICIOUS)."""
+    from physverify.schemes import convergence as C
+    inf, nan = float("inf"), float("nan")
+    good = [(25, 1e-1, 1e-1), (50, 5e-2, 5e-2), (100, 2.5e-2, 2.5e-2)]
+    assert C.verdict(good, 1)[0] == C.NOT_REFUTED
+    for bad in (inf, nan, 0.0):
+        for k in (1, 2):
+            rows = [r if i != k else (r[0], bad, r[2]) for i, r in enumerate(good)]
+            assert C.verdict(rows, 1) == (C.UNKNOWN, "error vanished or is not finite"), (bad, k)
+            assert C.table(rows, "N")
+
+
+def test_a_riemann_study_is_not_decided_by_a_number_that_is_not_finite():
+    """systems.riemann_studies: a run whose depth is NaN (here from a square root of a negative number, no
+    denominator involved) is UNKNOWN in both rows; before, 'h <= 0 or not finite' refuted positivity."""
+    from physverify.schemes import systems
+    spec = probed(SHALLOW, FLUX + (0,), plus("sqrt(hL - 100)"), studies=True)
+    pos, l1 = systems.riemann_studies(spec, (100, 200))
+    assert (pos["status"], l1["status"]) == ("UNKNOWN", "UNKNOWN")
+    assert "is not finite" in pos["detail"] and "refutes nothing" in pos["detail"]
+
+
+def test_a_refuting_point_of_a_stated_identity_lies_where_the_stated_expression_is_defined():
+    """The stated Q*(1/(1/uL)) is Q*uL where it is defined and has no value at uL = 0. The residual's
+    denominator Dn does not show that (1/(1/uL) clears to uL), and the first point of the search with a
+    non-zero residual has uL = 0. The search now also asks every written denominator to be non-zero."""
+    from physverify.schemes import identity
+    spec = _json("schemes/identity/broken-viscosity-lax-friedrichs.json")
+    spec = _set(spec, Z.IDENT + ("Q",), f"({spec['claims']['stated_identity']['Q']})*(1/(1/uL))")
+    r = identity.stated_identity(spec)
+    assert r["status"] == "REFUTED" and r["witness"]["counterexample"]["point"]["uL"] != "0"
+    lhs, rhs, _ = identity._sides(spec, "viscosity_form")
+    N, Dn, _ = identity.reduced(identity._sub(lhs, rhs))
+    dom = [(identity.P.var("lam"), identity.P.const(1), True)]
+    names = identity.P.variables(N) | identity.P.variables(Dn)
+    assert identity._witness(N, Dn, dom, names)[0]["uL"] == 0                       # what Dn != 0 alone allows
+    written = identity._written_denominators(identity._sub(lhs, rhs))
+    assert identity._witness(N, Dn, dom, names, written)[0]["uL"] != 0
+
+
+def test_a_refutation_is_not_counted_when_its_witness_may_lie_where_the_spec_is_undefined():
+    """`schemes.check`: a REFUTED row of a spec that divides by a state variable becomes UNKNOWN, with what was
+    found kept in the detail, unless the check is known to refute only where the spec is defined (consistency,
+    stated_identity). A denominator in lam alone, or in a variable the domain of a system declares positive,
+    does not do this: the witness searches keep those non-zero."""
+    from physverify import schemes
+    wide = "schemes/limiters/broken-advection-superbee-wide-cfl.json"
+    assert schemes.partial_domain(_json(wide)) == ([], [])
+    assert _row(schemes.check(probed(wide, FLUX, plus("0"))), "tv_increase")["status"] == "REFUTED"
+    row = _row(schemes.check(probed(wide, FLUX, times("uL/uL"))), "tv_increase")
+    assert row["status"] == "UNKNOWN" and row["detail"].startswith(
+        "not counted as a refutation: the spec divides by uL, which is 0 at some states, and this check does not "
+        "test that its witness lies where the spec is defined. What it found: ")
+    assert schemes.partial_domain(_json("schemes/advection-lax-friedrichs.json")) == (["2 * lam"], [])
+    assert schemes.partial_domain(_json(SHALLOW)) == (["h", "(hL)^(2)", "(hR)^(2)", "hL", "hR"], [])
+    assert schemes.partial_domain(probed(BURGERS, FLUX, plus("1/(lam*uR)"))) == (["lam * uR"], ["lam * uR"])
+
+
+def test_a_refutation_printed_at_zero_cfl_is_not_counted_for_a_spec_that_divides_by_lam():
+    """lam = dt/dx is taken to be non-zero at every witness, which we have not checked search by search. The
+    one way we know to get lam = 0 is a range of nu = a*lam that starts at 0, refuted at nu = 0; a REFUTED row
+    that prints such a point is UNKNOWN for a spec that divides by lam (Lax-Friedrichs: 1/(2*lam)). No committed
+    spec does this; the rows here are made by hand."""
+    from physverify import schemes
+    from physverify.schemes import checks
+    spec = _json("schemes/broken-advection-lax-friedrichs-wide-cfl.json")
+    details = ("coefficient of up1 is -1/20 < 0 at nu = 11/10", "coefficient of up1 is -1 < 0 at nu = 0",
+               "H decreases at lam = 0, state [1, 1, 1]", "|g|^2 = 2 > 1 at nu = 0.5 (lam = 0.5)")
+    out = schemes._on_the_domain(spec, [checks.result("positivity", "REFUTED", "claim", d) for d in details])
+    assert [r["status"] for r in out] == ["REFUTED", "UNKNOWN", "UNKNOWN", "REFUTED"]
+    assert out[0]["assumptions"] == [LINE + "2 * lam"] and out[1]["detail"].startswith(
+        "not counted as a refutation: the spec divides by 2 * lam, which is 0 at some states")
+    plain = _json("schemes/advection-upwind.json")                     # divides by nothing: rows are left alone
+    rows = [checks.result("positivity", "REFUTED", "claim", details[1])]
+    assert schemes._on_the_domain(plain, rows) == rows
+
+
+def short(out: dict) -> str:
+    """One line for the table: the decided results, with a * where the assumption line is present."""
+    keep = {k: v + ("*" if line else "") for k, (v, line, _) in out.items()
+            if v in EXACT_DECIDED + STUDY_DECIDED + ("EXCLUDED",) or v.startswith("BAD SPEC")}
+    return ", ".join(f"{k}: {v}" for k, v in keep.items()) or "nothing decided"
+
+
+def table(names=None):
+    """case x probe -> answer; a crash is shown as CRASH (the test itself lets it raise)."""
+    for name in names or CASES:
+        case = CASES[name]
+        lines = [f"### {name}  [{'.'.join(map(str, case[2]))}]", f"  unchanged -> {short(answer(case))}"]
+        for probe, ctx, expr in variants(case):
+            try:
+                out = answer(case, expr)
+                got = short(out) + "".join(f"\n      FAULT {k}: {v}" for k, v in faults(out).items())
+            except Exception as ex:                                  # noqa: BLE001 (the table shows crashes)
+                got = f"CRASH {type(ex).__name__}: {str(ex)[:100]}"
+            lines.append(f"  {'base + 1/D' if ctx == '+' else 'base*(D/D)':<10} D = {probe:<32} -> {got}")
+        yield "\n".join(lines)
+
+
+if __name__ == "__main__":
+    import sys
+    import time
+    for block in table(sys.argv[1:] or None):
+        print(block, f"\n  ({time.process_time():.0f} s of CPU so far)", flush=True)
