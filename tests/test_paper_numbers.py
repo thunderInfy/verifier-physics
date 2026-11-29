@@ -164,25 +164,31 @@ def test_numbers_check_recomputes_when_an_input_changes(tmp_path):
 
 def test_lean_stores_are_named_explicitly():
     """The paper's Lean numbers read named stores, never "the latest": the pin (b2cafbe), the store on main
-    (06223a3) and the run that first accepted the pin's two failures (fee9d14). A newer lean_measured_*.json
-    next to them does not move the paper. The store on main was not measured at 06223a3: it is carried
-    (measure_lean.py carry), in two links, from the re-measurement on main at 991f974, whose theorem files the
+    (8b5d9ea) and the run that first accepted the pin's two failures (fee9d14). A newer lean_measured_*.json
+    next to them does not move the paper. The store on main was not measured at 8b5d9ea: it is carried
+    (measure_lean.py carry), in three links, from the re-measurement on main at 991f974, whose theorem files the
     checker still writes byte for byte; every record in it is that run's, none re-run. First link, to 1edb304:
     six check rows with the reworded exact label. Second link, to 06223a3 (after the division-by-zero fixes and
-    the undecided trajectory findings, which change files of the Lean key): no verdict and no label differs."""
+    the undecided trajectory findings, which change files of the Lean key): no verdict and no label differs.
+    Third link, to 8b5d9ea (exp and log padded in tools/enclosure.py, the repeated candidate state removed from
+    schemes/limiters.py, a non-numeric param reported by schemes/__init__.py): no verdict and no label differs."""
     pn = _paper_numbers()
-    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_06223a3.json"
+    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_8b5d9ea.json"
     assert pn.FIXED_STORE.name == "lean_measured_fee9d14.json"
-    main, mid, run = (json.loads((PAPER / f"lean_measured_{c}.json").read_text()) for c in ("06223a3", "1edb304", "991f974"))
+    main, prev, mid, run = (json.loads((PAPER / f"lean_measured_{c}.json").read_text())
+                            for c in ("8b5d9ea", "06223a3", "1edb304", "991f974"))
     c = main["carried"]
-    assert (c["from"], c["measured_store"], c["theorems_rerun"]) == ("lean_measured_1edb304.json", "lean_measured_991f974.json", 0)
-    assert c["from_key"] == mid["key"] and c["measured_commit"] == run["file_commit"] and "carried" not in run
+    assert (c["from"], c["measured_store"], c["theorems_rerun"]) == ("lean_measured_06223a3.json", "lean_measured_991f974.json", 0)
+    assert c["from_key"] == prev["key"] and c["measured_commit"] == run["file_commit"] and "carried" not in run
     assert [(x["from"], x["to_commit"][:7]) for x in c["chain"]] == [("lean_measured_991f974.json", "1edb304"),
-                                                                      ("lean_measured_1edb304.json", "06223a3")]
-    assert c["chain"][0] == mid["carried"]["chain"][0] and c["chain"][0]["from_key"] == run["key"]
+                                                                      ("lean_measured_1edb304.json", "06223a3"),
+                                                                      ("lean_measured_06223a3.json", "8b5d9ea")]
+    assert c["chain"][:2] == prev["carried"]["chain"] and c["chain"][0] == mid["carried"]["chain"][0]
+    assert c["chain"][0]["from_key"] == run["key"]
     assert main["theorems"] == run["theorems"] and main["measured"] == run["measured"] and main["registry"] == run["registry"]
     assert (c["theorems_carried"], c["theorems_dropped"], c["claims_changed"], c["checks_changed"]) == (686, 0, [], [])
-    assert _measure_lean().verdict_changes(mid, main) == [] and _measure_lean().verdict_changes(run, main) == []
+    assert all(_measure_lean().verdict_changes(old, main) == [] for old in (prev, mid, run))
+    assert (prev["carried"]["claims_changed"], prev["carried"]["checks_changed"]) == ([], [])
     # the only labels that differ from the run's: six check rows whose exact-Python label was reworded (first link)
     assert [(x["count"], x["only_exact_label_reworded"]) for x in mid["carried"]["checks_changed"]] == [(6, True)]
     assert _measure_lean().PAPER_STORE == pn.PAPER_STORE
@@ -627,7 +633,7 @@ def test_v3_class_instance_is_replayed_in_lean_on_main_not_at_the_pin():
 def test_lean_status_vocabulary():
     """The paper's Lean vocabulary (accepted / tactic failure / heartbeat cap / found false) covers every theorem
     of the pinned run (b2cafbe), of the run that fixed its two failures (fee9d14) and of the current store on
-    main (06223a3, carried from the run measured at 991f974), and Lean found no statement false: the pin has one
+    main (8b5d9ea, carried from the run measured at 991f974), and Lean found no statement false: the pin has one
     tactic failure and one heartbeat cap, the later two none."""
     out = _out("lean_current")
     for name, bad in (("b2cafbe", [1, 1, 0]), ("fixed", [0, 0, 0]), ("main", [0, 0, 0])):
@@ -642,7 +648,7 @@ def test_lean_status_vocabulary():
     assert (out["main: reconstruction specs"], out["main: reconstruction theorems"]) == ("8", "84")
     assert out["main: reconstruction accepted"] == out["main: reconstruction theorems"]
     assert (out["main: reconstruction order claims labelled"], out["main: reconstruction order claims decided"]) == ("69", "70")
-    assert (out["main: file commit"], out["fixed: file commit"]) == ("06223a3", "fee9d14")
+    assert (out["main: file commit"], out["fixed: file commit"]) == ("8b5d9ea", "fee9d14")
     assert (out["main: measured commit"], out["main: carried from"]) == ("991f974", "991f974")
     assert out["main: theorems re-run since the measured commit"] == "0"
     assert (out["fixed: measured commit"], out["fixed: carried from"]) == ("fee9d14", "not carried")
