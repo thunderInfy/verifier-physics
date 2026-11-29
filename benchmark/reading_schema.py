@@ -418,13 +418,32 @@ def form(claim: dict) -> dict:
     return json.loads(json.dumps(out, sort_keys=True))
 
 
+def sort_key_v1(f: dict) -> tuple:
+    """The sort key of round 1: property, family, polarity. Not a total order."""
+    return (f["property"], f["class_family"], f["polarity"])
+
+
+def sort_key(f: dict) -> tuple:
+    """A total order on claim forms: the round-1 key, then the canonical JSON of the whole form. Two different
+    forms never compare equal, so the order no longer depends on the order in which a reader wrote the claims."""
+    return sort_key_v1(f) + (json.dumps(f, sort_keys=True, ensure_ascii=False),)
+
+
 def item_form(item: dict):
     """What two readers are compared on for one item: the reason code, or the list of claim forms in
-    a canonical order (by property, family, polarity, then the order written)."""
+    the canonical order (by property, family, polarity, then the canonical JSON of the form). This total order
+    is the one in force from round 2 on (benchmark/READING_POLICY_PREREG.md, section 9)."""
     if "reason" in item:
         return {"reason": item["reason"]}
-    forms = [form(c) for c in item["claims"]]
-    return {"claims": sorted(forms, key=lambda f: (f["property"], f["class_family"], f["polarity"]))}
+    return {"claims": sorted((form(c) for c in item["claims"]), key=sort_key)}
+
+
+def item_form_v1(item: dict):
+    """The compared form as round 1 was scored: claims with an equal (property, family, polarity) keep the order
+    in which the reader wrote them. Kept so that the round-1 record can be reproduced; not used for round 2."""
+    if "reason" in item:
+        return {"reason": item["reason"]}
+    return {"claims": sorted((form(c) for c in item["claims"]), key=sort_key_v1)}
 
 
 def main(argv: list[str]) -> int:

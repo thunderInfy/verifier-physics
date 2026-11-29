@@ -6,6 +6,11 @@ Implements sections 2-4 of benchmark/READING_POLICY_PREREG.md and nothing else. 
 existed. Writes DIR/agreement_report.md and DIR/agreement.json (DIR defaults to this directory) and prints the
 result line. Standard library only; the compared form is `item_form` of benchmark/reading_schema.py.
 
+Round 1 was scored with this script on 2026-11-28 and its two output files in this directory are the record of
+that round. Since the amendment of 2026-11-29 (prereg section 9) the command line refuses to overwrite them, and
+`item_form` breaks ties of its sort key by the canonical JSON of the claim (a total order). Round 2 is scored by
+score_round2.py, which calls `compare` below.
+
 It refuses to run (exit code 2, nothing written) when
   - either file fails the validator against the ids of stripped_all.jsonl (every item, once, in that order),
   - either file names a policy_sha256 other than the pinned one (the last entry of the prereg's hash list),
@@ -222,14 +227,19 @@ def load_readings(path, ids, pinned) -> dict:
     return obj
 
 
-def compare(r1_path, r2_path, items_path=None, excluded=None) -> dict:
+def compare(r1_path, r2_path, items_path=None, excluded=None, pinned=None) -> dict:
     """Every number of the report. `items_path` and `excluded` are arguments so that the tests can run on
-    synthetic items; the command line always uses stripped_all.jsonl and the 18 items of the prereg."""
+    synthetic items; the command line always uses stripped_all.jsonl and the 18 items of the prereg.
+    score_round2.py calls this with the round-2 exclusion lists (prereg section 9). `pinned` is given only to
+    re-run an earlier round's files under the policy hash they were read under (a demonstration, never a
+    result); then the policy file on disk is not checked."""
     items_path = ITEMS if items_path is None else items_path
     excluded = EXCLUDED_18 if excluded is None else excluded
-    pinned = pinned_policy_hash()
-    if sha256_file(POLICY) != pinned:
-        raise Refusal("benchmark/READING_POLICY.md does not have the pinned hash (last entry of the prereg's list)")
+    if pinned is None:
+        pinned = pinned_policy_hash()
+        if sha256_file(POLICY) != pinned:
+            raise Refusal("benchmark/READING_POLICY.md does not have the pinned hash (last entry of the "
+                          "prereg's list)")
     ids = item_ids(items_path)
     r1, r2 = load_readings(r1_path, ids, pinned), load_readings(r2_path, ids, pinned)
     excluded = set(excluded)
@@ -406,6 +416,10 @@ def main(argv: list[str]) -> int:
         del args[i:i + 2]
     if len(args) != 2 or args[0] in ("-h", "--help"):
         print(__doc__)
+        return 2
+    if out_dir.resolve() == D and (D / "agreement.json").exists():
+        # agreement.json and agreement_report.md in this directory are the round-1 record (prereg section 9)
+        print("REFUSED: this directory holds the round-1 record; give --out DIR, or use score_round2.py for round 2")
         return 2
     try:
         out = compare(args[0], args[1])

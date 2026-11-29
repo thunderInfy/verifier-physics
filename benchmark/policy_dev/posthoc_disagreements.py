@@ -7,8 +7,8 @@ after the preregistered comparison had been run and committed.
 
 Each item falls into one kind: the forms are equal; one reader gave a form and the other a reason code; both gave
 different reason codes; both gave forms with a different number of claims; or both gave forms with the same number
-of claims ("aligned"). Only aligned items are looked at field by field, with the claims paired in the canonical
-order of `item_form`. A pattern is (field, value of reader 1, value of reader 2) for one such pair of claims; for
+of claims ("aligned"). Only aligned items are looked at field by field, with the claims paired in the order
+round 1 was scored in (`item_form_v1` of benchmark/reading_schema.py). A pattern is (field, value of reader 1, value of reader 2) for one such pair of claims; for
 `hypotheses`, `alternative` and `sub_checks` it is one entry that only one reader has. A pattern is counted once
 per item.
 """
@@ -63,7 +63,8 @@ def analyse(r1_path, r2_path) -> list:
     excluded = set(cmp_.EXCLUDED_18)
     rows = []
     for i, x, y in zip(ids, r1["items"], r2["items"]):
-        a, b = schema.item_form(x), schema.item_form(y)
+        # round 1 as it was scored: ties of the sort key keep the order written (prereg section 9, point 5)
+        a, b = schema.item_form_v1(x), schema.item_form_v1(y)
         in_s = "claims" in a or "claims" in b
         row = {"id": i, "all": True, "S": in_s, "bar": in_s and i not in excluded, "agree": a == b,
                "kind": "equal", "patterns": []}

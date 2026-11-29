@@ -151,3 +151,160 @@ The revision prints six items as examples that the first version did not print. 
 `fjordholm_mishra_tadmor_2012_tecno:09`, `gottlieb_shu_1998_tvdrk:04`, `harten_1982_highres:11`,
 `jiang_shu_1995_weno:03`, `mfa_oslo_notes:20`, `zhang_shu_2010_maxprinciple:13`
 <!-- new-examples:end -->
+
+## 9. Round 2 (amendment of 2026-11-29, written after round 1 was scored and before any round-2 reader was started)
+
+Round 1 failed: full form 133/219 (60.7%), kappa 0.914 on `property` and 0.847 on `class_family`
+(`benchmark/policy_dev/agreement_report.md`). The closed part alone failed, so by section 4 the one revision went
+to the rules and to the vocabulary. It is the policy with sha256
+`6af94bdf36be403655a7595e5666270320714cd9b3ad1ed238311dd5b0b7a2c0` (second entry of section 8), committed by itself before
+`benchmark/reading_layer_b.py` was opened and before this section was written.
+This section fixes how round 2 is run and scored. Sections 1 to 8 stand, except where a point below says
+otherwise. `benchmark/policy_dev/REVISION_NOTES.md` says what was revised and why.
+
+**The policy is not edited again until round 2 is scored**, by anyone. `tests/test_policy_dev_round2.py` holds its
+hash. A fault found in a rule after this date is reported, not fixed.
+
+### 9.1 The bar (unchanged)
+
+The primary bar is UNCHANGED: on the bar subset, full-form agreement at least 80%, AND kappa on `property` at
+least 0.7, AND kappa on `class_family` at least 0.7. The comparison is the strict one of section 2, with no
+adjudicator. The decision is PASSED, FAILED or "not measurable" (fewer than 30 items in the bar subset) exactly as
+in section 3.
+
+### 9.2 The bar subset of round 2
+
+S is computed from the round-2 readers: the items where at least one of them gave a form. The bar subset is S
+minus the 18 items of section 3 minus the six items that the revised policy newly prints as examples (listed in
+section 8): `fjordholm_mishra_tadmor_2012_tecno:09`, `gottlieb_shu_1998_tvdrk:04`, `harten_1982_highres:11`,
+`jiang_shu_1995_weno:03`, `mfa_oslo_notes:20`, `zhang_shu_2010_maxprinciple:13`.
+
+The same three numbers are also reported, each with its label, on
+
+- (a) S minus the original 18 items only;
+- (b) the 219 items of the round-1 bar subset that are in round 2's S.
+
+Neither (a) nor (b) is the bar.
+
+### 9.3 Readers
+
+Two FRESH sessions. The blindness rules of section 1 apply. In addition neither reader may see: the round-1
+readings (`readings_a1.json`, `readings_a2.json`), the agreement files (`agreement.json`, `agreement_report.md`),
+`AGREEMENT_NOTES.md`, `REVISION_NOTES.md`, the scoring scripts and their tests, or this file.
+
+Round 1 lacked the following. They are requirements on the reader brief of round 2.
+
+- **Every field of every item is read in full.** (Round-1 reader a1 reports that it read only the first few
+  hundred characters of `scheme` and `hypotheses`.)
+- **Field lengths.** Each reader writes a sidecar file beside its readings, `lengths_<reader>.json`:
+  `{"reader": "<label>", "lengths": {"<id>": {"id": n, "sentence": n, "scheme": n, "hypotheses": n,
+  "location": n}, ...}}`, one entry for every item. Each `n` is the length of that field as the reader read it:
+  for a string, its number of characters; for a field that is not a string (a list or an object), the number of
+  characters of Python's `json.dumps(value, ensure_ascii=False)`. The sidecar is not part of the readings file
+  and not part of the compared form. The scorer checks every number against `stripped_all.jsonl` and reports
+  every mismatch. A mismatch does not change the decision; it is printed beside it.
+- **Separate scratch directories**, one per reader, that the other reader cannot list.
+- **Each reader's gap list is committed as a file** beside its readings (`gaps_<reader>.md`): the places where it
+  found the policy underdetermined, in its own words.
+
+### 9.4 A secondary endpoint (reported beside the bar; not part of pass or fail)
+
+Definition, by a function: the share of scored claims for which
+`lookup(claim of reader 1) == lookup(claim of reader 2)`, compared as whole returned dicts, where `lookup` is the
+function of `benchmark/reading_layer_b.py` with its `ROWS` table, at the file sha256 recorded in 9.8.
+
+- Claims are paired in the canonical order of `item_form`, on the same bar subset as the primary bar. The same
+  count is reported on the subsets (a) and (b).
+- Two misses with a different `why` DISAGREE.
+- Denominator. An item where both readers give the same number of claims contributes that number of claims. An
+  item where the numbers differ contributes max(n1, n2) claims, all disagreements. An item where one reader gives a
+  reason code contributes the other reader's number of claims (at least 1), all disagreements. An item where both
+  give a reason code is outside the endpoint, as it is outside the bar.
+- Three counts are reported: agree on a kind, agree on a miss, disagree.
+
+In prose only (the function above is the definition): at the recorded hash, `lookup` can read `scope`,
+`class_family`, `instance_name`, `property`, `polarity`, `direction`, `quantifier.scheme`, `quantifier.cfl`,
+`class_params.time`, `class_params.problem`, `class_params.points`, `class_params.limiter`, `class_params.stages`
+and `property_params` (`bound`, `order`, `region`, `norm`, `sense`, `bounds`, `claim`, `relation`). It never reads
+`hypotheses`, `alternative`, `quantifier.params`, `quantifier.data`, `sub_checks`, or `class_params.dimension`,
+`order`, `steps`, `degree`, `base`.
+
+Why it is reported: it measures whether the two readers are sent to the same check, which is what the readings
+are used for next. It was chosen after round 1 was seen, and after we knew which fields the readers disagree in.
+It is therefore weaker evidence than the bar, and it cannot turn a FAILED into a PASSED. The function was written
+and tested on synthetic readings before any round-2 reader existed (`secondary` in
+`benchmark/policy_dev/score_round2.py`). Its value on round 1 is in `REVISION_NOTES.md`, labelled post hoc.
+
+### 9.5 The canonical order
+
+Round 1's `item_form` sorted an item's claims by (`property`, `class_family`, `polarity`) only. Two claims with an
+equal key kept the order the reader wrote them in, so two readers who wrote them in opposite order disagreed on
+the item. Counted post hoc (`benchmark/policy_dev/posthoc_sort_ties.py`): in round 1, 21 items have two claims
+with an equal key in at least one reader (15 for a1, 19 for a2). Of the 86 disagreements, 0 become agreements
+under a total order: round 1 is 133/219 under either order.
+
+The defect is real even though it changed no item of round 1. **Round 2 uses the total order**: ties of the key
+are broken by the canonical JSON of the claim's form (`item_form` of `benchmark/reading_schema.py`, from this
+date). The round-1 order is kept as `item_form_v1`. The committed round-1 files `agreement.json` and
+`agreement_report.md` are the preregistered record; they are not regenerated, and a test holds their sha256.
+
+### 9.6 New limits
+
+In addition to section 6:
+
+- (i) **Round 2 is in-sample for the revision.** The revision was written from the round-1 disagreements on these
+  same 271 items, by a reviser who read both round-1 readings of every disagreeing item. A pass says that the
+  revised policy decides these cases for two fresh readers. It does not say that it decides new sentences. v4
+  remains the only clean test.
+- (ii) Same model family as in round 1, for both readers and for the reviser.
+- (iii) **The policy grew.** Before the revision: 7 rules with 23 numbered sub-rules, 14 worked examples in full
+  and 12 judgement calls, 7217 words. After: the same 7 rules with 43 numbered sub-rules, the same 14 worked
+  examples plus 6 short ones, 31 judgement calls, 10780 words. No tag was added to any vocabulary. A policy that
+  grows by twenty sub-rules after one failed round on the same items moves toward a lookup table of the
+  development set. Several of the new sub-rules were written for one or two items.
+- (iv) **The reviser's exposure.** Files opened under `benchmark/` and `tests/` while writing the revision and this
+  section: `benchmark/READING_POLICY.md`, `benchmark/READING_POLICY_PREREG.md`, `benchmark/reading_schema.py`,
+  `benchmark/policy_dev/README.md`, `AGREEMENT_NOTES.md`, `agreement_report.md`, `compare.py`,
+  `posthoc_disagreements.py`; through scripts, `stripped_all.jsonl`, `readings_a1.json` and `readings_a2.json`
+  (the fields and both readings of the 86 disagreeing items, of 15 of the 18 listed items and of six other
+  agreeing items; the `scheme` and `hypotheses` fields were cut at 500 to 2000 characters for most of them) and
+  `agreement.json`; `tests/test_reading_policy_pin.py`, `tests/test_reading_schema.py`,
+  `tests/test_policy_dev_posthoc.py`, `tests/test_policy_dev_compare.py`; single lines printed by a search, of
+  `tests/test_policy_dev_stripped.py` and `tests/test_paper_numbers.py`. After the revision was committed, and
+  not before: `benchmark/reading_layer_b.py`. Not opened: `benchmark/READING_POLICY_EVIDENCE.md`,
+  `physverify/claimkinds.py`, `tests/test_reading_layer_b.py`.
+- (v) Exposure to v3 and v4. Nothing under `benchmark/outside_v3/` or `benchmark/outside_v4/` was opened, listed
+  or searched, and no test file of v3 or v4 was opened. Two things were seen. A directory listing of `benchmark/`
+  showed the two directory names. One search over a fixed list of test files printed two lines of
+  `tests/test_tally.py`, which say that the tally had 62 rows before v3 was added to it; the file was not opened.
+
+### 9.7 After round 2
+
+- PASSED: the policy is frozen. v3 is re-read under it, then v4 (section 5).
+- FAILED: the policy is reported as having failed twice. It is frozen as it stands and used for the v3 and v4
+  readings anyway, and the failure is printed beside every number that depends on those readings.
+- Not measurable: reported as such, with the same consequence as FAILED.
+
+Both rounds are reported whatever round 2 gives. There is no third round.
+
+### 9.8 The scorer is frozen
+
+Round 2 is scored by code that existed before its readers did. One command:
+
+    python3 -I benchmark/policy_dev/score_round2.py R1.json R2.json LENGTHS1.json LENGTHS2.json
+
+It computes the bar on the subset of 9.2, the variants (a) and (b), the secondary endpoint of 9.4 and the
+field-length check of 9.3, and it refuses to run when one of the four files below does not have the recorded
+sha256. `tests/test_policy_dev_round2.py` pins the same four hashes.
+
+<!-- scorer-hashes:begin -->
+- `benchmark/policy_dev/compare.py` `6821212eba9b254b6e681dbc6406fbb10d0fdc31958983a7251475a4187cbecd`
+- `benchmark/reading_schema.py` `6756b159c59e0a780f0fc76906ce4df6db7a08e98f3aacc7085ff40072aaabd5`
+- `benchmark/reading_layer_b.py` `40e820aacd3a2fa31a46fbd4a1f942ec6c8164b789ff4b8d6053aa90b1a24077`
+- `benchmark/policy_dev/score_round2.py` `02657569d0baf7e54465c6b1b0da257182ba1808915ab7a95b493b6c1cc0ddc7`
+<!-- scorer-hashes:end -->
+
+The worker who scores round 2 may not edit any of these four files. Also frozen until round 2 is scored:
+`physverify/claimkinds.py` (no edit; new claim kinds wait until then) and the `ROWS` table of
+`benchmark/reading_layer_b.py`. If the scorer crashes on the round-2 files, the crash is reported and the fix is
+made in a dated amendment that shows the diff; no number is produced by an edited scorer without that.

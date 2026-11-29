@@ -116,6 +116,32 @@ agreement number or turn a fail into a pass), implemented it, and did not edit t
 12. **The pinned hash** is the last entry of the hash list in the prereg, read at run time. The script also
     refuses when the policy file on disk does not have that hash.
 
-One property of `item_form` that the script inherits unchanged: claims with the same `property`, `class_family`
-and `polarity` keep the order in which the reader wrote them, so two readers who write two such claims in opposite
-order disagree on the item.
+One property of `item_form` that round 1 inherited unchanged: claims with the same `property`, `class_family`
+and `polarity` kept the order in which the reader wrote them, so two readers who wrote two such claims in opposite
+order disagreed on the item. Since the amendment of 2026-11-29 `item_form` breaks such ties by the canonical JSON
+of the claim (a total order); the round-1 order is `item_form_v1`. In round 1 the tie touched 21 items and
+changed the agreement of none (`posthoc_sort_ties.py`).
+
+## Round 2 (prereg section 9)
+
+Round 1 failed. The policy was revised once (`REVISION_NOTES.md`), and section 9 of the prereg fixes how round 2
+is run and scored. The files below were added on 2026-11-29, before any round-2 reader existed.
+
+| file | what it is |
+|---|---|
+| `REVISION_NOTES.md` | the rules added, the hand replay on round-1 items, the audit table, post hoc counts |
+| `score_round2.py` | the round-2 scorer: the bar, the two labelled variants, the secondary endpoint, the field-length check |
+| `posthoc_sort_ties.py` | post hoc count of the sort-key ties in two readings files |
+
+    python3 -I benchmark/policy_dev/score_round2.py R1.json R2.json LENGTHS1.json LENGTHS2.json
+
+writes `round2_report.md` and `round2.json` here (`--out DIR` for another place) and prints the result line. The
+two `LENGTHS` files are the readers' sidecars of field lengths (prereg 9.3). `compare.py`'s own command line now
+refuses to write into this directory, because `agreement.json` and `agreement_report.md` here are the round-1
+record.
+
+Four files are frozen until round 2 is scored: `compare.py`, `score_round2.py`, `benchmark/reading_schema.py` and
+`benchmark/reading_layer_b.py`. Their sha256 are in prereg 9.8, `score_round2.py` refuses to run when one differs,
+and `tests/test_policy_dev_round2.py` pins them. `benchmark/READING_POLICY.md` is frozen as well.
+
+A round-2 reader is shown the policy, `stripped_all.jsonl` and the validator, and nothing else in this directory.

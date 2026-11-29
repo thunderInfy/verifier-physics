@@ -1,0 +1,406 @@
+"""The round-2 scorer (benchmark/policy_dev/score_round2.py) and what section 9 of the prereg freezes.
+
+The scorer is tested on SYNTHETIC readings only (ids `synthetic:NN`, claims that read nothing). The frozen
+hashes, the round-1 record and the total order of `item_form` are checked against the committed files.
+"""
+
+import copy
+import hashlib
+import importlib.util
+import json
+import re
+import tempfile
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+BENCH = ROOT / "benchmark"
+D = BENCH / "policy_dev"
+PREREG = BENCH / "READING_POLICY_PREREG.md"
+
+# The policy as committed in the revision of 2026-11-29. It is not edited again until round 2 is scored.
+POLICY_SHA256 = "6af94bdf36be403655a7595e5666270320714cd9b3ad1ed238311dd5b0b7a2c0"
+# The round-1 record, as compare.py wrote it on 2026-11-28. Byte-identical for ever.
+ROUND1_RECORD = {
+    "agreement.json": "082897b124a6318ac997371dddcd55311f5561f99d9081ebbdb8e7a78d54f533",
+    "agreement_report.md": "b7c3b2ca68f2b22f1cecd85bfb1d91f34b5e2056c01c577e531c8ee40f44a5b0",
+    "readings_a1.json": "2f75a9673ef27d41e70bd600c35d9e91ba88b17e223477035a6a580d93370bdb",
+    "readings_a2.json": "c70482fc23253b0e068b9d867c7fbae4bacf2c813432f3b0b7803f4501de6327",
+}
+NEW_EXAMPLES = ["fjordholm_mishra_tadmor_2012_tecno:09", "gottlieb_shu_1998_tvdrk:04", "harten_1982_highres:11",
+                "jiang_shu_1995_weno:03", "mfa_oslo_notes:20", "zhang_shu_2010_maxprinciple:13"]
+
+
+def _load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+sc = _load("policy_dev_score_round2", D / "score_round2.py")
+cmp, S = sc.cmp, sc.schema
+PINNED = cmp.pinned_policy_hash()
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+# ------------------------------------------------------------------ synthetic claims
+
+BASE = {
+    "scope": "class", "class_family": "conservative_scheme", "instance_name": None,
+    "class_params": {"time": "explicit", "problem": "scalar_conservation_law", "dimension": 1, "points": 3},
+    "property": "tvd", "property_params": {},
+    "quantifier": {"scheme": "universal", "cfl": "universal_range", "params": "none", "data": "universal"},
+    "polarity": "positive", "direction": "sufficient", "hypotheses": ["cfl_bound"],
+    "alternative": [], "sub_checks": [],
+}
+
+
+def claim(**changes):
+    c = copy.deepcopy(BASE)
+    for k, v in changes.items():
+        if isinstance(v, dict) and isinstance(c.get(k), dict) and k != "property_params":
+            c[k].update(v)
+        else:
+            c[k] = v
+    return c
+
+
+KIND = claim()                                             # a row of the layer-B table matches
+KIND_OTHER_HYP = claim(hypotheses=["cfl_bound", "premise:monotone"], quantifier={"params": "universal"},
+                       alternative=[{"tie": "unlisted", "changes": {"polarity": "negative"}}])
+NO_ROW = claim(class_family="general_scheme")              # a miss, why = no_row
+EXISTENTIAL = claim(quantifier={"scheme": "existential"})  # a miss, why = existential_scheme
+NECESSARY = claim(direction="necessary")                   # a miss, why = direction
+MONO = claim(property="monotone")                          # another miss with no row, another property
+
+
+def form(*claims):
+    return {"claims": list(claims)}
+
+
+def reason(code="not-checkable"):
+    return {"reason": code, "note": "synthetic"}
+
+
+def iform(body):
+    return S.item_form({"id": "x", **body})
+
+
+def test_the_synthetic_claims_are_valid_and_look_up_as_intended():
+    for c in (KIND, KIND_OTHER_HYP, NO_ROW, EXISTENTIAL, NECESSARY, MONO):
+        assert S.validate_claim(c) == []
+    assert sc.layer_b.lookup(KIND)["kind"] not in sc.MISSING_KINDS
+    assert sc.layer_b.lookup(KIND) == sc.layer_b.lookup(KIND_OTHER_HYP)
+    whys = [sc.layer_b.lookup(c)["why"] for c in (NO_ROW, EXISTENTIAL, NECESSARY, MONO)]
+    assert whys == ["no_row", "existential_scheme", "direction", "no_row"]
+
+
+# ------------------------------------------------------------------ secondary endpoint, case by case
+
+def test_secondary_equal_numbers_of_claims():
+    assert sc.secondary_item(iform(form(KIND)), iform(form(KIND))) == ["agree_kind"]
+    # the lookup never reads hypotheses, alternative or quantifier.params: these two forms differ, the entries do not
+    assert iform(form(KIND)) != iform(form(KIND_OTHER_HYP))
+    assert sc.secondary_item(iform(form(KIND)), iform(form(KIND_OTHER_HYP))) == ["agree_kind"]
+    assert sc.secondary_item(iform(form(NO_ROW)), iform(form(NO_ROW))) == ["agree_miss"]
+    # two misses with a different `why` disagree
+    assert sc.secondary_item(iform(form(EXISTENTIAL)), iform(form(NECESSARY))) == ["disagree"]
+    assert sc.secondary_item(iform(form(NO_ROW)), iform(form(EXISTENTIAL))) == ["disagree"]
+    # a kind against a miss
+    assert sc.secondary_item(iform(form(KIND)), iform(form(NO_ROW))) == ["disagree"]
+    # two claims each: one outcome per pair, in the canonical order
+    assert sc.secondary_item(iform(form(KIND, MONO)), iform(form(MONO, KIND))) == ["agree_miss", "agree_kind"]
+    assert sc.secondary_item(iform(form(KIND, MONO)), iform(form(NO_ROW, MONO))) == ["agree_miss", "disagree"]
+
+
+def test_secondary_different_numbers_of_claims_contribute_the_larger_number():
+    assert sc.secondary_item(iform(form(KIND)), iform(form(KIND, MONO))) == ["disagree"] * 2
+    assert sc.secondary_item(iform(form(KIND, MONO, NO_ROW)), iform(form(KIND))) == ["disagree"] * 3
+
+
+def test_secondary_one_reason_code_contributes_the_other_readers_claims():
+    assert sc.secondary_item(iform(reason()), iform(form(KIND))) == ["disagree"]
+    assert sc.secondary_item(iform(form(KIND, MONO)), iform(reason())) == ["disagree"] * 2
+
+
+def test_secondary_two_reason_codes_are_outside():
+    assert sc.secondary_item(iform(reason()), iform(reason("illegible"))) == []
+    assert sc.secondary_item(iform(reason()), iform(reason())) == []
+
+
+def test_secondary_totals():
+    pairs = [(iform(a), iform(b)) for a, b in (
+        (form(KIND), form(KIND_OTHER_HYP)),        # 1 agree on a kind
+        (form(NO_ROW), form(NO_ROW)),              # 1 agree on a miss
+        (form(KIND), form(KIND, MONO)),            # 2 disagree
+        (reason(), form(KIND)),                    # 1 disagree
+        (reason(), reason()),                      # outside
+    )]
+    assert sc.secondary(pairs) == {"agree_kind": 1, "agree_miss": 1, "disagree": 3, "n": 5, "n_agree": 2,
+                                   "rate": 2 / 5}
+    assert sc.secondary([])["rate"] is None
+
+
+def test_secondary_is_defined_by_the_lookup_function():
+    # with another function in place of the lookup the outcome follows that function, whatever the fields are
+    same = lambda c: {"kind": "k", "x": 1}
+    assert sc.secondary_item(iform(form(KIND)), iform(form(NO_ROW)), same) == ["agree_kind"]
+
+
+# ------------------------------------------------------------------ the whole score on synthetic files
+
+def _write(tmp, r1_items, r2_items, lengths=("ok", "ok")):
+    ids = [f"synthetic:{k + 1:02d}" for k in range(len(r1_items))]
+    items = tmp / "items.jsonl"
+    rows = [{"id": i, "sentence": "s" * (k + 3), "scheme": {"definition": "d", "location": "p. 1"},
+             "hypotheses": [{"hypothesis": "h é"}], "location": "Sec. 1"} for k, i in enumerate(ids)]
+    items.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+    paths = []
+    for label, body, mode in (("synthetic-1", r1_items, lengths[0]), ("synthetic-2", r2_items, lengths[1])):
+        obj = {"policy_sha256": PINNED, "reader": label, "items": [{"id": i, **b} for i, b in zip(ids, body)]}
+        p = tmp / f"{label}.json"
+        p.write_text(json.dumps(obj))
+        want = sc.expected_lengths(items)
+        side = {"reader": label, "lengths": copy.deepcopy(want)}
+        if mode == "one wrong":
+            side["lengths"][ids[1]]["scheme"] = 5
+        elif mode == "item missing":
+            del side["lengths"][ids[0]]
+        elif mode == "wrong reader":
+            side["reader"] = "someone else"
+        elif mode == "bool and extra":
+            side["lengths"][ids[0]]["id"] = True
+            side["lengths"][ids[0]]["quote"] = 3
+            side["lengths"]["synthetic:99"] = {}
+        q = tmp / f"lengths-{label}.json"
+        if mode == "not json":
+            q.write_text("{")
+        elif mode != "absent":
+            q.write_text(json.dumps(side))
+        paths.append((p, q))
+    return ids, items, paths
+
+
+def _score(r1_items, r2_items, new=(), e18=(), r1bar=None, lengths=("ok", "ok")):
+    tmp = Path(tempfile.mkdtemp())
+    ids, items, ((p1, q1), (p2, q2)) = _write(tmp, r1_items, r2_items, lengths)
+    new = [ids[k] for k in new]
+    e18 = [ids[k] for k in e18]
+    r1bar = ids if r1bar is None else [ids[k] for k in r1bar]
+    return ids, sc.score(p1, p2, q1, q2, items_path=items, new_examples=new, excluded_18=e18, round1_bar=r1bar)
+
+
+R1 = [form(KIND), form(KIND), form(NO_ROW), form(KIND, MONO), reason(), reason(), form(KIND), form(KIND)]
+R2 = [form(KIND), form(KIND_OTHER_HYP), form(NO_ROW), form(KIND), form(KIND), reason(), form(NO_ROW), form(KIND)]
+#      agree       differ (hyp only)    agree          2 vs 1      reason/form  both reason  differ    agree
+
+
+def test_the_three_subsets():
+    # item 8 is one of "the 18", item 1 is a new example, item 7 was not in the round-1 bar subset
+    ids, out = _score(R1, R2, new=[0], e18=[7], r1bar=[0, 1, 2, 3, 4, 5, 7])
+    assert out["n_items"] == 8 and out["n_S"] == 7
+    bar, a, b = (out["subsets"][k] for k in ("bar", "S_minus_18_only", "round1_bar_in_S"))
+    assert bar["ids"] == ids[1:5] + [ids[6]]
+    assert a["ids"] == ids[0:5] + [ids[6]]
+    assert b["ids"] == ids[0:5] + [ids[7]]
+    assert (bar["full"]["full_form"]["n_agree"], bar["n"]) == (1, 5)
+    assert (a["full"]["full_form"]["n_agree"], a["n"]) == (2, 6)
+    assert (b["full"]["full_form"]["n_agree"], b["n"]) == (3, 6)
+    # fewer than 30 items: not measurable, on every subset
+    assert out["result"] == "not measurable" and not bar["measurable"]
+    assert "not measurable" in sc.result_line(out) and "RESULT (round 2)" in sc.result_line(out)
+    # secondary endpoint on the bar subset: items 2..5 and 7
+    #   item 2: agree_kind; item 3: agree_miss; item 4: 2 disagree; item 5: 1 disagree; item 7: disagree
+    assert bar["secondary"] == {"agree_kind": 1, "agree_miss": 1, "disagree": 4, "n": 6, "n_agree": 2,
+                                "rate": 2 / 6}
+    assert a["secondary"]["n"] == 7 and a["secondary"]["agree_kind"] == 2
+    assert out["items"][5]["secondary"] == [] and out["items"][3]["secondary"] == ["disagree", "disagree"]
+
+
+def test_a_large_agreeing_set_passes_and_one_field_can_fail_it():
+    n = 40
+    # two families and two properties, so that both kappas are defined
+    mono_g = claim(property="monotone", class_family="general_scheme")
+    r1 = [form(KIND) if k % 2 else form(mono_g) for k in range(n)]
+    ids, out = _score(r1, copy.deepcopy(r1))
+    assert out["result"] == "passed" and "PASSED" in sc.result_line(out)
+    assert out["subsets"]["bar"]["secondary"]["rate"] == 1.0
+    r2 = copy.deepcopy(r1)
+    for k in range(9):                       # 31 of 40 agree: below 80%
+        r2[k] = form(KIND_OTHER_HYP) if k % 2 else form(claim(property="monotone", class_family="general_scheme",
+                                                             hypotheses=["cfl_bound", "flux_condition"]))
+    ids, out = _score(r1, r2)
+    bar = out["subsets"]["bar"]
+    assert out["result"] == "failed" and bar["full"]["full_form"]["n_agree"] == 31
+    # the forms differ only in fields the lookup never reads: the secondary endpoint is still 100%
+    assert bar["secondary"]["rate"] == 1.0 and bar["secondary"]["disagree"] == 0
+
+
+def test_field_length_definition():
+    assert sc.field_length("abc") == 3
+    assert sc.field_length("Δx é") == 4                                 # characters, not bytes
+    assert sc.field_length(["a", "é"]) == len('["a", "é"]')            # JSON text, non-ASCII kept
+    assert sc.field_length({"definition": "d"}) == len('{"definition": "d"}')
+
+
+@pytest.mark.parametrize("mode, n_mismatch, readable", [
+    ("ok", 0, True), ("one wrong", 1, True), ("item missing", 1, True), ("wrong reader", 0, True),
+    ("bool and extra", 3, True), ("not json", 8, False), ("absent", 8, False),
+])
+def test_field_length_check(mode, n_mismatch, readable):
+    ids, out = _score(R1, R2, lengths=("ok", mode))
+    first, second = out["field_lengths"]
+    assert first["mismatches"] == [] and first["readable"] and first["problems"] == []
+    assert len(second["mismatches"]) == n_mismatch and second["readable"] is readable
+    if mode == "one wrong":
+        assert second["mismatches"] == [{"id": ids[1], "field": "scheme",
+                                         "expected": sc.field_length({"definition": "d", "location": "p. 1"}),
+                                         "reported": 5}]
+    if mode == "wrong reader":
+        assert second["problems"]
+    # a bad sidecar is reported; it changes no agreement number
+    assert out["subsets"]["bar"]["full"] == _score(R1, R2)[1]["subsets"]["bar"]["full"]
+    text = sc.report(out, sc.scorer_hashes())
+    assert f"{n_mismatch} mismatch(es)" in text
+
+
+def test_report_names_the_subsets_and_the_endpoint():
+    ids, out = _score(R1, R2, new=[0], e18=[7])
+    text = sc.report(out, sc.scorer_hashes())
+    for phrase in ("THE BAR of round 2", "(a) S minus the original 18 items only", "(b) the 219 round-1 bar items",
+                   "Secondary endpoint", "agree on a kind", "agree on a miss", "Field lengths", ids[0]):
+        assert phrase in text, phrase
+    assert "DEMONSTRATION" not in text
+
+
+def test_refuses_a_file_read_under_another_policy_hash():
+    tmp = Path(tempfile.mkdtemp())
+    ids, items, ((p1, q1), (p2, q2)) = _write(tmp, R1, R2)
+    obj = json.loads(p2.read_text())
+    obj["policy_sha256"] = "0" * 64
+    p2.write_text(json.dumps(obj))
+    with pytest.raises(sc.Refusal, match="not the pinned policy hash"):
+        sc.score(p1, p2, q1, q2, items_path=items, new_examples=[], excluded_18=[], round1_bar=ids)
+
+
+# ------------------------------------------------------------------ what section 9 freezes
+
+def test_policy_is_the_one_committed_with_the_revision():
+    assert sha(BENCH / "READING_POLICY.md") == POLICY_SHA256 == PINNED
+    assert f"`{POLICY_SHA256}`" in PREREG.read_text().split("## 9. Round 2", 1)[1]
+
+
+def test_the_four_scorer_files_have_the_recorded_hashes():
+    recorded = sc.recorded_scorer_hashes()
+    assert set(recorded) == set(sc.FROZEN) and len(sc.FROZEN) == 4
+    assert recorded == {rel: sha(ROOT / rel) for rel in sc.FROZEN}, (
+        "a frozen scorer file changed: section 9 of the prereg forbids that until round 2 is scored")
+    assert sc.check_frozen() == recorded
+
+
+def test_a_changed_scorer_file_is_refused():
+    text = PREREG.read_text()
+    rel = "benchmark/reading_layer_b.py"
+    tampered = Path(tempfile.mkdtemp()) / "prereg.md"
+    tampered.write_text(text.replace(sc.recorded_scorer_hashes()[rel], "0" * 64))
+    with pytest.raises(sc.Refusal, match=re.escape(rel)):
+        sc.check_frozen(tampered)
+
+
+def test_round1_record_and_readings_are_byte_identical():
+    for name, digest in ROUND1_RECORD.items():
+        assert sha(D / name) == digest, name
+
+
+def test_new_examples_and_round1_bar_ids():
+    assert sc.new_example_ids() == NEW_EXAMPLES
+    assert not set(NEW_EXAMPLES) & set(cmp.EXCLUDED_18)
+    bar = sc.round1_bar_ids()
+    assert len(bar) == 219 and set(NEW_EXAMPLES) <= set(bar)
+    section = PREREG.read_text().split("## 9. Round 2", 1)[1]
+    for i in NEW_EXAMPLES:
+        assert f"`{i}`" in section, i
+
+
+def test_section_9_keeps_the_bar_and_says_what_is_frozen():
+    section = " ".join(PREREG.read_text().split("## 9. Round 2", 1)[1].split())
+    for phrase in ("UNCHANGED", "at least 80%", "at least 0.7", "no adjudicator", "not measurable",
+                   "lookup(claim of reader 1) == lookup(claim of reader 2)", "max(n1, n2)", "at least 1",
+                   "chosen after", "in-sample", "v4 remains the only clean test", "no third round",
+                   "may not edit", "physverify/claimkinds.py", "lookup table of the development set"):
+        assert phrase in section, phrase
+
+
+# ------------------------------------------------------------------ the total order of item_form
+
+def test_item_form_is_a_total_order_and_v1_is_not():
+    a, b = claim(hypotheses=["cfl_bound", "premise:monotone"]), claim()      # same property, family, polarity
+    x, y = {"id": "x", "claims": [a, b]}, {"id": "x", "claims": [b, a]}
+    assert S.sort_key_v1(S.form(a)) == S.sort_key_v1(S.form(b))
+    assert S.item_form_v1(x) != S.item_form_v1(y)
+    assert S.item_form(x) == S.item_form(y)
+    # the total order refines the round-1 order
+    keys = [S.sort_key_v1(f) for f in S.item_form({"id": "x", "claims": [MONO, a, b, NO_ROW]})["claims"]]
+    assert keys == sorted(keys)
+
+
+def test_round1_readings_still_validate_and_v1_reproduces_the_record():
+    ids = cmp.item_ids()
+    r1, r2 = (json.loads((D / f"readings_{k}.json").read_text()) for k in ("a1", "a2"))
+    assert S.validate_file(r1, ids) == [] and S.validate_file(r2, ids) == []
+    record = json.loads((D / "agreement.json").read_text())["items"]
+    v1 = [S.item_form_v1(a) == S.item_form_v1(b) for a, b in zip(r1["items"], r2["items"])]
+    assert v1 == [r["agree_full"] for r in record]
+
+
+def test_sort_tie_counts_quoted_in_the_amendment():
+    post = _load("policy_dev_posthoc_sort_ties", D / "posthoc_sort_ties.py")
+    out = post.analyse(D / "readings_a1.json", D / "readings_a2.json")
+    assert (len(out["equal_key_r1"]), len(out["equal_key_r2"]), len(out["equal_key_either"])) == (15, 19, 21)
+    assert out["disagree_v1_agree_total"] == [] and out["agree_v1_disagree_total"] == []
+    assert out["bar"] == {"n": 219, "agree_v1": 133, "agree_total": 133}
+
+
+# ------------------------------------------------------------------ command lines
+
+def test_command_lines_do_not_overwrite_the_round1_record(capsys):
+    assert cmp.main([str(D / "readings_a1.json"), str(D / "readings_a2.json")]) == 2
+    assert "round-1 record" in capsys.readouterr().out
+    assert sc.main(["a", "b", "c", "d", "--demo-policy-hash", "0" * 64]) == 2
+    assert "demonstration is not written" in capsys.readouterr().out
+    assert sc.main(["a", "b"]) == 2
+    test_round1_record_and_readings_are_byte_identical()
+
+
+# ------------------------------------------------------------------ numbers quoted in REVISION_NOTES.md
+
+def test_round1_numbers_quoted_in_the_revision_notes():
+    """POST HOC numbers of the notes: the secondary endpoint on the round-1 readings, in the total order."""
+    ids = cmp.item_ids()
+    r1, r2 = (json.loads((D / f"readings_{k}.json").read_text()) for k in ("a1", "a2"))
+    forms = dict(zip(ids, ((S.item_form(a), S.item_form(b)) for a, b in zip(r1["items"], r2["items"]))))
+    bar = sc.round1_bar_ids()
+    s = sc.secondary([forms[i] for i in bar])
+    assert (s["n"], s["n_agree"], s["agree_kind"], s["agree_miss"], s["disagree"]) == (291, 259, 32, 227, 32)
+    s = sc.secondary([forms[i] for i in bar if i not in NEW_EXAMPLES])
+    assert (s["n"], s["n_agree"], s["agree_kind"], s["agree_miss"], s["disagree"]) == (281, 253, 31, 222, 28)
+    assert sum(forms[i][0] == forms[i][1] for i in bar) == 133
+    notes = (D / "REVISION_NOTES.md").read_text()
+    for phrase in ("259 (89.0%)", "253 (90.0%)", "15 for a1, 19 for a2, 21", "Nothing in this file predicts",
+                   "7217", "10780", "| 23 | 43 |", "lookup table of the development set"):
+        assert phrase in notes, phrase
+
+
+def test_policy_size_quoted_in_the_notes_and_the_amendment():
+    text = (BENCH / "READING_POLICY.md").read_text()
+    rules = text.split("## 5. The seven rules", 1)[1].split("## 6. Layer B", 1)[0]
+    assert len(re.findall(r"^### Rule \d\. ", rules, flags=re.M)) == 7
+    assert len(re.findall(r"^\d\.\d+ ", rules, flags=re.M)) == 43
+    assert len(re.findall(r"```json", text)) == 14
+    assert len(re.findall(r"^\d+\. \*\*", text.split("## 7. Judgement calls", 1)[1], flags=re.M)) == 31
+    assert len(text.split()) == 10780
