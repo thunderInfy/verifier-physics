@@ -106,9 +106,16 @@ when it cannot be used; the order checks and the parse-only validation work with
 
 - `classes`: per slot, the class of each value of the frozen schema's quantifier lists. A schema value without a
   class makes the file unusable.
+- `relations` and `spec_cfl`: the names a spec writer may record (a list, or an object keyed by the names). The
+  runner lists none of them itself: a later version of the file with a new class, relation or `spec_cfl` value
+  needs no change of the program, and a name the file does not list is refused by name.
 - `rows`: objects `{polarity, slot, class, relation, spec_cfl, verdict, passes, why}`, and `error: true` on a
   row that marks an input error.
 - `order`: `before_flip` and `after_flip`, which together hold each slot once.
+- `exchange`: for each decisive word, the word it becomes under negative polarity. It is applied exactly once,
+  between the two stages of `order`, and only when the reading's polarity is negative. Layer B's `negated` is
+  the same fact as the negative polarity; the runner checks that the two agree for every claim and refuses
+  otherwise. There is no second exchange.
 - `decisive` and `carries_nothing`: two lists of verdict words that must not overlap. `decisive` must be the
   two verdicts with which the checker decides. `carries_nothing` must contain the two words the runner itself
   gives (a spec that fails when it is run, and a check that gives no answer in time).
@@ -122,7 +129,7 @@ the spec:
    It never decides a field.
 2. W in neither list: the runner stops and names the word.
 3. W in `decisive`: for the slots of `before_flip` the verdict looked up is W. Then, if the reading's polarity
-   is negative, the two decisive words are exchanged. For the slots of `after_flip` the verdict looked up is the
+   is negative, W is exchanged as `exchange` says. For the slots of `after_flip` the verdict looked up is the
    exchanged one. For each slot EXACTLY ONE row must match (polarity of the reading, slot, class of the
    reader's value in that slot, the relation the spec writer recorded for that slot and field, `spec_cfl`, the
    verdict at that stage). For the cfl slot `spec_cfl` is the writer's `range` or `value`; for the other slots
@@ -143,8 +150,8 @@ the page.
 ## The specs bundle (what the spec writer delivers)
 
 A sealed session delivers one file, and its manifest records one hash. So the specs of one reader's file are ONE
-JSON file, not a directory: the index and the specs together. In the example `<same>` stands for
-`{"scheme": "same", "cfl": "same", "params": "same", "data": "same", "spec_cfl": "range", "text": ""}`.
+JSON file, not a directory: the index and the specs together. The relation names and the values of `spec_cfl`
+in the example are those of the first version of the rule file; the rule file in force lists the ones to use.
 
 ```json
 {"reader": "r1",
@@ -177,10 +184,11 @@ JSON file, not a directory: the index and the specs together. In the example `<s
 - **`relations`: the spec writer chooses no field.** An item has two expected fields, and they are the same claim
   under two sets of conditions: `alone` is only what the sentence states; `with_hypotheses` is the sentence plus
   the conditions of the item's hypotheses field. ONE spec is run once, and the writer records how it relates to
-  the claim under each of the two: for each of the four slots `same`, `narrowed`, `widened` or `incomparable`
-  (the rule file says what each word means), for the cfl slot `spec_cfl`, `range` if the spec decides a range of
-  CFL numbers and `value` if it decides one, and one `text` per field that says in words what differs (required
-  when a relation is not `same`). `spec_cfl` is asked of every entry, also when the claim has no CFL number.
+  the claim under each of the two: for each of the four slots one relation out of the rule file's `relations`
+  (the file says what each word means), for the cfl slot one value out of the file's `spec_cfl` (whether the
+  spec decides a range of CFL numbers or one value), and one `text` per field that says in words how the spec
+  relates to the claim under that field (never empty). `spec_cfl` is asked of every entry, also when the claim
+  has no CFL number.
 - **A condition that is not about cfl, params or data** (on the flux, the problem, a coefficient) is recorded on
   the `scheme` slot, which stands for the scheme together with its problem.
 - The polarity of a claim is not the spec writer's business: the spec states the PROPERTY, never its denial, and
@@ -261,13 +269,15 @@ Content:
 14. a claim without the four quantifier slots (the item id is named);
 15. the items file and the view do not list the same ids in the same order; a known-false id is in the view;
 16. a bundle that does not cover the claims with a candidate kind, or breaks a rule of the section above;
-17. an entry for which the rule file has no single row, or a row marked as an input error, for either field and
+17. a claim for which layer B's `negated` and the reading's polarity disagree; an entry with a relation or a
+    `spec_cfl` value the rule file does not list; an entry for which the rule file has no single row, or a row marked as an input error, for either field and
     either decisive verdict; a spec for a claim of a direction the rule file does not score (the item id is named);
 18. a repaired spec whose first draft parsed, or that is no spec of the first draft; a repair or a validation
     file written for another bundle;
 19. at `--run` and `--render`: the rule file is absent, has no recorded sha256, has another sha256, or cannot be
-    used (a key is missing, a schema value has no class, `order` does not hold each slot once, the two word lists
-    overlap or miss a word the runner gives);
+    used (a key is missing, `exchange` among them; a schema value has no class; `order` does not hold each slot
+    once; the two word lists overlap or miss a word the runner gives; `exchange` is not a map of the decisive
+    words onto themselves);
 20. a verdict file that was not written from the pin file and the inputs now in the tree, the rule file among
     them (at `--render`).
 

@@ -75,11 +75,10 @@ REASONS = ("no-formula-in-item", "parameter-not-given", "outside-documented-frag
 MISSING = (layer_b.CLASS_MISSING, layer_b.INSTANCE_MISSING)
 NO_KIND, NOT_STATED = "NO_KIND", "NOT_STATED"
 SLOTS = tuple(schema.QUANTIFIER)                     # scheme, cfl, params, data
-# what the spec writer records per field and slot (the input vocabulary; what each MEANS for a verdict is in the
-# rule file and nowhere here)
-RELATIONS = ("same", "narrowed", "widened", "incomparable")
-SPEC_CFL = ("range", "value")
-RULE_KEYS = ("classes", "rows", "order", "direction", "sensitivity", "decisive", "carries_nothing")
+# the rule file's top-level keys. The classes of the slot values, the names of the relations, the values of
+# `spec_cfl`, the verdict words and the exchange under negative polarity are all read from it; none is listed here
+RULE_KEYS = ("classes", "relations", "spec_cfl", "rows", "order", "exchange", "direction", "sensitivity", "decisive",
+             "carries_nothing")
 ROW_KEYS = ("polarity", "slot", "class", "relation", "spec_cfl", "verdict", "passes", "why")
 NOT_PASSED = "NOT_REFUTED"        # as printed: a decisive verdict that not every slot's row lets pass
 UNDECIDED = "UNDECIDED"           # a field: neither refuted nor verified by all of the item's claims
@@ -280,6 +279,12 @@ def rule_errors(rule) -> list[str]:
     elif any(w not in no for w in (SPEC_ERROR, RV3.UNKNOWN)):
         errs.append(f"`carries_nothing` must list the two words the runner itself gives a spec that fails at the run "
                     f"or gets no answer ({SPEC_ERROR}, {RV3.UNKNOWN})")
+    ex = rule["exchange"]
+    if not isinstance(ex, dict) or not isinstance(dec, list) or sorted(ex) != sorted(dec) or sorted(ex.values()) != sorted(dec):
+        errs.append("`exchange` must give, for each word of `decisive`, the word of `decisive` it becomes")
+    for k in ("relations", "spec_cfl"):
+        if not isinstance(rule[k], (list, dict)) or not rule[k] or not all(isinstance(x, str) for x in rule[k]):
+            errs.append(f"`{k}` must list its names (a list, or an object keyed by them)")
     if not isinstance(rule["rows"], list) or not all(isinstance(r, dict) and all(k in r for k in ROW_KEYS) for r in rule["rows"]):
         errs.append(f"`rows` must be a list of objects with the keys {list(ROW_KEYS)}")
     if not isinstance(rule["direction"], dict) or not isinstance(rule["direction"].get("scored"), list):
@@ -311,9 +316,8 @@ def load_rule(root: Path, pin: dict, rec: dict) -> dict:
 
 
 def flip(rule: dict, verdict: str) -> str:
-    """The two decisive verdicts exchanged; every other word as it is."""
-    a, b = rule["decisive"]
-    return b if verdict == a else a if verdict == b else verdict
+    """The file's `exchange`, applied once; a word it does not name stays as it is."""
+    return rule["exchange"].get(verdict, verdict)
 
 
 def carry(rule: dict, claim: dict, rel: dict, verdict: str, sensitivity: bool = False) -> tuple[str, dict]:
@@ -387,7 +391,11 @@ def rule_input_errors(rule: dict, bundle: dict, readings: dict) -> list[str]:
         if c["direction"] not in rule["direction"]["scored"]:
             errs.append(f"{where}: a spec for a claim of direction `{c['direction']}`, which the rule file does not score")
             continue
-        for f in FIELDS:
+        unlisted = [f"{where}, field {f}: {k} {e['relations'][f][s]!r} is not in `{k}` of the rule file"
+                    for f in FIELDS for s, k in ((*((s, "relations") for s in SLOTS), ("spec_cfl", "spec_cfl")))
+                    if e["relations"][f][s] not in rule[k]]
+        errs += unlisted
+        for f in () if unlisted else FIELDS:
             for v in rule["decisive"]:
                 try:
                     carry(rule, c, e["relations"][f], v)
@@ -424,6 +432,10 @@ def bundle_errors(bundle, readings: dict, reader: str, readings_sha: str) -> lis
         if not SPEC_NAME.match(name) or not isinstance(body, dict):
             errs.append(f"spec {name!r}: the name must match {SPEC_NAME.pattern} and the spec must be an object")
     cand = {k: b for k, b in candidates(readings).items() if b["kind"] not in MISSING}
+    claims = {(it["id"], i): c for it in readings["items"] for i, c in enumerate(it.get("claims", []))}
+    # layer B's `negated` and the reading's negative polarity are one fact; the verdict is exchanged once, for it
+    errs += [f"{i} claim {c}: layer B's `negated` and the reading's polarity `{claims[i, c]['polarity']}` disagree"
+             for (i, c), b in cand.items() if b["negated"] != (claims[i, c]["polarity"] == "negative")]
     seen = Counter()
     for e in bundle["entries"]:
         if not isinstance(e, dict) or not isinstance(e.get("id"), str) or type(e.get("claim")) is not int:
@@ -451,12 +463,12 @@ def bundle_errors(bundle, readings: dict, reader: str, readings_sha: str) -> lis
             rels = e.get("relations")
             for f in FIELDS:
                 r = rels.get(f) if isinstance(rels, dict) and set(rels) == set(FIELDS) else None
-                if not isinstance(r, dict) or set(r) != {*SLOTS, "spec_cfl", "text"} or not isinstance(r["text"], str) \
-                        or any(r[s] not in RELATIONS for s in SLOTS) or r["spec_cfl"] not in SPEC_CFL:
-                    errs.append(f"{where}: `relations.{f}` must give each of {list(SLOTS)} one of {list(RELATIONS)}, "
-                                f"`spec_cfl` one of {list(SPEC_CFL)}, and `text`")
-                elif any(r[s] != "same" for s in SLOTS) and not r["text"].strip():
-                    errs.append(f"{where}: `relations.{f}.text` says what differs when a relation is not `same`")
+                if not isinstance(r, dict) or set(r) != {*SLOTS, "spec_cfl", "text"} \
+                        or not all(isinstance(x, str) for x in r.values()):
+                    errs.append(f"{where}: `relations.{f}` must give each of {list(SLOTS)} a relation, `spec_cfl`, and "
+                                "`text` (names of the rule file; all strings)")
+                elif not r["text"].strip():
+                    errs.append(f"{where}: `relations.{f}.text` says in words how the spec relates to the claim")
     errs += [f"{i} claim {c}: {n} entries (one is required)" for (i, c), n in seen.items() if n > 1]
     errs += [f"{i} claim {c}: candidate kind {cand[i, c]['kind']} has no entry" for (i, c) in cand if (i, c) not in seen]
     return errs

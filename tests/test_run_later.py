@@ -57,6 +57,7 @@ CLASSES = {"scheme": {"universal": "universal", "existential": "existential", "s
                    "some_value": "existential", "fixed": "fixed", "not_applicable": "fixed", "unstated": "neither"},
            "params": {"universal": "universal", "listed": "universal", "existential": "existential", "none": "fixed"},
            "data": {"universal": "universal", "restricted": "universal", "specific": "fixed", "not_applicable": "fixed"}}
+RELATIONS, SPEC_CFL = ("same", "narrowed", "widened", "incomparable"), ("range", "value")     # the rule file's, not the runner's
 GOOD = {"universal": {"narrowed": R, "widened": V}, "existential": {"narrowed": V, "widened": R},
         "existential_bound": {"narrowed": V, "widened": V}}
 
@@ -73,12 +74,13 @@ def _passes(cls: str, relation: str, verdict: str):
 def rule() -> dict:
     rows = []
     for pol, slot in itertools.product(("positive", "negative"), L.SLOTS):
-        for cls, rel, v in itertools.product(sorted(set(CLASSES[slot].values())), L.RELATIONS, (V, R)):
-            for cfl in (L.SPEC_CFL if slot == "cfl" else ("any",)):
+        for cls, rel, v in itertools.product(sorted(set(CLASSES[slot].values())), RELATIONS, (V, R)):
+            for cfl in (SPEC_CFL if slot == "cfl" else ("any",)):
                 p = _passes(cls, rel, v)
                 rows.append({"polarity": pol, "slot": slot, "class": cls, "relation": rel, "spec_cfl": cfl, "verdict": v,
                              "passes": p, "why": f"synthetic: {cls} {rel} {v}", **({"error": True} if p is None else {})})
-    return {"classes": copy.deepcopy(CLASSES), "rows": rows, "decisive": [V, R],
+    return {"classes": copy.deepcopy(CLASSES), "rows": rows, "decisive": [V, R], "exchange": {V: R, R: V},
+            "relations": {x: "synthetic" for x in RELATIONS}, "spec_cfl": [*SPEC_CFL, "any"],
             "carries_nothing": ["UNKNOWN", "NOT_REFUTED", "REFUTED_EMPIRICALLY", "SPEC_ERROR", "NOT_STATABLE",
                                 "SUSPICIOUS", "INCONSISTENT", "NOT_APPLICABLE"],
             "order": {"before_flip": ["data"], "after_flip": ["scheme", "cfl", "params"]},
@@ -89,7 +91,7 @@ def rule() -> dict:
 def rel(text: str = "", spec_cfl: str = "range", **slots) -> dict:
     """What a spec writer records for one field: `same` in every slot unless given."""
     return {**{s: "same" for s in L.SLOTS}, **slots, "spec_cfl": spec_cfl,
-            "text": text or ("differs in " + ", ".join(slots) if slots else "")}
+            "text": text or ("differs in " + ", ".join(slots) if slots else "the spec states the claim")}
 
 
 def q(scheme="universal", cfl="universal_range", params="none", data="universal", polarity="positive") -> dict:
@@ -107,7 +109,7 @@ def test_the_synthetic_rule_file_is_usable_and_every_key_is_found():
     every = list(itertools.product(*(L.schema.QUANTIFIER[s] for s in L.SLOTS)))
     cfl_only = [("universal", x, "none", "universal") for x in L.schema.QUANTIFIER["cfl"]]
     for values, cfl, sens in [(x, "range", False) for x in every] + [(x, "value", s) for x in cfl_only for s in (False, True)]:
-        for pol, v, relation in itertools.product(("positive", "negative"), (V, R), L.RELATIONS):
+        for pol, v, relation in itertools.product(("positive", "negative"), (V, R), RELATIONS):
             c = q(*values, polarity=pol)
             try:
                 got, used = L.carry(r, c, rel(spec_cfl=cfl, **{s: relation for s in L.SLOTS}), v, sens)
@@ -225,7 +227,56 @@ def test_a_decisive_word_is_looked_up_and_a_word_in_neither_list_refuses():
         L.carry(r, q(), rel(), "NOT_REFUTED")
 
 
+def test_a_second_version_of_the_file_with_a_new_class_and_a_new_spec_cfl_value_needs_no_change_of_the_runner():
+    r = rule()
+    r["classes"]["cfl"]["not_applicable"] = "not_applicable"                  # a class the first version did not have
+    r["spec_cfl"] = [*r["spec_cfl"], "some_bound"]
+    for pol, v in itertools.product(("positive", "negative"), (V, R)):
+        r["rows"] += [{"polarity": pol, "slot": "cfl", "class": "not_applicable", "relation": "same", "spec_cfl": "any",
+                       "verdict": v, "passes": True, "why": "synthetic: no CFL number in the claim"},
+                      {"polarity": pol, "slot": "cfl", "class": "existential_bound", "relation": "same",
+                       "spec_cfl": "some_bound", "verdict": v, "passes": v == V, "why": "synthetic"}]
+    assert L.rule_errors(r) == []
+    got, used = L.carry(r, q(scheme="single", cfl="not_applicable"), rel(spec_cfl="some_bound"), R)
+    assert got == R and (used["cfl"]["class"], used["cfl"]["spec_cfl"]) == ("not_applicable", "some_bound")
+    c = q(scheme="single", cfl="existential_bound")
+    assert L.carry(r, c, rel(spec_cfl="some_bound"), V)[0] == V and L.carry(r, c, rel(spec_cfl="some_bound"), R)[0] == L.NOT_PASSED
+    # a name a spec record uses that the file does not list is refused by name; so is a listed one without a row
+    reads = {"items": [{"id": "x:04", "claims": [c]}]}
+    e = {"id": "x:04", "claim": 0, "kind": "k", "spec": "s",
+         "relations": {"alone": rel(spec_cfl="some_bound"), "with_hypotheses": rel(spec_cfl="a_window", params="shifted")}}
+    assert L.rule_input_errors(r, {"entries": [e]}, reads) == [
+        "x:04 claim 0, field with_hypotheses: relations 'shifted' is not in `relations` of the rule file",
+        "x:04 claim 0, field with_hypotheses: spec_cfl 'a_window' is not in `spec_cfl` of the rule file"]
+    e["relations"]["with_hypotheses"] = rel(spec_cfl="some_bound", cfl="narrowed")
+    assert ["0 rows" in x for x in L.rule_input_errors(r, {"entries": [e]}, reads)] == [True, True]
+
+
+def test_the_exchange_under_negative_polarity_is_the_files_and_is_applied_once():
+    r = rule()
+    assert [L.flip(r, w) for w in (V, R, "NOT_REFUTED", "REFUTED_EMPIRICALLY")] == [R, V, "NOT_REFUTED", "REFUTED_EMPIRICALLY"]
+    assert L.carry(r, q(polarity="negative"), rel(), V)[0] == R                # once: not back to VERIFIED
+    r["exchange"] = {V: V, R: R}                                               # another file, another exchange
+    assert L.carry(r, q(polarity="negative"), rel(), V)[0] == V
+    for bad in ({V: R}, {V: R, R: "NOT_REFUTED"}, {V: R, R: V, "NOT_REFUTED": "UNKNOWN"}, [V, R]):
+        assert "`exchange` must give" in "\n".join(L.rule_errors({**rule(), "exchange": bad}))
+    assert "negate =" not in (BENCH / "run_later.py").read_text()               # no exchange map in the runner
+
+
+def test_layer_bs_negated_and_the_polarity_of_the_reading_are_one_fact(monkeypatch):
+    reads, sha_ = readings(), "0" * 64
+    b = {"reader": "r1", "readings_sha256": sha_, "specs": {}, "entries": []}
+    assert not any("disagree" in e for e in L.bundle_errors(b, reads, "r1", sha_))
+    real = L.layer_b.lookup
+    monkeypatch.setattr(L.layer_b, "lookup", lambda c: {**real(c), "negated": False} if "negated" in real(c) else real(c))
+    assert [e for e in L.bundle_errors(b, reads, "r1", sha_) if "disagree" in e] == [
+        f"{C} claim 0: layer B's `negated` and the reading's polarity `negative` disagree"]
+
+
 @pytest.mark.parametrize("change, message", [
+    (lambda r: r.pop("exchange"), "must be an object with the keys"),
+    (lambda r: r.pop("relations"), "must be an object with the keys"),
+    (lambda r: r.update(spec_cfl=[]), "`spec_cfl` must list its names"),
     (lambda r: r.pop("decisive"), "must be an object with the keys"),
     (lambda r: r.pop("carries_nothing"), "must be an object with the keys"),
     (lambda r: r["carries_nothing"].append(R), "`decisive` and `carries_nothing` overlap: .'REFUTED'."),
@@ -804,11 +855,14 @@ def _rel_of(b, n, field="alone"):
     (lambda b: b["entries"][0].pop("relations"), "`relations.alone` must give each of"),
     (lambda b: b["entries"][0]["relations"].pop("with_hypotheses"), "`relations.with_hypotheses` must give each of"),
     (lambda b: _rel_of(b, 0).update(scheme=True), "`relations.alone` must give each of"),
-    (lambda b: _rel_of(b, 0).update(cfl="narrower"), "`relations.alone` must give each of"),
     (lambda b: _rel_of(b, 0).pop("data"), "`relations.alone` must give each of"),
-    (lambda b: _rel_of(b, 0).update(spec_cfl="any"), "`spec_cfl` one of .'range', 'value'."),
     (lambda b: _rel_of(b, 0, "with_hypotheses").update(flux="narrowed"), "`relations.with_hypotheses` must give each of"),
-    (lambda b: _rel_of(b, 0).update(scheme="widened"), "`relations.alone.text` says what differs"),
+    (lambda b: _rel_of(b, 0).update(text=" "), "`relations.alone.text` says in words how the spec relates"),
+    # a name the rule file does not list is refused, and named
+    (lambda b: _rel_of(b, 0).update(cfl="narrower"), f"{A} claim 0, field alone: relations 'narrower' is not in `relations`"),
+    (lambda b: _rel_of(b, 0).update(spec_cfl="interval"), f"{A} claim 0, field alone: spec_cfl 'interval' is not in `spec_cfl`"),
+    # `any` is the file's word for the other three slots: for the cfl slot no row answers it
+    (lambda b: _rel_of(b, 0).update(spec_cfl="any"), f"{A} claim 0, field alone: 0 rows of the rule file match"),
     # by lookup in the rule file, before any checker runs, with the item id
     (lambda b: _rel_of(b, 1).update(scheme="narrowed"), f"{B} claim 0, field alone: input error at .*synthetic: fixed narrowed"),
     (lambda b: _rel_of(b, 8, "with_hypotheses").update(cfl="widened", text="x"),
