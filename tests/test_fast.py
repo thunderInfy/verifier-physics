@@ -39,6 +39,30 @@ def test_sanitizer_blocks_environment_tricks():
         assert not r.ok and "sanitizer" in r.log
 
 
+def test_sanitizer_blocks_a_proof_text_that_goes_on_with_commands(monkeypatch):
+    """Every attack text of tests/lean_local.py (a proof that ends its block and writes a command: what Lean does
+    with them is in tests/test_lean.py) is refused before Lean is called, in `check` and in `check_batch`; the
+    honest theorem next to it in the batch is still sent. Tactic texts of the kind our planners write pass."""
+    from lean_local import BATCH_ATTACKS
+    from physverify import lean_backend as lb
+    sent = []
+    monkeypatch.setattr(lb, "_run", lambda src, timeout: sent.append(src) or (False, "not run"))
+    for name, (proof1, stmt2, proof2, _) in BATCH_ATTACKS.items():
+        assert "sanitizer" in lb.check("True", proof1).log, name
+        out = lb.check_batch([("t1", "True", proof1), ("t2", stmt2, "trivial")])
+        assert not out["t1"].ok and "sanitizer" in out["t1"].log, name
+        assert "theorem t1" not in sent[-1] and "theorem t2" in sent[-1], name
+    assert len(sent) == len(BATCH_ATTACKS)
+    for word in ("macro_rules", "infixl", "infixr", "notation3", "elab_rules", "local", "scoped", "theorem", "lemma",
+                 "namespace", "section", "end", "open", "def", "variable", "include", "universe", "export"):
+        assert lb._DENY.search(f"trivial\n{word} x"), word
+    for honest in ("nlinarith [sq_nonneg (x - y), h.le, mul_pos ha hb]", "intro x hx\npositivity",
+                   "simp only [foo_def, defn, Nat.sub_self] at h ⊢", "constructor <;> norm_num",
+                   "rw [show (2:ℝ) = 1 + 1 from by norm_num]\nlinear_combination 2 * h1 - h2", "unfold TVD\ndecide",
+                   "refine ⟨fun h => ?_, fun h => ?_⟩\nexact h.elim", "field_simp\nring", "ext x\nsimp [endpoint, opening]"):
+        assert not lb._DENY.search(honest), honest
+
+
 def test_interval_planner_finds_no_certificate_for_true_kepler():
     th = load_theory(T / "newton-gravity.json")
     evs = [load_evidence(p) for p in sorted(D.glob("kepler-*.json"))]

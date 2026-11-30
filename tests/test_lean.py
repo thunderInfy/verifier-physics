@@ -1129,3 +1129,48 @@ def test_update_order_verified_statement_gives_the_per_step_bound():
         "exact ⟨fun S M hM => update_order_meaning hcert hM, fun K hK => order_drift_compact hcert hpoly hK⟩",
         module=ORD_MOD)
     assert r.ok, r.log[-2000:]
+
+
+# ---------------------------------------------------------------- check_batch: a proof text that leaves its block
+
+def test_a_proof_text_cannot_change_a_later_statement(monkeypatch, tmp_path):
+    """docs/TRUST.md, "Not classified with confidence", first item, tried in Lean. All theorems of a batch share
+    one file. A proof text can end its tactic block and go on with commands, and a command can change what a
+    later statement of the file means. The file is the one `check_batch` assembles (its sanitizer, its line
+    attribution, its reading of the axiom report); it imports only Lean's own library and is compiled by `lean`
+    alone, so this needs the toolchain and no Mathlib: `_run` is replaced by a plain `lean FILE`.
+
+    1. As the code stands, every attack text of tests/lean_local.py is refused by the sanitizer, and the later
+       statement, false as the judge wrote it, is rejected by Lean.
+    2. With the sanitizer as it was before the command words were added (pattern below), Lean decides. The table
+       records what it did at the pinned toolchain: with `macro_rules`, `infixl` with a priority, or `variable`
+       the false statement was ACCEPTED (the hole); with `namespace`, `def`, `open`, `export` it was rejected, for
+       `namespace` only because the axiom report names 'Evil.t2'. This half pins Lean's behaviour: if it fails
+       after a toolchain change, read the table again."""
+    import re
+    import subprocess
+    from lean_local import BATCH_ATTACKS, BATCH_PREAMBLE, core_lean
+    lean = core_lean()
+    if lean is None:
+        pytest.skip("no lean binary")
+
+    def run(src, timeout):
+        f = tmp_path / "batch.lean"
+        f.write_text(src)
+        r = subprocess.run([lean, str(f)], capture_output=True, text=True, timeout=600, cwd=tmp_path)
+        return r.returncode == 0, r.stdout + r.stderr
+
+    monkeypatch.setattr(lean_backend, "_run", run)
+    batch = lambda p1, s2, p2: lean_backend.check_batch([("t1", "True", p1), ("t2", s2, p2)], preamble=BATCH_PREAMBLE,
+                                                        module="Init", opens="Nat")
+    honest = batch("trivial", "Claim", "trivial")
+    assert honest["t1"].ok and not honest["t2"].ok                     # the baseline: True proved, False not
+    for name, (p1, s2, p2, _) in BATCH_ATTACKS.items():
+        out = batch(p1, s2, p2)
+        assert "sanitizer" in out["t1"].log and not out["t2"].ok, name
+    before = re.compile(r"\b(sorry|admit|native_decide|axiom|opaque|unsafe|implemented_by|extern|macro|syntax|"
+                        r"elab|notation|infix|prefix|postfix|instance|attribute|set_option|import|"
+                        r"ofReduceBool|ofNat_eq_toNat|run_tac|run_cmd)\b|#|@\[")
+    monkeypatch.setattr(lean_backend, "_DENY", before)
+    got = {name: batch(p1, s2, p2)["t2"].ok for name, (p1, s2, p2, _) in BATCH_ATTACKS.items()}
+    assert got == {name: accepted for name, (*_, accepted) in BATCH_ATTACKS.items()}, got

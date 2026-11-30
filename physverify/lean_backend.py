@@ -22,11 +22,20 @@ MODE = os.environ.get("PHYSVERIFY_LEAN", "local")
 STD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 THM = "physverify_certificate"
 
-# Planner text may not touch the environment, only prove the goal.
+# Planner text may not touch the environment, only prove the goal. A proof text can end its own tactic block and
+# go on with commands: tried in Lean (tests/test_lean.py::test_a_proof_text_cannot_change_a_later_statement), a
+# `macro_rules`, an `infixl` with a priority, or a `variable` with `include` after the first theorem of a batch
+# makes Lean accept a later statement of the same file that is false as the judge wrote it. So the words that
+# begin a command or change what later text means are refused too, and macro, syntax, elab, notation, infix,
+# prefix, postfix with whatever follows them in the word (macro_rules, infixl, notation3). A deny-list, not an
+# allow-list: it refuses what we thought of and tried.
+_COMMANDS = ("namespace|section|end|open|export|universe|variable|include|omit|def|theorem|lemma|abbrev|example|"
+             "structure|inductive|class|mutual|private|protected|noncomputable|local|scoped|deriving|initialize|"
+             "alias|binder_predicate|unif_hint")
 _DENY = re.compile(
-    r"\b(sorry|admit|native_decide|axiom|opaque|unsafe|implemented_by|extern|macro|syntax|"
-    r"elab|notation|infix|prefix|postfix|instance|attribute|set_option|import|"
-    r"ofReduceBool|ofNat_eq_toNat|run_tac|run_cmd)\b|#|@\[")
+    r"\b(sorry|admit|native_decide|axiom|opaque|unsafe|implemented_by|extern|instance|attribute|set_option|import|"
+    r"ofReduceBool|ofNat_eq_toNat|run_tac|run_cmd|" + _COMMANDS + r")\b"
+    r"|\b(macro|syntax|elab|notation|infix|prefix|postfix|declare_|builtin_|run_)\w*|#|@\[")
 
 
 @dataclass
