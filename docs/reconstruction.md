@@ -2,6 +2,7 @@
 
 Run: `uv run python -m physverify.reconstruction` (bench `benchmark/reconstruction/`). Every verdict here is
 exact Python (`Fraction` arithmetic); what Lean adds is stated per kind.
+The fields of a spec, its formulas and the keys of each claim: [reconstruction-spec-format.md](reconstruction-spec-format.md).
 
 ## `reconstruction_order_p` (`physverify/reconstruction.py`)
 
