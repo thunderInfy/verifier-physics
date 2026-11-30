@@ -2717,8 +2717,15 @@ def test_the_fault_of_the_empty_set_is_counted_from_the_sweep():
     assert t["of these, not an empty list"] == "0"
     assert int(t["their keys where an empty list has a meaning"]) + int(t["their keys where a refusal is missing"]) == int(t["their keys"])
     assert set(pn.EMPTY_LIST_HAS_A_MEANING) <= set(table["list_keys"])
-    assert f"does not refuse {t['inputs the runner does not refuse']} inputs, all of them an empty list" in family
-    assert f"for {t['their keys where a refusal is missing']} of the {t['their keys']} keys" in family
+    # the row words this part as the table stood on the day it was written, and the table may be written again
+    # with more refusals: the paper's sentence has every number by key, and of the row we ask only that it prints
+    # the table's count of refused inputs or of inputs not refused
+    assert re.search(rf"\b({t['inputs the runner refuses']}|{t['inputs the runner does not refuse']}) inputs\b", family)
+    free = [i for i in table["inputs"] if not i["refused_by_validation"]]
+    assert (str(len(free)), str(len({i["key"] for i in free}))) == (t["inputs the runner does not refuse"], t["their keys"])
+    assert all(i["type"] == "list" and i["value"] == [] for i in free)
+    assert all(i["refused_by_validation"] for i in table["inputs"] if i["type"] in ("range", "bound"))
+    assert t["their keys where an empty list has a meaning"] == str(len({i["key"] for i in free} & set(pn.EMPTY_LIST_HAS_A_MEANING)))
     # the scan, as the row states it
     assert (f"0 of the {t['scan: values']} values of the {t['scan: keys']} swept keys in the {t['scan: files']} committed "
             "JSON and JSON-lines files outside `benchmark/outside_v3/` and `benchmark/outside_v4/`") in family
@@ -2730,6 +2737,11 @@ def test_the_fault_of_the_empty_set_is_counted_from_the_sweep():
                       ("emptyset.spellings.open", "spellings open on main"),
                       ("emptyset.spellings.sweep", "spellings found by the sweep"),
                       ("emptyset.refused.wrong", "wrong inputs the runner refuses"),
+                      ("emptyset.refused", "inputs the runner refuses"),
+                      ("emptyset.unrefused", "inputs the runner does not refuse"),
+                      ("emptyset.unrefused.keys", "their keys"),
+                      ("emptyset.unrefused.meaning", "their keys where an empty list has a meaning"),
+                      ("emptyset.unrefused.missing", "their keys where a refusal is missing"),
                       ("emptyset.scan.files", "scan: files"), ("emptyset.pin", "pin")):
         assert pn.NUMBERS[key] == ("empty_set_fault", name), key
     body = _body()
@@ -2769,7 +2781,12 @@ def test_the_fault_of_the_empty_set_is_counted_from_the_sweep():
                  "main and at the pin",
                  "whose text is part of the key of the stored Lean measurement, and the fix is scheduled with the next "
                  "measurement",
-                 "It refuses all \\rn{emptyset.refused.wrong} wrong inputs and every range and bound input of the sweep",
+                 "It refuses all \\rn{emptyset.refused.wrong} wrong inputs and every range and bound input of the sweep: "
+                 "\\rn{emptyset.refused} of the \\rn{emptyset.inputs} swept inputs. The other \\rn{emptyset.unrefused} are "
+                 "each an empty list, at \\rn{emptyset.unrefused.keys} keys. At \\rn{emptyset.unrefused.meaning} of these "
+                 "keys an empty list has a meaning",
+                 "the number of these keys at which a refusal would be right and is missing is "
+                 "\\rn{emptyset.unrefused.missing}.",
                  "so of the verdicts of outside set 3 the scan says nothing",
                  "It does not show that no other vacuous \\V{} exists: a set can be empty for a reason no single key "
                  "shows, two conditions that exclude each other for instance. Tested, not proven."):

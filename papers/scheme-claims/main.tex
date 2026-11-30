@@ -2609,12 +2609,12 @@ measurement, and the fix is scheduled with the next measurement. Each of the \rn
 subject of a test marked as a strict expected failure, so no fix lands
 unseen.\repro{tests/test_empty_set_sweep.py::test_a_claim_over_an_empty_set_is_not_verified} The program that
 scores the later readings validates a spec before any check. It refuses all \rn{emptyset.refused.wrong} wrong
-inputs and every range and bound input of the sweep, \rn{emptyset.refused} of the \rn{emptyset.inputs}; it does
-not refuse \rn{emptyset.unrefused}, each an empty list, at \rn{emptyset.unrefused.keys} keys. At
+inputs and every range and bound input of the sweep: \rn{emptyset.refused} of the \rn{emptyset.inputs} swept
+inputs. The other \rn{emptyset.unrefused} are each an empty list, at \rn{emptyset.unrefused.keys} keys. At
 \rn{emptyset.unrefused.meaning} of these keys an empty list has a meaning (no condition, or no named family: the
-default or a larger class); at \rn{emptyset.unrefused.missing} a refusal would be right and is missing (a study
-without a case, a search without data). None of these inputs reads \V{} through the
-list.\repro{tests/test_empty_set_sweep.py::test_an_input_the_runner_does_not_refuse_reads_verified_only_as_its_carrier_does}
+default or a larger class), and a refusal would be wrong; the number of these keys at which a refusal would be
+right and is missing is \rn{emptyset.unrefused.missing}. None of the inputs that are not refused reads \V{}
+through the list.\repro{tests/test_empty_set_sweep.py::test_an_input_the_runner_does_not_refuse_reads_verified_only_as_its_carrier_does}
 
 What does not depend on the fault, and what was not looked at. Of the \rn{emptyset.scan.values} values of the
 \rn{emptyset.scan.keys} swept keys in the \rn{emptyset.scan.files} committed JSON and JSON-lines files outside

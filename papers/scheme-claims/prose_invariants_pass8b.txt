@@ -130,14 +130,14 @@
     +2026 (x2)   [5 after, 3 before]
     +11 (x2)   [5 after, 3 before]
     +30 (x2)   [4 after, 2 before]
-  labels: 183 -> 196 tokens
+  labels: 183 -> 197 tokens
     +lean   [51 after, 50 before]
-    +wrong (x6)   [27 after, 21 before]
+    +wrong (x7)   [28 after, 21 before]
     +decides   [3 after, 2 before]
     +proven   [6 after, 5 before]
     +true (x3)   [11 after, 8 before]
     +tested   [3 after, 2 before]
-  bounds: 172 -> 211 tokens
+  bounds: 172 -> 209 tokens
     +each (x3)   [17 after, 14 before]
     +no (x9)   [34 after, 25 before]
     +every (x6)   [35 after, 29 before]
@@ -146,7 +146,7 @@
     +all   [9 after, 8 before]
     +any (x2)   [8 after, 6 before]
     +none (x2)   [7 after, 5 before]
-    +without (x3)   [5 after, 2 before]
+    +without   [3 after, 2 before]
 
 # summary
 sections compared: 42
