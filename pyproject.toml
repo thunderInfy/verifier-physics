@@ -11,7 +11,11 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest>=8"]
+dev = [
+    "cvc5>=1.4.2",
+    "pytest>=8",
+    "z3-solver>=5.4.1.0",
+]
 
 [build-system]
 requires = ["hatchling"]
