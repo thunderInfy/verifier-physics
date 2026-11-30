@@ -2680,7 +2680,9 @@ FAULTS_MD = ROOT / "docs" / "FAULTS.md"
 # Every row of the table of docs/FAULTS.md, by its date and the words its second cell starts with, and what this
 # paper does with it. The classes are ours, read from the row's own cells. "told": one of the numbered faults of
 # the trust section. "other part": a wrong verdict or headline of another part of the verifier, which the paper
-# does not tell. A row added to the document is in no class, and `known_faults` then raises.
+# does not tell. "not told yet": a wrong VERIFIED of the checking itself that the paper's text does not tell yet;
+# it is in `faults.rows` and in no other key. A row added to the document is in no class, and `known_faults` then
+# raises.
 FAULT_ROWS = (
     ("2026-11-26", "The Lean statement for `el_equations`", "other part"),
     ("2026-11-26", "Lean's total functions", "other part"),
@@ -2702,6 +2704,8 @@ FAULT_ROWS = (
     ("2026-11-30", "The FTCS paragraph said", "documentation"),
     ("2026-11-30", "In a batch file (`lean_backend.check_batch`)", "told: Lean path"),
     ("2026-11-30", "The amplification form of `stated_identity`", "told: scheme checks"),
+    ("2026-11-30", "The scheme checker does not refuse `claims.positive_cfl`", "not told yet"),
+    ("2026-11-30", "The cell-average checker took `reconstruction.hypotheses`", "not told yet"),
 )
 
 

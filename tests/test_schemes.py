@@ -839,3 +839,33 @@ def test_ftcs_study_can_miss_the_instability():
     assert st["order/combined"] == convergence.NOT_REFUTED and st["von_neumann"] == checks.REFUTED
     v = {x["claim"]: x["verdict"] for x in rep["claims"]}
     assert v["converges_order_p"] == C.NOT_REFUTED and v["von_neumann_stable_under_cfl"] == C.REFUTED
+
+
+@pytest.mark.xfail(strict=True, reason=(
+    "docs/FAULTS.md, 2026-11-30: claims.positive_cfl with lo > hi is not refused and positive_under_cfl can read "
+    "VERIFIED. Not fixed: the code is under physverify/schemes, a key path of the measured Lean store, so the fix "
+    "is scheduled with the next real Lean measurement. Remove this mark in the commit that fixes it."))
+def test_a_positive_cfl_range_with_lo_above_hi_is_not_verified():
+    """First-order upwind is positive exactly for nu in [0, 1]. Written with the bounds exchanged, the range is
+    empty and the claim says nothing: the checker must not answer VERIFIED. (von_neumann_cfl and tvd_cfl written
+    that way give UNKNOWN, "empty CFL range": the next test.)"""
+    spec = {"name": "upwind, positive_cfl with lo > hi", "pde": {"flux": "a*u"}, "params": {"a": "1"},
+            "scheme": {"numerical_flux": "a*uL"}, "named_claims": ["positive_under_cfl"],
+            "claims": {"positive_cfl": ["1", "0"]}}
+    rep = check(spec)
+    row = next(r for r in rep["checks"] if r["check"] == "positivity")
+    verdict = next(v for v in rep["claims"] if v["claim"] == "positive_under_cfl")
+    assert row["status"] != checks.VERIFIED and verdict["verdict"] != C.VERIFIED, (row["status"], verdict["verdict"])
+
+
+def test_a_von_neumann_range_with_lo_above_hi_is_unknown():
+    """What von_neumann_cfl answers to exchanged bounds: UNKNOWN, "empty CFL range". (tvd_cfl written that way
+    gives the same row from the TVD check of linear schemes, and `tvd_under_cfl` on this spec raises ValueError
+    "empty interval" from the increment-form check: an error, not a verdict, and not pinned here.)"""
+    spec = {"name": "upwind, exchanged bounds", "pde": {"flux": "a*u"}, "params": {"a": "1"},
+            "scheme": {"numerical_flux": "a*uL"}, "named_claims": ["von_neumann_stable_under_cfl"],
+            "claims": {"von_neumann_cfl": ["1", "0"]}}
+    rep = check(spec)
+    assert [v["verdict"] for v in rep["claims"]] == [C.UNKNOWN], rep["claims"]
+    row = next(r for r in rep["checks"] if r["check"] == "von_neumann")
+    assert row["status"] == checks.UNKNOWN and "empty CFL range" in str(row), row
