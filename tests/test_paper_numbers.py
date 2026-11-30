@@ -1316,7 +1316,7 @@ def test_quantifier_rule_numbers_are_the_stored_measurement():
 
 
 def test_trust_size_keys_are_the_total_row_of_trust_md():
-    """The trust table's clause "71% of the package (9,893 of 14,015 lines) is trusted by the count in
+    """The trust table's clause "71% of the package (9,895 of 14,017 lines) is trusted by the count in
     docs/TRUST.md" is three generated keys read from the "total" row of that document's Size table. They equal
     the file: the row itself, the line count of the paragraph above the table and the percentage of the sentence
     below it. Nothing recounts the package here; the count is the document's."""
@@ -1327,7 +1327,7 @@ def test_trust_size_keys_are_the_total_row_of_trust_md():
     assert row in text.split("\n## Size\n")[1].split("\n## ")[0]
     assert int(out["lines trusted"]) + int(out["lines untrusted"]) == int(out["lines"]) == int(out["lines the document states"])
     assert out["trusted percent"] == out["percent the document states"]
-    assert [pn._value(f"trust.size.{k}", out) for k in ("percent", "trusted", "lines")] == ["71", "9\\,893", "14\\,015"]
+    assert [pn._value(f"trust.size.{k}", out) for k in ("percent", "trusted", "lines")] == ["71", "9\\,895", "14\\,017"]
     body = " ".join(_tex_sources()["main.tex"].split())
     assert ("\\rn{trust.size.percent}\\% of the package (\\rn{trust.size.trusted} of \\rn{trust.size.lines} lines) is "
             "trusted by the count in \\code{docs/TRUST.md}.") in body[:body.index("\\appendix")]

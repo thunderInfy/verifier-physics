@@ -128,3 +128,22 @@ def test_mutation_command_counts_mismatches_and_sets_the_exit_code(tmp_path, cap
     assert run("agrees", expect="REFUTED") == (0, "0 not as expected, 0 unsure expectations differ")
     assert run("differs", expect="VERIFIED") == (1, "1 not as expected, 0 unsure expectations differ")
     assert run("unsure", expect="VERIFIED", confidence="unsure") == (0, "0 not as expected, 1 unsure expectations differ")
+
+
+def test_an_empty_list_of_hypotheses_is_a_bad_spec_not_a_verdict():
+    """A fault found on 2026-11-30 while the spec format was being written down (docs/FAULTS.md): with
+    `hypotheses` an empty list the claim read VERIFIED for any range of lam (tried: [0, 100], where first-order
+    upwind leaves [m, M] for lam > 1). With no hypothesis nothing is assumed of the data, so the spec states no
+    claim of this kind: the answer is UNKNOWN, bad spec, as for other malformed input. Asked through the layer's
+    entry point (reconstruction.check) and the checker's own, for two ranges."""
+    rec = {"degree": 0, "values": {"u0": [0, "avg"], "um1": [-1, "avg"]}, "update": "u0 - lam*(u0 - um1)",
+           "hypotheses": []}
+    for lam in (["0", "100"], ["0", "1"]):
+        spec = {"reconstruction": rec, "claims": [{"claim": "cell_average_max_principle", "lam": lam}]}
+        for mod in (reconstruction, CA):
+            assert mod.check(spec)["claims"] == [{"claim": "cell_average_max_principle", "verdict": "UNKNOWN",
+                                                  "reason": "bad spec: hypotheses is a non-empty list"}], (mod, lam)
+    # the same spec with its two hypotheses is decided: true up to lam = 1, refuted beyond
+    full = dict(rec, hypotheses=["u0", "um1"])
+    assert CA.check_claim(full, {"claim": "cell_average_max_principle", "lam": ["0", "1"]})["verdict"] == "VERIFIED"
+    assert CA.check_claim(full, {"claim": "cell_average_max_principle", "lam": ["0", "100"]})["verdict"] == "REFUTED"

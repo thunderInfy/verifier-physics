@@ -49,17 +49,17 @@ Three kinds of U appear in the last column:
 
 Counting rule: lines that are not blank, not a comment and not part of a docstring, attributed to the top-level
 function or class they sit in; module-level statements (imports, constants, tables) are the file's "(module level)"
-row. 63 files, 1,002 top-level functions and classes, 14,015 lines.
+row. 63 files, 1,002 top-level functions and classes, 14,017 lines.
 
 | target | functions | lines T | lines U |
 |---|---|---|---|
 | kernel | 517 | 7,480 | 12 (one replay function that no verdict path calls yet) |
 | domain | 37 | 812 | 9 |
-| io | 58 | 837 | 21 |
+| io | 58 | 839 | 21 |
 | utils | 108 | 739 | 283 |
 | services | 252 | 0 | 3,393 |
 | cli | 30 | 25 (bench plumbing, bench tables only) | 404 |
-| total | 1,002 | 9,893 | 4,122 |
+| total | 1,002 | 9,895 | 4,122 |
 
 So 71% of the package is trusted today, and kernel/ would hold 7,492 lines (53%). Most of the kernel is the exact
 Python checkers: a verdict labelled `exact` that Lean has not replayed rests on them, and a verdict Lean has
@@ -78,7 +78,8 @@ On main just before `schemes/replay.py`, the same rule gives 9,818 trusted of 13
 the quantifier rule, whose ten new functions were not in the table. With the replay: 9,846 of 13,891 (71%).
 With its second step: 9,893 of 14,015 (71%). That count also takes in `claimkinds_readme.py` (42 lines, cli, U),
 a file added after the count before it and missing from the table until now, so the sentence "every function is
-in the table" was false in between.
+in the table" was false in between. With the two lines of `cellaverage.parse_spec` that refuse an empty list of
+hypotheses ([FAULTS.md](FAULTS.md)): 9,895 of 14,017 (71%).
 
 What the replay changed in this count, and what it did not. The untrusted lines rose by 337: the searches that
 are U now, as functions that moved from T or as loops split out of their checks. The trusted total did not

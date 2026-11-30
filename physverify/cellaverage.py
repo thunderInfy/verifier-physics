@@ -210,6 +210,8 @@ def parse_spec(rec: dict) -> dict:
     upd = linear_form(parse(rec["update"]), set(values))
     if None in upd:
         raise ValueError("the update has a constant term")
+    if not rec["hypotheses"]:  # with no hypothesis the claim would be about no data at all, and `solve` finds
+        raise ValueError("hypotheses is a non-empty list")  # the update "in the span" of nothing (docs/FAULTS.md)
     hyps = []
     for h in rec["hypotheses"]:
         f = linear_form(parse(h), set(values))
