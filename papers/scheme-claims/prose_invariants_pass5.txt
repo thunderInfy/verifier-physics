@@ -1,0 +1,733 @@
+# prose invariants: BEFORE -> AFTER
+
+== abstract
+  note: From notes of an outside reader. (a) The word of the title has its limit where it is first used: in which sense the checker is certifying (a counterexample, an identity that a second program can check) and where not yet. (b) 'a counterexample that anyone can replay' became what is true today: our code does not re-evaluate it apart from the function that found it, and an empirical refutation has no such witness. (d) 'decides N of M readings correctly' became 'the verdict agrees with the expected value we wrote', with the limit that the repository does not show the values were fixed first. (e) The three caveats of the Lean number follow it in the next sentence. 'reading' and 'last-bit tests' have a clause each; 'padded' became 'widened outward'.
+  labels: 22 -> 25 tokens
+    -decides   [1 before, 0 after]
+    -correctly   [1 before, 0 after]
+    -wrongly   [1 before, 0 after]
+    +exact   [4 after, 3 before]
+    +refutation   [2 after, 1 before]
+    +tested   [2 after, 1 before]
+    +lean (x2)   [3 after, 1 before]
+    +proven   [2 after, 1 before]
+  bounds: 16 -> 19 tokens
+    -every   [2 before, 1 after]
+    +not (x2)   [6 after, 4 before]
+    +no (x2)   [3 after, 1 before]
+
+== sec:intro
+  note: (g) 'Such statements can often be certified' became what was shown: on our own sentences, with the count, and none of the outside sentences as printed. (c) The judge has its size (two new keys, counted by the rule of docs/TRUST.md) and 'tested, not proven' in place of 'small'. The narrowing rule is stated in one sentence among the words of the results, before the first number that needs it; a named claim is defined beside a claim kind. One sentence says who wrote and who read this text. The introduction keeps the headline and the zero: the paragraph that repeated the results set by set, the in-sample number and the funnel figure left it (the paragraph and the number to app:outside, the figure to sec:outside). The contributions lost a repeated count.
+  rn: 35 -> 25 tokens
+    -\rn{dev.items}   [2 before, 1 after]
+    -\rn{heldout.clean.items}   [3 before, 2 after]
+    -\rn{v2.clean.items}   [3 before, 2 after]
+    -\rn{v3.items}   [3 before, 2 after]
+    -\repro{paper_numbers.py::funnel}   [1 before, 0 after]
+    -\rn{heldout.clean.stated}   [1 before, 0 after]
+    -\rn{v2.clean.stated}   [1 before, 0 after]
+    -\rn{v3.new.stated}   [1 before, 0 after]
+    -\rn{heldout.all.decided}   [1 before, 0 after]
+    -\rn{v2.clean.decided}   [1 before, 0 after]
+    -\rn{v3.instance.decidedreadings}   [1 before, 0 after]
+    -\rn{dev.decided}   [1 before, 0 after]
+    -\rn{dev.readings}   [1 before, 0 after]
+    -\rn{dev.first.stated}   [1 before, 0 after]
+    -\rn{lean.pin.accepted}   [1 before, 0 after]
+    -\rn{lean.pin.theorems}   [1 before, 0 after]
+    +\rn{bench.match}   [1 after, 0 before]
+    +\rn{bench.scored}   [1 after, 0 before]
+    +\rn{blind.sentences}   [3 after, 2 before]
+    +\rn{judge.lines}   [1 after, 0 before]
+    +\rn{judge.functions}   [1 after, 0 before]
+    +\repro{paper_numbers.py::judge_size}   [1 after, 0 before]
+  refs: 18 -> 19 tokens
+    -\ref{sec:v2}   [1 before, 0 after]
+    -\label{fig:funnel}   [1 before, 0 after]
+    +\ref{tab:trust}   [2 after, 1 before]
+    +\ref{tab:families}   [1 after, 0 before]
+    +\ref{sec:results}   [1 after, 0 before]
+  macros: 8 -> 10 tokens
+    +\R   [4 after, 3 before]
+    +\V   [6 after, 5 before]
+  numbers: 10 -> 1 tokens
+    -1 (x2)   [3 before, 1 after]
+    -2 (x4)   [4 before, 0 after]
+    -3 (x3)   [3 before, 0 after]
+  labels: 71 -> 57 tokens
+    -decided (x2)   [6 before, 4 after]
+    -verify   [2 before, 1 after]
+    -clean   [4 before, 3 after]
+    -tuned (x2)   [3 before, 1 after]
+    -decides   [2 before, 1 after]
+    -refute   [2 before, 1 after]
+    -held-out (x2)   [2 before, 0 after]
+    -false   [2 before, 1 after]
+    -narrowed   [1 before, 0 after]
+    -true   [1 before, 0 after]
+    -post-hoc   [1 before, 0 after]
+    -measures   [1 before, 0 after]
+    -in-sample   [1 before, 0 after]
+    -wrongly   [1 before, 0 after]
+    +tested   [2 after, 1 before]
+    +proven   [1 after, 0 before]
+    +certificates   [2 after, 1 before]
+  bounds: 49 -> 48 tokens
+    -never   [5 before, 4 after]
+    -each   [6 before, 5 after]
+    -most   [1 before, 0 after]
+    -cannot   [1 before, 0 after]
+    -except   [1 before, 0 after]
+    +only   [5 after, 4 before]
+    +not (x2)   [9 after, 7 before]
+    +some   [2 after, 1 before]
+
+== sec:example
+  note: Defined at first use: consistent, entropy solution, weak solutions, the CFL box, the paper's generator. The second (pencil) counterexample and the figure of the family went to app:example; a clause and a reference stay. The label list is the new table's (tab:verdictwords). (f) The entropy-solution verdict says what it rests on: a theorem we have not formalised and a cover of cells that nothing certifies; 'within that row's scope' is gone.
+  rn: 17 -> 14 tokens
+    -\rn{rusanov.hand.cfl}   [1 before, 0 after]
+    -\rn{rusanov.hand.before}   [1 before, 0 after]
+    -\rn{rusanov.hand.after}   [1 before, 0 after]
+  refs: 16 -> 15 tokens
+    -\eqref{eq:update}   [1 before, 0 after]
+    -\label{fig:rusanovsharp}   [1 before, 0 after]
+    +\ref{tab:verdictwords}   [1 after, 0 before]
+  math: 72 -> 65 tokens
+    -$\le1$   [3 before, 2 after]
+    -$(u_{i-1},u_i,u_{i+1})$   [2 before, 1 after]
+    -$u_{i-1}\geu_i\geu_{i+1}\ge0$   [2 before, 1 after]
+    -$\lambda=9/10$   [1 before, 0 after]
+    -$(1,1,-\tfrac{9}{10})$   [1 before, 0 after]
+    -$(1,\tfrac{101}{100},-\tfrac{9}{10})$   [1 before, 0 after]
+    -$w_i=c$   [2 before, 1 after]
+    -$w_{i\pm1}=-c$   [2 before, 1 after]
+    -$1-3c$   [2 before, 1 after]
+    +$F(u,u)=f(u)$   [1 after, 0 before]
+    +$\lambda|u_j|\le1$   [2 after, 1 before]
+  macros: 10 -> 11 tokens
+    +\V   [3 after, 2 before]
+  labels: 25 -> 20 tokens
+    -exact   [5 before, 4 after]
+    -proven (x2)   [3 before, 1 after]
+    -lean (x2)   [4 before, 2 after]
+    -empirical   [1 before, 0 after]
+    -verified   [1 before, 0 after]
+    +premise   [2 after, 1 before]
+    +certifies   [1 after, 0 before]
+  bounds: 26 -> 27 tokens
+    -no   [2 before, 1 after]
+    +not   [6 after, 5 before]
+    +nothing   [1 after, 0 before]
+
+== sec:readings
+  note: Flux form defined; C12's three items shorter, and one sentence says that our benchmark scores each reading by itself (no verdict on the sentence). New: the list of what the checker can be asked (a generated table of the claim kinds by family, checked against the registry) with three outside sentences that could not be stated (quoted from the item files, with the primary reason), and a paragraph on how a claim about every scheme of a class is decided (new tests for each).
+  rn: 1 -> 7 tokens
+    +\rn{families.kinds}   [1 after, 0 before]
+    +\rn{families.other}   [1 after, 0 before]
+    +\repro{tests/test_paper_numbers.py::test_claim_families_and_unstatable_sentences_are_the_records}   [1 after, 0 before]
+    +\rn{blind.unstated}   [1 after, 0 before]
+    +\rn{blind.sentences}   [1 after, 0 before]
+    +\repro{tests/test_paper_numbers.py::test_class_kinds_are_decided_through_a_class_theorem}   [1 after, 0 before]
+  refs: 6 -> 11 tokens
+    +\eqref{eq:update}   [1 after, 0 before]
+    +\ref{tab:families}   [1 after, 0 before]
+    +\ref{app:glossary}   [1 after, 0 before]
+    +\label{tab:families}   [1 after, 0 before]
+    +\cite{harten1983}   [1 after, 0 before]
+  opaque: 0 -> 2 tokens
+    +tabularx:d2a76b1b90d2f1d1   [1 after, 0 before]
+    +tabularx:b067f3d20a68ac16   [1 after, 0 before]
+  macros: 6 -> 7 tokens
+    +\U   [2 after, 1 before]
+  labels: 10 -> 18 tokens
+    -proof   [1 before, 0 after]
+    +exact (x2)   [3 after, 1 before]
+    +blind (x3)   [3 after, 0 before]
+    +verifies   [1 after, 0 before]
+    +proved   [1 after, 0 before]
+    +lean   [1 after, 0 before]
+    +refutes   [1 after, 0 before]
+  bounds: 11 -> 23 tokens
+    +each (x2)   [4 after, 2 before]
+    +no   [3 after, 2 before]
+    +only (x2)   [5 after, 3 before]
+    +every (x3)   [4 after, 1 before]
+    +not   [2 after, 1 before]
+    +cannot   [1 after, 0 before]
+    +most   [1 after, 0 before]
+    +at most   [1 after, 0 before]
+
+== sec:judge
+  note: The example of a failed sufficient check keeps its moral and defines what it needs in a clause each (the test, the rarefaction study, time left continuous); the state at which the test fails and what the fix is went to app:judge. The verdict words are one generated table (tab:verdictwords), which replaces the sentences that defined INCONSISTENT, NOT_REFUTED and UNKNOWN one by one; 'decisive verdict' and 'gap' are defined there.
+  rn: 5 -> 6 tokens
+    +\repro{tests/test_paper_numbers.py::test_verdict_words_table_is_what_the_judge_does}   [1 after, 0 before]
+  refs: 2 -> 5 tokens
+    +\ref{app:judge}   [2 after, 1 before]
+    +\ref{tab:verdictwords}   [1 after, 0 before]
+    +\label{tab:verdictwords}   [1 after, 0 before]
+  math: 4 -> 2 tokens
+    -$u^2/2$   [1 before, 0 after]
+    -$(u_L,u_R)=(-1,1)$   [1 before, 0 after]
+  opaque: 1 -> 2 tokens
+    +tabularx:f875bb9335ec84e1   [1 after, 0 before]
+  macros: 9 -> 11 tokens
+    -\U   [2 before, 1 after]
+    +\R   [2 after, 1 before]
+    +\RE   [2 after, 1 before]
+    +\V   [2 after, 1 before]
+  labels: 24 -> 25 tokens
+    -exactly   [2 before, 1 after]
+    -correct   [1 before, 0 after]
+    -proves   [3 before, 2 after]
+    -decides   [1 before, 0 after]
+    -necessary   [2 before, 1 after]
+    +sufficient   [3 after, 2 before]
+    +exact   [4 after, 3 before]
+    +proven   [1 after, 0 before]
+    +lean (x2)   [2 after, 0 before]
+    +proof   [1 after, 0 before]
+  bounds: 16 -> 15 tokens
+    -both   [2 before, 1 after]
+    -never   [1 before, 0 after]
+    -no (x2)   [2 before, 0 after]
+    +only (x2)   [4 after, 2 before]
+    +every   [1 after, 0 before]
+
+== sec:certs
+  note: (b) 'Every refutation returns a witness that a separate program can replay' became: could replay; today the function that finds it also evaluates it and only Lean replays part; an empirical refutation has no such witness. 'Four kinds of certificate' now says that the Lean replay after them is not a fifth. Defined: minmod and superbee, Harten's lemma, the two other parts of the verifier, the two ways a proof can fail. The list of checks that are never replayed went to app:lean.
+  refs: 12 -> 15 tokens
+    +\ref{sec:trust}   [2 after, 1 before]
+    +\ref{app:lean}   [1 after, 0 before]
+    +\ref{tab:leanscope}   [1 after, 0 before]
+  macros: 1 -> 1 tokens
+    -\V   [1 before, 0 after]
+    +\RE   [1 after, 0 before]
+  labels: 35 -> 38 tokens
+    -proofs   [2 before, 1 after]
+    +exact (x2)   [8 after, 6 before]
+    +lean (x2)   [13 after, 11 before]
+  bounds: 23 -> 26 tokens
+    -not   [4 before, 3 after]
+    +only   [3 after, 2 before]
+    +no   [4 after, 3 before]
+    +never   [2 after, 1 before]
+    +nothing   [1 after, 0 before]
+
+== sec:outside
+  note: New, the main item of the pass: one sentence of the held-out half carried through every counting unit (a generated table and a generated quote, keys units.*, tests that pin them to the frozen files), then how readings map to fields and roll up, as arithmetic with generated keys and as the scorers' code has it. The funnel figure moved here from the introduction; its columns were split so that one column counts one thing in every row (decided on a special case, of these matching, wrong, decided as printed).
+  rn: 5 -> 22 tokens
+    +\rn{units.id}   [1 after, 0 before]
+    +\repro{tests/test_paper_numbers.py::test_units_table_is_the_frozen_record}   [1 after, 0 before]
+    +\rn{units.held.readings}   [1 after, 0 before]
+    +\rn{units.held.stated}   [1 after, 0 before]
+    +\rn{heldout.all.items} (x2)   [2 after, 0 before]
+    +\rn{units.held.both} (x2)   [2 after, 0 before]
+    +\rn{units.held.one} (x2)   [2 after, 0 before]
+    +\rn{units.held.fields}   [1 after, 0 before]
+    +\rn{units.held.allfields}   [1 after, 0 before]
+    +\rn{units.blind.partial}   [1 after, 0 before]
+    +\rn{units.blind.multi}   [1 after, 0 before]
+    +\rn{units.dev.multi}   [1 after, 0 before]
+    +\repro{tests/test_paper_numbers.py::test_readings_roll_up_to_fields_by_the_scorers_rule}   [1 after, 0 before]
+    +\repro{paper_numbers.py::funnel}   [1 after, 0 before]
+  refs: 2 -> 6 tokens
+    +\ref{tab:units}   [1 after, 0 before]
+    +\label{tab:units}   [1 after, 0 before]
+    +\ref{fig:funnel}   [1 after, 0 before]
+    +\label{fig:funnel}   [1 after, 0 before]
+  code: 0 -> 1 tokens
+    +\code{\rn{units.id}}   [1 after, 0 before]
+  math: 0 -> 5 tokens
+    +$2\cdot{}$ (x2)   [2 after, 0 before]
+    +${}+{}$   [1 after, 0 before]
+    +${}={}$ (x2)   [2 after, 0 before]
+  opaque: 0 -> 1 tokens
+    +tabularx:8dd08aa712710248   [1 after, 0 before]
+  macros: 0 -> 3 tokens
+    +\R   [1 after, 0 before]
+    +\U (x2)   [2 after, 0 before]
+  numbers: 1 -> 4 tokens
+    +1   [2 after, 1 before]
+    +3 (x2)   [2 after, 0 before]
+  labels: 6 -> 21 tokens
+    +false   [2 after, 1 before]
+    +unsure   [2 after, 1 before]
+    +frozen (x3)   [4 after, 1 before]
+    +held-out (x2)   [3 after, 1 before]
+    +blind (x2)   [2 after, 0 before]
+    +refuted   [1 after, 0 before]
+    +wrong (x2)   [2 after, 0 before]
+    +decided (x2)   [2 after, 0 before]
+    +secondary   [1 after, 0 before]
+  bounds: 9 -> 22 tokens
+    +each (x2)   [4 after, 2 before]
+    +every (x3)   [5 after, 2 before]
+    +not   [3 after, 2 before]
+    +all   [2 after, 1 before]
+    +only (x2)   [2 after, 0 before]
+    +both   [1 after, 0 before]
+    +at best   [1 after, 0 before]
+    +no (x2)   [2 after, 0 before]
+
+== sec:dev
+  note: The count sentence names one unit per count: readings with a decisive verdict, then fields that match and are wrong (a new key). The first rejected reading is shorter and the second is a clause; app:outside has both in full.
+  rn: 11 -> 12 tokens
+    +\rn{dev.fields.match}   [1 after, 0 before]
+  macros: 6 -> 5 tokens
+    -\V   [4 before, 3 after]
+  labels: 11 -> 9 tokens
+    -decides   [1 before, 0 after]
+    -false   [2 before, 1 after]
+  bounds: 6 -> 5 tokens
+    -every   [2 before, 1 after]
+    -not   [1 before, 0 after]
+    +each   [2 after, 1 before]
+
+== sec:heldout
+  note: One unit per count ('of their fields', 'of these fields'). New sentence, from the records: this half was scored again under the narrowing rule after the fact, its readings record no quantifier, and no field is decided as printed (a new key and a test). Three of the five gap reasons are left to app:outside, which had all five.
+  rn: 19 -> 18 tokens
+    -\rn{heldout.gaps.timestepping}   [1 before, 0 after]
+    -\rn{heldout.gaps.system}   [1 before, 0 after]
+    -\rn{heldout.gaps.multid}   [1 before, 0 after]
+    +\rn{heldout.all.printed}   [1 after, 0 before]
+    +\repro{tests/test_paper_numbers.py::test_funnel_agrees_with_the_text}   [1 after, 0 before]
+  macros: 2 -> 3 tokens
+    +\U   [2 after, 1 before]
+  numbers: 1 -> 2 tokens
+    +2   [1 after, 0 before]
+  labels: 12 -> 13 tokens
+    +decided   [4 after, 3 before]
+  bounds: 11 -> 13 tokens
+    +no   [1 after, 0 before]
+    +not   [2 after, 1 before]
+
+== sec:v2
+  note: Says which pin the score is read from and why there are two. The walk through the sentence of the reading error, with its table, moved to app:v2; the body tells the reading error in one paragraph (the units are now shown on another sentence, in sec:outside). The one sentence on printed statements that fail became a table of seven rows from the frozen records, each 'refuted under our reading', with its caption of what the rows are not.
+  rn: 20 -> 20 tokens
+    -\rn{example.location}   [1 before, 0 after]
+    -\rn{example.hypotheses}   [1 before, 0 after]
+    +\rn{printed.checker.blind}   [1 after, 0 before]
+    +\repro{tests/test_paper_numbers.py::test_printed_statements_table_is_the_frozen_record}   [1 after, 0 before]
+  refs: 8 -> 9 tokens
+    -\ref{sec:posthoc}   [1 before, 0 after]
+    -\ref{tab:example}   [1 before, 0 after]
+    -\label{tab:example}   [1 before, 0 after]
+    +\ref{app:v2}   [1 after, 0 before]
+    +\ref{tab:printed}   [1 after, 0 before]
+    +\ref{app:dev}   [1 after, 0 before]
+    +\label{tab:printed}   [1 after, 0 before]
+  code: 2 -> 1 tokens
+    -\code{same}   [1 before, 0 after]
+  math: 3 -> 0 tokens
+    -$s_i$   [1 before, 0 after]
+    -$c=1$   [1 before, 0 after]
+    -$(q_{i+1}-q_{i-1})/(2\Deltax)$   [1 before, 0 after]
+  opaque: 1 -> 1 tokens
+    -tabularx:c63f005c937945ec   [1 before, 0 after]
+    +tabularx:1a1faffc25d66786   [1 after, 0 before]
+  macros: 4 -> 3 tokens
+    -\V   [2 before, 1 after]
+    -\NEC   [1 before, 0 after]
+    +\R   [1 after, 0 before]
+  numbers: 3 -> 4 tokens
+    +2   [3 after, 2 before]
+  labels: 21 -> 28 tokens
+    -decided   [3 before, 2 after]
+    -wrong   [3 before, 2 after]
+    -false   [2 before, 1 after]
+    +blind (x2)   [3 after, 1 before]
+    +held-out (x2)   [2 after, 0 before]
+    +exact (x2)   [4 after, 2 before]
+    +refuted (x4)   [4 after, 0 before]
+  bounds: 23 -> 23 tokens
+    -both (x2)   [5 before, 3 after]
+    -without   [1 before, 0 after]
+    +every   [4 after, 3 before]
+    +no   [4 after, 3 before]
+    +never   [1 after, 0 before]
+
+== sec:posthoc
+  note: The paragraph on class kinds points to the Method, which now explains them, and lost the quoted example.
+  refs: 5 -> 6 tokens
+    +\ref{sec:readings}   [1 after, 0 before]
+  code: 1 -> 0 tokens
+    -\code{tvd\_monotone\_class}   [1 before, 0 after]
+  labels: 13 -> 12 tokens
+    -decides   [2 before, 1 after]
+  bounds: 18 -> 17 tokens
+    -every   [7 before, 6 after]
+
+== sec:v3
+  note: 'Quantifier kind' and 'soundness result' have a clause each. The sentence on the two stated readings says why one reading and not two is decided on a special case (the other leaves a part unformalised), and '(kernel-checked: 0 of 1)' is in words. The sensitivity rows are a reference.
+  rn: 33 -> 32 tokens
+    -\rn{v3.items}   [3 before, 2 after]
+  macros: 2 -> 3 tokens
+    +\U   [1 after, 0 before]
+  labels: 23 -> 24 tokens
+    -freeze   [2 before, 1 after]
+    -kernel-checked   [1 before, 0 after]
+    +decided   [5 after, 4 before]
+    +lean   [2 after, 1 before]
+    +kernel   [1 after, 0 before]
+  bounds: 17 -> 22 tokens
+    -none   [4 before, 3 after]
+    +both   [3 after, 2 before]
+    +every   [1 after, 0 before]
+    +some   [1 after, 0 before]
+    +not (x2)   [6 after, 4 before]
+    +nothing   [1 after, 0 before]
+
+== sec:policy
+  note: 'The files call a slot a field' is a footnote. Two of the four facts of round 2 stay (the smallest passing count, the breach); the reader's second look, the confound, the delivery check and round 1's note on slots not seen whole moved to app:policy word for word, with their tests; the body keeps one sentence on the latter.
+  rn: 25 -> 21 tokens
+    -\rn{policy.items}   [2 before, 1 after]
+    -\rn{policy.notwhole}   [1 before, 0 after]
+    -\rn{policy2.fewer}   [1 before, 0 after]
+    -\rn{policy2.delivery}   [1 before, 0 after]
+  refs: 2 -> 6 tokens
+    +\ref{app:policy} (x3)   [4 after, 1 before]
+    +\ref{tab:slots}   [1 after, 0 before]
+  numbers: 9 -> 7 tokens
+    -1   [4 before, 3 after]
+    -2   [4 before, 3 after]
+  bounds: 22 -> 13 tokens
+    -each (x3)   [4 before, 1 after]
+    -never   [2 before, 1 after]
+    -few   [1 before, 0 after]
+    -cannot   [1 before, 0 after]
+    -not (x2)   [6 before, 4 after]
+    -every   [1 before, 0 after]
+    -both   [2 before, 1 after]
+    +most   [1 after, 0 before]
+
+== sec:corrected
+  note: The second item (a shock-speed refutation without a shock) is in app:corrected in full, which was not changed; the section names it in a clause.
+  rn: 2 -> 1 tokens
+    -\repro{tests/test_fixed_jump.py::test_frozen_expansion_refutes_the_weak_limit_but_not_the_shock_speed}   [1 before, 0 after]
+  code: 1 -> 0 tokens
+    -\code{correct\_shock\_speed}   [1 before, 0 after]
+  math: 5 -> 3 tokens
+    -$u_L\midu_R$   [1 before, 0 after]
+    -$f(u_L)\nef(u_R)$   [1 before, 0 after]
+  labels: 10 -> 5 tokens
+    -wrong (x2)   [4 before, 2 after]
+    -refuted   [2 before, 1 after]
+    -exact   [1 before, 0 after]
+    -frozen   [1 before, 0 after]
+  bounds: 6 -> 2 tokens
+    -without   [1 before, 0 after]
+    -any   [1 before, 0 after]
+    -not   [1 before, 0 after]
+    -only   [1 before, 0 after]
+
+== sec:trust
+  note: The first sentences define 'the linear programs' and the proof planner in a clause each. The trust table: the first row says that its judge is another part of the verifier's; the relation table's row has the judge of scheme claims with the mutants that fell in each (four new keys); 'tamper tests outside the merge gate' is in plain words. The paragraph 'Outside the Lean kernel' and the sabotage experiment's counts left the body (app:trust had both; one sentence stays for each). The mutation paragraph says 'put-in faults' so that holes are not read as faults of the checker on main. The related fault's measured count and probe table moved to app:trust word for word. The second fault (a fault of another tool) keeps a short paragraph: what, found by what, fixed how far; its four steps and its figure moved to app:trust. The Mercury sentence names the test that shows it.
+  rn: 39 -> 31 tokens
+    -\rn{partial.rule.all}   [1 before, 0 after]
+    -\rn{partial.rule.changed}   [1 before, 0 after]
+    -\rn{partial.rule.rows}   [1 before, 0 after]
+    -\rn{partial.probe.before}   [1 before, 0 after]
+    -\rn{partial.probe.after}   [1 before, 0 after]
+    -\rn{partial.probe.cells}   [1 before, 0 after]
+    -\repro{paper_numbers.py::quantifier_rule}   [1 before, 0 after]
+    -\repro{tests/test_partial_domain.py::test_partial_domain_table}   [1 before, 0 after]
+    -\rn{iv.search.exp}   [1 before, 0 after]
+    -\rn{iv.search.n}   [1 before, 0 after]
+    -\rn{iv.search.log}   [1 before, 0 after]
+    -\rn{iv.shortfall}   [1 before, 0 after]
+    -\rn{iv.tested}   [1 before, 0 after]
+    +\rn{judge.mutants.table}   [1 after, 0 before]
+    +\rn{judge.mutants}   [1 after, 0 before]
+    +\rn{judge.mutants.table.caught}   [1 after, 0 before]
+    +\rn{judge.mutants.caught}   [1 after, 0 before]
+    +\repro{tests/test_enclosure_undecided.py::test_the_mercury_verdicts_are_what_they_were}   [1 after, 0 before]
+  refs: 16 -> 14 tokens
+    -\cite{sweby1984}   [1 before, 0 after]
+    -\label{fig:ivfault}   [1 before, 0 after]
+  math: 22 -> 13 tokens
+    -$x=2^{-63}$ (x2)   [2 before, 0 after]
+    -$e^x=1+x+x^2/2+\cdots$   [1 before, 0 after]
+    -$e^x>1+x+x^2/2$   [1 before, 0 after]
+    -$e^x$ (x2)   [2 before, 0 after]
+    -$1+2^{-63}$   [1 before, 0 after]
+    -$2^{-127}$   [1 before, 0 after]
+    -$\log(1+x)$   [1 before, 0 after]
+  opaque: 1 -> 1 tokens
+    -tabularx:9e85fdbf235642ce   [1 before, 0 after]
+    +tabularx:d7105c11ff55648d   [1 after, 0 before]
+  macros: 13 -> 9 tokens
+    -\R (x2)   [4 before, 2 after]
+    -\V (x2)   [5 before, 3 after]
+  numbers: 17 -> 8 tokens
+    -112   [1 before, 0 after]
+    -4   [1 before, 0 after]
+    -9   [1 before, 0 after]
+    -64 (x3)   [3 before, 0 after]
+    -1.4.1   [1 before, 0 after]
+    -8   [1 before, 0 after]
+    -16   [1 before, 0 after]
+  labels: 62 -> 45 tokens
+    -exact (x2)   [6 before, 4 after]
+    -lean (x4)   [11 before, 7 after]
+    -wrong (x2)   [6 before, 4 after]
+    -assumption   [5 before, 4 after]
+    -certified   [1 before, 0 after]
+    -prove   [1 before, 0 after]
+    -false (x2)   [4 before, 2 after]
+    -true (x5)   [8 before, 3 after]
+    -correctly   [1 before, 0 after]
+    +certificate   [1 after, 0 before]
+    +proof   [3 after, 2 before]
+  bounds: 75 -> 57 tokens
+    -only   [7 before, 6 after]
+    -not (x4)   [17 before, 13 after]
+    -each (x4)   [9 before, 5 after]
+    -no (x3)   [16 before, 13 after]
+    -every (x4)   [7 before, 3 after]
+    -any   [1 before, 0 after]
+    -without   [2 before, 1 after]
+    -all   [2 before, 1 after]
+    +both   [2 after, 1 before]
+
+== sec:outlook
+  note: (b), (e) as in the abstract: what a second program can check and what our code does not yet re-evaluate; the Lean number with two of its caveats.
+  labels: 15 -> 17 tokens
+    +lean   [3 after, 2 before]
+    +blind   [2 after, 1 before]
+  bounds: 9 -> 10 tokens
+    -every   [1 before, 0 after]
+    +not   [3 after, 2 before]
+    +no   [2 after, 1 before]
+
+== app:who
+  note: Says who wrote and who checked the text of the paper itself: automated sessions wrote and revised it, its outside readers were automated sessions, and the repository records no act of a person on the text.
+  bounds: 10 -> 13 tokens
+    +no   [1 after, 0 before]
+    +neither   [1 after, 0 before]
+    +nor   [1 after, 0 before]
+
+== app:example
+  note: Received from sec:example: the pencil counterexample's first half, and the figure of the family along which the middle partial is 1 - 3c.
+  rn: 20 -> 23 tokens
+    +\rn{rusanov.hand.cfl}   [1 after, 0 before]
+    +\rn{rusanov.hand.before}   [1 after, 0 before]
+    +\rn{rusanov.hand.after}   [1 after, 0 before]
+  refs: 6 -> 7 tokens
+    -\ref{sec:example}   [1 before, 0 after]
+    +\eqref{eq:update}   [2 after, 1 before]
+    +\label{fig:rusanovsharp}   [1 after, 0 before]
+  math: 62 -> 68 tokens
+    +$(1,1,-\tfrac{9}{10})$   [1 after, 0 before]
+    +$(1,\tfrac{101}{100},-\tfrac{9}{10})$   [1 after, 0 before]
+    +$\le1$   [1 after, 0 before]
+    +$w_i=c$   [2 after, 1 before]
+    +$w_{i\pm1}=-c$   [2 after, 1 before]
+    +$1-3c$   [3 after, 2 before]
+
+== app:judge
+  note: Received from sec:judge: the state at which Tadmor's test fails for Roe's scheme with Harten's fix, and what the fix and the rarefaction study are.
+  rn: 6 -> 7 tokens
+    +\repro{tests/test_schemes.py::test_harten_is_not_refuted_by_tadmor}   [1 after, 0 before]
+  refs: 8 -> 9 tokens
+    +\ref{sec:judge}   [1 after, 0 before]
+  math: 29 -> 31 tokens
+    +$u^2/2$   [1 after, 0 before]
+    +$(u_L,u_R)=(-1,1)$   [1 after, 0 before]
+  labels: 14 -> 16 tokens
+    +exactly   [4 after, 3 before]
+    +correct   [1 after, 0 before]
+
+== app:lean
+  note: Received from sec:certs: the list of checks that Lean never replays. The table of Lean runs calls the third row's commit what it is, a work-branch commit that is not in the public history, and one sentence says that the store file and its key identify that run, not the commit.
+  opaque: 3 -> 3 tokens
+    -tabularx:a4a923a35dfcf92b   [1 before, 0 after]
+    +tabularx:b026eb8cd6976526   [1 after, 0 before]
+  macros: 1 -> 2 tokens
+    +\V   [2 after, 1 before]
+  labels: 60 -> 62 tokens
+    +exact (x2)   [6 after, 4 before]
+  bounds: 48 -> 53 tokens
+    +not (x3)   [17 after, 14 before]
+    +never   [1 after, 0 before]
+    +at best   [1 after, 0 before]
+
+== app:outside
+  note: Received from sec:intro: the result out of sample set by set, and the one in-sample number; the count for outside set 3 names its unit (both fields of one sentence, one reading).
+  rn: 0 -> 15 tokens
+    +\repro{paper_numbers.py::funnel}   [1 after, 0 before]
+    +\rn{heldout.clean.stated}   [1 after, 0 before]
+    +\rn{heldout.clean.items}   [1 after, 0 before]
+    +\rn{v2.clean.stated}   [1 after, 0 before]
+    +\rn{v2.clean.items}   [1 after, 0 before]
+    +\rn{v3.new.stated}   [1 after, 0 before]
+    +\rn{v3.items}   [1 after, 0 before]
+    +\rn{heldout.all.decided}   [1 after, 0 before]
+    +\rn{v2.clean.decided}   [1 after, 0 before]
+    +\rn{v3.instance.decidedreadings} (x2)   [2 after, 0 before]
+    +\rn{dev.decided}   [1 after, 0 before]
+    +\rn{dev.readings}   [1 after, 0 before]
+    +\rn{dev.first.stated}   [1 after, 0 before]
+    +\rn{dev.items}   [1 after, 0 before]
+  refs: 1 -> 4 tokens
+    +\ref{sec:outside}   [1 after, 0 before]
+    +\ref{fig:funnel}   [1 after, 0 before]
+    +\ref{sec:v2}   [1 after, 0 before]
+  numbers: 0 -> 7 tokens
+    +1 (x2)   [2 after, 0 before]
+    +2 (x3)   [3 after, 0 before]
+    +3 (x2)   [2 after, 0 before]
+  labels: 0 -> 12 tokens
+    +out of sample   [1 after, 0 before]
+    +clean   [1 after, 0 before]
+    +held-out (x2)   [2 after, 0 before]
+    +decided   [1 after, 0 before]
+    +false   [1 after, 0 before]
+    +narrowed   [1 after, 0 before]
+    +true   [1 after, 0 before]
+    +in-sample   [1 after, 0 before]
+    +tuned   [1 after, 0 before]
+    +decides   [1 after, 0 before]
+    +wrongly   [1 after, 0 before]
+  bounds: 0 -> 7 tokens
+    +each   [1 after, 0 before]
+    +most   [1 after, 0 before]
+    +cannot   [1 after, 0 before]
+    +all   [1 after, 0 before]
+    +both   [1 after, 0 before]
+    +except   [1 after, 0 before]
+    +none   [1 after, 0 before]
+
+== app:v2
+  note: Received from sec:v2: the sentence of the reading error followed step by step, with its quote and its table.
+  rn: 15 -> 21 tokens
+    +\rn{example.id}   [1 after, 0 before]
+    +\rn{example.location}   [1 after, 0 before]
+    +\rn{example.hypotheses}   [1 after, 0 before]
+    +\rn{example.claims}   [1 after, 0 before]
+    +\rn{example.wrong}   [1 after, 0 before]
+    +\repro{tests/test_paper_numbers.py::test_followed_sentence_is_the_frozen_record}   [1 after, 0 before]
+  refs: 1 -> 5 tokens
+    +\cite{barsukownotes}   [1 after, 0 before]
+    +\ref{sec:posthoc}   [1 after, 0 before]
+    +\ref{tab:example}   [1 after, 0 before]
+    +\label{tab:example}   [1 after, 0 before]
+  code: 7 -> 9 tokens
+    +\code{\rn{example.id}}   [1 after, 0 before]
+    +\code{same}   [1 after, 0 before]
+  math: 0 -> 3 tokens
+    +$s_i$   [1 after, 0 before]
+    +$c=1$   [1 after, 0 before]
+    +$(q_{i+1}-q_{i-1})/(2\Deltax)$   [1 after, 0 before]
+  opaque: 1 -> 2 tokens
+    +tabularx:c63f005c937945ec   [1 after, 0 before]
+  macros: 2 -> 6 tokens
+    +\V (x2)   [2 after, 0 before]
+    +\NEC   [1 after, 0 before]
+    +\NR   [1 after, 0 before]
+  labels: 11 -> 17 tokens
+    +frozen   [2 after, 1 before]
+    +false (x2)   [2 after, 0 before]
+    +exact   [3 after, 2 before]
+    +decided   [1 after, 0 before]
+    +wrong   [1 after, 0 before]
+  bounds: 12 -> 24 tokens
+    +each (x2)   [3 after, 1 before]
+    +not   [7 after, 6 before]
+    +both (x5)   [7 after, 2 before]
+    +no (x2)   [2 after, 0 before]
+    +every (x2)   [2 after, 0 before]
+
+== app:policy
+  note: Received from sec:policy: round 1's note on slots not seen whole, round 2's delivery check, the reader's second look and the confound. New: the structured reading that a reader of round 2 wrote for the sentence of the units table, slot by slot (a generated table), so that 'slot' has a picture.
+  rn: 10 -> 14 tokens
+    +\rn{policy.notwhole}   [1 after, 0 before]
+    +\rn{policy.items}   [1 after, 0 before]
+    +\rn{policy2.delivery}   [1 after, 0 before]
+    +\rn{policy2.fewer}   [1 after, 0 before]
+  refs: 2 -> 5 tokens
+    +\ref{tab:units}   [1 after, 0 before]
+    +\label{tab:slots}   [1 after, 0 before]
+    +\ref{sec:policy}   [1 after, 0 before]
+  opaque: 0 -> 1 tokens
+    +tabularx:c16c07641c676c04   [1 after, 0 before]
+  numbers: 16 -> 21 tokens
+    +2 (x3)   [9 after, 6 before]
+    +1 (x2)   [6 after, 4 before]
+  bounds: 21 -> 37 tokens
+    +not (x5)   [9 after, 4 before]
+    +every (x2)   [4 after, 2 before]
+    +both   [4 after, 3 before]
+    +each (x3)   [4 after, 1 before]
+    +never (x2)   [2 after, 0 before]
+    +only   [1 after, 0 before]
+    +few   [1 after, 0 before]
+    +cannot   [1 after, 0 before]
+
+== app:trust
+  note: Received from sec:trust: the second fault in four steps with its figure and the counts of the search, the related fault's measured count and probe table (with a clause on what the probe table is), the two sentences on what stays outside the Lean kernel, and the first fault's remark on what the input is without the division.
+  rn: 55 -> 71 tokens
+    +\rn{partial.rule.all}   [1 after, 0 before]
+    +\rn{partial.rule.changed}   [1 after, 0 before]
+    +\rn{partial.rule.rows}   [2 after, 1 before]
+    +\rn{partial.probe.before}   [1 after, 0 before]
+    +\rn{partial.probe.after}   [1 after, 0 before]
+    +\rn{partial.probe.cells}   [2 after, 1 before]
+    +\repro{paper_numbers.py::quantifier_rule}   [2 after, 1 before]
+    +\repro{tests/test_partial_domain.py::test_partial_domain_table}   [3 after, 2 before]
+    +\repro{tests/test_iv_rounding.py::test_raw_exp_and_log_fault_is_still_in_mpmath}   [1 after, 0 before]
+    +\rn{iv.search.exp}   [1 after, 0 before]
+    +\rn{iv.search.n}   [1 after, 0 before]
+    +\rn{iv.search.log}   [1 after, 0 before]
+    +\rn{iv.shortfall}   [1 after, 0 before]
+    +\rn{iv.assumed}   [1 after, 0 before]
+    +\rn{iv.tested}   [1 after, 0 before]
+    +\repro{tests/test_iv_rounding.py::test_assumption_line_counts_what_the_tests_check}   [1 after, 0 before]
+  refs: 6 -> 10 tokens
+    +\ref{sec:trust}   [3 after, 2 before]
+    +\cite{sweby1984}   [1 after, 0 before]
+    +\ref{fig:ivfault}   [1 after, 0 before]
+    +\label{fig:ivfault}   [1 after, 0 before]
+  math: 19 -> 28 tokens
+    +$x=2^{-63}$ (x2)   [2 after, 0 before]
+    +$e^x=1+x+x^2/2+\cdots$   [1 after, 0 before]
+    +$e^x>1+x+x^2/2$   [1 after, 0 before]
+    +$e^x$ (x2)   [2 after, 0 before]
+    +$1+2^{-63}$   [1 after, 0 before]
+    +$2^{-127}$   [1 after, 0 before]
+    +$\log(1+x)$   [1 after, 0 before]
+  macros: 27 -> 29 tokens
+    +\V   [12 after, 11 before]
+    +\R   [4 after, 3 before]
+  numbers: 20 -> 26 tokens
+    +64 (x3)   [3 after, 0 before]
+    +1.4.1   [1 after, 0 before]
+    +8   [1 after, 0 before]
+    +16   [1 after, 0 before]
+  labels: 127 -> 146 tokens
+    +lean (x3)   [37 after, 34 before]
+    +wrong (x2)   [15 after, 13 before]
+    +exact   [19 after, 18 before]
+    +proof   [2 after, 1 before]
+    +certified   [3 after, 2 before]
+    +prove   [2 after, 1 before]
+    +false   [5 after, 4 before]
+    +true (x5)   [6 after, 1 before]
+    +assumption (x3)   [5 after, 2 before]
+    +correctly   [1 after, 0 before]
+  bounds: 128 -> 144 tokens
+    +each (x3)   [12 after, 9 before]
+    +no (x2)   [18 after, 16 before]
+    +every (x5)   [24 after, 19 before]
+    +not (x3)   [42 after, 39 before]
+    +nothing   [5 after, 4 before]
+    +all   [8 after, 7 before]
+    +without   [2 after, 1 before]
+
+# summary
+sections compared: 41
+sentences reworded: 151
+lists compared (sections x 10): 410
+lists identical: 288
+differences: 529
+unjustified: 0
+notes that match no difference: 0
