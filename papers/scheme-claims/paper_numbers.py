@@ -1522,6 +1522,126 @@ def _v3_example_tex(t: dict | None = None) -> str:
     return "\n".join(out + ["\\bottomrule", "\\end{tabularx}"]) + "\n"
 
 
+TIMELINE_FILE = HERE / "timeline_table.tex"
+# The steps of the timeline of outside sets 2 and 3 (timeline_table.tex): what happened, and the keys of the commits
+# that hold it. The words are fixed here; `timeline` reads each commit from the scorers' constants, the records and
+# git, and checks that each step is an ancestor of the next.
+TIMELINE = (
+    ("outside set 2 is frozen", ("v2.frozen",)),
+    ("a claim kind for SSP time stepping, \\code{ssp\\_preserves}, is added: by the records before the set was "
+     "opened; they do not name the session that wrote it", ("tl.v2.kind",)),
+    ("two pins are fixed for outside set 2 before any of its sentences is read: the pin of the held-out half, and a "
+     "newer one that has the kind of step 2", ("v2.old", "v2.new")),
+    ("outside set 2 is read blind and scored at both pins, each reading's verdict on its own special case against "
+     "the value expected for the sentence: the \\emph{first score}", ("tl.v2.firstrun",)),
+    ("the class kind for SSP time stepping and the kind for the SSP coefficient of one method are added",
+     ("tl.v2.classkinds",)),
+    ("the narrowing rule is written and the quantifiers of outside set 2 are marked, both with its verdicts in view; "
+     "under the rule the set is scored again, \\emph{as printed}, and no frozen file is changed", ("v3.rule",)),
+    ("outside set 3 is frozen, with the narrowing rule fixed; this commit is its older pin", ("v3.freeze",)),
+    ("the two TVD class kinds are added, by a session that was not shown the sentences; a later commit is the newer "
+     "pin", ("v3.kinds.commit", "v3.new")),
+    ("outside set 3 is read blind, the reader recording each quantifier, and scored once at both pins: "
+     "\\emph{primary}, the sentence as printed under the rule; \\emph{secondary}, each reading's verdict on its own "
+     "special case, as in step 4", ("v3.firstrun",)),
+)
+
+
+def timeline() -> dict:
+    """The order of events for outside sets 2 and 3, from the records and git (no checker runs): the freeze of each
+    set and the pins (the scorers' constants), the commit that added the kind `ssp_preserves` (the first commit in
+    which physverify/claimkinds.py has it; V2_RESULTS.md names the same commit), the first commit holding a verdict
+    file of each set, the commit that added the SSP class kinds, the commit of the narrowing rule (which is also the
+    first to hold the marking of outside set 2's quantifiers, POSTHOC_NARROWING.md), and the commit of the TVD class
+    kinds. Each step is an ancestor of the next."""
+    R2, R3 = _v2(), _v3()
+    first = lambda *args: _git_out("log", "--reverse", "--format=%H", *args).split()[0][:7]
+    kind = first('-S"ssp_preserves"', "--", "physverify/claimkinds.py")
+    classkinds = first('-S"ssp_class_preserves"', "--", "physverify/claimkinds.py")
+    coefficient = first('-S"ssp_coefficient"', "--", "physverify/claimkinds.py")
+    run2 = first("--", "benchmark/outside_v2/verdicts_new.json", "benchmark/outside_v2/verdicts_old.json")
+    run3 = first("--", *(f"benchmark/outside_v3/{f}" for f in R3.VERDICT_FILES))
+    marking = first("--", "benchmark/outside_v2/POSTHOC_NARROWING.md")
+    results = " ".join((ROOT / "benchmark" / "outside_v2" / "V2_RESULTS.md").read_text().split())
+    pin = (ROOT / "benchmark" / "outside_v2" / "V2_PIN.md").read_text()
+    chain = [R2.FROZEN, kind, R2.NEW[:7], run2, classkinds, R3.RULE_COMMIT, R3.FROZEN[:7], R3.RANGE[0][0], R3.NEW[:7], run3]
+    return {"set 2 frozen": R2.FROZEN, "kind for SSP time stepping": kind,
+            "V2_RESULTS.md names that commit, after the freeze": str(
+                f"v2 was frozen ({R2.FROZEN}) before both (82218f5, {kind})" in results),
+            "the records say the kind was built before the set was opened": str(
+                "kind were built after v1's gaps were seen, before v2 was opened" in results),
+            "set 2 older pin": R2.OLD[:7], "set 2 newer pin": R2.NEW[:7],
+            "the pins were fixed before any reading": str("before any reading of v2" in pin),
+            "the kind is in the newer pin": str(_git_ok("merge-base", "--is-ancestor", kind, R2.NEW)),
+            "the kind is in the older pin": str(_git_ok("merge-base", "--is-ancestor", kind, R2.OLD)),
+            "set 2 first run": run2, "SSP class kinds": classkinds,
+            "the SSP coefficient kind is of the same commit": str(coefficient == classkinds),
+            "rule": R3.RULE_COMMIT, "the rule's commit is the first with the marking of set 2": str(marking == R3.RULE_COMMIT),
+            "set 3 frozen": R3.FROZEN[:7], "set 3 older pin is the freeze": str(R3.OLD == R3.FROZEN),
+            "TVD class kinds": R3.RANGE[0][0], "set 3 newer pin": R3.NEW[:7], "set 3 first run": run3,
+            "steps": str(len(TIMELINE)),
+            "each step is an ancestor of the next": str(all(a != b and _git_ok("merge-base", "--is-ancestor", a, b)
+                                                            for a, b in zip(chain, chain[1:])))}
+
+
+def _timeline_tex(t: dict | None = None) -> str:
+    """timeline_table.tex (input by main.tex): one row per step, with its commits printed by key."""
+    t = t or timeline()
+    assert all(v == "True" for k, v in t.items() if v in ("True", "False") and k != "the kind is in the older pin"), t
+    assert t["the kind is in the older pin"] == "False" and int(t["steps"]) == len(TIMELINE)
+    out = ["% generated by `paper_numbers.py --write-table` (TIMELINE; the commits by key, from `timeline`); do not edit",
+           "\\begin{tabularx}{\\linewidth}{@{}r>{\\raggedright\\arraybackslash}X>{\\raggedright\\arraybackslash}p{2.6cm}@{}}",
+           "\\toprule", "step & what happened & commit \\\\ \\midrule"]
+    for i, (what, keys) in enumerate(TIMELINE, 1):
+        commits = ", ".join(f"\\code{{\\rn{{{k}}}}}" for k in keys)
+        out.append(f"{i} & {what} & {commits} \\\\" + ("" if i == len(TIMELINE) else " \\addlinespace"))
+    return "\n".join(out + ["\\bottomrule", "\\end{tabularx}"]) + "\n"
+
+
+EXCERPT_FILE = HERE / "rusanov_excerpt.tex"
+EXCERPT_SPEC = "broken-burgers-rusanov-wide-cfl.json"
+EXCERPT_ITEM = "C07"
+EXCERPT_BREAK = " + sqrt((sqrt("          # the one line of the spec that is broken in two for the page, before this
+
+
+def rusanov_excerpt() -> dict:
+    """What the worked example's sentence is on disk: the three entries of its spec that the check reads (the flux
+    of the equation, the numerical flux, the claimed bound) and the named claim of the first reading of our
+    benchmark's item for the sentence (which spec, which claim kind, which relation, the expected value). Read from
+    the two files; nothing is run."""
+    spec = json.loads((S / EXCERPT_SPEC).read_text())
+    (item,) = [c for c in json.loads((B / "claims.json").read_text())["claims"] if c["id"] == EXCERPT_ITEM]
+    reading = item["readings"][0]
+    (comp,) = reading["formalization"]
+    return {"spec": EXCERPT_SPEC, "pde flux": spec["pde"]["flux"], "numerical flux": spec["scheme"]["numerical_flux"],
+            "claimed bound": spec["claims"]["monotone_cfl"], "item": item["id"], "readings of the item": str(len(item["readings"])),
+            "reading: spec": comp["spec"], "reading: claim": comp["claim"], "reading: relation": comp["relation"],
+            "reading: expected": json.dumps(comp["expected"]),
+            "reading: spec is the spec above": str((B / comp["spec"]).resolve() == (S / EXCERPT_SPEC).resolve())}
+
+
+def _rusanov_excerpt_lines(t: dict | None = None) -> list:
+    t = t or rusanov_excerpt()
+    flux = t["numerical flux"]
+    assert flux.count(EXCERPT_BREAK) == 1 and t["reading: spec is the spec above"] == "True"
+    a, b = flux.split(EXCERPT_BREAK)
+    return [f'spec     "pde": {{"flux": "{t["pde flux"]}"}},',
+            f'         "scheme": {{"numerical_flux": "{a}',
+            f'             {EXCERPT_BREAK.strip()}{b}"}},',
+            f'         "claims": {{"monotone_cfl": "{t["claimed bound"]}"}}',
+            f'reading  "spec": "{t["reading: spec"]}",',
+            f'         "claim": "{t["reading: claim"]}", "relation": "{t["reading: relation"]}", '
+            f'"expected": {t["reading: expected"]}']
+
+
+def _rusanov_excerpt_tex(t: dict | None = None) -> str:
+    """rusanov_excerpt.tex (input by main.tex, in a figure): at most eight lines, verbatim."""
+    lines = _rusanov_excerpt_lines(t)
+    assert len(lines) <= 8 and max(map(len, lines)) <= 92
+    return "\n".join(["% generated from the spec and the benchmark's item by `paper_numbers.py --write-table`; do not edit",
+                      "\\begin{verbatim}", *lines, "\\end{verbatim}"]) + "\n"
+
+
 FUNNEL_TEX = HERE / "funnel_figure.tex"
 
 
@@ -1637,6 +1757,7 @@ def funnel_steps() -> dict:
             "contaminated": split((entries[r["id"]], r["score"]) for r in rows if not is_clean(r))}
     _, _, drows = T.dev_scored(False)
     d = split((r["_e"], r["score"]) for r in drows)
+    open_dev = [r for r in drows if any(a["verdict"] not in ("VERIFIED", "REFUTED", "REFUTED_EMPIRICALLY") for a in r["actual"])]
     for c, row in ((held["all"], held_all), (held["clean"], held_clean), (d, dev)):
         assert c["decided"] == row[4] and sum(c.values()) == row[8]["fields with a reading"] and c["spec error"] == 0
     out = {}
@@ -1644,6 +1765,10 @@ def funnel_steps() -> dict:
                      ("held-out, contaminated sources", held["contaminated"]), ("development", d)):
         out[f"{label}: fields with a reading"] = str(sum(c.values()))
         out.update({f"{label}: of these {k}": str(c[k]) for k in ("decided", "not scored", "undecided", "spec error")})
+    out["development: readings without a decisive verdict"] = str(sum(
+        a["verdict"] not in ("VERIFIED", "REFUTED", "REFUTED_EMPIRICALLY") for r in drows for a in r["actual"]))
+    out["development: fields of those readings, by outcome"] = ", ".join(
+        f"{n} {k}" for k, n in sorted(split((r["_e"], r["score"]) for r in open_dev).items()))
     # from stated sentences to fields with a reading: two fields per sentence where every reading covers both
     clean_entries = [entries[r["id"]] for r in rows if is_clean(r)]
     for label, es in (("held-out, clean sources", clean_entries), ("set 3", R3.load("readings.json")["items"]),
@@ -2379,16 +2504,22 @@ def _units_table_tex(t: dict | None = None) -> str:
     assert g("keys of a named claim") == "bridge, claim, override, params, relation, spec"
     rows = [
         ("the printed sentence", f"item \\code{{{_tex(g('id'))}}}, {_tex(g('location'))}; its source is one of the "
-         "two contaminated ones. In plain words: a family of schemes, one for each $r$, is built to have order "
+         "two contaminated ones. In plain words: a WENO (weighted essentially non-oscillatory) scheme rebuilds the "
+         "value of a function $f$ at a cell wall as a weighted mean of polynomial candidates, with \\emph{weights} "
+         "that are small where a candidate crosses a jump; $\\varepsilon$ is a small constant that keeps their "
+         "denominators from vanishing. A family of schemes, one for each $r$, is built to have order "
          "$2r - 1$; the sentence says that with a correction (a remapping of its weights) the scheme keeps that order "
-         "also near points where the first derivative vanishes (\\emph{critical points})", "1"),
+         "also near points where the first derivative vanishes (\\emph{critical points}; of \\emph{critical order} "
+         "$n$ if the first $n$ derivatives vanish there)", "1"),
         ("its hypotheses", "conditions the source states elsewhere, as the collector recorded them: critical points "
          "of order $1 \\le n_{CP} < r - 1$ only; one or two applications of the correction; $\\varepsilon = 0$ in the "
          "analysis", g("hypotheses recorded")),
         ("its fields", f"\\emph{{alone}}, expected {g('expected alone')}; \\emph{{with the hypotheses}}, expected "
          f"{g('expected with_hypotheses')}, which is not scored", g("fields")),
         ("the readings (blind reader A1)", f"reading 1, for the field {f1}: order 5 away from critical points and at "
-         f"critical points of order 1. Reading 2, for the field {f2}: order 5 at critical points of every order. Each "
+         f"critical points of order 1. Reading 2, for the field {f2}: order 5 at critical points of every order, which "
+         "the reader took to be orders 1 and 2 for this scheme (its note: ``the critical orders below the "
+         "stencil's reach''). Each "
          "fixes $r = 3$, which the sentence leaves free, so each states a special case", g("readings")),
         ("the named claims", f"two per reading. What the file holds for each: a spec (the scheme's formulas: "
          f"\\code{{{_tex(g('specs'))}}} with its weights switched to the corrected ones), the claim kind "
@@ -2572,24 +2703,26 @@ def _unstatable_tex() -> str:
 PRINTED = (
     ("outside_v2", "kurganov_tadmor_2000_central:08",
      "Then the resulting fully discrete central scheme satisfies the maximum principle",
-     "with the wave speeds of a remark of the source the script finds the maximum kept; erratum: not checked"),
+     "stands against the statement as printed; with the wave speeds of a remark of the source the same step keeps "
+     "the maximum, so it does not stand against that reading; erratum: not checked"),
     ("outside_v2", "kurganov_tadmor_2000_central:09", "satisfies the maximum principle (5.4)",
      "as the row above"),
     ("outside_v2", "cockburn_shu_2001_rkdg_review:06", r"Then we have $|\bar{u}^n_h|_{TV(0,1)} \le |u_0|_{TV(0,1)} + CMQ$",
-     "the source prints no sign condition on the coefficients, by our audit; erratum: not checked"),
+     "stands: the source prints no sign condition on the coefficients, by our audit; erratum: not checked"),
     ("outside_v2", "barsukow_uzh_notes:03", "is conservative iff for any sequence",
-     "the source prints no continuity of $H$, by our audit; erratum: not checked"),
+     "stands: the source prints no continuity of $H$, by our audit; erratum: not checked"),
     # last of the body's rows: its counterexample lies outside a bound the source states elsewhere (the caption)
     ("outside_v2", "kurganov_tadmor_2000_central:06", "the maximum principle in two-space dimensions",
-     "read without the CFL bound, which the source states in its Theorem 5.1"),
+     "does not stand under the CFL bound, which the source states in its Theorem 5.1 and the reading left out"),
     # the two rows on contaminated sources of the held-out half: the appendix's table (PRINTED_HELDOUT_FILE)
     ("outside", "henrick_aslam_powers_2005_mapped:09",
      r"achieves the full $(2r - 1)$th order accuracy in the neighborhood of critical points where $f' = 0$",
-     "contaminated source; by the collector's note the source's own Table 10 reports this case"),
+     "contaminated source; stands for $r = 3$; by the collector's note the source's own Table 10 reports this case"),
     ("outside", "tadmor_2003_acta:17",
      "is a second-order accurate entropy-stable approximation of (2.1)",
-     "contaminated source; the second reader's reading only, expected UNSURE and never scored; with the factor that "
-     "the source's formula (6.13) carries the checker verifies the inequality; erratum: not checked"),
+     "contaminated source; the second reader's reading only, expected UNSURE and never scored; stands against the "
+     "scheme as the item prints it; with the factor that the source's formula (6.13) carries the checker verifies "
+     "the inequality, so it does not stand against that reading; erratum: not checked"),
 )
 PRINTED_BODY = 5          # the rows of outside set 2 (the body's table); the others are the appendix's
 PRINTED_FILE = HERE / "printed_statements_table.tex"
@@ -3123,6 +3256,7 @@ NUMBERS = {
     "blind.special": ("blind_totals", "quantifier on record: fields decided on a special case"),
     "blind.special.printed": ("blind_totals", "quantifier on record: of these decided as printed"),
     "blind.special.readings": ("blind_totals", "quantifier on record: readings decided on a special case"),
+    "blind.special.vtwo": ("blind_totals", "outside set 2: fields decided on a special case"),
     "blind.special.vthree": ("blind_totals", "outside set 3: fields decided on a special case"),
     "nd.fields": ("blind_totals", "not determined: fields"),
     "nd.readings": ("blind_totals", "not determined: readings decided on a special case"),
@@ -3261,6 +3395,11 @@ NUMBERS = {
     "dev.fields.match": ("outside_dev", lambda o: str(int(o.get("score alone MATCH", 0)) + int(o.get("score with_hypotheses MATCH", 0)))),
     "printed.checker.blind": ("printed_statements", lambda o: str(len(o["REFUTED readings of A1, held-out half"].split("; ")) +
                                                                    int(o["REFUTED readings of A1, outside sets 2 and 3"]))),
+    "printed.checker": ("printed_statements", lambda o: str(sum(v == "checker" for k, v in o.items() if k.endswith(": by")))),
+    # pass 8: the commits of the timeline that no other key holds
+    "tl.v2.kind": ("timeline", "kind for SSP time stepping"),
+    "tl.v2.firstrun": ("timeline", "set 2 first run"),
+    "tl.v2.classkinds": ("timeline", "SSP class kinds"),
     # where they come from
     "data.commit": ("data_commit", "commit"),
 }
@@ -3302,7 +3441,7 @@ READS = {"bench_counts": ("benchmark/scheme-claims",), "bench_lean_labels": ("be
          **{fn: _OUTSIDE for fn in ("outside_dev", "outside_dev_first_run", "outside_naive_readings",
                                      "outside_lean_labels", "outside_heldout", "outside_v2", "outside_v2_posthoc",
                                      "outside_v3", "outside_example", "fault_exposure", "printed_statements",
-                                     "funnel_steps")},
+                                     "funnel_steps", "timeline")},
          "units_example": _OUTSIDE + ("benchmark/policy_dev",), "claim_families": (),
          "judge_size": ("docs/TRUST.md", "benchmark/mutation"),
          "replay_module": ("docs/TRUST.md",),
@@ -3399,6 +3538,8 @@ if __name__ == "__main__":
         PRINTED_HELDOUT_FILE.write_text(_printed_statements_tex(heldout=True))
         FUNNEL_TEX.write_text(_funnel_tex())
         V3_EXAMPLE_FILE.write_text(_v3_example_tex())
+        TIMELINE_FILE.write_text(_timeline_tex())
+        EXCERPT_FILE.write_text(_rusanov_excerpt_tex())
         FARKAS_FILE.write_text(_farkas_identity_tex())
         LW_TV_TEX.write_text(_lw_tv_tex())
         RUSANOV_C1_TEX.write_text(_rusanov_c1_tex())
