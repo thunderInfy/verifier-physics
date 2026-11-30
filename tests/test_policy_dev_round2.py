@@ -9,6 +9,7 @@ import hashlib
 import importlib.util
 import json
 import re
+import subprocess
 import tempfile
 from pathlib import Path
 
@@ -28,6 +29,10 @@ ROUND1_RECORD = {
     "readings_a1.json": "2f75a9673ef27d41e70bd600c35d9e91ba88b17e223477035a6a580d93370bdb",
     "readings_a2.json": "c70482fc23253b0e068b9d867c7fbae4bacf2c813432f3b0b7803f4501de6327",
 }
+# The commit of main the round-2 scorer ran at, and its child, which committed the record (see the docstring of
+# test_the_four_scorer_files_have_the_recorded_hashes for how we know).
+SCORED_COMMIT = "693daff646066e1f9e8b208f79104b32bbd37dd9"
+SCORE_COMMIT = "369ed42c494468b629f8e319c7f9ba71dfd9feab"
 NEW_EXAMPLES = ["fjordholm_mishra_tadmor_2012_tecno:09", "gottlieb_shu_1998_tvdrk:04", "harten_1982_highres:11",
                 "jiang_shu_1995_weno:03", "mfa_oslo_notes:20", "zhang_shu_2010_maxprinciple:13"]
 
@@ -352,12 +357,55 @@ def test_policy_is_the_one_committed_with_the_revision():
     assert f"`{POLICY_SHA256}`" in PREREG.read_text().split("## 9. Round 2", 1)[1]
 
 
+def _at_scored_commit(rel):
+    """The bytes of `rel` at SCORED_COMMIT. Skips when the clone does not hold that commit (a shallow checkout)."""
+    def git(*args):
+        return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True)
+    try:
+        have = git("cat-file", "-e", SCORED_COMMIT + "^{commit}").returncode == 0
+    except OSError as e:
+        pytest.skip(f"git cannot be run here ({e}): the scorer files at the scored commit cannot be read")
+    if not have:
+        pytest.skip(f"commit {SCORED_COMMIT} is not in this clone (a shallow checkout?): the scorer files at the "
+                    "scored commit cannot be read; fetch the full history to run this test")
+    shown = git("show", f"{SCORED_COMMIT}:{rel}")
+    assert shown.returncode == 0, (rel, shown.stderr.decode())
+    return shown.stdout
+
+
 def test_the_four_scorer_files_have_the_recorded_hashes():
+    """The hashes recorded in prereg 9.8 are those of the four scorer files AS THEY WERE AT THE SCORED COMMIT, read
+    with `git show SCORED_COMMIT:<path>`. The working tree is not compared: round 2 is scored, the recorded hashes
+    stay as the record of what was scored, and the files may change after it (each change of a reader-facing file
+    by a dated amendment of the prereg).
+
+    Which commit. ROUND2_NOTES.md ("The run") names `556add1` as `git rev-parse HEAD` when the scorer ran, on the
+    branch the score was made on. That branch was rebased when it was merged, so `556add1` is not an ancestor of
+    main. On main the same commit is `693daff`: same subject, same author date (2026-11-29 17:22:41 +0000), and it
+    is the parent of the score commit `369ed42`, which adds round2.json and round2_report.md (`git log
+    --format='%h %p %ad %s' -1 369ed42`). The dated line at the end of ROUND2_NOTES.md says the same. The four
+    files are byte-identical at `556add1`, `693daff` and `369ed42`.
+
+    The CI workflow checks out the full history (`fetch-depth: 0`), so the test runs there. In a clone without
+    the commit it skips and says why."""
     recorded = sc.recorded_scorer_hashes()
     assert set(recorded) == set(sc.FROZEN) and len(sc.FROZEN) == 4
-    assert recorded == {rel: sha(ROOT / rel) for rel in sc.FROZEN}, (
-        "a frozen scorer file changed: section 9 of the prereg forbids that until round 2 is scored")
-    assert sc.check_frozen() == recorded
+    at_score = {rel: hashlib.sha256(_at_scored_commit(rel)).hexdigest() for rel in sc.FROZEN}
+    assert recorded == at_score, "prereg 9.8 does not record the scorer files of the scored commit"
+    # the record itself names the same four hashes
+    assert json.loads((D / "round2.json").read_text())["scorer_sha256"] == recorded
+
+
+def test_the_scored_commit_is_on_this_history_and_precedes_the_record():
+    """SCORED_COMMIT is an ancestor of HEAD, the round-2 record does not exist at it, and it exists at its child."""
+    _at_scored_commit(sc.FROZEN[0])                       # skips in a clone without the commit
+    def git(*args):
+        return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True)
+    assert git("merge-base", "--is-ancestor", SCORED_COMMIT, "HEAD").returncode == 0
+    assert git("cat-file", "-e", f"{SCORED_COMMIT}:benchmark/policy_dev/round2.json").returncode != 0
+    assert git("rev-parse", f"{SCORE_COMMIT}^").stdout.decode().strip() == SCORED_COMMIT
+    assert hashlib.sha256(git("show", f"{SCORE_COMMIT}:benchmark/policy_dev/round2.json").stdout).hexdigest() \
+        == sha(D / "round2.json")
 
 
 def test_a_changed_scorer_file_is_refused():
