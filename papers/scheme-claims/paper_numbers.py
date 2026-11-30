@@ -2357,6 +2357,16 @@ def judge_size() -> dict:
             **_judge_mutants(names)}
 
 
+def replay_module() -> dict:
+    """The module that re-evaluates the witness of a scheme refutation (physverify/schemes/replay.py): its size by
+    the counting rule of docs/TRUST.md, the size that document states, and whether it imports the package."""
+    path = ROOT / "physverify" / "schemes" / "replay.py"
+    stated = re.search(r"`schemes/replay\.py` \((\d+) code lines", TRUST_MD.read_text()).group(1)
+    src = path.read_text()
+    return {"lines": str(sum(_code_lines(path).values())), "lines the document states": stated,
+            "imports of the package": str(len(re.findall(r"^\s*(?:from \.|from physverify|import physverify)", src, re.M)))}
+
+
 def _judge_mutants(names: list) -> dict:
     """The mutants of the mutation run that fell in the judge's file, split by where the mutated line sits at the
     commit of the run: inside one of the judge's functions, or in the module-level tables (the relation table, the
@@ -2752,6 +2762,7 @@ NUMBERS = {
     "units.blind.partial": ("units_example", "blind sets: readings that leave a part unformalised"),
     "units.blind.multi": ("units_example", "blind sets: fields with more than one reading"),
     "units.dev.multi": ("units_example", "development: fields with more than one reading"),
+    "replay.lines": ("replay_module", "lines"),
     "judge.lines": ("judge_size", "lines"),
     "judge.functions": ("judge_size", "functions"),
     "judge.mutants": ("judge_size", "mutants in the judge's functions"),
@@ -2808,6 +2819,7 @@ READS = {"bench_counts": ("benchmark/scheme-claims",), "bench_lean_labels": ("be
                                      "outside_v3", "outside_example", "fault_exposure", "printed_statements")},
          "units_example": _OUTSIDE + ("benchmark/policy_dev",), "claim_families": (),
          "judge_size": ("docs/TRUST.md", "benchmark/mutation"),
+         "replay_module": ("docs/TRUST.md",),
          "outside_v4": ("benchmark/outside_v4",), "blind_totals": _OUTSIDE,
          # the trust section's numbers: records and test files outside CODE
          "mutation": ("benchmark/mutation",), "zero_denominator_table": ("tests/test_division_by_zero.py",),

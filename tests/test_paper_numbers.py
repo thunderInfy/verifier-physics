@@ -158,7 +158,7 @@ def test_numbers_check_recomputes_when_an_input_changes(tmp_path):
     # the stored measurement of the quantifier rule and docs/TRUST.md)
     elsewhere = {"bench_counts", "bench_lean_labels", "outside_v4", "mutation", "zero_denominator_table", "iv_rounding",
                  "reading_policy", "reading_policy_round2", "quantifier_rule", "trust_size", "claim_families",
-                 "judge_size"}
+                 "judge_size", "replay_module"}
     assert set(stale) == set(copy.READS) - elsewhere | copy.ALWAYS == set(ran)
     assert differ == {"heldout.pin": (_out("outside_heldout")["pin"], "0000000")}
     edited = text.replace("\\pnset{bench.wrong}{0}", "\\pnset{bench.wrong}{1}")
@@ -1006,7 +1006,7 @@ def test_reading_policy_round_two_prints_its_count_and_its_four_limits():
              "our breach of the preregistration's rule that they not be told", "the policy is now frozen"]
     at = [r2.index(x) for x in order]
     assert at == sorted(at), [x for x, i, j in zip(order, at, sorted(at)) if i != j]
-    assert "Two facts go with that result here, and two more in Appendix~\\ref{app:policy}" in r2
+    assert "Two facts go with that result here (two more: Appendix~\\ref{app:policy})." in r2
     whole_tex = _tex_sources()["main.tex"]
     a0 = whole_tex.index("\\label{app:policy}")
     moved = " ".join(whole_tex[a0:whole_tex.index("\\section{", a0)].split())
@@ -1314,16 +1314,19 @@ def test_trust_section_says_which_searches_are_replayed_today():
     assert tex[a:].split("\\label{sec:trust} ", 1)[1].startswith(
         "A search is meant to be untrusted: its output should count only once a small program has replayed the "
         "witness in exact arithmetic. Today that holds for the linear programs behind the class kinds, whose "
-        "certificate a second function checks, and for the Lean proof planner, which writes proof steps. It "
-        "does not yet hold for the hunt for a counterexample, where one function both finds the point and evaluates "
-        "it, nor for the splitting into cells, which the Lean statement re-derives with the same code; a fault there "
+        "certificate a second function checks, for the Lean proof planner, which writes proof steps, and for a "
+        "counterexample of a scheme check that is a point, which a separate module re-evaluates on the spec's own "
+        "expressions. It does not yet hold for a witness that is not a point (a truncation order) or in the "
+        "reconstruction layer, where one function both finds the witness and evaluates it, nor for the splitting "
+        "into cells, which the Lean statement re-derives with the same code; a fault there "
         "can give a wrong \\R{} or lose a cell (\\code{docs/TRUST.md} lists each function). For part of the verdicts "
         "the Lean kernel replays the result again against a statement written from the spec "
         "(Appendix~\\ref{app:trust}, Figure~\\ref{fig:trust}). Table~\\ref{tab:trust} lists each piece.")
     assert "is untrusted: its output counts only once a small program has replayed" not in tex
     caption = tex[tex.index("\\caption{The trust chain from an untrusted search to the Lean kernel"):]
     caption = caption[:caption.index("\\label{fig:trust}")]
-    assert "its output counts only once a checker confirms the witness, where a replay exists." in caption
+    assert ("its output counts only once a checker confirms the witness, where a replay exists: for a refutation of "
+            "a scheme check at a point, the module \\code{schemes/replay.py}") in caption
     trust = (ROOT / "docs" / "TRUST.md").read_text()
     assert "## The honest list" in trust and "## The rule" in trust
 
@@ -1918,7 +1921,8 @@ def test_pass5_overclaims_definitions_and_one_unit_per_count():
     appendix = tex[tex.index("\\appendix"):]
     # (a) certifying, and where not; (b) what replays a counterexample today; (d) "correctly"; (e) Lean's caveats
     for said in ("It is certifying in this sense:", "which a second program can check",
-                 "our own code does not yet re-evaluate a counterexample apart from the function that found it",
+                 "A separate module re-evaluates a point counterexample of a scheme check on the formula as written",
+                 "other refutations are not yet replayed apart from the function that found them",
                  "a refutation by a numerical study has no such witness",
                  "Our Python writes those statements, a changed statement once came out labelled proven with Lean "
                  "replaced by a stand-in, and no verdict of the three sets has a Lean label.",
@@ -1927,10 +1931,11 @@ def test_pass5_overclaims_definitions_and_one_unit_per_count():
         assert said in abstract, said
     assert abstract.index("\\rn{lean.pin.accepted}") < abstract.index("Our Python writes those statements")
     assert "the repository does not show that the expected values were fixed before the first run" in body      # sec:bench
-    for said in ("today the function that finds it also evaluates it, and only Lean replays part of them",
+    for said in ("a separate module (\\rn{replay.lines} lines) evaluates the spec's expressions as written at that point",
+                 "other witnesses are evaluated only by the function that found them",
                  "A refutation by a numerical study (\\RE) has no such witness.",
-                 "where one function both finds the point and evaluates it",
-                 "our own code does not yet re-evaluate a counterexample apart from the function that found it. Lean accepts"):
+                 "where one function both finds the witness and evaluates it",
+                 "for a point counterexample of a scheme check a separate module of ours does. Lean accepts"):
         assert said in body, said
     # (c) is test_the_judge_of_scheme_claims_is_sized_and_was_in_the_mutation_run
     # (f) the entropy-solution verdict of the worked example; (g) "can often be certified"
@@ -1953,7 +1958,7 @@ def test_pass5_overclaims_definitions_and_one_unit_per_count():
                  "of two standard slope rules, minmod and superbee", "implies TVD by Harten's lemma",
                  "\\emph{Harten's lemma} (an update with non-negative increment coefficients that sum to at most one is TVD",
                  "the collector's \\emph{quantifier kind} (whether the sentence says ``every'' or ``some'')",
-                 "are not a soundness result, that is, not evidence that a verdict of the checker is right",
+                 "are not a soundness result, that is, not evidence that a verdict is right",
                  "(the generator is the script that computes this paper's numbers from stored files)",
                  "a \\emph{named claim} is the same registry entry applied to one spec",
                  "(such a statement is a \\emph{reading})", "tests of the last binary digit against exact arithmetic",
@@ -2015,3 +2020,44 @@ def test_pass5_overclaims_definitions_and_one_unit_per_count():
     assert u["policy reading: the difference"] == "quantifier.scheme: universal / existential"
     slots = (PAPER / "policy_reading_table.tex").read_text()
     assert slots.count("\\\\") == int(u["policy reading: slots"]) == 12 and slots.count("(the other reader:") == 1
+
+
+def test_the_replay_of_refuting_witnesses_is_what_trust_md_says():
+    """What the paper says is re-evaluated today, against docs/TRUST.md and the code on main (the module
+    physverify/schemes/replay.py, added while this pass was written). The module imports nothing of the package and
+    evaluates the expressions as the spec writes them at the witness, in Fraction arithmetic; a scheme check builds
+    its REFUTED row only after it, and a witness it does not confirm gives UNKNOWN (asked here of the monotonicity
+    check with a search that returns a pair that does not decrease). Its size is the document's, recounted here by
+    the document's rule. Not replayed apart from the search, as the document lists: a witness that is not a point
+    (the truncation order) and the reconstruction layer's refuting jet. The paper says tested, not proven."""
+    pn = _paper_numbers()
+    t = _out("replay_module")
+    trust = (ROOT / "docs" / "TRUST.md").read_text()
+    flat = " ".join(trust.split())
+    assert f"`schemes/replay.py` ({t['lines']} code lines; it imports nothing of the package)" in flat
+    assert t["lines"] == t["lines the document states"] and t["imports of the package"] == "0"
+    assert "A check builds its REFUTED row only after that; a witness the replay does not confirm gives UNKNOWN" in flat
+    assert "Refutations whose witness is not replayed apart from the search:" in flat
+    assert "Not a point: `schemes/limiters.py:truncation_smooth_data`" in flat and "`schemes/linear.py:truncation_order`" in flat
+    assert "the search for the refuting jet and its checks" in flat and "in one function" in flat
+    assert "(`tests/test_replay.py`: a point outside the region, a point that does not violate, a wrong value), not proven" in flat
+    assert (ROOT / "tests" / "test_replay.py").is_file()
+    src = (ROOT / "physverify" / "schemes" / "replay.py").read_text()
+    assert "Fraction" in src and not re.search(r"^\s*(from \.|from physverify|import physverify)", src, re.M)
+    # the checks call it: every check the document's table names as replayed is in a module that uses the replay
+    used = [f.name for f in (ROOT / "physverify" / "schemes").glob("*.py") if re.search(r"\breplay\b", f.read_text()) and f.name != "replay.py"]
+    assert {"checks.py", "limiters.py", "linear.py"} <= set(used), used
+    # the held-out half's one REFUTED reading is a reconstruction claim: not one of the replayed scheme checks
+    assert _out("units_example")["claim kinds"] == "reconstruction_order_p"
+    from physverify.claimkinds import KINDS
+    assert KINDS["reconstruction_order_p"]["layers"] == ["reconstruction"]
+    body = _body()
+    for said in ("If it is a point found by a scheme check, a separate module (\\rn{replay.lines} lines) evaluates the "
+                 "spec's expressions as written at that point before the \\R{} is built, and gives \\U{} if it does not "
+                 "confirm it (tested, not proven)",
+                 "It does not yet hold for a witness that is not a point (a truncation order) or in the reconstruction layer"):
+        assert said in body, said
+    for gone in ("does not yet re-evaluate a counterexample", "could replay; today the function that finds it also evaluates it",
+                 "for the hunt for a counterexample, where one function both finds the point"):
+        assert gone not in " ".join(_tex_sources()["main.tex"].split()), gone
+

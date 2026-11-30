@@ -78,8 +78,9 @@ Papers in computational physics claim that a numerical scheme is conservative, s
 new oscillations. We built a checker that takes a scheme's update formula and such a claim and returns a verdict.
 It is certifying in this sense: an exact refutation prints a counterexample in rational numbers and part of
 the verifications an exact identity, which a second program can check. The other verifications rest on our exact
-computation alone; our own code does not yet re-evaluate a counterexample apart from the function that found it;
-and a refutation by a numerical study has no such witness. We tested it on
+computation alone. A separate module re-evaluates a point counterexample of a scheme check on the formula as
+written; other refutations are not yet replayed apart from the function that found them, and a refutation by a
+numerical study has no such witness. We tested it on
 \rn{blind.sentences} sentences copied from published sources, in three sets, with the
 expected answers fixed before any run. Readers who did not know the answers could state \rn{blind.stated} of the
 sentences in the checker's formal language (such a statement is a \emph{reading}), each only in part or as a special case, and the checker decided none of
@@ -271,8 +272,8 @@ $u_{i-1} \ge u_i \ge u_{i+1} \ge 0$, where, in the scaled variables $w_j = \lamb
 $\partial H/\partial u_i = 1 - w_i + \tfrac12 w_{i+1} - \tfrac12 w_{i-1}$. At this state that is
 \rn{rusanov.c1.partial}: raising $u_i$ sends more out through the right wall of the cell than it adds to the
 cell. With the neighbours and $\lambda$ held fixed, $H$ is a parabola in $u_i$ on this cell
-(Figure~\ref{fig:rusanovc1}; Appendix~\ref{app:example} has a second counterexample, found before the check
-existed, which a reader can check with a pencil) and falls at every $u_i$ of the cell above its top, $u_i$ = \rn{rusanov.c1.top.u}. That
+(Figure~\ref{fig:rusanovc1}; Appendix~\ref{app:example} has a second counterexample, which a reader can check
+with a pencil) and falls at every $u_i$ of the cell above its top, $u_i$ = \rn{rusanov.c1.top.u}. That
 range is a derivation in the paper's generator, not a checker
 verdict (the generator is the script that computes this paper's numbers from stored files): the checker certified
 the pair only, and other neighbours move the top (Appendix~\ref{app:example}).\repro{tests/test_paper_numbers.py::test_rusanov_c1_figure_is_the_parabola_of_the_specs_update}
@@ -332,7 +333,7 @@ the shock clause alone can mean two things.
 \end{enumerate}
 Our benchmark scores each reading by itself: C12 has three scored readings and no verdict as a sentence.
 The reading step includes the choice of formula: one flux written in two ways gets \U{} in one and \V{} in the
-other (C17, Appendix~\ref{app:bench}). Appendix~\ref{app:judge} has two more sentences with their readings.
+other (C17, Appendix~\ref{app:bench}; Appendix~\ref{app:judge} has two more sentences).
 
 \paragraph{What can be asked, and what cannot.} Table~\ref{tab:families} lists the
 \rn{families.kinds} claim kinds of the scheme checker (\rn{families.other} more belong to other parts of the
@@ -376,8 +377,7 @@ converges to the fan. Both results are right: failing a sufficient test proves n
 Reported as the verdict, the test's raw
 \R{} would have said that Harten's fix picks the wrong solution. Only the table turns check results into a
 verdict: here the claim with time left continuous is \U, and the fully discrete entropy claim is \NR{} from the
-rarefaction study alone (Appendix~\ref{app:judge} has the state at which the test
-fails).\repro{tests/test_schemes.py::test_harten_is_not_refuted_by_tadmor}
+rarefaction study alone (details: Appendix~\ref{app:judge}).\repro{tests/test_schemes.py::test_harten_is_not_refuted_by_tadmor}
 
 \paragraph{The relation table.} A \emph{check} is a function of the spec that returns a status, a witness and a
 list of assumptions. Its \emph{guarantee} is fixed in the table: \emph{exact} (rational arithmetic) or
@@ -418,11 +418,14 @@ verdict & means & decisive or gap & labels it can carry \\ \midrule
 \subsection{Certificates}\label{sec:certs}
 
 The exact checks work in \code{Fraction} arithmetic on a normal form of the update, in which $|x| = \sqrt{x^2}$
-and $\max$ and $\min$ are written through $|\cdot|$. Every exact refutation returns a witness in rational numbers that a separate program could replay; today the
-function that finds it also evaluates it, and only Lean replays part of them (Section~\ref{sec:trust}). A
-refutation by a numerical study (\RE) has no such witness. A verification returns one (an identity,
+and $\max$ and $\min$ are written through $|\cdot|$. Every exact refutation returns a witness in rational numbers. If it is a point found by a scheme check, a
+separate module (\rn{replay.lines} lines) evaluates the spec's expressions as written at that point before the
+\R{} is built, and gives \U{} if it does not confirm it (tested, not proven); other witnesses are evaluated only
+by the function that found them
+(Section~\ref{sec:trust}).\repro{tests/test_paper_numbers.py::test_the_replay_of_refuting_witnesses_is_what_trust_md_says}
+A refutation by a numerical study (\RE) has no such witness. A verification returns one (an identity,
 a Farkas combination) where one exists; some checks compute their answer directly and have none
-(Appendix~\ref{app:trust}; the stored output does not record which, so we print no count). There are four kinds
+(Appendix~\ref{app:trust}; the stored output does not record which). There are four kinds
 of certificate, one per paragraph below (Appendix~\ref{app:certs} has an instance of each); the Lean replay after
 them is a second check, not a fifth kind.
 
@@ -497,9 +500,9 @@ A hash of the source identifier puts each source, with all its sentences, into a
 that a source's phrasing cannot leak from one half to the other. A reading may narrow a sentence to a special case
 and records that it does.
 
-\paragraph{The units, on one sentence.} Six things are counted below: sentences, hypotheses, fields, readings,
-verdicts on named claims, and scores. Table~\ref{tab:units} carries one sentence of the held-out half through all
-of them (item \code{\rn{units.id}}):
+\paragraph{The units, on one sentence.} Table~\ref{tab:units} carries one sentence of the held-out half through the six
+things counted below: sentences, hypotheses, fields, readings, verdicts on named claims and scores (item
+\code{\rn{units.id}}):
 \begin{quote}\small
 \input{units_sentence.tex}
 \end{quote}
@@ -609,9 +612,8 @@ both: \rn{example.wrong} wrong fields in the first score. The verdict is right a
 about the others: by the narrowing rule the verdict on the sentence as printed is \NR, a gap in both fields
 (Appendix~\ref{app:v2} follows this sentence step by step).\repro{tests/test_paper_numbers.py::test_followed_sentence_is_the_frozen_record}
 
-The worked example of Section~\ref{sec:example} differs in kind: we wrote its sentence for our benchmark, it is
-about one scheme and one bound, its reading narrows nothing, and so it is decided as printed. No outside sentence
-is.
+The worked example of Section~\ref{sec:example} differs in kind: we wrote its sentence, its reading narrows nothing, and so it is decided as printed. No
+outside sentence is.
 
 \paragraph{Printed statements with a counterexample (not a score).} Table~\ref{tab:printed} lists every
 statement of the three blind sets for which the frozen records hold an exact counterexample: \rn{v2.errata} found
@@ -723,7 +725,7 @@ them) and decided none as printed,
 because the readings that used them still narrowed. The two readers disagreed on exactly this point: A1 left one sentence
 about monotone schemes unformalised as a class statement, A2 narrowed it to the upwind scheme, and the reading
 rules did not say which is right. The \rn{v3.new.wrong} wrong fields of this run are not a soundness result, that is, not evidence that a
-verdict of the checker is right: nothing was decided.
+verdict is right: nothing was decided.
 
 \subsection{The reading policy: do two readers write the same reading?}\label{sec:policy}
 
@@ -748,7 +750,7 @@ readers, against the same bar on a subset fixed before either reader existed. Ro
 \rn{policy2.result}): the complete readings were identical on \rn{policy2.agreement}, with kappas
 \rn{policy2.kappa.property} and \rn{policy2.kappa.family}, where round 1 had \rn{policy.agree} of
 \rn{policy.bar.items}.\repro{tests/test_paper_numbers.py::test_reading_policy_round_two_prints_its_count_and_its_four_limits}
-Two facts go with that result here, and two more in Appendix~\ref{app:policy}. It is the smallest count that passes: \rn{policy2.smallest} is the least number of
+Two facts go with that result here (two more: Appendix~\ref{app:policy}). It is the smallest count that passes: \rn{policy2.smallest} is the least number of
 items that meets the bar. The readers were shown commit subjects that named a check and a
 matching rule of the measurement, which is our breach of the preregistration's rule that they not be told.
 
@@ -762,16 +764,17 @@ Agreement is not correctness, and both rounds use the sentences the policy was w
 
 The checker, or a rule we adopted because of it, showed us wrong in seven places (Appendix~\ref{app:corrected}).
 In the worked example we expected the bound $1$ to hold and then guessed $1/2$; the check refuted both and
-certified $1/3$.\repro{tests/test_schemes.py::test_rusanov_monotone_bound_is_one_third} The other six are in the appendix; one is a shock-speed refutation of a
-pair that has no shock in it.
+certified $1/3$.\repro{tests/test_schemes.py::test_rusanov_monotone_bound_is_one_third} The other six are in the appendix.
 
 % ====================================================================================================
 \section{Limitations and what is trusted}\label{sec:trust}
 
 A search is meant to be untrusted: its output should count only once a small program has replayed the witness in
 exact arithmetic. Today that holds for the linear programs behind the class kinds, whose certificate a second function checks,
-and for the Lean proof planner, which writes proof steps. It does not yet hold for
-the hunt for a counterexample, where one function both finds the point and evaluates it, nor for the splitting into
+for the Lean proof planner, which writes proof steps, and for a counterexample of a scheme check that is a point,
+which a separate module re-evaluates on the spec's own expressions. It does not yet hold for a witness that is not
+a point (a truncation order) or in the reconstruction layer, where one function both finds the witness and
+evaluates it, nor for the splitting into
 cells, which the Lean statement re-derives with the same code; a fault there can give a wrong \R{} or lose a cell
 (\code{docs/TRUST.md} lists each function). For part of the verdicts the Lean kernel replays the result again
 against a statement written from the spec (Appendix~\ref{app:trust}, Figure~\ref{fig:trust}). Table~\ref{tab:trust} lists each piece.
@@ -824,7 +827,7 @@ Appendix~\ref{app:trust} lists what stays outside the Lean kernel.
 
 \paragraph{A sabotage experiment and a mutation run.} A \emph{sabotage experiment} changes trusted code on purpose
 and looks at what the checker then prints. A first one, by a separate team of sessions of our model family, was reported to us, not reproduced here
-(Appendix~\ref{app:trust}; Table~\ref{tab:trust} has two of its results). The mutation run is ours. A \emph{mutant} is a copy of the code with one small fault put in: a flipped
+(Appendix~\ref{app:trust}; Table~\ref{tab:trust} has two of its results). In our own mutation run, a \emph{mutant} is a copy of the code with one small fault put in: a flipped
 sign, a changed comparison, a constant moved by one. The plan was committed before the first mutant ran (its three later amendments: Appendix~\ref{app:trust}). Of the
 \rn{mutation.sites} places in \rn{mutation.modules} modules (the exact checks and the relation table) where such a
 fault can be put, \rn{mutation.run} were drawn with a fixed seed. The tests failed on \rn{mutation.killed}
@@ -876,13 +879,12 @@ proven, and it sees divisions only; its other limits are listed there.
 verifier, printed with every verdict the assumption that its interval library rounds outward. Tests that compare
 the last bit of each operation with exact rational arithmetic found that for exp and log the library can return
 an upper endpoint below the true value.\repro{tests/test_iv_rounding.py::test_raw_exp_and_log_fault_is_still_in_mpmath} It is fixed by padding, not
-by a proof: both results are now widened outward, the printed line is ``\rn{iv.assumed}'', and that no endpoint is
+by a proof: both results are now widened outward, and that no endpoint is
 further off than the pad remains an
 assumption\repro{tests/test_iv_rounding.py::test_assumption_line_counts_what_the_tests_check}
 (Appendix~\ref{app:trust} has the four steps, the counts and Figure~\ref{fig:ivfault}). One stored verdict was
 produced by the unpadded code, the \R{} of an inverse-2.1 force law against Mercury's positions; the padded code
-gives the same verdict.\repro{tests/test_enclosure_undecided.py::test_the_mercury_verdicts_are_what_they_were} We
-have no bound on how one wrong endpoint would propagate.
+gives the same verdict.\repro{tests/test_enclosure_undecided.py::test_the_mercury_verdicts_are_what_they_were} 
 
 \paragraph{Readers and expected answers.} Besides the limits of Section~\ref{sec:intro}, the model family may have
 seen the published sources in training, which no brief can exclude: ``clean'' means only that the source was not read while
@@ -932,8 +934,7 @@ methods. A search can miss things. The textbook treatments we follow are LeVeque
 
 We built a checker that returns a verdict on a claim about a numerical scheme: an exact \R{} prints a
 counterexample in rational numbers, and a \V{} an identity or a Farkas combination where one exists. A second
-program can check these; our own code does not yet re-evaluate a counterexample apart from the function that
-found it. Lean accepts \rn{lean.pin.accepted} of the
+program can check these, and for a point counterexample of a scheme check a separate module of ours does. Lean accepts \rn{lean.pin.accepted} of the
 \rn{lean.pin.theorems} theorems that our code stated in the pinned run; Python writes those statements, and no
 verdict of the blind sets has a Lean label. Out of sample, blind readers could state \rn{blind.stated} of \rn{blind.sentences}
 published sentences, each only in part or as a special case, and the checker decided \rn{blind.decided} fields as
@@ -2144,7 +2145,9 @@ means ``exactly 4th'' or ``at least 4th'', so the item's field stays unformalise
 \caption{The trust chain from an untrusted search to the Lean kernel, left to right; the shading darkens as
 the checker gets smaller. The text under each box names the
 label a verdict carries if it stops there. The search may be wrong; its output counts only once a checker
-confirms the witness, where a replay exists. Some exact checks have no witness to replay and compute their answer directly in exact
+confirms the witness, where a replay exists: for a refutation of a scheme check at a point, the module
+\code{schemes/replay.py}, which evaluates the spec's expressions as written; for a certificate of a class kind, a
+second function; for a proof, Lean. Some exact checks have no witness to replay and compute their answer directly in exact
 arithmetic, so for them the search and the small checker are the same code: truncation order, hyperbolicity,
 consistency (which Lean also replays), \code{stated\_identity}, reconstruction order, the Lipschitz check, the scope checks of the
 Lax--Richtmyer and shock-study rows, and every Sturm count. Not every \V{} is proved in Lean: a verdict rests on the kernel only if Lean replayed its
@@ -2379,7 +2382,7 @@ steps.\repro{tests/test_iv_rounding.py::test_mercury_replay_first_steps_meet_no_
 count of endpoints is a one-off: it is
 recorded in the test file and cannot be reproduced from the repository. The largest shortfall found is many orders
 of magnitude smaller than the gap between the two boxes that this verdict separates; we state that as a size and
-do not offer it as the reason.
+do not offer it as the reason. We have no bound on how one wrong endpoint would propagate.
 
 \paragraph{The semi-discrete caveat.} Tadmor's entropy check \cite{tadmor1987,tadmor2003} certifies
 an inequality for the semi-discrete scheme (the method of lines, with exact time integration). It says

@@ -1,7 +1,7 @@
 # prose invariants: BEFORE -> AFTER
 
 == abstract
-  note: From notes of an outside reader. (a) The word of the title has its limit where it is first used: in which sense the checker is certifying (a counterexample, an identity that a second program can check) and where not yet. (b) 'a counterexample that anyone can replay' became what is true today: our code does not re-evaluate it apart from the function that found it, and an empirical refutation has no such witness. (d) 'decides N of M readings correctly' became 'the verdict agrees with the expected value we wrote', with the limit that the repository does not show the values were fixed first. (e) The three caveats of the Lean number follow it in the next sentence. 'reading' and 'last-bit tests' have a clause each; 'padded' became 'widened outward'.
+  note: From notes of an outside reader. (a) The word of the title has its limit where it is first used: in which sense the checker is certifying (a counterexample, an identity that a second program can check) and where not yet. (b) 'a counterexample that anyone can replay' became what is true on main today: a separate module re-evaluates a point counterexample of a scheme check on the formula as written, other refutations are not yet replayed apart from the function that found them, and an empirical refutation has no such witness. (d) 'decides N of M readings correctly' became 'the verdict agrees with the expected value we wrote', with the limit that the repository does not show the values were fixed first. (e) The three caveats of the Lean number follow it in the next sentence. 'reading' and 'last-bit tests' have a clause each; 'padded' became 'widened outward'.
   labels: 22 -> 25 tokens
     -decides   [1 before, 0 after]
     -correctly   [1 before, 0 after]
@@ -194,22 +194,28 @@
     +every   [1 after, 0 before]
 
 == sec:certs
-  note: (b) 'Every refutation returns a witness that a separate program can replay' became: could replay; today the function that finds it also evaluates it and only Lean replays part; an empirical refutation has no such witness. 'Four kinds of certificate' now says that the Lean replay after them is not a fifth. Defined: minmod and superbee, Harten's lemma, the two other parts of the verifier, the two ways a proof can fail. The list of checks that are never replayed went to app:lean.
+  note: (b) 'Every refutation returns a witness that a separate program can replay' became what docs/TRUST.md says since the replay module: a point found by a scheme check is re-evaluated by a separate module on the spec's expressions as written before the REFUTED is built (a new key for its size, a new test), other witnesses only by the function that found them; an empirical refutation has no such witness. 'Four kinds of certificate' now says that the Lean replay after them is not a fifth. Defined: minmod and superbee, Harten's lemma, the two other parts of the verifier, the two ways a proof can fail. The list of checks that are never replayed went to app:lean.
+  rn: 10 -> 12 tokens
+    +\rn{replay.lines}   [1 after, 0 before]
+    +\repro{tests/test_paper_numbers.py::test_the_replay_of_refuting_witnesses_is_what_trust_md_says}   [1 after, 0 before]
   refs: 12 -> 15 tokens
     +\ref{sec:trust}   [2 after, 1 before]
     +\ref{app:lean}   [1 after, 0 before]
     +\ref{tab:leanscope}   [1 after, 0 before]
-  macros: 1 -> 1 tokens
+  macros: 1 -> 3 tokens
     -\V   [1 before, 0 after]
+    +\R   [1 after, 0 before]
+    +\U   [1 after, 0 before]
     +\RE   [1 after, 0 before]
-  labels: 35 -> 38 tokens
+  labels: 35 -> 39 tokens
     -proofs   [2 before, 1 after]
     +exact (x2)   [8 after, 6 before]
-    +lean (x2)   [13 after, 11 before]
-  bounds: 23 -> 26 tokens
-    -not   [4 before, 3 after]
+    +tested   [1 after, 0 before]
+    +proven   [1 after, 0 before]
+    +lean   [12 after, 11 before]
+  bounds: 23 -> 27 tokens
+    +not   [5 after, 4 before]
     +only   [3 after, 2 before]
-    +no   [4 after, 3 before]
     +never   [2 after, 1 before]
     +nothing   [1 after, 0 before]
 
@@ -259,11 +265,10 @@
     +wrong (x2)   [2 after, 0 before]
     +decided (x2)   [2 after, 0 before]
     +secondary   [1 after, 0 before]
-  bounds: 9 -> 22 tokens
+  bounds: 9 -> 21 tokens
     +each (x2)   [4 after, 2 before]
     +every (x3)   [5 after, 2 before]
     +not   [3 after, 2 before]
-    +all   [2 after, 1 before]
     +only (x2)   [2 after, 0 before]
     +both   [1 after, 0 before]
     +at best   [1 after, 0 before]
@@ -409,20 +414,22 @@
   math: 5 -> 3 tokens
     -$u_L\midu_R$   [1 before, 0 after]
     -$f(u_L)\nef(u_R)$   [1 before, 0 after]
-  labels: 10 -> 5 tokens
+  labels: 10 -> 4 tokens
     -wrong (x2)   [4 before, 2 after]
     -refuted   [2 before, 1 after]
+    -refutation   [1 before, 0 after]
     -exact   [1 before, 0 after]
     -frozen   [1 before, 0 after]
-  bounds: 6 -> 2 tokens
+  bounds: 6 -> 1 tokens
     -without   [1 before, 0 after]
     -any   [1 before, 0 after]
+    -no   [1 before, 0 after]
     -not   [1 before, 0 after]
     -only   [1 before, 0 after]
 
 == sec:trust
-  note: The first sentences define 'the linear programs' and the proof planner in a clause each. The trust table: the first row says that its judge is another part of the verifier's; the relation table's row has the judge of scheme claims with the mutants that fell in each (four new keys); 'tamper tests outside the merge gate' is in plain words. The paragraph 'Outside the Lean kernel' and the sabotage experiment's counts left the body (app:trust had both; one sentence stays for each). The mutation paragraph says 'put-in faults' so that holes are not read as faults of the checker on main. The related fault's measured count and probe table moved to app:trust word for word. The second fault (a fault of another tool) keeps a short paragraph: what, found by what, fixed how far; its four steps and its figure moved to app:trust. The Mercury sentence names the test that shows it.
-  rn: 39 -> 31 tokens
+  note: The first sentences define 'the linear programs' and the proof planner in a clause each, and are brought to the state of main with the replay module: replayed today is also a point counterexample of a scheme check; not yet, a witness that is not a point, the reconstruction layer, the splitting into cells. The trust table: the first row says that its judge is another part of the verifier's; the relation table's row has the judge of scheme claims with the mutants that fell in each (four new keys); 'tamper tests outside the merge gate' is in plain words. The paragraph 'Outside the Lean kernel' and the sabotage experiment's counts left the body (app:trust had both; one sentence stays for each). The mutation paragraph says 'put-in faults' so that holes are not read as faults of the checker on main. The related fault's measured count and probe table moved to app:trust word for word. The second fault (a fault of another tool) keeps a short paragraph: what, found by what, fixed how far; its four steps and its figure moved to app:trust. The Mercury sentence names the test that shows it.
+  rn: 39 -> 30 tokens
     -\rn{partial.rule.all}   [1 before, 0 after]
     -\rn{partial.rule.changed}   [1 before, 0 after]
     -\rn{partial.rule.rows}   [1 before, 0 after]
@@ -435,6 +442,7 @@
     -\rn{iv.search.n}   [1 before, 0 after]
     -\rn{iv.search.log}   [1 before, 0 after]
     -\rn{iv.shortfall}   [1 before, 0 after]
+    -\rn{iv.assumed}   [1 before, 0 after]
     -\rn{iv.tested}   [1 before, 0 after]
     +\rn{judge.mutants.table}   [1 after, 0 before]
     +\rn{judge.mutants}   [1 after, 0 before]
@@ -466,10 +474,10 @@
     -1.4.1   [1 before, 0 after]
     -8   [1 before, 0 after]
     -16   [1 before, 0 after]
-  labels: 62 -> 45 tokens
+  labels: 62 -> 44 tokens
     -exact (x2)   [6 before, 4 after]
     -lean (x4)   [11 before, 7 after]
-    -wrong (x2)   [6 before, 4 after]
+    -wrong (x3)   [6 before, 3 after]
     -assumption   [5 before, 4 after]
     -certified   [1 before, 0 after]
     -prove   [1 before, 0 after]
@@ -480,9 +488,9 @@
     +proof   [3 after, 2 before]
   bounds: 75 -> 57 tokens
     -only   [7 before, 6 after]
-    -not (x4)   [17 before, 13 after]
+    -not (x3)   [17 before, 14 after]
     -each (x4)   [9 before, 5 after]
-    -no (x3)   [16 before, 13 after]
+    -no (x4)   [16 before, 12 after]
     -every (x4)   [7 before, 3 after]
     -any   [1 before, 0 after]
     -without   [2 before, 1 after]
@@ -490,13 +498,12 @@
     +both   [2 after, 1 before]
 
 == sec:outlook
-  note: (b), (e) as in the abstract: what a second program can check and what our code does not yet re-evaluate; the Lean number with two of its caveats.
+  note: (b), (e) as in the abstract: what a second program can check and what a separate module of ours re-evaluates; the Lean number with two of its caveats. One sentence of the second fault (no bound on how an endpoint propagates) went to app:trust.
   labels: 15 -> 17 tokens
     +lean   [3 after, 2 before]
     +blind   [2 after, 1 before]
-  bounds: 9 -> 10 tokens
+  bounds: 9 -> 9 tokens
     -every   [1 before, 0 after]
-    +not   [3 after, 2 before]
     +no   [2 after, 1 before]
 
 == app:who
@@ -664,7 +671,7 @@
     +cannot   [1 after, 0 before]
 
 == app:trust
-  note: Received from sec:trust: the second fault in four steps with its figure and the counts of the search, the related fault's measured count and probe table (with a clause on what the probe table is), the two sentences on what stays outside the Lean kernel, and the first fault's remark on what the input is without the division.
+  note: The trust figure's caption names the replays that exist (the replay module, a second function, Lean). Received from sec:trust: the second fault in four steps with its figure and the counts of the search, the related fault's measured count and probe table (with a clause on what the probe table is), the two sentences on what stays outside the Lean kernel, and the first fault's remark on what the input is without the division.
   rn: 55 -> 71 tokens
     +\rn{partial.rule.all}   [1 after, 0 before]
     +\rn{partial.rule.changed}   [1 after, 0 before]
@@ -687,6 +694,8 @@
     +\cite{sweby1984}   [1 after, 0 before]
     +\ref{fig:ivfault}   [1 after, 0 before]
     +\label{fig:ivfault}   [1 after, 0 before]
+  code: 35 -> 36 tokens
+    +\code{schemes/replay.py}   [1 after, 0 before]
   math: 19 -> 28 tokens
     +$x=2^{-63}$ (x2)   [2 after, 0 before]
     +$e^x=1+x+x^2/2+\cdots$   [1 after, 0 before]
@@ -703,20 +712,22 @@
     +1.4.1   [1 after, 0 before]
     +8   [1 after, 0 before]
     +16   [1 after, 0 before]
-  labels: 127 -> 146 tokens
-    +lean (x3)   [37 after, 34 before]
-    +wrong (x2)   [15 after, 13 before]
+  labels: 127 -> 151 tokens
+    +lean (x4)   [38 after, 34 before]
+    +wrong (x3)   [16 after, 13 before]
+    +refutation   [2 after, 1 before]
+    +certificate   [5 after, 4 before]
+    +proof (x2)   [3 after, 1 before]
     +exact   [19 after, 18 before]
-    +proof   [2 after, 1 before]
     +certified   [3 after, 2 before]
     +prove   [2 after, 1 before]
     +false   [5 after, 4 before]
     +true (x5)   [6 after, 1 before]
     +assumption (x3)   [5 after, 2 before]
     +correctly   [1 after, 0 before]
-  bounds: 128 -> 144 tokens
+  bounds: 128 -> 145 tokens
     +each (x3)   [12 after, 9 before]
-    +no (x2)   [18 after, 16 before]
+    +no (x3)   [19 after, 16 before]
     +every (x5)   [24 after, 19 before]
     +not (x3)   [42 after, 39 before]
     +nothing   [5 after, 4 before]
@@ -725,9 +736,9 @@
 
 # summary
 sections compared: 41
-sentences reworded: 151
+sentences reworded: 158
 lists compared (sections x 10): 410
-lists identical: 288
-differences: 529
+lists identical: 286
+differences: 538
 unjustified: 0
 notes that match no difference: 0
