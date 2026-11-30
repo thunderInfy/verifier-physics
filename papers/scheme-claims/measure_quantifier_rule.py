@@ -22,7 +22,12 @@ probe   the table of tests/test_partial_domain.py (5 denominators x 2 ways of wr
         in dt/dx or a variable of a declared domain, where the assumption line is all that is needed.
 
 The specs and the test's cases are read from the tree at HEAD in both runs (the script refuses if a spec file
-differs between the two commits), so the two columns differ by the checker only."""
+differs between the two commits), so the two columns differ by the checker only.
+
+The store names no commit. The branch that carries the rule is rebased before it is merged, and a commit id of
+the branch does not survive that; a git tree id does. So the store records the tree id of `physverify/` at the
+two commits (`checker_tree`), and tests/test_paper_numbers.py compares them with the trees of the commit found by
+subject and of its parent."""
 
 from __future__ import annotations
 
@@ -53,6 +58,12 @@ def rule_commit() -> str:
     if len(found) != 1:
         raise SystemExit(f"{len(found)} ancestors of HEAD have a subject that begins {RULE_SUBJECT!r}")
     return found[0]
+
+
+def checker_tree(commit: str) -> str:
+    """The git tree id of physverify/ at a commit: the checker a column was measured with. Unlike the commit id,
+    it is the same after a rebase that leaves physverify/ alone."""
+    return _git("rev-parse", f"{commit}:physverify")
 
 
 # ---------------------------------------------------------------- the two measurements (run in a child process)
@@ -150,9 +161,10 @@ def measure() -> dict:
                     raise SystemExit(f"{what} ({side}) failed")
                 got[what, side] = json.loads((Path(tmp) / f"{what}-{side}.json").read_text())
     return {"what": __doc__.split("\n\n")[0], "rule subject": RULE_SUBJECT,
-            "before": {"commit": before, "is": "the parent of the commit that introduced the rule"},
-            "after": {"commit": rule, "is": "the commit that introduced the rule"},
-            "measured at": _git("rev-parse", "HEAD"), "set": SET,
+            "before": {"physverify tree": checker_tree(before),
+                       "is": "the parent of the commit that introduced the rule"},
+            "after": {"physverify tree": checker_tree(rule), "is": "the commit that introduced the rule"},
+            "set": SET,
             "count": {side: got["count", side] for side in ("before", "after")},
             "probe": {side: got["probe", side] for side in ("before", "after")}}
 
@@ -164,7 +176,7 @@ def summary(store: dict | None = None) -> dict:
     b, a = m["count"]["before"], m["count"]["after"]
     assert [u["unit"] for u in b] == [u["unit"] for u in a]
     with_line = [u for u in b if any(x[2] for x in u["rows"] + u["claims"])]
-    out = {"rule commit": m["after"]["commit"][:7], "before commit": m["before"]["commit"][:7], "specs": len(b),
+    out = {"specs": len(b),
            "rows": sum(len(u["rows"]) for u in b), "claims": sum(len(u["claims"]) for u in b),
            "specs with the line": len(with_line),
            "rows with the line": sum(x[2] for u in b for x in u["rows"]),
