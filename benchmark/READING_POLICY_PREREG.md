@@ -832,4 +832,459 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   `tests/test_carry_rule.py` checks every row against a search over finite models written from the model and
   not from the rows, one slot at a time and two slots at a time, and compares the file's hash with this line,
   the last that records it.
+- 2026-11-30, before any reader was started. **The pin.** Both later readings are scored with the checker at commit
+  `dbcf669` of the main branch (`dbcf669ff824acfeb90a216455cb9177e3748dd7`). The pin files are
+  `benchmark/later_readings/REREAD_PIN.md` and `benchmark/later_readings/V4_PIN.md`. This corrects the names and
+  the place given in (g) (`outside_v3/REREAD_PIN.md`, `outside_v4/V4_PIN.md`): nothing is added to a set's
+  directory before it is read. It is also stronger than (g), which asks for the pin before the checker is run: each
+  pin file is committed before the first READER of its set is started, and the runner refuses otherwise. How, from
+  `benchmark/LATER_RUNNER.md`: "The runner takes the LAST commit that touches it as "the pin commit" and refuses a
+  readings file that was not committed after it"; it also refuses when "the pin file is not committed, or differs
+  on disk". The runner does not import the checker of the working tree: "The pin is checked out with `git worktree
+  add --detach` in a temporary directory outside the repository", the subprocess runs with the pin's root on its
+  path, and a run stops, and writes nothing, "when `physverify` was not imported from the pin's checkout, the
+  checkout is not at the pin or is not clean". A later move or edit of a file on the main branch therefore changes
+  no verdict.
+- 2026-11-30, before any reader was started. **Lean.** No Lean runs for the later readings. The pin's Lean store is
+  carried, not re-measured. The pin files say: "Before this file was written we checked that
+  `measure_lean.lean_key` at the pin equals the store's `key` (digest `b89134dffe34`); the runner checks it again
+  at every run", and "The store is a carried store. It records no Lean run of its own: its 686 theorem files are
+  text-identical to those of the measured run it was carried from." A specification written for these readings has
+  its theorems in no store, so its verdict keeps the label of the exact check: "A theorem that no store holds is
+  answered "not measured", which the checker treats as a failed call: no label is upgraded on it"
+  (`benchmark/LATER_RUNNER.md`). A Lean run on such specifications, if it is ever done, is a separate dated step
+  after the score, and it changes no verdict and no score. That an unmeasured answer changes no status is asserted
+  at every run ("A verdict's status is taken from the checker's report before any Lean answer, and the run asserts
+  that the answers changed no status"; the run stops when "an answer from the Lean store changed the status of a
+  check or a verdict"), and it was tried once: in
+  `tests/test_run_later.py::test_theorems_are_answered_from_the_store_or_counted_as_not_measured` one new
+  specification states 1 theorem that no store holds; its verdict stays VERIFIED with the guarantee `exact`, and
+  its Lean field reads "not measured".
+- 2026-11-30, before any reader was started. **A third role: the spec writer.** (g) says that a specification is
+  "written in the checker's formal language, from the claim kind layer B gives", and does not say by whom. Decided:
+  - TWO spec writers per set, one for the reading of reader `r1` and one for the reading of reader `r2` ((g) scores
+    `r2` too; an earlier draft of ours gave `r2` no specifications, and this corrects it).
+    `benchmark/LATER_RUNNER.md`: "There are two spec writer sessions per set, one for r1's readings file and one
+    for r2's. Each is given only its own reader's file, never the other reader's and never the other writer's
+    bundle." Each is a session in the sandbox of (e), started only after BOTH readings of the set are committed,
+    audited and accepted (the runner refuses when "a bundle is not committed after the readings files of BOTH
+    readers").
+  - A spec writer is given: the view of the set; its reader's accepted reading; the layer-B entry of each claim of
+    that reading; the documents `docs/spec-format.md`, `docs/reconstruction-spec-format.md`, `docs/claim-kinds.md`,
+    `docs/systems.md`; every file under `schemes/` (the example specifications); and its brief,
+    `benchmark/later_readings/spec_writer_brief.md`, as its prompt. The list of documents is the tuple
+    `WRITER_FILES` of `tests/test_writer_files.py`, which is the authority: `docs/class-theorems.md` and
+    `docs/limiters.md` were on the list as planned and are EXCLUDED by that test (each has a line with a name of an
+    outside set; the format document carries their material), and `docs/schemes.md` is not given (it names an item
+    of an outside set with its verdict). The layer-B entries are a file we generate,
+    `benchmark/later_readings/layer_b_<set>_<reader>.json` (`layer_b_v3_r1.json`, ..., `layer_b_v4_r2.json`): a
+    copy of the accepted readings file on which `python benchmark/reading_layer_b.py <the copy> --write` was run,
+    which sets `layer_b` on every claim; the delivered readings file is not touched, and the copy is committed
+    before the writer is started. NOT given: any code of the checker (a writer cannot run a check), any expected
+    value, any earlier reading, specification or verdict of any outside set, the other reader's reading, the rule
+    file, the runner or its document, the policy (the brief quotes the table of its rule 1.3 and its rule 1.4,
+    which the writer needs for one value, below).
+  - `tests/test_writer_files.py::test_no_file_given_to_the_writer_names_an_item_a_source_or_a_spec_file_of_an_outside_set`
+    holds that no file on that list contains an item id or a source id of any of the four outside sets, nor the
+    name of a specification file of one unless the same name is the name of a file under `schemes/`, nor the path
+    of the benchmark directory. The test does not print how many names that exception drops (it asserts a number
+    from 0 to 39); computed with its function `matched_names` on the commit this line was written on, it is 0.
+  - `docs/claim-kinds.md` is a table a layer-A reader must not see. The spec writer sees it, after layer A is
+    committed, and can change neither a reading nor a layer-B entry.
+  - For each claim with a candidate kind the writer writes one specification or one reason code from a closed list.
+    `benchmark/LATER_RUNNER.md`: "`reason` is one of `no-formula-in-item`, `parameter-not-given`,
+    `outside-documented-fragment`, `spec-invalid`"; by the runner's code the first three are the spec writer's, and
+    the last is also what the runner gives a specification that is still invalid after the one repair round. A
+    claim without a candidate kind gets no entry.
+  - ONE claim per reader's claim: one specification, one kind, one statement. The writer may not add a second
+    claim, for instance to say "exactly order p": neither the format nor layer B can say it in one claim, and a
+    denial of a higher order is the reader's to record, by polarity. The reconstruction document shows a second
+    claim with `expect` for "exactly p"; the brief forbids it. What the runner enforces: every claim with a
+    candidate kind "has exactly one entry", and a reconstruction specification's "`claims` list must hold exactly
+    one entry of each kind the bundle uses it for (with two it would be open which one answers the reader's
+    claim)". In a scheme or class specification `claims` is an object, with one key per parameter.
+  - For each specification the writer records, for each of the two fields, the relation of the specification to the
+    claim in each of the four slots, a word of `relations` of `benchmark/later_readings/carry_rule.json` (`same`,
+    `narrowed`, `widened`, `incomparable`; version 2 adds no relation and makes each a relation of sets only), and
+    `spec_cfl`, a word of the file's `spec_cfl` (`range`, `value`, and in version 2 `some_bound` and `none`; `any`
+    is the file's word for the other three slots and is not recorded by a writer). The slot values are the
+    reader's, read from the sentence alone.
+  - The writer records ONE extra value per claim with a specification, `cfl_with_hypotheses`: the cfl slot as
+    policy rules 1.3 and 1.4 give it for the sentence together with the item's `hypotheses` field.
+    `benchmark/LATER_RUNNER.md`: "`alone` is looked up with the reader's four values"; "`with_hypotheses` is looked
+    up with the reader's scheme, params and data values and the spec writer's `cfl_with_hypotheses`". That value is
+    the writer's and not the blind reader's, and the results page says so "at the endpoint and in the heading of
+    every `with_hypotheses` column". Its agreement is not measured against a bar. One number is reported: how often
+    the two writers of a set record the same value, on the claims on which `r1` and `r2` agree at layer A and for
+    which both writers gave a specification (point 9 of "What a run does" in the runner's document). The primary
+    endpoint of (g) is unchanged.
+  - The tag `context_hypotheses` leaves no slot unrecorded. Policy 3.2: "Conditions that only the item's
+    `hypotheses` field lists are not recorded. If the sentence opens with one of the markers of
+    `context_hypotheses`, that single tag records that its conditions are outside it." Policy 3.3: "None is flagged
+    when `context_hypotheses` is present." So with the tag a missing CFL condition is not flagged, and the cfl slot
+    is what rule 1.3 (and 1.4) gives for the sentence.
+  - "Under a CFL condition" with no number. Where layer B gives the kind that states a bound
+    (`stable_for_small_cfl`, `spec_cfl` `some_bound`), nothing is chosen. Otherwise the specification takes the
+    range (0, c] with c the largest bound the item prints; if the item prints none, the writer chooses c and
+    records the note `cfl_chosen_by_writer` in the entry's `notes` list. The runner's tuple `WRITER_NOTES` is the
+    closed list of notes (`param_chosen_by_writer`, `cfl_chosen_by_writer`), and "The runner counts the entries
+    with each note, per reader, on the results page."
+  - A parameter that the sentence does not print and the specification must fix (the eps of a WENO weight, a
+    speed). Where the reader's params class has a set (`universal`, `existential`), the params relation is
+    `narrowed`. Where the reader recorded params `none`, the class is `not_applicable` (the params slot has no
+    class `fixed` in version 2) and the rule file makes `narrowed` an input error; the writer then records
+    `incomparable` in both fields, so nothing passes, with the note `param_chosen_by_writer`. We lose the field,
+    and never pass a verdict for a parameter we chose. Confirmed in the runner: the note is admitted for that class
+    only ("where the reader's params class is `universal` or `existential` ... the note there is a bundle error
+    that names the item, the claim and the class"), and "any other params relation beside this note makes the
+    runner refuse the bundle".
+  - The same holds in the scheme slot, by the rule file and with no note to count it: where the reader recorded
+    scheme `single` (class `fixed`), `narrowed` is an input error. A specification that must fix something there
+    that the sentence leaves open (the flux of "a scalar conservation law", the sign of a speed) is recorded
+    `incomparable`, and nothing passes. The brief gives the writer the pairs of class and relation that the rule
+    file marks as input errors, without saying which verdicts pass, and tells it to record `incomparable` where the
+    true relation is not available.
+  - `spec_cfl`, by the rule file and its page: `range` also for the kinds whose key is one number c and whose
+    statement is over every CFL number up to c (`monotone_under_cfl`, `positive_depth_under_cfl`, `ssp_preserves`);
+    `value` only for a statement at one CFL number; `some_bound` only for `stable_for_small_cfl` (the page: "the
+    one kind that does not state "for every member of a set""); `none` when no CFL number occurs in the
+    specification's statement. The kinds decided on the specification's own data have a set of one member, "which
+    is `narrowed` against a sentence that is universal over data" (the page). `some_bound` VERIFIED on a class
+    means that each scheme has its bound, not one bound for all (the file: "a bound on the CFL number may depend on
+    the scheme and on the parameters"); the brief says so.
+  - The rule file's `about` says "no claim kind states a denial". We qualify it here without changing the file: it
+    is true of the kinds a reading can get through layer B, not of the whole registry. Four kinds of the theory
+    layer (`dim_mismatch`, `law_vs_evidence`, `orbit_excluded`, `trajectory_vs_evidence`) and `exact_order_p` state
+    a denial. Layer B reaches none of them; the docstring of `benchmark/reading_layer_b.py` lists among the "kinds
+    no row reaches": "`exact_order_p` and every kind of the variational, conserved, derivation and theory layers
+    (not about schemes for conservation laws)".
+  - CFL ranges in a specification are ranges of the SIGNED number nu = a dt/dx, closed, and tested at every real nu
+    in them. `docs/spec-format.md`, 3.1: "nu = a*dt/dx with the sign of a: the claim is for every real nu with lo
+    <= nu <= hi; lam > 0 is not assumed"; ""CFL number at most 1" is `["0", "1"]` for each of the three keys; for a
+    < 0 it is `["-1", "0"]`". The writer writes "CFL at most c" as [0, c] with the sign of a ([-c, 0] for a < 0),
+    never [-c, c]. Against a sentence's (0, c] the range [0, c] is recorded `same`. The reason is an argument and
+    not a proof per kind: for these kinds a violation is a strict inequality that is continuous in nu, so a failure
+    at nu = 0 implies one at small nu > 0; and for a specification that divides by the mesh ratio the checker at
+    the pin itself counts no refutation at nu = 0 (the same section: "A refutation whose witness is at nu = 0 is
+    not counted for a spec that divides by `lam`: the row is `UNKNOWN`"); the runner does nothing for it. If the
+    sentence does not fix the sign of a and the specification does, that is `narrowed` on the scheme slot where the
+    reader's scheme class has a set, and the case of the point above where it is `fixed`. The keys that are one
+    bound (`monotone_cfl`, `entropy_stability.cfl`) assume a positive mesh ratio; `ssp.cfl` is the range 0 <= nu <=
+    c, "so an SSP spec needs a > 0".
+  - An order sentence gets the ONE kind layer B names: `lookup` "returns the first row of `ROWS` that matches", and
+    the writer has no choice of kind. Two consequences are known before any reading, from the table of
+    `benchmark/reading_layer_b.py` and from `docs/spec-format.md`, 3.6. An `order_of_accuracy` reading of one
+    scheme without region `everywhere` goes to `consistent_order_p` (row B15; B14 takes `everywhere`), which
+    answers UNKNOWN for a limiter scheme or a nonlinear flux: a lost field, not an error. A `convergence_rate`
+    reading goes to a float study (rows B16 to B18) that "reads p as "p, within the tolerance", not as "at least
+    p"", tolerance 0.2; an observed order above that band is SUSPICIOUS, a word of `carries_nothing`. No wrong
+    verdict follows from either.
+  - Where a sentence says "at least order p", the specification states the reading's order p.
+  - The writer chooses no field: "ONE spec is run once", and both expected fields get their verdicts from the same
+    checker verdict through the rule file, each with its own relations.
+  - The writer delivers ONE file, the bundle (`specs.json` in its folder), committed with its manifest to the path
+    the pin file names (`benchmark/later_readings/specs_<set>_<reader>.json`) BEFORE any checker run on the set.
+    Its shape is in `benchmark/LATER_RUNNER.md`, section "The specs bundle": `reader`, `readings_sha256`, `entries`
+    and `specs`. The brief asks for one more top-level key, `document_gaps` (defects of the documents); the runner
+    does not read it.
+  - Validation before the run, at the pin, is `--validate-specs`. It "reads every spec of the first draft **without
+    running any check**" and "is four things": the parse at the pin; known keys (every key under `claims` is one
+    the pin reads for the kinds the specification is used for, from `benchmark/later_readings/spec_keys.json`;
+    every top-level field is one the layer's document lists); ranges, bounds and lists (a range key with lo > hi is
+    refused, a bound of the wrong sign is refused, an empty list at a key of the type `nonempty_list` is refused,
+    among them the `hypotheses` of `cell_average_max_principle`); and the symbols of a scheme specification (no
+    undeclared symbol in a flux or an update). For a reconstruction specification also: no `eps` where the weights
+    need it, no `n_cp` with the regime `critical`, a claim entry whose kind is none of the layer, and "a `claims`
+    list with no entry, or more than one, of a kind the bundle uses the spec for". Whether a specification states
+    the claim "is not judged at all". ONE repair round, on validation errors only: a fresh session in the sandbox
+    gets its first bundle and the validation file with the error strings; both bundles are kept; the number of
+    repaired specifications is reported. A specification that still fails is not stated, with the reason
+    `spec-invalid`. A specification that passes validation and fails at the run gets no repair, is scored
+    SPEC_ERROR and is reported in a row of its own; nothing is repaired after a verdict exists.
+  - The VOID rules of (e) and (f) for a reader apply to a spec writer's session and to a repair session: the audit
+    of the log, the list of files given, the prompt. One addition, for every sandbox session of these readings,
+    readers included: a refusal by the model provider's interface BEFORE the output file exists, where the audit
+    shows only reads of the files given, is a RESTART, not a void; it is counted and reported with its reason.
+    After an output file exists it is a void. The runner does not compare a writer's manifest with the list above
+    (it checks the list of a reader's manifest only); that comparison is ours, as the audit is.
+- 2026-11-30, before any reader was started. **Faults of the checker at the pin, found before any reading.** One
+  family: a claim is a statement about every member of a set the specification gives, and where the specification
+  leaves that set empty the pin can answer VERIFIED. `docs/FAULTS.md` has three rows of 2026-11-30 for it. The
+  first: "The scheme checker does not refuse `claims.positive_cfl` written `[lo, hi]` with lo > hi: the positivity
+  check is then about an empty range"; status "not fixed, on main and at `dbcf669`". The second: "The cell-average
+  checker took `reconstruction.hypotheses` as an empty list ... `cell_average_max_principle` was decided", for any
+  range of the mesh ratio; status "fixed on main: `UNKNOWN`, "bad spec: hypotheses is a non-empty list". Not fixed
+  at `dbcf669` by decision: the pin stays". The third, the family: two more inputs found by reading
+  (`claims.tvd_cfl` with lo > hi on a specification written as an update; a negative `claims.monotone_cfl`) and one
+  more found by a sweep (a negative `claims.entropy_stability.cfl`); status "not fixed, on main and at `dbcf669`,
+  for the 18". The sweep (`benchmark/later_readings/empty_set_sweep.py`, its table
+  `benchmark/later_readings/empty_set_sweep.json`, `tests/test_empty_set_sweep.py`) puts the value that empties the
+  set at every range, bound and list key of the key file. Counted by us from the rows of the table: 255 inputs over
+  47 pairs of kind and key; 60 read VERIFIED at the pin and 59 on main (the faults file classes 19 and 18 of them
+  as wrong; the others are the verdict of the same specification without the input, or a bound 0 that leaves one
+  point); validation refuses 244. The other 11 are an empty list at five keys of the type `list`:
+  `claims.stated_identity.domain` 7, and 1 each at `claims.ssp_class.families`, `claims.ssp_class.conditions`,
+  `claims.tvd_monotone_class.conditions` and `claims.tvd_limiter_class.pieces`. There the empty list is a statement
+  and not an empty set: "an empty list is a value with a meaning and is not refused:
+  `claims.stated_identity.domain` and `claims.ssp_class.families` (the same as the absent key),
+  `claims.ssp_class.conditions`, `claims.tvd_monotone_class.conditions` and `claims.tvd_limiter_class.pieces` (no
+  condition: a larger class)" (`benchmark/LATER_RUNNER.md`). Of these 11, 3 read VERIFIED, 3 REFUTED and 5 UNKNOWN,
+  the same at the pin and on main; the faults file: "none of them reads `VERIFIED` through the list". The pin is
+  NOT moved. Every wrong VERIFIED of the family is kept out of the score by validation, which refuses the input
+  before any check. After a set is scored, every specification whose VERIFIED reached a field is run again on main
+  with the faults fixed, and the result is reported BESIDE the score and never replaces it. That is a separate
+  command; it does not exist yet (`benchmark/LATER_RUNNER.md`, "Later": "Not done now").
+- 2026-11-30, before any reader was started. **The two format documents are new.** `docs/spec-format.md` (sha256
+  `61a85fab4639d7100cb2ce94096d1b6299b6cf53fa451847d822b93792d1e330`) and `docs/reconstruction-spec-format.md`
+  (sha256 `0da7f70206120f48ba45e804d63888a8f49fba7be2a844dbde1f3d18cd3bd657`), each hash taken after the pilot
+  fixes below. They were written after the pin and after the items of v4 existed, by sessions that were forbidden
+  the files of the two unread sets. They are true of the pin by test:
+  `tests/test_spec_format_doc.py::test_true_of_the_pin` and
+  `tests/test_reconstruction_spec_format_doc.py::test_true_of_the_pin` run every tagged block against `physverify/`
+  of `dbcf669`. The record of their session logs, as checked by us on 2026-11-30 (a scan of every tool call for a
+  path under an outside set, and of every call AND every result for each item id and source id of the four outside
+  sets): the session that wrote `docs/spec-format.md` named no path under any outside set and did not read
+  `run_v3.py`; one item id of set 1 was in a result, because it read `docs/schemes.md`, which quotes it (not a file
+  of an outside set). The session that wrote the reconstruction document named `benchmark/outside`,
+  `benchmark/outside/specs` and `benchmark/outside_v2` (globs, to count field names; these sets are already scored,
+  so this is NOT a void), nothing of v3 or v4, and no item id or source id of any set was in a result. The session
+  that fixed the documents after the pilots named no outside path; THREE item ids of v3, of one source, were in one
+  result, a grep outline of a test file of the runner's branch, where they are the ids of that test's synthetic
+  set; it wrote none. Pilots, before the hashes: (i) one sandbox session given `docs/spec-format.md` alone and
+  three textbook sentences fixed by us without sight of v4. The first session was refused by the provider's
+  interface after one read, with no output, and was restarted once with the wording of its output field changed (a
+  restart, not a second round). Result: 3 of 3 verdicts as expected at the pin, with the caveat that two of the
+  three specifications were copied from blocks of the document. (ii) One session given both documents and one
+  sentence fixed by us (fifth order in smooth regions, third at a critical point): 3 of 3 as expected, the two
+  critical-point verdicts derived by the writer. FOUR pilot sentences in all. The gaps the pilots reported were
+  fixed in the documents before the hashes: commits `09e485b`, `1bfce00` and `0040c64`, the last three of `git log
+  --oneline -- docs/spec-format.md docs/reconstruction-spec-format.md`. One round; no second pilot.
+- 2026-11-30, before any reader was started. **From claims to fields, and the runner's own words.** The rule file
+  has its own line above; this adds only how the verdicts of an item's several claims give a field's verdict, which
+  (g) left to the scorer. As `field_verdict` of `benchmark/run_later.py` does it: the field is REFUTED as printed
+  if any claim of the item is REFUTED as printed; VERIFIED as printed only if EVERY claim of the item is VERIFIED
+  as printed, so a claim with a reason code, a claim without a candidate kind (among them every claim of direction
+  `necessary` or `equivalent`, which layer B gives no kind) and a claim whose specification never ran each block
+  VERIFIED; SPEC_ERROR if neither holds and a specification of the item failed at the run; otherwise `UNDECIDED`.
+  `NOT_PASSED` is the runner's word for a claim: the checker's verdict was decisive and not every slot's row let it
+  pass; it "is not the checker's `NOT_REFUTED` and decides nothing". `UNDECIDED` is its word for a field: "neither
+  refuted nor verified by all of the item's claims". Neither is a verdict word, neither is in the rule file, and
+  neither is looked up. In the scores a field that is `UNDECIDED` is a gap; SPEC_ERROR and, in the sensitivity run
+  only, LOOKUP_ERROR are counted in columns of their own.
+- 2026-11-30, before any reader was started. **The key file.** Which keys a specification may carry for a claim
+  kind is in `benchmark/later_readings/spec_keys.json` (sha256
+  `80abacb3aec8a435edef66d68e126ad67142f33bb3d3763f933e852b8c43b88c`): 34 kinds, and every list key has a type,
+  `nonempty_list` or `list`. It is generated from the tables of the two format documents (`benchmark/run_later.py
+  --spec-keys --write`) and never edited by hand. The runner validates no specification and runs nothing until a
+  follow-up line records the hash, which is this line: it reads every "`path` (sha256 `...`)" between the follow-up
+  markers of this section, and a later line for the same path wins. Two rows of the documents list fewer keys than
+  the pin reads, known before any reading and left as they are. A `shock_speed` block in a specification that is
+  used only for a `conservative` claim is refused, although the study bears on that claim at the pin: this one can
+  lose a field. `ssp_preserves` sets `positive_cfl` or `tvd_cfl` itself (at the pin, `physverify/schemes/ssp.py`
+  writes the range into a copy of the specification), so a specification that carries one of them for that kind
+  alone is refused by validation, and no verdict is reachable with the key that is not reachable without it. No
+  verdict changed. The exposure of the session that wrote the validation is in the line on the scorer, below.
+- 2026-11-30, before any reader was started. **The scorer.** As (g) requires: `benchmark/run_later.py` (sha256
+  `bb26926fdf192fa39d86ccc9afa9dddfd081a785e09b3e286e4fdf6e6dbd90cb`), at commit `78a813e` of the main branch; its
+  document is `benchmark/LATER_RUNNER.md`. In one sentence, what it refuses (the document lists 20 refusals and the
+  stops of a run): a delivery out of order (pin, then readings, then bundles after both readings, then validation,
+  then at most one repair, then one run), a delivered file that was edited or has no manifest of its own commit, a
+  reader's manifest that does not list exactly the recorded files and brief from one commit of main, a file whose
+  sha256 is not the one this section records, a reading the acceptance script does not accept or with the bytes of
+  a voided file, a bundle that breaks a rule of the bundle, and an entry for which the rule file has no single row
+  or an error row. It holds no rule of its own for passing a verdict: the classes of the slot values, the
+  relations, `spec_cfl`, `exchange`, `decisive` and `carries_nothing` are read from the rule file.
+  `tests/test_run_later.py::test_the_runner_and_its_page_name_no_item_no_source_and_no_spec_file_of_an_outside_set`
+  holds that the runner and its document contain no item id, no source id and no specification file name of an
+  outside set.
+- 2026-11-30, before any reader was started. **What the sessions that wrote the scorer saw: an addition to the
+  exposure list of (h).** The logs of the five sessions that wrote the runner, its validation and the sweep were
+  checked by us with the scan of the line on the format documents.
+  - No item id and no source id of v4 occurs in any call or any result of any of these five sessions, nor of the
+    three sessions of the format documents: 84 ids, 10 source ids, none shared with an earlier set. Of v4, the
+    first runner session listed the file names of its directory (and wrote the two pin files there, since moved).
+    The second listed its file names other than the .jsonl files and printed the COUNT of the table rows of its
+    `FROZEN.md` (10) and the header line, no row; a test of it reads the source ids of v4 by program and prints
+    none.
+  - v3 WAS SEEN by the session that wrote the first version of the runner. It read `run_v3.py` whole; greps of the
+    README and of `FROZEN.md`; the first 600 characters of `TRANSLATION.md`; the names of the specification files
+    of the first reading and the head of them; `validate_specs.py`; the first two lines of `stripped.jsonl` (300
+    characters each); the line count of `known_false.jsonl`; and it PRINTED the first 40 of the 69 items of
+    `items.jsonl` as id, both expected fields and property. It built the synthetic set of `tests/test_run_later.py`
+    from 8 of those items: the constant `IDS` of that test on main holds 8 item ids of 4 sources, and its
+    assertions and comments write out the expected fields of 5 of them. A script of that session loaded every .json
+    file under `benchmark/` except those of v4, among them the readings and the verdicts of v3, and printed only
+    counts of key names.
+  - The second runner session: `run_v3.py` by grep; listings of the directories of sets 1 to 3; the first table
+    rows of the `FROZEN.md` of v3 (6 source ids) and of the SOURCES files of sets 1 and 2; 400 characters of the
+    items file of set 1; the ids and verdicts of the synthetic set in a test output.
+  - The validation session printed the first 600 characters of one specification file of set 1 and the first 600 of
+    ONE specification file of the first reading of v3, to learn the format; the ids of the synthetic set; nothing
+    of v4. The sweep session and the session that typed the list keys named the two unread directories only as
+    exclusions of a search; the first of them saw three ids of v3 in an outline of the test file.
+  - `tests/test_run_later.py` names 8 items of v3, 5 of them with their expected fields (the synthetic set). It is
+    given to no session, reader or writer: the reader's file list is held by `tests/test_later_readings.py`
+    (`READER_FILES`, in `test_the_hashes_printed_in_section_11_are_those_of_the_committed_files`) and the writer's
+    by `tests/test_writer_files.py` (`WRITER_FILES`, in
+    `test_the_names_are_read_and_the_list_is_what_the_writer_gets`), and neither list has it.
+  - OUR RULING. None of these sessions is a reader or a spec writer. Nothing is void for v4. For v3: the runner and
+    its test were written by a session that knew the expected fields of 40 of its 69 items. The rule that passes a
+    verdict to a printed claim is not in the runner but in the rule file, written by another session whose log
+    names no outside set, from a principle stated before it and checked against a model. This section already
+    declares the re-read of v3 not out-of-sample and never the primary endpoint; this is one more reason, and we
+    state it as such. We do not rewrite the runner.
+  - Limits of the scan. It finds paths and ids, not paraphrase; item text without its id escapes the id scan (the
+    two lines of `stripped.jsonl` above are such text, found by their path). The two pilot sessions ran in the
+    sandbox and are covered by its audit, not by this scan. The session logs are kept outside the repository, so
+    the scan can be made again by whoever holds the logs and not from the tree alone; a tool for it is being added
+    to the repository separately.
+- 2026-11-30, before any reader was started. **The manifest.** The name asked for in (f): the manifest of a
+  delivered file is `<the file's path>.clean.json`, beside the file and added in the same commit. Its fields, as
+  `benchmark/LATER_RUNNER.md` gives the shape a sealed session commits from 2026-11-30 on and as the synthetic
+  manifests of `tests/test_run_later.py` have it: `output_sha256`; `team` (a team; no name of a person, a session
+  or an agent); `brief_sha256` (the sha256 of the brief file as written, equal to `sha256sum` of the brief in
+  `benchmark/later_readings/`); `prompt_sha256` (the brief as wrapped by the tool; the text of the prompt is not
+  committed); `session_log` (a bare file name); `model`; `effort`; `files`, a list of `{from, path, sha256}` with
+  `path` = `/work/<path in the repository, directories kept>` and `from` = `main@<commit>:<path in the
+  repository>`. The runner also reads `tool_calls` and `tool_calls_naming_outside_paths` when they are there and
+  prints them; it requires neither. No manifest is committed yet, so no further field is stated here; the fields of
+  the first manifest are recorded in a follow-up line when it is committed. A manifest holds no absolute path of
+  the machine. What the runner compares: `output_sha256` with the delivered file (every manifest); of a reader's
+  manifest, each `sha256` of `files` with the line of that file in the marked block of (c), the set of paths with
+  the three reader files of the set, every `from` with one commit of main (written into the verdict file's header
+  and printed on the page), and `brief_sha256` with the line of the set's brief in the marked block;
+  `prompt_sha256` must be recorded and be the same for the two readers of a set, and is compared with nothing in
+  this section; a manifest with the key `owner` is refused. A void reading is replaced in two commits, as the
+  runner requires: one that moves the void file and its manifest to `benchmark/later_readings/void/`, and a later
+  one that adds the fresh reader's file and manifest.
+- 2026-11-30, before any reader was started. **The layout of the sandbox.** A file named by its path in the
+  repository keeps its directories in the session's folder (`benchmark/reading_schema.py` is at
+  `benchmark/reading_schema.py` under the folder); a file given by an absolute path is placed at the top of the
+  folder under its base name. This was read by us from the tool's code on 2026-11-30; the tool is not in this
+  repository. Every file a reader or a spec writer gets is named by its repository path, so nothing is flattened.
+  The reader briefs allow for either layout ("If the files lie directly in the folder and not under the paths
+  above, use their file names alone, here and in the command of step 5."), and no brief was changed.
+- 2026-11-30, before any reader was started. **Commit subjects (i).** The rule at the end of (i) was not kept to
+  the letter, and we say what the records show. `git log --format=%s` on the main branch from the commit of 9.9
+  (`693daff`, not counted) to `78a813e` prints 120 subjects, 37 of them after the commit of this section
+  (`e4b6741`). By our reading of each, 94 of the 120 name a result, a check or a rule (26 of the 37): fault rows
+  with their verdict words, the checks of the checker by name, the rules of the runner, counts of the paper. The
+  count rests on a judgement of where naming begins; that most subjects do is not in doubt. One case named: the
+  paper pass merged at `e13bc86` (subjects `ff5a303` and `3edf951`) names a lemma and a result of the FIRST reading
+  of v3 (one class reading, and the verdict word its verified class gives). What we verified by reading the 120
+  subjects: none holds a string of the form of an item id or of a source id; the outside sets whose items, sources
+  or results a subject names are sets 1, 2 and 3; v4 is named as a set only (three subjects: the scorer's first
+  commit, the move of the pin files, the two fault rows), with no item, no source and no result. The topics of v4
+  were not opened for this check, so that no subject touches a topic of an item of v4 is not verified beyond that.
+  The rule of (i) is hereby read as: until v4 is scored, no commit subject on the main branch names an item, a
+  source, a topic or a result OF v4 or of the re-read of v3. A reader or a spec writer in the sandbox sees no
+  subject at all.
+- 2026-11-30, before any reader was started. **The brief of the spec writer and the files a spec writer is given.**
+  One brief for both sets and both writers of a set: it names the view, the reading and the layer-B file by the
+  start of their names, and the writer takes `r1` or `r2` from the name of the reading. The brief:
+  `benchmark/later_readings/spec_writer_brief.md` (sha256
+  `77e9ef1d64307f009a0419b2d27bef0c749f774071c60b2d2ac5360af93b6df9`). The files, each under its path in the
+  writer's folder, with the sha256 it has on the commit this line was written on (the two format documents as in
+  the line above): `docs/claim-kinds.md` (sha256
+  `495186bf7474e6df632f12f966a1ee2cbbfc73bcfcd29342e37a29b77fd5da76`); `docs/systems.md` (sha256
+  `233ae4030b2f5d10c6429e990ad5304422fcd79f9634032613bdbcf756d08062`); and the 51 files under `schemes/`:
+  `schemes/advection-lax-friedrichs.json` (sha256
+  `9f4d786b63b20de249de2536d3fcc45a51c859829fede515fc18c010b524bdd5`); `schemes/advection-lax-wendroff.json`
+  (sha256 `2f1f520a6a65b1c26d6632617f1b37c0ad3ef8dab5049812134add29105964e8`); `schemes/advection-upwind.json`
+  (sha256 `4c989e34b8d44f80f97e958452c9108f74e3f2db461269e9a8f704930fce8519`);
+  `schemes/broken-advection-downwind.json` (sha256
+  `fc3e1825774aaa4d96881caa479d34f1cbf1aa02c62bf9cfdf4fbc3f4251ed58`);
+  `schemes/broken-advection-fake-second-order.json` (sha256
+  `89f93301a7a9ccf38d60e879832ea28d76835e23264b519ad89a0a9295b57323`); `schemes/broken-advection-ftcs.json` (sha256
+  `48b0955a69b4604988cc11fc1f2a1349697dc547efcc9f0cedb38eae2b533e26`);
+  `schemes/broken-advection-inconsistent-flux.json` (sha256
+  `02a957c1d42c368d8849e1e451cb21c39a8580f099903118b581eb5e0ab9f60f`);
+  `schemes/broken-advection-lax-friedrichs-wide-cfl.json` (sha256
+  `d917d2173e467d553babdbda238f6a22dad98fbbffe4f1b4355aa28069aa755d`);
+  `schemes/broken-advection-lax-wendroff-monotone.json` (sha256
+  `255c9de0d8f7b0286f3d2f8ecf1ef6b94e0601e6980f2ee880991651a6928d52`);
+  `schemes/broken-burgers-nonconservative.json` (sha256
+  `e6a2b96a46417155fe90e3ac1acd679214cd33def303d25be144b96582b82aac`);
+  `schemes/broken-burgers-roe-no-entropy-fix.json` (sha256
+  `67532b33318c49ee91562d677179eea4d6c033a124dc6716fef814d762297958`);
+  `schemes/broken-burgers-rusanov-wide-cfl.json` (sha256
+  `6ee97d539441770089a09b95795122be754681ad91cc65adbead5a3467297284`); `schemes/broken-burgers-scaled-flux.json`
+  (sha256 `c53194f8dda275669ea47fd2faad39a42d633930392349c826b29870273cc9e9`);
+  `schemes/burgers-engquist-osher.json` (sha256
+  `06026543bede816e5578cf5fba0eb019d7a798f5a46dc83aa5ef0b2714252edc`); `schemes/burgers-lax-friedrichs.json`
+  (sha256 `aa11c7e3d9bf5a6b9463f7895c0f281c544c61f9ba1edd2b8c3689f5d5db7d72`);
+  `schemes/burgers-roe-harten-fix.json` (sha256
+  `562eec9a2539c123c223259e1883b6c7747fda463003bfcc46a698dc3130b99d`); `schemes/burgers-rusanov.json` (sha256
+  `fb7c63fd77bfa24f66602b7bfeb197d55851e961ff231373d5cc144baf964e15`); `schemes/identity/amplification-upwind.json`
+  (sha256 `ba74aa1c0febfca6d93015024acdc6101d242491285d390720c55ad8aa4690a6`);
+  `schemes/identity/broken-amplification-upwind.json` (sha256
+  `30d2ccf98afb7e5930adf9470a4fd43fbe87e24bcb6b62b3131661a7ba1eeb7c`);
+  `schemes/identity/broken-entropy-balance-burgers-printed.json` (sha256
+  `64d36def8056116c09504e4baee5def45f27344dd2f29db93220c61f62853562`);
+  `schemes/identity/broken-entropy-balance-zero-flux-printed.json` (sha256
+  `4c11bbf5380e1e810bac0e8dc68b496d6e88fd7cb6a114321a97800f9d77f1bd`);
+  `schemes/identity/broken-entropy-pair-burgers.json` (sha256
+  `e57eb14df6e95b1a0917dcb721c0c71a54b9eb227c588c5a8c14900a5935e4bb`);
+  `schemes/identity/broken-viscosity-lax-friedrichs.json` (sha256
+  `1ecbca01626789ef16a58c01713f0f488a4ffc6984bf7b5bd1ef5ef20b7c66fd`);
+  `schemes/identity/entropy-balance-burgers-corrected.json` (sha256
+  `54ff9e0cd08607f70200c3a08b265d1aa61c9a5637a0966039e3d13d089f1bb2`);
+  `schemes/identity/entropy-balance-zero-flux-corrected.json` (sha256
+  `75ad63106ba7ca96958c346b0447cdd2d6632b62e47e3b7dd8d3f8f54767de28`);
+  `schemes/identity/entropy-conservative-burgers.json` (sha256
+  `c6efccd2c5f193c92e6266852eb3e3096b813618e47be98ed1124c096daa203d`);
+  `schemes/identity/entropy-pair-burgers-exp.json` (sha256
+  `b4e9e90baade87a8fc630918fce23e3a53305db1dbd4c72ce19dbfd9b6e5e07d`);
+  `schemes/identity/entropy-pair-burgers-log.json` (sha256
+  `fb7cb3166ec2c7dda1c33e39c61a6b4eaa3705c714dfb6ec92a6c9d8eb9cf6a1`); `schemes/identity/entropy-pair-burgers.json`
+  (sha256 `ac37e322d8489186bb00b42e21b4e370d1d31a33041ef2271769de344f7a7a81`);
+  `schemes/identity/viscosity-lax-friedrichs.json` (sha256
+  `8e85c4d5c10e79efbdda09dc87f54354b78b216b85fa3f7a447986e97fe46869`); `schemes/limiters/advection-minmod.json`
+  (sha256 `ca5fe92a042546deada179200c22d1421f0ca873902be37932eb2606b694cd96`);
+  `schemes/limiters/advection-superbee.json` (sha256
+  `bfe3a81a5fdd7d556646109ab48a40b5783c95a71c76b7a3ec28e8608271dda5`);
+  `schemes/limiters/broken-advection-lw-flux-form-tvd.json` (sha256
+  `ebef539cc8f9f872dc28404b96e4cea35a6c332ae6a7eea30cb16c290c8ae2e2`);
+  `schemes/limiters/broken-advection-minmod-monotone.json` (sha256
+  `b360efe3532c03174a9f88fc9237f01bfb1c9997054be9f0e5791472ab7fe89e`);
+  `schemes/limiters/broken-advection-minmod-second-order.json` (sha256
+  `731ca5953ccb5876266e55b6455609f159c674ead410b034c5ae44f031f8aeff`);
+  `schemes/limiters/broken-advection-superbee-monotone.json` (sha256
+  `0459ff90efbaeb70e065c69cc30f5138eba04fdd3111c05f4f570fdbdac7bfc6`);
+  `schemes/limiters/broken-advection-superbee-wide-cfl.json` (sha256
+  `6d07766bc3f9adc509916054195ec26acada0091a809e7ac1cde95de7d000768`);
+  `schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json` (sha256
+  `5a3854b6ff16e96c22d3d520b0aeb022c46152fd2537d699fd3b69449c933640`);
+  `schemes/limiters/burgers-muscl-minmod-rusanov.json` (sha256
+  `d448d672040ef4851024a8c3df863224c674fa83e49687f98bd6a9cf11923c2b`);
+  `schemes/ssp/advection-muscl-minmod-negative-weights.json` (sha256
+  `ef5fd1c81a65817194ca54b3a945c8606d822675fdafddc8a5557ce96b28f653`);
+  `schemes/ssp/advection-muscl-minmod-rk4.json` (sha256
+  `27f1556f7dd29f124b0836414806bf9b419ef47166565dcf362b1bf1400da9b9`);
+  `schemes/ssp/advection-muscl-minmod-ssprk33-max-principle.json` (sha256
+  `310f07c573a35f55aecf3de84c0c206fc19d8f1885afbc54ff60e50cfd98180e`);
+  `schemes/ssp/advection-muscl-minmod-ssprk33.json` (sha256
+  `a622708ba25d3a84703c26fc17535320f464409f214dc4f6d6e15cd04876c32e`);
+  `schemes/ssp/advection-muscl-minmod-ssprk54.json` (sha256
+  `c4e05a3221a2247513bf2eea9bb5269b38cb9b9facd24e95fd656222c13021d1`); `schemes/ssp/advection-upwind-rk4.json`
+  (sha256 `62ae1fe30bd74698865f1205441d8065d44b6f3712edc30d4c0e48f42900a6b5`);
+  `schemes/ssp/advection-upwind-ssprk33.json` (sha256
+  `0b064d548bfb93c8d4e7b5d9b9aeae0276c646c6bc10e803b2cc9e93cca282bf`);
+  `schemes/ssp/broken-advection-upwind-ssprk33-wide-cfl.json` (sha256
+  `83d6c7dafee821e589ffd3e2f282f0a8f0d0e4614f1d3274a237e517f2cd6cdf`);
+  `schemes/systems/broken-shallow-water-elliptic.json` (sha256
+  `870363e930e3172037657af3f162c8c7cc5be0c88678416acb05bbc4258f13a8`);
+  `schemes/systems/broken-shallow-water-nonconservative.json` (sha256
+  `c4690ddd540b2a2a20af01e862f19c7e30567f0962df8f69d263241d511d1be8`);
+  `schemes/systems/shallow-water-lax-friedrichs.json` (sha256
+  `b8a3c5acc053c4d820a9f31c06113fbf6661ccaf77401d55a7ee6664c185e50b`); `schemes/systems/shallow-water-rusanov.json`
+  (sha256 `d869473fabe3c380dc7f825c39b2094978ef6b552b27e9e868376603349b228f`). Also given, and recorded elsewhere:
+  the view of the set (its sha256 is in the marked block of (c)), the reader's accepted reading (its manifest) and
+  the layer-B file made from it (it does not exist before the reading). `tests/test_spec_writer_brief.py` fails
+  when the brief or one of these files does not have its hash here, when the list is not the list of
+  `tests/test_writer_files.py`, and when the list holds a path under an outside set or code of the checker. A
+  change to one of them before the spec writers of v4 have delivered needs a new dated line. The hashes are not
+  added to the marked block of (c): the runner reads from that block only the files of the pin file (the reader's
+  files, the briefs of the readers, the frozen files, the acceptance script and the items), and none of those
+  changed.
 <!-- later-readings-followup:end -->
