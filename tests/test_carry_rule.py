@@ -200,14 +200,13 @@ def _checker_verdict_words() -> set:
 
 
 def _runner_verdict_words() -> set:
-    """The words the runner of the later readings puts in the place of a verdict by itself: the names it writes
-    as a `verdict` and the names it tests an instance verdict against. They are attributes of a module this test
-    does not open; their string values are taken to be their names (the runner's own texts print them so)."""
-    text = (ROOT / "benchmark" / "run_later.py").read_text()
-    names = set(re.findall(r'"verdict": RV3\.([A-Z_]+)', text))
-    for group in re.findall(r"\bin \(((?:RV3\.[A-Z_]+(?:, )?)+)\)", text):
-        names |= set(re.findall(r"RV3\.([A-Z_]+)", group))
-    return names
+    """The words the runner of the later readings puts in the place of a verdict by itself: its tuple
+    RUNNER_WORDS."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("run_later_for_the_rule", ROOT / "benchmark" / "run_later.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return set(mod.RUNNER_WORDS)
 
 
 def test_the_verdict_words_are_data_and_cover_what_the_checker_and_the_runner_can_return():
@@ -217,10 +216,10 @@ def test_the_verdict_words_are_data_and_cover_what_the_checker_and_the_runner_ca
     checker, runner = _checker_verdict_words(), _runner_verdict_words()
     assert checker == {V, R, "UNKNOWN", "NOT_REFUTED", "REFUTED_EMPIRICALLY", "SUSPICIOUS", "INCONSISTENT",
                        "NOT_APPLICABLE"}
-    # The runner's words are scraped from its text; a later change of the runner replaces the scrape by a tuple
-    # RUNNER_WORDS in run_later.py. `carries_nothing` covers every non-decisive word of the checker and every word
-    # of the runner; it may hold more (a word that carries nothing is harmless there), so this is no equality.
-    assert runner, "the scrape found no word of the runner"
+    # The runner's words are its tuple RUNNER_WORDS. `carries_nothing` covers every non-decisive word of the checker
+    # and every word of the runner; it may hold more (a word that carries nothing is harmless there), so this is no
+    # equality.
+    assert runner == {"SPEC_ERROR", "UNKNOWN"}
     assert set(nothing) >= (checker - set(decisive)) | runner
     assert {"UNKNOWN", "SPEC_ERROR", "NOT_STATABLE"} <= set(nothing)
     assert "scored SPEC_ERROR" in (ROOT / "benchmark" / "LATER_RUNNER.md").read_text()

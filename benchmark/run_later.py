@@ -68,7 +68,11 @@ MANIFEST_FIELDS = ("output_sha256", "files", "prompt_sha256", "brief_sha256", "m
                    "tool_calls_naming_outside_paths")
 READERS = ("r1", "r2")
 FIELDS = RV3.FIELDS                                  # alone, with_hypotheses
-VERIFIED, REFUTED, SPEC_ERROR = RV3.VERIFIED, RV3.REFUTED, RV3.SPEC_ERROR
+VERIFIED, REFUTED, SPEC_ERROR, UNKNOWN = RV3.VERIFIED, RV3.REFUTED, RV3.SPEC_ERROR, RV3.UNKNOWN
+# the words the runner puts in the place of a checker verdict by itself (a spec that fails at the run; a check that
+# gives no answer in time). The rule file must list both under `carries_nothing`. The runner's outcomes for a field
+# (NOT_PASSED, UNDECIDED, ...) are no verdict words and are never looked up
+RUNNER_WORDS = (SPEC_ERROR, UNKNOWN)
 # why a claim with a candidate kind has no spec: a closed list. The first three are the spec writer's; the last is
 # also what the runner gives a spec that does not parse (after the one repair round)
 REASONS = ("no-formula-in-item", "parameter-not-given", "outside-documented-fragment", "spec-invalid")
@@ -276,9 +280,9 @@ def rule_errors(rule) -> list[str]:
         errs.append(f"`decisive` must list the two verdicts {VERIFIED} and {REFUTED}, and `carries_nothing` be a list")
     elif set(dec) & set(no):
         errs.append(f"`decisive` and `carries_nothing` overlap: {sorted(set(dec) & set(no))}")
-    elif any(w not in no for w in (SPEC_ERROR, RV3.UNKNOWN)):
+    elif any(w not in no for w in RUNNER_WORDS):
         errs.append(f"`carries_nothing` must list the two words the runner itself gives a spec that fails at the run "
-                    f"or gets no answer ({SPEC_ERROR}, {RV3.UNKNOWN})")
+                    f"or gets no answer ({', '.join(RUNNER_WORDS)})")
     ex = rule["exchange"]
     if not isinstance(ex, dict) or not isinstance(dec, list) or sorted(ex) != sorted(dec) or sorted(ex.values()) != sorted(dec):
         errs.append("`exchange` must give, for each word of `decisive`, the word of `decisive` it becomes")
@@ -879,13 +883,13 @@ def pin_run(P: dict, pin: dict, job: dict) -> dict:
             res["_theorems"] = {"from_store": len(used) - len(rp.pending), "not_measured": len(rp.pending)}
         except RV3._Timeout:
             for n in names:
-                res[n] = {"verdict": RV3.UNKNOWN, "reason": RV3.TIMEOUT_REASON, "guarantee": "",
+                res[n] = {"verdict": UNKNOWN, "reason": RV3.TIMEOUT_REASON, "guarantee": "",
                           "detail": f"no verdict within {RV3.TIMEOUT} s", "lean": "n/a", "lean_detail": ""}
         except Stop:
             raise
         except Exception as ex:  # noqa: BLE001: the spec, not the scorer, is at fault; recorded, not repaired
             for n in names:
-                res[n] = {"verdict": RV3.SPEC_ERROR, "guarantee": "", "detail": f"{type(ex).__name__}: {ex}",
+                res[n] = {"verdict": SPEC_ERROR, "guarantee": "", "detail": f"{type(ex).__name__}: {ex}",
                           "lean": "n/a", "lean_detail": ""}
         return res
 

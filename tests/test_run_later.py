@@ -122,6 +122,33 @@ def test_the_synthetic_rule_file_is_usable_and_every_key_is_found():
     assert n > 1000
 
 
+def test_the_runner_accepts_the_rule_file_on_main_and_every_key_it_lists_has_one_row():
+    """The file as it is (not its recorded hash): no error, and the lookup of every (polarity, slot, class,
+    relation, spec_cfl, decisive verdict) the file lists finds exactly one row, usable or marked as an input
+    error. One slot at a time, by `carry` with an `order` of that slot alone."""
+    real = json.loads((BENCH / "later_readings" / "carry_rule.json").read_text())
+    assert L.rule_errors(real) == []
+    n, hit = {"row": 0, "input error": 0}, set()
+    for slot in L.SLOTS:
+        one = {**real, "order": {"before_flip": [slot], "after_flip": []}}
+        value = {c: v for v, c in real["classes"][slot].items()}                  # one value of each class
+        cfls = [x for x in real["spec_cfl"] if x != "any"] if slot == "cfl" else ["any"]
+        for pol, cls, relation, cfl, v in itertools.product(("positive", "negative"), value, real["relations"], cfls,
+                                                            real["decisive"]):
+            c = q(polarity=pol)
+            c["quantifier"][slot] = value[cls]
+            try:
+                _, used = L.carry(one, c, rel(spec_cfl=cfl, **{slot: relation}), v)
+                assert (used[slot]["class"], used[slot]["verdict"], used[slot]["spec_cfl"]) == (cls, v, cfl)
+                n["row"] += 1
+            except L.RuleError as ex:
+                assert str(ex).startswith("input error at "), ex
+                n["input error"] += 1
+            hit.add((pol, slot, cls, relation, cfl, v))
+    assert hit == {tuple(r[k] for k in ("polarity", "slot", "class", "relation", "spec_cfl", "verdict")) for r in real["rows"]}
+    assert n == {"row": 320, "input error": 208} and len(real["rows"]) == 528
+
+
 def test_a_missing_row_and_a_double_row_refuse_with_the_key():
     r = rule()
     key = dict(polarity="positive", slot="params", relation="same", verdict=V)
