@@ -1186,8 +1186,10 @@ $\delta = 1/2$ as in the spec, fails Tadmor's entropy test for the entropy $u^2/
 the entropy production $[v]F - [\psi]$ is $1/6 > 0$ there. For any fixed $\delta$, at $(-M, M)$ the Roe speed is $0$,
 the fixed viscosity is $\delta/2$, the flux is $M^2/2 - \delta M/2$ and the production is $2M^3/3 - \delta M^2$,
 positive exactly when $M > 3\delta/2$: the test fails once the states exceed $3\delta/2$, and at $(-1, 1)$ the
-production is not positive for $\delta \ge 2/3$. This is a derivation by hand; we compared it with the checker's
-polynomial for $\delta = 1/4, 2/3, 1$ in a scratch run that is not stored in the repository. The rarefaction study
+production is not positive for $\delta \ge 2/3$. For general $\delta$ this is a derivation by hand; for
+$\delta = 1/4, 1/2, 2/3$ and $1$ a test compares it with the checker's own polynomial on the cell that holds
+$(-M, M)$, and the checker refutes the test at each of these (the spec's $\delta$ changed in memory; no such spec is
+stored).\repro{tests/test_paper_numbers.py::test_pass9_corrections_of_fact} The rarefaction study
 is on initial data whose correct solution spreads into a smooth fan; the scheme converges to the fan, which is the
 entropy solution, and the fix was designed to do
 that.\repro{tests/test_schemes.py::test_harten_is_not_refuted_by_tadmor}
@@ -2396,7 +2398,7 @@ is, and the checks and the normal form still answer
   $C_{j+1/2} \ge 0$, $D_{j+1/2} \ge 0$ and $C_{j+1/2} + D_{j+1/2} \le 1$ at every interface (the two coefficients of
   one difference $u_{j+1} - u_j$, in the updates of cells $j$ and $j + 1$) does not raise the total variation on a
   periodic grid, over an ordered field. The sum within one cell's update, $C_{j+1/2} + D_{j-1/2} \le 1$, is another
-  condition: it is the one the maximum-principle check uses, and by itself it does not give TVD. It also has \code{monotone\_tvd}: a monotone three-point conservative scheme is TVD. (That is
+  condition: it is the one the maximum-principle check uses, and by itself it does not give TVD. The file also has \code{monotone\_tvd}: a monotone three-point conservative scheme is TVD. (That is
   not the Crandall--Majda theorem, which is about convergence to the entropy solution.) \code{Scheme.lean} has the
   five-point real version the replay uses (\code{tvd\_of\_incremental}), the theorem that a telescoping update
   conserves the total, and the maximum principle of a non-negative combination; \code{SSP.lean} has the

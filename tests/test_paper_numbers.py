@@ -3496,7 +3496,8 @@ def test_pass9_corrections_of_fact():
     for said in ("with the fix's parameter $\\delta = 1/2$ as in the spec",
                  "the entropy production $[v]F - [\\psi]$ is $1/6 > 0$ there",
                  "the production is $2M^3/3 - \\delta M^2$, positive exactly when $M > 3\\delta/2$",
-                 "This is a derivation by hand; we compared it with the checker's polynomial for $\\delta = 1/4, 2/3, 1$"):
+                 "For general $\\delta$ this is a derivation by hand; for $\\delta = 1/4, 1/2, 2/3$ and $1$ a test compares it "
+                 "with the checker's own polynomial on the cell that holds $(-M, M)$"):
         assert said in appendix, said
     # 6. the two literal rows
     p = _out("printed_statements")
