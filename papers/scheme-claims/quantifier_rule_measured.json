@@ -2,14 +2,13 @@
  "what": "What the quantifier rule changed, measured with the checker of the commit before it and of the commit itself.",
  "rule subject": "A verdict does not shrink the claim's own quantifier",
  "before": {
-  "commit": "06c3416edada09a614574e5e890cf4167cd6d703",
+  "physverify tree": "5fc96b4389f558dbc9e80c3c4d762a3453a28b44",
   "is": "the parent of the commit that introduced the rule"
  },
  "after": {
-  "commit": "f182462f477650c8ec46d96d6c9628f048349fde",
+  "physverify tree": "e864b715c51dbf0c0b13fbe90ea83f3dcd4aa553",
   "is": "the commit that introduced the rule"
  },
- "measured at": "a015ba67888a242df582464c0cb992a12eb80e25",
  "set": "the scheme specs of the Lean measurement (measure_lean.units(): schemes/, benchmark/scheme-claims, the dev readings of benchmark/outside, the class specs)",
  "count": {
   "before": [
