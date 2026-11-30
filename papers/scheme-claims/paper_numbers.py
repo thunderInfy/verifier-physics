@@ -2813,9 +2813,12 @@ FAULTS_MD = ROOT / "docs" / "FAULTS.md"
 # Every row of the table of docs/FAULTS.md, by its date and the words its second cell starts with, and what this
 # paper does with it. The classes are ours, read from the row's own cells. "told": one of the numbered faults of
 # the trust section. "other part": a wrong verdict or headline of another part of the verifier, which the paper
-# does not tell. "not told yet": a wrong VERIFIED of the checking itself that the paper's text does not tell yet;
-# it is in `faults.rows` and in no other key. A row added to the document is in no class, and `known_faults` then
-# raises.
+# does not tell. "told: empty set" (pass 8b): the three rows of 2026-11-30 on a claim over an empty set, which the
+# paper tells as ONE fault (one cause: a universal statement over a set the spec leaves empty, and no member asked
+# for): the row of the family and the two rows of inputs of it that were written first. So the faults the paper
+# numbers (`told`) are fewer than their rows (`told rows`). A row added to the document is in no class, and
+# `known_faults` then raises.
+ONE_FAULT = ("told: empty set",)        # the classes whose rows are one fault together
 FAULT_ROWS = (
     ("2026-11-26", "The Lean statement for `el_equations`", "other part"),
     ("2026-11-26", "Lean's total functions", "other part"),
@@ -2837,9 +2840,9 @@ FAULT_ROWS = (
     ("2026-11-30", "The FTCS paragraph said", "documentation"),
     ("2026-11-30", "In a batch file (`lean_backend.check_batch`)", "told: Lean path"),
     ("2026-11-30", "The amplification form of `stated_identity`", "told: scheme checks"),
-    ("2026-11-30", "The scheme checker does not refuse `claims.positive_cfl`", "not told yet"),
-    ("2026-11-30", "The cell-average checker took `reconstruction.hypotheses`", "not told yet"),
-    ("2026-11-30", "The empty-set family", "not told yet"),
+    ("2026-11-30", "The scheme checker does not refuse `claims.positive_cfl`", "told: empty set"),
+    ("2026-11-30", "The cell-average checker took `reconstruction.hypotheses`", "told: empty set"),
+    ("2026-11-30", "The empty-set family", "told: empty set"),
 )
 
 
@@ -2873,7 +2876,9 @@ def known_faults() -> dict:
                                            for (d, text), (date, start, _) in zip(rows, FAULT_ROWS)):
         raise ValueError("the table of docs/FAULTS.md is not the one FAULT_ROWS classifies: classify the new row")
     classes = [c for *_, c in FAULT_ROWS]
-    out = {"rows": str(len(rows)), "told": str(sum(c.startswith("told") for c in classes)),
+    told = [c for c in classes if c.startswith("told")]
+    out = {"rows": str(len(rows)), "told rows": str(len(told)),
+           "told": str(sum(c not in ONE_FAULT for c in told) + sum(c in told for c in ONE_FAULT)),
            **{c: str(classes.count(c)) for c in dict.fromkeys(classes)}}
     out["not told and not a verdict"] = str(sum(c in ("label or assumption line", "study or count", "documentation") for c in classes))
     found, files = [], 0
@@ -2890,6 +2895,74 @@ def known_faults() -> dict:
                 "their files": ", ".join(p for p, _ in found),
                 "of these, a stated g with a square-root node": str(sum("sqrt" in set(_expr_kinds(parse(g))) for _, g in found)),
                 "of these, under benchmark/": str(sum(p.startswith("benchmark/") for p, _ in found))})
+    return out
+
+
+# ---------------------------------------------------------------- pass 8b: the fault of a claim over an empty set
+
+EMPTY_SET_SWEEP = ROOT / "benchmark" / "later_readings" / "empty_set_sweep.json"
+# The spellings of the fault: a key with the value that empties its set, the claim kinds whose check reads the
+# key, and the carriers on which that check does not read it (there a VERIFIED is the carrier's own and is not
+# wrong). The table of the sweep has no column for "wrong": this classification is ours, read from the row of the
+# family in docs/FAULTS.md, and a test compares every count below with that row. The last entry says how the
+# spelling was found.
+EMPTY_SET_SPELLINGS = (
+    ("positive", "claims.positive_cfl", "reversed, inside", ("positive_under_cfl",), (), "by reading"),
+    ("tvd", "claims.tvd_cfl", "reversed, inside", ("tvd_under_cfl", "local_max_principle_under_cfl"), (), "by reading"),
+    ("monotone", "claims.monotone_cfl", "negative", ("monotone_under_cfl", "selects_entropy_solution"), (), "by reading"),
+    ("entropy", "claims.entropy_stability.cfl", "negative",
+     ("entropy_stable_tadmor", "selects_entropy_solution_semidiscrete"), ("Burgers, Engquist-Osher flux",), "by the sweep"),
+    ("hypotheses", "reconstruction.hypotheses", "empty list", ("cell_average_max_principle",), (), "by reading"),
+)
+# The list keys at which an empty list is a value with a meaning (no condition, no named family: the default or a
+# larger class), so that a refusal would be wrong. Ours, as tests/test_empty_set_sweep.py has them.
+EMPTY_LIST_HAS_A_MEANING = ("claims.stated_identity.domain", "claims.ssp_class.families", "claims.ssp_class.conditions",
+                            "claims.tvd_monotone_class.conditions", "claims.tvd_limiter_class.pieces")
+
+
+def empty_set_fault() -> dict:
+    """The fault of 2026-11-30 (a claim over a set the spec leaves empty read VERIFIED), counted from the committed
+    table of the sweep: the inputs and the (kind, key) pairs swept; the inputs that read VERIFIED at the pin of
+    the later readings and on the tree the table was written from; of these, the wrong ones, by EMPTY_SET_SPELLINGS;
+    what the validation of the later-readings runner refuses. The scan of the committed specs is not run here:
+    its three counts are read from the row of the family in docs/FAULTS.md (the counts of the day the row was
+    written; tests/test_empty_set_sweep.py runs the scan)."""
+    t = json.loads(EMPTY_SET_SWEEP.read_text())
+    inputs = t["inputs"]
+    spelling = {}
+    for i in inputs:
+        for name, key, label, kinds, not_read_on, _ in EMPTY_SET_SPELLINGS:
+            if (i["key"], i["input"]) == (key, label) and i["kind"] in kinds and i["carrier"] not in not_read_on:
+                spelling[id(i)] = name
+    wrong = {col: [i for i in inputs if id(i) in spelling and i[col] == "VERIFIED"] for col in ("at_pin", "on_main")}
+    names = {col: {spelling[id(i)] for i in wrong[col]} for col in wrong}
+    free = [i for i in inputs if not i["refused_by_validation"]]
+    free_keys = list(dict.fromkeys(i["key"] for i in free))
+    row = next(r for r in FAULTS_MD.read_text().splitlines() if r.startswith("| 2026-11-30 | The empty-set family"))
+    scan = re.search(r"0 of the (\d+) values of the (\d+) swept keys in the (\d+) committed JSON and JSON-lines files "
+                     r"outside `benchmark/outside_v3/` and `benchmark/outside_v4/`", row)
+    if not scan:
+        raise ValueError("the row of the empty-set family no longer states its scan as empty_set_fault reads it")
+    out = {"pin": t["pin"], "inputs": str(len(inputs)), "pairs": str(len(t["pairs"])),
+           "VERIFIED at the pin": str(sum(i["at_pin"] == "VERIFIED" for i in inputs)),
+           "VERIFIED on main": str(sum(i["on_main"] == "VERIFIED" for i in inputs)),
+           "wrong at the pin": str(len(wrong["at_pin"])), "wrong on main": str(len(wrong["on_main"])),
+           "VERIFIED at the pin and not wrong": str(sum(i["at_pin"] == "VERIFIED" for i in inputs) - len(wrong["at_pin"])),
+           "spellings": str(len(names["at_pin"])), "spellings open on main": str(len(names["on_main"])),
+           "spellings fixed on main": ", ".join(sorted(names["at_pin"] - names["on_main"])),
+           "spellings found by the sweep": str(sum(how == "by the sweep" for n, *_, how in EMPTY_SET_SPELLINGS
+                                                   if n in names["at_pin"])),
+           "wrong inputs the runner refuses": str(sum(i["refused_by_validation"] for i in wrong["at_pin"])),
+           "inputs the runner refuses": str(len(inputs) - len(free)),
+           "inputs the runner does not refuse": str(len(free)),
+           "of these, not an empty list": str(sum(i["type"] != "list" or i["value"] != [] for i in free)),
+           "their keys": str(len(free_keys)),
+           "their keys where an empty list has a meaning": str(sum(k in EMPTY_LIST_HAS_A_MEANING for k in free_keys)),
+           "their keys where a refusal is missing": str(sum(k not in EMPTY_LIST_HAS_A_MEANING for k in free_keys)),
+           "scan: values": scan.group(1), "scan: keys": scan.group(2), "scan: files": scan.group(3)}
+    for name, *_ in EMPTY_SET_SPELLINGS:
+        out[f"wrong at the pin: {name}"] = str(sum(spelling[id(i)] == name for i in wrong["at_pin"]))
+        out[f"wrong on main: {name}"] = str(sum(spelling[id(i)] == name for i in wrong["on_main"]))
     return out
 
 
@@ -3366,12 +3439,38 @@ NUMBERS = {
     "printed.rows": ("printed_statements", "rows"),
     "faults.rows": ("known_faults", "rows"),
     "faults.told": ("known_faults", "told"),
+    "faults.told.rows": ("known_faults", "told rows"),
     "faults.told.scheme": ("known_faults", "told: scheme checks"),
+    "faults.told.emptyset": ("known_faults", "told: empty set"),
     "faults.otherpart": ("known_faults", "other part"),
     "faults.rest": ("known_faults", "not told and not a verdict"),
     "faults.amp.specs": ("known_faults", "specs with the amplification form"),
     "faults.amp.sqrt": ("known_faults", "of these, a stated g with a square-root node"),
     "faults.amp.bench": ("known_faults", "of these, under benchmark/"),
+    "emptyset.pin": ("empty_set_fault", "pin"),
+    "emptyset.inputs": ("empty_set_fault", "inputs"),
+    "emptyset.pairs": ("empty_set_fault", "pairs"),
+    "emptyset.verified.pin": ("empty_set_fault", "VERIFIED at the pin"),
+    "emptyset.wrong.pin": ("empty_set_fault", "wrong at the pin"),
+    "emptyset.wrong.main": ("empty_set_fault", "wrong on main"),
+    "emptyset.notwrong.pin": ("empty_set_fault", "VERIFIED at the pin and not wrong"),
+    "emptyset.spellings": ("empty_set_fault", "spellings"),
+    "emptyset.spellings.open": ("empty_set_fault", "spellings open on main"),
+    "emptyset.spellings.sweep": ("empty_set_fault", "spellings found by the sweep"),
+    "emptyset.n.positive": ("empty_set_fault", "wrong at the pin: positive"),
+    "emptyset.n.tvd": ("empty_set_fault", "wrong at the pin: tvd"),
+    "emptyset.n.monotone": ("empty_set_fault", "wrong at the pin: monotone"),
+    "emptyset.n.entropy": ("empty_set_fault", "wrong at the pin: entropy"),
+    "emptyset.n.hypotheses": ("empty_set_fault", "wrong at the pin: hypotheses"),
+    "emptyset.refused.wrong": ("empty_set_fault", "wrong inputs the runner refuses"),
+    "emptyset.refused": ("empty_set_fault", "inputs the runner refuses"),
+    "emptyset.unrefused": ("empty_set_fault", "inputs the runner does not refuse"),
+    "emptyset.unrefused.keys": ("empty_set_fault", "their keys"),
+    "emptyset.unrefused.meaning": ("empty_set_fault", "their keys where an empty list has a meaning"),
+    "emptyset.unrefused.missing": ("empty_set_fault", "their keys where a refusal is missing"),
+    "emptyset.scan.values": ("empty_set_fault", "scan: values"),
+    "emptyset.scan.keys": ("empty_set_fault", "scan: keys"),
+    "emptyset.scan.files": ("empty_set_fault", "scan: files"),
     "judge.lines": ("judge_size", "lines"),
     "judge.functions": ("judge_size", "functions"),
     "judge.mutants": ("judge_size", "mutants in the judge's functions"),
@@ -3447,6 +3546,7 @@ READS = {"bench_counts": ("benchmark/scheme-claims",), "bench_lean_labels": ("be
          "judge_size": ("docs/TRUST.md", "benchmark/mutation"),
          "replay_module": ("docs/TRUST.md",),
          "known_faults": ("docs/FAULTS.md", "benchmark"),
+         "empty_set_fault": ("docs/FAULTS.md", "benchmark/later_readings/empty_set_sweep.json"),
          "outside_v4": ("benchmark/outside_v4",), "blind_totals": _OUTSIDE,
          # the trust section's numbers: records and test files outside CODE
          "mutation": ("benchmark/mutation",), "zero_denominator_table": ("tests/test_division_by_zero.py",),

@@ -101,7 +101,8 @@ be wrong: we measured coverage, not accuracy. Lean accepted
 are proofs it could not finish); our Python writes those statements, and no verdict that counts in the three
 sets rests on a Lean proof. Outside the
 three sets we know of \rn{faults.told} faults in the checking itself, among them a false positive verdict for a
-formula that divides by zero (fixed) and a true identity that was refuted (now undecided).
+formula that divides by zero (fixed), a true identity that was refuted (now undecided) and, not fixed, a claim verified
+over an empty set.
 \end{abstract}
 
 % ====================================================================================================
@@ -256,7 +257,7 @@ half\repro{tests/test_paper_numbers.py::test_the_zero_as_printed_is_a_result_onl
 sample the tool decides no printed sentence, and the reason is measured (the reason most often recorded for a sentence left unstated is that it speaks
 of a class of schemes, and every decided reading states less than its sentence). It offers a checker whose exact \R{} prints a counterexample in rational
 numbers and whose \V{} prints an identity or a Farkas combination (Section~\ref{sec:example}) where one exists,
-with the \rn{faults.told} faults we know of in the checking itself listed (Section~\ref{sec:trust}). A measurement, with
+with the \rn{faults.told} faults we know of in the checking itself listed, one not fixed (Section~\ref{sec:trust}). A measurement, with
 the expected answers fixed first, of how much of what papers print blind readers can state at all. And the narrowing rule, which says
 when a verdict on a special case passes to the printed sentence.
 
@@ -833,7 +834,7 @@ Exact scheme checks (``exact'' means exact arithmetic, not checked code) & yes (
   \code{physverify/\allowbreak schemes/}: \code{checks.py}, \code{linear.py}, \code{systems.py}, \code{limiters.py} and the other
   exact checks & \rn{trust.size.percent}\% of the package (\rn{trust.size.trusted} of \rn{trust.size.lines} lines)
   is trusted by the count in \code{docs/TRUST.md}. Mutation run: of \rn{mutation.run} sampled faults the tests
-  caught \rn{mutation.killed} and missed \rn{mutation.survived}. Known: faults 1 to 3 below, each now \U{} (tested, not proven). \\ \addlinespace
+  caught \rn{mutation.killed} and missed \rn{mutation.survived}. Known: faults 1 to 3 below, each now \U{} (tested, not proven), and fault 6, not fixed. \\ \addlinespace
 Relation table (which check bears on which claim) and the judge of scheme claims & yes (tested, not proven) & \code{physverify/\allowbreak schemes/\allowbreak claims.py} &
   The mutation run put \rn{judge.mutants.table} of its faults into the table and \rn{judge.mutants} into the judge;
   the tests caught \rn{judge.mutants.table.caught} and \rn{judge.mutants.caught}. In the sabotage experiment an
@@ -896,18 +897,25 @@ compares a printed amplification factor (the factor $g$ of Section~\ref{sec:cert
 scheme's factor written
 $|1 - \nu| + \nu z^{-1}$ on $0 < \nu \le 1$, which is true: the search on the normal form read the square-root
 atom, by which the normal form writes $|1 - \nu|$, as $\nu$. The replay caught it when it was wired to that check; the answer is now \U.\repro{tests/test_replay.py::test_stated_amplification}
-\rn{faults.amp.specs} committed specs use the form, neither writes an absolute value, and no benchmark item uses
-it.\repro{tests/test_replay.py::test_no_committed_amplification_spec_writes_a_square_root}
 
-\emph{Fault 4 (2026-11-30):} in a Lean file of several
-theorems, a proof text could end its proof and issue commands that made Lean accept a later, false statement; a
-deny-list refuses the forms we tried, and this paper's Lean counts, measured one file per theorem, did not depend
-on it (Appendix~\ref{app:trust}).\repro{tests/test_fast.py::test_sanitizer_blocks_a_proof_text_that_goes_on_with_commands}
+\emph{Fault 4 (2026-11-30):} a proof text could make Lean accept a later, false statement; a
+deny-list refuses the forms we tried (Appendix~\ref{app:trust}).\repro{tests/test_fast.py::test_sanitizer_blocks_a_proof_text_that_goes_on_with_commands}
 
-\emph{Fault 5} is in another tool of the verifier, which encloses trajectories in intervals: its interval
-library can return an endpoint of exp or log on the wrong side, which tests of the last binary
-digit against exact arithmetic found; the results are now padded
+\emph{Fault 5} is in another tool of the verifier, which encloses trajectories in intervals: exp and log could
+round the wrong way and are now padded
 outward, which is tested, not proven (Appendix~\ref{app:trust}).\repro{tests/test_iv_rounding.py::test_raw_exp_and_log_fault_is_still_in_mpmath}
+
+\emph{Fault 6, not fixed (2026-11-30): a claim about an empty set was verified.} A spec can leave empty the set a
+claim speaks of (a CFL range $[1, 0]$, a negative bound, no hypotheses); the claim is then vacuously true, and the
+checker asked for no member: upwind with \code{positive\_cfl} $[1, 0]$ got \V, label ``exact''. Found by reading; no test or mutant caught it. A sweep
+(\rn{emptyset.inputs} inputs, \rn{emptyset.pairs} pairs of kind and key) gave
+\rn{emptyset.wrong.pin} wrong \V{} at the pin of the later readings,
+\rn{emptyset.wrong.main} on main, in \rn{emptyset.spellings} spellings, \rn{emptyset.spellings.sweep} found only
+by the sweep.\repro{tests/test_paper_numbers.py::test_the_fault_of_the_empty_set_is_counted_from_the_sweep}
+\rn{emptyset.spellings.open} are not fixed: their code keys the stored Lean measurement, so the fix waits for the next; strict expected-failure tests hold them,\repro{tests/test_empty_set_sweep.py::test_a_claim_over_an_empty_set_is_not_verified}
+and the scorer of the later readings refuses all \rn{emptyset.refused.wrong}. None of the
+\rn{emptyset.scan.files} committed JSON files we scanned has such an input; outside set 3 and the fourth set
+were not. The sweep covers our key file's keys only: tested, not proven (Appendix~\ref{app:trust}).
 
 \paragraph{Scope.} One space dimension. Scalar conservation laws, plus $2\times2$ systems for hyperbolicity,
 conservation, consistency and depth positivity. Three-point stencils, and five-point stencils for limited schemes
@@ -959,7 +967,7 @@ on a special case with the sentence's quantifier on record, \rn{blind.special.pr
 \rn{nd.fields} more, outside the clean sets, no quantifier was recorded and the result is not determined. Accuracy
 on published sentences is still untested. What a
 verdict rests on is in Table~\ref{tab:trust}, with the \rn{faults.told} faults we know of in the checking itself: three fixed, one closed by a deny-list for the
-forms we tried, one padded and not proven.
+forms we tried, one padded and not proven, one not fixed.
 
 The outside sets ask for two things. In all three the largest gap is claims about classes of schemes, which need statements in which the scheme is a
 variable: Lean carries the quantifier over the class, and the exact checks certify that a given scheme belongs to
@@ -2441,8 +2449,10 @@ Tools and planner that search for proofs & no & \code{physverify/tools/}, \code{
 
 \paragraph{The rows of \code{docs/FAULTS.md}.} That file has one row per fault of the checker, its labels or
 its documentation that we know of: \rn{faults.rows} rows. The \rn{faults.told} faults numbered in
-Section~\ref{sec:trust} are \rn{faults.told.scheme} rows on the exact scheme checks, one on the Lean path and one
-on the trajectory tool. By our reading of the other rows, \rn{faults.otherpart} are wrong verdicts or a wrong
+Section~\ref{sec:trust} are \rn{faults.told.rows} rows: \rn{faults.told.scheme} on the exact scheme checks (faults 1
+to 3), one on the Lean path, one on the trajectory tool, and \rn{faults.told.emptyset} that we count as one fault,
+fault 6, because they have one cause (the row of the family and two rows of inputs of it, written before the
+family was seen). By our reading of the other rows, \rn{faults.otherpart} are wrong verdicts or a wrong
 headline of other parts of the verifier, fixed before 2026-11-29 and not told in this paper (a Lean statement over
 a domain that could be empty, Lean's total functions letting a junk value through, and a malformed theory whose
 report was not marked malformed), and \rn{faults.rest} are faults of a label, an assumption line, a numerical
@@ -2565,6 +2575,56 @@ deny-list, so it refuses what we thought of; one file per theorem, or an allow-l
 the class. The measurement behind every Lean number of this paper already runs one file per theorem
 (\code{measure\_lean.py}), so those counts never depended on the filter. The test that tries the attack needs
 Lean and is not among the tests every merge must pass.
+
+\paragraph{Fault 6: the sweep, the spellings and the status.} A claim is a statement about every member of a set
+the spec gives: every $\nu$ of a range, every state within a bound, every entry of a list. Where the spec leaves that set
+empty and nothing asks for a member, the statement is vacuously true. Two inputs of this kind were found by
+reading, on 2026-11-30, by the automated language-model sessions that were writing the documents of the spec
+format against the code of the commit pinned for the later readings (the re-reading of outside set 3 and the
+reading of the fourth set, Section~\ref{sec:policy}); two more by the session that wrote the document of the scheme format; no
+test and no mutant of the mutation run had caught any. The sweep
+(\code{benchmark/\allowbreak later\_readings/\allowbreak empty\_set\_sweep.py}) puts, at every key of a claim kind whose value is a
+range, a bound or a list, the value that empties the set (a range $[1, 0]$ and $[2, 1]$; a bound $0$ and $-1$; an
+empty list), on the smallest specs of the kind: \rn{emptyset.inputs} inputs over \rn{emptyset.pairs} pairs of kind
+and key, run at the commit pinned for the later readings (\code{\rn{emptyset.pin}}) and on main.
+\rn{emptyset.verified.pin} read \V{} at the pin, and \rn{emptyset.wrong.pin} of them are wrong, in
+\rn{emptyset.spellings} spellings: \code{positive\_cfl} with its lower end above its upper end
+(\rn{emptyset.n.positive} inputs: the upwind scheme as a flux and as an update, and Lax--Friedrichs);
+\code{tvd\_cfl} written that way on a spec given as an update (\rn{emptyset.n.tvd}); a negative
+\code{monotone\_cfl} (\rn{emptyset.n.monotone}); a negative \code{entropy\_stability.cfl} on a numerical flux
+that contains the mesh ratio (\rn{emptyset.n.entropy}; this is the spelling the sweep found and no reading had);
+and an empty list \code{reconstruction.hypotheses} in the cell-average checker (\rn{emptyset.n.hypotheses}).
+The reversed range must lie inside the true one: with \code{positive\_cfl} $[2, 1]$ the upwind scheme gets \U.
+The other \rn{emptyset.notwrong.pin} are not wrong: either a check that does not read the key decides them, and
+the same spec without the input has the same verdict, or the bound is $0$, which leaves one point, of which the
+answer is true. So a \V{} on a swept input is not a fault by itself. The sorting into wrong and not wrong is
+ours; the table of the sweep has no such column, and a test compares our counts with the row of
+\code{docs/FAULTS.md}.\repro{tests/test_paper_numbers.py::test_the_fault_of_the_empty_set_is_counted_from_the_sweep}
+
+Status on 2026-11-30. The empty list of hypotheses is refused on main (\U, ``bad
+spec'').\repro{tests/test_cellaverage.py::test_an_empty_list_of_hypotheses_is_a_bad_spec_not_a_verdict} The other
+\rn{emptyset.spellings.open} spellings, \rn{emptyset.wrong.main} inputs, are not fixed, on main and at the pin:
+their four checks are under \code{physverify/schemes}, whose text is part of the key of the stored Lean
+measurement, and the fix is scheduled with the next measurement. Each of the \rn{emptyset.wrong.main} is the
+subject of a test marked as a strict expected failure, so no fix lands
+unseen.\repro{tests/test_empty_set_sweep.py::test_a_claim_over_an_empty_set_is_not_verified} The program that
+scores the later readings validates a spec before any check. It refuses all \rn{emptyset.refused.wrong} wrong
+inputs and every range and bound input of the sweep, \rn{emptyset.refused} of the \rn{emptyset.inputs}; it does
+not refuse \rn{emptyset.unrefused}, each an empty list, at \rn{emptyset.unrefused.keys} keys. At
+\rn{emptyset.unrefused.meaning} of these keys an empty list has a meaning (no condition, or no named family: the
+default or a larger class); at \rn{emptyset.unrefused.missing} a refusal would be right and is missing (a study
+without a case, a search without data). None of these inputs reads \V{} through the
+list.\repro{tests/test_empty_set_sweep.py::test_an_input_the_runner_does_not_refuse_reads_verified_only_as_its_carrier_does}
+
+What does not depend on the fault, and what was not looked at. Of the \rn{emptyset.scan.values} values of the
+\rn{emptyset.scan.keys} swept keys in the \rn{emptyset.scan.files} committed JSON and JSON-lines files outside
+\code{benchmark/outside\_v3/} and \code{benchmark/outside\_v4/} (the counts of the day the row was written), none is a range with
+its lower end above its upper end, a bound of the wrong sign or an empty
+list.\repro{tests/test_empty_set_sweep.py::test_no_committed_spec_outside_the_two_unopened_sets_has_a_swept_input}
+The specs of those two directories (outside set 3 and the fourth set) were not scanned, so of the verdicts of
+outside set 3 the scan says nothing. The sweep covers the keys of the key file, with the inputs listed above. It
+does not show that no other vacuous \V{} exists: a set can be empty for a reason no single key shows, two
+conditions that exclude each other for instance. Tested, not proven.
 
 \paragraph{Fault 5 in four steps.}
 \begin{enumerate}

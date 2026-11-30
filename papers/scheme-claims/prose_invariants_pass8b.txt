@@ -1,0 +1,158 @@
+# prose invariants: BEFORE -> AFTER
+
+== abstract
+  note: Pass 8b: the fault found on 2026-11-30 at the pin of the later readings (a claim over a set the spec leaves empty read VERIFIED). The count of faults in the checking itself is the key, now 6; the sentence names the sixth as not fixed ('and, not fixed, a claim verified over an empty set').
+  labels: 28 -> 29 tokens
+    +verified   [2 after, 1 before]
+  bounds: 23 -> 24 tokens
+    +not   [6 after, 5 before]
+
+== sec:intro
+  note: 'What a reader gets': the known faults are 'listed, one not fixed'.
+  bounds: 60 -> 61 tokens
+    +not   [15 after, 14 before]
+
+== sec:trust
+  note: Fault 6 is told once, as a family: what the input is, what the checker said and why, one reproduction, how it was found, the sweep's counts by key (inputs, pairs of kind and key, wrong VERIFIED at the pin and on main, spellings, the one the sweep found), that 4 spellings are not fixed and why, what holds them open, what the scorer of the later readings refuses, what was scanned and what was not, and that the sweep is tested, not proven. The trust table's clause on the exact scheme checks adds 'and fault 6, not fixed' (the opaque hash of that table). To pay for it: fault 4 and fault 5 are one line each (that this paper's Lean counts did not depend on fault 4, and that last-bit tests found fault 5, are in app:trust, where they were already); the sentence of fault 3 on the committed specs with the amplification form went from the body (app:trust has it with the file names, by the same three keys and the same repro). No other fault, count or row is changed.
+  rn: 22 -> 31 tokens
+    -\rn{faults.amp.specs}   [1 before, 0 after]
+    -\repro{tests/test_replay.py::test_no_committed_amplification_spec_writes_a_square_root}   [1 before, 0 after]
+    +\rn{emptyset.inputs}   [1 after, 0 before]
+    +\rn{emptyset.pairs}   [1 after, 0 before]
+    +\rn{emptyset.wrong.pin}   [1 after, 0 before]
+    +\rn{emptyset.wrong.main}   [1 after, 0 before]
+    +\rn{emptyset.spellings}   [1 after, 0 before]
+    +\rn{emptyset.spellings.sweep}   [1 after, 0 before]
+    +\repro{tests/test_paper_numbers.py::test_the_fault_of_the_empty_set_is_counted_from_the_sweep}   [1 after, 0 before]
+    +\rn{emptyset.spellings.open}   [1 after, 0 before]
+    +\repro{tests/test_empty_set_sweep.py::test_a_claim_over_an_empty_set_is_not_verified}   [1 after, 0 before]
+    +\rn{emptyset.refused.wrong}   [1 after, 0 before]
+    +\rn{emptyset.scan.files}   [1 after, 0 before]
+  refs: 17 -> 18 tokens
+    +\ref{app:trust}   [10 after, 9 before]
+  code: 8 -> 9 tokens
+    +\code{positive\_cfl}   [1 after, 0 before]
+  math: 18 -> 20 tokens
+    +$[1,0]$ (x2)   [2 after, 0 before]
+  opaque: 1 -> 1 tokens
+    -tabularx:b8a92696be3d46e7   [1 before, 0 after]
+    +tabularx:ad3a2d860c9bc111   [1 after, 0 before]
+  macros: 11 -> 13 tokens
+    +\V (x2)   [6 after, 4 before]
+  numbers: 19 -> 24 tokens
+    +2026   [5 after, 4 before]
+    +11   [5 after, 4 before]
+    +30   [4 after, 3 before]
+    +3   [2 after, 1 before]
+    +6   [1 after, 0 before]
+  labels: 54 -> 56 tokens
+    -lean   [11 before, 10 after]
+    -proof   [5 before, 4 after]
+    -measured   [1 before, 0 after]
+    +wrong   [5 after, 4 before]
+    +tested   [5 after, 4 before]
+    +proven   [5 after, 4 before]
+    +verified   [2 after, 1 before]
+    +true   [4 after, 3 before]
+  bounds: 53 -> 61 tokens
+    -neither   [1 before, 0 after]
+    +only (x2)   [7 after, 5 before]
+    +not (x3)   [17 after, 14 before]
+    +no (x2)   [11 after, 9 before]
+    +none   [2 after, 1 before]
+    +all   [2 after, 1 before]
+
+== sec:outlook
+  note: The conclusions' list of the faults by status adds 'one not fixed'.
+  bounds: 11 -> 12 tokens
+    +not   [4 after, 3 before]
+
+== app:trust
+  note: The rows of the faults file: the 6 numbered faults are 8 rows, and the three rows on the empty set are counted as one fault because they have one cause (said there); the classes sum to the rows again. A new paragraph on fault 6: how the first inputs were found, the sweep and its counts by key, the five spellings each with its count, why a VERIFIED on a swept input is not a fault by itself, the status on 2026-11-30, what the program that scores the later readings refuses and what it does not, the scan with its scope (the specs of outside set 3 and of the fourth set were not scanned), and the limit of the sweep (tested, not proven).
+  rn: 101 -> 133 tokens
+    +\rn{faults.told.rows}   [1 after, 0 before]
+    +\rn{faults.told.emptyset}   [1 after, 0 before]
+    +\rn{emptyset.inputs} (x2)   [2 after, 0 before]
+    +\rn{emptyset.pairs}   [1 after, 0 before]
+    +\rn{emptyset.pin}   [1 after, 0 before]
+    +\rn{emptyset.verified.pin}   [1 after, 0 before]
+    +\rn{emptyset.wrong.pin}   [1 after, 0 before]
+    +\rn{emptyset.spellings}   [1 after, 0 before]
+    +\rn{emptyset.n.positive}   [1 after, 0 before]
+    +\rn{emptyset.n.tvd}   [1 after, 0 before]
+    +\rn{emptyset.n.monotone}   [1 after, 0 before]
+    +\rn{emptyset.n.entropy}   [1 after, 0 before]
+    +\rn{emptyset.n.hypotheses}   [1 after, 0 before]
+    +\rn{emptyset.notwrong.pin}   [1 after, 0 before]
+    +\repro{tests/test_paper_numbers.py::test_the_fault_of_the_empty_set_is_counted_from_the_sweep}   [1 after, 0 before]
+    +\repro{tests/test_cellaverage.py::test_an_empty_list_of_hypotheses_is_a_bad_spec_not_a_verdict}   [1 after, 0 before]
+    +\rn{emptyset.spellings.open}   [1 after, 0 before]
+    +\rn{emptyset.wrong.main} (x2)   [2 after, 0 before]
+    +\repro{tests/test_empty_set_sweep.py::test_a_claim_over_an_empty_set_is_not_verified}   [1 after, 0 before]
+    +\rn{emptyset.refused.wrong}   [1 after, 0 before]
+    +\rn{emptyset.refused}   [1 after, 0 before]
+    +\rn{emptyset.unrefused}   [1 after, 0 before]
+    +\rn{emptyset.unrefused.keys}   [1 after, 0 before]
+    +\rn{emptyset.unrefused.meaning}   [1 after, 0 before]
+    +\rn{emptyset.unrefused.missing}   [1 after, 0 before]
+    +\repro{tests/test_empty_set_sweep.py::test_an_input_the_runner_does_not_refuse_reads_verified_only_as_its_carrier_does}   [1 after, 0 before]
+    +\rn{emptyset.scan.values}   [1 after, 0 before]
+    +\rn{emptyset.scan.keys}   [1 after, 0 before]
+    +\rn{emptyset.scan.files}   [1 after, 0 before]
+    +\repro{tests/test_empty_set_sweep.py::test_no_committed_spec_outside_the_two_unopened_sets_has_a_swept_input}   [1 after, 0 before]
+  refs: 15 -> 16 tokens
+    +\ref{sec:policy}   [1 after, 0 before]
+  code: 61 -> 73 tokens
+    +\code{docs/FAULTS.md}   [2 after, 1 before]
+    +\code{benchmark/\allowbreak later\_readings/\allowbreak empty\_set\_sweep.py}   [1 after, 0 before]
+    +\code{\rn{emptyset.pin}}   [1 after, 0 before]
+    +\code{positive\_cfl} (x2)   [2 after, 0 before]
+    +\code{tvd\_cfl}   [1 after, 0 before]
+    +\code{monotone\_cfl}   [1 after, 0 before]
+    +\code{entropy\_stability.cfl}   [1 after, 0 before]
+    +\code{reconstruction.hypotheses}   [1 after, 0 before]
+    +\code{physverify/schemes}   [1 after, 0 before]
+    +\code{benchmark/outside\_v3/}   [1 after, 0 before]
+    +\code{benchmark/outside\_v4/}   [1 after, 0 before]
+  math: 47 -> 54 tokens
+    +$\nu$   [3 after, 2 before]
+    +$[1,0]$   [1 after, 0 before]
+    +$[2,1]$ (x2)   [2 after, 0 before]
+    +$0$ (x2)   [2 after, 0 before]
+    +$-1$   [1 after, 0 before]
+  macros: 41 -> 47 tokens
+    +\V (x4)   [20 after, 16 before]
+    +\U (x2)   [13 after, 11 before]
+  numbers: 46 -> 59 tokens
+    +3 (x4)   [6 after, 2 before]
+    +1   [6 after, 5 before]
+    +6 (x2)   [2 after, 0 before]
+    +2026 (x2)   [5 after, 3 before]
+    +11 (x2)   [5 after, 3 before]
+    +30 (x2)   [4 after, 2 before]
+  labels: 183 -> 196 tokens
+    +lean   [51 after, 50 before]
+    +wrong (x6)   [27 after, 21 before]
+    +decides   [3 after, 2 before]
+    +proven   [6 after, 5 before]
+    +true (x3)   [11 after, 8 before]
+    +tested   [3 after, 2 before]
+  bounds: 172 -> 211 tokens
+    +each (x3)   [17 after, 14 before]
+    +no (x9)   [34 after, 25 before]
+    +every (x6)   [35 after, 29 before]
+    +not (x11)   [64 after, 53 before]
+    +nothing (x2)   [7 after, 5 before]
+    +all   [9 after, 8 before]
+    +any (x2)   [8 after, 6 before]
+    +none (x2)   [7 after, 5 before]
+    +without (x3)   [5 after, 2 before]
+
+# summary
+sections compared: 42
+sentences reworded: 8
+lists compared (sections x 10): 420
+lists identical: 399
+differences: 112
+unjustified: 0
+notes that match no difference: 0
