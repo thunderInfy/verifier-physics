@@ -114,3 +114,12 @@ commit and git object ids, Lean and Mathlib versions, date). They cover Kepler's
 data, and the ill-dimensioned example before and after its headline became `MALFORMED` (see
 [FAULTS.md](FAULTS.md)). The tests compare them with what the judge prints now. The commit a sidecar names may
 predate a rebase; its git object ids tie the run to a commit on main's history, and a test checks that.
+
+Two more receipts are a pair on one data file, `data/orbit-earth.json` (bounds on the Earth's perihelion and
+aphelion distances), made at one commit. `inverse-fourth-force-on-orbit-earth` is the 1/r⁴ force: the judge
+prints `REFUTED` and exits 1, with one finding, checked by Lean, that this force law admits no orbit with a
+perihelion and an aphelion inside those bounds, under the assumptions the transcript lists.
+`newton-gravity-on-orbit-earth` is Newtonian gravity on the same file: `NOT_REFUTED`, exit 0, "no tool found a
+refutation". That is all the pair shows: one theory is refuted on this orbit file and the other is not refuted
+on it; not being refuted is not a proof. The tests check that each sidecar's object ids for the theory file and
+the data file are those of the files as they are now, so a receipt has to be made again when either changes.

@@ -1,0 +1,24 @@
+{
+ "command": "python3 -m physverify theories/inverse-fourth-force.json data/orbit-earth.json",
+ "exit_code": 1,
+ "transcript": "inverse-fourth-force-on-orbit-earth.txt",
+ "transcript_sha256": "70e7408073140154d71839242c131f313d4d8af6336b9f52ea6fe78c528456ed",
+ "streams": "stdout and stderr, one pipe, verbatim",
+ "commit": "e0bb267a6655ca829976c7b32b8dcbb8057071e2",
+ "trees": {
+  "lean": "45be5a936fbb04faf2df5ae1d0d35d6917e39185",
+  "physverify": "8c5a3dd8d01ca0fc0b68dea7be3d6df05d7ab6c4",
+  "theories/inverse-fourth-force.json": "7e41adc8767c5f820007494f77d023eee24d2116",
+  "data/orbit-earth.json": "5d95084f012e6e35336187def1662a9100d01d46"
+ },
+ "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+ "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
+ "lean_version": "Lean (version 4.30.0-rc1, x86_64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)",
+ "python": "3.12.3",
+ "packages": {
+  "mpmath": "1.4.1",
+  "numpy": "2.5.5"
+ },
+ "host": "lean-build",
+ "date": "2026-11-30"
+}

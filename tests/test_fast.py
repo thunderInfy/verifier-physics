@@ -358,6 +358,78 @@ def test_transcripts_are_tied_to_history_by_their_trees():
     assert at(fix[0], list(kepler["trees"])) == kepler["trees"]
 
 
+ORBIT_PAIR = [("inverse-fourth-force-on-orbit-earth", "theories/inverse-fourth-force.json", 1,
+               "## Central force f = K/r^4 (any K > 0): REFUTED"),
+              ("newton-gravity-on-orbit-earth", "theories/newton-gravity.json", 0,
+               "## Newtonian gravity: NOT_REFUTED")]
+
+
+def _blob_id(path):
+    """The git object id of a file as it is in the working tree (what `git hash-object` prints)."""
+    import hashlib
+    raw = path.read_bytes()
+    return hashlib.sha1(b"blob %d\0" % len(raw) + raw).hexdigest()
+
+
+@pytest.mark.parametrize("name,theory,code,verdict", ORBIT_PAIR)
+def test_orbit_pair_receipt_says_what_the_pair_claims(name, theory, code, verdict):
+    """Two theories of gravity on one orbit file: the transcript of the 1/r⁴ force has the judge's REFUTED
+    headline and exit code 1, that of Newtonian gravity NOT_REFUTED and 0. The sidecar's object ids for the
+    theory file and the data file are those of the files as they are here, so an edit of either fails this
+    test until the receipt is made again."""
+    txt, side = _receipt(name)
+    assert side["command"] == f"python3 -m physverify {theory} data/orbit-earth.json"
+    assert side["exit_code"] == code and txt.splitlines()[0] == verdict
+    assert list(side["trees"]) == ["lean", "physverify", theory, "data/orbit-earth.json"]
+    for path in (theory, "data/orbit-earth.json"):
+        assert side["trees"][path] == _blob_id(ROOT / path), f"{path} changed since the receipt {name} was made"
+    assert side["host"] == "lean-build" and "note" not in side
+
+
+def test_orbit_pair_receipts_are_one_data_file_at_one_commit():
+    """The two receipts are comparable: the same data file (by name and by object id), the same commit, the
+    same lean/ and physverify/ trees, the same Lean, Mathlib and Python packages. The refuted one has one
+    finding, proven in Lean from the orbit's bounds; the other has none."""
+    (_, refuted), (_, kept) = (_receipt(name) for name, *_ in ORBIT_PAIR)
+    assert refuted["command"].split()[-1] == kept["command"].split()[-1] == "data/orbit-earth.json"
+    same = ("commit", "lean_toolchain", "mathlib_rev", "lean_version", "python", "packages", "host")
+    assert [refuted[k] for k in same] == [kept[k] for k in same]
+    assert sorted(k for k in refuted["trees"] if refuted["trees"][k] == kept["trees"].get(k)) == \
+        ["data/orbit-earth.json", "lean", "physverify"]
+    txt, _ = _receipt(ORBIT_PAIR[0][0])
+    heads = [ln for ln in txt.splitlines() if ln.startswith("- ")]
+    assert len(heads) == 1 and heads[0].startswith("- [REFUTED] (orbit, proven) force law f(r) = (K / (r)^(4)) "
+                                                   "admits no orbit with perihelion in ")
+    assert "    Lean kernel accepted; axioms: Classical.choice, Quot.sound, propext." in txt
+    assert _receipt(ORBIT_PAIR[1][0])[0].splitlines()[1:] == ["- no tool found a refutation"]
+
+
+def test_orbit_pair_transcripts_against_the_judge_now(capsys, monkeypatch):
+    """What can be compared without Lean. Newtonian gravity on the orbit file: the transcript is, byte for
+    byte, what the CLI prints now, with the recorded exit code (no obligation reaches Lean). The 1/r⁴ force:
+    the transcript's finding has the tool, claim and assumptions of the obligation the judge builds now; that
+    Lean accepts it (the REFUTED status and the headline) is what the receipt records."""
+    from physverify import judge as J, registry
+    from physverify.__main__ import main
+    from physverify.planner import plan
+    txt, side = _receipt(ORBIT_PAIR[1][0])
+    theory, data = side["command"].split()[-2:]
+
+    def no_lean(*a, **k):
+        raise AssertionError("Newtonian gravity on the orbit file sent an obligation to Lean")
+    monkeypatch.setattr(J.lean_backend, "check", no_lean)
+    code = main([str(ROOT / theory), str(ROOT / data)])
+    assert capsys.readouterr().out == txt and code == side["exit_code"]
+    txt, side = _receipt(ORBIT_PAIR[0][0])
+    theory, data = side["command"].split()[-2:]
+    monkeypatch.setattr(J.lean_backend, "check", lambda s, p: J.lean_backend.LeanResult(False, set(), "no Lean here"))
+    th, ev = load_theory(ROOT / theory), registry.load([str(ROOT / data)], registry.DEFAULT_ALPHA)
+    (f,) = J.judge(th, ev, plan(th, ev)).findings
+    lines = txt.splitlines()
+    assert lines[0].startswith(f"## {th.name}: ") and lines[1] == f"- [REFUTED] ({f.tool}, proven) {f.claim}"
+    assert [ln[len("    assumes: "):] for ln in lines if ln.startswith("    assumes: ")] == list(f.assumptions)
+
+
 def test_kepler_transcript_lists_the_obligations_the_judge_builds(monkeypatch):
     """What can be compared without Lean: the findings of the kepler-wrong-dimension transcript carry the tool,
     guarantee, claim and assumptions of the obligations the judge builds now, in its order. That Lean accepts

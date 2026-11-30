@@ -118,7 +118,7 @@ and the two glue functions are 26. The identities of the steady step (normal for
 |---|---|---|
 | `schemes/` (51 JSON files) | scheme specs: the worked examples and `identity/`, `limiters/`, `ssp/`, `systems/` | no: data. The name collides with `physverify/schemes/` only until the move |
 | `claims/` (37 JSON files) | derivation and conserved-quantity claim files, and `conserved/receipts/` | no: data and a measured receipt |
-| `theories/` (19 JSON files) | theory files and `receipts/` of real judge runs | no: data |
+| `theories/` (21 JSON files) | theory files and `receipts/` of real judge runs | no: data |
 | `data/` | evidence files rebuilt from primary sources by `tools/fetch_data.py` | no. The bounds and margins in them are assumptions, and every verdict that uses a file lists its caveats |
 | `tools/` | development scripts: `fetch_data.py`, `gen_claims.py`, `gen_conserved_claims.py`, `judge_receipt.py`, `measure_conserved.py`, `mutate.py`, `run_lean_tests.sh`, `trust_count.py`, `vm.sh` | no. None is imported by the package or decides a verdict. The name collides with `physverify/tools/` only until the move |
 
