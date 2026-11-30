@@ -145,3 +145,5 @@ Four files are frozen until round 2 is scored: `compare.py`, `score_round2.py`, 
 and `tests/test_policy_dev_round2.py` pins them. `benchmark/READING_POLICY.md` is frozen as well.
 
 A round-2 reader is shown the policy, `stripped_all.jsonl` and the validator, and nothing else in this directory.
+
+Round 2 was scored once on 2026-11-29 and PASSED its bar, 167 of 208 items, the smallest count that passes: the record is `round2.json` and `round2_report.md` (pinned by `tests/test_policy_dev_round2_record.py`), and `ROUND2_NOTES.md` has the post hoc notes with the limits that go with the number.

@@ -292,3 +292,5 @@ Quoted:
 
 Both rounds, side by side: round 1 FAILED with 133/219 (60.7%); round 2 PASSED with 167/208 (80.3%), by one
 item, under the limits of section 6 above.
+
+Added 2026-11-29, after the merge; nothing above is changed. The commit named in the table as the one the scorer ran at, `556add1`, was rebased when this branch was merged: on main the same commit (same patch, author date and subject) is `693daff` (`git log --oneline -5 -- benchmark/READING_POLICY_PREREG.md`). Its author date precedes that of the score commit `369ed42`, of which it is the parent, and `tests/test_policy_dev_round2_record.py` shows that the record is reproduced from the committed files.
