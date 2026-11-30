@@ -3,11 +3,11 @@
 Every claim name has one reading, shared by every layer that uses it, in `physverify/claimkinds.py`. Each layer
 keeps its own table of which checks decide a claim; only the names and their meaning are shared, and each layer
 checks its names against the registry when it is imported. The table is generated
-(`uv run python tools/readme_kinds.py --write`). `tests/test_claimkinds.py` fails if it drifts, if a name in a
+(`uv run python -m physverify.claimkinds --write`). `tests/test_claimkinds.py` fails if it drifts, if a name in a
 layer or a bench file is missing from the registry, if an entry is unused, or if a Lean meaning theorem does not
 exist. It also checks each param's key: the layer's code reads it, and every spec (and every benchmark component,
-with its override) that names the claim declares it, unless the key is marked optional. The same command writes
-the short table of the front page.
+with its override) that names the claim declares it, unless the key is marked optional. The short table of the
+front page is written by `uv run python -m physverify.claimkinds_readme --write`.
 
 <!-- claim-kinds:begin -->
 Kinds with a Lean meaning theorem have a proven semantics; the rest have a gloss only: a sentence we wrote in the registry (by an automated session); nothing checks it against the code and no specialist reviewed it. The meaning theorem is proved once, for the kind: whether a given run replays its certificate in Lean is shown by the label of that run's verdict.

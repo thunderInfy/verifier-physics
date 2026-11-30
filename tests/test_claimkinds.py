@@ -209,10 +209,72 @@ def test_require_rejects_unregistered_or_wrong_layer():
 
 
 def test_readme_glossary_matches():
-    # the table lives in docs/claim-kinds.md, written by tools/readme_kinds.py: every line of claimkinds.table() but the
-    # first (the lead sentence, which tools/readme_kinds.py replaces; claimkinds.py itself is pinned, see that tool)
-    text = (ROOT / "docs" / "claim-kinds.md").read_text()
-    block, table = claimkinds.readme_block(text).split("\n"), claimkinds.table().split("\n")
-    assert block[1:] == table[1:] and len(block) == len(table), \
-        "docs/claim-kinds.md table drifted: run uv run python tools/readme_kinds.py --write"
-    assert block[0].startswith("Kinds with a Lean meaning theorem have a proven semantics; the rest have a gloss only")
+    # the full table lives in docs/claim-kinds.md (the README has the short one, tests/test_docs.py)
+    assert claimkinds.DOCS == ROOT / "docs" / "claim-kinds.md"
+    assert claimkinds.readme_block(claimkinds.DOCS.read_text()) == claimkinds.table(), \
+        "docs/claim-kinds.md table drifted: run uv run python -m physverify.claimkinds --write"
+
+
+def test_write_is_clean_and_idempotent(tmp_path, monkeypatch):
+    """`python -m physverify.claimkinds --write`, on a copy of docs/claim-kinds.md: the committed file is already
+    what it writes, a second run changes nothing, and text outside the markers is kept."""
+    committed = claimkinds.DOCS.read_text()
+    copy = tmp_path / "claim-kinds.md"
+    copy.write_text(committed)
+    monkeypatch.setattr(claimkinds, "DOCS", copy)
+    for _ in range(2):
+        assert claimkinds.main(["--write"]) == 0
+        assert copy.read_text() == committed
+    copy.write_text(f"head\n{claimkinds.BEGIN}\nstale\n{claimkinds.END}\ntail\n")
+    assert claimkinds.main(["--write"]) == 0
+    assert copy.read_text() == f"head\n{claimkinds.BEGIN}\n{claimkinds.table()}\n{claimkinds.END}\ntail\n"
+
+
+# physverify/claimkinds.py at the commit round 2 of the reading-policy measurement was scored at, and after the one
+# edit declared in section 10 of benchmark/READING_POLICY_PREREG.md (2026-11-30)
+SHA256_AS_SCORED = "51fc7fd6fe2b332b7f38e18332495628615b912ce3d8faee6c5a3e96ee0a2cf4"
+SHA256_AMENDED = "4061f09215e06ad36f1b464b83c6c017b879323290c76e41bf5cbc8b26934090"
+OLD_SENTENCE = ("Kinds with a Lean meaning theorem have a proven semantics; the rest have a gloss only (a reading a "
+                "person chose, checked by review).")
+NEW_SENTENCE = ("Kinds with a Lean meaning theorem have a proven semantics; the rest have a gloss only: a sentence we "
+                "wrote in the registry (by an automated session); nothing checks it against the code and no "
+                "specialist reviewed it.")
+
+
+def test_the_amended_registry_is_the_scored_one_but_for_the_declared_edit(scored_tree):
+    """What section 10 of the prereg states about its edit of physverify/claimkinds.py, checked against the file
+    of the scored commit (the `scored_tree` export; skips without the history): the registry (`LAYERS`, `KINDS`,
+    `require`: every line from the imports to the markers) is byte-identical, so no gloss, quantifier, layer,
+    parameter or meaning theorem of any kind changed; the generated table differs in its first line only, by the
+    one sentence; and the section gives both hashes and both sentences.
+
+    This test describes ONE amendment. The next declared edit of the registry (a new kind, say) replaces it by a
+    test of that amendment."""
+    import hashlib
+    import importlib.util
+    old_path, new_path = scored_tree / "physverify" / "claimkinds.py", ROOT / "physverify" / "claimkinds.py"
+    assert hashlib.sha256(old_path.read_bytes()).hexdigest() == SHA256_AS_SCORED
+    assert hashlib.sha256(new_path.read_bytes()).hexdigest() == SHA256_AMENDED
+
+    def registry(text):
+        body = text.split("from __future__ import annotations\n", 1)[1].split("\nBEGIN, END = ", 1)[0]
+        assert "KINDS: dict[str, dict] = {" in body and "def require(" in body and "LAYERS = (" in body
+        return body
+    assert registry(old_path.read_text()) == registry(new_path.read_text())
+    spec = importlib.util.spec_from_file_location("claimkinds_as_scored", old_path)
+    old = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(old)
+    assert old.KINDS == KINDS and list(old.KINDS) == list(KINDS) and old.LAYERS == LAYERS
+    assert (old.BEGIN, old.END) == (claimkinds.BEGIN, claimkinds.END)
+    was, now = old.table().split("\n"), claimkinds.table().split("\n")
+    assert was[1:] == now[1:]
+    assert was[0].startswith(OLD_SENTENCE + " ") and now[0].startswith(NEW_SENTENCE + " ")
+    assert was[0].removeprefix(OLD_SENTENCE) == now[0].removeprefix(NEW_SENTENCE)
+    # the lines of the file that differ: 2 of the module docstring, 1 path, the docstring and the sentence of
+    # table() (2 lines become 3), 2 uses of the path in main()
+    a, b = old_path.read_text().split("\n"), new_path.read_text().split("\n")
+    assert (len([x for x in a if x not in b]), len([x for x in b if x not in a])) == (8, 9)
+    section = (ROOT / "benchmark" / "READING_POLICY_PREREG.md").read_text().split("\n## 10. Amendment of 2026-11-30", 1)[1]
+    flat = " ".join(section.replace("\n> ", "\n").split())
+    for phrase in (OLD_SENTENCE, NEW_SENTENCE, f"`{SHA256_AS_SCORED}`", f"`{SHA256_AMENDED}`"):
+        assert phrase in flat, phrase

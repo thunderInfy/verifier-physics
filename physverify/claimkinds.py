@@ -22,8 +22,8 @@ Fields of an entry:
                 spec key.
               `tests/test_claimkinds.py` checks each key against the code and every spec using it.
 
-`--write` rewrites the "Claim kinds" table in README.md between the two marker comments;
-without it the table is printed. `tests/test_claimkinds.py` fails if the README drifts.
+`--write` rewrites the table in docs/claim-kinds.md between the two marker comments;
+without it the table is printed. `tests/test_claimkinds.py` fails if that file drifts.
 """
 
 from __future__ import annotations
@@ -337,7 +337,7 @@ def require(layer: str, names) -> None:
 
 
 BEGIN, END = "<!-- claim-kinds:begin -->", "<!-- claim-kinds:end -->"
-README = Path(__file__).resolve().parent.parent / "README.md"
+DOCS = Path(__file__).resolve().parent.parent / "docs" / "claim-kinds.md"
 
 
 def _cell(s: str) -> str:
@@ -345,9 +345,10 @@ def _cell(s: str) -> str:
 
 
 def table() -> str:
-    """The README block between the markers, markers excluded."""
-    rows = ["Kinds with a Lean meaning theorem have a proven semantics; the rest have a gloss only (a reading "
-            "a person chose, checked by review). The meaning theorem is proved once, for the kind: whether a given "
+    """The block of docs/claim-kinds.md between the markers, markers excluded."""
+    rows = ["Kinds with a Lean meaning theorem have a proven semantics; the rest have a gloss only: a sentence we "
+            "wrote in the registry (by an automated session); nothing checks it against the code and no specialist "
+            "reviewed it. The meaning theorem is proved once, for the kind: whether a given "
             "run replays its certificate in Lean is shown by the label of that run's verdict.", "",
             "Params gives where each layer reads a parameter (see `params` in the module docstring; `?` marks an "
             "optional key).", "",
@@ -369,9 +370,9 @@ def readme_block(text: str) -> str:
 
 def main(argv: list[str]) -> int:
     if "--write" in argv:
-        text = README.read_text()
+        text = DOCS.read_text()
         head, rest = text.split(BEGIN, 1)
-        README.write_text(f"{head}{BEGIN}\n{table()}\n{END}{rest.split(END, 1)[1]}")
+        DOCS.write_text(f"{head}{BEGIN}\n{table()}\n{END}{rest.split(END, 1)[1]}")
         return 0
     print(table())
     return 0

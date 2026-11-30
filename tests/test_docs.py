@@ -1,10 +1,9 @@
 """README.md and docs/: every relative link resolves, the front page stays a front page, its generated claim-kinds
 table is the registry's, and two sentences whose earlier wording did not match what the tool prints. Fast: no Lean."""
-import importlib.util
 import re
 from pathlib import Path
 
-from physverify import claimkinds
+from physverify import claimkinds, claimkinds_readme as rk
 from physverify.schemes import claims
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -12,13 +11,6 @@ PAGES = [ROOT / "README.md", *sorted((ROOT / "docs").glob("*.md"))]
 EXPECTED_DOCS = {"FAULTS.md", "benchmarks.md", "claim-kinds.md", "class-theorems.md", "derivations.md",
                  "lean-certificates.md", "limiters.md", "reconstruction.md", "schemes.md", "systems.md", "theories.md",
                  "variational.md", "TRUST.md"}
-
-
-def _tool():
-    spec = importlib.util.spec_from_file_location("readme_kinds", ROOT / "tools" / "readme_kinds.py")
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
 
 
 def _slug(heading: str) -> str:
@@ -71,13 +63,11 @@ def test_the_front_page_stays_short():
 
 
 def test_short_claim_kinds_table_is_generated():
-    rk = _tool()
-    full = (ROOT / "docs" / "claim-kinds.md").read_text()
-    assert claimkinds.readme_block(full) == rk.full_table(), "run uv run python tools/readme_kinds.py --write"
-    assert rk.readme_block((ROOT / "README.md").read_text()) == rk.table(), \
-        "README claim-kinds table drifted: run uv run python tools/readme_kinds.py --write"
+    assert rk.README == ROOT / "README.md"
+    assert rk.readme_block(rk.README.read_text()) == rk.table(), \
+        "README claim-kinds table drifted: run uv run python -m physverify.claimkinds_readme --write"
     outside_schemes = [name for name in claimkinds.KINDS if name not in claims.CLAIMS]
-    assert sorted(rk.SOURCE) == sorted(outside_schemes)
+    assert sorted(rk.DECIDED_BY) == sorted(outside_schemes)
     rows = rk.table().splitlines()[2:]
     assert len(rows) == len(claimkinds.KINDS)
     assert sum("none (gloss only)" in r for r in rows) == sum(not k["meaning"] for k in claimkinds.KINDS.values())
@@ -87,6 +77,28 @@ def test_short_claim_kinds_table_is_generated():
         assert {claims.GUARANTEE[c] for c, *_ in claims.CLAIMS[name][1]} == {claims.EMPIRICAL}
     assert rk.decided_by("consistent") == "exact Python"
     assert rk.decided_by("conservative") == "exact Python or float study"
+
+
+def test_short_table_write_is_clean_and_idempotent(tmp_path, monkeypatch):
+    """`python -m physverify.claimkinds_readme --write`, on a copy of README.md: the committed file is already
+    what it writes, and a second run changes nothing."""
+    committed = rk.README.read_text()
+    copy = tmp_path / "README.md"
+    copy.write_text(committed)
+    monkeypatch.setattr(rk, "README", copy)
+    for _ in range(2):
+        assert rk.main(["--write"]) == 0
+        assert copy.read_text() == committed
+
+
+def test_the_registry_file_holds_no_decided_by_table():
+    """The column "Decided by" is hand-written for the kinds outside the schemes layer. It lives in
+    physverify/claimkinds_readme.py, not in the registry file, whose sha256 benchmark/reading_layer_b.py records:
+    correcting an entry of the column must not change that hash."""
+    registry = (ROOT / "physverify" / "claimkinds.py").read_text()
+    for word in ("DECIDED_BY", "decided_by", "Decided by", "claim-kinds-short", "README"):
+        assert word not in registry, word
+    assert not (ROOT / "tools" / "readme_kinds.py").exists()
 
 
 def test_verdict_words_in_prose_are_the_printed_ones():
