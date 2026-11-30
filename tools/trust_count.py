@@ -75,11 +75,11 @@ for path in sorted(pkg.rglob("*.py")):
 stale = sorted(k for k in cls if k not in seen)
 order = ["kernel", "domain", "io", "utils", "services", "cli"]
 tot = [sum(rows[t][i] for t in order) for i in range(3)]
-print(f"{files} files, {tot[0]} top-level functions and classes, {tot[1] + tot[2]:,} lines")
+print(f"{files} files, {tot[0]:,} top-level functions and classes, {tot[1] + tot[2]:,} lines")
 print("| target | functions | lines T | lines U |\n|---|---|---|---|")
 for t in order:
     print(f"| {t} | {rows[t][0]} | {rows[t][1]:,} | {rows[t][2]:,} |")
-print(f"| total | {tot[0]} | {tot[1]:,} | {tot[2]:,} |")
+print(f"| total | {tot[0]:,} | {tot[1]:,} | {tot[2]:,} |")
 print(f"trusted share {100 * tot[1] / (tot[1] + tot[2]):.1f}%")
 print("not in the table:", len(missing), "lines", sum(m[2] for m in missing))
 print("in the table, not in the code:", len(stale))

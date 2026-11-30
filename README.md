@@ -163,10 +163,10 @@ claim verdict (sufficient, necessary, equivalent) is in [docs/schemes.md](docs/s
 | Exact checks | trusted; tested, not proven | `physverify/schemes/`: `checks.py`, `linear.py`, `systems.py`, `limiters.py`, `harten.py`, `fixedjump.py`, `shockspeed.py`, `identity.py`, `ssp.py`, `ssp_class.py`, `harten_class.py`, with the helpers `poly.py`, `univariate.py`, `exactlp.py`; `physverify/reconstruction.py`, `eno.py`, `cellaverage.py`, `limiter.py`, `variational.py` (order) |
 | Relation table: which check bears on which claim, in which direction, under which theorem | trusted; tested, not proven. A wrong row can give a wrong verdict whose evidence line names the wrong rule | `physverify/schemes/claims.py` |
 | Interval replay for trajectories, and mpmath under it | validated numerics; mpmath's rounding is tested, not proven, and is wrong for exp and log without our pad | `physverify/tools/enclosure.py` |
-| Planners and tools that search for proofs and witnesses | Planners that search for proofs and certificates are not trusted where their output is replayed (linear-programming certificates, Lean proofs, trajectory boxes); counterexample searches are not replayed yet, see docs/TRUST.md. | `physverify/tools/`, `planner.py`, `schemes/lean_planner.py` |
+| Planners and tools that search for proofs and witnesses | Planners that search for proofs and certificates are not trusted where their output is replayed (linear-programming certificates, Lean proofs, trajectory boxes); the witness of a scheme refutation is replayed on the spec's own expressions before `REFUTED` is printed, except the cases [docs/TRUST.md](docs/TRUST.md#trusted-today-need-not-be) lists (truncation order, the "at every dt/dx" and "for every small nu" parts, the reconstruction files). | `physverify/tools/`, `planner.py`, `schemes/lean_planner.py` |
 | Float64 studies | evidence only | `physverify/schemes/` |
 
-The function-level account is [docs/TRUST.md](docs/TRUST.md): 9,710 of 13,416 code lines (72%) are trusted today.
+The function-level account is [docs/TRUST.md](docs/TRUST.md): 9,893 of 14,015 code lines (71%) are trusted today.
 
 ## What is not verified
 

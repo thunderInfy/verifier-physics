@@ -151,3 +151,34 @@ def test_mutation_hole_counts_are_the_survivor_file_s():
     listed = flat("docs/FAULTS.md").split("## Blind spots of the tests")[1].split("Known open faults")[0]
     words = {"one": 1, "two": 2}
     assert sum(words[w] for w in re.findall(r"\b(one|two) (?:wrong|lost)\b", listed)) == 10
+
+
+def _size_rows(text: str) -> dict:
+    """{target: [functions, lines T, lines U]} of the rows of a Size table (a cell's note in brackets dropped)."""
+    rows = {}
+    for line in text.splitlines():
+        if re.match(r"\| [a-z]+ \| \d", line):
+            cells = [c.strip() for c in line.strip("|").split("|")]
+            rows[cells[0]] = [int(c.split()[0].replace(",", "")) for c in cells[1:]]
+    return rows
+
+
+def test_the_trust_numbers_are_typed_once_and_counted_by_the_script():
+    """The Size table of docs/TRUST.md is what tools/trust_count.py prints for the package as it is (every row,
+    the sentence above the table, no function outside the table and none of the table missing from the code),
+    and the three numbers of the README's sentence are its last row."""
+    import subprocess
+    import sys
+    out = subprocess.run([sys.executable, str(ROOT / "tools" / "trust_count.py"), str(ROOT)], capture_output=True,
+                         text=True, check=True).stdout
+    size = (ROOT / "docs" / "TRUST.md").read_text().split("\n## Size\n", 1)[1].split("\n## ", 1)[0]
+    counted, written = _size_rows(out), _size_rows(size)
+    assert list(counted) == ["kernel", "domain", "io", "utils", "services", "cli", "total"] and counted == written
+    assert out.splitlines()[0] + "." in size.replace("\n", " ")
+    assert "not in the table: 0 lines 0\n" in out and "in the table, not in the code: 0\n" in out
+    functions, t, u = written["total"]
+    percent = round(100 * t / (t + u))
+    assert f"So {percent}% of the package is trusted today" in size
+    readme = (ROOT / "README.md").read_text()
+    m = re.search(r"\(docs/TRUST\.md\): ([\d,]+) of ([\d,]+) code lines \((\d+)%\) are trusted today", readme)
+    assert m and [int(x.replace(",", "")) for x in m.groups()] == [t, t + u, percent]
