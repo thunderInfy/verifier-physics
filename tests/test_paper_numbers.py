@@ -569,6 +569,7 @@ def test_generated_tables_match_their_sources():
     assert (PAPER / "outside_example_sentence.tex").read_text() == pn._outside_example_sentence_tex(), hint
     assert (PAPER / "outside_example_table.tex").read_text() == pn._outside_example_table_tex(_out("outside_example")), hint
     assert (PAPER / "funnel_figure.tex").read_text() == pn._funnel_tex(), hint
+    assert (PAPER / "set_three_example.tex").read_text() == pn._v3_example_tex(_out("v3_example")), hint
     assert (PAPER / "units_sentence.tex").read_text() == pn._units_sentence_tex(), hint
     assert (PAPER / "units_table.tex").read_text() == pn._units_table_tex(_out("units_example")), hint
     assert (PAPER / "policy_reading_table.tex").read_text() == pn._policy_reading_tex(), hint
@@ -588,7 +589,7 @@ def test_generated_tables_match_their_sources():
                  "v2_topic_table", "outside_example_sentence", "outside_example_table", "funnel_figure", "lw_tv_figure", "rusanov_c1_figure", "rusanov_sharp_figure",
                  "iv_fault_figure", "units_sentence", "units_table", "policy_reading_table", "verdict_words_table",
                  "claim_families_table", "unstatable_table", "printed_statements_table",
-                 "printed_statements_heldout_table", "farkas_identity"):
+                 "printed_statements_heldout_table", "farkas_identity", "set_three_example"):
         assert "\\input{" + name + ".tex}" in tex
 
 
@@ -1008,17 +1009,23 @@ def test_reading_policy_round_two_prints_its_count_and_its_four_limits():
     assert values["policy2.agreement"] == "167 of 208 items (80.3\\%)"
     sec = _policy_section()
     r2 = sec[sec.index("\\paragraph{Round 2.}"):]
-    (passed,) = [x for x in re.split(r"(?<=[.)}])\s+(?=[A-Z])", r2) if "PASSED" in x]
+    # pass 7: "passed" in lower case (the upper-case word is the result file's, printed through its key), with the
+    # three caveats in the same sentence
+    assert "PASSED" not in r2
+    (passed,) = [x for x in re.split(r"(?<=[.)}])\s+(?=[A-Z])", r2) if "Round 2 passed" in x]
+    for caveat in ("by the smallest count that passes (\\rn{policy2.smallest} is the least number of items that meets "
+                   "the bar)", "on the sentences the policy was written from", "with a breach of the preregistration"):
+        assert caveat in passed, caveat
     assert "\\rn{policy2.agreement}" in passed and "\\rn{policy2.result}" in passed          # count and denominator, same sentence
     assert "\\rn{policy.agree} of \\rn{policy.bar.items}" in passed                          # round 1 beside it
     assert "\\rn{policy2.kappa.property}" in passed and "\\rn{policy2.kappa.family}" in passed
     # pass 5: the body keeps the result, the smallest passing count and the breach; the reader's second look, the
     # confound and the delivery check moved to the appendix (app:policy), word for word, and are asserted there
-    order = ["against the same bar", "PASSED", "It is the smallest count that passes",
+    order = ["against the same bar", "Round 2 passed", "by the smallest count that passes",
              "our breach of the preregistration's rule that the readers not be told", "the policy is now frozen"]
     at = [r2.index(x) for x in order]
     assert at == sorted(at), [x for x, i, j in zip(order, at, sorted(at)) if i != j]
-    assert "Two facts go with it (two more: Appendix~\\ref{app:policy})." in r2
+    assert "The breach (two more facts: Appendix~\\ref{app:policy}):" in r2
     whole_tex = _tex_sources()["main.tex"]
     a0 = whole_tex.index("\\label{app:policy}")
     moved = " ".join(whole_tex[a0:whole_tex.index("\\section{", a0)].split())
@@ -1063,7 +1070,10 @@ def test_main_body_keeps_what_a_cut_may_not_remove():
             "By its own bar the policy failed", "\\label{tab:names}", "\\label{tab:trust}", "Must be trusted?",
             # the labels of rigour
             "reported to us, not reproduced here", "tested, not proven",
-            "a derivation of ours, which no checker ran", "a derivation in the paper's generator, not a checker verdict",
+            "a derivation of ours, which no checker ran",
+            # pass 7: the range above the parabola's top went to the appendix with its label; the body keeps the label
+            # of the curve itself
+            "The curve is a derivation of ours: the checker certified the pair only.",
             "``proven (Lean)''", "padded outward, which is tested, not proven",
             "(\\rn{blind.special.readings} readings, every one \\V), and the quantifier is on record"):
         assert phrase in body, phrase
@@ -1072,7 +1082,8 @@ def test_main_body_keeps_what_a_cut_may_not_remove():
     whole = " ".join(tex.split())
     appendix = whole[whole.index("\\appendix"):]
     for phrase in ("\\rn{rusanov.hand.before}", "\\rn{rusanov.hand.after}", "\\rn{rusanov.hand.cfl}",
-                   "computed outside the repository; not reproducible from it"):
+                   "computed outside the repository; not reproducible from it",
+                   "That range is a derivation in the paper's generator, not a checker verdict"):
         assert phrase in appendix and phrase not in body, phrase
     # pass 6: the faults are numbered 1 to 5. Fault 5 is of another tool of the verifier (the interval library of
     # the trajectory tool): the body keeps one sentence that it exists, with its label, and its paragraph, its row
@@ -1339,9 +1350,9 @@ def test_trust_section_says_which_searches_are_replayed_today():
         "for the part of a refutation that speaks of every time step or every small CFL number, or in the "
         "reconstruction layer, where one function both finds the witness and evaluates it, nor for the splitting "
         "into cells: the code that writes the Lean statements splits again with the same functions; a fault there "
-        "can give a wrong \\R{} or lose a cell (\\code{docs/TRUST.md} lists each function). At its point, a "
-        "refutation of a scheme check no longer rests on the search or on the normal form that found it; the count "
-        "of trusted lines did not fall, because the same code still answers \\V. For part of the verdicts "
+        "can give a wrong \\R{} or lose a cell (\\code{docs/TRUST.md} lists each function). The trusted code did "
+        "not shrink with that module (its count of lines rose), because the same code still answers \\V. For part of "
+        "the verdicts "
         "the Lean kernel replays the result again against a statement written from the spec "
         "(Appendix~\\ref{app:trust}, Figure~\\ref{fig:trust}). Table~\\ref{tab:trust} lists each piece.")
     assert "is untrusted: its output counts only once a small program has replayed" not in tex
@@ -1353,7 +1364,9 @@ def test_trust_section_says_which_searches_are_replayed_today():
     assert "## The honest list" in trust and "## The rule" in trust
     # pass 6: the gain is said once, and nowhere as a smaller trusted base (the document: "did not fall; it rose")
     assert "The trusted total did not fall; it rose by 28 lines" in " ".join(trust.split())
-    assert tex.count("no longer rests on the search or on the normal form that found it") == 1
+    # pass 7: what the module re-evaluates is in the sentence before (a point counterexample, on the spec's own
+    # expressions); the sentence on the trusted code says, as the document does, that the count rose
+    assert tex.count("no longer rests on the search or on the normal form that found it") == 0
     for never in ("smaller trusted base", "fewer trusted lines", "trusted base shrank", "less trusted code"):
         assert never not in tex, never
     # the caption: the three checks' REFUTED has a point that is re-evaluated; their VERIFIED is the computation alone
@@ -1524,7 +1537,10 @@ def test_no_spec_behind_a_reported_verdict_divides_by_zero():
     body = _body()
     assert ("We know of no verdict reported in this paper that any of them changes; the verdicts of the blind sets "
             "were not run again (what was checked: Appendix~\\ref{app:trust}).") in body
-    assert "no scheme check uses the library." in body
+    # pass 7: fault 5 is one sentence in the body ("in another tool of the verifier"); this clause is in the appendix
+    appendix = " ".join(_tex_sources()["main.tex"].split())
+    appendix = appendix[appendix.index("\\appendix"):]
+    assert "No scheme check uses the interval library." in appendix and "\\emph{Fault 5} is in another tool of the verifier" in body
     whole = " ".join(_tex_sources()["main.tex"].split())
     assert ("What was checked for ``no reported verdict changes'': of the \\rn{fault.specs} spec files behind the "
             "paper's verdicts, none divides by an identically zero expression") in whole[whole.index("\\appendix"):]
@@ -1569,15 +1585,16 @@ def test_vocabulary_and_the_five_overclaims():
     tex = " ".join(_tex_sources()["main.tex"].split())
     body = _body()
     for phrase in ("\\emph{decided on a special case}", "\\emph{decided as printed}", "is a \\emph{field}, the unit that is scored",
-                   "a \\emph{pin} is a commit whose stored outputs the numbers are read from",
-                   "a \\emph{claim kind} is one named property", "is \\emph{tuned} on sentences if it was changed after they were seen",
+                   "A \\emph{pin} is a commit whose stored outputs the numbers are read from",
+                   "A \\emph{claim kind} is one named property", "is \\emph{tuned} on sentences if it was changed after they were seen",
                    "The \\emph{label} of a verdict says what it rests on", "a \\emph{reading error}", "(\\emph{spec errors})",
                    "a list of \\emph{errata}", "by \\emph{primary reason} (the first, in a fixed order, of the reasons the reader gave)",
                    "strong-stability-preserving",
                    "a form of named \\emph{slots}\\footnote{The files call a slot a field; in this paper a field is only "
                    "the unit that is scored.}",
                    "states the sentence itself, not narrowed",
-                   "A \\emph{scheme check} is a check of this checker, one part of a larger verifier.",
+                   "A \\emph{scheme check} is a check of this checker, one part of a larger \\emph{verifier} whose other "
+                   "tools are not our subject.",
                    "there the checker is not yet certifying",
                    "no verdict that counts in a blind set carries a Lean label from this run",
                    "sessions that were not blind wrote it, not a person"):
@@ -1882,7 +1899,8 @@ def test_class_kinds_are_decided_through_a_class_theorem():
     for phrase in ("\\paragraph{A claim about every scheme of a class.}", "stay symbols",
                    "the claim ranges over every scheme within the bounds",
                    "the bounds imply each hypothesis of a theorem about the whole class that is proved in our Lean files",
-                   "\\emph{Harten's lemma}", "It refutes it only with one member of the class and exact data; anything else is \\U."):
+                   "\\emph{Harten's lemma}",
+                   "The checker refutes a class claim only with one member of the class and exact data; anything else is \\U."):
         assert phrase in sec, phrase
 
 
@@ -1997,22 +2015,29 @@ def test_pass5_overclaims_definitions_and_one_unit_per_count():
     abstract = body[:body.index("\\section{Introduction}")]
     appendix = tex[tex.index("\\appendix"):]
     # (a) certifying, and where not; (b) what replays a counterexample today; (d) "correctly"; (e) Lean's caveats
-    for said in ("It is certifying in this sense:", "which a second program can check",
-                 "A separate module re-evaluates a point counterexample of a scheme check on the formula as written",
-                 "other refutations are not yet replayed apart from the function that found them",
+    # pass 7: what a second program can check is restricted to what the paper shows; the replay module and what it
+    # does not replay are told in the method (sec:certs) and the limitations, not in the abstract; the title says
+    # "with certificates", since the stored records do not say which share of the verifications carries a witness
+    for said in ("Its certificates: an exact refutation prints a counterexample in rational numbers and part of the "
+                 "verifications an exact identity.",
+                 "Of these a second program can check a point counterexample, the multipliers of an identity and what "
+                 "the proof checker Lean replays.",
                  "a refutation by a numerical study has no such witness",
                  # pass 6: the trial with Lean replaced is told in the limitations, in plain words, not here
-                 "our Python writes those statements, and no verdict of the three sets has a Lean label.",
+                 "our Python writes those statements, and no verdict that counts in the three sets rests on a Lean proof.",
                  "the verdict agrees with the expected value we wrote on \\rn{bench.match} of \\rn{bench.scored} readings",
                  "the repository does not show that those values were fixed first"):
         assert said in abstract, said
     assert abstract.index("\\rn{lean.pin.accepted}") < abstract.index("our Python writes those statements")
+    for gone in ("It is certifying in this sense", "which a second program can check", "A second program can check these",
+                 "\\title{A certifying checker"):
+        assert gone not in _tex_sources()["main.tex"], gone
+    assert "\\title{A checker with certificates for claims about numerical schemes}" in _tex_sources()["main.tex"]
     assert "the repository does not show that the expected values were fixed before the first run" in body      # sec:bench
     for said in ("a separate module (\\rn{replay.lines} lines) evaluates the spec's expressions as written at that point",
                  "other witnesses are evaluated only by the function that found them",
                  "A refutation by a numerical study (\\RE) has no such witness.",
-                 "where one function both finds the witness and evaluates it",
-                 "for a point counterexample of a scheme check a separate module of ours does. Lean accepts"):
+                 "where one function both finds the witness and evaluates it"):
         assert said in body, said
     # (c) is test_the_judge_of_scheme_claims_is_sized_and_was_in_the_mutation_run
     # (f) the entropy-solution verdict of the worked example; (g) "can often be certified"
@@ -2031,21 +2056,27 @@ def test_pass5_overclaims_definitions_and_one_unit_per_count():
         assert gone not in tex, gone
     # definitions at first use, in the body
     for said in ("\\emph{consistent} ($F(u, u) = f(u)$)", "the \\emph{entropy solution}", "the \\emph{weak solutions}",
-                 "the \\emph{CFL box} $\\lambda|u_j| \\le 1$", "flux form (the conservative form \\eqref{eq:update})",
+                 "the \\emph{CFL box} $\\lambda|u_j| \\le 1$",
                  "of two standard slope rules, minmod and superbee", "implies TVD by Harten's lemma",
-                 "\\emph{Harten's lemma} (an update with non-negative increment coefficients that sum to at most one is TVD",
+                 "\\emph{Harten's lemma}: an update that moves each cell value towards its two neighbours by non-negative "
+                 "fractions of the two differences (the \\emph{increment coefficients}), fractions that sum to at most one, "
+                 "is TVD",
+                 "the flux's \\emph{difference quotients} (its change divided by the change of one argument)",
                  "the collector's \\emph{quantifier kind} (whether the sentence says ``every'' or ``some'')",
                  "are not a soundness result, that is, not evidence that a verdict is right",
-                 "(the generator is the script that computes this paper's numbers from stored files)",
-                 "a \\emph{named claim} is a claim kind applied to one spec",
+                 "a \\emph{named claim} is a claim kind applied to one \\emph{spec}",
                  "(such a statement is a \\emph{reading})",
                  "the linear programs behind the class kinds, whose certificate a second function checks",
-                 "(update maps of variational integrators, and short step programs)",
-                 "A proof can fail in two ways that say nothing against its statement",
                  "The score is read from the newer pin; the older one shows what the addition changed:",
                  "By the \\emph{narrowing rule} (Section~\\ref{sec:posthoc}) a verdict on a special case passes to the "
                  "printed sentence one way only"):
         assert said in body, said
+    # pass 7: three of these definitions went to the appendices with the sentences they belong to
+    for said in ("(the generator is the script that computes this paper's numbers from stored files)",
+                 "flux form (the conservative form \\eqref{eq:update})",          # with the readings of C12 (app:judge)
+                 "(update maps of variational integrators, and short step programs)",
+                 "A proof can fail in two ways that say nothing against its statement"):
+        assert said in appendix and said not in body, said
     from physverify import claimkinds
     from physverify.schemes import claims as C
     assert set(C.CLAIMS) <= set(claimkinds.KINDS)                          # a named claim is a claim kind on a spec
@@ -2054,11 +2085,12 @@ def test_pass5_overclaims_definitions_and_one_unit_per_count():
     assert body.index("\\label{tab:units}") < body.index("By the \\emph{narrowing rule}") < body.index("\\paragraph{The result out of sample.}") < body.index("\\input{funnel_figure.tex}")
     # "four kinds of certificate" and four headed paragraphs before the Lean replay
     certs = _section("sec:certs")
-    assert "There are four kinds of certificate, one per paragraph below" in certs and "is a second check, not a fifth kind" in certs
+    assert "The four kinds of certificate follow" in certs and "is a second check, not a fifth kind" in certs
     assert certs[:certs.index("\\paragraph{The Lean replay.}")].count("\\paragraph{") == 4
     # one unit per count
     for said in ("Of the \\rn{dev.readings} readings, \\rn{dev.decided} get a decisive verdict",
-                 "counted in fields, \\rn{dev.fields.match} match the expected value and \\rn{dev.wrong} are wrong",
+                 "decided on a special case, of which \\rn{dev.fields.match} match the expected value and \\rn{dev.wrong} "
+                 "are wrong",
                  "\\rn{heldout.all.match} of these fields match and \\rn{heldout.all.wrong} are wrong",
                  "\\rn{v2.clean.match} of the decided fields match the value expected for the sentence",
                  "\\rn{v3.instance.decidedreadings} reading, not two, is decided on a special case"):
@@ -2207,14 +2239,17 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
                  "among the \\rn{faults.rows} rows of \\code{docs/FAULTS.md}",
                  "We know of no verdict reported in this paper that any of them changes; the verdicts of the blind "
                  "sets were not run again",
-                 "the first wrong verdict it caught and a wrong \\R{} where fault 1 is a wrong \\V; the answer is now \\U.",
+                 "The replay caught it when it was wired to that check; the answer is now \\U.",
+                 "with the \\rn{faults.told} faults we know of in the checking itself listed (Section~\\ref{sec:trust})",
                  "\\rn{faults.amp.specs} committed specs use the form, neither writes an absolute value, and no "
                  "benchmark item uses it.",
-                 "a deny-list refuses the forms we tried, and remains a deny-list, and the stored Lean measurement runs "
-                 "one file per theorem, so this paper's Lean counts did not depend on it",
+                 "a deny-list refuses the forms we tried, and this paper's Lean counts, measured one file per theorem, "
+                 "did not depend on it",
                  "Known: the trial of the sabotage experiment told below, and fault 4.", "Known: faults 1 to 3 below"):
         assert said in body, said
-    assert body.count("we know of \\rn{faults.told} faults in the checking itself") == 2
+    assert body.count("we know of \\rn{faults.told} faults in the checking itself") == 1       # pass 7: the abstract
+    assert ("the first wrong verdict the replay caught, and a wrong \\R{} where fault 1 is a wrong \\V") in appendix
+    assert "No scheme check uses the interval library." in appendix
     trust = _section("sec:trust")
     heads = re.findall(r"\\emph\{Fault (\d)", trust)
     assert heads == [str(k) for k in range(1, int(t["told"]) + 1)], heads
@@ -2315,21 +2350,25 @@ def test_the_zero_as_printed_is_a_result_only_where_a_quantifier_is_on_record():
     abstract = body[:body.index("\\section{Introduction}")]
     conclusions = _section("sec:outlook")
     assert (val("nd.readings"), dev[8]["decided readings"]) == ("33", 26)
-    for said in ("The checker verified \\rn{blind.special.readings} such cases and decided none of the sentences as "
-                 "printed, given each sentence's quantifier (recorded by the reader "
-                 "in one set, marked by us afterwards in another); for \\rn{nd.readings} more, on sources we "
-                 "had read or tuned the checker on, nobody recorded it and the result as printed is not determined",
-                 "(the stored output does not record which, so we give no share)"):
+    # pass 7: the zero in one sentence and what is not determined in another, each count with its unit; who
+    # recorded the quantifier is told in the body
+    for said in ("The checker verified \\rn{blind.special.readings} such readings and decided none of the "
+                 "\\rn{blind.sentences} sentences as printed: each of the \\rn{blind.special.readings} is a special case "
+                 "of a sentence that says ``every''.",
+                 "For \\rn{nd.readings} more decided readings, on sources we had read or tuned the checker on, nobody "
+                 "recorded whether the sentence says ``every'', and the result as printed is not determined."):
         assert said in abstract, said
+    assert "recorded by the reader in one set" not in abstract and "does not record which" not in abstract
+    assert "(Appendix~\\ref{app:trust}; the stored output does not record which)" in body       # the qualifier, in sec:certs
     for said in ("In the clean half of outside set 1 no reading gets a decisive verdict even on its special case, so "
                  "nothing can pass.",
                  "In outside sets 2 and 3 the checker decides \\rn{blind.special} fields on a special case "
                  "(\\rn{blind.special.readings} readings, every one \\V), and the quantifier is on record: written by "
                  "the reader in outside set 3, marked by a session of ours afterwards, with the verdicts in view, in "
                  "outside set 2.",
-                 "Outside the clean sets no quantifier was recorded, and there we print \\emph{not determined}, not zero",
+                 "no quantifier was recorded: there we print \\emph{not determined}, not zero, and marking the "
+                 "quantifiers as for outside set 2 would determine it.",
                  "where \\rn{nd.heldout.refuted} of \\rn{nd.heldout.readings} decisive readings is a \\R",
-                 "Marking those quantifiers, as for outside set 2, would determine it; we have not done it.",
                  "If nobody recorded which the sentence says, the result as printed is \\emph{not determined}.",
                  "Whether any of these \\rn{nd.heldout} fields is decided as printed is not determined: the readings "
                  "record no quantifier, the narrowing rule then gives \\U{} by default, and we did not mark them "
@@ -2370,7 +2409,7 @@ def test_outside_set_two_was_scored_at_a_pin_with_a_kind_added_after_its_freeze(
     table = tex[tex.index("\\label{tab:names}"):]
     table = table[:table.index("\\end{table}")]
     assert ("readers who did not see the expected values & yes, before any sentence was read: a claim kind (SSP time "
-            "stepping) was added after the freeze; no counted reading uses it. The rule for special cases came after "
+            "stepping) was added after the freeze; no counted reading uses it. The narrowing rule (below) came after "
             "the first score &") in table
     assert "no for the frozen first score" not in tex
     sec = " ".join(_section("sec:v2").split())
@@ -2472,12 +2511,17 @@ def test_pass6_the_third_outside_read():
                  "inequality of one sign cell, a counterexample.",
                  "carries a Lean label only if Lean accepts every theorem that a check deciding it needs; a check of a "
                  "kind that is never replayed states none.",
-                 "For the specs of our benchmark Lean accepts \\rn{benchlean.accepted} of \\rn{benchlean.stated} "
-                 "theorems, and \\rn{benchlean.label} of the \\rn{benchlean.decisive} decisive verdicts carry a Lean "
-                 "label: for the other \\rn{benchlean.unlabelled} a check they need states no theorem.",
-                 "These are the \\rn{lean.pin.notaccepted} theorems that Lean did not accept",
                  "Code of ours in Python, which is trusted, writes each Lean statement from the spec"):
         assert said in lean, said
+    # pass 7: the counts of the pinned run moved, word for word, to the appendix on the Lean runs
+    for said in ("For the specs of our benchmark Lean accepts \\rn{benchlean.accepted} of \\rn{benchlean.stated} "
+                 "theorems, and \\rn{benchlean.label} of the \\rn{benchlean.decisive} decisive verdicts carry a Lean "
+                 "label: for the other \\rn{benchlean.unlabelled} a check they need states no theorem.",
+                 "These are the \\rn{lean.pin.notaccepted} theorems that Lean did not accept"):
+        assert said in appendix and said not in body, said
+    assert ("In the pinned run behind this paper's Lean numbers Lean accepts \\rn{lean.pin.accepted} of "
+            "\\rn{lean.pin.theorems} distinct theorems, and no verdict that counts in a blind set carries a Lean label "
+            "from this run") in lean
     b = _out("bench_lean_labels")
     # with every stated theorem taken as accepted the same verdicts carry the label: none lacks it for a failed proof
     assert b["projected (every stated theorem accepted): decisive with a Lean label"] == b["decisive with a Lean label"] == "18"
@@ -2492,11 +2536,13 @@ def test_pass6_the_third_outside_read():
     assert "stand-in" not in body and "Lean was replaced by a stand-in that accepts everything" in appendix
     # the reading policy: what happened, and the arithmetic of the three counts
     pol = " ".join(_section("sec:policy").split())
-    for said in ("(Of \\rn{policy.items} items, \\rn{policy.S} had a complete reading from at least one reader; less "
-                 "\\rn{policy.examples} that the policy prints as examples, \\rn{policy.bar.items}. In round 2: "
-                 "\\rn{policy2.S}, less those \\rn{policy2.examples} and \\rn{policy2.newexamples} new examples, "
-                 "\\rn{policy2.bar.items}.)",
-                 "each reader had looked at the items with a command that prints only the first few hundred characters "
+    # pass 7: how 271 becomes 219 and 208 moved to the appendix (app:policy); the body points there
+    assert ("in round 1, of \\rn{policy.items} items, \\rn{policy.S} had a complete reading from at least one reader; less "
+            "\\rn{policy.examples} that the policy prints as examples, \\rn{policy.bar.items}. In round 2: "
+            "\\rn{policy2.S}, less those \\rn{policy2.examples} and \\rn{policy2.newexamples} new examples, "
+            "\\rn{policy2.bar.items}.") in appendix
+    assert "\\rn{policy.S}" not in body and "(Appendix~\\ref{app:policy} also has the subset the bar is on)" in pol
+    for said in ("each reader had looked at the items with a command that prints only the first few hundred characters "
                  "of a long entry, so for most items some part other than the sentence was never read whole",
                  "the tool that starts a reader session showed it the subject lines of the latest commits, which named "
                  "a check of this measurement and its rule for matching two readings"):
@@ -2513,12 +2559,12 @@ def test_pass6_the_third_outside_read():
     assert "it looked at each item with a command that prints only the first few hundred characters of a long slot" in appendix
     # the limitations' first sentences use what the method set up
     for said in ("(the \\emph{splitting into cells})", "the \\emph{reconstruction layer} the formulas (WENO, ENO, scaling "
-                 "limiters) that rebuild values inside a cell.", "A \\emph{linear program} finds the multipliers of each implication, "
-                 "and a second function checks them.", "the \\emph{limiter} (the \\emph{slope rule} by which a "
+                 "limiters) that rebuild values inside a cell.", "A search (a \\emph{linear program}) finds multipliers that "
+                 "write each implication as a non-negative combination of the bounds, and a second function checks them.",
+                 "the \\emph{limiter} (the \\emph{slope rule} by which a "
                  "\\emph{flux-limited} scheme blends a low-order and a high-order flux)",
                  "carries a \\emph{certificate}, a witness that a simple program can confirm",
-                 "A \\emph{scheme check} is a check of this checker, one part of a larger verifier.",
-                 "a \\emph{named claim} is a claim kind applied to one spec",
+                 "a \\emph{named claim} is a claim kind applied to one \\emph{spec}, the file that holds a scheme's formulas",
                  "nor for the splitting into cells: the code that writes the Lean statements splits again with the same "
                  "functions"):
         assert said in body, said
@@ -2526,7 +2572,9 @@ def test_pass6_the_third_outside_read():
     for word in ("reconstruction layer", "linear program", "splitting into cells"):
         assert word in method, word
     assert "registry entry" not in body
-    assert len(re.findall(r"\bgenerator\b", body)) == 2 and "the paper's generator" in body      # the paper's script, twice
+    # the paper's script, twice, in one sentence; pass 7 moved that sentence to the appendix on the worked example
+    assert len(re.findall(r"\bgenerator\b", body)) == 0 and "the paper's generator" in appendix
+    assert "(the generator is the script that computes this paper's numbers from stored files)" in appendix
     assert "statement generator" not in tex and "code that writes the Lean statements" in appendix
     from physverify.claimkinds import KINDS
     assert {"schemes", "reconstruction"} <= {l for k in KINDS.values() for l in k["layers"]} and pn.CHECKER_LAYERS == ("schemes", "reconstruction")
@@ -2541,5 +2589,270 @@ def test_pass6_the_third_outside_read():
     # the abstract ends its outcome at "coverage, not accuracy"; then one sentence on Lean and one on the faults
     abstract = body[:body.index("\\section{Introduction}")]
     tail = abstract[abstract.index("we measured coverage, not accuracy.") + len("we measured coverage, not accuracy."):]
-    assert tail.strip().startswith("The proof checker Lean accepted") and tail.count(". ") <= 2 and "\\end{abstract}" in tail
+    assert tail.strip().startswith("Lean accepted") and tail.count(". ") <= 2 and "\\end{abstract}" in tail
+    assert "the proof checker Lean replays" in abstract[:abstract.index("we measured coverage")]      # named where first used
     assert "the three sets we know of \\rn{faults.told} faults in the checking itself" in " ".join(tail.split())
+
+
+# ---------------------------------------------------------------- pass 7: the fourth outside read
+
+def test_the_funnel_can_be_followed_from_column_to_column():
+    """Pass 7, from notes of an outside reader who could not get from one column of the funnel to the next in three
+    places. What the column "decided on a special case" counts, read from the scorers and not guessed: it is
+    benchmark/tally.py's `decided_fields` with the narrowing rule off, MATCH + WRONG, and a scorer gives a field
+    MATCH or WRONG only if its expected value is TRUE or FALSE and a reading that covers it has a decisive
+    verdict; a field expected UNSURE is UNSCORED whatever the verdict (the units table's reading 1 is VERIFIED and
+    its field is not counted). The three steps, from the readings files and the scorers' rows:
+
+    - development half: 27 readings of 22 sentences, 14 for both fields and 13 for one, 2 fields read twice:
+      2*14 + 13 - 2 = 39 fields with a reading; 6 of them expected UNSURE, so 33 decided on a special case;
+    - held-out half, all sources: 17 fields with a reading = 8 decided + 2 expected UNSURE + 7 with no decisive
+      reading, the 6 clean fields and one more;
+    - the clean held-out row (3 -> 6) and outside set 3 (2 -> 4): every reading covers both fields."""
+    pn = _paper_numbers()
+    t = _out("funnel_steps")
+    g = lambda k: int(t[k])
+    T = pn._tally()
+    src = (ROOT / "benchmark" / "tally.py").read_text()
+    assert '"decided_fields": total["MATCH"] + total["WRONG"]' in src
+    from physverify.schemes import claims as C
+    for S in (T._mod(n) for n in ("run_dev", "run_heldout", "run_v2", "run_v3")):
+        assert S.score("UNSURE", C.VERIFIED) == S.score("UNSURE", C.REFUTED) == "UNSCORED"
+        assert S.score("TRUE", C.UNKNOWN) == S.score("FALSE", C.NOT_REFUTED) == "GAP"
+        assert (S.score("TRUE", C.VERIFIED), S.score("TRUE", C.REFUTED)) == ("MATCH", "WRONG")
+    assert t["a VERIFIED reading of a field expected UNSURE scores"] == "UNSCORED, UNSCORED, UNSCORED, UNSCORED"
+    held_clean, held_all, v2, v3, dev = pn._funnel_rows()
+    d = "development: "
+    assert (g(d + "sentences with a reading"), g(d + "readings"), g(d + "readings covering both fields"),
+            g(d + "readings covering one field"), g(d + "fields with more than one reading")) == (22, 27, 14, 13, 2)
+    assert g(d + "fields with a reading") == 2 * 14 + 13 - 2 == 39 == dev[8]["fields with a reading"]
+    assert (g(d + "of these decided"), g(d + "of these not scored"), g(d + "of these undecided"), g(d + "of these spec error")) == (33, 6, 0, 0)
+    assert 39 - 6 == 33 == dev[4] and (dev[2], dev[3]) == (99, 22)
+    h = "held-out, all sources: "
+    assert g(h + "fields with a reading") == 17 == held_all[8]["fields with a reading"]
+    assert (g(h + "of these decided"), g(h + "of these not scored"), g(h + "of these undecided")) == (8, 2, 7)
+    assert 17 == 8 + 2 + 7 and held_all[4] == 8
+    assert (g("held-out, clean sources: of these undecided"), g("held-out, contaminated sources: of these undecided")) == (6, 1)
+    assert g("held-out, clean sources: fields with a reading") == 6 == g("held-out, clean sources: of these undecided")
+    for row in ("held-out, clean sources", "set 3"):
+        assert t[f"{row}: every reading covers both fields"] == "True"
+        assert g(f"{row}: readings") == g(f"{row}: sentences with a reading")
+    assert (held_clean[3], held_clean[8]["fields with a reading"], v3[3], v3[8]["fields with a reading"]) == (3, 6, 2, 4)
+    # the units table's sentence shows the rule: reading 1 is VERIFIED, its field expected UNSURE and not scored
+    u = _out("units_example")
+    assert (u["reading 1: verdict"], u["reading 1: field"], u["with_hypotheses: frozen score"]) == ("VERIFIED", "with_hypotheses", "UNSCORED")
+    val = lambda k: pn._value(k, t)
+    assert [val(k) for k in ("funnel.dev.both", "funnel.dev.one", "funnel.dev.fields", "funnel.dev.unscored", "funnel.held.unscored",
+                             "funnel.held.undecided", "funnel.held.undecided.clean", "funnel.held.undecided.dirty")] == \
+        ["14", "13", "39", "6", "2", "7", "6", "1"]
+    design, devsec, heldsec = (" ".join(_section(s).split()) for s in ("sec:outside", "sec:dev", "sec:heldout"))
+    for said in ("The column ``decided on a special case'' of Figure~\\ref{fig:funnel} counts, as the scorers do, the scored "
+                 "fields (expected TRUE or FALSE) that have a reading with a decisive verdict; a field expected UNSURE "
+                 "never counts.",
+                 "In the clean held-out row and in outside set 3 every reading covers both fields, so the fields with a "
+                 "reading are twice the stated sentences."):
+        assert said in design, said
+    assert ("$2 \\cdot{}$\\rn{funnel.dev.both}${} + {}$\\rn{funnel.dev.one}${} - {}$\\rn{units.dev.multi}${} = {}$"
+            "\\rn{funnel.dev.fields} fields have a reading; \\rn{funnel.dev.unscored} of them are expected UNSURE and not "
+            "scored, and the other \\rn{nd.dev} are decided on a special case") in devsec
+    assert ("Of the \\rn{units.held.fields} fields with a reading, \\rn{funnel.held.unscored} are expected UNSURE and not "
+            "scored, \\rn{funnel.held.undecided} have no decisive reading (the \\rn{funnel.held.undecided.clean} clean "
+            "ones and \\rn{funnel.held.undecided.dirty} more) and \\rn{heldout.all.decided} were decided, each on a "
+            "special case") in heldsec
+    # every number of the abstract's and the introduction's zero carries its unit in the same sentence
+    body = _body()
+    abstract = body[:body.index("\\section{Introduction}")]
+    for said in ("The checker verified \\rn{blind.special.readings} such readings and decided none of the "
+                 "\\rn{blind.sentences} sentences as printed", "For \\rn{nd.readings} more decided readings, on sources we "
+                 "had read or tuned the checker on, nobody recorded whether the sentence says ``every'', and the result "
+                 "as printed is not determined."):
+        assert said in abstract, said
+    assert ("For \\rn{nd.heldout} fields decided on a special case on the two contaminated sources of outside set 1, "
+            "where \\rn{nd.heldout.refuted} of \\rn{nd.heldout.readings} decisive readings is a \\R, and for "
+            "\\rn{nd.dev} fields in its development half, no quantifier was recorded") in body
+    # the most frequent primary reason, with its count in each blind set
+    o = _out("outside_v3")
+    assert [o[f"primary gap counts, {n}"] for n in ("v1 held-out clean", "v2 clean", "v3")] == [
+        "scheme-class 22 of 39, next 8", "scheme-class 39 of 80, next 18", "scheme-class 30 of 67, next 17"]
+    assert [pn._value(k, o) for k in ("v2.gaps.class", "v2.gaps", "v3.a1.gap.class", "v3.gaps")] == ["39", "80", "30", "67"]
+    assert ("\\rn{heldout.gaps.class} of \\rn{heldout.gaps} entries in the clean held-out half, \\rn{v2.gaps.class} of "
+            "\\rn{v2.gaps} in clean outside set 2 and \\rn{v3.a1.gap.class} of \\rn{v3.gaps} in outside set 3") in body
+
+
+def test_the_set_three_example_is_the_frozen_record():
+    """Pass 7: one of the two class readings of outside set 3, Harten's lemma, carried through in the body. Each of
+    its four parts is the frozen record's: (i) the sentence printed is the item file's, character for character
+    once the markup is undone, and the collector recorded it as universal over "scheme in incremental form";
+    (ii) the reader wrote one named claim, `tvd_monotone_class` with relation `same`, on a class spec (no scheme
+    block) whose four conditions are those of the reading and of the stored verdict's key; (iii) the reading does
+    not state the sentence: its `narrowed` list has one parameter, "increment coefficients C, D", universal, and
+    the reader's note says that the lemma allows any coefficients (functions of the whole state, as in limited
+    wide-stencil schemes), that the reading takes the flux difference quotients, and that the pointwise bound is
+    strengthened to a uniform one; (iv) the stored verdict on the class claim is VERIFIED (exact), the reading's
+    verdict on its special case VERIFIED, and its verdict for the sentence NOT_REFUTED, which is what the narrowing
+    module gives a verified special case of a universal sentence (NECESSARY). The other stated reading narrows too
+    and has an unformalised part."""
+    from physverify.schemes import claims as C, narrowing as N
+    pn = _paper_numbers()
+    t = _out("v3_example")
+    items = {json.loads(x)["id"]: json.loads(x) for x in (ROOT / "benchmark/outside_v3/items.jsonl").read_text().splitlines()}
+    item = items[pn.V3_EXAMPLE_ITEM]
+    assert pn.V3_EXAMPLE_ITEM == "shu_am257_notes:09" and "Lemma 17 (Harten)" in item["location"]
+    assert pn._v3_detex(pn.V3_EXAMPLE_SENTENCE_TEX) == item["sentence"] and t["sentence in TeX equals the item file's sentence"] == "True"
+    assert (item["quantifier_kind"], item["quantified_over"]) == ("universal", ["scheme in incremental form"])
+    assert (t["collector's quantifier kind"], t["quantified over"]) == ("universal", "scheme in incremental form")
+    assert (t["expected alone"], t["expected with_hypotheses"]) == ("TRUE", "TRUE")
+    readings = json.loads((ROOT / "benchmark/outside_v3/readings.json").read_text())["items"]
+    stated = [e for e in readings if e["readings"]]
+    assert [e["id"] for e in stated] == ["shu_am257_notes:02", pn.V3_EXAMPLE_ITEM] == t["sentences of the set with a reading"].split(", ")
+    other, mine = (e["readings"][0] for e in stated)
+    assert (t["readings"], t["parts of the reading"], t["parts left unformalised"]) == ("1", "1", "0")
+    assert (t["claim kind"], t["relation"], t["reading covers"]) == ("tvd_monotone_class", "same", "alone, with_hypotheses")
+    assert t["conditions"].split("; ") == pn.V3_EXAMPLE_CONDITIONS == mine["formalization"][0]["params"]["conditions"]
+    assert t["conditions are the spec's"] == "True" and t["spec has a scheme block"] == "False"
+    assert mine["states_sentence"] is False and other["states_sentence"] is False and t["reading states the sentence"] == "False"
+    assert mine["narrowed"] == [{"param": "increment coefficients C, D", "quantifier": "universal"}]
+    assert other["narrowed"] == [{"param": "stencil (p, q) of the monotone scheme", "quantifier": "universal"}]
+    assert "narrowed to three-point schemes" in other["narrowing"] and any("unformalized" in c for c in other["formalization"])
+    assert all(t[k] == "True" for k in t if k.startswith("note: ")) and sum(k.startswith("note: ") for k in t) == 4
+    assert (t["verdict on the class claim"], t["its label"], t["verdict of the reading on its special case"],
+            t["verdict for the sentence as printed"]) == ("VERIFIED", "exact", "VERIFIED", "NOT_REFUTED")
+    assert t["relation of a special case to a universal sentence"] == C.NECESSARY == N.RELATION[N.UNIVERSAL]
+    assert N.for_reading(mine, C.VERIFIED) == C.NOT_REFUTED and N.for_reading(mine, C.REFUTED) == C.REFUTED
+    # the generated display: four rows, in the order of the four parts
+    file = (PAPER / "set_three_example.tex").read_text()
+    assert file == pn._v3_example_tex(t), HINT
+    rows = [line.split(" & ") for line in file.splitlines() if " & " in line]
+    assert [r[0] for r in rows] == ["the sentence, as printed", "the class claim the reader wrote", "what the reading fixed", "the verdicts"]
+    assert pn.V3_EXAMPLE_SENTENCE_TEX in rows[0][1] and "shu\\_am257\\_notes:09" in rows[0][1] and "universal over" in rows[0][1]
+    assert "\\code{tvd\\_monotone\\_class}" in rows[1][1] and pn.V3_EXAMPLE_CONDITIONS_TEX in rows[1][1]
+    assert "the increment coefficients $C$, $D$, which the sentence leaves free" in rows[2][1]
+    assert rows[3][1].startswith("on the class claim \\V{} (label ``exact''); on the sentence as printed \\NR{}")
+    # the body: the display, then the words; a class claim is universal over its class, the sentence over more
+    v3 = " ".join(_section("sec:v3").split())
+    at = [v3.index(x) for x in ("\\input{set_three_example.tex}", "The lemma as printed is about every scheme that \\emph{can be written} in its form",
+                                "The class claim also says ``every scheme'', but of its own class",
+                                "The checker verifies that claim; the lemma's other schemes are not in it.",
+                                "So the class is a special case of the printed sentence, and by the narrowing rule a \\V{} on a "
+                                "special case of ``every'' gives \\NR.",
+                                "\\rn{v3.stated.sentence} of the two states the sentence itself, not narrowed")]
+    assert at == sorted(at)
+    words = v3[v3.index("The lemma as printed"):v3.index("\\NR.\\repro{tests/test_paper_numbers.py::test_the_set_three_example")]
+    assert len(words.split()) <= 125
+    assert _tex_sources()["main.tex"].count("\\input{set_three_example.tex}") == 1 and _body().count("\\input{set_three_example.tex}") == 1
+
+
+def test_pass7_the_fourth_outside_read():
+    """Pass 7, from notes of an outside reader who read the body only: what else changed, with the record each
+    sentence rests on. The introduction says what a reader gets, after the result, and claims no accuracy; the
+    words Table 1 uses stand before it; a sentence is scored twice for a stated reason; the units table says its
+    sentence in plain words and shows once what the file holds for a named claim. The title says "with
+    certificates": the stored verdict records hold a verdict, a label and a detail and no witness, so the share of
+    verifications that carry one cannot be computed from them. The sentences that said more than the body shows
+    say what it shows; the terms the reader met undefined have a clause."""
+    pn = _paper_numbers()
+    tex = " ".join(_tex_sources()["main.tex"].split())
+    body = _body()
+    appendix = tex[tex.index("\\appendix"):]
+    intro = body[body.index("\\section{Introduction}"):body.index("\\section{Method}")]
+    # what a reader gets: after the result, three things and no more
+    got = intro[intro.index("\\paragraph{What a reader gets.}"):]
+    assert intro.index("\\paragraph{The result out of sample.}") < intro.index("\\paragraph{What a reader gets.}")
+    for said in ("A checker whose exact \\R{} prints a counterexample in rational numbers and whose \\V{} prints an "
+                 "identity or a Farkas combination (Section~\\ref{sec:example}) where one exists, with the "
+                 "\\rn{faults.told} faults we know of in the checking itself listed (Section~\\ref{sec:trust}).",
+                 "A measurement, with the expected answers fixed first, of how much of what papers print blind readers "
+                 "can state at all, and the reason it is little: the sentences speak of classes, and a reader states an "
+                 "instance.",
+                 "And the narrowing rule, which says when a verdict on a special case passes to the printed sentence."):
+        assert said in got, said
+    assert len(got.split()) <= 100
+    for praise in ("accura", "reliab", "robust", "novel", "first ", "sound", "powerful", "rigorous"):
+        assert praise not in got.replace("fixed first", ""), praise
+    # the words of the table of names stand before it; "contaminated" and SSP are defined there
+    words = intro[intro.index("\\paragraph{Words of Table~\\ref{tab:names}.}"):intro.index("\\begin{table}")]
+    for said in ("\\emph{Frozen} means committed to git before the checker ran.",
+                 "A source is \\emph{clean} if we had not read it while building the checker, and \\emph{contaminated} if "
+                 "we had; the model family may have seen it in training all the same.",
+                 "A \\emph{claim kind} is one named property the checker can be asked about",
+                 "SSP (strong-stability-preserving) time stepping", "The checker is \\emph{tuned} on sentences"):
+        assert said in words, said
+    assert intro.index("\\label{par:who}") < intro.index("\\paragraph{Words of Table~\\ref{tab:names}.}") < intro.index("\\label{tab:names}")
+    assert body.index("\\emph{contaminated} if we had") < body.index("\\section{Results}")
+    assert "The narrowing rule (below) came after the first score" in intro
+    # why a sentence is scored twice
+    assert ("once \\emph{alone} and once \\emph{with the hypotheses} its source states, since a sentence can be false as "
+            "it stands and true under conditions printed elsewhere") in intro
+    # the units table: the sentence in plain words, and what the file holds for a named claim, once
+    u = _out("units_example")
+    rows = [line.split(" & ") for line in pn._units_table_tex(u).splitlines() if " & " in line]
+    assert "In plain words: a family of schemes, one for each $r$, is built to have order $2r - 1$" in rows[0][1]
+    assert "(\\emph{critical points})" in rows[0][1]
+    assert ("What the file holds for each: a spec (the scheme's formulas: \\code{jiang-shu-weno5-js-fd.json} with its "
+            "weights switched to the corrected ones), the claim kind \\code{reconstruction\\_order\\_p}, its parameters") in rows[4][1]
+    assert rows[4][1].endswith("the relation \\code{same}: the named claim is equivalent to the reading")
+    assert (u["specs"], u["eps of the named claims"], u["relations"]) == ("jiang-shu-weno5-js-fd.json", "0", "same")
+    assert u["keys of a named claim"] == "bridge, claim, override, params, relation, spec"
+    held = json.loads((ROOT / "benchmark/outside/heldout_readings.json").read_text())["items"]
+    (entry,) = [e for e in held if e["id"] == pn.UNITS_ITEM]
+    assert all(c["override"] == {"reconstruction": {"weights": {"kind": "m"}}} for r in entry["readings"] for c in r["formalization"])
+    assert sorted({(c["params"]["regime"], c["params"].get("n_cp")) for r in entry["readings"] for c in r["formalization"]}, key=str) == \
+        [("critical", 1), ("critical", 2), ("generic", None)]
+    from physverify.schemes import bench, claims as C
+    assert bench.through("same", C.VERIFIED) == C.VERIFIED and bench.through("same", C.REFUTED) == C.REFUTED
+    # the title: the stored verdict records hold no witness, so no share of witnessed verifications is computed
+    assert "\\title{A checker with certificates for claims about numerical schemes}" in _tex_sources()["main.tex"]
+    v3 = json.loads((ROOT / "benchmark/outside_v3/verdicts_new.json").read_text())["a1"]["groups"]
+    for group in v3.values():
+        for record in group.values():
+            assert set(record) == {"verdict", "guarantee", "detail", "lean", "lean_detail", "lean_guarantee"}, sorted(record)
+    for rel in ("outside/heldout_verdicts.json", "outside_v2/verdicts_new.json", "outside_v3/verdicts_new.json"):
+        stored = (ROOT / "benchmark" / rel).read_text()
+        assert '"witness"' not in stored and '"certificate"' not in stored, rel
+    assert "there the checker is not yet certifying" in body and "(Appendix~\\ref{app:trust}; the stored output does not record which)" in body
+    # sentences that said more than the body shows
+    corrected = " ".join(_section("sec:corrected").split())
+    assert ("Appendix~\\ref{app:corrected} lists the places where the checker, or a rule we adopted because of it, showed "
+            "us wrong. One is the worked example:") in corrected and "seven places" not in tex
+    printed = " ".join(_section("sec:printed").split())
+    for said in ("The checker found none of the \\rn{v2.errata} in Table~\\ref{tab:printed}: we found them when we "
+                 "re-derived the expected values of outside set 2 after the freeze, and exact scripts outside the verifier "
+                 "confirmed them.",
+                 "They show what exact arithmetic finds in printed statements and nothing about the checker.",
+                 "The two that the checker refuted, the \\rn{printed.checker.blind} refuted reading of a blind reader and "
+                 "one never-scored reading of the second reader of the held-out half, are in "
+                 "Table~\\ref{tab:printedheldout}."):
+        assert said in printed, said
+    p = _out("printed_statements")
+    assert [p[f"{i}: by"] for _, i, *_ in pn.PRINTED] == ["script"] * 5 + ["checker"] * 2
+    # the narrowing rule's count of kinds agrees with the table of claim kinds
+    (classkinds,) = [names for fam, names in pn.CLAIM_FAMILIES if fam == "every scheme of a class"]
+    (onemethod,) = [names for fam, names in pn.CLAIM_FAMILIES if fam == "one Runge--Kutta method"]
+    assert len(classkinds) == 3 and "ssp_coefficient" in onemethod
+    from physverify.claimkinds import KINDS
+    assert KINDS["ssp_coefficient"]["quantifier"].startswith("one statement about two numbers")
+    assert ("we added the three class kinds of Table~\\ref{tab:families} and a fourth kind, about the SSP coefficient of "
+            "one method; applied to that set after the fact, the two for SSP time stepping change no verdict") in body
+    assert "\\code{ssp\\_coefficient}, about the SSP coefficient of one method." in appendix
+    # terms with a clause at first use
+    for said in ("that the cells of a check leave no state out, the \\emph{cover}",
+                 "one part of a larger \\emph{verifier} whose other tools are not our subject",
+                 "Three \\emph{sensitivity rows}, the same count on a changed set of sentences or expected values",
+                 "in the form that compares a printed amplification factor (the factor $g$ of Section~\\ref{sec:certs}) "
+                 "with the scheme's",
+                 "read the square-root atom, by which the normal form writes $|1 - \\nu|$, as $\\nu$",
+                 "No wrong row is known on main (the repository's current branch).",
+                 "no verdict that counts in the three sets rests on a Lean proof"):
+        assert said in body, said
+    assert body.index("with $g$ the factor by which one step multiplies a Fourier mode") < body.index("the factor $g$ of Section~\\ref{sec:certs}")
+    labels = pn.VERDICT_WORDS["VERIFIED"][1]
+    assert ("coefficient identities Lean-checked (weaker than a Lean proof of the claim: Lean checks identities among the "
+            "coefficients, and the rest stays in exact Python; Appendix~\\ref{app:recon})") in labels
+    assert "That label is weaker than ``proven (Lean)''" in appendix
+    # what left the body to pay for the pass is in an appendix
+    for moved in ("\\paragraph{The three readings of C12 (moved here from Section~\\ref{sec:readings}).}",
+                  "\\paragraph{The pinned run (moved here from Section~\\ref{sec:certs}).}",
+                  "In counts (moved here from Section~\\ref{sec:policy})",
+                  "\\paragraph{Two readings that would have been wrong.}"):
+        assert moved in appendix and moved not in body, moved
+    assert "the repository records one act of a person" not in body and "The repository records one human act in the benchmarks" in appendix

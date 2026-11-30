@@ -1,0 +1,365 @@
+# prose invariants: BEFORE -> AFTER
+
+== abstract
+  note: Pass 7, from notes of a fourth outside reader (body only). The certificates in two sentences: what a second program can check is restricted to what the paper shows (a point counterexample, the multipliers of an identity, the part Lean replays), and 'It is certifying in this sense' is gone with the title's word (the stored records do not say which share of the verifications carries a witness). The measured zero in one plain sentence with its unit (readings verified, sentences decided) and the reason (each is a special case of a sentence that says 'every'); what is not determined in a second, short one with its unit (decided readings). Who recorded the quantifier is told in the body. 'no verdict ... has a Lean label' became 'no verdict that counts ... rests on a Lean proof' (the label is defined in the method). Left the abstract, told in sec:certs and sec:trust: the replay module, what is not replayed apart from its search, and that the stored output does not record which verifications carry a witness.
+  rn: 10 -> 12 tokens
+    +\rn{blind.sentences}   [2 after, 1 before]
+    +\rn{blind.special.readings}   [2 after, 1 before]
+  labels: 24 -> 28 tokens
+    +certificates   [2 after, 1 before]
+    +proof   [2 after, 1 before]
+    +lean   [3 after, 2 before]
+    +decided   [2 after, 1 before]
+  bounds: 22 -> 21 tokens
+    -not (x2)   [7 before, 5 after]
+    -no   [4 before, 3 after]
+    +every (x2)   [3 after, 1 before]
+
+== sec:intro
+  note: A paragraph 'Words of Table 1' stands before the table of names: frozen, clean and contaminated, claim kind (with SSP spelled out) and tuned moved there from 'Words used in the results', and the limit of 'clean' (the model family may have seen the source in training) moved there from a paragraph of sec:trust. The table says 'the narrowing rule (below)' where it said 'the rule for special cases'. One clause of motive for scoring a sentence twice. 'cover' and the larger 'verifier' have a clause at first use; a named claim is a claim kind applied to one spec, 'the file that holds a scheme's formulas'. The not-determined part of the result is one sentence with a unit on each count (fields). A new paragraph, 'What a reader gets': the checker and its witnesses with the faults listed, the measurement and its reason, the narrowing rule; the two examples of faults that stood here are in the abstract and in sec:trust. The one act of a person recorded in the benchmarks is told in app:who only.
+  refs: 19 -> 21 tokens
+    +\ref{tab:names}   [2 after, 1 before]
+    +\ref{sec:example}   [1 after, 0 before]
+  opaque: 3 -> 3 tokens
+    -tabularx:61205d1406b79ba9   [1 before, 0 after]
+    +tabularx:502c94a3b4fcb1d4   [1 after, 0 before]
+  macros: 11 -> 10 tokens
+    -\U   [1 before, 0 after]
+  labels: 57 -> 59 tokens
+    -clean   [5 before, 4 after]
+    +exact   [4 after, 3 before]
+    +blind   [10 after, 9 before]
+    +contaminated   [2 after, 1 before]
+  bounds: 55 -> 57 tokens
+    -nothing   [4 before, 3 after]
+    +no   [6 after, 5 before]
+    +all (x2)   [3 after, 1 before]
+
+== sec:example
+  note: The sentence on the range above the parabola's top ('a derivation in the paper's generator, not a checker verdict', with the gloss of 'generator' and the key of the top) moved to app:example, to pay for this pass; the body keeps 'The curve is a derivation of ours: the checker certified the pair only.'
+  rn: 15 -> 14 tokens
+    -\rn{rusanov.c1.top.u}   [1 before, 0 after]
+  refs: 15 -> 14 tokens
+    -\ref{app:example}   [4 before, 3 after]
+  math: 67 -> 65 tokens
+    -$u_i$ (x2)   [7 before, 5 after]
+  bounds: 27 -> 25 tokens
+    -not   [6 before, 5 after]
+    -every   [6 before, 5 after]
+
+== sec:readings
+  note: The three readings of C12 are one sentence (the list moved to app:judge, to pay for this pass). The class kinds in plainer words: difference quotients and increment coefficients have a gloss, Harten's lemma is said in words, the linear program is 'a search' whose multipliers 'write each implication as a non-negative combination of the bounds', and 'It refutes it' became 'The checker refutes a class claim'.
+  refs: 11 -> 11 tokens
+    -\eqref{eq:update}   [1 before, 0 after]
+    +\ref{app:judge}   [2 after, 1 before]
+  math: 1 -> 0 tokens
+    -$\Deltax\to0$   [1 before, 0 after]
+  labels: 18 -> 15 tokens
+    -true (x2)   [3 before, 1 after]
+    -exact   [3 before, 2 after]
+  bounds: 24 -> 25 tokens
+    -every   [4 before, 3 after]
+    -not   [2 before, 1 after]
+    +each (x2)   [7 after, 5 before]
+    +no   [4 after, 3 before]
+
+== sec:certs
+  note: The counts of the pinned Lean run after its headline (the specs it covers, the labels of our benchmark, the two proofs that did not finish, the later runs) moved word for word to app:lean, to pay for this pass; the body keeps the headline count and that no verdict that counts in a blind set carries a Lean label from this run. 'There are four kinds of certificate, one per paragraph below' became 'The four kinds of certificate follow'; the Bernstein sentence is reordered.
+  rn: 16 -> 7 tokens
+    -\rn{benchlean.accepted}   [1 before, 0 after]
+    -\rn{benchlean.stated}   [1 before, 0 after]
+    -\rn{benchlean.label}   [1 before, 0 after]
+    -\rn{benchlean.decisive}   [1 before, 0 after]
+    -\rn{benchlean.unlabelled}   [1 before, 0 after]
+    -\rn{lean.pin.tactic}   [1 before, 0 after]
+    -\rn{lean.pin.heartbeat}   [1 before, 0 after]
+    -\rn{lean.pin.notaccepted}   [1 before, 0 after]
+    -\rn{lean.pin.false}   [1 before, 0 after]
+  numbers: 2 -> 1 tokens
+    -1   [1 before, 0 after]
+  labels: 44 -> 37 tokens
+    -lean (x5)   [17 before, 12 after]
+    -proof   [4 before, 3 after]
+    -proofs   [1 before, 0 after]
+  bounds: 33 -> 28 tokens
+    -not   [7 before, 6 after]
+    -no   [4 before, 3 after]
+    -nothing   [1 before, 0 after]
+    -any   [1 before, 0 after]
+    -both   [1 before, 0 after]
+
+== sec:outside
+  note: What the funnel's column 'decided on a special case' counts, as the scorers count it (scored fields, expected TRUE or FALSE, with a reading that has a decisive verdict; a field expected UNSURE never counts), and why the fields with a reading are twice the stated sentences in two rows (every reading covers both fields). New test and new keys.
+  rn: 17 -> 18 tokens
+    +\repro{tests/test_paper_numbers.py::test_the_funnel_can_be_followed_from_column_to_column}   [1 after, 0 before]
+  numbers: 4 -> 5 tokens
+    +3   [3 after, 2 before]
+  labels: 12 -> 18 tokens
+    +true   [2 after, 1 before]
+    +false   [2 after, 1 before]
+    +unsure   [2 after, 1 before]
+    +held-out   [3 after, 2 before]
+    +decided   [4 after, 3 before]
+    +clean   [1 after, 0 before]
+  bounds: 14 -> 17 tokens
+    +every   [4 after, 3 before]
+    +both   [2 after, 1 before]
+    +never   [1 after, 0 before]
+
+== sec:dev
+  note: The arithmetic from 22 stated sentences to 39 fields with a reading (2*14 + 13 - 2) and from 39 to 33 decided (6 expected UNSURE), from new keys. The paragraph on the two rejected readings is two sentences; the readings are told in full in app:dev, where they already were.
+  rn: 12 -> 21 tokens
+    +\rn{funnel.dev.both} (x2)   [2 after, 0 before]
+    +\rn{funnel.dev.one} (x2)   [2 after, 0 before]
+    +\rn{units.dev.multi} (x2)   [2 after, 0 before]
+    +\rn{funnel.dev.fields}   [1 after, 0 before]
+    +\rn{funnel.dev.unscored}   [1 after, 0 before]
+    +\rn{nd.dev}   [1 after, 0 before]
+  refs: 5 -> 4 tokens
+    -\cite{mishranotes2023}   [1 before, 0 after]
+    -\ref{app:outside}   [1 before, 0 after]
+    +\ref{app:dev}   [1 after, 0 before]
+  math: 0 -> 4 tokens
+    +$2\cdot{}$   [1 after, 0 before]
+    +${}+{}$   [1 after, 0 before]
+    +${}-{}$   [1 after, 0 before]
+    +${}={}$   [1 after, 0 before]
+  macros: 3 -> 2 tokens
+    -\V   [2 before, 1 after]
+  labels: 8 -> 8 tokens
+    -wrong   [3 before, 2 after]
+    -false   [1 before, 0 after]
+    +unsure   [1 after, 0 before]
+    +decided   [1 after, 0 before]
+  bounds: 4 -> 6 tokens
+    +both   [1 after, 0 before]
+    +not   [1 after, 0 before]
+
+== sec:heldout
+  note: The arithmetic from 17 fields with a reading to 8 decided (2 expected UNSURE, 7 without a decisive reading: the 6 clean ones and 1 more), from new keys. 'contaminated' and SSP are defined in the introduction now.
+  rn: 18 -> 23 tokens
+    +\rn{units.held.fields}   [1 after, 0 before]
+    +\rn{funnel.held.unscored}   [1 after, 0 before]
+    +\rn{funnel.held.undecided}   [1 after, 0 before]
+    +\rn{funnel.held.undecided.clean}   [1 after, 0 before]
+    +\rn{funnel.held.undecided.dirty}   [1 after, 0 before]
+  labels: 13 -> 15 tokens
+    +clean   [4 after, 3 before]
+    +unsure   [1 after, 0 before]
+  bounds: 15 -> 17 tokens
+    +not   [4 after, 3 before]
+    +no   [2 after, 1 before]
+
+== sec:posthoc
+  note: 'four such kinds ... the first two change no verdict' agrees with the table of claim kinds: three class kinds and a fourth kind about the SSP coefficient of one method; the two for SSP time stepping change no verdict.
+  refs: 6 -> 7 tokens
+    +\ref{tab:families}   [1 after, 0 before]
+
+== sec:v3
+  note: One class reading carried through in the body, Harten's lemma: a generated display (the printed sentence, the class claim with its conditions, what the reading fixed, the two verdicts) and about 110 words that say that a class claim is universal over the schemes of its class and the printed sentence over more, so the class is a special case and its VERIFIED gives NOT_REFUTED. The sentence three readers stopped at ('each narrows a sentence that is universal over what was narrowed') is gone. 'sensitivity rows' has a gloss. The most frequent primary reason carries its count in each of the three sets (two new keys for outside set 2, one for the total of outside set 3). The readers' disagreement is one sentence with a pointer to app:v3.
+  rn: 29 -> 35 tokens
+    -\rn{v3.row.old.stated}   [2 before, 1 after]
+    +\repro{tests/test_paper_numbers.py::test_the_set_three_example_is_the_frozen_record}   [1 after, 0 before]
+    +\rn{heldout.gaps.class}   [1 after, 0 before]
+    +\rn{heldout.gaps}   [1 after, 0 before]
+    +\rn{v2.gaps.class}   [1 after, 0 before]
+    +\rn{v2.gaps}   [1 after, 0 before]
+    +\rn{v3.a1.gap.class}   [1 after, 0 before]
+    +\rn{v3.gaps}   [1 after, 0 before]
+  refs: 11 -> 12 tokens
+    +\ref{app:v3}   [5 after, 4 before]
+  math: 0 -> 4 tokens
+    +$C$ (x2)   [2 after, 0 before]
+    +$D$ (x2)   [2 after, 0 before]
+  numbers: 4 -> 6 tokens
+    +3   [4 after, 3 before]
+    +2   [2 after, 1 before]
+  labels: 23 -> 26 tokens
+    -narrowed   [4 before, 3 after]
+    +verifies   [1 after, 0 before]
+    +clean (x2)   [2 after, 0 before]
+    +held-out   [1 after, 0 before]
+  bounds: 22 -> 26 tokens
+    -both   [3 before, 2 after]
+    -without   [2 before, 1 after]
+    +all   [3 after, 2 before]
+    +every (x3)   [4 after, 1 before]
+    +not   [7 after, 6 before]
+    +any   [1 after, 0 before]
+
+== sec:policy
+  note: 'Round 2 passed' in lower case with its three caveats in the same sentence (the smallest count that passes, with that count; on the sentences the policy was written from; with a breach of the preregistration). How 271 items become 219 and 208 moved to app:policy, to pay for this pass.
+  rn: 29 -> 21 tokens
+    -\rn{policy.items}   [2 before, 1 after]
+    -\rn{policy.bar.items}   [3 before, 2 after]
+    -\rn{policy.S}   [1 before, 0 after]
+    -\rn{policy.examples}   [1 before, 0 after]
+    -\rn{policy2.S}   [1 before, 0 after]
+    -\rn{policy2.examples}   [1 before, 0 after]
+    -\rn{policy2.newexamples}   [1 before, 0 after]
+    -\rn{policy2.bar.items}   [1 before, 0 after]
+  numbers: 8 -> 7 tokens
+    -2   [4 before, 3 after]
+  labels: 8 -> 7 tokens
+    -complete   [4 before, 3 after]
+  bounds: 18 -> 16 tokens
+    -at least   [3 before, 2 after]
+    -both   [1 before, 0 after]
+
+== sec:printed
+  note: The first sentences say who found the statements of the table (we did, when re-deriving the expected values; exact scripts outside the verifier confirmed them; the checker found none of them) and that they show nothing about the checker; the two rows the checker refuted are in the appendix's table.
+  labels: 11 -> 13 tokens
+    +exact   [3 after, 2 before]
+    +refuted   [5 after, 4 before]
+  bounds: 8 -> 10 tokens
+    +none   [1 after, 0 before]
+    +nothing   [1 after, 0 before]
+
+== sec:trust
+  note: The replay in plain words: the sentence before says what the module re-evaluates, and one sentence says that the trusted code did not shrink with it (its count of lines rose, as docs/TRUST.md says). 'main' has a gloss in the trust table. Fault 3 says what the amplification form and the square-root atom are; that it was the first wrong verdict the replay caught is in app:trust. Faults 4 and 5 are one sentence each (detail in app:trust; 'no scheme check uses the library' moved there). The paragraph 'Readers and expected answers' is gone: its one statement stands at the definition of 'clean' in the introduction. One pointer to the appendix left the mutation paragraph.
+  refs: 15 -> 14 tokens
+    -\ref{app:trust}   [9 before, 8 after]
+    -\ref{sec:intro}   [1 before, 0 after]
+    +\ref{sec:certs}   [1 after, 0 before]
+  math: 16 -> 18 tokens
+    +$g$   [1 after, 0 before]
+    +$|1-\nu|$   [1 after, 0 before]
+  opaque: 1 -> 1 tokens
+    -tabularx:38f0caa25584e3f2   [1 before, 0 after]
+    +tabularx:b8a92696be3d46e7   [1 after, 0 before]
+  macros: 13 -> 11 tokens
+    -\R   [3 before, 2 after]
+    -\V   [5 before, 4 after]
+  numbers: 20 -> 19 tokens
+    -1   [3 before, 2 after]
+  labels: 61 -> 55 tokens
+    -lean   [12 before, 11 after]
+    -proof   [6 before, 5 after]
+    -refutation   [2 before, 1 after]
+    -wrong (x2)   [6 before, 4 after]
+    -true   [4 before, 3 after]
+    -clean   [1 before, 0 after]
+    +measured   [1 after, 0 before]
+  bounds: 60 -> 55 tokens
+    -only   [6 before, 5 after]
+    -not   [15 before, 14 after]
+    -no (x3)   [13 before, 10 after]
+
+== sec:outlook
+  note: The sentence 'A second program can check these, and for a point counterexample of a scheme check a separate module of ours does' is gone (what a second program can check is said, restricted, in the abstract and in sec:certs); 'out of sample' left the last sentence, which already says 'no clean sentence'.
+  labels: 19 -> 18 tokens
+    -out of sample   [2 before, 1 after]
+
+== app:example
+  note: Received from sec:example: the range above the parabola's top, with its label and the gloss of 'generator'.
+  rn: 23 -> 24 tokens
+    +\rn{rusanov.c1.top.u}   [1 after, 0 before]
+  math: 68 -> 70 tokens
+    +$u_i$ (x2)   [3 after, 1 before]
+  labels: 25 -> 26 tokens
+    +certified   [3 after, 2 before]
+  bounds: 24 -> 27 tokens
+    +not   [4 after, 3 before]
+    +every   [6 after, 5 before]
+    +only   [3 after, 2 before]
+
+== app:judge
+  note: Received from sec:readings: the three readings of C12, as a list.
+  refs: 9 -> 13 tokens
+    +\ref{sec:readings}   [1 after, 0 before]
+    +\ref{sec:judge}   [2 after, 1 before]
+    +\eqref{eq:update}   [1 after, 0 before]
+    +\cite{laxwendroff1960}   [1 after, 0 before]
+  math: 31 -> 32 tokens
+    +$\Deltax\to0$   [2 after, 1 before]
+  macros: 15 -> 18 tokens
+    +\NR   [3 after, 2 before]
+    +\V (x2)   [6 after, 4 before]
+  labels: 20 -> 26 tokens
+    +true (x3)   [6 after, 3 before]
+    +decides   [2 after, 1 before]
+    +empirical   [1 after, 0 before]
+    +exact   [1 after, 0 before]
+  bounds: 17 -> 22 tokens
+    +all   [1 after, 0 before]
+    +nothing   [3 after, 2 before]
+    +only   [8 after, 7 before]
+    +every   [1 after, 0 before]
+    +not   [2 after, 1 before]
+
+== app:lean
+  note: Received from sec:certs, word for word: the pinned Lean run after its headline count.
+  rn: 56 -> 68 tokens
+    +\rn{lean.pin.accepted}   [4 after, 3 before]
+    +\rn{lean.pin.theorems}   [3 after, 2 before]
+    +\rn{benchlean.accepted}   [1 after, 0 before]
+    +\rn{benchlean.stated}   [1 after, 0 before]
+    +\rn{benchlean.label}   [1 after, 0 before]
+    +\rn{benchlean.decisive}   [1 after, 0 before]
+    +\rn{benchlean.unlabelled}   [1 after, 0 before]
+    +\rn{lean.pin.tactic}   [2 after, 1 before]
+    +\rn{lean.pin.heartbeat}   [2 after, 1 before]
+    +\rn{lean.pin.notaccepted}   [1 after, 0 before]
+    +\rn{lean.pin.false}   [2 after, 1 before]
+    +\repro{tests/test_paper_numbers.py::test_lean_status_vocabulary}   [2 after, 1 before]
+  refs: 11 -> 12 tokens
+    +\ref{sec:certs}   [1 after, 0 before]
+  numbers: 3 -> 4 tokens
+    +1   [3 after, 2 before]
+  labels: 64 -> 74 tokens
+    +lean (x8)   [36 after, 28 before]
+    +blind   [1 after, 0 before]
+    +proof   [15 after, 14 before]
+  bounds: 52 -> 57 tokens
+    +no (x2)   [4 after, 2 before]
+    +nothing   [4 after, 3 before]
+    +not   [17 after, 16 before]
+    +any   [2 after, 1 before]
+
+== app:policy
+  note: Received from sec:policy: how the items become the subset the bar is on, in both rounds.
+  rn: 14 -> 22 tokens
+    +\rn{policy.items}   [2 after, 1 before]
+    +\rn{policy.S}   [1 after, 0 before]
+    +\rn{policy.examples}   [1 after, 0 before]
+    +\rn{policy.bar.items}   [1 after, 0 before]
+    +\rn{policy2.S}   [1 after, 0 before]
+    +\rn{policy2.examples}   [1 after, 0 before]
+    +\rn{policy2.newexamples}   [1 after, 0 before]
+    +\rn{policy2.bar.items}   [1 after, 0 before]
+  refs: 5 -> 6 tokens
+    +\ref{sec:policy}   [2 after, 1 before]
+  numbers: 21 -> 23 tokens
+    +2   [10 after, 9 before]
+    +1   [7 after, 6 before]
+  labels: 3 -> 4 tokens
+    +complete   [1 after, 0 before]
+  bounds: 37 -> 38 tokens
+    +at least   [2 after, 1 before]
+
+== app:trust
+  note: Received from sec:trust: that fault 3 is the first wrong verdict the replay caught and a wrong REFUTED where fault 1 is a wrong VERIFIED, and that no scheme check uses the interval library.
+  macros: 39 -> 41 tokens
+    +\V   [16 after, 15 before]
+    +\R   [11 after, 10 before]
+  numbers: 45 -> 46 tokens
+    +1   [5 after, 4 before]
+  labels: 179 -> 182 tokens
+    +wrong (x3)   [21 after, 18 before]
+  bounds: 169 -> 170 tokens
+    +no   [24 after, 23 before]
+
+== app:devhistory
+  note: A reference to the paragraph on the two rejected readings points to app:dev, where the paragraph is.
+  refs: 4 -> 4 tokens
+    -\ref{sec:dev}   [2 before, 1 after]
+    +\ref{app:dev}   [1 after, 0 before]
+
+# summary
+sections compared: 42
+sentences reworded: 99
+lists compared (sections x 10): 420
+lists identical: 342
+differences: 217
+unjustified: 0
+notes that match no difference: 0
