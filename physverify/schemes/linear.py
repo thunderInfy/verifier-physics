@@ -373,7 +373,9 @@ def von_neumann_small_cfl(spec: dict) -> dict:
                                  "G(nu, z0) at nu": spots}
             return result("von_neumann_small_cfl", REFUTED, claim,
                           f"G = 1 - |g|^2 has lowest term ({show_z(cols[k])})*nu^{k}, which is {-cneg} < 0 at "
-                          f"cos(theta) = {z0}; so |g|^2 > 1 there for every nu in (0, {nu1}], and no nu0 works",
+                          f"cos(theta) = {z0}; so |g|^2 > 1 there for every nu in (0, {nu1}], and no nu0 works (replayed from the update "
+                          f"as written: |g|^2 at nu = {', '.join(spots)}; not replayed: the bound for every nu "
+                          "in the interval, which rests on the normal form)",
                           wit, assumptions + ["|g| > 1 on an open theta-set gives growth in every norm on a fine "
                                               "enough periodic grid, so max-norm stability is refuted too"])
     q, factored, Q = _strip(grid)

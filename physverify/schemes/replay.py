@@ -7,7 +7,9 @@ claim's region. The function evaluates the expressions at the witness with `frac
 the witness lies in the region, tests the violated relation itself, and returns the exact numbers compared. A
 witness that does not pass raises `Failed` with the reason, and the check then answers UNKNOWN ("witness not
 confirmed by replay: ..."), never REFUTED. A symbol without a value, a division by zero, an irrational square
-root and a node outside the exact fragment are failed replays, never passes.
+root and a node outside the exact fragment are failed replays, never passes. One witness is a complex point (a
+stated amplification factor on the unit circle): `complex_value` evaluates at it in pairs of Fractions, with
+sums, products, quotients and integer powers only.
 
 Tested, not proven. What is replayed is the witness: that it is a state of the claim and that it breaks the
 claim's relation. What is not: the reading of the spec into expressions (`checks.update`, `systems.read`), the
@@ -204,3 +206,48 @@ def recovered_diagonal(H, f, c: str, q: dict, base: dict, env: dict, slots: list
     require("the update keeps the constant base state", change([base] * (m + 1)), "==", 0)
     total = sum((change([base] * (s + 1) + [q] * (m - s)) for s in range(m)), Fraction(0))
     return value(f, {**env, **base}) - total / lam
+
+
+def _cmul(a, b) -> tuple[Fraction, Fraction]:
+    return a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]
+
+
+def cpow(z, k: int) -> tuple[Fraction, Fraction]:
+    """z^k of a complex rational z = (re, im), k any integer; Failed for a negative power of 0."""
+    if k < 0:
+        n = z[0] * z[0] + z[1] * z[1]
+        if not n:
+            raise Failed("no value at the point: a division by zero")
+        z, k = (z[0] / n, -z[1] / n), -k
+    out = (Fraction(1), Fraction(0))
+    for _ in range(k):
+        out = _cmul(out, z)
+    return out
+
+
+def complex_value(e, env: dict) -> tuple[Fraction, Fraction]:
+    """e at a point whose coordinates are rationals or complex rationals (re, im), as (re, im): sums,
+    differences, products, quotients, negation and integer powers only. A square root, every other node, a
+    symbol without a value and a division by zero are Failed."""
+    k = e.kind
+    if k == "lit": return Fraction(e.q), Fraction(0)
+    if k == "var":
+        if e.name not in env:
+            raise Failed(f"no value at the point: {e.name!r}")
+        v = env[e.name]
+        return (Fraction(v[0]), Fraction(v[1])) if isinstance(v, tuple) else (Fraction(v), Fraction(0))
+    if k not in ("neg", "add", "sub", "mul", "div", "powi"):
+        raise Failed(f"no complex value at the point: {k} is outside the exact fragment")
+    v = [complex_value(x, env) for x in e.args]
+    if k == "neg": return -v[0][0], -v[0][1]
+    if k == "add": return v[0][0] + v[1][0], v[0][1] + v[1][1]
+    if k == "sub": return v[0][0] - v[1][0], v[0][1] - v[1][1]
+    if k == "mul": return _cmul(v[0], v[1])
+    if k == "div": return _cmul(v[0], cpow(v[1], -1))
+    return cpow(v[0], e.q)
+
+
+def symbol(H, lam, z) -> tuple[Fraction, Fraction]:
+    """sum_k c_k z^k of a linear update H at the complex rational z, the c_k from its response to unit data."""
+    terms = [(unit_response(H, k, lam), cpow(z, k)) for k in SLOTS.values()]
+    return sum((c * p[0] for c, p in terms), Fraction(0)), sum((c * p[1] for c, p in terms), Fraction(0))

@@ -24,10 +24,10 @@ The residual LHS - RHS is brought to N/Dn with N, Dn in the normal form of poly.
 is allowed here: N/Dn = 0 iff N = 0 where Dn != 0). VERIFIED: N normalises to 0, so the identity holds
 wherever every denominator is non-zero. REFUTED: an exact rational point inside the domain, with
 Dn != 0, where N/Dn != 0 (for the amplification form, a rational nu and a rational point z = ((1 - t^2)
-+ 2 t i)/(1 + t^2) on the unit circle, evaluated in exact complex rationals); every denominator the
-residual writes is non-zero at the point, also one that cancelled (1/(1/x) at x = 0). UNKNOWN: anything outside
-the fragment (exp, log, non-integer powers, ...), or a non-zero N with no witness found. No verdict
-rests on a floating-point number.
++ 2 t i)/(1 + t^2) on the unit circle, where g as written and the symbol of the update are evaluated in
+exact complex rationals by replay.py); every denominator the residual writes is non-zero at the point, also one
+that cancelled (1/(1/x) at x = 0). UNKNOWN: anything outside the fragment (exp, log, non-integer powers, ...),
+or a non-zero N with no witness found. No verdict rests on a floating-point number.
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ from fractions import Fraction
 from itertools import product
 
 from ..defined import denominator_nodes, why_undefined
-from ..expr import E, diff, lit, substitute, var, variables
+from ..expr import E, diff, intern, lit, substitute, var, variables
 from . import checks, linear, poly as P, replay
 from .checks import NOT_APPLICABLE, REFUTED, UNKNOWN, VERIFIED, result
 
@@ -257,7 +257,28 @@ def _amplification(spec: dict, claim: str) -> dict:
     if not r:
         return result("stated_identity", VERIFIED, claim, "g - symbol normalises to 0 as a Laurent polynomial in z",
                       wit, assumptions)
-    dom = _domain(spec)
+    hit = _amplification_witness(r, _domain(spec))
+    if hit is None:
+        return result("stated_identity", UNKNOWN, claim, "non-zero residual but no witness found", wit, assumptions)
+    nu, z, found = hit
+    try:
+        v = _replay_amplification(spec, nu, z)
+        replay.agree("Re(g - symbol)", found[0], v[0])
+        replay.agree("Im(g - symbol)", found[1], v[1])
+        t = z[1] / (1 + z[0])                          # tan(theta/2) of the point z = e^{i theta}, |z| = 1
+    except checks.NOT_CONFIRMED as ex:
+        return checks.unconfirmed("stated_identity", ex, claim, wit, assumptions)
+    wit["counterexample"] = {"nu": str(nu), "z": f"({z[0]}) + ({z[1]})i", "tan(theta/2)": str(t),
+                             "g - symbol": f"({v[0]}) + ({v[1]})i"}
+    return result("stated_identity", REFUTED, claim,
+                  f"g - symbol = ({v[0]}) + ({v[1]})i != 0 at nu = {nu}, z = e^(i theta) with "
+                  f"tan(theta/2) = {t}", wit, assumptions)
+
+
+def _amplification_witness(r: P.Poly, dom):
+    """(nu, z, r(nu, z)) with r != 0 there: a non-zero rational nu in the domain and a rational point z = (re, im)
+    of the unit circle; or None. A search on the normal form only: _amplification hands what it returns to
+    replay.py before it refutes."""
     for nu in VALUES:
         if not nu or not _inside(dom, {"nu": nu}):
             continue
@@ -265,12 +286,23 @@ def _amplification(spec: dict, claim: str) -> dict:
             z = ((1 - t * t) / (1 + t * t), 2 * t / (1 + t * t))
             v = _ceval(r, nu, z)
             if any(v):
-                wit["counterexample"] = {"nu": str(nu), "z": f"({z[0]}) + ({z[1]})i", "tan(theta/2)": str(t),
-                                         "g - symbol": f"({v[0]}) + ({v[1]})i"}
-                return result("stated_identity", REFUTED, claim,
-                              f"g - symbol = ({v[0]}) + ({v[1]})i != 0 at nu = {nu}, z = e^(i theta) with "
-                              f"tan(theta/2) = {t}", wit, assumptions)
-    return result("stated_identity", UNKNOWN, claim, "non-zero residual but no witness found", wit, assumptions)
+                return nu, z, v
+    return None
+
+
+def _replay_amplification(spec: dict, nu: Fraction, z: tuple) -> tuple[Fraction, Fraction]:
+    """g - symbol at the point, by replay.py in exact complex rationals: g(z, nu) as the spec writes it
+    (replay.complex_value) against sum_k c_k z^k with the c_k from the update's response to unit data
+    (replay.symbol, lam = nu/a). nu is non-zero and in the stated domain, |z| = 1, and the two differ, or
+    Failed."""
+    replay.require("nu is non-zero", nu, "!=", 0)
+    replay.inside(_domain_as_written(spec), {"nu": nu})
+    replay.require("z is on the unit circle, |z|^2 = 1", z[0] * z[0] + z[1] * z[1], "==", 1)
+    g = replay.complex_value(_stated(spec, "g"), {"nu": nu, "z": z})
+    s = replay.symbol(intern(checks.update(spec)), nu / replay.speed(checks.pde_flux(spec)), z)
+    if g == s:
+        raise replay.Failed(f"the violated relation: g = ({g[0]}) + ({g[1]})i is the symbol at the point")
+    return g[0] - s[0], g[1] - s[1]
 
 
 # ---------------------------------------------------------------- the check

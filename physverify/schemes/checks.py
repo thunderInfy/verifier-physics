@@ -1065,6 +1065,48 @@ def semidiscrete_identities4(e: E, uL: Fraction, uR: Fraction) -> dict:
     return _until_nonzero((name, P.add(at(a), at(b), -1)) for name, a, b in STEADY_INTERFACES4)
 
 
+REPLAY_LAMS = (Fraction(1, 2), Fraction(1))                   # the dt/dx at which a frozen step is replayed
+
+
+def _steady_candidates(fp: P.Poly, given: list):
+    """(found by, uL, uR) for the pairs to try, uL < uR with f'(uL) < f'(uR): the spec's rarefaction cases and
+    STEADY_PAIRS, then pairs of small rationals. Candidates only: steady_nonentropy_step tests the identities
+    of each and hands the frozen ones to replay.py (_replay_steady), which tests the two inequalities again."""
+    fp_at = lambda x: P.evaluate(fp, {"u": x})
+    search = [(a, b) for a in _VALUES for b in _VALUES if a < b]
+    for found_by, pairs in (("candidate pair", given + STEADY_PAIRS), ("search over small rationals", search)):
+        for uL, uR in pairs:
+            if uL < uR and fp_at(uL) < fp_at(uR):
+                yield found_by, uL, uR
+
+
+def _replay_steady(G: E, f: E, uL: Fraction, uR: Fraction, discrete: bool) -> dict | None:
+    """The frozen step by replay.py, from the update (discrete) or the numerical flux G and the flux f as the
+    spec writes them (expressions, not normal forms): uL < uR, f'(uL) < f'(uR) (expr.diff of f as written), and
+    at each dt/dx of REPLAY_LAMS the update returns the centre value at every five-cell window of the step,
+    resp. the flux has one value at every four-cell window. A three-point update or a two-point flux reads the
+    cells it names. Returns f and f' at uL and uR; None if G has no value at a window (the pair is then no state
+    pair of the scheme as written, and the check passes it over); replay.Failed if a value is there and is not
+    what the refutation needs. A second look at a few dt/dx: "at every dt/dx" rests on the identities in the
+    normal form, and f'' >= 0 on its form."""
+    v = {"L": uL, "R": uR}
+    names, wins = (STENCIL5, [s for _, s, _ in STEADY_STENCILS5]) if discrete else (tuple(FLUX_ARGS), _steps(4))
+    points = [(s, lam, {**{x: v[c] for x, c in zip(names, s)}, "lam": lam}) for lam in REPLAY_LAMS for s in wins]
+    if any(replay.evaluate(G, pt) is None for _, _, pt in points):
+        return None
+    replay.require("uL < uR", uL, "<", uR)
+    dL, dR = replay.compare(diff(f, "u"), "<", replay.value(diff(f, "u"), {"u": uR}), {"u": uL})
+    first = {}
+    for s, lam, pt in points:
+        g = replay.value(G, pt)
+        if discrete:
+            replay.require(f"H at the window {s}, dt/dx = {lam}, is its centre value", g, "==", v[s[2]])
+        else:
+            replay.require(f"F at the window {s}, dt/dx = {lam}, is F at the window {wins[0]}", g, "==",
+                           first.setdefault(lam, g))
+    return {"f'(uL)": dL, "f'(uR)": dR, "f(uL)": replay.value(f, {"u": uL}), "f(uR)": replay.value(f, {"u": uR})}
+
+
 STEADY_MODES = {
     "discrete": ("steady_nonentropy_step",
                  "no steady non-entropy step: no Riemann data uL < uR with f'(uL) < f'(uR) is an exact fixed point "
@@ -1110,8 +1152,11 @@ def steady_nonentropy_step(spec: dict, mode: str = "discrete") -> dict:
     The identities are normal forms in lam = dt/dx (in the semi-discrete case lam can only enter as a
     fixed parameter of F, as in Lax-Friedrichs), so they hold for every lam > 0, in particular at
     every claimed CFL number. Candidate pairs: the spec's rarefaction cases, then STEADY_PAIRS, then
-    a search over pairs of small rationals. REFUTED needs one pair where all the normal forms are 0.
-    If none is found the check is UNKNOWN: a failed search proves nothing, and it never verifies."""
+    a search over pairs of small rationals (`_steady_candidates`). REFUTED needs one pair where all the
+    normal forms are 0 and which replay.py confirms on the update (or the flux) as the spec writes it, at
+    every window and a few dt/dx, with uL < uR and f'(uL) < f'(uR) (`_replay_steady`); a pair it does not
+    confirm gives UNKNOWN. If none is found the check is UNKNOWN: a failed search proves nothing, and it
+    never verifies."""
     check, claim = STEADY_MODES[mode]
     discrete = mode == "discrete"
     try:
@@ -1143,55 +1188,56 @@ def steady_nonentropy_step(spec: dict, mode: str = "discrete") -> dict:
                       "has f'(uL) < f'(uR) and every weak solution of a Riemann problem is the entropy solution")
     identities = {(True, False): steady_identities, (True, True): steady_identities5,
                   (False, False): semidiscrete_identities, (False, True): semidiscrete_identities4}[discrete, wide]
-    fp_at = lambda x: P.evaluate(fp, {"u": x})
     cases = spec.get("claims", {}).get("entropy_rarefaction", {}).get("cases", [])
     given = [(Fraction(k["uL"]), Fraction(k["uR"])) for k in cases]
-    search = [(a, b) for a in _VALUES for b in _VALUES if a < b]
     tried, undecided = 0, 0
-    for found_by, pairs in (("candidate pair", given + STEADY_PAIRS), ("search over small rationals", search)):
-        for uL, uR in pairs:
-            if not (uL < uR and fp_at(uL) < fp_at(uR)):
-                continue
-            tried += 1
-            try:
-                res = identities(G_e if wide else G, uL, uR)
-            except P.Undecided:
-                undecided += 1
-                continue
-            if any(res.values()):
-                continue
-            fL, fR = P.evaluate(f, {"u": uL}), P.evaluate(f, {"u": uR})
-            info = (f"information: f(uL) = f(uR) = {fL} and conservation is verified, so the frozen step is an "
-                    "expansion-shock weak solution" if fL == fR and conservation(spec)["status"] == VERIFIED else
-                    "information: conservation is not verified or f(uL) != f(uR), so the frozen step may not even "
-                    "be a weak solution")
-            name = {"L": str(uL), "R": str(uR)}
-            at = lambda fn, s: f"{fn}({', '.join(name[c] for c in s)})"
-            if discrete:
-                shown = {k: f"{at('H', s)} - {name[t]} = 0 in lam"
-                         for k, s, t in (STEADY_STENCILS5 if wide else STEADY_STENCILS)}
-                what = "an exact fixed point of the update at every dt/dx"
+    for found_by, uL, uR in _steady_candidates(fp, given):
+        tried += 1
+        try:
+            res = identities(G_e if wide else G, uL, uR)
+        except P.Undecided:
+            undecided += 1
+            continue
+        if any(res.values()):
+            continue
+        try:                    # the step as the spec writes it; the row's numbers of f and f' come from here
+            at_pair = _replay_steady(intern(G_e), pde_flux(spec), uL, uR, discrete)
+        except NOT_CONFIRMED as ex:
+            return unconfirmed(check, ex, claim)
+        if at_pair is None:                              # the update or the flux divides by 0 at the pair
+            continue
+        fL, fR, dL, dR = (at_pair[k] for k in ("f(uL)", "f(uR)", "f'(uL)", "f'(uR)"))
+        info = (f"information: f(uL) = f(uR) = {fL} and conservation is verified, so the frozen step is an "
+                "expansion-shock weak solution" if fL == fR and conservation(spec)["status"] == VERIFIED else
+                "information: conservation is not verified or f(uL) != f(uR), so the frozen step may not even "
+                "be a weak solution")
+        name = {"L": str(uL), "R": str(uR)}
+        at = lambda fn, s: f"{fn}({', '.join(name[c] for c in s)})"
+        if discrete:
+            shown = {k: f"{at('H', s)} - {name[t]} = 0 in lam"
+                     for k, s, t in (STEADY_STENCILS5 if wide else STEADY_STENCILS)}
+            what = "an exact fixed point of the update at every dt/dx"
+        else:
+            shown = {k: f"{at('F', a)} - {at('F', b)} = 0 in lam"
+                     for k, a, b in (STEADY_INTERFACES4 if wide else STEADY_INTERFACES)}
+            if wide:
+                for s in ("LLRR", "LLLR", "LRRR"):
+                    shown[_call("F", s)] = P.show(_window(G_e, FLUX_ARGS, s, uL, uR))
+                what = "a steady state of the method of lines: the five interface fluxes it meets are equal"
             else:
-                shown = {k: f"{at('F', a)} - {at('F', b)} = 0 in lam"
-                         for k, a, b in (STEADY_INTERFACES4 if wide else STEADY_INTERFACES)}
-                if wide:
-                    for s in ("LLRR", "LLLR", "LRRR"):
-                        shown[_call("F", s)] = P.show(_window(G_e, FLUX_ARGS, s, uL, uR))
-                    what = "a steady state of the method of lines: the five interface fluxes it meets are equal"
-                else:
-                    shown["F(uL, uR)"] = P.show(P.subst(G, {"uL": P.const(uL), "uR": P.const(uR)}))
-                    what = "a steady state of the method of lines: F(uL, uL) = F(uL, uR) = F(uR, uR)"
-            wit = {"uL": str(uL), "uR": str(uR), "found_by": found_by, "identities": shown,
-                   "f''(u)": P.show(fpp), "f'(uL)": str(fp_at(uL)), "f'(uR)": str(fp_at(uR)),
-                   "f(uL)": str(fL), "f(uR)": str(fR)}
-            return result(check, REFUTED, claim,
-                          f"the step uL = {uL} | uR = {uR} is {what} ({found_by}); f'(uL) = {fp_at(uL)} < "
-                          f"f'(uR) = {fp_at(uR)}, so the entropy solution is the rarefaction fan, not this step", wit,
-                          [f"f is convex (f'' = {P.show(fpp)} >= 0 by form) and f'(uL) < f'(uR): for this data the "
-                           "entropy solution is the rarefaction fan, not the stationary step",
-                           "the jump sits at a cell interface (x0 = 0) on every grid, so the step is represented "
-                           "exactly for every dx; the grid is infinite or its boundaries are transmissive",
-                           info])
+                shown["F(uL, uR)"] = P.show(P.subst(G, {"uL": P.const(uL), "uR": P.const(uR)}))
+                what = "a steady state of the method of lines: F(uL, uL) = F(uL, uR) = F(uR, uR)"
+        wit = {"uL": str(uL), "uR": str(uR), "found_by": found_by, "identities": shown,
+               "f''(u)": P.show(fpp), "f'(uL)": str(dL), "f'(uR)": str(dR),
+               "f(uL)": str(fL), "f(uR)": str(fR)}
+        return result(check, REFUTED, claim,
+                      f"the step uL = {uL} | uR = {uR} is {what} ({found_by}); f'(uL) = {dL} < "
+                      f"f'(uR) = {dR}, so the entropy solution is the rarefaction fan, not this step", wit,
+                      [f"f is convex (f'' = {P.show(fpp)} >= 0 by form) and f'(uL) < f'(uR): for this data the "
+                       "entropy solution is the rarefaction fan, not the stationary step",
+                       "the jump sits at a cell interface (x0 = 0) on every grid, so the step is represented "
+                       "exactly for every dx; the grid is infinite or its boundaries are transmissive",
+                       info])
     return result(check, UNKNOWN, claim,
                   f"no steady step among {tried} rational pairs uL < uR with f'(uL) < f'(uR) (candidates, then a "
                   f"search over a small grid; {undecided} not decided); a failed search proves nothing")

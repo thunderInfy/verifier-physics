@@ -156,6 +156,34 @@ def test_step_amplification_and_recovered_flux_against_hand_values():
     assert replay.rk_step(H, [[], [1]], [Fr(0), Fr(1), Fr(0), Fr(0)], Fr(1, 4)) == [0, Fr(3, 4), Fr(1, 4), 0]
 
 
+def test_complex_values_against_hand_values():
+    """(re, im) pairs of Fractions. By hand at z = i: 1 + nu*(1 - z^-1) = 1 + nu*(1 + i); (1 + 2i)/(3 - i) =
+    (1 + 7i)/10; (1 + i)^-2 = 1/(2i) = -i/2. Upwind at lam = 1/4: symbol = 3/4 + (1/4) z^-1 = 3/4 - i/4. A square
+    root, another function, a symbol without a value and a division by zero are failed replays."""
+    i = (Fr(0), Fr(1))
+    assert replay.complex_value(parse("1 + nu*(1 - z^-1)"), {"nu": Fr(3), "z": i}) == (4, 3)
+    assert replay.complex_value(parse("(1 + 2*z)/(3 - z)"), {"z": i}) == (Fr(1, 10), Fr(7, 10))
+    assert replay.complex_value(parse("-(1 + z)^(-2)"), {"z": i}) == (0, Fr(1, 2))
+    assert replay.complex_value(parse("z^0 + x"), {"z": (Fr(0), Fr(0)), "x": 2}) == (3, 0)
+    assert replay.cpow((Fr(3, 5), Fr(4, 5)), -1) == (Fr(3, 5), Fr(-4, 5))
+    assert replay.symbol(parse("u0 - lam*(u0 - um1)"), Fr(1, 4), i) == (Fr(3, 4), Fr(-1, 4))
+    for text, env in (("sqrt(z^2)", {"z": i}), ("abs(z)", {"z": i}), ("sin(z)", {"z": i}), ("z + w", {"z": i}),
+                      ("1/(z^2 + 1)", {"z": i}), ("z^-1", {"z": (Fr(0), Fr(0))}), ("z^(1/2)", {"z": i})):
+        with pytest.raises(replay.Failed):
+            replay.complex_value(parse(text), env)
+
+
+def test_complex_values_agree_with_the_normal_form_on_the_unit_circle():
+    """replay.complex_value on the expression against identity._ceval on its normal form, at the points the
+    search tries: two programs, compared on 128 points, not a proof."""
+    for text in ("1 - nu + nu*z^-1", "(1 - nu^2) + nu*(nu + 1)*z^-1/2 + nu*(nu - 1)*z/2", "(z - z^-1)^3*nu/2 - z^2"):
+        e, p = parse(text), poly.from_expr(parse(text))
+        for nu in identity.VALUES:
+            for t in identity.TS:
+                z = ((1 - t * t) / (1 + t * t), 2 * t / (1 + t * t))
+                assert replay.complex_value(e, {"nu": nu, "z": z}) == identity._ceval(p, nu, z), (text, nu, t)
+
+
 @pytest.mark.parametrize("method", ["ssprk33", "rk4", "ssprk22"])
 def test_rk_step_of_the_replay_is_the_stage_by_stage_step(method):
     spec = load("schemes/ssp/advection-muscl-minmod-ssprk33.json")
@@ -295,7 +323,96 @@ def test_monotonicity(monkeypatch):
             assert checks.monotonicity(spec)["status"] in (checks.REFUTED, checks.UNKNOWN)
 
 
+ROE = "schemes/broken-burgers-roe-no-entropy-fix.json"
+MUSCL_ROE = "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json"
+
+
+@pytest.mark.parametrize("name", [ROE, MUSCL_ROE], ids=["three-point", "five-point"])
+@pytest.mark.parametrize("mode", ["discrete", "semidiscrete"])
+def test_steady_nonentropy_step(monkeypatch, name, mode):
+    """The committed refutations keep their numbers: the step -1 | 1 of Burgers, f' = -1 < 1, f = 1/2 on both
+    sides (now read from the flux as written). The candidates come from `_steady_candidates`; the identities
+    (normal forms in lam) say which are frozen. A candidate with uL > uR that is frozen (1 | -1, the stationary
+    shock) is refused for the region; one the identities are made to call frozen and the scheme moves (0 | 1)
+    is refused on the update, resp. the flux, as the spec writes it. No mutant with f'(uL) >= f'(uR) and
+    uL < uR exists for a convex polynomial flux, and the search returns no value."""
+    spec = load(name)
+    run = lambda: checks.steady_nonentropy_step(spec, mode)
+    w = run()["witness"]
+    assert {k: w[k] for k in ("uL", "uR", "found_by", "f'(uL)", "f'(uR)", "f(uL)", "f(uR)")} == {
+        "uL": "-1", "uR": "1", "found_by": "candidate pair", "f'(uL)": "-1", "f'(uR)": "1", "f(uL)": "1/2", "f(uR)": "1/2"}
+    assert "f'(uL) = -1 < f'(uR) = 1" in run()["detail"]
+    each(monkeypatch, checks, "_steady_candidates", run, {"uL < uR": lambda r: iter([("candidate pair", Fr(1), Fr(-1))])})
+    frozen = {(True, False): "steady_identities", (True, True): "steady_identities5",
+              (False, False): "semidiscrete_identities", (False, True): "semidiscrete_identities4"}
+    with monkeypatch.context() as m:
+        for fn in frozen.values():
+            m.setattr(checks, fn, lambda *a, **k: {"all": {}})
+        m.setattr(checks, "_steady_candidates", lambda fp, given: iter([("candidate pair", Fr(0), Fr(1))]))
+        unconfirmed(run(), "is its centre value" if mode == "discrete" else "is F at the window")
+
+
+def test_steady_replay_is_on_the_expressions_as_written():
+    """`_replay_steady` itself, on Burgers with the Roe flux and no entropy fix. -1 | 1 is kept. 0 | 1 is moved:
+    F(0, 1) = 0 and F(1, 1) = 1/2, so the window LLRRR gives 1 - lam/2, not 1 (by hand), and the interface
+    fluxes differ. An update with no value at a window is passed over (None), not refused."""
+    from physverify.expr import intern
+    spec = load(ROE)
+    H, F, f = intern(checks.update(spec)), checks.numerical_flux(spec), checks.pde_flux(spec)
+    assert checks._replay_steady(H, f, Fr(-1), Fr(1), True) == {"f'(uL)": -1, "f'(uR)": 1, "f(uL)": Fr(1, 2), "f(uR)": Fr(1, 2)}
+    assert checks._replay_steady(F, f, Fr(-1), Fr(1), False)["f(uR)"] == Fr(1, 2)
+    with pytest.raises(replay.Failed, match="H at the window LLRRR, dt/dx = 1/2, is its centre value"):
+        checks._replay_steady(H, f, Fr(0), Fr(1), True)
+    with pytest.raises(replay.Failed, match="F at the window"):
+        checks._replay_steady(F, f, Fr(0), Fr(1), False)
+    with pytest.raises(replay.Failed, match="uL < uR"):
+        checks._replay_steady(H, f, Fr(1), Fr(-1), True)
+    with pytest.raises(replay.Failed, match="violated relation"):               # f' is constant: no fan
+        checks._replay_steady(parse("u0 - lam*(u0 - um1)"), parse("u"), Fr(1), Fr(1) + 1, True)
+    assert checks._replay_steady(parse("u0 + lam*(up1 - um1)/(u0 - 1)"), f, Fr(-1), Fr(1), True) is None
+    assert checks.REPLAY_LAMS == fixedjump.REPLAY_LAMS
+
+
 # ---------------------------------------------------------------- identity.py
+
+AMP = "schemes/identity/broken-amplification-upwind.json"
+
+
+def test_stated_amplification(monkeypatch):
+    """The stated g = 1 + nu*(1 - z^-1) against the symbol of upwind, 1 - nu + nu*z^-1. At nu = 1, z = i (by
+    hand): g = 2 + i, symbol = -i, g - symbol = 2 + 2i; the row's numbers are the replay's. The search
+    `_amplification_witness` works on the normal form of g - symbol; the replay evaluates g as written and takes
+    the symbol from the update's response to unit data. At z = 1 the two agree (both are 1)."""
+    spec = load(AMP)
+    row = identity.stated_identity(spec)
+    assert row["status"] == checks.REFUTED and row["witness"]["counterexample"] == {
+        "nu": "1", "z": "(0) + (1)i", "tan(theta/2)": "1", "g - symbol": "(2) + (2)i"}
+    assert row["detail"] == "g - symbol = (2) + (2)i != 0 at nu = 1, z = e^(i theta) with tan(theta/2) = 1"
+    assert identity._replay_amplification(spec, Fr(1), (Fr(0), Fr(1))) == (2, 2)
+    each(monkeypatch, identity, "_amplification_witness", lambda: identity.stated_identity(spec), {
+        "z is on the unit circle": lambda r: (r[0], (Fr(2), Fr(0)), r[2]),
+        "is the symbol at the point": lambda r: (r[0], (Fr(1), Fr(0)), r[2]),
+        "nu is non-zero": lambda r: (Fr(0), r[1], r[2]),
+        "Re(g - symbol): the search reported": lambda r: (r[0], r[1], (r[2][0] + 1, r[2][1])),
+        "Im(g - symbol): the search reported": lambda r: (r[0], r[1], (r[2][0], -r[2][1])),
+        "the witness cannot be read": lambda r: (r[0], (Fr(-1), Fr(0)), (Fr(4), Fr(0)))})    # z = -1: no tan(theta/2)
+    dom = {**spec, "claims": {**spec["claims"], "stated_identity": {**spec["claims"]["stated_identity"],
+                                                                    "domain": ["nu > 2"]}}}
+    assert identity.stated_identity(dom)["witness"]["counterexample"]["nu"] == "3"
+    each(monkeypatch, identity, "_amplification_witness", lambda: identity.stated_identity(dom), {
+        "nu > 2": lambda r: (Fr(1), r[1], r[2])})
+    # A fault of the search that the replay stops. g = |1 - nu| + nu*z^-1 is the symbol of upwind on the stated
+    # domain 0 < nu <= 1, so the identity is true there. `_ceval` reads every atom of the normal form that is not
+    # z as nu, the atom sqrt((1 - nu)^2) too, and so reports the residual 1 at nu = 1, where it is |0| + 1 - 1 = 0.
+    # Before the replay that hit was the REFUTED row. A square root has no complex value in replay.py: withheld.
+    true = {**load("schemes/identity/amplification-upwind.json")}
+    true["claims"] = {**true["claims"], "stated_identity": {"form": "amplification", "g": "abs(1 - nu) + nu*z^-1",
+                                                            "domain": ["nu > 0", "1 - nu >= 0"]}}
+    residual = poly.from_expr(parse("abs(1 - nu) + nu*z^-1 - (1 - nu) - nu*z^-1"))
+    assert identity._amplification_witness(residual, identity._domain(true)) == (1, (0, 1), (1, 0))
+    unconfirmed(identity.stated_identity(true), "sqrt is outside the exact fragment")
+    assert identity.stated_identity(load("schemes/identity/amplification-upwind.json"))["status"] == checks.VERIFIED
+
 
 def test_stated_identity_witness(monkeypatch):
     spec = load("schemes/identity/broken-viscosity-lax-friedrichs.json")

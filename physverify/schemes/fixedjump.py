@@ -46,7 +46,7 @@ from . import checks, poly as P, replay
 from .checks import NOT_APPLICABLE, REFUTED, STENCIL, STENCIL5, UNKNOWN, result
 
 FIXED_JUMP_GRID = tuple(Fraction(x) for x in ("-1", "0", "1/2", "1", "2"))
-REPLAY_LAMS = (Fraction(1, 2), Fraction(1))
+REPLAY_LAMS = checks.REPLAY_LAMS
 CLAIM = ("no stationary jump violates Rankine-Hugoniot: no Riemann data uL | uR with f(uL) != f(uR) is an exact "
          "fixed point of the update at every dt/dx (necessary for every bounded limit being a weak solution, and "
          "for the limit being the entropy solution)")
