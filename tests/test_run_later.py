@@ -1392,7 +1392,7 @@ def test_the_key_file_is_what_the_generator_gives_from_the_two_documents():
 
 
 def test_the_types_of_the_bound_keys():
-    typed = {k: t for k, t in K["types"].items() if t != L.OTHER}
+    typed = {k: t for k, t in K["types"].items() if t not in (L.OTHER, L.LIST, L.NONEMPTY_LIST)}
     assert {k: t for k, t in typed.items() if t in (L.RANGE, L.RANGE_FROM_0)} == {
         "claims.positive_cfl": "range", "claims.von_neumann_cfl": "range", "claims.tvd_cfl": "range",
         "claims[].lam": "nonnegative_range"}
@@ -1410,6 +1410,58 @@ def test_the_types_of_the_bound_keys():
     keys = [(k, row.split(" | ")[1]) for row in table for k in L.TICK.findall(row.split(" | ")[0])]
     assert len(keys) >= 7
     assert [k for k, typ in keys if ("range" in typ or "number" in typ) and K["types"].get(f"claims.{k}", L.OTHER) == L.OTHER] == []
+
+
+LISTS_THAT_MAY_BE_EMPTY = ("claims.stated_identity.domain", "claims.ssp_class.families", "claims.ssp_class.conditions",
+                           "claims.tvd_monotone_class.conditions", "claims.tvd_limiter_class.pieces")
+
+
+def test_every_list_key_has_a_type_and_the_generators_table_is_its_source():
+    """A list key is a key whose Type cell says `list` and that is no range. Each is `nonempty_list` or `list`;
+    no Type cell says `non-empty list` today, so every one comes from LIST_TYPES, with a reason."""
+    lists = {k: t for k, t in K["types"].items() if t in (L.LIST, L.NONEMPTY_LIST)}
+    assert lists == {k: v[0] for k, v in L.LIST_TYPES.items()} and len(lists) == 21
+    assert tuple(k for k, t in lists.items() if t == L.LIST) == LISTS_THAT_MAY_BE_EMPTY
+    assert all(isinstance(why, str) and why for _, why in L.LIST_TYPES.values())
+    assert K["types"]["claims[].lam"] == L.RANGE_FROM_0 and "claims[].lam" not in L.LIST_TYPES      # a range wins
+    # the generator on a table: the cell's own word, the table, and the three ways to stop
+    row = lambda key, cell: [[f"`{key}`", cell, "meaning"]]  # noqa: E731
+    assert L._types(row("claims.x.y", "non-empty list of strings"), "doc") == {"claims.x.y": L.NONEMPTY_LIST}
+    assert L._types([["`claims.x.n`, `claims.x.y`", "number; non-empty list", "meaning"]], "doc") == {
+        "claims.x.n": L.OTHER, "claims.x.y": L.NONEMPTY_LIST}
+    assert L._types(row("claims.riemann.lams", "list"), "doc") == {"claims.riemann.lams": L.NONEMPTY_LIST}
+    assert L._types(row("claims.riemann.lams", "non-empty list"), "doc") == {"claims.riemann.lams": L.NONEMPTY_LIST}
+    with pytest.raises(L.Refusal, match="has no type for it"):
+        L._types(row("claims.x.y", "list of strings"), "doc")
+    with pytest.raises(L.Refusal, match="the type nonempty_list, the generator's table list"):
+        L._types(row("claims.ssp_class.families", "non-empty list of strings"), "doc")
+    with pytest.raises(L.Refusal, match="no list key of the table"):
+        L._types(row("claims.riemann.lams", "number"), "doc")
+
+
+def test_an_empty_list_is_refused_at_a_key_that_takes_a_non_empty_list_and_at_no_other():
+    """One message per empty list, naming the key and the rule with its reason; a list with a member, a value
+    that is no list (`"cell"`) and an empty list at a key of the type `list` are not judged."""
+    for key, (typ, why) in L.LIST_TYPES.items():
+        errs = L._value_errors(K, key, [], key)
+        assert errs == ([f"`{key}`: an empty list, where the key takes a non-empty list ({why})"] if typ == L.NONEMPTY_LIST else []), key
+        assert L._value_errors(K, key, ["x"], key) == [] and L._value_errors(K, key, "cell", key) == []
+        assert L._value_errors(K, key, {}, key) == [] and L._value_errors(K, key, None, key) == []
+    # a type the documents gave, not the table: the message says where the rule is
+    assert L._value_errors({"types": {"claims.x.y": L.NONEMPTY_LIST}}, "claims.x.y", [], "claims.x.y") == [
+        "`claims.x.y`: an empty list, where the key takes a non-empty list (the Type cell of its document says so)"]
+    # through `key_errors`, in a block and in a reconstruction spec
+    study = {"claims": {"shock_speed": {"cases": []}}}
+    assert [e.split(":")[0] for e in kerr(study, "correct_shock_speed")] == ["`claims.shock_speed.cases`"]
+    assert kerr({"claims": {"stated_identity": {"form": "entropy", "eta": "u^2/2", "domain": []}}}, "stated_identity") == []
+    assert kerr({"claims": {"tvd_limiter_class": {"nu_max": "1", "pieces": []}}}, "tvd_limiter_class") == []
+    none = {**JS, "reconstruction": {**JS["reconstruction"], "candidates": [],
+                                     "weights": {**JS["reconstruction"]["weights"], "d": [], "beta": []}}}
+    assert [e.split(":")[0] for e in kerr(none, ORDER)] == [
+        "`reconstruction.candidates`", "`reconstruction.weights.d`", "`reconstruction.weights.beta`"]
+    # the same key under a kind that does not read it is the error it was: a key of another kind, and no second one
+    errs = kerr({**JS, "reconstruction": {**JS["reconstruction"], "hypotheses": []}}, ORDER)
+    assert len(errs) == 1 and "a key of another kind (cell_average_max_principle)" in errs[0]
 
 
 def _pin_tree(tmp_path) -> Path:
@@ -1565,7 +1617,8 @@ def test_a_range_with_lo_above_hi_is_refused_for_every_range_key_and_lo_equal_hi
 @pytest.mark.parametrize("kind, claims, bad, good", [
     ("monotone_under_cfl", lambda v: {"monotone_cfl": v}, ("-1", "0", 0, "-1/2"), ("1", "1/2", 0.5)),
     ("entropy_stable_tadmor", lambda v: {"entropy_stability": {"cfl": v}}, ("-1", "0"), ("1",)),
-    ("positive_depth_under_cfl", lambda v: {"riemann": {"g": "1", "cfl": v, "cases": []}}, ("-1", "0"), ("9/10",)),
+    ("positive_depth_under_cfl", lambda v: {"riemann": {"g": "1", "cfl": v, "cases": [
+        {"hL": "2", "uL": "0", "hR": "1", "uR": "0", "T": "1/10"}]}}, ("-1", "0"), ("9/10",)),
     ("ssp_preserves", lambda v: {"ssp": {"method": "ssprk33", "property": "tvd", "cfl": v}}, ("-1", "-1/100"), ("0", "1")),
     ("tvd_limiter_class", lambda v: {"tvd_limiter_class": {"nu_max": v, "pieces": []}}, ("0", "-1"), ("1",)),
     ("ssp_class_preserves", lambda v: {"ssp_class": {"stages": 1, "c": v}}, ("0", "-2"), ("1", "1/3")),
@@ -1592,8 +1645,8 @@ def test_the_key_rules_of_a_reconstruction_spec():
     # the second known wrong VERIFIED of the pin: no hypotheses
     empty = {**STEP, "reconstruction": {**STEP["reconstruction"], "hypotheses": []}}
     assert kerr(empty, "cell_average_max_principle") == [
-        "`reconstruction.hypotheses`: an empty list under `cell_average_max_principle` (claims[0]); the pin then answers "
-        "VERIFIED for any range of lam"]
+        "`reconstruction.hypotheses`: an empty list, where the key takes a non-empty list (the claim is a convex "
+        "combination of the quantities it lists [with none the pin answers VERIFIED for any range of lam])"]
     no_eps = {**JS, "claims": [{"claim": ORDER, "p": 3, "regime": "generic"}]}
     assert kerr(no_eps, ORDER) == ["`claims[0].eps`: required with weights of kind `js`"]
     linear = {**JS, "reconstruction": {**JS["reconstruction"], "weights": {"kind": "linear", "d": ["1/3", "2/3"]}}}

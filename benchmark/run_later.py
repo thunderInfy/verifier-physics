@@ -114,6 +114,47 @@ SPEC_KEYS_ENTRIES = ("about", "kinds", "types", "top_level", "not_read", "variab
 RANGE, RANGE_FROM_0, POSITIVE, NONNEGATIVE, OTHER = "range", "nonnegative_range", "positive_number", "nonnegative_number", "other"
 GIVEN_TYPES = {"claims.monotone_cfl": POSITIVE, "claims.entropy_stability.cfl": POSITIVE, "claims.riemann.cfl": POSITIVE,
                "claims.ssp.cfl": NONNEGATIVE}
+# A key whose Type cell says `list` (and that is no range) is a list key, and every list key has one of two types:
+# NONEMPTY_LIST (an empty list is refused) or LIST (it may be empty). A cell that says `non-empty list` gives the
+# first; for a cell that says only `list` the type is in LIST_TYPES, with the reason, which the refusal prints.
+# Each key was put in its group after running the empty list at the pin (dbcf669): the brackets hold what was seen
+NONEMPTY_LIST, LIST = "nonempty_list", "list"
+LIST_CELL, NONEMPTY_CELL = re.compile(r"\blists?\b"), re.compile(r"\bnon-empty lists?\b")
+_SEARCH = "search data of the refutation: with no value the search tries nothing [UNKNOWN, also where the default data refute]"
+_BAD_SPEC = "[the pin answers UNKNOWN, `bad spec`, for an empty list here]"
+LIST_TYPES = {
+    "claims.smooth_truncation.nu": (NONEMPTY_LIST, _SEARCH),
+    "claims.smooth_truncation.data": (NONEMPTY_LIST, _SEARCH),
+    "claims.smooth_truncation.placements": (NONEMPTY_LIST, _SEARCH),
+    "claims.shock_speed.cases": (NONEMPTY_LIST, "the study runs these Riemann problems: with none it runs nothing "
+                                 "[`correct_shock_speed` then reads NOT_REFUTED, decided by the study]"),
+    "claims.entropy_rarefaction.cases": (NONEMPTY_LIST, "the study runs these Riemann problems: with none it runs "
+                                         "nothing [the verdict is that of the spec without the study]"),
+    "claims.entropy_rarefaction.lams": (NONEMPTY_LIST, "the dt/dx values of the study's runs: with none no case is "
+                                        "run [the verdict is that of the spec without the study]"),
+    "claims.riemann.cases": (NONEMPTY_LIST, "the study runs these Riemann problems: with none it runs nothing "
+                             "[`converges_to_riemann_solution` then reads NOT_REFUTED, decided by the study]"),
+    "claims.riemann.lams": (NONEMPTY_LIST, "the dt/dx values of the study's runs: with none no case is run "
+                            "[`converges_to_riemann_solution` then reads NOT_REFUTED, decided by the study]"),
+    "claims.stated_identity.domain": (LIST, "no condition: the identity is claimed on the whole domain, as without the key"),
+    "claims.ssp_class.families": (LIST, "no named family: the class is the one `conditions` gives, as without the key"),
+    "claims.ssp_class.conditions": (LIST, "no extra condition: the class the families give, or every method; a larger class"),
+    "claims.tvd_monotone_class.conditions": (LIST, "no condition: every three-point conservative scheme; a larger class"),
+    "claims.tvd_limiter_class.pieces": (LIST, "no piece: every limiter; a larger class"),
+    "claims[].on": (NONEMPTY_LIST, "the points where the bounds are claimed: with none the claim is about no point " + _BAD_SPEC),
+    "reconstruction.candidates": (NONEMPTY_LIST, "a reconstruction has a candidate [the pin's parse rejects an empty "
+                                  "list only by its length against `weights.d`, and accepts both empty]"),
+    "reconstruction.weights.d": (NONEMPTY_LIST, "one linear weight per candidate, and there is a candidate [the pin's "
+                                 "parse accepts `candidates` and `d` both empty]"),
+    "reconstruction.weights.beta": (NONEMPTY_LIST, "one indicator per candidate, and there is a candidate [with "
+                                    "`candidates`, `d` and `beta` all empty the pin raises ValueError]"),
+    "reconstruction.weights.tau": (NONEMPTY_LIST, "two indicator indices `[i, j]` " + _BAD_SPEC),
+    "reconstruction.hypotheses": (NONEMPTY_LIST, "the claim is a convex combination of the quantities it lists [with "
+                                  "none the pin answers VERIFIED for any range of lam]"),
+    "reconstruction.theta": (NONEMPTY_LIST, "the terms of theta: with none there is no limiter " + _BAD_SPEC),
+    "reconstruction.extrema_over": (NONEMPTY_LIST, "the points the extrema are taken over: with none there is no "
+                                    "extremum " + _BAD_SPEC),
+}
 PLACES = ("pde.flux", "scheme.numerical_flux", "scheme.update")    # the expressions of a scheme spec that are parsed
 ORDER_KIND, CELL_AVERAGE_KIND = "reconstruction_order_p", "cell_average_max_principle"
 SPEC_NAME = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
@@ -814,6 +855,17 @@ def _types(rows: list[list[str]], doc: str) -> dict:
             if GIVEN_TYPES.get(k, typ) != typ and typ != OTHER:
                 raise Refusal(f"{doc}: the table gives `{k}` the type {typ}, the generator's list {GIVEN_TYPES[k]}")
             out[k] = GIVEN_TYPES.get(k, typ)
+            if out[k] == OTHER and LIST_CELL.search(part):
+                said, given = NONEMPTY_LIST if NONEMPTY_CELL.search(part) else None, LIST_TYPES.get(k, (None,))[0]
+                if not (said or given):
+                    raise Refusal(f"{doc}: the Type cell of the list key `{k}` does not say `non-empty list`, and the "
+                                  "generator's table LIST_TYPES has no type for it")
+                if said and given and said != given:
+                    raise Refusal(f"{doc}: the table gives `{k}` the type {said}, the generator's table {given}")
+                out[k] = said or given
+            elif k in LIST_TYPES:
+                raise Refusal(f"{doc}: the generator's table LIST_TYPES has `{k}`, which is no list key of the table "
+                              f"(its type there: {out[k]})")
     return out
 
 
@@ -893,6 +945,9 @@ def spec_keys_from_docs(root: Path = ROOT) -> dict:
         docs["reconstruction"], SPEC_KEYS_DOCS["reconstruction"])
     if set(s["kinds"]) & set(r["kinds"]):
         raise Refusal(f"a claim kind is in both documents: {sorted(set(s['kinds']) & set(r['kinds']))}")
+    stray = sorted(set(LIST_TYPES) - set(s["types"]) - set(r["types"]))
+    if stray:
+        raise Refusal(f"the generator's table LIST_TYPES has keys that are in no key table of the documents: {stray}")
     about = ("The keys the pinned checker reads in a spec, per claim kind, for the validation of the specs of the "
              "later readings (benchmark/run_later.py --validate-specs; benchmark/LATER_RUNNER.md says what is "
              "refused). Generated by `benchmark/run_later.py --spec-keys --write` from the tables between the "
@@ -903,9 +958,10 @@ def spec_keys_from_docs(root: Path = ROOT) -> dict:
              "kind of the reconstruction layer the keys of a claim entry, `claims[].x`, and the fields of the "
              "`reconstruction` object) and `ranges` (the keys among them whose value is a range [lo, hi]). "
              f"`types`: per key the type of its value as far as validation uses it: {RANGE} ([lo, hi] with lo <= hi), "
-             f"{RANGE_FROM_0} (also 0 <= lo), {POSITIVE}, {NONNEGATIVE}, or {OTHER}; from the Type cell of the "
-             "documents' tables where it says so, and from a list in the generator for the bound keys whose cell "
-             "says only `number`. "
+             f"{RANGE_FROM_0} (also 0 <= lo), {POSITIVE}, {NONNEGATIVE}, {NONEMPTY_LIST} (an empty list is "
+             f"refused), {LIST} (a list that may be empty), or {OTHER}; from the Type cell of the "
+             "documents' tables where it says so, and from two tables in the generator for the bound keys whose "
+             "cell says only `number` and the list keys whose cell says only `list`. "
              "`top_level`: the top-level fields per layer. `not_read`: names the reconstruction document lists as "
              "carried by specs and read by nothing; they are allowed. `variables`: per expression of a scalar "
              "scheme spec, the variables with a fixed meaning there.")
@@ -947,9 +1003,12 @@ def _rational(x):
 
 
 def _value_errors(K: dict, key: str, value, shown: str) -> list[str]:
-    """Errors of the value of a key by its type in the key file. A value that is no number (or no list of two)
-    is not judged here: it stays what it is at the pin."""
+    """Errors of the value of a key by its type in the key file. A value that is no number (or no list of two;
+    or, at a list key, no list) is not judged here: it stays what it is at the pin."""
     typ = K["types"].get(key, OTHER)
+    if typ == NONEMPTY_LIST and isinstance(value, list) and not value:
+        why = LIST_TYPES[key][1] if key in LIST_TYPES else "the Type cell of its document says so"
+        return [f"`{shown}`: an empty list, where the key takes a non-empty list ({why})"]
     if typ in (RANGE, RANGE_FROM_0) and isinstance(value, list) and len(value) == 2:
         lo, hi = map(_rational, value)
         if lo is not None and hi is not None and lo > hi:
@@ -991,8 +1050,9 @@ def _key_check(K: dict, layer: str, kinds: list[str], allowed: set, key: str, va
 def key_errors(K: dict, body: dict, kinds: list[str]) -> list[str]:
     """What the key file decides about one spec used for `kinds`, without the pin and without running anything:
     every top-level field is known; every key (and listed sub-key) is one the pin reads for a kind the spec is
-    used for; no range has lo > hi (nor lo < 0 where the range starts at 0) and no bound has the wrong sign; and
-    for a reconstruction spec the rules its document states as key rules."""
+    used for; no range has lo > hi (nor lo < 0 where the range starts at 0), no bound has the wrong sign and no
+    list that must have a member is empty; and for a reconstruction spec the rules its document states as key
+    rules."""
     if not kinds:                                    # a spec no entry names is never run: nothing to hold it to
         return []
     absent = [k for k in kinds if k not in K["kinds"]]
@@ -1023,9 +1083,6 @@ def key_errors(K: dict, body: dict, kinds: list[str]) -> list[str]:
         for k, v in e.items():
             errs += _key_check(K, layer, [kind], mine, f"claims[].{k}", v, f"{at}.{k}")
         weights = rec.get("weights") if isinstance(rec.get("weights"), dict) else {}
-        if kind == CELL_AVERAGE_KIND and rec.get("hypotheses") == []:
-            errs.append(f"`reconstruction.hypotheses`: an empty list under `{kind}` ({at}); the pin then answers VERIFIED "
-                        "for any range of lam")
         if kind == ORDER_KIND and weights.get("kind") in ("js", "z", "m") and "eps" not in e:
             errs.append(f"`{at}.eps`: required with weights of kind `{weights['kind']}`")
         if kind == ORDER_KIND and e.get("regime") == "critical" and "n_cp" not in e:

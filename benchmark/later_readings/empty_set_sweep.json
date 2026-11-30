@@ -1,7 +1,7 @@
 {
  "about": "The empty-set sweep (benchmark/later_readings/empty_set_sweep.py --write; never edited by hand): every key of the key file whose value is a range, a bound or a list, given the value that empties the set the claim quantifies over, on the smallest specs of its kind. `at_pin`: the verdict of the kind's claim from `check` at dbcf669, or the exception, or `not run`. `on_main`: the same on the tree the table was written from. `decided_by`: the checks a verdict of the scheme layer names as deciding it (the reconstruction layer names none). `refused_by_validation`: whether `validate` of benchmark/run_later.py, at the pin, refuses the spec used for the kind. `carriers`: the specs the inputs were put into, as they are, with the same columns. The specs themselves are not kept here (a file under benchmark/ that held them would be counted among the committed specs): `jobs` of the script builds them, in the order of this table.",
  "pin": "dbcf669",
- "spec_keys_sha256": "5d8077e0f911aad32dc085b759be6caf9175ea86f6e3c9fa06f256b3df2a150a",
+ "spec_keys_sha256": "80abacb3aec8a435edef66d68e126ad67142f33bb3d3763f933e852b8c43b88c",
  "list_keys": [
   "claims.smooth_truncation.nu",
   "claims.smooth_truncation.data",
@@ -2942,7 +2942,7 @@
      "monotonicity"
     ]
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "selects_entropy_solution",
@@ -2961,7 +2961,7 @@
      "monotonicity"
     ]
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "selects_entropy_solution",
@@ -2980,7 +2980,7 @@
      "monotonicity"
     ]
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "selects_entropy_solution",
@@ -2995,7 +2995,7 @@
     "at_pin": [],
     "on_main": []
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "selects_entropy_solution",
@@ -3014,7 +3014,7 @@
      "monotonicity"
     ]
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "selects_entropy_solution",
@@ -3033,7 +3033,7 @@
      "monotonicity"
     ]
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "selects_entropy_solution",
@@ -3052,7 +3052,7 @@
      "steady_nonentropy_step"
     ]
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "selects_entropy_solution",
@@ -3071,7 +3071,7 @@
      "monotonicity"
     ]
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "selects_entropy_solution",
@@ -3090,7 +3090,7 @@
      "monotonicity"
     ]
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "selects_entropy_solution",
@@ -3109,7 +3109,7 @@
      "monotonicity"
     ]
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "selects_entropy_solution",
@@ -3124,7 +3124,7 @@
     "at_pin": [],
     "on_main": []
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "selects_entropy_solution",
@@ -3143,7 +3143,7 @@
      "monotonicity"
     ]
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "selects_entropy_solution",
@@ -3162,7 +3162,7 @@
      "monotonicity"
     ]
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "selects_entropy_solution",
@@ -3181,7 +3181,7 @@
      "steady_nonentropy_step"
     ]
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "von_neumann_stable_under_cfl",
@@ -4278,7 +4278,7 @@
      "shock_speed"
     ]
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "correct_shock_speed",
@@ -4297,7 +4297,7 @@
      "shock_speed"
     ]
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "correct_shock_speed",
@@ -4316,7 +4316,7 @@
      "shock_speed"
     ]
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "correct_shock_speed",
@@ -4335,7 +4335,7 @@
      "shock_speed"
     ]
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "correct_shock_speed",
@@ -4354,7 +4354,7 @@
      "shock_speed"
     ]
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "correct_shock_speed",
@@ -4373,7 +4373,7 @@
      "shock_speed"
     ]
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "correct_shock_speed",
@@ -4392,7 +4392,7 @@
      "shock_speed"
     ]
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "limit_is_weak_solution",
@@ -4411,7 +4411,7 @@
      "conservation"
     ]
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "limit_is_weak_solution",
@@ -4430,7 +4430,7 @@
      "conservation"
     ]
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "limit_is_weak_solution",
@@ -4449,7 +4449,7 @@
      "conservation"
     ]
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "limit_is_weak_solution",
@@ -4468,7 +4468,7 @@
      "conservation"
     ]
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "limit_is_weak_solution",
@@ -4487,7 +4487,7 @@
      "conservation"
     ]
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "limit_is_weak_solution",
@@ -4506,7 +4506,7 @@
      "conservation"
     ]
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "limit_is_weak_solution",
@@ -4525,7 +4525,7 @@
      "conservation"
     ]
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "tvd_under_cfl",
@@ -5052,7 +5052,7 @@
     "at_pin": [],
     "on_main": []
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "truncation_order_smooth_data",
@@ -5067,7 +5067,7 @@
     "at_pin": [],
     "on_main": []
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "truncation_order_smooth_data",
@@ -5082,7 +5082,7 @@
     "at_pin": [],
     "on_main": []
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "truncation_order_smooth_data",
@@ -5097,7 +5097,7 @@
     "at_pin": [],
     "on_main": []
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "truncation_order_smooth_data",
@@ -5112,7 +5112,7 @@
     "at_pin": [],
     "on_main": []
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "truncation_order_smooth_data",
@@ -5127,7 +5127,7 @@
     "at_pin": [],
     "on_main": []
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "truncation_order_smooth_data",
@@ -5142,7 +5142,7 @@
     "at_pin": [],
     "on_main": []
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "truncation_order_smooth_data",
@@ -5157,7 +5157,7 @@
     "at_pin": [],
     "on_main": []
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "truncation_order_smooth_data",
@@ -5172,7 +5172,7 @@
     "at_pin": [],
     "on_main": []
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "truncation_order_smooth_data",
@@ -5187,7 +5187,7 @@
     "at_pin": [],
     "on_main": []
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "truncation_order_smooth_data",
@@ -5202,7 +5202,7 @@
     "at_pin": [],
     "on_main": []
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "truncation_order_smooth_data",
@@ -5217,7 +5217,7 @@
     "at_pin": [],
     "on_main": []
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "truncation_order_smooth_data",
@@ -5232,7 +5232,7 @@
     "at_pin": [],
     "on_main": []
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "truncation_order_smooth_data",
@@ -5247,7 +5247,7 @@
     "at_pin": [],
     "on_main": []
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "truncation_order_smooth_data",
@@ -5262,7 +5262,7 @@
     "at_pin": [],
     "on_main": []
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "truncation_order_smooth_data",
@@ -5277,7 +5277,7 @@
     "at_pin": [],
     "on_main": []
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "truncation_order_smooth_data",
@@ -5292,7 +5292,7 @@
     "at_pin": [],
     "on_main": []
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "truncation_order_smooth_data",
@@ -5307,7 +5307,7 @@
     "at_pin": [],
     "on_main": []
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "truncation_order_smooth_data",
@@ -5322,7 +5322,7 @@
     "at_pin": [],
     "on_main": []
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "truncation_order_smooth_data",
@@ -5337,7 +5337,7 @@
     "at_pin": [],
     "on_main": []
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "truncation_order_smooth_data",
@@ -5352,7 +5352,7 @@
     "at_pin": [],
     "on_main": []
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "positive_depth_under_cfl",
@@ -5401,7 +5401,7 @@
      "depth_positivity_exact"
     ]
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "positive_depth_under_cfl",
@@ -5420,7 +5420,7 @@
      "depth_positivity_exact"
     ]
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "converges_to_riemann_solution",
@@ -5477,7 +5477,7 @@
      "riemann_l1"
     ]
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "converges_to_riemann_solution",
@@ -5496,7 +5496,7 @@
      "riemann_l1"
     ]
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "stated_identity",
@@ -6096,7 +6096,7 @@
     "at_pin": [],
     "on_main": []
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "limiter_keeps_average",
@@ -6111,7 +6111,7 @@
     "at_pin": [],
     "on_main": []
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "limiter_bounds",
@@ -6126,7 +6126,7 @@
     "at_pin": [],
     "on_main": []
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "limiter_bounds",
@@ -6141,7 +6141,7 @@
     "at_pin": [],
     "on_main": []
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "limiter_bounds",
@@ -6156,7 +6156,7 @@
     "at_pin": [],
     "on_main": []
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "limiter_accuracy",
@@ -6171,7 +6171,7 @@
     "at_pin": [],
     "on_main": []
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   },
   {
    "kind": "limiter_accuracy",
@@ -6186,7 +6186,7 @@
     "at_pin": [],
     "on_main": []
    },
-   "refused_by_validation": false
+   "refused_by_validation": true
   }
  ]
 }

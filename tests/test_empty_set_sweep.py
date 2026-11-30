@@ -82,10 +82,12 @@ NOT_READ = (
     ("ssp_class_preserves", "claims.ssp_class.families", "empty list", (CLASS,), "no named family; the class is given by `conditions`, as without the key"),
 )
 
-# ---- the inputs the runner's validation does not refuse: every one is an empty list.
+# ---- the inputs the runner's validation does not refuse: every one is an empty list at one of these keys.
 
 # LEGITIMATE: a refusal would be wrong. The empty list is a value with a meaning, the same as the absent key or
-# a larger class, never an empty set
+# a larger class, never an empty set. The key file gives these the type `list`, and every other list key the
+# type `nonempty_list` (a study without a case, a search without data, a set of points without a point), which
+# validation refuses when empty
 LEGITIMATE = {
     "claims.stated_identity.domain": "no condition: the identity is claimed on the whole domain (the default)",
     "claims.ssp_class.families": "no named family: the class is the one `conditions` gives (the default)",
@@ -93,15 +95,9 @@ LEGITIMATE = {
     "claims.tvd_monotone_class.conditions": "no condition: every three-point conservative scheme; a larger class",
     "claims.tvd_limiter_class.pieces": "no piece: every limiter; a larger class",
 }
-# NO_TYPE: a refusal would be right (a study without a case, a search without data, a set of points without a
-# point), and the runner has no source for it: the key file gives a list no type, and the runner holds no list
-# of keys. None of these reads VERIFIED through the list (asserted below)
-NO_TYPE = ("claims.entropy_rarefaction.cases", "claims.entropy_rarefaction.lams", "claims.shock_speed.cases",
-           "claims.riemann.cases", "claims.riemann.lams", "claims.smooth_truncation.nu",
-           "claims.smooth_truncation.data", "claims.smooth_truncation.placements", "claims[].on",
-           "reconstruction.theta", "reconstruction.extrema_over")
 
 N_INPUTS, N_PAIRS = 255, 47                              # docs/FAULTS.md states these
+N_REFUSED, N_LEGITIMATE = 244, 11                        # and these: refused by validation; at a LEGITIMATE key
 N_VERIFIED_AT_PIN, N_VERIFIED_ON_MAIN = 60, 59
 
 
@@ -132,19 +128,22 @@ def test_the_table_covers_every_range_bound_and_list_key_of_the_key_file():
     lists = W.list_keys(L)
     typed = {k: t for k, t in K["types"].items() if t != L.OTHER}
     # the type names the sweep reads are the runner's, and every typed key is swept
-    assert set(typed.values()) <= {*W.RANGE_TYPES, *W.BOUND_TYPES} == {L.RANGE, L.RANGE_FROM_0, L.POSITIVE, L.NONNEGATIVE}
+    assert set(typed.values()) <= {*W.RANGE_TYPES, *W.BOUND_TYPES, *W.LIST_TYPES} == {
+        L.RANGE, L.RANGE_FROM_0, L.POSITIVE, L.NONNEGATIVE, L.NONEMPTY_LIST, L.LIST}
     want = [(kind, key) for kind, v in K["kinds"].items() for key in v["keys"] if key in typed or key in lists]
     assert [tuple(p) for p in T["pairs"]] == want == W.pairs(K, lists) and len(want) == N_PAIRS
     assert {(i["kind"], i["key"]) for i in INPUTS} == set(want)
     assert T["list_keys"] == lists and len(lists) == 22 and T["spec_keys_sha256"] == L.sha256(W.KEY_FILE.read_bytes())
-    # the key file has no type for a list: every list key that is not a range there is `other`
-    assert {K["types"][k] for k in lists} == {L.OTHER, L.RANGE_FROM_0}
+    # every list key has a list type in the key file, or is a range there (`claims[].lam`, a list of two numbers)
+    assert {K["types"][k] for k in lists} == {L.NONEMPTY_LIST, L.LIST, L.RANGE_FROM_0}
+    assert [k for k in lists if K["types"][k] == L.RANGE_FROM_0] == ["claims[].lam"]
+    assert {k for k, t in K["types"].items() if t in (L.NONEMPTY_LIST, L.LIST)} == set(lists) - {"claims[].lam"}
     for i in INPUTS:
         labels = [x for x, _ in W.INPUTS[i["type"]]]
         assert i["input"] in labels and i["type"] == W.swept_type(K, lists, i["key"])
     per = Counter((i["kind"], i["key"], i["carrier"]) for i in INPUTS)
     for (kind, key, _), n in per.items():
-        assert n == (1 if key in lists and K["types"][key] == L.OTHER or K["types"][key] == L.NONNEGATIVE else 2)
+        assert n == (1 if K["types"][key] in (L.NONEMPTY_LIST, L.LIST, L.NONNEGATIVE) else 2)
     assert len(INPUTS) == N_INPUTS and len({_key(i) for i in INPUTS}) == N_INPUTS
     same = lambda rows, js: [{k: j[k] for k in j if k != "spec"} for j in js] == [  # noqa: E731
         {k: r[k] for k in r if k not in ("at_pin", "on_main", "decided_by", "refused_by_validation")} for r in rows]
@@ -178,10 +177,15 @@ def test_what_the_inputs_give_by_word():
 
 def test_the_runner_refuses_every_range_and_bound_input_and_every_wrong_verified():
     """Before any check (`validate` of benchmark/run_later.py, called at the pin on the spec used for the kind).
-    The inputs it does not refuse are empty lists, of the keys of LEGITIMATE and NO_TYPE and of no other."""
+    Every swept input is refused or is an empty list at a LEGITIMATE key, and not both."""
     free = [i for i in INPUTS if not i["refused_by_validation"]]
     assert all(i["type"] == "list" and i["value"] == [] for i in free)
-    assert {i["key"] for i in free} == {*LEGITIMATE, *NO_TYPE} and not set(LEGITIMATE) & set(NO_TYPE)
+    assert {i["key"] for i in free} == set(LEGITIMATE) == {k for k, t in K["types"].items() if t == L.LIST}
+    assert all(i["refused_by_validation"] != (i["key"] in LEGITIMATE) for i in INPUTS)
+    assert (len(INPUTS) - len(free), len(free)) == (N_REFUSED, N_LEGITIMATE) and N_REFUSED + N_LEGITIMATE == N_INPUTS
+    assert Counter(i["key"] for i in free) == {
+        "claims.stated_identity.domain": 7, "claims.ssp_class.families": 1, "claims.ssp_class.conditions": 1,
+        "claims.tvd_monotone_class.conditions": 1, "claims.tvd_limiter_class.pieces": 1}
     assert all(i["refused_by_validation"] for i in INPUTS if i["type"] in ("range", "bound"))
     assert all(i["refused_by_validation"] for i in INPUTS if _key(i) in _flat(WRONG_AT_PIN))
     # no list of the key file with another fate: a list key is refused on every carrier or on none
@@ -195,7 +199,7 @@ def test_an_input_the_runner_does_not_refuse_reads_verified_only_as_its_carrier_
         base = CARRIERS[i["kind"], i["carrier"]]
         for col in ("at_pin", "on_main"):
             assert i[col] != V or (base[col] == V and base["decided_by"][col] == i["decided_by"][col] != []), _key(i)
-    assert len([i for i in INPUTS if not i["refused_by_validation"]]) == 71 == N_INPUTS - 184
+    assert len([i for i in INPUTS if not i["refused_by_validation"]]) == N_LEGITIMATE == N_INPUTS - N_REFUSED
 
 
 # ---------------------------------------------------------------- the inputs that read VERIFIED
@@ -263,11 +267,12 @@ def test_the_row_of_faults_md_states_the_counts_of_the_table():
     row = next(r for r in (ROOT / "docs/FAULTS.md").read_text().splitlines() if "empty-set family" in r)
     for said in (f"{N_INPUTS} inputs", f"{N_PAIRS} (kind, key) pairs", f"{N_VERIFIED_AT_PIN} read `VERIFIED` at the pin",
                  f"{N_VERIFIED_ON_MAIN} on main", "19 of them wrong", "18 of them wrong", "32 are decided by a check",
-                 "9 have the bound 0", "does not refuse 71 inputs", "11 of the 16 keys",
+                 "9 have the bound 0", f"refuses {N_REFUSED} of the {N_INPUTS}", f"The other {N_LEGITIMATE} are",
+                 f"at the {len(LEGITIMATE)} keys",
                  "test_the_runner_refuses_every_range_and_bound_input_and_every_wrong_verified",
                  "test_a_claim_over_an_empty_set_is_not_verified"):
         assert said in row, said
-    assert (len(LEGITIMATE), len(NO_TYPE)) == (5, 11)
+    assert len(LEGITIMATE) == 5
 
 
 def test_no_committed_spec_outside_the_two_unopened_sets_has_a_swept_input():

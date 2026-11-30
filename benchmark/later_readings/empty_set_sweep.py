@@ -20,8 +20,9 @@ in a subprocess under `python -S`) and on the working tree. Per input it records
 or the exception, or `not run` with the reason, and whether the validation of the later-readings runner
 (benchmark/run_later.py, `validate`, at the pin) refuses the spec.
 
-The key file types a range and a bound; it has no type for a list. LIST_KEYS derives "list" from the Type cell
-of the documents' key tables (`list`, `lists`, `list of ...`), by the splitting rule of the runner's generator.
+The key file types a range, a bound and a list (`nonempty_list`, refused by the runner's validation when empty,
+or `list`). `list_keys` derives "list" from the Type cell of the documents' key tables (`list`, `lists`, `list
+of ...`), by the splitting rule of the runner's generator, and the test compares the two.
 
 The table is benchmark/later_readings/empty_set_sweep.json; tests/test_empty_set_sweep.py compares it with what
 the sweep gives and states which inputs read `VERIFIED`. Test code, not trusted code: nothing under physverify/
@@ -53,6 +54,7 @@ RANGE, BOUND, LIST = "range", "bound", "list"
 # the key file's names for its types (read from the file, compared with the runner's in the test)
 RANGE_TYPES, ALLOWS_0 = ("range", "nonnegative_range"), "nonnegative_number"
 BOUND_TYPES = ("positive_number", ALLOWS_0)
+LIST_TYPES = ("nonempty_list", "list")
 INPUTS = {RANGE: (("reversed, inside", ["1", "0"]), ("reversed, outside", ["2", "1"])),
           BOUND: (("zero", "0"), ("negative", "-1")),
           LIST: (("empty list", []),)}
