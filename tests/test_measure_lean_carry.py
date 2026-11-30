@@ -366,3 +366,25 @@ def test_verdict_changes_reads_claims_and_check_rows_and_whole_specs(ml):
     del gone["specs"]["two"]                                                   # a spec with claims on one side only
     assert ml.verdict_changes(old, gone) == [("claims", "two", "conservative", ("VERIFIED", "proven (Lean)"), None),
                                              ("claims", "two", "consistent", ("REFUTED", "exact"), None)]
+
+
+TWIN = "08305841ea2e31842c412c649cd900aa1cd46edc"
+
+
+def test_the_measured_run_has_a_twin_on_main(ml):
+    """The run stored in lean_measured_991f974.json was made at 991f974, a work-branch commit that was rebased
+    at merge and is in no public ref. Commit 0830584 on main has the key the store records (the tree id of
+    every key path, the toolchain, the Mathlib rev), and is where that key begins. Skipped where the history
+    does not reach 0830584 (a shallow checkout)."""
+    import subprocess
+    store = json.loads((PAPER / "lean_measured_991f974.json").read_text())
+    assert store["commit"].startswith("991f974") and "carried" not in store
+    assert tuple(store["key"]["trees"]) == ml.KEY_PATHS
+    try:
+        ml._git("cat-file", "-e", TWIN + "^{commit}")
+        ml._git("cat-file", "-e", TWIN + "^^{commit}")
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        pytest.skip("commit 0830584 or its parent is not in this checkout (shallow, or no git): its key cannot be computed")
+    assert ml.lean_key(TWIN) == store["key"]
+    assert ml.lean_key(TWIN + "^") != store["key"]
+    assert ml.commit_with_key(store["key"], TWIN) == TWIN

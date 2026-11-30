@@ -83,6 +83,14 @@ shows that the checker at HEAD states exactly the theorems Lean accepted in that
 project. It does not show a Lean run at HEAD, and its times are not new measurements. The verdicts and labels
 it records per spec are recomputed at HEAD, because Python decides them.
 
+The run the stores on main carry (`lean_measured_991f974.json`) was made at commit `991f974`, on a work branch
+that was rebased when it was merged, so that commit is in no public ref. Its twin on main is `0830584`
+(2026-11-28): every key path has the same tree id there, with the same toolchain and Mathlib rev. To see it
+(`True` and the full id of `0830584`; `tests/test_measure_lean_carry.py` makes the first comparison where the
+history is there):
+
+    uv run python -c "import json, sys; sys.path.insert(0, 'papers/scheme-claims'); import measure_lean as m; k = json.load(open('papers/scheme-claims/lean_measured_991f974.json'))['key']; print(m.lean_key('0830584') == k, m.commit_with_key(k, 'main'))"
+
 ## Costs
 
 Measured on 2-CPU, 7–8 GB VMs shared with other jobs; indicative only.
