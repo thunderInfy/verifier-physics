@@ -1,8 +1,10 @@
 # What is trusted
 
 Which code decides a verdict, and which code is re-checked and by what. This table is the plan for moving the
-package so that the directory is the trust boundary. Paths are relative to `physverify/`. State of the code at
-the commit that added this file; no code has moved yet.
+package so that the directory is the trust boundary. Paths are relative to `physverify/`. No code has moved
+yet. The table and the Size count are those of the code with `schemes/replay.py` (the replay of refuting
+witnesses, see "Done since the first count" in the honest list); the functions the quantifier rule added
+before it are classified too.
 
 ## The rule
 
@@ -22,15 +24,19 @@ The test for trusted (column T/U): suppose the function returned a wrong value. 
 wrong with nothing downstream catching it? Then T. If the worst a wrong value can do is UNKNOWN, a weaker label or a
 crash, U, and the last column names what catches it.
 
-The directory is not the flag. Everything in kernel/ is T, except two replay functions that no verdict path calls
-yet (`schemes/harten_class.py:replay_farkas`, `replay_counterexample`). Everything in services/ is U. But domain/, io/ and utils/
+The directory is not the flag. Everything in kernel/ is T, except one replay function that no verdict path calls
+yet (`schemes/harten_class.py:replay_farkas`). Everything in services/ is U. But domain/, io/ and utils/
 hold trusted code too: the parser, the Lean backend, the polynomial normal form. The trusted base is every row
 marked T, not the kernel/ directory.
 
 Three kinds of U appear in the last column:
 
 - "re-checked by file:function": the output passes through that function before a verdict is built. For tactic text
-  the re-check is Lean, reached through the named judge function and `lean_backend.py:check` or `check_batch`.
+  the re-check is Lean, reached through the named judge function and `lean_backend.py:check` or `check_batch`. For
+  the witness of a scheme refutation it is `schemes/replay.py`: the check hands the witness, the expressions as
+  the spec writes them and the claim's region to it before the REFUTED row is built, and a witness it does not
+  confirm gives UNKNOWN ("witness not confirmed by replay: ..."). The check that makes the call stays T: it reads
+  the claim, chooses the region and the relation, and builds the row.
 - "can only withhold": a wrong value gives UNKNOWN or keeps the weaker label.
 - "capped": the floating-point studies are re-checked by nothing. `schemes/claims.py:strength` and `bear` give a
   check listed EMPIRICAL in `GUARANTEE` at most NOT_REFUTED or REFUTED_EMPIRICALLY on a named claim, and
@@ -42,22 +48,41 @@ Three kinds of U appear in the last column:
 
 Counting rule: lines that are not blank, not a comment and not part of a docstring, attributed to the top-level
 function or class they sit in; module-level statements (imports, constants, tables) are the file's "(module level)"
-row. 61 files, 942 top-level functions and classes, 13,416 lines.
+row. 62 files, 990 top-level functions and classes, 13,891 lines.
 
 | target | functions | lines T | lines U |
 |---|---|---|---|
-| kernel | 495 | 7,289 | 33 (two replay functions that no verdict path calls yet) |
-| domain | 36 | 807 | 9 |
-| io | 58 | 834 | 21 |
-| utils | 106 | 755 | 254 |
-| services | 221 | 0 | 3,028 |
+| kernel | 514 | 7,434 | 12 (one replay function that no verdict path calls yet) |
+| domain | 37 | 811 | 9 |
+| io | 58 | 837 | 21 |
+| utils | 108 | 739 | 283 |
+| services | 247 | 0 | 3,359 |
 | cli | 26 | 25 (bench plumbing, bench tables only) | 361 |
-| total | 942 | 9,710 | 3,706 |
+| total | 990 | 9,846 | 4,045 |
 
-So 72% of the package is trusted today, and kernel/ would hold 7,322 lines (55%). Most of the kernel is the exact
+So 71% of the package is trusted today, and kernel/ would hold 7,446 lines (54%). Most of the kernel is the exact
 Python checkers: a verdict labelled `exact` that Lean has not replayed rests on them, and a verdict Lean has
-replayed keeps its Python status when a proof is rejected (only the label depends on Lean). The untrusted 28% is
-the Lean planners (about 2,000 lines), the floating-point studies (about 620) and the entry points.
+replayed keeps its Python status when a proof is rejected (only the label depends on Lean). The untrusted 29% is
+the Lean planners (about 2,000 lines), the floating-point studies (about 620), the witness searches of the scheme
+checks (about 340, since `schemes/replay.py`) and the entry points.
+
+How the count was made, and what it was before. The script of the first count was not kept; the table was
+redone by the rule above with `tools/trust_count.py` (Python's `ast` and `tokenize`), which reads every
+function's target and T/U from the table below and classifies nothing itself (every top-level function and
+class of the package is in the table, and every name in the table is in the code). Run on main just before
+the replay, with the table as it was, it gives the first count's 942 classified functions and its lines for
+domain, io, utils and cli exactly; kernel and services differ by the code added in between. The first count of this file gave 9,710 trusted of 13,416 lines (72%), at the commit that added the file.
+On main just before `schemes/replay.py`, the same rule gives 9,818 trusted of 13,526 (73%): the code had grown by
+the quantifier rule, whose ten new functions were not in the table. With the replay: 9,846 of 13,891 (71%).
+
+What the replay changed in this count, and what it did not. The untrusted lines rose by 337: the searches that
+are U now, as functions that moved from T or as loops split out of their checks. The trusted total did not
+fall; it rose by 28 lines: `schemes/replay.py` is 117 trusted lines, the glue that builds the expressions and
+regions for it about 100, and the checks that call it grew. The count is per function, and a
+function is T as soon as one of its answers is trusted. So `schemes/poly.py` (the normal form) and every check
+that also answers VERIFIED stay T, although for the refutations listed under "Done since the first count" the
+normal form and the search no longer decide: the value at the witness comes from the expression as written. The
+line count does not show that; the list does.
 
 ## Trusted outside the package
 
@@ -82,7 +107,7 @@ the Lean planners (about 2,000 lines), the floating-point studies (about 620) an
 | `claims/` (37 JSON files) | derivation and conserved-quantity claim files, and `conserved/receipts/` | no: data and a measured receipt |
 | `theories/` (19 JSON files) | theory files and `receipts/` of real judge runs | no: data |
 | `data/` | evidence files rebuilt from primary sources by `tools/fetch_data.py` | no. The bounds and margins in them are assumptions, and every verdict that uses a file lists its caveats |
-| `tools/` | development scripts: `fetch_data.py`, `gen_claims.py`, `gen_conserved_claims.py`, `judge_receipt.py`, `measure_conserved.py`, `mutate.py`, `run_lean_tests.sh`, `vm.sh` | no. None is imported by the package or decides a verdict. The name collides with `physverify/tools/` only until the move |
+| `tools/` | development scripts: `fetch_data.py`, `gen_claims.py`, `gen_conserved_claims.py`, `judge_receipt.py`, `measure_conserved.py`, `mutate.py`, `run_lean_tests.sh`, `trust_count.py`, `vm.sh` | no. None is imported by the package or decides a verdict. The name collides with `physverify/tools/` only until the move |
 
 ## The table
 
@@ -92,16 +117,17 @@ domain, io, utils, kernel, services, cli.
 | file | function(s) | target | T/U | reason / re-checked by |
 |---|---|---|---|---|
 | `__main__.py` | `main`, (module level) | cli | U | entry point: loads, calls planner.plan then judge.judge, prints judge.render; exit code from report.verdict (a wrong exit-code map would misreport to a shell caller, not in the printed text) |
+| `__init__.py` | (module level) | services | U | empty package file |
 | `cellaverage.py` | `_fadd`, `_fscale`, `linear_form`, `functional`, `_combine`, `parse_spec` | io | T | spec reading: the update and the hypotheses as vectors on the polynomial coefficients (incl. the cell-average functional). No read-back; the REFUTED replay (cellaverage.py:_evaluate) uses the same parsed object, so a misreading gives a consistent verdict about another claim |
 | `cellaverage.py` | `solve`, `_dot` | utils | T | exact linear solve with polynomial right side; cellaverage.py:decide takes the weights mu_i and the 'inside the span' answer from it for VERIFIED (also limiter.py:positive_weights) |
-| `cellaverage.py` | `rank_independent` | utils | U | no caller in  or tests/ |
+| `cellaverage.py` | `rank_independent` | utils | U | no caller in physverify/ or tests/ |
 | `cellaverage.py` | `_point_solution` | utils | U | builds witness coefficients only; the datum is re-checked by cellaverage.py:_witness (through _evaluate) and, when called from limiter.py:_farkas_polys, by the test closures run in limiter.py:_search |
 | `cellaverage.py` | (module level) | kernel | T | status strings, CLAIMS, the reserved name lam (BENCH path is cli) |
 | `cellaverage.py` | `Unknown` | kernel | T | raised to withhold; caught in cellaverage.py:check_claim as UNKNOWN |
 | `cellaverage.py` | `decide` | kernel | T | VERIFIED: update = sum mu_i H_i identically and every mu_i >= 0 on [lo, hi] (schemes/univariate.py:nonneg_on); otherwise hands lam0 to the refuters |
-| `cellaverage.py` | `_outside_point` | kernel | T | chooses lam0 for the REFUTED witness; cellaverage.py:_witness does not test lo <= lam0 <= hi, so the range rests on this function (and, on the other path, on the counterexample x of schemes/univariate.py:nonneg_on) |
-| `cellaverage.py` | `_evaluate`, `_witness` | kernel | T | the replay: update and every hypothesis evaluated at the datum from the parsed spec; REFUTED only if every hypothesis is in [0, 1] and the update is outside. Does not check that lam0 is in the claimed range |
-| `cellaverage.py` | `_refute_negative`, `_refute_outside` | kernel | T | construct the datum (re-checked by cellaverage.py:_witness) but pass lam0 on unchecked and are called from decide; see the honest list |
+| `cellaverage.py` | `_outside_point` | services | U | chooses lam0 for the REFUTED witness; re-checked by cellaverage.py:_witness, which tests lo <= lam0 <= hi (also for the counterexample x of schemes/univariate.py:nonneg_on on the other path) and evaluates the datum |
+| `cellaverage.py` | `_evaluate`, `_witness` | kernel | T | the replay: lam0 in the claimed range [lo, hi] (outside: Unknown, 'witness not confirmed by replay'), update and every hypothesis evaluated at the datum from the parsed spec; REFUTED only if every hypothesis is in [0, 1] and the update is outside |
+| `cellaverage.py` | `_refute_negative`, `_refute_outside` | kernel | T | construct the datum and pass lam0 on; both are re-checked by cellaverage.py:_witness. Kept T for the reason text they print with REFUTED (the weight named in it is not re-checked) and because decide returns their answer |
 | `cellaverage.py` | `check_claim`, `check` | kernel | T | reads the claim's lam range, calls parse_spec and decide, returns the verdict dict |
 | `cellaverage.py` | `main` | cli | U | bench table printer |
 | `claimkinds.py` | (module level) | domain | T | KINDS: the one reading (gloss, quantifier, Lean meaning theorem, params) of every claim name, printed in the README table and counted by the paper; the quantifier TEXT is parsed by schemes/narrowing.py:cfl_quantifier to choose NECESSARY/SUFFICIENT in bench scoring |
@@ -116,9 +142,9 @@ domain, io, utils, kernel, services, cli.
 | `conserved.py` | `dims_ok` | services | U | fills Result.dims only; the `(Expr.dimOf ctx L).isSome` and `(Expr.dimOf ctx Q).isSome` conjuncts are in conserved.py:statement and proved by `decide` (PREFIX) |
 | `core.py` | (module level) | domain | T | status and guarantee strings (PROVEN, VALIDATED, STATISTICAL, REFUTED, EXCLUDED, ...) printed as the verdict and compared by judge.py:judge (policy.allowed, hit = EXCLUDED if STATISTICAL) |
 | `core.py` | `Candidate`, `Finding` | domain | T | record types; Finding carries status/claim/guarantee/assumptions to judge.py:render. Candidate content itself is untrusted input (only kind+args name an obligation; proof is re-checked) |
-| `defined.py` | `_add`, `_mul`, `_pow`, `_Undefined`, `_nf`, `_constant`, `as_written`, `denominator_nodes`, `denominators`, `why_undefined`, (module level) | utils | T | exact 'divides by identically zero' / 'which denominators are written' analysis; no claim knowledge. Trusted as a guard: schemes/__init__.py:undefined (spec not judged) and schemes/__init__.py:_on_the_domain (assumption line, demotion of REFUTED to UNKNOWN) rely on it; a missed denominator drops the assumption or lets an unchecked witness stand |
+| `defined.py` | `_add`, `_mul`, `_pow`, `_Undefined`, `_nf`, `_constant`, `as_written`, `denominator_nodes`, `denominators`, `why_undefined`, `monomial_in`, `not_decided`, (module level) | utils | T | exact 'divides by identically zero' / 'which denominators are written' analysis; no claim knowledge. Trusted as a guard: schemes/__init__.py:undefined (spec not judged) and schemes/__init__.py:_on_the_domain (assumption line, demotion of REFUTED to UNKNOWN) rely on it; a missed denominator drops the assumption or lets an unchecked witness stand |
 | `derivation.py` | `Claim`, `Result` | domain | T | Claim.index is the Lean variable layout every statement is serialized with (a wrong index is a statement about other variables); Result carries the verdict and the meaning text |
-| `derivation.py` | (module level) | domain | T | status strings, KIND, _ATOM (the syntax of a domain atom) and MEANING, the text printed as the verdict's detail; ASSUMPTIONS is defined but read nowhere in  (the serialization assumption is not printed with these verdicts); _WITNESS_VALUES belongs to find_witness (untrusted) |
+| `derivation.py` | (module level) | domain | T | status strings, KIND, _ATOM (the syntax of a domain atom) and MEANING, the text printed as the verdict's detail; ASSUMPTIONS is defined but read nowhere in physverify/ (the serialization assumption is not printed with these verdicts); _WITNESS_VALUES belongs to find_witness (untrusted) |
 | `derivation.py` | `load_claim` | io | T | parses the claim file into what the statement is written from; no read-back of the Lean statement against the file |
 | `derivation.py` | `_discontinuous` | io | U | can only withhold: an atom it wrongly lets through fails `DomainForm` (`as.all (Atom.ok n) = true`), which derivation.py:statement and conserved.py:statement put in every verified statement and which is proved by `decide` (derivation.py:witness_proof, conserved.py:PREFIX); a wrong rejection is Malformed. For variational/update/kernel files (variational.py:_check_domain) the statements carry no DomainForm: see the not-confident list |
 | `derivation.py` | `lean_ctx`, `lean_terms`, `statement` | kernel | T | write the Lean statement (L, D, the claimed equations, the dimension context) from the parsed claim: a wrong term is a true theorem about another claim |
@@ -152,7 +178,7 @@ domain, io, utils, kernel, services, cli.
 | `kernel.py` | `Kernel.verified_prefix`, `Kernel.dims_check` | services | U | proof text (re-checked by variational.py:judge and judge_file (statement from variational.py:statement / update_statement / kernel.py:Kernel.lean_statement, accepted only through lean_backend.py:check or check_batch)) and the Result.dims note; `ProgDims ctx prog = true` is in Kernel.lean_statement and proved by `decide` |
 | `kernel.py` | `Junk`, `_isqrt_q`, `qvalue`, `run` | services | U | exact evaluation for the planner's point search (only callers: tools/kernel.py:kernel_point_ok and kernel_refutation_point; tests); re-checked by variational.py:judge and judge_file (statement from variational.py:statement / update_statement / kernel.py:Kernel.lean_statement, accepted only through lean_backend.py:check or check_batch): Lean evaluates `exec prog` at the point itself |
 | `kernel_c.py` | `_names`, `c_expr`, `emit`, (module level) | io | T | C printer; no verdict reads it (callers: tests/test_kernel.py only), but the claim that the compiled step is the program Lean verified rests on it and on the C compiler. Nothing proves it; tests/test_kernel.py compares compiled C with kernel.py:run (exactly) and with run_float (bit for bit) |
-| `lean_backend.py` | `LeanResult`, `_env`, `_theorem`, `_run`, `_axioms`, `check`, `check_batch`, (module level) | io | T | runs Lean on judge statement + planner proof; trusted for: the deny-list _DENY, assembling the file (_theorem), reading exit code / error lines / the `#print axioms` report, attribution of errors to theorems in check_batch. A fault here accepts an unproved certificate |
+| `lean_backend.py` | `LeanResult`, `_env`, `_theorem`, `_run`, `_axioms`, `check`, `check_batch`, (module level) | io | T | runs Lean on judge statement + planner proof; trusted for: the deny-list _DENY, assembling the file (_theorem), reading exit code / error lines / the `#print axioms` report, attribution of errors to theorems in check_batch. A fault here accepts an unproved certificate. The deny-list refuses the command words too (a proof text that ends its block and goes on with `macro_rules`, `infixl`, `variable` changed a later statement of the batch in Lean before it did: see the honest list); a deny-list, so it refuses what we tried |
 | `lean_terms.py` | `index`, `ctx`, `real`, `expr`, `law`, `bound_hyps`, (module level) | kernel | T | serializes theory objects into the Lean statement (symbol -> index, dims context, rational literals, Bnd hypotheses); no read-back of the statement text. bound_hyps's second value (hypothesis names) is used by planners only |
 | `limiter.py` | `parse_spec`, `_on` | io | T | read degree, theta terms, extrema set, centre, and the claim's point set; no read-back |
 | `limiter.py` | (module level) | kernel | T | status strings, CLAIMS, K_MAX, TERMS, the cell [LO, HI], the DECIDE dispatch. LOWER_WITNESS is untrusted data: limiter.py:accuracy_constant recomputes its ratio exactly (abs_max_ratio) and certifies the matching bound (_moment_certificate) (BENCH is cli) |
@@ -213,32 +239,33 @@ domain, io, utils, kernel, services, cli.
 | `variational.py` | `update_dims_ok`, `dims_ok` | services | U | fill Result.dims only (variational.py:main does not print it); the statements carry `Expr.dimOf`, `UpdDims`, `ProgDims` conjuncts proved by `decide`. The [L_d] = [L]·T comparison exists only here and gates nothing |
 | `variational.py` | `main` | cli | U | entry point: prints the table from judge_file and guarantee |
 | `schemes/__init__.py` | `load` | io | T | reads the spec file (json); a misread spec is judged as read, no read-back |
-| `schemes/__init__.py` | `undefined`, `expressions`, `partial_domain`, `_on_the_domain` | kernel | T | partial-domain policy: decides which exact rows keep REFUTED and which assumption line (DENOMINATORS) every exact row and verdict carries; nothing downstream re-checks it |
-| `schemes/__init__.py` | `_run`, `check`, `_rows` | kernel | T | chooses which checkers run on which (possibly modified) spec and hands the rows to schemes/claims.py:judge; a wrong routing (e.g. the entropy_stability defaults put into the spec) gives a row about another spec |
+| `schemes/__init__.py` | `undefined`, `expressions`, `partial_domain`, `_denominators`, `_declared_positive`, `reached`, `witness_cfl`, `_at_zero_cfl`, `_on_the_domain` | kernel | T | partial-domain policy: decides which exact rows keep REFUTED, which for-all rows are UNKNOWN because a written denominator is 0 at a state the claim reaches, and which assumption line (DENOMINATORS) every exact row and verdict carries; nothing downstream re-checks it |
+| `schemes/__init__.py` | `_run`, `rows_of`, `check`, `_rows` | kernel | T | chooses which checkers run on which (possibly modified) spec and hands the rows to schemes/claims.py:judge; a wrong routing (e.g. the entropy_stability defaults put into the spec) gives a row about another spec |
 | `schemes/__init__.py` | `failed`, `render` | kernel | T | prints verdict, guarantee, statement, evidence and assumptions of every claim and row, and the FAILS headline / exit code |
 | `schemes/__init__.py` | (module level) | kernel | T | CLASS_ONLY routing table, DENOMINATORS text, PROVES_ITS_DENOMINATORS and WITNESS_WHERE_DEFINED (exemptions from the partial-domain downgrade), FAILURES |
 | `schemes/__main__.py` | `main`, (module level) | cli | U | entry point: prints schemes/__init__.py:render or the report as json unchanged; computes the exit code only |
 | `schemes/bench.py` | `through`, `conjunction` | kernel | T | map named-claim verdicts to the verdict of a reading (a conjunction of components); that reading verdict is what the bench tables print as VERIFIED/REFUTED and nothing re-checks it (arguable: bench scoring, not schemes.check) |
 | `schemes/bench.py` | `_spec`, `_key`, `run` | cli | T | bench runner, trusted for the bench tables only: builds the spec a bench component is judged on (file + override + named_claims, studies dropped) and keys the verdicts by (spec, override); a fault judges another spec than the reading names. No verdict of schemes/__init__.py:check passes through it |
 | `schemes/bench.py` | `score`, `components`, `validate`, `evaluate`, `_cell`, `render`, `main`, (module level) | cli | U | bench runner and table: scores a reading verdict against the expected truth and prints; a fault mis-scores a row (could hide a WRONG) but changes no verdict; not re-checked by package code |
-| `schemes/checks.py` | `result`, `NotLinear`, `NonlinearFlux`, (module level) | domain | T | the row record (result sets the exact guarantee label), status strings, EXACT / ENTROPY_EXACT labels, stencil names, the steady-step window tables and claim texts (STEADY_*), SEMI_DISCRETE and LEAN_STURM texts; (_VALUES, STEADY_PAIRS are search candidates and go with the kernel checks) |
-| `schemes/checks.py` | `is_exact_label` | domain | U | reads a recorded label; no caller in  (used by papers/scheme-claims/measure_lean.py for the stored measurement), so no verdict depends on it |
+| `schemes/checks.py` | `result`, `unconfirmed`, `NotLinear`, `NonlinearFlux`, (module level) | domain | T | the row record (result sets the exact guarantee label; unconfirmed is the UNKNOWN row of a witness the replay did not confirm), status strings, EXACT / ENTROPY_EXACT labels, stencil names, the steady-step window tables and claim texts (STEADY_*), SEMI_DISCRETE and LEAN_STURM texts; (_VALUES, STEADY_PAIRS are search candidates and go with the kernel checks) |
+| `schemes/checks.py` | `is_exact_label` | domain | U | reads a recorded label; no caller in physverify/ (used by papers/scheme-claims/measure_lean.py for the stored measurement), so no verdict depends on it |
 | `schemes/checks.py` | `_expr`, `pde_flux`, `numerical_flux` | io | T | spec strings to expressions with params substituted; every exact check works on what these return, no read-back in this slice |
 | `schemes/checks.py` | `_solve` | utils | U | exact linear solve (no knowledge of claims); every use re-checked: schemes/checks.py:certify_farkas (mu >= 0 and the identity rest == const r), schemes/limiters.py:farkas_in_nu (the identity `rest` must be 0, Bernstein coefficients of mu >= 0), schemes/checks.py:_vertices (membership of the point in every atom) |
 | `schemes/checks.py` | `update`, `stencil_of`, `_at_interface`, `entropy_pair`, `linear_coefficients`, `nu_coefficients`, `_cfl_atoms`, `_monotone_cfl_atoms` | kernel | T | the meaning of the spec: the update built from the flux, the stencil, the entropy pair (default for Burgers), the coefficients c_k(nu), the CFL region; verdicts are about these objects |
-| `schemes/checks.py` | `conservation`, `consistency`, `entropy_stability`, `_entropy_result`, `positivity_claim`, `positivity`, `monotonicity`, `steady_nonentropy_step`, `steady_nonentropy_step_semidiscrete` | kernel | T | exact checkers: return the VERIFIED/REFUTED row, its claim text and assumptions; the refuting points of conservation, entropy_stability and steady_nonentropy_step are searched and evaluated inside the same function |
+| `schemes/checks.py` | `conservation`, `consistency`, `entropy_stability`, `_entropy_result`, `positivity_claim`, `positivity`, `monotonicity`, `steady_nonentropy_step`, `steady_nonentropy_step_semidiscrete` | kernel | T | exact checkers: return the VERIFIED/REFUTED row, its claim text and assumptions. REFUTED of consistency, conservation, entropy_stability, positivity and monotonicity is built only after schemes/replay.py has confirmed the witness (compare, sum_change, unit_response, decrease; called here or through the glue row below), so their searches are U. Still T for every VERIFIED, for the claim's region and relation, and for steady_nonentropy_step, whose refuting step is found and checked on normal forms in the same function |
+| `schemes/checks.py` | `_completed`, `_diagonal_values`, `_entropy_production`, `_replay_decrease` | kernel | T | the glue between a check and schemes/replay.py: the expressions as the spec writes them (F(u, u) and f; Q = [psi] - [v] F from the entropy pair; the update and lam*|f'(u)|), the claim's region as conditions, and the comparison of the value the search reported with the replayed one. _completed gives the value 1 to a symbol the expressions write and the search left out (it cancelled in the normal form) |
 | `schemes/checks.py` | `telescoping`, `telescoping_wide`, `periodic_change`, `_key`, `_Split`, `sign_cells`, `_affine`, `_change_of_variables`, `certify_nonneg`, `_compose_affine`, `bernstein`, `_horner`, `_scaled`, `_linear`, `certify_farkas`, `_certify_in_lam`, `_certify_partial`, `steady_identities`, `semidiscrete_identities`, `_steps`, `_call`, `_window`, `_until_nonzero`, `steady_identities5`, `semidiscrete_identities4`, `_show_atom`, `_fmt` | kernel | T | identities, sign-cell decomposition and non-negativity certificates whose answer is the row's status (certify_farkas checks its own multipliers: p - sum mu_j a_j == const r >= 0 in the normal form, inside the function); _show_atom/_fmt print the witness |
-| `schemes/checks.py` | `_nonzero_point`, `_probe_cell`, `_decrease`, `_box`, `_vertices` | kernel | T | witness searches that also evaluate: the value returned (P.evaluate at the point, H before/after) is what REFUTED is built from, and membership in the CFL region (_box, _vertices) is not tested again by the caller |
-| `schemes/checks.py` | `_points` | kernel | T | candidate points; their values are evaluated by the caller, but schemes/__init__.py:_on_the_domain exempts consistency (WITNESS_WHERE_DEFINED) from the partial-domain downgrade because every coordinate _points yields is non-zero, and nothing checks that |
+| `schemes/checks.py` | `_nonzero_point`, `_probe_cell`, `_decrease`, `_box`, `_vertices`, `_changing_state`, `_entropy_producing_point` | services | U | witness searches on the normal form. re-checked by schemes/replay.py:compare (the point of consistency, through checks.py:_diagonal_values, every coordinate non-zero; the point of entropy_stability, through checks.py:_entropy_production, lam > 0 and the claimed bound on lam*|u|), schemes/replay.py:decrease (the pair of monotonicity, through checks.py:_replay_decrease: both states in the CFL region, both values from the update as written) and schemes/replay.py:sum_change (the periodic state of conservation) |
+| `schemes/checks.py` | `_points` | services | U | candidate points; the values are evaluated by the callers, which are searches now (_nonzero_point, _entropy_producing_point, identity.py:_witness). That every coordinate is non-zero, on which schemes/__init__.py exempts consistency (WITNESS_WHERE_DEFINED) from the partial-domain downgrade, is re-checked by schemes/replay.py:compare (`nonzero`) |
 | `schemes/claims.py` | `outcome`, `strength`, `bear`, `label`, `unmet_requirements`, `caveats`, `with_caveats`, `rests_on`, `validate`, `judge_one`, `judge` | kernel | T | the judge: named-claim verdict, guarantee label with caveats, assumption list |
 | `schemes/claims.py` | (module level) | kernel | T | the relation table CLAIMS (statement text, check, relation, premise, requires), GUARANTEE (exact/empirical per check id), _POLARITY, _LABEL: a wrong row gives a wrong verdict whose evidence line names the wrong rule |
 | `schemes/convergence.py` | (module level) | domain | T | status strings NOT_REFUTED, REFUTED_EMPIRICALLY, SUSPICIOUS, UNKNOWN and the EMPIRICAL guarantee label, used by schemes/__init__.py (FAILURES) and printed on rows; TOL, GRIDS, _F, _OPS, NORMS are study parameters (services) |
-| `schemes/convergence.py` | `ev`, `UndefinedState`, `_zero`, `unknown_row`, `evaluator`, `exact`, `_Neighbours`, `periodic`, `transmissive`, `_stencil`, `_grid`, `_errors`, `_rk4`, `_steps`, `combined`, `space`, `time`, `orders`, `verdict`, `table`, `_mol_ok`, `studies`, `_all_studies`, `_studies` | services | U | not re-checked; capped: its check ids (order/combined, order/space, order/time, order_l1/combined, order_linf/combined) are listed EMPIRICAL in schemes/claims.py:GUARANTEE, and schemes/claims.py:strength + schemes/claims.py:bear give such a check at most NOT_REFUTED / REFUTED_EMPIRICALLY on a named claim, and schemes/claims.py:unmet_requirements never counts it as a met requirement; evaluator, _steps, transmissive, UndefinedState, unknown_row are also used by entropy.py, shock.py and systems.py:run (riemann studies), all empirical |
+| `schemes/convergence.py` | `ev`, `UndefinedState`, `_zero`, `unknown_row`, `evaluator`, `exact`, `_Neighbours`, `periodic`, `transmissive`, `_stencil`, `_grid`, `_errors`, `_rk4`, `_steps`, `combined`, `space`, `time`, `orders`, `verdict`, `table`, `_mol_ok`, `studies`, `study_keys`, `_all_studies`, `_studies` | services | U | not re-checked; capped: its check ids (order/combined, order/space, order/time, order_l1/combined, order_linf/combined) are listed EMPIRICAL in schemes/claims.py:GUARANTEE, and schemes/claims.py:strength + schemes/claims.py:bear give such a check at most NOT_REFUTED / REFUTED_EMPIRICALLY on a named claim, and schemes/claims.py:unmet_requirements never counts it as a met requirement; evaluator, _steps, transmissive, UndefinedState, unknown_row are also used by entropy.py, shock.py and systems.py:run (riemann studies), all empirical |
 | `schemes/entropy.py` | `fan`, `run`, `verdict`, `study`, (module level) | services | U | not re-checked; capped: its check ids (entropy_rarefaction) are listed EMPIRICAL in schemes/claims.py:GUARANTEE, and schemes/claims.py:strength + schemes/claims.py:bear give such a check at most NOT_REFUTED / REFUTED_EMPIRICALLY on a named claim, and schemes/claims.py:unmet_requirements never counts it as a met requirement |
 | `schemes/exactlp.py` | `farkas` | utils | T | returns through schemes/exactlp.py:replay, except when there are no conditions: that branch decides 'target is a constant >= 0' itself (reachable from schemes/ssp_class.py:ssp_class with no families and no conditions) |
 | `schemes/exactlp.py` | `replay`, `holds`, `_dot` | utils | T | the re-checks themselves: replay is the Farkas identity behind VERIFIED of ssp_class and monotone_class; holds says a point is a method of the class before schemes/ssp_class.py:ssp_class refutes with it |
 | `schemes/exactlp.py` | `_pivot`, `_simplex`, `minimize`, `minimize_affine`, (module level) | utils | U | LP search; 'optimal, value >= 0' is only used to call exactlp.py:farkas, whose multipliers are re-checked by schemes/exactlp.py:replay; points are re-checked by schemes/exactlp.py:holds (schemes/ssp_class.py:ssp_class) or schemes/harten_class.py:_holds (schemes/harten_class.py:monotone_class) before a counterexample is built from them; 'infeasible' gives UNKNOWN in both callers |
-| `schemes/fixedjump.py` | `windows`, `_identities`, `_replay`, `_coefficients`, `lax_shock`, `stationary_rh_violation`, `stationary_shock_rh_violation`, `_search`, (module level) | kernel | T | exact refutation by a frozen jump: _identities (normal forms in lam) carry 'at every dt/dx'; _replay evaluates the same normal form H at a few lam, so it is a second look at two lam values, not an independent check; lax_shock certifies convexity (Bernstein); candidates are generated inside _search |
+| `schemes/fixedjump.py` | `windows`, `_identities`, `_replay`, `_coefficients`, `lax_shock`, `stationary_rh_violation`, `stationary_shock_rh_violation`, `_search`, (module level) | kernel | T | exact refutation by a frozen jump: _identities (normal forms in lam) carry 'at every dt/dx', and nothing replays that universal part; _replay evaluates the update and the flux as the spec writes them (schemes/replay.py:value, compare) at every window, at the study's dt/dx and two more, and f(uL) != f(uR), f'(uL) > f'(uR): an evaluator independent of the normal form, at a few dt/dx. A pair where the update as written has no value is passed over; a value that is not the centre value gives UNKNOWN. lax_shock certifies convexity (Bernstein); candidates are generated inside _search |
 | `schemes/harten.py` | (module level) | kernel | T | FAMILIES (the lines phi, xi are read on), OWN_ZERO, UP_ZERO (points of the difference-zero identities), PV, QV |
 | `schemes/harten.py` | `OutOfScope` | kernel | T | exception -> UNKNOWN (subclass of poly.Undecided; caught in limiters.tvd_harten) |
 | `schemes/harten.py` | `_lin2`, `_lam_parts`, `_split_key`, `_sign`, `_rational`, `_cells`, `_homogeneous`, `interface_cells`, `_ev2`, `at_point`, `decompose`, `in_nu`, `_on_line`, `_bound`, `_roots_in`, `_rational_roots`, `_extremes`, `ranges`, `decide`, `_zero`, `conditions`, `certify` | kernel | T | Harten's form with general C, D: limiters.tvd_harten returns VERIFIED on certify()['verified'] alone when the sign-cell certificate fails; the cells, the ranges of phi/xi (a too-small range is unsound) and the corner decisions are all decided here with no replay in Python (Lean replays only under --lean, through lean_cert.harten_obligations, which re-runs certify) |
@@ -246,14 +273,15 @@ domain, io, utils, kernel, services, cli.
 | `schemes/harten.py` | `_show` | kernel | T | polynomial text in the certificate and in tvd_harten's detail (rendering) |
 | `schemes/harten.py` | `_lam1` | services | U | a hint for the Lean proof only (witness field lam1, read by lean_planner.harten_proof); a wrong value makes Lean reject the proof (lean_backend.py:check_batch, called from schemes/lean_cert.py:certify), and the verdict keeps its exact-Python label |
 | `schemes/harten_class.py` | (module level) | kernel | T | LEAN_MONOTONE/LEAN_LIMITER (theorem names printed in the detail), RELS, BOUNDS (variable order shared with lean_cert.class_statement), INF; MONO_DATA is candidate data only (evaluated exactly by monotone_counterexample) |
-| `schemes/harten_class.py` | `_mono_name`, `_lin`, `_degree`, `products`, `_value`, `_holds`, `monotone_targets`, `cons_step`, `total_variation`, `monotone_counterexample`, `monotone_class` | kernel | T | monotone_class decides tvd_monotone_class: products/_lin build the rows the Farkas identity is checked against (a wrong product row = unsound VERIFIED), monotone_targets are the theorem's hypotheses, _holds/_value test the LP point against K with true products, monotone_counterexample/cons_step/total_variation compute the TV rise that gives REFUTED (no separate replay on the verdict path) |
+| `schemes/harten_class.py` | `_mono_name`, `_lin`, `_degree`, `products`, `_value`, `_holds`, `monotone_targets`, `cons_step`, `total_variation`, `monotone_class` | kernel | T | monotone_class decides tvd_monotone_class: products/_lin build the rows the Farkas identity is checked against (a wrong product row = unsound VERIFIED), monotone_targets are the theorem's hypotheses, _holds/_value test the LP point against K with true products; REFUTED is built after replay_counterexample has recomputed the step from the reported fields (cons_step, total_variation are its arithmetic) |
 | `schemes/harten_class.py` | `_show`, `_monotone_claim`, `_limiter_claim`, `show_interval`, `_show_bound` | kernel | T | text printed with the verdict: the claim line (_monotone_claim, _limiter_claim) and the labels of certificate rows / detail (stay with their callers monotone_class, limiter_class) |
-| `schemes/harten_class.py` | `intersect`, `_cauchy`, `nonneg_on`, `_no_root`, `_univariate`, `_ev_bound`, `limiter_targets`, `_covered`, `_admissible`, `_clip`, `ratio`, `lim_step`, `limiter_counterexample`, `limiter_class` | kernel | T | limiter_class decides tvd_limiter_class: cover of each region (_covered, intersect), each target as a polynomial >= 0 by Sturm + Cauchy bound (nonneg_on -> univariate.nonneg_on), class non-empty; REFUTED by limiter_counterexample's own exact step (lim_step, ratio, total_variation) with admissibility by _admissible. Nothing re-checks these |
+| `schemes/harten_class.py` | `intersect`, `_cauchy`, `nonneg_on`, `_no_root`, `_univariate`, `_ev_bound`, `limiter_targets`, `_covered`, `_admissible`, `_clip`, `ratio`, `lim_step`, `limiter_class` | kernel | T | limiter_class decides tvd_limiter_class: cover of each region (_covered, intersect), each target as a polynomial >= 0 by Sturm + Cauchy bound (nonneg_on -> univariate.nonneg_on), class non-empty; REFUTED after replay_counterexample (lim_step, ratio, total_variation, _admissible are its arithmetic). Nothing re-checks the VERIFIED side |
 | `schemes/harten_class.py` | `parse_condition`, `parse_interval`, `parse_bound`, `parse_pieces` | kernel | T | read the class conditions and pieces from spec strings into polynomials (through expr.py:parse and kernel algebra); no read-back for the exact-Python verdict: a misread K gives a true verdict about another class. schemes/lean_cert.py:class_layout calls the same parse_condition, so the Lean class statement is not an independent reading. parse_pieces also decides 'denominator positive on its piece' (nonneg_on, _no_root) |
-| `schemes/harten_class.py` | `replay_farkas`, `replay_counterexample` | kernel | U | independent re-checkers of a reported certificate / counterexample, but NOT called on any verdict path today: only tests/test_harten_class.py calls them (grep). The replay the detail text refers to ("replayed exactly") is schemes/exactlp.py:replay inside exactlp.farkas. Phase 2: kernel/ if wired in before result(), else a test helper |
-| `schemes/harten_class.py` | `_points_at_lam`, `_interior_point`, `_designs`, `_increments_data` | services | U | candidate points/data only. _points_at_lam: every point is re-checked by schemes/harten_class.py:monotone_class (`all(_holds(q, r, x)...)` and `_value(p, x) >= 0` filter) and then by harten_class.py:monotone_counterexample (exact TV). _interior_point/_designs/_increments_data: re-checked by harten_class.py:limiter_counterexample (admissibility of every phi value via _admissible, then lim_step + total_variation in Fractions) |
-| `schemes/identity.py` | `rational`, `reduced`, `_block`, `_stated`, `_defined`, `_at`, `_sub`, `_mul`, `_sides`, `_at_u`, `_domain`, `_inside`, `_written_denominators`, `_cmul`, `_cpow`, `_ceval`, `_amplification`, `stated_identity`, (module level) | kernel | T | builds LHS - RHS of the stated identity from the spec and decides it by the normal form (VERIFIED) or an exact point (REFUTED); the claim text and assumptions come from here |
-| `schemes/identity.py` | `_witness` | kernel | T | search and evaluation in one function: returns the point and the value N/Dn that stated_identity prints as REFUTED; domain membership and non-zero written denominators are tested here only |
+| `schemes/harten_class.py` | `replay_counterexample`, `_reproduced`, `_limiter_unconfirmed` | kernel | T | the replay of a class counterexample, on the verdict path of monotone_class and limiter_class: from the reported fields alone, the flux slopes within the reported bounds (monotone), every phi value within K at its ratio and nu in [0, nu_max] (limiter), the step and both total variations recomputed in Fractions, the rise strict. It shares cons_step, lim_step, total_variation and _admissible with the generators: a second pass through the same arithmetic from the printed witness, not a second evaluator. A counterexample it cannot read counts as not reproduced |
+| `schemes/harten_class.py` | `replay_farkas` | kernel | U | an independent re-check of a reported Farkas certificate, NOT called on any verdict path: only tests/test_harten_class.py calls it. The replay the detail text refers to ("replayed exactly") is schemes/exactlp.py:replay inside exactlp.farkas. Phase 2: kernel/ if wired in before result(), else a test helper |
+| `schemes/harten_class.py` | `_points_at_lam`, `_interior_point`, `_designs`, `_increments_data`, `monotone_counterexample`, `limiter_counterexample` | services | U | candidate points/data and the counterexample built from them; the two *_counterexample generators are re-checked by schemes/harten_class.py:replay_counterexample before REFUTED. _points_at_lam: every point is re-checked by schemes/harten_class.py:monotone_class (`all(_holds(q, r, x)...)` and `_value(p, x) >= 0` filter) and then by harten_class.py:monotone_counterexample (exact TV). _interior_point/_designs/_increments_data: re-checked by harten_class.py:limiter_counterexample (admissibility of every phi value via _admissible, then lim_step + total_variation in Fractions) |
+| `schemes/identity.py` | `rational`, `reduced`, `_block`, `_stated`, `_defined`, `_at`, `_sub`, `_mul`, `_sides`, `_at_u`, `_domain`, `_inside`, `_written_denominators`, `_cmul`, `_cpow`, `_ceval`, `_amplification`, `_domain_as_written`, `stated_identity`, (module level) | kernel | T | builds LHS - RHS of the stated identity from the spec and decides it by the normal form (VERIFIED) or an exact point (REFUTED); the claim text and assumptions come from here. For the three real forms REFUTED is built after schemes/replay.py:compare has evaluated LHS and RHS as written at the point, inside the stated domain (_domain_as_written) and with lam > 0. The amplification form is not replayed: its witness is a complex point of the unit circle, evaluated by _ceval on the normal form |
+| `schemes/identity.py` | `_witness` | services | U | search for a point of the domain where N/Dn != 0, on the normal form; re-checked by schemes/replay.py:compare in identity.py:stated_identity (both sides as written: a written denominator that is 0 at the point is a failed replay) |
 | `schemes/lean_cert.py` | (module level) | kernel | T | LEAN, LEAN_CELLS (the guarantee labels), SCOPE/CELL_SCOPE/REF_SCOPE/CLASS_SCOPE (which rows may be upgraded), HARTEN_FORM_CLAIMS (which claims the TVD theorem reaches), CELL_GOALS, SLOTS/IFACE (variable naming of statements), PREAMBLE |
 | `schemes/lean_cert.py` | `Unsupported` | kernel | T | raised when a statement cannot be written faithfully; certify records "not stated" and does not upgrade |
 | `schemes/lean_cert.py` | `rat`, `real`, `_nonzero`, `poly_lean` | kernel | T | serialisers of expressions/polynomials into Lean text: the statement Lean proves is what they write (a wrong node = "proven (Lean)" on another statement). _nonzero is the guard against Lean's x/0 = 0. No read-back of the expression body (lean_readback covers only the positivity head) |
@@ -262,69 +290,73 @@ domain, io, utils, kernel, services, cli.
 | `schemes/lean_cert.py` | `_harten_form`, `check_guarantee`, `certify`, `verdict_label`, `lean_carrier`, `relabel_claims` | kernel | T | decide the guarantee label: certify upgrades a row only if every theorem behind it is accepted by lean_backend.check_batch (and, for positivity, the read-back agrees), sets lean_claims/cells_guarantee and overwrites the positivity claim text with the read-back bounds; relabel_claims/lean_carrier/verdict_label/check_guarantee carry row labels to named-claim verdicts |
 | `schemes/lean_planner.py` | (module level), `_first`, `_r`, `_intro_binders`, `_vec`, `_args`, `sqrt_proof`, `_phi`, `proof`, `_farkas_term`, `_mu_proof`, `_nu_pieces`, `cell_proof`, `class_rows`, `class_combination`, `class_proof`, `_sqrt_terms`, `_cone_point`, `_combination`, `_pw`, `_nu_poly`, `_nu_nonneg`, `_Harten`, `harten_proof`, `_indent`, `refutation_proof`, `_n_identities` | services | U | tactic text only. re-checked by lean_backend.py:check_batch (sanitizer _DENY, Lean kernel, axiom report), called from schemes/lean_cert.py:certify, which upgrades a label only when `all(results[n].ok ...)`; a wrong or failing proof leaves status and the exact-Python label unchanged (certify: `if not ok: continue`). A planner exception of type KeyError/ValueError/Unsupported/NotLinear/Undecided becomes "not stated"; any other exception aborts the run (no verdict) |
 | `schemes/lean_readback.py` | (module level), `Unreadable`, `_rational`, `_balanced`, `_implications`, `_scaled_lam`, `positivity`, `positivity_claimed`, `positivity_disagreement`, `positivity_line` | kernel | T | read-back of ONE statement family, positivity (`∀ lam, 0 < lam → LO ≤ (A*lam) → (A*lam) ≤ HI → NonnegComb (fun w => H)` or its negation): recovers lam > 0, A, LO, HI, negation, the conclusion's predicate; not the update H. Sole caller schemes/lean_cert.py:certify. A wrong "agrees" falls back on trusting positivity_statement; a wrong "disagrees" only withholds; but certify then prints the claim line and the read_back line from its output (checks.positivity_claim(said lo, hi), positivity_line), so its reading is printed against the verdict. positivity_claimed reads the spec through checks.pde_flux and limiters.evaluate (kernel) |
-| `schemes/limiters.py` | `feasible` | utils | T | exact phase-1 simplex. Trusted only through limiters.lower_dimensional (identity replayed, sign of mu not): a negative mu could prune a full-dimensional cell. Its other callers re-check: limiters.farkas_in_nu (uses only the support; multipliers re-solved by checks._solve, Bernstein signs and identity replayed in farkas_in_nu), limiters.span (identity re-checked; feeds only the overlap self-check), limiters.cone_interior -> limiters._decreasing_pair (`inside`), lean_planner._combination (replayed there, then Lean) |
+| `schemes/limiters.py` | `feasible` | utils | U | exact phase-1 simplex; every caller re-checks its answer: limiters.py:lower_dimensional (every multiplier >= 0 and the identity in the normal form), limiters.farkas_in_nu (uses only the support; multipliers re-solved by checks._solve, Bernstein signs and identity replayed there), limiters.span (identity re-checked; feeds only the overlap self-check), limiters.cone_interior -> limiters._decreasing_pair (`inside`), lean_planner._combination (replayed there, then Lean) |
 | `schemes/limiters.py` | `_interior` | utils | U | random integer point search; in limiters.lower_dimensional a hit only keeps the cell (never prunes) and a miss falls through to the certified path; in limiters.cone_interior the point is re-checked by schemes/limiters.py:_decreasing_pair (`inside`: every atom > 0 at u and v, poly.evaluate) |
 | `schemes/limiters.py` | `cone_interior` | utils | U | interior-point search (integers, then LP); re-checked by schemes/limiters.py:_decreasing_pair (`inside`, exact, before the pair is returned) |
-| `schemes/limiters.py` | `_coeffs` | utils | U | dead code: no caller in , tests/, tools/ or papers/ (phase 2: delete) |
+| `schemes/limiters.py` | `_coeffs` | utils | U | dead code: no caller in physverify/, tests/, tools/ or papers/ (phase 2: delete) |
 | `schemes/limiters.py` | (module level) | kernel | T | MAX_CELLS, MAX_DEPTH_NU bound the search (past them UNKNOWN); COVER and HARTEN are assumption texts printed with VERIFIED rows; DATA, PLACEMENTS, MONO_NUS, DIFFS are candidate/display data used inline by kernel checkers |
 | `schemes/limiters.py` | `TooMany` | kernel | T | the exception that turns an oversized cell enumeration into UNKNOWN (caught as poly.Undecided by every checker here) |
 | `schemes/limiters.py` | `_hook`, `normal`, `_atoms`, `_lin_vectors`, `_cells`, `cells` | kernel | T | the sign-cell decomposition every all-states verdict of this file quantifies over (tvd_harten, truncation_branches, monotonicity_wide VERIFIED; truncation_smooth_data REFUTED): a wrong cell polynomial or a lost cell is a wrong verdict; lean_cert._tvd_goals/_monotone_goals re-derive the cells with this same code, so Lean does not catch it |
-| `schemes/limiters.py` | `lower_dimensional` | kernel | T | decides which cells are dropped from the cover; it replays the identity -a_j = sum (mu_i/mu_j) a_i in the normal form but does NOT check mu_i/mu_j >= 0, so it also trusts the sign of limiters.feasible's answer |
+| `schemes/limiters.py` | `lower_dimensional` | kernel | T | decides which cells are dropped from the cover: tests that every multiplier of limiters.feasible's answer is >= 0 and replays the identity -a_j = sum (mu_i/mu_j) a_i in the normal form, so the simplex is not trusted; a wrong True here still drops a cell |
 | `schemes/limiters.py` | `lsubst`, `_solve_hyperplanes`, `_agree`, `span` | kernel | T | the overlap self-check of _cells (two cells must agree where they meet): False raises Undecided (UNKNOWN), True/None change nothing, so a fault here cannot by itself make a verdict wrong; kept in kernel because _cells calls it and it is the only detector of a wrong split (arguable: could be U) |
 | `schemes/limiters.py` | `_show`, `cell_counts` | kernel | T | text of the cells and counts printed in the witness and detail of exact rows (rendering; no decision) |
 | `schemes/limiters.py` | `_advection`, `_in_nu`, `_nu_parts`, `_poly_nu` | kernel | T | read a from f = a*u and rewrite lam as nu/a: every nu-range verdict here and in the callers (linear._box_data via _step, ssp, shockspeed, lean_cert, harten.certify) depends on them |
 | `schemes/limiters.py` | `farkas_in_nu` | kernel | T | certificate p >= 0 on a cell for all nu in [lo, hi]: LP support search (feasible), solve (checks._solve), Bernstein sign test and replay of the identity all in this one function; VERIFIED of _tvd_cells and monotonicity_wide rests on it |
 | `schemes/limiters.py` | `_tvd_range`, `tvd_claim`, `harten_assumption` | kernel | T | read claims.tvd_cfl and write the claim and assumption text the TVD verdicts are printed against (also used by linear.tvd_linear, ssp, shockspeed, lean_cert) |
 | `schemes/limiters.py` | `tvd_harten`, `_tvd_cells` | kernel | T | VERIFIED tvd_harten (SUFFICIENT row for tvd_under_cfl and the max principle) from either certificate; nothing re-checks it unless --lean is run, and a rejected Lean proof leaves the verdict standing |
-| `schemes/limiters.py` | `evaluate`, `_apply`, `_step`, `total_variation` | kernel | T | the witness replay itself: Fraction evaluation of the scheme's own expression and TV; used for REFUTED by tv_increase, max_principle_violation, _decreasing_pair, linear._box_data, ssp.rk_stages/ssp_violation, and by lean_readback |
-| `schemes/limiters.py` | `tv_increase`, `max_principle_violation` | kernel | T | REFUTED when the exact step of a candidate raises TV / leaves the stencil range; the loop over candidates and the exact comparison are in the one function; the nu list is built inside from the claimed range |
+| `schemes/limiters.py` | `evaluate` | kernel | T | schemes/replay.py:evaluate, with a node outside the fragment raised as poly.Undecided; the evaluator of limiters._decreasing_pair (the replay of a monotonicity_wide refutation) and of lean_readback |
+| `schemes/limiters.py` | `_step`, `total_variation`, `_tv_search`, `_range_search` | services | U | the step and the loops of the searches (also ssp.rk_stages and the displayed box data of linear._box_data); re-checked by schemes/replay.py:advection_step (nu in the claimed range, dt/dx > 0, the step from the update as written), with the TV rise resp. the stencil range tested on the replayed step in tv_increase and max_principle_violation |
+| `schemes/limiters.py` | `tv_increase`, `max_principle_violation` | kernel | T | read the claimed range, call the search (_tv_search, _range_search), hand its state and nu to schemes/replay.py:advection_step and compare on the replayed step: TV(u^{n+1}) > TV(u^n), resp. u_i^{n+1} outside the range of its stencil as the update writes it (a superset of the normal form's stencil); REFUTED only then |
 | `schemes/limiters.py` | `_linear_on_cell`, `branch_table`, `_p_smooth`, `smooth_claim`, `truncation_branches` | kernel | T | per-cell truncation order (linear.truncation_terms) and the VERIFIED verdict of truncation_branches, with its claim text |
 | `schemes/limiters.py` | `_sign_near_zero`, `_lowest`, `truncation_smooth_data` | kernel | T | REFUTED truncation_smooth_data: cell membership of the stencil for small dx, tau as an exact Laurent polynomial, non-zero coefficient at a rational nu; data/placement candidates and the evaluation are in one function |
 | `schemes/limiters.py` | `mono_claim`, `nonneg_in_nu`, `monotonicity_wide` | kernel | T | five-point monotonicity both ways and its claim text; nonneg_in_nu is the Bernstein certificate (no separate replay: Bernstein coefficients >= 0 is the decision) |
 | `schemes/limiters.py` | `_decreasing_pair` | kernel | T | the replay of a monotonicity refutation: both states strictly inside the cell and H(u) > H(v) from the scheme's own expression (limiters.evaluate); monotonicity_wide returns REFUTED on its answer without further check |
-| `schemes/limiters.py` | `_candidates` | services | U | periodic integer data to try; every candidate is stepped and compared exactly before REFUTED: schemes/limiters.py:tv_increase and max_principle_violation (through limiters._step, total_variation), schemes/ssp.py:ssp_violation |
+| `schemes/limiters.py` | `_candidates` | services | U | periodic integer data to try; the candidate a search returns is stepped again by schemes/replay.py before REFUTED (tv_increase, max_principle_violation, schemes/ssp.py:ssp_violation) |
 | `schemes/limiters.py` | `on_cell`, `_named`, `_slopes`, `_known` | services | U | labels in the witness's branch table only (slope names, 'Lax-Wendroff'); not re-checked, display: branch_table keys its rows by the cell polynomial as well, so a wrong label cannot merge different branches, and an exception here is Undecided -> UNKNOWN in schemes/limiters.py:truncation_branches |
 | `schemes/linear.py` | (module level) | kernel | T | OFFSET, MAX_EXTRA, MAX_BOXES, SMALL_NU, Z_TRIES (budgets and trial points used inline), SMOOTH_PROBLEMS (scope of lax_richtmyer_scope) |
 | `schemes/linear.py` | `coefficients`, `truncation_terms`, `truncation_order` | kernel | T | c_k(nu) of a linear scheme and the exact truncation order, VERIFIED and REFUTED (consistent_order_p); also the per-branch orders of limiters.branch_table |
 | `schemes/linear.py` | `_show_coefficients`, `_kind` | kernel | T | witness text only (coefficients, 'diffusive/dispersive'); rendering inside exact rows |
-| `schemes/linear.py` | `_chebyshev`, `amplification_squared`, `_grid`, `_divide_z`, `_bernstein_fixed`, `tensor_bernstein`, `_value`, `_certify_box`, `_strip`, `von_neumann`, `von_neumann_small_cfl` | kernel | T | 1 - /g/^2 as a polynomial, the tensor Bernstein certificate over boxes (VERIFIED) and the exact value at a rational (nu, z) (REFUTED); trial points are generated inline and evaluated by _value on the unstripped polynomial |
+| `schemes/linear.py` | `_chebyshev`, `amplification_squared`, `_grid`, `_divide_z`, `_bernstein_fixed`, `tensor_bernstein`, `_certify_box`, `_strip`, `_growth`, `von_neumann`, `von_neumann_small_cfl` | kernel | T | 1 - /g/^2 as a polynomial and the tensor Bernstein certificate over boxes (VERIFIED). REFUTED of von_neumann: nu in the claimed range, cos(theta) in [-1, 1] and |g|^2 > 1 by schemes/replay.py:amplification_squared (through _growth), which takes the c_k from the update's response to unit data, not from the normal form. REFUTED of von_neumann_small_cfl is not a point: the three spot values and z0 are replayed the same way, and 'for every nu in (0, nu1]' rests on the q_k read off the normal form in this function |
+| `schemes/linear.py` | `_value` | services | U | the value of the normal-form grid at a rational (nu, z); re-checked by schemes/replay.py:amplification_squared through linear.py:_growth, which compares it with the replayed |g|^2 |
 | `schemes/linear.py` | `lax_richtmyer_scope` | kernel | T | exact precondition row: the claims.py rows for converges_order_p require it VERIFIED, so a wrong VERIFIED lets consistency + stability count as convergence |
-| `schemes/linear.py` | `_tvd_setup`, `negative_coefficient`, `tvd_linear`, `max_principle_linear` | kernel | T | c_k(nu) >= 0 on the range decides TVD and the max principle for linear schemes both ways; VERIFIED rests on checks.bernstein / univariate.nonneg_on; REFUTED of max_principle_linear rests on univariate's counterexample x without re-testing x in [lo, hi] or c_k(x) < 0 |
-| `schemes/linear.py` | `_box_data` | kernel | T | the replay for tvd_linear REFUTED: one exact step of the spec's own update on the box data (limiters._step), cross-checked against the c_k, TV before and after |
+| `schemes/linear.py` | `_tvd_setup`, `negative_coefficient`, `tvd_linear`, `max_principle_linear` | kernel | T | c_k(nu) >= 0 on the range decides TVD and the max principle for linear schemes both ways; VERIFIED rests on checks.bernstein / univariate.nonneg_on. REFUTED: univariate's counterexample nu is tested in [lo, hi] (schemes/replay.py:in_range); max_principle_linear then takes c_k(nu) < 0 from schemes/replay.py:unit_response (the update as written on the unit data), tvd_linear the TV rise from schemes/replay.py:scalar_step on the box data |
+| `schemes/linear.py` | `_box_data` | services | U | the box data stepped once and cross-checked against the c_k, for display; re-checked by schemes/replay.py:scalar_step in linear.py:tvd_linear (the state after the step, TV before and after) |
 | `schemes/linear.py` | `_sample_nus` | services | U | rational nu at which to print a non-zero value; the value is computed exactly in schemes/linear.py:truncation_order (poly.evaluate) and the order itself comes from the normal forms, not from the sample; an empty or wrong list gives UNKNOWN or a crash |
 | `schemes/narrowing.py` | `cfl_quantifier`, `quantifiers`, `relation`, `sentence_verdict`, `for_reading`, (module level) | kernel | T | turns the verdict on a narrowed instance into the verdict printed for the sentence (NECESSARY/SUFFICIENT by the quantifier); a wrong polarity prints VERIFIED/REFUTED for a sentence that only has an instance verdict; not re-checked (used by the benchmark runners outside the package, not by schemes.check) |
-| `schemes/poly.py` | `Undecided`, `_Atom`, `_key`, `_mono`, `const`, `var`, `add`, `scale`, `_mono_mul`, `_add_into`, `mul`, `power`, `inverse`, `_obviously_nonneg`, `_exact_sqrt`, `sqrt`, `from_expr`, `_from_expr`, `subst`, `evaluate`, `variables`, `divide_difference`, `derivative`, `nonneg_by_form`, `positive_by_form`, `show`, (module level) | utils | T | the normal form every exact check decides with: 'normalises to 0' is VERIFIED (schemes/checks.py:consistency), evaluate gives the value at a refuting point, nonneg_by_form is a certificate (schemes/checks.py:certify_nonneg); show feeds witness text and one assumption test ('sqrt' in the shown F(u,u), schemes/checks.py:consistency) |
+| `schemes/poly.py` | `Undecided`, `_Atom`, `_key`, `_mono`, `const`, `var`, `add`, `scale`, `_mono_mul`, `_add_into`, `mul`, `power`, `inverse`, `_obviously_nonneg`, `_exact_sqrt`, `sqrt`, `from_expr`, `_from_expr`, `subst`, `evaluate`, `variables`, `divide_difference`, `derivative`, `nonneg_by_form`, `positive_by_form`, `show`, (module level) | utils | T | the normal form every exact check decides with: 'normalises to 0' is VERIFIED (schemes/checks.py:consistency), evaluate gives the value at a refuting point, nonneg_by_form is a certificate (schemes/checks.py:certify_nonneg); show feeds witness text and one assumption test ('sqrt' in the shown F(u,u), schemes/checks.py:consistency). For the refutations that go through schemes/replay.py the value at the witness is recomputed from the expression as written, so the normal form is not trusted for them; it is for every VERIFIED and for the refutations not replayed (see the honest list) |
+| `schemes/replay.py` | `Failed`, `OutsideFragment`, `evaluate`, `_apply`, `value`, `require`, `in_range`, `agree`, `inside`, `compare`, `decrease`, `step`, `scalar_step`, `total_variation`, `rk_step`, `sum_change`, `speed`, `advection_step`, `unit_response`, `amplification_squared`, `recovered_diagonal`, (module level) | kernel | T | the replay of a refuting witness: the one exact evaluator of an expression as written (Fraction only; a division by zero, an irrational square root, a missing symbol or a node outside the fragment is a failed replay), the region test, the strict comparison, one periodic step, one Runge-Kutta step, the response to unit data and |g|^2 from it, and the diagonal of the flux an update telescopes to. Imports nothing of the package (tests/test_replay.py). Trusted with CPython's Fraction; tested by mutating the searches (tests/test_replay.py), not proven |
 | `schemes/shock.py` | `rh_speed`, `crossing`, `run`, `tol`, `verdict`, `study`, (module level) | services | U | not re-checked; capped: its check ids (shock_speed) are listed EMPIRICAL in schemes/claims.py:GUARANTEE, and schemes/claims.py:strength + schemes/claims.py:bear give such a check at most NOT_REFUTED / REFUTED_EMPIRICALLY on a named claim, and schemes/claims.py:unmet_requirements never counts it as a met requirement; rh_speed is exact but only shock.py:study calls it |
 | `schemes/shockspeed.py` | `_state_free`, `_lipschitz`, `flux_lipschitz`, `_cases`, `shock_scope_monotone`, `shock_scope_tvd`, (module level) | kernel | T | exact preconditions (VERIFIED rows) that the SUFFICIENT rows of correct_shock_speed and limit_is_weak_solution require (schemes/claims.py:unmet_requirements); a wrong VERIFIED lets those rows fire |
 | `schemes/ssp.py` | `_simplest_between`, `_simplest_above` | utils | T | Stern-Brocot helper, no knowledge of claims; caller schemes/ssp.py:first_sign_change checks only g(q) = 0, not that q lies in the isolating interval, so a wrong q could give a wrong exact C (ssp_coefficient) |
 | `schemes/ssp.py` | (module level) | kernel | T | METHODS (what a method name means: the named tableaux/Shu-Osher arrays the claim is decided for), LEAN/LEAN_INSTANCE (theorem names in the detail), PROPERTIES, FE_KEY, _FE_MEANING and _LINEAR_EQ (assumption text), EPS |
 | `schemes/ssp.py` | `Unsupported` | kernel | T | exception turned into UNKNOWN by ssp/_config/ssp_coefficient |
 | `schemes/ssp.py` | `_fr`, `butcher_K`, `shu_osher_K`, `method_K` | kernel | T | read the claim's method (name, Butcher or Shu-Osher arrays) into K; no read-back. shu_osher_K is also the round-trip inside shu_osher_certificate. (io/ if phase 2 puts every spec reader there: see Arguable) |
-| `schemes/ssp.py` | `shu_osher_ratio`, `shu_osher_certificate` | kernel | T | the certificate checker of the lower bound: at r, v(r), P(r) >= 0, the form is admissible with ratio >= r and converts back to K. Checks are `assert`s (vanish under python -O) |
-| `schemes/ssp.py` | `_mm`, `am_polys`, `am_at`, `_entries`, `first_sign_change`, `_exact_root`, `coefficient` | kernel | T | C exactly. For the check `ssp` only r matters and it is re-checked by shu_osher_certificate; but ssp_class.py:ssp_coefficient compares C/lo/hi directly (upper end and exactness rest on Sturm isolation in first_sign_change/_exact_root, nothing replays them), so trusted. coefficient attaches class_witness(K, hi) without requiring it to be non-None |
+| `schemes/ssp.py` | `shu_osher_ratio`, `shu_osher_certificate` | kernel | T | the certificate checker of the lower bound: at r, v(r), P(r) >= 0, the form is admissible with ratio >= r and converts back to K. The three checks raise explicitly (python -O does not remove them; tests/test_replay.py runs them under -O) |
+| `schemes/ssp.py` | `_mm`, `am_polys`, `am_at`, `_entries`, `first_sign_change`, `_exact_root`, `coefficient` | kernel | T | C exactly. For the check `ssp` only r matters and it is re-checked by shu_osher_certificate; but ssp_class.py:ssp_coefficient compares C/lo/hi directly (upper end and exactness rest on Sturm isolation in first_sign_change/_exact_root, nothing replays them), so trusted. coefficient attaches class_witness(K, hi) without requiring it to be non-None; the detail of ssp_coefficient says whether one is attached (ssp_class.py:_evidence) |
 | `schemes/ssp.py` | `_walk`, `forward_euler_form`, `_config`, `_fe_checks`, `ssp` | kernel | T | check `ssp`: VERIFIED from forward_euler_form (wrong '' = theorem applied to a non-FE update), the claim text and range (_config), the sub-spec on [0, cfl/r] handed to the forward-Euler checks (_fe_checks) and their VERIFIED |
 | `schemes/ssp.py` | `_laurent_mul`, `stability_polynomial`, `_fe_linear`, `ssp_linear` | kernel | T | check `ssp_linear`: VERIFIED rests on R_k(nu) (stability_polynomial, _laurent_mul, _fe_linear) and Bernstein/Sturm; nothing replays a VERIFIED. (The REFUTED side is replayed by _linear_refutation) |
-| `schemes/ssp.py` | `rk_stages`, `rk_step`, `_violates`, `_linear_refutation`, `ssp_violation` | kernel | T | the exact replay that gives REFUTED: one Runge-Kutta step stage by stage in Fractions (rk_stages via limiters._step) and the property test (_violates); _linear_refutation also compares with R(nu D). ssp_violation holds search loop and replay in one function (candidates from limiters._candidates; nus kept <= cfl in the loop) |
+| `schemes/ssp.py` | `_violates`, `_linear_refutation`, `ssp_violation` | kernel | T | REFUTED of ssp_violation and ssp_linear: nu in [0, cfl] (schemes/replay.py:in_range), dt/dx > 0 for ssp_violation, one Runge-Kutta step by schemes/replay.py:rk_step from the update as written, and the property test _violates on the replayed step; _linear_refutation also compares the step with R(nu D) |
+| `schemes/ssp.py` | `rk_stages`, `rk_step`, `_violation_search` | services | U | the stage-by-stage step of the search (through limiters._step) and its loop over candidates; re-checked by schemes/replay.py:rk_step in ssp.py:ssp_violation |
 | `schemes/ssp.py` | `class_witness`, `_push_to_new_step`, `butcher_stages` | services | U | witness generator (butcher_stages is its own internal replay). Its one verdict-bearing use is re-checked by schemes/ssp_class.py:counterexample (stages recomputed by ssp_class.so_stages from the Shu-Osher arrays, fe_ok and a negative stage tested). In ssp.py:coefficient its output is only shown in the row's witness; no status depends on it |
 | `schemes/ssp_class.py` | (module level) | kernel | T | LEAN_CLASS (printed), RELS, FAMILIES (names of the families a spec may cite), _CMP (the comparison a relation string means) |
 | `schemes/ssp_class.py` | `names`, `_aff`, `family`, `targets`, `_arrays`, `so_stages`, `counterexample`, `ssp_class` | kernel | T | ssp_class decides ssp_class_preserves: family (what a named family means), targets (the theorem's hypotheses), VERIFIED from Farkas certificates returned by exactlp.farkas (replayed inside it by exactlp.replay), REFUTED from counterexample, which replays ssp.class_witness with so_stages and tests fe_ok and the negative stage itself; class membership by exactlp.holds |
 | `schemes/ssp_class.py` | `_show`, `_claim_text` | kernel | T | text printed with the verdict: the claim line (_claim_text) and the labels of the certificate rows (_show) |
-| `schemes/ssp_class.py` | `_enclosure`, `_decide`, `ssp_coefficient` | kernel | T | ssp_coefficient: VERIFIED/REFUTED from comparing the enclosure of ssp.coefficient with the stated value (_decide: interval logic, half-open ends); nothing re-checks it |
+| `schemes/ssp_class.py` | `_enclosure`, `_decide`, `_evidence`, `ssp_coefficient` | kernel | T | ssp_coefficient: VERIFIED/REFUTED from comparing the enclosure of ssp.coefficient with the stated value (_decide: interval logic, half-open ends); nothing re-checks it. _evidence writes into the detail which of the two certificates (Shu-Osher form, class witness) is attached for each method |
 | `schemes/ssp_class.py` | `parse_condition` | kernel | T | reads a linear condition string of the spec (through expr.py:parse and schemes/checks.py:_linear); no read-back, and the SSP class statement has no Lean replay |
 | `schemes/ssp_class.py` | `_pool` | services | U | extra points of the class for the counterexample search; every point is re-checked by schemes/ssp_class.py:ssp_class (`all(exactlp.holds(q, x) for q in conds)`) and then by ssp_class.py:counterexample |
 | `schemes/systems.py` | `is_system`, `_domain`, `read` | io | T | reads the spec into state, fluxes and positive set, and builds the update q0 - lam*(F(q0, qp1) - F(qm1, q0)) from a declared flux: a misreading gives a verdict about another scheme; no read-back (lean_cert.layout calls this same read) |
 | `schemes/systems.py` | `_simplex` | utils | U | exact two-phase simplex; its only caller schemes/systems.py:_farkas_lp replays signs and identity, and None (infeasible) only withholds |
 | `schemes/systems.py` | (module level) | kernel | T | SLOTS, DEPTH, STEP_N, DEPTH_EPS, SW_FLUX are used by the exact checks; ORDER, GRIDS, LAMS, LABEL belong to the float studies (services) and move with riemann_studies |
 | `schemes/systems.py` | `_assumptions` | kernel | T | the domain assumption line printed with every exact system verdict |
-| `schemes/systems.py` | `_norm`, `_base`, `jacobian`, `hyperbolicity`, `telescoping`, `_periodic_change`, `_flux_from_phi`, `conservation`, `consistency` | kernel | T | exact system checks: VERIFIED by normal form / positivity by form, REFUTED by exact evaluation at a rational point; conservation draws its random periodic states inline and evaluates them with _periodic_change |
-| `schemes/systems.py` | `_points` | kernel | T | rational trial points; the value is re-evaluated by the caller (poly.evaluate in hyperbolicity, consistency) but that the point lies in the domain (positive variables > 0) and has every variable non-zero is NOT re-checked: hyperbolicity REFUTED 'at a domain point' and schemes/__init__.py WITNESS_WHERE_DEFINED rely on it |
+| `schemes/systems.py` | `_norm`, `_base`, `jacobian`, `hyperbolicity`, `telescoping`, `_flux_from_phi`, `conservation`, `consistency` | kernel | T | exact system checks: VERIFIED by normal form / positivity by form. REFUTED after schemes/replay.py: hyperbolicity by compare on the discriminant built from expr.diff of the flux as written, consistency by compare through _diagonal_values, conservation by sum_change, each with the stated domain (positive variables > 0) tested at the witness |
+| `schemes/systems.py` | `_positive_region`, `_diagonal_values`, `_replay_depth` | kernel | T | the glue between the system checks and schemes/replay.py: the stated domain as conditions, (F_c(q, q), f_c(q)) from the declared flux or from the update (replay.recovered_diagonal), and the stencil state of the depth refutation with h_j > 0, g > 0, lam > 0 and lam*(|m_j/h_j| + sqrt(g h_j)) <= c as expressions |
+| `schemes/systems.py` | `_points`, `_periodic_change`, `_changing_state`, `_depth_point` | services | U | searches on the normal form: trial points (hyperbolicity, consistency), the random periodic states of conservation, the stencil states of the depth refutation. re-checked by schemes/replay.py:compare (that the point lies in the domain and, for consistency, has no zero coordinate; h_i^{n+1} <= 0 and every CFL number <= c for the depth state, through systems.py:_replay_depth) and schemes/replay.py:sum_change |
 | `schemes/systems.py` | `_shallow_water` | kernel | T | gate 'the PDE is shallow water as written': depth_positivity_exact states its CFL hypothesis for that flux only (it also gates the float studies) |
-| `schemes/systems.py` | `_sqrt_root`, `_depth_cells`, `_depth_scaled`, `_depth_coefficients`, `_depth_certify`, `_depth_strict`, `depth_positivity_exact` | kernel | T | exact depth positivity (EQUIVALENT row of positive_depth_under_cfl): cells with relaxed square roots, coefficient certificates, strictness and the verdict; lean_cert._depth_goals re-derives the goals with this code |
-| `schemes/systems.py` | `_depth_point` | kernel | T | search and exact replay in one function: builds rational states, evaluates H (poly.evaluate), tests h_j > 0 and every CFL number <= c; depth_positivity_exact returns REFUTED on its answer |
+| `schemes/systems.py` | `_sqrt_root`, `_depth_cells`, `_depth_scaled`, `_depth_coefficients`, `_depth_certify`, `_depth_strict`, `depth_positivity_exact` | kernel | T | exact depth positivity (EQUIVALENT row of positive_depth_under_cfl): cells with relaxed square roots, coefficient certificates, strictness and the verdict (REFUTED after schemes/replay.py:compare through _replay_depth); lean_cert._depth_goals re-derives the goals with this code |
 | `schemes/systems.py` | `_farkas_lp` | kernel | T | the replay of the LP's answer: r >= 0, every mu >= 0 and p - sum mu_j a_j = r in the normal form, before a certificate (or an 'empty cell' skip) is returned |
 | `schemes/systems.py` | `check_all` | kernel | T | routing of a system spec: which checker runs on which spec (same role as schemes/__init__.py:_rows, which calls it). By itself a fault here can only leave a row out (unknown in schemes/claims.py:judge_one); kept with _rows |
 | `schemes/systems.py` | `_f_side`, `star_state`, `riemann_exact`, `wave_speeds`, `cell_averages`, `run`, `_l1_verdict`, `riemann_studies`, `_emp` | services | U | float studies (numpy, bisection); not re-checked but capped: depth_positivity and riemann_l1 are EMPIRICAL in claims.GUARANTEE, so schemes/claims.py:strength and bear give at most NOT_REFUTED / REFUTED_EMPIRICALLY whatever status the row carries; schemes/__init__.py:_on_the_domain touches only VERIFIED/REFUTED rows |
-| `schemes/univariate.py` | `trim`, `deg`, `ev`, `add`, `mul`, `power`, `divmod_`, `monic`, `gcd`, `derivative`, `squarefree`, `sturm_sequence`, `variations`, `roots_open`, `_interior_sample`, `_sign_change`, `nonneg_on`, (module level) | utils | T | exact decision of p >= 0 on an interval; schemes/checks.py:positivity returns VERIFIED on nonneg True and REFUTED at the counterexample x without re-testing that x lies in the interval (asserts inside the file check the square-free product and p(x) < 0 only) |
+| `schemes/univariate.py` | `trim`, `deg`, `ev`, `add`, `mul`, `power`, `divmod_`, `monic`, `gcd`, `derivative`, `squarefree`, `sturm_sequence`, `variations`, `roots_open`, `_interior_sample`, `_sign_change`, `nonneg_on`, (module level) | utils | T | exact decision of p >= 0 on an interval; schemes/checks.py:positivity returns VERIFIED on nonneg True; REFUTED at the counterexample x only after schemes/replay.py:in_range and unit_response (x in the interval, the coefficient negative there, from the update as written), as do linear.py:max_principle_linear, tvd_linear and ssp.py:ssp_linear for the range. The VERIFIED side has no certificate a small checker could replay |
 | `schemes/univariate.py` | `show`, `jsonable` | utils | U | text of certificates and messages only (callers: schemes/checks.py:positivity witness, error messages); no status, guarantee, claim text or assumption is computed from them |
 | `tools/__init__.py` | (module level) | services | U | empty package file |
 | `tools/algebra.py` | `_round`, `_sqrt_bounds`, `_Chain`, `certificate`, `propose`, (module level) | services | U | writes Lean tactic text (Bnd.* chain) and a float note; re-checked by judge.py:_verify -> lean_backend.py:check against the law_vs_evidence statement of obligations.py:_build. The note (lhs/rhs intervals) is printed in the finding's detail line after 'Lean kernel accepted', unchecked (informational) |
@@ -386,6 +418,22 @@ the move does about it. None of these shows a wrong classification; where we cho
    Phase 2: the generator becomes a parameter with its default bound in services/, or the search moves to
    services/ and calls a kernel replay (see "Trusted today, need not be"). Where neither is worth it (5 to 15
    lines each) the proposer stays in the kernel file and counts as kernel lines.
+
+   Not in the 51: the pairs that `schemes/replay.py` made, by turning a search into U while its check stays T (the
+   script of the first count was not kept; these are read off the table). Each search's answer goes to
+   `schemes/replay.py` before a verdict.
+   - `schemes/checks.py:consistency` -> `_nonzero_point`; `conservation` -> `_changing_state`; `entropy_stability`
+     -> `_entropy_producing_point`; `monotonicity` -> `_probe_cell`, `_decrease`
+   - `schemes/identity.py:stated_identity` -> `_witness`
+   - `schemes/systems.py:hyperbolicity`, `consistency` -> `_points`; `conservation` -> `_changing_state`;
+     `depth_positivity_exact` -> `_depth_point`
+   - `schemes/limiters.py:tv_increase` -> `_tv_search`; `max_principle_violation` -> `_range_search`
+   - `schemes/linear.py:von_neumann`, `von_neumann_small_cfl` -> `_value`; `tvd_linear` -> `_box_data`
+   - `schemes/ssp.py:ssp_violation` -> `_violation_search`
+   - `schemes/harten_class.py:monotone_class` -> `monotone_counterexample`; `limiter_class` ->
+     `limiter_counterexample`
+   - `cellaverage.py:decide` -> `_outside_point`
+   - utils: `schemes/limiters.py:lower_dimensional` -> `feasible` (kernel uses a U function of utils)
 5. Labels and hints (3). `schemes/limiters.py:branch_table` -> `_slopes`, `_known` (names shown in the witness);
    `schemes/harten.py:certify` -> `_lam1` (a hint for the Lean proof). Phase 2: `branch_table` returns rows without
    labels and cli adds them; `lean_planner.py:harten_proof` computes `lam1` itself.
@@ -442,10 +490,23 @@ cli/; `python -m physverify.<name>` needs a shim or new names.
 
 ### Not classified with confidence
 
-- `lean_backend.py:check_batch`. All theorems of a batch share one file, and the deny-list does not forbid
-  `namespace`, `def`, `open`, `end`. A proof text that closed its tactic block and opened a namespace might change
-  what later statements in the file mean. Read from the Python only; not tried in Lean. Our planners write no such
-  text. One adversarial test would settle it; one file per theorem or an allow-list would close it.
+- `lean_backend.py:check_batch`. All theorems of a batch share one file. Tried in Lean
+  (`tests/test_lean.py::test_a_proof_text_cannot_change_a_later_statement`; the pinned toolchain, Lean's own
+  library only, the file as `check_batch` assembles it, compiled by `lean` without lake or Mathlib): a proof text
+  can end its tactic block and go on with commands, and with the deny-list as it was, three kinds of command
+  made Lean accept a later statement of the batch that is false as the judge wrote it: `macro_rules` (on a name
+  or on `<=`), `infixl` with a priority, and `variable` (with `include`, or with an instance argument). The old
+  pattern had `macro` and `infix` as whole words, which do not match `macro_rules` and `infixl`. `namespace` with
+  `def` or `abbrev` compiled as well and proved `Evil.t2`; it was refused only because the axiom report then
+  names `Evil.t2` and not `t2`. `def` with `open` or `export`, and a `def` at the root, were rejected by Lean as
+  ambiguous. Our planners write no such text: of the 1,250 proof texts (503 distinct) they hand to `check` and
+  `check_batch` over the 131 units of the stored Lean measurement, the claim files and the theory files, the old
+  pattern and the new one refuse none (collected by recording the two functions). The deny-list now
+  refuses the command words and the suffixed forms, and `tests/test_fast.py` checks that every attack text is
+  refused before Lean is called. Still open: it is a deny-list, so it refuses what we tried. One file per
+  theorem (as `papers/scheme-claims/measure_lean.py:Replay` already does for the stored measurement, whose
+  counts therefore never depended on this) or an allow-list of tactic words would close the class. The single
+  `check` has no later statement to change.
 - `tools/enclosure.py:replay`: the regime is compared for state variables in the step boxes only. A regime
   declared on a parameter symbol is not tested on the trajectory path (`obligations.py:in_regime` is called for
   the law and orbit obligations only). Possibly REFUTED where OUT_OF_REGIME is right. Not checked on a file.
@@ -463,12 +524,43 @@ cli/; `python -m physverify.<name>` needs a shim or new names.
 - `eno.py:sup_ratio`, `fm_max`: T because the paper reports the number; no verdict reads it.
 - `reconstruction.py:direct_error`: its docstring calls it the independent check of a witness; only
   `tests/test_reconstruction.py` calls it. Listed under services; it is a test oracle.
-- `schemes/harten_class.py:replay_farkas`, `replay_counterexample`: written as replays, called by
-  `tests/test_harten_class.py` only. Do not cite them as the replay of a verdict.
+- `schemes/harten_class.py:replay_farkas`: written as a replay, called by `tests/test_harten_class.py` only. Do
+  not cite it as the replay of a verdict. (`replay_counterexample` is on the verdict path now.)
 - Self-checks kept in kernel though a fault in them can only withhold: `schemes/limiters.py:_agree`, `span`,
   `_solve_hyperplanes`, `lsubst`; `schemes/harten.py:_covers_line`. About 75 lines.
 - Parsers that build semantic objects (`schemes/checks.py:update`, `schemes/systems.py:read`, the `parse_spec`
   functions, the class-condition parsers): the line between io/ and kernel/ is a choice. All are T either way.
+
+### Done since the first count: the replay of refuting witnesses
+
+`schemes/replay.py` (117 code lines; it imports nothing of the package) evaluates the expressions as the spec
+writes them at the witness in `fractions.Fraction`, tests the claim's region and the violated relation, and
+returns the numbers compared. A check builds its REFUTED row only after that; a witness the replay does not
+confirm gives UNKNOWN with "witness not confirmed by replay: ...". Tested by breaking the searches
+(`tests/test_replay.py`: a point outside the region, a point that does not violate, a wrong value), not proven.
+On the committed specs no row changed (102 specs, every row and witness compared before and after).
+
+| check | what the replay evaluates | what it does not cover |
+|---|---|---|
+| `consistency` (scalar and system) | F(q, q) and f(q) at the point; every coordinate non-zero; the stated domain. With no declared flux: the diagonal of the flux the update telescopes to, from the update on a few windows (`recovered_diagonal`) | that the update is in flux form (normal form) |
+| `conservation` (scalar and system) | one periodic step of the update as written, the sum of the changes; lam != 0; the stated domain | |
+| `entropy_stability` | Q = [psi] - [v] F from the flux and the entropy pair at (uL, uR, lam); lam > 0; the claimed bound on lam*abs(u) | that (eta, q) is an entropy pair (normal form) |
+| `positivity`, `max_principle_linear` | nu in the claimed range; c_k(nu) as the update's response to unit data | that the update is linear (normal form) |
+| `tvd_linear` | nu in the range; the box data stepped; TV before and after | |
+| `monotonicity` (three-point) | both states in the CFL region lam*abs(f'(u)) <= c, lam > 0, the increment > 0, H at both | |
+| `stated_identity` (three real forms) | LHS and RHS as written at the point; the stated domain; lam > 0 | the amplification form (a complex point): `_ceval` on the normal form |
+| `hyperbolicity` | the discriminant from `expr.diff` of the flux, at the point; the stated domain | |
+| `depth_positivity_exact` | h_j > 0, g > 0, lam > 0, lam*(abs(u_j) + sqrt(g h_j)) <= c with exact square roots, h_i^{n+1} <= 0 | |
+| `tv_increase`, `max_principle_violation` | nu in the range, dt/dx > 0, one periodic step; the TV rise, the stencil range | |
+| `ssp_violation`, `ssp_linear` | nu in [0, cfl]; one Runge-Kutta step from the update as written; the property on that step | |
+| `von_neumann` | nu in the range, cos(theta) in [-1, 1], abs(g)^2 > 1 from the response to unit data | |
+| `von_neumann_small_cfl` | the three spot values and z0 in [-1, 1] | "for every nu in (0, nu1]": the bound on the q_k of the normal form |
+| `stationary_rh_violation`, `stationary_shock_rh_violation` | the update at every window and f at uL, uR, as written, at a few dt/dx; f'(uL) > f'(uR) | "at every dt/dx" (identities in the normal form); convexity (Bernstein) |
+| `monotone_class`, `limiter_class` | `harten_class.py:replay_counterexample`: the step and the total variations from the reported fields, the bounds, the range of nu | it shares its arithmetic with the generators |
+
+Also done: `schemes/limiters.py:lower_dimensional` tests the sign of the multipliers; `cellaverage.py:_witness`
+tests lo <= lam0 <= hi; `schemes/ssp.py:shu_osher_certificate` raises instead of asserting; the detail of
+`ssp_coefficient` no longer names a class witness that is not attached.
 
 ### Trusted today, need not be
 
@@ -476,38 +568,36 @@ Each item names the replay or read-back that would make the code before it untru
 
 Refutations whose witness is not replayed apart from the search:
 
-- Search and evaluation in one function, on the normal form and not on the expression as written:
-  `schemes/checks.py:_nonzero_point`, `_probe_cell`, `_decrease`, the inline searches of `conservation` and
-  `entropy_stability`; `schemes/identity.py:_witness`, `_amplification`; `schemes/systems.py:_depth_point`,
-  `conservation`; `schemes/limiters.py:tv_increase`, `max_principle_violation`, `truncation_smooth_data`;
-  `schemes/linear.py:von_neumann`, `von_neumann_small_cfl`; `schemes/ssp.py:ssp_violation`; `limiter.py:_search`;
-  `reconstruction.py:concrete_jet`; `eno.py:zigzag_check`. A small kernel replay that evaluates the spec's own
-  expression at the point (as `schemes/limiters.py:evaluate` does) and tests the region would make the searches,
-  and for refutations `schemes/poly.py`, untrusted.
-- `schemes/fixedjump.py:_replay` is a separate function but evaluates the same normal form at a few `lam`.
-- Witness in the claimed range by construction only: `cellaverage.py:_witness` does not test `lo <= lam0 <= hi`;
-  `schemes/checks.py:positivity` and `schemes/linear.py:max_principle_linear` take the counterexample of
-  `schemes/univariate.py:nonneg_on` without testing that it lies in the interval and that the value is negative;
-  `schemes/systems.py:_points` and `schemes/checks.py:_points` are relied on for "in the domain" and "every
-  coordinate non-zero" (`schemes/__init__.py` exempts `consistency` from the partial-domain downgrade on that
-  ground); `reconstruction.py:concrete_jet` for the regime of the jet. One comparison each.
-- `schemes/harten_class.py:monotone_class`, `limiter_class`: REFUTED rests on the generator's own arithmetic;
-  calling `replay_counterexample` before the row is built would make the generators untrusted.
+- Not a point: `schemes/limiters.py:truncation_smooth_data` (the witness is polynomial data and a Laurent
+  polynomial tau(dx) whose lowest coefficient is non-zero: a statement about all small dx; a replay could
+  evaluate tau at a few dx from the update as written, which would check the cell and the substitution and not
+  the order); `schemes/linear.py:truncation_order`; the universal parts named in the table above.
+- `schemes/identity.py:_amplification`: needs the evaluator over complex rationals (about 20 lines in
+  `schemes/replay.py`), then g(z, nu) as written against sum_k c_k z^k with the c_k from the unit data.
+- `schemes/checks.py:steady_nonentropy_step`, `steady_nonentropy_step_semidiscrete`: the frozen step is found
+  and checked on normal forms in one function; the replay of `schemes/fixedjump.py:_replay` (the update as
+  written at every window, at a few lam) would fit.
+- `schemes/limiters.py:monotonicity_wide` REFUTED is already replayed by `_decreasing_pair` with the one
+  evaluator (`replay.evaluate`), inside limiters.py; it does not go through `schemes/replay.py:decrease`.
+- The top-level reconstruction track, search and evaluation in one function: `limiter.py:_search` (needs: the
+  limiter evaluated a second way at the datum, and `_hyp_ok` apart from the search); `reconstruction.py:concrete_jet`
+  (needs: the regime of the jet tested, f_1..f_ncp = 0 and the pivot non-zero, and the cleared numerator's
+  coefficient evaluated from the formulas as written; `direct_error` is the oracle, used by tests only);
+  `eno.py:zigzag_check` (already recomputes J and D with `eno_values`; needs the comparison apart from the family
+  generator, and `fm_solve`'s "no solution" a certificate). `cellaverage.py` has its replay (`_witness`).
+- `schemes/harten_class.py:monotone_class`, `limiter_class`: the replay recomputes with the generators' own
+  step functions; a replay through `schemes/replay.py:step` on a flux expression would make them independent.
 
 Certificates:
 
-- `schemes/limiters.py:lower_dimensional` replays the Farkas identity but not the sign of the multipliers, so
-  `feasible` is trusted through this one caller: a negative multiplier could drop a full-dimensional cell from the
-  cover. One sign test makes that simplex untrusted everywhere.
 - `schemes/exactlp.py:farkas` returns through `replay` except when there are no conditions.
 - `schemes/checks.py:certify_farkas`, `schemes/limiters.py:farkas_in_nu`: search and identity check in one
   function; a split would leave a few lines trusted.
 - `eno.py:fm_solve`: its solution is replayed, its "no solution" is not, and that answer is what VERIFIED is made
   of and what drops a branch as empty. A Farkas certificate per infeasible system would make it untrusted.
 - `schemes/ssp.py:coefficient` for `ssp_coefficient`: the upper end and the exactness of C rest on root isolation
-  alone. `class_witness(K, hi)` is attached, may be None and is never required, and the detail text says "a class
-  witness above C" either way. Requiring a replayed witness would cover enclosures.
-- `schemes/ssp.py:shu_osher_certificate` checks with `assert`: under `python -O` nothing is checked.
+  alone. `class_witness(K, hi)` is attached, may be None and is never required (the detail text now says which).
+  Requiring a replayed witness would cover enclosures.
 - Bernstein and Sturm decisions (`schemes/limiters.py:nonneg_in_nu`, `schemes/linear.py:_certify_box`,
   `schemes/univariate.py:nonneg_on` VERIFIED side, `schemes/harten.py:ranges`): no certificate a small checker
   could replay. Lean replays some of them when run.
@@ -598,7 +688,8 @@ proposals.
 | `schemes/convergence.py` SPLIT | `services/studies/convergence.py`; status strings to `domain/rows.py` |
 | `schemes/entropy.py`, `shock.py` | `services/studies/` |
 | `schemes/poly.py`, `univariate.py`, `exactlp.py` | `utils/` |
-| `schemes/limiters.py` SPLIT | `kernel/schemes/cells.py` (the sign cells), `kernel/schemes/limiters.py`, `kernel/schemes/replay.py` (`evaluate`, `_step`, `total_variation`), `utils/simplex.py` (`feasible`, `_interior`, `cone_interior`), `services/candidates.py`, `services/describe.py` (labels) |
+| `schemes/limiters.py` SPLIT | `kernel/schemes/cells.py` (the sign cells), `kernel/schemes/limiters.py`, `utils/simplex.py` (`feasible`, `_interior`, `cone_interior`), `services/candidates.py` (with `_step`, `total_variation`, the two searches), `services/describe.py` (labels) |
+| `schemes/replay.py` | `kernel/schemes/replay.py` |
 | `schemes/harten.py` | `kernel/schemes/harten.py`; `_lam1` to `services/lean_planner.py` |
 | `schemes/linear.py` | `kernel/schemes/linear.py`; `_sample_nus` to services or inlined |
 | `schemes/systems.py` SPLIT | `io/specs.py` (`read`), `kernel/schemes/systems.py`, `utils/simplex.py` (`_simplex`), `services/studies/riemann.py` |
