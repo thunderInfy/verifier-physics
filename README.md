@@ -171,7 +171,8 @@ The function-level account is [docs/TRUST.md](docs/TRUST.md): 9,710 of 13,416 co
 ## What is not verified
 
 - The Python that produces an `exact` verdict. It is the largest trusted piece. A mutation run over it killed
-  195 of 292 decided mutants, and reading the survivors turned up wrong verdicts, since fixed
+  195 of 292 decided mutants. Reading the survivors turned up one fault on main (a parser fault, since fixed)
+  and 58 blind spots of the tests, where no test noticed a broken checker; 57 are closed since
   ([docs/FAULTS.md](docs/FAULTS.md), [docs/benchmarks.md](docs/benchmarks.md)).
 - That a claim name means what its gloss says. For the kinds with "none (gloss only)" in the table above, no
   Lean theorem states what a verdict implies.

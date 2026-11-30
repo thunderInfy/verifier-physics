@@ -1,8 +1,7 @@
 # Faults found and fixed
 
 One row per fault in the checker, its labels or its documentation that we know of. "Seen by a user" is what
-the tool or the text said while the fault was there. Faults found by the mutation run are listed by module;
-`benchmark/mutation/MUTATION_RESULTS.md` has each one.
+the tool or the text said while the fault was there. Mutation-run findings are below the table.
 
 | Date | What was wrong | Seen by a user | Fix, and what pins it | Status |
 |---|---|---|---|---|
@@ -17,10 +16,6 @@ the tool or the text said while the fault was there. Faults found by the mutatio
 | 2026-11-29 | A spec that divides by an identically zero expression was judged. The first case was a parser fault: `harten._rational` read a negative power of zero as a product, so x/(0^(-1)) evaluated as 0. Found by the work that followed our mutation testing: while reading the surviving mutants and writing witness tests for them; no mutant flagged it | a false `VERIFIED` (`tvd_harten`, `tvd_under_cfl`) for a flux defined at no state; verdicts on other schemes with a value at no state | `540f739`, then `4e27cae` and the commits after it (`physverify/defined.py`); `tests/test_division_by_zero.py` | fixed: one `UNKNOWN` row |
 | 2026-11-29 | A spec that divides by something that vanishes at some states was judged with no word about it | `VERIFIED` rows with no assumption about the denominator; `depth_positivity` `REFUTED_EMPIRICALLY` from a NaN; an infinite error read as superconvergence (`SUSPICIOUS`); a stated-identity refutation at a point where the expression is undefined; exceptions from three checks | `865e521`, `cd56498`, `87e4587`, `5a88c01` and neighbours; `tests/test_partial_domain.py` | fixed ([schemes.md](schemes.md#denominators)); what is not written as a division is still not seen |
 | 2026-11-29 | A PDE flux equal to the shallow-water flux only after cancelling a denominator (`(…)*(m/m)`) was taken for it | Riemann studies compared the run with the exact solution at states (m = 0) where that flux has no value | `cdb1a9c` | fixed: `UNKNOWN` |
-| 2026-11-29 | Mutation run, `ssp.py`: central flux with forward Euler was not refuted below CFL 1, and a property was not judged by its own violation | two wrong verdicts | `c503ba4`, with an exact-witness test each | fixed post hoc |
-| 2026-11-29 | Mutation run, `checks.py`: a coefficient with a free symbol was treated as a polynomial in nu | one wrong verdict | `b279e70` | fixed post hoc |
-| 2026-11-29 | Mutation run, `harten_class.py` and `exactlp.py`: a forged Farkas certificate with a negative remainder was accepted; a denominator root beyond the coefficient ratios was not seen; a class with an uncovered gap was not refuted | two wrong verdicts, one lost verdict | `9bb8589` | fixed post hoc |
-| 2026-11-29 | Mutation run, `limiter.py` | two wrong verdicts, two lost verdicts | `c0b7c9b` | fixed post hoc |
 | 2026-11-29 | The TV-search candidate list yielded one state twice per n, so a failed search counted 75 states of which 73 were distinct | 750 pairs reported for `ssp_violation` where 730 were distinct | `80958ca`: 584 pairs (730 for `ssp_violation`), printed by the check; `tests/test_ssp.py` | fixed; no verdict changed |
 | 2026-11-29 | This text said superbee's TVD theorem "is stated but does not replay"; the stored measurement has the theorem accepted | a stale sentence | `80958ca` ([class-theorems.md](class-theorems.md)) | corrected |
 | 2026-11-29 | This text called the ENO jump bound 7/2 "our computed maximum, not a published constant"; it is published, as an upper bound (Fjordholm, Mishra and Tadmor 2013, Theorem 4.5) | wrong statement in three places | `e2ebdb6` ([reconstruction.md](reconstruction.md)) | corrected |
@@ -28,6 +23,19 @@ the tool or the text said while the fault was there. Faults found by the mutatio
 | 2026-11-30 | The claim-kinds table said a gloss is "a reading a person chose, checked by review"; the glosses were written by us in an automated session and reviewed by no one | that sentence above the table | `tools/readme_kinds.py` writes the corrected sentence; `tests/test_docs.py` | corrected in README and docs; `physverify/claimkinds.py` still generates the old sentence (the file is pinned by the frozen reading-policy scorer) |
 | 2026-11-30 | The front page said "Newtonian gravity passes the same check"; the run prints `NOT_REFUTED` with one finding `UNKNOWN` (the enclosure overlaps the observation) | a verdict word the tool does not print | `README.md` | corrected |
 | 2026-11-30 | The FTCS paragraph said "only the exact check sees the instability" without its scope; at the spec's dt/dx = 4/5 the study prints `REFUTED_EMPIRICALLY` | an unscoped sentence | scoped to dt/dx = 1/2, T = 1/4, where the study prints `NOT_REFUTED` ([schemes.md](schemes.md#order-and-stability-of-linear-schemes)) | corrected |
+
+## Blind spots of the tests (no wrong verdict on main)
+
+A mutant (the checker, broken on purpose) gave a wrong or lost verdict (lost: none where main decides) and no
+test noticed. Main answered correctly; no checker code changed. Each was closed post hoc, by a test written
+after the survivor was read, by one automated session. 10 of 58 holes read, 57 closed (`benchmark/mutation/`).
+
+- `ssp.py`, two wrong (`b279e70`): central flux with forward Euler unrefuted below CFL 1; a property judged by
+  another's violation.
+- `checks.py`, one wrong (`b279e70`): a coefficient with a free symbol read as a polynomial in nu.
+- `harten_class.py`, `exactlp.py`, two wrong, one lost (`9bb8589`): a forged Farkas certificate (negative
+  remainder) accepted; a denominator root beyond the coefficient ratios missed; a class with a gap unrefuted.
+- `limiter.py`, two wrong, two lost (`c0b7c9b`).
 
 Known open faults are not in this table; they are under "Known limits" in the [README](../README.md) and in the
 "assumed, not proven" lists of each file here.

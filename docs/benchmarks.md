@@ -60,4 +60,5 @@ first mutant ran and has three dated amendments made after results had been seen
 checkers at commit `31de1f0`: 195 killed (14 of them only by pinned-result tests), 97 survived, 8 timed out. A
 mutation score measures the tests, not the checker's soundness. The Lean path was not run by the harness. The
 survivor readings and the tests that close holes are post hoc, by one automated session, not checked by a
-second reader; the wrong verdicts they found are listed in [FAULTS.md](FAULTS.md).
+second reader. They found 58 blind spots of the tests (a mutant's wrong or lost verdict, or false output, that no
+test noticed; 57 closed since) and, on main, one fault, the `harten._rational` parser fault; both are in [FAULTS.md](FAULTS.md).
