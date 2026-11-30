@@ -266,7 +266,7 @@ listed, each naming the spec, the key and the rule:
    key is unknown or is a key of another kind. Why this is refused: at the pin a key that nothing reads is
    silently an absent key, so a misspelt `positiv_cfl` leaves the claim UNKNOWN for a reason that has nothing to
    do with the sentence.
-3. **Ranges and bounds**, compared as exact rationals. A range key (`claims.positive_cfl`,
+3. **Ranges, bounds and lists.** Ranges and bounds are compared as exact rationals. A range key (`claims.positive_cfl`,
    `claims.von_neumann_cfl`, `claims.tvd_cfl`; `claims[].lam` of a cell-average claim) with lo > hi is refused;
    lo = hi is allowed. `claims[].lam` with lo < 0 is refused. A bound that must be positive
    (`claims.monotone_cfl`, `claims.entropy_stability.cfl`, `claims.riemann.cfl`, `claims.ssp_class.c`,
@@ -277,6 +277,23 @@ listed, each naming the spec, the key and the rule:
    `von_neumann_cfl` answers UNKNOWN, `tvd_cfl` raises with a numerical flux and can read VERIFIED with an
    update; a negative `monotone_cfl` can read VERIFIED. Validation refuses every range key and every bound key
    alike, before any check.
+   A list key has one of two types in the key file. At a key of the type `nonempty_list` an empty list is
+   refused: the cases and the dt/dx values of a study (`claims.shock_speed.cases`,
+   `claims.entropy_rarefaction.cases` and `.lams`, `claims.riemann.cases` and `.lams`), the search data of
+   `claims.smooth_truncation` (`nu`, `data`, `placements`), and in a reconstruction spec `claims[].on`,
+   `reconstruction.candidates`, `reconstruction.weights.d`, `.beta` and `.tau`, `reconstruction.hypotheses`,
+   `reconstruction.theta` and `reconstruction.extrema_over`. With such a list empty the study or the search has
+   nothing to run, or the claim is about no point: at the pin the field is then decided by the other checks or
+   reads NOT_REFUTED or UNKNOWN, and with `hypotheses` empty `cell_average_max_principle` reads VERIFIED for any
+   range of `lam` (the second known wrong VERIFIED of the pin, kept out of the score by this refusal). The writer
+   is told at validation, and gets a repair. At a key of the type `list` an empty list is a value with a
+   meaning and is not refused: `claims.stated_identity.domain` and `claims.ssp_class.families` (the same as the
+   absent key), `claims.ssp_class.conditions`, `claims.tvd_monotone_class.conditions` and
+   `claims.tvd_limiter_class.pieces` (no condition: a larger class). A value that is no list (`"cell"` at
+   `claims[].on`) is not judged by this rule. The empty-set sweep
+   (`benchmark/later_readings/empty_set_sweep.py`) puts an emptying value at every range, bound and list key:
+   validation refuses 244 of its 255 inputs, and the other 11 are empty lists at the five keys of the type
+   `list` (`tests/test_empty_set_sweep.py`).
 4. **Symbols of a scheme spec.** A symbol in `pde.flux`, `scheme.numerical_flux` or `scheme.update` must be a
    variable with a fixed meaning for that place (`u`; `uL`, `uR`, `uLL`, `uRR`; `um1`, `u0`, `up1`, `um2`,
    `up2`), `lam`, or a declared param. For a system (`pde.state` is a list) the names are `<c>` in the flux,
@@ -288,8 +305,6 @@ listed, each naming the spec, the key and the rule:
 
 For a reconstruction spec, also refused (its document states them as key rules):
 
-- `cell_average_max_principle` with `reconstruction.hypotheses` an empty list. At the pin it reads VERIFIED for
-  any range of `lam`: the second known wrong VERIFIED of the pin, kept out of the score by this refusal;
 - `reconstruction_order_p` on weights of kind `js`, `z` or `m` with no `eps` in the claim entry;
 - `reconstruction_order_p` with the regime `critical` and no `n_cp`;
 - a claim entry whose `claim` is no kind of the layer (the pin answers UNKNOWN for it, where the scheme checker
@@ -303,16 +318,19 @@ that fails at the run, scored SPEC_ERROR, with no repair. The same holds for eve
 list above does not name: a key a check needs that is absent, an expression under `claims`, the content of a
 study block. Whether the spec states the claim is not judged at all.
 
-**The key file.** The key sets, the types of the range and bound keys and the variable names come from
+**The key file.** The key sets, the types of the range, bound and list keys and the variable names come from
 `benchmark/later_readings/spec_keys.json` and from nowhere else. It is generated (`--spec-keys --write`) from the
 tables between the HTML markers of the two format documents (`top-level`, `claims-keys`, `claim-kinds`,
 `variables`; `not-read` and `reconstruction-keys` of the reconstruction document); "Keys" and "also reads" of a
 row both count. It is never edited by hand, and a test compares it with what the generator gives from the
-documents, so a changed table without a regenerated file fails. Three things the generator adds to the tables,
+documents, so a changed table without a regenerated file fails. Four things the generator adds to the tables,
 each stated in its code: a row that lists one key and says "and the expressions its form requires" gets every
 key of that block; the keys of a reconstruction claim entry that no row lists (`claim`, `expect`, `confidence`)
-belong to every kind, as the document says; and four bound keys whose Type cell says only "number" get their
-type from a list (`GIVEN_TYPES`). The runner refuses to validate or to run when the file is absent or its
+belong to every kind, as the document says; four bound keys whose Type cell says only "number" get their
+type from a list (`GIVEN_TYPES`); and a list key whose Type cell says "list" and not "non-empty list" (today
+all 21 of them) gets `nonempty_list` or `list` from a table (`LIST_TYPES`), which holds one line of reason per
+key and what the empty list was seen to do at the pin. A list key with no type in either place stops the
+generator. The runner refuses to validate or to run when the file is absent or its
 sha256 is not the one a follow-up line of section 11 records for it (the mechanism of the rule file); the verdict
 files record its sha256 with the other inputs.
 
