@@ -402,3 +402,136 @@ of the secondary endpoint.
 
 **For later blind sessions** (the readers of `outside_v3` and `outside_v4`): the commit subjects on the main
 branch are part of what a reader sees. They are kept neutral while a blind session is pending.
+
+## 10. Amendment of 2026-11-30: the sentence generated above the claim-kinds table
+
+Made after round 2 was scored (score commit `369ed42`, 2026-11-29; result in `policy_dev/round2_report.md`) and
+before any reader of the re-read of v3 or of v4 (section 5) has been started. This section is committed before the
+edit it declares.
+
+**What is edited.** `physverify/claimkinds.py`, the registry of claim kinds, once. Section 9.8 froze that file
+until round 2 was scored. It is declared here all the same, for two reasons: every layer-B entry of the readings
+to come records the sha256 of this file, and the file generates the claim-kinds table of `docs/claim-kinds.md`.
+
+**Who sees it.** By section 1 and by the policy, a layer-A reader does not open `physverify/claimkinds.py` or the
+claim-kind table generated from it. The edit therefore changes nothing a layer-A reader is given, if the readers
+keep to that. It changes what a person who opens the table is told about the glosses.
+
+**1. The sentence**, in the text `table()` generates above the table.
+
+Old:
+
+> Kinds with a Lean meaning theorem have a proven semantics; the rest have a gloss only (a reading a person chose,
+> checked by review).
+
+New:
+
+> Kinds with a Lean meaning theorem have a proven semantics; the rest have a gloss only: a sentence we wrote in the
+> registry (by an automated session); nothing checks it against the code and no specialist reviewed it.
+
+Why. The old sentence was false. No person chose a gloss and no review of the glosses took place: each gloss was
+written by an automated language-model session, and nothing checks a gloss against the code. A person who believed
+the old sentence would trust a gloss more than it deserves.
+
+**2. The other changes to the same file**, all of them:
+
+- the last two lines of the module docstring: `--write` rewrites the table in `docs/claim-kinds.md`, not in
+  `README.md`;
+- the constant `README` (the path of `README.md`) becomes `DOCS` (the path of `docs/claim-kinds.md`);
+- the docstring of `table()` names `docs/claim-kinds.md`;
+- `main()` reads and writes `DOCS` where it read and wrote `README`.
+
+Why. The full table moved from the front page to `docs/claim-kinds.md` before this amendment, and `--write` still
+looked for its markers in `README.md`, where they no longer are.
+
+**What does not change.** No gloss, quantifier, layer, parameter or meaning theorem of any kind: every line of the
+file from its imports to the markers (`LAYERS`, `KINDS`, `require`) is byte-identical, and the generated table
+differs in its first line only. No kind is added or removed. `tests/test_claimkinds.py` checks this against the
+file of the scored commit.
+
+**The diff**, complete:
+
+    diff --git a/physverify/claimkinds.py b/physverify/claimkinds.py
+    index 3f400ef..1b6af89 100644
+    --- a/physverify/claimkinds.py
+    +++ b/physverify/claimkinds.py
+    @@ -22,8 +22,8 @@ Fields of an entry:
+                     spec key.
+                   `tests/test_claimkinds.py` checks each key against the code and every spec using it.
+
+    -`--write` rewrites the "Claim kinds" table in README.md between the two marker comments;
+    -without it the table is printed. `tests/test_claimkinds.py` fails if the README drifts.
+    +`--write` rewrites the table in docs/claim-kinds.md between the two marker comments;
+    +without it the table is printed. `tests/test_claimkinds.py` fails if that file drifts.
+     """
+
+     from __future__ import annotations
+    @@ -337,7 +337,7 @@ def require(layer: str, names) -> None:
+
+
+     BEGIN, END = "<!-- claim-kinds:begin -->", "<!-- claim-kinds:end -->"
+    -README = Path(__file__).resolve().parent.parent / "README.md"
+    +DOCS = Path(__file__).resolve().parent.parent / "docs" / "claim-kinds.md"
+
+
+     def _cell(s: str) -> str:
+    @@ -345,9 +345,10 @@ def _cell(s: str) -> str:
+
+
+     def table() -> str:
+    -    """The README block between the markers, markers excluded."""
+    -    rows = ["Kinds with a Lean meaning theorem have a proven semantics; the rest have a gloss only (a reading "
+    -            "a person chose, checked by review). The meaning theorem is proved once, for the kind: whether a given "
+    +    """The block of docs/claim-kinds.md between the markers, markers excluded."""
+    +    rows = ["Kinds with a Lean meaning theorem have a proven semantics; the rest have a gloss only: a sentence we "
+    +            "wrote in the registry (by an automated session); nothing checks it against the code and no specialist "
+    +            "reviewed it. The meaning theorem is proved once, for the kind: whether a given "
+                 "run replays its certificate in Lean is shown by the label of that run's verdict.", "",
+                 "Params gives where each layer reads a parameter (see `params` in the module docstring; `?` marks an "
+                 "optional key).", "",
+    @@ -369,9 +370,9 @@ def readme_block(text: str) -> str:
+
+     def main(argv: list[str]) -> int:
+         if "--write" in argv:
+    -        text = README.read_text()
+    +        text = DOCS.read_text()
+             head, rest = text.split(BEGIN, 1)
+    -        README.write_text(f"{head}{BEGIN}\n{table()}\n{END}{rest.split(END, 1)[1]}")
+    +        DOCS.write_text(f"{head}{BEGIN}\n{table()}\n{END}{rest.split(END, 1)[1]}")
+             return 0
+         print(table())
+         return 0
+
+**The hash.** sha256 of `physverify/claimkinds.py` before the edit:
+`51fc7fd6fe2b332b7f38e18332495628615b912ce3d8faee6c5a3e96ee0a2cf4`; after it:
+`4061f09215e06ad36f1b464b83c6c017b879323290c76e41bf5cbc8b26934090`. The second is `CLAIMKINDS_SHA256` in
+`benchmark/reading_layer_b.py` from the edit on, and it is the hash the layer-B entries of the re-read of v3 and
+of v4 will carry.
+
+**What else moves with it.**
+
+- `benchmark/reading_layer_b.py`: the one line that holds `CLAIMKINDS_SHA256`. `ROWS` is not edited. The file's
+  own sha256 goes from `40e820aacd3a2fa31a46fbd4a1f942ec6c8164b789ff4b8d6053aa90b1a24077` (recorded in 9.8) to
+  `dee73bdd950dcb626d95277f4fc7d08f99ad75b3b40507bde10e35a42d36ffef`.
+- `benchmark/READING_POLICY_EVIDENCE.md`: the same hash, in the sentence above its printed copy of `ROWS`. That
+  file is a copy for reading, not a record, and no layer-A reader opens it.
+- The short claim-kinds table of `README.md` (one row per kind, with where a verdict comes from) is written by a
+  module of its own, `physverify/claimkinds_readme.py`, which imports the registry. Its hand-written column is not
+  in the registry file, so that correcting it does not change the hash above. `tools/readme_kinds.py`, which wrote
+  both tables and replaced the sentence in the generated page while the registry could not be edited, is deleted.
+  The generated block of `docs/claim-kinds.md` does not change: it already carried the new sentence. In the short
+  table of `README.md` two cells of the hand-written column are reworded (`update_conserves_order_p`,
+  `reconstruction_order_p`: the exact check decides, and a Lean run does not change the verdict).
+
+**What is not changed: the record of round 2.** The four hashes of 9.8 stay as they are, here, in
+`policy_dev/round2.json` and in `policy_dev/round2_report.md`. They are the hashes of the four scorer files as they
+were at the scored commit (`693daff`, the parent of the score commit), and they are compared with the files of
+that commit, read from the git history, not with the working tree. A consequence, stated so that it surprises no
+one: from this edit on `benchmark/reading_layer_b.py` in the working tree no longer has the hash recorded in 9.8,
+and `score_round2.py` run in the working tree refuses, as 9.8 says it does. Round 2 is not scored again. The tests
+that reproduce its record export the scored commit and run the scorer there.
+
+**The rule from now on.** Until v4 is scored, every edit of a file a reader is shown is preceded by a dated
+amendment in this file that gives its diff. We apply the same rule to `physverify/claimkinds.py` and to
+`benchmark/reading_layer_b.py`, which a layer-A reader is not shown but which decide the layer-B entry of every
+reading.
