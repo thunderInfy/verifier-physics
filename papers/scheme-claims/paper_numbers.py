@@ -1400,7 +1400,126 @@ def outside_v3() -> dict:
     for name, cc in (("v1 held-out clean", ch), ("v2 clean", c2), ("v3", c)):
         (top, k), (_, k2) = cc.most_common(2)
         out[f"primary gap counts, {name}"] = f"{top} {k} of {sum(cc.values())}, next {k2}"
+        out[f"primary gap, {name}: entries"], out[f"primary gap, {name}: {top}"] = str(sum(cc.values())), str(k)
     return out
+
+
+# ---------------------------------------------------------------- pass 7: one class reading of outside set 3, followed
+
+V3_EXAMPLE_ITEM = "shu_am257_notes:09"      # Harten's lemma: one of the two stated readings, and the whole of its reading
+# The item's sentence in TeX; `_v3_detex` undoes the markup and a test compares the result with the item file.
+V3_EXAMPLE_SENTENCE_TEX = (
+    r"If a scheme can be written as $\bar{u}_j^{n+1} = \bar{u}_j + \lambda(C_{j+1/2} \Delta_+\bar{u}_j - D_{j-1/2} "
+    r"\Delta_-\bar{u}_j)$ with $C_{j+1/2} \ge 0$, $D_{j+1/2} \ge 0$, $1 - \lambda(C_{j+1/2} + D_{j+1/2}) \ge 0$ and "
+    r"$\lambda = \Delta t/\Delta x$, then it is TVD.")
+V3_EXAMPLE_CONDITIONS = ["a_lo >= 0", "b_hi <= 0", "lam >= 0", "lam*(a_hi - b_lo) <= 1"]
+V3_EXAMPLE_CONDITIONS_TEX = r"$a_{lo} \ge 0$, $b_{hi} \le 0$, $\lambda \ge 0$, $\lambda(a_{hi} - b_{lo}) \le 1$"
+V3_EXAMPLE_FILE = HERE / "set_three_example.tex"
+
+
+def _v3_detex(s: str) -> str:
+    """The plain text of V3_EXAMPLE_SENTENCE_TEX as the item file has it (the file's increment sign is U+2206)."""
+    parts = s.split("$")
+    assert len(parts) % 2 == 1
+    for i in range(1, len(parts), 2):
+        for a, b in (("\\bar{u}", "ū"), ("\\lambda", "λ"), ("\\Delta_+", "∆+"), ("\\Delta_-", "∆−"), ("\\Delta ", "∆"),
+                     ("\\ge", "≥"), ("-", "−")):
+            parts[i] = parts[i].replace(a, b)
+    return "".join(parts)
+
+
+def v3_example() -> dict:
+    """One of the two stated readings of outside set 3 from the printed sentence to its two verdicts, read from the
+    frozen files: the item (items.jsonl: the sentence, the collector's quantifier), reader A1's reading
+    (readings.json: the class claim, its conditions, `states_sentence`, the `narrowed` list and the reader's note on
+    what was narrowed), the class spec the scorer wrote from the draft (specs/), the stored verdicts at the newer
+    pin (verdicts_new.json: the verdict on the class claim, the reading's verdict on its special case and its
+    verdict for the sentence), and the relation the narrowing module gives a universal quantifier. Nothing is run
+    by the checker."""
+    from physverify.schemes import claims as C, narrowing as N
+    d = ROOT / "benchmark" / "outside_v3"
+    (item,) = [x for x in map(json.loads, (d / "items.jsonl").read_text().splitlines()) if x["id"] == V3_EXAMPLE_ITEM]
+    readings = json.loads((d / "readings.json").read_text())["items"]
+    (entry,) = [x for x in readings if x["id"] == V3_EXAMPLE_ITEM]
+    (reading,) = entry["readings"]
+    (comp,) = reading["formalization"]
+    (narrowed,) = reading["narrowed"]
+    spec = json.loads((d / "specs" / "three-point-monotone-flux-class.json").read_text())
+    stored = json.loads((d / "verdicts_new.json").read_text())["a1"]
+    (scored,) = [r for r in stored["readings"] if r["id"] == V3_EXAMPLE_ITEM]
+    (part,) = scored["components"]
+    named = stored["groups"][part["key"]][comp["claim"]]
+    note = reading["narrowing"]
+    stated = [e["id"] for e in readings if e["readings"]]
+    return {"id": item["id"], "location": item["location"],
+            "sentence in TeX equals the item file's sentence": str(_v3_detex(V3_EXAMPLE_SENTENCE_TEX) == item["sentence"]),
+            "collector's quantifier": item["quantifier"], "collector's quantifier kind": item["quantifier_kind"],
+            "quantified over": ", ".join(item["quantified_over"]),
+            "expected alone": item["expected_alone"], "expected with_hypotheses": item["expected_with_hypotheses"],
+            "sentences of the set with a reading": ", ".join(stated),
+            "readings": str(len(entry["readings"])), "reading covers": ", ".join(scored["fields"]),
+            "parts of the reading": str(len(reading["formalization"])),
+            "parts left unformalised": str(sum("unformalized" in c for c in reading["formalization"])),
+            "claim kind": comp["claim"], "relation": comp["relation"],
+            "conditions": "; ".join(comp["params"]["conditions"]),
+            "conditions are the spec's": str(spec["claims"][comp["claim"]]["conditions"] == comp["params"]["conditions"]
+                                             == V3_EXAMPLE_CONDITIONS and json.loads(part["key"])[2]["conditions"] == V3_EXAMPLE_CONDITIONS),
+            "spec name": spec["name"], "spec has a scheme block": str("scheme" in spec or "pde" in spec),
+            "reading states the sentence": str(reading["states_sentence"]),
+            "narrowed parameter": narrowed["param"], "its quantifier, by the reader": narrowed["quantifier"],
+            "its quantifier, as scored": ", ".join(n["quantifier"] for n in scored["rule5_narrowed"]),
+            "note: the lemma allows any coefficients": str(
+                "the lemma allows any increment coefficients C_{j+1/2}, D_{j-1/2} (functions of the whole state, e.g. "
+                "the data-dependent coefficients of limited wide-stencil schemes)" in note),
+            "note: narrowed to the flux difference quotients": str(
+                "narrowed to three-point conservative schemes with the natural increments (difference quotients of "
+                "the flux F in its second and first arguments)" in note),
+            "note: the pointwise bound is strengthened to a uniform one": str(
+                "is strengthened to the uniform lam (a_hi - b_lo) <= 1 (the class kind takes box bounds)" in note),
+            "note: the reading not taken": str(
+                "Other reading, not taken: the whole lemma, which needs a class kind over arbitrary incremental "
+                "coefficients (none exists)" in note),
+            "verdict on the class claim": named["verdict"], "its label": named["guarantee"],
+            "verdict of the reading on its special case": scored["verdict"],
+            "verdict for the sentence as printed": scored["sentence_verdict"],
+            "relation of a special case to a universal sentence": N.RELATION[N.UNIVERSAL],
+            "a VERIFIED necessary condition gives": N.for_reading(reading, C.VERIFIED)}
+
+
+def _v3_example_tex(t: dict | None = None) -> str:
+    """The display of the set-3 example (set_three_example.tex, input by main.tex): the printed sentence, the class claim
+    the reader wrote with its conditions, what the reading fixed, and the two verdicts. The verdicts, the claim
+    kind, the item and the quantifier are read from `v3_example`; the words around them are fixed here and a test
+    checks each against the same record."""
+    t = t or v3_example()
+    assert t["sentence in TeX equals the item file's sentence"] == t["conditions are the spec's"] == "True"
+    assert (t["narrowed parameter"], t["its quantifier, by the reader"], t["its quantifier, as scored"]) == (
+        "increment coefficients C, D", "universal", "universal")
+    assert t["spec name"].startswith("Every three-point conservative scheme v_i = u_i - lam (F(u_i, u_i+1) - F(u_i-1, u_i)) "
+                                     "whose flux has difference quotients dF/da in [a_lo, a_hi]")
+    assert all(t[k] == "True" for k in t if k.startswith("note: ")) and t["reading states the sentence"] == "False"
+    assert t["a VERIFIED necessary condition gives"] == t["verdict for the sentence as printed"]
+    VT = {k: v + "{}" for k, v in VERDICT_TEX.items()}
+    kind = t["collector's quantifier kind"]
+    rows = [
+        ("the sentence, as printed", f"``{V3_EXAMPLE_SENTENCE_TEX}'' (item \\code{{{_tex(t['id'])}}}; the collector "
+         f"recorded it as {kind} over ``{t['quantified over']}'')"),
+        ("the class claim the reader wrote", f"\\code{{{_tex(t['claim kind'])}}}: every scheme $u_i^{{\\mathrm{{new}}}} = "
+         "u_i - \\lambda\\bigl(F(u_i, u_{i+1}) - F(u_{i-1}, u_i)\\bigr)$ whose flux $F(a, b)$ has difference quotients "
+         "in $a$ within $[a_{lo}, a_{hi}]$ and in $b$ within $[b_{lo}, b_{hi}]$ is TVD, under the conditions "
+         + V3_EXAMPLE_CONDITIONS_TEX),
+        ("what the reading fixed", "the increment coefficients $C$, $D$, which the sentence leaves free (the reader "
+         f"recorded its quantifier over them as {t['its quantifier, by the reader']}): here $C_{{j+1/2}} = -\\bigl(F(u_j, u_{{j+1}}) - F(u_j, u_j)\\bigr)/"
+         "\\Delta_+u_j$ and $D_{j-1/2} = \\bigl(F(u_j, u_j) - F(u_{j-1}, u_j)\\bigr)/\\Delta_-u_j$, each within one "
+         "bound for all states"),
+        ("the verdicts", f"on the class claim {VT[t['verdict on the class claim']]} (label ``{t['its label']}''); on the "
+         f"sentence as printed {VT[t['verdict for the sentence as printed']]}"),
+    ]
+    out = ["% generated from benchmark/outside_v3/ by `paper_numbers.py --write-table`; do not edit",
+           "\\begin{tabularx}{\\linewidth}{@{}>{\\raggedright\\arraybackslash}p{2.9cm}>{\\raggedright\\arraybackslash}X@{}}",
+           "\\toprule"]
+    out += [f"{a} & {b} \\\\" + ("" if i == len(rows) - 1 else " \\addlinespace") for i, (a, b) in enumerate(rows)]
+    return "\n".join(out + ["\\bottomrule", "\\end{tabularx}"]) + "\n"
 
 
 FUNNEL_TEX = HERE / "funnel_figure.tex"
@@ -1480,6 +1599,66 @@ def funnel() -> dict:
                                    f" (spec error {m['spec error fields']}); fields decided on a special case {r[4]}, of "
                                    f"these {r[5]} match and {r[6]} wrong; fields decided as printed {printed} "
                                    f"(quantifier: {m['quantifier']})")
+    return out
+
+
+def funnel_steps() -> dict:
+    """Pass 7: the arithmetic from one column of the funnel to the next, for the two rows where a reader could not
+    follow it, and what the column "decided on a special case" counts, as the scorers count it.
+
+    The column is benchmark/tally.py's `decided_fields` with the narrowing rule off: the fields whose score is
+    MATCH or WRONG. A scorer gives a field one of these only if its expected value is TRUE or FALSE and a reading
+    that covers it has a decisive verdict (run_dev.score: an expected UNSURE is UNSCORED whatever the verdict; a
+    verdict that is not decisive is a GAP). So a field with a reading falls into exactly one of: decided; not
+    scored (expected UNSURE); spec error; undecided (expected TRUE or FALSE, no decisive reading). Counted here from
+    the scorers' own rows (run_heldout.evaluate, run_dev.evaluate through benchmark/tally.py), and checked against
+    the funnel's rows. Nothing is run by the checker."""
+    from collections import Counter
+    T = _tally()
+    H, R3, RD = (T._mod(n) for n in ("run_heldout", "run_v3", "run_dev"))
+    held_clean, held_all, _, v3, dev = _funnel_rows()
+    name = {"MATCH": "decided", "WRONG": "decided", "UNSCORED": "not scored", "GAP": "undecided", "SPEC_ERROR": "spec error"}
+
+    def split(pairs) -> Counter:
+        """pairs: (readings entry, {field: score}). Counts the fields that a reading covers, by outcome."""
+        c: Counter = Counter()
+        for e, score in pairs:
+            for f in sorted({f for r in e["readings"] for f in _cover(r)}):
+                c[name[score[f]]] += 1
+        return c
+
+    a1, items = H.load(), H.heldout_items()
+    v = json.loads((T.V1 / "heldout_verdicts.json").read_text())
+    rows = H.evaluate(a1, items, T.heldout_verdicts(v, a1), False)
+    entries = {e["id"]: e for e in a1["items"]}
+    is_clean = lambda r: r["source"] not in H.CONTAMINATED
+    held = {"all": split((entries[r["id"]], r["score"]) for r in rows),
+            "clean": split((entries[r["id"]], r["score"]) for r in rows if is_clean(r)),
+            "contaminated": split((entries[r["id"]], r["score"]) for r in rows if not is_clean(r))}
+    _, _, drows = T.dev_scored(False)
+    d = split((r["_e"], r["score"]) for r in drows)
+    for c, row in ((held["all"], held_all), (held["clean"], held_clean), (d, dev)):
+        assert c["decided"] == row[4] and sum(c.values()) == row[8]["fields with a reading"] and c["spec error"] == 0
+    out = {}
+    for label, c in (("held-out, all sources", held["all"]), ("held-out, clean sources", held["clean"]),
+                     ("held-out, contaminated sources", held["contaminated"]), ("development", d)):
+        out[f"{label}: fields with a reading"] = str(sum(c.values()))
+        out.update({f"{label}: of these {k}": str(c[k]) for k in ("decided", "not scored", "undecided", "spec error")})
+    # from stated sentences to fields with a reading: two fields per sentence where every reading covers both
+    clean_entries = [entries[r["id"]] for r in rows if is_clean(r)]
+    for label, es in (("held-out, clean sources", clean_entries), ("set 3", R3.load("readings.json")["items"]),
+                      ("development", RD.load()["items"])):
+        f = _readings_to_fields(es)
+        out.update({f"{label}: {k}": str(f[k]) for k in ("sentences with a reading", "readings", "readings covering both fields",
+                                                        "readings covering one field", "fields with more than one reading")})
+        out[f"{label}: every reading covers both fields"] = str(f["readings covering one field"] == 0)
+    assert int(out["set 3: readings covering both fields"]) * 2 == v3[8]["fields with a reading"]
+    # the scorers' rule, read from their code: an expected UNSURE is not scored whatever the verdict
+    from physverify.schemes import claims as C
+    scorers = [T._mod(n) for n in ("run_dev", "run_heldout", "run_v2", "run_v3")]
+    out["a VERIFIED reading of a field expected UNSURE scores"] = ", ".join(S.score("UNSURE", C.VERIFIED) for S in scorers)
+    out["an UNKNOWN reading of a field expected TRUE scores"] = ", ".join(S.score("TRUE", C.UNKNOWN) for S in scorers)
+    out["a VERIFIED reading of a field expected TRUE scores"] = ", ".join(S.score("TRUE", C.VERIFIED) for S in scorers)
     return out
 
 
@@ -2120,6 +2299,10 @@ def units_example() -> dict:
            "claim kinds": ", ".join(sorted({c["claim"] for r in entry["readings"] for c in r["formalization"]})),
            "relations": ", ".join(sorted({c["relation"] for r in entry["readings"] for c in r["formalization"]})),
            "specs": ", ".join(sorted({c["spec"] for r in entry["readings"] for c in r["formalization"]})),
+           "spec overrides": "; ".join(sorted({json.dumps(c.get("override"), sort_keys=True) for r in entry["readings"]
+                                               for c in r["formalization"]})),
+           "eps of the named claims": ", ".join(sorted({c["params"]["eps"] for r in entry["readings"] for c in r["formalization"]})),
+           "keys of a named claim": ", ".join(sorted({k for r in entry["readings"] for c in r["formalization"] for k in c})),
            "readings that record a quantifier": str(sum(bool(r.get("narrowed")) for r in entry["readings"])),
            "narrowed decided readings of the half that record a quantifier":
                str(sum(bool(r.get("narrowed")) for e in a1["items"] for r in e["readings"])),
@@ -2190,9 +2373,15 @@ def _units_table_tex(t: dict | None = None) -> str:
     assert printed == 0 and g("readings that record a quantifier") == "0" and g("reading 2: verdict") == "REFUTED"
     assert g("expected alone") == "FALSE" and g("reading 1: verdict under the rule") == g("reading 2: verdict under the rule") == "UNKNOWN"
     assert g("reading 1: field") != g("reading 2: field") and g("readings") == "2"
+    # pass 7: the sentence in plain words, and what the file holds for a named claim, shown once
+    assert g("specs") == "jiang-shu-weno5-js-fd.json" and g("eps of the named claims") == "0"
+    assert g("spec overrides") == '{"reconstruction": {"weights": {"kind": "m"}}}'
+    assert g("keys of a named claim") == "bridge, claim, override, params, relation, spec"
     rows = [
         ("the printed sentence", f"item \\code{{{_tex(g('id'))}}}, {_tex(g('location'))}; its source is one of the "
-         "two contaminated ones", "1"),
+         "two contaminated ones. In plain words: a family of schemes, one for each $r$, is built to have order "
+         "$2r - 1$; the sentence says that with a correction (a remapping of its weights) the scheme keeps that order "
+         "also near points where the first derivative vanishes (\\emph{critical points})", "1"),
         ("its hypotheses", "conditions the source states elsewhere, as the collector recorded them: critical points "
          "of order $1 \\le n_{CP} < r - 1$ only; one or two applications of the correction; $\\varepsilon = 0$ in the "
          "analysis", g("hypotheses recorded")),
@@ -2201,8 +2390,11 @@ def _units_table_tex(t: dict | None = None) -> str:
         ("the readings (blind reader A1)", f"reading 1, for the field {f1}: order 5 away from critical points and at "
          f"critical points of order 1. Reading 2, for the field {f2}: order 5 at critical points of every order. Each "
          "fixes $r = 3$, which the sentence leaves free, so each states a special case", g("readings")),
-        ("the named claims", f"two per reading, each the claim kind \\code{{{_tex(g('claim kinds'))}}} with $p = 5$ "
-         f"on one spec, with the relation \\code{{{g('relations')}}}", g("named claims")),
+        ("the named claims", f"two per reading. What the file holds for each: a spec (the scheme's formulas: "
+         f"\\code{{{_tex(g('specs'))}}} with its weights switched to the corrected ones), the claim kind "
+         f"\\code{{{_tex(g('claim kinds'))}}}, its parameters (order $p = 5$; away from critical points, or at a "
+         f"critical point of order 1 or 2; $\\varepsilon = 0$) and the relation \\code{{{g('relations')}}}: the named "
+         "claim is equivalent to the reading", g("named claims")),
         ("the verdicts on the named claims", f"reading 1: {vs('reading 1: named verdicts')}. Reading 2: "
          f"{VT[g('reading 2: named verdicts').split(', ')[0]]} at critical order 1, "
          f"{VT[g('reading 2: named verdicts').split(', ')[1]]} at critical order 2", g("named claims")),
@@ -2251,7 +2443,9 @@ def _policy_reading_tex() -> str:
 VERDICT_WORDS = {
     "VERIFIED": ("an exact check that is sufficient for the claim, or equivalent to it, passed, and so did every "
                  "exact check its row requires", "exact; proven (Lean); proven (Lean, per cell; cover in exact Python); in "
-                 "the reconstruction layer, coefficient identities Lean-checked"),
+                 "the reconstruction layer, coefficient identities Lean-checked (weaker than a Lean proof of the claim: "
+                 "Lean checks identities among the coefficients, and the rest stays in exact Python; "
+                 "Appendix~\\ref{app:recon})"),
     "REFUTED": ("an exact check that is necessary for the claim, or equivalent to it, failed: there is a "
                 "counterexample in rational numbers", "exact; proven (Lean); in the reconstruction layer, coefficient "
                 "identities Lean-checked"),
@@ -3048,6 +3242,18 @@ NUMBERS = {
     "families.kinds": ("claim_families", "kinds of the scheme checker and its reconstruction layer"),
     "families.other": ("claim_families", "kinds of the other parts of the verifier"),
     "blind.unstated": ("blind_totals", "unstated"),
+    # pass 7: the funnel's arithmetic from column to column, and the counts of the most frequent primary reason
+    "funnel.dev.both": ("funnel_steps", "development: readings covering both fields"),
+    "funnel.dev.one": ("funnel_steps", "development: readings covering one field"),
+    "funnel.dev.fields": ("funnel_steps", "development: fields with a reading"),
+    "funnel.dev.unscored": ("funnel_steps", "development: of these not scored"),
+    "funnel.held.unscored": ("funnel_steps", "held-out, all sources: of these not scored"),
+    "funnel.held.undecided": ("funnel_steps", "held-out, all sources: of these undecided"),
+    "funnel.held.undecided.clean": ("funnel_steps", "held-out, clean sources: of these undecided"),
+    "funnel.held.undecided.dirty": ("funnel_steps", "held-out, contaminated sources: of these undecided"),
+    "v2.gaps": ("outside_v3", "primary gap, v2 clean: entries"),
+    "v2.gaps.class": ("outside_v3", "primary gap, v2 clean: scheme-class"),
+    "v3.gaps": ("outside_v3", "primary gap, v3: entries"),
     "dev.fields.match": ("outside_dev", lambda o: str(int(o.get("score alone MATCH", 0)) + int(o.get("score with_hypotheses MATCH", 0)))),
     "printed.checker.blind": ("printed_statements", lambda o: str(len(o["REFUTED readings of A1, held-out half"].split("; ")) +
                                                                    int(o["REFUTED readings of A1, outside sets 2 and 3"]))),
@@ -3091,7 +3297,8 @@ _OUTSIDE = ("benchmark/scheme-claims", "benchmark/outside", "benchmark/outside_v
 READS = {"bench_counts": ("benchmark/scheme-claims",), "bench_lean_labels": ("benchmark/scheme-claims",),
          **{fn: _OUTSIDE for fn in ("outside_dev", "outside_dev_first_run", "outside_naive_readings",
                                      "outside_lean_labels", "outside_heldout", "outside_v2", "outside_v2_posthoc",
-                                     "outside_v3", "outside_example", "fault_exposure", "printed_statements")},
+                                     "outside_v3", "outside_example", "fault_exposure", "printed_statements",
+                                     "funnel_steps")},
          "units_example": _OUTSIDE + ("benchmark/policy_dev",), "claim_families": (),
          "judge_size": ("docs/TRUST.md", "benchmark/mutation"),
          "replay_module": ("docs/TRUST.md",),
@@ -3187,6 +3394,7 @@ if __name__ == "__main__":
         PRINTED_FILE.write_text(_printed_statements_tex())
         PRINTED_HELDOUT_FILE.write_text(_printed_statements_tex(heldout=True))
         FUNNEL_TEX.write_text(_funnel_tex())
+        V3_EXAMPLE_FILE.write_text(_v3_example_tex())
         FARKAS_FILE.write_text(_farkas_identity_tex())
         LW_TV_TEX.write_text(_lw_tv_tex())
         RUSANOV_C1_TEX.write_text(_rusanov_c1_tex())

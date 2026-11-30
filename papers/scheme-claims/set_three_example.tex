@@ -1,0 +1,9 @@
+% generated from benchmark/outside_v3/ by `paper_numbers.py --write-table`; do not edit
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+the sentence, as printed & ``If a scheme can be written as $\bar{u}_j^{n+1} = \bar{u}_j + \lambda(C_{j+1/2} \Delta_+\bar{u}_j - D_{j-1/2} \Delta_-\bar{u}_j)$ with $C_{j+1/2} \ge 0$, $D_{j+1/2} \ge 0$, $1 - \lambda(C_{j+1/2} + D_{j+1/2}) \ge 0$ and $\lambda = \Delta t/\Delta x$, then it is TVD.'' (item \code{shu\_am257\_notes:09}; the collector recorded it as universal over ``scheme in incremental form'') \\ \addlinespace
+the class claim the reader wrote & \code{tvd\_monotone\_class}: every scheme $u_i^{\mathrm{new}} = u_i - \lambda\bigl(F(u_i, u_{i+1}) - F(u_{i-1}, u_i)\bigr)$ whose flux $F(a, b)$ has difference quotients in $a$ within $[a_{lo}, a_{hi}]$ and in $b$ within $[b_{lo}, b_{hi}]$ is TVD, under the conditions $a_{lo} \ge 0$, $b_{hi} \le 0$, $\lambda \ge 0$, $\lambda(a_{hi} - b_{lo}) \le 1$ \\ \addlinespace
+what the reading fixed & the increment coefficients $C$, $D$, which the sentence leaves free (the reader recorded its quantifier over them as universal): here $C_{j+1/2} = -\bigl(F(u_j, u_{j+1}) - F(u_j, u_j)\bigr)/\Delta_+u_j$ and $D_{j-1/2} = \bigl(F(u_j, u_j) - F(u_{j-1}, u_j)\bigr)/\Delta_-u_j$, each within one bound for all states \\ \addlinespace
+the verdicts & on the class claim \V{} (label ``exact''); on the sentence as printed \NR{} \\
+\bottomrule
+\end{tabularx}
