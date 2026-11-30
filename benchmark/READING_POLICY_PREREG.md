@@ -535,3 +535,252 @@ that reproduce its record export the scored commit and run the scorer there.
 amendment in this file that gives its diff. We apply the same rule to `physverify/claimkinds.py` and to
 `benchmark/reading_layer_b.py`, which a layer-A reader is not shown but which decide the layer-B entry of every
 reading.
+
+## 11. Amendment of 2026-11-30: the protocol of the two later readings
+
+Written after round 2 was scored and after section 10, and committed before any reader of either later reading
+is started. No item of v3 or v4 was read for meaning to write it, no reading was written and no checker was run.
+Sections 1 to 10 stand, except where a point below says otherwise. `v3` is `benchmark/outside_v3/` (outside set
+3, 69 items), `v4` is `benchmark/outside_v4/` (outside set 4, 84 items).
+
+**(a) Which readings, in which order.** Two readings under the frozen policy (sha256
+`6af94bdf36be403655a7595e5666270320714cd9b3ad1ed238311dd5b0b7a2c0`, the last entry of section 8):
+
+1. the re-read of v3. It is read, accepted (f), scored (g), and its record is committed;
+2. then, and only then, v4. No reader of v4 is started before the record of the re-read of v3 is committed.
+
+The policy is not edited between the two (section 5). The re-read of v3 is not out-of-sample: the policy was
+motivated by v3's outcome (section 6b), and v3 has been read once before. v4 has been read by nobody but its
+collector; it is the only clean test (sections 6b and 9.6 i).
+
+**(b) Readers.** For each of the two sets: two readers, each a separate session, each over ALL items of the set
+(69 and 84). This is what the scored round 2 did (two readers, all items). The first reading of v3 was different:
+one reader (A1) over the 69 items and a second (A2) over the 12 items of `outside_v3/subset_a2.txt`. The re-read
+does not use that subset: with two readers over all items, agreement is counted on every item and not on a
+sample of 12, and the two sets are read in the same way. The alternative, taken for neither set, was one reader
+plus a second on a sample.
+
+The readers are automated language-model sessions of one model family, so limit 6a applies to their agreement.
+All four sessions are started with the same model and the same settings; the manifest of each session (f)
+records both, and a difference is reported. In the record the readers are `r1` and `r2` of their set, in the
+order in which their sessions were started. The two readers of one set may run at the same time; neither can see
+the other's folder.
+
+**(c) What a reader is given.** Exactly four things: three files and its brief. Nothing else.
+
+| | re-read of v3 | v4 |
+|---|---|---|
+| the policy | `benchmark/READING_POLICY.md` | the same file |
+| the validator | `benchmark/reading_schema.py` | the same file |
+| the view of the set | `benchmark/outside_v3/view.jsonl` | `benchmark/outside_v4/view.jsonl` |
+| the brief | `benchmark/later_readings/reader_brief_v3.md` | `benchmark/later_readings/reader_brief_v4.md` |
+
+The validator imports `json`, `re`, `sys` and `pathlib` of the Python standard library and nothing of this
+repository, so it needs no other file. It was run before this section was committed in a folder outside the
+repository that held only the three files of the left column, under the paths above, and was not a git
+repository, with the command of the brief, on a hand-written readings file for one development item
+(`zhang_shu_2010_maxprinciple:16`, with the reason code the policy prints for it): `0 error(s)` against a one-line
+item list, and against the view of v3 the one error that the item ids differ, as it must.
+`tests/test_later_readings.py` repeats the run in a temporary folder with a synthetic readings file.
+
+**The reader runs the validator itself**, inside its folder, and may fix what it rejects (section 1). We run it
+again after delivery (f).
+
+The two briefs are identical except for the path of the view (`outside_v3` or `outside_v4`, twice). The brief is
+the same for both readers of a set, so one hash covers both sessions. It names no reader number: the `reader`
+field of every delivered file is the string `reader`, and which file is whose is recorded by the path it is
+committed to and by its manifest.
+
+**The brief of round 2 is not in this repository.** `benchmark/policy_dev/` holds what the round-2 readers
+delivered and what they were to be shown, not the text they were told. The two briefs were therefore written
+from the rules of sections 1 and 9.3 and from the command in `benchmark/policy_dev/README.md`. They ask what
+9.3 asked of round 2: every field read in full; the field lengths; the reader's own list of gaps. Round 2 took
+the last two as files beside the readings (`lengths_<reader>.json`, `gaps_<reader>.md`). A session of the later
+readings delivers ONE file, so both go into that file's top-level `about` object (`about.lengths`,
+`about.gaps`), which the validator admits and which is not part of the compared form. New against round 2, all
+three because of (e): the brief forbids any use of the network, any attempt to read outside the folder, and
+handing items to another session.
+
+sha256 of the files as committed. `tests/test_later_readings.py` fails when a file below does not have its hash.
+
+<!-- later-readings-hashes:begin -->
+- reader `benchmark/READING_POLICY.md` `6af94bdf36be403655a7595e5666270320714cd9b3ad1ed238311dd5b0b7a2c0`
+- reader `benchmark/reading_schema.py` `6756b159c59e0a780f0fc76906ce4df6db7a08e98f3aacc7085ff40072aaabd5`
+- reader `benchmark/outside_v3/view.jsonl` `87b2dc3347a79f11a8d16e13c6477236d866ba143b2de64984d6f59ff6507aeb`
+- reader `benchmark/outside_v4/view.jsonl` `cf46be48b4776f97ce960b01cb6f7dda990634fb566e01de946fb73001b61dcd`
+- reader `benchmark/later_readings/reader_brief_v3.md` `51546a6330512de714e8159c084d489f7b2bf222158be3ece70323186682ebaf`
+- reader `benchmark/later_readings/reader_brief_v4.md` `28a498625a365f48ebfc86d7a453e8fce255f5a4660da8ed850117f92643ddc4`
+- ours `benchmark/outside_v3/items.jsonl` `2a2731446ba19be9ccf98878a20041673eed881e3b2d37aeb23a3d82cd1c4933`
+- ours `benchmark/outside_v4/items.jsonl` `e09abaa11040790acd7d8678ff837d5d57badfcc22045ce684db0e2cda34d897`
+- ours `benchmark/outside_v3/strip_v3_view.py` `16759be3fd01ea87b301a989b9dcdcd07bd6bc1cdc04f572bb5864e161ed2ccf`
+- ours `benchmark/outside_v4/strip_v4.py` `7cf3a8410d650319e3ea0e52d6bf1e3df39cdddf42c63577855a082796e84c16`
+- ours `benchmark/later_readings/accept.py` `d8c98c3691fe35d3b64bf341aaf64c0458e43acee9bd37c4b2cc5e24f026ed58`
+- ours `benchmark/reading_layer_b.py` `dee73bdd950dcb626d95277f4fc7d08f99ad75b3b40507bde10e35a42d36ffef`
+- ours `physverify/claimkinds.py` `4061f09215e06ad36f1b464b83c6c017b879323290c76e41bf5cbc8b26934090`
+<!-- later-readings-hashes:end -->
+
+`reader`: given to a reader. `ours`: never given to a reader. The scorer (g) is not in the list because it does
+not exist yet; its line is added below, in the follow-up lines, before the first reader is started.
+
+**(d) The fields of the view.** Both views carry exactly the fields of the view the policy was measured with in
+round 2, `benchmark/policy_dev/stripped_all.jsonl`: `id`, `sentence`, `scheme`, `hypotheses`, `location`, and in
+each entry of `hypotheses` the two keys `hypothesis` and `location`. These are the five fields section 1 lists
+and the five the policy names as its input (its section 1). The policy text tells the reader to use no other
+field, and it never names a key inside an entry of `hypotheses`.
+
+The view of the FIRST reading of v3, `outside_v3/stripped.jsonl`, carries more: the collector's
+`quantifier_kind` of each item, and in each entry of `hypotheses` a `standing` flag (true for an assumption
+stated once for a section or a paper); it names the text of a hypothesis `text`, not `hypothesis`. The readers
+of the first reading saw both. The re-read does not use that file, and the file is not edited. The view of the
+re-read is a new file, `outside_v3/view.jsonl`, written by `outside_v3/strip_v3_view.py`; the view of v4 is
+`outside_v4/view.jsonl`, written by `outside_v4/strip_v4.py`. Both scripts copy the five fields, rename `text`
+to `hypothesis`, drop `standing`, and change the text of no field.
+
+Why. A reader who is shown the collector's quantifier is not reading the quantifier from the sentence, and
+round 2 measured the policy without it. The `standing` flag is the collector's judgement of where a condition
+applies, and the view of round 2 does not have it. The rename makes the entries of the three views the same.
+The alternative, to keep `text` and `standing` as the first reading of v3 saw them, was rejected for these
+reasons.
+
+The one known-false item of v4 (`outside_v4/known_false.jsonl`) is in no view and is not read under this
+section. v3 has none.
+
+**(e) The sandbox, and its one known hole.** Each reader session runs in a sandbox. Its whole file system is
+one folder that holds copies of the three files of (c) under their paths in this repository, plus the
+system's programs. The brief is its prompt. There is no repository in it, no history, no commit subject, no
+memory or instruction file of ours, and the session has no web tool. The exposures of 9.9 (commit subjects, an
+instruction file, an index of notes, git commands) are closed by this, not by a promise of the reader.
+
+The hole: the sandbox shares the machine's network, because the session must reach the model's interface. A
+script run by the session could in principle fetch a URL. Therefore:
+
+- the brief forbids any use of the network and any attempt to read outside the folder;
+- every tool call of the session is logged, and the log is audited after the session ends;
+- **a reading whose audit shows any path outside its folder, any URL, or any network call is VOID.** It is
+  reported, kept, not scored, and replaced by a fresh reader. A use of the system's programs by name (`python3`,
+  `sha256sum`) is not a path outside the folder; an attempt to open, list or search a file or directory outside
+  the folder is, whether or not it succeeded;
+- also VOID, with the same consequence: a session that was given a file that is not in the list of (c), or a
+  file whose sha256 in the manifest is not the one printed in (c), or a prompt that is not the brief of (c).
+
+What the audit cannot show: what a session did inside the model without a tool call, and whether a text it was
+shown whole was attended to. The session logs are kept by us outside this repository; the audit's result is
+our statement, as the delivery check of 9.3 was.
+
+**(f) Delivery and validation.** A session delivers one file, `readings.json`. It is committed, unchanged, to
+
+- `benchmark/later_readings/readings_v3_r1.json`, `readings_v3_r2.json` (the re-read of v3),
+- `benchmark/later_readings/readings_v4_r1.json`, `readings_v4_r2.json` (v4),
+
+together with the session's manifest, a file beside the reading in the same commit: the sha256 of every file
+the session was given, the commit they were copied from, the hash of the prompt, the model and its settings.
+The name of each manifest file is written in the follow-up lines below when it is committed.
+
+After delivery we run, in this repository,
+
+    python3 -I benchmark/later_readings/accept.py READINGS.json VIEW.jsonl
+
+which runs the validator against the ids of the view and compares `policy_sha256` with the frozen hash. A file
+is ACCEPTED when the validator reports no error and the hash is the frozen one. Otherwise it is VOID. A session
+that has ended cannot deliver again, so there is no second delivery: **a void file is reported, kept (under
+`benchmark/later_readings/void/`, with its manifest), not scored, and replaced by a fresh reader** that takes
+its place (`r1` or `r2`). The number of replacements, for whichever reason of (e) or (f), is reported beside
+every number of that set. If two replacements in a row of one place are void, we stop and report; nothing is
+scored for that set until a dated amendment says how it continues.
+
+The script also compares `about.lengths` with the view and counts the entries of `about.gaps`. As in 9.3, a
+length mismatch or a missing gap list does not void a file; it is printed beside the result. The delivery
+check of 9.3 (was every field shown to the session whole) is done from the session log, outside this
+repository, with `benchmark/policy_dev/delivery_check.py`, and reported per reader; it does not void a file
+either.
+
+**Nobody edits a reading after delivery**, for any reason. Layer B is written to a copy (g). No reader is
+replaced for what its reading says: only for the reasons of (e) and (f), which are decided from the audit, the
+manifest and `accept.py` before the reading is compared with anything.
+
+**(g) What is scored, and how.**
+
+- *Agreement of the two readers* of a set is reported by the comparison rule of sections 2 and 4, with the
+  total order of 9.5: full form, per field, the closed part, kappa on `property` and `class_family`, and the
+  secondary endpoint of 9.4, over all items of the set. There is NO bar and no pass or fail: the bar of
+  sections 3 and 9 belonged to the measurement of the policy, which is over. The policy prints no item of v3 or
+  v4, so no item is left out.
+- *Layer B* is `lookup` of `benchmark/reading_layer_b.py` at the sha256 of section 10, printed in (c), with
+  `physverify/claimkinds.py` at the sha256 printed there. It is applied by us to a COPY of each accepted file;
+  the delivered file is not rewritten. By section 10 neither file changes before v4 is scored except by a dated
+  amendment with its diff, made before the next reader is started.
+- *The checker pin.* Each set is scored with the checker at one commit of the main branch, its pin. The pin of
+  a set is written into a file in the set's directory (`outside_v3/REREAD_PIN.md`, `outside_v4/V4_PIN.md`) and
+  into a follow-up line below, and both are committed BEFORE the checker is run on anything derived from that
+  set's readings. For v4 the freeze record (`outside_v4/FROZEN.md`, 2026-11-28) already precedes any run: no
+  checker has been run on v4. The pin of v3's re-read need not be a pin of its first reading
+  (`outside_v3/V3_PIN.md`); the first reading's scores are not changed by the re-read.
+- *The narrowing rule applies*: a verdict on a special case passes to the printed sentence one way only. For a
+  universal sentence a refutation passes and a verification does not; for an existential sentence the reverse;
+  with no quantifier on record the result is UNKNOWN. **Every reading leaves the sentence's quantifier on record
+  itself.** The frozen schema already forces it: the validator rejects a claim whose `quantifier` does not have
+  exactly the four slots `scheme`, `cfl`, `params`, `data`, each from a closed list. The earlier sets lacked
+  this: the readings of the second set record no quantifier, and the first reading of v3 was scored with the
+  collector's `quantifier_kind` and a judgement of the scorer about which parameter it describes. In the later
+  readings the quantifier used by the rule is the reader's, from those four slots, and the collector's
+  `quantifier_kind` is used for no verdict. An item with a reason code has no quantifier and no verdict: it is
+  a gap.
+- *Words.* A field is one item scored once: `alone` against `expected_alone`, `with_hypotheses` against
+  `expected_with_hypotheses`; each item has the two. An item is *stated* when a specification of at least one
+  of its claims is written in the checker's formal language, from the claim kind layer B gives, and run. A
+  field is *decided on a special case* when the checker answers VERIFIED or REFUTED for what was run; *decided
+  as printed* when, after the narrowing rule, a VERIFIED or REFUTED holds for the printed sentence. A field
+  decided as printed is a *match* when the verdict agrees with an expected value TRUE or FALSE, and *wrong*
+  when it contradicts it; a field whose expected value is UNSURE is not scored; every other field is a *gap*.
+- *The primary endpoint* is, for v4 and reader `r1`: the number of fields decided as printed, with its split
+  into match and wrong, out of the fields whose expected value is TRUE or FALSE. Reported beside it and not the
+  endpoint: the same for `r2`; items stated; fields decided on a special case; the counts by reason code and by
+  layer-B miss; the same table for the re-read of v3, labelled as not out-of-sample. Which reader is `r1` is
+  fixed by the order in which the sessions are started, before either has delivered. The alternative, to score
+  only items on which the two readers agree, was not taken: the first reading of v3 scored its first reader and
+  reported the second as a sensitivity number, and this section keeps that.
+- *The scorer.* No existing script applies unchanged. `outside_v3/run_v3.py` scores readings of another shape
+  (a reader's own specification and its list of narrowed parameters, with the collector's `quantifier_kind`)
+  at two fixed pins. A scorer for layer-A readings must be written. It has to fix what this section leaves
+  open: how a layer-B entry becomes a specification the checker runs, how the four quantifier slots map to the
+  narrowing rule, and how the verdicts of an item's several claims give the verdict of its two fields. **It is
+  written, tested on synthetic readings and committed before the first reader of the re-read of v3 is started,
+  and its path and sha256 are added to the follow-up lines below in that commit.** It is not changed between
+  the two sets except by a dated amendment with its diff. It is not written in the commit of this section.
+
+**(h) Exposure to v4 so far**, from the records, of every session other than the collector:
+
+- the policy author (section 6): five commit subjects of the collection, which name the topics of three
+  sources and the size of the set (84 items, 1 known-false); the names of the v3 and v4 test files;
+- the reviser of the policy (9.6 v): the two directory names;
+- `benchmark/WHO_READ_WHAT.md` records nothing further: "readers, scorer: none yet";
+- the session that wrote this section, the two briefs, the view scripts and `accept.py`. It opened
+  `outside_v4/FROZEN.md` and `outside_v4/README.md` in full: the ten source identifiers with their item counts,
+  the aggregate counts of the expected values, of `quantifier_kind` and of the property tags, and the meaning
+  of each field. It ran scripts over `outside_v4/items.jsonl` and over the view that printed the number of
+  lines and the names of the keys, and nothing else. It counted the lines of `known_false.jsonl`,
+  `skipped.jsonl`, `ERRATA.md` and `SOURCES.md` (1, 57, 0, 85) without opening them. One search printed two
+  lines of `tests/test_outside_v4_schema.py` (field names). One `git log` of the directory printed the first
+  forty characters of the subjects of the thirteen collection commits, which name each source by number and by
+  a few words of its topic. It printed, opened or quoted no sentence, scheme, hypothesis, expected value or
+  justification of v4, and it wrote no reading. Of v3 it opened `FROZEN.md`, `README.md`, `V3_PIN.md`,
+  `strip_v3.py`, the head and the scoring function of `run_v3.py`, and the same counts of keys; no item text.
+
+Not recorded, and therefore not claimed: whether any other session that worked in this repository since
+2026-11-28 opened a file of v4. The files were in every working tree. No record says that one did.
+
+What a reader of v4 can have seen of v4 before it reads: nothing through the sandbox of (e). What it may hold
+from the model's training about the published sources of v4 is outside any control of ours.
+
+**(i) Frozen from this section on.** The rule of section 10, restated: until v4 is scored, the policy, the
+validator, the two views, the two briefs, the two view scripts, `accept.py`, `benchmark/reading_layer_b.py` and
+`physverify/claimkinds.py` are not edited. Any change to one of them is a dated amendment in this file that
+gives the diff and the new sha256, committed before the next reader is started; a reader started before such a
+change is reported with the files it was given. `tests/test_later_readings.py` holds the hashes of (c). The rule
+at the end of 9.9 stays in force although a reader in the sandbox sees no commit subject: until v4 is scored,
+commit subjects on the main branch name no result, no item, no topic of an item, no check and no rule.
+
+**Follow-up lines** (dated, appended only; nothing above is changed by them):
+
+<!-- later-readings-followup:begin -->
+<!-- later-readings-followup:end -->
