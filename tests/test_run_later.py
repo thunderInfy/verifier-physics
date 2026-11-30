@@ -255,6 +255,28 @@ def test_the_verdict_of_a_field_is_the_conjunction_over_all_claims_of_the_item()
         "MATCH", "WRONG", "WRONG", "MATCH", "UNSCORED", "GAP", "NOT_RULED", "SPEC_ERROR"]
 
 
+def test_what_a_run_keeps_of_a_claim_and_what_a_failed_lookup_does():
+    r, relations = rule(), {"alone": rel(cfl="narrowed"), "with_hypotheses": rel()}
+    c = q(scheme="single", cfl="unstated")
+    got = L.as_printed(r, c, relations, V, True, "x:03 claim 0")
+    assert got["printed"] == {"alone": L.NOT_PASSED, "with_hypotheses": L.NOT_RULED}        # the item has hypotheses
+    assert got["sensitivity"] == {"alone": V, "with_hypotheses": L.NOT_RULED}
+    assert got["not_ruled"] == {"with_hypotheses": "hypotheses_field"} and set(got["rows"]["printed"]) == {"alone"}
+    assert L.as_printed(r, c, relations, V, False, "x")["printed"] == {"alone": L.NOT_PASSED, "with_hypotheses": L.NOT_PASSED}
+    # a sensitivity lookup that hits an input-error row is recorded, and does not stop the run
+    r["sensitivity"][0]["class"] = "fixed"
+    got = L.as_printed(r, c, relations, V, False, "x:03 claim 0")
+    assert (got["printed"]["alone"], got["sensitivity"]["alone"]) == (L.NOT_PASSED, L.LOOKUP_ERROR)
+    assert "input error" in got["rows"]["sensitivity"]["alone"]["error"]
+    assert L.score("TRUE", L.field_verdict([L.LOOKUP_ERROR], 1)) == "LOOKUP_ERROR"
+    # the same failure in the lookup that gives the endpoint stops the run, with the item id
+    with pytest.raises(L.Stop, match="x:03 claim 0, field alone: input error at"):
+        L.as_printed(rule(), q(scheme="single"), {"alone": rel(scheme="widened"), "with_hypotheses": rel()}, V, False,
+                     "x:03 claim 0")
+    with pytest.raises(L.Stop, match="x:03 claim 0, field alone: the verdict word 'PROBABLY' is in neither"):
+        L.as_printed(rule(), q(), relations, "PROBABLY", False, "x:03 claim 0")
+
+
 def test_the_fields_the_record_does_not_determine_are_not_scored():
     plain, ctx = q(), dict(q(), hypotheses=["context_hypotheses"])
     assert L.unruled("alone", plain, True) is None and L.unruled("alone", plain, False) is None

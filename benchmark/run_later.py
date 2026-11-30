@@ -354,6 +354,28 @@ def unruled(field: str, claim: dict, has_hypotheses: bool) -> str | None:
     return next((c for f, c in UNRULED if f == field and case[c]), None)
 
 
+def as_printed(rule: dict, claim: dict, relations: dict, verdict: str, has_hypotheses: bool, where: str) -> dict:
+    """What the verdict file keeps of one claim whose spec ran: per field the verdict as printed (`printed`) and
+    in the sensitivity run (`sensitivity`), the rows used, and the fields that are not scored (`not_ruled`). A
+    failed lookup stops the run for `printed`; in the sensitivity run it is recorded as LOOKUP_ERROR."""
+    out: dict = {"printed": {}, "sensitivity": {}, "rows": {"printed": {}, "sensitivity": {}}, "not_ruled": {}}
+    for f in FIELDS:
+        case = unruled(f, claim, has_hypotheses)
+        if case:
+            out["not_ruled"][f] = case
+        for name in ("printed", "sensitivity"):
+            if case:
+                out[name][f] = NOT_RULED
+                continue
+            try:
+                out[name][f], out["rows"][name][f] = carry(rule, claim, relations[f], verdict, name == "sensitivity")
+            except RuleError as ex:
+                if name == "printed":
+                    raise Stop(f"{where}, field {f}: {ex}")
+                out[name][f], out["rows"][name][f] = LOOKUP_ERROR, {"error": str(ex)}
+    return out
+
+
 def rule_input_errors(rule: dict, bundle: dict, readings: dict) -> list[str]:
     """Every entry with a spec, looked up for both fields and both decisive verdicts BEFORE any checker runs: a
     missing row, a double row and a row marked as an input error are found here, with the item id. So is a spec
@@ -558,8 +580,10 @@ def checks(root: Path, set_dir: Path, pin: dict, stage: str, reader: str | None 
             errs.append(f"reader {r}: the record {pin['after_record']} was not committed before the readings file "
                         f"{rel} (section 11, point a: this set is read only after it)")
         errs += manifest_errors(root, rel, f"reader {r}: the readings file", given, rec[pin["reader_brief"]])
-        if at_head(root, rel + ".clean.json") is not None:
-            prompts[r] = json.loads(at_head(root, rel + ".clean.json")).get("prompt_sha256")
+        try:
+            prompts[r] = read_json(root, rel + ".clean.json").get("prompt_sha256")
+        except (OSError, ValueError, AttributeError):
+            pass                                     # manifest_errors has said so
         got = accept.check(root / rel, root / pin["view"])
         try:
             obj = read_json(root, rel)
@@ -876,21 +900,7 @@ def pin_run(P: dict, pin: dict, job: dict) -> dict:
                 row.update(named=v, special=flip(rule, v) if c["polarity"] == "negative" else v, spec=e["spec"],
                            repaired=e["spec"] in repaired and first[e["spec"]] != OK, relations=e["relations"],
                            timeout=g.get("reason") == RV3.TIMEOUT_REASON, lean=g.get("lean", "n/a"),
-                           printed={}, sensitivity={}, rows={"printed": {}, "sensitivity": {}}, not_ruled={})
-                for f in FIELDS:
-                    case = unruled(f, c, has_hyp[it["id"]])
-                    if case:
-                        row["not_ruled"][f] = case
-                    for name in ("printed", "sensitivity"):
-                        if case:
-                            row[name][f] = NOT_RULED
-                            continue
-                        try:
-                            row[name][f], row["rows"][name][f] = carry(rule, c, e["relations"][f], v, name == "sensitivity")
-                        except RuleError as ex:
-                            if name == "printed":
-                                raise Stop(f"{it['id']} claim {i}, field {f}: {ex}")
-                            row[name][f], row["rows"][name][f] = LOOKUP_ERROR, {"error": str(ex)}
+                           **as_printed(rule, c, e["relations"], v, has_hyp[it["id"]], f"{it['id']} claim {i}"))
             mine.append(row)
         claims += mine
         ran = [x for x in mine if "special" in x]
