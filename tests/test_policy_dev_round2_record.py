@@ -2,8 +2,16 @@
 
 `benchmark/policy_dev/round2.json` and `round2_report.md` were written by the frozen scorer in one run and are
 byte-identical for ever, like the round-1 record. These tests hold their hashes, check what the record says about
-its own inputs, and check that the frozen scorer still writes the same two files from the committed readings. The
-re-run goes into a temporary directory: the suite never runs the scorer into benchmark/policy_dev.
+its own inputs, and check that the scorer that scored round 2 still writes the same two files from the committed
+readings.
+
+The scorer AS IT WAS. Round 2 is scored, and the files of the working tree may change after it (the four scorer
+files among them; `benchmark/reading_layer_b.py` holds a hash of `physverify/claimkinds.py`). The record is a
+statement about the files of the scored commit, so the two tests that ask "which scorer wrote the record" and
+"does that scorer still write it" use the repository exported at that commit (the `scored_tree` fixture of
+conftest.py: `git archive` into a temporary directory). They read nothing of the working tree except the record
+and its committed inputs, which they compare byte for byte. In a clone without the history they skip and say why.
+The re-run writes into a temporary directory: the suite never runs the scorer into benchmark/policy_dev.
 
 The post hoc breakdown (`posthoc_round2.py`, written after the score) is tied to the record, so that
 `ROUND2_NOTES.md` cannot drift from it.
@@ -12,6 +20,8 @@ The post hoc breakdown (`posthoc_round2.py`, written after the score) is tied to
 import hashlib
 import importlib.util
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -47,7 +57,6 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-sc = _load("policy_dev_score_round2_record", D / "score_round2.py")
 posthoc = _load("policy_dev_posthoc_round2", D / "posthoc_round2.py")
 RECORD = json.loads((D / "round2.json").read_text())
 ROWS = posthoc.analyse(ROOT / ARGS[0], ROOT / ARGS[1])
@@ -65,10 +74,26 @@ def test_record_is_not_a_demonstration():
     assert "DEMONSTRATION" not in (D / "round2_report.md").read_text()
 
 
-def test_record_names_the_frozen_scorer_and_the_pinned_policy():
-    assert RECORD["scorer_sha256"] == SCORER_SHA256 == sc.recorded_scorer_hashes()
-    assert RECORD["scorer_sha256"] == {rel: sha(ROOT / rel) for rel in SCORER_SHA256}
-    assert RECORD["policy_sha256"] == POLICY_SHA256 == sc.cmp.pinned_policy_hash() == sha(BENCH / "READING_POLICY.md")
+def _scorer_as_scored(scored_tree):
+    """score_round2.py of the scored commit, loaded from the export (it loads compare.py, reading_schema.py and
+    reading_layer_b.py from the same export, by paths relative to itself)."""
+    return _load("policy_dev_score_round2_as_scored", scored_tree / "benchmark" / "policy_dev" / "score_round2.py")
+
+
+def test_record_names_the_frozen_scorer_and_the_pinned_policy(scored_tree):
+    """The four hashes in the record are those of the four scorer files AT THE SCORED COMMIT, and the prereg
+    records the same four, then and now. The files of the working tree are not hashed: they may change after the
+    score, the record of what scored round 2 may not."""
+    sc = _scorer_as_scored(scored_tree)
+    assert tuple(SCORER_SHA256) == sc.FROZEN
+    assert RECORD["scorer_sha256"] == SCORER_SHA256
+    assert SCORER_SHA256 == {rel: sha(scored_tree / rel) for rel in SCORER_SHA256}
+    assert SCORER_SHA256 == sc.scorer_hashes() == sc.check_frozen()         # the scorer's own check, in the export
+    # the prereg as it was at the scored commit, and the prereg of the working tree: the same four hashes
+    assert SCORER_SHA256 == sc.recorded_scorer_hashes() == sc.recorded_scorer_hashes(BENCH / "READING_POLICY_PREREG.md")
+    # the policy is frozen (prereg 9.7): here the working tree is compared too
+    assert RECORD["policy_sha256"] == POLICY_SHA256 == sc.cmp.pinned_policy_hash()
+    assert POLICY_SHA256 == sha(scored_tree / "benchmark" / "READING_POLICY.md") == sha(BENCH / "READING_POLICY.md")
 
 
 def test_record_names_the_committed_readings():
@@ -80,16 +105,26 @@ def test_record_names_the_committed_readings():
     assert RECORD["items_file_sha256"] == sha(D / "stripped_all.jsonl")
 
 
-def test_the_frozen_scorer_reproduces_the_record(tmp_path, monkeypatch, capsys):
-    """A re-run for checking, into a temporary directory. The one scoring run is the committed record."""
-    monkeypatch.chdir(ROOT)                      # the record holds the lengths paths as they were typed
+def test_the_frozen_scorer_reproduces_the_record(scored_tree, tmp_path):
+    """A re-run for checking: the command of prereg 9.8, run in the export of the scored commit, in a process of
+    its own (`-I`: no environment variable and no directory of the working tree is on its import path), writing
+    into a temporary directory. The one scoring run is the committed record.
+
+    The inputs of the run are the export's. They are the committed ones: compared byte for byte below."""
+    for rel in ARGS + ["benchmark/policy_dev/stripped_all.jsonl", "benchmark/policy_dev/agreement.json"]:
+        assert (scored_tree / rel).read_bytes() == (ROOT / rel).read_bytes(), rel
+    for name in ROUND2_RECORD:
+        assert not (scored_tree / "benchmark" / "policy_dev" / name).exists(), name     # the record came after
     before = {name: sha(D / name) for name in ROUND2_RECORD}
-    assert sc.main(ARGS + ["--out", str(tmp_path)]) == 0
-    first = capsys.readouterr().out.splitlines()[0]
+    # cwd is the export: the record holds the lengths paths as they were typed
+    run = subprocess.run([sys.executable, "-I", "benchmark/policy_dev/score_round2.py", *ARGS, "--out", str(tmp_path)],
+                         cwd=scored_tree, capture_output=True, text=True)
+    assert run.returncode == 0, run.stdout + run.stderr
+    first = run.stdout.splitlines()[0]
     for name in ROUND2_RECORD:
         assert (tmp_path / name).read_bytes() == (D / name).read_bytes(), name
         assert sha(D / name) == before[name] == ROUND2_RECORD[name]
-    assert first == sc.result_line(RECORD)
+    assert first == _scorer_as_scored(scored_tree).result_line(RECORD)
     assert first in (D / "round2_report.md").read_text()
 
 

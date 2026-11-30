@@ -15,6 +15,8 @@ from pathlib import Path
 
 import pytest
 
+import conftest
+
 ROOT = Path(__file__).resolve().parent.parent
 BENCH = ROOT / "benchmark"
 D = BENCH / "policy_dev"
@@ -35,6 +37,7 @@ SCORED_COMMIT = "693daff646066e1f9e8b208f79104b32bbd37dd9"
 SCORE_COMMIT = "369ed42c494468b629f8e319c7f9ba71dfd9feab"
 NEW_EXAMPLES = ["fjordholm_mishra_tadmor_2012_tecno:09", "gottlieb_shu_1998_tvdrk:04", "harten_1982_highres:11",
                 "jiang_shu_1995_weno:03", "mfa_oslo_notes:20", "zhang_shu_2010_maxprinciple:13"]
+assert (SCORED_COMMIT, SCORE_COMMIT) == (conftest.SCORED_COMMIT, conftest.SCORE_COMMIT)   # what `scored_tree` exports
 
 
 def _load(name, path):
@@ -408,13 +411,20 @@ def test_the_scored_commit_is_on_this_history_and_precedes_the_record():
         == sha(D / "round2.json")
 
 
-def test_a_changed_scorer_file_is_refused():
+def test_a_changed_scorer_file_is_refused(scored_tree):
+    """Run on the scorer of the scored commit, in the export (`scored_tree`): there the four files have the
+    recorded hashes, so the check passes on the prereg and refuses on a prereg with one hash changed, naming that
+    file and no other. (In the working tree the four files may change after the score, and the check would then
+    refuse whatever the prereg says, which would show nothing.)"""
+    scored = _load("policy_dev_score_round2_as_scored", scored_tree / "benchmark" / "policy_dev" / "score_round2.py")
     text = PREREG.read_text()
     rel = "benchmark/reading_layer_b.py"
+    assert scored.check_frozen(PREREG) == scored.recorded_scorer_hashes(PREREG) == sc.recorded_scorer_hashes()
     tampered = Path(tempfile.mkdtemp()) / "prereg.md"
     tampered.write_text(text.replace(sc.recorded_scorer_hashes()[rel], "0" * 64))
-    with pytest.raises(sc.Refusal, match=re.escape(rel)):
-        sc.check_frozen(tampered)
+    with pytest.raises(scored.Refusal) as refused:
+        scored.check_frozen(tampered)
+    assert str(refused.value).endswith("of the prereg: " + rel)
 
 
 def test_round1_record_and_readings_are_byte_identical():

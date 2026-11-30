@@ -123,6 +123,11 @@ def test_apply_and_gap_table():
 
 
 def test_the_printed_table_lists_the_rows_in_force():
+    """About TODAY's files, not about any scored round: the copy of the table printed in
+    READING_POLICY_EVIDENCE.md lists the rows of `ROWS` as they are now, and names the registry hash `ROWS` is
+    checked against now. When CLAIMKINDS_SHA256 changes, the hash printed in that file changes with it (as it did
+    on 2026-11-29); the file is a copy for reading, not a record. What round 2 was scored with is pinned
+    elsewhere, against the scored commit (tests/test_policy_dev_round2.py, test_policy_dev_round2_record.py)."""
     text = (ROOT / "benchmark" / "READING_POLICY_EVIDENCE.md").read_text()
     printed = re.findall(r"^\| (B\d\d) \| (\w+) \| ([^|]+) \| `(\w+)` \| [^|]* \| `([\w-]+)` \|", text, flags=re.M)
     in_force = [(rid, scope, ", ".join(fams) if fams else "any", prop, kind)
