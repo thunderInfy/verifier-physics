@@ -22,7 +22,8 @@ The test for trusted (column T/U): suppose the function returned a wrong value. 
 wrong with nothing downstream catching it? Then T. If the worst a wrong value can do is UNKNOWN, a weaker label or a
 crash, U, and the last column names what catches it.
 
-The directory is not the flag. Everything in kernel/ is T. Everything in services/ is U. But domain/, io/ and utils/
+The directory is not the flag. Everything in kernel/ is T, except two replay functions that no verdict path calls
+yet (`schemes/harten_class.py:replay_farkas`, `replay_counterexample`). Everything in services/ is U. But domain/, io/ and utils/
 hold trusted code too: the parser, the Lean backend, the polynomial normal form. The trusted base is every row
 marked T, not the kernel/ directory.
 
