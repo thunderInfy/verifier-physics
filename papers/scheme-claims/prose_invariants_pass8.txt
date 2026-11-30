@@ -1,0 +1,354 @@
+# prose invariants: BEFORE -> AFTER
+
+== abstract
+  note: Pass 8, from notes of a fifth outside reader (body only). 'most sentences speak of every scheme of some kind' became what the records give: where a reader stated nothing, a class of schemes is the reason given most often, in about half of the cases (22 of 39, 39 of 80, 30 of 67 unformalised entries). One sentence beside the zero says what was not fixed first: of the 18 fields decided on a special case, 16 are in the second set, where the narrowing rule was written and the quantifiers marked after its verdicts were seen; in the third both were fixed first. 'with the expected answers fixed before any run' stands. The sentences on the faults are untouched.
+  rn: 12 -> 14 tokens
+    +\rn{blind.special}   [1 after, 0 before]
+    +\rn{blind.special.vtwo}   [1 after, 0 before]
+  bounds: 21 -> 23 tokens
+    +nothing   [1 after, 0 before]
+    +both   [1 after, 0 before]
+
+== sec:intro
+  note: The sentence of the second paragraph with the two headline counts went (the abstract has both), to pay for this pass. 'cover' is defined before it is named; SSP is explained, not only expanded. The units paragraph points forward to the set-3 example for the usual outcome. Where 'not determined' is defined, one sentence says why those fields were not marked afterwards (all are on sources we had read or tuned the checker on; a marking now would be made with the verdicts in view, as for outside set 2). 'The result out of sample' keeps what the abstract does not say: the arithmetic of the clean sentences, the clean half of outside set 1, who recorded the quantifier, the split 16 of 18, and the not-determined fields as a number and a pointer; its first sentence and 'Zero decisions is zero chances to be wrong' are the abstract's. 'What a reader gets' opens with which kind of paper this is (a tool, with a negative main measured result and its measured reason: the most frequent reason, not 'the sentences speak of classes').
+  rn: 34 -> 32 tokens
+    -\rn{bench.match}   [1 before, 0 after]
+    -\rn{bench.scored}   [1 before, 0 after]
+    -\rn{blind.sentences} (x2)   [3 before, 1 after]
+    +\rn{blind.special}   [2 after, 1 before]
+    +\rn{blind.special.vtwo}   [1 after, 0 before]
+  refs: 21 -> 23 tokens
+    +\ref{sec:v3}   [1 after, 0 before]
+    +\ref{tab:timeline}   [1 after, 0 before]
+  macros: 10 -> 11 tokens
+    +\NR   [1 after, 0 before]
+  numbers: same 9 tokens, order differs from token 3 (before '1', after '2')
+    why: The sentence of the second paragraph with the two headline counts went (the abstract has both), to pay for this pass. 'cover' is defined before it is named; SSP is explained, not only expanded. The units paragraph points forward to the set-3 example for the usual outcome. Where 'not determined' is defined, one sentence says why those fields were not marked afterwards (all are on sources we had read or tuned the checker on; a marking now would be made with the verdicts in view, as for outside set 2). 'The result out of sample' keeps what the abstract does not say: the arithmetic of the clean sentences, the clean half of outside set 1, who recorded the quantifier, the split 16 of 18, and the not-determined fields as a number and a pointer; its first sentence and 'Zero decisions is zero chances to be wrong' are the abstract's. 'What a reader gets' opens with which kind of paper this is (a tool, with a negative main measured result and its measured reason: the most frequent reason, not 'the sentences speak of classes').
+  labels: 59 -> 60 tokens
+    -exact   [4 before, 3 after]
+    -certified   [1 before, 0 after]
+    -decided   [5 before, 4 after]
+    -wrong   [1 before, 0 after]
+    -measure   [1 before, 0 after]
+    +clean   [5 after, 4 before]
+    +tuned   [2 after, 1 before]
+    +verified   [2 after, 1 before]
+    +out of sample   [3 after, 2 before]
+    +measured (x2)   [2 after, 0 before]
+  bounds: 57 -> 60 tokens
+    -none (x2)   [3 before, 1 after]
+    -nothing   [3 before, 2 after]
+    +no   [7 after, 6 before]
+    +every (x2)   [13 after, 11 before]
+    +not   [14 after, 13 before]
+    +all   [4 after, 3 before]
+    +most   [1 after, 0 before]
+
+== sec:example
+  note: 'its table' and 'the table' say which: the relation table. A figure with a generated excerpt, at most eight lines, of the worked example's spec and of the named claim of its reading in our benchmark (rusanov_excerpt.tex; a test compares it with the two files). One sentence that the stored records hold no witness, so the share of verdicts that carry one cannot be counted. 'exact is rational arithmetic in our Python' is said by the table of verdict words, to which the sentence points.
+  refs: 14 -> 17 tokens
+    +\ref{fig:excerpt}   [1 after, 0 before]
+    +\label{fig:excerpt}   [1 after, 0 before]
+    +\ref{sec:certs}   [1 after, 0 before]
+  labels: 23 -> 22 tokens
+    -exact   [4 before, 3 after]
+  bounds: 25 -> 27 tokens
+    +no   [2 after, 1 before]
+    +cannot   [1 after, 0 before]
+
+== sec:readings
+  note: 'the table' is 'the relation table'. ENO and WENO have a clause. At the class kinds, one sentence: in both readings of the blind sets that use a class kind, the kind's class is narrower than the class the sentence prints, so the claim is still a special case (said of the blind readings only: one of the three class kinds no blind reading uses, and the post hoc readings of outside set 2 are not all narrower).
+  refs: 11 -> 12 tokens
+    +\ref{sec:v3}   [1 after, 0 before]
+  labels: 15 -> 16 tokens
+    +blind   [4 after, 3 before]
+  bounds: 25 -> 27 tokens
+    +not   [2 after, 1 before]
+    +both   [1 after, 0 before]
+
+== sec:certs
+  note: Two clauses of the Lean replay that the next sentences say again went ('A verdict needs one theorem or many', 'a check of a kind that is never replayed states none'); '(one for each cell)' is kept.
+  bounds: 28 -> 26 tokens
+    -none   [2 before, 1 after]
+    -never   [3 before, 2 after]
+
+== sec:outside
+  note: The funnel's caption points to the timeline for which scoring is which, in place of 'the frozen scoring ... frozen for outside set 3 and applied afterwards to outside set 2'.
+  refs: 5 -> 6 tokens
+    +\ref{tab:timeline}   [1 after, 0 before]
+  numbers: 5 -> 3 tokens
+    -3   [3 before, 2 after]
+    -2   [1 before, 0 after]
+  labels: 18 -> 16 tokens
+    -frozen (x2)   [3 before, 1 after]
+
+== sec:dev
+  note: One clause places the one reading without a decisive verdict in the step from 39 to 33: both its fields are expected UNSURE and are among the 6 not scored (new entries of funnel_steps, with a test).
+  labels: 8 -> 9 tokens
+    +decided   [2 after, 1 before]
+  bounds: 6 -> 8 tokens
+    +both   [2 after, 1 before]
+    +not   [2 after, 1 before]
+
+== sec:heldout
+  note: 'Whether any of these fields is decided as printed is not determined: ... we did not mark them afterwards as we did for outside set 2' became a number and a pointer to where the word is defined and the reason given.
+  refs: 3 -> 4 tokens
+    +\ref{sec:intro}   [1 after, 0 before]
+  macros: 3 -> 2 tokens
+    -\U   [2 before, 1 after]
+  numbers: 2 -> 1 tokens
+    -2   [1 before, 0 after]
+  labels: 15 -> 14 tokens
+    -decided   [4 before, 3 after]
+  bounds: 17 -> 14 tokens
+    -not   [4 before, 3 after]
+    -no   [2 before, 1 after]
+    -any   [1 before, 0 after]
+
+== sec:v2
+  note: One timeline of outside sets 2 and 3 as a generated table (timeline_table.tex: nine steps, each commit by key, each an ancestor of the next), in place of the history sentences of three subsections. The sentence on the two pins and the kind added between them is steps 2 and 3 of the table, with 'by the records before the set was opened; they do not name the session that wrote it' as a plain sentence there. 'the frozen first score' is 'the first score (step 4)'; 'with the quantifiers marked afterwards' is '(step 6)'. Three new keys for the commits no other key held.
+  rn: 20 -> 21 tokens
+    +\repro{tests/test_paper_numbers.py::test_the_timeline_is_the_record}   [1 after, 0 before]
+  refs: 7 -> 9 tokens
+    +\ref{tab:timeline}   [1 after, 0 before]
+    +\label{tab:timeline}   [1 after, 0 before]
+  numbers: 3 -> 9 tokens
+    +2 (x2)   [4 after, 2 before]
+    +3 (x2)   [2 after, 0 before]
+    +4   [1 after, 0 before]
+    +6   [1 after, 0 before]
+  labels: 19 -> 16 tokens
+    -frozen (x2)   [3 before, 1 after]
+    -held-out   [1 before, 0 after]
+  bounds: 20 -> 18 tokens
+    -any   [2 before, 1 after]
+    -not   [5 before, 4 after]
+    -both   [5 before, 4 after]
+    +each   [3 after, 2 before]
+
+== sec:posthoc
+  note: 'no frozen file was changed' is in step 6 of the timeline; the paragraph on class kinds says which steps added them and no longer repeats the sentence of sec:readings.
+  refs: 7 -> 9 tokens
+    +\ref{tab:timeline} (x2)   [2 after, 0 before]
+  numbers: 3 -> 6 tokens
+    +6   [1 after, 0 before]
+    +5   [1 after, 0 before]
+    +8   [1 after, 0 before]
+  labels: 12 -> 9 tokens
+    -frozen (x2)   [3 before, 1 after]
+    -decided   [1 before, 0 after]
+  bounds: 17 -> 15 tokens
+    -no   [3 before, 2 after]
+    -only   [3 before, 2 after]
+
+== sec:v3
+  note: At the set-3 example: one clause on what the checker did for the VERIFIED (multipliers, in exact arithmetic, showing that the stated conditions imply each hypothesis of a class theorem proved in Lean; label 'exact', Python only in the scored run), and a paragraph answering why the lemma in our Lean files gives no verdict: a verdict answers a named claim, no claim kind states the lemma's own class, both TVD class kinds are narrower, and a kind written for this sentence would report our proof, not a decision of the checker. The table of the two rows of zeros moved to app:v3, beside the sensitivity rows, to pay for this pass; the order of freeze, rule and class kinds points to the timeline.
+  rn: 35 -> 26 tokens
+    -\rn{v3.row.new.stated}   [2 before, 1 after]
+    -\rn{v3.row.new.items}   [1 before, 0 after]
+    -\rn{v3.row.new.decided}   [2 before, 1 after]
+    -\rn{v3.row.new.match}   [1 before, 0 after]
+    -\rn{v3.row.new.wrong}   [1 before, 0 after]
+    -\rn{v3.row.old.items}   [1 before, 0 after]
+    -\rn{v3.row.old.stated}   [1 before, 0 after]
+    -\rn{v3.row.old.decided}   [1 before, 0 after]
+    -\rn{v3.row.old.match}   [1 before, 0 after]
+    -\rn{v3.row.old.wrong}   [1 before, 0 after]
+    +\repro{tests/test_paper_numbers.py::test_a_lemma_proved_in_lean_is_not_a_verdict}   [1 after, 0 before]
+  refs: 12 -> 13 tokens
+    -\label{tab:vthree}   [1 before, 0 after]
+    +\ref{tab:timeline}   [1 after, 0 before]
+    +\ref{sec:trust}   [1 after, 0 before]
+  opaque: 1 -> 0 tokens
+    -tabularx:03e5511d72d86778   [1 before, 0 after]
+  macros: 4 -> 6 tokens
+    +\V   [2 after, 1 before]
+    +\NR   [3 after, 2 before]
+  numbers: 6 -> 5 tokens
+    -3   [4 before, 3 after]
+  labels: 26 -> 36 tokens
+    +exact (x2)   [2 after, 0 before]
+    +proved (x3)   [3 after, 0 before]
+    +lean (x2)   [2 after, 0 before]
+    +proof   [1 after, 0 before]
+    +measures   [1 after, 0 before]
+    +true   [1 after, 0 before]
+  bounds: 26 -> 31 tokens
+    +both   [3 after, 2 before]
+    +each   [3 after, 2 before]
+    +only   [1 after, 0 before]
+    +not   [8 after, 7 before]
+    +no   [1 after, 0 before]
+
+== sec:policy
+  note: Rounds 1 and 2 are one paragraph: the bar, each round's count over its denominator, 'By its own bar the policy failed', and 'passed' with its three caveats in the same sentence. The rounds as told until this pass (the kappas, what the readers of round 1 did not read whole, the breach in words) moved to app:policy word for word, to pay for this pass.
+  rn: 21 -> 15 tokens
+    -\rn{policy.agree}   [2 before, 1 after]
+    -\rn{policy.bar.items}   [2 before, 1 after]
+    -\rn{policy.kappa.property}   [1 before, 0 after]
+    -\rn{policy.kappa.family}   [1 before, 0 after]
+    -\rn{policy2.kappa.property}   [1 before, 0 after]
+    -\rn{policy2.kappa.family}   [1 before, 0 after]
+  refs: 6 -> 5 tokens
+    -\ref{app:policy}   [4 before, 3 after]
+  math: 1 -> 0 tokens
+    -$1$   [1 before, 0 after]
+  numbers: 7 -> 6 tokens
+    -2   [3 before, 2 after]
+  labels: 7 -> 4 tokens
+    -measured   [2 before, 1 after]
+    -complete (x2)   [3 before, 1 after]
+  bounds: 16 -> 9 tokens
+    -only   [2 before, 1 after]
+    -each   [2 before, 1 after]
+    -few   [1 before, 0 after]
+    -most   [1 before, 0 after]
+    -some   [1 before, 0 after]
+    -not (x2)   [4 before, 2 after]
+
+== sec:printed
+  note: 7 = 5 + 2 in one sentence (a new key for the 2). The last column is headed 'does it stand?' and each generated status cell says whether the counterexample stands.
+  rn: 5 -> 7 tokens
+    +\rn{v2.errata}   [2 after, 1 before]
+    +\rn{printed.checker}   [1 after, 0 before]
+  opaque: 1 -> 1 tokens
+    -tabularx:fb88020d79908cb6   [1 before, 0 after]
+    +tabularx:7739c270295ae626   [1 after, 0 before]
+  labels: 13 -> 14 tokens
+    +refuted   [6 after, 5 before]
+
+== sec:trust
+  note: 'the table' says which (Table 3 for what is checked, the relation table for the theorems behind its rows). The three sentences with the counts of the mutation run moved to app:trust word for word, to pay for this pass; the trust table keeps the counts in the body. 'fragment' in fault 1 has a pointer to the Scope paragraph; no fault, no count of faults and no row is changed.
+  rn: 29 -> 22 tokens
+    -\rn{mutation.run}   [2 before, 1 after]
+    -\rn{mutation.killed}   [2 before, 1 after]
+    -\rn{mutation.survived}   [2 before, 1 after]
+    -\rn{mutation.timeout}   [1 before, 0 after]
+    -\rn{mutation.holes}   [1 before, 0 after]
+    -\rn{mutation.holes.closed}   [1 before, 0 after]
+    -\repro{paper_numbers.py::mutation}   [1 before, 0 after]
+  refs: 14 -> 17 tokens
+    +\ref{app:trust}   [9 after, 8 before]
+    +\ref{tab:trust} (x2)   [3 after, 1 before]
+  labels: 55 -> 54 tokens
+    -false   [3 before, 2 after]
+  bounds: 55 -> 53 tokens
+    -each   [4 before, 3 after]
+    -no   [10 before, 9 after]
+
+== sec:related
+  note: 'none decides monotonicity, TVD or positivity for an arbitrary update formula' carries the scope of ours in the same sentence (one space dimension, scalar laws, three-point stencils); 'no general checker that takes an arbitrary update formula and returns checkable certificates' became 'no such checker'.
+  refs: 15 -> 16 tokens
+    +\ref{sec:trust}   [1 after, 0 before]
+  labels: 16 -> 15 tokens
+    -certificates   [3 before, 2 after]
+  bounds: 11 -> 12 tokens
+    +only   [2 after, 1 before]
+
+== app:heldout
+  note: The head of the last column of the table of printed statements, as in the body.
+  opaque: 2 -> 2 tokens
+    -tabularx:917e5ea13354fbee   [1 before, 0 after]
+    +tabularx:98bab145bc180230   [1 after, 0 before]
+
+== app:v3
+  note: Received from sec:v3: the table of the two rows (newer and older pin). New: a paragraph on why the lemma in our Lean files gives no verdict (the theorem is of the hand-written library; verdicts use it in the replay of a single scheme; the class kinds go through their own theorems; what each TVD class kind is about).
+  rn: 73 -> 84 tokens
+    +\rn{v3.row.new.stated}   [2 after, 1 before]
+    +\rn{v3.row.old.stated}   [2 after, 1 before]
+    +\rn{v3.row.new.items}   [1 after, 0 before]
+    +\rn{v3.row.new.decided}   [1 after, 0 before]
+    +\rn{v3.row.new.match}   [1 after, 0 before]
+    +\rn{v3.row.new.wrong}   [1 after, 0 before]
+    +\rn{v3.row.old.items}   [1 after, 0 before]
+    +\rn{v3.row.old.decided}   [1 after, 0 before]
+    +\rn{v3.row.old.match}   [1 after, 0 before]
+    +\rn{v3.row.old.wrong}   [1 after, 0 before]
+    +\repro{tests/test_paper_numbers.py::test_a_lemma_proved_in_lean_is_not_a_verdict}   [1 after, 0 before]
+  refs: 7 -> 9 tokens
+    +\label{tab:vthree}   [1 after, 0 before]
+    +\ref{sec:v3}   [1 after, 0 before]
+  code: 19 -> 22 tokens
+    +\code{tvd\_monotone\_class}   [3 after, 2 before]
+    +\code{harten\_tvd\_of\_form}   [1 after, 0 before]
+    +\code{tvd\_limiter\_class}   [1 after, 0 before]
+  opaque: 1 -> 2 tokens
+    +tabularx:03e5511d72d86778   [1 after, 0 before]
+  numbers: 12 -> 13 tokens
+    +3   [5 after, 4 before]
+  labels: 66 -> 74 tokens
+    +decided   [4 after, 3 before]
+    +lean (x3)   [10 after, 7 before]
+    +certificate   [4 after, 3 before]
+    +proves   [2 after, 1 before]
+    +proved   [1 after, 0 before]
+    +certified   [1 after, 0 before]
+  bounds: 58 -> 62 tokens
+    +not   [19 after, 18 before]
+    +no (x2)   [8 after, 6 before]
+    +any   [1 after, 0 before]
+
+== app:policy
+  note: Received from sec:policy, word for word: the two paragraphs on round 1 and round 2 ('Appendix' became 'below'; 'Section sec:policy gives two of the four facts' became 'The paragraphs above').
+  rn: 22 -> 39 tokens
+    +\rn{policy.bar.agreement}   [1 after, 0 before]
+    +\rn{policy.bar.kappa}   [1 after, 0 before]
+    +\rn{policy.agree} (x2)   [2 after, 0 before]
+    +\rn{policy.bar.items} (x2)   [3 after, 1 before]
+    +\rn{policy.rate}   [1 after, 0 before]
+    +\rn{policy.kappa.property}   [1 after, 0 before]
+    +\rn{policy.kappa.family}   [1 after, 0 before]
+    +\rn{policy.result}   [1 after, 0 before]
+    +\repro{tests/test_paper_numbers.py::test_reading_policy_round_one_failed_its_bar}   [1 after, 0 before]
+    +\rn{policy2.result}   [1 after, 0 before]
+    +\rn{policy2.smallest}   [1 after, 0 before]
+    +\rn{policy2.agreement}   [1 after, 0 before]
+    +\rn{policy2.kappa.property}   [1 after, 0 before]
+    +\rn{policy2.kappa.family}   [1 after, 0 before]
+    +\repro{tests/test_paper_numbers.py::test_reading_policy_round_two_prints_its_count_and_its_four_limits}   [2 after, 1 before]
+  refs: 6 -> 7 tokens
+    +\ref{sec:policy}   [3 after, 2 before]
+  math: 1 -> 2 tokens
+    +$1$   [1 after, 0 before]
+  numbers: 23 -> 27 tokens
+    +2 (x2)   [12 after, 10 before]
+    +1 (x2)   [9 after, 7 before]
+  labels: 4 -> 8 tokens
+    +complete (x3)   [4 after, 1 before]
+    +measured   [1 after, 0 before]
+  bounds: 38 -> 49 tokens
+    +not (x2)   [11 after, 9 before]
+    +most   [3 after, 2 before]
+    +at least (x2)   [4 after, 2 before]
+    +each (x2)   [6 after, 4 before]
+    +only   [2 after, 1 before]
+    +few   [2 after, 1 before]
+    +some   [1 after, 0 before]
+    +never   [3 after, 2 before]
+
+== app:trust
+  note: Received from sec:trust, word for word: the three sentences with the counts of the mutation run and the survivors' reading, with the three kinds of fault put in.
+  rn: 94 -> 101 tokens
+    +\rn{mutation.run}   [2 after, 1 before]
+    +\rn{mutation.killed}   [2 after, 1 before]
+    +\rn{mutation.survived}   [2 after, 1 before]
+    +\rn{mutation.timeout}   [1 after, 0 before]
+    +\rn{mutation.holes}   [2 after, 1 before]
+    +\rn{mutation.holes.closed}   [1 after, 0 before]
+    +\repro{paper_numbers.py::mutation}   [2 after, 1 before]
+  refs: 14 -> 15 tokens
+    +\ref{sec:trust}   [5 after, 4 before]
+  labels: 182 -> 183 tokens
+    +false   [7 after, 6 before]
+  bounds: 170 -> 172 tokens
+    +each   [14 after, 13 before]
+    +no   [25 after, 24 before]
+
+# summary
+sections compared: 42
+sentences reworded: 54
+lists compared (sections x 10): 420
+lists identical: 345
+differences: 212
+unjustified: 0
+notes that match no difference: 0
