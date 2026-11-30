@@ -792,4 +792,19 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   of the view only, twice each, and so did their sha256. In the text above, changed in place: the paths, the
   hash list, and the sentence in (c) on the run of the validator in a bare folder, which now lists what the
   folder held. Nothing else was changed.
+- 2026-11-30, before any reader was started. The mapping from the four quantifier slots, the polarity and the
+  direction of a reading to the narrowing rule, which (g) left to the scorer, is fixed by
+  `benchmark/later_readings/carry_rule.json` (sha256
+  `feb17e8d307ab88c67fa9e7359933e630d7c9ad8940ad7175f7f967429eee13d`), a table of 288 rows with one reason each.
+  In place of a yes/no "narrowed", the writer of a specification records for each slot how the specification
+  relates to the sentence (`same`, `narrowed`, `widened`, `incomparable`), and for the cfl slot whether the
+  decided statement covers a range of CFL numbers or one value. cfl `unstated` has the class `neither`: no
+  verdict passes to such a claim. One sensitivity is declared: a second lookup in which cfl `unstated` has the
+  class `existential_bound`; it is reported beside the endpoint and is never the endpoint. The directions
+  `sufficient` and `none` are scored by the rows; `necessary` and `equivalent` get no claim kind and never reach
+  the scorer. The file was written without opening any item, view or reading of v3 or v4, and no checker was
+  run. The scorer holds no rule of its own: it looks rows up in this file and refuses to score on a missing
+  row, a double row or a row marked as an input error. `tests/test_carry_rule.py` checks every row against a
+  search over small finite models and holds this hash; `benchmark/later_readings/CARRY_RULE.md` shows the same
+  table to a reader and is written from the file by `benchmark/later_readings/carry_rule_doc.py`.
 <!-- later-readings-followup:end -->
