@@ -48,7 +48,8 @@ answered from OLD, and
     at HEAD differs from OLD's, or a spec's list of claims does (`verdict_changes`): each is listed. No Lean run is
     needed then, but a moved verdict is to be looked at; `--accept-verdict-changes` carries all the same and the
     differences stay recorded in the block. A difference of the guarantee alone (a reworded label) is no refusal;
-  - otherwise writes lean_measured_<HEAD>.json: every theorem HEAD states with its ORIGINAL record (host, seconds,
+  - otherwise writes lean_measured_key_<digest of HEAD's Lean key>.json (see "The name of a carried store"
+    below): every theorem HEAD states with its ORIGINAL record (host, seconds,
     exit, axioms, attempts), the registry block, host, limits, runs and the `measured` date as they were, and a
     top-level `carried` block: the store it came from and that store's key, the commit of the run that measured the
     theorems (`measured_commit`), `theorems_rerun: 0`, and the chain of earlier carries if OLD was itself carried.
@@ -60,6 +61,18 @@ measured run compiled against the same lean/ tree, toolchain and Mathlib, and th
 does not show: that Lean was run at HEAD (it was not; nothing was re-run, and the times, host and date are those of
 the original run), or anything about a theorem whose text changed (then it refuses). `collect` and `ingest`
 refuse to write into a carried store.
+
+The name of a carried store. A store is carried on the branch that changes the code, and the merge gate rebases
+that branch onto main before it is merged: the ids of its commits do not exist afterwards, so a file named after
+one of them (and every number and test that repeats the name) points at nothing. What a rebase keeps is content,
+and the store's key is content: the git tree ids of KEY_PATHS, the toolchain and the Mathlib rev. So `carry` names
+its file after the key, lean_measured_key_<first 12 hex digits of the sha256 of the key>.json (`key_digest`,
+`carried_path`), and the name is right at every commit whose key paths have those trees, before and after a
+rebase. The `commit` and `file_commit` a carried store records are the HEAD it was carried at, informational and
+possibly unreachable later, like the `commit` of a store collected on a branch; nothing may read them as a
+commit of the history. The run that MEASURED the theorems is named as before (`measured_commit`,
+`measured_store`): that commit and its store do not move. A store that `collect` writes keeps the name
+lean_measured_<commit>.json, as do the carried stores already on main.
 """
 from __future__ import annotations
 
@@ -119,6 +132,18 @@ def commit_with_key(key: dict, rev: str = "HEAD", cap: int = 300) -> str | None:
 
 def store_path(rev: str = "HEAD") -> Path:
     return HERE / f"lean_measured_{_git('rev-parse', '--short=7', rev)}.json"
+
+
+def key_digest(key: dict) -> str:
+    """12 hex digits that identify a Lean key (the sha256 of its canonical JSON): the same at every commit whose
+    key paths, toolchain and Mathlib rev are the key's, whatever the commit ids are."""
+    return hashlib.sha256(json.dumps(key, sort_keys=True, separators=(",", ":")).encode()).hexdigest()[:12]
+
+
+def carried_path(key: dict) -> Path:
+    """Where `carry` writes the store for a key: named after the key, not after a commit (module docstring, "The
+    name of a carried store")."""
+    return HERE / f"lean_measured_key_{key_digest(key)}.json"
 
 
 def store_paths() -> list[Path]:
@@ -460,14 +485,18 @@ def ingest_registry(results: Path, path: Path) -> None:
 
 def structure_problems(store: dict, name: str) -> list[str]:
     """What is wrong with a store as a record, measured or carried (no git, no Lean): it is named after its
-    `file_commit`, every spec has the store's key, it names its host, every theorem a spec uses is there with a
+    `file_commit`, or, a carried store only, after its key (`carried_path`); every spec has the store's key, it
+    names its host, every theorem a spec uses is there with a
     status measured on that host, an accepted one with exit 0 and the standard axioms only. A carried store also
     says so consistently: no theorem re-run, the last link of its chain is the store it came from, and the chain
     starts at the store that was measured."""
     from physverify.lean_backend import STD_AXIOMS
     out = []
-    if name != f"lean_measured_{store['file_commit'][:7]}.json":
-        out.append(f"named {name}, file_commit {store['file_commit'][:7]}")
+    names = [f"lean_measured_{store['file_commit'][:7]}.json"] + (
+        [carried_path(store["key"]).name] if "carried" in store else [])
+    if name not in names:
+        out.append(f"named {name}, file_commit {store['file_commit'][:7]}"
+                   + (f", key {key_digest(store['key'])}" if "carried" in store else ""))
     if not all(s["key"] == store["key"] for s in store["specs"].values()):
         out.append("a spec has another key than the store")
     if not {"name", "machine", "cpus", "ram_gb"} <= set(store["host"]):
@@ -615,8 +644,9 @@ def carry_store(old: dict, old_name: str, key: dict, commit: str, unit_list: lis
 
 
 def carry(old_path: Path, path: Path, accept_verdict_changes: bool = False) -> bool:
-    """`carry --from OLD`: write the store for HEAD at `path`, or print what differs and write nothing. A verdict
-    (or a list of claims) that differs from OLD is a refusal too, unless `accept_verdict_changes`."""
+    """`carry --from OLD`: write the store for HEAD at `path` (the command line gives `carried_path` of HEAD's
+    key unless --store names a file), or print what differs and write nothing. A verdict (or a list of claims)
+    that differs from OLD is a refusal too, unless `accept_verdict_changes`."""
     old = load_store(old_path)
     if "key" not in old:
         raise SystemExit(f"{old_path}: not a measured store")
@@ -693,7 +723,7 @@ def _dump(store: dict, path: Path) -> None:
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    path = store_path()
+    path = carried_path(lean_key()) if args[:1] == ["carry"] else store_path()
     if "--store" in args:
         i = args.index("--store")
         path, args = Path(args[i + 1]), args[:i] + args[i + 2:]

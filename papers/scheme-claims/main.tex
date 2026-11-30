@@ -954,8 +954,9 @@ checker returns.
 by the checker of current main from the benchmark records and the measured Lean runs (the files under
 \code{benchmark/scheme-claims/}, \code{benchmark/outside/} and \code{benchmark/outside\_v2/}, the items,
 readings, verdict files and sensitivity rules of \code{benchmark/outside\_v3/}, and two Lean stores, the first
-and the last row of Table~\ref{tab:leanruns}) as of commit \code{\rn{data.commit}}, the last commit that changed
-them. More files are read and are not in that list: the second row of that table, the freeze record of
+and the third row of Table~\ref{tab:leanruns}) as of commit \code{\rn{data.commit}}, the last commit that changed
+them. More files are read and are not in that list: the second row of that table and the last (the third row's
+records, carried), the freeze record of
 \code{benchmark/outside\_v4/}, and for the trust section and the reading policy the records under
 \code{benchmark/mutation/} and \code{benchmark/policy\_dev/} and two test files
 (\code{tests/test\_division\_by\_zero.py}, \code{tests/test\_iv\_rounding.py}). The merge gate is
@@ -1214,7 +1215,7 @@ the runs.
 \begin{table}[ht]\small
 \caption{The Lean runs this paper mentions. All ran on one machine (\rv{lean.main.machine}). Every Lean number and
 label in the paper's tables is from the first row. The last row is not a run: its file holds the records of the
-third row for a later commit whose theorem texts are identical.}\label{tab:leanruns}
+third row for the code at hand, whose theorem texts are identical.}\label{tab:leanruns}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{4.1cm}@{}}
 \toprule
 commit & date & what was run & result \\ \midrule
@@ -1226,7 +1227,7 @@ commit & date & what was run & result \\ \midrule
 \code{\rn{lean.main.measured.commit}} & \rn{lean.main.date} & main, after the SSP and Harten class kinds and the
   reconstruction replay were added: \rn{lean.main.specs} specs & \rn{lean.main.accepted} of
   \rn{lean.main.theorems} accepted; \rn{lean.main.registry} meaning theorems accepted \\ \addlinespace
-\code{\rn{lean.main.commit}} (current main) & not run & carried from the row above
+current main (no commit) & not run & carried from the row above
   (file \code{lean\_\allowbreak measured\_\allowbreak\rn{lean.main.carried.from}.json}): theorem texts identical to that run; not re-run &
   the records of the row above \\
 \bottomrule
@@ -1341,7 +1342,10 @@ includes the \rn{lean.main.registry} meaning theorems of the claim-kind registry
 only.\repro{tests/test_paper_numbers.py::test_lean_measurement_covers_every_meaning_theorem_of_the_registry}
 Two of those are new to the reconstruction layer: the weak sign property of ENO interpolation of orders 1--3
 (either tie rule, all data), and the convex-combination step behind \code{cell\_average\_max\_principle}.
-All four rows are of one machine (\rn{lean.main.machine}). The store for current main is the fourth row. Where a later section speaks of ``the run measured on main'', it
+All four rows are of one machine (\rn{lean.main.machine}). The store for current main is the fourth row. It is
+carried to the code at hand and named after no commit: its key is the git tree ids of the paths the theorem files
+depend on, as they are at the commit being
+read.\repro{tests/test_paper_numbers.py::test_the_store_on_main_is_carried_to_the_code_at_hand} Where a later section speaks of ``the run measured on main'', it
 means the third row, whose records the fourth row holds unchanged. The same store also replays the order verdicts
 of \code{benchmark/reconstruction/}, with a weaker label; Appendix~\ref{app:recon} says what is checked there. None
 of this enters the pinned numbers above.

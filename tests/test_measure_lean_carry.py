@@ -176,6 +176,31 @@ def test_a_carried_store_passes_the_structural_checks_of_a_measured_one(ml):
         assert ml.structure_problems(bad, "lean_measured_bbbbbbb.json") != []
 
 
+def test_a_carried_store_is_named_after_its_key(ml):
+    """`carry` names its file after the Lean key, not after a commit: the branch a store is carried on is rebased
+    before it is merged, its commit ids do not exist afterwards, and the key (git tree ids, toolchain, Mathlib rev)
+    is the same before and after. The digest depends on the key only: not on the commit the store records, not on
+    the order of the key's entries; another tree gives another name. A measured store is named after its commit
+    and may not take a key name; a carried store may keep a commit name (those already on main do). Carried again
+    from a key-named store, the chain names that file."""
+    old = _measured(ml)
+    new, _ = _carry(ml, old)
+    name = ml.carried_path(new["key"]).name
+    assert name == f"lean_measured_key_{ml.key_digest(new['key'])}.json" and len(ml.key_digest(new["key"])) == 12
+    assert ml.structure_problems(new, name) == [] and ml.structure_problems(new, "lean_measured_bbbbbbb.json") == []
+    assert ml.structure_problems(new, ml.carried_path(old["key"]).name) != []         # another key's name
+    assert ml.structure_problems(old, ml.carried_path(old["key"]).name) != []         # a measured store: by commit
+    elsewhere, _ = _carry(ml, old, commit="d" * 40)                                    # the same code, another commit id
+    assert elsewhere["commit"] != new["commit"] and ml.carried_path(elsewhere["key"]).name == name
+    shuffled = {**new["key"], "trees": dict(reversed(list(new["key"]["trees"].items())))}
+    assert ml.key_digest(dict(reversed(list(shuffled.items())))) == ml.key_digest(new["key"])
+    assert ml.key_digest(_key("4" * 40)) != ml.key_digest(new["key"]) != ml.key_digest({**new["key"], "mathlib_rev": "e" * 40})
+    second, problems = _carry(ml, new, key=_key("4" * 40), commit=NEWER_COMMIT, name=name)
+    assert problems == [] and second["carried"]["from"] == second["carried"]["chain"][-1]["from"] == name
+    assert second["carried"]["measured_store"] == "lean_measured_aaaaaaa.json"
+    assert ml.structure_problems(second, ml.carried_path(second["key"]).name) == []
+
+
 def test_a_carried_store_can_be_carried_again(ml):
     """The chain of carries is kept oldest first, the measured commit stays the run's, and the records are still
     the run's own."""

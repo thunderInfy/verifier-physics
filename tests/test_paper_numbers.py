@@ -426,7 +426,9 @@ def _measure_lean():
 
 def test_lean_measurements_match_their_commits():
     """Every measured run, lean_measured_<commit>.json, is named after the commit it records as `file_commit`
-    (informational; `commit` is where it was collected, possibly on a branch a merge rebased away). What ties
+    (informational; `commit` is where it was collected, possibly on a branch a merge rebased away); a carried
+    store may instead be named after its key, lean_measured_key_<digest>.json (measure_lean.carried_path), which
+    a rebase does not change. What ties
     it to the code is its Lean key (git tree ids of measure_lean.KEY_PATHS, the toolchain and the Mathlib
     rev): some commit on HEAD's first-parent history has exactly those trees (`commit_with_key`), so it is
     an ancestor of HEAD by construction. It names its host; every theorem it uses has a measured status on
@@ -439,7 +441,8 @@ def test_lean_measurements_match_their_commits():
     git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True).returncode
     for p in paths:
         store = json.loads(p.read_text())
-        assert p.name == f"lean_measured_{store['file_commit'][:7]}.json", p.name
+        assert p.name in (f"lean_measured_{store['file_commit'][:7]}.json",
+                          ml.carried_path(store["key"]).name if "carried" in store else None), p.name
         c = ml.commit_with_key(store["key"])
         assert c is not None, f"{p.name}: no commit on HEAD's first-parent history has the code it measured"
         assert git("merge-base", "--is-ancestor", c, "HEAD") == 0, (p.name, c)
@@ -465,6 +468,36 @@ def _current_store() -> dict:
     assert current, ("no lean_measured_<commit>.json was measured with the Lean project, judges, planners and checks "
                      "of HEAD: rerun papers/scheme-claims/measure_lean.py (see its docstring)")
     return current[0]
+
+
+def test_the_store_on_main_is_carried_to_the_code_at_hand():
+    """What "the stored Lean answers belong to this code" means, in a form that a rebase of the branch cannot
+    break: the key of paper_numbers.MAIN_STORE equals the Lean key computed from HEAD (the git tree ids of
+    measure_lean.KEY_PATHS, the toolchain, the Mathlib rev), and the file is named after that key, not after a
+    commit. It is a carried store: no theorem re-run, its records those of the run at 991f974, whose store is the
+    one paper_numbers.DATA lists. Nothing the paper prints is the commit the store was carried at: lean_current
+    gives no commit for it, and neither numbers.tex nor main.tex contains that id. (That the theorem files HEAD
+    writes are the ones that run compiled is what `measure_lean.py carry` checked when it wrote the file; it is
+    not repeated here.)"""
+    ml, pn = _measure_lean(), _paper_numbers()
+    store = json.loads(pn.MAIN_STORE.read_text())
+    assert store["key"] == ml.lean_key(), "the key paths changed since the carry: carry the store again"
+    assert pn.MAIN_STORE == ml.carried_path(store["key"]) and pn.MAIN_STORE.name.startswith("lean_measured_key_")
+    assert ml.structure_problems(store, pn.MAIN_STORE.name) == []
+    c = store["carried"]
+    assert (c["theorems_rerun"], c["measured_store"], c["measured_commit"][:7]) == (0, pn.MAIN_MEASURED_STORE.name, "991f974")
+    assert str(pn.MAIN_MEASURED_STORE.relative_to(ROOT)) in pn.DATA and str(pn.MAIN_STORE.relative_to(ROOT)) not in pn.DATA
+    out = _out("lean_current")
+    assert "main: commit" not in out and "main: file commit" not in out
+    assert (out["main: store"], out["main: key digest"]) == (pn.MAIN_STORE.name, ml.key_digest(ml.lean_key()))
+    assert "lean.main.commit" not in pn.NUMBERS
+    printed = (PAPER / "numbers.tex").read_text() + _tex_sources()["main.tex"]
+    assert store["commit"][:7] not in printed and store["file_commit"][:7] not in printed
+    tex = " ".join(_tex_sources()["main.tex"].split())
+    assert ("The store for current main is the fourth row. It is carried to the code at hand and named after no "
+            "commit: its key is the git tree ids of the paths the theorem files depend on, as they are at the commit "
+            "being read.") in tex
+    assert "current main (no commit) & not run & carried from the row above" in tex
 
 
 def test_lean_measurement_is_current_and_complete():
@@ -1206,6 +1239,36 @@ def test_trust_section_says_which_searches_are_replayed_today():
     assert "its output counts only once a checker confirms the witness, where a replay exists." in caption
     trust = (ROOT / "docs" / "TRUST.md").read_text()
     assert "## The honest list" in trust and "## The rule" in trust
+
+
+OFF_HISTORY = {"991f974": "the commit of the Lean run that the store on main is carried from: a side branch",
+               "0a6f383": "v3.translation.recorded, a commit id as a record of outside set 3 wrote it down"}
+
+
+def test_every_commit_the_paper_names_is_an_ancestor_of_head():
+    """Every commit id that numbers.tex gives as a value, or that main.tex prints in a code span, is an ancestor
+    of HEAD, except the two of OFF_HISTORY, which were never on main and are named as what they are.
+
+    The rule behind it, which no test can ask (main is not known where CI runs): a file committed on a branch
+    names NO commit of that branch. The merge gate rebases the branch onto main, and after that the ids of its
+    commits do not exist; a rebase keeps contents, so what is tied to the code is tied by git tree ids (the Lean
+    store on main: test_the_store_on_main_is_carried_to_the_code_at_hand; the measurement of the quantifier rule:
+    test_quantifier_rule_numbers_are_the_stored_measurement). A branch id that slips into numbers.tex or
+    main.tex passes here before the rebase and fails here after it. paper_numbers.data_commit and
+    paper_numbers.lean_current say the same at the generator. CI checks out the full history (fetch-depth 0 in
+    .github/workflows/tests.yml); in a shallow clone the test is skipped."""
+    if _git("rev-parse", "--is-shallow-repository").stdout.strip() != "false":
+        pytest.skip("shallow clone: the history the commits are looked up in is not here")
+    hashlike = lambda v: bool(re.fullmatch(r"[0-9a-f]{7,40}", v) and re.search(r"[a-f]", v) and re.search(r"\d", v))
+    numbers = dict(re.findall(r"^\\pnset\{([^}]+)\}\{([^}]*)\}", (PAPER / "numbers.tex").read_text(), re.M))
+    named = {v: k for k, v in numbers.items() if hashlike(v)}
+    named.update({h: "main.tex" for h in re.findall(r"\\code\{([0-9a-f]{7,40})\}", _tex_sources()["main.tex"]) if hashlike(h)})
+    assert {"data.commit", "partial.line.commit", "heldout.pin"} <= set(named.values()) and len(named) > 20
+    for commit, where in sorted(named.items()):
+        if commit not in OFF_HISTORY:
+            assert _git("merge-base", "--is-ancestor", commit, "HEAD").returncode == 0, (where, commit)
+    assert set(OFF_HISTORY) <= set(named), "an exception that is no longer needed"
+    assert "lean.main.commit" not in numbers and "partial.rule.commit" not in numbers
 
 
 def test_no_decision_in_the_blind_sets_is_empirical():

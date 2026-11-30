@@ -27,6 +27,12 @@ HERE = Path(__file__).resolve().parent
 PAPER_STORE = HERE / "lean_measured_b2cafbe.json"   # the paper's pin (the held-out commit): every Lean number
 MAIN_STORE = HERE / "lean_measured_15d6fee.json"   # the "on main" sentences only: carried from the run at 991f974
 FIXED_STORE = HERE / "lean_measured_fee9d14.json"   # the run at which the pin's two failures were first accepted
+MAIN_MEASURED_STORE = HERE / "lean_measured_991f974.json"   # the run whose records MAIN_STORE holds (its `measured_store`)
+# No number may be the id of a commit made on the branch that changes it. The merge gate rebases a branch onto
+# main, after which the ids of its commits do not exist; a rebase keeps contents, so what must follow the code is
+# tied to it by git tree ids. Hence: a carried MAIN_STORE is named after its Lean key (measure_lean.carried_path),
+# lean_current() gives no commit for it, and data_commit() asks the history about the store of the run that was
+# measured, not about the carried copy, whose last change is the carry itself.
 
 
 def _with(name: str, **claims) -> dict:
@@ -1482,7 +1488,8 @@ def _lw_tv_tex(t: dict | None = None) -> str:
 
 def lean_current() -> dict:
     """The current Lean store on main (MAIN_STORE, the store whose Lean key is HEAD's; keys "main: ..."; measured
-    there, or carried from a measured run with identical theorem texts: "main: measured commit" names that run),
+    there, or carried from a measured run with identical theorem texts: "main: measured commit" names that run;
+    a carried store named after its key has no "main: commit" and no "main: file commit"),
     beside the paper's pinned run (b2cafbe) and the run that first accepted the pin's two failures (FIXED_STORE,
     "fixed: ..."): distinct theorems by status, the failures named by kind (Lean's message: the heartbeat cap,
     or a tactic error), and the registry's meaning theorems by status."""
@@ -1492,8 +1499,14 @@ def lean_current() -> dict:
         store = ml.load_store(path)
         used = {h for s in store["specs"].values() for _, h in s["theorems"]}
         th = [store["theorems"][h] for h in used]
-        out[f"{name}: commit"] = store["commit"][:7]
-        out[f"{name}: file commit"] = store["file_commit"][:7]
+        if path.name == ml.carried_path(store["key"]).name:
+            # carried and named after its key: the commit it records is the HEAD it was carried at, on a branch
+            # that a merge rebases, so it is no commit of the history and is not given (see the note at MAIN_STORE)
+            out[f"{name}: store"] = path.name
+            out[f"{name}: key digest"] = ml.key_digest(store["key"])
+        else:
+            out[f"{name}: commit"] = store["commit"][:7]
+            out[f"{name}: file commit"] = store["file_commit"][:7]
         out[f"{name}: measured"] = store["measured"]
         # a carried store (measure_lean.py carry) records no run of its own: its theorems, their date and host are
         # those of the run at `measured commit`; Lean was not run again at `file commit`
@@ -1849,12 +1862,15 @@ V3_DATA = tuple(f"benchmark/outside_v3/{f}" for f in ("items.jsonl", "readings.j
                                                       "verdicts_new.json", "verdicts_old.json",
                                                       "verdicts_new_rerun.json", "SENSITIVITY.json"))
 DATA = ("benchmark/scheme-claims", "benchmark/outside", "benchmark/outside_v2", *V3_DATA,
-        str(PAPER_STORE.relative_to(ROOT)), str(MAIN_STORE.relative_to(ROOT)))
+        str(PAPER_STORE.relative_to(ROOT)), str(MAIN_MEASURED_STORE.relative_to(ROOT)))
 
 
 def data_commit() -> dict:
     """The last commit that changed the data files the numbers read (DATA; git log, nothing is run). Not HEAD,
-    which every commit moves: this one moves only when a benchmark record or a measured run changes."""
+    which every commit moves: this one moves only when a benchmark record or a measured run changes. Of the Lean
+    store on main, DATA has the store of the run that was measured (MAIN_MEASURED_STORE), not the carried copy
+    (MAIN_STORE): the copy is written on the branch that changes the code, so its last change would be a commit
+    of that branch, whose id the rebase of the merge gate replaces (see the note at MAIN_STORE)."""
     git = subprocess.run(["git", "log", "-1", "--format=%H", "--", *DATA], cwd=ROOT, capture_output=True, text=True,
                          check=True)
     return {"commit": git.stdout.strip()[:7]}
@@ -2078,7 +2094,6 @@ NUMBERS = {
     "lean.pin.heartbeat": ("lean_current", "b2cafbe: heartbeat cap"),
     "lean.pin.false": ("lean_current", "b2cafbe: found false"),
     "lean.pin.timeout": ("lean_current", "b2cafbe: timeout status"),
-    "lean.main.commit": ("lean_current", "main: file commit"),
     "lean.main.measured.commit": ("lean_current", "main: measured commit"),
     "lean.main.carried.from": ("lean_current", "main: carried from"),
     "lean.main.machine": ("lean_current", "main: machine", "a {}"),
