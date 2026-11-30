@@ -154,7 +154,42 @@ QUANTIFIES = {
     "monotone_class": (FOR_ALL, "every flux of the class, every state"),
     "limiter_class": (FOR_ALL, "every limiter of the class, every state (PROVES_ITS_DENOMINATORS: no rule needed)"),
 }
-_AT_ZERO_CFL = re.compile(r"\b(?:nu|lam) = 0(?![\d./])")           # a witness printed 'at nu = 0' or 'lam = 0'
+# A refuting witness at dt/dx = 0. The witness dict of every check that refutes at a value of nu or lam carries
+# that value under one of these keys (positivity: violating_nu; truncation_order: nu_value, lam_value; the
+# others: nu, lam, at the top or in a 'counterexample', 'negative' or 'rows' entry), and `_at_zero_cfl` reads
+# it there. The regular expression on the printed detail ('at nu = 0', 'lam = 0') is asked only of a row whose
+# witness carries no such number: a row made by hand, or a check added later without the field.
+_CFL_KEYS = ("nu", "lam", "violating_nu", "nu_value", "lam_value")
+_AT_ZERO_CFL = re.compile(r"\b(?:nu|lam) = 0(?![\d./])")
+
+
+def witness_cfl(witness) -> list[Fraction]:
+    """The values of nu and lam a witness carries (`_CFL_KEYS`, at any depth), as Fractions. An entry under one
+    of the keys that is no number (the formula 'nu: 1*lam (a = 1)', a range of nu) is passed over."""
+    out = []
+
+    def walk(x):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if k in _CFL_KEYS and isinstance(v, str):
+                    try:
+                        out.append(Fraction(v))
+                    except (ValueError, ZeroDivisionError):
+                        pass
+                else:
+                    walk(v)
+        elif isinstance(x, (list, tuple)):
+            for v in x:
+                walk(v)
+    walk(witness)
+    return out
+
+
+def _at_zero_cfl(row: dict) -> bool:
+    """Does the refuting witness of the row sit at nu = 0 or lam = 0? From the witness where it carries the
+    value, from the printed detail otherwise."""
+    values = witness_cfl(row["witness"])
+    return any(v == 0 for v in values) if values else bool(_AT_ZERO_CFL.search(row["detail"]))
 
 
 def partial_domain(spec: dict) -> tuple[list[str], list[str]]:
@@ -220,10 +255,10 @@ def _on_the_domain(spec: dict, rows: list[dict], narrow: bool = False) -> list[d
                                      r["witness"], r["assumptions"]))
             continue
         at_risk = risky
-        if r["status"] == checks.REFUTED and not risky and _AT_ZERO_CFL.search(r["detail"]):
-            # lam is taken to be non-zero at every witness. We have not read every search for it; the one way
-            # we know to get lam = 0 is a claimed range of nu = a*lam that starts at 0 (positivity, von Neumann),
-            # refuted at its end nu = 0. The row prints its point, so that case is caught by what it prints.
+        if r["status"] == checks.REFUTED and not risky and _at_zero_cfl(r):
+            # lam is taken to be non-zero at every witness. The one way we know to get lam = 0 is a claimed
+            # range of nu = a*lam that starts at 0 (positivity, von Neumann, the linear and SSP checks), refuted
+            # at its end nu = 0. The witness carries its nu and lam (`witness_cfl`), so the point itself is asked.
             at_risk = [d for d in dens if "lam" in d]
         if r["status"] == checks.REFUTED and at_risk and r["check"] not in WITNESS_WHERE_DEFINED:
             out.append(checks.result(

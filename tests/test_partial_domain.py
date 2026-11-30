@@ -667,6 +667,38 @@ def test_every_checker_the_report_runs_has_rows_named_in_the_claims_table(monkey
     assert not bad
 
 
+def test_a_refutation_at_zero_cfl_is_read_from_the_witness():
+    """The same rule asked of the witness, not of the printed sentence. An update that divides by lam (the term
+    (lam/lam - 1)*u0, which is 0 where it is defined) and has the coefficient -1/10 of up1 at every nu: with
+    the range [0, 1] claimed, positivity is refuted at the first point tried, nu = 0, where lam = 0 and the
+    update has no value. The witness carries violating_nu = 0: UNKNOWN. With the range [1/2, 1] the witness is
+    at nu = 1/2 and the refutation stands. Rows made by hand: a witness at nu = 0 whose detail does not print
+    it is caught; a witness at nu = 1/2 is not taken for one at 0 because the detail has the words 'nu = 0'."""
+    from fractions import Fraction
+    from physverify import schemes
+    from physverify.schemes import checks
+    spec = _json("benchmark/scheme-claims/specs/advection-upwind-update-form.json")
+    spec = {k: v for k, v in spec.items() if k != "test"}
+    spec["scheme"]["update"] = "u0 - lam*(u0 - um1) - (up1 - 2*u0 + um1)/10 + (lam/lam - 1)*u0"
+    spec["named_claims"] = ["positive_under_cfl"]
+    for rng, status, nu in ((["0", "1"], "UNKNOWN", 0), (["1/2", "1"], "REFUTED", Fraction(1, 2))):
+        spec["claims"] = {"positive_cfl": rng}
+        raw = checks.positivity(spec)
+        assert raw["status"] == "REFUTED" and schemes.witness_cfl(raw["witness"]) == [nu]
+        row = _row(schemes.check(spec), "positivity")
+        assert row["status"] == status, (rng, row)
+    assert row["assumptions"] == [LINE + "lam"]
+    lf = _json("schemes/broken-advection-lax-friedrichs-wide-cfl.json")
+    made = [checks.result("von_neumann", "REFUTED", "claim", "|g| > 1 at the left end of the range",
+                          {"counterexample": {"nu": "0", "lam": "0", "z = cos(theta)": "1/2"}}),
+            checks.result("von_neumann", "REFUTED", "claim", "|g| > 1; the range starts at nu = 0, the point is inside",
+                          {"nu": "1*lam (a = 1)", "counterexample": {"nu": "1/2", "lam": "1/2"}}),
+            checks.result("truncation_smooth_data", "REFUTED", "claim", "its dx^1 term is not 0",
+                          {"rows": [{"cell": "a"}, {"cell": "b", "nu": "0"}]})]
+    assert [r["status"] for r in schemes._on_the_domain(lf, made)] == ["UNKNOWN", "REFUTED", "UNKNOWN"]
+    assert schemes.witness_cfl({"nu": "1*lam (a = 1)", "certificate": {"boxes": [{"nu": ["-1", "1"]}]}}) == []
+
+
 def short(out: dict) -> str:
     """One line for the table: the decided results, with a * where the assumption line is present."""
     keep = {k: v + ("*" if line else "") for k, (v, line, _) in out.items()
