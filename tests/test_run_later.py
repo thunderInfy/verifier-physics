@@ -31,6 +31,9 @@ L = _load("run_later_under_test", BENCH / "run_later.py")
 PIN = "dbcf669ff824acfeb90a216455cb9177e3748dd7"
 SET = "benchmark/setx"
 RULE = f"{SET}/carry_rule.json"
+KEYS = f"{SET}/spec_keys.json"
+REAL_KEYS = BENCH / "later_readings" / "spec_keys.json"
+K = json.loads(REAL_KEYS.read_text())
 # set-3 items (scored long ago): ids and expected values only; the synthetic readings below do not read them
 IDS = ["ranocha_etal_2020_rrk_entropy:03", "ranocha_etal_2020_rrk_entropy:04", "ranocha_etal_2020_rrk_entropy:13",
        "osher_chakravarthy_1983_entropy:01", "yee_1989_tvd_tm:01", "yee_1989_tvd_tm:02",
@@ -54,9 +57,12 @@ needs_pin = pytest.mark.skipif(not have_pin(), reason="the pin commit is not in 
 
 CLASSES = {"scheme": {"universal": "universal", "existential": "existential", "single": "fixed"},
            "cfl": {"universal_range": "universal", "unconditional": "universal", "existential_bound": "existential_bound",
-                   "some_value": "existential", "fixed": "fixed", "not_applicable": "fixed", "unstated": "neither"},
-           "params": {"universal": "universal", "listed": "universal", "existential": "existential", "none": "fixed"},
-           "data": {"universal": "universal", "restricted": "universal", "specific": "fixed", "not_applicable": "fixed"}}
+                   "some_value": "existential", "fixed": "fixed", "not_applicable": "not_applicable",
+                   "unstated": "neither"},
+           "params": {"universal": "universal", "listed": "universal", "existential": "existential",
+                      "none": "not_applicable"},
+           "data": {"universal": "universal", "restricted": "universal", "specific": "fixed",
+                    "not_applicable": "not_applicable"}}
 RELATIONS, SPEC_CFL = ("same", "narrowed", "widened", "incomparable"), ("range", "value")     # the rule file's, not the runner's
 GOOD = {"universal": {"narrowed": R, "widened": V}, "existential": {"narrowed": V, "widened": R},
         "existential_bound": {"narrowed": V, "widened": V}}
@@ -66,6 +72,8 @@ def _passes(cls: str, relation: str, verdict: str):
     """The synthetic rule (made for these tests; it is not the protocol's): None marks an input error."""
     if cls == "fixed":
         return True if relation == "same" else None
+    if cls == "not_applicable":                                  # nothing in the slot: `incomparable` is no error
+        return True if relation == "same" else False if relation == "incomparable" else None
     if cls == "neither" or relation == "incomparable":
         return False
     return relation == "same" or GOOD[cls][relation] == verdict
@@ -114,7 +122,8 @@ def test_the_synthetic_rule_file_is_usable_and_every_key_is_found():
             try:
                 got, used = L.carry(r, c, rel(spec_cfl=cfl, **{s: relation for s in L.SLOTS}), v, sens)
             except L.RuleError as ex:               # the only refusal of a complete file: a marked input error
-                assert "input error" in str(ex) and relation != "same" and "fixed" in str(ex)
+                assert "input error" in str(ex) and relation != "same"
+                assert "fixed" in str(ex) or "not_applicable" in str(ex)
                 continue
             n += 1
             assert set(used) == set(L.SLOTS) and got in (V, R, L.NOT_PASSED)
@@ -152,10 +161,10 @@ def test_the_runner_accepts_the_rule_file_on_main_and_every_key_it_lists_has_one
 def test_a_missing_row_and_a_double_row_refuse_with_the_key():
     r = rule()
     key = dict(polarity="positive", slot="params", relation="same", verdict=V)
-    hit = [x for x in r["rows"] if all(x[k] == key[k] for k in key) and x["class"] == "fixed"]
+    hit = [x for x in r["rows"] if all(x[k] == key[k] for k in key) and x["class"] == "not_applicable"]
     assert len(hit) == 1
     r["rows"].remove(hit[0])
-    with pytest.raises(L.RuleError, match=r'0 rows of the rule file match .*"slot": "params".*"class": "fixed"'):
+    with pytest.raises(L.RuleError, match=r'0 rows of the rule file match .*"slot": "params".*"class": "not_applicable"'):
         L.carry(r, q(), rel(), V)
     assert L.carry(r, q(), rel(), R)[0] == R                     # the other verdict's row is still there
     r["rows"] += [hit[0], dict(hit[0], why="again")]
@@ -201,7 +210,7 @@ def test_a_relation_other_than_same_on_a_fixed_slot_is_an_input_error_with_the_i
     with pytest.raises(L.RuleError, match="input error at .*synthetic: fixed narrowed VERIFIED"):
         L.carry(r, q(scheme="single"), rel(scheme="narrowed"), V)
     reads = {"items": [{"id": "x:01", "claims": [q(scheme="single")]}]}
-    entry_ = {"id": "x:01", "claim": 0, "kind": "k", "spec": "s",
+    entry_ = {"id": "x:01", "claim": 0, "kind": "k", "spec": "s", "cfl_with_hypotheses": "universal_range",
               "relations": {"alone": rel(), "with_hypotheses": rel(scheme="narrowed")}}
     errs = L.rule_input_errors(r, {"entries": [entry_]}, reads)
     assert len(errs) == 2 and all(e.startswith("x:01 claim 0, field with_hypotheses: input error at") for e in errs)
@@ -213,7 +222,8 @@ def test_a_spec_for_a_claim_of_a_direction_the_file_does_not_score_is_an_input_e
     r = rule()
     reads = {"items": [{"id": "x:02", "claims": [dict(q(), direction="necessary"), q()]}]}
     relations = {"alone": rel(), "with_hypotheses": rel()}
-    entries = [{"id": "x:02", "claim": i, "kind": "k", "spec": "s", "relations": relations} for i in (0, 1)]
+    entries = [{"id": "x:02", "claim": i, "kind": "k", "spec": "s", "relations": relations,
+                "cfl_with_hypotheses": "universal_range"} for i in (0, 1)]
     assert L.rule_input_errors(r, {"entries": entries}, reads) == [
         "x:02 claim 0: a spec for a claim of direction `necessary`, which the rule file does not score"]
     r["direction"]["scored"] = ["none"]                          # read from the file, not written in the runner
@@ -256,21 +266,21 @@ def test_a_decisive_word_is_looked_up_and_a_word_in_neither_list_refuses():
 
 def test_a_second_version_of_the_file_with_a_new_class_and_a_new_spec_cfl_value_needs_no_change_of_the_runner():
     r = rule()
-    r["classes"]["cfl"]["not_applicable"] = "not_applicable"                  # a class the first version did not have
+    r["classes"]["cfl"]["not_applicable"] = "brand_new"                       # a class this file did not have
     r["spec_cfl"] = [*r["spec_cfl"], "some_bound"]
     for pol, v in itertools.product(("positive", "negative"), (V, R)):
-        r["rows"] += [{"polarity": pol, "slot": "cfl", "class": "not_applicable", "relation": "same", "spec_cfl": "any",
+        r["rows"] += [{"polarity": pol, "slot": "cfl", "class": "brand_new", "relation": "same", "spec_cfl": "any",
                        "verdict": v, "passes": True, "why": "synthetic: no CFL number in the claim"},
                       {"polarity": pol, "slot": "cfl", "class": "existential_bound", "relation": "same",
                        "spec_cfl": "some_bound", "verdict": v, "passes": v == V, "why": "synthetic"}]
     assert L.rule_errors(r) == []
     got, used = L.carry(r, q(scheme="single", cfl="not_applicable"), rel(spec_cfl="some_bound"), R)
-    assert got == R and (used["cfl"]["class"], used["cfl"]["spec_cfl"]) == ("not_applicable", "some_bound")
+    assert got == R and (used["cfl"]["class"], used["cfl"]["spec_cfl"]) == ("brand_new", "some_bound")
     c = q(scheme="single", cfl="existential_bound")
     assert L.carry(r, c, rel(spec_cfl="some_bound"), V)[0] == V and L.carry(r, c, rel(spec_cfl="some_bound"), R)[0] == L.NOT_PASSED
     # a name a spec record uses that the file does not list is refused by name; so is a listed one without a row
     reads = {"items": [{"id": "x:04", "claims": [c]}]}
-    e = {"id": "x:04", "claim": 0, "kind": "k", "spec": "s",
+    e = {"id": "x:04", "claim": 0, "kind": "k", "spec": "s", "cfl_with_hypotheses": "existential_bound",
          "relations": {"alone": rel(spec_cfl="some_bound"), "with_hypotheses": rel(spec_cfl="a_window", params="shifted")}}
     assert L.rule_input_errors(r, {"entries": [e]}, reads) == [
         "x:04 claim 0, field with_hypotheses: relations 'shifted' is not in `relations` of the rule file",
@@ -327,41 +337,86 @@ def test_the_verdict_of_a_field_is_the_conjunction_over_all_claims_of_the_item()
     assert f([V, V], 2) == V and f([V], 2) == L.UNDECIDED       # a claim that was not run blocks VERIFIED
     assert f([R], 2) == R and f([V, R, L.NOT_PASSED], 3) == R    # one refuted claim refutes
     assert f([V, L.NOT_PASSED], 2) == L.UNDECIDED and f([V, "SPEC_ERROR"], 2) == "SPEC_ERROR"
-    assert f([R, L.NOT_RULED], 2) == L.NOT_RULED and f([V, L.LOOKUP_ERROR], 2) == L.LOOKUP_ERROR
+    assert f([V, L.LOOKUP_ERROR], 2) == L.LOOKUP_ERROR
     assert [L.score(e, v) for e, v in (("TRUE", V), ("FALSE", V), ("TRUE", R), ("FALSE", R), ("UNSURE", R),
-                                       ("TRUE", None), ("TRUE", L.NOT_RULED), ("FALSE", "SPEC_ERROR"))] == [
-        "MATCH", "WRONG", "WRONG", "MATCH", "UNSCORED", "GAP", "NOT_RULED", "SPEC_ERROR"]
+                                       ("TRUE", None), ("TRUE", L.NOT_PASSED), ("FALSE", "SPEC_ERROR"))] == [
+        "MATCH", "WRONG", "WRONG", "MATCH", "UNSCORED", "GAP", "GAP", "SPEC_ERROR"]
+    assert "NOT_RULED" not in L.SCORES and not hasattr(L, "UNRULED") and not hasattr(L, "NOT_RULED")
+
+
+def _entry(alone=None, with_hypotheses=None, cfl="universal_range") -> dict:
+    """The part of a bundle entry the lookup reads."""
+    return {"relations": {"alone": alone or rel(), "with_hypotheses": with_hypotheses or rel()}, "cfl_with_hypotheses": cfl}
 
 
 def test_what_a_run_keeps_of_a_claim_and_what_a_failed_lookup_does():
-    r, relations = rule(), {"alone": rel(cfl="narrowed"), "with_hypotheses": rel()}
+    r, e = rule(), _entry(alone=rel(cfl="narrowed"), cfl="unstated")
     c = q(scheme="single", cfl="unstated")
-    got = L.as_printed(r, c, relations, V, True, "x:03 claim 0")
-    assert got["printed"] == {"alone": L.NOT_PASSED, "with_hypotheses": L.NOT_RULED}        # the item has hypotheses
-    assert got["sensitivity"] == {"alone": V, "with_hypotheses": L.NOT_RULED}
-    assert got["not_ruled"] == {"with_hypotheses": "hypotheses_field"} and set(got["rows"]["printed"]) == {"alone"}
-    assert L.as_printed(r, c, relations, V, False, "x")["printed"] == {"alone": L.NOT_PASSED, "with_hypotheses": L.NOT_PASSED}
+    got = L.as_printed(r, c, e, V, "x:03 claim 0")
+    assert set(got) == {"printed", "sensitivity", "rows"}
+    assert got["printed"] == {"alone": L.NOT_PASSED, "with_hypotheses": L.NOT_PASSED}        # cfl `unstated`: neither
+    assert got["sensitivity"] == {"alone": V, "with_hypotheses": V}
     # a sensitivity lookup that hits an input-error row is recorded, and does not stop the run
     r["sensitivity"][0]["class"] = "fixed"
-    got = L.as_printed(r, c, relations, V, False, "x:03 claim 0")
+    got = L.as_printed(r, c, e, V, "x:03 claim 0")
     assert (got["printed"]["alone"], got["sensitivity"]["alone"]) == (L.NOT_PASSED, L.LOOKUP_ERROR)
     assert "input error" in got["rows"]["sensitivity"]["alone"]["error"]
     assert L.score("TRUE", L.field_verdict([L.LOOKUP_ERROR], 1)) == "LOOKUP_ERROR"
     # the same failure in the lookup that gives the endpoint stops the run, with the item id
     with pytest.raises(L.Stop, match="x:03 claim 0, field alone: input error at"):
-        L.as_printed(rule(), q(scheme="single"), {"alone": rel(scheme="widened"), "with_hypotheses": rel()}, V, False,
-                     "x:03 claim 0")
+        L.as_printed(rule(), q(scheme="single"), _entry(alone=rel(scheme="widened")), V, "x:03 claim 0")
     with pytest.raises(L.Stop, match="x:03 claim 0, field alone: the verdict word 'PROBABLY' is in neither"):
-        L.as_printed(rule(), q(), relations, "PROBABLY", False, "x:03 claim 0")
+        L.as_printed(rule(), q(), e, "PROBABLY", "x:03 claim 0")
 
 
-def test_the_fields_the_record_does_not_determine_are_not_scored():
-    plain, ctx = q(), dict(q(), hypotheses=["context_hypotheses"])
-    assert L.unruled("alone", plain, True) is None and L.unruled("alone", plain, False) is None
-    assert L.unruled("with_hypotheses", plain, False) is None
-    assert L.unruled("with_hypotheses", plain, True) == "hypotheses_field"
-    assert L.unruled("alone", ctx, False) == "context_hypotheses" and L.unruled("with_hypotheses", ctx, False) is None
-    assert set(L.UNRULED) == {("with_hypotheses", "hypotheses_field"), ("alone", "context_hypotheses")}
+def test_the_field_with_hypotheses_is_looked_up_with_the_cfl_value_of_the_spec_writer():
+    """`alone`: the reader's four values, whatever the claim's tags. `with_hypotheses`: the reader's scheme,
+    params and data values and the writer's cfl value."""
+    r = rule()
+    plain, ctx = q(cfl="unstated"), dict(q(cfl="unstated"), hypotheses=["context_hypotheses", "unstated:cfl"])
+    for c in (plain, ctx):
+        got = L.as_printed(r, c, _entry(cfl="universal_range"), V, "x")
+        assert got["printed"] == {"alone": L.NOT_PASSED, "with_hypotheses": V}
+        rows = got["rows"]["printed"]
+        assert (rows["alone"]["cfl"]["class"], rows["with_hypotheses"]["cfl"]["class"]) == ("neither", "universal")
+        assert all(rows["alone"][s_] == rows["with_hypotheses"][s_] for s_ in ("scheme", "params", "data"))
+    assert L.read_for("alone", ctx, _entry()) is ctx
+    assert L.read_for("with_hypotheses", ctx, _entry(cfl="fixed"))["quantifier"] == {**ctx["quantifier"], "cfl": "fixed"}
+    assert ctx["quantifier"]["cfl"] == "unstated"                              # the reading is not changed
+    # the other way round: the hypotheses add nothing the writer could read a bound from
+    got = L.as_printed(r, q(), _entry(cfl="unstated"), V, "x")
+    assert got["printed"] == {"alone": V, "with_hypotheses": L.NOT_PASSED}
+    # the lookup before any checker runs uses the same value: an input error of the field is found there
+    reads = {"items": [{"id": "x:05", "claim": 0, "claims": [q()]}]}
+    e = {"id": "x:05", "claim": 0, "kind": "k", "spec": "s", **_entry(with_hypotheses=rel(cfl="narrowed"), cfl="fixed")}
+    assert all(m.startswith("x:05 claim 0, field with_hypotheses: input error at") for m in L.rule_input_errors(r, {"entries": [e]}, reads))
+    assert len(L.rule_input_errors(r, {"entries": [e]}, reads)) == 2
+    assert L.rule_input_errors(r, {"entries": [{**e, "cfl_with_hypotheses": "universal_range"}]}, reads) == []
+
+
+def test_the_runners_word_for_a_verdict_that_does_not_pass_is_its_own_and_no_file_lists_it():
+    assert L.NOT_PASSED == "NOT_PASSED" and L.NOT_PASSED not in L.RUNNER_WORDS
+    real = json.loads((BENCH / "later_readings" / "carry_rule.json").read_text())
+    assert L.NOT_PASSED not in json.dumps(real)
+    for change in (lambda r: r["carries_nothing"].append(L.NOT_PASSED), lambda r: r["rows"][0].update(verdict=L.NOT_PASSED)):
+        r = rule()
+        change(r)
+        assert "the rule file must not list it" in "\n".join(L.rule_errors(r))
+    # it decides nothing: a field with it is a gap
+    assert L.field_verdict([L.NOT_PASSED], 1) == L.UNDECIDED and L.score("TRUE", L.UNDECIDED) == "GAP"
+    with pytest.raises(L.RuleError, match="'NOT_PASSED' is in neither"):
+        L.carry(rule(), q(), rel(), L.NOT_PASSED)
+
+
+def test_the_runner_reads_every_class_from_the_file_and_tolerates_keys_it_does_not_know():
+    r = {**rule(), "class_reasons": {"scheme": {}}, "about": "x", "something_new": [1]}
+    assert L.rule_errors(r) == []
+    assert not hasattr(L, "QUANT")
+    text = (BENCH / "run_later.py").read_text()
+    real = json.loads((BENCH / "later_readings" / "carry_rule.json").read_text())
+    classes = {c for by in real["classes"].values() for c in by.values()}
+    assert classes == {"universal", "existential", "existential_bound", "fixed", "not_applicable", "neither"}
+    assert not [c for c in classes if f'"{c}"' in text]                       # no class is named in the runner
 
 
 # ---------------------------------------------------------------- synthetic readings and specs
@@ -411,37 +466,43 @@ def readings(second: bool = False) -> dict:
 
 WENO3 = json.loads((BENCH / "reconstruction" / "weno3-js-fd.json").read_text())
 UPWIND = json.loads((BENCH / "outside" / "specs" / "upwind-advection.json").read_text())
+ONLY_STABLE = {"von_neumann_cfl": ["0", "1"]}                  # a spec carries the keys of the kinds it is used for
 SPECS = {"class": json.loads((BENCH / "outside_v3" / "specs" / "three-point-monotone-flux-class.json").read_text()),
-         "upwind": UPWIND,
+         "upwind": {**UPWIND, "claims": ONLY_STABLE},
          # the same scheme with a positivity range no committed spec has: its Lean theorem is in no store
-         "upwind-half": {**UPWIND, "claims": {**UPWIND["claims"], "positive_cfl": ["0", "1/2"]}},
+         "upwind-half": {**UPWIND, "claims": {"positive_cfl": ["0", "1/2"]}},
          "upwind-wide": {**UPWIND, "scheme": {"numerical_flux": "a*uL +"}, "claims": {"von_neumann_cfl": ["0", "2"]}},
-         "broken": {**UPWIND, "pde": {"flux": "a*(u"}},
-         # passes parse-only validation and fails when it is run: a key the check needs is not there
-         "fails-at-run": {**UPWIND, "scheme": {}},
+         # parses, and has two validation errors: an empty range and a misspelt key. Never repaired here, never run
+         "broken": {**UPWIND, "claims": {"von_neumann_cfl": ["1", "0"], "positiv_cfl": ["0", "1"]}},
+         # passes validation and fails when it is run: a key the check needs is not there
+         "fails-at-run": {**UPWIND, "scheme": {}, "claims": ONLY_STABLE},
          "weno3": {**WENO3, "claims": WENO3["claims"][:1]}}
 WIDE_REPAIRED = {**UPWIND, "claims": {"von_neumann_cfl": ["0", "2"]}}
 STABLE, POSITIVE, TVD_CLASS = "von_neumann_stable_under_cfl", "positive_under_cfl", "tvd_monotone_class"
 ORDER = "reconstruction_order_p"
 
 
-def entry(i, c, kind, spec=None, reason=None, alone=None, with_hypotheses=None) -> dict:
+def entry(i, c, kind, spec=None, reason=None, alone=None, with_hypotheses=None, cfl="universal_range", notes=None) -> dict:
     if reason:
         return {"id": i, "claim": c, "kind": kind, "reason": reason}
-    return {"id": i, "claim": c, "kind": kind, "spec": spec,
-            "relations": {"alone": alone or rel(), "with_hypotheses": with_hypotheses or alone or rel()}}
+    return {"id": i, "claim": c, "kind": kind, "spec": spec, "cfl_with_hypotheses": cfl,
+            "relations": {"alone": alone or rel(), "with_hypotheses": with_hypotheses or alone or rel()},
+            **({"notes": notes} if notes is not None else {})}
 
 
 def bundle(root: Path, reader: str = "r1") -> dict:
     entries = [entry(A, 0, TVD_CLASS, "class"),
-               entry(B, 0, STABLE, "upwind", alone=rel(cfl="narrowed")),
-               entry(B, 1, POSITIVE, "upwind-half"),
+               entry(B, 0, STABLE, "upwind", alone=rel(cfl="narrowed"), notes=["cfl_chosen_by_writer"]),
+               # the writer fixed the speed a = 1, which the sentence does not print: nothing passes on params
+               entry(B, 1, POSITIVE, "upwind-half", alone=rel(params="incomparable"),
+                     notes=["param_chosen_by_writer", "cfl_chosen_by_writer"]),
                entry(C, 0, STABLE, "upwind-wide", alone=rel(cfl="widened")),
-               entry(D, 0, TVD_CLASS, "class", alone=rel(scheme="narrowed"), with_hypotheses=rel()),
+               # the writer finds no CFL bound in the sentence and the hypotheses read together: class `neither`
+               entry(D, 0, TVD_CLASS, "class", cfl="unstated" if reader == "r1" else "universal_range"),
                entry(F, 1, STABLE, "fails-at-run"),
                entry(G, 0, STABLE, "broken"),
                entry(G, 1, POSITIVE, reason="no-formula-in-item"),
-               entry(H, 0, ORDER, "weno3")]
+               entry(H, 0, ORDER, "weno3", cfl="not_applicable")]
     if reader == "r2":                                           # the second reader gave B one claim
         entries = [e for e in entries if (e["id"], e["claim"]) != (B, 1)]
     return {"reader": reader, "readings_sha256": sha((root / f"{SET}/readings_{reader}.json").read_bytes()),
@@ -476,15 +537,17 @@ HASHED = [*READER_FILES, f"{SET}/brief.md", "benchmark/reading_layer_b.py", "phy
           f"{SET}/items.jsonl"]
 
 
-def prereg(root: Path, rule_sha: str | None) -> str:
-    """The protocol file of the synthetic set: the hash block, and a follow-up line that records the rule file."""
+def prereg(root: Path, rule_sha: str | None, keys_sha: str | None = None) -> str:
+    """The protocol file of the synthetic set: the hash block, and follow-up lines that record the rule file and
+    the key file."""
     block = "".join(f"- reader `{p}` `{sha((root / p).read_bytes())}`\n" for p in HASHED)
     follow = f"- a date. The rule is `{RULE}` (sha256\n  `{rule_sha}`), a table.\n" if rule_sha else "- nothing yet\n"
+    follow += f"- a date. The keys are `{KEYS}` (sha256 `{keys_sha}`).\n" if keys_sha else ""
     return ("<!-- later-readings-hashes:begin -->\n" + block + "<!-- later-readings-hashes:end -->\n"
             "<!-- later-readings-followup:begin -->\n" + follow + "<!-- later-readings-followup:end -->\n")
 
 
-def new_repo(root: Path, with_rule: bool = True, **pin_over) -> Path:
+def new_repo(root: Path, with_rule: bool = True, with_keys: bool = True, **pin_over) -> Path:
     """The files that exist before a reader: the policy, the validator, layer B, the acceptance script, the rule
     file, the items, the view, the brief, the hash list and the pin file, in one commit. Item D has a hypothesis
     in its view; the others have none."""
@@ -503,7 +566,10 @@ def new_repo(root: Path, with_rule: bool = True, **pin_over) -> Path:
     put(root, f"{SET}/brief.md", "Read the items.\n")
     if with_rule:
         put(root, RULE, rule())
-    put(root, "benchmark/PREREG.md", prereg(root, sha((root / RULE).read_bytes()) if with_rule else None))
+    if with_keys:
+        put(root, KEYS, REAL_KEYS.read_text())
+    put(root, "benchmark/PREREG.md", prereg(root, sha((root / RULE).read_bytes()) if with_rule else None,
+                                            sha((root / KEYS).read_bytes()) if with_keys else None))
     real = L.load_pin(BENCH / "later_readings" / "V4_PIN.md")
     put(root, f"{SET}/LATER_PIN.json", {
         **{k: real[k] for k in ("checker_commit", "lean_toolchain", "mathlib_rev", "lean_store", "lean_store_key",
@@ -513,7 +579,7 @@ def new_repo(root: Path, with_rule: bool = True, **pin_over) -> Path:
         "readers": {"r1": f"{SET}/readings_r1.json", "r2": f"{SET}/readings_r2.json"}, "primary": "r1",
         "reader_files": READER_FILES, "reader_brief": f"{SET}/brief.md",
         "frozen_files": ["benchmark/reading_layer_b.py", "physverify/claimkinds.py"], "accept": ACCEPT,
-        "carry_rule": RULE, "hashes_in": "benchmark/PREREG.md", "void": f"{SET}/void",
+        "carry_rule": RULE, "spec_keys": KEYS, "hashes_in": "benchmark/PREREG.md", "void": f"{SET}/void",
         "specs": {"r1": f"{SET}/specs_r1.json", "r2": f"{SET}/specs_r2.json"},
         "specs_repaired": {"r1": f"{SET}/specs_r1_repaired.json", "r2": f"{SET}/specs_r2_repaired.json"},
         "validation": {"r1": f"{SET}/specs_r1_validation.json", "r2": f"{SET}/specs_r2_validation.json"},
@@ -555,7 +621,8 @@ def with_specs(root: Path, change=None, both: bool = True, **repo) -> Path:
 
 def validation(root: Path, reader: str = "r1", **status) -> dict:
     return {"set": "setx", "reader": reader, "specs_sha256": sha((root / SET / f"specs_{reader}.json").read_bytes()),
-            "specs": {**{n: L.OK for n in SPECS}, "upwind-wide": "error: x", "broken": "error: y", **status}}
+            "specs": {**{n: L.OK for n in SPECS}, "upwind-wide": ["spec `upwind-wide`: x"],
+                      "broken": ["spec `broken`: y"], **status}}
 
 
 def validated(root: Path) -> Path:
@@ -810,7 +877,7 @@ def test_refuses_to_score_with_a_rule_file_of_another_hash_or_with_none_recorded
     assert "does not have the sha256 recorded" in check(root)["notes"][0]
     # the file is there, and the protocol file records no hash for it
     root = new_repo(tmp_path / "b")
-    put(root, "benchmark/PREREG.md", prereg(root, None))
+    put(root, "benchmark/PREREG.md", prereg(root, None, sha((root / KEYS).read_bytes())))
     commit(root, "no hash on record")
     deliver(root, f"{SET}/readings_r1.json", readings(), reader_session=True)
     deliver(root, f"{SET}/readings_r2.json", readings(second=True), reader_session=True)
@@ -822,7 +889,7 @@ def test_refuses_to_score_with_a_rule_file_that_cannot_be_used(tmp_path):
     r = rule()
     r["carries_nothing"].append(V)
     put(root, RULE, r)
-    put(root, "benchmark/PREREG.md", prereg(root, sha((root / RULE).read_bytes())))
+    put(root, "benchmark/PREREG.md", prereg(root, sha((root / RULE).read_bytes()), sha((root / KEYS).read_bytes())))
     commit(root, "a rule file whose two lists overlap")
     deliver(root, f"{SET}/readings_r1.json", readings(), reader_session=True)
     deliver(root, f"{SET}/readings_r2.json", readings(second=True), reader_session=True)
@@ -876,8 +943,21 @@ def _rel_of(b, n, field="alone"):
     (lambda b: b["entries"][0].update(spec="nowhere"), "no spec 'nowhere' in the bundle"),
     (lambda b: b["entries"][0].update(reason="spec-invalid"), "exactly one of `spec` and `reason` is required"),
     # the spec writer chooses no field: both are always given, and the old keys are refused
-    (lambda b: b["entries"][0].update(fields=["alone"]), "has the keys id, claim, kind, spec, relations and no other"),
-    (lambda b: b["entries"][0].update(narrows=False), "has the keys id, claim, kind, spec, relations and no other"),
+    (lambda b: b["entries"][0].update(fields=["alone"]), "has the keys id, claim, kind, spec, relations, cfl_with_hypotheses, optionally notes, and no other"),
+    (lambda b: b["entries"][0].update(narrows=False), "optionally notes, and no other"),
+    # the writer's cfl value for the field with_hypotheses: required, in the schema's vocabulary of the cfl slot
+    (lambda b: b["entries"][0].pop("cfl_with_hypotheses"), f"{A} claim 0: `cfl_with_hypotheses` must be one of the schema's values of the cfl slot .*not None"),
+    (lambda b: b["entries"][0].update(cfl_with_hypotheses="universal"), "`cfl_with_hypotheses` must be one of .*not 'universal'"),
+    (lambda b: b["entries"][0].update(cfl_with_hypotheses="range"), "`cfl_with_hypotheses` must be one of"),
+    (lambda b: b["entries"][7].update(cfl_with_hypotheses="fixed"), "has the keys id, claim, kind, reason and no other"),
+    # the writer's notes: a closed list, and what the first one binds
+    (lambda b: b["entries"][0].update(notes=["scheme_chosen_by_writer"]), f"{A} claim 0: `notes` must be a list of notes out of"),
+    (lambda b: b["entries"][0].update(notes="cfl_chosen_by_writer"), "`notes` must be a list of notes out of"),
+    (lambda b: b["entries"][1].update(notes=["cfl_chosen_by_writer"] * 2), "`notes` must be a list of notes out of .* each once"),
+    (lambda b: b["entries"][0].update(notes=["param_chosen_by_writer"]),
+     f"{A} claim 0: beside the note `param_chosen_by_writer` the params relation must be `incomparable` in both fields"),
+    (lambda b: _rel_of(b, 2, "with_hypotheses").update(params="same"), f"{B} claim 1: beside the note `param_chosen_by_writer`"),
+    (lambda b: _rel_of(b, 2).update(params="narrowed"), f"{B} claim 1: beside the note `param_chosen_by_writer`"),
     (lambda b: b["entries"][7].update(relations={}), "has the keys id, claim, kind, reason and no other"),
     (lambda b: b["entries"][0].pop("relations"), "`relations.alone` must give each of"),
     (lambda b: b["entries"][0]["relations"].pop("with_hypotheses"), "`relations.with_hypotheses` must give each of"),
@@ -894,6 +974,9 @@ def _rel_of(b, n, field="alone"):
     (lambda b: _rel_of(b, 1).update(scheme="narrowed"), f"{B} claim 0, field alone: input error at .*synthetic: fixed narrowed"),
     (lambda b: _rel_of(b, 8, "with_hypotheses").update(cfl="widened", text="x"),
      f"{H} claim 0, field with_hypotheses: input error at"),
+    # the lookup of the field with_hypotheses takes the writer's cfl value: `fixed` with a narrowed range is an error
+    (lambda b: (b["entries"][0].update(cfl_with_hypotheses="fixed"), _rel_of(b, 0, "with_hypotheses").update(cfl="narrowed")),
+     f"{A} claim 0, field with_hypotheses: input error at .*synthetic: fixed narrowed"),
     (lambda b: b.update(readings_sha256="0" * 64), "readings_sha256 is not the sha256 of the readings file"),
 ])
 def test_refuses_a_bundle_that_breaks_a_rule_of_the_bundle(tmp_path, change, message):
@@ -919,7 +1002,7 @@ def test_refuses_specs_whose_hash_is_not_the_manifests(tmp_path):
     assert "its sha256 is not the one its manifest records" in str(err.value)
 
 
-def test_one_repair_round_and_only_of_specs_that_did_not_parse(tmp_path):
+def test_one_repair_round_and_only_of_specs_with_a_validation_error(tmp_path):
     root = validated(with_specs(tmp_path / "r"))
     assert check(root, "run")["repaired"] == {}
     deliver(root, f"{SET}/specs_r1_repaired.json", repair(root, {"upwind-wide": WIDE_REPAIRED}))
@@ -931,10 +1014,10 @@ def test_one_repair_round_and_only_of_specs_that_did_not_parse(tmp_path):
 
 
 def test_refuses_a_repaired_spec_whose_first_draft_parsed(tmp_path):
-    """A spec that parsed gets no repair, also when it will fail at the run (`fails-at-run` here)."""
+    """A valid spec gets no repair, also when it will fail at the run (`fails-at-run` here)."""
     root = validated(with_specs(tmp_path / "r"))
     deliver(root, f"{SET}/specs_r1_repaired.json", repair(root, {"fails-at-run": UPWIND, "other": UPWIND}))
-    with pytest.raises(L.Refusal, match="repaired spec 'fails-at-run': its first draft parsed") as err:
+    with pytest.raises(L.Refusal, match="repaired spec 'fails-at-run': its first draft is valid") as err:
         check(root, "run")
     assert "repaired spec 'other' is not a spec of the first draft" in str(err.value)
 
@@ -977,7 +1060,7 @@ def test_refuses_specs_committed_after_a_verdict_file_and_a_second_validation(tm
 
 @pytest.fixture(scope="module")
 def scored(tmp_path_factory):
-    """The whole order once: readings, specs of both readers, parse-only validation at the pin, one repair (of
+    """The whole order once: readings, specs of both readers, validation at the pin, one repair (of
     reader r1's bundle only), the run, the page."""
     if not have_pin():
         pytest.skip("the pin commit is not in this checkout (shallow clone)")
@@ -991,13 +1074,18 @@ def scored(tmp_path_factory):
             "v2": json.loads((root / SET / "verdicts_r2.json").read_text())}
 
 
-def test_validation_is_parse_only_and_names_the_two_broken_specs(scored):
+def test_validation_runs_no_check_and_lists_every_error_of_the_two_invalid_specs(scored):
     val = scored["validation"]
     assert {n: s == L.OK for n, s in val["specs"].items()} == {
         "class": True, "upwind": True, "upwind-half": True, "upwind-wide": False, "broken": False,
-        "fails-at-run": True, "weno3": True}                     # a wrong variable name is not a parse error
-    assert all(s.startswith("error: ") for s in val["specs"].values() if s != L.OK)
+        "fails-at-run": True, "weno3": True}
+    wide, broken = val["specs"]["upwind-wide"], val["specs"]["broken"]
+    assert len(wide) == 1 and wide[0].startswith("spec `upwind-wide`: parse at the pin: ValueError: ")
+    assert len(broken) == 2 and all(m.startswith("spec `broken`: `claims.") for m in broken)       # all, not the first
+    assert "`claims.von_neumann_cfl`: the range [1, 0] has lo > hi" in broken[0]
+    assert "`claims.positiv_cfl`: unknown key" in broken[1]
     assert val["checker_commit"] == PIN and "groups" not in val and "fields" not in val
+    assert val["spec_keys_sha256"] == sha(REAL_KEYS.read_bytes())
 
 
 def test_the_run_came_from_the_pin_and_from_nowhere_else(scored):
@@ -1007,7 +1095,7 @@ def test_the_run_came_from_the_pin_and_from_nowhere_else(scored):
     assert ROOT not in Path(v["physverify_file"]).parents and not Path(v["checker_root"]).exists()
     assert v["lean_store_key"] == "b89134dffe34" and v["timeout"] is None
     assert v["inputs"]["carry_rule"] == sha((scored["root"] / RULE).read_bytes())
-    assert v["unruled"] == [list(u) for u in L.UNRULED]
+    assert v["inputs"]["spec_keys"] == sha(REAL_KEYS.read_bytes()) and "unruled" not in v
 
 
 def test_claim_verdicts_come_from_the_lookup_and_from_nothing_else(scored):
@@ -1027,11 +1115,18 @@ def test_claim_verdicts_come_from_the_lookup_and_from_nothing_else(scored):
     assert by[C, 0]["printed"] == both(V) and by[C, 0]["polarity"] == "negative"
     assert by[C, 0]["rows"]["printed"]["alone"]["data"]["verdict"] == R         # before the flip
     assert by[C, 0]["rows"]["printed"]["alone"]["cfl"]["verdict"] == V          # after it
-    # the two fields have their own relations; item D has a hypothesis in its view, so `with_hypotheses` is not
-    # scored at all, whatever the relation says
-    assert by[D, 0]["printed"] == {"alone": L.NOT_PASSED, "with_hypotheses": L.NOT_RULED}
-    assert by[D, 0]["not_ruled"] == {"with_hypotheses": "hypotheses_field"}
-    assert "with_hypotheses" not in by[D, 0]["rows"]["printed"]
+    # item D: the same relations in both fields. `alone` is looked up with the reader's cfl value, and
+    # `with_hypotheses` with the writer's (`unstated`, class `neither`: nothing passes; in the sensitivity run it has
+    # the class the file gives it there)
+    assert by[D, 0]["printed"] == {"alone": V, "with_hypotheses": L.NOT_PASSED} and "not_ruled" not in by[D, 0]
+    assert by[D, 0]["sensitivity"] == both(V) and by[D, 0]["cfl_with_hypotheses"] == "unstated"
+    assert [by[D, 0]["rows"]["printed"][f]["cfl"]["class"] for f in L.FIELDS] == ["universal", "neither"]
+    assert by[D, 0]["rows"]["sensitivity"]["with_hypotheses"]["cfl"]["class"] == "existential_bound"
+    assert by[D, 0]["quantifier"]["cfl"] == "universal_range"                   # the reading as the reader gave it
+    # the writer fixed a parameter the sentence does not print: params `incomparable`, nothing passes
+    assert (by[B, 1]["named"], by[B, 1]["printed"]) == (V, both(L.NOT_PASSED))
+    assert by[B, 1]["notes"] == ["param_chosen_by_writer", "cfl_chosen_by_writer"] and by[A, 0]["notes"] == []
+    assert by[B, 1]["rows"]["printed"]["alone"]["params"]["passes"] is False
     # a spec that parsed and failed at the run: its own word, no lookup, no repair
     assert (by[F, 1]["named"], by[F, 1]["printed"], by[F, 1]["rows"]["printed"]) == ("SPEC_ERROR", both("SPEC_ERROR"), both({}))
     assert scored["v"]["specs"]["failed_at_run"] == ["fails-at-run"]
@@ -1041,12 +1136,13 @@ def test_claim_verdicts_come_from_the_lookup_and_from_nothing_else(scored):
     assert (by[F, 0]["named"], by[F, 0]["why"]) == (L.NO_KIND, "existential_scheme")
     assert (by[G, 1]["named"], by[G, 1]["reason"]) == (L.NOT_STATED, "no-formula-in-item")
     assert (by[G, 0]["named"], by[G, 0]["reason"]) == (L.NOT_STATED, "spec-invalid")           # never run
+    assert by[G, 0]["cfl_with_hypotheses"] == "universal_range" and "cfl_with_hypotheses" not in by[G, 1]
     assert "broken" not in scored["v"]["groups"] and scored["v"]["specs"]["invalid"] == ["broken"]
-    assert scored["v"]["specs"]["repaired"] == ["upwind-wide"] and scored["v"]["specs"]["parse_errors"] == 2
+    assert scored["v"]["specs"]["repaired"] == ["upwind-wide"] and scored["v"]["specs"]["validation_errors"] == 2
     assert scored["v"]["specs"]["first_draft"] == 7
     # reader r2's bundle had no repair: the spec that did not parse is never run
     assert scored["v2"]["specs"]["invalid"] == ["broken", "upwind-wide"]
-    assert all(k["sensitivity"] == k["printed"] for k in by.values() if "printed" in k)        # no cfl `unstated` was run
+    assert [i for (i, _), k in by.items() if "printed" in k and k["sensitivity"] != k["printed"]] == [D]
 
 
 def test_field_verdicts_are_the_conjunction_and_both_fields_come_from_one_checker_verdict(scored):
@@ -1054,7 +1150,8 @@ def test_field_verdicts_are_the_conjunction_and_both_fields_come_from_one_checke
     assert set(i for i, _ in by) == {A, B, C, D, F, H}                           # E a reason code, G never run
     assert (by[A, "alone"]["printed"], by[A, "with_hypotheses"]["printed"]) == (V, V)
     assert by[B, "alone"]["printed"] == L.UNDECIDED and by[B, "alone"]["special"] == V
-    assert (by[D, "alone"]["printed"], by[D, "with_hypotheses"]["printed"]) == (L.UNDECIDED, L.NOT_RULED)
+    assert (by[D, "alone"]["printed"], by[D, "with_hypotheses"]["printed"]) == (V, L.UNDECIDED)
+    assert by[D, "with_hypotheses"]["sensitivity"] == V
     # F: one claim has no kind, the other failed at the run
     assert (by[F, "alone"]["printed"], by[F, "alone"]["claims"], by[F, "alone"]["of_claims"]) == ("SPEC_ERROR", [1], 2)
     two = {(r["id"], r["field"]): r for r in scored["v2"]["fields"]}
@@ -1088,16 +1185,20 @@ def test_scores_per_field(scored):
     assert (sc[C, "alone"], sc[C, "with_hypotheses"]) == ("WRONG", "UNSCORED")   # FALSE, UNSURE
     assert (sc[H, "alone"], sc[H, "with_hypotheses"]) == ("MATCH", "MATCH")
     assert sc[E, "alone"] == sc[E, "with_hypotheses"] == "UNSCORED"              # a reason code; UNSURE, UNSURE
-    for i, f, verdict in ((B, "alone", "GAP"), (D, "alone", "GAP"), (D, "with_hypotheses", "NOT_RULED"),
+    assert exp[D] == {"alone": "FALSE", "with_hypotheses": "TRUE"}
+    for i, f, verdict in ((B, "alone", "GAP"), (D, "alone", "WRONG"), (D, "with_hypotheses", "GAP"),
                           (F, "alone", "SPEC_ERROR"), (G, "alone", "GAP")):
         assert sc[i, f] == (verdict if exp[i][f] in ("TRUE", "FALSE") else "UNSCORED"), (i, f)
     t = x["printed"]
-    assert (t["decided"], t["MATCH"], t["WRONG"], t["stated"]) == (5, 4, 1, 6)
+    assert (t["decided"], t["MATCH"], t["WRONG"], t["stated"]) == (6, 4, 2, 6)
     assert sum(t[s] for s in L.SCORES) == 16 and c["scorable"] == 16 - t["UNSCORED"] == 11
-    assert x["sensitivity"]["scores"] == sc
+    assert {k: v for k, v in x["sensitivity"]["scores"].items() if v != sc[k]} == {(D, "with_hypotheses"): "MATCH"}
     # on a special case: the checker's own decisive answers, whatever the relations say
-    assert x["special"]["decided"] > t["decided"] and x["special"]["NOT_RULED"] == 0
-    assert list(c["readers"]) == ["r1", "r2"] and c["readers"]["r2"]["printed"]["WRONG"] == 0
+    assert x["special"]["decided"] > t["decided"] and "NOT_RULED" not in t
+    # the two spec writers: 9 claims have the same form in both readings, 7 of them a spec from both writers, and
+    # on one (item D) the two recorded another cfl value for the field with_hypotheses
+    assert c["writers"] == {"agree": 9, "both": 7, "same": 6}
+    assert list(c["readers"]) == ["r1", "r2"] and c["readers"]["r2"]["printed"]["WRONG"] == 1
     assert c["agreement"]["compare"]["n_items"] == 8
     assert c["agreement"]["compare"]["sets"]["all"]["full"]["full_form"]["n_agree"] == 7       # the readers differ on B
 
@@ -1107,13 +1208,19 @@ def test_the_page_is_the_rendering_of_the_verdict_files(scored):
     page = (root / SET / "RESULTS.md").read_text()
     assert page == L.render(root, root / SET)
     assert "**a synthetic set**" in page
-    assert "**5 of 11 fields with an expected value TRUE or FALSE are decided as printed: 4 match, 1 wrong.**" in page
-    assert f"WRONG fields of r1, not classed by the runner (checker or reading): `{C}` alone." in page
+    assert "**6 of 11 fields with an expected value TRUE or FALSE are decided as printed: 4 match, 2 wrong.**" in page
+    assert f"WRONG fields of r1, not classed by the runner (checker or reading): `{C}` alone, `{D}` alone." in page
+    # the column of the field with_hypotheses says whose cfl class it rests on
+    assert "| as printed, with_hypotheses (cfl class: the spec writer's) |" in page
+    assert "| as printed, alone |" in page and "cfl for with_hypotheses (the spec writer's)" in page
+    assert "a second act of reading, by a session that is not the blind reader" in page
+    assert ("- the two spec writers, the cfl value for the field `with_hypotheses`: the same in 6 of 7 claims (the "
+            "claims on which r1 and r2 agree at layer A, 9, and for which both writers gave a spec).") in page
+    assert "- entries with a note of the spec writer: `param_chosen_by_writer` 1, `cfl_chosen_by_writer` 2." in page
+    assert page.count("- entries with a note of the spec writer: ") == 2 and "NOT_RULED" not in page and "NOT FINAL" not in page
     assert "Reader r2, beside it and not the endpoint: " in page and "repaired in the one repair round: 1" in page
-    assert "specs that parsed and failed at the run (SPEC_ERROR, no repair): 1; claims they leave without a verdict: 1" in page
+    assert "specs that passed validation and failed at the run (SPEC_ERROR, no repair): 1; claims they leave without a verdict: 1" in page
     assert "cfl `unstated` given the class `existential_bound`" in page
-    n = L.compute(root, root / SET)["readers"]["r1"]["printed"]["NOT_RULED"]
-    assert (f"**NOT FINAL: {n} of these fields are not scored (NOT_RULED).**" in page) == (n > 0)
     assert f"not measured (in no store, so no verdict is upgraded on them): {scored['v']['theorems']['not_measured']}" in page
     # a number of the verdict file changes the page
     v = copy.deepcopy(scored["v"])
@@ -1155,6 +1262,401 @@ def test_a_second_run_gives_the_same_verdict_file_and_the_command_line_reports_r
         (root / SET / "void").rmdir()
 
 
+# ---------------------------------------------------------------- the key file and the validation of a spec
+
+SCHEME_EXAMPLES = sorted((ROOT / "schemes").rglob("*.json"))
+RECONSTRUCTION_EXAMPLES = sorted((BENCH / "reconstruction").rglob("*.json"))
+RANGE_KEYS = ("claims.positive_cfl", "claims.von_neumann_cfl", "claims.tvd_cfl", "claims[].lam")
+FAKE_VARIABLES = lambda text: set(re.findall(r"[A-Za-z_][A-Za-z0-9_]*", text))        # noqa: E731: the pin's parser is not here
+STEP = {"reconstruction": {"degree": 0, "values": {"u0": [0, "avg"], "um1": [-1, "avg"]}, "update": "u0 - lam*(u0 - um1)",
+                           "hypotheses": ["u0", "um1"]},
+        "claims": [{"claim": "cell_average_max_principle", "lam": ["0", "1"]}]}
+JS = {"reconstruction": {"data": "cell_averages", "target": "value", "candidates": ["(-vm1 + 3*v0)/2", "(v0 + vp1)/2"],
+                         "weights": {"kind": "js", "d": ["1/3", "2/3"], "beta": ["(v0 - vm1)^2", "(vp1 - v0)^2"], "q": 2}},
+      "claims": [{"claim": ORDER, "p": 3, "regime": "generic", "eps": "0"}]}
+
+
+def kerr(body, *kinds) -> list[str]:
+    return L.key_errors(K, body, list(kinds))
+
+
+def test_the_key_file_is_what_the_generator_gives_from_the_two_documents():
+    """A changed table without a regenerated file fails here (`run_later.py --spec-keys --write` regenerates)."""
+    assert REAL_KEYS.read_text() == L.spec_keys_text(ROOT)
+    assert list(K) == list(L.SPEC_KEYS_ENTRIES) and isinstance(K["about"], str)
+    layers = {layer: [k for k, v in K["kinds"].items() if v["layer"] == layer] for layer in ("schemes", "reconstruction")}
+    assert (len(layers["schemes"]), len(layers["reconstruction"]), len(K["kinds"])) == (27, 7, 34)
+    for kind, v in K["kinds"].items():
+        assert set(v) == {"layer", "keys", "ranges"} and set(v["ranges"]) <= set(v["keys"]) and len(set(v["keys"])) == len(v["keys"])
+        assert all(k.startswith("claims." if v["layer"] == "schemes" else ("claims[].", "reconstruction.")) for k in v["keys"])
+        assert all(k in K["types"] for k in v["keys"])
+    assert sorted({k for v in K["kinds"].values() for k in v["ranges"]}) == sorted(RANGE_KEYS)
+    assert K["top_level"] == {"schemes": ["name", "pde", "scheme", "params", "named_claims", "claims", "test"],
+                              "reconstruction": ["reconstruction", "claims"]}
+    assert K["not_read"] == {"reconstruction": ["name", "kind", "source", "claims[].why"]}
+    assert K["variables"] == {"pde.flux": ["u"], "scheme.numerical_flux": ["uL", "uR", "uLL", "uRR"],
+                              "scheme.update": ["um1", "u0", "up1", "um2", "up2"]}
+    # a row that names one key for its block and says the rest in words: the whole block
+    assert len(K["kinds"]["stated_identity"]["keys"]) == 9
+    # every entry of the reconstruction layer may carry these; the rows do not repeat them
+    assert all({"claims[].claim", "claims[].expect", "claims[].confidence"} <= set(K["kinds"][k]["keys"]) for k in layers["reconstruction"])
+
+
+def test_the_types_of_the_bound_keys():
+    typed = {k: t for k, t in K["types"].items() if t != L.OTHER}
+    assert {k: t for k, t in typed.items() if t in (L.RANGE, L.RANGE_FROM_0)} == {
+        "claims.positive_cfl": "range", "claims.von_neumann_cfl": "range", "claims.tvd_cfl": "range",
+        "claims[].lam": "nonnegative_range"}
+    assert {k: typed[k] for k in typed if k.startswith("claims.") and typed[k] not in (L.RANGE, L.RANGE_FROM_0)} == {
+        "claims.monotone_cfl": "positive_number", "claims.entropy_stability.cfl": "positive_number",
+        "claims.riemann.cfl": "positive_number", "claims.ssp.cfl": "nonnegative_number",
+        "claims.ssp_class.c": "positive_number", "claims.tvd_limiter_class.nu_max": "positive_number"}
+    assert set(L.GIVEN_TYPES) <= set(typed)
+    # the table of the CFL keys of the scheme document (its section 3.1, when the document has it): every key of
+    # the table whose type is a range or a number has a type here
+    text = (ROOT / L.SPEC_KEYS_DOCS["schemes"]).read_text()
+    if "### 3.1 CFL keys" not in text:
+        pytest.skip("the scheme document has no section `3.1 CFL keys` yet: its table is not compared")
+    table = [x for x in text.split("### 3.1 CFL keys", 1)[1].split("\n\n", 2)[2].split("\n\n", 1)[0].splitlines()[2:]]
+    keys = [(k, row.split(" | ")[1]) for row in table for k in L.TICK.findall(row.split(" | ")[0])]
+    assert len(keys) >= 7
+    assert [k for k, typ in keys if ("range" in typ or "number" in typ) and K["types"].get(f"claims.{k}", L.OTHER) == L.OTHER] == []
+
+
+def _pin_tree(tmp_path) -> Path:
+    archive = subprocess.run(["git", "archive", PIN, "physverify"], cwd=ROOT, capture_output=True, check=True).stdout
+    subprocess.run(["tar", "-x", "-C", str(tmp_path)], input=archive, check=True)
+    return tmp_path
+
+
+def _at_the_pin(tmp_path, script: str) -> dict:
+    """Run a script under `python -S` with PYTHONPATH on physverify/ of the pin, extracted into tmp_path; its last
+    line is JSON."""
+    import os
+    import sys
+    import sysconfig
+    (tmp_path / "script.py").write_text(script)
+    site = {sysconfig.get_paths()[k] for k in ("purelib", "platlib")}
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join([str(tmp_path), *sorted(site)])}
+    run = subprocess.run([sys.executable, "-S", str(tmp_path / "script.py")], cwd=tmp_path, env=env, capture_output=True, text=True)
+    assert run.returncode == 0, run.stderr[-2000:]
+    return json.loads(run.stdout.strip().splitlines()[-1])
+
+
+@needs_pin
+def test_the_kinds_of_the_key_file_are_the_pins_and_every_key_is_a_string_of_the_pins_code(tmp_path):
+    tree = _pin_tree(tmp_path)
+    got = _at_the_pin(tmp_path, "import json\nimport physverify\nfrom physverify import reconstruction\n"
+                                "from physverify.schemes import claims\n"
+                                "print(json.dumps({'file': physverify.__file__, 'schemes': list(claims.CLAIMS), "
+                                "'reconstruction': list(reconstruction.CLAIMS)}))\n")
+    assert Path(got["file"]).resolve().is_relative_to(tmp_path.resolve())
+    for layer in ("schemes", "reconstruction"):
+        assert sorted(got[layer]) == sorted(k for k, v in K["kinds"].items() if v["layer"] == layer), layer
+    code = {"schemes": "".join(p.read_text() for p in sorted((tree / "physverify/schemes").glob("*.py"))),
+            "reconstruction": "".join((tree / "physverify" / f"{m}.py").read_text()
+                                      for m in ("reconstruction", "cellaverage", "eno", "limiter"))}
+    missing = [(kind, key) for kind, v in K["kinds"].items() for key in v["keys"]
+               for seg in key.removeprefix("claims[].").removeprefix("claims.").removeprefix("reconstruction.").split(".")
+               if f'"{seg}"' not in code[v["layer"]] and f"'{seg}'" not in code[v["layer"]]]
+    assert missing == []
+
+
+def test_every_example_spec_has_only_keys_of_the_kinds_it_names():
+    """The key sets are not too small: the committed examples of both layers, and the minimal block of every row
+    of the two per-kind tables, pass the key rules for the kinds they name."""
+    assert len(SCHEME_EXAMPLES) >= 50 and len(RECONSTRUCTION_EXAMPLES) >= 20
+    bad = []
+    for p in SCHEME_EXAMPLES:
+        body = json.loads(p.read_text())
+        bad += [(p.name, e) for e in kerr(body, *body["named_claims"])]
+    n = 0
+    for p in RECONSTRUCTION_EXAMPLES:
+        body = json.loads(p.read_text())
+        for c in body["claims"]:                                 # an example holds several claims of a kind: one at a time
+            n += 1
+            bad += [(p.name, e) for e in kerr({**body, "claims": [c]}, c["claim"])]
+    assert bad == [] and n >= 100
+    docs = {layer: (ROOT / rel).read_text() for layer, rel in L.SPEC_KEYS_DOCS.items()}
+    for row in L._doc_table(docs["schemes"], "claim-kinds", "the scheme document"):
+        claims = json.loads(row[2].strip("`"))
+        assert [kerr({"claims": claims}, kind) for kind in L.TICK.findall(row[0])] == [[]] * len(L.TICK.findall(row[0])), row[0]
+    for row in L._doc_table(docs["reconstruction"], "claim-kinds", "the reconstruction document"):
+        assert kerr(json.loads(row[2].strip("`")), *L.TICK.findall(row[0])) == [], row[0]
+
+
+@needs_pin
+def test_every_example_spec_validates_clean_at_the_pin(tmp_path):
+    """The whole validation (the parse at the pin, the keys, the symbols) of every committed example, in a
+    subprocess on the pin's code. None is refused."""
+    _pin_tree(tmp_path)
+    jobs = [(str(p.relative_to(ROOT)), json.loads(p.read_text())) for p in SCHEME_EXAMPLES]
+    jobs = [(n, b, b["named_claims"]) for n, b in jobs]
+    for p in RECONSTRUCTION_EXAMPLES:
+        body = json.loads(p.read_text())
+        jobs += [(f"{p.relative_to(ROOT)}#{i}", {**body, "claims": [c]}, [c["claim"]]) for i, c in enumerate(body["claims"])]
+    (tmp_path / "jobs.json").write_text(json.dumps(jobs))
+    got = _at_the_pin(tmp_path, f'''
+import importlib.util, json
+import physverify
+from physverify import expr, reconstruction
+from physverify.schemes import claims as C
+s = importlib.util.spec_from_file_location("run_later_at_the_pin", {str(BENCH / "run_later.py")!r})
+L = importlib.util.module_from_spec(s)
+s.loader.exec_module(L)
+P = {{"expr": expr, "reconstruction": reconstruction, "C": C}}
+K = json.load(open({str(REAL_KEYS)!r}))
+out = {{n: L.validate(P, K, n, body, kinds) for n, body, kinds in json.load(open("jobs.json"))}}
+print(json.dumps({{"file": physverify.__file__, "n": len(out), "bad": {{n: v for n, v in out.items() if v != L.OK}}}}))
+''')
+    assert Path(got["file"]).resolve().is_relative_to(tmp_path.resolve()) and got["n"] == len(jobs) >= 150
+    assert got["bad"] == {}
+
+
+@pytest.mark.parametrize("change, message", [
+    (lambda c: c.update(positiv_cfl=c.pop("positive_cfl")), "`claims.positiv_cfl`: unknown key"),
+    (lambda c: c.update(tvd_cfl=["0", "1"]), r"`claims.tvd_cfl`: a key of another kind \(.*tvd_under_cfl.*\); the pin reads it "
+                                              r"for none of the kinds this spec is used for \(positive_under_cfl\)"),
+    (lambda c: c.update(ssp={"method": "ssprk33"}), "`claims.ssp`: a key of another kind .ssp_preserves."),
+    (lambda c: c.update(Positive_cfl=["0", "1"]), "`claims.Positive_cfl`: unknown key"),
+])
+def test_a_key_the_pin_does_not_read_for_the_kinds_of_the_spec(change, message):
+    body = {"pde": {"flux": "a*u"}, "claims": {"positive_cfl": ["0", "1"]}}
+    assert kerr(body, POSITIVE) == []
+    change(body["claims"])
+    errs = kerr(body, POSITIVE)
+    assert len(errs) == 1 and re.search(message, errs[0])
+
+
+def test_a_key_is_allowed_by_the_union_over_the_kinds_the_spec_is_used_for():
+    body = {"claims": {"positive_cfl": ["0", "1"], "tvd_cfl": ["0", "1"]}}
+    assert kerr(body, POSITIVE, "tvd_under_cfl") == [] and len(kerr(body, POSITIVE)) == 1 and len(kerr(body, "consistent")) == 2
+    assert kerr(body) == []                                      # a spec no entry names is never run
+
+
+def test_an_unknown_sub_key_and_an_unknown_top_level_field():
+    ssp = {"claims": {"ssp": {"method": "ssprk33", "property": "tvd", "cfl": "1"}}}
+    assert kerr(ssp, "ssp_preserves") == []
+    ssp["claims"]["ssp"]["clf"] = "1"
+    assert kerr(ssp, "ssp_preserves") == ["`claims.ssp.clf`: unknown key (at the pin a key that nothing reads is silently an absent key)"]
+    # a sub-key of the block that another kind reads
+    ent = {"claims": {"entropy_stability": {"cfl": "1", "eta": "u^2/2", "q": "u^3/3"}, "monotone_cfl": "1"}}
+    assert kerr(ent, "entropy_stable_tadmor", "monotone_under_cfl") == []
+    assert kerr({"claims": {"order": {"combined": 1, "spatial": 2}}}, "converges_order_p") == ["`claims.order.spatial`: unknown key "
+                                                                                             "(at the pin a key that nothing reads is silently an absent key)"]
+    # names under a key whose sub-keys the documents do not list are not judged (a `let` of a stated identity)
+    ident = {"claims": {"stated_identity": {"form": "viscosity_form", "Q": "q0", "let": {"q0": "lam"}}}}
+    assert kerr(ident, "stated_identity") == []
+    for field in ("named_claim", "claim", "tests", "source"):
+        errs = kerr({"name": "x", "pde": {}, "scheme": {}, "params": {}, "named_claims": [], "claims": {}, "test": {}, field: 1}, "consistent")
+        assert errs == [f"`{field}`: unknown top-level field (the pin reads name, pde, scheme, params, named_claims, claims, test)"]
+
+
+@pytest.mark.parametrize("key", RANGE_KEYS)
+def test_a_range_with_lo_above_hi_is_refused_for_every_range_key_and_lo_equal_hi_is_not(key):
+    kind = next(k for k, v in K["kinds"].items() if key in v["ranges"] and len(v["keys"]) in (1, 8))
+
+    def body(value):
+        if key.startswith("claims[]."):
+            return {**STEP, "claims": [{"claim": kind, "lam": value}]}
+        return {"claims": {key.removeprefix("claims."): value}}
+    for ok in (["0", "1"], ["1/2", "1/2"], [0, 0], ["0.5", 1], ["1e-6", "1/10"]):
+        assert kerr(body(ok), kind) == [], ok
+    for lo, hi in (("1", "0"), ("1/2", "1/3"), (1, 0.5), ("0.11", "1/10")):
+        errs = kerr(body([lo, hi]), kind)
+        assert len(errs) == 1 and f"the range [{lo}, {hi}] has lo > hi" in errs[0] and "refused alike" in errs[0]
+    # a bound that is no number, or a list of another length: not judged here (at the pin the check raises when it
+    # reads the key, which the run scores SPEC_ERROR)
+    for other in (["a", "1"], ["1"], "1", ["1", "0", "2"], [True, 0], ["1/0", "1"]):
+        assert kerr(body(other), kind) == [], other
+    neg = kerr(body(["-1", "1"]), kind)
+    assert neg == (["`claims[0].lam`: the range [-1, 1] has lo < 0"] if key == "claims[].lam" else [])
+
+
+@pytest.mark.parametrize("kind, claims, bad, good", [
+    ("monotone_under_cfl", lambda v: {"monotone_cfl": v}, ("-1", "0", 0, "-1/2"), ("1", "1/2", 0.5)),
+    ("entropy_stable_tadmor", lambda v: {"entropy_stability": {"cfl": v}}, ("-1", "0"), ("1",)),
+    ("positive_depth_under_cfl", lambda v: {"riemann": {"g": "1", "cfl": v, "cases": []}}, ("-1", "0"), ("9/10",)),
+    ("ssp_preserves", lambda v: {"ssp": {"method": "ssprk33", "property": "tvd", "cfl": v}}, ("-1", "-1/100"), ("0", "1")),
+    ("tvd_limiter_class", lambda v: {"tvd_limiter_class": {"nu_max": v, "pieces": []}}, ("0", "-1"), ("1",)),
+    ("ssp_class_preserves", lambda v: {"ssp_class": {"stages": 1, "c": v}}, ("0", "-2"), ("1", "1/3")),
+])
+def test_a_bound_of_the_wrong_sign_is_refused(kind, claims, bad, good):
+    for v in good:
+        assert kerr({"claims": claims(v)}, kind) == [], v
+    for v in bad:
+        errs = kerr({"claims": claims(v)}, kind)
+        assert len(errs) == 1 and re.search(rf"`claims\.[a-z_.]+`: {v} is not a (positive|non-negative) number", errs[0]), (v, errs)
+    assert kerr({"claims": claims("c")}, kind) == []            # no number: what it is at the pin
+
+
+def test_all_errors_of_a_spec_are_listed():
+    body = {"nmae": "x", "pde": {"flux": "a*u"}, "params": {"a": "1"}, "scheme": {"numerical_flux": "a*uL + b*u0"},
+            "claims": {"positive_cfl": ["1", "0"], "von_neuman_cfl": ["0", "1"], "ssp": {}, "monotone_cfl": "-1"}}
+    errs = kerr(body, POSITIVE, "monotone_under_cfl") + L.symbol_errors(K, body, [POSITIVE], FAKE_VARIABLES)
+    assert [e.split(":")[0] for e in errs] == ["`nmae`", "`claims.positive_cfl`", "`claims.von_neuman_cfl`", "`claims.ssp`",
+                                              "`claims.monotone_cfl`", "`scheme.numerical_flux`"]
+
+
+def test_the_key_rules_of_a_reconstruction_spec():
+    assert kerr(STEP, "cell_average_max_principle") == [] and kerr(JS, ORDER) == []
+    # the second known wrong VERIFIED of the pin: no hypotheses
+    empty = {**STEP, "reconstruction": {**STEP["reconstruction"], "hypotheses": []}}
+    assert kerr(empty, "cell_average_max_principle") == [
+        "`reconstruction.hypotheses`: an empty list under `cell_average_max_principle` (claims[0]); the pin then answers "
+        "VERIFIED for any range of lam"]
+    no_eps = {**JS, "claims": [{"claim": ORDER, "p": 3, "regime": "generic"}]}
+    assert kerr(no_eps, ORDER) == ["`claims[0].eps`: required with weights of kind `js`"]
+    linear = {**JS, "reconstruction": {**JS["reconstruction"], "weights": {"kind": "linear", "d": ["1/3", "2/3"]}}}
+    assert kerr({**linear, "claims": no_eps["claims"]}, ORDER) == []          # not read with linear weights
+    critical = {**JS, "claims": [{**JS["claims"][0], "regime": "critical"}]}
+    assert kerr(critical, ORDER) == ["`claims[0].n_cp`: required with the regime `critical`"]
+    assert kerr({**JS, "claims": [{**JS["claims"][0], "regime": "critical", "n_cp": 1}]}, ORDER) == []
+    # a claim name that is no kind of the layer (the pin answers UNKNOWN there)
+    other = {**JS, "claims": [*JS["claims"], {"claim": "consistent_order_p", "p": 3}]}
+    assert kerr(other, ORDER) == ["`claims[1].claim`: 'consistent_order_p' is no claim kind of the reconstruction layer (the pin "
+                                  "answers UNKNOWN for it)"]
+    # which entry answers the reader's claim: exactly one of each kind the bundle uses the spec for
+    two = {**JS, "claims": JS["claims"] * 2}
+    assert len(kerr(two, ORDER)) == 1 and "`claims`: 2 entries of the kind `reconstruction_order_p`" in kerr(two, ORDER)[0]
+    none = kerr(JS, ORDER, "eno_sign_property")
+    assert len(none) == 1 and "`claims`: 0 entries of the kind `eno_sign_property`" in none[0]
+    # keys: an entry is held to its own kind, the `reconstruction` object to the kinds of the entries
+    assert kerr({**STEP, "claims": [{**STEP["claims"][0], "c": "2"}]}, "cell_average_max_principle") == [
+        "`claims[0].c`: a key of another kind (eno_jump_ratio_at_most); the pin reads it for none of the kinds this spec is "
+        "used for (cell_average_max_principle)"]
+    assert kerr({**STEP, "claims": [{**STEP["claims"][0], "lamda": ["0", "1"]}]}, "cell_average_max_principle")[0].startswith(
+        "`claims[0].lamda`: unknown key")
+    assert kerr({**STEP, "reconstruction": {**STEP["reconstruction"], "order": 2}}, "cell_average_max_principle")[0].startswith(
+        "`reconstruction.order`: a key of another kind (eno_jump_ratio_at_most, eno_sign_property)")
+    assert kerr({**JS, "reconstruction": {**JS["reconstruction"], "weights": {**JS["reconstruction"]["weights"], "eps": "0"}}},
+                ORDER) == ["`reconstruction.weights.eps`: unknown key (at the pin a key that nothing reads is silently an absent key)"]
+    assert kerr({**JS, "claims": [{**JS["claims"][0], "eps": {"c": "1e-6", "m": 0, "k": 1}}]}, ORDER)[0].startswith("`claims[0].eps.k`: unknown key")
+    # what specs carry and nothing reads is allowed; another top-level field is not
+    assert kerr({**JS, "name": "n", "kind": "k", "source": "s", "claims": [{**JS["claims"][0], "why": "w", "expect": "VERIFIED"}]}, ORDER) == []
+    assert kerr({**JS, "named_claims": [ORDER]}, ORDER) == ["`named_claims`: unknown top-level field (the pin reads reconstruction, claims)"]
+    # a spec serves kinds of one layer
+    assert kerr(JS, ORDER, "consistent")[0].startswith("a spec serves kinds of one layer")
+
+
+def test_an_undeclared_symbol_of_a_scheme_spec():
+    def sym(body, kind="consistent"):
+        return L.symbol_errors(K, body, [kind], FAKE_VARIABLES)
+    ok = {"pde": {"flux": "a*u"}, "params": {"a": "1", "eps": "1/10"},
+          "scheme": {"numerical_flux": "a*(uL + uR)/2 - eps*(uR - uL)/(2*lam)", "update": "u0 - a*lam*(u0 - um1)"}}
+    assert sym(ok) == []
+    assert sym({**ok, "scheme": {"numerical_flux": "a*uL + c*u0"}}) == [
+        "`scheme.numerical_flux`: c, u0: no variable with a fixed meaning there (uL, uR, uLL, uRR), not `lam` and not a "
+        "declared param"]
+    assert sym({**ok, "params": {}})[0].startswith("`pde.flux`: a: no variable with a fixed meaning there (u)")
+    assert len(sym({**ok, "params": {}})) == 3
+    assert sym({**ok, "scheme": {"update": "u0 - nu*(uL - um1)"}}) == [
+        "`scheme.update`: nu, uL: no variable with a fixed meaning there (um1, u0, up1, um2, up2), not `lam` and not a declared param"]
+    # a system: the names of its components, and its declared parameters
+    system = {"pde": {"state": ["h", "m"], "flux": ["m", "m^2/h + g*h^2/2"], "parameters": {"g": "positive"}},
+              "scheme": {"numerical_flux": ["(mL + mR)/2 - (hR - hL)/(2*lam)", "(mL^2/hL + g*hL^2/2 + mR^2/hR + g*hR^2/2)/2"]}}
+    assert sym(system, "hyperbolic") == []
+    assert sym({**system, "pde": {**system["pde"], "parameters": {}}}, "hyperbolic") == [
+        "`pde.flux`: g: no variable with a fixed meaning there (h, m), not `lam` and not a declared param",
+        "`scheme.numerical_flux`: g: no variable with a fixed meaning there (hL, hR, mL, mR), not `lam` and not a declared param"]
+    assert sym({**system, "scheme": {"update": ["h0 - lam*(mp1 - mm1)/2", "u0"]}}, "hyperbolic") == [
+        "`scheme.update`: u0: no variable with a fixed meaning there (hm1, h0, hp1, mm1, m0, mp1), not `lam` and not a declared param"]
+    # a class spec has no expression; a reconstruction spec is not a scheme spec; an expression that does not parse
+    # is the parse check's error
+    assert sym({"claims": {}}) == [] and sym(JS, ORDER) == []
+
+    def raises(text):
+        raise ValueError(text)
+    assert L.symbol_errors(K, ok, ["consistent"], raises) == []
+
+
+def _fake_pin(calls: list) -> dict:
+    """What pin_run reads of the pin, with a checker entry that records every call."""
+    from types import SimpleNamespace as NS
+
+    def check(spec):
+        calls.append(spec)
+        raise AssertionError("a check ran")
+    return {"head": PIN, "root": Path("/nowhere"), "mod": Path("/nowhere/physverify/__init__.py"),
+            "C": NS(CLAIMS={STABLE: (), POSITIVE: ()}), "reconstruction": NS(CLAIMS=(ORDER,), check=check),
+            "schemes": NS(check=check), "expr": NS(parse=lambda t: t, variables=FAKE_VARIABLES),
+            "bench": NS(_spec=lambda *a: {}), "ML": None, "store": {}, "lean_cert": None, "reconstruction_lean": None}
+
+
+def test_a_spec_with_only_validation_errors_never_reaches_a_check(tmp_path):
+    """pin_run with a recording checker entry: three specs, each with one kind of validation error and no parse
+    error (a misspelt key, an empty range, an undeclared symbol), and a repaired spec that is still invalid."""
+    reads = {"policy_sha256": POLICY_SHA, "reader": "reader",
+             "items": [{"id": "x:01", "claims": [claim(), claim(**POSITIVITY)]}, {"id": "x:02", "claims": [claim()]}]}
+    specs = {"misspelt": {**UPWIND, "claims": {"positiv_cfl": ["0", "1"]}},
+             "empty": {**UPWIND, "claims": {"von_neumann_cfl": ["1", "0"]}},
+             "symbol": {**UPWIND, "scheme": {"numerical_flux": "a*uL + c*uR"}, "claims": ONLY_STABLE}}
+    b = {"reader": "r1", "specs": specs, "entries": [entry("x:01", 0, STABLE, "empty"), entry("x:01", 1, POSITIVE, "misspelt"),
+                                                     entry("x:02", 0, STABLE, "symbol")]}
+    pin = {"set": "s", "readers": {"r1": "readings.json"}, "specs": {"r1": "specs.json"}, "carry_rule": "rule.json",
+           "spec_keys": "keys.json", "validation": {"r1": "validation.json"}, "specs_repaired": {"r1": "repaired.json"},
+           "lean_store": "", "lean_store_key": "", "lean_store_carried": "", "lean_toolchain": "", "mathlib_rev": ""}
+    for name, value in (("readings.json", reads), ("specs.json", b), ("rule.json", rule()), ("keys.json", K),
+                        ("repaired.json", {"specs": {"empty": {**UPWIND, "claims": {"von_neumann_cfl": ["2", "1"]}}}})):
+        put(tmp_path, name, value)
+    calls: list = []
+    P = _fake_pin(calls)
+    job = {"root": str(tmp_path), "reader": "r1", "pin_sha256": "", "inputs": {
+        "carry_rule": sha((tmp_path / "rule.json").read_bytes()), "spec_keys": sha((tmp_path / "keys.json").read_bytes()), "specs": ""}}
+    val = L.pin_validate(P, pin, job)
+    assert all(isinstance(v, list) and len(v) == 1 for v in val["specs"].values()) and calls == []
+    assert [v[0].split(": ")[1] for _, v in sorted(val["specs"].items())] == ["`claims.von_neumann_cfl`", "`claims.positiv_cfl`",
+                                                                             "`scheme.numerical_flux`"]
+    put(tmp_path, "validation.json", val)
+    out = L.pin_run(P, pin, job)
+    assert calls == [] and out["groups"] == {} and out["fields"] == []
+    assert [(k["named"], k["reason"]) for k in out["claims"]] == [(L.NOT_STATED, "spec-invalid")] * 3
+    assert out["specs"] == {"first_draft": 3, "validation_errors": 3, "repaired": [], "invalid": ["empty", "misspelt", "symbol"],
+                            "failed_at_run": []}
+    # the control: the same run with a valid repair of one spec does reach the checker entry
+    put(tmp_path, "repaired.json", {"specs": {"empty": {**UPWIND, "claims": ONLY_STABLE}}})
+    out = L.pin_run(P, pin, job)
+    assert len(calls) == 1 and out["specs"]["repaired"] == ["empty"]
+    # another key file than the one the checks passed stops the run
+    put(tmp_path, "keys.json", {**K, "about": "edited"})
+    with pytest.raises(L.Stop, match="the key file is not the one the checks passed"):
+        L.pin_run(P, pin, job)
+
+
+def test_without_the_key_file_at_its_recorded_hash_no_spec_is_validated_and_nothing_is_run(tmp_path):
+    root = validated(with_specs(tmp_path / "a", with_keys=False))
+    got = check(root)
+    assert "spec_keys" not in got and "is absent: no spec is validated and nothing is run without it" in got["notes"][0]
+    for stage in ("validate", "run"):
+        with pytest.raises(L.Refusal, match="spec_keys.json is absent: no spec is validated and nothing is run"):
+            check(root, stage, "r1")
+    with pytest.raises(L.Refusal, match="no spec is validated and nothing is run"):
+        L.run(root, root / SET)
+    assert not (root / SET / "verdicts_r1.json").exists()
+    root = validated(with_specs(tmp_path / "b"))
+    assert check(root, "run")["spec_keys"]["kinds"]
+    put(root, KEYS, {**K, "about": "edited by hand"})
+    with pytest.raises(L.Refusal, match="spec_keys.json does not have the sha256 recorded in benchmark/PREREG.md"):
+        check(root, "run")
+    assert "does not have the sha256 recorded" in check(root)["notes"][0]
+    root = new_repo(tmp_path / "c")
+    put(root, "benchmark/PREREG.md", prereg(root, sha((root / RULE).read_bytes()), None))
+    commit(root, "no hash of the key file on record")
+    deliver(root, f"{SET}/readings_r1.json", readings(), reader_session=True)
+    deliver(root, f"{SET}/readings_r2.json", readings(second=True), reader_session=True)
+    deliver(root, f"{SET}/specs_r1.json", bundle(root))
+    with pytest.raises(L.Refusal, match="records no sha256 for the key file"):
+        L.validate_specs(root, root / SET, "r1")
+    assert not (root / SET / "specs_r1_validation.json").exists()
+
+
+def test_the_command_of_the_key_file_compares_and_writes_only_when_asked(capsys):
+    before = REAL_KEYS.read_bytes()
+    assert L.main(["--spec-keys"]) == 0
+    assert f"benchmark/later_readings/spec_keys.json: sha256 {sha(before)}" in capsys.readouterr().out
+    assert REAL_KEYS.read_bytes() == before
+
+
 # ---------------------------------------------------------------- the two pin files
 
 def test_the_pin_is_a_file_or_the_one_pin_file_of_a_directory(tmp_path):
@@ -1174,8 +1676,9 @@ def test_pin_files(d, name, tag):
     # nothing is added to the directory of a set before it is read: the pin, the view and the void files are elsewhere
     assert not (BENCH / d / name).exists()
     later = "benchmark/later_readings"
-    assert all(str(Path(pin[k]).parent) == later for k in ("view", "void", "results", "accept", "carry_rule"))
+    assert all(str(Path(pin[k]).parent) == later for k in ("view", "void", "results", "accept", "carry_rule", "spec_keys"))
     assert pin["void"] == f"{later}/void" and pin["carry_rule"] == f"{later}/carry_rule.json"
+    assert pin["spec_keys"] == f"{later}/spec_keys.json" and (ROOT / pin["spec_keys"]).is_file()
     assert (pin["set"], pin["checker_commit"], pin["primary"]) == (tag, PIN, "r1")
     assert pin["readers"] == {r: f"{later}/readings_{tag}_{r}.json" for r in ("r1", "r2")}
     assert pin["view"] == f"{later}/view_{tag}.jsonl" and pin["reader_brief"] == f"{later}/reader_brief_{tag}.md"
@@ -1195,6 +1698,12 @@ def test_pin_files(d, name, tag):
     else:
         with pytest.raises(L.Refusal, match="nothing is scored"):
             L.load_rule(ROOT, pin, rec)
+    # the key file: the same mechanism. Until a follow-up line records its sha256 no spec of the set is validated
+    if pin["spec_keys"] in rec:
+        assert L.load_spec_keys(ROOT, pin, rec)["kinds"]
+    else:
+        with pytest.raises(L.Refusal, match="records no sha256 for the key file .*: no spec is validated and nothing is run"):
+            L.load_spec_keys(ROOT, pin, rec)
 
 
 def test_a_follow_up_line_of_the_protocol_section_records_a_hash(tmp_path):

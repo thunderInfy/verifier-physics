@@ -1,9 +1,10 @@
 """Usage:
     uv run python benchmark/run_later.py --set PIN --check                    # the order and manifest checks only
-    uv run python benchmark/run_later.py --set PIN --validate-specs [--reader r1]   # parse-only, at the pin
+    uv run python benchmark/run_later.py --set PIN --validate-specs [--reader r1]   # at the pin; no check runs
     uv run python benchmark/run_later.py --set PIN --run                      # checker at the pin, verdict files, page
     uv run python benchmark/run_later.py --set PIN --rerun                    # run again, compare bytes, write nothing
     uv run python benchmark/run_later.py --set PIN --render                   # the results page from the verdict files
+    uv run python benchmark/run_later.py --spec-keys [--write]                # the key file against the two documents
 
 The scorer of the later readings (benchmark/READING_POLICY_PREREG.md, section 11): one runner for the re-read of
 outside set 3 (`--set benchmark/later_readings/REREAD_PIN.md`) and for outside set 4 (`--set
@@ -60,7 +61,7 @@ layer_b = _load("reading_layer_b_for_later", BENCH / "reading_layer_b.py")
 PIN_NAMES = ("REREAD_PIN.md", "V4_PIN.md", "LATER_PIN.json")
 PIN_KEYS = ("set", "label", "checker_commit", "lean_toolchain", "mathlib_rev", "lean_store", "lean_store_key",
             "lean_store_carried", "items", "view", "policy", "known_false", "readers", "primary", "reader_files",
-            "reader_brief", "frozen_files", "accept", "carry_rule", "hashes_in", "void", "specs", "specs_repaired",
+            "reader_brief", "frozen_files", "accept", "carry_rule", "spec_keys", "hashes_in", "void", "specs", "specs_repaired",
             "validation", "verdicts", "results")
 # every field of a session's manifest (`<file>.clean.json`) the runner reads. The first is required of every
 # manifest, the next two of a reader's; `brief_sha256` is checked when it is there; the rest is only printed
@@ -84,17 +85,29 @@ SLOTS = tuple(schema.QUANTIFIER)                     # scheme, cfl, params, data
 RULE_KEYS = ("classes", "relations", "spec_cfl", "rows", "order", "exchange", "direction", "sensitivity", "decisive",
              "carries_nothing")
 ROW_KEYS = ("polarity", "slot", "class", "relation", "spec_cfl", "verdict", "passes", "why")
-NOT_PASSED = "NOT_REFUTED"        # as printed: a decisive verdict that not every slot's row lets pass
+# the runner's own word, as printed: a decisive verdict that not every slot's row lets pass. It is no verdict word
+# of the checker, the rule file must list it nowhere, and it is never looked up
+NOT_PASSED = "NOT_PASSED"
 UNDECIDED = "UNDECIDED"           # a field: neither refuted nor verified by all of the item's claims
-NOT_RULED = "NOT_RULED"           # a field the runner does not score: see UNRULED
 LOOKUP_ERROR = "LOOKUP_ERROR"     # the sensitivity lookup only: no single admissible row (the main lookup refuses)
-# OPEN, not ours to settle. A claim's four slot values are what the reader recorded from the SENTENCE (the policy,
-# section 1 and rules 1.3 and 3.2: a condition that only the item's hypotheses field lists is not recorded, and no
-# tag says where a condition came from). So the record does not give the slot values of
-#   - `with_hypotheses`, when the item's hypotheses field is not empty (its conditions may change a slot);
-#   - `alone`, when the claim carries `context_hypotheses` (the sentence imports conditions nobody recorded).
-# In these cases the field gets NOT_RULED, never a verdict. When the protocol's owners rule, this tuple changes.
-UNRULED = (("with_hypotheses", "hypotheses_field"), ("alone", "context_hypotheses"))
+# The reader records the slot values of the SENTENCE (the policy, rules 1.3 and 3.2). The field `alone` is looked up
+# with the reader's four values. The field WITH is looked up with the reader's scheme, params and data values and
+# the cfl value the spec writer recorded for the sentence and the hypotheses field read together
+WITH, CFL_WITH = "with_hypotheses", "cfl_with_hypotheses"
+# what a spec writer may note on an entry with a spec. The runner counts them; the first also binds a relation
+WRITER_NOTES = ("param_chosen_by_writer", "cfl_chosen_by_writer")
+NOTHING_PASSES = "incomparable"   # the params relation an entry with `param_chosen_by_writer` must record, in both fields
+# the key sets of the two spec formats: a file generated from the tables of the two documents (`--spec-keys --write`)
+SPEC_KEYS_DOCS = {"schemes": "docs/spec-format.md", "reconstruction": "docs/reconstruction-spec-format.md"}
+SPEC_KEYS_ENTRIES = ("about", "kinds", "types", "top_level", "not_read", "variables")
+# the type of a key's value, as far as validation uses it. A document's table gives it where its Type cell says
+# `range`, `number > 0` or `number >= 0` (and, for the one range of the reconstruction layer, `0 <= lo`);
+# GIVEN_TYPES lists the bound keys whose cell says only `number`
+RANGE, RANGE_FROM_0, POSITIVE, NONNEGATIVE, OTHER = "range", "nonnegative_range", "positive_number", "nonnegative_number", "other"
+GIVEN_TYPES = {"claims.monotone_cfl": POSITIVE, "claims.entropy_stability.cfl": POSITIVE, "claims.riemann.cfl": POSITIVE,
+               "claims.ssp.cfl": NONNEGATIVE}
+PLACES = ("pde.flux", "scheme.numerical_flux", "scheme.update")    # the expressions of a scheme spec that are parsed
+ORDER_KIND, CELL_AVERAGE_KIND = "reconstruction_order_p", "cell_average_max_principle"
 SPEC_NAME = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
 HASH_LINE = re.compile(r"^- (reader|ours) `([^`]+)` `([0-9a-f]{64})`$")
 FOLLOW_UP = re.compile(r"`([^`\s]+)` \(sha256 `([0-9a-f]{64})`\)")
@@ -284,6 +297,11 @@ def rule_errors(rule) -> list[str]:
         errs.append(f"`carries_nothing` must list the two words the runner itself gives a spec that fails at the run "
                     f"or gets no answer ({', '.join(RUNNER_WORDS)})")
     ex = rule["exchange"]
+    listed = [*(dec if isinstance(dec, list) else []), *(no if isinstance(no, list) else []),
+              *(ex if isinstance(ex, dict) else []), *(ex.values() if isinstance(ex, dict) else []),
+              *(r.get("verdict") for r in rule["rows"] if isinstance(rule["rows"], list) and isinstance(r, dict))]
+    if NOT_PASSED in listed:
+        errs.append(f"{NOT_PASSED} is the runner's own word for a verdict that does not pass: the rule file must not list it")
     if not isinstance(ex, dict) or not isinstance(dec, list) or sorted(ex) != sorted(dec) or sorted(ex.values()) != sorted(dec):
         errs.append("`exchange` must give, for each word of `decisive`, the word of `decisive` it becomes")
     for k in ("relations", "spec_cfl"):
@@ -356,27 +374,25 @@ def carry(rule: dict, claim: dict, rel: dict, verdict: str, sensitivity: bool = 
     return (last if all(u["passes"] for u in used.values()) else NOT_PASSED), used
 
 
-def unruled(field: str, claim: dict, has_hypotheses: bool) -> str | None:
-    """The case of UNRULED that keeps this field of this claim from being scored, or None."""
-    case = {"hypotheses_field": has_hypotheses, "context_hypotheses": "context_hypotheses" in claim["hypotheses"]}
-    return next((c for f, c in UNRULED if f == field and case[c]), None)
+def read_for(field: str, claim: dict, entry: dict) -> dict:
+    """The claim with the slot values the lookup of one field uses: the reader's four for `alone`, whatever the
+    claim's tags; for the field WITH the reader's scheme, params and data and the spec writer's cfl value."""
+    if field != WITH:
+        return claim
+    return {**claim, "quantifier": {**claim["quantifier"], "cfl": entry[CFL_WITH]}}
 
 
-def as_printed(rule: dict, claim: dict, relations: dict, verdict: str, has_hypotheses: bool, where: str) -> dict:
+def as_printed(rule: dict, claim: dict, entry: dict, verdict: str, where: str) -> dict:
     """What the verdict file keeps of one claim whose spec ran: per field the verdict as printed (`printed`) and
-    in the sensitivity run (`sensitivity`), the rows used, and the fields that are not scored (`not_ruled`). A
-    failed lookup stops the run for `printed`; in the sensitivity run it is recorded as LOOKUP_ERROR."""
-    out: dict = {"printed": {}, "sensitivity": {}, "rows": {"printed": {}, "sensitivity": {}}, "not_ruled": {}}
+    in the sensitivity run (`sensitivity`), and the rows used. `entry` is the bundle's entry (its relations and
+    its cfl value for the field WITH). A failed lookup stops the run for `printed`; in the sensitivity run it is
+    recorded as LOOKUP_ERROR."""
+    out: dict = {"printed": {}, "sensitivity": {}, "rows": {"printed": {}, "sensitivity": {}}}
     for f in FIELDS:
-        case = unruled(f, claim, has_hypotheses)
-        if case:
-            out["not_ruled"][f] = case
         for name in ("printed", "sensitivity"):
-            if case:
-                out[name][f] = NOT_RULED
-                continue
             try:
-                out[name][f], out["rows"][name][f] = carry(rule, claim, relations[f], verdict, name == "sensitivity")
+                out[name][f], out["rows"][name][f] = carry(rule, read_for(f, claim, entry), entry["relations"][f],
+                                                           verdict, name == "sensitivity")
             except RuleError as ex:
                 if name == "printed":
                     raise Stop(f"{where}, field {f}: {ex}")
@@ -402,7 +418,7 @@ def rule_input_errors(rule: dict, bundle: dict, readings: dict) -> list[str]:
         for f in () if unlisted else FIELDS:
             for v in rule["decisive"]:
                 try:
-                    carry(rule, c, e["relations"][f], v)
+                    carry(rule, read_for(f, c, e), e["relations"][f], v)
                 except RuleError as ex:
                     errs.append(f"{where}, field {f}: {ex}")
     return list(dict.fromkeys(errs))
@@ -411,8 +427,8 @@ def rule_input_errors(rule: dict, bundle: dict, readings: dict) -> list[str]:
 def field_verdict(verdicts: list[str], n_claims: int) -> str:
     """The verdict of one field of an item from those of its claims that were run (`n_claims`: all its claims).
     Conjunction: refuted if one claim is; verified only if EVERY claim of the item is (a claim with a reason code
-    or without a kind was not run, and blocks it). A claim the runner does not score leaves the field unscored."""
-    for v in (NOT_RULED, LOOKUP_ERROR, REFUTED):
+    or without a kind was not run, and blocks it). A failed sensitivity lookup leaves the field unscored."""
+    for v in (LOOKUP_ERROR, REFUTED):
         if v in verdicts:
             return v
     if len(verdicts) == n_claims and all(v == VERIFIED for v in verdicts):
@@ -462,9 +478,19 @@ def bundle_errors(bundle, readings: dict, reader: str, readings_sha: str) -> lis
         else:
             if e["spec"] not in bundle["specs"]:
                 errs.append(f"{where}: no spec {e['spec']!r} in the bundle")
-            if set(e) != {"id", "claim", "kind", "spec", "relations"}:
-                errs.append(f"{where}: an entry with a spec has the keys id, claim, kind, spec, relations and no other")
-            rels = e.get("relations")
+            if set(e) - {"notes"} != {"id", "claim", "kind", "spec", "relations", CFL_WITH}:
+                errs.append(f"{where}: an entry with a spec has the keys id, claim, kind, spec, relations, {CFL_WITH}, "
+                            "optionally notes, and no other")
+            if e.get(CFL_WITH) not in schema.QUANTIFIER["cfl"]:
+                errs.append(f"{where}: `{CFL_WITH}` must be one of the schema's values of the cfl slot "
+                            f"{list(schema.QUANTIFIER['cfl'])}, not {e.get(CFL_WITH)!r}")
+            notes, rels = e.get("notes", []), e.get("relations")
+            if not isinstance(notes, list) or len(set(map(str, notes))) != len(notes) or any(n not in WRITER_NOTES for n in notes):
+                errs.append(f"{where}: `notes` must be a list of notes out of {list(WRITER_NOTES)}, each once")
+            elif WRITER_NOTES[0] in notes and isinstance(rels, dict) and any(
+                    not isinstance(rels.get(f), dict) or rels[f].get("params") != NOTHING_PASSES for f in FIELDS):
+                errs.append(f"{where}: beside the note `{WRITER_NOTES[0]}` the params relation must be "
+                            f"`{NOTHING_PASSES}` in both fields")
             for f in FIELDS:
                 r = rels.get(f) if isinstance(rels, dict) and set(rels) == set(FIELDS) else None
                 if not isinstance(r, dict) or set(r) != {*SLOTS, "spec_cfl", "text"} \
@@ -479,7 +505,7 @@ def bundle_errors(bundle, readings: dict, reader: str, readings_sha: str) -> lis
 
 
 def repair_errors(repaired, bundle: dict, bundle_sha: str, validation: dict, validation_sha: str) -> list[str]:
-    """The one repair round: a repaired spec may replace only a spec whose first draft has a parse error in the
+    """The one repair round: a repaired spec may replace only a spec whose first draft has an error in the
     validation file."""
     if not isinstance(repaired, dict) or not isinstance(repaired.get("specs"), dict):
         return ["the repair bundle must be an object with `specs`"]
@@ -492,7 +518,7 @@ def repair_errors(repaired, bundle: dict, bundle_sha: str, validation: dict, val
         if name not in bundle["specs"]:
             errs.append(f"repaired spec {name!r} is not a spec of the first draft")
         elif validation["specs"].get(name) == OK:
-            errs.append(f"repaired spec {name!r}: its first draft parsed; only a spec with a parse error may be repaired")
+            errs.append(f"repaired spec {name!r}: its first draft is valid; only a spec with a validation error may be repaired")
         if not isinstance(body, dict):
             errs.append(f"repaired spec {name!r} must be an object")
     return errs
@@ -557,14 +583,21 @@ def checks(root: Path, set_dir: Path, pin: dict, stage: str, reader: str | None 
             errs.append(f"{p} does not have the sha256 recorded in {pin['hashes_in']}")
     if errs:
         raise Refusal("\n".join(errs))
-    # the rule file: without it the order checks and the parse-only validation still work; nothing is scored
+    # the rule file: without it the order checks and the validation still work; nothing is scored
     try:
         out["rule"] = load_rule(root, pin, rec)
     except Refusal as no_rule:
         if stage in ("run", "render"):
             raise
         out["notes"].append(str(no_rule))
-    accept = _load("accept_for_later", root / pin["accept"])
+    # the key sets of the spec formats: without the file at its recorded hash no spec is validated and nothing runs
+    try:
+        out["spec_keys"] = load_spec_keys(root, pin, rec)
+    except Refusal as no_keys:
+        if stage in ("validate", "run"):
+            raise
+        out["notes"].append(str(no_keys))
+    accept =_load("accept_for_later", root / pin["accept"])
     ids = view_ids(root, pin)
     if [json.loads(r)["id"] for r in (root / pin["items"]).read_text().splitlines() if r.strip()] != ids:
         errs.append("the items file and the view do not list the same ids in the same order")
@@ -704,19 +737,312 @@ def input_hashes(root: Path, pin: dict, reader: str) -> dict:
     """sha256 of every input of one reader's run, written into its verdict file (no commit id: a rebase changes
     those)."""
     rels = {"readings": pin["readers"][reader], "specs": pin["specs"][reader], "validation": pin["validation"][reader],
-            "specs_repaired": pin["specs_repaired"][reader], "view": pin["view"], "carry_rule": pin["carry_rule"]}
+            "specs_repaired": pin["specs_repaired"][reader], "view": pin["view"], "carry_rule": pin["carry_rule"],
+            "spec_keys": pin["spec_keys"]}
     return {k: (sha_of(root, v) if (root / v).is_file() else None) for k, v in rels.items()}
+
+
+# ---------------------------------------------------------------- the key sets of the two spec formats
+
+TICK = re.compile(r"`([^`]+)`")
+NAME = re.compile(r"\.?[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)*")
+# two sentences of the documents the generator leans on; without them it stops, so that a reworded document is seen
+WHOLE_BLOCK = "and the expressions its form requires"         # scheme document: the row lists one key for its block
+EVERY_ENTRY = "are allowed in every entry; the rows do not repeat them"      # reconstruction document
+
+
+def _doc_table(text: str, region: str, doc: str) -> list[list[str]]:
+    """The rows of the one table between the markers of a region, header and rule aside: lists of cells."""
+    a, b = f"<!-- {region}:begin -->", f"<!-- {region}:end -->"
+    if a not in text or b not in text:
+        raise Refusal(f"{doc} has no region `{region}`")
+    lines = [x.strip() for x in text.split(a, 1)[1].split(b, 1)[0].splitlines() if x.strip().startswith("|")]
+    rows = [[c.strip() for c in x.removeprefix("|").removesuffix("|").split(" | ")] for x in lines
+            if not re.fullmatch(r"[|\- ]+", x)]
+    if len(rows) < 2 or any(len(r) != len(rows[0]) for r in rows):
+        raise Refusal(f"{doc}, region `{region}`: not one table with the same number of cells in every row")
+    return rows[1:]
+
+
+def _types(rows: list[list[str]], doc: str) -> dict:
+    """{key: type} of the rows of a key table (key cell, type cell, meaning cell). A cell that lists several
+    keys gives their types in the same order, separated by `;`, or one type for all."""
+    out = {}
+    for row in rows:
+        keys, parts = TICK.findall(row[0]), [x.strip() for x in row[1].split(";")]
+        for k, part in zip(keys, parts if len(parts) == len(keys) else [row[1]] * len(keys)):
+            typ = (RANGE_FROM_0 if "0 <= lo" in row[-1] else RANGE) if part == "range" or "`[lo, hi]`" in row[-1] else \
+                POSITIVE if re.search(r"\bnumber( [a-z])? > 0", part) else \
+                NONNEGATIVE if re.search(r"\bnumber( [a-z])? >= 0", part) else OTHER
+            if GIVEN_TYPES.get(k, typ) != typ and typ != OTHER:
+                raise Refusal(f"{doc}: the table gives `{k}` the type {typ}, the generator's list {GIVEN_TYPES[k]}")
+            out[k] = GIVEN_TYPES.get(k, typ)
+    return out
+
+
+def _scheme_keys(text: str, doc: str) -> dict:
+    """{kinds, top_level, variables} of the scheme document. A row of its per-kind table names keys in short
+    (`positive_cfl`, `.q`, `riemann`): a name that is a key of the key table stands for it, a name that is a
+    block for every key of the block, `.x` and a bare name that is no key for the key x of the block named last.
+    A name that is a top-level field or a claim kind is not a key under `claims`. Anything else stops the
+    generator."""
+    top = [t for row in _doc_table(text, "top-level", doc) for t in TICK.findall(row[0])]
+    types = _types(_doc_table(text, "claims-keys", doc), doc)
+    keys = [k for row in _doc_table(text, "claims-keys", doc) for k in TICK.findall(row[0])]
+    ranges = [k for k in keys if types[k] in (RANGE, RANGE_FROM_0)]
+    if any(not k.startswith("claims.") for k in keys) or len(set(keys)) != len(keys) or set(GIVEN_TYPES) - set(keys):
+        raise Refusal(f"{doc}, region `claims-keys`: every key is written once, in full (`claims.x.y`)")
+    kinds, rows = {}, _doc_table(text, "claim-kinds", doc)
+    named = {k for row in rows for k in TICK.findall(row[0])}
+    for row in rows:
+        got, block = [], None
+        for t in (t for t in TICK.findall(row[1]) if NAME.fullmatch(t) and t not in named):
+            full = f"claims.{block}{t}" if t.startswith(".") else f"claims.{t}"
+            hit = [k for k in keys if k == full or k.startswith(full + ".")]
+            if hit and not t.startswith("."):
+                block = t.split(".")[0]
+            elif not hit and f"claims.{block}.{t}" in keys:
+                hit = [f"claims.{block}.{t}"]
+            elif not hit and t.split(".")[0] in top:
+                continue
+            if not hit:
+                raise Refusal(f"{doc}, region `claim-kinds`: `{t}` in the row of {row[0]} is no key of the key table")
+            got += hit
+        if WHOLE_BLOCK in row[1]:
+            got += [k for k in keys if k.startswith(f"claims.{block}.")]
+        for kind in TICK.findall(row[0]):
+            kinds[kind] = {"layer": "schemes", "keys": [k for k in keys if k in got],
+                           "ranges": [k for k in ranges if k in got]}
+    if WHOLE_BLOCK not in text:
+        raise Refusal(f"{doc}: the sentence {WHOLE_BLOCK!r} is gone; the generator read a whole block from it")
+    var = [(n, row[2]) for row in _doc_table(text, "variables", doc) for n in TICK.findall(row[0])]
+    return {"kinds": kinds, "types": types, "top_level": top,
+            "variables": {p: [n for n, where in var if f"`{p}`" in where] for p in PLACES}}
+
+
+def _reconstruction_keys(text: str, doc: str) -> dict:
+    """{kinds, top_level, not_read} of the reconstruction document, whose per-kind table writes every key in
+    full (a name in a row that does not begin with `claims[].` or `reconstruction.` is a value, not a key). The
+    keys of the entry table that no row lists belong to every entry (the document says so)."""
+    top = [t for row in _doc_table(text, "top-level", doc) for t in TICK.findall(row[0])]
+    table = [row for region in ("claims-keys", "reconstruction-keys") for row in _doc_table(text, region, doc)]
+    types = _types([[row[0], row[1], row[-1]] for row in table], doc)
+    keys = [k for row in table for k in TICK.findall(row[0])]
+    ranges = [k for k in keys if types[k] in (RANGE, RANGE_FROM_0)]
+    rows = [(TICK.findall(row[0]), [t for t in TICK.findall(row[1]) if t.startswith(("claims[].", "reconstruction."))])
+            for row in _doc_table(text, "claim-kinds", doc)]
+    stray = sorted({k for _, listed in rows for k in listed if k not in keys})
+    if stray or len(set(keys)) != len(keys) or EVERY_ENTRY not in text:
+        raise Refusal(f"{doc}: keys of `claim-kinds` that are in no key table: {stray}; or a key written twice; or the "
+                      f"sentence {EVERY_ENTRY!r} is gone")
+    every = [k for k in keys if k.startswith("claims[].") and not any(k in listed for _, listed in rows)]
+    kinds = {kind: {"layer": "reconstruction", "keys": [k for k in keys if k in every or k in listed],
+                    "ranges": [k for k in ranges if k in listed]} for names, listed in rows for kind in names}
+    a, b = "<!-- not-read:begin -->", "<!-- not-read:end -->"
+    if a not in text or b not in text:
+        raise Refusal(f"{doc} has no region `not-read`")
+    not_read = []
+    for part in text.split(a, 1)[1].split(b, 1)[0].split(";"):
+        if ("top level" in part) == ("claim entry" in part):
+            raise Refusal(f"{doc}, region `not-read`: each part says `at the top level` or `in a claim entry`")
+        not_read += [("claims[]." if "claim entry" in part else "") + t for t in TICK.findall(part)]
+    return {"kinds": kinds, "types": types, "top_level": top, "not_read": not_read}
+
+
+def spec_keys_from_docs(root: Path = ROOT) -> dict:
+    """The content of the key file, from the tables of the two format documents as they are in `root`."""
+    docs = {layer: (root / rel).read_text() for layer, rel in SPEC_KEYS_DOCS.items()}
+    s, r = _scheme_keys(docs["schemes"], SPEC_KEYS_DOCS["schemes"]), _reconstruction_keys(
+        docs["reconstruction"], SPEC_KEYS_DOCS["reconstruction"])
+    if set(s["kinds"]) & set(r["kinds"]):
+        raise Refusal(f"a claim kind is in both documents: {sorted(set(s['kinds']) & set(r['kinds']))}")
+    about = ("The keys the pinned checker reads in a spec, per claim kind, for the validation of the specs of the "
+             "later readings (benchmark/run_later.py --validate-specs; benchmark/LATER_RUNNER.md says what is "
+             "refused). Generated by `benchmark/run_later.py --spec-keys --write` from the tables between the "
+             f"markers of {SPEC_KEYS_DOCS['schemes']} (top-level, claims-keys, claim-kinds, variables) and "
+             f"{SPEC_KEYS_DOCS['reconstruction']} (top-level, not-read, claims-keys, reconstruction-keys, "
+             "claim-kinds); never edited by hand, and a test compares it with what the generator gives. `kinds`: per "
+             "claim kind its layer, `keys` (every key the documents list for the kind, in their dotted form; for a "
+             "kind of the reconstruction layer the keys of a claim entry, `claims[].x`, and the fields of the "
+             "`reconstruction` object) and `ranges` (the keys among them whose value is a range [lo, hi]). "
+             f"`types`: per key the type of its value as far as validation uses it: {RANGE} ([lo, hi] with lo <= hi), "
+             f"{RANGE_FROM_0} (also 0 <= lo), {POSITIVE}, {NONNEGATIVE}, or {OTHER}; from the Type cell of the "
+             "documents' tables where it says so, and from a list in the generator for the bound keys whose cell "
+             "says only `number`. "
+             "`top_level`: the top-level fields per layer. `not_read`: names the reconstruction document lists as "
+             "carried by specs and read by nothing; they are allowed. `variables`: per expression of a scalar "
+             "scheme spec, the variables with a fixed meaning there.")
+    return {"about": about, "kinds": {**s["kinds"], **r["kinds"]}, "types": {**s["types"], **r["types"]},
+            "top_level": {"schemes": s["top_level"], "reconstruction": r["top_level"]},
+            "not_read": {"reconstruction": r["not_read"]}, "variables": s["variables"]}
+
+
+def spec_keys_text(root: Path = ROOT) -> str:
+    return json.dumps(spec_keys_from_docs(root), indent=1, ensure_ascii=False) + "\n"
+
+
+def load_spec_keys(root: Path, pin: dict, rec: dict) -> dict:
+    """The key file, or a Refusal that says why no spec can be validated and nothing can be run."""
+    rel = pin["spec_keys"]
+    if not (root / rel).is_file():
+        raise Refusal(f"the key file {rel} is absent: no spec is validated and nothing is run without it")
+    if rel not in rec:
+        raise Refusal(f"{pin['hashes_in']} records no sha256 for the key file {rel}: no spec is validated and nothing is run")
+    if sha_of(root, rel) != rec[rel]:
+        raise Refusal(f"the key file {rel} does not have the sha256 recorded in {pin['hashes_in']}: no spec is "
+                      "validated and nothing is run")
+    try:
+        keys = read_json(root, rel)
+    except ValueError as ex:
+        raise Refusal(f"the key file {rel} is not JSON ({ex})")
+    if not isinstance(keys, dict) or any(k not in keys for k in SPEC_KEYS_ENTRIES):
+        raise Refusal(f"the key file {rel} must be an object with the entries {list(SPEC_KEYS_ENTRIES)}")
+    return keys
+
+
+def _rational(x):
+    """A bound as an exact rational, or None when it is no number (what the pin does with it is not decided here)."""
+    from fractions import Fraction
+    try:
+        return None if isinstance(x, bool) or not isinstance(x, (int, float, str)) else Fraction(x)
+    except (ValueError, ZeroDivisionError):
+        return None
+
+
+def _value_errors(K: dict, key: str, value, shown: str) -> list[str]:
+    """Errors of the value of a key by its type in the key file. A value that is no number (or no list of two)
+    is not judged here: it stays what it is at the pin."""
+    typ = K["types"].get(key, OTHER)
+    if typ in (RANGE, RANGE_FROM_0) and isinstance(value, list) and len(value) == 2:
+        lo, hi = map(_rational, value)
+        if lo is not None and hi is not None and lo > hi:
+            return [f"`{shown}`: the range [{value[0]}, {value[1]}] has lo > hi (an empty range; the pin does not reject "
+                    "it, its range keys do not treat it alike, and one of them can read VERIFIED: every range key "
+                    "is refused alike)"]
+        if typ == RANGE_FROM_0 and lo is not None and lo < 0:
+            return [f"`{shown}`: the range [{value[0]}, {value[1]}] has lo < 0"]
+    x = _rational(value) if typ in (POSITIVE, NONNEGATIVE) else None
+    if x is not None and (x < 0 or (x == 0 and typ == POSITIVE)):
+        return [f"`{shown}`: {value} is not a {'positive' if typ == POSITIVE else 'non-negative'} number (the bound of "
+                "a claim; the pin does not reject it)"]
+    return []
+
+
+def _key_check(K: dict, layer: str, kinds: list[str], allowed: set, key: str, value, shown: str) -> list[str]:
+    """Errors of one key (in the documents' form) and its value: the key and, for an object whose sub-keys the
+    documents list, each sub-key must be in `allowed`; a value must be what the key's type allows. `shown` is the
+    key as the message prints it."""
+    every = {k: kind for kind, v in K["kinds"].items() if v["layer"] == layer for k in v["keys"]}
+    errs = []
+
+    def unknown(full: str, show: str) -> str:
+        if any(k == full or k.startswith(full + ".") for k in every):
+            others = sorted(kind for kind, v in K["kinds"].items() if any(k == full or k.startswith(full + ".") for k in v["keys"]))
+            return (f"`{show}`: a key of another kind ({', '.join(others)}); the pin reads it for none of the kinds "
+                    f"this spec is used for ({', '.join(kinds)})")
+        return f"`{show}`: unknown key (at the pin a key that nothing reads is silently an absent key)"
+
+    if key not in allowed and not any(k.startswith(key + ".") for k in allowed):
+        return [unknown(key, shown)]
+    if isinstance(value, dict) and any(k.startswith(key + ".") for k in every):
+        for s, v in value.items():
+            errs += [unknown(f"{key}.{s}", f"{shown}.{s}")] if f"{key}.{s}" not in allowed else \
+                _value_errors(K, f"{key}.{s}", v, f"{shown}.{s}")
+    return errs + _value_errors(K, key, value, shown)
+
+
+def key_errors(K: dict, body: dict, kinds: list[str]) -> list[str]:
+    """What the key file decides about one spec used for `kinds`, without the pin and without running anything:
+    every top-level field is known; every key (and listed sub-key) is one the pin reads for a kind the spec is
+    used for; no range has lo > hi (nor lo < 0 where the range starts at 0) and no bound has the wrong sign; and
+    for a reconstruction spec the rules its document states as key rules."""
+    if not kinds:                                    # a spec no entry names is never run: nothing to hold it to
+        return []
+    absent = [k for k in kinds if k not in K["kinds"]]
+    if absent:
+        return [f"kind `{absent[0]}`: not a claim kind of the key file"]
+    layers = sorted({K["kinds"][k]["layer"] for k in kinds})
+    if len(layers) != 1:
+        return ["a spec serves kinds of one layer (the bundle uses it for kinds of the scheme layer and of the "
+                "reconstruction layer)"]
+    layer, errs = layers[0], []
+    top = [*K["top_level"][layer], *(k for k in K["not_read"].get(layer, []) if not k.startswith("claims[]."))]
+    errs += [f"`{f}`: unknown top-level field (the pin reads {', '.join(K['top_level'][layer])})" for f in body if f not in top]
+    allowed = {k for kind in kinds for k in K["kinds"][kind]["keys"]}
+    if layer == "schemes":
+        for k, v in body["claims"].items() if isinstance(body.get("claims"), dict) else ():
+            errs += _key_check(K, layer, kinds, allowed, f"claims.{k}", v, f"claims.{k}")
+        return errs
+    of_layer = [k for k, v in K["kinds"].items() if v["layer"] == layer]
+    entries = [e for e in body["claims"] if isinstance(e, dict) and "claim" in e] if isinstance(body.get("claims"), list) else []
+    rec = body.get("reconstruction") if isinstance(body.get("reconstruction"), dict) else {}
+    for i, e in enumerate(entries):
+        kind, at = e["claim"], f"claims[{i}]"
+        if kind not in of_layer:
+            errs.append(f"`{at}.claim`: {kind!r} is no claim kind of the reconstruction layer (the pin answers UNKNOWN "
+                        "for it)")
+            continue
+        mine = {*K["kinds"][kind]["keys"], *(k for k in K["not_read"][layer] if k.startswith("claims[]."))}
+        for k, v in e.items():
+            errs += _key_check(K, layer, [kind], mine, f"claims[].{k}", v, f"{at}.{k}")
+        weights = rec.get("weights") if isinstance(rec.get("weights"), dict) else {}
+        if kind == CELL_AVERAGE_KIND and rec.get("hypotheses") == []:
+            errs.append(f"`reconstruction.hypotheses`: an empty list under `{kind}` ({at}); the pin then answers VERIFIED "
+                        "for any range of lam")
+        if kind == ORDER_KIND and weights.get("kind") in ("js", "z", "m") and "eps" not in e:
+            errs.append(f"`{at}.eps`: required with weights of kind `{weights['kind']}`")
+        if kind == ORDER_KIND and e.get("regime") == "critical" and "n_cp" not in e:
+            errs.append(f"`{at}.n_cp`: required with the regime `critical`")
+    present = [e["claim"] for e in entries if e["claim"] in of_layer]
+    errs += [f"`claims`: {present.count(k)} entries of the kind `{k}`, for which the bundle uses this spec (exactly one "
+             "is needed: with two it is open which one answers the reader's claim)" for k in kinds if present.count(k) != 1]
+    allowed |= {k for kind in present for k in K["kinds"][kind]["keys"]}
+    for k, v in rec.items():
+        errs += _key_check(K, layer, sorted({*kinds, *present}), allowed, f"reconstruction.{k}", v, f"reconstruction.{k}")
+    return errs
+
+
+def symbol_errors(K: dict, body: dict, kinds: list[str], variables_of) -> list[str]:
+    """A scheme spec only: a symbol in `pde.flux`, `scheme.numerical_flux` or `scheme.update` that is no variable
+    with a fixed meaning for that place, not `lam` and not a declared param. For a system (`pde.state` is a
+    list) the names are those of its components: `<c>` in the flux, `<c>L`, `<c>R` in a numerical flux, `<c>m1`,
+    `<c>0`, `<c>p1` in an update, and its `pde.parameters`. `variables_of(text)` gives the variables of an
+    expression (the pin's parser); an expression it cannot read is the parse check's error, not one of these."""
+    if any(k not in K["kinds"] or K["kinds"][k]["layer"] != "schemes" for k in kinds):
+        return []
+    pde = body.get("pde") if isinstance(body.get("pde"), dict) else {}
+    declared = {"lam", *(body["params"] if isinstance(body.get("params"), dict) else ())}
+    names = K["variables"]
+    if isinstance(pde.get("state"), list):
+        comps = [c for c in pde["state"] if isinstance(c, str)]
+        names = dict(zip(PLACES, (comps, [c + s for c in comps for s in ("L", "R")],
+                                  [c + s for c in comps for s in ("m1", "0", "p1")])))
+        declared |= set(pde["parameters"] if isinstance(pde.get("parameters"), dict) else ())
+    errs = []
+    for place in PLACES:
+        block, key = place.split(".")
+        value = body[block].get(key) if isinstance(body.get(block), dict) else None
+        for text in value if isinstance(value, list) else [value]:
+            try:
+                bad = sorted(set(variables_of(text)) - set(names[place]) - declared) if isinstance(text, str) else []
+            except Exception:  # noqa: BLE001: an expression the pin cannot parse is reported by the parse check
+                bad = []
+            if bad:
+                errs.append(f"`{place}`: {', '.join(bad)}: no variable with a fixed meaning there "
+                            f"({', '.join(names[place])}), not `lam` and not a declared param")
+    return errs
 
 
 # ---------------------------------------------------------------- at the pin (the subprocess)
 
 def parse_error(P: dict, body, kinds: list[str]) -> str:
-    """Parse-only validation of one spec with the pin's own readers: `ok` or the first error. No check runs.
-    The pin has no entry that reads a spec and its expressions and stops (schemes.check validates the claim names
-    and then runs; schemes.expressions skips what does not parse), so this is the closest thing: the claim kinds
-    must exist at the pin; a scheme spec has pde.flux, scheme.numerical_flux and scheme.update parsed by the pin's
-    expr.parse and its params read as fractions; a reconstruction spec has exactly one claim, of the entry's kind,
-    read by the pin's reconstruction.parse_claim and parse_reconstruction when it is an order claim."""
+    """The parse at the pin of one spec, with the pin's own readers: `ok` or the first error. No check runs. The
+    pin has no entry that reads a spec and its expressions and stops (schemes.check validates the claim names and
+    then runs; schemes.expressions skips what does not parse), so this is the closest thing: the claim kinds must
+    exist at the pin, all in one layer; a scheme spec has pde.flux, scheme.numerical_flux and scheme.update
+    parsed by the pin's expr.parse (one string, or for a system a list of strings) and its params read as
+    fractions; a reconstruction spec has a `reconstruction` object and a list `claims` of objects, and each of its
+    order claims is read by the pin's reconstruction.parse_claim, with parse_reconstruction."""
     from fractions import Fraction
     try:
         if not isinstance(body, dict):
@@ -726,29 +1052,42 @@ def parse_error(P: dict, body, kinds: list[str]) -> str:
             return f"error: claim kind {unknown[0]} does not exist at this pin"
         if any(k in P["reconstruction"].CLAIMS for k in kinds):
             cl = body.get("claims")
-            if len(kinds) != 1 or not isinstance(body.get("reconstruction"), dict) or not isinstance(cl, list) \
-                    or len(cl) != 1 or not isinstance(cl[0], dict) or cl[0].get("claim") != kinds[0]:
-                return ("error: a reconstruction spec has a `reconstruction` object and `claims` with exactly one "
-                        "claim, of the entry's kind, and serves one kind")
-            if kinds[0] == "reconstruction_order_p":
+            if not all(k in P["reconstruction"].CLAIMS for k in kinds):
+                return "error: a spec serves kinds of one layer"
+            if not isinstance(body.get("reconstruction"), dict) or not isinstance(cl, list) \
+                    or not all(isinstance(c, dict) for c in cl):
+                return "error: a reconstruction spec has a `reconstruction` object and a list `claims` of objects"
+            for c in (c for c in cl if c.get("claim") == ORDER_KIND):
                 P["reconstruction"].parse_reconstruction(body["reconstruction"])
-                P["reconstruction"].parse_claim(cl[0])
+                P["reconstruction"].parse_claim(c)
             return OK
         for k, v in body.get("params", {}).items():
             Fraction(v)
-        for block, key in (("pde", "flux"), ("scheme", "numerical_flux"), ("scheme", "update")):
+        for block, key in map(lambda p: p.split("."), PLACES):
             text = body.get(block, {}).get(key) if isinstance(body.get(block, {}), dict) else None
             if block in body and not isinstance(body[block], dict):
                 return f"error: {block} is not an object"
-            if text is not None:
-                if not isinstance(text, str):
-                    return f"error: {block}.{key} is not a string"
-                P["expr"].parse(text)
+            for t in [] if text is None else text if isinstance(text, list) else [text]:
+                if not isinstance(t, str):
+                    return f"error: {block}.{key} is not a string (or, for a system, a list of strings)"
+                P["expr"].parse(t)
         if not isinstance(body.get("claims", {}), dict):
             return "error: claims is not an object"
         return OK
     except Exception as ex:  # noqa: BLE001: the spec is at fault; the error string is what a repair session is given
         return f"error: {type(ex).__name__}: {ex}"
+
+
+def validate(P: dict, K: dict, name: str, body, kinds: list[str]):
+    """The validation of one spec used for `kinds`: `ok`, or the list of ALL its errors, each naming the spec, the
+    key and the rule. It is the parse at the pin, and what the key file decides (key_errors, symbol_errors). No
+    check runs. A first draft and a repaired spec are validated by this one function."""
+    parsed = parse_error(P, body, kinds)
+    errs = [] if parsed == OK else ["parse at the pin: " + parsed.removeprefix("error: ")]
+    if isinstance(body, dict) and all(k in P["C"].CLAIMS or k in P["reconstruction"].CLAIMS for k in kinds):
+        errs += key_errors(K, body, kinds)
+        errs += symbol_errors(K, body, kinds, lambda text: P["expr"].variables(P["expr"].parse(text)))
+    return [f"spec `{name}`: {e}" for e in errs] or OK
 
 
 def at_pin(checker_root: Path, pin: dict) -> dict:
@@ -798,11 +1137,23 @@ def kinds_of(bundle: dict) -> dict:
 
 def pin_validate(P: dict, pin: dict, job: dict) -> dict:
     bundle = read_json(Path(job["root"]), pin["specs"][job["reader"]])
-    return {"about": "Parse-only validation of the first-draft specs at the pin (run_later.py --validate-specs): per "
-                     "spec `ok` or the error. No check was run. This file is what a repair session is given.",
+    K = pin_spec_keys(pin, job)
+    return {"about": "Validation of the first-draft specs at the pin (run_later.py --validate-specs): per spec `ok` "
+                     "or the list of its errors (the parse at the pin; a key the pin does not read for the kinds "
+                     "the spec is used for; an unknown top-level field; a range with lo > hi; an undeclared symbol; "
+                     "the key rules of a reconstruction spec). No check was run. This file is what a repair session "
+                     "is given.",
             "set": pin["set"], "reader": job["reader"], "checker_commit": P["head"],
-            "specs_sha256": job["inputs"]["specs"],
-            "specs": {n: parse_error(P, bundle["specs"][n], ks) for n, ks in sorted(kinds_of(bundle).items())}}
+            "specs_sha256": job["inputs"]["specs"], "spec_keys_sha256": job["inputs"]["spec_keys"],
+            "specs": {n: validate(P, K, n, bundle["specs"][n], ks) for n, ks in sorted(kinds_of(bundle).items())}}
+
+
+def pin_spec_keys(pin: dict, job: dict) -> dict:
+    """The key file, in the subprocess: the bytes the checks passed."""
+    root = Path(job["root"])
+    if not (root / pin["spec_keys"]).is_file() or sha_of(root, pin["spec_keys"]) != job["inputs"]["spec_keys"]:
+        raise Stop("the key file is not the one the checks passed")
+    return read_json(root, pin["spec_keys"])
 
 
 def pin_run(P: dict, pin: dict, job: dict) -> dict:
@@ -814,18 +1165,18 @@ def pin_run(P: dict, pin: dict, job: dict) -> dict:
     rule = read_json(root, pin["carry_rule"])
     if sha_of(root, pin["carry_rule"]) != job["inputs"]["carry_rule"] or rule_errors(rule):
         raise Stop("the rule file is not the one the checks passed")
-    has_hyp = {json.loads(r)["id"]: bool(json.loads(r)["hypotheses"])
-               for r in (root / pin["view"]).read_text().splitlines() if r.strip()}
+    K = pin_spec_keys(pin, job)
     validation = read_json(root, pin["validation"][reader])
     rep_path = root / pin["specs_repaired"][reader]
     repaired = json.loads(rep_path.read_text())["specs"] if rep_path.is_file() else {}
     kinds = kinds_of(bundle)
-    first = {n: parse_error(P, bundle["specs"][n], ks) for n, ks in kinds.items()}
+    first = {n: validate(P, K, n, bundle["specs"][n], ks) for n, ks in kinds.items()}
     if first != validation["specs"]:
         raise Stop("the validation file is not what the pin gives for the first-draft specs")
-    # the spec that runs: the first draft if it parsed; else the repaired one if it parses; else none (spec-invalid)
+    # the spec that runs: the first draft if it is valid; else the repaired one if that is valid (the same
+    # function); else none (spec-invalid). A spec with a validation error never reaches a check
     body = {n: bundle["specs"][n] for n in kinds if first[n] == OK}
-    body.update({n: repaired[n] for n in repaired if parse_error(P, repaired[n], kinds[n]) == OK})
+    body.update({n: repaired[n] for n in repaired if validate(P, K, n, repaired[n], kinds[n]) == OK})
     scratch = Path(tempfile.mkdtemp(prefix="later-specs-"))
 
     def lean_status(v: dict, checks_: dict, rp, prefix: str) -> tuple[str, str]:
@@ -903,6 +1254,8 @@ def pin_run(P: dict, pin: dict, job: dict) -> dict:
             row = {"id": it["id"], "claim": i, "kind": b["kind"], "rule": b.get("rule"), "quantifier": c["quantifier"],
                    "polarity": c["polarity"]}
             e = index.get((it["id"], i))
+            if e and "spec" in e:                    # what the spec writer recorded beside the relations
+                row.update({CFL_WITH: e[CFL_WITH], "notes": e.get("notes", [])})
             if b["kind"] in MISSING:
                 row.update(named=NO_KIND, why=b["why"])
             elif "reason" in e or e["spec"] not in body:
@@ -916,7 +1269,7 @@ def pin_run(P: dict, pin: dict, job: dict) -> dict:
                 row.update(named=v, special=flip(rule, v) if c["polarity"] == "negative" else v, spec=e["spec"],
                            repaired=e["spec"] in repaired and first[e["spec"]] != OK, relations=e["relations"],
                            timeout=g.get("reason") == RV3.TIMEOUT_REASON, lean=g.get("lean", "n/a"),
-                           **as_printed(rule, c, e["relations"], v, has_hyp[it["id"]], f"{it['id']} claim {i}"))
+                           **as_printed(rule, c, e, v, f"{it['id']} claim {i}"))
             mine.append(row)
         claims += mine
         ran = [x for x in mine if "special" in x]
@@ -931,12 +1284,11 @@ def pin_run(P: dict, pin: dict, job: dict) -> dict:
                      "from this file by run_later.py --render.",
             **header(P, pin, job), "timeout": RV3.TIMEOUT, "seed": RV3.SEED,
             "theorems": {"from_store": sum(t["from_store"] for t in th), "not_measured": sum(t["not_measured"] for t in th)},
-            "specs": {"first_draft": len(first), "parse_errors": sum(v != OK for v in first.values()),
+            "specs": {"first_draft": len(first), "validation_errors": sum(v != OK for v in first.values()),
                       "repaired": sorted(n for n in repaired if n in body and first[n] != OK),
                       "invalid": sorted(n for n in kinds if n not in body),
                       "failed_at_run": sorted(n for n, g in V.items() if any(
                           isinstance(x, dict) and x.get("verdict") == SPEC_ERROR for x in g.values()))},
-            "unruled": [list(u) for u in UNRULED],
             "groups": V, "claims": claims, "fields": rows}
 
 
@@ -1016,16 +1368,16 @@ def _stable(path: Path) -> dict:
 
 def score(expected: str, verdict: str | None) -> str:
     """Section 11 (g), Words. A field whose expected value is not TRUE or FALSE is not scored. A field decided as
-    printed is a MATCH or a WRONG. A field the runner does not score (NOT_RULED), one whose spec failed at the run
-    and one whose sensitivity lookup failed are counted on their own. Every other field is a GAP."""
+    printed is a MATCH or a WRONG. A field whose spec failed at the run and one whose sensitivity lookup failed
+    are counted on their own. Every other field is a GAP."""
     if expected not in ("TRUE", "FALSE"):
         return "UNSCORED"
     if verdict in (VERIFIED, REFUTED):
         return "MATCH" if (verdict == VERIFIED) == (expected == "TRUE") else "WRONG"
-    return verdict if verdict in (NOT_RULED, SPEC_ERROR, LOOKUP_ERROR) else "GAP"
+    return verdict if verdict in (SPEC_ERROR, LOOKUP_ERROR) else "GAP"
 
 
-SCORES = ("MATCH", "WRONG", "GAP", NOT_RULED, SPEC_ERROR, LOOKUP_ERROR, "UNSCORED")
+SCORES = ("MATCH", "WRONG", "GAP", SPEC_ERROR, LOOKUP_ERROR, "UNSCORED")
 
 
 def tally(v: dict, exp: dict, which: str) -> dict:
@@ -1051,6 +1403,29 @@ def agreement(root: Path, pin: dict) -> dict:
             "sec": s2._sec}
 
 
+def writers(root: Path, pin: dict, rows: dict) -> dict:
+    """How often the two spec writers record the same cfl value for the field WITH. Over the claims on which
+    the two readers agree at layer A (the same form, the entry `compare` uses; within an item each claim of r1 is
+    paired with the first unpaired claim of r2 of the same form): `agree` such pairs, `both` of them with a spec
+    from both writers, `same` of those with the same value. `rows`: per reader, the claim rows of its verdict
+    file. No bar."""
+    a, b = (read_json(root, pin["readers"][r]) for r in READERS)
+    by = {r: {(k["id"], k["claim"]): k[CFL_WITH] for k in rows[r] if CFL_WITH in k} for r in READERS}
+    out = {"agree": 0, "both": 0, "same": 0}
+    for x, y in zip(a["items"], b["items"]):
+        left = list(enumerate(y.get("claims", [])))
+        for i, c in enumerate(x.get("claims", [])):
+            j = next((j for j, d in left if schema.form(d) == schema.form(c)), None)
+            if j is None:
+                continue
+            left = [(n, d) for n, d in left if n != j]
+            one, two = by["r1"].get((x["id"], i)), by["r2"].get((y["id"], j))
+            out["agree"] += 1
+            out["both"] += one is not None and two is not None
+            out["same"] += one is not None and one == two
+    return out
+
+
 def compute(root: Path, set_dir: Path) -> dict:
     pin = load_pin(set_dir)
     its = {json.loads(r)["id"]: json.loads(r) for r in (root / pin["items"]).read_text().splitlines() if r.strip()}
@@ -1070,6 +1445,8 @@ def compute(root: Path, set_dir: Path) -> dict:
         raise Refusal("no verdict file of the primary reader")
     out["expected"] = exp
     out["agreement"] = agreement(root, pin)
+    out["writers"] = writers(root, pin, {r: x["v"]["claims"] for r, x in out["readers"].items()}) \
+        if len(out["readers"]) == 2 else None
     out["manifests"] = {r: {k: x for k, x in read_json(root, pin["readers"][r] + ".clean.json").items()
                             if k in MANIFEST_FIELDS} for r in READERS}
     kf = root / pin["known_false"] if pin["known_false"] else None
@@ -1089,6 +1466,10 @@ def _rels(k: dict, f: str) -> str:
     return " ".join(f"{s}={r[s]}" + (f"/{r['spec_cfl']}" if s == "cfl" else "") for s in SLOTS)
 
 
+def _by_writer(field: str) -> str:
+    return " (cfl class: the spec writer's)" if field == WITH else ""
+
+
 def render(root: Path, set_dir: Path, c: dict | None = None) -> str:
     """The results page: every number is read from the verdict files, the items file (expected values), the two
     readings files (agreement), their manifests, the known-false file and the `void` directory."""
@@ -1104,10 +1485,11 @@ def render(root: Path, set_dir: Path, c: dict | None = None) -> str:
          "## Primary endpoint (reader r1)", "",
          f"**{_endpoint(R1['printed'], c['scorable'])}.** Items: {c['n']}; items stated (a spec of at least one "
          f"claim was run): {R1['printed']['stated']}; fields decided on a special case: {R1['special']['decided']}.", ""]
-    if R1["printed"][NOT_RULED]:
-        L += [f"**NOT FINAL: {R1['printed'][NOT_RULED]} of these fields are not scored (NOT_RULED).** The record does "
-              "not give the quantifier slots of the field (`benchmark/LATER_RUNNER.md`, the two fields of an item); "
-              f"the cases in force at the run: {json.dumps(v1['unruled'])}. They are in no other count.", ""]
+    L += [f"The field `{WITH}`: its cfl class is not the blind reader's. The reader records the slot values of the "
+          f"sentence alone; for this field the lookup takes the reader's scheme, params and data values and the cfl "
+          f"value the spec writer recorded for the sentence and the hypotheses field read together (`{CFL_WITH}`). "
+          "That is a second act of reading, by a session that is not the blind reader, and its agreement with a "
+          "second such reading was not measured against a bar (the one count is under Agreement).", ""]
     L += ["One pre-declared sensitivity, beside the endpoint and never the endpoint ("
           + "; ".join(f"{s['slot']} `{s['value']}` given the class `{s['class']}`" for s in c["sensitivity"])
           + f"): {_endpoint(R1['sensitivity'], c['scorable'])}.", ""]
@@ -1126,8 +1508,8 @@ def render(root: Path, set_dir: Path, c: dict | None = None) -> str:
                             ("special", "on a special case"))]
     L += RV3._table(["reader", "scoring", "fields TRUE or FALSE", "decided", *SCORES], rows)
     wrong = [f"`{i}` {f}" for (i, f), s in R1["printed"]["scores"].items() if s == "WRONG"]
-    L += ["", f"All {c['n']} items, two fields each. GAP: not decided. NOT_RULED: not scored, see above. SPEC_ERROR: "
-          "a spec that parsed and failed when it was run; it is not repaired. LOOKUP_ERROR: the sensitivity lookup "
+    L += ["", f"All {c['n']} items, two fields each. GAP: not decided. SPEC_ERROR: a spec that passed validation and "
+          "failed when it was run; it is not repaired. LOOKUP_ERROR: the sensitivity lookup "
           "found no single admissible row. UNSCORED: the expected value is not TRUE or FALSE.", "",
           "WRONG fields of r1, not classed by the runner (checker or reading): " + (", ".join(wrong) or "none") + ".", ""]
     for r, x in c["readers"].items():
@@ -1141,19 +1523,25 @@ def render(root: Path, set_dir: Path, c: dict | None = None) -> str:
               f"run: {len(ran)}.",
               "- no kind, by layer-B miss: " + (", ".join(f"{k} {n}" for k, n in sorted(why.items())) or "none") + ".",
               "- no spec, by reason code: " + (", ".join(f"{k} {n}" for k, n in sorted(reasons.items())) or "none") + ".",
-              f"- specs: {v['specs']['first_draft']} first drafts, {v['specs']['parse_errors']} with a parse error; "
+              f"- specs: {v['specs']['first_draft']} first drafts, {v['specs']['validation_errors']} with a validation error; "
               f"repaired in the one repair round: {len(v['specs']['repaired'])}; still invalid (never run): "
               f"{len(v['specs']['invalid'])}.",
-              f"- specs that parsed and failed at the run (SPEC_ERROR, no repair): {len(v['specs']['failed_at_run'])}; "
+              f"- specs that passed validation and failed at the run (SPEC_ERROR, no repair): {len(v['specs']['failed_at_run'])}; "
               f"claims they leave without a verdict: {sum(k['named'] == SPEC_ERROR for k in ran)}.",
+              "- entries with a note of the spec writer: "
+              + ", ".join(f"`{n}` {sum(n in k.get('notes', []) for k in cl)}" for n in WRITER_NOTES) + ".",
               f"- Lean (not run): theorems answered from the store {v['theorems']['from_store']}; not measured "
               f"(in no store, so no verdict is upgraded on them): {v['theorems']['not_measured']}.", ""]
         L += RV3._table(["id", "claim", "kind", "polarity", "spec", "checker", "on the special case",
-                         *(h for f in FIELDS for h in (f"relations, {f}", f"as printed, {f}", f"sensitivity, {f}")), "Lean"],
+                         f"cfl for {WITH} (the spec writer's)",
+                         *(h for f in FIELDS for h in (f"relations, {f}", f"as printed, {f}" + _by_writer(f),
+                                                       f"sensitivity, {f}" + _by_writer(f))), "Lean"],
                         [[f"`{k['id']}`", k["claim"], k["kind"], k["polarity"], f"`{k['spec']}`", k["named"], k["special"],
+                          k[CFL_WITH],
                           *(y for f in FIELDS for y in (_rels(k, f), k["printed"][f], k["sensitivity"][f])), k["lean"]]
                          for k in ran])
-        L += ["", f"### Stated fields of reader {r}", ""]
+        L += ["", f"### Stated fields of reader {r}", "",
+              f"A row of the field `{WITH}` rests on the cfl value the spec writer recorded, not on the reader's.", ""]
         L += RV3._table(["id", "field", "expected", "claims run", "of claims", "on a special case", "as printed",
                          "sensitivity", "score"],
                         [[f"`{a['id']}`", a["field"], c["expected"][a["id"]][a["field"]], ",".join(map(str, a["claims"])),
@@ -1165,7 +1553,11 @@ def render(root: Path, set_dir: Path, c: dict | None = None) -> str:
     L += ["## Agreement of the two readers (all items, no bar)", "",
           f"- form or reason code, same decision: {frac(cmp_['decision']['agreement'])}; kappa "
           f"{kap(cmp_['decision']['kappa'])}.",
-          f"- same layer-B entry (the secondary endpoint of round 2): {a['sec'](a['secondary'])}.", ""]
+          f"- same layer-B entry (the secondary endpoint of round 2): {a['sec'](a['secondary'])}.",
+          f"- the two spec writers, the cfl value for the field `{WITH}`: " + (
+              f"the same in {w['same']} of {w['both']} claims (the claims on which r1 and r2 agree at layer A, "
+              f"{w['agree']}, and for which both writers gave a spec)." if (w := c["writers"]) else
+              "MISSING (reader r2 has no verdict file)."), ""]
     for name, title in (("all", f"all {cmp_['n_items']} items"), ("S", "S, the items where at least one reader gave a form")):
         s = cmp_["sets"][name]
         L += [f"### {title}: {s['n']} items", "", "| | full form | closed part |", "|---|---|---|",
@@ -1199,6 +1591,19 @@ def main(argv: list[str]) -> int:
     if "--pin-run" in argv:
         subprocess_main(Path(argv[argv.index("--pin-run") + 1]), Path(argv[argv.index("--job") + 1]))
         return 0
+    if "--spec-keys" in argv:
+        path = BENCH / "later_readings" / "spec_keys.json"
+        try:
+            text = spec_keys_text()
+        except Refusal as err:
+            print(f"REFUSED:\n{err}")
+            return 2
+        if "--write" in argv:
+            path.write_text(text)
+        same = path.is_file() and path.read_text() == text
+        print(f"{path.relative_to(ROOT)}: " + (f"sha256 {sha256(text.encode())}" if same else
+                                              "NOT what the two documents give (run with --write)"))
+        return 0 if same else 1
     if "--set" not in argv:
         print(__doc__)
         return 2

@@ -21,6 +21,9 @@ directory of a set before it is read (the follow-up line of section 11 on the vi
 - How a verdict passes to a claim as printed is in `benchmark/later_readings/carry_rule.json` and nowhere
   else. Its sha256 is the one a follow-up line of section 11 records for it; without the file, or with
   another hash, the runner checks the order and validates specs but scores nothing.
+- Which keys a spec may carry for a claim kind is in `benchmark/later_readings/spec_keys.json`, generated
+  from the two documents of the spec formats. Its sha256 is the one a follow-up line of section 11 records
+  for it; without the file, or with another hash, the runner validates no spec and runs nothing.
 - A voided reading is kept in `benchmark/later_readings/void/` with its manifest; the runner refuses a
   readings file with the bytes of a file there.
 - No reader of this set is started before the record of the re-read of set 3 is committed (section 11,
@@ -59,6 +62,7 @@ directory of a set before it is read (the follow-up line of section 11 on the vi
  ],
  "accept": "benchmark/later_readings/accept.py",
  "carry_rule": "benchmark/later_readings/carry_rule.json",
+ "spec_keys": "benchmark/later_readings/spec_keys.json",
  "hashes_in": "benchmark/READING_POLICY_PREREG.md",
  "after_record": "benchmark/later_readings/RESULTS_v3.md",
  "void": "benchmark/later_readings/void",
