@@ -2717,10 +2717,11 @@ def test_the_fault_of_the_empty_set_is_counted_from_the_sweep():
     assert t["of these, not an empty list"] == "0"
     assert int(t["their keys where an empty list has a meaning"]) + int(t["their keys where a refusal is missing"]) == int(t["their keys"])
     assert set(pn.EMPTY_LIST_HAS_A_MEANING) <= set(table["list_keys"])
-    # the row words this part as the table stood on the day it was written, and the table may be written again
-    # with more refusals: the paper's sentence has every number by key, and of the row we ask only that it prints
-    # the table's count of refused inputs or of inputs not refused
-    assert re.search(rf"\b({t['inputs the runner refuses']}|{t['inputs the runner does not refuse']}) inputs\b", family)
+    # the row, as it reads since the key file types every list key; the paper's sentence has every number by key
+    assert f"it refuses {t['inputs the runner refuses']} of the {t['inputs']} inputs" in family
+    assert (f"The other {t['inputs the runner does not refuse']} are an empty list at the {t['their keys']} keys where the "
+            "empty list has a meaning") in family and "none of them reads `VERIFIED` through the list" in family
+    assert t["their keys where a refusal is missing"] == "0" and t["their keys"] == str(len(pn.EMPTY_LIST_HAS_A_MEANING))
     free = [i for i in table["inputs"] if not i["refused_by_validation"]]
     assert (str(len(free)), str(len({i["key"] for i in free}))) == (t["inputs the runner does not refuse"], t["their keys"])
     assert all(i["type"] == "list" and i["value"] == [] for i in free)
