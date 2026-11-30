@@ -1,17 +1,31 @@
 # The spec format of the reconstruction checker
 
 A spec is one JSON object in one file: a `reconstruction` object (the formulas) and a list `claims` (what is
-said about them). `physverify.reconstruction.check(spec)` returns one result per entry of `claims`, in order:
-`{"claim", "verdict", "reason", ...}` with verdict `VERIFIED`, `REFUTED` or `UNKNOWN`. There is no schema: a
-field is read when a claim needs it ([section 4](#4-invalid-specs-and-undecided-ones)). The checks are in
-[reconstruction.md](reconstruction.md); the reading of each claim name is in [claim-kinds.md](claim-kinds.md),
-layer `reconstruction`. The scheme checker has another format: [spec-format.md](spec-format.md).
+said about them). `physverify.reconstruction.check(spec)` returns an object with one key, `claims`: a list with
+one result per entry of the spec's `claims`, in order, each `{"claim", "verdict", "reason", ...}`. A verdict is
+one of three words:
+
+| Verdict | Meaning |
+|---|---|
+| `VERIFIED` | the claim is proved for everything it quantifies over (every smooth f of the regime, all data, every polynomial), in exact rational arithmetic |
+| `REFUTED` | the result holds an exact counterexample: derivatives of one f, a datum, a polynomial |
+| `UNKNOWN` | not decided: the entry is malformed (the reason starts with "bad spec:"), or the case is outside what the checker decides ([section 4](#4-invalid-specs-and-undecided-ones)) |
+
+There is no `NOT_APPLICABLE` and no empirical word: nothing here is a float study, and a claim is one decision,
+not a combination of check rows. There is no schema: a field is read when a claim needs it. The reading of each
+claim name is in [claim-kinds.md](claim-kinds.md), layer `reconstruction`. The scheme checker has another
+format: [spec-format.md](spec-format.md). The checks are described in [reconstruction.md](reconstruction.md)
+(not part of the writer's files); what a writer needs from that page is repeated here.
+
+Everything here is true of commit dbcf669 of main, called the pin below ([section 7](#7-true-of-commit-dbcf669)).
+Where the pin answers wrongly, the answer is described as it is and marked "a fault of the pin".
 
 Command line: `python -m physverify.reconstruction <spec.json>` prints a table for a spec whose claims are all
 order claims (1.1); on any other claim it ends with `KeyError: 'regime'`. The other variants have
 `python -m physverify.cellaverage`, `python -m physverify.eno`, `python -m physverify.limiter`. All four exit
 with status 1 unless every claim carries an `expect` equal to its verdict, or `"confidence": "unsure"`
-(section 3).
+(section 3). So for a spec without `expect` the status is 1 and every row is flagged, whatever the verdicts:
+the status then says nothing about the spec.
 
 Tagged blocks are tested (`tests/test_reconstruction_spec_format_doc.py`): `json spec` gives the verdicts in
 the comment under it, one per claim in order; `json invalid-spec` raises what its comment says; the `expr`
@@ -39,8 +53,8 @@ message: a misspelt optional field is an absent field.
 <!-- reconstruction-keys:begin -->
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `reconstruction.data` | string | yes (1.1) | `"point_values"`: v_k = f(x_i + k dx). `"cell_averages"`: v_k is the average of u over [x_i + (k - 1/2) dx, x_i + (k + 1/2) dx] |
-| `reconstruction.target` | string | yes (1.1) | what is approximated at x_i + s dx. `"value"`: f (or u) there. `"primitive"`: h there, h the function whose average over a cell of width dx is f; with `"point_values"` only |
+| `reconstruction.data` | string | yes (1.1) | what the stencil values are of the function f. `"point_values"`: v_k = f(x_i + k dx). `"cell_averages"`: v_k is the average of f over [x_i + (k - 1/2) dx, x_i + (k + 1/2) dx] |
+| `reconstruction.target` | string | yes (1.1) | what is approximated at x_i + s dx. `"value"`: f there. `"primitive"`: h there, h the function whose average over a cell of width dx is f; with `"point_values"` only |
 | `reconstruction.point` | number s | no, default `"1/2"` (1.1) | the point x_i + s dx |
 | `reconstruction.candidates` | list of formulas | yes (1.1) | the candidate values q_k, in the stencil variables (2.2) |
 | `reconstruction.weights.kind` | string | yes (1.1) | `"linear"`, `"js"`, `"z"` or `"m"`: how the weights omega_k are formed |
@@ -49,7 +63,7 @@ message: a misspelt optional field is an absent field.
 | `reconstruction.weights.q` | integer >= 1 | for `js`, `z`, `m` | the power q in the weights |
 | `reconstruction.weights.tau` | list of two integers | for `z` | `[i, j]`, two distinct candidate indices counted from 0: tau = abs(beta_i - beta_j) |
 | `reconstruction.degree` | integer >= 0 | yes (1.2, 1.4) | the degree k of the polynomials |
-| `reconstruction.values` | object, name to pair | yes (1.2) | the named linear functionals: `[c, y]` is p_c(y), `[c, "avg"]` the cell average of p_c; c an integer cell offset, y a number in [-1/2, 1/2] |
+| `reconstruction.values` | object, name to pair | yes (1.2) | the named linear functionals: `[j, y]` is p_j(y), `[j, "avg"]` the cell average of p_j; j an integer cell offset, y a number in [-1/2, 1/2] |
 | `reconstruction.update` | formula | yes (1.2) | the new cell average, in the names of `values` and `lam` (2.3) |
 | `reconstruction.hypotheses` | list of formulas | yes (1.2) | the quantities assumed to lie in [m, M], in the names of `values` |
 | `reconstruction.order` | integer >= 1 | yes (1.3) | k: the stencils have k points |
@@ -57,7 +71,7 @@ message: a misspelt optional field is an absent field.
 | `reconstruction.tie` | string | no, default `"left"` (1.3) | `"left"` or `"right"`: the side taken when the two differences are equal in absolute value; read with `"eno"` only |
 | `reconstruction.theta` | list of strings | yes (1.4) | the terms of theta, a non-empty subset of `"1"`, `"upper"`, `"lower"` |
 | `reconstruction.extrema_over` | `"cell"` or list of numbers | yes (1.4) | the set S over which M_x = max p and m_x = min p are taken: the cell, or points y in [-1/2, 1/2] |
-| `reconstruction.center` | `"avg"` or number | no, default `"avg"` (1.4) | the centre c of the scaling: the cell average of p, or p(y0) |
+| `reconstruction.center` | `"avg"` or number | no, default `"avg"` (1.4) | the centre a of the scaling: the cell average of p, or p(y0) |
 <!-- reconstruction-keys:end -->
 
 ### 1.1 WENO-type reconstructions (`reconstruction_order_p`)
@@ -77,8 +91,19 @@ left. `VERIFIED` means E = O(dx^p) for every smooth f in the regime: order at le
 verified too. With `"point_values"` and `"primitive"`, the flux difference is the error of the finite-difference
 scheme's approximation of f'(x_i).
 
+The regime is a condition on f at the grid point x_i (the place of `v0`), whatever the data, the target and the
+form. `"generic"`: f'(x_i) != 0. `"critical"` with `n_cp` = n: f' = ... = f^(n) = 0 at x_i and f^(n+1)(x_i) != 0.
+With `"primitive"` and `flux_difference` it is still f, the function of the point values (not h), and still
+x_i: the shifted reconstruction uses the same f under the same condition. So the critical point is at the
+centre of the first stencil and one cell to the right of the centre of the shifted one, and `"generic"` says
+nothing about the shifted stencil beyond f'(x_i) != 0.
+
+The block below has three claims in the generic regime and then, at a simple critical point (`n_cp` 1), for
+each form and for eps = 0, eps = 1e-6 and eps = dx^2, the largest p that is verified and p + 1, which is
+refuted and carries `"expect": "REFUTED"`.
+
 ```json spec
-{"name": "WENO5-JS, finite-difference flux form",
+{"name": "WENO5-JS, finite-difference flux form: generic regime, then the order reached at a simple critical point",
  "reconstruction": {"data": "point_values", "target": "primitive", "point": "1/2",
   "candidates": ["(2*vm2 - 7*vm1 + 11*v0)/6", "(-vm1 + 5*v0 + 2*vp1)/6", "(2*v0 + 5*vp1 - vp2)/6"],
   "weights": {"kind": "js", "d": ["1/10", "6/10", "3/10"], "q": 2,
@@ -87,18 +112,34 @@ scheme's approximation of f'(x_i).
             "13/12*(v0 - 2*vp1 + vp2)^2 + 1/4*(3*v0 - 4*vp1 + vp2)^2"]}},
  "claims": [
   {"claim": "reconstruction_order_p", "p": 5, "regime": "generic", "eps": {"c": "1e-6", "m": 0}},
-  {"claim": "reconstruction_order_p", "p": 6, "regime": "generic", "eps": {"c": "1e-6", "m": 0}},
+  {"claim": "reconstruction_order_p", "p": 6, "regime": "generic", "eps": {"c": "1e-6", "m": 0}, "expect": "REFUTED"},
   {"claim": "reconstruction_order_p", "p": 5, "form": "flux_difference", "regime": "generic", "eps": "0"},
-  {"claim": "reconstruction_order_p", "p": 5, "form": "flux_difference", "regime": "critical", "n_cp": 1, "eps": "0"},
-  {"claim": "reconstruction_order_p", "p": 5, "form": "flux_difference", "regime": "critical", "n_cp": 1, "eps": {"c": "1", "m": 2}}]}
+  {"claim": "reconstruction_order_p", "p": 5, "form": "point", "regime": "critical", "n_cp": 1, "eps": "0"}, {"claim": "reconstruction_order_p", "p": 6, "form": "point", "regime": "critical", "n_cp": 1, "eps": "0", "expect": "REFUTED"},
+  {"claim": "reconstruction_order_p", "p": 5, "form": "point", "regime": "critical", "n_cp": 1, "eps": {"c": "1e-6", "m": 0}}, {"claim": "reconstruction_order_p", "p": 6, "form": "point", "regime": "critical", "n_cp": 1, "eps": {"c": "1e-6", "m": 0}, "expect": "REFUTED"},
+  {"claim": "reconstruction_order_p", "p": 5, "form": "point", "regime": "critical", "n_cp": 1, "eps": {"c": "1", "m": 2}}, {"claim": "reconstruction_order_p", "p": 6, "form": "point", "regime": "critical", "n_cp": 1, "eps": {"c": "1", "m": 2}, "expect": "REFUTED"},
+  {"claim": "reconstruction_order_p", "p": 3, "form": "flux_difference", "regime": "critical", "n_cp": 1, "eps": "0"}, {"claim": "reconstruction_order_p", "p": 4, "form": "flux_difference", "regime": "critical", "n_cp": 1, "eps": "0", "expect": "REFUTED"},
+  {"claim": "reconstruction_order_p", "p": 5, "form": "flux_difference", "regime": "critical", "n_cp": 1, "eps": {"c": "1e-6", "m": 0}}, {"claim": "reconstruction_order_p", "p": 6, "form": "flux_difference", "regime": "critical", "n_cp": 1, "eps": {"c": "1e-6", "m": 0}, "expect": "REFUTED"},
+  {"claim": "reconstruction_order_p", "p": 5, "form": "flux_difference", "regime": "critical", "n_cp": 1, "eps": {"c": "1", "m": 2}}, {"claim": "reconstruction_order_p", "p": 6, "form": "flux_difference", "regime": "critical", "n_cp": 1, "eps": {"c": "1", "m": 2}, "expect": "REFUTED"}]}
 ```
-<!-- verdicts: reconstruction_order_p=VERIFIED reconstruction_order_p=REFUTED reconstruction_order_p=VERIFIED reconstruction_order_p=REFUTED reconstruction_order_p=VERIFIED -->
+<!-- verdicts: reconstruction_order_p=VERIFIED reconstruction_order_p=REFUTED reconstruction_order_p=VERIFIED reconstruction_order_p=VERIFIED reconstruction_order_p=REFUTED reconstruction_order_p=VERIFIED reconstruction_order_p=REFUTED reconstruction_order_p=VERIFIED reconstruction_order_p=REFUTED reconstruction_order_p=VERIFIED reconstruction_order_p=REFUTED reconstruction_order_p=VERIFIED reconstruction_order_p=REFUTED reconstruction_order_p=VERIFIED reconstruction_order_p=REFUTED -->
+
+So at a simple critical point of these formulas the `point` form has order 5 for all three eps, and the
+`flux_difference` form has order 5 for eps = 1e-6 and eps = dx^2 and order 3 for eps = 0.
 
 ```json spec
 {"name": "third-order WENO from cell averages with WENO-Z weights",
  "reconstruction": {"data": "cell_averages", "target": "value",
   "candidates": ["(-vm1 + 3*v0)/2", "(v0 + vp1)/2"],
   "weights": {"kind": "z", "d": ["1/3", "2/3"], "beta": ["(v0 - vm1)^2", "(vp1 - v0)^2"], "q": 1, "tau": [0, 1]}},
+ "claims": [{"claim": "reconstruction_order_p", "p": 3, "regime": "generic", "eps": "0"},
+            {"claim": "reconstruction_order_p", "p": 4, "regime": "generic", "eps": "0"}]}
+```
+<!-- verdicts: reconstruction_order_p=VERIFIED reconstruction_order_p=REFUTED -->
+
+```json spec
+{"name": "the same third-order WENO with mapped (WENO-M) weights",
+ "reconstruction": {"data": "cell_averages", "target": "value", "candidates": ["(-vm1 + 3*v0)/2", "(v0 + vp1)/2"],
+  "weights": {"kind": "m", "d": ["1/3", "2/3"], "beta": ["(v0 - vm1)^2", "(vp1 - v0)^2"], "q": 2}},
  "claims": [{"claim": "reconstruction_order_p", "p": 3, "regime": "generic", "eps": "0"},
             {"claim": "reconstruction_order_p", "p": 4, "regime": "generic", "eps": "0"}]}
 ```
@@ -115,8 +156,8 @@ scheme's approximation of f'(x_i).
 
 ### 1.2 One cell-average step (`cell_average_max_principle`)
 
-Each cell c (an integer offset; 0 is the cell that is updated) carries a polynomial p_c of degree <= k in the
-local coordinate y = (x - x_c)/dx in [-1/2, 1/2]. `values` names point values and averages of these
+Each cell j (an integer offset; 0 is the cell that is updated) carries a polynomial p_j of degree <= k in the
+local coordinate y = (x - x_j)/dx in [-1/2, 1/2]. `values` names point values and averages of these
 polynomials; `update` is the new average of cell 0; `hypotheses` lists what is assumed in [m, M]. The claim:
 for every lam = dt/dx in the claimed range, all such polynomials and all m <= M, every hypothesis in [m, M]
 implies the update in [m, M].
@@ -163,10 +204,10 @@ Orders 1 to 3 are decided by enumeration (order 3 takes a few seconds per claim;
 
 ### 1.4 The scaling limiter (`limiter_keeps_average`, `limiter_bounds`, `limiter_accuracy`)
 
-For a polynomial p of degree <= k on the cell y in [-1/2, 1/2] and bounds m <= M: p~ = c + theta (p - c),
-theta the minimum of the listed terms, `"upper"` = abs(M - c) / abs(M_x - c), `"lower"` = abs(m - c) /
-abs(m_x - c). A ratio with a zero denominator is left out, and theta = 1 when no term is left. Each claim is
-for every p and all m <= M, with c in [m, M] unless the claim says `"average_in_bounds": false`.
+For a polynomial p of degree <= k on the cell y in [-1/2, 1/2] and bounds m <= M: p~ = a + theta (p - a), a
+the centre, theta the minimum of the listed terms, `"upper"` = abs(M - a) / abs(M_x - a), `"lower"` =
+abs(m - a) / abs(m_x - a). A ratio with a zero denominator is left out, and theta = 1 when no term is left.
+Each claim is for every p and all m <= M, with a in [m, M] unless the claim says `"average_in_bounds": false`.
 
 ```json spec
 {"name": "the Zhang-Shu limiter, degree 2, extrema over the three Gauss-Lobatto points",
@@ -176,6 +217,20 @@ for every p and all m <= M, with c in [m, M] unless the claim says `"average_in_
             {"claim": "limiter_bounds", "on": ["-1/2", "0", "1/2"], "average_in_bounds": false}]}
 ```
 <!-- verdicts: limiter_keeps_average=VERIFIED limiter_bounds=VERIFIED limiter_bounds=REFUTED limiter_accuracy=VERIFIED limiter_bounds=REFUTED -->
+
+What verifies, for degrees up to 3:
+
+- `limiter_keeps_average`: the centre is the cell average.
+- `limiter_bounds`: the centre is `"avg"`, theta has both `"upper"` and `"lower"`, the average is assumed in
+  [m, M], and the extrema set covers `on`. `extrema_over` `"cell"` covers every `on`. A list of points covers a
+  list `on` that is a subset of it; at degree 1 it covers every `on` between its smallest and largest point
+  (`"cell"` when these are -1/2 and 1/2), at degree 0 everything.
+- `limiter_accuracy`: the centre is `"avg"`, `"1"` is a term of theta, and at this degree the cell average is a
+  combination of the values at the points of `extrema_over` with weights >= 0 (always so for `"cell"`).
+  `average_in_bounds` does not enter.
+
+Otherwise the claim is `REFUTED` when one of a fixed list of candidate data breaks it, and `UNKNOWN` when none
+does.
 
 ## 2. Expressions
 
@@ -187,7 +242,9 @@ differences are all restrictions.
 
 - No `params`: every constant is a literal number. A symbolic constant has no spelling.
 - No function, and no `pi`. `abs`, `min`, `max`, `minmod`, `sqrt`, `sin`, `cos`, `exp`, `log` parse and are then
-  refused where the formula is used. A limiter-type candidate (a `minmod` of slopes) has no spelling.
+  refused where the formula is used. "Refused" means, here and below: `check` raises `ValueError` for a
+  stencil formula (section 4), and the claim is `UNKNOWN` for an `update` or a hypothesis (2.3). A limiter-type
+  candidate (a `minmod` of slopes) has no spelling.
 - Powers: non-negative integer exponents only.
 - Division: by an expression without variables that is not zero (`/6`, `/(2*3 - 4)`).
 - The variable names of the scheme checker (`u`, `uL`, `uR`, `um1`, `u0`, `nu`, `z`, `x`, `r`) mean nothing here.
@@ -200,7 +257,6 @@ differences are all restrictions.
 | `v0` | the stencil value at x_i | `candidates`, `weights.beta` |
 | `vm1`, `vm2`, ... | the values at x_i - dx, x_i - 2 dx, ... | `candidates`, `weights.beta` |
 | `vp1`, `vp2`, ... | the values at x_i + dx, x_i + 2 dx, ... | `candidates`, `weights.beta` |
-| `lam` | dt/dx | `update` only |
 <!-- variables:end -->
 
 No other name is accepted: `v1`, `vm0`, `vp0`, `eps`, `dx` are refused. A formula is a polynomial in the
@@ -230,9 +286,19 @@ v0^(1/2)           =>  rpow is not allowed in a reconstruction formula
 2v0                =>  trailing input in '2v0': ['v0']
 ```
 
+The words of these messages are the parser's names for what it met: `abs`, `min`, `max` and `minmod` are read
+as square roots (abs(x) is sqrt(x^2)), so their message says `sqrt`; `app` is a function such as `sin`, `powi`
+an integer power (refused when negative), `rpow` a rational power.
+
 ### 2.3 The update and the hypotheses of a cell-average step
 
-The variables are the names of `values` (any names except `lam`) and, in `update` only, `lam`. `update` is
+<!-- update-variables:begin -->
+| Name | Meaning | Where |
+|---|---|---|
+| `lam` | dt/dx | `update` only |
+<!-- update-variables:end -->
+
+The other variables are the names of `values` (any names except `lam`). `update` is
 linear in the names, with coefficients polynomial in `lam`, and has no term free of the names. A hypothesis is
 linear in the names with constant coefficients. Everything outside this makes the claim `UNKNOWN` with the
 message as reason ("bad spec: ..."); nothing here raises. The blocks below use the names of the spec of 1.2.
@@ -256,8 +322,18 @@ ubar^2                   =>  powi is not allowed in an update
 
 A number outside a formula (`point`, `d`, `eps.c`, `eps.m`, `lam`, `c`, a point y) is a string (`"1/10"`,
 `"0.1"`, `"1e-6"`) or a JSON number, read as an exact rational through its decimal text: a JSON `0.1` is 1/10
-here (not in the scheme checker). The integers (`p`, `n_cp`, `weights.q`, `weights.tau`, `degree`, `order`,
-`fixed`, a cell offset) are JSON integers: `"5"` gives `UNKNOWN` ("bad spec").
+here. The integers (`p`, `n_cp`, `weights.q`, `weights.tau`, `degree`, `order`, `fixed`, a cell offset) are
+JSON integers: `"5"` gives `UNKNOWN` ("bad spec").
+
+Differences from the scheme format ([spec-format.md](spec-format.md)):
+
+| | Here | Scheme format |
+|---|---|---|
+| a JSON `0.1` | exactly 1/10 | a binary float, in `params` |
+| `claims` | a list of entries, one per claim, the kind under `"claim"` | an object of keys; the kinds are listed in `named_claims` |
+| the order claimed | `p` in the entry | `claims.consistent_order` |
+| constants | literal numbers only | `params` |
+| a claim name that is no kind of the layer | `UNKNOWN` | `check` raises |
 
 ## 3. The `claims` list
 
@@ -267,18 +343,18 @@ there is no `claims` block and no `named_claims`. The same kind may occur severa
 <!-- claims-keys:begin -->
 | Key | Type | Meaning, default |
 |---|---|---|
-| `claims[].claim` | string | required: the claim kind |
-| `claims[].p` | integer >= 0 | required: the order claimed, read as "at least p" |
-| `claims[].form` | string | `"point"` or `"flux_difference"` (1.1); default `"point"` |
-| `claims[].regime` | string | required. `"generic"`: f'(x_i) != 0. `"critical"`: f' = ... = f^(n_cp) = 0 at x_i and f^(n_cp + 1) != 0 |
-| `claims[].n_cp` | integer >= 1 | required with `"critical"`; not read with `"generic"` |
-| `claims[].eps` | `"0"` or object | required unless the weights are `linear` (then not read). `"0"` or `0`: eps = 0. `{"c": c, "m": m}`: eps = c dx^m |
-| `claims[].eps.c`, `claims[].eps.m` | number c > 0; number m >= 0 | both required in the object. A fixed eps = 1e-6 is `{"c": "1e-6", "m": 0}`; m may be a fraction |
-| `claims[].lam` | list of two numbers | required: `[lo, hi]`, the range of lam = dt/dx, 0 <= lo <= hi |
-| `claims[].c` | number | required: the bound of J / D |
-| `claims[].on` | `"cell"` or list of numbers | required: where m <= p~ <= M is claimed, the whole cell or points y in [-1/2, 1/2] |
-| `claims[].average_in_bounds` | boolean | default `true`: c in [m, M] is assumed. `false`: the claim is made without it |
-| `claims[].expect`, `claims[].confidence` | strings | read by the command lines only: the verdict expected, and `"unsure"` to count a difference apart. `check` does not read them |
+| `claims[].claim` | string | required in every entry: the claim kind |
+| `claims[].p` | integer >= 0 | required by `reconstruction_order_p`: the order claimed, read as "at least p". p = 0 claims only that E stays bounded |
+| `claims[].form` | string | `reconstruction_order_p`: `"point"` or `"flux_difference"` (1.1); default `"point"` |
+| `claims[].regime` | string | required by `reconstruction_order_p`: `"generic"` or `"critical"`, a condition on f at x_i (1.1) |
+| `claims[].n_cp` | integer >= 1 | required by `reconstruction_order_p` with `"critical"`; not read with `"generic"` |
+| `claims[].eps` | `"0"` or object | required by `reconstruction_order_p` for `js`, `z` and `m` weights; not read for `linear`. `"0"` or `0`: eps = 0. An object with `c` and `m`: eps = `c`*dx^`m` |
+| `claims[].eps.c`, `claims[].eps.m` | number > 0; number >= 0 | both required in the object. A fixed eps = 1e-6 is `{"c": "1e-6", "m": 0}`; `m` may be a fraction |
+| `claims[].lam` | list of two numbers | required by `cell_average_max_principle`: `[lo, hi]`, the range of lam = dt/dx, 0 <= lo <= hi |
+| `claims[].c` | number | required by `eno_jump_ratio_at_most`: the bound of J / D |
+| `claims[].on` | `"cell"` or list of numbers | required by `limiter_bounds`: where m <= p~ <= M is claimed, the whole cell or points y in [-1/2, 1/2] |
+| `claims[].average_in_bounds` | boolean | the three limiter kinds; default `true`: the centre is assumed in [m, M]. `false`: the claim is made without it |
+| `claims[].expect`, `claims[].confidence` | strings | read by the command lines only: the verdict expected (`"VERIFIED"`, `"REFUTED"`, `"UNKNOWN"`), and `"unsure"` to count a difference apart. A claim written to be refuted carries `"expect": "REFUTED"` (first block of 1.1). `check` does not read them |
 <!-- claims-keys:end -->
 
 Per claim kind: the keys of its entry and the fields of `reconstruction` it reads. `claims[].claim` is required
@@ -288,7 +364,7 @@ minimal spec is `VERIFIED`.
 <!-- claim-kinds:begin -->
 | Claim kind | Keys | Minimal spec |
 |---|---|---|
-| `reconstruction_order_p` | `claims[].p`, `claims[].regime`, `claims[].form`, `claims[].n_cp`, `claims[].eps`, `claims[].eps.c`, `claims[].eps.m`; `reconstruction.data`, `reconstruction.target`, `reconstruction.point`, `reconstruction.candidates`, `reconstruction.weights.kind`, `reconstruction.weights.d`, `reconstruction.weights.beta`, `reconstruction.weights.q`, `reconstruction.weights.tau` | `{"reconstruction": {"data": "point_values", "target": "value", "candidates": ["(v0 + vp1)/2"], "weights": {"kind": "linear", "d": ["1"]}}, "claims": [{"claim": "reconstruction_order_p", "p": 2, "regime": "generic"}]}` |
+| `reconstruction_order_p` | `claims[].p`, `claims[].regime`, `claims[].form`, `claims[].n_cp` (required with `"critical"`), `claims[].eps` (required for `js`, `z`, `m` weights), `claims[].eps.c`, `claims[].eps.m`; `reconstruction.data`, `reconstruction.target`, `reconstruction.point`, `reconstruction.candidates`, `reconstruction.weights.kind`, `reconstruction.weights.d`, `reconstruction.weights.beta`, `reconstruction.weights.q`, `reconstruction.weights.tau` | `{"reconstruction": {"data": "point_values", "target": "value", "candidates": ["(v0 + vp1)/2"], "weights": {"kind": "linear", "d": ["1"]}}, "claims": [{"claim": "reconstruction_order_p", "p": 2, "regime": "generic"}]}` |
 | `cell_average_max_principle` | `claims[].lam`; `reconstruction.degree`, `reconstruction.values`, `reconstruction.update`, `reconstruction.hypotheses` | `{"reconstruction": {"degree": 0, "values": {"u0": [0, "avg"], "um1": [-1, "avg"]}, "update": "u0 - lam*(u0 - um1)", "hypotheses": ["u0", "um1"]}, "claims": [{"claim": "cell_average_max_principle", "lam": ["0", "1"]}]}` |
 | `eno_sign_property` | `reconstruction.order`, `reconstruction.selection`, `reconstruction.tie` | `{"reconstruction": {"order": 2, "selection": "eno"}, "claims": [{"claim": "eno_sign_property"}]}` |
 | `eno_jump_ratio_at_most` | `claims[].c`; `reconstruction.order`, `reconstruction.selection`, `reconstruction.tie` | `{"reconstruction": {"order": 2, "selection": "eno"}, "claims": [{"claim": "eno_jump_ratio_at_most", "c": "2"}]}` |
@@ -327,14 +403,6 @@ Raises (the message is the exception's text at the pin):
 <!-- raises: ValueError: a js claim must name its eps scaling ('0' or {c, m}) -->
 
 ```json invalid-spec
-{"name": "eps written as one string instead of c and m",
- "reconstruction": {"data": "cell_averages", "target": "value", "candidates": ["(-vm1 + 3*v0)/2", "(v0 + vp1)/2"],
-  "weights": {"kind": "js", "d": ["1/3", "2/3"], "beta": ["(v0 - vm1)^2", "(vp1 - v0)^2"], "q": 2}},
- "claims": [{"claim": "reconstruction_order_p", "p": 3, "regime": "generic", "eps": "1e-6"}]}
-```
-<!-- raises: TypeError: string indices must be integers, not 'str' -->
-
-```json invalid-spec
 {"name": "a candidate in the variable names of the scheme checker",
  "reconstruction": {"data": "point_values", "target": "value", "candidates": ["(u0 + up1)/2"],
   "weights": {"kind": "linear", "d": ["1"]}},
@@ -356,7 +424,7 @@ Does not raise:
 | a formula that does not parse; an `update` or hypothesis outside 2.3 | `UNKNOWN`, "bad spec:" and the message |
 | a claim name that is no kind of the layer | `UNKNOWN`, "unknown claim <name>" (the scheme checker raises here) |
 | a claim on a `reconstruction` of another variant | `UNKNOWN`, "bad spec:" and the first field it misses (`'order'`, `'degree'`, `'data'`) |
-| order claims: the leading term of an eps + beta_k not positive by its form (a beta that is no sum of squares, with eps = 0); every beta zero with eps = 0; `z` with a d_k <= 0, or tau of lower order than an eps + beta_k; `m` unless sum d_k = 1 and 0 < d_k < 4/5; `linear` with sum d_k = 0 | `UNKNOWN`, with the reason |
+| order claims: the leading term of an eps + beta_k not positive by its form (see below); every beta zero with eps = 0; `z` with a d_k <= 0, or tau of lower order than an eps + beta_k; `m` unless sum d_k = 1 and 0 < d_k < 4/5; `linear` with sum d_k = 0 | `UNKNOWN`, with the reason |
 | cell average: `update` or a hypothesis that is not 1 on constant data; hypotheses that are dependent other than by a non-negative combination of earlier ones | `UNKNOWN`, with the reason |
 | ENO: order above 3 for the sign property or with a fixed stencil; order above 8 | `UNKNOWN`, "the branch enumeration is not attempted" |
 | ENO ratio, selection `"eno"`, orders 4 to 8 | `REFUTED` when c is below 6, 83/8, 73/4, 523/16, 119/2 (k = 4..8), by a member of one family of data; otherwise `UNKNOWN`. Never `VERIFIED` |
@@ -385,14 +453,23 @@ Does not raise:
 ```
 <!-- verdicts: eno_sign_property=UNKNOWN eno_jump_ratio_at_most=UNKNOWN eno_jump_ratio_at_most=REFUTED -->
 
+"Positive by its form": each eps + beta_k is expanded in powers of dx, and its first non-zero coefficient, a
+polynomial in the derivatives of f at x_i, has to be visibly > 0 in the regime: positive coefficients, even
+powers only, and one term that is a constant or a power of the first non-zero derivative alone. A sum of
+squares of differences has that form, and so has every beta under a fixed eps (m = 0), whose leading term is
+the constant `c`. A beta that is linear in the values has not: with eps = 0 its leading term is f'(x_i) dx, of
+either sign.
+
 ```json spec
-{"name": "undecided: betas that are not sums of squares, eps = 0; the limiter at degree 4 is undecided too",
+{"name": "undecided: betas that are no sums of squares, with eps = 0 (decided with a fixed eps); the limiter at degree 4",
  "reconstruction": {"data": "cell_averages", "target": "value", "candidates": ["(-vm1 + 3*v0)/2", "(v0 + vp1)/2"],
   "weights": {"kind": "js", "d": ["1/3", "2/3"], "beta": ["v0 - vm1", "vp1 - v0"], "q": 2},
   "degree": 4, "theta": ["1", "upper", "lower"], "extrema_over": "cell"},
- "claims": [{"claim": "reconstruction_order_p", "p": 3, "regime": "generic", "eps": "0"}, {"claim": "limiter_bounds", "on": "cell"}]}
+ "claims": [{"claim": "reconstruction_order_p", "p": 3, "regime": "generic", "eps": "0"},
+            {"claim": "reconstruction_order_p", "p": 3, "regime": "generic", "eps": {"c": "1e-6", "m": 0}},
+            {"claim": "limiter_bounds", "on": "cell"}]}
 ```
-<!-- verdicts: reconstruction_order_p=UNKNOWN limiter_bounds=UNKNOWN -->
+<!-- verdicts: reconstruction_order_p=UNKNOWN reconstruction_order_p=VERIFIED limiter_bounds=UNKNOWN -->
 
 ## 5. What a spec fixes that a sentence may leave open
 
@@ -404,15 +481,18 @@ A spec is one set of formulas with one set of numbers, and the verdict is about 
   Jiang and Shu" becomes their formulas;
 - the weight formula, one of four (`linear`, `js`, `z`, `m`), the power q, and for `z` the pair behind tau;
   other weight designs have no spelling;
-- eps, as 0 or c dx^m with explicit c and m; "a small eps" has no spelling, and eps = 1e-6 and eps = dx^2
-  are different claims with different verdicts at critical points;
+- eps, as 0 or `c`*dx^`m` with explicit numbers; "a small eps" has no spelling. eps = 0 states the idealised
+  weights. A fixed eps (`m` 0, such as 1e-6) states weights that tend to the linear ones as dx -> 0, since
+  every beta_k tends to 0 and eps does not. eps = dx^2 is a third claim. They differ at critical points: order
+  3 for eps = 0 against 5 for the other two, for the flux difference in the first block of 1.1;
 - the data and the target: point values with the primitive (finite difference), or cell averages with the
   value (finite volume); the point s of the reconstruction;
 - one reconstruction (`point`) or the conservative difference (`flux_difference`): "fifth-order accurate"
-  may mean either, and they differ at critical points;
-- the regime: `generic` excludes critical points (f'(x_i) != 0), and a critical point needs its order n_cp;
-  "in smooth regions" is several claims, and "near a discontinuity" has no spelling;
-- the order p as an integer, read as "at least p"; "exactly p" is p verified and p + 1 refuted;
+  may mean either, and they differ at critical points (the same block);
+- the regime: `generic` excludes critical points (f'(x_i) != 0), and a critical point needs its order n_cp.
+  "In smooth regions" is several claims: one `generic` claim, and one `critical` claim for each n_cp that is
+  meant (n_cp 1 for simple critical points), each with its own p. "Near a discontinuity" has no spelling;
+- the order p as an integer, read as "at least p" (5.1);
 - the grid: uniform, one space dimension, no boundary; the error at one point as dx -> 0, no norm and no
   time stepping;
 - for a cell-average step: the degree k, the flux inside `update` (with its wave speed and sign as numbers),
@@ -425,6 +505,12 @@ A spec is one set of formulas with one set of numbers, and the verdict is about 
   and whether the average is assumed in [m, M]; accuracy means max abs(p~ - p) <= C times the overshoot of p,
   for some C, not a stated order.
 
+### 5.1 "Exactly p", and denials
+
+The format has no key for "exactly" and no negation. "Of order exactly p" is two claims: p, and p + 1 carrying
+`"expect": "REFUTED"`. "Not of order p" is one claim of p carrying `"expect": "REFUTED"`. `check` returns the
+verdict of each claim by itself; `expect` is read by the command lines only.
+
 ## 6. Example specs
 
 The repository has no reconstruction spec among its example specs (`schemes/`, `claims/`, `theories/` hold
@@ -432,9 +518,9 @@ other formats). The tagged blocks of this document are the examples:
 
 | Variant | Block |
 |---|---|
-| WENO, Jiang-Shu weights, both forms, both regimes, three eps | 1.1, first block |
-| WENO-Z weights (`tau`) | 1.1, second block |
-| linear weights, one candidate | 1.1, third block; the first row of the table of section 3 |
+| WENO, Jiang-Shu weights, both forms, both regimes, three eps, claims with `expect` | 1.1, first block |
+| WENO-Z weights (`tau`); WENO-M weights | 1.1, second and third block |
+| linear weights, one candidate | 1.1, fourth block; the first row of the table of section 3 |
 | cell-average step, several hypotheses, a refuted range | 1.2 |
 | first-order upwind as a cell-average step | section 3, second row |
 | ENO selection with a tie rule; a fixed stencil | 1.3 |
@@ -444,18 +530,16 @@ other formats). The tagged blocks of this document are the examples:
 
 ## 7. True of commit dbcf669
 
-This document is true of commit dbcf669 of main. The files of that commit that define the format:
+This document is true of commit dbcf669 of main (the pin). The files of that commit that define the format:
 
-- `physverify/reconstruction.py`: `check` (the top-level fields, the dispatch by claim kind, the unknown
-  claim), `parse_reconstruction` (1.1), `parse_claim` (`p`, `form`, `regime`, `n_cp`, `eps`), `to_series`
-  and `stencil_index` (2.2), `decide` (the eps rule, what is `UNKNOWN`), `main`;
-- `physverify/cellaverage.py`: `parse_spec` (`degree`, `values`, `update`, `hypotheses`), `linear_form` (2.3),
-  `check_claim` (`lam`), `decide`;
-- `physverify/eno.py`: `parse_spec` (`order`, `selection`, `tie`), `check_claim` (`c`, the orders decided);
-- `physverify/limiter.py`: `parse_spec` (`degree`, `theta`, `extrema_over`, `center`), `check_claim`
-  (`on`, `average_in_bounds`, the degrees decided);
-- `physverify/expr.py`: the syntax of formulas (`parse`);
-- `physverify/claimkinds.py`: the claim kinds of the layer.
+`physverify/reconstruction.py` (`check`: the top-level fields, the dispatch by claim kind, the unknown claim;
+`parse_reconstruction`: 1.1; `parse_claim`: `p`, `form`, `regime`, `n_cp`, `eps`; `to_series`, `stencil_index`:
+2.2; `decide`: the eps rule, what is `UNKNOWN`; `main`); `physverify/cellaverage.py` (`parse_spec`: `degree`,
+`values`, `update`, `hypotheses`; `linear_form`: 2.3; `check_claim`: `lam`; `decide`); `physverify/eno.py`
+(`parse_spec`: `order`, `selection`, `tie`; `check_claim`: `c`, the orders decided); `physverify/limiter.py`
+(`parse_spec`: `degree`, `theta`, `extrema_over`, `center`; `check_claim`, `bounds`, `accuracy`,
+`keeps_average`: `on`, `average_in_bounds`, what verifies, the degrees decided); `physverify/expr.py` (the
+syntax of formulas, `parse`); `physverify/claimkinds.py` (the claim kinds of the layer).
 
 `tests/test_reconstruction_spec_format_doc.py` extracts `physverify/` of that commit and runs every tagged
 block of this document against it, and against the working tree.

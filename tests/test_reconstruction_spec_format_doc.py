@@ -4,7 +4,7 @@ The document tags what can be run: `json spec` blocks (with the verdict of each 
 invalid-spec` blocks (with what `check` raises), `expr formula` / `expr not-formula` (stencil formulas),
 `expr update` / `expr not-update` (the update of a cell-average step), and tables between HTML comment markers
 (the top-level fields, the fields of `reconstruction`, the keys of a claim entry, the claim kinds with a minimal
-spec each, the variables).
+spec each, the stencil variables and the variable of an update).
 
 `examine` runs all of it against whatever `physverify` is importable. The tests call it in this process (the
 working tree) and, as a script under `python -S` with PYTHONPATH on `physverify/` of the pinned commit, in a
@@ -12,7 +12,7 @@ subprocess (`test_true_of_the_pin`); files are never compared. The helpers that 
 tests/test_spec_format_doc.py.
 
 Run time: every tagged spec is chosen small. ENO is order 2 (order 3 enumerates 88 branches and takes seconds
-per claim); the WENO5 block is the largest, under a second.
+per claim); the WENO5 block is the largest, about a second for its fifteen claims.
 """
 
 from __future__ import annotations
@@ -157,7 +157,8 @@ def examine(text: str) -> dict:
             else:
                 bad.append(f"{tag} {source!r}: accepted, documented as refused")
 
-    variables = [(n, r[2]) for r in rows(region(text, "variables")) for n in ticked(r[0])]
+    variables = [(n, r[2]) for name in ("variables", "update-variables")             # 2.2 and 2.3 of the document
+                 for r in rows(region(text, name)) for n in ticked(r[0])]
     counts["variables"] = len(variables)
     for name, where in variables:
         try:
