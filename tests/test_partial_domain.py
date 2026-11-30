@@ -6,7 +6,11 @@ scheme as written is then defined on part of the state space, and a verdict is a
       UNKNOWN); a refuting witness lies where they are all non-zero;
   P2  a floating-point study never answers REFUTED_EMPIRICALLY, SUSPICIOUS or NOT_REFUTED from a NaN, an infinity
       or an exception: a study that reaches a state where a written denominator is 0 answers UNKNOWN and says so;
-  P3  `schemes.check` raises on no spec whose expressions parse.
+  P3  `schemes.check` raises on no spec whose expressions parse;
+  P4  the line of P1 may restrict what a claim does not quantify over (dt/dx, a parameter, a domain the spec
+      declares), never the claim's own quantifier: with a denominator in a state variable, a check about every
+      state or all data does not answer VERIFIED (UNKNOWN, with what holds where the denominator is non-zero
+      in the detail). A stated identity is, by its reading, a claim about the states where it is defined.
 
 tests/test_division_by_zero.py is the neighbouring file (D identically zero: every answer UNKNOWN). The probes
 here put `base + 1/D` or `base*(D/D)` into a field of a spec whose claims are otherwise decided; the second is
@@ -23,7 +27,10 @@ What is not covered. Only verdicts decided in Python are asked. A claim decided 
 own hypotheses in the Lean statement and is not asked here (when Lean replays an order claim, the detail with
 the assumption is replaced by the Lean meaning). `defined.denominators` sees divisions only: log(u) at u <= 0, a
 root of a negative number, and a denominator inside a limiter or flux the spec names without spelling it out are
-not listed. The line names the denominators of the whole spec, not those of the one row. A REFUTED row of a
+not listed. The line names the denominators of the whole spec, not those of the one row; so does P4: a state
+denominator in one field makes every for-all row of the report UNKNOWN, also a row that does not read the field
+(a stated Q*(uL/uL) takes consistency and conservation with it). A sum of parameters (1 - lam) counts as reached:
+only a monomial is known to be non-zero. A REFUTED row of a
 check that does not test its witness is UNKNOWN when the spec divides by a state (see
 `schemes.WITNESS_WHERE_DEFINED`): a refutation that was right is lost there.
 
