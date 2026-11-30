@@ -810,4 +810,26 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   row, a double row or a row marked as an input error. `tests/test_carry_rule.py` checks every row against a
   search over small finite models and holds this hash; `benchmark/later_readings/CARRY_RULE.md` shows the same
   table to a reader and is written from the file by `benchmark/later_readings/carry_rule_doc.py`.
+- 2026-11-30, before any reader was started. The file of the line above was replaced by a second version:
+  `benchmark/later_readings/carry_rule.json` (sha256
+  `6a15cfb34d54fbbe68c62f358d6e63bf5c211819b6f9d4956c6fc4e29be992be`), 528 rows. The earlier sha256
+  (`fdf5cb883addde44af58c977093eb865ef2477feb065637078f9a3b33e3d3fd0`) is void. Why: the first version took the
+  decided statement to have the sentence's quantifier in each slot ('for some' on an existential slot), and the
+  checker never decides that; the decided statement is now what the checker decides, "for every member of the
+  specification's set, in every slot, the property holds". A relation is now a relation of sets only (the
+  specification's set against the sentence's), and the note that made `narrowed` and `incomparable` stand for a
+  relation of quantifiers is gone. Also new: the class `not_applicable` (cfl `not_applicable`, params `none`, data
+  `not_applicable`: the claim has nothing in the slot), apart from `fixed` (one named member); the `spec_cfl`
+  value `some_bound`, for the one claim kind that states "there is a bound below which"
+  (`stable_for_small_cfl`); the `spec_cfl` value `none`, for a specification with no CFL number in its
+  statement; the key `exchange`, the one exchange of VERIFIED and REFUTED (negative polarity), as data. Rows
+  whose `passes` changed (true, false or input error), counted on the 272 rows whose key is in both versions:
+  66, by class existential 22, fixed 32, existential_bound 8, universal 4. Of the 64 rows of the class
+  `not_applicable` that have a `spec_cfl` of the first version, 24 differ from the first version's `fixed` row of
+  the same slot, relation, `spec_cfl` and verdict (cfl 16, params 4, data 4). The other 192 rows have a
+  `spec_cfl` value that the first version did not have. `sensitivity`, `direction`, `order`, `decisive` and
+  `carries_nothing` did not change. No item, view or reading was opened and no checker was run.
+  `tests/test_carry_rule.py` checks every row against a search over finite models written from the model and
+  not from the rows, one slot at a time and two slots at a time, and compares the file's hash with this line,
+  the last that records it.
 <!-- later-readings-followup:end -->
