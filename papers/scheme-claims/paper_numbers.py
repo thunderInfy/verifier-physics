@@ -288,6 +288,70 @@ def rusanov_cell_example() -> dict:
     return out
 
 
+FARKAS_FILE = HERE / "farkas_identity.tex"
+_W_TEX = {"w_0": "w_i", "w_m1": "w_{i-1}", "w_p1": "w_{i+1}"}
+
+
+def _w_tex(text: str) -> str:
+    """A linear form in the scaled variables, as the checker prints it, in TeX: fractions upright, the variables
+    with the paper's indices, a thin space for the product. Nothing is reordered or simplified."""
+    text = re.sub(r"(\d+)/(\d+)", r"\\tfrac{\1}{\2}", text).replace("*", "\\,")
+    text = re.sub(r"w_(?:m1|p1|0)", lambda m: _W_TEX[m.group(0)], text)
+    return "{-}" + text[1:] if text.startswith("-") else text        # a leading minus is a sign, not an operator
+
+
+def farkas_identity() -> dict:
+    """One Farkas identity of the worked example, as the check stores it: the middle partial derivative of
+    Rusanov's update on the first sign cell whose certificate needs the CFL bound, at c = 1/3
+    (checks.monotonicity, witness cell 1, partial u0). The inequality to show, the constraints with their
+    multipliers, the remainder, and the identity; then the identity is checked here by expanding both sides in
+    the checker's exact polynomial arithmetic, and each constraint is matched to an inequality of the cell or of
+    the CFL box (times lam > 0, with w_j = lam*u_j)."""
+    from physverify.expr import parse
+    from physverify.schemes import poly
+    r = checks.monotonicity(_with("burgers-rusanov", monotone_cfl="1/3"))
+    cell = r["witness"]["cells"][1]
+    part = cell["partials"]["u0"]
+    cert = part["certificate"]
+    lhs, rhs = cert["farkas"].split(" = ")
+    assert lhs == part["lam^0*dH/du0 in w"]
+    built = cert["remainder"] + "".join(f" + {m}*({a})" for a, m in cert["multipliers"].items())
+    zero = lambda text: not poly.from_expr(parse(text))
+    w = lambda text: text.replace("w_m1", "(lam*um1)").replace("w_p1", "(lam*up1)").replace("w_0", "(lam*u0)")
+    have = [x.rsplit(" >= 0", 1)[0] for x in cell["cell"]] + [x.rsplit(" >= 0", 1)[0] for x in r["witness"]["region"] if x.endswith(">= 0")]
+    source = {}
+    for a in cert["multipliers"]:
+        # the constraint is an inequality of the cell times lam (lam > 0), or an inequality of the CFL box as it is
+        hit = [h for h in have if zero(f"({w(a)}) - lam*({h})") or zero(f"({w(a)}) - ({h})")]
+        source[a] = hit[0] if hit else "none"
+    return {"cell": " and ".join(cell["cell"]), "partial": lhs, "identity": cert["farkas"],
+            "constraints": "; ".join(cert["multipliers"]), "multipliers": "; ".join(cert["multipliers"].values()),
+            "remainder": cert["remainder"],
+            "each constraint is of the cell or the CFL box": "; ".join(f"{a} from {h}" for a, h in source.items()),
+            "the right side is the remainder plus the multipliers times the constraints": str(rhs == built),
+            "the identity holds when both sides are expanded": str(zero(f"({lhs}) - ({rhs})")),
+            "multipliers and remainder are non-negative": str(all(Fraction(m) >= 0 for m in cert["multipliers"].values())
+                                                              and Fraction(cert["remainder"]) >= 0),
+            "partial in lam and u": part["dH/du0"]}
+
+
+def _farkas_identity_tex(t: dict | None = None) -> str:
+    """farkas_identity.tex: three lines, the inequality with the constraints it may use, the multipliers with the
+    remainder, and the identity; every expression is the certificate's own string, through `_w_tex`."""
+    t = t or farkas_identity()
+    cons, mult = t["constraints"].split("; "), t["multipliers"].split("; ")
+    lhs, rhs = t["identity"].split(" = ")
+    lines = ["% generated from the check's stored certificate by `paper_numbers.py --write-table`; do not edit",
+             "\\begin{align*}",
+             "\\text{to show:}\\quad & " + _w_tex(lhs) + " \\;\\ge\\; 0 \\quad\\text{where}\\quad "
+             + ",\\ \\ ".join(_w_tex(a) + " \\ge 0" for a in cons) + ";\\\\",
+             "\\text{multipliers:}\\quad & " + ",\\ ".join(_w_tex(m) for m in mult)
+             + "\\quad\\text{and the remainder } " + _w_tex(t["remainder"]) + "\\text{, none negative;}\\\\",
+             "\\text{identity:}\\quad & " + _w_tex(lhs) + " \\;=\\; " + _w_tex(rhs) + ".",
+             "\\end{align*}"]
+    return "\n".join(lines) + "\n"
+
+
 def rusanov_claims() -> dict:
     """Claim verdicts on the two Rusanov specs (monotone_under_cfl, plus the entropy claim via Crandall-Majda)."""
     out = {}
@@ -1346,80 +1410,117 @@ def _funnel_rows() -> list:
     """The funnel figure's rows, read from benchmark/tally.py (the same rows the text's outside_* numbers come from;
     tests/test_paper_numbers.py checks that they agree): (label, note, sentences, stated sentences, fields decided
     on a special case, of these the fields that match the value expected for the sentence, the wrong ones, fields
-    decided as printed). "On a special case" is each scorer's row with the narrowing rule off: the verdict on what
-    the reader wrote, which in every row here is a special case (a test checks that no decided reading of these
-    rows states its sentence without narrowing it). "As printed" is the row with the rule on: for outside set 3 the
-    frozen headline; for outside set 2 the post hoc row with our annotation of the quantifiers; for the two halves of
-    outside set 1 the post hoc row as benchmark/tally.py scores it, where no reading records a quantifier and a
-    narrowed decided reading therefore gives UNKNOWN. Fields are the scored ones (expected TRUE or FALSE)."""
+    decided as printed as benchmark/tally.py scores them, and a dict of what pass 6 added). "On a special case" is
+    each scorer's row with the narrowing rule off: the verdict on what the reader wrote, which in every row here is
+    a special case (a test checks that no decided reading of these rows states its sentence without narrowing it).
+    "As printed" is the row with the rule on: for outside set 3 the frozen headline; for outside set 2 the post hoc
+    row with our annotation of the quantifiers; for the two halves of outside set 1 the post hoc row as
+    benchmark/tally.py scores it, where no reading records a quantifier and a narrowed decided reading therefore
+    gives UNKNOWN by default. Fields are the scored ones (expected TRUE or FALSE).
+
+    The dict (index 8). "fields with a reading": the fields that at least one reading of the row's sentences
+    covers, counted from the readings file. "spec error fields": fields whose reading names a spec the checker
+    could not run. "decided readings" and "REFUTED readings": the readings with a decisive verdict on their
+    special case. "quantifier": how the quantifier of the narrowed parameter is known for the readings decided on a
+    special case: "recorded" (every reading of the file carries a `narrowed` list: the reader wrote it), "marked
+    afterwards" (the file has none and the row is scored with our post hoc annotation), "not recorded" (the file
+    has none and nothing was marked), or "nothing decided" (no reading of the row has a decisive verdict on its
+    special case, so no quantifier is needed: nothing can pass to the sentence). "as printed": the count of fields
+    decided as printed, or None where it is not determined ("not recorded")."""
     T = _tally()
     held, v2, v3, dev = T.heldout_rows(), T.v2_rows(), T.v3_rows(), T.dev_rows()
     new, new3 = _v2().NEW, _v3().NEW
+    H, R2, R3, RD = (T._mod(n) for n in ("run_heldout", "run_v2", "run_v3", "run_dev"))
+    hi, v2i = H.heldout_items(), R2.items()
+    a1 = H.load()["items"]
+    readings = {"held clean": [e for e in a1 if hi[e["id"]]["source_id"] not in H.CONTAMINATED], "held all": a1,
+                "v2": [e for e in R2.load("readings.json")["items"] if v2i[e["id"]]["source_id"] not in R2.CONTAMINATED],
+                "v3": R3.load("readings.json")["items"], "dev": RD.load()["items"]}
 
-    def row(label, note, special, printed):
+    def row(label, note, special, printed, entries, annotated=False):
         c, p = _tally_counts(special), _tally_counts(printed)
         assert (c["items"], c["stated"]) == (p["items"], p["stated"]) and p["match"] == p["wrong"] == 0
-        return label, note, c["items"], c["stated"], c["decided_fields"], c["match"], c["wrong"], p["decided_fields"]
+        f = _readings_to_fields(entries)
+        assert f["sentences"] == c["items"] and f["sentences with a reading"] >= c["stated"]
+        rs = [r for e in entries for r in e["readings"]]
+        recorded = sum("narrowed" in r for r in rs)
+        assert recorded in (0, len(rs))
+        how = ("nothing decided" if c["decided_readings"] == 0 else "recorded" if recorded else
+               "marked afterwards" if annotated else "not recorded")
+        more = {"fields with a reading": f["fields with a reading"], "spec error fields": c["spec_error"],
+                "decided readings": c["decided_readings"], "REFUTED readings": special["verdicts"].get("REFUTED", 0),
+                "VERIFIED readings": special["verdicts"].get("VERIFIED", 0),
+                "quantifier": how, "as printed": None if how == "not recorded" else p["decided_fields"]}
+        return (label, note, c["items"], c["stated"], c["decided_fields"], c["match"], c["wrong"], p["decided_fields"], more)
 
     clean = "without both contaminated sources"
     # the row labels are the fixed names of the paper's table of benchmarks (tab:names)
     return [row("outside set 1 (held-out half)", "clean sources", T.find(held, set=clean, rule="off"),
-                T.find(held, set=clean, rule="on")),
+                T.find(held, set=clean, rule="on"), readings["held clean"]),
             row("outside set 1 (held-out half)", "all, incl.\\ two contaminated sources",
-                T.find(held, set="all", rule="off"), T.find(held, set="all", rule="on")),
+                T.find(held, set="all", rule="off"), T.find(held, set="all", rule="on"), readings["held all"]),
             row("outside set 2", "clean sources", T.find(v2, pin=new, expected="P", set="clean", rule="off"),
-                T.find(v2, pin=new, expected="P", set="clean", rule="on, annotated")),
+                T.find(v2, pin=new, expected="P", set="clean", rule="on, annotated"), readings["v2"], annotated=True),
             row("outside set 3", "all sources", T.find(v3, pin=new3, expected="P", set="all", rule="off"),
-                T.find(v3, pin=new3, expected="P", set="all", rule=T.V3_RULE)),
+                T.find(v3, pin=new3, expected="P", set="all", rule=T.V3_RULE), readings["v3"]),
             row("outside set 1 (development half)", "tuned on, readers not blind", T.find(dev, rule="off"),
-                T.find(dev, rule="on"))]
+                T.find(dev, rule="on"), readings["dev"])]
 
 
 def funnel() -> dict:
-    """The funnel figure (funnel_figure.tex): per benchmark row, sentences -> stated, then in fields: decided on a
-    special case, of these matching and wrong, and decided as printed; from benchmark/tally.py."""
-    return {f"{r[0]} ({r[1]})": f"{r[2]} sentences -> {r[3]} stated; fields decided on a special case {r[4]}, of "
-                                f"these {r[5]} match and {r[6]} wrong; fields decided as printed {r[7]}"
-            for r in _funnel_rows()}
+    """The funnel figure (funnel_figure.tex): per benchmark row, sentences -> stated, then in fields: with a
+    reading, decided on a special case, of these matching and wrong, and decided as printed (or not determined,
+    where no quantifier is on record for the fields decided on a special case); from benchmark/tally.py and the
+    readings files."""
+    out = {}
+    for r in _funnel_rows():
+        m = r[8]
+        printed = "not determined" if m["as printed"] is None else str(m["as printed"])
+        out[f"{r[0]} ({r[1]})"] = (f"{r[2]} sentences -> {r[3]} stated; fields with a reading {m['fields with a reading']}"
+                                   f" (spec error {m['spec error fields']}); fields decided on a special case {r[4]}, of "
+                                   f"these {r[5]} match and {r[6]} wrong; fields decided as printed {printed} "
+                                   f"(quantifier: {m['quantifier']})")
+    return out
 
 
 def _funnel_tex(rows: list | None = None) -> str:
-    """A TikZ picture: one row per benchmark and five boxes: sentences, stated, fields decided on a special case,
-    of these the fields that match, and fields decided as printed. Under each count a bar shows it as a share of
-    what it could be: the sentences for the first two, two fields per sentence for the others. The unit changes
-    after the second box, so each part carries its unit as a label, a dashed line separates them and no arrow
-    crosses it; a second dashed line stands before the last box, which counts another thing. main.tex inputs
-    funnel_figure.tex inside a figure."""
+    """A TikZ picture: one row per benchmark and six boxes: sentences, stated, fields with a reading, fields
+    decided on a special case, of these the fields that match, and fields decided as printed ("n.d.", not
+    determined, where no quantifier is on record). Under each count a bar shows it as a share of what it could be:
+    the sentences for the first two, two fields per sentence for the others. The unit changes after the second
+    box, so each part carries its unit as a label, a dashed line separates them and no arrow crosses it; a second
+    dashed line stands before the last box, which counts another thing. main.tex inputs funnel_figure.tex inside a
+    figure."""
     rows = rows if rows is not None else _funnel_rows()
-    W, X, XW = 1.5, (4.2, 6.0, 8.2, 10.15, 13.15), 11.35     # bar width (cm), the boxes' x positions, the wrong count
+    W, X, XW = 1.15, (4.0, 5.45, 7.0, 8.65, 10.3, 13.2), 11.6     # bar width (cm), the boxes' x positions, the wrong count
     out = ["% generated from the outside benchmarks' results by `paper_numbers.py --write-table`; do not edit",
            "\\begin{tikzpicture}[x=1cm,y=1cm,font=\\small]"]
-    heads = ("sentences", "stated", "decided on a\\\\[-2pt]special case", "of these,\\\\[-2pt]matching",
-             "decided\\\\[-2pt]as printed")
+    heads = ("sentences", "stated", "with a\\\\[-2pt]reading", "decided on a\\\\[-2pt]special case",
+             "of these,\\\\[-2pt]matching", "decided\\\\[-2pt]as printed")
     for x, t in zip(X, heads):
-        out.append(f"\\node[font=\\footnotesize\\bfseries,align=center,anchor=south] at ({x},0.38) {{{t}}};")
-    out.append(f"\\node[font=\\footnotesize\\bfseries,anchor=south] at ({XW + 0.12:.2f},0.38) {{wrong}};")
+        out.append(f"\\node[font=\\scriptsize\\bfseries,align=center,anchor=south] at ({x},0.38) {{{t}}};")
+    out.append(f"\\node[font=\\scriptsize\\bfseries,anchor=south] at ({XW + 0.12:.2f},0.38) {{wrong}};")
     # the unit changes between the second and the third column: a label over each part and a line between them
-    mid, last, bottom = (X[1] + X[2]) / 2, (XW + 0.6 + X[4] - W / 2) / 2, -1.05 * (len(rows) - 1) - 0.45
+    mid, last, bottom = (X[1] + X[2]) / 2, (XW + 0.6 + X[5] - W / 2) / 2, -1.05 * (len(rows) - 1) - 0.45
     for a, b, unit in ((X[0] - W / 2, X[1] + W / 2, "counted in sentences"),
-                       (X[2] - W / 2, X[4] + W / 2, "counted in fields, two per sentence")):
+                       (X[2] - W / 2, X[5] + W / 2, "counted in fields, two per sentence")):
         out.append(f"\\draw[black!50] ({a:.3f},1.25) -- ({b:.3f},1.25);")
         out.append(f"\\node[font=\\footnotesize\\itshape] at ({(a + b) / 2:.3f},1.47) {{{unit}}};")
     out.append(f"\\draw[dashed,black!50] ({mid:.3f},1.65) -- ({mid:.3f},{bottom:.3f});")
     out.append(f"\\draw[dashed,black!50] ({last:.3f},1.15) -- ({last:.3f},{bottom:.3f});")
-    for k, (label, note, items, stated, special, match, wrong, printed) in enumerate(rows):
+    for k, (label, note, items, stated, special, match, wrong, _, more) in enumerate(rows):
         y = -1.05 * k
         out.append(f"\\node[anchor=east,align=right,font=\\footnotesize] at ({X[0] - W / 2 - 0.1:.2f},{y:.2f}) "
                    f"{{{label}\\\\[-1pt]{{\\itshape {note}}}}};")
-        for i, (x, n, den) in enumerate(zip(X, (items, stated, special, match, printed),
-                                            (items, items, 2 * items, 2 * items, 2 * items))):
-            out.append(f"\\node[font=\\bfseries] at ({x},{y + 0.12:.2f}) {{{n}}};")
+        counts = (items, stated, more["fields with a reading"], special, match, more["as printed"])
+        for i, (x, n, den) in enumerate(zip(X, counts, (items, items) + (2 * items,) * 4)):
+            out.append(f"\\node[font=\\bfseries] at ({x},{y + 0.12:.2f}) {{{'n.d.' if n is None else n}}};")
             out.append(f"\\draw[black!25,fill=black!8] ({x - W / 2:.3f},{y - 0.28:.3f}) rectangle "
                        f"({x + W / 2:.3f},{y - 0.16:.3f});")
             if n:
                 out.append(f"\\fill[black!60] ({x - W / 2:.3f},{y - 0.28:.3f}) rectangle "
                            f"({x - W / 2 + W * n / den:.3f},{y - 0.16:.3f});")
-            if i in (1, 3):                       # no arrow across a dashed line
+            if i in (1, 3, 4):                    # no arrow across a dashed line
                 out.append(f"\\draw[->,black!50] ({X[i - 1] + W / 2 + 0.1:.3f},{y + 0.12:.3f}) -- "
                            f"({x - W / 2 - 0.1:.3f},{y + 0.12:.3f});")
         out.append(f"\\node[anchor=west] at ({XW},{y + 0.12:.2f}) {{{wrong}}};")
@@ -1593,13 +1694,44 @@ def blind_totals() -> dict:
     """The three blind sets taken together, from the funnel's rows (benchmark/tally.py): the clean sentences of
     outside set 1 (held-out half) and of outside set 2 and all sentences of outside set 3, the sentences stated,
     and the fields decided at the level of the sentence (for outside set 2 under the narrowing rule adopted after
-    its first score, the post hoc row). The abstract and the conclusion print these sums."""
-    held_clean, held_all, v2, v3, _ = _funnel_rows()
+    its first score, the post hoc row). The abstract and the conclusion print these sums.
+
+    Pass 6: what the zero "decided as printed" rests on, row by row. Where a row has fields decided on a special
+    case, the narrowing rule needs the quantifier of the narrowed parameter. It is on record for outside set 3
+    (the reader wrote it) and for outside set 2 (marked by us afterwards); the clean sentences of the held-out
+    half have no decisive verdict to carry. It is not on record for the fields decided on a special case on the
+    contaminated sources of the held-out half and in the development half: there the count as printed is not
+    determined, and no zero is printed for it."""
+    held_clean, held_all, v2, v3, dev = _funnel_rows()
+    how = [r[8]["quantifier"] for r in (held_clean, held_all, v2, v3, dev)]
+    assert how == ["nothing decided", "not recorded", "marked afterwards", "recorded", "not recorded"], how
+    on_record = [r for r in (v2, v3)]
     return {"held-out half, all sources: fields decided as printed": str(held_all[7]),
             "sentences": str(held_clean[2] + v2[2] + v3[2]), "stated": str(held_clean[3] + v2[3] + v3[3]),
             "fields decided at sentence level": str(held_clean[7] + v2[7] + v3[7]),
             "fields decided on a special case": str(held_clean[4] + v2[4] + v3[4]),
-            "unstated": str(held_clean[2] + v2[2] + v3[2] - held_clean[3] - v2[3] - v3[3])}
+            "unstated": str(held_clean[2] + v2[2] + v3[2] - held_clean[3] - v2[3] - v3[3]),
+            "quantifier, per row": "; ".join(how),
+            "clean held-out half: readings decided on a special case": str(held_clean[8]["decided readings"]),
+            "quantifier on record: fields decided on a special case": str(sum(r[4] for r in on_record)),
+            "quantifier on record: of these decided as printed": str(sum(r[8]["as printed"] for r in on_record)),
+            "quantifier on record: readings decided on a special case": str(sum(r[8]["decided readings"] for r in on_record)),
+            "quantifier on record: of these VERIFIED": str(sum(r[8]["VERIFIED readings"] for r in on_record)),
+            "outside set 2: fields decided on a special case": str(v2[4]),
+            "outside set 3: fields decided on a special case": str(v3[4]),
+            "not determined: fields, held-out half (contaminated sources)": str(held_all[4] - held_clean[4]),
+            "not determined: fields, development half": str(dev[4]),
+            "not determined: fields": str(held_all[4] - held_clean[4] + dev[4]),
+            "not determined: readings decided on a special case": str(
+                held_all[8]["decided readings"] - held_clean[8]["decided readings"] + dev[8]["decided readings"]),
+            "held-out half, all sources: readings decided on a special case": str(held_all[8]["decided readings"]),
+            "held-out half, all sources: of these REFUTED": str(held_all[8]["REFUTED readings"]),
+            "development half: readings REFUTED on a special case": str(dev[8]["REFUTED readings"]),
+            **{f"fields with a reading: {r[0]} ({r[1]})": str(r[8]["fields with a reading"])
+               for r in (held_clean, held_all, v2, v3, dev)},
+            "outside set 2: spec error fields": str(v2[8]["spec error fields"]),
+            "outside set 2: fields with a reading that are neither decided nor a spec error":
+                str(v2[8]["fields with a reading"] - v2[4] - v2[8]["spec error fields"])}
 
 
 # ---------------------------------------------------------------- what the trust section reports of our own tests
@@ -1785,6 +1917,9 @@ def reading_policy() -> dict:
     assert shown and int(shown.group(2)) == a["n_items"]
     pct = lambda x: f"{100 * x:.1f}".rstrip("0").rstrip(".")
     return {"items": str(a["n_items"]), "bar subset items": str(a["bar"]["n"]),
+            "items for which a reader wrote a full reading (S)": str(a["sets"]["S"]["n"]),
+            "of these, items the policy prints as examples": str(a["sets"]["S"]["n"] - a["bar"]["n"]),
+            "items the policy prints as examples, listed": str(len(a["excluded_listed"])),
             "bar: full-form agreement at least (%)": pct(a["thresholds"]["full_form"]),
             "bar: kappa at least": str(a["thresholds"]["kappa"]),
             "full-form agreement: items": str(bar["full_form"]["n_agree"]),
@@ -1869,6 +2004,9 @@ def reading_policy_round2() -> dict:
     return {"result": r["result"].upper(), "items": str(r["n_items"]), "bar subset items": str(N),
             "full-form agreement": of(n, N, " items"),
             "smallest count that meets the bar": str(smallest),
+            "items for which a reader wrote a full reading (S)": str(r["n_S"]),
+            "of these, the examples of round 1": str(r["n_S"] - r["subsets"]["S_minus_18_only"]["n"]),
+            "of these, examples the revised policy newly prints": str(r["subsets"]["S_minus_18_only"]["n"] - N),
             "the measured count is the smallest that meets the bar": str(n == smallest),
             "kappa property": f"{bar['full']['kappa']['property']['kappa']:.3f}",
             "kappa class_family": f"{bar['full']['kappa']['class_family']['kappa']:.3f}",
@@ -2048,6 +2186,10 @@ def _units_table_tex(t: dict | None = None) -> str:
     assert g("claim kinds") == "reconstruction_order_p" and g("relations") == "same" and g("source is contaminated") == "True"
     score = {"MATCH": "a match", "WRONG": "wrong", "GAP": "a gap", "UNSCORED": "not scored"}
     decided, printed = int(g("fields decided on a special case")), int(g("fields decided as printed"))
+    # the default of the rule (UNKNOWN for both, so 0 fields) is not a measurement: no quantifier is on record
+    assert printed == 0 and g("readings that record a quantifier") == "0" and g("reading 2: verdict") == "REFUTED"
+    assert g("expected alone") == "FALSE" and g("reading 1: verdict under the rule") == g("reading 2: verdict under the rule") == "UNKNOWN"
+    assert g("reading 1: field") != g("reading 2: field") and g("readings") == "2"
     rows = [
         ("the printed sentence", f"item \\code{{{_tex(g('id'))}}}, {_tex(g('location'))}; its source is one of the "
          "two contaminated ones", "1"),
@@ -2069,13 +2211,14 @@ def _units_table_tex(t: dict | None = None) -> str:
         ("the score of each field", f"alone: {V('reading 2: verdict')} against {g('expected alone')}, "
          f"{score[g('alone: frozen score')]}. With the hypotheses: {score[g('with_hypotheses: frozen score')]}, "
          f"whatever the verdict", f"{decided} decided, {g('fields matched on a special case')} match"),
-        ("the sentence as printed", "neither reading records whether the sentence says ``every $r$'', so the "
-         f"narrowing rule gives {V('reading 1: verdict under the rule')} for both: alone "
-         f"{score[g('alone: score under the rule')]}, with the hypotheses "
-         f"{score[g('with_hypotheses: score under the rule')]}", f"{printed} decided"),
+        ("the sentence as printed", "not determined. Neither reading records whether the sentence says ``every "
+         f"$r$''. If it does, the {V('reading 2: verdict')} of reading 2 refutes it alone, which would match "
+         f"{g('expected alone')}; with no quantifier on record the narrowing rule returns "
+         f"{V('reading 1: verdict under the rule')} by default, and we have not marked it", "not determined"),
         ("in Figure~\\ref{fig:funnel}", "the row of the held-out half with all sources counts it as 1 sentence, 1 "
-         f"stated, {decided} field decided on a special case, {g('fields matched on a special case')} of them "
-         f"matching, {printed} fields decided as printed; the clean row does not count it", ""),
+         f"stated, {g('readings')} fields with a reading, {decided} field decided on a special case, "
+         f"{g('fields matched on a special case')} of them matching, and as printed not determined (n.d.); the clean "
+         "row does not count it", ""),
     ]
     out = ["% generated from benchmark/outside/ by `paper_numbers.py --write-table`; do not edit"]
     out += [f"{a} & {b} & {c} \\\\" + ("" if i == len(rows) - 1 else " \\addlinespace") for i, (a, b, c) in enumerate(rows)]
@@ -2779,7 +2922,25 @@ NUMBERS = {
     # the three blind sets together (abstract, conclusion)
     "blind.sentences": ("blind_totals", "sentences"),
     "blind.stated": ("blind_totals", "stated"),
-    "blind.decided": ("blind_totals", "fields decided at sentence level"),
+    "blind.special": ("blind_totals", "quantifier on record: fields decided on a special case"),
+    "blind.special.printed": ("blind_totals", "quantifier on record: of these decided as printed"),
+    "blind.special.readings": ("blind_totals", "quantifier on record: readings decided on a special case"),
+    "blind.special.vthree": ("blind_totals", "outside set 3: fields decided on a special case"),
+    "nd.fields": ("blind_totals", "not determined: fields"),
+    "nd.readings": ("blind_totals", "not determined: readings decided on a special case"),
+    "nd.heldout": ("blind_totals", "not determined: fields, held-out half (contaminated sources)"),
+    "nd.dev": ("blind_totals", "not determined: fields, development half"),
+    "nd.heldout.readings": ("blind_totals", "held-out half, all sources: readings decided on a special case"),
+    "nd.heldout.refuted": ("blind_totals", "held-out half, all sources: of these REFUTED"),
+    "funnel.vtwo.fields": ("blind_totals", "fields with a reading: outside set 2 (clean sources)"),
+    "funnel.vtwo.undecided": ("blind_totals", "outside set 2: fields with a reading that are neither decided nor a spec error"),
+    "policy.S": ("reading_policy", "items for which a reader wrote a full reading (S)"),
+    "policy.examples": ("reading_policy", "of these, items the policy prints as examples"),
+    "policy2.bar.items": ("reading_policy_round2", "bar subset items"),
+    "policy2.S": ("reading_policy_round2", "items for which a reader wrote a full reading (S)"),
+    "policy2.examples": ("reading_policy_round2", "of these, the examples of round 1"),
+    "policy2.newexamples": ("reading_policy_round2", "of these, examples the revised policy newly prints"),
+    "lean.pin.notaccepted": ("lean_current", lambda o: str(int(o["b2cafbe: theorems"]) - int(o["b2cafbe: accepted"]))),
     # the trust section: the mutation run, the zero-denominator table, the interval-rounding tests
     "mutation.commit": ("mutation", "commit"),
     "mutation.sites": ("mutation", "sites"),
@@ -2888,7 +3049,6 @@ NUMBERS = {
     "families.other": ("claim_families", "kinds of the other parts of the verifier"),
     "blind.unstated": ("blind_totals", "unstated"),
     "dev.fields.match": ("outside_dev", lambda o: str(int(o.get("score alone MATCH", 0)) + int(o.get("score with_hypotheses MATCH", 0)))),
-    "heldout.all.printed": ("blind_totals", "held-out half, all sources: fields decided as printed"),
     "printed.checker.blind": ("printed_statements", lambda o: str(len(o["REFUTED readings of A1, held-out half"].split("; ")) +
                                                                    int(o["REFUTED readings of A1, outside sets 2 and 3"]))),
     # where they come from
@@ -3027,6 +3187,7 @@ if __name__ == "__main__":
         PRINTED_FILE.write_text(_printed_statements_tex())
         PRINTED_HELDOUT_FILE.write_text(_printed_statements_tex(heldout=True))
         FUNNEL_TEX.write_text(_funnel_tex())
+        FARKAS_FILE.write_text(_farkas_identity_tex())
         LW_TV_TEX.write_text(_lw_tv_tex())
         RUSANOV_C1_TEX.write_text(_rusanov_c1_tex())
         RUSANOV_SHARP_TEX.write_text(_rusanov_sharp_tex())
