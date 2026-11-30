@@ -9,7 +9,7 @@ from physverify.schemes import claims
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = [ROOT / "README.md", *sorted((ROOT / "docs").glob("*.md"))]
 EXPECTED_DOCS = {"FAULTS.md", "benchmarks.md", "claim-kinds.md", "class-theorems.md", "derivations.md",
-                 "lean-certificates.md", "limiters.md", "reconstruction.md", "schemes.md", "systems.md", "theories.md",
+                 "lean-certificates.md", "limiters.md", "reconstruction.md", "schemes.md", "spec-format.md", "systems.md", "theories.md",
                  "variational.md", "TRUST.md"}
 
 
