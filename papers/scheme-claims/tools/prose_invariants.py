@@ -234,12 +234,16 @@ def _wordset(s: str) -> set:
 def _closest(sentence: str, sents: list) -> str:
     """The sentence of `sents` that shares the largest part of `sentence`'s words (ties: the closest text)."""
     w = _wordset(sentence)
-
-    def score(s):
-        return (len(w & _wordset(s[2])) / max(1, len(w)),
-                difflib.SequenceMatcher(None, sentence, s[2], autojunk=False).ratio())
-
-    return max(sents, key=score, default=(0, 0, ""))[2]
+    if not sents:
+        return ""
+    # the shared words decide; the text ratio only breaks ties, so it is computed for the tied sentences alone
+    # (the same answer as taking the maximum of the pair over all sentences, without a ratio per sentence)
+    shared = [len(w & _wordset(s[2])) / max(1, len(w)) for s in sents]
+    best = max(shared)
+    tied = [s for s, x in zip(sents, shared) if x == best]
+    if len(tied) == 1:
+        return tied[0][2]
+    return max(tied, key=lambda s: difflib.SequenceMatcher(None, sentence, s[2], autojunk=False).ratio())[2]
 
 
 def _occurrences(spans: list, name: str, token: str) -> list[int]:
