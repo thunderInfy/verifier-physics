@@ -64,9 +64,12 @@ PIN_KEYS = ("set", "label", "checker_commit", "lean_toolchain", "mathlib_rev", "
             "reader_brief", "frozen_files", "accept", "carry_rule", "spec_keys", "hashes_in", "void", "specs", "specs_repaired",
             "validation", "verdicts", "results")
 # every field of a session's manifest (`<file>.clean.json`) the runner reads. The first is required of every
-# manifest, the next two of a reader's; `brief_sha256` is checked when it is there; the rest is only printed
+# manifest, the next three of a reader's (each entry of `files` with `from`, `path`, `sha256`); the rest is only
+# printed. A manifest with the key OLD_SHAPE is refused
 MANIFEST_FIELDS = ("output_sha256", "files", "prompt_sha256", "brief_sha256", "model", "effort", "tool_calls",
                    "tool_calls_naming_outside_paths")
+OLD_SHAPE = "owner"
+FROM_MAIN = re.compile(r"main@([0-9a-f]{7,40}):(.+)")   # `from` of a file a reader's session was given
 READERS = ("r1", "r2")
 FIELDS = RV3.FIELDS                                  # alone, with_hypotheses
 VERIFIED, REFUTED, SPEC_ERROR, UNKNOWN = RV3.VERIFIED, RV3.REFUTED, RV3.SPEC_ERROR, RV3.UNKNOWN
@@ -97,6 +100,11 @@ WITH, CFL_WITH = "with_hypotheses", "cfl_with_hypotheses"
 # what a spec writer may note on an entry with a spec. The runner counts them; the first also binds a relation
 WRITER_NOTES = ("param_chosen_by_writer", "cfl_chosen_by_writer")
 NOTHING_PASSES = "incomparable"   # the params relation an entry with `param_chosen_by_writer` must record, in both fields
+# that note is admitted only where the reader's params value has the class the rule file gives to this value of
+# the schema (the sentence has no parameter); the class itself is read from the file, like every class. Under
+# any other class the writer has a relation that says what was fixed
+NO_PARAMS = "none"
+assert NO_PARAMS in schema.QUANTIFIER["params"]
 # the key sets of the two spec formats: a file generated from the tables of the two documents (`--spec-keys --write`)
 SPEC_KEYS_DOCS = {"schemes": "docs/spec-format.md", "reconstruction": "docs/reconstruction-spec-format.md"}
 SPEC_KEYS_ENTRIES = ("about", "kinds", "types", "top_level", "not_read", "variables")
@@ -403,11 +411,18 @@ def as_printed(rule: dict, claim: dict, entry: dict, verdict: str, where: str) -
 def rule_input_errors(rule: dict, bundle: dict, readings: dict) -> list[str]:
     """Every entry with a spec, looked up for both fields and both decisive verdicts BEFORE any checker runs: a
     missing row, a double row and a row marked as an input error are found here, with the item id. So is a spec
-    for a claim whose direction the rule file does not score."""
+    for a claim whose direction the rule file does not score, and the note `param_chosen_by_writer` on a claim
+    whose params value, as the READER recorded it, has another class in the rule file than the value NO_PARAMS."""
     claims = {(it["id"], i): c for it in readings["items"] for i, c in enumerate(it.get("claims", []))}
     errs = []
     for e in (x for x in bundle["entries"] if "spec" in x):
         c, where = claims[e["id"], e["claim"]], f"{e['id']} claim {e['claim']}"
+        cls, only = rule["classes"]["params"][c["quantifier"]["params"]], rule["classes"]["params"][NO_PARAMS]
+        if WRITER_NOTES[0] in e.get("notes", []) and cls != only:
+            errs.append(f"{where}: the note `{WRITER_NOTES[0]}` beside a claim whose params class, as the reader "
+                        f"recorded it, is `{cls}`: the note is admitted only for the class `{only}` (for "
+                        f"`{cls}` the spec fixes a parameter of the sentence, and the params relation says how; "
+                        f"`{NOTHING_PASSES}` would throw away a verdict that passes)")
         if c["direction"] not in rule["direction"]["scored"]:
             errs.append(f"{where}: a spec for a claim of direction `{c['direction']}`, which the rule file does not score")
             continue
@@ -528,19 +543,26 @@ def repair_errors(repaired, bundle: dict, bundle_sha: str, validation: dict, val
 
 def manifest_errors(root: Path, rel: str, what: str, files: dict | None = None, brief: str | None = None) -> list[str]:
     """The `<file>.clean.json` manifest of a sealed session: it is there, committed in the commit that added the
-    file, and the sha256 it records for the session's output is the file's. For a reader's (`files`, {path:
-    sha256}, and `brief`, the sha256 of the brief): the files it lists as given to the session are exactly those,
-    with those hashes; it records `prompt_sha256`; its `brief_sha256` is the brief's, or, when the manifest has
-    no such field, its `prompt_sha256` is. Only the fields of MANIFEST_FIELDS are read."""
+    file, the sha256 it records for the session's output is the file's, and it has no key `owner` (the old
+    shape). For a reader's (`files`, {path: sha256}, and `brief`, the sha256 of the brief): the files it lists as
+    given to the session are exactly those, with those hashes, each from main (`from` is `main@<commit>:<path>`,
+    the path being the entry's own under /work/) and all from one commit; it records `prompt_sha256`; its
+    `brief_sha256` is there and is the brief's. Beside `owner`, only the fields of MANIFEST_FIELDS are read."""
     man = root / (rel + ".clean.json")
     if not man.is_file() or at_head(root, rel + ".clean.json") is None:
         return [f"{what} {rel} has no committed manifest {rel}.clean.json"]
     try:
-        m = {k: v for k, v in json.loads(man.read_text()).items() if k in MANIFEST_FIELDS}
+        whole = json.loads(man.read_text())
+        m = {k: v for k, v in whole.items() if k in MANIFEST_FIELDS}
         given = {f["path"].removeprefix("/work/"): f["sha256"] for f in m.get("files", [])}
+        origin = [(f["path"].removeprefix("/work/"), FROM_MAIN.fullmatch(f["from"]) if isinstance(f.get("from"), str) else None,
+                   f.get("from")) for f in m.get("files", [])] if files is not None else []
     except (ValueError, KeyError, TypeError, AttributeError) as ex:
         return [f"{rel}.clean.json cannot be read as a manifest ({type(ex).__name__})"]
     errs = []
+    if OLD_SHAPE in whole:
+        errs.append(f"{what} {rel}: its manifest has the key `{OLD_SHAPE}` (the old shape of a manifest; a session's "
+                    "manifest names a team and no person)")
     if added(root, rel + ".clean.json") != added(root, rel):
         errs.append(f"{what} {rel}: its manifest was not committed in the same commit")
     if m.get("output_sha256") != sha_of(root, rel):
@@ -550,14 +572,29 @@ def manifest_errors(root: Path, rel: str, what: str, files: dict | None = None, 
             errs.append(f"{what} {rel}: the session was given {sorted(given)}, the allowed list is {sorted(files)}")
         errs += [f"{what} {rel}: the session's copy of {p} does not have the recorded sha256"
                  for p in sorted(set(given) & set(files)) if given[p] != files[p]]
+        errs += [f"{what} {rel}: the session's copy of {p} is from {src!r}: a reader is given files of main only, "
+                 f"each recorded as `main@<commit>:{p}`" for p, hit, src in origin if not hit or hit[2] != p]
+        if len({hit[1] for _, hit, _ in origin if hit}) > 1:
+            errs.append(f"{what} {rel}: the session's files are from more than one commit of main "
+                        f"({', '.join(sorted({hit[1] for _, hit, _ in origin if hit}))})")
         if not isinstance(m.get("prompt_sha256"), str):
             errs.append(f"{what} {rel}: its manifest records no prompt_sha256")
-        elif "brief_sha256" in m and m["brief_sha256"] != brief:
+        if "brief_sha256" not in m:
+            errs.append(f"{what} {rel}: its manifest records no brief_sha256")
+        elif m["brief_sha256"] != brief:
             errs.append(f"{what} {rel}: brief_sha256 of its manifest is not the recorded sha256 of the brief")
-        elif "brief_sha256" not in m and m["prompt_sha256"] != brief:
-            errs.append(f"{what} {rel}: the session's prompt does not have the recorded sha256 of the brief "
-                        "(and the manifest has no brief_sha256)")
     return errs
+
+
+def files_commit(root: Path, pin: dict, reader: str) -> str | None:
+    """The one commit of main a reader's manifest names for the files the session was given (`main@<commit>:` of
+    every entry of `files`; manifest_errors has refused anything else), or None."""
+    try:
+        files = read_json(root, pin["readers"][reader] + ".clean.json")["files"]
+        found = {FROM_MAIN.fullmatch(f["from"])[1] for f in files}
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return found.pop() if len(found) == 1 else None
 
 
 def checks(root: Path, set_dir: Path, pin: dict, stage: str, reader: str | None = None) -> dict:
@@ -1123,7 +1160,9 @@ def header(P: dict, pin: dict, job: dict) -> dict:
             "physverify_file": str(P["mod"]), "lean_store": pin["lean_store"],
             "lean_store_key": pin["lean_store_key"], "lean_store_carried": pin["lean_store_carried"],
             "lean_toolchain": pin["lean_toolchain"], "mathlib_rev": pin["mathlib_rev"],
-            "pin_sha256": job["pin_sha256"], "inputs": job["inputs"]}
+            "pin_sha256": job["pin_sha256"], "inputs": job["inputs"],
+            # the commit of main the reader's session was given its files from (its manifest's `files[].from`)
+            "reader_files_commit": job.get("files_commit")}
 
 
 def kinds_of(bundle: dict) -> dict:
@@ -1313,7 +1352,8 @@ def at_the_pin(root: Path, pin: dict, pin_sha: str, jobs: list[tuple[str, str, P
         for mode, reader, out in jobs:
             job = scratch / f"job-{mode}-{reader}.json"
             job.write_text(json.dumps({"mode": mode, "reader": reader, "pin": pin, "root": str(root), "out": str(out),
-                                       "pin_sha256": pin_sha, "inputs": input_hashes(root, pin, reader)}))
+                                       "pin_sha256": pin_sha, "inputs": input_hashes(root, pin, reader),
+                                       "files_commit": files_commit(root, pin, reader)}))
             t0 = time.time()
             p = subprocess.run([sys.executable, "-S", str(Path(__file__).resolve()), "--pin-run", str(wt), "--job", str(job)],
                                env=RV3.clean_env(wt), cwd="/tmp", capture_output=True, text=True)
@@ -1567,11 +1607,12 @@ def render(root: Path, set_dir: Path, c: dict | None = None) -> str:
         L += [""]
     m = c["manifests"]
     L += ["## Sessions and pin", ""]
-    L += RV3._table(["reader", "readings sha256", "prompt sha256", "model", "effort", "tool calls",
-                     "naming a path outside the folder"],
-                    [[r, f"`{m[r].get('output_sha256')}`", f"`{m[r].get('prompt_sha256')}`", m[r].get("model"),
-                      m[r].get("effort"), m[r].get("tool_calls"), m[r].get("tool_calls_naming_outside_paths")]
-                     for r in READERS])
+    L += RV3._table(["reader", "readings sha256", "prompt sha256", "files given, from main at", "model", "effort",
+                     "tool calls", "naming a path outside the folder"],
+                    [[r, f"`{m[r].get('output_sha256')}`", f"`{m[r].get('prompt_sha256')}`",
+                      f"`{c['readers'][r]['v'].get('reader_files_commit')}`" if r in c["readers"] else "",
+                      m[r].get("model"), m[r].get("effort"), m[r].get("tool_calls"),
+                      m[r].get("tool_calls_naming_outside_paths")] for r in READERS])
     same = len({(m[r].get("model"), m[r].get("effort")) for r in READERS}) == 1
     L += ["", f"Same model and settings in both sessions: {'yes' if same else 'NO'}.", ""]
     L += RV3._table(["checker commit", "Lean toolchain", "Mathlib rev", "Lean store", "store key", "timeout", "seed"],

@@ -82,15 +82,24 @@ not accept: the frozen validator must report no error against the ids of the vie
 the frozen policy's. The length report and the gap list of that script are not part of the result and are not
 looked at here.
 
-**The manifest.** Beside the file, added in the same commit: `<file>.clean.json`. The runner reads these fields
-and no other (one tuple, `MANIFEST_FIELDS`, at the top of the program):
+**The manifest.** Beside the file, added in the same commit: `<file>.clean.json`. A sealed session commits it
+in this shape: `output_sha256`, `team` (a team, never a person), `brief_sha256` (the sha256 of the brief file as
+written) beside `prompt_sha256` (the prompt wraps the brief), `session_log` as a bare file name, `model`,
+`effort`, and `files`, a list of `{from, path, sha256}` with `path` = `/work/<path in the repository, directories
+kept>` and `from` = `main@<commit>:<path in the repository>` for a file taken from main, `local:<name>` for a
+file that is not from the repository. The runner reads these fields and no other (one tuple, `MANIFEST_FIELDS`,
+at the top of the program), and looks for the one key of the old shape:
 
 - `output_sha256`: must be the file's sha256 (every manifest: readings, bundles, repair bundles);
-- `files`: each with `path` (`/work/<path in the repository>`) and `sha256`; for a reader they must be exactly
-  `reader_files` with the recorded hashes;
-- `prompt_sha256`: a reader's manifest must record it, and the two readers of a set must record the SAME value;
-- `brief_sha256`: when a manifest has it, it must be the recorded sha256 of the brief. When a manifest does not
-  have it, `prompt_sha256` must be the brief's (the prompt is then the brief itself);
+- a key `owner` is an error in every manifest (the old shape, which named a person);
+- `files`, for a reader: the paths under `/work/` must be exactly `reader_files`, with the recorded hashes; every
+  `from` must be `main@<commit>:<p>` with `<p>` the entry's own path under `/work/` (a `local:` entry, another
+  path or no `from` is an error: a reader is given files of main only); and all entries must name ONE commit.
+  The runner writes that commit into the header of the reader's verdict file (`reader_files_commit`) and the
+  results page prints it;
+- `brief_sha256`: required of a reader's manifest, and it must be the recorded sha256 of the brief;
+- `prompt_sha256`: a reader's manifest must record it (a string), and the two readers of a set must record the
+  SAME value. It is not compared with the brief and does not stand in for `brief_sha256`;
 - `model`, `effort`, `tool_calls`, `tool_calls_naming_outside_paths`: printed on the results page, never
   required. A difference of model or settings between the two sessions is printed.
 
@@ -214,12 +223,18 @@ in the example are examples; the rule file in force lists the ones to use and sa
   `not_applicable`), by the table of policy rule 1.3, and by rule 1.4 if no row of it matches. Absent, or
   outside the vocabulary: the bundle is refused.
 - **`notes`** (optional): a list out of a closed tuple of the runner, `WRITER_NOTES`.
-  `param_chosen_by_writer`: the spec had to fix a parameter the sentence does not print (an `eps`, a speed) while
-  the reader's params class is `fixed` or `not_applicable`; then the params relation must be `incomparable` in
-  BOTH fields, so nothing passes, and any other params relation beside this note makes the runner refuse the
-  bundle. `cfl_chosen_by_writer`: the item prints no CFL bound and the writer chose the c of a range (0, c]. An
-  unknown note is refused. The runner counts the entries with each note, per reader, on the results page, and
-  does not otherwise interpret them (it does not check the reader's params class against the first note).
+  `param_chosen_by_writer`: the spec had to fix a parameter the sentence does not print (an `eps`, a speed) and
+  the READER's params class for the claim is `not_applicable` (the reader recorded `none`: the sentence has no
+  parameter). Then the params relation must be `incomparable` in BOTH fields, so nothing passes, and any other
+  params relation beside this note makes the runner refuse the bundle. The note is admitted for that class only:
+  where the reader's params class is `universal` or `existential` the sentence has a parameter, the writer
+  records what the spec does to it with a relation (`narrowed`, ...), and a refutation of a narrowed universal
+  passes; the note there is a bundle error that names the item, the claim and the class, since `incomparable`
+  would throw that verdict away. The runner reads the class from the rule file (the class it gives to the params
+  value `none`; no class is named in the program), so this one check is made when the rule file is there, with
+  the other lookups that precede a run. `cfl_chosen_by_writer`: the item prints no CFL bound and the writer chose
+  the c of a range (0, c]. An unknown note is refused. The runner counts the entries with each note, per reader,
+  on the results page.
 - **A condition that is not about cfl, params or data** (on the flux, the problem, a coefficient) is recorded on
   the `scheme` slot, which stands for the scheme together with its problem.
 - The polarity of a claim is not the spec writer's business: the spec states the PROPERTY, never its denial, and
@@ -341,8 +356,9 @@ Manifests and hashes:
 9. a readings file, a bundle or a repair bundle has no committed manifest, its manifest was not added in the same
    commit, or its sha256 is not `output_sha256`;
 10. the files a reader's manifest lists are not exactly `reader_files`, or one has another sha256 than the
-    recorded one; the manifest records no `prompt_sha256`; its `brief_sha256` is not the brief's, or it has none
-    and its `prompt_sha256` is not the brief's; the two readers' manifests record different `prompt_sha256`;
+    recorded one, or a `from` that is not `main@<commit>:<its own path>`, or the entries name more than one
+    commit; the manifest records no `prompt_sha256`; it records no `brief_sha256`, or one that is not the
+    brief's; the two readers' manifests record different `prompt_sha256`; any manifest has the key `owner`;
 11. a file of `reader_files`, the brief, a file of `frozen_files`, the acceptance script or the items file does
     not have its recorded sha256, or `hashes_in` has no block or no line for it;
 12. a readings file or a bundle has the bytes of a file in the `void` directory; a place has three voided
@@ -356,7 +372,8 @@ Content:
 16. a bundle that does not cover the claims with a candidate kind, or breaks a rule of the section above (among
     them: `cfl_with_hypotheses` absent or outside the schema's vocabulary of the cfl slot; a note that is not in
     `WRITER_NOTES`; a params relation other than `incomparable` beside `param_chosen_by_writer`);
-17. a claim for which layer B's `negated` and the reading's polarity disagree; an entry with a relation or a
+17. a claim for which layer B's `negated` and the reading's polarity disagree; the note `param_chosen_by_writer`
+    on a claim whose params class, as the reader recorded it, is not `not_applicable`; an entry with a relation or a
     `spec_cfl` value the rule file does not list; an entry for which the rule file has no single row, or a row marked as an input error, for either field and
     either decisive verdict; a spec for a claim of a direction the rule file does not score (the item id is named);
 18. a repaired spec whose first draft is valid, or that is no spec of the first draft; a repair or a validation

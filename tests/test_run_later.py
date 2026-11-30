@@ -491,6 +491,11 @@ def entry(i, c, kind, spec=None, reason=None, alone=None, with_hypotheses=None, 
 
 
 def bundle(root: Path, reader: str = "r1") -> dict:
+    return {"reader": reader, "readings_sha256": sha((root / f"{SET}/readings_{reader}.json").read_bytes()),
+            "entries": _entries(reader), "specs": copy.deepcopy(SPECS)}
+
+
+def _entries(reader: str) -> list:
     entries = [entry(A, 0, TVD_CLASS, "class"),
                entry(B, 0, STABLE, "upwind", alone=rel(cfl="narrowed"), notes=["cfl_chosen_by_writer"]),
                # the writer fixed the speed a = 1, which the sentence does not print: nothing passes on params
@@ -505,8 +510,7 @@ def bundle(root: Path, reader: str = "r1") -> dict:
                entry(H, 0, ORDER, "weno3", cfl="not_applicable")]
     if reader == "r2":                                           # the second reader gave B one claim
         entries = [e for e in entries if (e["id"], e["claim"]) != (B, 1)]
-    return {"reader": reader, "readings_sha256": sha((root / f"{SET}/readings_{reader}.json").read_bytes()),
-            "entries": entries, "specs": copy.deepcopy(SPECS)}
+    return entries
 
 
 # ---------------------------------------------------------------- a synthetic repository
@@ -590,13 +594,18 @@ def new_repo(root: Path, with_rule: bool = True, with_keys: bool = True, **pin_o
 
 
 def deliver(root: Path, rel_: str, value, reader_session: bool = False, **over) -> None:
-    """A sealed session's output with its manifest, in one commit."""
+    """A sealed session's output with its manifest, in one commit. The manifest has the shape a sealed session
+    commits: a team and no person, the hash of the brief beside that of the prompt, the log as a bare file name,
+    and for a reader each file with where it came from (`main@<commit>:<path>`, the commit of the set here)."""
     put(root, rel_, value)
-    m = {"output_sha256": sha((root / rel_).read_bytes()), "model": "m", "effort": "e", "tool_calls": 3,
-         "tool_calls_naming_outside_paths": 0, "files": []}
+    m = {"output_sha256": sha((root / rel_).read_bytes()), "team": "t", "session_log": "session.jsonl", "model": "m",
+         "effort": "e", "files": []}
     if reader_session:
-        m["files"] = [{"from": "main", "path": "/work/" + p, "sha256": sha((root / p).read_bytes())} for p in READER_FILES]
-        m["prompt_sha256"] = sha((root / SET / "brief.md").read_bytes())
+        at = sh(root, "rev-list", "--max-parents=0", "HEAD")
+        m["files"] = [{"from": f"main@{at}:{p}", "path": "/work/" + p, "sha256": sha((root / p).read_bytes())}
+                      for p in READER_FILES]
+        m["brief_sha256"] = sha((root / SET / "brief.md").read_bytes())
+        m["prompt_sha256"] = sha(b"a prompt that wraps the brief")
     put(root, rel_ + ".clean.json", {**m, **over})
     commit(root, f"delivered {Path(rel_).name}")
 
@@ -733,37 +742,63 @@ def test_refuses_a_reading_edited_after_delivery(tmp_path):
 
 
 @pytest.mark.parametrize("change, message", [
-    (lambda m: m["files"].append({"path": "/work/benchmark/reading_layer_b.py", "sha256": "0" * 64}),
+    (lambda m: m["files"].append({"from": m["files"][0]["from"].split(":")[0] + ":benchmark/reading_layer_b.py",
+                                  "path": "/work/benchmark/reading_layer_b.py", "sha256": "0" * 64}),
      "the session was given .*reading_layer_b.py.*the allowed list is"),
     (lambda m: m["files"].pop(), "the allowed list is"),
     (lambda m: m["files"][0].update(sha256="0" * 64), "READING_POLICY.md does not have the recorded sha256"),
-    (lambda m: m.update(prompt_sha256="0" * 64), "prompt does not have the recorded sha256 of the brief"),
     (lambda m: m.pop("prompt_sha256"), "its manifest records no prompt_sha256"),
+    (lambda m: m.update(prompt_sha256=None), "its manifest records no prompt_sha256"),
+    # (a) the brief is checked by `brief_sha256`, which is required; `prompt_sha256` does not stand in for it
     (lambda m: m.update(brief_sha256="0" * 64), "brief_sha256 of its manifest is not the recorded sha256 of the brief"),
+    (lambda m: m.pop("brief_sha256"), "its manifest records no brief_sha256"),
+    (lambda m: m.update(prompt_sha256=m.pop("brief_sha256")), "its manifest records no brief_sha256"),
+    # (b) every file from main, under its own path, and all from one commit
+    (lambda m: m["files"][0].update({"from": "local:READING_POLICY.md"}),
+     "copy of benchmark/READING_POLICY.md is from 'local:READING_POLICY.md': a reader is given files of main only"),
+    (lambda m: m["files"][0].update({"from": "main"}), "is from 'main': a reader is given files of main only"),
+    (lambda m: m["files"][0].pop("from"), "is from None: a reader is given files of main only"),
+    (lambda m: m["files"][0].update({"from": m["files"][1]["from"]}),
+     "copy of benchmark/READING_POLICY.md is from 'main@[0-9a-f]{40}:benchmark/reading_schema.py'"),
+    (lambda m: m["files"][0].update({"from": "main@" + "0" * 40 + ":benchmark/READING_POLICY.md"}),
+     "the session's files are from more than one commit of main"),
+    # (c) the old shape
+    (lambda m: m.update(owner="someone"), "its manifest has the key `owner`"),
 ])
-def test_refuses_a_session_given_anything_but_the_allowed_files(tmp_path, change, message):
+def test_refuses_a_reader_manifest_that_is_not_of_the_shape_or_not_of_the_allowed_files(tmp_path, change, message):
     root = with_readings(tmp_path / "r")
     edit_manifest(root, f"{SET}/readings_r1.json", change)
     with pytest.raises(L.Refusal, match=message):
         check(root)
 
 
-def test_the_brief_is_checked_by_brief_sha256_when_a_manifest_has_it_and_the_two_prompts_must_be_equal(tmp_path):
-    """The manifest's format is about to change: with `brief_sha256` the prompt is no longer the brief alone, and
-    fields the runner does not read (`owner`, `team`, a log name) are not required and not looked at."""
-    brief = sha(b"a prompt that wraps the brief")
-    root = new_repo(tmp_path / "r")
-    new = dict(brief_sha256=sha(b"Read the items.\n"), prompt_sha256=brief, team="t", session_log="a.jsonl")
-    deliver(root, f"{SET}/readings_r1.json", readings(), reader_session=True, **new)
-    deliver(root, f"{SET}/readings_r2.json", readings(second=True), reader_session=True, **new)
+def test_a_manifest_of_exactly_the_shape_a_sealed_session_commits_passes(tmp_path):
+    """The shape: `team` (no `owner`, no name), `brief_sha256` beside `prompt_sha256`, `session_log` as a bare file
+    name, `model`, `effort`, and `files` as a list of {from, path, sha256} with path `/work/<repository path>` and
+    from `main@<commit>:<repository path>`. The prompt wraps the brief, so the two hashes differ; the two readers
+    must record the same prompt."""
+    root = with_readings(tmp_path / "r")
+    m = json.loads((root / f"{SET}/readings_r1.json.clean.json").read_text())
+    assert set(m) == {"output_sha256", "team", "brief_sha256", "prompt_sha256", "session_log", "model", "effort", "files"}
+    assert m["brief_sha256"] == sha(b"Read the items.\n") != m["prompt_sha256"] and "/" not in m["session_log"]
+    at = sh(root, "rev-list", "--max-parents=0", "HEAD")
+    assert m["files"] == [{"from": f"main@{at}:{p}", "path": f"/work/{p}", "sha256": sha((root / p).read_bytes())}
+                          for p in READER_FILES]
     assert set(check(root)["readings"]) == {"r1", "r2"}
+    assert L.files_commit(root, pin_of(root), "r1") == at == L.files_commit(root, pin_of(root), "r2")
     root = new_repo(tmp_path / "s")
-    deliver(root, f"{SET}/readings_r1.json", readings(), reader_session=True, **new)
-    deliver(root, f"{SET}/readings_r2.json", readings(second=True), reader_session=True,
-            **{**new, "prompt_sha256": "1" * 64})
+    deliver(root, f"{SET}/readings_r1.json", readings(), reader_session=True)
+    deliver(root, f"{SET}/readings_r2.json", readings(second=True), reader_session=True, prompt_sha256="1" * 64)
     with pytest.raises(L.Refusal, match="the manifests of the two readers do not record the same prompt_sha256"):
         check(root)
-    assert "owner" not in L.MANIFEST_FIELDS and "brief_sha256" in L.MANIFEST_FIELDS
+    assert "owner" not in L.MANIFEST_FIELDS and "brief_sha256" in L.MANIFEST_FIELDS and L.OLD_SHAPE == "owner"
+
+
+def test_a_manifest_of_the_old_shape_is_refused_for_a_bundle_too(tmp_path):
+    root = with_specs(tmp_path / "r", both=False)
+    edit_manifest(root, f"{SET}/specs_r1.json", lambda m: m.update(owner="someone"))
+    with pytest.raises(L.Refusal, match="reader r1: the specs bundle .* its manifest has the key `owner`"):
+        check(root)
 
 
 def test_refuses_a_file_a_reader_was_shown_that_changed(tmp_path):
@@ -984,6 +1019,54 @@ def test_refuses_a_bundle_that_breaks_a_rule_of_the_bundle(tmp_path, change, mes
         check(with_specs(tmp_path / "r", change, both=False))
 
 
+def _with_params(value: str) -> dict:
+    """The readings of r1 with the params slot of the claim that carries the note `param_chosen_by_writer`."""
+    r1 = readings()
+    r1["items"][1]["claims"][1]["quantifier"]["params"] = value
+    return r1
+
+
+def test_the_note_param_chosen_by_writer_is_admitted_where_the_readers_params_class_is_not_applicable(tmp_path):
+    """The reader recorded `none` (class not_applicable in the rule file): the sentence has no parameter, the
+    writer fixed one, the relation is `incomparable` in both fields and the bundle passes."""
+    root = with_specs(tmp_path / "r", both=False)
+    got = check(root)
+    e = next(e for e in got["bundles"]["r1"]["entries"] if (e["id"], e["claim"]) == (B, 1))
+    c = got["readings"]["r1"]["items"][1]["claims"][1]
+    assert "param_chosen_by_writer" in e["notes"] and c["quantifier"]["params"] == L.NO_PARAMS
+    assert got["rule"]["classes"]["params"][L.NO_PARAMS] == "not_applicable"
+    # the rule file on main gives that class to this value and to no other params value
+    real = json.loads((BENCH / "later_readings" / "carry_rule.json").read_text())["classes"]["params"]
+    assert [v for v, cls in real.items() if cls == real[L.NO_PARAMS]] == [L.NO_PARAMS] and real[L.NO_PARAMS] == "not_applicable"
+    assert L.rule_input_errors(got["rule"], got["bundles"]["r1"], got["readings"]["r1"]) == []
+
+
+@pytest.mark.parametrize("value, cls", [("universal", "universal"), ("listed", "universal"), ("existential", "existential")])
+def test_the_note_param_chosen_by_writer_is_a_bundle_error_where_the_readers_params_class_is_universal_or_existential(
+        tmp_path, value, cls):
+    """There the spec fixes a parameter of the sentence and a relation says how (a narrowed universal that is
+    refuted passes): `incomparable` under the note would throw that verdict away. The message names the item,
+    the claim and the class; the rule that the note needs `incomparable` in both fields is unchanged."""
+    r1 = _with_params(value)
+    assert L.rule_input_errors(rule(), bundle_for(r1), r1) == [
+        f"{B} claim 1: the note `param_chosen_by_writer` beside a claim whose params class, as the reader recorded it, "
+        f"is `{cls}`: the note is admitted only for the class `not_applicable` (for `{cls}` the spec fixes a parameter "
+        "of the sentence, and the params relation says how; `incomparable` would throw away a verdict that passes)"]
+    with pytest.raises(L.Refusal, match=f"reader r1: the specs bundle: {B} claim 1: the note `param_chosen_by_writer` "
+                                        f"beside a claim whose params class, as the reader recorded it, is `{cls}`"):
+        check(with_specs(tmp_path / "r", both=False, r1=r1))
+    # without the note the same entry is no error of this rule
+    b = bundle_for(r1)
+    b["entries"][2]["notes"] = ["cfl_chosen_by_writer"]
+    assert not [m for m in L.rule_input_errors(rule(), b, r1) if "the note" in m]
+
+
+def bundle_for(r1: dict) -> dict:
+    """The bundle of reader r1 as `bundle` builds it, without a repository (its readings hash is not looked at by
+    the lookup of the rule file)."""
+    return {"reader": "r1", "readings_sha256": "", "entries": [e for e in _entries("r1")], "specs": copy.deepcopy(SPECS)}
+
+
 def test_refuses_a_run_before_the_validation_file_is_committed(tmp_path):
     with pytest.raises(L.Refusal, match="no committed validation file"):
         check(with_specs(tmp_path / "r"), "run")
@@ -1096,6 +1179,12 @@ def test_the_run_came_from_the_pin_and_from_nowhere_else(scored):
     assert v["lean_store_key"] == "b89134dffe34" and v["timeout"] is None
     assert v["inputs"]["carry_rule"] == sha((scored["root"] / RULE).read_bytes())
     assert v["inputs"]["spec_keys"] == sha(REAL_KEYS.read_bytes()) and "unruled" not in v
+    # the commit of main the reader's session was given its files from, out of its manifest, is in the header
+    root = scored["root"]
+    at = sh(root, "rev-list", "--max-parents=0", "HEAD")
+    assert v["reader_files_commit"] == at == scored["v2"]["reader_files_commit"] == L.files_commit(root, pin_of(root), "r1")
+    assert f"| r1 | `{v['inputs']['readings']}` | `{sha(b'a prompt that wraps the brief')}` | `{at}` | m | e |" in (
+        root / SET / "RESULTS.md").read_text()
 
 
 def test_claim_verdicts_come_from_the_lookup_and_from_nothing_else(scored):
