@@ -156,7 +156,7 @@ def test_numbers_check_recomputes_when_an_input_changes(tmp_path):
     # every function that reads benchmark/outside/ (outside_v4 reads only its own directory's freeze record)
     # (nor do the trust section's functions, which read benchmark/mutation, benchmark/policy_dev and two test files)
     elsewhere = {"bench_counts", "bench_lean_labels", "outside_v4", "mutation", "zero_denominator_table", "iv_rounding",
-                 "reading_policy"}
+                 "reading_policy", "reading_policy_round2"}
     assert set(stale) == set(copy.READS) - elsewhere | copy.ALWAYS == set(ran)
     assert differ == {"heldout.pin": (_out("outside_heldout")["pin"], "0000000")}
     edited = text.replace("\\pnset{bench.wrong}{0}", "\\pnset{bench.wrong}{1}")
@@ -317,6 +317,73 @@ def test_rusanov_c1_mechanism():
     assert rv and set(rv) <= set(_rn_keys()), rv
 
 
+def test_rusanov_c1_figure_is_the_parabola_of_the_specs_update():
+    """The slope figure (rusanov_c1_figure.tex): H against u_i on the whole sign cell and on the interval about
+    the checker's pair, neighbours and lam as in the witness. In exact Fractions, at every one of the 96 samples of
+    either panel: (a) the spec's update equals H(u0) + d (u - u0) - lam (u - u0)^2 / 2, a parabola and not a line;
+    (b) the state stays in the sign cell u_{i-1} >= u >= u_{i+1} >= 0 and in the CFL box lam |u| <= 1; (c) the two
+    plotted points are the witness's; (d) the found state is right of the top; (e) the tangent's slope is the key
+    rusanov.c1.partial. The four values of the left panel are computed, not typed (an outside reader got the same
+    four with an implementation of their own). The range statement of the text (H falls for every u_i of the cell
+    above the top, for these neighbours and this lam) is derived in the generator from the cell's polynomial, whose
+    second derivative in u_i is -lam: a derivation, not a verdict of the checker."""
+    from fractions import Fraction as F
+    pn = _paper_numbers()
+    t = _out("rusanov_c1_mechanism")
+    um1, u0, up1 = map(F, t["state"].split(", "))
+    lam, d, h0, h1, u1 = F(t["lam"]), F(t["dH/du_i at the state"]), F(t["H before"]), F(t["H after"]), F(t["raised u_i"])
+    top = F(t["top u_i"])
+    assert (t["top u_i"], t["H at the top"]) == ("21/40", "1361/1600") and top == u0 + d / lam
+    assert (t["H at the left end u_i = u_{i+1}"], t["H at the right end u_i = u_{i-1}"]) == ("1161/1600", "1199/1600")
+    assert up1 < top < u0 < u1 < um1                                                     # (d)
+    lo, hi = u0 + pn.C1_WINDOW[0], u0 + pn.C1_WINDOW[1]
+    assert (lo, hi) == (u0 - F(1, 200), u0 + F(3, 200)) and up1 < lo and hi < um1
+    for a, b in ((up1, um1), (lo, hi)):
+        pts = pn._rusanov_c1_samples(a, b)
+        assert len(pts) == 96 and (pts[0][0], pts[-1][0]) == (a, b)
+        assert len({y[0] - x[0] for x, y in zip(pts, pts[1:])}) == 1                     # evenly spaced
+        for u, h in pts:
+            assert h == h0 + d * (u - u0) - lam * (u - u0) ** 2 / 2, u                   # (a)
+            assert um1 >= u >= up1 >= 0 and lam * max(abs(um1), abs(u), abs(up1)) <= 1   # (b)
+    chord = (h1 - h0) / (u1 - u0)
+    assert chord != d and pn._rusanov_c1_samples(u0, u1, 2) == [(u0, h0), (u1, h1)]      # (c); the chord is not the tangent
+    assert pn._rusanov_c1_samples(top, top + F(1, 100), 2)[0][1] == F(t["H at the top"])
+    assert pn._value("rusanov.c1.partial", t) == f"${d}$" and pn.NUMBERS["rusanov.c1.partial"][1] == "dH/du_i at the state"  # (e)
+    # the derivation behind the range statement
+    assert t["d2H/du_i^2 on the cell"] == "-lam"
+    assert t["the segment u_i in [u_{i+1}, u_{i-1}] lies in the state's sign cell"] == "True"
+    assert t["derived: dH/du_i < 0 for every u_i in (top, u_{i-1}]"] == "True"
+    right = [h for u, h in pn._rusanov_c1_samples(top, um1)]
+    assert all(x > y for x, y in zip(right, right[1:]))                 # and H does fall at the samples right of the top
+    tex = (PAPER / "rusanov_c1_figure.tex").read_text()
+    assert tex.count("plot coordinates") == 2 and "dashed" in tex and "magnified" not in tex
+    for q in ("21}{40", "1361}{1600", "1161}{1600", "1199}{1600", "-\\tfrac{17}{40}", "raises $H$", "lowers $H$"):
+        assert q in tex, q
+    main = " ".join(_tex_sources()["main.tex"].split())
+    assert "a derivation in the paper's generator, not a checker verdict" in main
+    assert "the checker certified the pair only, and other neighbours move the top" in main
+
+
+def test_rounding_fault_figure_is_what_the_library_returns():
+    """The number line of the rounding fault (iv_fault_figure.tex) is generated from what mpmath returns for
+    exp(2^-63) at 64 bits: lower endpoint = upper endpoint = 1 + 2^-63, one fat tick. The bound on the distance to
+    the true value is the one the text prints, x^2/2 = 2^-127 (the series of exp has positive terms); the figure
+    adds no measured number. The caption says: not to scale, the library before our padding."""
+    pn = _paper_numbers()
+    t = pn.iv_fault_point()
+    assert t == {"x": "2^-63", "precision (bits)": "64", "lower endpoint": "1 + x", "upper endpoint": "1 + x",
+                 "the true value exceeds the upper endpoint by more than x^2/2": "2^-127"}
+    fig = (PAPER / "iv_fault_figure.tex").read_text()
+    assert fig == pn._iv_fault_tex(t), HINT
+    assert fig.count("line width=3pt") == 1 and fig.count("circle") == 1 and fig.count("<->") == 1
+    assert "more than $2^{-127}$" in fig and "1 + 2^{-63}" in fig and len(fig.splitlines()) <= 15
+    assert re.findall(r"(?<![\d.(,{^-])\d{3,}", fig) == []              # no number beyond the two exponents
+    tex = " ".join(_tex_sources()["main.tex"].split())
+    cap = tex[tex.index("\\input{iv_fault_figure.tex}"):tex.index("\\label{fig:ivfault}")]
+    assert "not to scale" in cap and "before our padding" in cap
+    assert "the true value lies above it by more than $2^{-127}$" in tex
+
+
 def test_v4_is_frozen_and_neither_read_nor_scored():
     """The fourth outside set, as the outlook describes it: its freeze record is final, with 84 sentences from 10
     sources, and the repository holds no reading, spec, verdict or result file for it. Only FROZEN.md and the
@@ -446,9 +513,11 @@ def test_generated_tables_match_their_sources():
     assert (PAPER / "rusanov_c1_figure.tex").read_text() == pn._rusanov_c1_tex(_out("rusanov_c1_mechanism")), hint
     assert (PAPER / "rusanov_sharp_figure.tex").read_text() == pn._rusanov_sharp_tex(
         _out("rusanov_bounds"), _out("rusanov_sharp_family")), hint
+    assert (PAPER / "iv_fault_figure.tex").read_text() == pn._iv_fault_tex(), hint
     tex = (PAPER / "main.tex").read_text()
     for name in ("bench_table", "bench_counts_table", "lean_measured_table", "outside_property_table",
-                 "v2_topic_table", "funnel_figure", "lw_tv_figure", "rusanov_c1_figure", "rusanov_sharp_figure"):
+                 "v2_topic_table", "funnel_figure", "lw_tv_figure", "rusanov_c1_figure", "rusanov_sharp_figure",
+                 "iv_fault_figure"):
         assert "\\input{" + name + ".tex}" in tex
 
 
@@ -519,19 +588,30 @@ def _v3_section() -> str:
     return tex[a:min(tex.index("\\section{", a), tex.index("\\subsection{", a + 1))]    # up to the next (sub)section
 
 
+def _v3_appendix() -> str:
+    """The appendix section that holds what the density pass moved out of the subsection (protocol, the stated
+    readings, the confound, the breaches of blindness, the readers)."""
+    tex = _tex_sources()["main.tex"]
+    a = tex.index("\\label{app:v3}")
+    assert tex.index("\\appendix") < a
+    return tex[a:tex.index("\\section{", a)]
+
+
 def test_v3_section_prints_no_literal_digit():
-    """The no-typed-number rule, extended to the third benchmark's subsection: outside \\rn{KEY}, code spans,
-    references and markers it holds no digit at all, so every count, fraction and commit hash in it is generated
-    (the older sections still have typed digits in formulas, item names and dates)."""
-    text = _v3_section()
-    assert text.count("\\rn{") > 40
-    for pat in (r"\\rn\{[^}]*\}", r"\\(?:code|ref|label|repro)\{[^{}]*\}"):
-        text = re.sub(pat, "", text)
-    assert "\\code{" not in text and "\\rn{" not in text
-    text = re.sub(r"\bA[12]\b", "", text)                    # the two readers' names, as in the other sections
-    text = re.sub(r"\boutside sets? [123](?: and [123])?\b", "", text, flags=re.I)     # the sets' fixed names (tab:names)
-    bad =[text[max(0, m.start() - 40):m.end() + 20] for m in re.finditer(r"\d", text)]
-    assert not bad, bad
+    """The no-typed-number rule, extended to the third benchmark's subsection and, since the density pass moved
+    most of its text there, to its appendix section: outside \\rn{KEY}, code spans, references and markers neither
+    holds a digit at all, so every count, fraction and commit hash in them is generated (the older sections still
+    have typed digits in formulas, item names and dates)."""
+    both = (_v3_section(), _v3_appendix())
+    assert both[0].count("\\rn{") > 25 and sum(t.count("\\rn{") for t in both) > 40
+    for text in both:
+        for pat in (r"\\rn\{[^}]*\}", r"\\(?:code|ref|label|repro)\{[^{}]*\}"):
+            text = re.sub(pat, "", text)
+        assert "\\code{" not in text and "\\rn{" not in text
+        text = re.sub(r"\bA[12]\b", "", text)                    # the two readers' names, as in the other sections
+        text = re.sub(r"\boutside sets? [123](?: and [123])?\b", "", text, flags=re.I)     # the sets' fixed names (tab:names)
+        bad = [text[max(0, m.start() - 40):m.end() + 20] for m in re.finditer(r"\d", text)]
+        assert not bad, bad
 
 
 def test_v3_protocol_order():
@@ -754,11 +834,19 @@ def test_hartens_lemma_is_formalised_and_four_premises_are_not():
         assert "\\code{" + name + "}" in tex, name
 
 
+def _policy_section() -> str:
+    tex = _tex_sources()["main.tex"]
+    a = tex.index("\\label{sec:policy}")
+    return " ".join(tex[a:min(tex.index("\\section{", a), tex.index("\\subsection{", a))].split())
+
+
 def test_reading_policy_round_one_failed_its_bar():
     """Section sec:policy, round 1 of the reading-policy measurement, as benchmark/policy_dev/agreement.json has
     it: the bar (full-form agreement at least 80% on the bar subset, both kappas at least 0.7) was not met on
     full-form agreement (133 of 219, 60.7%) and met on the kappas (0.914, 0.847), so the result is FAILED. The
-    paper says so in words, prints the bar before the measurement, and reports no number of round 2."""
+    paper says so in words and prints the bar before the measurement. (Until the density pass the section also
+    said that it reported no number of round 2; that sentence went when round 2 was scored and reported, see
+    test_reading_policy_round_two_prints_its_count_and_its_four_limits.)"""
     t = _out("reading_policy")
     assert (t["full-form agreement: items"], t["bar subset items"], t["full-form agreement (%)"]) == ("133", "219", "60.7")
     assert (t["kappa property"], t["kappa class_family"], t["result"], t["items"]) == ("0.914", "0.847", "FAILED", "271")
@@ -766,14 +854,62 @@ def test_reading_policy_round_one_failed_its_bar():
     assert float(t["full-form agreement (%)"]) < float(t["bar: full-form agreement at least (%)"])
     assert min(float(t["kappa property"]), float(t["kappa class_family"])) >= float(t["bar: kappa at least"])
     assert t["items with a field not delivered whole, each reader"] == "260"
-    tex = _tex_sources()["main.tex"]
-    a = tex.index("\\label{sec:policy}")
-    sec = tex[a:tex.index("\\section{", a)]
+    sec = _policy_section()
     assert sec.index("The bar was fixed in advance") < sec.index("\\rn{policy.agree}") < sec.index("the policy failed")
-    assert "not evidence that the policy would have passed" in " ".join(sec.split())
-    assert "reports no number from it" in " ".join(sec.split())
-    for other in ("score_round2", "round2", "261", "259"):       # nothing of round 2, and not its secondary endpoint
-        assert other not in sec, other
+    assert sec.index("the policy failed") < sec.index("\\paragraph{Round 2.}")
+    assert "not evidence that the policy would have passed" in sec
+    assert "prints only the first few hundred characters of a long field" in sec and "display commands" not in sec
+    assert "Cohen's kappa (agreement beyond what two readers would reach by chance" in sec
+
+
+def test_reading_policy_round_two_prints_its_count_and_its_four_limits():
+    """Round 2, as benchmark/policy_dev/round2.json has it (the record is pinned byte for byte by
+    tests/test_policy_dev_round2_record.py): PASSED with 167 of 208 items, kappas 0.950 and 0.945. The sentence
+    that says PASSED carries the count over its denominator, through one key whose value holds both; no key of the
+    round prints a percentage alone. The four facts without which the result misleads follow it, in order: the
+    count is the smallest that passes; one reader's second look at one item (arithmetic on that reader's own
+    description, never scored); the breach of prereg 9.3 told in 9.9; the confound of 9.6 (vii). Then the
+    disagreements by field, the secondary endpoint with the agreements on a miss, and the delivery check with its
+    label. The paper does not say that the policy works."""
+    pn = _paper_numbers()
+    t = _out("reading_policy_round2")
+    assert (t["result"], t["full-form agreement"], t["bar subset items"]) == ("PASSED", "167 of 208 items (80.3%)", "208")
+    assert (t["kappa property"], t["kappa class_family"]) == ("0.950", "0.945")
+    assert t["smallest count that meets the bar"] == "167" and t["the measured count is the smallest that meets the bar"] == "True"
+    assert (t["with one agreement fewer (arithmetic, never scored)"], t["with one agreement fewer the bar is"]) == ("166 of 208", "not met")
+    item = pn.ROUND2_ITEM
+    assert item == "zhang_shu_2010_maxprinciple:12" and t[f"{item}: in the bar subset, agreed"] == "True"
+    assert t[f"{item}: claims of b1, b2 as committed"] == "1, 1"
+    assert t[f"{item}: b2's gaps file says its first pass had a second claim, dropped on a second look"] == "True"
+    assert [t[f"disagreeing items, field {k}"] for k in ("hypotheses", "quantifier", "class_params", "alternative")] == ["25", "21", "16", "12"]
+    assert (t["disagreeing items"], t["disagreeing items, each other field"], t["other fields"]) == ("41", "7 to 11", "8")
+    assert (t["secondary: same entry"], t["secondary: agree on a miss"], t["secondary: agree on a kind"]) == ("258 of 280 claims (92.1%)", "229", "29")
+    assert t["delivery check, (item, field) pairs whole, each reader (from the notes; computed outside the repository)"] == "1355 of 1355"
+    # every printed value of the round that holds a percentage holds its count and denominator before it
+    values = {k: pn._value(k, t) for k, (fn, *_) in pn.NUMBERS.items() if fn == "reading_policy_round2"}
+    assert len(values) == 15
+    for k, v in values.items():
+        assert "%" not in v or re.fullmatch(r"\d+ of \d+ (items|claims) \(\d+\.\d\\%\)", v), (k, v)
+    assert values["policy2.agreement"] == "167 of 208 items (80.3\\%)"
+    sec = _policy_section()
+    r2 = sec[sec.index("\\paragraph{Round 2.}"):]
+    (passed,) = [x for x in re.split(r"(?<=[.)}])\s+(?=[A-Z])", r2) if "PASSED" in x]
+    assert "\\rn{policy2.agreement}" in passed and "\\rn{policy2.result}" in passed          # count and denominator, same sentence
+    assert "\\rn{policy.agree} of \\rn{policy.bar.items}" in passed                          # round 1 beside it
+    assert "\\rn{policy2.kappa.property}" in passed and "\\rn{policy2.kappa.family}" in passed
+    order = ["against the same bar", "PASSED", "It is the smallest count that passes", "\\code{zhang\\_shu\\_2010\\_maxprinciple:12}",
+             "the first version was never scored", "our breach of the preregistration", "section 9.9",
+             "changed the policy and the way the items were delivered at once", "is not attributed to the policy",
+             "\\rn{policy2.disagree}", "\\rn{policy2.dis.hypotheses}", "\\rn{policy2.secondary}", "\\rn{policy2.secondary.miss}",
+             "\\rn{policy2.delivery}", "computed outside the repository; not reproducible from it", "the policy is now frozen"]
+    at = [r2.index(x) for x in order]
+    assert at == sorted(at), [x for x, i, j in zip(order, at, sorted(at)) if i != j]
+    assert "arithmetic on that reader's own description in \\code{gaps\\_b2.md}" in r2
+    whole = " ".join(_tex_sources()["main.tex"].split())
+    for phrase in ("the policy works", "policy worked", "shows that the policy", "under way", "reports no number from it"):
+        assert phrase not in whole, phrase
+    notes = (ROOT / "benchmark" / "policy_dev" / "ROUND2_NOTES.md").read_text()
+    assert "693daff" in notes.splitlines()[-1] and notes.splitlines()[-1].startswith("Added 2026-11-29")
 
 
 def test_no_decision_in_the_blind_sets_is_empirical():

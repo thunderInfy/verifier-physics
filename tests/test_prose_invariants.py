@@ -21,7 +21,7 @@ def test_extractor_runs_on_the_paper():
     tex = (PAPER / "main.tex").read_text()
     got = P.extract(tex)
     assert list(got)[0] == "abstract" and {"sec:intro", "sec:trust", "sec:outside", "sec:v3", "sec:outlook",
-                                           "app:glossary"} <= set(got)
+                                           "app:glossary", "app:v3", "app:corrected", "app:trust"} <= set(got)
     assert all(set(v) == set(P.LISTS) for v in got.values())
     body = re.sub(r"(?<!\\)%.*", "", tex)
     body = body[body.index("\\begin{abstract}"):]
@@ -33,7 +33,8 @@ def test_extractor_runs_on_the_paper():
     # the section types no number: its only digits are those of the sets' fixed names (tab:names)
     names = re.findall(r"outside sets? ([123])(?: and ([123]))?", dict(P.sections(tex))["sec:v3"], re.I)
     assert sorted(got["sec:v3"]["numbers"]) == sorted(d for m in names for d in m if d)
-    assert "31f2218" in got["sec:corrected"]["hashes"]
+    # the density pass moved the record of each correction, with its commits, from the section to its appendix
+    assert "31f2218" in got["app:corrected"]["hashes"] and got["sec:corrected"]["hashes"] == []
     text, summary = P.compare(tex, tex)
     assert summary["differences"] == 0 and summary["identical"] == summary["lists"] == len(got) * len(P.LISTS)
 

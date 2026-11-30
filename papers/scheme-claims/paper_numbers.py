@@ -134,16 +134,56 @@ def _rusanov_sharp_tex(bounds: dict | None = None, family: dict | None = None) -
     return "\n".join(out + ["\\end{tikzpicture}"]) + "\n"
 
 
+def _rusanov_c1_cell(um1: Fraction, u0: Fraction, up1: Fraction, lam: Fraction):
+    """(H, atoms) of the sign cell of the spec's update that holds the state with every atom strictly positive:
+    on {atom >= 0} the update equals the polynomial H (checks.sign_cells, the split the monotonicity check uses)."""
+    at = {"um1": um1, "u0": u0, "up1": up1, "lam": lam}
+    cells = [(H, atoms) for H, atoms in checks.sign_cells(checks.update(load(S / "burgers-rusanov.json")))
+             if all(P.evaluate(x, at) > 0 for x in atoms)]
+    assert len(cells) == 1, "the state is not strictly inside exactly one sign cell"
+    return cells[0]
+
+
+def _rusanov_c1_samples(lo: Fraction, hi: Fraction, n: int = 96) -> list:
+    """n evenly spaced exact rationals u in [lo, hi] (both ends included) with the spec's own update H at
+    (u_{i-1}, u, u_{i+1}, lam) of the checker's witness at c = 1: the normal form of the update is evaluated, not
+    a closed form and not the cell's polynomial. The figure's curves are drawn through these points."""
+    w = _counterexample(checks.monotonicity(_with("burgers-rusanov", monotone_cfl="1")))
+    um1, _, up1 = map(Fraction, w["state"].split(", "))
+    H = P.from_expr(checks.update(load(S / "burgers-rusanov.json")))
+    us = [lo + (hi - lo) * Fraction(k, n - 1) for k in range(n)]
+    return [(u, P.evaluate(H, {"um1": um1, "u0": u, "up1": up1, "lam": Fraction(w["lam"])})) for u in us]
+
+
+C1_WINDOW = (Fraction(-1, 200), Fraction(3, 200))      # panel B of the figure: u_i from u0 - 1/200 to u0 + 3/200
+
+
 def rusanov_c1_mechanism() -> dict:
     """Why the checker's pair at c = 1 decreases. The state lies in the sign cell u_{i-1} >= u_i >= u_{i+1} >= 0,
     where alpha is u_{i-1} at the left face and u_i at the right one, so dH/du_i = 1 - w_i + w_{i+1}/2 - w_{i-1}/2
     (w = lam u) and H is quadratic in u_i with second derivative -lam. Everything is evaluated exactly from the
-    spec's own update (`_rusanov_du0`) and compared with the closed form and with the witness's two values of H."""
+    spec's own update (`_rusanov_du0`) and compared with the closed form and with the witness's two values of H.
+
+    For the figure: with the neighbours and lam held at the witness's values, H as a function of u_i on the whole
+    cell [u_{i+1}, u_{i-1}] is a parabola with its top at u* = u0 + d/lam (d = dH/du_i at the state). The top, H
+    there and H at both ends are the spec's update evaluated exactly. The sign of dH/du_i right of the top is
+    DERIVED here, not a verdict of the checker (which certified the pair only): on the cell the update is one
+    polynomial (checks.sign_cells), its second derivative in u_i is the polynomial -lam, its first derivative
+    vanishes at u*, so dH/du_i = -lam (u_i - u*) < 0 for every u_i in (u*, u_{i-1}]. Other neighbours move the top."""
     r = checks.monotonicity(_with("burgers-rusanov", monotone_cfl="1"))
     w = _counterexample(r)
     um1, u0, up1 = map(Fraction, w["state"].split(", "))
     lam, by = Fraction(w["lam"]), Fraction(w["by"])
     d = _rusanov_du0(um1, u0, up1, lam)
+    top = u0 + d / lam
+    cell, atoms = _rusanov_c1_cell(um1, u0, up1, lam)
+    at = lambda u: {"um1": um1, "u0": u, "up1": up1, "lam": lam}
+    d1, d2 = P.derivative(cell, "u0"), P.derivative(P.derivative(cell, "u0"), "u0")
+    whole = all(P.evaluate(x, at(u)) >= 0 for x in atoms for u in (up1, top, u0, u0 + by, um1))
+    (_, h_left), (_, h_right) = _rusanov_c1_samples(up1, um1, 2)
+    (_, h_top), _ = _rusanov_c1_samples(top, um1, 2)
+    falls = (whole and P.add(d2, P.var("lam")) == {} and P.evaluate(d1, at(top)) == 0 and lam > 0
+             and up1 < top < u0 <= um1)
     return {"state": w["state"], "lam": str(lam), "raised": w["raised"], "by": str(by), "raised u_i": str(u0 + by),
             "H before": w["H before"], "H after": w["H after"],
             "both states in the cell u_{i-1} >= u_i >= u_{i+1} >= 0": str(um1 >= u0 + by > u0 >= up1 >= 0),
@@ -152,48 +192,82 @@ def rusanov_c1_mechanism() -> dict:
             "H after - H before": str(Fraction(w["H after"]) - Fraction(w["H before"])),
             "dH/du_i * by - lam * by^2 / 2": str(d * by - lam * by * by / 2),
             "outflow through the right face, d/du_i": str(lam * (Fraction(3, 2) * u0 - up1 / 2)),
-            "inflow through the left face, d/du_i": str(lam * (u0 / 2 - um1 / 2))}
+            "inflow through the left face, d/du_i": str(lam * (u0 / 2 - um1 / 2)),
+            "top u_i": str(top), "H at the top": str(h_top),
+            "H at the left end u_i = u_{i+1}": str(h_left), "H at the right end u_i = u_{i-1}": str(h_right),
+            "d2H/du_i^2 on the cell": P.show(d2),
+            "the segment u_i in [u_{i+1}, u_{i-1}] lies in the state's sign cell": str(whole),
+            "derived: dH/du_i < 0 for every u_i in (top, u_{i-1}]": str(falls)}
 
 
 RUSANOV_C1_TEX = HERE / "rusanov_c1_figure.tex"
 
 
 def _rusanov_c1_tex(t: dict | None = None) -> str:
-    """Three TikZ panels for the checker's counterexample at c = 1: the three cell values before the step (full
-    scale), the top of the middle bar with u_i as found and raised, and the top of the bar of the new middle value
-    H for each. The last two panels share one magnification and their bars are cut off below. Every value is
-    printed from rusanov_c1_mechanism()."""
+    """Two TikZ panels for the checker's counterexample at c = 1: H as a function of u_i with the neighbours and
+    lam held at the witness's values. Left, the whole sign cell [u_{i+1}, u_{i-1}]: a parabola, its top, the found
+    state and a small rectangle that marks the right panel. Right, the interval C1_WINDOW about the state on its
+    own axes: the curve, the checker's two points, and the tangent at the found state (dashed). Each curve goes
+    through 96 exact samples of the spec's own update (`_rusanov_c1_samples`); floats appear only as coordinates."""
     t = t or rusanov_c1_mechanism()
     um1, u0, up1 = map(Fraction, t["state"].split(", "))
     u1, h0, h1 = Fraction(t["raised u_i"]), Fraction(t["H before"]), Fraction(t["H after"])
+    d, top, htop = Fraction(t["dH/du_i at the state"]), Fraction(t["top u_i"]), Fraction(t["H at the top"])
+    hl, hr = Fraction(t["H at the left end u_i = u_{i+1}"]), Fraction(t["H at the right end u_i = u_{i-1}"])
     frac = lambda q: f"$\\tfrac{{{q.numerator}}}{{{q.denominator}}}$"
     change = lambda q: f"${'+' if q > 0 else '-'}\\tfrac{{{abs(q.numerator)}}}{{{q.denominator}}}$"
-    S, W, Z = 2.6, 0.32, 150                       # cm per unit (full scale); half bar width (cm); cm per unit (tops)
-    top = S * 1.22
+    lo, hi = u0 + C1_WINDOW[0], u0 + C1_WINDOW[1]
+    A, B = _rusanov_c1_samples(up1, um1), _rusanov_c1_samples(lo, hi)
+    assert up1 < top < u0 < u1 < um1 and lo < u0 < u1 < hi
     out = ["% generated from the checker's witness by `paper_numbers.py --write-table`; do not edit",
-           "\\begin{tikzpicture}[x=1cm,y=1cm,font=\\footnotesize]",
-           "\\draw[black!40] (0.3,0) -- (3.7,0);",
-           f"\\node[anchor=south] at (2,{top:.3f}) {{\\small the three cells before the step}};"]
-    for x, v, name in ((1, um1, "$u_{i-1}$"), (2, u0, "$u_i$"), (3, up1, "$u_{i+1}$")):
-        out.append(f"\\fill[black!30] ({x - W:.3f},0) rectangle ({x + W:.3f},{S * float(v):.3f});")
-        out.append(f"\\node[anchor=south,font=\\scriptsize] at ({x},{S * float(v):.3f}) {{{frac(v)}}};")
-        out.append(f"\\node[anchor=north,black!60] at ({x},-0.08) {{{name}}};")
-    for x0, title, a, b in ((5.6, "$u_i^n$ before the step", u0, u1), (10.6, "$u_i^{n+1} = H$ after the step", h0, h1)):
-        base = min(a, b) - Fraction(1, 200)        # the bars are cut off here
-        ya, yb = (float((v - base) * Z) for v in (a, b))
-        out.append(f"\\begin{{scope}}[shift={{({x0},0)}}]")
-        out.append(f"\\node[anchor=south,align=center] at (1.35,{top - 0.42:.3f}) "
-                   f"{{\\small {title}\\\\[-1pt]{{\\scriptsize top of the bar, magnified}}}};")
-        for x, y, shade, v in ((0.6, ya, 30, a), (2.1, yb, 75, b)):
-            out.append(f"\\fill[black!{shade}] ({x - W:.3f},0.12) rectangle ({x + W:.3f},{y:.3f});")
-            out.append(f"\\fill[black!{shade}] ({x - W:.3f},-0.02) rectangle ({x + W:.3f},0.06);")
-            out.append(f"\\node[anchor=south,font=\\scriptsize] at ({x},{y:.3f}) {{{frac(v)}}};")
-        out.append(f"\\draw[dashed,black!50] (0.2,{ya:.3f}) -- (2.85,{ya:.3f});")
-        out.append(f"\\draw[-{{Stealth[length=4pt]}}] (2.85,{ya:.3f}) -- (2.85,{yb:.3f}) "
-                   f"node[midway,anchor=west,font=\\scriptsize] {{{change(b - a)}}};")
-        out.append("\\node[anchor=north,black!60] at (0.6,-0.08) {as found};")
-        out.append("\\node[anchor=north,black!60] at (2.1,-0.08) {$u_i$ raised};")
-        out.append("\\end{scope}")
+           "\\begin{tikzpicture}[x=1cm,y=1cm,font=\\scriptsize,>={Stealth[length=4pt]}]"]
+    # ---- panel A: the whole cell
+    WA, HA = 6.2, 3.5
+    ya0 = min(hl, hr) - (htop - min(hl, hr)) / 8
+    xa = lambda u: WA * float((u - up1) / (um1 - up1))
+    ya = lambda h: HA * float((h - ya0) / (htop - ya0))
+    out += [f"\\draw[black!50] (0,0) -- ({WA:.3f},0); \\draw[black!50,->] (0,0) -- (0,{HA + 0.45:.3f}) node[above] {{$H$}};",
+            "\\draw[thick] plot coordinates {" + " ".join(f"({xa(u):.4f},{ya(h):.4f})" for u, h in A) + "};",
+            f"\\draw[dotted] ({xa(top):.3f},0) -- ({xa(top):.3f},{ya(htop):.3f});"]
+    for u, anchor in ((up1, "north"), (top, "north"), (u0, "north east"), (um1, "north west")):
+        out.append(f"\\draw ({xa(u):.3f},0) -- ({xa(u):.3f},-0.08) node[anchor={anchor},inner sep=1.5pt] {{{frac(u)}}};")
+    out += ["\\node[anchor=north west,inner sep=0pt] at (-0.15,-0.78) {$u_i = u_{i+1}$};",
+            f"\\node[anchor=north east,inner sep=0pt] at ({WA + 0.3:.3f},-0.78) {{$u_i = u_{{i-1}}$}};",
+            f"\\node[anchor=north] at ({xa(top):.3f},-0.78) {{the top, $u_i = u^*$}};"]
+    for h in (hl, h0, htop):
+        out.append(f"\\draw (0,{ya(h):.3f}) -- (-0.08,{ya(h):.3f}) node[left,inner sep=1.5pt] {{{frac(h)}}};")
+    out += [f"\\draw[black!40,densely dotted] (0,{ya(h0):.3f}) -- ({xa(u0):.3f},{ya(h0):.3f});",
+            f"\\node[right,inner sep=2pt] at ({WA:.3f},{ya(hr):.3f}) {{{frac(hr)}}};",
+            f"\\node[align=center] at ({xa(top) / 2 + 0.25:.3f},{0.2 * HA:.3f}) {{raising $u_i$\\\\raises $H$}};",
+            f"\\node[align=center] at ({(xa(top) + WA) / 2 - 0.25:.3f},{0.2 * HA:.3f}) {{raising $u_i$\\\\lowers $H$}};",
+            f"\\fill ({xa(u0):.3f},{ya(h0):.3f}) circle (1.6pt);",
+            f"\\draw ({xa(lo):.3f},{ya(B[-1][1]):.3f}) rectangle ({xa(hi):.3f},{ya(B[0][1]):.3f});",
+            f"\\node[anchor=south west,inner sep=1pt] at ({xa(hi) + 0.05:.3f},{ya(B[0][1]) + 0.1:.3f}) {{found state}};"]
+    # ---- panel B: the checker's pair
+    WB, HB, X0 = 4.6, 3.5, 8.7
+    yb0 = B[-1][1] - (B[0][1] - B[-1][1]) / 5
+    xb = lambda u: WB * float((u - lo) / (hi - lo))
+    yb = lambda h: HB * float((h - yb0) / (B[0][1] - yb0))
+    tan = lambda u: h0 + d * (u - u0)
+    out += [f"\\begin{{scope}}[shift={{({X0},0)}}]",
+            f"\\draw[black!50] (0,0) -- ({WB:.3f},0); \\draw[black!50,->] (0,0) -- (0,{HB + 0.45:.3f}) node[above] {{$H$}};",
+            f"\\draw[dashed] ({xb(lo):.4f},{yb(tan(lo)):.4f}) -- ({xb(hi):.4f},{yb(tan(hi)):.4f});",
+            "\\draw[thick] plot coordinates {" + " ".join(f"({xb(u):.4f},{yb(h):.4f})" for u, h in B) + "};"]
+    for u in (u0, u1):
+        out.append(f"\\draw ({xb(u):.3f},0) -- ({xb(u):.3f},-0.08) node[anchor=north,inner sep=1.5pt] {{{frac(u)}}};")
+    for h in (h0, h1):
+        out.append(f"\\draw (0,{yb(h):.3f}) -- (-0.08,{yb(h):.3f}) node[left,inner sep=1.5pt] {{{frac(h)}}};")
+    out += [f"\\draw[black!40,densely dotted] (0,{yb(h0):.3f}) -- ({xb(u1):.3f},{yb(h0):.3f});",
+            f"\\draw[black!40,densely dotted] (0,{yb(h1):.3f}) -- ({xb(u1):.3f},{yb(h1):.3f});",
+            f"\\fill ({xb(u0):.3f},{yb(h0):.3f}) circle (1.6pt) node[above right,inner sep=3pt] {{as found}};",
+            f"\\fill ({xb(u1):.3f},{yb(h1):.3f}) circle (1.6pt) node[below left,inner sep=3pt] {{raised}};",
+            f"\\draw[->] ({xb(u0):.3f},0.32) -- ({xb(u1):.3f},0.32) node[midway,above,inner sep=2pt] {{{change(u1 - u0)}}};",
+            f"\\draw[->] ({xb(u1):.3f},{yb(h0):.3f}) -- ({xb(u1):.3f},{yb(h1) + 0.07:.3f}) "
+            f"node[midway,right,inner sep=2pt] {{{change(h1 - h0)}}};",
+            f"\\node[anchor=south west,inner sep=1pt,align=left] at (0.3,{HB + 0.1:.3f}) {{dashed: the tangent at the found state,\\\\"
+            f"$\\partial H/\\partial u_i = 1 - w_i + "
+            f"\\tfrac12 w_{{i+1}} - \\tfrac12 w_{{i-1}} = {'-' if d < 0 else ''}\\tfrac{{{abs(d.numerator)}}}{{{d.denominator}}}$}};",
+            "\\end{scope}"]
     return "\n".join(out + ["\\end{tikzpicture}"]) + "\n"
 
 
@@ -1486,6 +1560,99 @@ def reading_policy() -> dict:
             "items with a field not delivered whole, each reader": shown.group(1)}
 
 
+def iv_fault_point() -> dict:
+    """What mpmath returns for exp(2^-63) at 64 bits, for the number line of the rounding fault (the library before
+    our padding; helpers of tests/test_iv_rounding.py, exact Fractions). exp(x) > 1 + x + x^2/2 for x > 0 is the
+    series with positive terms, so the true value lies more than x^2/2 above an upper endpoint 1 + x."""
+    t = _test_module("test_iv_rounding")
+    x, old = Fraction(1, 2 ** 63), t.iv.prec
+    try:
+        t.iv.prec = 64
+        r = t.iv.exp(t._exact(x, x))
+        lo, hi = t.lo(r), t.hi(r)
+    finally:
+        t.iv.prec = old
+    e = x.denominator.bit_length() - 1
+    return {"x": f"2^-{e}", "precision (bits)": "64", "lower endpoint": "1 + x" if lo == 1 + x else str(lo),
+            "upper endpoint": "1 + x" if hi == 1 + x else str(hi),
+            "the true value exceeds the upper endpoint by more than x^2/2": f"2^-{2 * e + 1}"}
+
+
+IV_FAULT_TEX = HERE / "iv_fault_figure.tex"
+
+
+def _iv_fault_tex(t: dict | None = None) -> str:
+    """A number line, not to scale: the whole interval the library returned for exp(2^-63) (one fat tick, since
+    its two endpoints are equal), the true value to its right, and the bound on the distance between them."""
+    t = t or iv_fault_point()
+    assert t["lower endpoint"] == t["upper endpoint"] == "1 + x", "the returned interval is no longer the point 1 + x"
+    x, gap = (v.replace("2^-", "2^{-") + "}" for v in (t["x"], t["the true value exceeds the upper endpoint by more than x^2/2"]))
+    return "\n".join([
+        "% generated by `paper_numbers.py --write-table` (iv_fault_point); do not edit",
+        "\\begin{tikzpicture}[x=1cm,y=1cm,font=\\footnotesize,>={Stealth[length=4pt]}]",
+        "\\draw[black!50,->] (0,0) -- (12,0);",
+        "\\draw[line width=3pt] (3.6,-0.3) -- (3.6,0.3);",
+        f"\\node[above,align=center] at (3.6,0.35) {{the whole interval returned for $e^x$, $x = {x}$:\\\\"
+        f"lower end $=$ upper end $= 1 + {x}$}};",
+        "\\fill (9.2,0) circle (2.2pt);",
+        "\\node[above,align=center] at (9.2,0.35) {the true value\\\\$e^x > 1 + x + x^2/2$};",
+        f"\\draw[<->] (3.68,-0.55) -- (9.2,-0.55) node[midway,below] {{more than ${gap}$}};",
+        "\\end{tikzpicture}"]) + "\n"
+
+
+ROUND2_ITEM = "zhang_shu_2010_maxprinciple:12"     # the item of fact (ii) in the paper's round-2 paragraph
+
+
+def reading_policy_round2() -> dict:
+    """Round 2 of the reading-policy agreement measurement, from benchmark/policy_dev/round2.json as the frozen
+    scorer wrote it (prereg section 9). Three things are not in that record and are labelled: the smallest count
+    that meets the bar and the count with one agreement fewer (arithmetic on the record, not a second score);
+    what reader b2 says of ROUND2_ITEM in gaps_b2.md (its own description: a second claim in its first pass,
+    dropped on a second look; the first version was never scored), beside the number of claims each committed
+    readings file has there; and the delivery check, read from ROUND2_NOTES.md (computed outside the repository
+    from the session records; not reproducible from it)."""
+    d = ROOT / "benchmark" / "policy_dev"
+    r = json.loads((d / "round2.json").read_text())
+    bar = r["subsets"]["bar"]
+    ff, sec = bar["full"]["full_form"], bar["secondary"]
+    n, N = ff["n_agree"], ff["n"]
+    thr = Fraction(str(r["thresholds"]["full_form"]))
+    smallest = next(k for k in range(N + 1) if Fraction(k, N) >= thr)
+    of = lambda a, b, what="": f"{a} of {b}{what} ({100 * a / b:.1f}%)"
+    fields = {k: v["n"] - v["n_agree"] for k, v in bar["full"]["fields"].items()}
+    named = ("hypotheses", "quantifier", "class_params", "alternative")
+    rest = [v for k, v in fields.items() if k not in named]
+    assert max(rest) < min(fields[k] for k in named)
+    claims = [len(next(it for it in json.loads((d / f"readings_{b}.json").read_text())["items"]
+                       if it["id"] == ROUND2_ITEM).get("claims", [])) for b in ("b1", "b2")]
+    (line,) = [x for x in (d / "gaps_b2.md").read_text().splitlines() if x.startswith(f"- `{ROUND2_ITEM}`")]
+    item = next(x for x in r["items"] if x["id"] == ROUND2_ITEM)
+    notes = (d / "ROUND2_NOTES.md").read_text()
+    assert "computed outside the repository from the two readers' session records; not\nreproducible from this repository" in notes
+    whole = re.findall(r"^\| (b[12]) \| \d+ \| [\d,]+ \| (\d+) of (\d+) \| 0 \| 0 \|$", notes, re.M)
+    assert [w[0] for w in whole] == ["b1", "b2"] and len({w[1:] for w in whole}) == 1
+    return {"result": r["result"].upper(), "items": str(r["n_items"]), "bar subset items": str(N),
+            "full-form agreement": of(n, N, " items"),
+            "smallest count that meets the bar": str(smallest),
+            "the measured count is the smallest that meets the bar": str(n == smallest),
+            "kappa property": f"{bar['full']['kappa']['property']['kappa']:.3f}",
+            "kappa class_family": f"{bar['full']['kappa']['class_family']['kappa']:.3f}",
+            "disagreeing items": str(N - n),
+            **{f"disagreeing items, field {k}": str(v) for k, v in fields.items()},
+            "disagreeing items, each other field": f"{min(rest)} to {max(rest)}",
+            "other fields": str(len(rest)),
+            "secondary: same entry": of(sec["n_agree"], sec["n"], " claims"),
+            "secondary: agree on a miss": str(sec["agree_miss"]), "secondary: agree on a kind": str(sec["agree_kind"]),
+            f"{ROUND2_ITEM}: in the bar subset, agreed": str(ROUND2_ITEM in bar["ids"] and item["agree_full"]),
+            f"{ROUND2_ITEM}: claims of b1, b2 as committed": ", ".join(map(str, claims)),
+            f"{ROUND2_ITEM}: b2's gaps file says its first pass had a second claim, dropped on a second look":
+                str("first pass a second claim" in line and "second look: dropped" in line),
+            "with one agreement fewer (arithmetic, never scored)": f"{n - 1} of {N}",
+            "with one agreement fewer the bar is": "met" if Fraction(n - 1, N) >= thr else "not met",
+            "delivery check, (item, field) pairs whole, each reader (from the notes; computed outside the repository)":
+                f"{whole[0][1]} of {whole[0][2]}"}
+
+
 # the benchmark records and measured Lean runs the numbers read; Appendix A names the last commit that changed them
 # Of bench v3 only the files the numbers read (items, readings, verdicts, sensitivity rules), not its scorer or the
 # rendered V3_RESULTS.md: a rendering change does not move a number.
@@ -1757,6 +1924,10 @@ NUMBERS = {
     "rusanov.c1.raised": ("rusanov_c1_mechanism", "raised u_i", _m),
     "rusanov.c1.partial": ("rusanov_c1_mechanism", "dH/du_i at the state", _m),
     "rusanov.c1.drop": ("rusanov_c1_mechanism", "H after - H before", _m),
+    "rusanov.c1.top.u": ("rusanov_c1_mechanism", "top u_i", _m),
+    "rusanov.c1.top.H": ("rusanov_c1_mechanism", "H at the top", _m),
+    "rusanov.c1.end.left.H": ("rusanov_c1_mechanism", "H at the left end u_i = u_{i+1}", _m),
+    "rusanov.c1.end.right.H": ("rusanov_c1_mechanism", "H at the right end u_i = u_{i-1}", _m),
     "rusanov.third.cells": ("rusanov_bounds", "c=1/3 cells"),
     "rusanov.third.partials": ("rusanov_bounds", "c=1/3 partials certified"),
     "rusanov.hand.before": ("rusanov_hand_pair", "H(1, 1, -9/10)", _tfrac),
@@ -1835,6 +2006,24 @@ NUMBERS = {
     "policy.kappa.family": ("reading_policy", "kappa class_family"),
     "policy.result": ("reading_policy", "result"),
     "policy.notwhole": ("reading_policy", "items with a field not delivered whole, each reader"),
+    # the reading policy, round 2 (benchmark/policy_dev/round2.json). The agreement is one key, count over
+    # denominator with the percentage after it: no key prints the percentage alone.
+    "policy2.result": ("reading_policy_round2", "result"),
+    "policy2.agreement": ("reading_policy_round2", "full-form agreement", lambda v: v.replace("%", "\\%")),
+    "policy2.smallest": ("reading_policy_round2", "smallest count that meets the bar"),
+    "policy2.kappa.property": ("reading_policy_round2", "kappa property"),
+    "policy2.kappa.family": ("reading_policy_round2", "kappa class_family"),
+    "policy2.fewer": ("reading_policy_round2", "with one agreement fewer (arithmetic, never scored)"),
+    "policy2.disagree": ("reading_policy_round2", "disagreeing items"),
+    "policy2.dis.hypotheses": ("reading_policy_round2", "disagreeing items, field hypotheses"),
+    "policy2.dis.quantifier": ("reading_policy_round2", "disagreeing items, field quantifier"),
+    "policy2.dis.classparams": ("reading_policy_round2", "disagreeing items, field class_params"),
+    "policy2.dis.alternative": ("reading_policy_round2", "disagreeing items, field alternative"),
+    "policy2.dis.rest": ("reading_policy_round2", "disagreeing items, each other field"),
+    "policy2.secondary": ("reading_policy_round2", "secondary: same entry", lambda v: v.replace("%", "\\%")),
+    "policy2.secondary.miss": ("reading_policy_round2", "secondary: agree on a miss"),
+    "policy2.delivery": ("reading_policy_round2",
+                         "delivery check, (item, field) pairs whole, each reader (from the notes; computed outside the repository)"),
     # where they come from
     "data.commit": ("data_commit", "commit"),
 }
@@ -1879,7 +2068,8 @@ READS = {"bench_counts": ("benchmark/scheme-claims",), "bench_lean_labels": ("be
          "outside_v4": ("benchmark/outside_v4",), "blind_totals": _OUTSIDE,
          # the trust section's numbers: records and test files outside CODE
          "mutation": ("benchmark/mutation",), "zero_denominator_table": ("tests/test_division_by_zero.py",),
-         "iv_rounding": ("tests/test_iv_rounding.py",), "reading_policy": ("benchmark/policy_dev",)}
+         "iv_rounding": ("tests/test_iv_rounding.py",), "reading_policy": ("benchmark/policy_dev",),
+         "reading_policy_round2": ("benchmark/policy_dev",)}
 ALWAYS = {"data_commit"}        # reads git history, not files: recomputed every time (a git log)
 _SKIP = {"__pycache__", ".lake", ".pytest_cache", ".git", "build_certs"}     # caches and Lean scratch (.gitignore)
 
@@ -1956,6 +2146,7 @@ if __name__ == "__main__":
         LW_TV_TEX.write_text(_lw_tv_tex())
         RUSANOV_C1_TEX.write_text(_rusanov_c1_tex())
         RUSANOV_SHARP_TEX.write_text(_rusanov_sharp_tex())
+        IV_FAULT_TEX.write_text(_iv_fault_tex())
         NUMBERS_TEX.write_text(_numbers_tex({"outside_dev": outside}))
         sys.exit(0)
     for name in sys.argv[1:] or ALL:
