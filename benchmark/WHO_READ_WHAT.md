@@ -133,3 +133,10 @@ records a human act, and this note cannot confirm or correct them.
 The statement at the top is ours, made by the team that started the sessions; a reader of the repository cannot
 check it from the files, apart from the lines quoted above that already speak of sessions and briefs. The table
 rows are read from the files named in them, on 2026-11-29. The session records are not in the repository.
+
+Where a file says which files of the outside sets a session named and which item ids it saw (section 11 of
+`READING_POLICY_PREREG.md`), the lines were made from the session's log with `tools/session_scan.py` (added
+2026-11-30; before that, with three scratch scripts that it replaces). The logs are not in the repository and
+will not be, so only someone who holds them can re-make those lines. The tool prints counts and log line numbers;
+it never prints an item id, a source id or item text of `outside_v4/`. It cannot see a paraphrase, item text
+quoted without its id, or anything a program run by the session read without printing.
