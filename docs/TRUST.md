@@ -521,7 +521,10 @@ Verdicts that stay Python when Lean does not replay:
   never replayed.
 - `update_conserves_order_p` without a replay, and then `kernel.py:compose` (its docstring says "a cross-check
   only"; the order verdict of a kernel file is computed from it) and `variational.py:compose_steps`.
-- ENO, cell-average and scaling-limiter verdicts: no Lean statement except the ENO sign property.
+- ENO, cell-average and scaling-limiter verdicts: the checkers call Lean for none of them. The ENO sign property
+  has a class theorem in `lean/PhysVerify/Recon.lean` (`eno_sign_meaning`, orders 1 to 3) that is proved once and
+  is not tied to a run of `eno.py`; that the Lean definitions and `eno.py:eno_values` agree is tested on random
+  rational data (`tests/test_eno_lean_defs.py`), not proven.
 - `ssp_class_preserves`: no Lean class statement.
 
 Parsing and statement text:
