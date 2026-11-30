@@ -1,0 +1,444 @@
+"""Usage:
+    uv run python benchmark/later_readings/empty_set_sweep.py            # the sweep now against the committed table
+    uv run python benchmark/later_readings/empty_set_sweep.py --write    # write the table
+
+The empty-set sweep. A claim of the checker is a universal statement over a set the spec gives: every nu of a
+range, every state inside a bound, every member of a list (hypotheses, conditions, cases). Where the spec makes
+that set empty and nothing asks for a member, the statement is true of nothing and a check can still answer
+`VERIFIED`. docs/FAULTS.md has the inputs that were found by reading. This script builds the others: for every
+claim kind of the two layers and every key the key file (benchmark/later_readings/spec_keys.json) lists for it
+whose value is a range, a bound or a list, it writes the inputs that empty the set
+
+- a range: `["1", "0"]` (reversed, both ends inside the usual range) and `["2", "1"]` (reversed, outside it);
+- a bound: `"0"` and `"-1"` (only `"-1"` where the documents allow 0);
+- a list: `[]`;
+
+into the smallest specs of the kind (the minimal block of the kind's row in the per-kind table of
+docs/spec-format.md or docs/reconstruction-spec-format.md, on each carrier of CARRIERS), and runs `check` of the
+layer on each, twice: on `physverify/` of the pin (`git archive`, extracted into a scratch directory and imported
+in a subprocess under `python -S`) and on the working tree. Per input it records the verdict of the kind's claim,
+or the exception, or `not run` with the reason, and whether the validation of the later-readings runner
+(benchmark/run_later.py, `validate`, at the pin) refuses the spec.
+
+The key file types a range and a bound; it has no type for a list. LIST_KEYS derives "list" from the Type cell
+of the documents' key tables (`list`, `lists`, `list of ...`), by the splitting rule of the runner's generator.
+
+The table is benchmark/later_readings/empty_set_sweep.json; tests/test_empty_set_sweep.py compares it with what
+the sweep gives and states which inputs read `VERIFIED`. Test code, not trusted code: nothing under physverify/
+imports it."""
+
+from __future__ import annotations
+
+import copy
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import sys
+import sysconfig
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+PIN = "dbcf669"
+KEY_FILE = HERE / "spec_keys.json"
+TABLE = HERE / "empty_set_sweep.json"
+RUNNER = ROOT / "benchmark" / "run_later.py"
+DOCS = {"schemes": "docs/spec-format.md", "reconstruction": "docs/reconstruction-spec-format.md"}
+CAP = 120                       # seconds for one input; an input over it is recorded as `not run`
+VERIFIED = "VERIFIED"
+RANGE, BOUND, LIST = "range", "bound", "list"
+# the key file's names for its types (read from the file, compared with the runner's in the test)
+RANGE_TYPES, ALLOWS_0 = ("range", "nonnegative_range"), "nonnegative_number"
+BOUND_TYPES = ("positive_number", ALLOWS_0)
+INPUTS = {RANGE: (("reversed, inside", ["1", "0"]), ("reversed, outside", ["2", "1"])),
+          BOUND: (("zero", "0"), ("negative", "-1")),
+          LIST: (("empty list", []),)}
+
+# The schemes a `claims` block is put on. The per-kind table of the scheme document gives a minimal `claims`
+# block and no scheme, and what a key does depends on the form of the scheme (`tvd_cfl` with lo > hi raises on a
+# numerical flux and is read on an update), so every kind is swept on each carrier of its family
+UPWIND = {"pde": {"flux": "a*u"}, "params": {"a": "1"}}
+BURGERS = {"pde": {"flux": "u^2/2"}}
+CARRIERS = {
+    "upwind, flux": {**UPWIND, "scheme": {"numerical_flux": "a*uL"}},
+    "upwind, update": {**UPWIND, "scheme": {"update": "u0 - a*lam*(u0 - um1)"}},
+    "Lax-Friedrichs, flux": {**UPWIND, "scheme": {"numerical_flux": "a*(uL + uR)/2 - (uR - uL)/(2*lam)"}},
+    "minmod limiter, flux": {**UPWIND, "scheme": {"numerical_flux": "a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL)"}},
+    "Burgers, Engquist-Osher flux": {**BURGERS, "scheme": {"numerical_flux": "max(uL, 0)^2/2 + min(uR, 0)^2/2"}},
+    "Burgers, Lax-Friedrichs flux": {**BURGERS, "scheme": {"numerical_flux": "(uL^2 + uR^2)/4 - (uR - uL)/(2*lam)"}},
+    "Burgers, upwind update": {**BURGERS,"scheme": {"update": "u0 - lam*(u0^2/2 - um1^2/2)"}},
+    "shallow water, Lax-Friedrichs": {
+        "pde": {"state": ["h", "m"], "flux": ["m", "m^2/h + g*h^2/2"], "parameters": {"g": "positive"},
+                "domain": {"h": "positive"}},
+        "scheme": {"numerical_flux": ["(mL + mR)/2 - (hR - hL)/(2*lam)",
+                                      "(mL^2/hL + g*hL^2/2 + mR^2/hR + g*hR^2/2)/2 - (mR - mL)/(2*lam)"]}},
+    "no scheme (a class claim)": {},
+}
+SCALAR = tuple(n for n in CARRIERS if n.startswith(("upwind", "Lax", "minmod", "Burgers")))
+SYSTEM_KINDS = ("hyperbolic", "positive_depth_under_cfl", "converges_to_riemann_solution")
+CLASS_KINDS = ("ssp_class_preserves", "ssp_coefficient", "tvd_monotone_class", "tvd_limiter_class")
+# the one block of the scheme format that no minimal block of the per-kind table holds
+EXTRA_BLOCKS = {"entropy_rarefaction": {"cases": [{"uL": "-1", "uR": "1", "T": "1/10"}]}}
+# the shock study is a float run on fixed grids up to the final time of each case, and it runs whenever its block
+# is present: the cases of the documents' minimal blocks are run to this time instead of theirs (T = 1)
+SHOCK_T = "1/10"
+# the float order studies need a `test` block; the smallest grids the studies accept
+TEST = {"problem": {"kind": "advection-sine", "speed": 1}, "T": 0.125, "lam": 0.5, "grids": [8, 16, 32]}
+ORDER_KINDS = ("converges_order_p", "converges_order_p_l1", "converges_order_p_linf")
+# reconstruction: the minimal spec of the order kind has linear weights, which read neither beta, q, tau nor
+# eps; the keys of the other weights are swept on these two (the second and third tagged blocks of the document)
+WEIGHTS = {"candidates": ["(-vm1 + 3*v0)/2", "(v0 + vp1)/2"], "data": "cell_averages", "target": "value"}
+ORDER_CARRIERS = {
+    "Jiang-Shu weights, eps = c*dx^m": (
+        {**WEIGHTS, "weights": {"kind": "js", "d": ["1/3", "2/3"], "beta": ["(v0 - vm1)^2", "(vp1 - v0)^2"], "q": 2}},
+        {"claim": "reconstruction_order_p", "p": 3, "regime": "generic", "eps": {"c": "1e-6", "m": 0}}),
+    "WENO-Z weights, eps = 0": (
+        {**WEIGHTS, "weights": {"kind": "z", "d": ["1/3", "2/3"], "beta": ["(v0 - vm1)^2", "(vp1 - v0)^2"], "q": 1,
+                                "tau": [0, 1]}},
+        {"claim": "reconstruction_order_p", "p": 3, "regime": "generic", "eps": "0"}),
+}
+MINIMAL = "the minimal spec of the document"
+
+
+def _load(name: str, path: Path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def runner():
+    """The later-readings runner, imported and not changed (its table reader and its tick pattern are used)."""
+    return _load("run_later_for_the_sweep", RUNNER)
+
+
+# ---------------------------------------------------------------- what is swept (no physverify here)
+
+def list_keys(L, root: Path = ROOT) -> list[str]:
+    """The keys whose Type cell in a key table of the two documents says `list`. A cell that names several keys
+    gives their types in order, separated by `;`, or one type for all (the rule of the runner's `_types`)."""
+    out = []
+    for layer, regions in (("schemes", ("claims-keys",)), ("reconstruction", ("claims-keys", "reconstruction-keys"))):
+        text = (root / DOCS[layer]).read_text()
+        for region in regions:
+            for row in L._doc_table(text, region, DOCS[layer]):
+                keys, parts = L.TICK.findall(row[0]), [x.strip() for x in row[1].split(";")]
+                out += [k for k, part in zip(keys, parts if len(parts) == len(keys) else [row[1]] * len(keys))
+                        if re.search(r"\blists?\b", part)]
+    return out
+
+
+def swept_type(K: dict, lists: list[str], key: str) -> str | None:
+    """range, bound or list for a key that is swept; None for any other. The key file's type wins: `claims[].lam`
+    is a list of two numbers in its document and a range in the key file."""
+    typ = K["types"].get(key)
+    return RANGE if typ in RANGE_TYPES else BOUND if typ in BOUND_TYPES else LIST if key in lists else None
+
+
+def pairs(K: dict, lists: list[str]) -> list[tuple[str, str]]:
+    """Every (kind, key) of the key file whose key is a range, a bound or a list."""
+    return [(kind, key) for kind, v in K["kinds"].items() for key in v["keys"] if swept_type(K, lists, key)]
+
+
+def minimal(L, root: Path = ROOT) -> dict:
+    """{kind: the JSON of the last cell of its row in the per-kind table of its document}: a `claims` block for a
+    scheme kind, a whole spec for a reconstruction kind."""
+    out = {}
+    for layer in DOCS:
+        for row in L._doc_table((root / DOCS[layer]).read_text(), "claim-kinds", DOCS[layer]):
+            out.update({kind: json.loads(row[2].strip("`")) for kind in L.TICK.findall(row[0])})
+    return out
+
+
+def carriers(kind: str) -> tuple:
+    return ("no scheme (a class claim)",) if kind in CLASS_KINDS else \
+        ("shallow water, Lax-Friedrichs",) if kind in SYSTEM_KINDS else SCALAR
+
+
+def _blocks(mini: dict, K: dict) -> dict:
+    """{block name: a block that holds its required keys}, from the minimal blocks of all scheme kinds (the
+    first that has it) and EXTRA_BLOCKS: what a key of a block the kind's own minimal block lacks is put into."""
+    out = dict(EXTRA_BLOCKS)
+    for kind, block in mini.items():
+        if K["kinds"][kind]["layer"] == "schemes":
+            for name, value in block.items():
+                if isinstance(value, dict) and value:
+                    out.setdefault(name, value)
+    return out
+
+
+def scheme_spec(K: dict, mini: dict, kind: str, carrier: str, key: str | None = None, value=None) -> dict:
+    """The carrier with the kind's minimal `claims` block and the kind as its one named claim; with `key`, the
+    value put at that key (inside its block, which is added with its required keys if the minimal block has
+    none)."""
+    spec = {"name": f"{kind} on {carrier}", **copy.deepcopy(CARRIERS[carrier]), "named_claims": [kind],
+            "claims": copy.deepcopy(mini[kind])}
+    if kind in ORDER_KINDS:
+        spec["test"] = copy.deepcopy(TEST)
+    for case in spec["claims"].get("shock_speed", {}).get("cases", []):
+        case["T"] = SHOCK_T
+    if key is not None:
+        path = key.removeprefix("claims.").split(".")
+        if len(path) == 2:
+            spec["claims"].setdefault(path[0], copy.deepcopy(_blocks(mini, K).get(path[0], {})))
+            spec["claims"][path[0]][path[1]] = value
+        else:
+            spec["claims"][path[0]] = value
+    return spec
+
+
+def reconstruction_spec(mini: dict, kind: str, carrier: str, key: str | None = None, value=None) -> dict:
+    """The minimal spec of the kind (or, for the order kind, one of ORDER_CARRIERS) with the value at the key: a
+    key `claims[].x` in the one claim entry, a key `reconstruction.x` in the reconstruction object."""
+    spec = copy.deepcopy(mini[kind])
+    if carrier != MINIMAL:
+        rec, entry = copy.deepcopy(ORDER_CARRIERS[carrier])
+        spec = {"reconstruction": rec, "claims": [entry]}
+    if key is not None:
+        where = spec["claims"][0] if key.startswith("claims[].") else spec["reconstruction"]
+        path = key.removeprefix("claims[].").removeprefix("reconstruction.").split(".")
+        for part in path[:-1]:
+            where = where.setdefault(part, {}) if isinstance(where.get(part, {}), dict) else where
+        where[path[-1]] = value
+    return spec
+
+
+def reads(spec: dict, key: str) -> bool:
+    """Whether a reconstruction carrier has the key (a key its weights do not have is not swept on it)."""
+    where = spec["claims"][0] if key.startswith("claims[].") else spec["reconstruction"]
+    for part in key.removeprefix("claims[].").removeprefix("reconstruction.").split("."):
+        if not isinstance(where, dict) or part not in where:
+            return False
+        where = where[part]
+    return True
+
+
+def jobs(K: dict, L) -> tuple[list[dict], list[dict]]:
+    """(the carriers as they are, the inputs): each a list of {kind, carrier, spec} and, for an input, {key,
+    type, input, value}. Only a kind with a swept key has carriers. For a reconstruction kind the minimal spec
+    is the carrier; a key the minimal spec does not hold is swept on the ORDER_CARRIERS that hold it, and on the
+    minimal spec if none does."""
+    lists, mini = list_keys(L), minimal(L)
+    base, out = [], []
+    for kind, v in K["kinds"].items():
+        scheme = v["layer"] == "schemes"
+        names = carriers(kind) if scheme else (MINIMAL, *(ORDER_CARRIERS if kind == "reconstruction_order_p" else ()))
+        make = (lambda c, *a, kind=kind: scheme_spec(K, mini, kind, c, *a)) if scheme else \
+            (lambda c, *a, kind=kind: reconstruction_spec(mini, kind, c, *a))
+        swept = [k for k in v["keys"] if swept_type(K, lists, k)]
+        base += [{"kind": kind, "carrier": c, "spec": make(c)} for c in names if swept]
+        for key in swept:
+            typ = swept_type(K, lists, key)
+            on = names if scheme else [c for c in names if reads(make(c), key)] or [MINIMAL]
+            for c in on:
+                for label, value in INPUTS[typ]:
+                    if typ == BOUND and label == "zero" and K["types"][key] == ALLOWS_0:
+                        continue                         # the documents allow 0 here
+                    out.append({"kind": kind, "key": key, "type": typ, "input": label, "value": value, "carrier": c,
+                                "spec": make(c, key, value)})
+    return base, out
+
+
+# ---------------------------------------------------------------- running one tree (the subprocess)
+
+def child(jobs_path: Path, runner_path: str | None, keys_path: str | None) -> None:
+    """Under `python -S`, PYTHONPATH on one tree: per job the verdict of the kind's claim from `check` of its
+    layer, or the exception, or `not run`; with a runner, also what its `validate` says of the spec used for the
+    kind (a one-entry bundle: the spec, and the kind of its one entry)."""
+    import signal
+
+    import physverify
+    from physverify import expr, reconstruction, schemes
+    from physverify.schemes import claims as C
+
+    class TooLong(Exception):
+        pass
+
+    def stop(*_):
+        raise TooLong
+
+    L = _load("run_later_in_the_sweep", Path(runner_path)) if runner_path else None
+    K = json.loads(Path(keys_path).read_text()) if keys_path else None
+    P = {"expr": expr, "reconstruction": reconstruction, "C": C}
+    out = []
+    for job in json.loads(jobs_path.read_text()):
+        kind, spec = job["kind"], job["spec"]
+        signal.signal(signal.SIGALRM, stop)
+        signal.alarm(CAP)
+        try:
+            got = (reconstruction if kind in reconstruction.CLAIMS else schemes).check(copy.deepcopy(spec))["claims"]
+            mine = next(v for v in got if v["claim"] == kind)
+            res = {"verdict": mine["verdict"], "decided_by": list(mine.get("decided_by", []))}
+        except TooLong:
+            res = {"not_run": f"no answer within {CAP} s"}
+        except Exception as ex:  # noqa: BLE001: the exception is the record
+            res = {"raises": f"{type(ex).__name__}: {ex}"}
+        finally:
+            signal.alarm(0)
+        if L:
+            v = L.validate(P, K, "s", copy.deepcopy(spec), [kind])
+            res["validation"] = v if v == L.OK else list(v)
+        out.append(res)
+    print(json.dumps({"file": physverify.__file__, "results": out}))
+
+
+def run_tree(tree: Path, js: list[dict], validate: bool = False) -> list[dict]:
+    """The jobs on `physverify/` under `tree`, in a subprocess that can import nothing else of ours."""
+    with tempfile.TemporaryDirectory(prefix="empty-set-sweep-") as tmp:
+        path = Path(tmp) / "jobs.json"
+        path.write_text(json.dumps([{"kind": j["kind"], "spec": j["spec"]} for j in js]))
+        site = {sysconfig.get_paths()[k] for k in ("purelib", "platlib")}
+        env = {**os.environ, "PYTHONPATH": os.pathsep.join([str(tree), *sorted(site)]), "PYTHONHASHSEED": "0"}
+        args = [sys.executable, "-S", str(Path(__file__).resolve()), "--child", str(path)]
+        args += [str(RUNNER), str(KEY_FILE)] if validate else []
+        run = subprocess.run(args, cwd=tmp, env=env, capture_output=True, text=True)
+    if run.returncode:
+        raise RuntimeError(run.stderr[-3000:])
+    got = json.loads(run.stdout.strip().splitlines()[-1])
+    if not Path(got["file"]).resolve().is_relative_to(tree.resolve()):
+        raise RuntimeError(f"physverify was imported from {got['file']}, not from {tree}")
+    return got["results"]
+
+
+def has_pin(root: Path = ROOT) -> bool:
+    return subprocess.run(["git", "cat-file", "-e", PIN + "^{commit}"], cwd=root, capture_output=True).returncode == 0
+
+
+def pin_tree(into: Path, root: Path = ROOT) -> Path:
+    archive = subprocess.run(["git", "archive", PIN, "physverify"], cwd=root, capture_output=True, check=True).stdout
+    subprocess.run(["tar", "-x", "-C", str(into)], input=archive, check=True)
+    return into
+
+
+def _word(res: dict) -> str:
+    """One string per result: the verdict word, `raises <Type>: <message>`, or `not run: <reason>`."""
+    return res["verdict"] if "verdict" in res else f"raises {res['raises']}" if "raises" in res else f"not run: {res['not_run']}"
+
+
+def sweep(pin: Path, root: Path = ROOT) -> dict:
+    """The table. `pin` is a directory that holds `physverify/` of the pin."""
+    K, L = json.loads(KEY_FILE.read_text()), runner()
+    base, inputs = jobs(K, L)
+    at_pin, on_main = run_tree(pin, base + inputs, validate=True), run_tree(root, base + inputs)
+    n = len(base)
+    rows = lambda js, a, b: [{**{k: j[k] for k in j if k != "spec"}, "at_pin": _word(x), "on_main": _word(y),  # noqa: E731
+                              "decided_by": {"at_pin": x.get("decided_by", []), "on_main": y.get("decided_by", [])},
+                              "refused_by_validation": x["validation"] != L.OK, "spec": j["spec"]}
+                             for j, x, y in zip(js, a, b)]
+    return {"about": "The empty-set sweep (benchmark/later_readings/empty_set_sweep.py --write; never edited by hand): "
+                     "every key of the key file whose value is a range, a bound or a list, given the value that "
+                     f"empties the set the claim quantifies over, on the smallest specs of its kind. `at_pin`: the "
+                     f"verdict of the kind's claim from `check` at {PIN}, or the exception, or `not run`. `on_main`: "
+                     "the same on the tree the table was written from. `decided_by`: the checks a verdict of the "
+                     "scheme layer names as deciding it (the reconstruction layer names none). "
+                     "`refused_by_validation`: whether `validate` "
+                     "of benchmark/run_later.py, at the pin, refuses the spec used for the kind. `carriers`: the "
+                     "specs the inputs were put into, as they are, with the same three columns.",
+            "pin": PIN, "spec_keys_sha256": L.sha256(KEY_FILE.read_bytes()),
+            "list_keys": list_keys(L), "pairs": [list(p) for p in pairs(K, list_keys(L))],
+            "carriers": rows(base, at_pin[:n], on_main[:n]), "inputs": rows(inputs, at_pin[n:], on_main[n:])}
+
+
+# ---------------------------------------------------------------- the committed specs (no physverify here)
+
+NOT_OPENED = ("benchmark/outside_v3/", "benchmark/outside_v4/")      # the two sets whose specs nobody here reads
+
+
+def empties(typ: str, key_type: str, value) -> bool:
+    """Whether a committed value is one of the sweep's: a range with lo > hi, a bound <= 0 (< 0 where 0 is
+    allowed), an empty list. A value that is no number is not."""
+    from fractions import Fraction
+
+    def num(x):
+        try:
+            return None if isinstance(x, bool) or not isinstance(x, (int, float, str)) else Fraction(x)
+        except (ValueError, ZeroDivisionError):
+            return None
+    if typ == LIST:
+        return value == []
+    if typ == RANGE:
+        ends = [num(x) for x in value] if isinstance(value, list) and len(value) == 2 else [None]
+        return None not in ends and ends[0] > ends[1]
+    x = num(value)
+    return x is not None and (x < 0 or (x == 0 and key_type != ALLOWS_0))
+
+
+def scan(root: Path = ROOT) -> dict:
+    """Every committed JSON and JSON-lines file outside NOT_OPENED and other than the sweep's own table, searched
+    at any depth and wherever it stands (a spec, a `claims` block kept in a readings or verdict file) for the
+    swept keys: a key `claims.a.b` is `b` in the value of any `a`, a key `claims[].x` is `x` in any object that
+    has `claim`, a key `reconstruction.x` is `x` in the value of any `reconstruction`. Per swept key: how many
+    values the files hold, and how many of them empty the set. {"files": n, "keys": {key: [values, emptying]},
+    "where": [(file, key, value) of each emptying one]}."""
+    K, L = json.loads(KEY_FILE.read_text()), runner()
+    lists = list_keys(L)
+    keys = sorted({key for _, key in pairs(K, lists)})
+    names = subprocess.run(["git", "ls-files", "*.json", "*.jsonl"], cwd=root, capture_output=True, text=True,
+                           check=True).stdout.split("\n")
+    names = [n for n in names if n and not n.startswith(NOT_OPENED) and root / n != TABLE]
+    count, where = {k: [0, 0] for k in keys}, []
+
+    def at(obj, path):
+        for part in path:
+            if not isinstance(obj, dict) or part not in obj:
+                return []
+            obj = obj[part]
+        return [obj]
+
+    def walk(x, name):
+        if isinstance(x, list):
+            for y in x:
+                walk(y, name)
+        if not isinstance(x, dict):
+            return
+        for y in x.values():
+            walk(y, name)
+        for key in keys:
+            if key.startswith("claims."):
+                got = at(x, key.removeprefix("claims.").split("."))
+            elif key.startswith("claims[]."):
+                got = at(x, key.removeprefix("claims[].").split(".")) if "claim" in x else []
+            else:
+                got = at(x.get("reconstruction"), key.removeprefix("reconstruction.").split("."))
+            for v in got:
+                count[key][0] += 1
+                if empties(swept_type(K, lists, key), K["types"][key], v):
+                    count[key][1] += 1
+                    where.append((name, key, v))
+
+    for n in names:
+        text = (root / n).read_text()
+        for doc in (text.splitlines() if n.endswith(".jsonl") else [text]):
+            try:
+                walk(json.loads(doc), n)
+            except ValueError:
+                pass                                     # not JSON: no spec
+    return {"files": len(names), "keys": count, "where": where}
+
+
+def text_of(table: dict) -> str:
+    return json.dumps(table, indent=1, ensure_ascii=False) + "\n"
+
+
+def main(argv: list[str]) -> int:
+    if "--child" in argv:
+        rest = argv[argv.index("--child") + 1:]
+        child(Path(rest[0]), *(rest[1:3] if len(rest) >= 3 else (None, None)))
+        return 0
+    if not has_pin():
+        print(f"commit {PIN} is not in this checkout: the sweep needs the pin's code")
+        return 2
+    with tempfile.TemporaryDirectory(prefix="empty-set-pin-") as tmp:
+        text = text_of(sweep(pin_tree(Path(tmp))))
+    if "--write" in argv:
+        TABLE.write_text(text)
+    same = TABLE.is_file() and TABLE.read_text() == text
+    print(f"{TABLE.relative_to(ROOT)}: " + ("is what the sweep gives" if same else "NOT what the sweep gives (run with --write)"))
+    return 0 if same else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

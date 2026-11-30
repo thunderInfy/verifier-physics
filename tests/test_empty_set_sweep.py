@@ -1,0 +1,281 @@
+"""The empty-set family (docs/FAULTS.md, 2026-11-30): a claim made over a set the spec leaves empty.
+
+benchmark/later_readings/empty_set_sweep.py builds, for every (claim kind, key) of the key file whose value is a
+range, a bound or a list, the inputs that empty the set, and runs them at the pin and on the working tree. Its
+table is committed. The tests here: the table is what the sweep gives now; it covers every such key; which inputs
+the later-readings runner refuses before any check; and exactly which inputs read `VERIFIED`, each with its
+class. A wrong `VERIFIED` on main is pinned by a strict xfail, so no fix lands silently.
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+from collections import Counter
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+W = _load("empty_set_sweep_under_test", ROOT / "benchmark/later_readings/empty_set_sweep.py")
+L = W.runner()
+K = json.loads(W.KEY_FILE.read_text())
+T = json.loads(W.TABLE.read_text())
+INPUTS, CARRIERS = T["inputs"], {(c["kind"], c["carrier"]): c for c in T["carriers"]}
+V = W.VERIFIED
+
+UPWIND_F, UPWIND_U, LF, MINMOD = "upwind, flux", "upwind, update", "Lax-Friedrichs, flux", "minmod limiter, flux"
+EO, BLF, BUP = "Burgers, Engquist-Osher flux", "Burgers, Lax-Friedrichs flux", "Burgers, upwind update"
+SW, CLASS, MIN = "shallow water, Lax-Friedrichs", "no scheme (a class claim)", W.MINIMAL
+
+# ---- the inputs that read VERIFIED, by class. Each entry: (kind, key, input, carriers).
+
+# WRONG: the deciding check quantifies over the set the input empties. These are the faults of the family
+FAULT_1 = (("positive_under_cfl", "claims.positive_cfl", "reversed, inside", (UPWIND_F, UPWIND_U, LF)),)
+FAULT_3 = (("tvd_under_cfl", "claims.tvd_cfl", "reversed, inside", (UPWIND_U,)),
+           ("local_max_principle_under_cfl", "claims.tvd_cfl", "reversed, inside", (UPWIND_U,)))
+FAULT_4 = (("monotone_under_cfl", "claims.monotone_cfl", "negative", (UPWIND_F, UPWIND_U, LF, EO, BLF, BUP)),
+           ("selects_entropy_solution", "claims.monotone_cfl", "negative", (UPWIND_F, UPWIND_U, LF, EO, BLF)))
+# found by the sweep: a negative `entropy_stability.cfl` on a flux that contains `lam` (so that the key is read)
+FAULT_5 = (("entropy_stable_tadmor", "claims.entropy_stability.cfl", "negative", (BLF,)),
+           ("selects_entropy_solution_semidiscrete", "claims.entropy_stability.cfl", "negative", (BLF,)))
+# fixed on main, so at the pin only: its own row of docs/FAULTS.md
+FAULT_2 = (("cell_average_max_principle", "reconstruction.hypotheses", "empty list", (MIN,)),)
+WRONG_ON_MAIN = FAULT_1 + FAULT_3 + FAULT_4 + FAULT_5
+WRONG_AT_PIN = WRONG_ON_MAIN + FAULT_2
+
+# ONE_POINT: the bound 0 leaves one point, not the empty set (lam*abs(f'(u)) <= 0 with lam > 0 is u = 0 for
+# Burgers' flux; abs(nu) <= 0 is dt = 0 for the five-point update). The answer is true of that point and is no
+# statement under a CFL condition; the runner refuses the bound
+ONE_POINT = (("monotone_under_cfl", "claims.monotone_cfl", "zero", (MINMOD, EO, BLF, BUP)),
+             ("selects_entropy_solution", "claims.monotone_cfl", "zero", (MINMOD, EO, BLF)),
+             ("entropy_stable_tadmor", "claims.entropy_stability.cfl", "zero", (BLF,)),
+             ("selects_entropy_solution_semidiscrete", "claims.entropy_stability.cfl", "zero", (BLF,)))
+
+# NOT_READ: the verdict is decided by checks that do not read the key, and the carrier as it is has the same
+# verdict from the same checks (asserted below). (kind, key, input, carriers, why)
+NOT_READ = (
+    ("entropy_stable_tadmor", "claims.entropy_stability.cfl", "zero", (EO,), "the flux has no `lam`: the bound is not read, the inequality is certified at all states"),
+    ("entropy_stable_tadmor", "claims.entropy_stability.cfl", "negative", (EO,), "as above"),
+    ("selects_entropy_solution_semidiscrete", "claims.entropy_stability.cfl", "zero", (EO,), "as above"),
+    ("selects_entropy_solution_semidiscrete", "claims.entropy_stability.cfl", "negative", (EO,), "as above"),
+    ("correct_shock_speed", "claims.tvd_cfl", "reversed, inside", (UPWIND_U, EO, BLF), "decided by `monotonicity` with `monotone_cfl`; the TVD row gives nothing"),
+    ("correct_shock_speed", "claims.tvd_cfl", "reversed, outside", (UPWIND_U, EO, BLF), "as above"),
+    ("selects_entropy_solution", "claims.entropy_rarefaction.cases", "empty list", (UPWIND_F, UPWIND_U, LF, EO, BLF), "decided by `monotonicity`; the study can only refute"),
+    ("selects_entropy_solution", "claims.entropy_rarefaction.lams", "empty list", (UPWIND_F, UPWIND_U, LF, EO, BLF), "as above"),
+    ("limit_is_weak_solution", "claims.shock_speed.cases", "empty list", (UPWIND_F, UPWIND_U, LF, MINMOD, EO, BLF, BUP), "decided by `conservation`; the cases are candidates of a refutation"),
+    ("positive_depth_under_cfl", "claims.riemann.cases", "empty list", (SW,), "decided by `depth_positivity_exact`, which reads `riemann.cfl` only"),
+    ("positive_depth_under_cfl", "claims.riemann.lams", "empty list", (SW,), "as above"),
+    ("stated_identity", "claims.stated_identity.domain", "empty list", (UPWIND_F, UPWIND_U), "no condition is the whole domain, as without the key"),
+    ("ssp_class_preserves", "claims.ssp_class.families", "empty list", (CLASS,), "no named family; the class is given by `conditions`, as without the key"),
+)
+
+# ---- the inputs the runner's validation does not refuse: every one is an empty list.
+
+# LEGITIMATE: a refusal would be wrong. The empty list is a value with a meaning, the same as the absent key or
+# a larger class, never an empty set
+LEGITIMATE = {
+    "claims.stated_identity.domain": "no condition: the identity is claimed on the whole domain (the default)",
+    "claims.ssp_class.families": "no named family: the class is the one `conditions` gives (the default)",
+    "claims.ssp_class.conditions": "no extra condition: the class the families give, or every method; a larger class",
+    "claims.tvd_monotone_class.conditions": "no condition: every three-point conservative scheme; a larger class",
+    "claims.tvd_limiter_class.pieces": "no piece: every limiter; a larger class",
+}
+# NO_TYPE: a refusal would be right (a study without a case, a search without data, a set of points without a
+# point), and the runner has no source for it: the key file gives a list no type, and the runner holds no list
+# of keys. None of these reads VERIFIED through the list (asserted below)
+NO_TYPE = ("claims.entropy_rarefaction.cases", "claims.entropy_rarefaction.lams", "claims.shock_speed.cases",
+           "claims.riemann.cases", "claims.riemann.lams", "claims.smooth_truncation.nu",
+           "claims.smooth_truncation.data", "claims.smooth_truncation.placements", "claims[].on",
+           "reconstruction.theta", "reconstruction.extrema_over")
+
+N_INPUTS, N_PAIRS = 255, 47                              # docs/FAULTS.md states these
+N_VERIFIED_AT_PIN, N_VERIFIED_ON_MAIN = 60, 59
+
+
+def _flat(groups) -> set:
+    return {(g[0], g[1], g[2], c) for g in groups for c in g[3]}
+
+
+def _key(i: dict) -> tuple:
+    return (i["kind"], i["key"], i["input"], i["carrier"])
+
+
+# ---------------------------------------------------------------- the table is the sweep's
+
+@pytest.fixture(scope="module")
+def now(tmp_path_factory):
+    if not W.has_pin():
+        pytest.skip(f"commit {W.PIN} is not in this checkout (shallow clone): the pin's code cannot be extracted")
+    return W.sweep(W.pin_tree(tmp_path_factory.mktemp("pin")))
+
+
+def test_the_committed_table_is_what_the_sweep_gives_at_the_pin_and_on_the_working_tree(now):
+    assert W.TABLE.read_text() == W.text_of(now), "run benchmark/later_readings/empty_set_sweep.py --write"
+
+
+def test_the_table_covers_every_range_bound_and_list_key_of_the_key_file():
+    """A new key of one of the three types without inputs in the table fails here; so does a new list key of the
+    documents."""
+    lists = W.list_keys(L)
+    typed = {k: t for k, t in K["types"].items() if t != L.OTHER}
+    # the type names the sweep reads are the runner's, and every typed key is swept
+    assert set(typed.values()) <= {*W.RANGE_TYPES, *W.BOUND_TYPES} == {L.RANGE, L.RANGE_FROM_0, L.POSITIVE, L.NONNEGATIVE}
+    want = [(kind, key) for kind, v in K["kinds"].items() for key in v["keys"] if key in typed or key in lists]
+    assert [tuple(p) for p in T["pairs"]] == want == W.pairs(K, lists) and len(want) == N_PAIRS
+    assert {(i["kind"], i["key"]) for i in INPUTS} == set(want)
+    assert T["list_keys"] == lists and len(lists) == 22 and T["spec_keys_sha256"] == L.sha256(W.KEY_FILE.read_bytes())
+    # the key file has no type for a list: every list key that is not a range there is `other`
+    assert {K["types"][k] for k in lists} == {L.OTHER, L.RANGE_FROM_0}
+    for i in INPUTS:
+        labels = [x for x, _ in W.INPUTS[i["type"]]]
+        assert i["input"] in labels and i["type"] == W.swept_type(K, lists, i["key"])
+    per = Counter((i["kind"], i["key"], i["carrier"]) for i in INPUTS)
+    for (kind, key, _), n in per.items():
+        assert n == (1 if key in lists and K["types"][key] == L.OTHER or K["types"][key] == L.NONNEGATIVE else 2)
+    assert len(INPUTS) == N_INPUTS and len({_key(i) for i in INPUTS}) == N_INPUTS
+    assert Counter(i["type"] for i in INPUTS) == {"bound": 88, "range": 86, "list": 81}
+
+
+def test_every_carrier_is_a_spec_the_runner_accepts_and_none_fails():
+    """So a refusal of an input is a refusal of the value at the key, and an exception is the input's."""
+    assert len(CARRIERS) == len(T["carriers"]) == 110
+    assert [c for c in T["carriers"] if c["refused_by_validation"] or not c["at_pin"].isupper() or c["at_pin"] != c["on_main"]] == []
+    assert {(i["kind"], i["carrier"]) for i in INPUTS} == set(CARRIERS)
+
+
+def test_what_the_inputs_give_by_word():
+    words = lambda col: Counter(i[col].split(":")[0] for i in INPUTS)  # noqa: E731
+    assert words("at_pin") == {"UNKNOWN": 136, V: N_VERIFIED_AT_PIN, "NOT_REFUTED": 25, "raises ValueError": 18,
+                               "REFUTED_EMPIRICALLY": 8, "REFUTED": 6, "INCONSISTENT": 2}
+    assert words("on_main") == {"UNKNOWN": 137, V: N_VERIFIED_ON_MAIN, "NOT_REFUTED": 25, "raises ValueError": 18,
+                                "REFUTED_EMPIRICALLY": 8, "REFUTED": 6, "INCONSISTENT": 2}
+    # the one exception: `tvd_cfl` with lo > hi on a numerical flux of f = a*u (the scheme document, section 4)
+    raised = [i for i in INPUTS if i["at_pin"].startswith("raises")]
+    assert {i["at_pin"] for i in raised} == {"raises ValueError: empty interval"} == {i["on_main"] for i in raised}
+    assert {(i["key"], i["type"]) for i in raised} == {("claims.tvd_cfl", "range")}
+    assert not [i for i in INPUTS if i["at_pin"].startswith("not run") or i["on_main"].startswith("not run")]
+    # the two trees differ in one input: the fault that is fixed on main
+    assert [_key(i) for i in INPUTS if i["at_pin"] != i["on_main"]] == sorted(_flat(FAULT_2))
+
+
+# ---------------------------------------------------------------- what the runner refuses
+
+def test_the_runner_refuses_every_range_and_bound_input_and_every_wrong_verified():
+    """Before any check (`validate` of benchmark/run_later.py, called at the pin on the spec used for the kind).
+    The inputs it does not refuse are empty lists, of the keys of LEGITIMATE and NO_TYPE and of no other."""
+    free = [i for i in INPUTS if not i["refused_by_validation"]]
+    assert all(i["type"] == "list" and i["value"] == [] for i in free)
+    assert {i["key"] for i in free} == {*LEGITIMATE, *NO_TYPE} and not set(LEGITIMATE) & set(NO_TYPE)
+    assert all(i["refused_by_validation"] for i in INPUTS if i["type"] in ("range", "bound"))
+    assert all(i["refused_by_validation"] for i in INPUTS if _key(i) in _flat(WRONG_AT_PIN))
+    # no list of the key file with another fate: a list key is refused on every carrier or on none
+    assert not {i["key"] for i in free} & {i["key"] for i in INPUTS if i["refused_by_validation"]}
+
+
+def test_an_input_the_runner_does_not_refuse_reads_verified_only_as_its_carrier_does():
+    """Not VERIFIED at the pin or on main, or VERIFIED by the same checks as the carrier it was put on (a study
+    without a case beside an exact row that does not read it)."""
+    for i in (i for i in INPUTS if not i["refused_by_validation"]):
+        base = CARRIERS[i["kind"], i["carrier"]]
+        for col in ("at_pin", "on_main"):
+            assert i[col] != V or (base[col] == V and base["decided_by"][col] == i["decided_by"][col] != []), _key(i)
+    assert len([i for i in INPUTS if not i["refused_by_validation"]]) == 71 == N_INPUTS - 184
+
+
+# ---------------------------------------------------------------- the inputs that read VERIFIED
+
+def test_the_inputs_that_read_verified_are_exactly_these():
+    groups = (WRONG_AT_PIN, ONE_POINT, NOT_READ)
+    assert sum(len(_flat(g)) for g in groups) == len(_flat(sum(groups, ()))) == N_VERIFIED_AT_PIN     # disjoint
+    at_pin = {_key(i) for i in INPUTS if i["at_pin"] == V}
+    on_main = {_key(i) for i in INPUTS if i["on_main"] == V}
+    assert at_pin == _flat(WRONG_AT_PIN) | _flat(ONE_POINT) | _flat(NOT_READ)
+    assert on_main == at_pin - _flat(FAULT_2) and len(on_main) == N_VERIFIED_ON_MAIN
+    assert (len(_flat(WRONG_AT_PIN)), len(_flat(WRONG_ON_MAIN)), len(_flat(ONE_POINT)), len(_flat(NOT_READ))) == (19, 18, 9, 32)
+
+
+def test_a_verified_that_is_listed_as_not_read_is_the_carriers_own():
+    by = {_key(i): i for i in INPUTS}
+    for kind, key, label, on, why in NOT_READ:
+        assert why
+        for c in on:
+            i, base = by[kind, key, label, c], CARRIERS[kind, c]
+            for col in ("at_pin", "on_main"):
+                assert base[col] == i[col] == V and base["decided_by"][col] == i["decided_by"][col] != [], (kind, key, c)
+
+
+def test_the_wrong_verdicts_are_decided_by_the_check_that_reads_the_key():
+    by = {_key(i): i for i in INPUTS}
+    reads = {"claims.positive_cfl": "positivity", "claims.tvd_cfl": "tvd_harten", "claims.monotone_cfl": "monotonicity",
+             "claims.entropy_stability.cfl": "entropy_stability"}
+    for k in sorted(_flat(WRONG_ON_MAIN)):
+        assert by[k]["decided_by"] == {"at_pin": [reads[k[1]]], "on_main": [reads[k[1]]]}, k
+    # where the code of each is: under a key path of the measured Lean store, or not
+    ML = _load("measure_lean_for_the_sweep", ROOT / "papers/scheme-claims/measure_lean.py")
+    assert "physverify/schemes" in ML.KEY_PATHS and "physverify/cellaverage.py" not in ML.KEY_PATHS
+    assert {K["kinds"][k[0]]["layer"] for k in _flat(WRONG_ON_MAIN)} == {"schemes"}
+
+
+def _wrong_on_main():
+    by = {_key(i): i for i in INPUTS}
+    return [pytest.param(by[k]["spec"], k[0], id=" | ".join(k)) for k in sorted(_flat(WRONG_ON_MAIN))]
+
+
+@pytest.mark.xfail(strict=True, reason=(
+    "docs/FAULTS.md, 2026-11-30, the empty-set family: a range with lo > hi (`positive_cfl`; `tvd_cfl` on an "
+    "update) and a negative bound (`monotone_cfl`; `entropy_stability.cfl` on a flux with `lam`) leave the claim "
+    "about no state, and the checker answers VERIFIED. Not fixed: the code is under physverify/schemes, a key path "
+    "of the measured Lean store, so the fix is scheduled with the next real Lean measurement. Remove an input "
+    "from WRONG_ON_MAIN in the commit that fixes it."))
+@pytest.mark.parametrize("spec, kind", _wrong_on_main())
+def test_a_claim_over_an_empty_set_is_not_verified(spec, kind):
+    """The right answer to each wrong input of the family: anything but VERIFIED."""
+    from physverify.schemes import check
+
+    verdict = next(v for v in check(json.loads(json.dumps(spec)))["claims"] if v["claim"] == kind)
+    assert verdict["verdict"] != V, verdict["verdict"]
+
+
+def test_the_fault_that_is_fixed_on_main_stays_fixed():
+    from physverify import reconstruction
+
+    spec = next(i["spec"] for i in INPUTS if _key(i) in _flat(FAULT_2))
+    got = reconstruction.check(json.loads(json.dumps(spec)))["claims"][0]
+    assert got["verdict"] == "UNKNOWN" and "hypotheses is a non-empty list" in got["reason"]
+
+
+def test_the_row_of_faults_md_states_the_counts_of_the_table():
+    row = next(r for r in (ROOT / "docs/FAULTS.md").read_text().splitlines() if "empty-set family" in r)
+    for said in (f"{N_INPUTS} inputs", f"{N_PAIRS} (kind, key) pairs", f"{N_VERIFIED_AT_PIN} read `VERIFIED` at the pin",
+                 f"{N_VERIFIED_ON_MAIN} on main", "19 of them wrong", "18 of them wrong", "32 are decided by a check",
+                 "9 have the bound 0", "does not refuse 71 inputs", "11 of the 16 keys",
+                 "test_the_runner_refuses_every_range_and_bound_input_and_every_wrong_verified",
+                 "test_a_claim_over_an_empty_set_is_not_verified"):
+        assert said in row, said
+    assert (len(LEGITIMATE), len(NO_TYPE)) == (5, 11)
+
+
+def test_no_committed_spec_outside_the_two_unopened_sets_has_a_swept_input():
+    """What the row says of the stored verdicts: the scan of every committed JSON and JSON-lines file outside
+    benchmark/outside_v3/ and benchmark/outside_v4/ (not opened) for a value of a swept key that empties its
+    set. The counts of the row are those of the day it was written; files added since may only add values."""
+    got = W.scan()
+    assert got["where"] == [] and all(n == 0 for _, n in got["keys"].values())
+    assert len(got["keys"]) == 33 and sum(v for v, _ in got["keys"].values()) >= 278 and got["files"] >= 311
+    assert (got["keys"]["claims.positive_cfl"][0], got["keys"]["reconstruction.hypotheses"][0]) >= (17, 13)
+    row = next(r for r in (ROOT / "docs/FAULTS.md").read_text().splitlines() if "empty-set family" in r)
+    assert "0 of the 278 values of the 33 swept keys in the 311 committed JSON and JSON-lines files" in row
+    # the scan sees what it looks for
+    assert W.empties("range", "range", ["1", "0"]) and not W.empties("range", "range", ["0", "0"])
+    assert W.empties("bound", "positive_number", "0") and not W.empties("bound", "nonnegative_number", 0)
+    assert W.empties("bound", "nonnegative_number", "-1/2") and W.empties("list", "other", []) and not W.empties("list", "other", ["x"])
