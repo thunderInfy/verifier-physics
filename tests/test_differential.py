@@ -1,0 +1,165 @@
+"""The differential test of the scheme checker against two decision procedures (benchmark/differential/):
+the encoder imports nothing of the checker but the parser, three tiny sentences are what a hand writes, the
+results file has the fields the runner declares, and one live query of each solver on the smallest case (skipped
+where the wheel is not installed)."""
+
+import ast
+import importlib.util
+import json
+import sys
+from fractions import Fraction as Q
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+DIFF = ROOT / "benchmark" / "differential"
+
+
+def _load(name):
+    sys.path.insert(0, str(DIFF))
+    try:
+        spec = importlib.util.spec_from_file_location(f"differential_{name}", DIFF / f"{name}.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+    finally:
+        sys.path.remove(str(DIFF))
+
+
+E, R = _load("encode"), _load("run")
+UPWIND = {"pde": {"flux": "a*u"}, "params": {"a": "1"}, "scheme": {"numerical_flux": "a*uL"}}
+
+
+def _text(spec, kind, **variant):
+    s = E.encode(spec, kind, **variant)
+    return [E.show(h) for h in s["hyp"]], E.show(s["concl"])
+
+
+def test_the_encoder_imports_only_the_parser_from_the_package():
+    """ENCODING.md: the parser is the one shared step. Every import of encode.py, wherever it stands."""
+    tree, seen = ast.parse((DIFF / "encode.py").read_text()), []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            seen += [(a.name, None) for a in node.names]
+        elif isinstance(node, ast.ImportFrom):
+            seen += [(node.module, a.name) for a in node.names]
+            assert node.level == 0
+    assert sorted(seen) == [("fractions", "Fraction"), ("physverify.expr", "parse")]
+    src = (DIFF / "encode.py").read_text()
+    assert "__import__" not in src and "importlib" not in src
+
+
+def test_three_sentences_written_out_by_hand():
+    # 1. upwind, positive for nu in [0, 1]: H = u0 - lam*(a*u0 - a*um1), a = 1
+    hyp, concl = _text({**UPWIND, "claims": {"positive_cfl": ["0", "1"]}}, "positive_under_cfl")
+    assert hyp == ["(0 <= nu)", "(nu <= 1)", "(nu = (1 * lam))", "(0 <= um1)", "(0 <= u0)"]
+    assert concl == "((0 <= (u0 - (lam * ((1 * u0) - (1 * um1))))) and ((1 * w) = (1 * w)))"
+    # 2. the same scheme as an update, the local maximum principle on [0, 1/2]
+    spec = {"pde": {"flux": "a*u"}, "params": {"a": "1"}, "scheme": {"update": "u0 - a*lam*(u0 - um1)"},
+            "claims": {"tvd_cfl": ["0", "1/2"]}}
+    hyp, concl = _text(spec, "local_max_principle_under_cfl")
+    assert hyp == ["(0 <= nu)", "(nu <= 1/2)", "(nu = (1 * lam))", "(m <= um1)", "(um1 <= M)", "(m <= u0)", "(u0 <= M)"]
+    assert concl == ("((m <= (u0 - ((1 * lam) * (u0 - um1)))) and ((u0 - ((1 * lam) * (u0 - um1))) <= M)"
+                     " and ((1 * w) = (1 * w)))")
+    # 3. Burgers, upwind update, monotone under lam*abs(f'(u)) <= 1/2, f'(u) = u written by the product rule
+    spec = {"pde": {"flux": "u^2/2"}, "scheme": {"update": "u0 - lam*(u0^2/2 - um1^2/2)"}, "claims": {"monotone_cfl": "1/2"}}
+    hyp, concl = _text(spec, "monotone_under_cfl")
+    df = lambda x: f"(((1 * {x}) + ({x} * 1)) / 2)"
+    assert hyp == ["(0 < lam)"] + [f"((lam * abs({df(x)})) <= 1/2)" for x in ("um1", "u0", "t")]
+    H = lambda m, z: f"({z} - (lam * ((({z} * {z}) / 2) - (({m} * {m}) / 2))))"
+    assert concl == (f"(((t < um1) or ({H('um1', 'u0')} <= {H('t', 'u0')}))"
+                     f" and ((t < u0) or ({H('um1', 'u0')} <= {H('um1', 't')})))")
+
+
+def test_the_three_readers_agree_on_a_small_sentence():
+    """`truth` at exact points against the hand-written sentence 1 above, and the SMT-LIB text of its negation."""
+    s = E.encode({**UPWIND, "claims": {"positive_cfl": ["0", "101/100"]}}, "positive_under_cfl")
+    pt = dict(nu=Q(101, 100), lam=Q(101, 100), w=Q(0), um1=Q(0), u0=Q(1))
+    assert E.violates(s, pt)                                   # u0 - lam*(u0 - um1) = -1/100
+    assert not E.violates(s, {**pt, "nu": Q(1), "lam": Q(1)})
+    assert not E.violates(s, {**pt, "lam": Q(1)})              # nu != a*lam: outside the domain
+    assert E.smt(s).splitlines() == [
+        "(set-logic QF_NRA)", "(declare-const nu Real)", "(declare-const lam Real)", "(declare-const w Real)",
+        "(declare-const um1 Real)", "(declare-const u0 Real)", "(assert (<= 0 nu))", "(assert (<= nu (/ 101 100)))",
+        "(assert (= nu (* 1 lam)))", "(assert (<= 0 um1))", "(assert (<= 0 u0))",
+        "(assert (not (and (<= 0 (- u0 (* lam (- (* 1 u0) (* 1 um1))))) (= (* 1 w) (* 1 w)))))"]
+
+
+def test_abs_and_division_become_case_splits_and_defining_equations():
+    s = {"vars": ["x", "y"], "hyp": [], "concl": ("<=", ("abs", "x"), ("/", "x", "y"))}
+    assert E.smt(s).splitlines()[1:] == [
+        "(declare-const x Real)", "(declare-const y Real)", "(declare-const aux0 Real)", "(declare-const aux1 Real)",
+        "(assert (or (and (>= x 0) (= aux0 x)) (and (<= x 0) (= aux0 (- x)))))",
+        "(assert (and (distinct y 0) (= (* aux1 y) x)))", "(assert (not (<= aux0 aux1)))"]
+    assert E.violates(s, {"x": Q(-1), "y": Q(2)}) and not E.violates(s, {"x": Q(1), "y": Q(1)})
+    assert not E.violates(s, {"x": Q(1), "y": Q(0)})           # no value at y = 0: not a point of the domain
+
+
+def test_well_formedness_is_decided_without_a_solver_and_names_the_empty_domain():
+    wf = lambda claims, kind: E.well_formed(E.encode({**UPWIND, "claims": claims}, kind))
+    assert wf({"positive_cfl": ["0", "1"]}, "positive_under_cfl")["well_formed"] == "yes"
+    assert wf({"positive_cfl": ["1", "0"]}, "positive_under_cfl") == {
+        "well_formed": "no", "why": "the range [1, 0] of claims.positive_cfl has lo > hi: no nu"}
+    assert wf({"monotone_cfl": "-1"}, "monotone_under_cfl")["well_formed"] == "no"
+    assert wf({"monotone_cfl": "1"}, "monotone_under_cfl")["well_formed"] == "yes"
+    # the witness is a member: it satisfies every hypothesis, exactly
+    s = E.encode({**UPWIND, "claims": {"monotone_cfl": "1/3"}}, "monotone_under_cfl")
+    assert E.member(s, {k: Q(v) for k, v in E.well_formed(s)["witness"].items()})
+
+
+def test_what_is_not_encoded_says_so():
+    for spec, kind in (({**UPWIND, "claims": {}}, "converges_order_p"),
+                       ({**UPWIND, "scheme": {"numerical_flux": "a*uL + sin(uL)"}, "claims": {"positive_cfl": ["0", "1"]}}, "positive_under_cfl"),
+                       ({**UPWIND, "claims": {}}, "positive_under_cfl")):
+        with pytest.raises(E.NotEncoded):
+            E.encode(spec, kind)
+
+
+def test_the_comparison_table_of_the_preregistration():
+    c = R.compare
+    assert [c("equivalent", v, o) for v, o in (("VERIFIED", "holds"), ("REFUTED", "fails"), ("VERIFIED", "fails"),
+                                               ("REFUTED", "holds"))] == ["agreement", "agreement", "DISAGREEMENT", "DISAGREEMENT"]
+    assert [c("necessary", v, o) for v, o in (("VERIFIED", "fails"), ("REFUTED", "fails"), ("VERIFIED", "holds"),
+                                              ("REFUTED", "holds"))] == ["DISAGREEMENT", "agreement", "consistent (weaker sentence)", "not compared"]
+    assert [c("sufficient", v, o) for v, o in (("VERIFIED", "holds"), ("REFUTED", "holds"), ("VERIFIED", "fails"),
+                                               ("REFUTED", "fails"))] == ["agreement", "DISAGREEMENT", "not compared", "not compared"]
+    for o in ("unknown", "timeout", "memory", "not_encoded"):
+        assert c("equivalent", "VERIFIED", o) == "not compared"
+    assert c("equivalent", "UNKNOWN", "holds") == "not compared"
+
+
+def test_the_results_file_has_the_declared_fields_and_the_cases_of_the_case_file():
+    res, cases = json.loads(R.RESULTS.read_text()), json.loads(R.CASES.read_text())
+    assert tuple(res) == R.TOP_FIELDS and res["pin"] == R.PIN
+    assert [r["id"] for r in res["cases"]] == [c["id"] for c in cases] and len({c["id"] for c in cases}) == len(cases)
+    for r, c in zip(res["cases"], cases):
+        assert sorted(k for k in r if k != "before_fix") == sorted(R.CASE_FIELDS), r["id"]
+        assert r["checker"] == c["checker"] and r["kind"] == c["kind"]
+        assert set(r["solvers"]) == set(R.SOLVERS)
+        for x in r["solvers"].values():
+            assert tuple(x) == R.SOLVER_FIELDS and x["outcome"] in R.OUTCOMES
+        assert set(r["comparison"]) == {"pin", "main"} and set(r["comparison"].values()) <= set(R.COMPARISONS)
+        if r["sentence"]:                                       # the stored sentence is the one the encoder gives now
+            assert r["sentence"] == R.text_of(E.encode(c["spec"], c["kind"], **c["variant"])), r["id"]
+            assert r["well_formed"] == E.well_formed(E.encode(c["spec"], c["kind"], **c["variant"])), r["id"]
+    assert res["totals"] == R.totals(res["cases"])
+    assert R.REPORT.read_text() == R.render(res)
+
+
+def test_no_case_comes_from_the_outside_sets():
+    assert "outside_v" not in R.CASES.read_text()
+
+
+@pytest.mark.parametrize("solver, wheel", (("z3", "z3"), ("cvc5", "cvc5")))
+def test_one_live_query_on_the_smallest_case(solver, wheel):
+    """Upwind is positive for nu in [0, 1] and not for nu in [0, 101/100]; the witness is checked exactly."""
+    if importlib.util.find_spec(wheel) is None:
+        pytest.skip(f"the wheel of {solver} is not installed here (dev dependency group: z3-solver, cvc5)")
+    for hi, want in (("1", "holds"), ("101/100", "fails")):
+        s = E.encode({**UPWIND, "claims": {"positive_cfl": ["0", hi]}}, "positive_under_cfl")
+        got = R.judge(s, R.ask(solver, E.smt(s)))
+        assert got["outcome"] == want, got
+        if want == "fails":
+            assert got["witness_check"] == "violates the sentence (exact substitution)"
+            assert Q(got["witness"]["nu"]) > 1
