@@ -311,3 +311,70 @@ def test_no_spec_file_of_the_first_reading_of_set_3_has_a_swept_input():
     assert sum(got[t][0] for t in ("range", "bound", "list")) == 1 and got["files"] == 1
     # the scan above still leaves the two sets out
     assert W.NOT_OPENED == ("benchmark/outside_v3/", "benchmark/outside_v4/") and W.SET_3_SPECS.startswith(W.NOT_OPENED[0])
+
+
+# the specs the scorers of the three outside sets ran for the blind readings of both readers (a spec file with
+# the override merged in, and the claim entries built from `params`): distinct specs, distinct files, specs
+# with an override, with params, specs behind a reading that reads VERIFIED, how many of those were scanned,
+# specs not scanned, components the verdict file does not hold, and [values, emptying] per type
+SCORED = {
+    1: {"specs": 11, "spec_files": 4, "with_override": 4, "with_params": 7, "behind_verified": 6,
+        "behind_verified_scanned": 6, "not_scanned": 0, "not_in_verdicts": 0,
+        "range": [1, 0], "bound": [0, 0], "list": [21, 0]},
+    2: {"specs": 18, "spec_files": 14, "with_override": 4, "with_params": 1, "behind_verified": 11,
+        "behind_verified_scanned": 11, "not_scanned": 0, "not_in_verdicts": 0,
+        "range": [15, 0], "bound": [3, 0], "list": [4, 0]},
+    3: {"specs": 3, "spec_files": 2, "with_override": 2, "with_params": 1, "behind_verified": 1,
+        "behind_verified_scanned": 1, "not_scanned": 0, "not_in_verdicts": 0,
+        "range": [4, 0], "bound": [1, 0], "list": [1, 0]},
+}
+
+
+@pytest.mark.parametrize("n", sorted(SCORED))
+def test_no_spec_a_scorer_ran_for_a_blind_reading_has_a_swept_input(n):
+    """The specs behind the scored blind verdicts are not spec files: the scorer of each set merges an override
+    into a file and builds claim entries from `params` (run_heldout.py, run_v2.py, run_v3.py: `key`, `run` or
+    `run_group`). `scan_scored` builds them by the scorer's functions and walks them with the keys of the scan.
+    Every failure message here is made of integers (no file name, item, key or value: set 3 is displayed to
+    nobody before its later reading, and the same messages serve the two public sets)."""
+    got, pinned = W.scan_scored(n), SCORED[n]
+    assert list(got) == list(pinned), "set %d: the scan gives other fields: %d, not %d" % (n, len(got), len(pinned))
+    flat = lambda d: [int(x) for v in d.values() for x in (v if isinstance(v, list) else [v])]  # noqa: E731
+    ints = flat(got)
+    emptying = sum(got[t][1] for t in ("range", "bound", "list"))
+    assert emptying == 0, "set %d: emptying values in the scored specs: %d (name nothing; the leads rule first)" % (n, emptying)
+    assert ints == flat(pinned), "set %d: the counts are %s, pinned %s" % (n, ints, flat(pinned))
+    # every scored spec was scanned, so every one behind a reading that reads VERIFIED was
+    assert got["not_scanned"] == got["not_in_verdicts"] == 0 and got["behind_verified_scanned"] == got["behind_verified"]
+
+
+def test_the_row_states_the_counts_of_the_scored_specs():
+    row = next(r for r in (ROOT / "docs/FAULTS.md").read_text().splitlines() if "empty-set family" in r)
+    v = {n: sum(SCORED[n][t][0] for t in ("range", "bound", "list")) for n in SCORED}
+    for said in (f"set 1 (held-out half), {SCORED[1]['specs']} specs, {SCORED[1]['behind_verified']} of them behind a "
+                 f"reading that reads `VERIFIED`, {v[1]} values of the swept keys, 0 emptying",
+                 f"set 2, {SCORED[2]['specs']} specs, {SCORED[2]['behind_verified']} behind such a reading, {v[2]} "
+                 "values, 0 emptying",
+                 f"set 3, {SCORED[3]['specs']} specs, {SCORED[3]['behind_verified']} behind such a reading, {v[3]} "
+                 "values, 0 emptying",
+                 "and of set 4 nothing"):
+        assert said in row, "the row does not state a count of the scored specs (%d characters looked for)" % len(said)
+
+
+def test_the_scan_of_the_scored_specs_sees_an_emptying_override_and_an_emptying_entry(tmp_path, monkeypatch):
+    """What the scan above would say of a scored spec with a swept input: on a synthetic scorer result, an
+    override that reverses a range and a `params` that builds an entry with an empty list are both counted."""
+    (tmp_path / "s.json").write_text(json.dumps({"claims": {"positive_cfl": ["0", "1"]}}))
+    every = W.list_keys(W.runner())
+    lists = [k for k in every if k.startswith("claims[].") and W.swept_type(K, every, k) == "list"]
+    assert lists, "no swept list key of a claim entry"
+    made = {"a": {"path": "s.json", "override": {}, "params": {}, "claims": ["k"], "behind": True},
+            "b": {"path": "s.json", "override": {"claims": {"positive_cfl": ["1", "0"]}}, "params": {}, "claims": ["k"],
+                  "behind": True},
+            "c": {"path": "s.json", "override": {}, "params": {lists[0].removeprefix("claims[]."): []}, "claims": ["k"],
+                  "behind": False},
+            "d": {"path": "benchmark/outside_v4/x.json", "override": {}, "params": {}, "claims": ["k"], "behind": True}}
+    monkeypatch.setattr(W, "_scored", lambda n, root: (made, 0))
+    got = W.scan_scored(1, tmp_path)
+    assert (got["specs"], got["not_scanned"], got["behind_verified"], got["behind_verified_scanned"]) == (4, 1, 3, 2)
+    assert got["range"] == [3, 1] and got["list"] == [1, 1]

@@ -378,14 +378,29 @@ def scan(root: Path = ROOT, names: list[str] | None = None) -> dict:
     values the files hold, and how many of them empty the set. {"files": n, "keys": {key: [values, emptying]},
     "where": [(file, key, value) of each emptying one], "not_json": how many documents (a file, or a line of a
     JSON-lines file) are no JSON}."""
-    K, L = json.loads(KEY_FILE.read_text()), runner()
-    lists = list_keys(L)
-    keys = sorted({key for _, key in pairs(K, lists)})
     if names is None:
         names = subprocess.run(["git", "ls-files", "*.json", "*.jsonl"], cwd=root, capture_output=True, text=True,
                                check=True).stdout.split("\n")
         names = [n for n in names if n and not n.startswith(NOT_OPENED)]
-    count, where, not_json = {k: [0, 0] for k in keys}, [], 0
+    count, where, walk = _walker()
+    not_json = 0
+    for n in names:
+        text = (root / n).read_text()
+        for doc in (text.splitlines() if n.endswith(".jsonl") else [text]):
+            try:
+                walk(json.loads(doc), n)
+            except ValueError:
+                not_json += 1                            # not JSON: no spec
+    return {"files": len(names), "keys": count, "where": where, "not_json": not_json}
+
+
+def _walker():
+    """(count, where, walk): `walk(object, name)` adds what the object holds of the swept keys to `count` ({key:
+    [values, emptying]}) and to `where` ([(name, key, value) of each emptying one]), by the rule of `scan`."""
+    K, L = json.loads(KEY_FILE.read_text()), runner()
+    lists = list_keys(L)
+    keys = sorted({key for _, key in pairs(K, lists)})
+    count, where = {k: [0, 0] for k in keys}, []
 
     def at(obj, path):
         for part in path:
@@ -415,14 +430,17 @@ def scan(root: Path = ROOT, names: list[str] | None = None) -> dict:
                     count[key][1] += 1
                     where.append((name, key, v))
 
-    for n in names:
-        text = (root / n).read_text()
-        for doc in (text.splitlines() if n.endswith(".jsonl") else [text]):
-            try:
-                walk(json.loads(doc), n)
-            except ValueError:
-                not_json += 1                            # not JSON: no spec
-    return {"files": len(names), "keys": count, "where": where, "not_json": not_json}
+    return count, where, walk
+
+
+def _by_type(keys: dict) -> dict:
+    """{key: [values, emptying]} summed per type of key: {"range": [v, e], "bound": [v, e], "list": [v, e]}."""
+    K, lists = json.loads(KEY_FILE.read_text()), list_keys(runner())
+    out = {RANGE: [0, 0], BOUND: [0, 0], LIST: [0, 0]}
+    for key, (values, emptying) in keys.items():
+        typ = swept_type(K, lists, key)
+        out[typ] = [out[typ][0] + values, out[typ][1] + emptying]
+    return out
 
 
 # ---------------------------------------------------------------- the specs of the first reading of set 3
@@ -440,13 +458,108 @@ def scan_set_3(root: Path = ROOT) -> dict:
                            check=True).stdout.split("\n")
     names = [n for n in names if n and "/" not in n.removeprefix(SET_3_SPECS)]
     got = scan(root, names)
-    K, lists = json.loads(KEY_FILE.read_text()), list_keys(runner())
-    out = {"files": got["files"], "not_json": got["not_json"],
-           "keys": sum(1 for v, _ in got["keys"].values() if v), RANGE: [0, 0], BOUND: [0, 0], LIST: [0, 0]}
-    for key, (values, emptying) in got["keys"].items():
-        typ = swept_type(K, lists, key)
-        out[typ] = [out[typ][0] + values, out[typ][1] + emptying]
-    return out
+    return {"files": got["files"], "not_json": got["not_json"],
+            "keys": sum(1 for v, _ in got["keys"].values() if v), **_by_type(got["keys"])}
+
+
+# ---------------------------------------------------------------- the specs the scorers of the outside sets ran
+
+# The scorer of each set, and the files it reads the blind readings and stores their verdicts in. No scorer runs
+# a spec file as it stands: each formal component of a reading names a spec file, an `override` (deep-merged
+# into the file) and, for a reconstruction claim, `params` (the claim entry is {"claim": kind, **params}); one
+# checker call per distinct (file, override, params). That triple is a scored spec here.
+SCORERS = {1: ("benchmark/outside/run_heldout.py", ("heldout_readings.json", "heldout_readings_a2.json"),
+               "heldout_verdicts.json"),
+           2: ("benchmark/outside_v2/run_v2.py", ("readings.json", "readings_a2.json"), "verdicts_new.json"),
+           3: ("benchmark/outside_v3/run_v3.py", ("readings.json", "readings_a2.json"), "verdicts_new.json")}
+
+
+def _scored(n: int, root: Path) -> tuple[dict, int]:
+    """({key: {"path", "override", "params", "claims", "behind"}}, components whose verdict the verdict file
+    does not hold) for the two blind readers of set `n`, by the functions of the set's scorer (`load`, `formal`,
+    `key`, `spec_path`; `a2_formal` for the second reader of set 1). `behind`: the spec is a component of a
+    reading whose stored verdict is VERIFIED (in set 3: the instance verdict or the sentence verdict)."""
+    script, (file_1, file_2), verdict_file = SCORERS[n]
+    S = _load(f"scorer_of_set_{n}_for_the_scan", root / script)
+    stored = json.loads((root / script).with_name(verdict_file).read_text())
+    specs, missing = {}, 0
+
+    def add(key, path, c, behind):
+        s = specs.setdefault(key, {"path": path, "override": c.get("override", {}), "params": c.get("params", {}),
+                                   "claims": [], "behind": False})
+        s["claims"] += [c["claim"]] if c["claim"] not in s["claims"] else []
+        s["behind"] = s["behind"] or behind
+
+    if n == 1:
+        where = str(S.SPECS.relative_to(S.ROOT)) + "/"
+        first = S.load(file_1)
+        rows = {r["id"]: r for r in stored["rows"]}
+        for e in first["items"]:
+            for r, out in zip(e["readings"], rows[e["id"]]["readings"], strict=True):
+                for c in S.formal(r):
+                    add(S.key(c), where + c["spec"], c, out["verdict"] == VERIFIED)
+        # the second reader: only the verdict of the first reading of a field is stored (`a2_sensitivity`)
+        said = {(x["id"], x["field"]) for x in stored["a2_sensitivity"] if x["A2_verdict"] == VERIFIED}
+        known = {(x["id"], x["field"]) for x in stored["a2_sensitivity"]}
+        for e in map(S.a2_formal, S.load(file_2)["items"]):
+            for i, r in enumerate(e["readings"]):
+                mine = [f for f in S.D.fields_of(r)
+                        if r is next(x for x in e["readings"] if f in S.D.fields_of(x))]
+                missing += len(S.formal(r)) if not any((e["id"], f) in known for f in mine) else 0
+                for c in S.formal(r):
+                    add(S.key(c), where + c["spec"], c, any((e["id"], f) in said for f in mine))
+        return specs, missing
+    for reader, name in (("a1", file_1), ("a2", file_2)):
+        rows = {(r["id"], r["index"]): r for r in stored[reader]["readings"]}
+        for e in S.load(name)["items"]:
+            for i, r in enumerate(e["readings"]):
+                row = rows.get((e["id"], i), {})
+                for c in S.formal(r):
+                    key = S.key(c, e["id"])
+                    missing += c["claim"] not in stored[reader]["groups"].get(key, {})
+                    add(key, S.spec_path(c, e["id"]), c, VERIFIED in (row.get("verdict"), row.get("sentence_verdict")))
+    return specs, missing
+
+
+def scan_scored(n: int, root: Path = ROOT) -> dict:
+    """`scan`'s walk, with the same keys, on every spec the scorer of outside set `n` (1, 2 or 3) ran for the
+    blind readings of its two readers: the spec file with the override deep-merged into it, and the claim
+    entries built from `params`. INTEGERS ONLY, for every set (set 3 is displayed to nobody before its later
+    reading; of it this opens the two readings files, `verdicts_new.json` and the spec files the components
+    name under SET_3_SPECS, and nothing else; of set 4 nothing):
+    {"specs": distinct (file, override, params), "spec_files": distinct files among them, "with_override",
+    "with_params": how many have one, "behind_verified": specs that are a component of a reading whose stored
+    verdict is VERIFIED, "behind_verified_scanned": how many of those were scanned, "not_scanned": specs whose
+    file is under NOT_OPENED and not under SET_3_SPECS, or is no JSON, "not_in_verdicts": components whose
+    verdict the verdict file does not hold, "range" / "bound" / "list": [values, emptying], a value of a file
+    counted once per spec that uses the file}. Print nothing else of set 3."""
+    try:
+        specs, missing = _scored(n, root)
+    except Exception as ex:  # noqa: BLE001: a message of the scorer's can hold an item id; the type only
+        raise RuntimeError(f"the scorer's functions failed on set {n}: {type(ex).__name__}") from None
+    count, _, walk = _walker()
+
+    def merge(base, override):                           # the one merge of the three scorers (`deep_merge`)
+        if isinstance(base, dict) and isinstance(override, dict):
+            return {**base, **{k: merge(base[k], v) if k in base else v for k, v in override.items()}}
+        return override
+
+    scanned = []
+    for key, s in specs.items():
+        if s["path"].startswith(NOT_OPENED) and not (n == 3 and s["path"].startswith(SET_3_SPECS)):
+            continue
+        try:
+            spec = merge(json.loads((root / s["path"]).read_text()), s["override"])
+        except ValueError:
+            continue
+        walk([spec, [{"claim": kind, **s["params"]} for kind in s["claims"]] if s["params"] else []], "")
+        scanned.append(key)
+    return {"specs": len(specs), "spec_files": len({s["path"] for s in specs.values()}),
+            "with_override": sum(1 for s in specs.values() if s["override"]),
+            "with_params": sum(1 for s in specs.values() if s["params"]),
+            "behind_verified": sum(1 for s in specs.values() if s["behind"]),
+            "behind_verified_scanned": sum(1 for k in scanned if specs[k]["behind"]),
+            "not_scanned": len(specs) - len(scanned), "not_in_verdicts": missing, **_by_type(count)}
 
 
 def text_of(table: dict) -> str:
