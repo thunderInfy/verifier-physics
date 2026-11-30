@@ -31,6 +31,9 @@ L = W.runner()
 K = json.loads(W.KEY_FILE.read_text())
 T = json.loads(W.TABLE.read_text())
 INPUTS, CARRIERS = T["inputs"], {(c["kind"], c["carrier"]): c for c in T["carriers"]}
+# the specs are not in the table: the script builds them, in the table's order (compared in the coverage test)
+BASE_JOBS, JOBS = W.jobs(K, L)
+SPEC = {(j["kind"], j["key"], j["input"], j["carrier"]): j["spec"] for j in JOBS}
 V = W.VERIFIED
 
 UPWIND_F, UPWIND_U, LF, MINMOD = "upwind, flux", "upwind, update", "Lax-Friedrichs, flux", "minmod limiter, flux"
@@ -143,6 +146,9 @@ def test_the_table_covers_every_range_bound_and_list_key_of_the_key_file():
     for (kind, key, _), n in per.items():
         assert n == (1 if key in lists and K["types"][key] == L.OTHER or K["types"][key] == L.NONNEGATIVE else 2)
     assert len(INPUTS) == N_INPUTS and len({_key(i) for i in INPUTS}) == N_INPUTS
+    same = lambda rows, js: [{k: j[k] for k in j if k != "spec"} for j in js] == [  # noqa: E731
+        {k: r[k] for k in r if k not in ("at_pin", "on_main", "decided_by", "refused_by_validation")} for r in rows]
+    assert same(INPUTS, JOBS) and same(T["carriers"], BASE_JOBS) and "spec" not in INPUTS[0]
     assert Counter(i["type"] for i in INPUTS) == {"bound": 88, "range": 86, "list": 81}
 
 
@@ -227,8 +233,7 @@ def test_the_wrong_verdicts_are_decided_by_the_check_that_reads_the_key():
 
 
 def _wrong_on_main():
-    by = {_key(i): i for i in INPUTS}
-    return [pytest.param(by[k]["spec"], k[0], id=" | ".join(k)) for k in sorted(_flat(WRONG_ON_MAIN))]
+    return [pytest.param(SPEC[k], k[0], id=" | ".join(k)) for k in sorted(_flat(WRONG_ON_MAIN))]
 
 
 @pytest.mark.xfail(strict=True, reason=(
@@ -249,7 +254,7 @@ def test_a_claim_over_an_empty_set_is_not_verified(spec, kind):
 def test_the_fault_that_is_fixed_on_main_stays_fixed():
     from physverify import reconstruction
 
-    spec = next(i["spec"] for i in INPUTS if _key(i) in _flat(FAULT_2))
+    spec = next(SPEC[k] for k in _flat(FAULT_2))
     got = reconstruction.check(json.loads(json.dumps(spec)))["claims"][0]
     assert got["verdict"] == "UNKNOWN" and "hypotheses is a non-empty list" in got["reason"]
 
@@ -271,10 +276,10 @@ def test_no_committed_spec_outside_the_two_unopened_sets_has_a_swept_input():
     set. The counts of the row are those of the day it was written; files added since may only add values."""
     got = W.scan()
     assert got["where"] == [] and all(n == 0 for _, n in got["keys"].values())
-    assert len(got["keys"]) == 33 and sum(v for v, _ in got["keys"].values()) >= 278 and got["files"] >= 311
+    assert len(got["keys"]) == 33 and sum(v for v, _ in got["keys"].values()) >= 278 and got["files"] >= 313
     assert (got["keys"]["claims.positive_cfl"][0], got["keys"]["reconstruction.hypotheses"][0]) >= (17, 13)
     row = next(r for r in (ROOT / "docs/FAULTS.md").read_text().splitlines() if "empty-set family" in r)
-    assert "0 of the 278 values of the 33 swept keys in the 311 committed JSON and JSON-lines files" in row
+    assert "0 of the 278 values of the 33 swept keys in the 313 committed JSON and JSON-lines files" in row
     # the scan sees what it looks for
     assert W.empties("range", "range", ["1", "0"]) and not W.empties("range", "range", ["0", "0"])
     assert W.empties("bound", "positive_number", "0") and not W.empties("bound", "nonnegative_number", 0)

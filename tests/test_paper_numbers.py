@@ -2232,16 +2232,18 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     t = _out("known_faults")
     text = pn.FAULTS_MD.read_text()
     table = [l for l in text.split("\n## ")[0].splitlines() if re.match(r"\| 2026-\d\d-\d\d \|", l)]
-    assert len(table) == len(pn.FAULT_ROWS) == int(t["rows"]) == 22
+    assert len(table) == len(pn.FAULT_ROWS) == int(t["rows"]) == 23
     assert all(l.split("|")[2].strip().startswith(start) and l.split("|")[1].strip() == date
                for l, (date, start, _) in zip(table, pn.FAULT_ROWS))
     assert (t["told"], t["told: scheme checks"], t["told: Lean path"], t["told: another tool"]) == ("5", "3", "1", "1")
-    # two rows of 2026-11-30 (positive_cfl with lo > hi, not fixed; an empty list of hypotheses, fixed) are wrong
-    # VERIFIEDs of the checking itself that the paper's text does not tell yet: a class of their own, in no other key
+    # three rows of 2026-11-30 (positive_cfl with lo > hi, not fixed; an empty list of hypotheses, fixed; the family
+    # of claims over an empty set that the two belong to, not fixed) are wrong VERIFIEDs of the checking itself
+    # that the paper's text does not tell yet: a class of their own, in no other key
     assert [start for _, start, c in pn.FAULT_ROWS if c == "not told yet"] == [
         "The scheme checker does not refuse `claims.positive_cfl`",
-        "The cell-average checker took `reconstruction.hypotheses`"] and t["not told yet"] == "2"
-    assert (t["other part"], t["not told and not a verdict"]) == ("3", "12") and 5 + 3 + 12 + 2 == 22
+        "The cell-average checker took `reconstruction.hypotheses`",
+        "The empty-set family"] and t["not told yet"] == "3"
+    assert (t["other part"], t["not told and not a verdict"]) == ("3", "12") and 5 + 3 + 12 + 3 == 23
     real = pn.FAULTS_MD
     try:                                                    # a row added to the document is seen
         import tempfile

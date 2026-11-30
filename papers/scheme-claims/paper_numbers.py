@@ -2839,6 +2839,7 @@ FAULT_ROWS = (
     ("2026-11-30", "The amplification form of `stated_identity`", "told: scheme checks"),
     ("2026-11-30", "The scheme checker does not refuse `claims.positive_cfl`", "not told yet"),
     ("2026-11-30", "The cell-average checker took `reconstruction.hypotheses`", "not told yet"),
+    ("2026-11-30", "The empty-set family", "not told yet"),
 )
 
 

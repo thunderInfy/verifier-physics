@@ -326,8 +326,7 @@ def sweep(pin: Path, root: Path = ROOT) -> dict:
     n = len(base)
     rows = lambda js, a, b: [{**{k: j[k] for k in j if k != "spec"}, "at_pin": _word(x), "on_main": _word(y),  # noqa: E731
                               "decided_by": {"at_pin": x.get("decided_by", []), "on_main": y.get("decided_by", [])},
-                              "refused_by_validation": x["validation"] != L.OK, "spec": j["spec"]}
-                             for j, x, y in zip(js, a, b)]
+                              "refused_by_validation": x["validation"] != L.OK} for j, x, y in zip(js, a, b)]
     return {"about": "The empty-set sweep (benchmark/later_readings/empty_set_sweep.py --write; never edited by hand): "
                      "every key of the key file whose value is a range, a bound or a list, given the value that "
                      f"empties the set the claim quantifies over, on the smallest specs of its kind. `at_pin`: the "
@@ -336,7 +335,9 @@ def sweep(pin: Path, root: Path = ROOT) -> dict:
                      "scheme layer names as deciding it (the reconstruction layer names none). "
                      "`refused_by_validation`: whether `validate` "
                      "of benchmark/run_later.py, at the pin, refuses the spec used for the kind. `carriers`: the "
-                     "specs the inputs were put into, as they are, with the same three columns.",
+                     "specs the inputs were put into, as they are, with the same columns. The specs themselves "
+                     "are not kept here (a file under benchmark/ that held them would be counted among the "
+                     "committed specs): `jobs` of the script builds them, in the order of this table.",
             "pin": PIN, "spec_keys_sha256": L.sha256(KEY_FILE.read_bytes()),
             "list_keys": list_keys(L), "pairs": [list(p) for p in pairs(K, list_keys(L))],
             "carriers": rows(base, at_pin[:n], on_main[:n]), "inputs": rows(inputs, at_pin[n:], on_main[n:])}
@@ -367,7 +368,7 @@ def empties(typ: str, key_type: str, value) -> bool:
 
 
 def scan(root: Path = ROOT) -> dict:
-    """Every committed JSON and JSON-lines file outside NOT_OPENED and other than the sweep's own table, searched
+    """Every committed JSON and JSON-lines file outside NOT_OPENED (the sweep's table holds no spec), searched
     at any depth and wherever it stands (a spec, a `claims` block kept in a readings or verdict file) for the
     swept keys: a key `claims.a.b` is `b` in the value of any `a`, a key `claims[].x` is `x` in any object that
     has `claim`, a key `reconstruction.x` is `x` in the value of any `reconstruction`. Per swept key: how many
@@ -378,7 +379,7 @@ def scan(root: Path = ROOT) -> dict:
     keys = sorted({key for _, key in pairs(K, lists)})
     names = subprocess.run(["git", "ls-files", "*.json", "*.jsonl"], cwd=root, capture_output=True, text=True,
                            check=True).stdout.split("\n")
-    names = [n for n in names if n and not n.startswith(NOT_OPENED) and root / n != TABLE]
+    names = [n for n in names if n and not n.startswith(NOT_OPENED)]
     count, where = {k: [0, 0] for k in keys}, []
 
     def at(obj, path):
