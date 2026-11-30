@@ -86,8 +86,9 @@ def render() -> str:
         "",
         *_table(rows, "negative", order["after_flip"]),
         "",
-        f"Directions scored: {', '.join(d['direction']['scored'])}; never reaching the scorer: {', '.join(d['direction']['unscored'])}. One sensitivity lookup, beside",
-        "the endpoint and never the endpoint: " + "; ".join(f"{s['slot']} `{s['value']}` with the class {s['class']}" for s in d["sensitivity"]) + ".",
+        f"Verdict words: only `decisive` ({', '.join(d['decisive'])}) have rows; for a word of `carries_nothing` ({', '.join(d['carries_nothing'])}) there is no lookup and the field is undecided; any other word is a refusal.",
+        f"Directions scored: {', '.join(d['direction']['scored'])}; never reaching the scorer: {', '.join(d['direction']['unscored'])}. One sensitivity lookup, beside the endpoint and never the endpoint: "
+        + "; ".join(f"{s['slot']} `{s['value']}` with the class {s['class']}" for s in d["sensitivity"]) + ".",
         "",
         "**Three worked cases** (invented sentences, no item of any set):",
         "1. *Narrowed, universal.* \"Every scheme of the family F has property P for CFL numbers up to 1.\" Read: scheme",

@@ -17,6 +17,7 @@ all is an input error.
 Nothing here opens an item, a view or a reading of any set.
 """
 
+import ast
 import hashlib
 import importlib.util
 import itertools
@@ -120,9 +121,54 @@ def test_order_direction_and_sensitivity_are_data_of_the_file():
                                                              "class": "existential_bound"}
     assert s["label"] and D["classes"]["cfl"]["unstated"] == "neither"
     assert set(D["relations"]) == set(RELATIONS) | {"note"} and set(D["spec_cfl"]) == {"range", "value", "any"}
-    for phrase in ("a missing row", "AT THAT STAGE", "every other verdict of the checker passes to nothing",
+    for phrase in ("a missing row", "AT THAT STAGE", "Only the verdict words of `decisive` have rows",
+                   "the scorer makes no lookup and the field is undecided", "A word in neither list is a refusal",
                    "never its denial", "if and only if the rows of all four slots"):
         assert phrase in D["about"], phrase
+
+
+def _checker_verdict_words() -> set:
+    """The verdict words the checker defines, read from its source without importing it: every module-level
+    assignment of physverify whose names are their own string values (A, B = "A", "B") and which names VERIFIED,
+    REFUTED or UNKNOWN. That is where each module of the checker lists the verdicts of a claim or of a check."""
+    words: set = set()
+    for path in sorted((ROOT / "physverify").rglob("*.py")):
+        for node in ast.parse(path.read_text()).body:
+            if not (isinstance(node, ast.Assign) and len(node.targets) == 1):
+                continue
+            target, value = node.targets[0], node.value
+            names = [target] if isinstance(target, ast.Name) else list(getattr(target, "elts", []))
+            values = [value] if isinstance(value, ast.Constant) else list(getattr(value, "elts", []))
+            if len(names) != len(values) or not all(isinstance(n, ast.Name) for n in names):
+                continue
+            if not all(isinstance(v, ast.Constant) and v.value == n.id for n, v in zip(names, values)):
+                continue
+            if {n.id for n in names} & {V, R, "UNKNOWN"}:
+                words |= {n.id for n in names}
+    return words
+
+
+def _runner_verdict_words() -> set:
+    """The words the runner of the later readings puts in the place of a verdict by itself: the names it writes
+    as a `verdict` and the names it tests an instance verdict against. They are attributes of a module this test
+    does not open; their string values are taken to be their names (the runner's own texts print them so)."""
+    text = (ROOT / "benchmark" / "run_later.py").read_text()
+    names = set(re.findall(r'"verdict": RV3\.([A-Z_]+)', text))
+    for group in re.findall(r"\bin \(((?:RV3\.[A-Z_]+(?:, )?)+)\)", text):
+        names |= set(re.findall(r"RV3\.([A-Z_]+)", group))
+    return names
+
+
+def test_the_verdict_words_are_data_and_cover_what_the_checker_and_the_runner_can_return():
+    decisive, nothing = D["decisive"], D["carries_nothing"]
+    assert decisive == [V, R] and {r["verdict"] for r in ROWS} == set(decisive)
+    assert len(set(nothing)) == len(nothing) and not set(decisive) & set(nothing)
+    checker, runner = _checker_verdict_words(), _runner_verdict_words()
+    assert checker == {V, R, "UNKNOWN", "NOT_REFUTED", "REFUTED_EMPIRICALLY", "SUSPICIOUS", "INCONSISTENT",
+                       "NOT_APPLICABLE"}
+    assert runner == {"UNKNOWN", "SPEC_ERROR", "NOT_STATABLE"}
+    assert set(decisive) | set(nothing) == checker | runner
+    assert "scored SPEC_ERROR" in (ROOT / "benchmark" / "LATER_RUNNER.md").read_text()
 
 
 def test_the_slot_applied_before_the_exchange_has_the_same_rows_under_both_polarities():
@@ -350,6 +396,7 @@ def test_the_page_is_what_the_script_writes_from_the_json_and_is_short():
     page = (LATER / "CARRY_RULE.md").read_text()
     assert page == _load(LATER / "carry_rule_doc.py").render()
     assert len(page.splitlines()) <= 60
+    assert "`decisive`" in page and "`carries_nothing`" in page and all(w in page for w in D["carries_nothing"])
     for cls in KNOWN_CLASSES:
         assert page.count(f"| {cls}") >= 2, cls  # in the positive and in the negative table
 

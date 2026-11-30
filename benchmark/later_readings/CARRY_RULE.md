@@ -42,8 +42,8 @@ are applied with this table, whose V and R are the verdicts AFTER the exchange (
 | fixed | V and R | error | error | error |
 | neither | none | none | none | none |
 
-Directions scored: sufficient, none; never reaching the scorer: necessary, equivalent. One sensitivity lookup, beside
-the endpoint and never the endpoint: cfl `unstated` with the class existential_bound.
+Verdict words: only `decisive` (VERIFIED, REFUTED) have rows; for a word of `carries_nothing` (UNKNOWN, NOT_REFUTED, REFUTED_EMPIRICALLY, SUSPICIOUS, INCONSISTENT, NOT_APPLICABLE, SPEC_ERROR, NOT_STATABLE) there is no lookup and the field is undecided; any other word is a refusal.
+Directions scored: sufficient, none; never reaching the scorer: necessary, equivalent. One sensitivity lookup, beside the endpoint and never the endpoint: cfl `unstated` with the class existential_bound.
 
 **Three worked cases** (invented sentences, no item of any set):
 1. *Narrowed, universal.* "Every scheme of the family F has property P for CFL numbers up to 1." Read: scheme
