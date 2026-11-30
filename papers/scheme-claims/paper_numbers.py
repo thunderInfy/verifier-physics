@@ -1084,6 +1084,121 @@ def outside_v2_posthoc() -> dict:
     return out
 
 
+# ---------------------------------------------------------------- one outside sentence, followed end to end
+
+EXAMPLE_ITEM = "barsukow_uzh_notes:13"      # the one reading error of outside set 2 (run_v2.WRONG_CLASS)
+# The item's sentence in TeX. `_detex` undoes the markup, and tests/test_paper_numbers.py checks that the result is
+# the `sentence` of the item file character for character.
+EXAMPLE_SENTENCE_TEX = (
+    r"The following numerical method for linear advection $\partial_t q + c\partial_x q = 0$ is stable and "
+    r"second-order accurate: $(q^{n+1}_i - q^n_i)/\Delta t + c (q^n_i - q^n_{i-1})/\Delta x + (1/2)(s_i - s_{i-1}) c "
+    r"(1 - c\Delta t/\Delta x) = 0$, $c > 0$; $(q^{n+1}_i - q^n_i)/\Delta t + c (q^n_{i+1} - q^n_i)/\Delta x + "
+    r"(1/2)(s_{i+1} - s_i) |c| (1 - |c|\Delta t/\Delta x) = 0$, $c \le 0$, as long as "
+    r"$s_i = (\partial_x q)(x_i) + O(\Delta x)$.")
+EXAMPLE_SENTENCE_FILE = HERE / "outside_example_sentence.tex"
+EXAMPLE_TABLE_FILE = HERE / "outside_example_table.tex"
+_SCORE_WORD = {"MATCH": "match", "WRONG": "wrong", "GAP": "gap", "UNSCORED": "not scored"}
+
+
+def _detex(s: str) -> str:
+    """The plain text of a sentence written with EXAMPLE_SENTENCE_TEX's markup: inside $...$ a hyphen is a minus
+    sign, \\partial, \\Delta and \\le are their characters; the dollars go."""
+    parts = s.split("$")
+    assert len(parts) % 2 == 1
+    for i in range(1, len(parts), 2):
+        parts[i] = (parts[i].replace("-", "−").replace("\\partial", "∂").replace("\\Delta ", "Δ")
+                    .replace("\\le", "≤"))
+    return "".join(parts)
+
+
+def outside_example() -> dict:
+    """One sentence of outside set 2 from the printed sentence to its score: the item whose two fields are the
+    WRONG fields of the frozen first score (classed "reading" in run_v2.WRONG_CLASS). Read from the frozen files:
+    the item (items.jsonl), reader A1's reading (readings.json), the stored verdicts at the newer pin
+    (verdicts_new.json, scored by run_v2.compute) and the post hoc re-scoring under the narrowing rule
+    (posthoc.narrowing). Nothing is run by the checker here."""
+    R = _v2()
+    d = ROOT / "benchmark" / "outside_v2"
+    (item,) = [x for x in map(json.loads, (d / "items.jsonl").read_text().splitlines()) if x["id"] == EXAMPLE_ITEM]
+    (entry,) = [x for x in json.loads((d / "readings.json").read_text())["items"] if x["id"] == EXAMPLE_ITEM]
+    (reading,) = entry["readings"]
+    v = R.compute()
+    (row,) = [r for r in v["rows"]["NEW/P"] if r["id"] == EXAMPLE_ITEM]
+    (scored,) = row["readings"]
+    wrong = [(r["id"], f) for r in v["rows"]["NEW/P"] for f in R.FIELDS if r["score"][f] in ("WRONG", "BUG")]
+    stored = json.loads((d / "verdicts_new.json").read_text())["a1"]["groups"]
+    (group,) = [g for k, g in stored.items() if json.loads(k)[0] == "benchmark/" + reading["formalization"][0]["spec"]
+                and set(g) >= {c["claim"] for c in reading["formalization"]}][:1]
+    P = _load_module(d / "posthoc.py", "pn_posthoc")
+    moved = {m["field"]: m for m in P.narrowing()["P"]["moved"] if m["id"] == EXAMPLE_ITEM}
+    spec = json.loads((ROOT / "benchmark" / reading["formalization"][0]["spec"]).read_text())
+    out = {"id": item["id"], "location": item["location"], "property": item["property"],
+           "sentence in TeX equals the item file's sentence": str(_detex(EXAMPLE_SENTENCE_TEX) == item["sentence"]),
+           "hypotheses recorded": str(len(item["hypotheses"])),
+           "hypotheses": "; ".join(h["hypothesis"] for h in item["hypotheses"]),
+           "readings": str(len(entry["readings"])), "unformalized entries": str(len(entry["unformalized"])),
+           "reading covers": ", ".join(scored["fields"]),
+           "reading narrows": str(bool(reading["narrowing"]) and row["narrowed"]),
+           "narrowing as the reader wrote it": reading["narrowing"],
+           "named claims": ", ".join(c["claim"] for c in reading["formalization"]),
+           "relations": ", ".join(c["relation"] for c in reading["formalization"]),
+           "spec": reading["formalization"][0]["spec"], "spec update": spec["scheme"]["update"],
+           "named verdicts": ", ".join(c["named"] for c in scored["components"]),
+           "labels": ", ".join(group[c["claim"]]["guarantee"] for c in reading["formalization"]),
+           "wrong fields of the first score": str(len(wrong)),
+           "wrong fields of the first score on this item": str(sum(i == EXAMPLE_ITEM for i, _ in wrong)),
+           "class of the wrong fields": ", ".join(sorted({R.WRONG_CLASS[w][0] for w in wrong}))}
+    for f in R.FIELDS:
+        m = moved[f]
+        (inst,), (sent,) = m["instance_verdict"], m["sentence_verdict"]
+        assert inst == scored["verdict"] and m["before"] == row["score"][f] and m["expected"] == row["expected"][f]
+        out.update({f"{f}: expected": row["expected"][f], f"{f}: verdict on the special case": inst,
+                    f"{f}: first score": row["score"][f], f"{f}: verdict as printed, under the narrowing rule": sent,
+                    f"{f}: score under the rule": m["annotated"]})
+    return out
+
+
+def _outside_example_sentence_tex() -> str:
+    return ("% generated by `paper_numbers.py --write-table` (EXAMPLE_SENTENCE_TEX; a test compares it with the item "
+            "file); do not edit\n``" + EXAMPLE_SENTENCE_TEX + "''%\n")
+
+
+def _outside_example_table_tex(t: dict | None = None) -> str:
+    """The two fields of the followed sentence, one row each (outside_example_table.tex, input by main.tex)."""
+    t = t or outside_example()
+    out = ["% generated from benchmark/outside_v2/ by `paper_numbers.py --write-table`; do not edit"]
+    for f, name in (("alone", "alone"), ("with_hypotheses", "with the hypotheses")):
+        g = lambda k: t[f"{f}: {k}"]
+        out.append(f"{name} & {g('expected')} & {VERDICT_TEX[g('verdict on the special case')]} & "
+                   f"{_SCORE_WORD[g('first score')]} & {VERDICT_TEX[g('verdict as printed, under the narrowing rule')]} & "
+                   f"{_SCORE_WORD[g('score under the rule')]} \\\\")
+    return "\n".join(out + ["\\bottomrule"]) + "\n"
+
+
+SPEC_DIRS = ("schemes", "benchmark/scheme-claims/specs", "benchmark/outside/specs", "benchmark/outside_v2/specs",
+             "benchmark/outside_v2/posthoc_specs", "benchmark/outside_v3/specs")
+
+
+def fault_exposure() -> dict:
+    """Could the first fault of the trust section (a formula that divides by an identically zero expression was
+    verified) have produced a verdict this paper reports? Every spec file the paper's verdicts were computed from
+    (SPEC_DIRS, with sub-directories) is asked, with the code of main, whether an expression it writes divides by
+    something identically zero (`physverify.schemes.undefined`, which is the fix's own test, so this shows no more
+    than that test can see). And where the interval library of the second fault is imported: the files under
+    physverify/ that name mpmath's interval context, and how many of them are under physverify/schemes/."""
+    from physverify import schemes
+    files = [f for d in SPEC_DIRS for f in sorted((ROOT / d).rglob("*.json"))]
+    specs = [(f, s) for f, s in ((f, json.loads(f.read_text())) for f in files) if isinstance(s, dict)]
+    bad = [str(f.relative_to(ROOT)) for f, s in specs for sp in s.get("specs", [s]) if schemes.undefined(sp)]
+    iv = sorted(str(p.relative_to(ROOT)) for p in (ROOT / "physverify").rglob("*.py")
+                if re.search(r"\bfrom mpmath import [^\n]*\biv\b|\bmpmath\.iv\b", p.read_text()))
+    return {"spec files": str(len(specs)), "spec directories": ", ".join(SPEC_DIRS),
+            "spec files that divide by an identically zero expression": str(len(set(bad))),
+            "which": ", ".join(sorted(set(bad))) or "none",
+            "files that import the interval library": ", ".join(iv),
+            "of them under physverify/schemes/": str(sum(p.startswith("physverify/schemes/") for p in iv))}
+
+
 def _v3():
     return _load_module(ROOT / "benchmark" / "outside_v3" / "run_v3.py", "pn_run_v3")
 
@@ -1482,14 +1597,15 @@ def mutation() -> dict:
 
 def zero_denominator_table() -> dict:
     """The size of the table test of tests/test_division_by_zero.py (its SPELLINGS and CASES; the test file is
-    imported, no case is run): spellings of an identically zero denominator, the cases (an expression field of a
-    spec at an entry point), and how many of the cases are a scheme field asked a second time with the exact
+    imported, no case is run): spellings of an identically zero denominator, the cases (an expression entry of a
+    spec at an entry point; the test file calls it a field), and how many of the cases are a scheme entry asked a
+    second time with the exact
     checks one by one. The rows are cases of a test, not wrong answers: how many of them were answered wrongly
     before the fix is recorded nowhere in the repository."""
     t = _test_module("test_division_by_zero")
     twice = sum(name.endswith(" / exact checks alone") for name in t.CASES)
-    return {"spellings": str(len(t.SPELLINGS)), "cases": str(len(t.CASES)), "fields": str(len(t.CASES) - twice),
-            "fields asked twice": str(twice),
+    return {"spellings": str(len(t.SPELLINGS)), "cases": str(len(t.CASES)), "entries": str(len(t.CASES) - twice),
+            "entries asked twice": str(twice),
             "spellings also put in as a factor": str(sum(naive == 1 for _, naive in t.SPELLINGS.values()))}
 
 
@@ -1566,7 +1682,7 @@ def reading_policy() -> dict:
             "kappa property": f"{bar['kappa']['property']['kappa']:.3f}",
             "kappa class_family": f"{bar['kappa']['class_family']['kappa']:.3f}",
             "result": a["bar"]["result"].upper(),
-            "items with a field not delivered whole, each reader": shown.group(1)}
+            "items with a slot not delivered whole, each reader": shown.group(1)}
 
 
 def iv_fault_point() -> dict:
@@ -1647,9 +1763,9 @@ def reading_policy_round2() -> dict:
             "kappa property": f"{bar['full']['kappa']['property']['kappa']:.3f}",
             "kappa class_family": f"{bar['full']['kappa']['class_family']['kappa']:.3f}",
             "disagreeing items": str(N - n),
-            **{f"disagreeing items, field {k}": str(v) for k, v in fields.items()},
-            "disagreeing items, each other field": f"{min(rest)} to {max(rest)}",
-            "other fields": str(len(rest)),
+            **{f"disagreeing items, slot {k}": str(v) for k, v in fields.items()},
+            "disagreeing items, each other slot": f"{min(rest)} to {max(rest)}",
+            "other slots": str(len(rest)),
             "secondary: same entry": of(sec["n_agree"], sec["n"], " claims"),
             "secondary: agree on a miss": str(sec["agree_miss"]), "secondary: agree on a kind": str(sec["agree_kind"]),
             f"{ROUND2_ITEM}: in the bar subset, agreed": str(ROUND2_ITEM in bar["ids"] and item["agree_full"]),
@@ -1658,7 +1774,7 @@ def reading_policy_round2() -> dict:
                 str("first pass a second claim" in line and "second look: dropped" in line),
             "with one agreement fewer (arithmetic, never scored)": f"{n - 1} of {N}",
             "with one agreement fewer the bar is": "met" if Fraction(n - 1, N) >= thr else "not met",
-            "delivery check, (item, field) pairs whole, each reader (from the notes; computed outside the repository)":
+            "delivery check, (item, slot) pairs whole, each reader (from the notes; computed outside the repository)":
                 f"{whole[0][1]} of {whole[0][2]}"}
 
 
@@ -1759,6 +1875,12 @@ NUMBERS = {
     "posthoc.match2gap": ("outside_v2_posthoc", "moved MATCH -> GAP"),
     "posthoc.wrong2gap": ("outside_v2_posthoc", "moved WRONG -> GAP"),
     "posthoc.ssp.statable": ("outside_v2_posthoc", "too narrow, now statable"),
+    # the one sentence of outside set 2 that Section sec:v2 follows (the reading error)
+    "example.id": ("outside_example", "id", lambda v: _tex(v)),
+    "example.location": ("outside_example", "location"),
+    "example.hypotheses": ("outside_example", "hypotheses recorded"),
+    "example.claims": ("outside_example", lambda o: str(len(o["named claims"].split(", ")))),
+    "example.wrong": ("outside_example", "wrong fields of the first score on this item"),
     # the third blind benchmark (frozen before the Harten class kinds, scored once under the narrowing rule)
     "v3.items": ("outside_v3", "items"),
     "v3.sources": ("outside_v3", "sources"),
@@ -1993,8 +2115,10 @@ NUMBERS = {
     "mutation.external.killed": ("mutation", "external edits KILLED"),
     "zero.spellings": ("zero_denominator_table", "spellings"),
     "zero.cases": ("zero_denominator_table", "cases"),
-    "zero.fields": ("zero_denominator_table", "fields"),
-    "zero.twice": ("zero_denominator_table", "fields asked twice"),
+    "fault.specs": ("fault_exposure", "spec files"),
+    "fault.undefined": ("fault_exposure", "spec files that divide by an identically zero expression"),
+    "zero.entries": ("zero_denominator_table", "entries"),
+    "zero.twice": ("zero_denominator_table", "entries asked twice"),
     "iv.assumed": ("iv_rounding", "assumption line", lambda v: _tex(v)),
     "iv.tested": ("iv_rounding", "padded evaluations checked"),
     "iv.search.n": ("iv_rounding", "search: arguments per function", lambda v: _thousands(v)),
@@ -2014,7 +2138,7 @@ NUMBERS = {
     "policy.kappa.property": ("reading_policy", "kappa property"),
     "policy.kappa.family": ("reading_policy", "kappa class_family"),
     "policy.result": ("reading_policy", "result"),
-    "policy.notwhole": ("reading_policy", "items with a field not delivered whole, each reader"),
+    "policy.notwhole": ("reading_policy", "items with a slot not delivered whole, each reader"),
     # the reading policy, round 2 (benchmark/policy_dev/round2.json). The agreement is one key, count over
     # denominator with the percentage after it: no key prints the percentage alone.
     "policy2.result": ("reading_policy_round2", "result"),
@@ -2024,15 +2148,15 @@ NUMBERS = {
     "policy2.kappa.family": ("reading_policy_round2", "kappa class_family"),
     "policy2.fewer": ("reading_policy_round2", "with one agreement fewer (arithmetic, never scored)"),
     "policy2.disagree": ("reading_policy_round2", "disagreeing items"),
-    "policy2.dis.hypotheses": ("reading_policy_round2", "disagreeing items, field hypotheses"),
-    "policy2.dis.quantifier": ("reading_policy_round2", "disagreeing items, field quantifier"),
-    "policy2.dis.classparams": ("reading_policy_round2", "disagreeing items, field class_params"),
-    "policy2.dis.alternative": ("reading_policy_round2", "disagreeing items, field alternative"),
-    "policy2.dis.rest": ("reading_policy_round2", "disagreeing items, each other field"),
+    "policy2.dis.hypotheses": ("reading_policy_round2", "disagreeing items, slot hypotheses"),
+    "policy2.dis.quantifier": ("reading_policy_round2", "disagreeing items, slot quantifier"),
+    "policy2.dis.classparams": ("reading_policy_round2", "disagreeing items, slot class_params"),
+    "policy2.dis.alternative": ("reading_policy_round2", "disagreeing items, slot alternative"),
+    "policy2.dis.rest": ("reading_policy_round2", "disagreeing items, each other slot"),
     "policy2.secondary": ("reading_policy_round2", "secondary: same entry", lambda v: v.replace("%", "\\%")),
     "policy2.secondary.miss": ("reading_policy_round2", "secondary: agree on a miss"),
     "policy2.delivery": ("reading_policy_round2",
-                         "delivery check, (item, field) pairs whole, each reader (from the notes; computed outside the repository)"),
+                         "delivery check, (item, slot) pairs whole, each reader (from the notes; computed outside the repository)"),
     # where they come from
     "data.commit": ("data_commit", "commit"),
 }
@@ -2073,7 +2197,7 @@ _OUTSIDE = ("benchmark/scheme-claims", "benchmark/outside", "benchmark/outside_v
 READS = {"bench_counts": ("benchmark/scheme-claims",), "bench_lean_labels": ("benchmark/scheme-claims",),
          **{fn: _OUTSIDE for fn in ("outside_dev", "outside_dev_first_run", "outside_naive_readings",
                                      "outside_lean_labels", "outside_heldout", "outside_v2", "outside_v2_posthoc",
-                                     "outside_v3")},
+                                     "outside_v3", "outside_example", "fault_exposure")},
          "outside_v4": ("benchmark/outside_v4",), "blind_totals": _OUTSIDE,
          # the trust section's numbers: records and test files outside CODE
          "mutation": ("benchmark/mutation",), "zero_denominator_table": ("tests/test_division_by_zero.py",),
@@ -2151,6 +2275,8 @@ if __name__ == "__main__":
         BENCH_COUNTS_TEX.write_text(_bench_counts_tex(rows))
         LEAN_TEX.write_text(_lean_measured_tex())
         V2_TOPIC_TEX.write_text(_v2_topic_tex())
+        EXAMPLE_SENTENCE_FILE.write_text(_outside_example_sentence_tex())
+        EXAMPLE_TABLE_FILE.write_text(_outside_example_table_tex())
         FUNNEL_TEX.write_text(_funnel_tex())
         LW_TV_TEX.write_text(_lw_tv_tex())
         RUSANOV_C1_TEX.write_text(_rusanov_c1_tex())
