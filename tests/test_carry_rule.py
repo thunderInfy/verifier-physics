@@ -217,8 +217,12 @@ def test_the_verdict_words_are_data_and_cover_what_the_checker_and_the_runner_ca
     checker, runner = _checker_verdict_words(), _runner_verdict_words()
     assert checker == {V, R, "UNKNOWN", "NOT_REFUTED", "REFUTED_EMPIRICALLY", "SUSPICIOUS", "INCONSISTENT",
                        "NOT_APPLICABLE"}
-    assert runner == {"UNKNOWN", "SPEC_ERROR", "NOT_STATABLE"}
-    assert set(decisive) | set(nothing) == checker | runner
+    # The runner's words are scraped from its text; a later change of the runner replaces the scrape by a tuple
+    # RUNNER_WORDS in run_later.py. `carries_nothing` covers every non-decisive word of the checker and every word
+    # of the runner; it may hold more (a word that carries nothing is harmless there), so this is no equality.
+    assert runner, "the scrape found no word of the runner"
+    assert set(nothing) >= (checker - set(decisive)) | runner
+    assert {"UNKNOWN", "SPEC_ERROR", "NOT_STATABLE"} <= set(nothing)
     assert "scored SPEC_ERROR" in (ROOT / "benchmark" / "LATER_RUNNER.md").read_text()
 
 
