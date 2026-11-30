@@ -1499,6 +1499,20 @@ def _lw_tv_tex(t: dict | None = None) -> str:
     return "\n".join(out) + "\n"
 
 
+MAIN_MEASURED_TWIN = "08305841ea2e31842c412c649cd900aa1cd46edc"     # docs/lean-certificates.md; tests/test_measure_lean_carry.py
+
+
+def _measured_twin(ml) -> str:
+    """MAIN_MEASURED_TWIN, after checking (where the history has that commit) that its Lean key, the git tree id
+    of every key path with the toolchain and the Mathlib revision, is the key that the store of the measured run
+    records. In a checkout without the commit the id is returned unchecked; a test repeats the comparison and
+    skips there."""
+    key = ml.load_store(MAIN_MEASURED_STORE)["key"]
+    if _git_ok("cat-file", "-e", MAIN_MEASURED_TWIN + "^{commit}"):
+        assert ml.lean_key(MAIN_MEASURED_TWIN) == key, "the twin on main no longer has the measured run's key"
+    return MAIN_MEASURED_TWIN
+
+
 def lean_current() -> dict:
     """The current Lean store on main (MAIN_STORE, the store whose Lean key is HEAD's; keys "main: ..."; measured
     there, or carried from a measured run with identical theorem texts: "main: measured commit" names that run;
@@ -1525,6 +1539,10 @@ def lean_current() -> dict:
         # those of the run at `measured commit`; Lean was not run again at `file commit`
         carried = store.get("carried", {})
         out[f"{name}: measured commit"] = carried.get("measured_commit", store["file_commit"])[:7]
+        if name == "main":
+            # the commit of main whose key paths have the tree ids the measured run recorded: the run's own commit
+            # was on a work branch and is in no public ref (MAIN_MEASURED_TWIN)
+            out["main: twin on main"] = _measured_twin(ml)[:7]
         # "carried from": the store of that measured run (the paper prints it as the run's file). For a store carried
         # more than once it is the store the chain of carries starts at, not the last link (`carried["from"]`)
         out[f"{name}: carried from"] = (carried["measured_store"][len("lean_measured_"):-len(".json")] if carried
@@ -2215,17 +2233,19 @@ def _unstatable_tex() -> str:
 # the clause as TeX (its `_detex` is a substring of the item's sentence, by a test), and the status as the records
 # have it. The counterexample is built from the record in `printed_statements`.
 PRINTED = (
-    ("outside_v2", "kurganov_tadmor_2000_central:06", "the maximum principle in two-space dimensions",
-     "read without the CFL bound, which the source states in its Theorem 5.1"),
     ("outside_v2", "kurganov_tadmor_2000_central:08",
      "Then the resulting fully discrete central scheme satisfies the maximum principle",
-     "with the wave speeds the source gives in a remark the script finds the maximum kept; erratum: not checked"),
+     "with the wave speeds of a remark of the source the script finds the maximum kept; erratum: not checked"),
     ("outside_v2", "kurganov_tadmor_2000_central:09", "satisfies the maximum principle (5.4)",
      "as the row above"),
     ("outside_v2", "cockburn_shu_2001_rkdg_review:06", r"Then we have $|\bar{u}^n_h|_{TV(0,1)} \le |u_0|_{TV(0,1)} + CMQ$",
-     "the sign condition on the coefficients is printed nowhere in the source, by our audit; erratum: not checked"),
+     "the source prints no sign condition on the coefficients, by our audit; erratum: not checked"),
     ("outside_v2", "barsukow_uzh_notes:03", "is conservative iff for any sequence",
-     "continuity of $H$ is printed nowhere in the source, by our audit; erratum: not checked"),
+     "the source prints no continuity of $H$, by our audit; erratum: not checked"),
+    # last of the body's rows: its counterexample lies outside a bound the source states elsewhere (the caption)
+    ("outside_v2", "kurganov_tadmor_2000_central:06", "the maximum principle in two-space dimensions",
+     "read without the CFL bound, which the source states in its Theorem 5.1"),
+    # the two rows on contaminated sources of the held-out half: the appendix's table (PRINTED_HELDOUT_FILE)
     ("outside", "henrick_aslam_powers_2005_mapped:09",
      r"achieves the full $(2r - 1)$th order accuracy in the neighborhood of critical points where $f' = 0$",
      "contaminated source; by the collector's note the source's own Table 10 reports this case"),
@@ -2234,7 +2254,9 @@ PRINTED = (
      "contaminated source; the second reader's reading only, expected UNSURE and never scored; with the factor that "
      "the source's formula (6.13) carries the checker verifies the inequality; erratum: not checked"),
 )
+PRINTED_BODY = 5          # the rows of outside set 2 (the body's table); the others are the appendix's
 PRINTED_FILE = HERE / "printed_statements_table.tex"
+PRINTED_HELDOUT_FILE = HERE / "printed_statements_heldout_table.tex"
 
 
 def printed_statements() -> dict:
@@ -2266,7 +2288,7 @@ def printed_statements() -> dict:
         out[f"{i}: expected as frozen"] = f"{item['expected_alone']} / {item['expected_with_hypotheses']}"
         out[f"{i}: by"] = "script" if i in checks else "checker"
         out[f"{i}: source contaminated"] = str(item["source_id"] in H.CONTAMINATED or item["source_id"] in R2.CONTAMINATED)
-    k6, k8, k9, cs, ba = (checks[i] for _, i, *_ in PRINTED[:5])
+    k8, k9, cs, ba, k6 = (checks[i] for _, i, *_ in PRINTED[:PRINTED_BODY])
     run9 = k9["runs"]["second order (eta_1 = 1/2), theta = 1"]
     out.update({"kt:06 lambda, max before, max after": f"2, {k6['max_before']}, {k6['max_after']}",
                 "kt:08 lambda, within the CFL bound, max after": f"{k8['lambda']}, {k8['cfl_ok']}, {k8['max_after_endpoint_speeds']}",
@@ -2278,8 +2300,10 @@ def printed_statements() -> dict:
     return out
 
 
-def _printed_statements_tex(t: dict | None = None) -> str:
-    """printed_statements_table.tex: source id, the clause, the counterexample in one line, by what, status."""
+def _printed_statements_tex(t: dict | None = None, heldout: bool = False) -> str:
+    """printed_statements_table.tex (the rows of outside set 2, in the body) or, with `heldout`,
+    printed_statements_heldout_table.tex (the two rows on contaminated sources of the held-out half, in the
+    appendix): source id, the clause, the counterexample in one line, by what, status."""
     t = t or printed_statements()
     lam6, b6, a6 = t["kt:06 lambda, max before, max after"].split(", ")
     lam8, ok8, a8 = t["kt:08 lambda, within the CFL bound, max after"].split(", ")
@@ -2289,28 +2313,109 @@ def _printed_statements_tex(t: dict | None = None) -> str:
     assert q and t["erratum candidate, with the factor"] == "VERIFIED"
     assert t["REFUTED readings of A1, held-out half"] == f"{UNITS_ITEM} (alone)"
     cx = {
-        "kurganov_tadmor_2000_central:06": f"$f(u) = u$, one cell at 1 and the others at 0, $\\Delta t/\\Delta x = "
-                                           f"{lam6}$: after one step the maximum is {a6}, from {b6}",
+        "kurganov_tadmor_2000_central:06": f"$f(u) = u$, one cell at 1, the others at 0, $\\Delta t/\\Delta x = "
+                                           f"{lam6}$: one step takes the maximum from {b6} to {a6}",
         "kurganov_tadmor_2000_central:08": f"$f(u) = u^3 - 3u$, cells at $-1$ then at $1$, $\\Delta t/\\Delta x = "
-                                           f"{lam8}$, inside the CFL bound: after one step the maximum is {a8}",
-        "kurganov_tadmor_2000_central:09": "the same data and step with the Runge--Kutta schemes of the source's "
-                                           f"Table 5.1: the maximum is above 1 (second order: "
-                                           f"{t['kt:09 max after, second order, to four digits']})",
-        "cockburn_shu_2001_rkdg_review:06": f"a two-stage method with one coefficient ${beta}$ that meets every "
-                                            f"printed condition: the total variation of a step profile goes from "
-                                            f"{tv0} to {tv1} in one step",
+                                           f"{lam8}$, inside the CFL bound: one step takes the maximum to {a8}",
+        "kurganov_tadmor_2000_central:09": "the same data and step, the source's Runge--Kutta schemes: the maximum "
+                                           f"is above 1 (second order: {t['kt:09 max after, second order, to four digits']})",
+        "cockburn_shu_2001_rkdg_review:06": f"a two-stage method with one coefficient ${beta}$, within every printed "
+                                            f"condition: one step takes the total variation from {tv0} to {tv1}",
         "barsukow_uzh_notes:03": "a discontinuous $H$ that keeps every sum: its only flux form has a flux with a "
-                                 "jump, which the source's definition of conservative excludes",
+                                 "jump, which the source's definition excludes",
         UNITS_ITEM: "for $r = 3$ the claim of order 5 is refuted at critical points of order 2 ($f' = f'' = 0$)",
         "tadmor_2003_acta:17": f"for Burgers' equation and the entropy $u^2/2$, the interface $u_L = {q.group(3)}$, "
                                f"$u_R = {q.group(4)}$ produces entropy: $Q = {q.group(1)}/{q.group(2)} < 0$",
     }
     out = ["% generated from the frozen records by `paper_numbers.py --write-table`; do not edit"]
-    for k, (_, i, clause, status) in enumerate(PRINTED):
-        end = "" if k == len(PRINTED) - 1 else " \\addlinespace"
+    rows = PRINTED[PRINTED_BODY:] if heldout else PRINTED[:PRINTED_BODY]
+    for k, (_, i, clause, status) in enumerate(rows):
+        end = "" if k == len(rows) - 1 else " \\addlinespace"
+        assert t[f"{i}: by"] == ("checker" if heldout else "script")        # the captions say by what
         out.append(f"\\code{{{_tex(i).replace(chr(92) + '_', chr(92) + '_' + chr(92) + 'allowbreak{}')}}} & ``{clause}'' & {cx[i]} & "
-                   f"{t[f'{i}: by']} & {status} \\\\{end}")
+                   f"{status} \\\\{end}")
     return "\n".join(out + ["\\bottomrule"]) + "\n"
+
+
+# ---------------------------------------------------------------- pass 6: the faults the paper counts
+
+FAULTS_MD = ROOT / "docs" / "FAULTS.md"
+# Every row of the table of docs/FAULTS.md, by its date and the words its second cell starts with, and what this
+# paper does with it. The classes are ours, read from the row's own cells. "told": one of the numbered faults of
+# the trust section. "other part": a wrong verdict or headline of another part of the verifier, which the paper
+# does not tell. A row added to the document is in no class, and `known_faults` then raises.
+FAULT_ROWS = (
+    ("2026-11-26", "The Lean statement for `el_equations`", "other part"),
+    ("2026-11-26", "Lean's total functions", "other part"),
+    ("2026-11-26", "The shock-speed study measured over", "study or count"),
+    ("2026-11-27", "A claim verdict's label dropped the caveats", "label or assumption line"),
+    ("2026-11-28", "A `MALFORMED` finding did not make the report", "other part"),
+    ("2026-11-28", "Verdicts that use DE440-derived data", "label or assumption line"),
+    ("2026-11-29", "mpmath 1.4.1 `iv.exp` and `iv.log`", "told: another tool"),
+    ("2026-11-29", "The label of an unreplayed exact verdict", "label or assumption line"),
+    ("2026-11-29", "A spec that divides by an identically zero expression", "told: scheme checks"),
+    ("2026-11-29", "A spec that divides by something that vanishes at some states", "told: scheme checks"),
+    ("2026-11-29", "A PDE flux equal to the shallow-water flux only after cancelling", "study or count"),
+    ("2026-11-29", "The TV-search candidate list yielded one state twice", "study or count"),
+    ("2026-11-29", "This text said superbee's TVD theorem", "documentation"),
+    ("2026-11-29", "This text called the ENO jump bound", "documentation"),
+    ("2026-11-29", "Benchmark descriptions let", "documentation"),
+    ("2026-11-30", "The claim-kinds table said a gloss", "documentation"),
+    ("2026-11-30", "The front page said", "documentation"),
+    ("2026-11-30", "The FTCS paragraph said", "documentation"),
+    ("2026-11-30", "In a batch file (`lean_backend.check_batch`)", "told: Lean path"),
+    ("2026-11-30", "The amplification form of `stated_identity`", "told: scheme checks"),
+)
+
+
+def _json_dicts(value):
+    if isinstance(value, dict):
+        yield value
+        for x in value.values():
+            yield from _json_dicts(x)
+    elif isinstance(value, list):
+        for x in value:
+            yield from _json_dicts(x)
+
+
+def _expr_kinds(e):
+    yield e.kind
+    for a in e.args:
+        yield from _expr_kinds(a)
+
+
+def known_faults() -> dict:
+    """The faults the trust section numbers, counted from the table of docs/FAULTS.md: every row of that table is
+    matched, in order, to its entry of FAULT_ROWS (a row added, removed or reworded at its start raises here), and
+    the rows of each class are counted. Then what the row of the amplification form says of the committed specs:
+    every JSON and JSON-lines file under schemes/ and benchmark/ is read and searched, at any depth, for a stated
+    identity of the form `amplification`; the parser writes abs, min, max and minmod through a `sqrt` node, so a
+    stated g without one writes none of them."""
+    from physverify.expr import parse
+    table = [l for l in FAULTS_MD.read_text().split("\n## ")[0].splitlines() if re.match(r"\| 2026-\d\d-\d\d \|", l)]
+    rows = [[c.strip() for c in l.split("|")[1:3]] for l in table]
+    if len(rows) != len(FAULT_ROWS) or any(d != date or not text.startswith(start)
+                                           for (d, text), (date, start, _) in zip(rows, FAULT_ROWS)):
+        raise ValueError("the table of docs/FAULTS.md is not the one FAULT_ROWS classifies: classify the new row")
+    classes = [c for *_, c in FAULT_ROWS]
+    out = {"rows": str(len(rows)), "told": str(sum(c.startswith("told") for c in classes)),
+           **{c: str(classes.count(c)) for c in dict.fromkeys(classes)}}
+    out["not told and not a verdict"] = str(sum(c in ("label or assumption line", "study or count", "documentation") for c in classes))
+    found, files = [], 0
+    for top in ("schemes", "benchmark"):
+        for path in sorted((ROOT / top).rglob("*.json*")):
+            if path.suffix not in (".json", ".jsonl"):
+                continue
+            text = path.read_text()
+            docs = [json.loads(l) for l in text.splitlines() if l.strip()] if path.suffix == ".jsonl" else [json.loads(text)]
+            files += 1
+            found += [(str(path.relative_to(ROOT)), d["g"]) for doc in docs for d in _json_dicts(doc)
+                      if d.get("form") == "amplification"]
+    out.update({"files searched": str(files), "specs with the amplification form": str(len(found)),
+                "their files": ", ".join(p for p, _ in found),
+                "of these, a stated g with a square-root node": str(sum("sqrt" in set(_expr_kinds(parse(g))) for _, g in found)),
+                "of these, under benchmark/": str(sum(p.startswith("benchmark/") for p, _ in found))})
+    return out
 
 
 # ---------------------------------------------------------------- pass 5: the size of the judge
@@ -2598,6 +2703,7 @@ NUMBERS = {
     "lean.pin.timeout": ("lean_current", "b2cafbe: timeout status"),
     "lean.main.measured.commit": ("lean_current", "main: measured commit"),
     "lean.main.carried.from": ("lean_current", "main: carried from"),
+    "lean.main.twin": ("lean_current", "main: twin on main"),
     "lean.main.machine": ("lean_current", "main: machine", "a {}"),
     "lean.main.specs": ("lean_current", "main: specs"),
     "lean.main.theorems": ("lean_current", "main: theorems"),
@@ -2763,6 +2869,15 @@ NUMBERS = {
     "units.blind.multi": ("units_example", "blind sets: fields with more than one reading"),
     "units.dev.multi": ("units_example", "development: fields with more than one reading"),
     "replay.lines": ("replay_module", "lines"),
+    "printed.rows": ("printed_statements", "rows"),
+    "faults.rows": ("known_faults", "rows"),
+    "faults.told": ("known_faults", "told"),
+    "faults.told.scheme": ("known_faults", "told: scheme checks"),
+    "faults.otherpart": ("known_faults", "other part"),
+    "faults.rest": ("known_faults", "not told and not a verdict"),
+    "faults.amp.specs": ("known_faults", "specs with the amplification form"),
+    "faults.amp.sqrt": ("known_faults", "of these, a stated g with a square-root node"),
+    "faults.amp.bench": ("known_faults", "of these, under benchmark/"),
     "judge.lines": ("judge_size", "lines"),
     "judge.functions": ("judge_size", "functions"),
     "judge.mutants": ("judge_size", "mutants in the judge's functions"),
@@ -2820,6 +2935,7 @@ READS = {"bench_counts": ("benchmark/scheme-claims",), "bench_lean_labels": ("be
          "units_example": _OUTSIDE + ("benchmark/policy_dev",), "claim_families": (),
          "judge_size": ("docs/TRUST.md", "benchmark/mutation"),
          "replay_module": ("docs/TRUST.md",),
+         "known_faults": ("docs/FAULTS.md", "benchmark"),
          "outside_v4": ("benchmark/outside_v4",), "blind_totals": _OUTSIDE,
          # the trust section's numbers: records and test files outside CODE
          "mutation": ("benchmark/mutation",), "zero_denominator_table": ("tests/test_division_by_zero.py",),
@@ -2909,6 +3025,7 @@ if __name__ == "__main__":
         CLAIM_FAMILIES_FILE.write_text(_claim_families_tex())
         UNSTATABLE_FILE.write_text(_unstatable_tex())
         PRINTED_FILE.write_text(_printed_statements_tex())
+        PRINTED_HELDOUT_FILE.write_text(_printed_statements_tex(heldout=True))
         FUNNEL_TEX.write_text(_funnel_tex())
         LW_TV_TEX.write_text(_lw_tv_tex())
         RUSANOV_C1_TEX.write_text(_rusanov_c1_tex())
