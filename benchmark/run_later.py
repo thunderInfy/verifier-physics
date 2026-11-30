@@ -203,8 +203,9 @@ def quantifier_errors(readings: dict) -> list[str]:
     """Every claim must carry the sentence's quantifier in its four slots. A reading without it fails with the
     item id; it is never read as 'unknown'."""
     errs = []
-    for it in readings.get("items", []):
-        for i, c in enumerate(it.get("claims", [])):
+    items = readings.get("items") if isinstance(readings.get("items"), list) else []
+    for it in (x for x in items if isinstance(x, dict) and isinstance(x.get("claims"), list)):
+        for i, c in enumerate(it["claims"]):
             q = c.get("quantifier") if isinstance(c, dict) else None
             if not isinstance(q, dict) or set(q) != set(SLOTS) or any(q[s] not in schema.QUANTIFIER[s] for s in SLOTS):
                 errs.append(f"{it.get('id')} claim {i}: no quantifier on record (the slots {list(SLOTS)}, each from "
@@ -273,7 +274,8 @@ def bundle_errors(bundle, readings: dict, reader: str, readings_sha: str) -> lis
             if not isinstance(e.get("narrows"), bool) or not isinstance(e.get("narrowing"), str):
                 errs.append(f"{where}: `narrows` (true or false) and `narrowing` (a text) are required")
             n = e.get("narrowed", [])
-            if not isinstance(n, list) or not all(s in SLOTS or schema._is_other(s) for s in n) or len(set(n)) != len(n):
+            if not isinstance(n, list) or not all(isinstance(s, str) and (s in SLOTS or schema._is_other(s)) for s in n) \
+                    or len(set(n)) != len(n):
                 errs.append(f"{where}: `narrowed` lists slots out of {list(SLOTS)} or other:<text>, each once")
             elif e.get("narrows") is True and (not n or not e.get("narrowing", "").strip()):
                 errs.append(f"{where}: a narrowing spec says what it fixed (`narrowed`, and the text `narrowing`)")
