@@ -1,12 +1,14 @@
-# Outside set 3, the re-read: pin
+# Outside set 4: pin
 
 The pin of this set for the later readings (`benchmark/READING_POLICY_PREREG.md`, section 11, point g), read by
-`benchmark/run_later.py --set benchmark/outside_v3`. It is committed before any reader of the set is started: the runner
+`benchmark/run_later.py --set benchmark/later_readings/V4_PIN.md`. It is committed before any reader of the set is started: the runner
 refuses a readings file whose commit does not come after the last commit of this file. Everything the runner
 needs to know about the set is in the block below; `benchmark/LATER_RUNNER.md` explains each field.
 
-This is not a pin of the first reading of this set (`V3_PIN.md`); the first reading's scores are not changed by
-the re-read. The re-read is not out-of-sample (section 11, point a).
+No checker has been run on anything derived from this set (`FROZEN.md`).
+
+This file is in `benchmark/later_readings/`, not in the set's directory `benchmark/outside_v4/`: nothing is added to the
+directory of a set before it is read (the follow-up line of section 11 on the views says why).
 
 - The checker: commit `dbcf669` of the main branch. The runner checks it out in a throwaway worktree and runs
   it in an isolated subprocess.
@@ -21,50 +23,50 @@ the re-read. The re-read is not out-of-sample (section 11, point a).
 
 ```json
 {
- "set": "v3",
+ "set": "v4",
  "checker_commit": "dbcf669ff824acfeb90a216455cb9177e3748dd7",
  "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
  "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
  "lean_store": "papers/scheme-claims/lean_measured_key_b89134dffe34.json",
  "lean_store_key": "b89134dffe34",
  "lean_store_carried": "it records no Lean run of its own; its 686 theorem files are text-identical to those of the measured run it was carried from (the store's `carried` field)",
- "items": "benchmark/outside_v3/items.jsonl",
- "view": "benchmark/outside_v3/view.jsonl",
- "known_false": "benchmark/outside_v3/known_false.jsonl",
+ "items": "benchmark/outside_v4/items.jsonl",
+ "view": "benchmark/later_readings/view_v4.jsonl",
+ "known_false": "benchmark/outside_v4/known_false.jsonl",
  "policy": "benchmark/READING_POLICY.md",
  "readers": {
-  "r1": "benchmark/later_readings/readings_v3_r1.json",
-  "r2": "benchmark/later_readings/readings_v3_r2.json"
+  "r1": "benchmark/later_readings/readings_v4_r1.json",
+  "r2": "benchmark/later_readings/readings_v4_r2.json"
  },
  "primary": "r1",
  "reader_files": [
   "benchmark/READING_POLICY.md",
   "benchmark/reading_schema.py",
-  "benchmark/outside_v3/view.jsonl"
+  "benchmark/later_readings/view_v4.jsonl"
  ],
- "reader_brief": "benchmark/later_readings/reader_brief_v3.md",
+ "reader_brief": "benchmark/later_readings/reader_brief_v4.md",
  "frozen_files": [
   "benchmark/reading_layer_b.py",
   "physverify/claimkinds.py"
  ],
  "hashes_in": "benchmark/READING_POLICY_PREREG.md",
- "void": "benchmark/outside_v3/REREAD_VOID",
+ "void": "benchmark/later_readings/VOID_v4",
  "specs": {
-  "r1": "benchmark/later_readings/specs_v3_r1.json",
-  "r2": "benchmark/later_readings/specs_v3_r2.json"
+  "r1": "benchmark/later_readings/specs_v4_r1.json",
+  "r2": "benchmark/later_readings/specs_v4_r2.json"
  },
  "specs_repaired": {
-  "r1": "benchmark/later_readings/specs_v3_r1_repaired.json",
-  "r2": "benchmark/later_readings/specs_v3_r2_repaired.json"
+  "r1": "benchmark/later_readings/specs_v4_r1_repaired.json",
+  "r2": "benchmark/later_readings/specs_v4_r2_repaired.json"
  },
  "validation": {
-  "r1": "benchmark/later_readings/specs_v3_r1_validation.json",
-  "r2": "benchmark/later_readings/specs_v3_r2_validation.json"
+  "r1": "benchmark/later_readings/specs_v4_r1_validation.json",
+  "r2": "benchmark/later_readings/specs_v4_r2_validation.json"
  },
  "verdicts": {
-  "r1": "benchmark/later_readings/verdicts_v3_r1.json",
-  "r2": "benchmark/later_readings/verdicts_v3_r2.json"
+  "r1": "benchmark/later_readings/verdicts_v4_r1.json",
+  "r2": "benchmark/later_readings/verdicts_v4_r2.json"
  },
- "results": "benchmark/later_readings/RESULTS_v3.md"
+ "results": "benchmark/later_readings/RESULTS_v4.md"
 }
 ```

@@ -167,7 +167,7 @@ def new_repo(root: Path) -> Path:
               f"{SET}/items.jsonl"]
     put(root, "benchmark/PREREG.md", "<!-- later-readings-hashes:begin -->\n" + "".join(
         f"- reader `{p}` `{sha((root / p).read_bytes())}`\n" for p in hashed) + "<!-- later-readings-hashes:end -->\n")
-    real = L.load_pin(BENCH / "outside_v4")
+    real = L.load_pin(BENCH / "later_readings" / "V4_PIN.md")
     put(root, f"{SET}/LATER_PIN.json", {
         **{k: real[k] for k in ("checker_commit", "lean_toolchain", "mathlib_rev", "lean_store", "lean_store_key",
                                 "lean_store_carried")},
@@ -629,10 +629,23 @@ def test_scoring_gives_v3s_scores_and_totals_on_v3s_stored_verdict_files():
 
 # ---------------------------------------------------------------- the two pin files
 
+def test_the_pin_is_a_file_or_the_one_pin_file_of_a_directory(tmp_path):
+    with pytest.raises(L.Refusal, match="exactly one pin file"):
+        L.pin_file(BENCH / "later_readings")                     # two pin files: the set must be named by its file
+    with pytest.raises(L.Refusal, match="exactly one pin file"):
+        L.pin_file(tmp_path)
+    (tmp_path / "LATER_PIN.json").write_text("{}")
+    assert L.pin_file(tmp_path) == L.pin_file(tmp_path / "LATER_PIN.json") == tmp_path / "LATER_PIN.json"
+    with pytest.raises(L.Refusal, match="missing"):
+        L.load_pin(tmp_path)
+
+
 @pytest.mark.parametrize("d, name, tag", [("outside_v3", "REREAD_PIN.md", "v3"), ("outside_v4", "V4_PIN.md", "v4")])
 def test_pin_files(d, name, tag):
-    assert L.pin_file(BENCH / d).name == name
-    pin = L.load_pin(BENCH / d)
+    pin = L.load_pin(BENCH / "later_readings" / name)
+    # nothing is added to the directory of a set before it is read: the pin, the view and the VOID list are elsewhere
+    assert not (BENCH / d / name).exists()
+    assert all(str(Path(pin[k]).parent) == "benchmark/later_readings" for k in ("view", "void", "results"))
     assert (pin["set"], pin["checker_commit"], pin["primary"]) == (tag, PIN, "r1")
     assert pin["readers"] == {r: f"benchmark/later_readings/readings_{tag}_{r}.json" for r in ("r1", "r2")}
     assert pin["items"] == f"benchmark/{d}/items.jsonl" and (ROOT / pin["items"]).is_file()
@@ -646,9 +659,9 @@ def test_pin_files(d, name, tag):
 @needs_pin
 def test_lean_key_at_the_pin_is_the_stores_key():
     ML = _load("measure_lean_for_later", ROOT / "papers/scheme-claims/measure_lean.py")
-    pin, same = L.load_pin(BENCH / "outside_v4"), ("checker_commit", "lean_toolchain", "mathlib_rev", "lean_store",
+    pin, same = L.load_pin(BENCH / "later_readings" / "V4_PIN.md"), ("checker_commit", "lean_toolchain", "mathlib_rev", "lean_store",
                                                    "lean_store_key", "lean_store_carried")
-    assert [pin[k] for k in same] == [L.load_pin(BENCH / "outside_v3")[k] for k in same]
+    assert [pin[k] for k in same] == [L.load_pin(BENCH / "later_readings" / "REREAD_PIN.md")[k] for k in same]
     store = json.loads(subprocess.run(["git", "show", f"{PIN}:{pin['lean_store']}"], cwd=ROOT, check=True,
                                       capture_output=True, text=True).stdout)
     key = ML.lean_key(PIN)

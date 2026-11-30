@@ -1,14 +1,15 @@
 """Usage:
-    uv run python benchmark/run_later.py --set DIR --check                    # the order and manifest checks only
-    uv run python benchmark/run_later.py --set DIR --validate-specs [--reader r1]   # parse-only, at the pin
-    uv run python benchmark/run_later.py --set DIR --run                      # checker at the pin, verdict files, page
-    uv run python benchmark/run_later.py --set DIR --rerun                    # run again, compare bytes, write nothing
-    uv run python benchmark/run_later.py --set DIR --render                   # the results page from the verdict files
+    uv run python benchmark/run_later.py --set PIN --check                    # the order and manifest checks only
+    uv run python benchmark/run_later.py --set PIN --validate-specs [--reader r1]   # parse-only, at the pin
+    uv run python benchmark/run_later.py --set PIN --run                      # checker at the pin, verdict files, page
+    uv run python benchmark/run_later.py --set PIN --rerun                    # run again, compare bytes, write nothing
+    uv run python benchmark/run_later.py --set PIN --render                   # the results page from the verdict files
 
 The scorer of the later readings (benchmark/READING_POLICY_PREREG.md, section 11): one runner for the re-read of
-outside set 3 (`--set benchmark/outside_v3`) and for outside set 4 (`--set benchmark/outside_v4`). Everything that
-belongs to a set is read from the pin file in DIR (REREAD_PIN.md or V4_PIN.md: its first ```json block);
-benchmark/LATER_RUNNER.md describes the inputs, the outputs and every refusal.
+outside set 3 (`--set benchmark/later_readings/REREAD_PIN.md`) and for outside set 4 (`--set
+benchmark/later_readings/V4_PIN.md`). PIN is the set's pin file (or a directory that holds exactly one). Everything
+that belongs to a set is read from it (the first ```json block of a .md file); benchmark/LATER_RUNNER.md describes
+the inputs, the outputs and every refusal.
 
 What it does not do: it writes no reading and no spec. A reading is a layer-A file of a sealed reader session; a
 spec is written by a spec writer in a sealed session after both readings are committed, and delivered as ONE
@@ -141,6 +142,9 @@ def delivered(root: Path, rel: str, what: str, errs: list) -> str | None:
 # ---------------------------------------------------------------- the pin file
 
 def pin_file(set_dir: Path) -> Path:
+    """The pin file of a set: the path itself, or the one pin file of the directory."""
+    if set_dir.is_file():
+        return set_dir
     found = [set_dir / n for n in PIN_NAMES if (set_dir / n).is_file()]
     if len(found) != 1:
         raise Refusal(f"{set_dir}: exactly one pin file of {PIN_NAMES} is needed, found {len(found)}")
@@ -947,7 +951,7 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 2
     set_dir = Path(argv[argv.index("--set") + 1]).resolve()
-    root = Path(git(set_dir, "rev-parse", "--show-toplevel"))
+    root = Path(git(set_dir if set_dir.is_dir() else set_dir.parent, "rev-parse", "--show-toplevel"))
     try:
         if "--check" in argv:
             checks(root, set_dir, load_pin(set_dir), "check")

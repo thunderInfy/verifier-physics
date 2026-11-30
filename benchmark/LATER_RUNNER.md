@@ -18,13 +18,14 @@ The runner writes no reading and no spec, and it translates nothing. Its inputs 
 
 ## Commands
 
-    uv run python benchmark/run_later.py --set benchmark/outside_v4 --check
-    uv run python benchmark/run_later.py --set benchmark/outside_v4 --validate-specs [--reader r1]
-    uv run python benchmark/run_later.py --set benchmark/outside_v4 --run
-    uv run python benchmark/run_later.py --set benchmark/outside_v4 --rerun
-    uv run python benchmark/run_later.py --set benchmark/outside_v4 --render
+    uv run python benchmark/run_later.py --set benchmark/later_readings/V4_PIN.md --check
+    uv run python benchmark/run_later.py --set benchmark/later_readings/V4_PIN.md --validate-specs [--reader r1]
+    uv run python benchmark/run_later.py --set benchmark/later_readings/V4_PIN.md --run
+    uv run python benchmark/run_later.py --set benchmark/later_readings/V4_PIN.md --rerun
+    uv run python benchmark/run_later.py --set benchmark/later_readings/V4_PIN.md --render
 
-For the re-read of set 3 the directory is `benchmark/outside_v3`. `--check` runs every check below that needs no
+For the re-read of set 3 the pin file is `benchmark/later_readings/REREAD_PIN.md`. `--set` takes the pin file (or
+a directory that holds exactly one pin file). `--check` runs every check below that needs no
 checker and writes nothing. `--validate-specs` writes the validation file; commit it. `--run` writes the verdict
 files and the results page. `--rerun` runs the pin again and compares with the verdict files (the two paths of
 the throwaway checkout aside); it writes nothing. `--render` writes the page again from the verdict files. A
@@ -32,8 +33,11 @@ refusal prints `REFUSED:` with every reason found and exits with code 2; nothing
 
 ## The pin file
 
-`outside_v3/REREAD_PIN.md` and `outside_v4/V4_PIN.md` (section 11, point g). The runner reads the first
-` ```json ` block. A directory must hold exactly one pin file. Paths are relative to the repository root.
+`benchmark/later_readings/REREAD_PIN.md` and `benchmark/later_readings/V4_PIN.md`. Section 11, point g, puts
+them in the sets' directories; they are here because nothing is added to the directory of a set before it is
+read (a test tied to the paper lists the files of `benchmark/outside_v4/`; the views moved for the same reason,
+see the first follow-up line of section 11). The runner reads the first ` ```json ` block. Paths are relative to
+the repository root.
 
 | field | meaning |
 |---|---|
