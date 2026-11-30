@@ -220,7 +220,8 @@ Each claim is for every p and all m <= M, with a in [m, M] unless the claim says
 
 What verifies, for degrees up to 3:
 
-- `limiter_keeps_average`: the centre is the cell average.
+- `limiter_keeps_average`: the centre is the cell average, or a point y0 at which p(y0) is the average of
+  every p of the degree (y0 = 0 at degree 1).
 - `limiter_bounds`: the centre is `"avg"`, theta has both `"upper"` and `"lower"`, the average is assumed in
   [m, M], and the extrema set covers `on`. `extrema_over` `"cell"` covers every `on`. A list of points covers a
   list `on` that is a subset of it; at degree 1 it covers every `on` between its smallest and largest point

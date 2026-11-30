@@ -315,7 +315,7 @@ range. So, for a > 0:
   not counted for a spec that divides by `lam`: the row is `UNKNOWN`.
 - For a limiter scheme the two searches for a counterexample (`tv_increase`, `max_principle_violation`) try only
   nu with dt/dx > 0: the negative part of its range can be verified or left `UNKNOWN`, not refuted.
-- lo > hi is not read as an empty range that makes the claim true; what each key does is in section 4.
+- lo > hi is not rejected, and the keys do not treat it alike: what each does is in section 4.
 
 The other keys assume lam > 0 where the table says so (the verdict lists "lam = dt/dx > 0") and say nothing
 about the sign of nu. `ssp.cfl` does not: for a < 0 its range is dt/dx <= 0, so an SSP spec needs a > 0 (third
@@ -520,8 +520,8 @@ claim is refuted only when `tv_increase` finds a state whose total variation gro
 | `converges_order_p_l1`, `converges_order_p_linf` | the same in one norm, for the combined study | the same | one float study each | `REFUTED_EMPIRICALLY`, `SUSPICIOUS`, `NOT_REFUTED`, `UNKNOWN`; never `VERIFIED` |
 
 - The truncation error is per unit time, tau = (u(x_i, t + dt) - H(the exact solution on the stencil))/dt, and
-  order p means tau = O(dx^p). `consistent_order` and `smooth_truncation.order` are integers >= 0 and mean "at
-  least p".
+  order p means tau = O(dx^p). `consistent_order` and `smooth_truncation.order` are integers and mean "at least
+  p"; `consistent_order` 0 is accepted.
 - A float study compares the observed orders between its last three grids with p, tolerance 0.2: one below
   p - 0.2 gives `REFUTED_EMPIRICALLY`, one above p + 0.2 gives `SUSPICIOUS`, else `NOT_REFUTED`. A study so
   reads p as "p, within the tolerance", not as "at least p"; p may be a number such as 1.5.
@@ -593,7 +593,7 @@ Raises (the message is the exception's text at the pin):
 | no `pde`, or no `scheme`, in a spec with a scheme claim; a `scheme` with neither field | `KeyError: 'pde'`, `KeyError: 'scheme'`, `KeyError: 'update'` |
 | a symbol in a scalar update that is no stencil name, `lam` or param | `KeyError: '<the symbol>'` |
 | a range that is not a list of two | `ValueError: not enough values to unpack (expected 2, got 1)` |
-| `tvd_cfl` with lo > hi in a spec with a numerical flux and f = a*u (3.1) | `ValueError: empty interval` |
+| `tvd_cfl` with lo > hi, when the spec has a numerical flux that the second certificate of `tvd_harten` reads (f = a*u, a > 0: upwind, Lax-Friedrichs, the minmod flux of 1.1) | `ValueError: empty interval` |
 | a number that is none (in a range, `monotone_cfl`, a case) | `ValueError: Invalid literal for Fraction: '...'` |
 | `consistent_order` that is no integer | `ValueError: invalid literal for int() with base 10: '...'` |
 | a required key missing inside a block that is present (`stated_identity`: the expressions of its form; `entropy_stability`: `q` beside `eta`; `ssp`; `shock_speed`, `entropy_rarefaction`: `cases`; `riemann`: `g`, `cfl`, `cases`; `smooth_truncation`: `order`) | `KeyError: '<the key>'` |
