@@ -426,7 +426,7 @@ def check_claim(rec: dict, claim: dict) -> dict:
         k, sel, tie = parse_spec(rec)
         if claim["claim"] == "eno_jump_ratio_at_most":
             Fraction(str(claim["c"]))
-    except (KeyError, ValueError, TypeError) as e:
+    except (KeyError, ValueError, TypeError, ZeroDivisionError) as e:      # ZeroDivisionError: c = "1/0"
         return {"verdict": UNKNOWN, "reason": f"bad spec: {e}"}
     if k > MAX_ORDER:
         why = f"order {k} > {MAX_ORDER}: the branch enumeration is not attempted"

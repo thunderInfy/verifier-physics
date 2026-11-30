@@ -97,6 +97,14 @@ def test_mutation_fixed_selection_with_another_key_or_a_non_integer_shift_is_a_b
     assert eno.check_claim({"order": 2, "selection": {"fixed": 1}}, claim)["verdict"] == "REFUTED"
 
 
+@pytest.mark.parametrize("k", (2, 3, 4, 6))
+def test_a_bound_c_that_divides_by_zero_is_a_bad_spec(k):
+    """c = "1/0" is no number: Fraction raises ZeroDivisionError (a ValueError subclass it is not), which the
+    parse of c did not catch, at any order. Expected from the spec format: UNKNOWN, bad spec."""
+    r = eno.check_claim({"order": k, "selection": "eno"}, {"claim": "eno_jump_ratio_at_most", "c": "1/0"})
+    assert r["verdict"] == "UNKNOWN" and r["reason"].startswith("bad spec: "), r
+
+
 # ---- the cover the enumeration's verdicts rest on
 
 COVER_N = 6000  # data sets per (k, tie) case; 24000 in all
