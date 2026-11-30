@@ -264,7 +264,7 @@ F(u_L, u_R) = \tfrac12\bigl(f(u_L) + f(u_R)\bigr) - \tfrac12\,\alpha\,(u_R - u_L
 \]
 The CFL number is $\lambda\max|u|$, and the scheme is monotone if $H$ is non-decreasing in each argument. Monotone
 schemes matter because a conservative, consistent, monotone scheme converges to the physically correct (entropy)
-solution \cite{crandallmajda1980}. The checker does not prove that theorem; like every theorem behind its table,
+solution \cite{crandallmajda1980}. The checker does not prove that theorem: like every theorem behind its table,
 it is a premise printed with the verdict.
 
 \paragraph{The formal reading.} The checker reads a scheme as a JSON \emph{spec} that holds the two fluxes as
@@ -393,8 +393,7 @@ fail.\repro{tests/test_schemes.py::test_contradictory_evidence_is_inconsistent_a
 decides and that a necessary check, or an empirical one, has passed. It carries the label ``empirical'' also when
 the check that passed was exact, because a passed necessary check proves nothing however exactly it was
 computed.\repro{tests/test_paper_numbers.py::test_not_refuted_is_a_passed_necessary_check_or_an_empirical_pass}
-\U{} means that no row gives evidence. Appendix~\ref{app:judge} has a table of the verdicts, the preconditions of
-two rows and the rows this paper uses.
+\U{} means that no row gives evidence (Appendix~\ref{app:judge} has the verdicts and the rows this paper uses).
 
 \subsection{Certificates}\label{sec:certs}
 
@@ -430,8 +429,8 @@ stationary jump that is not a weak solution, an interface at which entropy is pr
 \cite{mathlib2020}. A generator in our Python, which is trusted, writes each statement from the spec; an untrusted
 \emph{planner} writes only the proof steps, from the check's witness. Lean never changes a verdict: a failed proof leaves the label
 ``exact''. A
-theorem counts as \emph{accepted} if Lean reports no error in it and its proof depends on nothing beyond the three
-axioms that Lean's library itself uses. In the pinned run this paper's Lean numbers come from, Lean accepts
+theorem counts as \emph{accepted} if Lean reports no error in it and its proof uses only the three axioms of
+Lean's own library. In the pinned run this paper's Lean numbers come from, Lean accepts
 \rn{lean.pin.accepted} of \rn{lean.pin.theorems} distinct theorems. Each restates one certificate (an identity, a
 cell's inequality, a counterexample) for one spec of the example specs, our benchmark, outside set 1 (development
 half) or two other parts of the verifier; none replays a verdict of a blind set. On our benchmark
@@ -467,7 +466,7 @@ Outside set 1 has \rn{outside.items} sentences copied verbatim from \rn{outside.
 technical reports and lecture notes on schemes for conservation laws. Its rules were committed before any sentence
 was collected (Appendix~\ref{app:outside}). From each source a collector takes every sentence that asserts a
 property of a named or explicitly defined scheme, or of a stated class of schemes, in the abstract, the theorem
-statements and the conclusions. Each source is opened in full text first. The collector has not seen the checker
+statements and the conclusions. The collector has not seen the checker
 and fixes two expected values per sentence from the literature, alone and with every hypothesis the source states:
 TRUE, FALSE or UNSURE, the last not scored. The values are frozen, and a later correction goes to a list of
 \emph{errata} beside them.
@@ -610,10 +609,10 @@ itself.
 \end{figure}
 
 \paragraph{Class kinds.} A sentence about every scheme of a class can be decided as printed only by a claim whose
-object is the class. After the first score of outside set 2 we added four such claim kinds: two for classes of
+object is the class. After the first score of outside set 2 we added four such claim kinds: two for
 Runge--Kutta methods, and two for TVD, of which \code{tvd\_monotone\_class} decides ``every three-point
 conservative scheme whose flux has difference quotients within stated bounds is TVD''. Applied after the fact to
-outside set 2, the Runge--Kutta kinds make \rn{posthoc.ssp.statable} of the \rn{v2.ssp.class} sentences that needed
+outside set 2, the first two make \rn{posthoc.ssp.statable} of the \rn{v2.ssp.class} sentences that needed
 one statable and change no verdict (Appendix~\ref{app:outside}).\repro{tests/test_narrowing.py::test_posthoc_ssp_verdicts}
 
 \subsection{Outside set 3}\label{sec:v3}
@@ -709,8 +708,7 @@ Agreement is not correctness, and both rounds use the sentences the policy was w
 The checker, or a rule we adopted because of it, showed us wrong in seven places (Appendix~\ref{app:corrected}).
 In the worked example we expected the bound $1$ to hold and then guessed $1/2$; the check refuted both and
 certified $1/3$.\repro{tests/test_schemes.py::test_rusanov_monotone_bound_is_one_third} One more follows; the
-other five are in the appendix (grid coincidences, a WENO order, and three specs or table rows that were not what
-we meant).
+other five are in the appendix.
 
 \paragraph{A shock-speed refutation without a shock.} The first version of one table row refuted the claim
 \code{correct\_shock\_speed} for any stationary pair $u_L \mid u_R$ with $f(u_L) \ne f(u_R)$. If the pair is an
@@ -724,8 +722,7 @@ admits.\repro{tests/test_fixed_jump.py::test_frozen_expansion_refutes_the_weak_l
 A search (linear programming, the splitting into cells, the hunt for a counterexample, the Lean proof planner) is
 untrusted: its output counts only once a small program has replayed the witness in exact arithmetic, and for part
 of the verdicts the Lean kernel replays it again against a statement written from the spec
-(Appendix~\ref{app:trust}, Figure~\ref{fig:trust}). Table~\ref{tab:trust} lists each piece, whether a verdict depends on it,
-how it has been tested and which faults we know of.
+(Appendix~\ref{app:trust}, Figure~\ref{fig:trust}). Table~\ref{tab:trust} lists each piece.
 
 \begin{table}[ht]\footnotesize
 \caption{What a verdict rests on, how it has been tested and which faults are known (2026-11-29). ``No'' in the
@@ -768,12 +765,10 @@ specialist reviewed; the data files; and four theorems behind the table's rows t
 of the verdicts that use it. Harten's lemma is proved in our Lean
 files.\repro{tests/test_paper_numbers.py::test_hartens_lemma_is_formalised_and_four_premises_are_not}
 
-\paragraph{Outside the Lean kernel.} For the checks that work by cells (monotonicity, TVD, positivity of the water
-depth in the shallow-water system) each
-cell's fact is a Lean statement, and that the cells cover the state space is certified by nothing: it is what the
-splitting code did when it ran, and the label says so. Python writes each Lean statement from the spec, and a bug
-there could make Lean prove the wrong statement. Appendix~\ref{app:trust} has
-the full list.
+\paragraph{Outside the Lean kernel.} That the cells of a check that works by cells (monotonicity, TVD, positivity
+of the water depth) cover the state space is certified by nothing: it is what the splitting code did when it ran,
+and the label says so. Python writes each Lean statement, and a bug there could make Lean prove the wrong
+statement (Appendix~\ref{app:trust} has the full list).
 
 \paragraph{A first sabotage experiment (reported to us, not reproduced here).} A \emph{sabotage experiment} changes
 trusted code on purpose and looks at what the checker then prints. A separate team did this on throwaway copies of
@@ -796,9 +791,8 @@ test.\repro{paper_numbers.py::mutation} This measures the tests, not the checker
 would notice that fault, not that the unchanged code is right. We claim no rate for the places that were not
 sampled, and the Lean path was not run.
 
-\paragraph{Two faults in the checking itself, found on 2026-11-29.} Neither was found by the sabotage experiment: a
-session reading survivors of the mutation run found the first, and tests written for the purpose found the second.
-We know of no verdict reported in this paper that either changes. Of the
+\paragraph{Two faults in the checking itself, found on 2026-11-29.} Neither was found by the sabotage experiment;
+the fourth step of each says what found it. We know of no verdict reported in this paper that either changes. Of the
 \rn{fault.specs} spec files behind the paper's verdicts, none divides by an identically zero expression
 (\rn{fault.undefined}, as the fixed code judges
 it),\repro{tests/test_paper_numbers.py::test_no_spec_behind_a_reported_verdict_divides_by_zero} and the verdicts stored for the specs of the Lean run are the same before and after the
@@ -828,7 +822,7 @@ answers).
 \emph{A related fault: a denominator that vanishes at some states.} Multiply the upwind flux of linear advection
 by a quotient that is $1$ wherever it is defined: \code{(a*uL)*(uL/uL)}. At
 commit \code{d28397c} the checker cancelled the quotient without a word: the seven exact claims of the spec stayed
-\V{} with the label ``exact'', and no assumption $u_L \neq 0$ was printed. On main each of those verdicts now
+\V{} and no assumption $u_L \neq 0$ was printed. On main each of those verdicts
 prints the line ``every denominator the spec writes is non-zero: uL'', and a grid study that reaches a state where
 a written denominator is zero answers
 \U.\repro{paper_numbers.py::partial_denominator}\repro{tests/test_partial_domain.py::test_a_cancelled_denominator_is_named_scalar_scheme}
@@ -925,8 +919,7 @@ The outside sets ask for two things. In all three the largest gap is claims abou
 variable: Lean carries the quantifier over the class, and the exact checks certify that a given scheme belongs to
 it. The second need is a reading step that states the sentence and not a special case, and that records the
 quantifier when it does narrow.\repro{paper_numbers.py::outside_heldout} The reading policy written for that step
-failed its first measurement and passed its second by the smallest count that passes; under it outside set 3 is
-re-read and a fourth, frozen set is scored once. After classes, the gaps are systems beyond $2\times2$, several
+failed its first measurement and passed its second by the smallest count that passes. After classes, the gaps are systems beyond $2\times2$, several
 space dimensions and time stepping.
 
 A checker whose \V{} could be trusted could grade a model that writes schemes and claims about them, provided

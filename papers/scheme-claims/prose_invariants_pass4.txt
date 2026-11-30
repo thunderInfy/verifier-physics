@@ -125,7 +125,7 @@
     +equivalent   [1 after, 0 before]
 
 == sec:judge
-  note: One clause: in the table, A is the check and B the claim.
+  note: One clause: in the table, A is the check and B the claim. The pointer to app:judge is shorter.
   math: 2 -> 4 tokens
     +$A$   [1 after, 0 before]
     +$B$   [1 after, 0 before]
@@ -146,12 +146,19 @@
   bounds: 19 -> 23 tokens
     -most   [1 before, 0 after]
     -few   [1 before, 0 after]
+    -nothing   [1 before, 0 after]
     +every   [1 after, 0 before]
     +some   [2 after, 1 before]
     +none   [2 after, 1 before]
     +not   [4 after, 3 before]
     +no   [2 after, 1 before]
     +each   [4 after, 3 before]
+    +only   [2 after, 1 before]
+
+== sec:outside
+  note: Errata defined. 'Each source is opened in full text first' left the body; app:design has it (Access check).
+  bounds: 10 -> 9 tokens
+    -each   [3 before, 2 after]
 
 == sec:dev
   note: The second rejected reading (the energy sentence) is one clause; app:dev has it in full.
@@ -317,14 +324,13 @@
     -sufficient   [1 before, 0 after]
     -refutes   [1 before, 0 after]
     -empirical (x2)   [2 before, 0 after]
-  bounds: 9 -> 7 tokens
+  bounds: 9 -> 6 tokens
     -none   [1 before, 0 after]
     -nothing   [1 before, 0 after]
     -every   [1 before, 0 after]
-    +not   [2 after, 1 before]
 
 == sec:trust
-  note: Sabotage experiment defined. (d, e) 'We found both by looking for them, and neither changes a verdict that this paper reports' became: what found each fault, 'we know of no verdict reported in this paper that either changes', and the evidence for each (two keys fault.* with a new test; the Lean-store test; the blind sets not re-run; the interval library not used by a scheme check). Moved to app:trust: the family of the first fault with the size of its table and the two sentences on what that size is not; the two further cases of the related fault with their tests and the limits of the fix; the Mercury replay's counts; three amendments and three counts of the mutation run; two sentences of the sabotage experiment that Table 2 and app:trust already have. The sentence on Tadmor's check left the body (app:trust, 'The semi-discrete caveat', has it with the same test). The share of Lean labels moved to sec:certs. The first sentence of the section and the trust figure's caption were left as found (the brief's rule: no witness-replay module is on main).
+  note: Sabotage experiment defined. (d, e) 'We found both by looking for them, and neither changes a verdict that this paper reports' became: what found each fault, 'we know of no verdict reported in this paper that either changes', and the evidence for each (two keys fault.* with a new test; the Lean-store test; the blind sets not re-run; the interval library not used by a scheme check). Moved to app:trust: the family of the first fault with the size of its table and the two sentences on what that size is not; the two further cases of the related fault with their tests and the limits of the fix; the Mercury replay's counts; three amendments and three counts of the mutation run; two sentences of the sabotage experiment that Table 2 and app:trust already have. The sentence on Tadmor's check left the body (app:trust, 'The semi-discrete caveat', has it with the same test). The share of Lean labels moved to sec:certs. The first sentence of the section and the trust figure's caption were left as found (the brief's rule: no witness-replay module is on main). The paragraph 'Outside the Lean kernel' is two sentences; the second sentence of the section's opening (what the table lists) repeated the table's caption and was cut.
   rn: 48 -> 28 tokens
     -\rn{benchlean.label}   [1 before, 0 after]
     -\rn{benchlean.decisive}   [1 before, 0 after]
@@ -362,9 +368,10 @@
     -\V   [4 before, 3 after]
     -\U (x3)   [7 before, 4 after]
     -\RE   [1 before, 0 after]
-  labels: 74 -> 62 tokens
-    -lean (x3)   [13 before, 10 after]
-    -exact   [8 before, 7 after]
+  labels: 74 -> 59 tokens
+    -lean (x4)   [13 before, 9 after]
+    -exact (x2)   [8 before, 6 after]
+    -tested   [4 before, 3 after]
     -wrong (x3)   [8 before, 5 after]
     -certifies   [1 before, 0 after]
     -false (x2)   [6 before, 4 after]
@@ -384,13 +391,16 @@
     +no   [16 after, 15 before]
 
 == sec:outlook
-  note: The result is one sentence. 'an exact certificate for each VERIFIED and REFUTED' and 'our own sabotage testing found' rewritten as in the abstract. Two quoted examples of class sentences cut.
+  note: The result is one sentence. 'an exact certificate for each VERIFIED and REFUTED' and 'our own sabotage testing found' rewritten as in the abstract. Two quoted examples of class sentences cut. The clause on what is re-read and scored next left the conclusions (sec:policy has it with its test).
   rn: same 6 tokens, order differs from token 3 (before '\\rn{blind.sentences}', after '\\rn{blind.stated}')
-    why: The result is one sentence. 'an exact certificate for each VERIFIED and REFUTED' and 'our own sabotage testing found' rewritten as in the abstract. Two quoted examples of class sentences cut.
+    why: The result is one sentence. 'an exact certificate for each VERIFIED and REFUTED' and 'our own sabotage testing found' rewritten as in the abstract. Two quoted examples of class sentences cut. The clause on what is re-read and scored next left the conclusions (sec:policy has it with its test).
   macros: same 6 tokens, order differs from token 1 (before '\\V', after '\\R')
-    why: The result is one sentence. 'an exact certificate for each VERIFIED and REFUTED' and 'our own sabotage testing found' rewritten as in the abstract. Two quoted examples of class sentences cut.
-  labels: 17 -> 16 tokens
+    why: The result is one sentence. 'an exact certificate for each VERIFIED and REFUTED' and 'our own sabotage testing found' rewritten as in the abstract. Two quoted examples of class sentences cut. The clause on what is re-read and scored next left the conclusions (sec:policy has it with its test).
+  numbers: 1 -> 0 tokens
+    -3   [1 before, 0 after]
+  labels: 17 -> 15 tokens
     -certificate   [1 before, 0 after]
+    -frozen   [1 before, 0 after]
   bounds: 10 -> 9 tokens
     -each   [2 before, 1 after]
     -nothing   [2 before, 1 after]
@@ -545,9 +555,9 @@
 
 # summary
 sections compared: 41
-sentences reworded: 160
+sentences reworded: 172
 lists compared (sections x 10): 410
-lists identical: 321
-differences: 391
+lists identical: 319
+differences: 396
 unjustified: 0
 notes that match no difference: 0
