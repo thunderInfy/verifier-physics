@@ -124,6 +124,61 @@ def test_no_crash_rh_speed():
     assert _row(rep, "shock_speed")["status"] == "UNKNOWN"
 
 
+# Three checkers that ended `schemes.check` with ZeroDivisionError before `_run` (an evaluation at a state where
+# a negative power of a state divides by 0) and had only the table below as their test. Each call here still
+# raises inside the checker when it is called directly; `schemes.check` gives an UNKNOWN row with the check's
+# name, and the named claim that rests on it is not decided by it.
+
+NOT_DECIDED_DIV = "not decided: a division by zero in exact arithmetic"
+
+
+def test_no_crash_monotonicity():
+    """A non-conservative Burgers update plus u0^(-2), monotone CFL bound claimed: the witness search evaluates
+    H at a state with u0 = 0."""
+    from physverify import schemes
+    spec = probed("schemes/broken-burgers-nonconservative.json", ("scheme", "update"), plus("u0^(-2)"))
+    spec["claims"]["monotone_cfl"] = "1"
+    spec["named_claims"] = ["monotone_under_cfl"]
+    with pytest.raises(ZeroDivisionError):
+        schemes.checks.monotonicity(spec)
+    rep = schemes.check(spec)
+    row = _row(rep, "monotonicity")
+    assert (row["status"], row["detail"]) == ("UNKNOWN", NOT_DECIDED_DIV)
+    (v,) = rep["claims"]
+    assert v["verdict"] == "UNKNOWN" and [e["check"] for e in v["evidence"]] == ["monotonicity"]
+
+
+def test_no_crash_steady_nonentropy_step():
+    """Burgers with Rusanov, PDE flux plus u^(-2): the search for a steady non-entropy step evaluates f' at
+    u = 0."""
+    from physverify import schemes
+    spec = probed(BURGERS, ("pde", "flux"), plus("u^(-2)"))
+    spec["named_claims"] = ["selects_entropy_solution"]
+    with pytest.raises(ZeroDivisionError):
+        schemes.checks.steady_nonentropy_step(spec)
+    rep = schemes.check(spec)
+    row = _row(rep, "steady_nonentropy_step")
+    assert (row["status"], row["detail"]) == ("UNKNOWN", NOT_DECIDED_DIV)
+    (v,) = rep["claims"]
+    assert v["verdict"] not in ("VERIFIED", "REFUTED")
+    assert "steady_nonentropy_step NECESSARY UNKNOWN -> UNKNOWN" in schemes.render(spec, rep)
+
+
+def test_no_crash_steady_nonentropy_step_semidiscrete():
+    """The same flux, the method-of-lines check."""
+    from physverify import schemes
+    spec = probed(BURGERS, ("pde", "flux"), plus("u^(-2)"))
+    spec["named_claims"] = ["selects_entropy_solution_semidiscrete"]
+    with pytest.raises(ZeroDivisionError):
+        schemes.checks.steady_nonentropy_step_semidiscrete(spec)
+    rep = schemes.check(spec)
+    row = _row(rep, "steady_nonentropy_step_semidiscrete")
+    assert (row["status"], row["detail"]) == ("UNKNOWN", NOT_DECIDED_DIV)
+    (v,) = rep["claims"]
+    assert v["verdict"] == "UNKNOWN"
+    assert "steady_nonentropy_step_semidiscrete NECESSARY UNKNOWN -> UNKNOWN" in schemes.render(spec, rep)
+
+
 # ---------------------------------------------------------------- the claim's own quantifier
 # A verdict may not shrink the set the claim quantifies over. "Converges for all smooth data" with the line
 # "every denominator the spec writes is non-zero: uL" under the word VERIFIED is a narrower sentence: smooth data
