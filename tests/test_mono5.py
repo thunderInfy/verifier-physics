@@ -242,12 +242,19 @@ def test_mutation_monotone_search_stays_inside_the_cfl_region():
     dH/dum1 = 3 - 2 w_0 w_m1 >= 1, dH/du0 = 2 - w_m1^2 >= 1, dH/dup1 = 1, so H is monotone on the region and
     REFUTED would be a wrong verdict (derived by hand). Outside the region it is not: at lam = 1, u0 = 3,
     dH/dum1 = 3 - 6 um1 < 0 for um1 > 1/2, so a search that leaves the box finds a decrease. The checker has no
-    certificate for these partials and answers UNKNOWN; that status is pinned from the code's output."""
+    certificate for these partials and answers UNKNOWN; that status is pinned from the code's output.
+
+    Since schemes/replay.py a pair outside the region is no longer REFUTED either: the replay tests the region
+    and the row is UNKNOWN with "witness not confirmed by replay". So the status alone no longer tells a search
+    that leaves the box from one that stays inside; the reason does, and it is asserted: the search finds no
+    pair, it does not hand the replay one to refuse."""
     from physverify.schemes import checks
     spec = {"name": "t", "pde": {"flux": "u^2/2"}, "scheme": {"update": "3*um1 + up1 + u0*(2 - lam^2*um1^2)"},
             "claims": {"monotone_cfl": "1"}}
     r = checks.monotonicity(spec)
     assert r["status"] == checks.UNKNOWN and "counterexample" not in r["witness"]
+    assert "no decreasing pair of rational states found" in r["detail"] and "replay" not in r["detail"]
+    assert checks._decrease(checks.P.from_expr(checks.update(spec)), checks._monotone_cfl_atoms(spec, 1)) is None
 
 
 def test_mutation_limiters_decreasing_pair_found_in_a_narrow_cell_away_from_the_positive_states():
