@@ -232,6 +232,7 @@ The function-level account is [docs/TRUST.md](docs/TRUST.md): 9,893 of 14,015 co
 | [docs/derivations.md](docs/derivations.md) | Euler–Lagrange and conserved-quantity claims: Lean statements, meaning theorems, benchmark, measured run |
 | [docs/variational.md](docs/variational.md) | discrete Lagrangians, explicit update maps, straight-line kernels and their C path |
 | [docs/schemes.md](docs/schemes.md) | scheme checks, the check-to-claim table, denominators, float studies, entropy, order and stability, shock speed, stated identities |
+| [docs/spec-format.md](docs/spec-format.md) | the fields of a scheme spec, the expression language, the keys under `claims`, what makes a spec invalid |
 | [docs/limiters.md](docs/limiters.md) | five-point stencils: sign cells, TVD both ways, truncation per branch, global order by norm |
 | [docs/systems.md](docs/systems.md) | shallow water: hyperbolicity, depth positivity, Riemann studies |
 | [docs/reconstruction.md](docs/reconstruction.md) | WENO order at critical points, cell-average maximum principle, ENO sign and jump ratio, the scaling limiter |

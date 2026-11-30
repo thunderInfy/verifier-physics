@@ -5,6 +5,7 @@ law u_t + f(u)_x = 0. A spec gives the PDE flux and a numerical flux F(uL, uR) o
 u_i^{n+1} = H(u_{i-1}, u_i, u_{i+1}, dt/dx), and lists the named claims it makes. Examples: `schemes/` (broken
 ones prefixed `broken-`). The output prints claim verdicts first, then the raw checks they rest on. Related:
 [limiters.md](limiters.md), [systems.md](systems.md), [lean-certificates.md](lean-certificates.md).
+The fields of a spec and the expression language: [spec-format.md](spec-format.md).
 
 ## Checks and claims
 
