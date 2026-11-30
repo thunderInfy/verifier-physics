@@ -1055,9 +1055,9 @@ def test_main_body_keeps_what_a_cut_may_not_remove():
             "``blind'' is a statement about a brief, not about a barrier",
             "By its own bar the policy failed", "\\label{tab:names}", "\\label{tab:trust}", "Must be trusted?",
             # the labels of rigour
-            "reported to us, not reproduced here", "tested, not proven", "validated numerics, on a printed assumption",
+            "reported to us, not reproduced here", "tested, not proven",
             "a derivation of ours, which no checker ran", "a derivation in the paper's generator, not a checker verdict",
-            "``proven (Lean)''", "fixed by padding, not by a proof",
+            "``proven (Lean)''", "padded outward, which is tested, not proven",
             "None was refuted either, because every decisive verdict on a special case was \\V"):
         assert phrase in body, phrase
     # pass 5: the pencil counterexample's two values, the delivery check's label and the four steps of the second
@@ -1067,15 +1067,22 @@ def test_main_body_keeps_what_a_cut_may_not_remove():
     for phrase in ("\\rn{rusanov.hand.before}", "\\rn{rusanov.hand.after}", "\\rn{rusanov.hand.cfl}",
                    "computed outside the repository; not reproducible from it"):
         assert phrase in appendix and phrase not in body, phrase
-    assert "Second fault: an interval that does not contain the true value" in body
-    for fault, text in (("First fault: a formula that means nothing was verified", body),
-                        ("\\paragraph{The second fault in four steps.}", appendix)):
+    # pass 6: the faults are numbered 1 to 5. Fault 5 is of another tool of the verifier (the interval library of
+    # the trajectory tool): the body keeps one sentence that it exists, with its label, and its paragraph, its row
+    # of the trust table and the stored verdict it touches are in the appendix
+    assert "\\emph{Fault 5} is in another tool of the verifier, which encloses trajectories with interval arithmetic" in body
+    for phrase in ("validated numerics, on a printed assumption", "It is fixed by padding, not by a proof",
+                   "\\label{tab:trustother}"):
+        assert phrase in appendix and phrase not in body, phrase
+    for fault, text in (("Fault 1: a formula that means nothing was verified", body),
+                        ("\\paragraph{Fault 3 in four steps.}", appendix),
+                        ("\\paragraph{Fault 5 in four steps.}", appendix)):
         steps = text[text.index(fault):]
         steps = steps[:steps.index("\\end{enumerate}")]
         at = [steps.index(x) for x in ("\\emph{The promise.}", "\\emph{An input the reader can check.}", "\\emph{What the ",
                                        "\\emph{How it was found, and whether it is fixed.}")]
         assert at == sorted(at) and steps.count("\\item") == 4, fault
-    a = tex.index("\\paragraph{The first fault: the family and the fixes.}")
+    a = tex.index("\\paragraph{Fault 1: the family and the fixes.}")
     family = " ".join(tex[a:tex.index("\\paragraph{", a + 10)].split())
     assert tex.index("\\appendix") < a and "\\rn{zero.cases}" in family and "\\rn{zero.cases}" not in body
     assert family.index("\\rn{zero.cases}") < family.index("It is not a count of wrong answers") < family.index("we print no such number")
@@ -1136,8 +1143,8 @@ def test_related_fault_is_described_as_the_checker_answers_now():
 
     tex = _tex_sources()["main.tex"]
     body = " ".join(tex[:tex.index("\\appendix")].split())
-    a = tex.index("\\emph{A related fault: a denominator that vanishes at some states.}")
-    par = " ".join(tex[a:tex.index("\\emph{Second fault:", a)].split())
+    a = tex.index("\\emph{Fault 2, related: a denominator that vanishes at some states.}")
+    par = " ".join(tex[a:tex.index("\\emph{Fault 3:", a)].split())
     assert a < tex.index("\\appendix")
     at = [par.index(x) for x in (
         "At commit \\code{d28397c} the checker cancelled the quotient without a word: the seven exact claims of the "
@@ -1149,15 +1156,16 @@ def test_related_fault_is_described_as_the_checker_answers_now():
     assert at == sorted(at)
     assert par.count("\\V{} for a claim only if") == 1 and "Still open" not in tex       # the rule, once
     assert not re.search(r"\bsound|\bcomplete", par) and "field" not in par
-    assert not re.search(r"\d", re.sub(r"\\code\{[^}]*\}|\$[^$]*\$|\\(?:rn|repro|ref)\{[^}]*\}", "", par)), \
+    assert par.startswith("\\emph{Fault 2, related:")              # the fault's number in the list (pass 6) is no count
+    assert not re.search(r"\d", re.sub(r"\\code\{[^}]*\}|\$[^$]*\$|\\(?:rn|repro|ref)\{[^}]*\}|^\\emph\{Fault 2,", "", par)), \
         "a number typed into the paragraph"
     T = "\\repro{tests/test_partial_domain.py::"
     assert T + "test_a_verdict_does_not_shrink_the_claims_quantifier}" in par
     assert "\\repro{paper_numbers.py::partial_denominator}" in par
 
     # the appendix: the rule, its history and its limits; then the two reported cases, as pass 4 left them
-    b = tex.index("\\paragraph{The related fault: the rule, its history and its limits.}")
-    c = tex.index("\\paragraph{The related fault: two more cases, reported to us.}")
+    b = tex.index("\\paragraph{Fault 2: the rule, its history and its limits.}")
+    c = tex.index("\\paragraph{Fault 2: two more cases, reported to us.}")
     assert tex.index("\\appendix") < b < c
     app = " ".join(tex[b:c].split())
     at = [app.index(x) for x in (
@@ -1199,7 +1207,7 @@ def test_related_fault_is_described_as_the_checker_answers_now():
                    "tests/test_paper_numbers.py::test_the_step_size_sentence_says_what_the_lean_statement_says",
                    "tests/test_paper_numbers.py::test_quantifier_rule_numbers_are_the_stored_measurement"):
         assert "\\repro{" + target + "}" in app, target
-    more = " ".join(tex[c:tex.index("\\paragraph{The second fault: the pad and the stored verdict.}", c)].split())
+    more = " ".join(tex[c:tex.index("\\paragraph{Fault 3 in four steps.}", c)].split())
     assert ("The limits of the fix: the assumption line and the rule name the denominators of the whole spec and see "
             "divisions only (not a logarithm or the root of a negative number), and a refutation whose witness may "
             "lie where the spec is undefined is given up as \\U.") in more
@@ -1208,10 +1216,10 @@ def test_related_fault_is_described_as_the_checker_answers_now():
         assert T + name + "}" in more, name
 
     # the three clauses elsewhere agree with the paragraph: fixed by a rule that is tested, not proven; nothing open
-    assert ("a denominator that vanishes at some states was cancelled without a word (now \\U{} for a claim about "
-            "every state; tested, not proven)") in body
+    assert ("Known: faults 1 to 3 of the text (a formula that divides by zero verified, a vanishing denominator "
+            "cancelled without a word, a true identity refuted), each now \\U{} (tested, not proven).") in body
     assert "the verdict now prints the assumption" not in tex and "now prints the line" not in tex
-    assert "(fixed, as is a related fault)" in body and "two fixed, one padded and not proven" in body
+    assert "three fixed, one closed by a deny-list for the forms we tried, one padded and not proven" in body
     assert "a related fault is open" not in tex and "(open)" not in tex and "Still open" not in tex
 
 
@@ -1321,10 +1329,13 @@ def test_trust_section_says_which_searches_are_replayed_today():
         "witness in exact arithmetic. Today that holds for the linear programs behind the class kinds, whose "
         "certificate a second function checks, for the Lean proof planner, which writes proof steps, and for a "
         "counterexample of a scheme check that is a point, which a separate module re-evaluates on the spec's own "
-        "expressions. It does not yet hold for a witness that is not a point (a truncation order) or in the "
+        "expressions. It does not yet hold for a witness that is not a point (a truncation order on smooth data), "
+        "for the part of a refutation that speaks of every time step or every small CFL number, or in the "
         "reconstruction layer, where one function both finds the witness and evaluates it, nor for the splitting "
         "into cells, which the Lean statement re-derives with the same code; a fault there "
-        "can give a wrong \\R{} or lose a cell (\\code{docs/TRUST.md} lists each function). For part of the verdicts "
+        "can give a wrong \\R{} or lose a cell (\\code{docs/TRUST.md} lists each function). At its point, a "
+        "refutation of a scheme check no longer rests on the search or on the normal form that found it; the count "
+        "of trusted lines did not fall, because the same code still answers \\V. For part of the verdicts "
         "the Lean kernel replays the result again against a statement written from the spec "
         "(Appendix~\\ref{app:trust}, Figure~\\ref{fig:trust}). Table~\\ref{tab:trust} lists each piece.")
     assert "is untrusted: its output counts only once a small program has replayed" not in tex
@@ -1334,6 +1345,21 @@ def test_trust_section_says_which_searches_are_replayed_today():
             "a scheme check at a point, the module \\code{schemes/replay.py}") in caption
     trust = (ROOT / "docs" / "TRUST.md").read_text()
     assert "## The honest list" in trust and "## The rule" in trust
+    # pass 6: the gain is said once, and nowhere as a smaller trusted base (the document: "did not fall; it rose")
+    assert "The trusted total did not fall; it rose by 28 lines" in " ".join(trust.split())
+    assert tex.count("no longer rests on the search or on the normal form that found it") == 1
+    for never in ("smaller trusted base", "fewer trusted lines", "trusted base shrank", "less trusted code"):
+        assert never not in tex, never
+    # the caption: the three checks' REFUTED has a point that is re-evaluated; their VERIFIED is the computation alone
+    assert ("every Sturm count, and the \\V{} of hyperbolicity, of consistency (which Lean also replays) and of "
+            "\\code{stated\\_identity}, whose \\R{} has a point that the module re-evaluates.") in caption
+    flat = " ".join(trust.split())
+    for row in ("| `consistency` (scalar and system) | F(q, q) and f(q) at the point", "| `hyperbolicity` | the discriminant",
+                "| `stated_identity` (three real forms) | LHS and RHS as written at the point",
+                "| `stated_identity` (amplification form) | g(z, nu) as written at the complex rational point"):
+        assert row in flat, row
+    assert ("also trusts the rational normal form of \\code{poly.py} for its \\V{} (its \\R{} is re-evaluated at the "
+            "point on the formula as written)") in tex
 
 
 OFF_HISTORY = {"991f974": "the commit of the Lean run that the store on main is carried from: a side branch",
@@ -1490,7 +1516,8 @@ def test_no_spec_behind_a_reported_verdict_divides_by_zero():
     bad = {**spec, "scheme": {"numerical_flux": f"({spec['scheme']['numerical_flux']})/((uL - uL)^(-1))"}}
     assert schemes.undefined(bad) and not schemes.undefined(spec)          # the question can be answered yes
     body = _body()
-    assert "We know of no verdict reported in this paper that either changes" in body
+    assert "We know of no verdict reported in this paper that any of them changes" in body
+    assert "No scheme check uses the library." in body
     assert "the verdicts of the blind sets were not run again" in body and "neither changes a verdict" not in body
 
 
@@ -1540,7 +1567,7 @@ def test_vocabulary_and_the_five_overclaims():
                    "a form of named \\emph{slots}\\footnote{The files call a slot a field; in this paper a field is only "
                    "the unit that is scored.}",
                    "states the sentence itself, not narrowed",
-                   "The scheme checker is one part of a larger verifier", "there the checker is not yet certifying",
+                   "(the scheme checker is one part of a larger verifier)", "there the checker is not yet certifying",
                    "no verdict that counts in a blind set carries a Lean label from this run",
                    "sessions that were not blind wrote it, not a person"):
         assert phrase in body, phrase
@@ -1560,11 +1587,15 @@ def test_vocabulary_and_the_five_overclaims():
                  "The other verifications rest on our exact computation alone",
                  "Compared with the answer expected for the whole sentence",
                  "expected false and which its reader had narrowed to a special case that is true",
-                 "theorems that our code wrote from the certificates",
-                 "a session reading code after a mutation run (small faults put in on purpose, to test the tests)",
-                 "last-bit tests found an interval library that can round the wrong way"):
+                 "theorems that our code wrote from the certificates"):
         assert said in abstract, said
-    assert "Neither was found by the sabotage experiment" in body and "A \\emph{sabotage experiment} changes trusted code on purpose" in body
+    # pass 6: the abstract counts the faults in one sentence; what found each is said where the fault is told
+    for said in ("A session reading survivors of the mutation run found it, in code that no mutant had touched.",
+                 "The replay caught it when it was wired to that check",
+                 "which tests of the last binary digit against exact arithmetic found"):
+        assert said in body, said
+    assert "Tried in Lean on 2026-11-30" in tex[tex.index("\\appendix"):]
+    assert "None was found by the sabotage experiment" in body and "A \\emph{sabotage experiment} changes trusted code on purpose" in body
     found = (ROOT / "tests" / "test_division_by_zero.py").read_text()
     assert "How the first fault was found. While writing the test that kills the mutation survivor" in found
     assert "Last-bit tests of what `physverify/tools/enclosure.py` assumes" in (ROOT / "tests" / "test_iv_rounding.py").read_text()
@@ -1847,7 +1878,8 @@ def test_printed_statements_table_is_the_frozen_record():
     t = _out("printed_statements")
     v2 = _out("outside_v2")
     ids = [i for _, i, *_ in pn.PRINTED]
-    assert len(ids) == 7 == int(t["rows"]) and ids[:5] == v2["errata items"].split(", ")
+    assert len(ids) == 7 == int(t["rows"]) and sorted(ids[:5]) == sorted(v2["errata items"].split(", ")) and pn.PRINTED_BODY == 5
+    assert pn._value("printed.rows", t) == "7"
     assert t["confirmed by exact scripts, outside set 2"] == t["script rows in the table"] == v2["errata confirmed exactly"] == "5"
     assert t["REFUTED readings of A1, held-out half"] == f"{pn.UNITS_ITEM} (alone)" == f"{ids[5]} (alone)"
     assert t["REFUTED readings of A1, outside sets 2 and 3"] == "0"
@@ -1860,8 +1892,10 @@ def test_printed_statements_table_is_the_frozen_record():
     assert set(ids[5:]) <= set(held["contaminated_items"])
     items = {name: {json.loads(x)["id"]: json.loads(x) for x in (ROOT / "benchmark" / name / "items.jsonl").read_text().splitlines()}
              for name in ("outside", "outside_v2")}
-    file = (PAPER / "printed_statements_table.tex").read_text()
+    body_file, held_file = ((PAPER / n).read_text() for n in ("printed_statements_table.tex", "printed_statements_heldout_table.tex"))
+    file = body_file + held_file
     for k, (name, i, clause, status) in enumerate(pn.PRINTED):
+        assert ("``" + clause + "''" in body_file) == (k < 5) != ("``" + clause + "''" in held_file)
         assert pn._detex(clause) in items[name][i]["sentence"], i
         assert "``" + clause + "''" in file and t[f"{i}: clause is in the item's sentence"] == "True"
         assert t[f"{i}: by"] == ("script" if k < 5 else "checker")
@@ -1870,13 +1904,25 @@ def test_printed_statements_table_is_the_frozen_record():
     assert (t["kt:08 max after with the interval speeds"], t["kt:09 every run above 1"]) == ("1", "True")
     assert (t["cockburn:06 beta_21, tv before, tv after"], t["barsukow:03 sum kept, flux jump"]) == ("-1/2, 2, 17/8", "True, -2")
     rows = [line.split(" & ") for line in file.splitlines() if " & " in line]
-    assert len(rows) == 7 and all(len(r) == 5 for r in rows)
+    assert len(rows) == 7 and all(len(r) == 4 for r in rows)
     for word in ("error", "mistake", "wrong", "incorrect"):
         assert word not in file.replace("no erratum", "").replace("erratum: not checked", ""), word
-    assert file.count("erratum: not checked") == 4 and "its Theorem 5.1" in rows[0][4]
+    assert file.count("erratum: not checked") == 4
+    # pass 6: the row whose counterexample lies outside a bound the source states is the last of the body's table,
+    # and the caption says so. It is the only such row: every other script row is run inside the stated bound or
+    # on a statement with no bound (the records: errata_checks.py, ERRATA.md)
+    assert rows[4][0].startswith("\\code{kurganov\\_\\allowbreak{}tadmor") and ":06}" in rows[4][0] and "its Theorem 5.1" in rows[4][3]
+    assert [("Theorem 5.1" in r[3]) for r in rows] == [False, False, False, False, True, False, False]
+    errata = (ROOT / "benchmark/outside_v2/ERRATA.md").read_text()
+    assert "needs the CFL condition (5.3), which is printed only in Theorem 5.1" in errata and "with lambda = dt/dx = 2" in errata
+    assert t["kt:08 lambda, within the CFL bound, max after"].split(", ")[1] == "True"
     sec = _section("sec:v2")
+    assert ("In the last row the counterexample lies outside a bound the source states elsewhere; the reading did "
+            "not carry it.") in sec
+    whole = " ".join(_tex_sources()["main.tex"].split())
+    assert "\\input{printed_statements_heldout_table.tex}" in whole[whole.index("\\subsection{Outside set 1 (held-out half)}\\label{app:heldout}"):]
     for phrase in ("\\paragraph{Printed statements with a counterexample (not a score).}",
-                   "Printed statements that are refuted under our reading",
+                   "Printed statements of outside set 2 that are refuted under our reading",
                    "No row says that the source is in error", "no specialist checked a reading",
                    "no erratum or later edition was looked up", "These rows are outside every score",
                    "\\rv{dev.refuted} more refuted readings", "\\input{printed_statements_table.tex}"):
@@ -1912,8 +1958,12 @@ def test_the_judge_of_scheme_claims_is_sized_and_was_in_the_mutation_run():
             "Table~\\ref{tab:trust})") in body
     assert ("The mutation run put \\rn{judge.mutants.table} of its faults into the table and \\rn{judge.mutants} into "
             "the judge; the tests caught \\rn{judge.mutants.table.caught} and \\rn{judge.mutants.caught}.") in body
-    assert "Unit tests only; not in the mutation run. No fault known." in body
-    assert "and their judge & yes &" in body and "the small trusted code" not in body
+    # pass 6: the rows of the other parts of the verifier are in the appendix's table (tab:trustother)
+    whole = " ".join(_tex_sources()["main.tex"].split())
+    other = whole[whole.index("\\label{tab:trustother}"):]
+    other = other[:other.index("\\end{table}")]
+    assert "Unit tests only; not in the mutation run. No fault known." in other
+    assert "and their judge & yes &" in other and "the small trusted code" not in whole
 
 
 def test_pass5_overclaims_definitions_and_one_unit_per_count():
@@ -1966,7 +2016,7 @@ def test_pass5_overclaims_definitions_and_one_unit_per_count():
                  "are not a soundness result, that is, not evidence that a verdict is right",
                  "(the generator is the script that computes this paper's numbers from stored files)",
                  "a \\emph{named claim} is the same registry entry applied to one spec",
-                 "(such a statement is a \\emph{reading})", "tests of the last binary digit against exact arithmetic",
+                 "(such a statement is a \\emph{reading})",
                  "the linear programs behind the class kinds, whose certificate a second function checks",
                  "(update maps of variational integrators, and short step programs)",
                  "A proof can fail in two ways that say nothing against its statement",
@@ -1998,8 +2048,8 @@ def test_pass5_overclaims_definitions_and_one_unit_per_count():
     # the Lean runs: the third row's commit is a work-branch commit, off the public history
     lc = _out("lean_current")
     assert lc["main: measured commit"] in OFF_HISTORY
-    assert "a work-branch commit that is not in the public history; after the SSP and Harten class kinds" in appendix
-    assert "what identifies that run for a reader is its store file and the key the file records" in appendix
+    # (pass 6: the row names the commit of main with the same key; test_the_measured_lean_run_has_a_twin_on_main)
+    assert "is on main and has the key the run's store file records" in appendix
     # who wrote and who checked this text
     assert "Automated sessions also wrote and revised this text, and its outside readers were automated sessions" in body
     assert ("automated sessions wrote and revised it, to our briefs, and the outside readers whose notes several "
@@ -2008,13 +2058,13 @@ def test_pass5_overclaims_definitions_and_one_unit_per_count():
     assert ("as \\emph{holes}: put-in faults that would change a verdict or make the output say something false and "
             "that no test saw") in body
     assert ("the padded code gives the same verdict.\\repro{tests/test_enclosure_undecided.py::"
-            "test_the_mercury_verdicts_are_what_they_were}") in body
+            "test_the_mercury_verdicts_are_what_they_were}") in appendix          # pass 6: with fault 5, in the appendix
     faults = (ROOT / "docs" / "FAULTS.md").read_text()
     assert "A mutant (the checker, broken on purpose) gave a wrong or lost verdict" in faults and "no wrong verdict on main" in faults
     # what moved out of the body is in the appendix, not gone
     for moved in ("\\paragraph{The result out of sample, set by set.}", "One number is in-sample:",
                   "Before the check existed we had found a different counterexample",
-                  "\\paragraph{The second fault in four steps.}", "\\input{iv_fault_figure.tex}",
+                  "\\paragraph{Fault 5 in four steps.}", "\\input{iv_fault_figure.tex}",
                   "\\paragraph{Never replayed.}", "\\paragraph{The failed check of Section~\\ref{sec:judge}.}",
                   "\\input{rusanov_sharp_figure.tex}", "\\label{tab:slots}", "\\input{policy_reading_table.tex}",
                   "\\paragraph{Round 1: slots not seen whole.}"):
@@ -2060,9 +2110,129 @@ def test_the_replay_of_refuting_witnesses_is_what_trust_md_says():
     for said in ("If it is a point found by a scheme check, a separate module (\\rn{replay.lines} lines) evaluates the "
                  "spec's expressions as written at that point before the \\R{} is built, and gives \\U{} if it does not "
                  "confirm it (tested, not proven)",
-                 "It does not yet hold for a witness that is not a point (a truncation order) or in the reconstruction layer"):
+                 "It does not yet hold for a witness that is not a point (a truncation order on smooth data), for the "
+                 "part of a refutation that speaks of every time step or every small CFL number, or in the "
+                 "reconstruction layer"):
         assert said in body, said
+    # pass 6, the second step of the module: its size is the document's 149, and the appendix names what is not
+    # replayed by function, each name in the document's list "Trusted today, need not be"
+    assert t["lines"] == "149" and "149 lines now" in flat
+    need = flat[flat.index("### Trusted today, need not be"):flat.index("### Printed next to a verdict")]
+    for name in ("`schemes/limiters.py:truncation_smooth_data`", "`schemes/linear.py:truncation_order`",
+                 '"at every dt/dx" of the two stationary-jump checks and of the steady step',
+                 '"for every nu in (0, nu1]" of `von_neumann_small_cfl`', "`limiter.py:_search`",
+                 "`reconstruction.py:concrete_jet`", "`eno.py:zigzag_check`",
+                 "`schemes/harten_class.py:monotone_class`, `limiter_class`: the replay recomputes with the generators' own",
+                 "`schemes/limiters.py:_cells`, `schemes/harten.py:_cells`", "`schemes/systems.py:_depth_cells`",
+                 "re-derive the cells with the same code"):
+        assert name in need, name
+    appendix = " ".join(_tex_sources()["main.tex"].split())
+    appendix = appendix[appendix.index("\\paragraph{What the replay module covers, by function.}"):]
+    appendix = appendix[:appendix.index("\\paragraph{What stays outside the Lean kernel.}")]
+    for said in ("\\code{limiters.py:truncation\\_smooth\\_data}", "\\code{linear.py:truncation\\_order}",
+                 "of the two stationary-jump checks and of the steady step", "of \\code{von\\_neumann\\_small\\_cfl}",
+                 "\\code{limiter.py:\\_search}", "\\code{reconstruction.py:concrete\\_jet}", "\\code{eno.py:zigzag\\_check}",
+                 "\\code{monotone\\_class} and \\code{limiter\\_class}", "\\code{limiters.py:\\_cells}",
+                 "\\code{harten.py:\\_cells}", "\\code{systems.py:\\_depth\\_cells}",
+                 "The share of trusted lines did not fall with the module"):
+        assert said in appendix, said
     for gone in ("does not yet re-evaluate a counterexample", "could replay; today the function that finds it also evaluates it",
                  "for the hunt for a counterexample, where one function both finds the point"):
         assert gone not in " ".join(_tex_sources()["main.tex"].split()), gone
 
+
+
+def test_the_faults_the_paper_counts_are_rows_of_faults_md():
+    """Pass 6. The count of "faults we know of in the checking itself" is a key computed from the table of
+    docs/FAULTS.md: paper_numbers.FAULT_ROWS gives every row of that table a class, and known_faults raises when
+    the table has a row it does not classify (asked here with one row appended). Five rows are the numbered
+    faults of the trust section; the introduction, the conclusions and the trust section print the count through
+    the key and number the faults 1 to 5 under one heading. The classes are ours: the appendix says so and says
+    what the other rows are, three wrong verdicts of other parts of the verifier among them."""
+    pn = _paper_numbers()
+    t = _out("known_faults")
+    text = pn.FAULTS_MD.read_text()
+    table = [l for l in text.split("\n## ")[0].splitlines() if re.match(r"\| 2026-\d\d-\d\d \|", l)]
+    assert len(table) == len(pn.FAULT_ROWS) == int(t["rows"]) == 20
+    assert all(l.split("|")[2].strip().startswith(start) and l.split("|")[1].strip() == date
+               for l, (date, start, _) in zip(table, pn.FAULT_ROWS))
+    assert (t["told"], t["told: scheme checks"], t["told: Lean path"], t["told: another tool"]) == ("5", "3", "1", "1")
+    assert (t["other part"], t["not told and not a verdict"]) == ("3", "12") and 5 + 3 + 12 == 20
+    real = pn.FAULTS_MD
+    try:                                                    # a row added to the document is seen
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            more = Path(d) / "FAULTS.md"
+            head, rest = text.split("\n\n## ", 1)
+            more.write_text(head + "\n| 2026-12-01 | A new fault | seen | fixed | fixed |\n\n## " + rest)
+            pn.FAULTS_MD = more
+            with pytest.raises(ValueError, match="classify the new row"):
+                pn.known_faults()
+    finally:
+        pn.FAULTS_MD = real
+    # what the row of the amplification form says of the committed specs (tests/test_replay.py reads the files too)
+    assert (t["specs with the amplification form"], t["of these, a stated g with a square-root node"], t["of these, under benchmark/"]) == ("2", "0", "0")
+    assert t["their files"] == "schemes/identity/amplification-upwind.json, schemes/identity/broken-amplification-upwind.json"
+    tex = " ".join(_tex_sources()["main.tex"].split())
+    body = _body()
+    appendix = tex[tex.index("\\appendix"):]
+    for said in ("we know of \\rn{faults.told} faults in the checking itself",                       # abstract, introduction
+                 "with the \\rn{faults.told} faults we know of in the checking itself: three fixed, one closed by a "
+                 "deny-list for the forms we tried, one padded and not proven.",
+                 "\\paragraph{The faults we know of in the checking itself.} There are \\rn{faults.told}, numbered here, "
+                 "among the \\rn{faults.rows} rows of \\code{docs/FAULTS.md}",
+                 "We know of no verdict reported in this paper that any of them changes.",
+                 "the first wrong verdict it caught and a wrong \\R{} where fault 1 is a wrong \\V; the answer is now \\U.",
+                 "\\rn{faults.amp.specs} committed specs use the form, neither writes an absolute value, and no "
+                 "benchmark item uses it.",
+                 "A deny-list refuses the forms we tried, and remains a deny-list; the stored Lean measurement runs one "
+                 "file per theorem, so this paper's Lean counts did not depend on it",
+                 "could change a later statement (fault 4)", "Known: faults 1 to 3 of the text"):
+        assert said in body, said
+    assert body.count("we know of \\rn{faults.told} faults in the checking itself") == 2
+    trust = _section("sec:trust")
+    heads = re.findall(r"\\emph\{Fault (\d)", trust)
+    assert heads == [str(k) for k in range(1, int(t["told"]) + 1)], heads
+    for gone in ("three faults", "Two faults in the checking itself", "First fault:", "Second fault:", "A related fault:",
+                 "The second fault", "The first fault", "The related fault"):
+        assert gone not in tex, gone
+    for said in ("\\paragraph{The rows of \\code{docs/FAULTS.md}.}", "By our reading of the other rows, \\rn{faults.otherpart} "
+                 "are wrong verdicts or a wrong headline of other parts of the verifier",
+                 "\\paragraph{Fault 3 in four steps.}", "\\paragraph{Fault 4: the batch file and the deny-list.}",
+                 "\\paragraph{Fault 5 in four steps.}", "It is still a deny-list, so it refuses what we thought of",
+                 "That is a withheld verdict, not a decision", "\\label{tab:trustother}"):
+        assert said in appendix, said
+    # the two rows as the document has them: what the paper's sentences rest on
+    amp = next(l for l in table if "The amplification form of `stated_identity`" in l)
+    assert "was `REFUTED` (exact) at nu = 1" in amp and amp.rstrip().endswith("| fixed: `UNKNOWN` |")
+    assert "Found when the witness was first replayed on the expression as written" in amp
+    batch = next(l for l in table if "`lean_backend.check_batch`" in l)
+    assert "the stored measurement runs one file per theorem and did not depend on it" in batch
+    assert "closed for what was tried: the deny-list refuses those texts and no more" in batch
+    ml = (PAPER / "measure_lean.py").read_text()
+    assert "class Replay" in ml or "Replay" in ml
+
+
+def test_the_measured_lean_run_has_a_twin_on_main():
+    """The third row of the table of Lean runs names a commit of main (key lean.main.twin), not the work-branch
+    commit the run was made at: the key that the run's store records (the git tree id of every key path, the
+    toolchain, the Mathlib revision) is the key of that commit, computed here with measure_lean.lean_key.
+    Skipped where the history does not hold the commit (a shallow checkout)."""
+    pn = _paper_numbers()
+    out = _out("lean_current")
+    assert out["main: twin on main"] == pn.MAIN_MEASURED_TWIN[:7] == "0830584" != out["main: measured commit"]
+    assert out["main: measured commit"] in OFF_HISTORY and out["main: twin on main"] not in OFF_HISTORY
+    tex = " ".join(_tex_sources()["main.tex"].split())
+    assert ("\\code{\\rn{lean.main.twin}} & \\rn{lean.main.date} & measured on a work branch (commit "
+            "\\code{\\rn{lean.main.measured.commit}}, not in the public history) whose checked files are identical to "
+            "those of this commit") in tex
+    assert "a work-branch commit that is not in the public history; after" not in tex
+    docs = (ROOT / "docs" / "lean-certificates.md").read_text()
+    assert "Its twin on main is `0830584`" in docs
+    if _git("cat-file", "-e", pn.MAIN_MEASURED_TWIN + "^{commit}").returncode != 0:
+        pytest.skip("commit 0830584 is not in this checkout (shallow, or no git): its key cannot be computed")
+    ml = _measure_lean()
+    store = json.loads(pn.MAIN_MEASURED_STORE.read_text())
+    assert store["commit"].startswith(out["main: measured commit"])
+    assert ml.lean_key(pn.MAIN_MEASURED_TWIN) == store["key"]
+    assert _git("merge-base", "--is-ancestor", pn.MAIN_MEASURED_TWIN, "HEAD").returncode == 0
