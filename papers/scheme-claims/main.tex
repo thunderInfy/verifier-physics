@@ -720,10 +720,12 @@ admits.\repro{tests/test_fixed_jump.py::test_frozen_expansion_refutes_the_weak_l
 % ====================================================================================================
 \section{Limitations and what is trusted}\label{sec:trust}
 
-A search (linear programming, the splitting into cells, the hunt for a counterexample, the Lean proof planner) is
-untrusted: its output counts only once a small program has replayed the witness in exact arithmetic, and for part
-of the verdicts the Lean kernel replays it again against a statement written from the spec
-(Appendix~\ref{app:trust}, Figure~\ref{fig:trust}). Table~\ref{tab:trust} lists each piece.
+A search is meant to be untrusted: its output should count only once a small program has replayed the witness in
+exact arithmetic. Today that holds for the linear programs and for the Lean proof planner. It does not yet hold for
+the hunt for a counterexample, where one function both finds the point and evaluates it, nor for the splitting into
+cells, which the Lean statement re-derives with the same code; a fault there can give a wrong \R{} or lose a cell
+(\code{docs/TRUST.md} lists each function). For part of the verdicts the Lean kernel replays the result again
+against a statement written from the spec (Appendix~\ref{app:trust}, Figure~\ref{fig:trust}). Table~\ref{tab:trust} lists each piece.
 
 \begin{table}[ht]\footnotesize
 \caption{What a verdict rests on, how it has been tested and which faults are known (2026-11-29). ``No'' in the
@@ -744,10 +746,11 @@ Scheme proofs for Lean (from the witness) & no & \code{physverify/\allowbreak sc
   proof costs a label, not a verdict. In the pinned run two proofs did not finish. \\ \addlinespace
 Exact scheme checks (``exact'' means exact arithmetic, not checked code) & yes (tested, not proven) &
   \code{physverify/\allowbreak schemes/}: \code{checks.py}, \code{linear.py}, \code{systems.py}, \code{limiters.py} and the other
-  exact checks & Mutation run: of \rn{mutation.run} sampled faults the tests caught \rn{mutation.killed} and missed
-  \rn{mutation.survived}. Known faults: a false \V{} for a formula that divides by an identically zero expression
-  (fixed); a denominator that vanishes at some states was cancelled without a word (fixed: the verdict now prints
-  the assumption). \\ \addlinespace
+  exact checks & \rn{trust.size.percent}\% of the package (\rn{trust.size.trusted} of \rn{trust.size.lines} lines)
+  is trusted by the count in \code{docs/TRUST.md}. Mutation run: of \rn{mutation.run} sampled faults the tests
+  caught \rn{mutation.killed} and missed \rn{mutation.survived}. Known faults: a false \V{} for a formula that
+  divides by an identically zero expression (fixed); a denominator that vanishes at some states was cancelled
+  without a word (now \U{} for a claim about every state; tested, not proven). \\ \addlinespace
 Relation table (which check bears on which claim) & yes (tested, not proven) & \code{physverify/\allowbreak schemes/\allowbreak claims.py} &
   In the sample of the mutation run. In the sabotage experiment an edited row gave a false \V. No wrong row is
   known on main. \\ \addlinespace
@@ -823,12 +826,17 @@ answers).
 \emph{A related fault: a denominator that vanishes at some states.} Multiply the upwind flux of linear advection
 by a quotient that is $1$ wherever it is defined: \code{(a*uL)*(uL/uL)}. At
 commit \code{d28397c} the checker cancelled the quotient without a word: the seven exact claims of the spec stayed
-\V{} and no assumption $u_L \neq 0$ was printed. On main each of those verdicts
-prints the line ``every denominator the spec writes is non-zero: uL'', and a grid study that reaches a state where
-a written denominator is zero answers
-\U.\repro{paper_numbers.py::partial_denominator}\repro{tests/test_partial_domain.py::test_a_cancelled_denominator_is_named_scalar_scheme}
-More cases of this kind were reported to us and are fixed (Appendix~\ref{app:trust}). The fix is tested, not proven, and it
-sees divisions only.
+\V{} and no assumption $u_L \neq 0$ was printed. The checker now returns \V{} for a claim only
+if the formula has a value at every state the claim quantifies over; where it does not, the verdict is \U, and the
+narrower statement that holds on the states where the formula is defined is reported as a finding, never as the
+verdict.\repro{paper_numbers.py::partial_denominator}\repro{tests/test_partial_domain.py::test_a_verdict_does_not_shrink_the_claims_quantifier}
+On the \rn{partial.rule.all} scheme specs of the Lean measurement this changed \rn{partial.rule.changed} of the
+\rn{partial.rule.rows} rows that assume a non-zero denominator; in the tests' probe table the cells \V{} under a
+state denominator went from
+\rn{partial.probe.before} to \rn{partial.probe.after} of
+\rn{partial.probe.cells}.\repro{paper_numbers.py::quantifier_rule}\repro{tests/test_partial_domain.py::test_partial_domain_table}
+More cases of this kind were reported to us and are fixed (Appendix~\ref{app:trust}). The rule is tested, not
+proven, and it sees divisions only; its other limits are listed there.
 
 \emph{Second fault: an interval that does not contain the true value.}
 \begin{enumerate}
@@ -2023,7 +2031,7 @@ means ``exactly 4th'' or ``at least 4th'', so the item's field stays unformalise
 \caption{The trust chain from an untrusted search to the Lean kernel, left to right; the shading darkens as
 the checker gets smaller. The text under each box names the
 label a verdict carries if it stops there. The search may be wrong; its output counts only once a checker
-confirms the witness. Some exact checks have no witness to replay and compute their answer directly in exact
+confirms the witness, where a replay exists. Some exact checks have no witness to replay and compute their answer directly in exact
 arithmetic, so for them the search and the small checker are the same code: truncation order, hyperbolicity,
 consistency (which Lean also replays), \code{stated\_identity}, reconstruction order, the Lipschitz check, the scope checks of the
 Lax--Richtmyer and shock-study rows, and every Sturm count. Not every \V{} is proved in Lean: a verdict rests on the kernel only if Lean replayed its
@@ -2164,6 +2172,45 @@ exercised in \code{tests/test\_lean.py}, which is outside the merge gate. And no
 verdicts recorded for every spec of the Lean store are the same before and after these
 commits.\repro{tests/test_paper_numbers.py::test_lean_stores_are_named_explicitly}
 
+\paragraph{The related fault: the rule, its history and its limits.} The fault was open at commit
+\code{d28397c}. A first fix, at commit \code{\rn{partial.line.commit}}, printed the line ``every denominator the
+spec writes is non-zero: uL'' and left the seven \V; a grid study that reaches a state where a written denominator
+is zero answered \U, as it does now.\repro{tests/test_partial_domain.py::test_a_cancelled_denominator_is_named_scalar_scheme}
+Then came the rule of Section~\ref{sec:trust}. As implemented: a check that is a statement about every state, all
+data or every member of a class does not answer \V{} on a spec that writes a denominator in a state variable, and
+neither does a named claim that such a row would have verified; the detail of the row says what was established
+where the denominator is non-zero.\repro{tests/test_partial_domain.py::test_the_quantifier_table_covers_the_exact_checks}
+All \rn{partial.example.claims} named claims of the example now answer
+\U.\repro{paper_numbers.py::partial_denominator}
+The line may still restrict a parameter or a declared domain, not the claim's own
+quantifier.\repro{tests/test_partial_domain.py::test_a_declared_domain_or_a_parameter_keeps_the_verdict}
+Not a state, for this rule:
+$\Delta t/\Delta x$ and the Courant number, a parameter the spec names, a variable that the stated domain of a
+system declares positive (the depth of shallow water), and the Fourier variable of a stated amplification factor.
+Only a monomial in these is known to be non-zero, so a sum of parameters counts as a state
+denominator.\repro{tests/test_partial_domain.py::test_what_counts_as_a_state_variable}
+
+Three limits of the rule as implemented. The rule works per spec: a state denominator makes every for-all row of
+the spec \U, also rows that never read it. A stated identity keeps \V{} with the line, because that claim kind is
+read as ``where every denominator is
+non-zero''.\repro{tests/test_partial_domain.py::test_a_stated_identity_is_a_claim_about_the_states_where_it_is_defined}
+For claims over a range of the CFL number the printed range can include values that need
+$\Delta t/\Delta x \le 0$, where there is no scheme and some specs are undefined; the verdict is for
+$\Delta t/\Delta x > 0$, as the Lean statement of the positivity claim already says, and the printed text will be
+corrected.\repro{tests/test_paper_numbers.py::test_the_step_size_sentence_says_what_the_lean_statement_says}
+
+The count of Section~\ref{sec:trust} was measured with the checker of the commit before the rule and of the commit
+that introduced it, on the scheme specs of the Lean measurement: the example schemes, our benchmark, outside
+set 1 (development half) and the class specs. Before the rule the line was carried by \rn{partial.rule.rows} rows and
+\rn{partial.rule.claims} named claims, in \rn{partial.rule.specs} of those specs. The blind
+readings are not in that set; they are
+scored from verdict files stored at their pins and were not re-run. The probe table puts five denominators, each
+written as a term $1/D$ and as a factor $D/D$, into every case of the first fault's table
+(\rn{partial.probe.cells} cells); a cell counts if some result in it is \V{} although $D$ is zero at a state the
+claims reach, the stated identity set apart. The test fails today on any such cell. The count of zero says
+that no spec of that set divides by a
+state.\repro{paper_numbers.py::quantifier_rule}\repro{tests/test_partial_domain.py::test_partial_domain_table}\repro{tests/test_paper_numbers.py::test_quantifier_rule_numbers_are_the_stored_measurement}
+
 \paragraph{The related fault: two more cases, reported to us.} A factor $D/D$ turned a grid study into
 not-a-number values and so into a false \RE; no study verdict now rests on a value that is not
 finite.\repro{tests/test_partial_domain.py::test_a_removable_singularity_is_not_refuted_by_a_nan} And in three
@@ -2172,8 +2219,9 @@ places such an input raised an error that was not caught; each is now a row that
 A table test asks the same of the \rn{zero.entries} entries of the first
 table.\repro{tests/test_partial_domain.py::test_partial_domain_table}
 
-The limits of the fix: the assumption line names the denominators of the whole spec and sees divisions only (not
-a logarithm or the root of a negative number), and a refutation whose witness may lie where the spec is undefined
+The limits of the fix: the assumption line and the rule name the denominators of the whole spec and see divisions
+only (not a logarithm or the root of a negative number), and a refutation whose witness may lie where the spec is
+undefined
 is given up as \U.
 
 \paragraph{The second fault: the pad and the stored verdict.} The assumption line had its old wording until

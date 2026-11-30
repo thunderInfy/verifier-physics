@@ -1632,15 +1632,20 @@ def iv_rounding() -> dict:
 
 
 PARTIAL_LINE = "every denominator the spec writes is non-zero: uL"
+PARTIAL_NOT_DECIDED = "the spec divides by uL, a state variable the claim's data reach; the claim as stated is not decided"
+PARTIAL_WHERE = "on the states where uL is non-zero"
+PARTIAL_LINE_COMMIT = "b8f5bfc"      # main with the assumption line and without the quantifier rule
 
 
 def partial_denominator() -> dict:
-    """A fault that was open at d28397c and is closed on main, printed as the checker answers now (no key of
-    NUMBERS reads this, so a change of the checker does not make numbers.tex stale; the paper's sentence names the
-    commit at which it was open). The upwind flux of linear advection multiplied by uL/uL, a quotient that is
-    undefined at uL = 0 and equals 1 elsewhere: which claims of schemes/advection-upwind.json are VERIFIED with the
-    label "exact", how many of those carry the assumption line that names the denominator (at d28397c: none, and
-    nothing in the report mentioned the excluded state), and what the grid studies answer."""
+    """A fault that was open at d28397c, printed as the checker answers now. The upwind flux of linear advection
+    multiplied by uL/uL, a quotient that is undefined at uL = 0 and equals 1 elsewhere. At d28397c the seven exact
+    claims of schemes/advection-upwind.json stayed VERIFIED and nothing in the report mentioned the excluded
+    state; at PARTIAL_LINE_COMMIT they stayed VERIFIED with the assumption line that names the denominator. Under
+    the quantifier rule (`schemes.reached`, `schemes.QUANTIFIES`) a claim about every state is not VERIFIED on a
+    spec that divides by a state variable: how many named claims the spec has, how many are VERIFIED, how many
+    UNKNOWN, how many say in their detail that the claim as stated is not decided and what holds where uL is
+    non-zero, and what the grid studies answer."""
     spec = json.loads((S / "advection-upwind.json").read_text())
     flux = f"({spec['scheme']['numerical_flux']})*(uL/uL)"
     out = {"flux": flux}
@@ -1648,17 +1653,76 @@ def partial_denominator() -> dict:
         rep = check(s)
         exact = [c for c in rep["claims"] if c["verdict"] == "VERIFIED" and c.get("guarantee") == "exact"]
         text = json.dumps(rep, default=str)
+        out[f"{name}: named claims"] = str(len(rep["claims"]))
         out[f"{name}: claims VERIFIED (exact)"] = f"{len(exact)} of {len(rep['claims'])}"
+        out[f"{name}: claims VERIFIED"] = str(sum(c["verdict"] == "VERIFIED" for c in rep["claims"]))
+        out[f"{name}: claims UNKNOWN"] = str(sum(c["verdict"] == "UNKNOWN" for c in rep["claims"]))
         out[f"{name}: other verdicts"] = ", ".join(f"{c['claim']} {c['verdict']}" for c in rep["claims"]
                                                     if c not in exact) or "none"
         out[f"{name}: VERIFIED (exact) claims that print '{PARTIAL_LINE}'"] = (
             f"{sum(PARTIAL_LINE in c.get('assumes', []) for c in exact)} of {len(exact)}")
+        out[f"{name}: claims that say '{PARTIAL_NOT_DECIDED}' and what holds '{PARTIAL_WHERE}'"] = str(sum(
+            PARTIAL_NOT_DECIDED in c["detail"] and "What holds: " in c["detail"] and PARTIAL_WHERE in c["detail"]
+            for c in rep["claims"]))
+        out[f"{name}: exact rows VERIFIED"] = str(sum(r["status"] == "VERIFIED" for r in rep["checks"]))
         out[f"{name}: grid-study rows"] = "; ".join(sorted({f"{r['status']} ({r['detail']})" if r["status"] == "UNKNOWN"
                                                             else r["status"] for r in rep["checks"]
                                                             if r["check"].startswith("order/")}))
         out[f"{name}: the report mentions uL != 0 or a division"] = str(
             any(w in text for w in ("uL != 0", "uL ≠ 0", "division", "denominator", "undefined")))
     return out
+
+
+QUANTIFIER_RULE_STORE = HERE / "quantifier_rule_measured.json"
+
+
+def quantifier_rule() -> dict:
+    """What the quantifier rule changed on committed specs and on the probe table, from the stored measurement
+    quantifier_rule_measured.json (measure_quantifier_rule.py: the checker of the commit before the rule and of
+    the commit that introduced it; nothing is run here). No key names either commit: the rule arrives on a branch
+    that is rebased before it is merged, so its commit ids do not last; the store records the tree id of
+    physverify/ at both, and a test compares them. The set is the scheme specs of the Lean measurement
+    (measure_lean.units()); the blind readings are not in it. Rows and claims "with the line" carried the
+    assumption line "every denominator the spec writes is non-zero: ..." before the rule; "changed" counts a
+    row or claim whose status, or whether it carries the line, differs after it. The probe table is that of
+    tests/test_partial_domain.py, whose test fails today on any VERIFIED cell under a state denominator."""
+    sys.path.insert(0, str(HERE))
+    import measure_quantifier_rule as Q
+    s = Q.summary(json.loads(QUANTIFIER_RULE_STORE.read_text()))
+    state = "cells VERIFIED under a denominator that is 0 at a state the claims reach"
+    other = "cells VERIFIED under a parameter or declared-domain denominator"
+    return {"assumption line commit": PARTIAL_LINE_COMMIT, "set": Q.SET, "specs": str(s["specs"]),
+            "rows": str(s["rows"]), "claims": str(s["claims"]),
+            "specs with the line": str(s["specs with the line"]), "rows with the line": str(s["rows with the line"]),
+            "claims with the line": str(s["claims with the line"]),
+            "rows with the line that changed": str(s["rows with the line changed"]),
+            "claims with the line that changed": str(s["claims with the line changed"]),
+            "rows that changed, all": str(s["rows changed"]), "claims that changed, all": str(s["claims changed"]),
+            "probe: cells": str(s["probe cells"]), "probe: denominators": str(s["probe denominators"]),
+            "probe: cases": str(s["probe cases"]),
+            **{f"probe {side}: {name}": str(s[f"probe {side}: {k}"]) for side in ("before", "after")
+               for name, k in (("VERIFIED under a state denominator", state),
+                               ("VERIFIED under a parameter or declared-domain denominator", other),
+                               ("crashes", "crashes"))}}
+
+
+TRUST_MD = ROOT / "docs" / "TRUST.md"
+
+
+def trust_size() -> dict:
+    """The "total" row of the Size table of docs/TRUST.md (the file is read; nothing is counted here): top-level
+    functions and classes of the package, the lines of those marked trusted (T) and untrusted (U) by that
+    document's rule, and the trusted share in whole percent. The count is the document's, made at the commit the
+    document names; this function does not recount the package."""
+    text = TRUST_MD.read_text()
+    size = text[text.index("\n## Size\n"):]
+    size = size[:size.index("\n## ", 5)]
+    (row,) = [line for line in size.splitlines() if line.startswith("| total |")]
+    functions, t, u = (int(c.strip().split()[0].replace(",", "")) for c in row.strip("|").split("|")[1:])
+    return {"functions": str(functions), "lines trusted": str(t), "lines untrusted": str(u), "lines": str(t + u),
+            "trusted percent": str(round(100 * t / (t + u))),
+            "percent the document states": re.search(r"So (\d+)% of the package is trusted today", size).group(1),
+            "lines the document states": re.search(r"functions and classes, ([\d,]+) lines\.", size).group(1).replace(",", "")}
 
 
 def reading_policy() -> dict:
@@ -2119,6 +2183,19 @@ NUMBERS = {
     "fault.undefined": ("fault_exposure", "spec files that divide by an identically zero expression"),
     "zero.entries": ("zero_denominator_table", "entries"),
     "zero.twice": ("zero_denominator_table", "entries asked twice"),
+    "partial.example.claims": ("partial_denominator", "with the factor uL/uL: named claims"),
+    "partial.line.commit": ("quantifier_rule", "assumption line commit"),
+    "partial.rule.all": ("quantifier_rule", "specs"),
+    "partial.rule.rows": ("quantifier_rule", "rows with the line"),
+    "partial.rule.claims": ("quantifier_rule", "claims with the line"),
+    "partial.rule.specs": ("quantifier_rule", "specs with the line"),
+    "partial.rule.changed": ("quantifier_rule", "rows with the line that changed"),
+    "partial.probe.cells": ("quantifier_rule", "probe: cells"),
+    "partial.probe.before": ("quantifier_rule", "probe before: VERIFIED under a state denominator"),
+    "partial.probe.after": ("quantifier_rule", "probe after: VERIFIED under a state denominator"),
+    "trust.size.percent": ("trust_size", "trusted percent"),
+    "trust.size.trusted": ("trust_size", "lines trusted", lambda v: _thousands(v)),
+    "trust.size.lines": ("trust_size", "lines", lambda v: _thousands(v)),
     "iv.assumed": ("iv_rounding", "assumption line", lambda v: _tex(v)),
     "iv.tested": ("iv_rounding", "padded evaluations checked"),
     "iv.search.n": ("iv_rounding", "search: arguments per function", lambda v: _thousands(v)),
@@ -2202,7 +2279,10 @@ READS = {"bench_counts": ("benchmark/scheme-claims",), "bench_lean_labels": ("be
          # the trust section's numbers: records and test files outside CODE
          "mutation": ("benchmark/mutation",), "zero_denominator_table": ("tests/test_division_by_zero.py",),
          "iv_rounding": ("tests/test_iv_rounding.py",), "reading_policy": ("benchmark/policy_dev",),
-         "reading_policy_round2": ("benchmark/policy_dev",)}
+         "reading_policy_round2": ("benchmark/policy_dev",),
+         "quantifier_rule": ("papers/scheme-claims/quantifier_rule_measured.json",
+                             "papers/scheme-claims/measure_quantifier_rule.py"),
+         "trust_size": ("docs/TRUST.md",)}
 ALWAYS = {"data_commit"}        # reads git history, not files: recomputed every time (a git log)
 _SKIP = {"__pycache__", ".lake", ".pytest_cache", ".git", "build_certs"}     # caches and Lean scratch (.gitignore)
 

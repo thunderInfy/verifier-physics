@@ -154,9 +154,10 @@ def test_numbers_check_recomputes_when_an_input_changes(tmp_path):
     ran.clear()
     differ, stale = copy._numbers_differing(text, compute)
     # every function that reads benchmark/outside/ (outside_v4 reads only its own directory's freeze record)
-    # (nor do the trust section's functions, which read benchmark/mutation, benchmark/policy_dev and two test files)
+    # (nor do the trust section's functions, which read benchmark/mutation, benchmark/policy_dev, two test files,
+    # the stored measurement of the quantifier rule and docs/TRUST.md)
     elsewhere = {"bench_counts", "bench_lean_labels", "outside_v4", "mutation", "zero_denominator_table", "iv_rounding",
-                 "reading_policy", "reading_policy_round2"}
+                 "reading_policy", "reading_policy_round2", "quantifier_rule", "trust_size"}
     assert set(stale) == set(copy.READS) - elsewhere | copy.ALWAYS == set(ran)
     assert differ == {"heldout.pin": (_out("outside_heldout")["pin"], "0000000")}
     edited = text.replace("\\pnset{bench.wrong}{0}", "\\pnset{bench.wrong}{1}")
@@ -965,35 +966,246 @@ def test_main_body_keeps_what_a_cut_may_not_remove():
     assert len(hashes) <= 1 and all("At commit \\code{" + h + "}" in body for h in hashes), hashes
 
 
+RULE_SENTENCE = ("The checker now returns \\V{} for a claim only if the formula has a value at every state the claim "
+                 "quantifies over; where it does not, the verdict is \\U, and the narrower statement that holds on the "
+                 "states where the formula is defined is reported as a finding, never as the verdict.")
+STEP_RANGE_SENTENCE = ("For claims over a range of the CFL number the printed range can include values that need "
+                       "$\\Delta t/\\Delta x \\le 0$, where there is no scheme and some specs are undefined; the verdict "
+                       "is for $\\Delta t/\\Delta x > 0$, as the Lean statement of the positivity claim already says, "
+                       "and the printed text will be corrected.")
+
+
+def _git(*args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+
+
 def test_related_fault_is_described_as_the_checker_answers_now():
-    """The trust section's paragraph on a denominator that vanishes at some states. It was open at d28397c (seven
-    exact VERIFIED claims of the upwind spec with the factor uL/uL, nothing printed about uL = 0) and is closed on
-    main: each of the seven prints the assumption line that names the denominator, and the grid studies answer
-    UNKNOWN because the scheme is undefined at a state they reach. The paragraph says "was", names the commit at
-    which it was open, and cites the test of tests/test_partial_domain.py for this case; the two cases that were
-    reported to us (a false REFUTED_EMPIRICALLY from a NaN; three uncaught errors) are in the appendix since pass 4,
-    with their tests, and the body says that more cases were reported and where they are."""
+    """The trust section's paragraph on a denominator that vanishes at some states, pinned to what the checker
+    answers now. The example (the upwind spec with the factor uL/uL): at d28397c seven exact VERIFIED claims and
+    nothing printed about uL = 0; then the same seven VERIFIED with the assumption line; now, under the quantifier
+    rule, no claim and no exact row of it is VERIFIED, all eight named claims are UNKNOWN, the seven say that the
+    claim as stated is not decided and what holds where uL is non-zero, none carries the line, and the grid
+    studies answer UNKNOWN because the scheme is undefined at a state they reach.
+
+    Since pass 4 the body paragraph is short. It says "was" and names the commit at which the fault was open,
+    states the rule once in the words agreed for it, prints the measured count and the probe-table cells with
+    their denominators through generated keys only, keeps "tested, not proven", does not call the rule sound or
+    complete, and says that more cases were reported and where they are. The trust appendix has, in a paragraph
+    of its own before the two reported cases: the first fix with its commit (a generated key) and the assumption
+    line, the rule as implemented (named by what it does, by no commit: its branch is rebased before the merge),
+    the example's answer, what the line may still restrict, the three limits of the rule (per spec; the stated
+    identity; the range of the CFL number, in its fixed sentence), and how the count was measured. The two cases
+    that were reported to us (a false REFUTED_EMPIRICALLY from a NaN; three uncaught errors) keep their paragraph
+    and their tests. The trust table's clause and the abstract's and the conclusions' agree with it."""
     pn = _paper_numbers()
-    t = pn.partial_denominator()
-    new = "with the factor uL/uL: "
+    t = _out("partial_denominator")
+    new, old = "with the factor uL/uL: ", "as committed: "
     assert pn.PARTIAL_LINE == "every denominator the spec writes is non-zero: uL"
-    assert t[new + "claims VERIFIED (exact)"] == "7 of 8" and t[new + f"VERIFIED (exact) claims that print '{pn.PARTIAL_LINE}'"] == "7 of 7"
+    assert pn.PARTIAL_NOT_DECIDED == ("the spec divides by uL, a state variable the claim's data reach; the claim as "
+                                      "stated is not decided")
+    assert (t[old + "named claims"], t[old + "claims VERIFIED (exact)"]) == ("8", "7 of 8")
+    assert t[old + f"VERIFIED (exact) claims that print '{pn.PARTIAL_LINE}'"] == "0 of 7"
+    assert (t[new + "named claims"], t[new + "claims VERIFIED"], t[new + "claims UNKNOWN"]) == ("8", "0", "8")
+    assert (t[new + "claims VERIFIED (exact)"], t[new + "exact rows VERIFIED"]) == ("0 of 8", "0")
+    assert t[new + f"VERIFIED (exact) claims that print '{pn.PARTIAL_LINE}'"] == "0 of 0"
+    assert t[new + f"claims that say '{pn.PARTIAL_NOT_DECIDED}' and what holds '{pn.PARTIAL_WHERE}'"] == "7"
+    assert t[new + "other verdicts"].count("UNKNOWN") == 8
     assert t[new + "grid-study rows"].startswith("UNKNOWN (the scheme is undefined at a state the study reaches")
-    assert t[f"as committed: VERIFIED (exact) claims that print '{pn.PARTIAL_LINE}'"] == "0 of 7"
+    assert pn.NUMBERS["partial.example.claims"] == ("partial_denominator", new + "named claims")
+
     tex = _tex_sources()["main.tex"]
+    body = " ".join(tex[:tex.index("\\appendix")].split())
     a = tex.index("\\emph{A related fault: a denominator that vanishes at some states.}")
     par = " ".join(tex[a:tex.index("\\emph{Second fault:", a)].split())
-    assert "At commit \\code{d28397c} the checker cancelled the quotient without a word" in par
-    assert "``" + pn.PARTIAL_LINE + "''" in par and "tested, not proven" in par and "Still open" not in tex
-    assert "\\repro{tests/test_partial_domain.py::test_a_cancelled_denominator_is_named_scalar_scheme}" in par
-    assert "More cases of this kind were reported to us and are fixed (Appendix~\\ref{app:trust})" in par
-    b = tex.index("\\paragraph{The related fault: two more cases, reported to us.}")
-    more = " ".join(tex[b:tex.index("\\paragraph{The second fault: the pad and the stored verdict.}", b)].split())
-    assert tex.index("\\appendix") < b and "The limits of the fix" in more
+    assert a < tex.index("\\appendix")
+    at = [par.index(x) for x in (
+        "At commit \\code{d28397c} the checker cancelled the quotient without a word: the seven exact claims of the "
+        "spec stayed \\V{}",
+        RULE_SENTENCE,
+        "On the \\rn{partial.rule.all} scheme specs of the Lean measurement this changed \\rn{partial.rule.changed} of "
+        "the \\rn{partial.rule.rows} rows that assume a non-zero denominator; in the tests' probe table the cells "
+        "\\V{} under a state denominator went from \\rn{partial.probe.before} to \\rn{partial.probe.after} of "
+        "\\rn{partial.probe.cells}.",
+        "More cases of this kind were reported to us and are fixed (Appendix~\\ref{app:trust})",
+        "The rule is tested, not proven, and it sees divisions only; its other limits are listed there.")]
+    assert at == sorted(at)
+    assert par.count("\\V{} for a claim only if") == 1 and "Still open" not in tex       # the rule, once
+    assert not re.search(r"\bsound|\bcomplete", par) and "field" not in par
+    assert not re.search(r"\d", re.sub(r"\\code\{[^}]*\}|\$[^$]*\$|\\(?:rn|repro|ref)\{[^}]*\}", "", par)), \
+        "a number typed into the paragraph"
+    T = "\\repro{tests/test_partial_domain.py::"
+    for name in ("test_a_verdict_does_not_shrink_the_claims_quantifier", "test_partial_domain_table"):
+        assert T + name + "}" in par, name
+    assert "\\repro{paper_numbers.py::partial_denominator}" in par and "\\repro{paper_numbers.py::quantifier_rule}" in par
+
+    # the appendix: the rule, its history and its limits; then the two reported cases, as pass 4 left them
+    b = tex.index("\\paragraph{The related fault: the rule, its history and its limits.}")
+    c = tex.index("\\paragraph{The related fault: two more cases, reported to us.}")
+    assert tex.index("\\appendix") < b < c
+    app = " ".join(tex[b:c].split())
+    at = [app.index(x) for x in (
+        "The fault was open at commit \\code{d28397c}.",
+        "A first fix, at commit \\code{\\rn{partial.line.commit}}, printed the line ``" + pn.PARTIAL_LINE + "'' and "
+        "left the seven \\V; a grid study that reaches a state where a written denominator is zero answered \\U, as "
+        "it does now.",
+        "Then came the rule of Section~\\ref{sec:trust}. As implemented: a check that is a statement about every "
+        "state, all data or every member of a class does not answer \\V{} on a spec that writes a denominator in a "
+        "state variable",
+        "All \\rn{partial.example.claims} named claims of the example now answer \\U.",
+        "The line may still restrict a parameter or a declared domain, not the claim's own quantifier.",
+        "Not a state, for this rule:",
+        "The rule works per spec: a state denominator makes every for-all row of the spec \\U, also rows that never "
+        "read it.",
+        "A stated identity keeps \\V{} with the line, because that claim kind is read as ``where every denominator is "
+        "non-zero''.",
+        STEP_RANGE_SENTENCE,
+        "Before the rule the line was carried by \\rn{partial.rule.rows} rows and \\rn{partial.rule.claims} named "
+        "claims, in \\rn{partial.rule.specs} of those specs.",
+        "The blind readings are not in that set",
+        "(\\rn{partial.probe.cells} cells)",
+        "The count of zero says that no spec of that set divides by a state.")]
+    assert at == sorted(at) and not re.search(r"\bsound|\bcomplete", app) and "field" not in app
+    assert app.count("CFL number") == 1 and "step-size" not in app and "dt = 0" not in app   # that sentence, no more
+    assert "partial.rule.commit" not in tex and not re.findall(r"\\code\{([0-9a-f]{7})\}", app.replace("d28397c", ""))
+    for name in ("test_a_cancelled_denominator_is_named_scalar_scheme", "test_the_quantifier_table_covers_the_exact_checks",
+                 "test_a_declared_domain_or_a_parameter_keeps_the_verdict", "test_what_counts_as_a_state_variable",
+                 "test_a_stated_identity_is_a_claim_about_the_states_where_it_is_defined", "test_partial_domain_table"):
+        assert T + name + "}" in app, name
+    for target in ("paper_numbers.py::partial_denominator", "paper_numbers.py::quantifier_rule",
+                   "tests/test_paper_numbers.py::test_the_step_size_sentence_says_what_the_lean_statement_says",
+                   "tests/test_paper_numbers.py::test_quantifier_rule_numbers_are_the_stored_measurement"):
+        assert "\\repro{" + target + "}" in app, target
+    more = " ".join(tex[c:tex.index("\\paragraph{The second fault: the pad and the stored verdict.}", c)].split())
+    assert ("The limits of the fix: the assumption line and the rule name the denominators of the whole spec and see "
+            "divisions only (not a logarithm or the root of a negative number), and a refutation whose witness may "
+            "lie where the spec is undefined is given up as \\U.") in more
     for name in ("test_a_removable_singularity_is_not_refuted_by_a_nan", "test_no_crash_truncation_smooth_data",
                  "test_no_crash_entropy_stability", "test_no_crash_rh_speed", "test_partial_domain_table"):
-        assert "\\repro{tests/test_partial_domain.py::" + name + "}" in more, name
-    assert "a related fault is open" not in tex and "(open)" not in tex
+        assert T + name + "}" in more, name
+
+    # the three clauses elsewhere agree with the paragraph: fixed by a rule that is tested, not proven; nothing open
+    assert ("a denominator that vanishes at some states was cancelled without a word (now \\U{} for a claim about "
+            "every state; tested, not proven)") in body
+    assert "the verdict now prints the assumption" not in tex and "now prints the line" not in tex
+    assert "(fixed, as is a related fault)" in body and "two fixed, one padded and not proven" in body
+    assert "a related fault is open" not in tex and "(open)" not in tex and "Still open" not in tex
+
+
+def test_the_step_size_sentence_says_what_the_lean_statement_says():
+    """The appendix sentence on a range of the CFL number says that the printed range can include values that
+    need dt/dx <= 0, that some specs are undefined there, that the verdict is for dt/dx > 0, and "as the Lean
+    statement of the positivity claim already says". Checked here on Lax-Friedrichs for advection (speed a = 1),
+    whose flux divides by 2*lam: the positivity row is VERIFIED for nu = a*dt/dx in [-1, 1], a printed range with
+    0 in its interior, so its lower half and 0 need dt/dx <= 0; the row carries the line "2 * lam" non-zero (the
+    spec has no value at lam = 0); the Lean statement the checker writes for it opens with `∀ lam : ℝ, 0 < lam →`,
+    and the read-back accepts no other first hypothesis. The sentence names positivity only: von Neumann stability and the linear TVD,
+    maximum-principle and SSP checks have no Lean statement (lean_cert.py does not mention them); the Harten-form
+    TVD statement has the same head (`lean_cert._tvd_head`)."""
+    from physverify import schemes
+    from physverify.schemes import lean_cert, lean_readback
+    spec = schemes.load(ROOT / "schemes" / "advection-lax-friedrichs.json")
+    (row,) = [r for r in schemes.check(spec)["checks"] if r["check"] == "positivity"]
+    assert row["status"] == "VERIFIED" and "nu = a*dt/dx in [-1, 1]" in row["claim"]
+    assert spec["params"]["a"] == "1"
+    assert schemes.DENOMINATORS + "2 * lam" in row["assumptions"]
+    head = "∀ lam : ℝ, 0 < lam → "
+    statement = lean_cert.positivity_statement(spec, lean_cert.layout(spec))[0]
+    assert statement.startswith(head) and lean_readback.positivity(statement)["lo"] == -1
+    with pytest.raises(lean_readback.Unreadable):
+        lean_readback.positivity(statement.replace("0 < lam", "0 ≤ lam", 1))
+    assert lean_cert._tvd_head.__doc__.startswith("`∀ lam, 0 < lam →")
+    source = (ROOT / "physverify" / "schemes" / "lean_cert.py").read_text()
+    assert not any(k in source for k in ("von_neumann", "tvd_linear", "ssp_linear", "max_principle_linear"))
+    assert STEP_RANGE_SENTENCE in " ".join(_tex_sources()["main.tex"].split())
+
+
+def test_quantifier_rule_numbers_are_the_stored_measurement():
+    """The paragraph's count and probe-table cells are the keys of paper_numbers.quantifier_rule, which reads the
+    stored measurement quantifier_rule_measured.json (measure_quantifier_rule.py). Pinned here: the values; that
+    the store's two checkers are those of the commit whose subject introduces the rule and of its parent (the
+    tree ids of physverify/ there; the store and numbers.tex name neither commit, whose ids a rebase of the
+    branch changes), with the commit of the assumption line, which is on main, an ancestor of both; that the
+    checker of HEAD still has the rule (the specs with the line re-run, below); that the measured set is the scheme specs
+    of measure_lean.units() as they are now; that the changed count is zero for every row and claim, not only
+    for those with the line; and, re-run here, that every spec which carried the line gets today the rows and
+    claims the store records for the rule's commit. The probe table is not re-run here:
+    tests/test_partial_domain.py::test_partial_domain_table fails on any VERIFIED cell under a state denominator,
+    which is the store's "after" count of zero."""
+    import sys
+    pn = _paper_numbers()
+    sys.path.insert(0, str(PAPER))
+    import measure_quantifier_rule as Q
+    store, out = json.loads(Q.STORE.read_text()), _out("quantifier_rule")
+    value = lambda key: pn._value(key, out)
+    assert [value(f"partial.rule.{k}") for k in ("all", "changed", "rows", "claims", "specs")] == ["102", "0", "71", "48", "17"]
+    assert [value(f"partial.probe.{k}") for k in ("cells", "before", "after")] == ["840", "318", "0"]
+    assert (out["rows that changed, all"], out["claims that changed, all"], out["claims with the line that changed"]) == ("0", "0", "0")
+    assert (out["probe: denominators"], out["probe before: crashes"], out["probe after: crashes"]) == ("5", "0", "0")
+    assert out["probe before: VERIFIED under a parameter or declared-domain denominator"] == \
+        out["probe after: VERIFIED under a parameter or declared-domain denominator"] != "0"
+    assert int(out["probe: cells"]) == 2 * int(out["probe: denominators"]) * int(out["probe: cases"])
+    assert out["set"] == store["set"] == Q.SET and "blind" not in Q.SET
+    # the commits
+    assert "partial.rule.commit" not in pn.NUMBERS and "rule commit" not in out
+    assert value("partial.line.commit") == pn.PARTIAL_LINE_COMMIT == "b8f5bfc"
+    assert not re.search(r"\b[0-9a-f]{40}\b", json.dumps({k: v for k, v in store.items() if k not in ("count", "probe")})
+                         .replace(store["before"]["physverify tree"], "").replace(store["after"]["physverify tree"], ""))
+    rule = Q.rule_commit()                                  # found by its subject among the ancestors of HEAD
+    before = _git("rev-parse", rule + "^").stdout.strip()
+    assert _git("log", "-1", "--format=%s", rule).stdout.startswith(Q.RULE_SUBJECT)
+    assert store["after"]["physverify tree"] == Q.checker_tree(rule) != Q.checker_tree(before) == store["before"]["physverify tree"]
+    for older, newer in ((pn.PARTIAL_LINE_COMMIT, before), ("d28397c", pn.PARTIAL_LINE_COMMIT), (rule, "HEAD")):
+        assert _git("merge-base", "--is-ancestor", older, newer).returncode == 0, (older, newer)
+    # the set, and the specs with the line re-run on the checker as it is
+    units = dict(Q.scheme_units())
+    after = {u["unit"]: u for u in store["count"]["after"]}
+    assert list(units) == list(after) == [u["unit"] for u in store["count"]["before"]]
+    with_line = [u["unit"] for u in store["count"]["before"] if any(x[2] for x in u["rows"] + u["claims"])]
+    assert len(with_line) == 17
+    for uid in with_line:
+        assert {"unit": uid, **Q.count_unit(units[uid])} == after[uid], uid
+
+
+def test_trust_size_keys_are_the_total_row_of_trust_md():
+    """The trust table's clause "72% of the package (9,710 of 13,416 lines) is trusted by the count in
+    docs/TRUST.md" is three generated keys read from the "total" row of that document's Size table. They equal
+    the file: the row itself, the line count of the paragraph above the table and the percentage of the sentence
+    below it. Nothing recounts the package here; the count is the document's."""
+    pn = _paper_numbers()
+    out = _out("trust_size")
+    text = (ROOT / "docs" / "TRUST.md").read_text()
+    row = "| total | {:,} | {:,} | {:,} |".format(*(int(out[k]) for k in ("functions", "lines trusted", "lines untrusted")))
+    assert row in text.split("\n## Size\n")[1].split("\n## ")[0]
+    assert int(out["lines trusted"]) + int(out["lines untrusted"]) == int(out["lines"]) == int(out["lines the document states"])
+    assert out["trusted percent"] == out["percent the document states"]
+    assert [pn._value(f"trust.size.{k}", out) for k in ("percent", "trusted", "lines")] == ["72", "9\\,710", "13\\,416"]
+    body = " ".join(_tex_sources()["main.tex"].split())
+    assert ("\\rn{trust.size.percent}\\% of the package (\\rn{trust.size.trusted} of \\rn{trust.size.lines} lines) is "
+            "trusted by the count in \\code{docs/TRUST.md}.") in body[:body.index("\\appendix")]
+
+
+def test_trust_section_says_which_searches_are_replayed_today():
+    """The first sentences of the trust section, as agreed with docs/TRUST.md: a search is MEANT to be untrusted;
+    that holds today for the linear programs and the Lean proof planner, and not yet for the counterexample hunt
+    (one function finds and evaluates the point) nor for the splitting into cells (the Lean statement re-derives
+    it with the same code). The caption of the trust-chain figure says "where a replay exists". The sentence it
+    replaces, which called every search untrusted, is gone."""
+    tex = " ".join(_tex_sources()["main.tex"].split())
+    a = tex.index("\\section{Limitations and what is trusted}\\label{sec:trust}")
+    assert tex[a:].split("\\label{sec:trust} ", 1)[1].startswith(
+        "A search is meant to be untrusted: its output should count only once a small program has replayed the "
+        "witness in exact arithmetic. Today that holds for the linear programs and for the Lean proof planner. It "
+        "does not yet hold for the hunt for a counterexample, where one function both finds the point and evaluates "
+        "it, nor for the splitting into cells, which the Lean statement re-derives with the same code; a fault there "
+        "can give a wrong \\R{} or lose a cell (\\code{docs/TRUST.md} lists each function). For part of the verdicts "
+        "the Lean kernel replays the result again against a statement written from the spec "
+        "(Appendix~\\ref{app:trust}, Figure~\\ref{fig:trust}). Table~\\ref{tab:trust} lists each piece.")
+    assert "is untrusted: its output counts only once a small program has replayed" not in tex
+    caption = tex[tex.index("\\caption{The trust chain from an untrusted search to the Lean kernel"):]
+    caption = caption[:caption.index("\\label{fig:trust}")]
+    assert "its output counts only once a checker confirms the witness, where a replay exists." in caption
+    trust = (ROOT / "docs" / "TRUST.md").read_text()
+    assert "## The honest list" in trust and "## The rule" in trust
 
 
 def test_no_decision_in_the_blind_sets_is_empirical():
