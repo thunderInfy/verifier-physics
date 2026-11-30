@@ -303,6 +303,9 @@ def test_no_expression_written_in_the_repository_is_called_undefined():
     n = 0
     for top in ("schemes", "benchmark", "theories", "claims", "data"):
         for path in sorted((ROOT / top).rglob("*.json")):
+            if path.parent == ROOT / "theories" / "receipts":
+                continue    # sidecars of judge transcripts: records of a run (hashes, versions), no expression;
+                #             a sha256 that starts like a number with an exponent stalls the parser, see below
             try:
                 doc = json.loads(path.read_text())
             except ValueError:
@@ -317,6 +320,29 @@ def test_no_expression_written_in_the_repository_is_called_undefined():
                 n += 1
                 assert why_undefined(e) is None, (path, s)
     assert n > 10000
+
+
+@pytest.mark.xfail(strict=True, reason=(
+    "physverify.expr.parse reads a number with Fraction(token), which computes 10**exponent exactly: a token "
+    "such as 70e7408073140154 gives no answer (not a wrong verdict: no verdict). Found when a receipt sidecar "
+    "whose sha256 starts with those characters made the scan above run without end. Not fixed here."))
+def test_a_number_with_a_huge_exponent_gets_an_answer_from_the_parser():
+    """The parser either reads the string or refuses it, within 5 seconds. Today it does neither."""
+    import signal
+    from physverify.expr import parse
+
+    def late(*a):
+        raise TimeoutError("no answer from parse in 5 s")
+    old = signal.signal(signal.SIGALRM, late)
+    signal.alarm(5)
+    try:
+        try:
+            parse("70e7408073140154")
+        except ValueError:
+            pass                                                     # a refusal is an answer
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, old)
 
 
 def test_a_scheme_spec_with_such_an_expression_is_not_judged_at_all(capsys, tmp_path):
