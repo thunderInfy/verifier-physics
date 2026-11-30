@@ -112,6 +112,49 @@ def test_no_crash_rh_speed():
     assert _row(rep, "shock_speed")["status"] == "UNKNOWN"
 
 
+# ---------------------------------------------------------------- the claim's own quantifier
+# A verdict may not shrink the set the claim quantifies over. "Converges for all smooth data" with the line
+# "every denominator the spec writes is non-zero: uL" under the word VERIFIED is a narrower sentence: smooth data
+# reach u = 0. The line may restrict what the claim does not quantify over (dt/dx, a parameter, a domain the spec
+# declares); a denominator in a state variable under a for-all-states claim leaves the claim undecided.
+
+NOT_DECIDED = "the spec divides by {d}, a state variable the claim's data reach; the claim as stated is not decided"
+
+
+@pytest.mark.xfail(strict=True, reason="advection, numerical flux times uL/uL: converges_order_p and every exact row "
+                   "are VERIFIED with the line 'every denominator the spec writes is non-zero: ... uL'; the claims "
+                   "quantify over all states or all smooth data, which reach uL = 0")
+@pytest.mark.parametrize("rel", ("schemes/advection-lax-friedrichs.json", "schemes/advection-lax-wendroff.json"))
+def test_a_verdict_does_not_shrink_the_claims_quantifier(rel):
+    from physverify import schemes
+    spec = _json(rel)
+    spec["test"]["grids"] = [25, 50, 100]
+    assert {v["claim"]: v["verdict"] for v in schemes.check(spec)["claims"]}["converges_order_p"] == "VERIFIED"
+    rep = schemes.check(_set(spec, FLUX, f"({spec['scheme']['numerical_flux']})*(uL/uL)"))
+    why = NOT_DECIDED.format(d="uL")
+    assert not [r["check"] for r in rep["checks"] if r["status"] == "VERIFIED"]
+    assert not [v["claim"] for v in rep["claims"] if v["verdict"] == "VERIFIED"]
+    row = _row(rep, "truncation_order")
+    assert row["status"] == "UNKNOWN" and row["guarantee"] == "" and row["witness"]
+    assert row["detail"].startswith(why + ". What holds: e_0..e_") and row["detail"].endswith(
+        ", on the states where uL is non-zero")
+    v = next(v for v in rep["claims"] if v["claim"] == "converges_order_p")
+    assert v["verdict"] == "UNKNOWN" and v["detail"].startswith(why + ". What holds: ") and not v["assumes"]
+    assert "[UNKNOWN] (converges_order_p)" in schemes.render(spec, rep)
+
+
+@pytest.mark.xfail(strict=True, reason="an update map whose step is written p_new*(q/q): update_conserves_order_p "
+                   "is VERIFIED with '; assumes: every denominator the spec writes is non-zero: q'; q is a state "
+                   "and the claim is about every state of the domain, which does not exclude q = 0")
+def test_an_order_verdict_does_not_shrink_the_claims_quantifier_update_map():
+    from physverify import variational as V
+    spec = _json(UPDATE_MAP)
+    U = V.load(_set(spec, ("update", 0, "p"), f"({spec['update'][0]['p']})*(q/q)"))
+    r = V.judge_order(U, U.claims[2])
+    assert r.verdict == "UNKNOWN" and r.detail.startswith(NOT_DECIDED.format(d="q") + ". What holds: ")
+    assert V.judge_order(V.load(spec), V.load(spec).claims[2]).verdict == "VERIFIED"
+
+
 # ---------------------------------------------------------------- the table: PROBES x CASES
 # The cases of tests/test_division_by_zero.py (48 fields; the 36 scheme specs asked two ways). What the code
 # answered for each cell before the policy was implemented is not kept here; it is in the report of the work
