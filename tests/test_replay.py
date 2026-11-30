@@ -680,3 +680,54 @@ def test_cellaverage_witness_tests_the_claimed_range(monkeypatch):
             assert out["verdict"] == "UNKNOWN" and out["reason"].startswith(PREFIX) and "claimed range" in out["reason"]
     with pytest.raises(cellaverage.Unknown):
         cellaverage._witness({}, [], Fr(2), {}, "", (Fr(0), Fr(1)))
+
+
+# ---------------------------------------------------------------- which committed specs the abs fault could reach
+
+def _dicts(value):
+    if isinstance(value, dict):
+        yield value
+        for x in value.values():
+            yield from _dicts(x)
+    elif isinstance(value, list):
+        for x in value:
+            yield from _dicts(x)
+
+
+def _kinds(e):
+    yield e.kind
+    for a in e.args:
+        yield from _kinds(a)
+
+
+def test_no_committed_amplification_spec_writes_a_square_root():
+    """The fault that test_stated_amplification pins (a stated g with abs or sqrt was REFUTED on the normal form)
+    could reach a committed spec only if one states an amplification factor with a square root. Every JSON and
+    JSON-lines file under schemes/ and benchmark/ is read (never written) and searched, at any depth, for a
+    stated identity of the form `amplification`. abs, min, max and minmod have no node of their own: the parser
+    writes each through sqrt(x^2) (expr.piecewise), so one test for a `sqrt` node covers all five spellings.
+    The count and the two file names are those the row of docs/FAULTS.md prints; no file under benchmark/ uses
+    the form."""
+    import json
+    assert all("sqrt" in set(_kinds(parse(f"{name}({args})"))) for name, args in
+               (("abs", "x"), ("sqrt", "x"), ("min", "x, y"), ("max", "x, y"), ("minmod", "x, y")))
+    found, files = [], 0
+    for top in ("schemes", "benchmark"):
+        for path in sorted((ROOT / top).rglob("*.json*")):
+            if path.suffix not in (".json", ".jsonl"):
+                continue
+            text = path.read_text()
+            docs = [json.loads(l) for l in text.splitlines() if l.strip()] if path.suffix == ".jsonl" else [json.loads(text)]
+            files += 1
+            found += [(str(path.relative_to(ROOT)), d["g"]) for doc in docs for d in _dicts(doc)
+                      if d.get("form") == "amplification"]
+    assert files > 200
+    assert [p for p, _ in found] == ["schemes/identity/amplification-upwind.json",
+                                     "schemes/identity/broken-amplification-upwind.json"]
+    for path, g in found:
+        assert "sqrt" not in set(_kinds(parse(g))), (path, g)
+    assert all(schemes.load(ROOT / p)["claims"]["stated_identity"]["form"] == "amplification" for p, _ in found)
+    row = next(l for l in (ROOT / "docs" / "FAULTS.md").read_text().splitlines() if "The amplification form of `stated_identity`" in l)
+    assert f"{len(found)} committed specs use this form (`amplification-upwind.json` and `broken-amplification-upwind.json`" in row
+    assert "neither writes an absolute value or a square root, and no file under `benchmark/`" in row
+    assert not any(p.startswith("benchmark/") for p, _ in found)
