@@ -161,6 +161,30 @@ def denominator_nodes(e: E) -> list[E]:
     return list(out.values())
 
 
+def monomial_in(d: E, names) -> bool:
+    """Is the numerator of d, in the fragment, one monomial (times a non-zero rational) in the variables `names`
+    only? Then d is non-zero wherever those variables are and d is defined (what d itself divides by is a
+    denominator of its own, asked separately). False for a sum, for a variable outside `names`, and for
+    anything the fragment cannot normalise."""
+    try:
+        nf = _nf(d, {})
+    except (_Undefined, RecursionError):
+        return False
+    return bool(nf) and len(nf[0]) == 1 and all(v in names for m in nf[0] for v, _ in m)
+
+
+def not_decided(reached: list[str], held: str) -> str:
+    """The detail of a for-all claim that is not decided because the spec divides by `reached`, denominators that
+    are 0 at states the claim quantifies over; `held` is what was established where they are non-zero. A verdict
+    may not shrink the claim's own quantifier: the narrower statement is a finding, never the verdict."""
+    d = ", ".join(reached)
+    one = len(reached) == 1
+    what = ("a state variable" if one and reached[0].isidentifier() else
+            "which involves a state variable" if one else "which involve state variables")
+    return (f"the spec divides by {d}, {what} the claim's data reach; the claim as stated is not decided. "
+            f"What holds: {held}, on the states where {d} {'is' if one else 'are'} non-zero")
+
+
 def denominators(e: E) -> list[str]:
     """`denominator_nodes(e)` as text: what must be non-zero for e, as written, to have a value (see the module
     docstring for what is and is not seen)."""

@@ -42,6 +42,7 @@ BURGERS, SHALLOW = "schemes/burgers-rusanov.json", "schemes/systems/shallow-wate
 SMOOTH = "schemes/limiters/broken-advection-minmod-second-order.json"
 UPDATE_MAP = "benchmark/variational/oscillator-symplectic-euler-map.json"
 LINE = "every denominator the spec writes is non-zero: "
+NOT_DECIDED = "the spec divides by {d}, a state variable the claim's data reach; the claim as stated is not decided"
 
 
 def probed(rel: str, path, change, studies: bool = False) -> dict:
@@ -77,11 +78,19 @@ def test_a_removable_singularity_is_not_refuted_by_a_nan():
 
 
 def test_a_cancelled_denominator_is_named_scalar_scheme():
+    """A factor D/D in the numerical flux. D = lam (dt/dx, which no claim quantifies over as a state): every
+    exact row keeps its verdict and names lam. D = uR, a state: the rows that were VERIFIED with the line naming
+    uR (this test, before the quantifier rule) are UNKNOWN and say what holds where uR is non-zero."""
     from physverify import schemes
-    rep = schemes.check(probed(BURGERS, FLUX, times("uR/uR")))
+    rep = schemes.check(probed(BURGERS, FLUX, times("lam/lam")))
     exact = [r for r in rep["checks"] if r["status"] in ("VERIFIED", "REFUTED")]
-    assert {r["check"] for r in exact} >= {"consistency", "conservation"}
-    assert all(LINE + "uR" in r["assumptions"] for r in exact), [r["check"] for r in exact if LINE + "uR" not in r["assumptions"]]
+    assert {r["check"] for r in exact if r["status"] == "VERIFIED"} >= {"consistency", "conservation"}
+    assert all(LINE + "lam" in r["assumptions"] for r in exact), [r["check"] for r in exact if LINE + "lam" not in r["assumptions"]]
+    rep = schemes.check(probed(BURGERS, FLUX, times("uR/uR")))
+    assert not [r["check"] for r in rep["checks"] if r["status"] == "VERIFIED"]
+    for c, held in (("consistency", "F(u,u) - f(u) normalizes to 0"), ("conservation", "update telescopes: ")):
+        r = _row(rep, c)
+        assert r["status"] == "UNKNOWN" and r["detail"].startswith(NOT_DECIDED.format(d="uR") + ". What holds: " + held)
 
 
 def test_a_cancelled_denominator_is_named_update_map():
@@ -89,7 +98,10 @@ def test_a_cancelled_denominator_is_named_update_map():
     spec = _json(UPDATE_MAP)
     U = V.load(_set(spec, ("update", 0, "p"), f"({spec['update'][0]['p']})*(q/q)"))
     r = V.judge_order(U, U.claims[2])
-    assert r.verdict == "UNKNOWN" or LINE + "q" in r.detail, (r.verdict, r.detail)
+    assert r.verdict == "UNKNOWN" and "q" in r.detail, (r.verdict, r.detail)
+    U = V.load(_set(spec, ("update", 0, "p"), f"({spec['update'][0]['p']})*(h/h)"))       # the step: a parameter
+    r = V.judge_order(U, U.claims[2])
+    assert r.verdict == "VERIFIED" and r.detail.endswith("; assumes: " + LINE + "h"), (r.verdict, r.detail)
 
 
 def test_no_crash_truncation_smooth_data():
@@ -118,12 +130,6 @@ def test_no_crash_rh_speed():
 # reach u = 0. The line may restrict what the claim does not quantify over (dt/dx, a parameter, a domain the spec
 # declares); a denominator in a state variable under a for-all-states claim leaves the claim undecided.
 
-NOT_DECIDED = "the spec divides by {d}, a state variable the claim's data reach; the claim as stated is not decided"
-
-
-@pytest.mark.xfail(strict=True, reason="advection, numerical flux times uL/uL: converges_order_p and every exact row "
-                   "are VERIFIED with the line 'every denominator the spec writes is non-zero: ... uL'; the claims "
-                   "quantify over all states or all smooth data, which reach uL = 0")
 @pytest.mark.parametrize("rel", ("schemes/advection-lax-friedrichs.json", "schemes/advection-lax-wendroff.json"))
 def test_a_verdict_does_not_shrink_the_claims_quantifier(rel):
     from physverify import schemes
@@ -143,9 +149,75 @@ def test_a_verdict_does_not_shrink_the_claims_quantifier(rel):
     assert "[UNKNOWN] (converges_order_p)" in schemes.render(spec, rep)
 
 
-@pytest.mark.xfail(strict=True, reason="an update map whose step is written p_new*(q/q): update_conserves_order_p "
-                   "is VERIFIED with '; assumes: every denominator the spec writes is non-zero: q'; q is a state "
-                   "and the claim is about every state of the domain, which does not exclude q = 0")
+def test_the_quantifier_table_covers_the_exact_checks():
+    """`schemes.QUANTIFIES` says of every exact check of the trusted table what it quantifies over, and of no
+    other name. The checks that look for one witness never answer VERIFIED on a committed scheme spec."""
+    from pathlib import Path
+    from physverify import schemes
+    C = schemes.claims
+    assert set(schemes.QUANTIFIES) == {c for c, g in C.GUARANTEE.items() if g == C.EXACT}
+    assert set(schemes.PROVES_ITS_DENOMINATORS) <= set(schemes.QUANTIFIES)
+    assert {k for k, _ in schemes.QUANTIFIES.values()} == {schemes.FOR_ALL, schemes.ONE, schemes.LISTED,
+                                                           schemes.WHERE_DEFINED}
+    # the one claim kind whose own reading leaves out the states where a denominator is 0
+    from physverify import claimkinds
+    own = [k for k, (kind, _) in schemes.QUANTIFIES.items() if kind == schemes.WHERE_DEFINED]
+    assert own == ["stated_identity"] and "with every denominator non-zero" in str(claimkinds.KINDS["stated_identity"])
+    one = {c for c, (k, _) in schemes.QUANTIFIES.items() if k == schemes.ONE}
+    src = "".join(p.read_text() for p in (Path(schemes.__file__).parent).glob("*.py"))
+    for c in one:                       # no `result("<check>", VERIFIED` anywhere in the checkers
+        assert not re.search(r'result\(\s*"' + c + r'",\s*VERIFIED', src), c
+
+
+def test_what_counts_as_a_state_variable():
+    """`schemes.reached`: the written denominators a for-all claim cannot assume away. dt/dx (lam, nu), a named
+    constant of the spec, the depth of shallow water (its domain says h > 0) and the Fourier variable of a
+    stated amplification factor are not states; a stencil value, a sum (also a sum of parameters: only a
+    monomial is known to be non-zero) and an unknown symbol are."""
+    from physverify import schemes
+    assert schemes.reached(_json("schemes/advection-lax-friedrichs.json")) == []                     # 2 * lam
+    assert schemes.reached(_json(SHALLOW)) == []                                                     # h, hL, hR
+    assert schemes.reached(_json("schemes/identity/amplification-upwind.json")) == []                # z
+    assert schemes.reached(_json("schemes/identity/viscosity-lax-friedrichs.json")) == []            # 2 * lam, lam
+    assert schemes.reached(probed(BURGERS, FLUX, plus("1/(lam*uR)"))) == ["lam * uR"]
+    assert schemes.reached(probed(BURGERS, FLUX, plus("1/(1 - lam)"))) == ["1 - lam"]
+    assert schemes.reached(probed(BURGERS, FLUX, plus("1/z"))) == ["z"]                   # no amplification form here
+    assert schemes.reached(probed(SHALLOW, FLUX + (0,), times("(hR - hL)/(hR - hL)"))) == ["hR - hL"]
+    assert schemes.reached(probed(SHALLOW, FLUX + (0,), times("mL/mL"))) == ["mL"]
+    spec = probed("schemes/advection-upwind.json", FLUX, times("a/a"))                    # a is in params: a number
+    assert schemes.partial_domain(spec) == ([], [])
+
+
+def test_a_stated_identity_is_a_claim_about_the_states_where_it_is_defined():
+    """The reading of `stated_identity` is "for all states in the stated domain with every denominator non-zero":
+    the claim's own quantifier leaves out the zeros of a denominator, so the rule has nothing to take from it.
+    The Lax-Friedrichs viscosity coefficient written Q*(uL/uL) is VERIFIED with the line naming uL; the other
+    exact rows of the same report, which are about every state, are not."""
+    from physverify import schemes
+    spec = _json("schemes/identity/viscosity-lax-friedrichs.json")
+    rep = schemes.check(_set(spec, Z.IDENT + ("Q",), f"({spec['claims']['stated_identity']['Q']})*(uL/uL)"))
+    row = _row(rep, "stated_identity")
+    assert row["status"] == "VERIFIED" and _line(row["assumptions"]).endswith("uL")
+    assert {v["claim"]: v["verdict"] for v in rep["claims"]} == {"stated_identity": "VERIFIED"}
+    assert _row(rep, "consistency")["status"] == _row(rep, "conservation")["status"] == "UNKNOWN"
+
+
+def test_a_declared_domain_or_a_parameter_keeps_the_verdict():
+    """What the assumption line may still restrict. Shallow water divides by h, and its domain says h > 0: the
+    exact rows stay VERIFIED with the line. So does Lax-Friedrichs, which divides by 2*lam. A denominator in
+    the momentum, which the domain does not bound away from 0, leaves the for-all rows undecided."""
+    from physverify import schemes
+    rep = schemes.check(probed(SHALLOW, FLUX + (0,), plus("0")))
+    ok = {r["check"] for r in rep["checks"] if r["status"] == "VERIFIED"}
+    assert ok >= {"hyperbolicity", "consistency", "conservation", "depth_positivity_exact"}
+    assert all(_line(r["assumptions"]) for r in rep["checks"] if r["status"] == "VERIFIED")
+    rep = schemes.check(probed(SHALLOW, FLUX + (0,), times("mL/mL")))
+    assert not [r["check"] for r in rep["checks"] if r["status"] == "VERIFIED"]
+    assert _row(rep, "conservation")["detail"].startswith(NOT_DECIDED.format(d="mL") + ". What holds: ")
+    rep = schemes.check(probed("schemes/advection-lax-friedrichs.json", FLUX, plus("0")))
+    assert {r["check"] for r in rep["checks"] if r["status"] == "VERIFIED"} >= {"consistency", "truncation_order", "von_neumann"}
+
+
 def test_an_order_verdict_does_not_shrink_the_claims_quantifier_update_map():
     from physverify import variational as V
     spec = _json(UPDATE_MAP)
@@ -172,6 +244,15 @@ PROBES = {
 }
 PARTNER = {"uL": "uR", "u0": "up1", "hL": "hR", "v0": "v1", "x_0": "x_1", "q": "p"}
 EXACT_DECIDED = ("VERIFIED", "REFUTED", "INCONSISTENT")
+# The case variables that are no state: dt/dx (lam, nu = a*lam) and the depth of shallow water, which the stated
+# domain keeps positive. A probe whose D is a monomial in one of them and in c (dt/dx, or the step h) is non-zero
+# on everything a claim quantifies over, so VERIFIED with the line is allowed there. In every other cell D is 0 at
+# a state the claims reach (a sum counts: only a monomial is known to be non-zero), and no result may be VERIFIED.
+NOT_A_STATE = ("lam", "nu", "h", "hL")
+MONOMIAL = ("single variable", "parameter times state", "single variable, negative power")
+# A stated identity is, as its claim kind is read, a statement about the states where every denominator is
+# non-zero: VERIFIED with the line is that claim, whatever the denominator.
+OWN_QUANTIFIER = ("stated_identity", "claim stated_identity")
 STUDY_DECIDED = ("REFUTED_EMPIRICALLY", "NOT_REFUTED", "SUSPICIOUS")
 SMALL = (100, 200)        # grids of the Riemann studies here: the policy is about what a study does, not its resolution
 # Results that need no assumption line. The limiter-class check proves every denominator of a bound positive on
@@ -260,13 +341,16 @@ def answer(case, expr: str | None = None) -> dict:
     return {k: v for k, v in out.items() if case[0] is not Z.order or k not in case[4]}
 
 
-def faults(out: dict, d: str | None = None) -> dict:
+def faults(out: dict, d: str | None = None, reaches: bool = False) -> dict:
     """The answers the policy forbids. P1: an exact verdict without the assumption line, or with a line that
-    does not name the probe's denominator `d`. P2: a study verdict whose own detail shows a NaN or an infinity."""
+    does not name the probe's denominator `d`. P2: a study verdict whose own detail shows a NaN or an infinity.
+    The quantifier rule, when the probe's denominator is 0 at a state the claims reach (`reaches`): VERIFIED."""
     bad = {}
     for k, (verdict, line, detail) in out.items():
         if verdict in EXACT_DECIDED and k not in PROVEN_NONZERO:
-            if line is None:
+            if reaches and verdict == "VERIFIED" and k not in OWN_QUANTIFIER:
+                bad[k] = f"VERIFIED although the spec divides by {d}, which is 0 at states the claim quantifies over"
+            elif line is None:
                 bad[k] = f"{verdict} without the assumption line"
             elif d is not None and d not in line[len(LINE):].split(", "):
                 bad[k] = f"{verdict} with a line that does not name {d}: {line}"
@@ -284,6 +368,11 @@ def written(case, probe: str) -> str:
     return d
 
 
+def reaches(case, probe: str) -> bool:
+    """Is the probe's denominator 0 at a state the case's claims quantify over? (See NOT_A_STATE.)"""
+    return not (case[3] in NOT_A_STATE and probe in MONOMIAL)
+
+
 # The test asks each of the 48 fields once. The second way of asking the 36 scheme specs ("/ exact checks alone",
 # which in the neighbouring file goes around the question `schemes.undefined`) is the same call here without the
 # grid studies; the printed table has it, the test does not repeat it.
@@ -294,7 +383,8 @@ WEAKER = (("REFUTED_EMPIRICALLY", "REFUTED"), ("NOT_REFUTED", "VERIFIED"))      
 @pytest.mark.parametrize("name", FIELDS)
 def test_partial_domain_table(name):
     """No exception (P3); no exact verdict without the line naming the probe's denominator (P1); no study
-    verdict from a number that is not finite (P2). With the factor D/D the answer is never one the base does not
+    verdict from a number that is not finite (P2); no VERIFIED in a cell whose denominator is 0 at a state the
+    claims quantify over (the quantifier rule; `reaches`). With the factor D/D the answer is never one the base does not
     get: a removable singularity can make a result UNKNOWN, or leave a named claim with its empirical evidence
     only when the exact row is no longer counted (WEAKER), it cannot change VERIFIED into REFUTED or back.
     The trajectory is asked with the first probe only (an interval replay of ten days takes 10 s; its verdict
@@ -307,7 +397,7 @@ def test_partial_domain_table(name):
         if case[0] is Z.trajectory and probe != "sum of states":
             continue
         out = answer(case, expr)
-        got = faults(out, written(case, probe))
+        got = faults(out, written(case, probe), reaches(case, probe))
         if ctx == "*":
             got.update({k: f"{v[0]}, but the base has {base[k][0]}" for k, v in out.items()
                         if k in base and v[0] in EXACT_DECIDED + STUDY_DECIDED
@@ -537,7 +627,8 @@ def table(names=None):
         for probe, ctx, expr in variants(case):
             try:
                 out = answer(case, expr)
-                got = short(out) + "".join(f"\n      FAULT {k}: {v}" for k, v in faults(out).items())
+                got = short(out) + "".join(f"\n      FAULT {k}: {v}" for k, v in
+                                           faults(out, written(case, probe), reaches(case, probe)).items())
             except Exception as ex:                                  # noqa: BLE001 (the table shows crashes)
                 got = f"CRASH {type(ex).__name__}: {str(ex)[:100]}"
             lines.append(f"  {'base + 1/D' if ctx == '+' else 'base*(D/D)':<10} D = {probe:<32} -> {got}")

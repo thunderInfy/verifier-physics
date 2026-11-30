@@ -47,7 +47,7 @@ from pathlib import Path
 from typing import ClassVar
 
 from . import claimkinds, units
-from .defined import denominators, why_undefined
+from .defined import as_written, denominator_nodes, monomial_in, not_decided, why_undefined
 from .derivation import REFUTED, UNKNOWN, VERIFIED, Result, find_witness, lean_point
 from .expr import E, diff, lit, parse, simplify, substitute, to_lean, var, variables
 from .theory import Malformed
@@ -513,15 +513,33 @@ def order_verdict(c: VClaim, coeffs: dict[int, list[Poly]], labels: list[str], w
     return VERIFIED, f"{EXACT_PY}: {what} has vanishing coefficients below h^{top}{tail}"
 
 
-def on_the_domain(exprs) -> str:
-    """The assumption an exact order verdict carries when the expressions it read divide by something that is
-    not a non-zero constant (the step h, a mass, a coordinate): '; assumes: every denominator the spec writes
-    is non-zero: h, q', or '' when they divide by constants only. `to_poly` inverts a monomial and cancels it
-    (h/h = 1, q/q = 1), so the verdict is about the states and parameters where the expressions, as written,
-    have a value. A refuting point has every variable non-zero (`_nonzero_point`), and a monomial is the only
-    denominator `to_poly` accepts, so the point lies where they all do."""
-    dens = list(dict.fromkeys(d for e in exprs if e is not None for d in denominators(e)))
-    return f"; assumes: every denominator the spec writes is non-zero: {', '.join(dens)}" if dens else ""
+def on_the_domain(I, verdict: str, detail: str, exprs) -> tuple[str, str]:
+    """An exact order verdict and its detail, given what the expressions it read divide by (`exprs`: L_d and L,
+    or the composed step and the claim's quantity). `to_poly` inverts a monomial and cancels it (h/h = 1,
+    q/q = 1), so the verdict was reached for the states and parameters where the expressions, as written, have
+    a value.
+
+    They divide by constants only: unchanged. Otherwise the detail ends '; assumes: every denominator the spec
+    writes is non-zero: h, m'. That line may restrict what the claim does not quantify over: the step h and
+    the parameters (the declared symbols that are not coordinates). An order claim is about every state of the
+    domain, so when a denominator is not a monomial in h, the parameters and the states a domain atom keeps
+    away from 0 (`x > 0`, `x < 0`, `x != 0`), a verdict that would be VERIFIED is UNKNOWN: the line would
+    shrink the claim's own quantifier. What was found is kept in the detail (`defined.not_decided`). REFUTED
+    stands: a refuting point has every variable non-zero (`_nonzero_point`), and a monomial is the only
+    denominator `to_poly` accepts, so the point lies where they all are non-zero."""
+    nodes: dict = {}
+    for e in exprs:
+        for d in denominator_nodes(e) if e is not None else ():
+            nodes.setdefault(as_written(d), d)
+    if not nodes or verdict not in (VERIFIED, REFUTED):
+        return verdict, detail
+    outside = (set(I.declared) - set(I.coords)) | {"pi"}
+    zero = lambda e: e.kind == "lit" and e.q == 0
+    outside |= {x.name for _, a, b in I.domain for x, y in ((a, b), (b, a)) if x.kind == "var" and zero(y)}
+    states = [text for text, d in nodes.items() if not monomial_in(d, outside)]
+    if verdict == VERIFIED and states:
+        return UNKNOWN, not_decided(states, detail)
+    return verdict, detail + f"; assumes: every denominator the spec writes is non-zero: {', '.join(nodes)}"
 
 
 def judge_order(I: Integrator, c: VClaim) -> Result:
@@ -537,7 +555,7 @@ def judge_order(I: Integrator, c: VClaim) -> Result:
         return res
     res.verdict, res.detail = order_verdict(c, coeffs, I.coords,
                                             "(1/h)·DEL + EL with q_j = q(t + (j-1)h)")
-    res.detail += on_the_domain([I.ld, I.lagrangian])
+    res.verdict, res.detail = on_the_domain(I, res.verdict, res.detail, [I.ld, I.lagrangian])
     res.seconds = time.monotonic() - t0
     return res
 
@@ -762,7 +780,7 @@ def judge_update_order(U: UpdateMap, c: VClaim) -> Result:
             res.detail = "outside v1: J(Φ(z)) − J(z) has negative powers of h"
         else:
             res.verdict, res.detail = order_verdict(c, coeffs, ["J"], "J(Φ(z)) − J(z)", lowest=1)
-            res.detail += on_the_domain([*U.phi, c.quantity])
+            res.verdict, res.detail = on_the_domain(U, res.verdict, res.detail, [*U.phi, c.quantity])
     res.seconds = time.monotonic() - t0
     return res
 

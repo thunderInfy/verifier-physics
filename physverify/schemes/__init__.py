@@ -13,7 +13,12 @@ naming the field and the subexpression) and UNKNOWN for every named claim (`unde
 A spec that writes a denominator which is 0 at SOME states (1/uR, m^2/h, (uL - uR)/(2*lam)) is judged on the
 states where it is defined, and the report says so (`partial_domain`, below): every exact VERIFIED or
 REFUTED row carries the assumption "every denominator the spec writes is non-zero: ..." with the
-denominators named, and so does every named claim decided by such a row. A REFUTED row whose witness is
+denominators named, and so does every named claim decided by such a row. That line may restrict what the
+claim does not quantify over: dt/dx, a parameter, a domain the spec declares (h > 0). It may not shrink the
+claim's own quantifier: when a denominator involves a state variable (`reached`) and the check is a statement
+about every state or all data (`QUANTIFIES`), a row that would be VERIFIED is UNKNOWN, and so is a named claim
+that would be VERIFIED by it; what was established where the denominators are non-zero is printed in the
+detail as a finding. A REFUTED row whose witness is
 not known to lie where the denominators are non-zero is reported UNKNOWN. The grid studies stop at a state
 where a written denominator is 0 and answer UNKNOWN (`convergence.UndefinedState`). `check` raises on no
 spec whose expressions parse: a checker that leaves the polynomial fragment late (`poly.Undecided`) or
@@ -27,7 +32,7 @@ import re
 from fractions import Fraction
 from pathlib import Path
 
-from ..defined import _nf, as_written, denominator_nodes, why_undefined
+from ..defined import as_written, denominator_nodes, monomial_in, not_decided, why_undefined
 from ..expr import lit, parse, substitute
 from . import checks, claims, convergence, entropy, fixedjump, identity, limiters, linear, shock, shockspeed, ssp, systems
 from . import harten_class, ssp_class
@@ -99,6 +104,56 @@ PROVES_ITS_DENOMINATORS = ("limiter_class",)
 # with every variable non-zero (checks._points, systems._points), where a monomial, the only denominator its
 # normal form accepts, is non-zero.
 WITNESS_WHERE_DEFINED = ("stated_identity", "consistency")
+
+# What each exact check quantifies over, from its definition: check -> (kind, in words). A VERIFIED row of a
+# FOR_ALL check says something about every state (or all data, or every member of a class); with a written
+# denominator that is 0 at some of them (`reached`) it is established only on the rest, and the row is UNKNOWN.
+# ONE: the check looks for one witness and never answers VERIFIED. LISTED: the check compares numbers the spec
+# lists; no state is quantified over, so the assumption line is all it needs. WHERE_DEFINED: the claim itself,
+# as its kind is read (claimkinds: "for all states ... in the stated domain with every denominator non-zero"),
+# quantifies only over the states where the expressions have a value, so VERIFIED with the line is the claim as
+# stated. A check that is not in the table is treated as FOR_ALL. The empirical studies are not here: they never
+# answer VERIFIED.
+FOR_ALL, ONE, LISTED, WHERE_DEFINED = "for all", "one witness", "listed numbers", "for all, where defined"
+_WITNESS = (ONE, "one explicit witness (REFUTED or nothing; never VERIFIED)")
+QUANTIFIES = {
+    "consistency": (FOR_ALL, "every state u (every state of the stated domain, for a system)"),
+    "conservation": (FOR_ALL, "every periodic state"),
+    "positivity": (FOR_ALL, "every state (the update is the linear one at every state), every nu in the claimed range"),
+    "entropy_stability": (FOR_ALL, "every pair of states (uL, uR)"),
+    "monotonicity": (FOR_ALL, "every stencil state within the CFL bound"),
+    "steady_nonentropy_step": _WITNESS,
+    "steady_nonentropy_step_semidiscrete": _WITNESS,
+    "truncation_order": (FOR_ALL, "every smooth solution"),
+    "von_neumann": (FOR_ALL, "every grid function (the update is the linear one at every state), every theta, "
+                    "every nu in the claimed range"),
+    "von_neumann_small_cfl": (FOR_ALL, "every grid function, every theta, every nu in (0, nu0]"),
+    "lax_richtmyer_scope": (FOR_ALL, "every state (the update is linear with constant coefficients), and the "
+                            "spec's own study"),
+    "hyperbolicity": (FOR_ALL, "every state of the stated domain"),
+    "depth_positivity_exact": (FOR_ALL, "every positive stencil state within the CFL bound"),
+    "tvd_harten": (FOR_ALL, "every state, every nu in the claimed range"),
+    "tv_increase": _WITNESS,
+    "truncation_branches": (FOR_ALL, "every stencil sampled from smooth data"),
+    "truncation_smooth_data": _WITNESS,
+    "max_principle_violation": _WITNESS,
+    "tvd_linear": (FOR_ALL, "every grid function, every nu in the claimed range"),
+    "max_principle_linear": (FOR_ALL, "every grid function, every nu in the claimed range"),
+    "flux_lipschitz": (FOR_ALL, "every state"),
+    "shock_scope_monotone": (FOR_ALL, "every state between uR and uL of each shock case the spec lists"),
+    "shock_scope_tvd": (LISTED, "the dt/dx of the shock cases the spec lists"),
+    "stationary_rh_violation": _WITNESS,
+    "stationary_shock_rh_violation": _WITNESS,
+    "stated_identity": (WHERE_DEFINED, "every state (and lam, nu, theta) in the stated domain at which every "
+                        "denominator is non-zero"),
+    "ssp": (FOR_ALL, "every state, every nu in [0, cfl]"),
+    "ssp_linear": (FOR_ALL, "every grid function, every nu in [0, cfl]"),
+    "ssp_violation": _WITNESS,
+    "ssp_class": (FOR_ALL, "every method of the class, every convex set and forward-Euler operator"),
+    "ssp_coefficient": (LISTED, "nothing: a relation between numbers computed from the stated tableau"),
+    "monotone_class": (FOR_ALL, "every flux of the class, every state"),
+    "limiter_class": (FOR_ALL, "every limiter of the class, every state (PROVES_ITS_DENOMINATORS: no rule needed)"),
+}
 _AT_ZERO_CFL = re.compile(r"\b(?:nu|lam) = 0(?![\d./])")           # a witness printed 'at nu = 0' or 'lam = 0'
 
 
@@ -109,36 +164,60 @@ def partial_domain(spec: dict) -> tuple[list[str], list[str]]:
     that is said in `_on_the_domain`) and, for a system, the variables its domain declares positive (h, g and
     their stencil copies; the system searches draw them positive). Anything else (a state variable, a sum,
     something outside the fragment of `defined`) is on it."""
+    nodes = _denominators(spec)
+    safe = {"lam", "pi"} | _declared_positive(spec)
+    return list(nodes), [text for text, d in nodes.items() if not monomial_in(d, safe)]
+
+
+def _denominators(spec: dict) -> dict:
+    """as written -> node, for every denominator of the spec that is not a non-zero constant."""
     nodes: dict = {}
     for _, e in expressions(spec):
         for d in denominator_nodes(e):
             nodes.setdefault(as_written(d), d)
-    safe = {"lam", "pi"}
+    return nodes
+
+
+def _declared_positive(spec: dict) -> set:
+    """The variables a system's stated domain declares positive, with their stencil copies."""
     if "pde" in spec and systems.is_system(spec):            # a class-only spec has no pde block
         try:
-            safe |= systems.read(spec)["positive"] | set(spec["pde"].get("domain", {}))
+            return systems.read(spec)["positive"] | set(spec["pde"].get("domain", {}))
         except Exception:                                # noqa: BLE001 (a spec the system reader rejects)
             pass
-    risky = []
-    for text, d in nodes.items():
-        try:
-            nf = _nf(d, {})
-        except Exception:                                # noqa: BLE001
-            nf = None
-        if not (nf and len(nf[0]) == 1 and all(v in safe for m in nf[0] for v, _ in m)):
-            risky.append(text)
-    return list(nodes), risky
+    return set()
 
 
-def _on_the_domain(spec: dict, rows: list[dict]) -> list[dict]:
-    """P1 of the partial-domain policy, applied to the finished rows (see the module docstring)."""
+def reached(spec: dict) -> list[str]:
+    """The written denominators that are 0 at a state a for-all claim quantifies over: all of them except a
+    monomial in what no claim here quantifies over as a state. That is dt/dx (lam, and nu = a*lam), a constant
+    the spec names in `params`, a variable the stated domain of a system declares positive, and, in a stated
+    amplification factor, the Fourier variable z = e^{i theta} (the identity is one of Laurent polynomials in
+    z; |z| = 1). Everything else counts as a state variable: a stencil value, a sum, a symbol we do not know,
+    something outside the fragment of `defined`."""
+    outside = {"lam", "nu", "pi"} | set(spec.get("params", {})) | _declared_positive(spec)
+    block = spec.get("claims", {}).get("stated_identity")
+    if isinstance(block, dict) and block.get("form") == "amplification":
+        outside.add("z")
+    return [text for text, d in _denominators(spec).items() if not monomial_in(d, outside)]
+
+
+def _on_the_domain(spec: dict, rows: list[dict], narrow: bool = False) -> list[dict]:
+    """P1 of the partial-domain policy, applied to the finished rows (see the module docstring). With `narrow`
+    the quantifier rule is left out: the rows as they hold where every denominator is non-zero, which `check`
+    uses only to say, in a claim's detail, what was established."""
     dens, risky = partial_domain(spec)
     if not dens:
         return rows
+    states = [] if narrow else reached(spec)
     out = []
     for r in rows:
         if r["status"] not in (checks.VERIFIED, checks.REFUTED) or r["check"] in PROVES_ITS_DENOMINATORS:
             out.append(r)
+            continue
+        if r["status"] == checks.VERIFIED and states and QUANTIFIES.get(r["check"], (FOR_ALL,))[0] == FOR_ALL:
+            out.append(checks.result(r["check"], checks.UNKNOWN, r["claim"], not_decided(states, r["detail"]),
+                                     r["witness"], r["assumptions"]))
             continue
         at_risk = risky
         if r["status"] == checks.REFUTED and not risky and _AT_ZERO_CFL.search(r["detail"]):
@@ -191,8 +270,18 @@ def check(spec: dict, shock_grids=shock.GRIDS, rarefaction_grids=entropy.GRIDS, 
                             "; ".join(why))
         return {"checks": [row], "claims": [{**v, "detail": "not judged: " + row["detail"]}
                                             for v in claims.judge(names, [row])]}
-    out = _on_the_domain(spec, _rows(spec, names, shock_grids, rarefaction_grids, riemann_grids))
-    return {"checks": out, "claims": claims.judge(names, out)}
+    raw = _rows(spec, names, shock_grids, rarefaction_grids, riemann_grids)
+    out = _on_the_domain(spec, raw)
+    verdicts = claims.judge(names, out)
+    if any(a["status"] != b["status"] for a, b in zip(raw, out)):
+        # a claim that would be VERIFIED where every denominator is non-zero, and is not: the reason, and the
+        # narrower statement as a finding
+        for v, n in zip(verdicts, claims.judge(names, _on_the_domain(spec, raw, narrow=True))):
+            if n["verdict"] == claims.VERIFIED != v["verdict"]:
+                by = claims.rests_on(v["claim"], n["decided_by"])
+                v["detail"] = not_decided(reached(spec), f"this claim (by {', '.join(by)}: see the "
+                                          f"row{'s' if len(by) > 1 else ''} below)")
+    return {"checks": out, "claims": verdicts}
 
 
 def _rows(spec: dict, names, shock_grids, rarefaction_grids, riemann_grids) -> list[dict]:
