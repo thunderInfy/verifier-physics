@@ -153,7 +153,9 @@ Manifests and hashes:
 11. a file of `reader_files`, the brief, a file of `frozen_files` or the items file does not have its recorded
     sha256, or `hashes_in` has no block or no line for it;
 12. a readings file's sha256 is in the VOID list, or the file lies in a `void` directory: it is never scored. The
-    same for a bundle.
+    same for a bundle. A replacement reader delivers to the same path (section 11, point f): move the void file
+    (and its manifest) to `benchmark/later_readings/void/` in one commit and add the replacement in a LATER
+    commit. In a single commit git records an edit of the path, and refusal 3 applies.
 
 Content:
 

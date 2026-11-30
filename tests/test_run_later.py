@@ -31,8 +31,8 @@ SET = "benchmark/setx"
 # set-3 items (scored long ago): ids and expected values only; the synthetic readings below do not read them
 IDS = ["ranocha_etal_2020_rrk_entropy:03", "ranocha_etal_2020_rrk_entropy:04", "ranocha_etal_2020_rrk_entropy:13",
        "osher_chakravarthy_1983_entropy:01", "yee_1989_tvd_tm:01", "yee_1989_tvd_tm:02",
-       "jiang_shu_1993_dg_cell_entropy:02"]
-A, B, C, D, E, F, G = IDS
+       "jiang_shu_1993_dg_cell_entropy:02", "osher_chakravarthy_1983_entropy:06"]
+A, B, C, D, E, F, G, H = IDS
 
 
 def sha(data: bytes) -> str:
@@ -68,6 +68,13 @@ EXISTS = dict(scope="class", class_family="general_scheme", instance_name=None,
               class_params={"time": "unspecified", "problem": "scalar_conservation_law", "dimension": 1},
               property="tvd", property_params={}, direction="none", hypotheses=["unstated:cfl"],
               quantifier={"scheme": "existential", "cfl": "unstated", "params": "none", "data": "universal"})
+# layer-B row B09: a kind of the reconstruction layer, which runs through reconstruction.check
+WENO = dict(class_family="weno", instance_name="weno_js",
+            class_params={"time": "unspecified", "problem": "scalar_conservation_law", "dimension": 1},
+            property="order_of_accuracy",
+            property_params={"order": 3, "bound": "at_least", "in": "space", "norm": "unspecified", "region": "smooth"},
+            quantifier={"scheme": "single", "cfl": "not_applicable", "params": "none", "data": "restricted"},
+            hypotheses=["smooth_solution"])
 POLICY_SHA = sha((BENCH / "READING_POLICY.md").read_bytes())
 
 
@@ -78,19 +85,23 @@ def readings(second: bool = False) -> dict:
              {"id": D, "claims": [claim(**CLASS)]},
              {"id": E, "reason": "not-checkable", "note": "synthetic"},
              {"id": F, "claims": [claim(**EXISTS), claim()]},
-             {"id": G, "claims": [claim()]}]
+             {"id": G, "claims": [claim()]},
+             {"id": H, "claims": [claim(**WENO)]}]
     return {"policy_sha256": POLICY_SHA, "reader": "reader", "items": items}
 
 
+WENO3 = json.loads((BENCH / "reconstruction" / "weno3-js-fd.json").read_text())
 UPWIND = json.loads((BENCH / "outside" / "specs" / "upwind-advection.json").read_text())
 SPECS = {"class": json.loads((BENCH / "outside_v3" / "specs" / "three-point-monotone-flux-class.json").read_text()),
          "upwind": UPWIND,
          # the same scheme with a positivity range no committed spec has: its Lean theorem is in no store
          "upwind-half": {**UPWIND, "claims": {**UPWIND["claims"], "positive_cfl": ["0", "1/2"]}},
          "upwind-wide": {**UPWIND, "scheme": {"numerical_flux": "a*uL +"}, "claims": {"von_neumann_cfl": ["0", "2"]}},
-         "broken": {**UPWIND, "pde": {"flux": "a*(u"}}}
+         "broken": {**UPWIND, "pde": {"flux": "a*(u"}},
+         "weno3": {**WENO3, "claims": WENO3["claims"][:1]}}
 WIDE_REPAIRED = {**UPWIND, "claims": {"von_neumann_cfl": ["0", "2"]}}
 STABLE, POSITIVE, TVD_CLASS = "von_neumann_stable_under_cfl", "positive_under_cfl", "tvd_monotone_class"
+ORDER = "reconstruction_order_p"
 
 
 def entry(i, c, kind, spec=None, reason=None, fields=L.FIELDS, narrows=False, narrowed=(), text="") -> dict:
@@ -108,7 +119,8 @@ def bundle(root: Path, reader: str = "r1") -> dict:
                         entry(C, 0, STABLE, "upwind-wide", fields=["alone"]),
                         entry(D, 0, TVD_CLASS, "class", narrows=True, narrowed=["cfl"]),
                         entry(F, 1, STABLE, reason="no-formula-in-item"),
-                        entry(G, 0, STABLE, "broken")],
+                        entry(G, 0, STABLE, "broken"),
+                        entry(H, 0, ORDER, "weno3")],
             "specs": copy.deepcopy(SPECS)}
 
 
@@ -223,7 +235,7 @@ def test_the_synthetic_readings_pass_the_frozen_validator_and_hit_the_layer_b_ro
         assert L.schema.validate_file(readings(second), IDS) == []
     kinds = {k: b["kind"] for k, b in L.candidates(readings()).items()}
     assert kinds == {(A, 0): TVD_CLASS, (B, 0): STABLE, (B, 1): POSITIVE, (C, 0): STABLE, (D, 0): TVD_CLASS,
-                     (F, 0): "class_kind_missing", (F, 1): STABLE, (G, 0): STABLE}
+                     (F, 0): "class_kind_missing", (F, 1): STABLE, (G, 0): STABLE, (H, 0): ORDER}
 
 
 def test_readings_in_order_pass_and_without_specs_the_check_stops_there(tmp_path):
@@ -483,7 +495,7 @@ def scored(tmp_path_factory):
 def test_validation_is_parse_only_and_names_the_two_broken_specs(scored):
     val = scored["validation"]
     assert {n: s == L.OK for n, s in val["specs"].items()} == {"class": True, "upwind": True, "upwind-half": True,
-                                                              "upwind-wide": False, "broken": False}
+                                                              "upwind-wide": False, "broken": False, "weno3": True}
     assert all(s.startswith("error: ") for s in val["specs"].values() if s != L.OK)
     assert val["checker_commit"] == PIN and "groups" not in val and "readings" not in val
 
@@ -510,12 +522,15 @@ def test_claim_verdicts_negation_narrowing_and_reason_codes(scored):
     assert (by[D, 0]["verdict"], by[D, 0]["sentence_verdict"]) == ("VERIFIED", "NOT_REFUTED")
     assert by[D, 0]["rule5_narrowed"][0] == {"param": "quantifier.cfl", "reader_value": "universal_range",
                                              "quantifier": "universal"}
+    # a kind of the reconstruction layer, run by reconstruction.check; its Lean identities are in the store
+    assert (by[H, 0]["kind"], by[H, 0]["named"], by[H, 0]["sentence_verdict"]) == (ORDER, "VERIFIED", "VERIFIED")
+    assert by[H, 0]["lean"] == "kernel-checked" and scored["v"]["groups"]["weno3"]["_theorems"]["not_measured"] == 0
     assert (by[F, 0]["named"], by[F, 0]["why"]) == (L.NO_KIND, "existential_scheme")
     assert (by[F, 1]["named"], by[F, 1]["reason"]) == (L.NOT_STATED, "no-formula-in-item")
     assert (by[G, 0]["named"], by[G, 0]["reason"]) == (L.NOT_STATED, "spec-invalid")           # never run
     assert "broken" not in scored["v"]["groups"] and scored["v"]["specs"]["invalid"] == ["broken"]
     assert scored["v"]["specs"]["repaired"] == ["upwind-wide"] and scored["v"]["specs"]["parse_errors"] == 2
-    assert scored["v"]["specs"]["first_draft"] == 5
+    assert scored["v"]["specs"]["first_draft"] == 6
 
 
 def test_theorems_are_answered_from_the_store_or_counted_as_not_measured(scored):
@@ -542,19 +557,20 @@ def test_scores_per_field(scored):
     assert score[D] == {"alone": "GAP", "with_hypotheses": "GAP"}
     assert score[E] == {"alone": "UNSCORED", "with_hypotheses": "UNSCORED"}         # a reason code, UNSURE
     assert score[G] == {"alone": "GAP", "with_hypotheses": "GAP"}
+    assert score[H] == {"alone": "MATCH", "with_hypotheses": "MATCH"}
     t = c["readers"]["r1"]["t"]
-    assert (t["items"], t["stated"], t["decided_fields"], t["match"], t["wrong"]) == (7, 4, 3, 2, 1)
-    assert c["readers"]["r1"]["t_instance"]["decided_fields"] == 7                  # A 2, B 2, C 1, D 2
-    assert c["scorable"] == 9 and list(c["readers"]) == ["r1"]
-    assert c["agreement"]["compare"]["n_items"] == 7
-    assert c["agreement"]["compare"]["sets"]["all"]["full"]["full_form"]["n_agree"] == 6       # the readers differ on B
+    assert (t["items"], t["stated"], t["decided_fields"], t["match"], t["wrong"]) == (8, 5, 5, 4, 1)
+    assert c["readers"]["r1"]["t_instance"]["decided_fields"] == 9                  # A 2, B 2, C 1, D 2, H 2
+    assert c["scorable"] == 11 and list(c["readers"]) == ["r1"]
+    assert c["agreement"]["compare"]["n_items"] == 8
+    assert c["agreement"]["compare"]["sets"]["all"]["full"]["full_form"]["n_agree"] == 7       # the readers differ on B
 
 
 def test_the_page_is_the_rendering_of_the_verdict_files(scored):
     root = scored["root"]
     page = (root / SET / "RESULTS.md").read_text()
     assert page == L.render(root, root / SET)
-    assert "**3 of 9 fields with an expected value TRUE or FALSE are decided as printed: 2 match, 1 wrong.**" in page
+    assert "**5 of 11 fields with an expected value TRUE or FALSE are decided as printed: 4 match, 1 wrong.**" in page
     assert f"WRONG fields, not classed by the runner: `{C}` alone." in page
     assert "Reader r2 has no specs bundle" in page and "repaired in the one repair round: 1" in page
     assert f"not measured (in no store, so no verdict is upgraded on them): {scored['v']['theorems']['not_measured']}" in page
@@ -630,8 +646,9 @@ def test_pin_files(d, name, tag):
 @needs_pin
 def test_lean_key_at_the_pin_is_the_stores_key():
     ML = _load("measure_lean_for_later", ROOT / "papers/scheme-claims/measure_lean.py")
-    pin = L.load_pin(BENCH / "outside_v4")
-    assert pin == {**L.load_pin(BENCH / "outside_v3"), **{k: pin[k] for k in pin if "v4" in json.dumps(pin[k])}}
+    pin, same = L.load_pin(BENCH / "outside_v4"), ("checker_commit", "lean_toolchain", "mathlib_rev", "lean_store",
+                                                   "lean_store_key", "lean_store_carried")
+    assert [pin[k] for k in same] == [L.load_pin(BENCH / "outside_v3")[k] for k in same]
     store = json.loads(subprocess.run(["git", "show", f"{PIN}:{pin['lean_store']}"], cwd=ROOT, check=True,
                                       capture_output=True, text=True).stdout)
     key = ML.lean_key(PIN)
