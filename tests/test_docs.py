@@ -129,3 +129,25 @@ def test_ftcs_study_verdicts_at_both_step_ratios():
         verdicts = {v["claim"]: v["verdict"] for v in schemes.check(spec)["claims"]}
         assert verdicts["converges_order_p"] == study, (lam, T)
         assert verdicts["von_neumann_stable_under_cfl"] == verdicts["stable_for_small_cfl"] == "REFUTED"
+
+
+def test_mutation_hole_counts_are_the_survivor_file_s():
+    """The counts of blind spots typed in FAULTS.md, README.md and docs/benchmarks.md are those of
+    benchmark/mutation/survivors_posthoc.json: holes found, closed (a `closed_since`) and open."""
+    import json
+    readings = json.loads((ROOT / "benchmark" / "mutation" / "survivors_posthoc.json").read_text()).values()
+    holes = [r for r in readings if r["class"] == "hole"]
+    closed = sum("closed_since" in r for r in holes)
+    still_open = len(holes) - closed
+    assert all(("closed_since" in r) != ("open_because" in r) for r in holes)
+    flat = lambda name: " ".join((ROOT / name).read_text().split())
+    assert (f"The ten listed here are among {len(holes)} holes found in the survivors; {closed} are closed, "
+            f"{still_open} open") in flat("docs/FAULTS.md")
+    assert f"and {len(holes)} blind spots of the tests, where no test noticed a broken checker; {closed} are closed" \
+        in flat("README.md")
+    assert f"They found {len(holes)} blind spots of the tests" in flat("docs/benchmarks.md")
+    assert f"test noticed; {closed} closed since)" in flat("docs/benchmarks.md")
+    # the ten of the list: the counts written in its bullets
+    listed = flat("docs/FAULTS.md").split("## Blind spots of the tests")[1].split("Known open faults")[0]
+    words = {"one": 1, "two": 2}
+    assert sum(words[w] for w in re.findall(r"\b(one|two) (?:wrong|lost)\b", listed)) == 10

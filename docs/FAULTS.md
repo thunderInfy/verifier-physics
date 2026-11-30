@@ -27,8 +27,9 @@ the tool or the text said while the fault was there. Mutation-run findings are b
 ## Blind spots of the tests (no wrong verdict on main)
 
 A mutant (the checker, broken on purpose) gave a wrong or lost verdict (lost: none where main decides) and no
-test noticed. Main answered correctly; no checker code changed. Each was closed post hoc, by a test written
-after the survivor was read, by one automated session. 10 of 58 holes read, 57 closed (`benchmark/mutation/`).
+test noticed. Main answered correctly; no checker code changed. A hole is closed post hoc, by a test written
+after the survivor was read, by one automated session. The ten listed here are among 58 holes found in the
+survivors; 57 are closed, 1 open (`benchmark/mutation/survivors_posthoc.json`).
 
 - `ssp.py`, two wrong (`b279e70`): central flux with forward Euler unrefuted below CFL 1; a property judged by
   another's violation.
