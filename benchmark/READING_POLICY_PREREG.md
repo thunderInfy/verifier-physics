@@ -1287,4 +1287,31 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   added to the marked block of (c): the runner reads from that block only the files of the pin file (the reader's
   files, the briefs of the readers, the frozen files, the acceptance script and the items), and none of those
   changed.
+- 2026-11-30, before any reader was started. **A limit of the pin: a number with a very large exponent.** Found on
+  2026-11-30, before any spec writer exists. The parser of the pin (`physverify/expr.py` at `dbcf669`) reads a
+  number token exactly: a token with an exponent is handed whole to an exact rational. A numeric literal with a
+  very large exponent (the case met: a digit string, the letter e and an exponent of 13 digits) makes it compute an
+  exact power of ten that never finishes: no answer, no verdict. What follows is read from `benchmark/run_later.py`
+  on main and was not run; the input that hangs was not run by the session that wrote this line. Validation calls
+  the pin's parse with NO time limit: `parse_error` (called by `validate`, from `pin_validate`) calls the pin's
+  `expr.parse` directly, and the subprocess of `at_the_pin` is started without one. At the run, each
+  specification's checks go through the time-limit mechanism of the scorer of the first reading of v3
+  (`_with_timeout`, in `pin_run`), of which the runner's document says "No timeout is set (as for set 3; the
+  mechanism is kept)"; whether that mechanism interrupts this computation is UNTESTED. Our ruling: if the
+  validation of a writer's bundle does not return, the operator stops it. The specification that does not parse is
+  treated exactly as a specification that fails the parse: it goes to the one repair round like any parse failure,
+  and if it still does not parse after that round it is never run. We never edit a writer's specification. The
+  field is lost and counted, with the reason. No verdict can come of such a literal. Not settled by this line, and
+  to be settled by a dated line before the first bundle is validated: how the validation file of such a bundle is
+  written by a runner that is not changed (validation is one command over the whole bundle, and it does not
+  return), and under which word the lost field is counted (the runner's document gives a specification that is
+  invalid after the repair round the reason `spec-invalid`, and gives SPEC_ERROR to one that passes validation and
+  fails at the run). The runner is not changed (its sha256 above stands); the fault is on the list for the
+  checker's next change. The brief of the spec writer gets one sentence for it, in the line below.
+- 2026-11-30, before any reader was started. **The brief of the spec writer, second version.** For the limit of the
+  line above the brief got one rule, "Write numbers as fractions or short decimals; no exponent notation", and its
+  worked case of the params slot now writes its eps as a fraction. Nothing else in it changed. The brief is now
+  `benchmark/later_readings/spec_writer_brief.md` (sha256
+  `191215fc718ac61eeb7865673ae2a3e1351cc5dba7aa0adceddbd3434261074d`); the sha256 recorded for it two lines above
+  is void. No spec writer was started with either version. The other files a spec writer is given did not change.
 <!-- later-readings-followup:end -->

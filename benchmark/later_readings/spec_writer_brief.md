@@ -90,6 +90,8 @@ to be left alone.
   for. Two claims of the reader with the same kind (two regimes, two orders) need two specs.
 - **"At least order p".** The spec states the order p of the reading (`layer_b.params.p`,
   `property_params.order`), not a higher one that you know to hold.
+- **Numbers.** Write numbers as fractions or short decimals; no exponent notation (`"1/1000000"`, not the
+  spelling with `e` that some blocks of the documents show).
 - **Every symbol is declared**: in a flux or an update, a name is a variable with a fixed meaning there, `lam`,
   or a param.
 - **Lists.** A list of cases, of dt/dx values, of search data, of candidates, weights, indicators, hypotheses,
@@ -219,7 +221,7 @@ Record the relation that is true. If the true relation is not in the row of the 
 something in a slot where the reader recorded one member, or nothing), record `incomparable`. Which verdict
 then counts for the sentence is decided elsewhere, from what you record; it is not yours to consider.
 
-**The params slot, worked.** A WENO sentence prints no eps, and the spec must fix one (`"eps": {"c": "1e-6",
+**The params slot, worked.** A WENO sentence prints no eps, and the spec must fix one (`"eps": {"c": "1/1000000",
 "m": 0}`).
 
 - The reader recorded params `universal` or `existential` (the sentence has a free parameter): the spec's

@@ -75,6 +75,7 @@ def test_the_line_of_section_11_lists_the_writers_files_and_no_other():
     block = PREREG.read_text().split("<!-- later-readings-followup:begin -->", 1)[1]
     block = " ".join(block.split("<!-- later-readings-followup:end -->", 1)[0].split())
     line = block.split("**The brief of the spec writer and the files a spec writer is given.**", 1)[1]
+    line = line.split(" - 2026-11-30", 1)[0]                                     # that line, not the later ones
     listed = [path for path, _ in L.FOLLOW_UP.findall(line)]
     assert len(listed) == len(set(listed))
     # the two format documents have their hash in the line on the documents, above this one
@@ -123,6 +124,9 @@ def test_the_brief_has_the_rules_of_the_sandbox_and_does_not_ask_for_hesitations
     assert "`document_gaps`" in TEXT and "defects of the DOCUMENT" in TEXT
     for word in ("hesitat", "guess", "unsure", "uncertain", "expected value", "git", "repository", "prereg"):
         assert word not in low, word
+    # numbers: the rule, and the brief itself writes none with an exponent
+    assert "Write numbers as fractions or short decimals; no exponent notation" in TEXT
+    assert not re.search(r"\d[eE][-+]?\d", TEXT)
     assert "You cannot run the checker" in TEXT
     assert "specs.json" in TEXT
 
