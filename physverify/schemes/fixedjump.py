@@ -41,7 +41,8 @@ from __future__ import annotations
 
 from fractions import Fraction
 
-from . import checks, poly as P
+from ..expr import diff, intern
+from . import checks, poly as P, replay
 from .checks import NOT_APPLICABLE, REFUTED, STENCIL, STENCIL5, UNKNOWN, result
 
 FIXED_JUMP_GRID = tuple(Fraction(x) for x in ("-1", "0", "1/2", "1", "2"))
@@ -75,20 +76,26 @@ def _identities(H: P.Poly, stencil: tuple, uL: Fraction, uR: Fraction) -> dict:
             for w, t in windows(stencil)}
 
 
-def _replay(H: P.Poly, f: P.Poly, stencil: tuple, uL: Fraction, uR: Fraction, lams) -> dict | None:
-    """Evaluate H at every window and f at uL, uR directly; the witness table, or None if any
-    fixed-point value or f(uL) != f(uR) fails to replay."""
+def _replay(H, f, stencil: tuple, uL: Fraction, uR: Fraction, lams, shock: bool = False) -> dict | None:
+    """The frozen pair by replay.py, from the update H and the flux f as the spec writes them (expressions, not
+    normal forms): H at every window returns its centre value at each dt/dx of `lams`, f(uL) != f(uR), and for
+    `shock` f'(uL) > f'(uR). The witness table; None if the update or the flux has no value at one of these
+    points (the pair is then no state pair of the scheme as written, and the search passes it over);
+    replay.Failed if a value is there and is not what the refutation needs. A second look at a few dt/dx:
+    "at every dt/dx" rests on the identities in the normal form."""
     v = {"L": uL, "R": uR}
+    points = [{**{x: v[c] for x, c in zip(stencil, w)}, "lam": lam} for lam in lams for w, _ in windows(stencil)]
+    if any(replay.evaluate(H, pt) is None for pt in points) or None in (replay.evaluate(f, {"u": uL}), replay.evaluate(f, {"u": uR})):
+        return None
     rows = {}
     for lam in lams:
         for w, t in windows(stencil):
-            h = P.evaluate(H, {**{x: v[c] for x, c in zip(stencil, w)}, "lam": lam})
-            if h != v[t]:
-                return None
+            h = replay.value(H, {**{x: v[c] for x, c in zip(stencil, w)}, "lam": lam})
+            replay.require(f"H at the window {w}, dt/dx = {lam}, is its centre value", h, "==", v[t])
             rows[f"H({', '.join(str(v[c]) for c in w)}) at dt/dx = {lam}"] = str(h)
-    fL, fR = P.evaluate(f, {"u": uL}), P.evaluate(f, {"u": uR})
-    if fL is None or fR is None or fL == fR:
-        return None
+    replay.compare(f, "!=", replay.value(f, {"u": uR}), {"u": uL})
+    if shock:
+        replay.compare(diff(f, "u"), "<", replay.value(diff(f, "u"), {"u": uL}), {"u": uR})
     return rows
 
 
@@ -138,6 +145,7 @@ def _search(spec: dict, check: str, claim: str, shocks_only: bool) -> dict:
     except P.Undecided as ex:
         return result(check, UNKNOWN, claim, str(ex))
     stencil = checks.stencil_of(P.variables(H))
+    H_e, f_e = intern(checks.update(spec)), checks.pde_flux(spec)
     if P.variables(f) - {"u"} or P.variables(H) - set(stencil) - {"lam"}:
         return result(check, UNKNOWN, claim, "the flux or the update has free parameters")
     cases = spec.get("claims", {}).get("shock_speed", {}).get("cases", [])
@@ -167,15 +175,18 @@ def _search(spec: dict, check: str, claim: str, shocks_only: bool) -> dict:
                 ids = _identities(H, stencil, uL, uR)
                 if any(ids.values()):
                     continue
-                replay = _replay(H, f, stencil, uL, uR, lams)
             except (P.Undecided, ZeroDivisionError):
                 continue
-            if replay is None:                               # cannot happen if the normal forms are right
+            try:
+                table = _replay(H_e, f_e, stencil, uL, uR, lams, shocks_only)
+            except checks.NOT_CONFIRMED as ex:
+                return checks.unconfirmed(check, ex, claim)
+            if table is None:                                # the update or the flux divides by 0 at the pair
                 continue
             s = (fL - fR) / (uL - uR)
             wit = {"uL": str(uL), "uR": str(uR), "found_by": found_by, "stencil": list(stencil),
                    "identities": {f"H({', '.join(w)}) - {t}": "0 in lam" for w, t in windows(stencil)},
-                   "replay": replay, "f(uL)": str(fL), "f(uR)": str(fR), "Rankine-Hugoniot speed": str(s)}
+                   "replay": table, "f(uL)": str(fL), "f(uR)": str(fR), "Rankine-Hugoniot speed": str(s)}
             assumptions = ["the jump sits at a cell interface (x0 = 0) on every grid, so the step is represented "
                            "exactly for every dx; the grid is infinite or its boundaries are transmissive",
                            "refinement dx -> 0 at a fixed dt/dx (any dt/dx > 0: the identities hold in lam)"]

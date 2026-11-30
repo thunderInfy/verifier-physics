@@ -253,13 +253,13 @@ def decide(S: dict, lo: Fraction, hi: Fraction) -> dict:
            "weights": {n: U.show(m, LAM) for (n, _), m in zip(kept, mu)}}
     if any(res):
         lam0 = lo if lo == hi else _outside_point(res, lo, hi)
-        return _refute_outside(S, rows, lam0, out)
+        return _refute_outside(S, rows, lam0, out, (lo, hi))
     certs = {}
     for (n, _), m in zip(kept, mu):
         r = U.nonneg_on(m, lo, hi)
         if not r["nonneg"]:
             lam0 = r["counterexample"]["x"]
-            return _refute_negative(S, rows, mu, lam0, out, n)
+            return _refute_negative(S, rows, mu, lam0, out, n, (lo, hi))
         certs[n] = r["certificate"]["method"]
     out.update(verdict=VERIFIED, reason=f"the update is sum_i mu_i(lam) H_i, an identity in the polynomial "
                f"coefficients, with every mu_i(lam) >= 0 on [{lo}, {hi}] (exact: {sorted(set(certs.values()))}) "
@@ -284,7 +284,12 @@ def _evaluate(S: dict, lam0: Fraction, c: list) -> tuple[Fraction, list]:
     return (_dot([U.ev(p, lam0) for p in S["update"]], c), [(n, _dot(h, c)) for n, h in S["hyps"]])
 
 
-def _witness(S: dict, c: list, lam0: Fraction, out: dict, why: str) -> dict:
+def _witness(S: dict, c: list, lam0: Fraction, out: dict, why: str, claimed: tuple) -> dict:
+    """The replay of a refutation: lam0 lies in the claimed range `claimed` = (lo, hi), every hypothesis is in
+    [0, 1] at the datum and the update is outside. A lam0 outside the range withholds (Unknown)."""
+    if not claimed[0] <= lam0 <= claimed[1]:
+        raise Unknown(f"witness not confirmed by replay: lam = {lam0} is outside the claimed range "
+                      f"[{claimed[0]}, {claimed[1]}]")
     u, hs = _evaluate(S, lam0, c)
     if not (all(0 <= v <= 1 for _, v in hs) and (u > 1 or u < 0)):
         raise AssertionError("the constructed datum does not refute the claim")
@@ -298,13 +303,13 @@ def _witness(S: dict, c: list, lam0: Fraction, out: dict, why: str) -> dict:
     return out
 
 
-def _refute_negative(S, rows, mu, lam0, out, name) -> dict:
+def _refute_negative(S, rows, mu, lam0, out, name, claimed) -> dict:
     targets = [Fraction(0) if U.ev(m, lam0) < 0 else Fraction(1) for m in mu]
     c = _point_solution(rows, targets)
-    return _witness(S, c, lam0, out, f"the weight of {name} is {U.ev(mu[out['kept'].index(name)], lam0)} < 0")
+    return _witness(S, c, lam0, out, f"the weight of {name} is {U.ev(mu[out['kept'].index(name)], lam0)} < 0", claimed)
 
 
-def _refute_outside(S, rows, lam0, out) -> dict:
+def _refute_outside(S, rows, lam0, out, claimed) -> dict:
     """U(lam0) is not in the span of the hypotheses: move along a direction the hypotheses do not see."""
     base = _point_solution(rows, [Fraction(1, 2)] * len(rows))
     u_vec = [U.ev(p, lam0) for p in S["update"]]
@@ -319,7 +324,7 @@ def _refute_outside(S, rows, lam0, out) -> dict:
         if d:
             t = (2 - _dot(u_vec, base)) / d  # update = 2
             c = [a + t * b for a, b in zip(base, v)]
-            return _witness(S, c, lam0, out, "the update is not a combination of the hypotheses")
+            return _witness(S, c, lam0, out, "the update is not a combination of the hypotheses", claimed)
     raise Unknown("no direction found outside the span (against the residual)")
 
 

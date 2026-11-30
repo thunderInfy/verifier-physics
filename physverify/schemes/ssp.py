@@ -60,8 +60,8 @@ from __future__ import annotations
 
 from fractions import Fraction
 
-from ..expr import E
-from . import checks, poly as P, univariate as U
+from ..expr import E, intern
+from . import checks, poly as P, replay, univariate as U
 from .checks import NOT_APPLICABLE, REFUTED, UNKNOWN, VERIFIED, result
 
 LEAN = "PhysVerify.SSP.ssp_preserves_meaning"
@@ -334,8 +334,11 @@ def shu_osher_certificate(K, r: Fraction) -> dict:
     alpha = [[v[i] + Pm[i][0]] + [Pm[i][k] for k in range(1, i)] for i in range(1, n)]
     beta = [[Pm[i][k] / r for k in range(i)] for i in range(1, n)]
     ratio = shu_osher_ratio(alpha, beta)
-    assert ratio["admissible"] and ratio["c"] >= r, ratio
-    assert shu_osher_K(alpha, beta) == K, "the certificate's arrays are not the method"
+    # explicit raises, not `assert`: python -O removes assert statements, and these are the check
+    if not (ratio["admissible"] and ratio["c"] >= r):
+        raise AssertionError(f"the Shu-Osher form built at r = {r} is not admissible with ratio >= r: {ratio}")
+    if shu_osher_K(alpha, beta) != K:
+        raise AssertionError("the certificate's arrays are not the method")
     return {"r": r, "alpha": alpha, "beta": beta, "ratio": ratio["c"]}
 
 
@@ -495,8 +498,9 @@ def ssp(spec: dict) -> dict:
     if c["lo"] == 0:
         return result("ssp", NOT_APPLICABLE, claim,
                       f"C = 0 ({c['reason']}): the method is not SSP, so the class theorem gives no positive step; "
-                      "the class witness is a forward-Euler-admissible right-hand side on [0, inf) with a negative "
-                      "stage at that dt; it does not refute the claim for this scheme", wit)
+                      + ("the class witness is a forward-Euler-admissible right-hand side on [0, inf) with a negative "
+                         "stage at that dt; it does not refute the claim for this scheme" if c.get("witness") else
+                         "no class witness was constructed at that dt"), wit)
     if cfl == 0:
         return result("ssp", VERIFIED, claim, "cfl = 0: dt = 0 and every stage is u^n", wit)
     nu_fe = cfl / c["r"]
@@ -598,6 +602,10 @@ def ssp_linear(spec: dict) -> dict:
         if d["nonneg"]:
             continue
         nu = d["counterexample"]["x"]
+        try:
+            replay.in_range("nu", nu, 0, cfl)
+        except checks.NOT_CONFIRMED as ex:
+            return checks.unconfirmed("ssp_linear", ex, claim, wit)
         return _linear_refutation(spec, K, a, R, k, nu, prop, claim, wit)
     return result("ssp_linear", VERIFIED, claim,
                   f"every R_k(nu) >= 0 on [0, {cfl}] and sum_k R_k = 1: one step is a convex combination of shifts "
@@ -640,13 +648,12 @@ def rk_step(spec: dict, K, u: list, lam: Fraction) -> list | None:
 
 
 def _violates(prop: str, u: list, v: list) -> str:
-    from . import limiters
     if prop == "positivity" and min(u) >= 0 and min(v) < 0:
         return f"min u^{{n+1}} = {min(v)} < 0 from non-negative data"
     if prop == "max_principle" and not min(u) <= min(v) <= max(v) <= max(u):
         return f"u^{{n+1}} leaves [{min(u)}, {max(u)}]: its range is [{min(v)}, {max(v)}]"
-    if prop == "tvd" and limiters.total_variation(v) > limiters.total_variation(u):
-        return f"TV grows from {limiters.total_variation(u)} to {limiters.total_variation(v)}"
+    if prop == "tvd" and replay.total_variation(v) > replay.total_variation(u):
+        return f"TV grows from {replay.total_variation(u)} to {replay.total_variation(v)}"
     return ""
 
 
@@ -660,9 +667,12 @@ def _linear_refutation(spec, K, a, R, k, nu, prop, claim, wit) -> dict:
         n = w
         u = [Fraction(0)] * n
         u[k % n] = Fraction(1)                                 # cell k feeds cell 0 through R_k
-    v = rk_step(spec, K, u, nu / a)
+    try:          # the step by replay.py, from the update as the spec writes it
+        v = replay.rk_step(intern(checks.update(spec)), K, u, nu / replay.speed(checks.pde_flux(spec)))
+    except checks.NOT_CONFIRMED as ex:
+        return checks.unconfirmed("ssp_linear", ex, claim, wit)
     conv = [sum((U.ev(R[j], nu) * u[(i + j) % n] for j in R), Fraction(0)) for i in range(n)]
-    if v is None or v != conv:
+    if v != conv:
         return result("ssp_linear", UNKNOWN, claim, "the stage-by-stage step and R(nu D) disagree (a bug in this check)", wit)
     why = _violates(prop, u, v)
     wit.update(negative={"k": k, "nu": str(nu), "R_k(nu)": str(U.ev(R[k], nu))},
@@ -693,6 +703,32 @@ def ssp_violation(spec: dict) -> dict:
         return result("ssp_violation", UNKNOWN, claim, f"{ex}: the search is parametrised by nu = a*dt/dx")
     nus = [cfl * Fraction(t, 8) for t in (8, 4, 2, 1, 6, 7, 5, 3)] + [cfl / 16, cfl / 32]
     nus = [x for x in dict.fromkeys(nus) if x / a > 0]
+    hit, tried = _violation_search(spec, K, prop, a, nus)
+    if hit is None:
+        return result("ssp_violation", UNKNOWN, claim,
+                      f"no violation among {tried} (state, nu) pairs; a failed search proves nothing")
+    u, nu = hit
+    try:
+        replay.in_range("nu", nu, 0, cfl)
+        lam = nu / replay.speed(checks.pde_flux(spec))
+        replay.require("dt/dx = nu/a is positive", 0, "<", lam)
+        v = replay.rk_step(intern(checks.update(spec)), K, u, lam)
+        why = _violates(prop, u, v)
+        if not why:
+            raise replay.Failed(f"the replayed step does not break {prop}")
+    except checks.NOT_CONFIRMED as ex:
+        return checks.unconfirmed("ssp_violation", ex, claim)
+    wit = {"periodic state u^n": [str(x) for x in u], "nu": str(nu), "lam": str(lam),
+           "u^{n+1}": [str(x) for x in v]}
+    return result("ssp_violation", REFUTED, claim,
+                  f"one step at nu = {nu} on the periodic state {[str(x) for x in u]}: {why}", wit,
+                  ["periodic grid"])
+
+
+def _violation_search(spec: dict, K, prop: str, a: Fraction, nus: list) -> tuple:
+    """((periodic state, nu) whose Runge-Kutta step breaks the property, or None; the pairs tried). A search
+    only: ssp_violation hands what it returns to replay.py before it refutes."""
+    from . import limiters
     tried = 0
     for data in limiters._candidates():
         u = [Fraction(x) for x in data]
@@ -701,14 +737,6 @@ def ssp_violation(spec: dict) -> dict:
         for nu in nus:
             tried += 1
             v = rk_step(spec, K, u, nu / a)
-            if v is None:
-                continue
-            why = _violates(prop, u, v)
-            if why:
-                wit = {"periodic state u^n": [str(x) for x in u], "nu": str(nu), "lam": str(nu / a),
-                       "u^{n+1}": [str(x) for x in v]}
-                return result("ssp_violation", REFUTED, claim,
-                              f"one step at nu = {nu} on the periodic state {[str(x) for x in u]}: {why}", wit,
-                              ["periodic grid"])
-    return result("ssp_violation", UNKNOWN, claim,
-                  f"no violation among {tried} (state, nu) pairs; a failed search proves nothing")
+            if v is not None and _violates(prop, u, v):
+                return (u, nu), tried
+    return None, tried

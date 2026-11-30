@@ -37,7 +37,7 @@ from itertools import product
 
 from ..defined import denominator_nodes, why_undefined
 from ..expr import E, diff, lit, substitute, var, variables
-from . import checks, linear, poly as P
+from . import checks, linear, poly as P, replay
 from .checks import NOT_APPLICABLE, REFUTED, UNKNOWN, VERIFIED, result
 
 FORMS = ("entropy_balance", "entropy_pair", "viscosity_form", "amplification")
@@ -160,6 +160,17 @@ def _domain(spec: dict) -> list[tuple[P.Poly, P.Poly, bool]]:
         lhs, rhs = c.split(op)
         n, d = rational(_sub(checks._expr(spec, lhs), checks._expr(spec, rhs)))
         out.append((n, d, op == ">"))
+    return out
+
+
+def _domain_as_written(spec: dict) -> list:
+    """The stated domain as conditions for replay.py: each "p > q" / "p >= q", both sides as the spec writes
+    them."""
+    out = []
+    for c in _block(spec).get("domain", []):
+        op = ">=" if ">=" in c else ">"
+        lhs, rhs = c.split(op)
+        out.append((c.strip(), checks._expr(spec, rhs), "<=" if op == ">=" else "<", checks._expr(spec, lhs)))
     return out
 
 
@@ -299,5 +310,13 @@ def stated_identity(spec: dict) -> dict:
         return result("stated_identity", UNKNOWN, claim, "non-zero residual but no witness found in the domain",
                       wit, assumptions)
     pt, val = hit
+    try:
+        full = checks._completed(pt, lhs, rhs)
+        region = _domain_as_written(spec) + ([("lam = dt/dx > 0", 0, "<", var("lam"))] if "lam" in full else [])
+        a, b = replay.compare(lhs, "!=", rhs, full, region)
+        replay.agree("LHS - RHS", val, a - b)
+    except checks.NOT_CONFIRMED as ex:
+        return checks.unconfirmed("stated_identity", ex, claim, wit, assumptions)
+    val = a - b
     wit["counterexample"] = {"point": checks._fmt(pt), "LHS - RHS": str(val)}
     return result("stated_identity", REFUTED, claim, f"LHS - RHS = {val} != 0 at {checks._fmt(pt)}", wit, assumptions)

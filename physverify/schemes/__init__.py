@@ -100,9 +100,9 @@ DENOMINATORS = "every denominator the spec writes is non-zero: "
 # (harten_class.limiter_class: "a denominator that is not positive on its piece").
 PROVES_ITS_DENOMINATORS = ("limiter_class",)
 # REFUTED rows whose witness is known to lie where every written denominator is non-zero, whatever the
-# denominators: stated_identity tests them at its point (identity._witness); consistency is refuted at a point
-# with every variable non-zero (checks._points, systems._points), where a monomial, the only denominator its
-# normal form accepts, is non-zero.
+# denominators: stated_identity evaluates both sides as written at its point (replay.compare: a denominator that
+# is 0 there is a failed replay); consistency is refuted at a point with every variable non-zero (replay.compare
+# tests it, `nonzero`), where a monomial, the only denominator its normal form accepts, is non-zero.
 WITNESS_WHERE_DEFINED = ("stated_identity", "consistency")
 
 # What each exact check quantifies over, from its definition: check -> (kind, in words). A VERIFIED row of a

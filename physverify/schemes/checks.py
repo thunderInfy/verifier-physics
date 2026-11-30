@@ -22,8 +22,8 @@ from fractions import Fraction
 from itertools import combinations
 from math import comb
 
-from ..expr import E, diff, lit, parse, substitute, to_str, var
-from . import poly as P, univariate
+from ..expr import E, diff, intern, lit, parse, substitute, to_str, var, variables as expr_variables
+from . import poly as P, replay, univariate
 
 VERIFIED, REFUTED, UNKNOWN, NOT_APPLICABLE = "VERIFIED", "REFUTED", "UNKNOWN", "NOT_APPLICABLE"
 # The label of an exact verdict that no accepted Lean theorem stands behind: decided in exact rational arithmetic
@@ -62,6 +62,18 @@ def _at_interface(shift: int) -> dict:
 def result(check, status, claim, detail="", witness=None, assumptions=()):
     return {"check": check, "status": status, "guarantee": EXACT if status in (VERIFIED, REFUTED) else "",
             "claim": claim, "detail": detail, "witness": witness or {}, "assumptions": list(assumptions)}
+
+
+# What a replay can end with other than its numbers: replay.Failed (the reason), or an exception because the
+# search handed over something that is no witness at all (a missing field, a text that is no number). All of
+# them withhold.
+NOT_CONFIRMED = (replay.Failed, replay.OutsideFragment, KeyError, ValueError, TypeError, ZeroDivisionError)
+
+
+def unconfirmed(check, ex, claim, witness=None, assumptions=()):
+    """The row of a refutation whose witness replay.py did not confirm: UNKNOWN, never REFUTED."""
+    why = ex if isinstance(ex, (replay.Failed, str)) else f"the witness cannot be read ({type(ex).__name__}: {ex})"
+    return result(check, UNKNOWN, claim, f"witness not confirmed by replay: {why}", witness, assumptions)
 
 
 def _expr(spec: dict, s: str) -> E:
@@ -192,6 +204,28 @@ def conservation(spec: dict) -> dict:
                        "spot_check": {"state": [str(s) for s in state], "lam": "1/3",
                                       "sum_change": str(periodic_change(H, state, Fraction(1, 3)))}},
                       ["lam = dt/dx != 0"])
+    hit = _changing_state(H)
+    if hit is None:
+        return result("conservation", UNKNOWN, claim,
+                      f"telescoping residual {P.show(residual)} is non-zero but no counterexample found")
+    state, lam, d = hit
+    try:
+        replay.require("lam is non-zero", lam, "!=", 0)
+        got = replay.sum_change({"u": intern(e)}, [{"u": s} for s in state], {"lam": lam})["u"]
+        replay.agree("the total change", d, got)
+        replay.require("the total changes", got, "!=", 0)
+    except NOT_CONFIRMED as ex:
+        return unconfirmed("conservation", ex, claim)
+    return result("conservation", REFUTED, claim,
+                  f"update is not in flux form (telescoping residual {P.show(residual)}); "
+                  f"total changes by {got} on the periodic state below",
+                  {"telescoping_residual": P.show(residual), "state": [str(s) for s in state],
+                   "lam": str(lam), "sum_change": str(got)})
+
+
+def _changing_state(H: P.Poly):
+    """(periodic state, lam, total change != 0), or None. A search on the normal form only: conservation hands
+    what it returns to replay.py before it refutes."""
     rng = random.Random(2)
     for n in (3, 4, 5, 6):
         for _ in range(50):
@@ -199,13 +233,8 @@ def conservation(spec: dict) -> dict:
             lam = Fraction(rng.randint(1, 4), rng.randint(1, 4))
             d = periodic_change(H, state, lam)
             if d:
-                return result("conservation", REFUTED, claim,
-                              f"update is not in flux form (telescoping residual {P.show(residual)}); "
-                              f"total changes by {d} on the periodic state below",
-                              {"telescoping_residual": P.show(residual), "state": [str(s) for s in state],
-                               "lam": str(lam), "sum_change": str(d)})
-    return result("conservation", UNKNOWN, claim,
-                  f"telescoping residual {P.show(residual)} is non-zero but no counterexample found")
+                return state, lam, d
+    return None
 
 
 # ---------------------------------------------------------------- consistency
@@ -242,8 +271,38 @@ def consistency(spec: dict) -> dict:
     if hit is None:
         return result("consistency", UNKNOWN, claim, f"residual {P.show(r)} not decided", wit)
     pt, v = hit
+    try:
+        Fuu, fu = _diagonal_values(spec, pt)
+        replay.agree("F(u,u) - f(u)", v, Fuu - fu)
+    except NOT_CONFIRMED as ex:
+        return unconfirmed("consistency", ex, claim, wit)
+    v = Fuu - fu
     wit.update(point=_fmt(pt), residual_value=str(v))
     return result("consistency", REFUTED, claim, f"F(u,u) - f(u) = {v} at {_fmt(pt)}", wit)
+
+
+def _completed(pt: dict, *exprs) -> dict:
+    """pt with the value 1 for every symbol the expressions write that the search left out (a symbol that
+    cancelled in the normal form): the replay evaluates the expressions as written and needs them all."""
+    return {**{x: Fraction(1) for e in exprs for x in expr_variables(e)}, **pt}
+
+
+def _diagonal_values(spec: dict, pt: dict) -> tuple[Fraction, Fraction]:
+    """(F(u, u), f(u)) at the refuting point of `consistency`, by replay.py from the spec's expressions: the
+    declared numerical flux with every argument u, or the flux the update telescopes to
+    (replay.recovered_diagonal, base state 0). The point has no zero coordinate and the two differ, or Failed."""
+    f, F = pde_flux(spec), numerical_flux(spec)
+    if F is not None:
+        Fuu = substitute(F, {x: var("u") for x in FLUX_ARGS})
+        return replay.compare(Fuu, "!=", f, _completed(pt, Fuu, f), nonzero=True)
+    e = intern(update(spec))
+    env = _completed(pt, e, f)
+    ks = [OFFSET5[x] for x in STENCIL5 if x in env]
+    slots = [s for s, k in replay.SLOTS.items() if min(ks + [-1]) <= k <= max(ks + [1])]
+    rest = {k: v for k, v in env.items() if k not in STENCIL5}
+    q = {"u": rest.pop("u", Fraction(1))}
+    Fuu = replay.recovered_diagonal(e, f, "u", q, {"u": Fraction(0)}, rest, slots)
+    return replay.compare(Fuu, "!=", f, {**rest, **q}, nonzero=True)
 
 
 # ---------------------------------------------------------------- entropy stability (semi-discrete, Tadmor)
@@ -443,6 +502,27 @@ def entropy_stability(spec: dict) -> dict:
     if not failed:
         return _entropy_result(VERIFIED, claim, f"Q >= 0 certified on each of {len(rows)} sign cells (they cover the plane)",
                                wit, assumptions)
+    hit = _entropy_producing_point(Q, cons)
+    if hit is None:
+        return result("entropy_stability", UNKNOWN, claim,
+                      f"no certificate on sign cells {failed} and no rational point with Q < 0 found", wit, assumptions)
+    full, found = hit
+    try:
+        val = _entropy_production(spec, eta, q, full, cfl)
+        replay.agree("Q", found, val)
+    except NOT_CONFIRMED as ex:
+        return unconfirmed("entropy_stability", ex, claim, wit, assumptions)
+    pt = {k: v for k, v in full.items() if k != "lam" or "lam" in P.variables(Q)}
+    wit["counterexample"] = {"point": _fmt(pt), "Q": str(val), "F": str(P.evaluate(F, pt)),
+                             "F_star": str(P.evaluate(Fstar, pt)),
+                             "entropy_production [v]F - [psi]": str(-val)}
+    return _entropy_result(REFUTED, claim, f"Q = {val} < 0 at {_fmt(pt)}: this interface produces entropy "
+                           f"[v]F - [psi] = {-val} > 0", wit, assumptions)
+
+
+def _entropy_producing_point(Q: P.Poly, cons: list):
+    """(point with uL, uR, lam; Q there, < 0), or None. A search on the normal form only: entropy_stability
+    hands what it returns to replay.py before it refutes."""
     lams = [Fraction(1)] if "lam" not in P.variables(Q) else [Fraction(1, 2), Fraction(1), Fraction(1, 4), Fraction(2)]
     pts = [{"uL": a, "uR": b, "lam": l} for l in lams for a in _VALUES for b in _VALUES]
     pts += [{**pt, "lam": abs(pt["lam"])} for pt in _points(("uL", "uR", "lam"))]
@@ -454,14 +534,21 @@ def entropy_stability(spec: dict) -> dict:
         except ZeroDivisionError:              # the flux divides by 0 at this point: it is no state of the scheme
             continue
         if val is not None and val < 0:
-            pt = {k: v for k, v in pt.items() if k != "lam" or "lam" in P.variables(Q)}
-            wit["counterexample"] = {"point": _fmt(pt), "Q": str(val), "F": str(P.evaluate(F, pt)),
-                                     "F_star": str(P.evaluate(Fstar, pt)),
-                                     "entropy_production [v]F - [psi]": str(-val)}
-            return _entropy_result(REFUTED, claim, f"Q = {val} < 0 at {_fmt(pt)}: this interface produces entropy "
-                                   f"[v]F - [psi] = {-val} > 0", wit, assumptions)
-    return result("entropy_stability", UNKNOWN, claim,
-                  f"no certificate on sign cells {failed} and no rational point with Q < 0 found", wit, assumptions)
+            return pt, val
+    return None
+
+
+def _entropy_production(spec: dict, eta: E, q: E, pt: dict, cfl) -> Fraction:
+    """Q = [psi] - [v] F at the point, by replay.py from the spec's flux expressions and the entropy pair
+    (v = eta', psi = v f - q; this is -(v(uR) - v(uL))*(F - F*) with the division by [v] multiplied out).
+    The point has lam > 0 and meets the claimed bound lam*|uL|, lam*|uR| <= cfl, and Q < 0, or Failed."""
+    v = diff(eta, "u")
+    psi = E("sub", (E("mul", (v, pde_flux(spec))), q))
+    jump = lambda e: E("sub", (substitute(e, {"u": var("uR")}), substitute(e, {"u": var("uL")})))
+    Q = E("sub", (jump(psi), E("mul", (jump(v), numerical_flux(spec)))))
+    region = [("lam > 0", 0, "<", var("lam"))]
+    region += [(f"lam*|{x}| <= {cfl}", parse(f"lam*abs({x})"), "<=", Fraction(cfl)) for x in ("uL", "uR") if cfl]
+    return replay.compare(Q, "<", 0, _completed(pt, Q), region)[0]
 
 
 def _entropy_result(status, claim, detail, wit, assumptions):
@@ -567,9 +654,16 @@ def positivity(spec: dict) -> dict:
             if d["nonneg"]:
                 continue
             bad = d["counterexample"]["x"]
-        wit.update(offending=name, violating_nu=str(bad), value=str(_horner(c, bad)))
+        try:
+            replay.in_range("nu", bad, lo, hi)
+            got = replay.unit_response(intern(update(spec)), OFFSET5[name], bad / replay.speed(pde_flux(spec)))
+            replay.agree(f"the coefficient of {name}", _horner(c, bad), got)
+            replay.require(f"the coefficient of {name} is negative", got, "<", 0)
+        except NOT_CONFIRMED as ex:
+            return unconfirmed("positivity", ex, claim, wit)
+        wit.update(offending=name, violating_nu=str(bad), value=str(got))
         return result("positivity", REFUTED, claim,
-                      f"coefficient of {name} = {P.show(p)} is {_horner(c, bad)} < 0 at nu = {bad}", wit)
+                      f"coefficient of {name} = {P.show(p)} is {got} < 0 at nu = {bad}", wit)
     if "exact_decision" in wit:
         wit["lean"] = LEAN_STURM
         return result("positivity", VERIFIED, claim,
@@ -876,12 +970,28 @@ def monotonicity(spec: dict) -> dict:
                       "(certificates below); H is continuous, so it is non-decreasing", wit, assumptions)
     hit = next((h for s, reg, x in probes if (h := _probe_cell(H, s, reg, cfl, x))), None) or _decrease(H, cfl)
     if hit:
+        try:
+            _replay_decrease(spec, e, hit, c)
+        except NOT_CONFIRMED as ex:
+            return unconfirmed("monotonicity", ex, claim, wit, assumptions)
         wit["counterexample"] = hit
         return result("monotonicity", REFUTED, claim,
                       f"H decreases from {hit['H before']} to {hit['H after']} when {hit['increased']} increases by "
                       f"{hit['by']} at lam = {hit['lam']}, state {hit['state (um1, u0, up1)']}", wit, assumptions)
     return result("monotonicity", UNKNOWN, claim,
                   f"no certificate for {failed} and no decreasing pair of rational states found", wit, assumptions)
+
+
+def _replay_decrease(spec: dict, e: E, hit: dict, c) -> None:
+    """The decreasing pair of `_probe_cell` / `_decrease`, by replay.py from the spec's update e: lam > 0, both
+    states have lam*|f'(u)| <= c at every stencil value, the raised argument is raised, and H before > H after,
+    with the two values the search printed. Failed otherwise."""
+    s = {**dict(zip(STENCIL, (Fraction(v) for v in hit["state (um1, u0, up1)"]))), "lam": Fraction(hit["lam"])}
+    speed = lambda x: substitute(parse("lam*abs(fp)"), {"fp": substitute(diff(pde_flux(spec), "u"), {"u": var(x)})})
+    region = [("lam > 0", 0, "<", var("lam"))] + [(f"lam*|f'({x})| <= {c}", speed(x), "<=", Fraction(c)) for x in STENCIL]
+    before, after = replay.decrease(intern(e), s, hit["increased"], Fraction(hit["by"]), region)
+    replay.agree("H before", hit["H before"], before)
+    replay.agree("H after", hit["H after"], after)
 
 
 # ---------------------------------------------------------------- steady non-entropy step (discrete and semi-discrete)

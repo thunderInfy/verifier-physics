@@ -62,7 +62,7 @@ from itertools import product
 
 from ..expr import parse
 from . import exactlp, poly as P, univariate as U
-from .checks import NOT_APPLICABLE, REFUTED, UNKNOWN, VERIFIED, result
+from .checks import NOT_APPLICABLE, REFUTED, UNKNOWN, VERIFIED, result, unconfirmed
 
 LEAN_MONOTONE = "PhysVerify.Harten.tvd_monotone_class_meaning"
 LEAN_LIMITER = "PhysVerify.Harten.tvd_limiter_class_meaning"
@@ -324,6 +324,9 @@ def monotone_class(spec: dict) -> dict:
                 continue
             ce = monotone_counterexample(x)
             if ce is not None:
+                if not _reproduced(ce, "monotone"):
+                    return unconfirmed("monotone_class", "replay_counterexample does not reproduce the step, the "
+                                       "rise of the total variation or the flux bounds", claim, {"farkas": certs}, assumes)
                 return result("monotone_class", REFUTED, claim,
                               f"parameters in the class violate {label}, and a linear flux with those bounds raises TV "
                               f"in one step: {ce['TV(u)']} -> {ce['TV(v)']}", {"counterexample": ce, "farkas": certs},
@@ -629,6 +632,20 @@ def _limiter_claim(cfg: dict) -> str:
             f"0 <= nu <= {cfg.get('nu_max', '?')}")
 
 
+def _reproduced(ce: dict, kind: str, cfg: dict | None = None) -> bool:
+    """replay_counterexample, with a counterexample it cannot even read (a missing field, a phi value missing for
+    a ratio of the data, a number that is none) counted as not reproduced."""
+    try:
+        return replay_counterexample(ce, kind, cfg)
+    except (KeyError, ValueError, TypeError, ZeroDivisionError):
+        return False
+
+
+def _limiter_unconfirmed(claim: str, assumes: list) -> dict:
+    return unconfirmed("limiter_class", "replay_counterexample does not reproduce the step, the rise of the total "
+                       "variation, the range of nu or the bounds on phi", claim, assumptions=assumes)
+
+
 def limiter_class(spec: dict) -> dict:
     cfg = spec.get("claims", {}).get("tvd_limiter_class")
     if cfg is None:
@@ -694,6 +711,8 @@ def limiter_class(spec: dict) -> dict:
     for label, x, y, _ in failures:
         ce = limiter_counterexample(pieces, x, y, nus)
         if ce is not None:
+            if not _reproduced(ce, "limiter", cfg):
+                return _limiter_unconfirmed(claim, assumes)
             return result("limiter_class", REFUTED, claim,
                           f"a limiter of the class ({label} fails at r = {x}: phi(r) = {y}) and one step at nu = "
                           f"{ce['nu']} raises TV: {ce['TV(u)']} -> {ce['TV(v)']}", {"counterexample": ce}, assumes)
@@ -702,6 +721,8 @@ def limiter_class(spec: dict) -> dict:
             lo, hi = _admissible(pieces, x)
             ce = limiter_counterexample(pieces, x, _clip(Fraction(0), lo, hi), nus)
             if ce is not None:
+                if not _reproduced(ce, "limiter", cfg):
+                    return _limiter_unconfirmed(claim, assumes)
                 return result("limiter_class", REFUTED, claim,
                               f"one step at nu = {ce['nu']} > 1 raises TV: {ce['TV(u)']} -> {ce['TV(v)']}",
                               {"counterexample": ce}, assumes)

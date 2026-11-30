@@ -25,7 +25,8 @@ from __future__ import annotations
 from fractions import Fraction
 from math import comb, factorial
 
-from . import checks, poly as P, univariate
+from ..expr import intern
+from . import checks, poly as P, replay, univariate
 from .checks import NOT_APPLICABLE, REFUTED, UNKNOWN, VERIFIED, result
 
 OFFSET = dict(checks.OFFSET5)          # um2 .. up2 -> -2 .. 2
@@ -237,6 +238,15 @@ def _strip(grid: list) -> tuple[list, str, P.Poly]:
     return q, (" * ".join(f"({f})^{k}" for f, k in factors.items() if k) + " * Q").lstrip(" *"), Q
 
 
+def _growth(spec: dict, nu: Fraction, z: Fraction) -> Fraction:
+    """|g|^2 > 1 at nu and cos(theta) = z in [-1, 1], by replay.py from the spec's update (its response to
+    the unit data, not the c_k of the normal form) and lam = nu/a; Failed if |g|^2 <= 1 there."""
+    replay.in_range("cos(theta)", z, -1, 1)
+    g2 = replay.amplification_squared(intern(checks.update(spec)), nu / replay.speed(checks.pde_flux(spec)), z)
+    replay.require("|g|^2 exceeds 1", 1, "<", g2)
+    return g2
+
+
 def von_neumann(spec: dict) -> dict:
     r = spec.get("claims", {}).get("von_neumann_cfl")
     if r is None:
@@ -273,6 +283,11 @@ def von_neumann(spec: dict) -> dict:
     for n, z in pts:
         v = _value(grid, n, z)
         if v < 0:
+            try:
+                replay.in_range("nu", n, lo, hi)
+                replay.agree("|g|^2", 1 - v, _growth(spec, n, z))
+            except checks.NOT_CONFIRMED as ex:
+                return checks.unconfirmed("von_neumann", ex, claim, wit, assumptions)
             wit["counterexample"] = {"nu": str(n), "lam": str(n / a), "z = cos(theta)": str(z),
                                      "|g|^2": str(1 - v), "1 - |g|^2": str(v)}
             return result("von_neumann", REFUTED, claim,
@@ -347,6 +362,11 @@ def von_neumann_small_cfl(spec: dict) -> dict:
             if any(Fraction(v) >= 0 for v in spots.values()):           # the bound above says this cannot happen
                 return result("von_neumann_small_cfl", UNKNOWN, claim, f"bound check failed at z0 = {z0}: {spots}",
                               wit, assumptions)
+            try:        # the spot values only: "for every nu in (0, nu1]" rests on q_k, read off the normal form
+                for s, v in spots.items():
+                    replay.agree(f"|g|^2 at nu = {s}", 1 - Fraction(v), _growth(spec, sign * Fraction(s), z0))
+            except checks.NOT_CONFIRMED as ex:
+                return checks.unconfirmed("von_neumann_small_cfl", ex, claim, wit, assumptions)
             wit["refutation"] = {"k (lowest power of nu)": k, "q_k(z)": show_z(cols[k]), "z0 = cos(theta)": str(z0),
                                  "q_k(z0)": str(-cneg), "M = max_{j>k} |q_j(z0)|": str(M), "nu1": str(nu1),
                                  "bound": "G(nu, z0) <= -|q_k(z0)| nu^k / 2 < 0 for 0 < nu <= nu1",
@@ -498,6 +518,17 @@ def tvd_linear(spec: dict) -> dict:
     except P.Undecided as ex:
         return result("tvd_linear", UNKNOWN, claim, str(ex))
     wit.update(negative={"k": k, "nu": str(nu), "c_k(nu)": str(v)}, counterexample=box)
+    try:
+        replay.in_range("nu", nu, lo, hi)
+        u = [Fraction(x) for x in box["periodic state u^n"]]
+        new = replay.scalar_step(intern(checks.update(spec)), u, nu / replay.speed(checks.pde_flux(spec)))
+        if [str(x) for x in new] != box["u^{n+1}"]:
+            raise replay.Failed(f"u^(n+1): the search reported {box['u^{n+1}']}, the replay computes {[str(x) for x in new]}")
+        replay.agree("TV(u^{n+1})", box["TV(u^{n+1})"], replay.total_variation(new))
+        if grows:
+            replay.require("the total variation rises", replay.total_variation(u), "<", replay.total_variation(new))
+    except checks.NOT_CONFIRMED as ex:
+        return checks.unconfirmed("tvd_linear", ex, claim, wit)
     if not grows:
         return result("tvd_linear", UNKNOWN, claim, f"c_{k}({nu}) = {v} < 0, but the box data did not increase "
                       "the total variation (a bug in this check)", wit)
@@ -527,6 +558,13 @@ def max_principle_linear(spec: dict) -> dict:
                       f"every c_k(nu) >= 0 on [{lo}, {hi}] and sum_k c_k = 1: u_i^{{n+1}} is a convex combination of "
                       "its stencil values", wit)
     k, nu, v = neg
+    try:
+        replay.in_range("nu", nu, lo, hi)
+        got = replay.unit_response(intern(checks.update(spec)), k, nu / replay.speed(checks.pde_flux(spec)))
+        replay.agree(f"c_{k}(nu)", v, got)
+        replay.require("u_i^{n+1} is below the stencil's range [0, 1]", got, "<", 0)
+    except checks.NOT_CONFIRMED as ex:
+        return checks.unconfirmed("max_principle_linear", ex, claim, wit)
     ks = sorted(j for j in c if c[j])
     stencil = {f"u_(i{j:+d})" if j else "u_i": "1" if j == k else "0" for j in range(ks[0], ks[-1] + 1)}
     u = [Fraction(1 if j == k else 0) for j in range(ks[0], ks[-1] + 1)]

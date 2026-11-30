@@ -677,10 +677,14 @@ def test_every_checker_the_report_runs_has_rows_named_in_the_claims_table(monkey
 def test_a_refutation_at_zero_cfl_is_read_from_the_witness():
     """The same rule asked of the witness, not of the printed sentence. An update that divides by lam (the term
     (lam/lam - 1)*u0, which is 0 where it is defined) and has the coefficient -1/10 of up1 at every nu: with
-    the range [0, 1] claimed, positivity is refuted at the first point tried, nu = 0, where lam = 0 and the
-    update has no value. The witness carries violating_nu = 0: UNKNOWN. With the range [1/2, 1] the witness is
-    at nu = 1/2 and the refutation stands. Rows made by hand: a witness at nu = 0 whose detail does not print
-    it is caught; a witness at nu = 1/2 is not taken for one at 0 because the detail has the words 'nu = 0'."""
+    the range [0, 1] claimed, the first point the search of positivity tries is nu = 0, where lam = 0 and the
+    update has no value. Since schemes/replay.py that witness is refused where it is made (the replay evaluates
+    the update as written: UNKNOWN, "witness not confirmed by replay: no value at the point"); before, the row
+    was REFUTED with violating_nu = 0 and this rule turned it into UNKNOWN. The verdict of `check` is UNKNOWN as
+    it was. With the range [1/2, 1] the witness is at nu = 1/2 and the refutation stands. Rows made by hand: the
+    positivity row as it was built before the replay (violating_nu = 0) is still caught by the rule; a witness
+    at nu = 0 whose detail does not print it is caught; a witness at nu = 1/2 is not taken for one at 0 because
+    the detail has the words 'nu = 0'."""
     from fractions import Fraction
     from physverify import schemes
     from physverify.schemes import checks
@@ -691,10 +695,18 @@ def test_a_refutation_at_zero_cfl_is_read_from_the_witness():
     for rng, status, nu in ((["0", "1"], "UNKNOWN", 0), (["1/2", "1"], "REFUTED", Fraction(1, 2))):
         spec["claims"] = {"positive_cfl": rng}
         raw = checks.positivity(spec)
-        assert raw["status"] == "REFUTED" and schemes.witness_cfl(raw["witness"]) == [nu]
+        if nu == 0:
+            assert raw["status"] == "UNKNOWN"
+            assert raw["detail"].startswith("witness not confirmed by replay: no value at the point")
+        else:
+            assert raw["status"] == "REFUTED" and schemes.witness_cfl(raw["witness"]) == [nu]
         row = _row(schemes.check(spec), "positivity")
         assert row["status"] == status, (rng, row)
     assert row["assumptions"] == [LINE + "lam"]
+    before = checks.result("positivity", "REFUTED", raw["claim"], "coefficient of up1 = -1/10 is -1/10 < 0 at nu = 0",
+                           {**raw["witness"], "offending": "up1", "violating_nu": "0", "value": "-1/10"})
+    assert schemes.witness_cfl(before["witness"]) == [0]
+    assert [r["status"] for r in schemes._on_the_domain(spec, [before])] == ["UNKNOWN"]
     lf = _json("schemes/broken-advection-lax-friedrichs-wide-cfl.json")
     made = [checks.result("von_neumann", "REFUTED", "claim", "|g| > 1 at the left end of the range",
                           {"counterexample": {"nu": "0", "lam": "0", "z = cos(theta)": "1/2"}}),

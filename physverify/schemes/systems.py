@@ -34,8 +34,8 @@ from itertools import product
 import numpy as np
 
 from ..defined import denominators
-from ..expr import E, lit, parse, substitute, var, variables as expr_variables
-from . import checks, poly as P
+from ..expr import E, diff, intern, lit, parse, substitute, var, variables as expr_variables
+from . import checks, poly as P, replay
 from .checks import NOT_APPLICABLE, REFUTED, UNKNOWN, VERIFIED, result
 from .convergence import EMPIRICAL, NOT_REFUTED, REFUTED_EMPIRICALLY, UNDEFINED, UndefinedState, _steps, evaluator
 
@@ -103,6 +103,11 @@ def _base(sys: dict) -> dict:
     return {c: P.const(1 if c in sys["positive"] else 0) for c in sys["state"]}
 
 
+def _positive_region(sys: dict, pt: dict) -> list:
+    """The stated domain at a point, as conditions for replay.py: x > 0 for every positive variable it has."""
+    return [(f"{x} > 0 (the stated domain)", 0, "<", var(x)) for x in sorted(sys["positive"]) if x in pt]
+
+
 # ---------------------------------------------------------------- hyperbolicity
 
 def jacobian(sys: dict) -> list[list[P.Poly]]:
@@ -146,6 +151,14 @@ def hyperbolicity(spec: dict) -> dict:
     for pt in _points(sorted(P.variables(disc)), sys["positive"]):
         v = P.evaluate(disc, pt)
         if v is not None and v <= 0:
+            try:
+                (a, b), (c, d) = [[diff(fi, x) for x in sys["state"]] for fi in sys["flux"]]
+                disc_e = substitute(parse("(_a + _d)^2 - 4*(_a*_d - _b*_c)"), {"_a": a, "_b": b, "_c": c, "_d": d})
+                full = checks._completed(pt, disc_e)
+                got = replay.compare(disc_e, "<=", 0, full, _positive_region(sys, full))[0]
+                replay.agree("the discriminant", v, got)
+            except checks.NOT_CONFIRMED as ex:
+                return checks.unconfirmed("hyperbolicity", ex, claim, wit, assumptions)
             wit.update(point=checks._fmt(pt), discriminant_value=str(v))
             kind = "a repeated eigenvalue" if v == 0 else "complex eigenvalues (elliptic there)"
             return result("hyperbolicity", REFUTED, claim, f"discriminant = {v} <= 0 at {checks._fmt(pt)}: {kind}",
@@ -215,6 +228,36 @@ def conservation(spec: dict) -> dict:
         return result("conservation", VERIFIED, claim, "every component telescopes: q_i^{n+1} - q_i^n = "
                       "-lam*(F(q_i, q_{i+1}) - F(q_{i-1}, q_i))",
                       {"recovered_flux": recovered, "residual_normal_form": res}, assumptions)
+    hit = _changing_state(Hs, sys)
+    if hit is None:
+        return result("conservation", UNKNOWN, claim, f"telescoping residuals {res} are not all zero, but no "
+                      "counterexample found", {"telescoping_residual": res}, assumptions)
+    state, env, found = hit
+    try:
+        replay.require("lam is non-zero", env["lam"], "!=", 0)
+        for cell in state:
+            replay.inside(_positive_region(sys, {**env, **cell}), {**env, **cell})
+        got = replay.sum_change({c: intern(h) for c, h in zip(sys["state"], sys["update"])}, state, env)
+        d = [got[c] for c in sys["state"]]
+        for c, x, y in zip(sys["state"], found, d):
+            replay.agree(f"the total change of {c}", x, y)
+        if not any(d):
+            raise replay.Failed("no component's total changes on the state")
+    except checks.NOT_CONFIRMED as ex:
+        return checks.unconfirmed("conservation", ex, claim, {"telescoping_residual": res}, assumptions)
+    bad = [c for c, x in zip(sys["state"], d) if x]
+    return result("conservation", REFUTED, claim,
+                  f"component {', '.join(bad)} is not in flux form; its total changes by "
+                  f"{', '.join(str(x) for x in d if x)} on the periodic state below",
+                  {"telescoping_residual": res,
+                   "state": [{c: str(v) for c, v in s.items()} for s in state],
+                   **{k: str(v) for k, v in env.items()},
+                   "sum_change": {c: str(x) for c, x in zip(sys["state"], d)}}, assumptions)
+
+
+def _changing_state(Hs: list, sys: dict):
+    """(periodic state, {lam and the parameters}, the total change per component, not all 0), or None. A
+    search on the normal form only: conservation hands what it returns to replay.py before it refutes."""
     rng = random.Random(2)
     names = sorted(sys["params"])
     for n in (3, 4, 5, 6):
@@ -225,16 +268,8 @@ def conservation(spec: dict) -> dict:
                    **{p: Fraction(rng.randint(1, 9), rng.randint(1, 3)) for p in names}}
             d = _periodic_change(Hs, sys, state, env)
             if d and any(d):
-                bad = [c for c, x in zip(sys["state"], d) if x]
-                return result("conservation", REFUTED, claim,
-                              f"component {', '.join(bad)} is not in flux form; its total changes by "
-                              f"{', '.join(str(x) for x in d if x)} on the periodic state below",
-                              {"telescoping_residual": res,
-                               "state": [{c: str(v) for c, v in s.items()} for s in state],
-                               **{k: str(v) for k, v in env.items()},
-                               "sum_change": {c: str(x) for c, x in zip(sys["state"], d)}}, assumptions)
-    return result("conservation", UNKNOWN, claim, f"telescoping residuals {res} are not all zero, but no "
-                  "counterexample found", {"telescoping_residual": res}, assumptions)
+                return state, env, d
+    return None
 
 
 # ---------------------------------------------------------------- consistency
@@ -272,10 +307,36 @@ def consistency(spec: dict) -> dict:
         for pt in _points(sorted(P.variables(rk)), sys["positive"]):
             v = P.evaluate(rk, pt)
             if v:
+                try:
+                    Fqq, fq = _diagonal_values(sys, c, pt)
+                    replay.agree(f"F_{c}(q,q) - f_{c}(q)", v, Fqq - fq)
+                except checks.NOT_CONFIRMED as ex:
+                    return checks.unconfirmed("consistency", ex, claim, wit, assumptions)
+                v = Fqq - fq
                 wit.update(component=c, point=checks._fmt(pt), residual_value=str(v))
                 return result("consistency", REFUTED, claim, f"F_{c}(q,q) - f_{c}(q) = {v} at {checks._fmt(pt)}", wit,
                               assumptions)
     return result("consistency", UNKNOWN, claim, "non-zero residual not decided", wit, assumptions)
+
+
+def _diagonal_values(sys: dict, c: str, pt: dict) -> tuple[Fraction, Fraction]:
+    """(F_c(q, q), f_c(q)) at the refuting point of `consistency`, by replay.py from the spec's expressions:
+    the declared numerical flux with both arguments q, or the flux the update telescopes to
+    (replay.recovered_diagonal, base state as `_base`). The point is in the stated domain, has no zero
+    coordinate, and the two differ, or Failed."""
+    st, i = sys["state"], sys["state"].index(c)
+    f = sys["flux"][i]
+    copies = {f"{k}{s}" for k in st for s in SLOTS}
+    if sys["nf"] is not None:
+        Fqq = substitute(sys["nf"][i], {f"{k}{s}": var(k) for k in st for s in "LR"})
+        full = checks._completed(pt, Fqq, f)
+        return replay.compare(Fqq, "!=", f, full, _positive_region(sys, full), nonzero=True)
+    e = intern(sys["update"][i])
+    full = {k: v for k, v in checks._completed({**{k: Fraction(1) for k in st}, **pt}, e, f).items() if k not in copies}
+    base = {k: Fraction(1 if k in sys["positive"] else 0) for k in st}
+    env = {k: v for k, v in full.items() if k not in st}
+    Fqq = replay.recovered_diagonal(e, f, c, {k: full[k] for k in st}, base, env, list(SLOTS))
+    return replay.compare(Fqq, "!=", f, full, _positive_region(sys, full), nonzero=True)
 
 
 # ---------------------------------------------------------------- exact Riemann solver (shallow water)
@@ -613,6 +674,19 @@ def _depth_point(H: P.Poly, c: Fraction) -> dict | None:
     return None
 
 
+def _replay_depth(e: E, hit: dict, c: Fraction) -> None:
+    """The stencil state of `_depth_point`, by replay.py from the spec's depth update e: lam > 0, g > 0, every
+    h_j > 0, lam*(|m_j/h_j| + sqrt(g h_j)) <= c at every cell of the stencil (a square root that is not
+    rational fails), and h_i^{n+1} <= 0 with the value the search printed. Failed otherwise."""
+    pt = {k: Fraction(v) for k, v in hit["state"].items()}
+    region = [(f"{x} > 0", 0, "<", var(x)) for x in ("lam", "g") + DEPTH]
+    region += [(f"lam*(|u| + sqrt(g h)) <= {c} at cell {j}",
+                substitute(parse("lam*(abs(_m/_h) + sqrt(g*_h))"), {"_m": var(f"m{j}"), "_h": var(f"h{j}")}), "<=", c)
+               for j in SLOTS]
+    got = replay.compare(intern(e), "<=", 0, pt, region)[0]
+    replay.agree("h_i^{n+1}", hit["h_i^{n+1}"], got)
+
+
 def _simplex(A: list, b: list, cost: list) -> tuple | None:
     """min cost.mu subject to A mu = b, mu >= 0, exactly (two-phase tableau simplex, Bland's rule).
     Returns ("optimal", mu), ("unbounded", mu, d) with mu feasible, d >= 0, A d = 0 and cost.d < 0, or
@@ -819,6 +893,10 @@ def depth_positivity_exact(spec: dict, cfl=None) -> dict:
                       "sum_j c_j > 0 on the CFL region (certificates below), so h_i^{n+1} > 0", wit, assumptions)
     hit = _depth_point(H, c)
     if hit:
+        try:
+            _replay_depth(e, hit, c)
+        except checks.NOT_CONFIRMED as ex:
+            return checks.unconfirmed("depth_positivity_exact", ex, claim, wit, assumptions)
         wit["counterexample"] = hit
         return result("depth_positivity_exact", REFUTED, claim,
                       f"h_i^{{n+1}} = {hit['h_i^{n+1}']} <= 0 at the exact positive stencil state {hit['state']} "

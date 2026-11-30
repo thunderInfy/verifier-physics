@@ -304,6 +304,17 @@ def _decide(rel: str, a: tuple, b: tuple) -> bool | None:
     return False if (lt or gt) else None
 
 
+def _evidence(cs: list) -> str:
+    """What stands behind the enclosure of C for each method compared: the two certificates when both are
+    attached; otherwise what is attached and what is not (ssp.coefficient attaches a class witness when it
+    constructs one and does not require it; the ends of the enclosure rest on the root isolation there)."""
+    if all(c.get("certificate") and c.get("witness") for c in cs):
+        return "exact: an admissible Shu-Osher form with ratio C, and a class witness above C"
+    return "exact root isolation; " + "; ".join(
+        f"{c['method']}: " + ("an admissible Shu-Osher form" if c.get("certificate") else "no Shu-Osher form")
+        + (", a class witness above C" if c.get("witness") else ", no class witness above C attached") for c in cs)
+
+
 def ssp_coefficient(spec: dict) -> dict:
     cfg = spec.get("claims", {}).get("ssp_coefficient")
     if cfg is None:
@@ -332,5 +343,5 @@ def ssp_coefficient(spec: dict) -> dict:
     if got is None:
         return result("ssp_coefficient", UNKNOWN, claim, detail + ": the rational enclosure does not settle it", wit)
     return result("ssp_coefficient", VERIFIED if got else REFUTED, claim,
-                  detail + " (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)", wit,
+                  detail + f" ({_evidence([ca] + ([cb] if cb is not None else []))})", wit,
                   ["C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"])

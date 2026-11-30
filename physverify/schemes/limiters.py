@@ -36,8 +36,8 @@ from fractions import Fraction
 from itertools import combinations
 from math import lcm
 
-from ..expr import intern, parse, substitute, to_str
-from . import checks, linear, poly as P
+from ..expr import intern, parse, substitute, to_str, variables as expr_variables
+from . import checks, linear, poly as P, replay
 from .checks import NOT_APPLICABLE, REFUTED, UNKNOWN, VERIFIED, result
 
 MAX_CELLS = 4000          # cells explored (internal nodes of the split tree included) before giving up
@@ -174,8 +174,8 @@ def lower_dimensional(atoms: list) -> dict | None:
     if vecs is None:
         return None
     mu = feasible([v + [Fraction(1)] for v in vecs], [Fraction(0)] * len(names) + [Fraction(1)])
-    if mu is None:
-        return None
+    if mu is None or any(m < 0 for m in mu) or not any(mu):
+        return None        # the simplex is not trusted for the sign: a negative multiplier is no certificate
     j = next(j for j, m in enumerate(mu) if m)
     rest = P.scale(atoms[j], -1)                              # -a_j = sum_{i != j} (mu_i/mu_j) a_i
     terms = [(m / mu[j], a) for i, (m, a) in enumerate(zip(mu, atoms)) if m and i != j]
@@ -598,30 +598,12 @@ def _tvd_cells(spec: dict, lo: Fraction, hi: Fraction) -> dict:
 def evaluate(e, env: dict, memo=None) -> Fraction | None:
     """e at a rational point in Fraction arithmetic, straight from the expression (much faster than the
     normal form of a nested limiter, whose subexpressions are shared and evaluated once); None if a
-    square root is irrational or a division is by 0."""
-    memo = {} if memo is None else memo
-    if id(e) in memo:
-        return memo[id(e)][1]
-    k, a = e.kind, e.args
-    if k == "var": return Fraction(env[e.name])
-    if k == "lit": return Fraction(e.q)
-    vals = [evaluate(x, env, memo) for x in a]
-    memo[id(e)] = (e, _apply(e, vals))
-    return memo[id(e)][1]
-
-
-def _apply(e, vals: list) -> Fraction | None:
-    k = e.kind
-    if None in vals:
-        return None
-    if k == "neg": return -vals[0]
-    if k == "add": return vals[0] + vals[1]
-    if k == "sub": return vals[0] - vals[1]
-    if k == "mul": return vals[0] * vals[1]
-    if k == "div": return vals[0] / vals[1] if vals[1] else None
-    if k == "powi": return vals[0] ** e.q if vals[0] or e.q >= 0 else None
-    if k == "sqrt": return P._exact_sqrt(vals[0]) if vals[0] >= 0 else None
-    raise P.Undecided(f"{k} is outside the exact fragment")
+    square root is irrational or a division is by 0. The evaluator is replay.py's (one evaluator for the
+    searches here and for the replay of their witnesses)."""
+    try:
+        return replay.evaluate(e, env, memo)
+    except replay.OutsideFragment as ex:
+        raise P.Undecided(str(ex)) from None
 
 
 def _step(e, u: list, lam: Fraction, flux=None) -> list | None:
@@ -687,6 +669,29 @@ def tv_increase(spec: dict) -> dict:
         return result("tv_increase", UNKNOWN, claim, str(ex))
     nus = list(dict.fromkeys([lo + (hi - lo) * Fraction(t, 8) for t in (4, 8, 6, 2, 7, 1, 5, 3)]))
     nus = [x for x in nus if x / a > 0]                         # dt/dx = nu/a > 0
+    hit, tried = _tv_search(H, flux, a, nus)
+    if hit is None:
+        return result("tv_increase", UNKNOWN, claim,
+                      f"no TV increase among {tried} (state, nu) pairs; a failed search proves nothing")
+    u, nu = hit
+    try:
+        lam, v = replay.advection_step(H, checks.pde_flux(spec), u, nu, lo, hi)
+        tv0, tv1 = replay.total_variation(u), replay.total_variation(v)
+        replay.require("the total variation rises", tv0, "<", tv1)
+    except checks.NOT_CONFIRMED as ex:
+        return checks.unconfirmed("tv_increase", ex, claim)
+    wit = {"periodic state u^n": [str(x) for x in u], "nu": str(nu), "lam": str(lam),
+           "u^{n+1}": [str(x) for x in v], "TV(u^n)": str(tv0), "TV(u^{n+1})": str(tv1)}
+    return result("tv_increase", REFUTED, claim,
+                  f"TV grows from {tv0} to {tv1} in one step at nu = {nu} on the periodic state "
+                  f"{[str(x) for x in u]}", wit,
+                  ["periodic grid (the state repeated, or set in a long constant state, is a compactly "
+                   "supported counterexample on the line)"])
+
+
+def _tv_search(H, flux, a: Fraction, nus: list) -> tuple:
+    """((periodic state, nu) whose step raises the total variation, or None; the pairs tried). A search only:
+    tv_increase hands what it returns to replay.py before it refutes."""
     tried = 0
     for data in _candidates():
         u = [Fraction(x) for x in data]
@@ -694,19 +699,9 @@ def tv_increase(spec: dict) -> dict:
         for nu in nus:
             tried += 1
             v = _step(H, u, nu / a, flux)
-            if v is None:
-                continue
-            tv1 = total_variation(v)
-            if tv1 > tv0:
-                wit = {"periodic state u^n": [str(x) for x in u], "nu": str(nu), "lam": str(nu / a),
-                       "u^{n+1}": [str(x) for x in v], "TV(u^n)": str(tv0), "TV(u^{n+1})": str(tv1)}
-                return result("tv_increase", REFUTED, claim,
-                              f"TV grows from {tv0} to {tv1} in one step at nu = {nu} on the periodic state "
-                              f"{[str(x) for x in u]}", wit,
-                              ["periodic grid (the state repeated, or set in a long constant state, is a compactly "
-                               "supported counterexample on the line)"])
-    return result("tv_increase", UNKNOWN, claim,
-                  f"no TV increase among {tried} (state, nu) pairs; a failed search proves nothing")
+            if v is not None and total_variation(v) > tv0:
+                return (u, nu), tried
+    return None, tried
 
 
 def max_principle_violation(spec: dict) -> dict:
@@ -731,6 +726,31 @@ def max_principle_violation(spec: dict) -> dict:
     except (checks.NonlinearFlux, P.Undecided) as ex:
         return result("max_principle_violation", UNKNOWN, claim, str(ex))
     nus = [x for x in dict.fromkeys([lo + (hi - lo) * Fraction(t, 8) for t in (4, 8, 6, 2, 7, 1, 5, 3)]) if x / a > 0]
+    hit = _range_search(H, flux, a, nus, ks)
+    if hit is None:
+        return result("max_principle_violation", UNKNOWN, claim, "no violation found; a failed search proves nothing")
+    u, nu, i = hit
+    try:
+        lam, v = replay.advection_step(H, checks.pde_flux(spec), u, nu, lo, hi)
+        # the stencil as the update writes it: it contains the stencil of the normal form (ks), so a value
+        # outside its range is outside the range printed below as well
+        wide = [checks.OFFSET5[x] for x in checks.STENCIL5 if x in expr_variables(H)] + ks
+        written = [u[(i + k) % len(u)] for k in range(min(wide), max(wide) + 1)]
+        if min(written) <= v[i] <= max(written):
+            raise replay.Failed(f"u_{i}^{{n+1}} = {v[i]} lies in [{min(written)}, {max(written)}], the range of its stencil")
+    except checks.NOT_CONFIRMED as ex:
+        return checks.unconfirmed("max_principle_violation", ex, claim)
+    st = [u[(i + k) % len(u)] for k in range(min(ks), max(ks) + 1)]
+    wit = {"periodic state u^n": [str(x) for x in u], "nu": str(nu), "lam": str(lam), "i": i,
+           "u_i^{n+1}": str(v[i]), "stencil values": [str(x) for x in st]}
+    return result("max_principle_violation", REFUTED, claim,
+                  f"u_{i}^{{n+1}} = {v[i]} is outside [{min(st)}, {max(st)}], the range of its stencil, "
+                  f"at nu = {nu} on the periodic state {[str(x) for x in u]}", wit, ["periodic grid"])
+
+
+def _range_search(H, flux, a: Fraction, nus: list, ks: list):
+    """(periodic state, nu, i) with u_i^{n+1} outside the range of its stencil (offsets min(ks)..max(ks)), or
+    None. A search only: max_principle_violation hands what it returns to replay.py before it refutes."""
     for data in _candidates():
         u = [Fraction(x) for x in data]
         for nu in nus:
@@ -741,12 +761,8 @@ def max_principle_violation(spec: dict) -> dict:
             for i in range(n):
                 st = [u[(i + k) % n] for k in range(min(ks), max(ks) + 1)]
                 if not min(st) <= v[i] <= max(st):
-                    wit = {"periodic state u^n": [str(x) for x in u], "nu": str(nu), "lam": str(nu / a), "i": i,
-                           "u_i^{n+1}": str(v[i]), "stencil values": [str(x) for x in st]}
-                    return result("max_principle_violation", REFUTED, claim,
-                                  f"u_{i}^{{n+1}} = {v[i]} is outside [{min(st)}, {max(st)}], the range of its stencil, "
-                                  f"at nu = {nu} on the periodic state {[str(x) for x in u]}", wit, ["periodic grid"])
-    return result("max_principle_violation", UNKNOWN, claim, "no violation found; a failed search proves nothing")
+                    return u, nu, i
+    return None
 
 
 # ---------------------------------------------------------------- truncation order per branch
