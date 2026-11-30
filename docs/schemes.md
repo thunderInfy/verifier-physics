@@ -86,10 +86,18 @@ division by a sum) gives `UNKNOWN`, and so does a non-zero normal form with no e
 
 - A spec that divides by something identically zero (`1/(uL - uL)`) is not judged: one `UNKNOWN` row, `defined`
   (`tests/test_division_by_zero.py`).
-- A spec that divides by something that is 0 at some states only (`m^2/h`, `(uL - uR)/(2*lam)`, `1/uR`) is
-  judged on the states where it is defined, and says so: every exact `VERIFIED` or `REFUTED` row, and every
-  named claim it decides, carries `assumes: every denominator the spec writes is non-zero: ...` with the
-  denominators named, because the normal form cancels a monomial denominator (`uR/uR` is 1 to it).
+- A spec that divides by a state variable (`1/uR`, a factor `uL/uL`) gets `UNKNOWN` for every claim about all
+  states, all data or every member of a class: a verdict does not shrink the claim's own quantifier. The row
+  says `the spec divides by uR, a state variable the claim's data reach; the claim as stated is not decided`
+  and then, as a finding, what holds on the states where the denominator is non-zero. The rule is per spec
+  (rows that never read the denominator are `UNKNOWN` too), and a stated identity keeps `VERIFIED` with the
+  line below, because that claim kind reads "where every denominator is non-zero".
+- A denominator that is a monomial in dt/dx (`(uL - uR)/(2*lam)`), in a parameter the spec names or in a
+  variable the stated domain declares positive (`m^2/h` for shallow water) is an assumption line: every exact
+  `VERIFIED` or `REFUTED` row, and every named claim it decides, carries
+  `assumes: every denominator the spec writes is non-zero: ...` with the denominators named. A sum of
+  parameters is not known to be non-zero and counts as a state denominator. Tested, not proven
+  (`tests/test_partial_domain.py`).
 - A `REFUTED` row is kept only where the witness is known to lie where the spec is defined (consistency,
   stated identities; any check when the denominators are monomials in dt/dx and in variables the domain
   declares positive). Otherwise it is `UNKNOWN` and says what was found.

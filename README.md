@@ -182,8 +182,9 @@ The function-level account is [docs/TRUST.md](docs/TRUST.md): 9,710 of 13,416 co
   values, and that reported error bars are Gaussian are inputs. Ephemeris data are fitted with
   general-relativistic models and are not independent of gravitational theory.
 - The domain. `D` in a derivation, variational or kernel claim is the author's choice, and theorems cover only
-  trajectories that stay in it. A spec that divides by something that can vanish is judged where it is
-  defined, and says so.
+  trajectories that stay in it. A scheme spec that divides by a state variable gets UNKNOWN for every claim
+  about all states; what holds where the denominator is non-zero is printed as a finding. A denominator in
+  dt/dx or a named parameter is an assumption line.
 - Existence of solutions behind a `REFUTED` jet. A refuted `el_equations`, `conserved` or
   `discrete_momentum_conserved` claim is a statement about one jet or one regular step; Picard–Lindelöf and
   the implicit function theorem are not instantiated.
