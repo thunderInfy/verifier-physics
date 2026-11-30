@@ -945,6 +945,32 @@ def test_main_body_keeps_what_a_cut_may_not_remove():
     assert len(hashes) <= 1 and all("At commit \\code{" + h + "}" in body for h in hashes), hashes
 
 
+def test_related_fault_is_described_as_the_checker_answers_now():
+    """The trust section's paragraph on a denominator that vanishes at some states. It was open at d28397c (seven
+    exact VERIFIED claims of the upwind spec with the factor uL/uL, nothing printed about uL = 0) and is closed on
+    main: each of the seven prints the assumption line that names the denominator, and the grid studies answer
+    UNKNOWN because the scheme is undefined at a state they reach. The paragraph says "was", names the commit at
+    which it was open, and cites the tests of tests/test_partial_domain.py for this case and for the two cases
+    that were reported to us (a false REFUTED_EMPIRICALLY from a NaN; three uncaught errors)."""
+    pn = _paper_numbers()
+    t = pn.partial_denominator()
+    new = "with the factor uL/uL: "
+    assert pn.PARTIAL_LINE == "every denominator the spec writes is non-zero: uL"
+    assert t[new + "claims VERIFIED (exact)"] == "7 of 8" and t[new + f"VERIFIED (exact) claims that print '{pn.PARTIAL_LINE}'"] == "7 of 7"
+    assert t[new + "grid-study rows"].startswith("UNKNOWN (the scheme is undefined at a state the study reaches")
+    assert t[f"as committed: VERIFIED (exact) claims that print '{pn.PARTIAL_LINE}'"] == "0 of 7"
+    tex = _tex_sources()["main.tex"]
+    a = tex.index("\\emph{A related fault: a denominator that vanishes at some states.}")
+    par = " ".join(tex[a:tex.index("\\emph{Second fault:", a)].split())
+    assert "At commit \\code{d28397c} the checker cancelled the quotient without a word" in par
+    assert "``" + pn.PARTIAL_LINE + "''" in par and "tested, not proven" in par and "Still open" not in tex
+    for name in ("test_a_cancelled_denominator_is_named_scalar_scheme", "test_a_removable_singularity_is_not_refuted_by_a_nan",
+                 "test_no_crash_truncation_smooth_data", "test_no_crash_entropy_stability", "test_no_crash_rh_speed",
+                 "test_partial_domain_table"):
+        assert "\\repro{tests/test_partial_domain.py::" + name + "}" in par, name
+    assert "a related fault is open" not in tex and "(open)" not in tex
+
+
 def test_no_decision_in_the_blind_sets_is_empirical():
     """The introduction's clause on what "decided" counts: a refutation by a float study would count as a decision,
     and no verdict recorded for the blind sets is one (the verdict files of outside set 1 (held-out half) and of

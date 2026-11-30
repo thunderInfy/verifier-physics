@@ -1515,12 +1515,16 @@ def iv_rounding() -> dict:
             "Mercury one-off replay: endpoints": str(2 * (e + g))}
 
 
+PARTIAL_LINE = "every denominator the spec writes is non-zero: uL"
+
+
 def partial_denominator() -> dict:
-    """An OPEN fault, printed as the checker answers now (no key of NUMBERS reads this, so a fix does not make
-    numbers.tex stale: the paper's sentence names the commit it describes). The upwind flux of linear advection
-    multiplied by uL/uL, a quotient that is undefined at uL = 0 and equals 1 elsewhere: which claims of
-    schemes/advection-upwind.json are VERIFIED with the label "exact", and whether any printed assumption or
-    check line mentions the excluded state."""
+    """A fault that was open at d28397c and is closed on main, printed as the checker answers now (no key of
+    NUMBERS reads this, so a change of the checker does not make numbers.tex stale; the paper's sentence names the
+    commit at which it was open). The upwind flux of linear advection multiplied by uL/uL, a quotient that is
+    undefined at uL = 0 and equals 1 elsewhere: which claims of schemes/advection-upwind.json are VERIFIED with the
+    label "exact", how many of those carry the assumption line that names the denominator (at d28397c: none, and
+    nothing in the report mentioned the excluded state), and what the grid studies answer."""
     spec = json.loads((S / "advection-upwind.json").read_text())
     flux = f"({spec['scheme']['numerical_flux']})*(uL/uL)"
     out = {"flux": flux}
@@ -1531,6 +1535,11 @@ def partial_denominator() -> dict:
         out[f"{name}: claims VERIFIED (exact)"] = f"{len(exact)} of {len(rep['claims'])}"
         out[f"{name}: other verdicts"] = ", ".join(f"{c['claim']} {c['verdict']}" for c in rep["claims"]
                                                     if c not in exact) or "none"
+        out[f"{name}: VERIFIED (exact) claims that print '{PARTIAL_LINE}'"] = (
+            f"{sum(PARTIAL_LINE in c.get('assumes', []) for c in exact)} of {len(exact)}")
+        out[f"{name}: grid-study rows"] = "; ".join(sorted({f"{r['status']} ({r['detail']})" if r["status"] == "UNKNOWN"
+                                                            else r["status"] for r in rep["checks"]
+                                                            if r["check"].startswith("order/")}))
         out[f"{name}: the report mentions uL != 0 or a division"] = str(
             any(w in text for w in ("uL != 0", "uL ≠ 0", "division", "denominator", "undefined")))
     return out

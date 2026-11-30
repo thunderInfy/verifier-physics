@@ -86,7 +86,7 @@ apart from one reading error. Collectors, readers and scorers were automated lan
 of models; no specialist checked a reading or an expected answer. The proof checker Lean accepted
 \rn{lean.pin.accepted} of \rn{lean.pin.theorems} replayed certificates; the rest are proofs it could not finish.
 Outside the three sets, our sabotage testing found a false positive verdict for a formula that divides by zero
-(fixed; a related fault is open) and an interval library whose rounding can miss the true value (padded, not
+(fixed, as is a related fault) and an interval library whose rounding can miss the true value (padded, not
 proven). On a benchmark we wrote ourselves the checker decides \rn{bench.match} of \rn{bench.scored} readings
 correctly and \rn{bench.wrong} wrongly.
 \end{abstract}
@@ -748,7 +748,8 @@ Exact scheme checks (``exact'' means exact arithmetic, not checked code) & yes (
   \code{physverify/\allowbreak schemes/}: \code{checks.py}, \code{linear.py}, \code{systems.py}, \code{limiters.py} and the other
   exact checks & Mutation run: of \rn{mutation.run} sampled faults the tests caught \rn{mutation.killed} and missed
   \rn{mutation.survived}. Known faults: a false \V{} for a formula that divides by an identically zero expression
-  (fixed); a denominator that vanishes at some states is cancelled without a word (open). \\ \addlinespace
+  (fixed); a denominator that vanishes at some states was cancelled without a word (fixed: the verdict now prints
+  the assumption). \\ \addlinespace
 Relation table (which check bears on which claim) & yes (tested, not proven) & \code{physverify/\allowbreak schemes/\allowbreak claims.py} &
   In the sample of the mutation run. In the sabotage experiment an edited row gave a false \V. No wrong row is
   known on main. \\ \addlinespace
@@ -826,13 +827,22 @@ rejected.\repro{tests/test_division_by_zero.py::test_identically_zero_denominato
 wrongly before the fixes is recorded nowhere in the repository, and we print no such
 number.\repro{paper_numbers.py::zero_denominator_table}
 
-\emph{Still open: a denominator that vanishes at some states.} Multiply the upwind flux of linear advection by a
-quotient that is $1$ wherever it is defined: \code{(a*uL)*(uL/uL)}. The flux is undefined at $u_L = 0$. At commit
-\code{d28397c} the checker cancels the quotient without a word: the seven exact claims of the spec stay \V{} with
-the label ``exact'', and no assumption $u_L \neq 0$ is printed.\repro{paper_numbers.py::partial_denominator} The
-behaviour we want is \V{} under a printed assumption, or \U. Two more cases of this kind were reported to us and
-are not reproduced here: a factor $D/D$ that turns a grid study into not-a-number values and so into a false \RE,
-and three places where such an input raises an error that is not caught.
+\emph{A related fault: a denominator that vanishes at some states.} Multiply the upwind flux of linear advection
+by a quotient that is $1$ wherever it is defined: \code{(a*uL)*(uL/uL)}. The flux is undefined at $u_L = 0$. At
+commit \code{d28397c} the checker cancelled the quotient without a word: the seven exact claims of the spec stayed
+\V{} with the label ``exact'', and no assumption $u_L \neq 0$ was printed. On main each of those verdicts now
+prints the line ``every denominator the spec writes is non-zero: uL'', and a grid study that reaches a state where
+a written denominator is zero answers
+\U.\repro{paper_numbers.py::partial_denominator}\repro{tests/test_partial_domain.py::test_a_cancelled_denominator_is_named_scalar_scheme}
+Two more cases of this kind were reported to us. A factor $D/D$ turned a grid study into not-a-number values and
+so into a false \RE; no study verdict now rests on a value that is not
+finite.\repro{tests/test_partial_domain.py::test_a_removable_singularity_is_not_refuted_by_a_nan} And in three
+places such an input raised an error that was not caught; each is now a row that answers
+\U.\repro{tests/test_partial_domain.py::test_no_crash_truncation_smooth_data}\repro{tests/test_partial_domain.py::test_no_crash_entropy_stability}\repro{tests/test_partial_domain.py::test_no_crash_rh_speed}
+A table test asks the same of the \rn{zero.fields} fields of the first
+table.\repro{tests/test_partial_domain.py::test_partial_domain_table} The limits: the line names the denominators
+of the whole spec and sees divisions only (not a logarithm or the root of a negative number), a refutation whose
+witness may lie where the spec is undefined is given up as \U, and the fix is tested, not proven.
 
 \emph{Second fault: an interval that does not contain the true value.}
 \begin{enumerate}
@@ -922,7 +932,7 @@ in the pinned run. The result out of sample is coverage. Of \rn{blind.sentences}
 sources, blind readers could state \rn{blind.stated}, each only in part or as a special case, and at the level of
 the printed sentence the checker decided \rn{blind.decided}: zero decisions, so zero chances to be wrong, and
 accuracy on published sentences is still untested. What a verdict rests on is in Table~\ref{tab:trust}, with the
-faults that our own sabotage testing found in the checking: one fixed, one padded and not proven, one open.
+faults that our own sabotage testing found in the checking: two fixed, one padded and not proven.
 
 The outside sets ask for two things. In all three the largest gap is claims about classes of schemes (``a
 monotone scheme is TVD'', ``every SSP method keeps the bound''), which need statements in which the scheme is a
