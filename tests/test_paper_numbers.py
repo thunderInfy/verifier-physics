@@ -1275,7 +1275,7 @@ def test_every_commit_the_paper_names_is_an_ancestor_of_head():
     numbers = dict(re.findall(r"^\\pnset\{([^}]+)\}\{([^}]*)\}", (PAPER / "numbers.tex").read_text(), re.M))
     named = {v: k for k, v in numbers.items() if hashlike(v)}
     named.update({h: "main.tex" for h in re.findall(r"\\code\{([0-9a-f]{7,40})\}", _tex_sources()["main.tex"]) if hashlike(h)})
-    assert {"data.commit", "partial.line.commit", "heldout.pin"} <= set(named.values()) and len(named) > 20
+    assert {numbers[k] for k in ("data.commit", "partial.line.commit", "heldout.pin")} <= set(named) and len(named) > 20
     for commit, where in sorted(named.items()):
         if commit not in OFF_HISTORY:
             assert _git("merge-base", "--is-ancestor", commit, "HEAD").returncode == 0, (where, commit)
