@@ -912,6 +912,39 @@ def test_reading_policy_round_two_prints_its_count_and_its_four_limits():
     assert "693daff" in notes.splitlines()[-1] and notes.splitlines()[-1].startswith("Added 2026-11-29")
 
 
+def test_main_body_keeps_what_a_cut_may_not_remove():
+    """What the density pass was told never to cut is in the main body (before \\appendix), not only in an
+    appendix: the pencil counterexample, the narrowing rule, the sentence on what blind means, both faults in four
+    steps, round 1 FAILED with the bar first, Table 1 and the trust table with its column head, and the labels of
+    rigour beside their claims. The count of wrong table answers before the fixes stays unprinted."""
+    tex = _tex_sources()["main.tex"]
+    body = " ".join(tex[tex.index("\\begin{abstract}"):tex.index("\\appendix")].split())
+    for phrase in (
+            "which a reader can check with a pencil", "\\rn{rusanov.hand.before}", "\\rn{rusanov.hand.after}",
+            "a blind reader who narrows a universal sentence can only refute it",
+            "An example can refute ``every'' and can never prove it",
+            "``blind'' is a statement about a brief, not about a barrier",
+            "By its own bar the policy failed", "\\label{tab:names}", "\\label{tab:trust}", "Must be trusted?",
+            "It is not a count of wrong answers", "we print no such number",
+            # the labels of rigour
+            "reported to us, not reproduced here", "tested, not proven", "validated numerics, on a printed assumption",
+            "a derivation of ours, which no checker ran", "a derivation in the paper's generator, not a checker verdict",
+            "``proven (Lean)''", "fixed by padding, not by a proof", "computed outside the repository; not reproducible from it",
+            "None was refuted either, because every decisive verdict on a special case was \\V"):
+        assert phrase in body, phrase
+    for fault in ("First fault: a formula that means nothing was verified", "Second fault: an interval that does not contain the true value"):
+        steps = body[body.index(fault):]
+        steps = steps[:steps.index("\\end{enumerate}")]
+        at = [steps.index(x) for x in ("\\emph{The promise.}", "\\emph{An input the reader can check.}", "\\emph{What the ",
+                                       "\\emph{How it was found, and whether it is fixed.}")]
+        assert at == sorted(at) and steps.count("\\item") == 4, fault
+    # the field is called "alone"; "as printed" names the whole sentence only
+    assert "once as printed and once" not in body and "once \\emph{alone} and once \\emph{with the hypotheses}" in body
+    # hashes in the running text of the body: only where the claim is "true as of this commit"
+    hashes = re.findall(r"\\code\{([0-9a-f]{7})\}", body)
+    assert len(hashes) <= 1 and all("At commit \\code{" + h + "}" in body for h in hashes), hashes
+
+
 def test_no_decision_in_the_blind_sets_is_empirical():
     """The introduction's clause on what "decided" counts: a refutation by a float study would count as a decision,
     and no verdict recorded for the blind sets is one (the verdict files of outside set 1 (held-out half) and of

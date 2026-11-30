@@ -822,8 +822,9 @@ It was one of a family. A table test puts \rn{zero.spellings} spellings of an id
 \rn{zero.fields} expression fields of every kind of spec, \rn{zero.twice} of them asked a second way, which makes
 \rn{zero.cases} cases; each now answers \U{} or the spec is
 rejected.\repro{tests/test_division_by_zero.py::test_identically_zero_denominator_is_never_decided} The
-\rn{zero.cases} is the size of the table. How many cases were answered wrongly before the fixes is recorded
-nowhere in the repository, and we print no such number.\repro{paper_numbers.py::zero_denominator_table}
+\rn{zero.cases} is the size of the table. It is not a count of wrong answers: how many of the cases were answered
+wrongly before the fixes is recorded nowhere in the repository, and we print no such
+number.\repro{paper_numbers.py::zero_denominator_table}
 
 \emph{Still open: a denominator that vanishes at some states.} Multiply the upwind flux of linear advection by a
 quotient that is $1$ wherever it is defined: \code{(a*uL)*(uL/uL)}. The flux is undefined at $u_L = 0$. At commit
@@ -876,8 +877,8 @@ the checker was built.
 \paragraph{Scope.} One space dimension. Scalar conservation laws, plus $2\times2$ systems for hyperbolicity,
 conservation, consistency and depth positivity. Three-point stencils, and five-point stencils for limited schemes
 of linear advection. Polynomials, $|\cdot|$, $\min$, $\max$, $\mathrm{minmod}$ and square roots of even powers;
-division only by monomials. Anything else is meant to return \U, and the first fault above is the known breach of
-that.
+division only by monomials, except in \code{stated\_identity}. Anything else is meant to return \U, and the first
+fault above is the known breach of that. The global order of accuracy of a nonlinear scheme is empirical only.
 
 % ====================================================================================================
 \section{Related work}\label{sec:related}
@@ -2121,17 +2122,11 @@ commits.\repro{tests/test_paper_numbers.py::test_lean_stores_are_named_explicitl
 \paragraph{The second fault: the pad and the stored verdict.} The assumption line had its old wording until
 commit \code{3e47194}. Since that commit the evaluator widens every result of exp and log outward by a relative
 $2^{4 - \mathrm{prec}}$. In the seeded search log is wrong only at constructed arguments with few significant
-bits.
-One stored verdict was produced by the unpadded code: the \R{} of an inverse-2.1 force law against Mercury's
-positions over ten days, which opens the repository's README and replays \rn{iv.mercury.steps} steps. We still
-believe it, for this reason: all \rn{iv.mercury.endpoints} endpoints of the exp and log results of that replay were
-compared once with exact rational references, outside the test suite, and none was on the wrong side. The suite
-repeats this for the first \rn{iv.mercury.suite}
-steps.\repro{tests/test_iv_rounding.py::test_mercury_replay_first_steps_meet_no_wrong_direction_endpoint}
-The one-off count is recorded in the test file and cannot be reproduced from the repository. With the padded
-code the verdict is the same. The shortfall above is many orders of magnitude smaller than the gap between the
-two boxes that this verdict separates. We state that as a size and do not offer it as the reason: we have no
-bound on how one wrong endpoint propagates through \rn{iv.mercury.steps} steps.
+bits. The stored verdict that the unpadded code produced is the one that opens the repository's README, over ten
+days of Mercury's positions. The count of its endpoints compared with exact references is a one-off: it is
+recorded in the test file and cannot be reproduced from the repository. The largest shortfall found is many orders
+of magnitude smaller than the gap between the two boxes that this verdict separates; we state that as a size and
+do not offer it as the reason.
 
 \paragraph{The semi-discrete caveat.} Tadmor's entropy check \cite{tadmor1987,tadmor2003} certifies
 an inequality for the semi-discrete scheme (the method of lines, with exact time integration). It says
