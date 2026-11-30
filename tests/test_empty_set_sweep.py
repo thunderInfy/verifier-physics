@@ -289,3 +289,25 @@ def test_no_committed_spec_outside_the_two_unopened_sets_has_a_swept_input():
     assert W.empties("range", "range", ["1", "0"]) and not W.empties("range", "range", ["0", "0"])
     assert W.empties("bound", "positive_number", "0") and not W.empties("bound", "nonnegative_number", 0)
     assert W.empties("bound", "nonnegative_number", "-1/2") and W.empties("list", "other", []) and not W.empties("list", "other", ["x"])
+
+
+# the spec files of the first reading of outside set 3: files, documents that are no JSON, swept keys with a
+# value, and [values, emptying] per type. Integers only: that set is displayed to nobody before its later reading
+SET_3 = {"files": 1, "not_json": 0, "keys": 1, "range": [0, 0], "bound": [0, 0], "list": [1, 0]}
+
+
+def test_no_spec_file_of_the_first_reading_of_set_3_has_a_swept_input():
+    """A group counted apart from the scan above: `benchmark/outside_v3/specs/*.json`, by the same function with
+    the same keys. Every failure message here is made of integers (no file name, key or value of the set)."""
+    got = W.scan_set_3()
+    assert list(got) == list(SET_3), "the scan of set 3 gives other fields: %d, not %d" % (len(got), len(SET_3))
+    flat = lambda d: [int(x) for v in d.values() for x in (v if isinstance(v, list) else [v])]  # noqa: E731
+    ints = flat(got)
+    emptying = sum(got[t][1] for t in ("range", "bound", "list"))
+    assert emptying == 0, "emptying values in the spec files of set 3: %d (name nothing; the leads rule first)" % emptying
+    assert ints == flat(SET_3), "the counts of set 3 are %s, pinned %s" % (ints, flat(SET_3))
+    row = next(r for r in (ROOT / "docs/FAULTS.md").read_text().splitlines() if "empty-set family" in r)
+    assert "only integers reported: 1 spec file, 1 value of the swept keys, 0 emptying" in row
+    assert sum(got[t][0] for t in ("range", "bound", "list")) == 1 and got["files"] == 1
+    # the scan above still leaves the two sets out
+    assert W.NOT_OPENED == ("benchmark/outside_v3/", "benchmark/outside_v4/") and W.SET_3_SPECS.startswith(W.NOT_OPENED[0])

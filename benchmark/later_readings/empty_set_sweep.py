@@ -369,20 +369,23 @@ def empties(typ: str, key_type: str, value) -> bool:
     return x is not None and (x < 0 or (x == 0 and key_type != ALLOWS_0))
 
 
-def scan(root: Path = ROOT) -> dict:
-    """Every committed JSON and JSON-lines file outside NOT_OPENED (the sweep's table holds no spec), searched
+def scan(root: Path = ROOT, names: list[str] | None = None) -> dict:
+    """Every committed JSON and JSON-lines file outside NOT_OPENED (the sweep's table holds no spec), or the
+    files of `names` where it is given, searched
     at any depth and wherever it stands (a spec, a `claims` block kept in a readings or verdict file) for the
     swept keys: a key `claims.a.b` is `b` in the value of any `a`, a key `claims[].x` is `x` in any object that
     has `claim`, a key `reconstruction.x` is `x` in the value of any `reconstruction`. Per swept key: how many
     values the files hold, and how many of them empty the set. {"files": n, "keys": {key: [values, emptying]},
-    "where": [(file, key, value) of each emptying one]}."""
+    "where": [(file, key, value) of each emptying one], "not_json": how many documents (a file, or a line of a
+    JSON-lines file) are no JSON}."""
     K, L = json.loads(KEY_FILE.read_text()), runner()
     lists = list_keys(L)
     keys = sorted({key for _, key in pairs(K, lists)})
-    names = subprocess.run(["git", "ls-files", "*.json", "*.jsonl"], cwd=root, capture_output=True, text=True,
-                           check=True).stdout.split("\n")
-    names = [n for n in names if n and not n.startswith(NOT_OPENED)]
-    count, where = {k: [0, 0] for k in keys}, []
+    if names is None:
+        names = subprocess.run(["git", "ls-files", "*.json", "*.jsonl"], cwd=root, capture_output=True, text=True,
+                               check=True).stdout.split("\n")
+        names = [n for n in names if n and not n.startswith(NOT_OPENED)]
+    count, where, not_json = {k: [0, 0] for k in keys}, [], 0
 
     def at(obj, path):
         for part in path:
@@ -418,8 +421,32 @@ def scan(root: Path = ROOT) -> dict:
             try:
                 walk(json.loads(doc), n)
             except ValueError:
-                pass                                     # not JSON: no spec
-    return {"files": len(names), "keys": count, "where": where}
+                not_json += 1                            # not JSON: no spec
+    return {"files": len(names), "keys": count, "where": where, "not_json": not_json}
+
+
+# ---------------------------------------------------------------- the specs of the first reading of set 3
+
+SET_3_SPECS = "benchmark/outside_v3/specs/"
+
+
+def scan_set_3(root: Path = ROOT) -> dict:
+    """`scan`, with the same keys, on the committed spec files of the first reading of outside set 3 (the files
+    `benchmark/outside_v3/specs/*.json`, and no other file of NOT_OPENED), as a group counted apart from the
+    scan above. That set is not displayed to anybody before its later reading, so this gives INTEGERS ONLY and
+    keeps no file name, key or value: {"files": n, "not_json": n, "keys": how many of the swept keys have a
+    value there, "range" / "bound" / "list": [values, emptying]}. Print nothing else of it."""
+    names = subprocess.run(["git", "ls-files", SET_3_SPECS + "*.json"], cwd=root, capture_output=True, text=True,
+                           check=True).stdout.split("\n")
+    names = [n for n in names if n and "/" not in n.removeprefix(SET_3_SPECS)]
+    got = scan(root, names)
+    K, lists = json.loads(KEY_FILE.read_text()), list_keys(runner())
+    out = {"files": got["files"], "not_json": got["not_json"],
+           "keys": sum(1 for v, _ in got["keys"].values() if v), RANGE: [0, 0], BOUND: [0, 0], LIST: [0, 0]}
+    for key, (values, emptying) in got["keys"].items():
+        typ = swept_type(K, lists, key)
+        out[typ] = [out[typ][0] + values, out[typ][1] + emptying]
+    return out
 
 
 def text_of(table: dict) -> str:
