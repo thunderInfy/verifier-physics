@@ -7,7 +7,7 @@ and only inside your working folder.
 
 - `benchmark/READING_POLICY.md`: the policy.
 - `benchmark/reading_schema.py`: the format validator (Python, standard library only).
-- `benchmark/outside_v4/view.jsonl`: the items, one JSON object per line, each with the fields `id`,
+- `benchmark/later_readings/view_v4.jsonl`: the items, one JSON object per line, each with the fields `id`,
   `sentence`, `scheme`, `hypotheses`, `location`.
 
 Besides this brief, nothing else is given to you, and nothing else is needed. If the files lie directly in the
@@ -34,7 +34,7 @@ folder and not under the paths above, use their file names alone, here and in th
        decide a reading, with the item's `id` and the rule concerned. An empty list if there is none.
 5. Check the file. From the top of your working folder:
 
-       python3 -I benchmark/reading_schema.py readings.json --items benchmark/outside_v4/view.jsonl
+       python3 -I benchmark/reading_schema.py readings.json --items benchmark/later_readings/view_v4.jsonl
 
    It must print `0 error(s)`. You may fix what the validator rejects, as often as needed. If the command cannot
    be run at all, say so in `"gaps"` and leave the file as it is.

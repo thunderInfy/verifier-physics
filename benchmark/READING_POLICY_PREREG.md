@@ -540,7 +540,8 @@ reading.
 
 Written after round 2 was scored and after section 10, and committed before any reader of either later reading
 is started. No item of v3 or v4 was read for meaning to write it, no reading was written and no checker was run.
-Sections 1 to 10 stand, except where a point below says otherwise. `v3` is `benchmark/outside_v3/` (outside set
+Sections 1 to 10 stand, except where a point below says otherwise. This text was revised once, on the same
+day and before any reader was started: see the first follow-up line. `v3` is `benchmark/outside_v3/` (outside set
 3, 69 items), `v4` is `benchmark/outside_v4/` (outside set 4, 84 items).
 
 **(a) Which readings, in which order.** Two readings under the frozen policy (sha256
@@ -572,24 +573,25 @@ the other's folder.
 |---|---|---|
 | the policy | `benchmark/READING_POLICY.md` | the same file |
 | the validator | `benchmark/reading_schema.py` | the same file |
-| the view of the set | `benchmark/outside_v3/view.jsonl` | `benchmark/outside_v4/view.jsonl` |
+| the view of the set | `benchmark/later_readings/view_v3.jsonl` | `benchmark/later_readings/view_v4.jsonl` |
 | the brief | `benchmark/later_readings/reader_brief_v3.md` | `benchmark/later_readings/reader_brief_v4.md` |
 
 The validator imports `json`, `re`, `sys` and `pathlib` of the Python standard library and nothing of this
-repository, so it needs no other file. It was run before this section was committed in a folder outside the
-repository that held only the three files of the left column, under the paths above, and was not a git
-repository, with the command of the brief, on a hand-written readings file for one development item
-(`zhang_shu_2010_maxprinciple:16`, with the reason code the policy prints for it): `0 error(s)` against a one-line
-item list, and against the view of v3 the one error that the item ids differ, as it must.
+repository, so it needs no other file. It was run before any reader was started, in a folder outside the
+repository that was not a git repository and held the policy, the validator and the view of v3 under the paths
+above, a copy of the brief, a hand-written readings file for one development item
+(`zhang_shu_2010_maxprinciple:16`, with the reason code the policy prints for it) and a one-line item list with
+that id. The validator printed `0 error(s)` against the one-line list and, with the command of the brief, against
+the view of v3, the one error that the item ids differ, as it must.
 `tests/test_later_readings.py` repeats the run in a temporary folder with a synthetic readings file.
 
 **The reader runs the validator itself**, inside its folder, and may fix what it rejects (section 1). We run it
 again after delivery (f).
 
-The two briefs are identical except for the path of the view (`outside_v3` or `outside_v4`, twice). The brief is
-the same for both readers of a set, so one hash covers both sessions. It names no reader number: the `reader`
-field of every delivered file is the string `reader`, and which file is whose is recorded by the path it is
-committed to and by its manifest.
+The two briefs are identical except for the name of the view (`view_v3.jsonl` or `view_v4.jsonl`, twice). The
+brief is the same for both readers of a set, so one hash covers both sessions. It names no reader number: the
+`reader` field of every delivered file is the string `reader`, and which file is whose is recorded by the path
+it is committed to and by its manifest.
 
 **The brief of round 2 is not in this repository.** `benchmark/policy_dev/` holds what the round-2 readers
 delivered and what they were to be shown, not the text they were told. The two briefs were therefore written
@@ -606,14 +608,13 @@ sha256 of the files as committed. `tests/test_later_readings.py` fails when a fi
 <!-- later-readings-hashes:begin -->
 - reader `benchmark/READING_POLICY.md` `6af94bdf36be403655a7595e5666270320714cd9b3ad1ed238311dd5b0b7a2c0`
 - reader `benchmark/reading_schema.py` `6756b159c59e0a780f0fc76906ce4df6db7a08e98f3aacc7085ff40072aaabd5`
-- reader `benchmark/outside_v3/view.jsonl` `87b2dc3347a79f11a8d16e13c6477236d866ba143b2de64984d6f59ff6507aeb`
-- reader `benchmark/outside_v4/view.jsonl` `cf46be48b4776f97ce960b01cb6f7dda990634fb566e01de946fb73001b61dcd`
-- reader `benchmark/later_readings/reader_brief_v3.md` `51546a6330512de714e8159c084d489f7b2bf222158be3ece70323186682ebaf`
-- reader `benchmark/later_readings/reader_brief_v4.md` `28a498625a365f48ebfc86d7a453e8fce255f5a4660da8ed850117f92643ddc4`
+- reader `benchmark/later_readings/view_v3.jsonl` `87b2dc3347a79f11a8d16e13c6477236d866ba143b2de64984d6f59ff6507aeb`
+- reader `benchmark/later_readings/view_v4.jsonl` `cf46be48b4776f97ce960b01cb6f7dda990634fb566e01de946fb73001b61dcd`
+- reader `benchmark/later_readings/reader_brief_v3.md` `b10d81455aec8b9ba6597c241e9bf5d2b301077ef13e52609a3b46412789b76a`
+- reader `benchmark/later_readings/reader_brief_v4.md` `849d22bf828071c55c9971071f93916c51234c0a2e602ccb9fd704cc70816bb6`
 - ours `benchmark/outside_v3/items.jsonl` `2a2731446ba19be9ccf98878a20041673eed881e3b2d37aeb23a3d82cd1c4933`
 - ours `benchmark/outside_v4/items.jsonl` `e09abaa11040790acd7d8678ff837d5d57badfcc22045ce684db0e2cda34d897`
-- ours `benchmark/outside_v3/strip_v3_view.py` `16759be3fd01ea87b301a989b9dcdcd07bd6bc1cdc04f572bb5864e161ed2ccf`
-- ours `benchmark/outside_v4/strip_v4.py` `7cf3a8410d650319e3ea0e52d6bf1e3df39cdddf42c63577855a082796e84c16`
+- ours `benchmark/later_readings/strip_views.py` `a5e6d102b2ef8f3eb942e14e9f2bd2b646a33374b7d8f19d4a38f61d35c710ed`
 - ours `benchmark/later_readings/accept.py` `d8c98c3691fe35d3b64bf341aaf64c0458e43acee9bd37c4b2cc5e24f026ed58`
 - ours `benchmark/reading_layer_b.py` `dee73bdd950dcb626d95277f4fc7d08f99ad75b3b40507bde10e35a42d36ffef`
 - ours `physverify/claimkinds.py` `4061f09215e06ad36f1b464b83c6c017b879323290c76e41bf5cbc8b26934090`
@@ -631,10 +632,10 @@ field, and it never names a key inside an entry of `hypotheses`.
 The view of the FIRST reading of v3, `outside_v3/stripped.jsonl`, carries more: the collector's
 `quantifier_kind` of each item, and in each entry of `hypotheses` a `standing` flag (true for an assumption
 stated once for a section or a paper); it names the text of a hypothesis `text`, not `hypothesis`. The readers
-of the first reading saw both. The re-read does not use that file, and the file is not edited. The view of the
-re-read is a new file, `outside_v3/view.jsonl`, written by `outside_v3/strip_v3_view.py`; the view of v4 is
-`outside_v4/view.jsonl`, written by `outside_v4/strip_v4.py`. Both scripts copy the five fields, rename `text`
-to `hypothesis`, drop `standing`, and change the text of no field.
+of the first reading saw both. The re-read does not use that file, and the file is not edited. The views of the
+later readings are new files, `benchmark/later_readings/view_v3.jsonl` and `view_v4.jsonl`, both written by
+`benchmark/later_readings/strip_views.py`. It copies the five fields, renames `text` to `hypothesis`, drops
+`standing`, and changes the text of no field. Nothing is added to the directory of a set before it is read.
 
 Why. A reader who is shown the collector's quantifier is not reading the quantifier from the sentence, and
 round 2 measured the policy without it. The `standing` flag is the collector's judgement of where a condition
@@ -754,7 +755,7 @@ manifest and `accept.py` before the reading is compared with anything.
   sources and the size of the set (84 items, 1 known-false); the names of the v3 and v4 test files;
 - the reviser of the policy (9.6 v): the two directory names;
 - `benchmark/WHO_READ_WHAT.md` records nothing further: "readers, scorer: none yet";
-- the session that wrote this section, the two briefs, the view scripts and `accept.py`. It opened
+- the session that wrote this section, the two briefs, the view script and `accept.py`. It opened
   `outside_v4/FROZEN.md` and `outside_v4/README.md` in full: the ten source identifiers with their item counts,
   the aggregate counts of the expected values, of `quantifier_kind` and of the property tags, and the meaning
   of each field. It ran scripts over `outside_v4/items.jsonl` and over the view that printed the number of
@@ -773,7 +774,7 @@ What a reader of v4 can have seen of v4 before it reads: nothing through the san
 from the model's training about the published sources of v4 is outside any control of ours.
 
 **(i) Frozen from this section on.** The rule of section 10, restated: until v4 is scored, the policy, the
-validator, the two views, the two briefs, the two view scripts, `accept.py`, `benchmark/reading_layer_b.py` and
+validator, the two views, the two briefs, the view script, `accept.py`, `benchmark/reading_layer_b.py` and
 `physverify/claimkinds.py` are not edited. Any change to one of them is a dated amendment in this file that
 gives the diff and the new sha256, committed before the next reader is started; a reader started before such a
 change is reported with the files it was given. `tests/test_later_readings.py` holds the hashes of (c). The rule
@@ -783,4 +784,12 @@ commit subjects on the main branch name no result, no item, no topic of an item,
 **Follow-up lines** (dated, appended only; nothing above is changed by them):
 
 <!-- later-readings-followup:begin -->
+- 2026-11-30, before any reader was started. This section was first committed with the views at
+  `benchmark/outside_v3/view.jsonl` and `benchmark/outside_v4/view.jsonl`, each written by a script in its
+  set's directory. A test tied to the paper lists the files of `benchmark/outside_v4/` and failed on the two
+  new files, so views and script moved to `benchmark/later_readings/` (`view_v3.jsonl`, `view_v4.jsonl`,
+  `strip_views.py`). The bytes of the two views did not change (same sha256). The briefs changed in the path
+  of the view only, twice each, and so did their sha256. In the text above, changed in place: the paths, the
+  hash list, and the sentence in (c) on the run of the validator in a bare folder, which now lists what the
+  folder held. Nothing else was changed.
 <!-- later-readings-followup:end -->

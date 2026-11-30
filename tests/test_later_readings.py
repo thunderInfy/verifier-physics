@@ -26,14 +26,14 @@ FORBIDDEN = {"source_id", "quantifier", "quantifier_kind", "quantified_over", "e
              "expected_with_hypotheses", "justification", "counterexample_degenerate", "property", "standing",
              "text", "original", "refutation", "expected", "text_note"}
 SETS = {
-    "v3": {"dir": BENCH / "outside_v3", "script": "strip_v3_view.py", "n": 69},
-    "v4": {"dir": BENCH / "outside_v4", "script": "strip_v4.py", "n": 84},
+    "v3": {"dir": BENCH / "outside_v3", "view": LATER / "view_v3.jsonl", "n": 69},
+    "v4": {"dir": BENCH / "outside_v4", "view": LATER / "view_v4.jsonl", "n": 84},
 }
 LINE = re.compile(r"^- (reader|ours) `([^`]+)` `([0-9a-f]{64})`$")
 READER_FILES = {
-    "v3": ["benchmark/READING_POLICY.md", "benchmark/reading_schema.py", "benchmark/outside_v3/view.jsonl",
+    "v3": ["benchmark/READING_POLICY.md", "benchmark/reading_schema.py", "benchmark/later_readings/view_v3.jsonl",
            "benchmark/later_readings/reader_brief_v3.md"],
-    "v4": ["benchmark/READING_POLICY.md", "benchmark/reading_schema.py", "benchmark/outside_v4/view.jsonl",
+    "v4": ["benchmark/READING_POLICY.md", "benchmark/reading_schema.py", "benchmark/later_readings/view_v4.jsonl",
            "benchmark/later_readings/reader_brief_v4.md"],
 }
 
@@ -74,7 +74,7 @@ def _sha(path: Path) -> str:
 @pytest.mark.parametrize("name", sorted(SETS))
 def test_view_has_the_items_ids_in_order_and_only_the_allowed_fields(name):
     s = SETS[name]
-    view, items = _jsonl(s["dir"] / "view.jsonl"), _jsonl(s["dir"] / "items.jsonl")
+    view, items = _jsonl(s["view"]), _jsonl(s["dir"] / "items.jsonl")
     assert len(view) == len(items) == s["n"]
     assert [r["id"] for r in view] == [o["id"] for o in items]
     for row, item in zip(view, items):
@@ -91,7 +91,7 @@ def test_view_has_the_items_ids_in_order_and_only_the_allowed_fields(name):
 
 @pytest.mark.parametrize("name", sorted(SETS))
 def test_view_carries_no_forbidden_key_anywhere(name):
-    for row in _jsonl(SETS[name]["dir"] / "view.jsonl"):
+    for row in _jsonl(SETS[name]["view"]):
         found = _keys(row) & FORBIDDEN
         assert not found, (row["id"], sorted(found))
         assert _keys(row) == set(ALLOWED) | (set(HYPOTHESIS_KEYS) if row["hypotheses"] else set()), row["id"]
@@ -104,29 +104,27 @@ def test_every_dropped_key_of_the_item_file_is_in_the_forbidden_list(name):
         assert _keys(item) - set(ALLOWED) <= FORBIDDEN, item["id"]
 
 
-@pytest.mark.parametrize("name", sorted(SETS))
-def test_view_is_what_its_script_writes_and_the_script_is_idempotent(name, tmp_path):
-    s = SETS[name]
-    mod = _load(s["dir"] / s["script"])
-    committed = (s["dir"] / "view.jsonl").read_bytes()
+def test_views_are_what_the_script_writes_and_the_script_is_idempotent(tmp_path, capsys):
+    mod = _load(LATER / "strip_views.py")
     assert mod.ALLOWED == ALLOWED and mod.HYPOTHESIS_KEYS == HYPOTHESIS_KEYS
+    assert {n: p.resolve() for n, p in mod.SETS.items()} == {n: (s["dir"] / "items.jsonl").resolve()
+                                                             for n, s in SETS.items()}
     # hashes are compared, not bytes: a failure must not print the text of an item
-    want = hashlib.sha256(committed).hexdigest()
-    assert hashlib.sha256(mod.dump(mod.stripped_rows()).encode()).hexdigest() == want
-    # twice in a copy of the directory: the same bytes, and the items file untouched
-    work = tmp_path / s["dir"].name
-    work.mkdir()
-    for f in ("items.jsonl", s["script"]):
-        shutil.copy(s["dir"] / f, work / f)
-    outs = []
+    want = {n: _sha(s["view"]) for n, s in SETS.items()}
+    items = {n: _sha(s["dir"] / "items.jsonl") for n, s in SETS.items()}
     for _ in range(2):
-        r = subprocess.run([sys.executable, "-I", str(work / s["script"])], capture_output=True, text=True)
-        assert r.returncode == 0
-        assert r.stdout.strip() == f"items: {s['n']}; hypothesis entries: " \
-            f"{sum(len(x['hypotheses']) for x in _jsonl(s['dir'] / 'view.jsonl'))}"
-        outs.append(_sha(work / "view.jsonl"))
-    assert outs[0] == outs[1] == want
-    assert _sha(work / "items.jsonl") == _sha(s["dir"] / "items.jsonl")
+        mod.main(out_dir=tmp_path)
+        assert {n: _sha(tmp_path / f"view_{n}.jsonl") for n in SETS} == want
+        printed = capsys.readouterr().out.splitlines()
+        assert printed == [f"{n}: items: {SETS[n]['n']}; hypothesis entries: "
+                           f"{sum(len(x['hypotheses']) for x in _jsonl(SETS[n]['view']))}" for n in ("v3", "v4")]
+    assert {n: _sha(s["dir"] / "items.jsonl") for n, s in SETS.items()} == items
+
+
+def test_nothing_is_added_to_the_directory_of_v4():
+    names = sorted(p.name for p in (BENCH / "outside_v4").iterdir() if p.name != "__pycache__")
+    assert names == ["ERRATA.md", "FROZEN.md", "README.md", "SOURCES.md", "items.jsonl", "known_false.jsonl",
+                     "skipped.jsonl"]
 
 
 def test_the_views_have_the_shape_of_the_view_the_policy_was_measured_with():
@@ -150,8 +148,7 @@ def test_the_hashes_printed_in_section_11_are_those_of_the_committed_files():
     assert given == set(READER_FILES["v3"]) | set(READER_FILES["v4"])
     ours = {path for who, path, _ in recorded if who == "ours"}
     assert {"benchmark/outside_v3/items.jsonl", "benchmark/outside_v4/items.jsonl",
-            "benchmark/outside_v3/strip_v3_view.py", "benchmark/outside_v4/strip_v4.py",
-            "benchmark/later_readings/accept.py", "benchmark/reading_layer_b.py",
+            "benchmark/later_readings/strip_views.py", "benchmark/later_readings/accept.py", "benchmark/reading_layer_b.py",
             "physverify/claimkinds.py"} <= ours
 
 
@@ -168,8 +165,8 @@ def test_section_11_names_the_frozen_policy_and_the_acceptance_script_holds_the_
 def test_the_two_briefs_differ_only_in_the_path_of_the_view():
     a = (LATER / "reader_brief_v3.md").read_text()
     b = (LATER / "reader_brief_v4.md").read_text()
-    assert a.count("benchmark/outside_v3/view.jsonl") == 2
-    assert a.replace("benchmark/outside_v3/view.jsonl", "benchmark/outside_v4/view.jsonl") == b
+    assert a.count("benchmark/later_readings/view_v3.jsonl") == 2
+    assert a.replace("benchmark/later_readings/view_v3.jsonl", "benchmark/later_readings/view_v4.jsonl") == b
     assert "v3" not in b and "v4" not in a
 
 
@@ -177,7 +174,7 @@ def test_the_two_briefs_differ_only_in_the_path_of_the_view():
 def test_brief_names_no_item_no_source_and_nothing_a_reader_is_not_given(name):
     brief = (LATER / f"reader_brief_{name}.md").read_text()
     low = brief.lower()
-    ids = [r["id"] for n in SETS for r in _jsonl(SETS[n]["dir"] / "view.jsonl")]
+    ids = [r["id"] for n in SETS for r in _jsonl(SETS[n]["view"])]
     assert not [i for i in ids if i in brief]
     assert not [s for s in {i.rsplit(":", 1)[0] for i in ids} if s in brief]
     for word in ("git", "repository", "prereg", "layer_b", "claimkinds", "expected", "justification", "verdict",
@@ -201,7 +198,7 @@ def _bare_folder(name: str, tmp_path: Path) -> Path:
 def _synthetic(name: str, lengths: bool = True) -> dict:
     """A well-formed readings file that reads nothing: every item gets the same reason code. Ids only."""
     accept = _load(LATER / "accept.py")
-    rows = _jsonl(SETS[name]["dir"] / "view.jsonl")
+    rows = _jsonl(SETS[name]["view"])
     about = {"gaps": [], "lengths": {r["id"]: {f: accept.field_length(r[f]) for f in ALLOWED} for r in rows}}
     if not lengths:
         about.pop("lengths")
@@ -214,7 +211,7 @@ def _synthetic(name: str, lengths: bool = True) -> dict:
 def test_the_command_of_the_brief_runs_in_a_bare_folder_with_the_standard_library_only(name, tmp_path):
     brief = (LATER / f"reader_brief_{name}.md").read_text()
     commands = [ln.strip() for ln in brief.splitlines() if ln.strip().startswith("python3 -I ")]
-    assert commands == [f"python3 -I benchmark/reading_schema.py readings.json --items benchmark/outside_{name}/view.jsonl"]
+    assert commands == [f"python3 -I benchmark/reading_schema.py readings.json --items benchmark/later_readings/view_{name}.jsonl"]
     folder = _bare_folder(name, tmp_path)
     assert sorted(str(p.relative_to(folder)) for p in folder.rglob("*") if p.is_file()) == sorted(READER_FILES[name][:3])
     (folder / "readings.json").write_text(json.dumps(_synthetic(name)))
@@ -231,7 +228,7 @@ def test_the_command_of_the_brief_runs_in_a_bare_folder_with_the_standard_librar
 
 def test_accept_takes_a_well_formed_file_and_voids_the_others(tmp_path):
     accept = _load(LATER / "accept.py")
-    view = SETS["v4"]["dir"] / "view.jsonl"
+    view = SETS["v4"]["view"]
     path = tmp_path / "readings.json"
 
     def run(obj):
