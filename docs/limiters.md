@@ -1,0 +1,122 @@
+# Limited schemes on five-point stencils
+
+A spec may use `um2` and `up2`, and a numerical flux may take four arguments F(uLL, uL, uR, uRR). The
+expression language has `abs`, `min`, `max` and `minmod`, all written through |x| = sqrt(x^2), so the AST and
+its Lean mirror get no new node. Flux recovery (`telescoping_wide`), consistency, truncation, von Neumann and
+positivity work on the wider stencil; monotonicity does for linear advection only; the steady-step checks do.
+Examples: `schemes/limiters/`, in Sweby's flux-limiter form for u_t + u_x = 0,
+u_i^{n+1} = u_i - nu (F_{i+1/2} - F_{i-1/2}), F_{i+1/2} = u_i + (1 - nu)/2 * L(Delta_{i+1/2}, Delta_{i-1/2}).
+The slope L is a polynomial with min and max, so no ratio r appears.
+
+All limiter checks (TVD, monotonicity, truncation) are for linear advection. Claim relations:
+[schemes.md](schemes.md#checks-and-claims).
+
+## Sign cells and their cover (`limiters.cells`)
+
+Every |x| is split into the closed cells x >= 0 and x <= 0; on each cell the update is a polynomial. The split
+is lazy, and atoms are scaled to a canonical form. A cell is dropped only with a certificate that it lies in a
+hyperplane: an atom a with -a = sum_j mu_j a_j, mu_j >= 0, found by an exact phase-1 simplex in `Fraction`
+arithmetic and replayed in the normal form. The retained cells still cover the state space: every split covers
+its parent, and the complement of the retained closed cells is an open set inside finitely many hyperplanes,
+so it is empty. Past `MAX_CELLS` (4000 explored cells) the checks give `UNKNOWN`.
+
+Where two retained cells overlap their polynomials must agree; the code asserts it. A disagreement would be a bug in the split
+and gives `UNKNOWN`. Minmod's update has 18 full-dimensional cells (8 dropped, all 153 pairs checked);
+superbee's has 50 (36 dropped, 1225 pairs). The tests also sample random rational states and check that each
+lies in a retained cell whose polynomial gives H's exact value. The cover argument is exact Python, not Lean.
+
+## TVD (`tvd_under_cfl`) and the local maximum principle
+
+**Sufficient, `tvd_harten`.** Harten's lemma: if u_i^{n+1} = u_i - C_{i-1/2} Delta_{i-1/2} + D_{i+1/2}
+Delta_{i+1/2} with C, D >= 0 and C_{i+1/2} + D_{i+1/2} <= 1, the scheme is TVD. Two certificates; either
+suffices.
+
+- Upwind split on sign cells (a > 0, D = 0, C = -(H - u_i)/Delta_{i-1/2}). With N = H - u_i and each cell split
+  by the sign s of Delta_{i-1/2}, the check certifies -s*N >= 0 and s*(N + Delta_{i-1/2}) >= 0 without dividing
+  by Delta. Each is an identity p = sum_j mu_j(nu) a_j over the cell's atoms where every mu_j(nu) has
+  non-negative Bernstein coefficients on a piece of the nu-range (`farkas_in_nu`). The same certificate gives
+  `local_max_principle_under_cfl`, since u_i^{n+1} = (1 - C) u_i + C u_{i-1} with C in [0, 1].
+- General C, D (`physverify/schemes/harten.py`): linear advection with a > 0 and a flux
+  `F = a uL + alpha(lam) (uR - uL) + beta(lam) L(uLL, uL, uR)` with one lam-free slope L (the class is read off
+  the flux's sign cells and checked exactly). The exact ranges of L/Delta come from the cells, and each
+  condition is decided at the corners by the square-free/Sturm decision in nu. The flux split also certifies
+  C_i + D_{i-1} <= 1, which the maximum-principle row needs.
+
+Harten's form is not unique, so a failure is `UNKNOWN`, not a refutation.
+
+**Necessary, `tv_increase` and `max_principle_violation`.** An explicit periodic rational state and a rational
+nu in the claimed range whose total variation grows in one step (or whose new value leaves its stencil's
+range), in `Fraction` arithmetic. A failed search prints the number of (state, nu) pairs tried and proves
+nothing.
+
+**Equivalent for linear schemes, `tvd_linear` and `max_principle_linear`** (`linear.py`). With
+u_i^{n+1} = sum_k c_k(nu) u_{i+k} and sum_k c_k = 1, TVD for all data, and the local maximum principle, are
+each equivalent to every c_k >= 0 on the claimed range (decided as for positivity, including the exact
+square-free/Sturm step). The TVD refutation steps the box data u = 1 on w cells of a periodic grid of N = 2w
+cells (w the stencil width) with the scheme's own update: TV goes from 2 to 2 sum_k |c_k(nu)|. The TVD
+direction holds on every periodic grid and on the line; the refutation needs N >= 2w (or the line), which the
+row states.
+
+| Spec | consistent, conservative | `tvd_under_cfl` | Witness |
+|---|---|---|---|
+| `advection-minmod`, nu in [0, 1] | VERIFIED | VERIFIED (Harten) | 18 cells, 18 half-cells certified; also general C, D (upwind split); the local maximum principle is VERIFIED too |
+| `advection-superbee`, nu in [0, 1] | VERIFIED | VERIFIED (Harten) | 50 cells, 50 half-cells certified; also general C, D |
+| `broken-advection-lw-flux-form-tvd` (unlimited Lax-Wendroff), [0, 1] | VERIFIED | REFUTED | periodic u = (0, 0, 0, 0, 0, 1) at nu = 1/4: TV from 2 to 33/16. At nu = 1/2, u_4^{n+1} = -1/8 < 0 breaks the maximum principle |
+| `broken-advection-superbee-wide-cfl`, [0, 3/2] | not claimed | REFUTED | the same state at nu = 3/2: TV from 2 to 4. Harten fails on 58 conditions, which alone would give only `UNKNOWN` |
+| Lax-Wendroff, linear, [0, 1] | | REFUTED (`tvd_linear`) | c_1 = -3/32 at nu = 1/4; TV from 2 to 19/8 |
+| Harten's Q(x) = x^2 + 1/4 scheme (`harten_1982_highres:05`), [0, 433/500] | | VERIFIED | c_{+1} = (nu - 1/2)^2/2 has a double root inside the range: Bernstein fails, the exact decision certifies it; general C, D with C = (Q - nu)/2, D = (Q + nu)/2 also certifies it, the upwind cell split does not |
+| van Leer (Sweby form), [0, 1] | | general C, D certificate VERIFIED, in tests only (its update divides by \|Delta_-\| + \|Delta_+\|) | |
+| minmod(q, 3p) | | not verified; not TVD | u = (6, 0, 0, 1, 6, 6) at nu = 9/10: TV 12, then 1207/100 |
+
+The ranges agree with the literature (Sweby 1984; LeVeque 2002, ch. 6); no range is hard-coded.
+
+## Truncation order
+
+On each cell the update is a linear scheme, so the exact expansion of `linear.py` applies per branch. Minmod
+has nine distinct branches over its 18 cells: two of order 2 (Lax-Wendroff, Beam-Warming), three of order 1,
+and four of order 0, where one slope is clipped and tau = ±(1 - nu)/2 · u_x + O(dx). Smooth data reach those
+only next to an extremum.
+
+`truncation_order_smooth_data` ("order p at every stencil of smooth data, extrema included") has a sufficient
+row, "every branch has order >= p", which verifies only schemes whose every branch is order p and gives
+`UNKNOWN` for minmod (7 of 9 branches are below 2). Its necessary row computes tau exactly at explicit data:
+for U(x) = 1 - x^2/2 at x_i = 0 the stencil lies in one cell for every dx > 0 and tau(dx) = (1 - nu)/4 * dx
+exactly, so order 2 is `REFUTED` for minmod. Superbee is exact at this order at x_i = 0 and is refuted at
+x_i = dx/2. All of this is about the local truncation error only.
+
+## Global order, with the norm named
+
+A nonlinear scheme has no Lax-Richtmyer theorem, so the exact truncation order says nothing about the global
+order. `converges_order_p_linf` and `converges_order_p_l1` are empirical; each reads its own column of the
+combined refinement study. Minmod, a = 1 (printed by the spec runs in `schemes/limiters/`):
+
+| Data (sine at three dt/dx, the step at two; one incommensurate each) | L1 order at N = 1600 | L∞ order at N = 1600 | Verdict |
+|---|---|---|---|
+| sine (periodic, with extrema) | 1.94 to 1.98 | 1.31 | L∞ order 2: REFUTED_EMPIRICALLY; L1 order 2: NOT_REFUTED |
+| C-infinity monotone step (no extrema) | 2.00 | 2.00 | L1 order 2: NOT_REFUTED (the spec runs N = 50..800) |
+
+With extrema the max-norm order is about 1.3; we have not derived the rate. The L1 order on sine data is about
+1.9 and still rising at N = 1600; we do not know whether it tends to 2, and the benchmark records that reading
+as unsettled. Without extrema the max norm is pre-asymptotic below N = 400.
+
+## Monotonicity and the steady step on five points
+
+`limiters.monotonicity_wide`: on each sign cell dH/du_k is a polynomial c_k(nu), certified >= 0 on [0, c] by
+Bernstein coefficients. A refutation is two states u <= v, differing in one argument and both strictly inside
+one full-dimensional cell, with H(u) > H(v) at a rational nu in the range, replayed on the scheme's own
+expression; a negative derivative at a kink is not evidence. For Burgers the five-point check is `UNKNOWN`
+(the sign cells are not linear). No `VERIFIED` cell of this check is replayed in Lean.
+
+`monotone_under_cfl` with nu <= 1 is `REFUTED` for minmod, superbee and Lax-Wendroff in flux-limiter form, each by
+an exact pair at nu = 1/2 (minmod: H(0, 4, 7, 8, 0) = 23/4 > H(0, 4, 7, 33/4, 0) = 183/32); upwind written with
+five arguments is `VERIFIED`. Minmod and superbee are TVD on [0, 1] but not monotone, as Godunov's theorem
+(Harten, Hyman and Lax for nonlinear schemes) says they cannot be.
+
+Failing monotonicity decides nothing about `selects_entropy_solution` (the row is sufficient): for minmod that
+claim stays `UNKNOWN`.
+
+The steady non-entropy step works on all six windows of a five-point update across the jump and on the five
+interface fluxes for the method of lines. Minmod slopes vanish next to a step, so a MUSCL scheme keeps the
+steady steps of its two-point flux: with the Roe flux and no entropy fix
+(`broken-burgers-muscl-minmod-roe-no-entropy-fix`) both entropy claims are `REFUTED`; with the Rusanov flux
+(`burgers-muscl-minmod-rusanov`) no steady step is found and both stay `UNKNOWN`.

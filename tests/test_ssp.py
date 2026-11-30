@@ -267,7 +267,8 @@ def test_rk4_upwind_three_cells_a_stage_is_negative_and_the_new_step_is_not():
 
 @pytest.mark.parametrize("stem", ["advection-muscl-minmod-rk4", "advection-muscl-minmod-negative-weights"])
 def test_readme_search_count_is_what_ssp_violation_prints(stem):
-    """The README's count of (state, nu) pairs is parsed from the check's own detail, so it cannot drift:
+    """The count of (state, nu) pairs in docs/class-theorems.md is parsed from the check's own detail, so it cannot
+    drift:
     every candidate state of limiters._candidates times 10 values of nu <= cfl = 1/2."""
     spec = schemes.load(S / f"{stem}.json")
     assert (spec["claims"]["ssp"]["property"], spec["claims"]["ssp"]["cfl"]) == ("tvd", "1/2")
@@ -277,13 +278,13 @@ def test_readme_search_count_is_what_ssp_violation_prints(stem):
     tried = int(m.group(1))
     states = [tuple(Fraction(x) for x in data) for data in limiters._candidates()]
     assert tried == len(states) * 10
-    readme = " ".join((ROOT / "README.md").read_text().split("### SSP time stepping", 1)[1]
+    readme = " ".join((ROOT / "docs" / "class-theorems.md").read_text().split("## SSP time stepping", 1)[1]
                       .split("\n## ", 1)[0].split())
     assert len(set(states)) == len(states)
     assert (f"`ssp_violation` tried {tried} (state, ν) pairs ({len(states)} periodic rational states from the "
             "candidate list, all distinct, 10 values of ν ≤ 1/2)") in readme
     assert "9,000" not in readme
-    # the three-cell example of test_rk4_upwind_three_cells_... as the README states it
+    # the three-cell example of test_rk4_upwind_three_cells_... as docs/class-theorems.md states it
     assert "the third stage is (3/4, −1/4, 1/2), with a negative cell, and the new step is (3/8, 1/4, 3/8)" in readme
 
 

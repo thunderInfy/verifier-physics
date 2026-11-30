@@ -1,0 +1,287 @@
+# Discrete schemes
+
+`uv run python -m physverify.schemes <spec.json>... [--lean]` checks claims about a scheme for a 1D conservation
+law u_t + f(u)_x = 0. A spec gives the PDE flux and a numerical flux F(uL, uR) or an update
+u_i^{n+1} = H(u_{i-1}, u_i, u_{i+1}, dt/dx), and lists the named claims it makes. Examples: `schemes/` (broken
+ones prefixed `broken-`). The output prints claim verdicts first, then the raw checks they rest on. Related:
+[limiters.md](limiters.md), [systems.md](systems.md), [lean-certificates.md](lean-certificates.md).
+
+## Checks and claims
+
+A check is evidence about a claim. The trusted table in `physverify/schemes/claims.py` fixes, for each claim,
+which checks bear on it, with which relation, and with which guarantee; a check never decides what its own
+result means for a claim.
+
+- A passing exact sufficient or equivalent check gives `VERIFIED`; a failing exact necessary or equivalent
+  check gives `REFUTED`. A passing necessary check gives `NOT_REFUTED`; a failing sufficient check gives
+  `UNKNOWN`.
+- A float study never verifies, whatever its relation: it gives `NOT_REFUTED` or `REFUTED_EMPIRICALLY`.
+- Any refutation refutes and any verification verifies. Both at once is `INCONSISTENT` (a checker, a spec or
+  the table is wrong): the CLI marks it `!!!` and exits with code 3, and the tests fail on it.
+- The verdict lists the premises of the relation it used as assumptions, and its label carries the caveats of
+  every check it rests on.
+
+"Exact" means exact rational (`Fraction`) arithmetic that never decides on a float. It does not mean checked
+code: an `exact` verdict that Lean has not replayed rests on this Python.
+
+| Claim | Check | Relation | Guarantee |
+|---|---|---|---|
+| `consistent` | consistency | equivalent | exact |
+| `conservative` | conservation (telescoping) | equivalent | exact |
+| | shock_speed (late window) | necessary | empirical |
+| `positive_under_cfl` | positivity | equivalent | exact |
+| `entropy_stable_tadmor` | entropy_stability (Tadmor) | equivalent | exact (semi-discrete) |
+| `selects_entropy_solution_semidiscrete` | entropy_stability (Tadmor) | sufficient | exact (semi-discrete) |
+| | steady_nonentropy_step_semidiscrete | necessary | exact |
+| `monotone_under_cfl` | monotonicity | equivalent | exact |
+| `selects_entropy_solution` | entropy_rarefaction | necessary | empirical |
+| | steady_nonentropy_step | necessary | exact |
+| | monotonicity (Crandall-Majda), only if conservation and consistency are VERIFIED | sufficient | exact |
+| | stationary_rh_violation | necessary | exact |
+| `consistent_order_p` | truncation_order | equivalent | exact |
+| `von_neumann_stable_under_cfl` | von_neumann | equivalent | exact |
+| `stable_for_small_cfl` | von_neumann_small_cfl | equivalent | exact |
+| `converges_order_p` | order/combined, order/space, order/time | necessary | empirical |
+| | truncation_order (Lax-Richtmyer), only if von_neumann and lax_richtmyer_scope are VERIFIED | sufficient | exact |
+| `correct_shock_speed` | shock_speed | necessary | empirical |
+| | monotonicity (Crandall-Majda), only if conservation, consistency, flux_lipschitz and shock_scope_monotone are VERIFIED | sufficient | exact |
+| | tvd_harten (Helly + Lax-Wendroff, a subsequence), only if conservation, consistency, flux_lipschitz and shock_scope_tvd are VERIFIED | sufficient | exact |
+| | stationary_shock_rh_violation | necessary | exact |
+| `limit_is_weak_solution` | conservation (Lax-Wendroff theorem), only if consistency and flux_lipschitz are VERIFIED | sufficient | exact |
+| | stationary_rh_violation | necessary | exact |
+| `tvd_under_cfl` | tvd_harten | sufficient | exact |
+| | tv_increase | necessary | exact |
+| | tvd_linear (linear schemes; the refutation needs a periodic grid of N >= 2w cells, or the line) | equivalent | exact |
+| `local_max_principle_under_cfl` | tvd_harten | sufficient | exact |
+| | max_principle_violation | necessary | exact |
+| | max_principle_linear (linear schemes) | equivalent | exact |
+| `truncation_order_smooth_data` | truncation_branches | sufficient | exact |
+| | truncation_smooth_data | necessary | exact |
+| `converges_order_p_l1`, `converges_order_p_linf` | order_l1/combined, order_linf/combined | necessary | empirical |
+| `hyperbolic` (systems) | hyperbolicity | equivalent | exact |
+| `positive_depth_under_cfl` (systems) | depth_positivity (Riemann runs) | necessary | empirical |
+| | depth_positivity_exact | equivalent | exact |
+| `converges_to_riemann_solution` (systems) | riemann_l1 | necessary | empirical |
+| `stated_identity` | stated_identity | equivalent | exact Python (the `poly.py` normal form is trusted); no Lean meaning |
+
+SSP and class claims: [class-theorems.md](class-theorems.md).
+
+## The exact checks
+
+| Check | VERIFIED when | REFUTED by |
+|---|---|---|
+| consistency | the normal form of F(u, u) - f(u) is 0 | an exact rational u where it is not |
+| conservation, periodic grid | the update telescopes as -(dt/dx)(F_{i+1/2} - F_{i-1/2}); for three-point stencils the recovered flux is unique up to a constant | an exact periodic state whose total changes |
+| positivity, linear schemes | every c_k(nu) has non-negative Bernstein coefficients on the claimed range, or passes an exact decision (`univariate.py`: square-free decomposition, Sturm count, a sample point), which covers interior double roots | an exact nu with some c_k < 0 |
+| truncation order, linear schemes | the Taylor coefficients e_j(nu) of the local truncation error vanish identically for j <= p | an exact nu with some e_j != 0 |
+| von Neumann, linear schemes | 1 - \|g\|^2 >= 0 on nu x cos(theta), by tensor Bernstein coefficients after stripping (1 - z), (1 + z) | an exact (nu, cos(theta)) with \|g\|^2 > 1 |
+| entropy stability (Tadmor), semi-discrete | Q = -[v](F - F*) >= 0 on every sign cell | an exact (uL, uR) with Q < 0 |
+| steady non-entropy step | never | a step that the update leaves fixed, as identities in lam; a failed search is `UNKNOWN` |
+| monotonicity | every partial of H is >= 0 on every sign cell within lam*\|f'(u)\| <= c | two exact states, one argument raised, with H lower |
+
+Square roots of squares (so |u|) and division by monomials such as dt/dx are supported. Anything else (sin,
+division by a sum) gives `UNKNOWN`, and so does a non-zero normal form with no exact counterexample found.
+
+### Denominators
+
+- A spec that divides by something identically zero (`1/(uL - uL)`) is not judged: one `UNKNOWN` row, `defined`
+  (`tests/test_division_by_zero.py`).
+- A spec that divides by something that is 0 at some states only (`m^2/h`, `(uL - uR)/(2*lam)`, `1/uR`) is
+  judged on the states where it is defined, and says so: every exact `VERIFIED` or `REFUTED` row, and every
+  named claim it decides, carries `assumes: every denominator the spec writes is non-zero: ...` with the
+  denominators named, because the normal form cancels a monomial denominator (`uR/uR` is 1 to it).
+- A `REFUTED` row is kept only where the witness is known to lie where the spec is defined (consistency,
+  stated identities; any check when the denominators are monomials in dt/dx and in variables the domain
+  declares positive). Otherwise it is `UNKNOWN` and says what was found.
+- A grid study stops at a state where a written denominator is 0 and answers `UNKNOWN`; no study verdict
+  rests on a NaN or an infinity (`tests/test_partial_domain.py`).
+- The line names the denominators of the whole spec. It does not see what is not written as a division
+  (`log(u)` at `u <= 0`, a root of a negative number).
+
+## Float studies
+
+All are float64 runs on chosen data: evidence, not proof. The numbers are printed by
+`uv run python -m physverify.schemes schemes/*burgers*.json`.
+
+**Convergence order.** Refinement against exact solutions (an advected sine; Burgers before shock formation).
+The study is *combined* (fixed dt/dx), *space* (method of lines with RK4 at small dt) or *time* (forward Euler
+on a fixed grid against the same-grid RK4 solution); space and time are separated only when the update is
+linear in dt/dx. `NOT_REFUTED` when the observed orders of the last two refinements are within 0.2 of p,
+`REFUTED_EMPIRICALLY` when one is below, `SUSPICIOUS` when one is above. The study is blind to conservation
+(`broken-burgers-nonconservative` converges at order 1 on smooth data), and a small consistency defect shows
+only weakly (the 1.01-scaled flux still shows order about 0.8 at N = 400).
+
+**Shock speed.** A Riemann problem on [0, 1], transmissive boundaries; the speed of the level crossing is
+compared with the exact Rankine-Hugoniot speed s.
+
+- The verdict uses the late-window speed: the least-squares slope of the crossing over [T/2, T] at levels
+  0.2, 0.5 and 0.8. The [0, T] speed carries an O(dx) start-up offset and is printed, labelled. The slope is
+  used because the endpoint difference wobbles with the profile's phase against the grid (up to 0.7 cells
+  over the window for Lax-Friedrichs; the slope at most 0.33).
+- `NOT_REFUTED`: within d ≈ dx/T (half a cell of displacement over the window) at all three levels on the
+  last two grids, with the levels agreeing to within d. Within d but levels disagreeing: `UNKNOWN`.
+  `REFUTED_EMPIRICALLY`: beyond d at every level on the last two grids, and changed by under 10% between them.
+- A correct speed is a consequence of conservation, not independent evidence, and the test is necessary
+  only. A non-conservative scheme can get one state pair right by accident, which is why each spec has
+  several: `broken-burgers-nonconservative` measures the right speed 0 on (1, -1) and the wrong speed 0 on
+  (1, -1/2), where s = 1/4. It is `REFUTED_EMPIRICALLY`; Lax-Friedrichs, Engquist-Osher and Rusanov are
+  `NOT_REFUTED` on all four pairs.
+- Where the conservative schemes' errors are not round-off they fall by about 4 per halving of dx; we read
+  that as leftover wobble plus Lax-Friedrichs' slow settling and have not separated the two. The Burgers tests
+  use data without sonic points, where Rusanov's L∞ order is still pre-asymptotic at these grid sizes.
+
+**Rarefaction.** For uL < uR the L1 error against the exact Burgers fan at T = 1/4, at dt/dx = 2/5 and the
+incommensurate 37/100. `NOT_REFUTED` at observed order >= 0.3 on the last two grids, `REFUTED_EMPIRICALLY` if
+the error changed by under 10%, `UNKNOWN` otherwise. Two state pairs, (-1, 1) and (-1/2, 1). Roe without a
+fix is `REFUTED_EMPIRICALLY` (its error on (-1, 1) is exactly T at both dt/dx and on every grid: the step is a
+fixed point). Roe with Harten's fix, Engquist-Osher, Rusanov and Lax-Friedrichs are `NOT_REFUTED`, at observed
+order about 0.8, still rising at N = 1600; we have not pinned down the asymptotic rate.
+
+## Entropy
+
+The benchmark is `broken-burgers-roe-no-entropy-fix`: consistent and conservative (both `VERIFIED`), its order
+and shock-speed studies `NOT_REFUTED`, and on the data (-1, 1) a stationary expansion shock.
+
+**Tadmor's semi-discrete inequality** (`entropy_stability`). With entropy pair (eta, q), v = eta'(u) and
+entropy-conservative flux F*, the semi-discrete scheme is entropy stable iff Q = -[v](F - F*) >= 0 for all
+states. F* is computed by exact polynomial division, which needs a quadratic entropy; anything else is
+`UNKNOWN`. A declared pair is checked (q' = eta' f'). A failing cell starts a search of small rationals for
+Q < 0; if none turns up the verdict is `UNKNOWN`. Two-point fluxes only.
+
+- This certifies the semi-discrete inequality only. Forward Euler can produce entropy, so the fully discrete
+  scheme is not certified, and the label says so.
+- As a sufficient condition for `selects_entropy_solution_semidiscrete` it also assumes that the scheme
+  converges and that one strictly convex entropy singles out the entropy solution of a convex scalar law.
+- Entropy stability for eta = u^2/2 is sufficient, not necessary. Roe with Harten's fix (delta = 1/2) fails it
+  at (-1, 1) (Q = -1/6), yet its rarefaction study is `NOT_REFUTED`; the spec does not claim Tadmor stability,
+  and its semi-discrete entropy claim is `UNKNOWN`.
+- Results: Engquist-Osher and Rusanov `VERIFIED`; Lax-Friedrichs `VERIFIED` under lam·|u| <= 1 and <= 3,
+  `REFUTED` with <= 4 or no bound; Roe without a fix `REFUTED` at (-1, 1), Q = -2/3.
+
+**Steady non-entropy step** (`steady_nonentropy_step`; exact refutation only). If the step uL | uR is fixed by
+the update at all four stencils, as identities in lam, the discrete solutions converge to it for every dx; for
+convex f with f'(uL) < f'(uR) the entropy solution is the fan, so the scheme does not select it. Candidates:
+the spec's rarefaction cases, (-1, 1), (-1/2, 1), (0, 1), then a labelled search over small rationals.
+Conservation is not required. Roe without a fix and Lax-Wendroff for Burgers have a steady step at (-1, 1):
+`selects_entropy_solution` is `REFUTED` (exact). Engquist-Osher, Lax-Friedrichs and Rusanov have none in the
+search; a failed search proves nothing, so the check is `UNKNOWN` there and never verifies. The semi-discrete
+form asks for F(uL, uL) = F(uL, uR) = F(uR, uR) and does not need consistency. That a fixed step rules out
+entropy selection is the argument in `checks.steady_nonentropy_step`, carried as the row's premise.
+
+**Monotonicity** (`monotonicity`; exact, fully discrete). By Crandall and Majda (1980) a conservative,
+consistent, monotone scheme converges to the entropy solution (data in L1 ∩ BV). The row counts only when
+conservation and consistency are exactly `VERIFIED` on the same spec. The step from cell facts to the claim (a
+continuous piecewise-polynomial H with non-negative partials on closed covering cells is non-decreasing) is
+trusted Python. The bounds in the specs are sharp:
+
+| Scheme | Monotone for | Just above |
+|---|---|---|
+| Upwind, Lax-Friedrichs (advection) | dt/dx <= 1 | REFUTED at 11/10 |
+| Lax-Friedrichs, Engquist-Osher (Burgers) | lam*\|u\| <= 1 | REFUTED at 101/100 |
+| Rusanov (Burgers) | lam*\|u\| <= 1/3 | REFUTED at 334/1000 |
+| Lax-Wendroff | never on (0, 1) | REFUTED |
+| Roe, no fix | under no bound | REFUTED at 1 and at 1/10 |
+| Roe + Harten fix (delta = 1/2) | not at any bound tried | REFUTED at 1, 1/2, 1/4, 1/10; UNKNOWN at 1/100 |
+| Non-conservative upwind (Burgers) | lam*\|u\| <= 1/3 | REFUTED at 334/1000 |
+
+- Harten's fix has cubic cells, so there is no Farkas certificate, and at 1/100 the search's dt/dx values keep
+  the states below delta. We expect it is never monotone; the check has not shown this, and its entropy claim
+  rests on the rarefaction study alone (`NOT_REFUTED`).
+- By Godunov's theorem a monotone scheme is at most first order, so this route never verifies the entropy
+  claim for a second-order scheme.
+- `broken-burgers-nonconservative` is monotone for lam*|u| <= 1/3 (`VERIFIED`) yet moves shocks at the wrong
+  speed: the Crandall–Majda row gives `UNKNOWN` ("requires conservation: REFUTED"), and its
+  `selects_entropy_solution` is `REFUTED` by the frozen jump 1 | 0 (below).
+- Engquist-Osher, Lax-Friedrichs (c = 1) and Rusanov (c = 1/3) are `VERIFIED` on all three entropy claims.
+
+## Order and stability of linear schemes
+
+For u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n the local truncation error at fixed dt/dx is
+tau = sum_j e_j(nu) dx^(j-1) u^(j). `consistent_order_p` (order at least p) holds iff e_0..e_p vanish
+identically; the first non-zero e_j is the leading term of the modified equation.
+
+| Scheme (a = 1) | Order (exact) | Leading term | Von Neumann (exact) |
+|---|---|---|---|
+| Upwind | 1 | diffusive | VERIFIED on [0, 1] |
+| Lax-Friedrichs | 1 | diffusive | VERIFIED on [-1, 1]; REFUTED on [0, 11/10] |
+| Lax-Wendroff | 2 | dispersive | VERIFIED on [-1, 1] |
+| Lax-Wendroff with the diffusion halved | 1; REFUTED as 2 | anti-diffusive | REFUTED for every nu != 0 |
+| FTCS | 1 | anti-diffusive | REFUTED for every nu != 0 |
+
+`stable_for_small_cfl` (some nu0 > 0 has |g| <= 1 for all theta and all nu in (0, nu0]) is decided on the lowest
+term in nu of 1 - |g|^2: negative at a rational z0 gives `REFUTED` on an explicit interval (0, nu1]; otherwise
+a Bernstein certificate is tried on [0, nu1] for nu1 = 1, 1/2, ..., 2^-10 (`UNKNOWN` if none works). A lowest
+term that is >= 0 with zeros in z settles nothing. FTCS is `REFUTED`; upwind, Lax-Friedrichs and Lax-Wendroff
+are `VERIFIED` with nu0 = 1. The refutation also holds in the max norm on a fine enough periodic grid.
+
+**Lax-Richtmyer.** For a linear constant-coefficient scheme on a periodic grid, consistency of order p plus
+stability gives convergence of order p for smooth data. This is a sufficient row for `converges_order_p` whose
+preconditions must be exactly `VERIFIED`: `von_neumann`, and `lax_richtmyer_scope` (linear update with
+coefficients depending on dt/dx only; the combined study at the claimed order, at a dt/dx inside the claimed
+range; smooth data). Otherwise the scope check is `NOT_APPLICABLE` and the row cannot fire.
+`converges_order_p` is `VERIFIED` for Lax-Friedrichs and Lax-Wendroff. Upwind's stays `NOT_REFUTED`: it also
+claims space and time orders, which the theorem does not cover. For nonlinear schemes nothing here applies and
+the float study is the only evidence of order.
+
+FTCS: the row is silent (stability is `REFUTED`) and the study decides `converges_order_p`. At the spec's
+dt/dx = 4/5, T = 1/2, round-off in the unstable modes grows to 1e11 by N = 400 and the study prints
+`REFUTED_EMPIRICALLY`. At dt/dx = 1/2, T = 1/4 the same study prints order 1.00 and `NOT_REFUTED`; at those
+parameters only the exact von Neumann checks (`REFUTED`) show the instability.
+
+Lax-Richtmyer is asymptotic: nothing about the constant or where the asymptotic regime starts, and "order p"
+means at least p. The truncation expansion assumes enough smooth derivatives; for data with a kink or a shock
+the theorem says nothing.
+
+## Shock speed and weak limits (`shockspeed.py`, `fixedjump.py`)
+
+Three sufficient rows about the limit dx -> 0 at fixed dt/dx, scalar laws:
+
+- `limit_is_weak_solution` from conservation (Lax–Wendroff 1960): for a conservative scheme with a consistent,
+  locally Lipschitz flux, every bounded a.e. limit is a weak solution. Conditional: it does not say the scheme
+  converges, and the limit may be a non-entropy weak solution.
+- `correct_shock_speed` from monotonicity (Crandall–Majda). Also needs `shock_scope_monotone`: every
+  (uL, uR, dt/dx) of the spec's shock study is inside the certified monotone bound. `VERIFIED` for
+  Lax–Friedrichs and Engquist–Osher on Burgers; Rusanov is certified only up to 1/3 while its study runs at
+  4/5, so it stays `NOT_REFUTED`.
+- `correct_shock_speed` from exact TVD (Helly + Lax–Wendroff). A subsequence only; its limit may contain an
+  entropy-violating discontinuity that still moves at the RH speed. TVD is exact only for linear advection,
+  where the only discontinuities are contacts, so the row is correct but weak.
+
+`flux_lipschitz` checks the flux by form: polynomials, |.| and factors in dt/dx are locally Lipschitz; a
+square root of anything other than an even power, a division by the states, or sin, exp give `UNKNOWN`.
+
+The exact necessary rows work on the update as written, so they cover non-conservative schemes. They look for
+a jump uL | uR that the update returns unchanged at every stencil position, as an identity in dt/dx, with
+f(uL) != f(uR): the limit is then a stationary jump that is not a weak solution (`stationary_rh_violation`).
+For `correct_shock_speed` the jump must also be a Lax shock (`stationary_shock_rh_violation`), because a
+frozen expansion shows a wrong limit, not a shock at a wrong speed. Candidates are the spec's shock-study pairs
+and a small grid, each hit replayed in exact rationals; no pair found gives `NOT_APPLICABLE`, which decides
+nothing. The quasilinear upwind scheme on Burgers freezes the Lax shock 1 | 0, so all three claims are
+`REFUTED` exactly. A conservative consistent scheme is never refuted this way: Roe without a fix freezes
+-1 | 1, a non-entropy weak solution, and only the steady-step check catches it.
+
+## Stated identities (`identity.py`)
+
+`stated_identity` checks a formula a paper prints, not a property of the scheme. `form` picks the identity:
+`entropy_balance` (the semi-discrete entropy balance on the 3-point stencil), `entropy_pair`
+(q' = eta' f'), `viscosity_form` (F = (f(uL) + f(uR))/2 - Q (uR - uL)/2) or `amplification` (the stated g is
+the symbol of a linear update).
+
+LHS - RHS is brought to N/Dn over the normal form of `poly.py`. Division by a sum is allowed here, and the
+identity then holds wherever every denominator is non-zero. `VERIFIED`: N normalises to 0. `REFUTED`: an exact
+rational point in the domain where every written denominator is non-zero and N/Dn != 0. Everything else is
+`UNKNOWN`: exp, log, non-integer powers, or a non-zero N with no witness. No verdict comes from float sampling.
+A true entropy pair with a log or exp term therefore comes out `UNKNOWN`, never `REFUTED`.
+
+Not covered: systems, fully discrete identities summed over the grid, stencils wider than three points for the
+balance form, non-rational entropies. In `benchmark/outside`, identity (3.3) of
+`fjordholm_mishra_tadmor_2012_tecno:04` as transcribed is `REFUTED` and is `VERIFIED` with the minus sign that
+the paper's Lemma 3.2 uses.
+
+## Scope
+
+One space dimension. Scalar laws except [systems.md](systems.md). Three-point stencils for the Tadmor check,
+five points for the rest. Limiter checks for linear advection only. Periodic grids (the shock-speed and
+rarefaction studies use transmissive boundaries). Riemann data with a single shock or a single fan; the exact
+fan is for Burgers only. Positivity of nonlinear schemes is out of scope; monotonicity is covered for fluxes
+whose cells give affine partials in w = lam*u.

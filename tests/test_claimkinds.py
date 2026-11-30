@@ -1,5 +1,5 @@
 """The claim-kind registry (physverify/claimkinds.py) against every layer, the bench files,
-the Lean library and the README. Fast: no Lean."""
+the Lean library and docs/claim-kinds.md. Fast: no Lean."""
 
 import inspect
 import json
@@ -209,6 +209,10 @@ def test_require_rejects_unregistered_or_wrong_layer():
 
 
 def test_readme_glossary_matches():
-    text = (ROOT / "README.md").read_text()
-    assert claimkinds.readme_block(text) == claimkinds.table(), \
-        "README claim-kinds table drifted: run uv run python -m physverify.claimkinds --write"
+    # the table lives in docs/claim-kinds.md, written by tools/readme_kinds.py: every line of claimkinds.table() but the
+    # first (the lead sentence, which tools/readme_kinds.py replaces; claimkinds.py itself is pinned, see that tool)
+    text = (ROOT / "docs" / "claim-kinds.md").read_text()
+    block, table = claimkinds.readme_block(text).split("\n"), claimkinds.table().split("\n")
+    assert block[1:] == table[1:] and len(block) == len(table), \
+        "docs/claim-kinds.md table drifted: run uv run python tools/readme_kinds.py --write"
+    assert block[0].startswith("Kinds with a Lean meaning theorem have a proven semantics; the rest have a gloss only")

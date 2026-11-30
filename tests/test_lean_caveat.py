@@ -185,7 +185,7 @@ def test_exact_label_says_not_replayed_and_the_earlier_wording_lives_only_in_fro
     """The exact-Python label promises no Lean certificate: it says the verdict is not replayed in Lean. The
     earlier wording ("... pending") is one named constant in checks.py, for reading result files recorded
     before the rename; those files still carry it (they are records of runs at named commits, not rewritten).
-    It appears nowhere else in the package, the tests, the tools, the paper's scripts or the README."""
+    It appears nowhere else in the package, the tests, the tools, the paper's scripts, the README or docs/."""
     old = checks.EXACT_BEFORE_3ba4846
     assert checks.EXACT == "exact (Python Fraction arithmetic; not replayed in Lean)" != old
     assert old.startswith("exact (Python Fraction arithmetic; ") and old.endswith("pending)")
@@ -195,6 +195,8 @@ def test_exact_label_says_not_replayed_and_the_earlier_wording_lives_only_in_fro
             if f.suffix in (".py", ".md", ".tex", ".txt", ".sh") and "__pycache__" not in f.parts:
                 hits += [str(f.relative_to(ROOT))] * f.read_text(errors="replace").count(old)
     hits += ["README.md"] * (ROOT / "README.md").read_text().count(old)
+    for f in sorted((ROOT / "docs").glob("*.md")):
+        hits += [str(f.relative_to(ROOT))] * f.read_text().count(old)
     assert hits == ["physverify/schemes/checks.py"]
     for rel in FROZEN_WITH_THE_EARLIER_LABEL:
         text = (ROOT / rel).read_text()

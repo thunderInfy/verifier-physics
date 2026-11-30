@@ -1,7 +1,7 @@
 """The conserved-quantity benchmark's measured Lean run (claims/conserved/receipts/lean_measured_<commit>.json,
 written by tools/measure_conserved.py): it is tied to the code it measured by its key (git tree ids of the key
 paths and of each claim file, as the scheme-claims stores), covers every claim of claims/conserved/, names its
-host, accepts theorems only on the standard axioms, and README.md's table is generated from it. Fast: no Lean."""
+host, accepts theorems only on the standard axioms, and the table of docs/derivations.md is generated from it. Fast: no Lean."""
 
 import importlib.util
 import json
@@ -42,7 +42,7 @@ def test_receipt_matches_its_code_and_the_claims():
 
 def test_readme_table_is_the_receipts():
     mc = _tool()
-    text = (ROOT / "README.md").read_text()
+    text = (ROOT / "docs" / "derivations.md").read_text()
     block = text.split(mc.BEGIN, 1)[1].split(mc.END, 1)[0].strip("\n")
     assert block == mc.table(json.loads(mc.receipts()[-1].read_text())), \
         "run: uv run python tools/measure_conserved.py table, and paste it between the conserved-lean markers"

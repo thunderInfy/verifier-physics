@@ -11,7 +11,7 @@ file per theorem, keyed by the sha of its text).
     ingest   read a results directory of lean_run_jobs.sh (run on the Lean machine, with its host.json) into
              the receipt, then judge every claim again from it and record per claim the verdict and each
              theorem (kind, status, axioms, Lean seconds); fails if a theorem is still not measured
-    table    print the README's table (between its conserved-lean markers) from the receipt
+    table    print the table of docs/derivations.md (between its conserved-lean markers) from the receipt
 
 The receipt ties itself to the code like the scheme-claims stores: `key` holds the git tree ids of KEY_PATHS
 (and of each claim file), the Lean toolchain and the Mathlib rev; tests/test_conserved_receipt.py checks it.
@@ -117,7 +117,7 @@ def ingest(results: Path) -> None:
 
 
 def table(rec: dict) -> str:
-    """The README block (markers excluded) from a receipt."""
+    """The docs/derivations.md block (markers excluded) from a receipt."""
     from physverify.claims import wrong
     rows = ["| claim | truth | expected | verdict | Lean theorems: kind, status, Lean s |", "|---|---|---|---|---|"]
     for r in rec["claims"]:

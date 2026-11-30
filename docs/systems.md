@@ -1,0 +1,76 @@
+# Systems: shallow water
+
+`physverify/schemes/systems.py` takes systems q_t + f(q)_x = 0. The only system so far is shallow water,
+q = (h, m), m = h u, f(q) = (m, m^2/h + g h^2/2). Specs are in `schemes/systems/`:
+
+```
+"pde": {"state": ["h", "m"], "flux": ["m", "m^2/h + g*h^2/2"],
+        "parameters": {"g": "positive"}, "domain": {"h": "positive"}}
+```
+
+A scalar spec is the 1-component case; on all 17 scalar specs the system code returns the same consistency and
+conservation verdicts as the scalar checks, and scalar specs still go through the scalar code.
+
+| Spec | `hyperbolic` | `conservative` | `consistent` | `positive_depth_under_cfl` | `converges_to_riemann_solution` |
+|---|---|---|---|---|---|
+| Lax-Friedrichs | VERIFIED | VERIFIED | VERIFIED | VERIFIED | NOT_REFUTED |
+| Rusanov, wave speed max(\|u\| + sqrt(g h)) | VERIFIED | VERIFIED | VERIFIED | VERIFIED | NOT_REFUTED |
+| BROKEN: pressure sign flipped, f2 = m^2/h - g h^2/2 | REFUTED (discriminant -4 at g = h = 1) | VERIFIED | VERIFIED | not claimed | not claimed |
+| BROKEN: m_t + u m_x + h (u u_x + g h_x) = 0, LxF averaging | VERIFIED | REFUTED (exact periodic state) | UNKNOWN (no flux form) | VERIFIED (LxF depth update) | UNKNOWN |
+
+Every system verdict lists "g > 0, h > 0 in every cell" as an assumption.
+
+**Hyperbolicity.** A real 2x2 matrix has real, distinct eigenvalues exactly when tr(A)^2 - 4 det(A) > 0; for
+shallow water the discriminant is 4 g h, certified positive by form. A refutation is an exact domain point
+where it is <= 0. The test decides n = 2 only; for n > 2 it returns `UNKNOWN`. The eigenvalues u ± sqrt(g h)
+are reported for information; no check depends on them.
+
+**Conservation and consistency** work componentwise with the scalar telescoping argument. `poly.py` handles 1/h
+as a Laurent monomial; division by a sum is outside the fragment and gives `UNKNOWN`. A caller may declare
+variables positive on its domain; sqrt(p) is then accepted when p is non-negative by form, which is sound on
+the domain and only there. With h not declared positive, Rusanov's consistency and conservation return
+`UNKNOWN` (tested). The centred quasi-linear terms u_i (m_{i+1} - m_{i-1}) + m_i (u_{i+1} - u_{i-1}) telescope
+(a discrete product rule), so that update is in flux form and is `VERIFIED` conservative; the broken spec uses
+h_i ((u^2)_{i+1} - (u^2)_{i-1}), which does not telescope.
+
+**Depth positivity, exact (`depth_positivity_exact`, equivalent).** The check certifies one induction step: if
+g > 0, h_j^n > 0 and lam(|u_j| + sqrt(g h_j)) <= c at the three stencil cells, then h_i^{n+1} > 0. Induction
+over n gives h > 0 at every step from positive data as long as the CFL condition holds at each step. Method:
+split every |x| into sign cells (32 for Rusanov, 1 for LxF), keep z_j = lam sqrt(g h_j) as a variable with only
+z_j > 0 (forgetting z_j^2 = lam^2 g h_j: a weaker hypothesis over more variables, so a certificate still
+decides the claim), and certify each coefficient of h_i^{n+1} = sum_j c_j h_j non-negative by an affine Farkas
+identity found by an exact LP and replayed in the normal form. `REFUTED` needs an exact positive stencil state
+within the bound whose step gives h <= 0. `positive=` only ever sees g, the step-n depths and lam (a test spies
+on every call); h^{n+1} is never declared positive. A domain that does not state h > 0 (wet/dry) is
+`NOT_APPLICABLE`.
+
+| Scheme | c = 1/2 | c = 9/10 (claimed) | c = 1 | c = 101/100 | c = 1001/1000 | c = 10001/10000 |
+|---|---|---|---|---|---|---|
+| LxF | VERIFIED | VERIFIED | VERIFIED | REFUTED | REFUTED | UNKNOWN (search grid too coarse) |
+| Rusanov | VERIFIED | VERIFIED | VERIFIED | REFUTED | REFUTED | REFUTED |
+
+With this CFL number, lam·max(|u| + sqrt(g h)), the sharp bound for both schemes is 1. The non-conservative
+spec has the LxF depth update, so its depth positivity is also `VERIFIED`.
+
+**Depth positivity and the Riemann solution, empirical (necessary).** Two Riemann problems on [0, 1], g = 1,
+transmissive boundaries: the dam break h = 2 | 1, u = 0 (Stoker solution), and a near-dry double rarefaction
+h = 1, u = -3/2 | 3/2 with exact middle depth 1/16. Each runs at two dt/dx values, one incommensurate, on
+N = 100 to 800, against the exact Riemann solver. `depth_positivity` requires min h > 0 at every step with the
+observed CFL number at most the claimed 0.9; a run past the bound is outside the claim and counts as
+`UNKNOWN`. `riemann_l1` requires the L1 error of (h, m) on the last two grids to fall at observed order >= 0.3.
+
+Lax-Friedrichs and Rusanov converge at observed orders 0.68 to 0.80 on all eight runs (`NOT_REFUTED`), with min h
+0.034 to 0.047 on the near-dry case and observed CFL at most 0.833 (printed by
+`uv run python -m physverify.schemes schemes/systems/*.json`).
+
+The dam break never comes near h = 0, so only the near-dry case tests positivity empirically. The
+non-conservative scheme goes past the CFL bound and blows up on the near-dry case, so both of its studies are
+`UNKNOWN`. On the dam break alone its observed order falls from 0.52 to 0.23 between N = 800 and 3200, which
+looks like convergence to the wrong shock, but the error has not settled by the 10% rule. A spec whose PDE flux
+writes a denominator other than h is not taken for the shallow-water flux, and its Riemann studies are
+`UNKNOWN` (the exact Riemann solver is for shallow water only).
+
+**Not carried over from the scalar case.** Tadmor's entropy test (it needs vector entropy variables and an
+entropy-conservative flux defined by a line integral) is not ported. Monotonicity has no direct analogue for
+systems, and the Crandall-Majda route does not apply; invariant domains take its place, of which positivity of
+h is checked and the Riemann-invariant bounds are not.
