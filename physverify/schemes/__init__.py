@@ -157,13 +157,28 @@ def _on_the_domain(spec: dict, rows: list[dict]) -> list[dict]:
     return out
 
 
+# The checkers whose rows are not named after the function: (module, function) -> the check names of the rows
+# it returns for a spec. Every other checker returns one row, named after the function.
+ROWS_OF = {("convergence", "studies"): convergence.study_keys,
+           ("systems", "riemann_studies"): lambda spec: ["depth_positivity", "riemann_l1"],
+           ("shock", "study"): lambda spec: ["shock_speed"],
+           ("entropy", "study"): lambda spec: ["entropy_rarefaction"]}
+
+
+def rows_of(f, spec: dict) -> list[str]:
+    """The check names of the rows the checker f returns for the spec."""
+    names = ROWS_OF.get((f.__module__.rsplit(".", 1)[-1], f.__name__))
+    return names(spec) if names else [f.__name__]
+
+
 def _run(f, *args) -> list[dict]:
-    """The rows of one checker; an UNKNOWN row if it leaves the decided fragment without saying so."""
+    """The rows of one checker; if it leaves the decided fragment without saying so, an UNKNOWN row for each
+    check it would have returned (`rows_of`), so that a named claim sees them as its evidence, undecided."""
     try:
         out = f(*args)
     except (checks.P.Undecided, ZeroDivisionError) as ex:
         why = "a division by zero in exact arithmetic" if isinstance(ex, ZeroDivisionError) else str(ex)
-        return [checks.result(f.__name__, checks.UNKNOWN, f.__name__, f"not decided: {why}")]
+        return [checks.result(name, checks.UNKNOWN, name, f"not decided: {why}") for name in rows_of(f, args[0])]
     return out if isinstance(out, list) else [out]
 
 

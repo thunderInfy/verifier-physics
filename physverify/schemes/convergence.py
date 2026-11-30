@@ -297,11 +297,16 @@ def studies(spec: dict) -> list[dict]:
     try:
         return _all_studies(spec)
     except UndefinedState as ex:
-        claims, test = spec.get("claims", {}), spec["test"]
-        keys = [f"order/{k}" for k in ("combined", "space", "time") if k in claims.get("order", {})]
-        keys += [f"{key}/{k}" for key in NORM_KEYS for k in claims.get(key, {})]
+        test = spec["test"]
         return [unknown_row(k, f"{k.split('/')[1]} order on {test['problem']['kind']} to T = {test['T']}", ex)
-                for k in keys]
+                for k in study_keys(spec)]
+
+
+def study_keys(spec: dict) -> list[str]:
+    """The check names of the rows `studies(spec)` returns, in its order."""
+    claims = spec.get("claims", {})
+    return ([f"order/{k}" for k in ("combined", "space", "time") if k in claims.get("order", {})]
+            + [f"{key}/{k}" for key in NORM_KEYS for k in claims.get(key, {})])
 
 
 def _all_studies(spec: dict) -> list[dict]:

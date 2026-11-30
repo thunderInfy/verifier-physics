@@ -419,6 +419,66 @@ def test_a_refutation_printed_at_zero_cfl_is_not_counted_for_a_spec_that_divides
     assert schemes._on_the_domain(plain, rows) == rows
 
 
+def test_a_row_made_after_a_late_exception_has_the_name_of_a_check(monkeypatch):
+    """`schemes._run` turns a checker's late exception into an UNKNOWN row. The row was named after the Python
+    function; for the functions whose rows have other names (`convergence.studies`: order/combined, ...;
+    `systems.riemann_studies`: depth_positivity and riemann_l1; `shock.study`, `entropy.study`) that is no check
+    name, so the named claims said "no check bearing on this claim was run". The rows now have the names the
+    function would have returned (`schemes.ROWS_OF`). The exceptions here are raised by hand, inside each
+    function, after its own handlers."""
+    from physverify import schemes
+    from physverify.schemes import convergence, entropy, shock, systems
+
+    def boom(*a, **k):
+        raise ZeroDivisionError
+
+    spec = _json("schemes/burgers-lax-friedrichs.json")
+    spec["test"]["grids"] = [25, 50]
+    spec["claims"]["order"], spec["claims"]["order_l1"] = {"combined": 1, "space": 1, "time": 1}, {"combined": 1}
+    spec["named_claims"] = ["converges_order_p", "converges_order_p_l1", "correct_shock_speed", "selects_entropy_solution"]
+    monkeypatch.setattr(convergence, "_all_studies", boom)
+    monkeypatch.setattr(shock, "rh_speed", boom)
+    monkeypatch.setattr(entropy, "run", boom)
+    rep = schemes.check(spec, SMALL, SMALL)
+    rows = {r["check"]: r for r in rep["checks"]}
+    for k in ("order/combined", "order/space", "order/time", "order_l1/combined", "shock_speed", "entropy_rarefaction"):
+        assert rows[k]["status"] == "UNKNOWN" and rows[k]["detail"] == "not decided: a division by zero in exact arithmetic", k
+    assert not {"studies", "study"} & set(rows)
+    by = {v["claim"]: v for v in rep["claims"]}
+    assert {e["check"] for e in by["converges_order_p"]["evidence"]} >= {"order/combined", "order/space", "order/time"}
+    assert [e["check"] for e in by["converges_order_p_l1"]["evidence"]] == ["order_l1/combined"]
+    assert all(v["detail"] != "no check bearing on this claim was run" for v in rep["claims"])
+
+    monkeypatch.setattr(systems, "wave_speeds", boom)
+    rep = schemes.check({k: v for k, v in _json(SHALLOW).items() if k != "test"}, SMALL, SMALL, SMALL)
+    rows = {r["check"]: r for r in rep["checks"]}
+    assert rows["depth_positivity"]["status"] == rows["riemann_l1"]["status"] == "UNKNOWN" and "riemann_studies" not in rows
+    by = {v["claim"]: v for v in rep["claims"]}
+    assert [e["check"] for e in by["converges_to_riemann_solution"]["evidence"]] == ["riemann_l1"]
+
+
+def test_every_checker_the_report_runs_has_rows_named_in_the_claims_table(monkeypatch):
+    """The names `schemes._run` would give the rows of each checker (after a late exception) are check names of
+    the trusted table, for every checker any committed scheme, system or class spec asks for. No checker is run."""
+    from pathlib import Path
+    from physverify import schemes
+    seen = {}
+
+    def record(f, *args):
+        seen[f.__module__, f.__name__] = schemes.rows_of(f, args[0])
+        return []
+
+    monkeypatch.setattr(schemes, "_run", record)
+    root = Path(__file__).resolve().parent.parent
+    paths = sorted((root / "schemes").rglob("*.json")) + sorted((root / "benchmark" / "classes").glob("*.json"))
+    for p in paths:
+        spec = schemes.load(p)
+        schemes._rows(spec, spec.get("named_claims", []), SMALL, SMALL, SMALL)
+    assert len(seen) >= 30
+    bad = {k: v for k, v in seen.items() if not v or any(n not in schemes.claims.GUARANTEE for n in v)}
+    assert not bad
+
+
 def short(out: dict) -> str:
     """One line for the table: the decided results, with a * where the assumption line is present."""
     keep = {k: v + ("*" if line else "") for k, (v, line, _) in out.items()
