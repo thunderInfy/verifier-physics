@@ -433,7 +433,8 @@ theorem counts as \emph{accepted} if Lean reports no error in it and its proof u
 Lean's own library. In the pinned run this paper's Lean numbers come from, Lean accepts
 \rn{lean.pin.accepted} of \rn{lean.pin.theorems} distinct theorems. Each restates one certificate (an identity, a
 cell's inequality, a counterexample) for one spec of the example specs, our benchmark, outside set 1 (development
-half) or two other parts of the verifier; none replays a verdict of a blind set. On our benchmark
+half) or two other parts of the verifier; no verdict that counts in a blind set carries a Lean label from this
+run. On our benchmark
 \rn{benchlean.label} of the \rn{benchlean.decisive} decisive verdicts carry a Lean label. The others are proofs
 that did not finish
 (\rn{lean.pin.tactic} failed at a proof step and \rn{lean.pin.heartbeat} ran out of Lean's own work limit), and

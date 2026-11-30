@@ -137,11 +137,12 @@
     +\rn{benchlean.decisive}   [1 after, 0 before]
   numbers: 1 -> 2 tokens
     +1   [1 after, 0 before]
-  labels: 33 -> 34 tokens
+  labels: 33 -> 35 tokens
     -exact   [7 before, 6 after]
     -proven   [1 before, 0 after]
     +refutation   [2 after, 1 before]
     +certificate   [2 after, 1 before]
+    +lean   [11 after, 10 before]
     +blind   [1 after, 0 before]
   bounds: 19 -> 23 tokens
     -most   [1 before, 0 after]
@@ -149,9 +150,8 @@
     -nothing   [1 before, 0 after]
     +every   [1 after, 0 before]
     +some   [2 after, 1 before]
-    +none   [2 after, 1 before]
     +not   [4 after, 3 before]
-    +no   [2 after, 1 before]
+    +no (x2)   [3 after, 1 before]
     +each   [4 after, 3 before]
     +only   [2 after, 1 before]
 

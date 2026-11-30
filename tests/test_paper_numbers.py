@@ -1039,7 +1039,13 @@ def test_clean_sentences_are_the_sum_of_the_three_sets():
     assert int(h["all: items"]) - int(h["contaminated items"]) == int(h[clean])
     assert int(v["all: items"]) - int(v["contaminated: items"]) == int(v["clean: items"])
     assert len(h["contaminated sources"].split(", ")) + len(pn._v2().CONTAMINATED) == 3
+    # "each on a special case (every decided reading narrows its sentence)": with the narrowing rule on, a reading
+    # that narrows nothing keeps its verdict, and none of the half's decided readings keeps one
+    T = pn._tally()
+    rows = T.heldout_rows()
+    assert T.find(rows, set="all", rule="off")["decided_readings"] > 0 == T.find(rows, set="all", rule="on")["decided_readings"]
     body = _body()
+    assert "each on a special case (every decided reading narrows its sentence)" in body
     assert ("\\rn{heldout.clean.items} + \\rn{v2.clean.items} + \\rn{v3.items}" in body
             and "sentences of three sources we had read" in body)
     assert body.index("\\rn{blind.sentences} sentences as printed") < body.index("\\rn{heldout.clean.items} + ")
@@ -1152,8 +1158,15 @@ def test_vocabulary_and_the_five_overclaims():
                    "strong-stability-preserving", "a form of named \\emph{slots}; the files call a slot a field",
                    "states the sentence itself, not narrowed",
                    "The scheme checker is one part of a larger verifier", "there the checker is not yet certifying",
-                   "none replays a verdict of a blind set", "sessions that were not blind wrote it, not a person"):
+                   "no verdict that counts in a blind set carries a Lean label from this run",
+                   "sessions that were not blind wrote it, not a person"):
         assert phrase in body, phrase
+    # that sentence, from the verdict files: no Lean label in the held-out half or in outside set 2, and in outside
+    # set 3 none among A1's verdicts, which are the ones that count (one of A2's has one, on a development spec)
+    for rel in ("outside/heldout_verdicts.json", "outside_v2/verdicts_new.json", "outside_v2/verdicts_old.json"):
+        assert "proven (Lean" not in (ROOT / "benchmark" / rel).read_text(), rel
+    v3 = json.loads((ROOT / "benchmark" / "outside_v3" / "verdicts_new.json").read_text())
+    assert "proven (Lean" not in json.dumps(v3["a1"]) and "proven (Lean" in json.dumps(v3["a2"])
     for gone in ("returns a verdict with a certificate", "an exact certificate for each", "carry exact certificates",
                  "independently of our Python", "On special cases the checker agreed with the expected answer",
                  "sabotage testing", "neither changes a verdict that this paper reports", "expression fields",
