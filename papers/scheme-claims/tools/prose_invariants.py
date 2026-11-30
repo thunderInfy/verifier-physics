@@ -2,7 +2,7 @@
 
 Usage:
   uv run python papers/scheme-claims/tools/prose_invariants.py extract main.tex
-  uv run python papers/scheme-claims/tools/prose_invariants.py compare BEFORE.tex AFTER.tex [--notes NOTES.json]
+  uv run python papers/scheme-claims/tools/prose_invariants.py compare BEFORE.tex AFTER.tex [--notes NOTES.json] [--compact]
 
 `extract` gives, for each section (the abstract, every \\section and \\subsection, keyed by its \\label), these
 ordered lists:
@@ -25,7 +25,10 @@ tokens in another order. For each removed or added token it prints the sentence 
 sentence of the other file, so a reader can judge whether the claim moved or changed. A --notes file maps
 "SECTION | LIST | -TOKEN" or "SECTION | LIST | +TOKEN" (or "SECTION | LIST | order", or "sections | order" when the same
 sections come in another order) to a one-line justification;
-a difference without one is marked UNJUSTIFIED and the exit status is 1.
+a difference without one is marked UNJUSTIFIED and the exit status is 1. A note "SECTION | LIST | *" covers every
+token of that list in that section, and "SECTION | *" every list of the section (one note per section); the exact
+key wins when both exist. With --compact the report lists the tokens and the note only: not the sentences around
+each token and not the list of reworded sentences (a record of some kilobytes, not megabytes).
 
 This is a guard, not a proof: equal lists do not show that two texts say the same thing, only that no number,
 reference, code span, formula, label or negation was dropped, added or moved across a section.
@@ -250,11 +253,23 @@ def _occurrences(spans: list, name: str, token: str) -> list[int]:
     return [p for p, n, t in spans if n == name and t == token]
 
 
-def compare(before: str, after: str, notes: dict | None = None) -> tuple[str, dict]:
+def compare(before: str, after: str, notes: dict | None = None, compact: bool = False) -> tuple[str, dict]:
     """(report text, summary) for two versions of a file. summary: sections, lists compared, lists identical,
-    differences (one per removed or added token, one per reordered list), unjustified."""
+    differences (one per removed or added token, one per reordered list), unjustified. `compact` leaves the
+    sentences out of the report; the summary is the same."""
     notes = notes or {}
     used = set()
+
+    def note(k: str) -> str | None:
+        """The note for a difference: its own key, else the list's wildcard, else the section's."""
+        section, name, _ = k.split(" | ", 2)
+        for key in (k, f"{section} | {name} | *", f"{section} | *"):
+            if key in notes:
+                used.add(key)
+                return notes[key]
+        used.add(k)
+        return None
+
     A, B = dict(sections(before)), dict(sections(after))
     L = ["# prose invariants: BEFORE -> AFTER", ""]
     n = Counter()
@@ -286,8 +301,7 @@ def compare(before: str, after: str, notes: dict | None = None) -> tuple[str, di
             ca, cb = Counter(a), Counter(b)
             if ca == cb:
                 k = f"{key} | {name} | order"
-                why = notes.get(k)
-                used.add(k)
+                why = note(k)
                 n["differences"] += 1
                 n["unjustified"] += why is None
                 first = next(i for i, (x, y) in enumerate(zip(a, b)) if x != y)
@@ -302,31 +316,31 @@ def compare(before: str, after: str, notes: dict | None = None) -> tuple[str, di
                     if extra <= 0:
                         continue
                     k = f"{key} | {name} | {sign}{token}"
-                    why = notes.get(k)
-                    used.add(k)
+                    why = note(k)
                     n["differences"] += 1
                     n["unjustified"] += why is None
                     lines.append(f"    {sign}{token}" + (f" (x{extra})" if extra > 1 else "")
                                  + f"   [{src[token]} {'before' if sign == '-' else 'after'}, "
                                    f"{dst[token]} {'after' if sign == '-' else 'before'}]")
                     seen = []
-                    for pos in _occurrences(spans, name, token):
+                    for pos in ([] if compact else _occurrences(spans, name, token)):
                         s = _sentence_of(sents, pos)
                         if s in seen or any(s == o[2] for o in other):
                             continue
                         seen.append(s)
                         lines += [f"      {'before' if sign == '-' else 'after '}: {s}",
                                   f"      {'after ' if sign == '-' else 'before'}: {_closest(s, other)}"]
-                    lines.append(f"      why: {why or 'UNJUSTIFIED'}")
+                    if not compact or why is None:
+                        lines.append(f"      why: {why or 'UNJUSTIFIED'}")
         if lines:
-            L += [f"== {key}"] + lines + [""]
+            L += [f"== {key}"] + ([f"  note: {notes[key + ' | *']}"] if compact and f"{key} | *" in notes else []) + lines + [""]
         # every sentence of BEFORE that is not in AFTER word for word, with the closest sentence of AFTER
         have = {s for _, _, s in sentb}
         for _, _, s in senta:
             if s not in have:
                 n["reworded"] += 1
                 reworded += [f"== {key}", f"  before: {s}", f"  after : {_closest(s, sentb)}", ""]
-    if reworded:
+    if reworded and not compact:
         L += ["# every reworded sentence (BEFORE sentence absent from AFTER, and the closest AFTER sentence)", ""]
         L += reworded
     stale = sorted(set(notes) - used)
@@ -348,7 +362,7 @@ def main(argv: list[str]) -> int:
         return 0
     if len(argv) >= 3 and argv[0] == "compare":
         notes = json.loads(Path(argv[argv.index("--notes") + 1]).read_text()) if "--notes" in argv else {}
-        text, summary = compare(Path(argv[1]).read_text(), Path(argv[2]).read_text(), notes)
+        text, summary = compare(Path(argv[1]).read_text(), Path(argv[2]).read_text(), notes, "--compact" in argv)
         print(text, end="")
         return 1 if summary["unjustified"] or summary["stale_notes"] else 0
     print(__doc__)

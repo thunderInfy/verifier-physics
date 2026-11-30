@@ -530,8 +530,9 @@ topics after seeing the gaps of outside set 1, so the mix of topics is not indep
 Two readers worked blind, and A1's readings count. The checker ran at two pins, before and after a claim kind for
 SSP time stepping was added. Of the clean sentences A1 stated \rn{v2.clean.stated}, every one narrowed to a
 special case. In the frozen first score the checker decided \rn{v2.clean.decided} fields, each on a special case.
-\rn{v2.clean.match} match the value expected for the sentence; \rn{v2.clean.wrongchecker} are wrong verdicts by the
-checker; and \rn{v2.clean.wrongreading} are wrong through one reading error, on the sentence followed below.
+\rn{v2.clean.match} match the value expected for the sentence and \rn{v2.clean.wrong} do not:
+\rn{v2.clean.wrongchecker} are wrong verdicts by the checker, and \rn{v2.clean.wrongreading} are wrong through one
+reading error, on the sentence followed below.
 \rn{v2.clean.specerror} more fields belong to two specs the checker could not run (\emph{spec errors}). Between the
 two pins \rn{v2.changed} of the \rn{v2.compared} verdicts on named claims
 changed.\repro{tests/test_outside_v2_scores.py::test_headline_numbers_come_from_the_verdict_files}
@@ -548,7 +549,7 @@ fields, alone and with the hypotheses, ask the same question. Both are expected 
 computation, which nobody checked, one slope within the condition makes the scheme unstable. Reader A1 could not
 write ``for every slope'', since no claim kind takes a class of slopes. A1 fixed $c = 1$ and the central slope
 $(q_{i+1} - q_{i-1})/(2\Delta x)$, wrote that one scheme as a spec, and stated \rn{example.claims} named claims of
-it, each with the relation \code{same}: stable for every small enough CFL number, and consistent to second order.
+it, each with the relation \code{same}: stable for every small enough CFL number, and consistent to order two or more.
 The checker answered \V{} for both, with the label ``exact'': the sentence is decided on a special case, in both
 fields. The first score set that \V{} against FALSE and counted \rn{example.wrong} wrong fields. But the verdict
 is right about the central slope and silent about the others. The sentence is universal over the slope, so the
@@ -559,7 +560,7 @@ printed is \NR, a gap in both fields
 \begin{table}[ht]\small
 \caption{The two fields of the sentence followed in the text, in the frozen first score and under the narrowing
 rule.}\label{tab:example}
-\begin{tabularx}{\linewidth}{@{}l l >{\raggedright\arraybackslash}X l >{\raggedright\arraybackslash}X l@{}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.3cm} l >{\raggedright\arraybackslash}X l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{1.9cm}@{}}
 \toprule
 field & expected & verdict on the special case & first score & verdict on the sentence as printed & score under
 the rule \\ \midrule
@@ -626,7 +627,7 @@ the scheme, the hypotheses, their locations and the collector's quantifier kind.
 pins: the freeze, where the class kinds do not exist, and a later commit that has them (Appendix~\ref{app:v3}).
 
 Of the \rn{v3.items} sentences, \rn{v3.row.new.stated} were stated and none was decided as printed
-(Table~\ref{tab:vthree}).\repro{paper_numbers.py::outside_v3} Without the class kinds the checker states
+(\rn{v3.new.decided} fields; Table~\ref{tab:vthree}).\repro{paper_numbers.py::outside_v3} Without the class kinds the checker states
 \rn{v3.row.old.stated}. Three sensitivity rows, fixed before scoring and after the freeze, give the same zeros
 (Appendix~\ref{app:v3}, Table~\ref{tab:vthreesens}); none is a headline.
 
@@ -658,7 +659,8 @@ of this set.
 
 In all three blind sets the most frequent primary reason for an unformalised sentence is that it is about a
 \emph{class} of schemes.\repro{tests/test_paper_numbers.py::test_v3_headline_and_three_blind_sets} The first kinds
-built for that gap made \rn{v3.new.stated} of \rn{v3.items} new sentences statable and decided none as printed,
+built for that gap made \rn{v3.new.stated} of \rn{v3.items} new sentences statable (\rn{v3.old.stated} without
+them) and decided none as printed,
 because the readings that used them still narrowed. The two readers disagreed on exactly this point: A1 left one sentence
 about monotone schemes unformalised as a class statement, A2 narrowed it to the upwind scheme, and the reading
 rules did not say which is right. The \rn{v3.new.wrong} wrong fields of this run are not a soundness result.
@@ -797,12 +799,12 @@ sampled, and the Lean path was not run.
 \paragraph{Two faults in the checking itself, found on 2026-11-29.} Neither was found by the sabotage experiment: a
 session reading survivors of the mutation run found the first, and tests written for the purpose found the second.
 We know of no verdict reported in this paper that either changes. Of the
-\rn{fault.specs} spec files behind the paper's verdicts, \rn{fault.undefined} divide by an identically zero
-expression, as the fixed code judges it,\repro{tests/test_paper_numbers.py::test_no_spec_behind_a_reported_verdict_divides_by_zero}
-and the verdicts stored for the specs of the Lean run are the same before and after the
+\rn{fault.specs} spec files behind the paper's verdicts, none divides by an identically zero expression
+(\rn{fault.undefined}, as the fixed code judges
+it),\repro{tests/test_paper_numbers.py::test_no_spec_behind_a_reported_verdict_divides_by_zero} and the verdicts stored for the specs of the Lean run are the same before and after the
 fixes;\repro{tests/test_paper_numbers.py::test_lean_stores_are_named_explicitly} the verdicts of the blind sets
-were not run again. No scheme check uses the interval library, and the one stored verdict that
-does is discussed below. Each is told in the same four steps.
+were not run again. No scheme check uses the interval library, and the one stored verdict that does is discussed
+below. Each is told in the same four steps.
 
 \emph{First fault: a formula that means nothing was verified.}
 \begin{enumerate}

@@ -83,3 +83,26 @@ def test_moved_section_is_a_difference_that_only_the_order_note_justifies():
     assert s["differences"] == 1 and s["unjustified"] == 0 and s["stale_notes"] == 0
     _, s = P.compare(two, BEFORE, {"sections | order": "moved"})      # a dropped section is not an order change
     assert s["unjustified"] >= 1 or s["stale_notes"] == 1
+
+
+def test_one_note_per_section_and_the_compact_report():
+    """A note "SECTION | *" justifies every difference of that section and "SECTION | LIST | *" every token of one
+    list; the exact key wins; a wildcard that matches nothing is stale. The compact report has the tokens and the
+    note and none of the sentences, and its summary is the full report's."""
+    after = BEFORE.replace("does not verify", "does verify").replace("3 of 10", "3 of 11").replace(
+        "tested, not proven", "proven")
+    full, s0 = P.compare(BEFORE, after)
+    assert s0["unjustified"] == s0["differences"] >= 5
+    _, s1 = P.compare(BEFORE, after, {"abstract | *": "the abstract was rewritten", "sec:a | labels | *": "label moved"})
+    assert s1["differences"] == s0["differences"] and s1["stale_notes"] == 0
+    assert 0 < s1["unjustified"] < s0["unjustified"]                      # sec:a's bounds list has no note
+    _, s2 = P.compare(BEFORE, after, {"abstract | *": "x", "sec:a | *": "y", "sec:a | bounds | -not": "exact"})
+    assert s2["unjustified"] == 0 and s2["stale_notes"] == 0
+    _, s3 = P.compare(BEFORE, after, {"abstract | *": "x", "sec:a | *": "y", "sec:nowhere | *": "z"})
+    assert s3["unjustified"] == 0 and s3["stale_notes"] == 1
+    short, s4 = P.compare(BEFORE, after, {"abstract | *": "the abstract was rewritten", "sec:a | *": "y"}, compact=True)
+    assert s4 == s2 and len(short) < len(full) / 2
+    assert "  note: the abstract was rewritten" in short and "-not" in short and "+11" in short
+    assert "before: " not in short and "reworded sentence (BEFORE" not in short
+    unnoted, _ = P.compare(BEFORE, after, compact=True)
+    assert "UNJUSTIFIED" in unnoted
