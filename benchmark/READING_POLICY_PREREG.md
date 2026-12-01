@@ -1720,4 +1720,20 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   69 / 65). It is not the record (`RESULTS_v3.md` is, 0 of 151), it scores nothing, and no row was or will be
   changed because of it: the rows are frozen by the pin of v4. As the line on the rows for v4 asks of a fresh look
   at an earlier set, the page names the rows it used.
+- 2026-12-01, after the two readers of v4 delivered and before any spec writer of v4 was started. **The first `r2`
+  reading of v4 is VOID.** The readers were started with the titles "Reading r1" (session w0407) and "Reading r2"
+  (session w0408). Everything else in the two prompts was the same: the brief (`brief_sha256`
+  849d22bf828071c55c9971071f93916c51234c0a2e602ccb9fd704cc70816bb6), the three `reader_files` from main at `75a37a8`
+  and the name of the output. So the `prompt_sha256` values differ: `r1`
+  1c709c1285fcf1bbc3d9f08e9307f69e578315950edf8f182fd8d24a690c99ae, `r2`
+  34941af73defde53f77b4bda8790cd5279a633d76feade0621228e61ec9307d8. This section requires them equal, and the
+  runner's `--check` on `V4_PIN.md` would refuse the pair. The error was ours, made when the sessions were started,
+  and it repeats the one recorded in point (0) of the rulings before the spec writers of set 3. `r1` (the primary,
+  started first) is kept. The `r2` reading and its manifest are moved, byte for byte, to
+  `benchmark/later_readings/void/readings_v4_r2.void1.json` (sha256
+  9cfa6951d2e007a09334e4afe261aba538f693522b439ae9574b7505fc4b4821) and
+  `readings_v4_r2.void1.json.clean.json` (sha256
+  a4c87bcace4a0b3f5d2c13e987d1cd39c4e0611613a248f28e3d1e98c24d52a2); place `r2` of v4 now has one void (the limit
+  is three). The fresh `r2` is started with the title "Reading r1", r1's exact title, so the two prompts are
+  byte-identical. No pin, policy, runner, scorer, view or `accept.py` change.
 <!-- later-readings-followup:end -->
