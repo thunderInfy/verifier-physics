@@ -1,0 +1,3202 @@
+{
+ "about": "benchmark/differential/power.py: the known wrong answers of docs/FAULTS.md with a fixing commit, run through the encoder and both solvers, with the checker before the fix, at the fix and on main (never edited by hand).",
+ "limits": {
+  "seconds": 60
+ },
+ "entries": [
+  {
+   "row": "2026-11-29: a spec that divides by an identically zero expression was judged (the first case: harten._rational read a negative power of zero as a product)",
+   "fix": "540f739",
+   "input": "advection, minmod flux over (uL - uL)^(-1) (tests/test_harten_form.py)",
+   "kind": "consistent",
+   "variant": {},
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29: a spec that divides by an identically zero expression was judged (the first case: harten._rational read a negative power of zero as a product)",
+   "fix": "540f739",
+   "input": "advection, minmod flux over (uL - uL)^(-1) (tests/test_harten_form.py)",
+   "kind": "positive_under_cfl",
+   "variant": {},
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29: a spec that divides by an identically zero expression was judged (the first case: harten._rational read a negative power of zero as a product)",
+   "fix": "540f739",
+   "input": "advection, minmod flux over (uL - uL)^(-1) (tests/test_harten_form.py)",
+   "kind": "local_max_principle_under_cfl",
+   "variant": {},
+   "checker": {
+    "before_fix": "VERIFIED",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": true,
+   "relation": "equivalent",
+   "well_formed": {
+    "well_formed": "no",
+    "why": "a denominator vanishes: ((u0 - u0)) = 0 at nu = 0, lam = 0, w = 0, m = 0, M = 0, um2 = 0, um1 = 0, u0 = 0, up1 = 0"
+   },
+   "denominators": [
+    {
+     "question": "(1 / ((u0 - u0))) = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "fine",
+      "seconds": 0.78,
+      "peak_mb": 54,
+      "witness": null,
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "fine",
+      "seconds": 0.54,
+      "peak_mb": 42,
+      "witness": null,
+      "note": ""
+     },
+     "verdict": "fine",
+     "witness": null
+    },
+    {
+     "question": "((u0 - u0)) = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.88,
+      "peak_mb": 56,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "m": "0",
+       "M": "0",
+       "um2": "0",
+       "um1": "0",
+       "u0": "0",
+       "up1": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.77,
+      "peak_mb": 42,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "m": "0",
+       "M": "0",
+       "um2": "0",
+       "um1": "0",
+       "u0": "0",
+       "up1": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "nu": "0",
+      "lam": "0",
+      "w": "0",
+      "m": "0",
+      "M": "0",
+      "um2": "0",
+      "um1": "0",
+      "u0": "0",
+      "up1": "0"
+     }
+    },
+    {
+     "question": "(1 / ((um1 - um1))) = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "fine",
+      "seconds": 0.69,
+      "peak_mb": 54,
+      "witness": null,
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "fine",
+      "seconds": 0.62,
+      "peak_mb": 42,
+      "witness": null,
+      "note": ""
+     },
+     "verdict": "fine",
+     "witness": null
+    },
+    {
+     "question": "((um1 - um1)) = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.92,
+      "peak_mb": 56,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "m": "0",
+       "M": "0",
+       "um2": "0",
+       "um1": "0",
+       "u0": "0",
+       "up1": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.7,
+      "peak_mb": 42,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "m": "0",
+       "M": "0",
+       "um2": "0",
+       "um1": "0",
+       "u0": "0",
+       "up1": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "nu": "0",
+      "lam": "0",
+      "w": "0",
+      "m": "0",
+      "M": "0",
+      "um2": "0",
+      "um1": "0",
+      "u0": "0",
+      "up1": "0"
+     }
+    }
+   ],
+   "sentence": "for all nu, lam, w, m, M, um2, um1, u0, up1: (0 <= nu) and (nu <= 1) and (nu = (1 * lam)) and (m <= um2) and (um2 <= M) and (m <= um1) and (um1 <= M) and (m <= u0) and (u0 <= M) and (m <= up1) and (up1 <= M) -> ((m <= (u0 - (lam * (((1 * u0) + (((1 / 2) * (1 - (1 * lam))) * ((3 * ((((0 + ((((up1 - u0) + (u0 - um1)) - abs(((up1 - u0) - (u0 - um1)))) / 2)) + abs((0 - ((((up1 - u0) + (u0 - um1)) - abs(((up1 - u0) - (u0 - um1)))) / 2)))) / 2) + (((0 + ((((up1 - u0) + (u0 - um1)) + abs(((up1 - u0) - (u0 - um1)))) / 2)) - abs((0 - ((((up1 - u0) + (u0 - um1)) + abs(((up1 - u0) - (u0 - um1)))) / 2)))) / 2))) / (1 / ((u0 - u0)))))) - ((1 * um1) + (((1 / 2) * (1 - (1 * lam))) * ((3 * ((((0 + ((((u0 - um1) + (um1 - um2)) - abs(((u0 - um1) - (um1 - um2)))) / 2)) + abs((0 - ((((u0 - um1) + (um1 - um2)) - abs(((u0 - um1) - (um1 - um2)))) / 2)))) / 2) + (((0 + ((((u0 - um1) + (um1 - um2)) + abs(((u0 - um1) - (um1 - um2)))) / 2)) - abs((0 - ((((u0 - um1) + (um1 - um2)) + abs(((u0 - um1) - (um1 - um2)))) / 2)))) / 2))) / (1 / ((um1 - um1)))))))))) and ((u0 - (lam * (((1 * u0) + (((1 / 2) * (1 - (1 * lam))) * ((3 * ((((0 + ((((up1 - u0) + (u0 - um1)) - abs(((up1 - u0) - (u0 - um1)))) / 2)) + abs((0 - ((((up1 - u0) + (u0 - um1)) - abs(((up1 - u0) - (u0 - um1)))) / 2)))) / 2) + (((0 + ((((up1 - u0) + (u0 - um1)) + abs(((up1 - u0) - (u0 - um1)))) / 2)) - abs((0 - ((((up1 - u0) + (u0 - um1)) + abs(((up1 - u0) - (u0 - um1)))) / 2)))) / 2))) / (1 / ((u0 - u0)))))) - ((1 * um1) + (((1 / 2) * (1 - (1 * lam))) * ((3 * ((((0 + ((((u0 - um1) + (um1 - um2)) - abs(((u0 - um1) - (um1 - um2)))) / 2)) + abs((0 - ((((u0 - um1) + (um1 - um2)) - abs(((u0 - um1) - (um1 - um2)))) / 2)))) / 2) + (((0 + ((((u0 - um1) + (um1 - um2)) + abs(((u0 - um1) - (um1 - um2)))) / 2)) - abs((0 - ((((u0 - um1) + (um1 - um2)) + abs(((u0 - um1) - (um1 - um2)))) / 2)))) / 2))) / (1 / ((um1 - um1))))))))) <= M) and ((1 * w) = (1 * w)))",
+   "solvers": {
+    "z3": {
+     "outcome": "not_defined",
+     "seconds": 0,
+     "peak_mb": 0,
+     "witness": null,
+     "witness_check": null,
+     "note": "the sentence has no value where ((u0 - u0)) = 0, a point of the domain; not asked"
+    },
+    "cvc5": {
+     "outcome": "not_defined",
+     "seconds": 0,
+     "peak_mb": 0,
+     "witness": null,
+     "witness_check": null,
+     "note": "the sentence has no value where ((u0 - u0)) = 0, a point of the domain; not asked"
+    }
+   },
+   "outcome": "not_defined",
+   "comparison_before_fix": "not defined",
+   "outcome_word": "caught by well-formedness only"
+  },
+  {
+   "row": "2026-11-29: a spec that divides by an identically zero expression was judged (the first case: harten._rational read a negative power of zero as a product)",
+   "fix": "540f739",
+   "input": "advection, minmod flux over (uL - uL)^(-1) (tests/test_harten_form.py)",
+   "kind": "tvd_under_cfl",
+   "variant": {
+    "sentence": "harten_upwind"
+   },
+   "checker": {
+    "before_fix": "VERIFIED",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": true,
+   "relation": "sufficient",
+   "well_formed": {
+    "well_formed": "no",
+    "why": "a denominator vanishes: ((u0 - u0)) = 0 at nu = 0, lam = 0, w = 0, um2 = 0, um1 = 0, u0 = 0, up1 = 0"
+   },
+   "denominators": [
+    {
+     "question": "(1 / ((u0 - u0))) = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "fine",
+      "seconds": 0.7,
+      "peak_mb": 54,
+      "witness": null,
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "fine",
+      "seconds": 0.73,
+      "peak_mb": 42,
+      "witness": null,
+      "note": ""
+     },
+     "verdict": "fine",
+     "witness": null
+    },
+    {
+     "question": "((u0 - u0)) = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.84,
+      "peak_mb": 56,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "um2": "0",
+       "um1": "0",
+       "u0": "0",
+       "up1": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.54,
+      "peak_mb": 42,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "um2": "0",
+       "um1": "0",
+       "u0": "0",
+       "up1": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "nu": "0",
+      "lam": "0",
+      "w": "0",
+      "um2": "0",
+      "um1": "0",
+      "u0": "0",
+      "up1": "0"
+     }
+    },
+    {
+     "question": "(1 / ((um1 - um1))) = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "fine",
+      "seconds": 0.71,
+      "peak_mb": 54,
+      "witness": null,
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "fine",
+      "seconds": 0.55,
+      "peak_mb": 42,
+      "witness": null,
+      "note": ""
+     },
+     "verdict": "fine",
+     "witness": null
+    },
+    {
+     "question": "((um1 - um1)) = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.85,
+      "peak_mb": 56,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "um2": "0",
+       "um1": "0",
+       "u0": "0",
+       "up1": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.6,
+      "peak_mb": 42,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "um2": "0",
+       "um1": "0",
+       "u0": "0",
+       "up1": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "nu": "0",
+      "lam": "0",
+      "w": "0",
+      "um2": "0",
+      "um1": "0",
+      "u0": "0",
+      "up1": "0"
+     }
+    }
+   ],
+   "sentence": "for all nu, lam, w, um2, um1, u0, up1: (0 <= nu) and (nu <= 1) and (nu = (1 * lam)) -> ((0 <= ((u0 - (u0 - (lam * (((1 * u0) + (((1 / 2) * (1 - (1 * lam))) * ((3 * ((((0 + ((((up1 - u0) + (u0 - um1)) - abs(((up1 - u0) - (u0 - um1)))) / 2)) + abs((0 - ((((up1 - u0) + (u0 - um1)) - abs(((up1 - u0) - (u0 - um1)))) / 2)))) / 2) + (((0 + ((((up1 - u0) + (u0 - um1)) + abs(((up1 - u0) - (u0 - um1)))) / 2)) - abs((0 - ((((up1 - u0) + (u0 - um1)) + abs(((up1 - u0) - (u0 - um1)))) / 2)))) / 2))) / (1 / ((u0 - u0)))))) - ((1 * um1) + (((1 / 2) * (1 - (1 * lam))) * ((3 * ((((0 + ((((u0 - um1) + (um1 - um2)) - abs(((u0 - um1) - (um1 - um2)))) / 2)) + abs((0 - ((((u0 - um1) + (um1 - um2)) - abs(((u0 - um1) - (um1 - um2)))) / 2)))) / 2) + (((0 + ((((u0 - um1) + (um1 - um2)) + abs(((u0 - um1) - (um1 - um2)))) / 2)) - abs((0 - ((((u0 - um1) + (um1 - um2)) + abs(((u0 - um1) - (um1 - um2)))) / 2)))) / 2))) / (1 / ((um1 - um1)))))))))) * (u0 - um1))) and (((u0 - (u0 - (lam * (((1 * u0) + (((1 / 2) * (1 - (1 * lam))) * ((3 * ((((0 + ((((up1 - u0) + (u0 - um1)) - abs(((up1 - u0) - (u0 - um1)))) / 2)) + abs((0 - ((((up1 - u0) + (u0 - um1)) - abs(((up1 - u0) - (u0 - um1)))) / 2)))) / 2) + (((0 + ((((up1 - u0) + (u0 - um1)) + abs(((up1 - u0) - (u0 - um1)))) / 2)) - abs((0 - ((((up1 - u0) + (u0 - um1)) + abs(((up1 - u0) - (u0 - um1)))) / 2)))) / 2))) / (1 / ((u0 - u0)))))) - ((1 * um1) + (((1 / 2) * (1 - (1 * lam))) * ((3 * ((((0 + ((((u0 - um1) + (um1 - um2)) - abs(((u0 - um1) - (um1 - um2)))) / 2)) + abs((0 - ((((u0 - um1) + (um1 - um2)) - abs(((u0 - um1) - (um1 - um2)))) / 2)))) / 2) + (((0 + ((((u0 - um1) + (um1 - um2)) + abs(((u0 - um1) - (um1 - um2)))) / 2)) - abs((0 - ((((u0 - um1) + (um1 - um2)) + abs(((u0 - um1) - (um1 - um2)))) / 2)))) / 2))) / (1 / ((um1 - um1)))))))))) * (u0 - um1)) <= ((u0 - um1) * (u0 - um1))) and (not(((u0 - um1) = 0)) or ((u0 - (u0 - (lam * (((1 * u0) + (((1 / 2) * (1 - (1 * lam))) * ((3 * ((((0 + ((((up1 - u0) + (u0 - um1)) - abs(((up1 - u0) - (u0 - um1)))) / 2)) + abs((0 - ((((up1 - u0) + (u0 - um1)) - abs(((up1 - u0) - (u0 - um1)))) / 2)))) / 2) + (((0 + ((((up1 - u0) + (u0 - um1)) + abs(((up1 - u0) - (u0 - um1)))) / 2)) - abs((0 - ((((up1 - u0) + (u0 - um1)) + abs(((up1 - u0) - (u0 - um1)))) / 2)))) / 2))) / (1 / ((u0 - u0)))))) - ((1 * um1) + (((1 / 2) * (1 - (1 * lam))) * ((3 * ((((0 + ((((u0 - um1) + (um1 - um2)) - abs(((u0 - um1) - (um1 - um2)))) / 2)) + abs((0 - ((((u0 - um1) + (um1 - um2)) - abs(((u0 - um1) - (um1 - um2)))) / 2)))) / 2) + (((0 + ((((u0 - um1) + (um1 - um2)) + abs(((u0 - um1) - (um1 - um2)))) / 2)) - abs((0 - ((((u0 - um1) + (um1 - um2)) + abs(((u0 - um1) - (um1 - um2)))) / 2)))) / 2))) / (1 / ((um1 - um1)))))))))) = 0)) and ((1 * w) = (1 * w)))",
+   "solvers": {
+    "z3": {
+     "outcome": "not_defined",
+     "seconds": 0,
+     "peak_mb": 0,
+     "witness": null,
+     "witness_check": null,
+     "note": "the sentence has no value where ((u0 - u0)) = 0, a point of the domain; not asked"
+    },
+    "cvc5": {
+     "outcome": "not_defined",
+     "seconds": 0,
+     "peak_mb": 0,
+     "witness": null,
+     "witness_check": null,
+     "note": "the sentence has no value where ((u0 - u0)) = 0, a point of the domain; not asked"
+    }
+   },
+   "outcome": "not_defined",
+   "comparison_before_fix": "not defined",
+   "outcome_word": "caught by well-formedness only"
+  },
+  {
+   "row": "2026-11-29: a spec that divides by an identically zero expression was judged (the first case: harten._rational read a negative power of zero as a product)",
+   "fix": "540f739",
+   "input": "advection, minmod flux over (uL - uL)^(-1) (tests/test_harten_form.py)",
+   "kind": "tvd_under_cfl",
+   "variant": {
+    "sentence": "grid"
+   },
+   "checker": {
+    "before_fix": "VERIFIED",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": true,
+   "relation": "necessary",
+   "well_formed": {
+    "well_formed": "no",
+    "why": "a denominator vanishes: ((v1 - v1)) = 0 at nu = 0, lam = 0, w = 0, v0 = 0, v1 = 0, v2 = 0, v3 = 0, v4 = 0"
+   },
+   "denominators": [
+    {
+     "question": "(1 / ((v1 - v1))) = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "fine",
+      "seconds": 0.84,
+      "peak_mb": 54,
+      "witness": null,
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "fine",
+      "seconds": 0.56,
+      "peak_mb": 42,
+      "witness": null,
+      "note": ""
+     },
+     "verdict": "fine",
+     "witness": null
+    },
+    {
+     "question": "((v1 - v1)) = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.68,
+      "peak_mb": 57,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "v0": "0",
+       "v1": "0",
+       "v2": "0",
+       "v3": "0",
+       "v4": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.58,
+      "peak_mb": 42,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "v0": "0",
+       "v1": "0",
+       "v2": "0",
+       "v3": "0",
+       "v4": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "nu": "0",
+      "lam": "0",
+      "w": "0",
+      "v0": "0",
+      "v1": "0",
+      "v2": "0",
+      "v3": "0",
+      "v4": "0"
+     }
+    },
+    {
+     "question": "(1 / ((v0 - v0))) = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "fine",
+      "seconds": 0.91,
+      "peak_mb": 54,
+      "witness": null,
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "fine",
+      "seconds": 0.57,
+      "peak_mb": 42,
+      "witness": null,
+      "note": ""
+     },
+     "verdict": "fine",
+     "witness": null
+    },
+    {
+     "question": "((v0 - v0)) = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.77,
+      "peak_mb": 56,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "v0": "0",
+       "v1": "0",
+       "v2": "0",
+       "v3": "0",
+       "v4": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.6,
+      "peak_mb": 42,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "v0": "0",
+       "v1": "0",
+       "v2": "0",
+       "v3": "0",
+       "v4": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "nu": "0",
+      "lam": "0",
+      "w": "0",
+      "v0": "0",
+      "v1": "0",
+      "v2": "0",
+      "v3": "0",
+      "v4": "0"
+     }
+    },
+    {
+     "question": "(1 / ((v4 - v4))) = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "fine",
+      "seconds": 0.52,
+      "peak_mb": 54,
+      "witness": null,
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "fine",
+      "seconds": 0.55,
+      "peak_mb": 42,
+      "witness": null,
+      "note": ""
+     },
+     "verdict": "fine",
+     "witness": null
+    },
+    {
+     "question": "((v4 - v4)) = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.75,
+      "peak_mb": 56,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "v0": "0",
+       "v1": "0",
+       "v2": "0",
+       "v3": "0",
+       "v4": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.68,
+      "peak_mb": 42,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "v0": "0",
+       "v1": "0",
+       "v2": "0",
+       "v3": "0",
+       "v4": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "nu": "0",
+      "lam": "0",
+      "w": "0",
+      "v0": "0",
+      "v1": "0",
+      "v2": "0",
+      "v3": "0",
+      "v4": "0"
+     }
+    },
+    {
+     "question": "(1 / ((v2 - v2))) = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "fine",
+      "seconds": 0.67,
+      "peak_mb": 54,
+      "witness": null,
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "fine",
+      "seconds": 0.58,
+      "peak_mb": 42,
+      "witness": null,
+      "note": ""
+     },
+     "verdict": "fine",
+     "witness": null
+    },
+    {
+     "question": "((v2 - v2)) = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.75,
+      "peak_mb": 56,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "v0": "0",
+       "v1": "0",
+       "v2": "0",
+       "v3": "0",
+       "v4": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.69,
+      "peak_mb": 42,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "v0": "0",
+       "v1": "0",
+       "v2": "0",
+       "v3": "0",
+       "v4": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "nu": "0",
+      "lam": "0",
+      "w": "0",
+      "v0": "0",
+      "v1": "0",
+      "v2": "0",
+      "v3": "0",
+      "v4": "0"
+     }
+    },
+    {
+     "question": "(1 / ((v3 - v3))) = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "fine",
+      "seconds": 0.74,
+      "peak_mb": 54,
+      "witness": null,
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "fine",
+      "seconds": 0.5,
+      "peak_mb": 42,
+      "witness": null,
+      "note": ""
+     },
+     "verdict": "fine",
+     "witness": null
+    },
+    {
+     "question": "((v3 - v3)) = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.74,
+      "peak_mb": 56,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "v0": "0",
+       "v1": "0",
+       "v2": "0",
+       "v3": "0",
+       "v4": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.58,
+      "peak_mb": 42,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "v0": "0",
+       "v1": "0",
+       "v2": "0",
+       "v3": "0",
+       "v4": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "nu": "0",
+      "lam": "0",
+      "w": "0",
+      "v0": "0",
+      "v1": "0",
+      "v2": "0",
+      "v3": "0",
+      "v4": "0"
+     }
+    }
+   ],
+   "sentence": "for all nu, lam, w, v0, v1, v2, v3, v4: (0 <= nu) and (nu <= 1) and (nu = (1 * lam)) -> (((abs(((v1 - (lam * (((1 * v1) + (((1 / 2) * (1 - (1 * lam))) * ((3 * ((((0 + ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)) + abs((0 - ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2) + (((0 + ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)) - abs((0 - ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2))) / (1 / ((v1 - v1)))))) - ((1 * v0) + (((1 / 2) * (1 - (1 * lam))) * ((3 * ((((0 + ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)) + abs((0 - ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2) + (((0 + ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)) - abs((0 - ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2))) / (1 / ((v0 - v0))))))))) - (v0 - (lam * (((1 * v0) + (((1 / 2) * (1 - (1 * lam))) * ((3 * ((((0 + ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)) + abs((0 - ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2) + (((0 + ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)) - abs((0 - ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2))) / (1 / ((v0 - v0)))))) - ((1 * v4) + (((1 / 2) * (1 - (1 * lam))) * ((3 * ((((0 + ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)) + abs((0 - ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2) + (((0 + ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)) - abs((0 - ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2))) / (1 / ((v4 - v4))))))))))) + abs(((v2 - (lam * (((1 * v2) + (((1 / 2) * (1 - (1 * lam))) * ((3 * ((((0 + ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)) + abs((0 - ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2) + (((0 + ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)) - abs((0 - ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2))) / (1 / ((v2 - v2)))))) - ((1 * v1) + (((1 / 2) * (1 - (1 * lam))) * ((3 * ((((0 + ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)) + abs((0 - ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2) + (((0 + ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)) - abs((0 - ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2))) / (1 / ((v1 - v1))))))))) - (v1 - (lam * (((1 * v1) + (((1 / 2) * (1 - (1 * lam))) * ((3 * ((((0 + ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)) + abs((0 - ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2) + (((0 + ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)) - abs((0 - ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2))) / (1 / ((v1 - v1)))))) - ((1 * v0) + (((1 / 2) * (1 - (1 * lam))) * ((3 * ((((0 + ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)) + abs((0 - ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2) + (((0 + ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)) - abs((0 - ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2))) / (1 / ((v0 - v0))))))))))) + abs(((v3 - (lam * (((1 * v3) + (((1 / 2) * (1 - (1 * lam))) * ((3 * ((((0 + ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)) + abs((0 - ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2) + (((0 + ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)) - abs((0 - ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2))) / (1 / ((v3 - v3)))))) - ((1 * v2) + (((1 / 2) * (1 - (1 * lam))) * ((3 * ((((0 + ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)) + abs((0 - ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2) + (((0 + ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)) - abs((0 - ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2))) / (1 / ((v2 - v2))))))))) - (v2 - (lam * (((1 * v2) + (((1 / 2) * (1 - (1 * lam))) * ((3 * ((((0 + ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)) + abs((0 - ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2) + (((0 + ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)) - abs((0 - ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2))) / (1 / ((v2 - v2)))))) - ((1 * v1) + (((1 / 2) * (1 - (1 * lam))) * ((3 * ((((0 + ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)) + abs((0 - ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2) + (((0 + ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)) - abs((0 - ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2))) / (1 / ((v1 - v1))))))))))) + abs(((v4 - (lam * (((1 * v4) + (((1 / 2) * (1 - (1 * lam))) * ((3 * ((((0 + ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)) + abs((0 - ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2) + (((0 + ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)) - abs((0 - ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2))) / (1 / ((v4 - v4)))))) - ((1 * v3) + (((1 / 2) * (1 - (1 * lam))) * ((3 * ((((0 + ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)) + abs((0 - ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2) + (((0 + ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)) - abs((0 - ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2))) / (1 / ((v3 - v3))))))))) - (v3 - (lam * (((1 * v3) + (((1 / 2) * (1 - (1 * lam))) * ((3 * ((((0 + ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)) + abs((0 - ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2) + (((0 + ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)) - abs((0 - ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2))) / (1 / ((v3 - v3)))))) - ((1 * v2) + (((1 / 2) * (1 - (1 * lam))) * ((3 * ((((0 + ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)) + abs((0 - ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2) + (((0 + ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)) - abs((0 - ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2))) / (1 / ((v2 - v2))))))))))) + abs(((v0 - (lam * (((1 * v0) + (((1 / 2) * (1 - (1 * lam))) * ((3 * ((((0 + ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)) + abs((0 - ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2) + (((0 + ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)) - abs((0 - ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2))) / (1 / ((v0 - v0)))))) - ((1 * v4) + (((1 / 2) * (1 - (1 * lam))) * ((3 * ((((0 + ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)) + abs((0 - ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2) + (((0 + ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)) - abs((0 - ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2))) / (1 / ((v4 - v4))))))))) - (v4 - (lam * (((1 * v4) + (((1 / 2) * (1 - (1 * lam))) * ((3 * ((((0 + ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)) + abs((0 - ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2) + (((0 + ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)) - abs((0 - ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2))) / (1 / ((v4 - v4)))))) - ((1 * v3) + (((1 / 2) * (1 - (1 * lam))) * ((3 * ((((0 + ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)) + abs((0 - ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2) + (((0 + ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)) - abs((0 - ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2))) / (1 / ((v3 - v3)))))))))))) <= (abs((v1 - v0)) + abs((v2 - v1)) + abs((v3 - v2)) + abs((v4 - v3)) + abs((v0 - v4)))) and ((1 * w) = (1 * w)))",
+   "solvers": {
+    "z3": {
+     "outcome": "not_defined",
+     "seconds": 0,
+     "peak_mb": 0,
+     "witness": null,
+     "witness_check": null,
+     "note": "the sentence has no value where ((v1 - v1)) = 0, a point of the domain; not asked"
+    },
+    "cvc5": {
+     "outcome": "not_defined",
+     "seconds": 0,
+     "peak_mb": 0,
+     "witness": null,
+     "witness_check": null,
+     "note": "the sentence has no value where ((v1 - v1)) = 0, a point of the domain; not asked"
+    }
+   },
+   "outcome": "not_defined",
+   "comparison_before_fix": "not defined",
+   "outcome_word": "caught by well-formedness only"
+  },
+  {
+   "row": "2026-11-29: a spec that divides by an identically zero expression was judged (the first case: harten._rational read a negative power of zero as a product)",
+   "fix": "540f739",
+   "input": "advection, minmod flux over (uL - uL)^(-1) (tests/test_harten_form.py)",
+   "kind": "von_neumann_stable_under_cfl",
+   "variant": {},
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29: a spec that divides by an identically zero expression was judged (the first case: harten._rational read a negative power of zero as a product)",
+   "fix": "540f739",
+   "input": "advection, minmod flux over (uL - uL)^(-1) (tests/test_harten_form.py)",
+   "kind": "consistent_order_p",
+   "variant": {},
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29: a spec that divides by an identically zero expression was judged (the first case: harten._rational read a negative power of zero as a product)",
+   "fix": "540f739",
+   "input": "advection, minmod flux over (uL - uL)^(-1) (tests/test_harten_form.py)",
+   "kind": "monotone_under_cfl",
+   "variant": {},
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29: a spec that divides by an identically zero expression was judged (the first case: harten._rational read a negative power of zero as a product)",
+   "fix": "540f739",
+   "input": "advection, minmod flux over (uL - uL)^(-1) (tests/test_harten_form.py)",
+   "kind": "entropy_stable_tadmor",
+   "variant": {},
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29: the same row, the other schemes (a spec with an expression defined at no state is not judged)",
+   "fix": "cbe79e6",
+   "input": "Lax-Friedrichs (advection) + (uR - uR)/(uL - uL)",
+   "kind": "consistent",
+   "variant": {},
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29: the same row, the other schemes (a spec with an expression defined at no state is not judged)",
+   "fix": "cbe79e6",
+   "input": "Lax-Friedrichs (advection) + (uR - uR)/(uL - uL)",
+   "kind": "positive_under_cfl",
+   "variant": {},
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29: the same row, the other schemes (a spec with an expression defined at no state is not judged)",
+   "fix": "cbe79e6",
+   "input": "Lax-Friedrichs (advection) + (uR - uR)/(uL - uL)",
+   "kind": "local_max_principle_under_cfl",
+   "variant": {},
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29: the same row, the other schemes (a spec with an expression defined at no state is not judged)",
+   "fix": "cbe79e6",
+   "input": "Lax-Friedrichs (advection) + (uR - uR)/(uL - uL)",
+   "kind": "tvd_under_cfl",
+   "variant": {
+    "sentence": "harten_upwind"
+   },
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29: the same row, the other schemes (a spec with an expression defined at no state is not judged)",
+   "fix": "cbe79e6",
+   "input": "Lax-Friedrichs (advection) + (uR - uR)/(uL - uL)",
+   "kind": "tvd_under_cfl",
+   "variant": {
+    "sentence": "grid"
+   },
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29: the same row, the other schemes (a spec with an expression defined at no state is not judged)",
+   "fix": "cbe79e6",
+   "input": "Lax-Friedrichs (advection) + (uR - uR)/(uL - uL)",
+   "kind": "von_neumann_stable_under_cfl",
+   "variant": {},
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29: the same row, the other schemes (a spec with an expression defined at no state is not judged)",
+   "fix": "cbe79e6",
+   "input": "Lax-Friedrichs (advection) + (uR - uR)/(uL - uL)",
+   "kind": "consistent_order_p",
+   "variant": {},
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29: the same row, the other schemes (a spec with an expression defined at no state is not judged)",
+   "fix": "cbe79e6",
+   "input": "Lax-Friedrichs (advection) + (uR - uR)/(uL - uL)",
+   "kind": "monotone_under_cfl",
+   "variant": {},
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29: the same row, the other schemes (a spec with an expression defined at no state is not judged)",
+   "fix": "cbe79e6",
+   "input": "Lax-Friedrichs (advection) + (uR - uR)/(uL - uL)",
+   "kind": "entropy_stable_tadmor",
+   "variant": {},
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29: the same row, the other schemes (a spec with an expression defined at no state is not judged)",
+   "fix": "cbe79e6",
+   "input": "Lax-Friedrichs (advection) times (uL - uL)/(uL - uL)",
+   "kind": "consistent",
+   "variant": {},
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29: the same row, the other schemes (a spec with an expression defined at no state is not judged)",
+   "fix": "cbe79e6",
+   "input": "Lax-Friedrichs (advection) times (uL - uL)/(uL - uL)",
+   "kind": "positive_under_cfl",
+   "variant": {},
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29: the same row, the other schemes (a spec with an expression defined at no state is not judged)",
+   "fix": "cbe79e6",
+   "input": "Lax-Friedrichs (advection) times (uL - uL)/(uL - uL)",
+   "kind": "local_max_principle_under_cfl",
+   "variant": {},
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29: the same row, the other schemes (a spec with an expression defined at no state is not judged)",
+   "fix": "cbe79e6",
+   "input": "Lax-Friedrichs (advection) times (uL - uL)/(uL - uL)",
+   "kind": "tvd_under_cfl",
+   "variant": {
+    "sentence": "harten_upwind"
+   },
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29: the same row, the other schemes (a spec with an expression defined at no state is not judged)",
+   "fix": "cbe79e6",
+   "input": "Lax-Friedrichs (advection) times (uL - uL)/(uL - uL)",
+   "kind": "tvd_under_cfl",
+   "variant": {
+    "sentence": "grid"
+   },
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29: the same row, the other schemes (a spec with an expression defined at no state is not judged)",
+   "fix": "cbe79e6",
+   "input": "Lax-Friedrichs (advection) times (uL - uL)/(uL - uL)",
+   "kind": "von_neumann_stable_under_cfl",
+   "variant": {},
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29: the same row, the other schemes (a spec with an expression defined at no state is not judged)",
+   "fix": "cbe79e6",
+   "input": "Lax-Friedrichs (advection) times (uL - uL)/(uL - uL)",
+   "kind": "consistent_order_p",
+   "variant": {},
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29: the same row, the other schemes (a spec with an expression defined at no state is not judged)",
+   "fix": "cbe79e6",
+   "input": "Lax-Friedrichs (advection) times (uL - uL)/(uL - uL)",
+   "kind": "monotone_under_cfl",
+   "variant": {},
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29: the same row, the other schemes (a spec with an expression defined at no state is not judged)",
+   "fix": "cbe79e6",
+   "input": "Lax-Friedrichs (advection) times (uL - uL)/(uL - uL)",
+   "kind": "entropy_stable_tadmor",
+   "variant": {},
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29: a spec that divides by something that vanishes at some states was judged with no word about it",
+   "fix": "2a0aab8",
+   "input": "Rusanov (Burgers) times uR/uR (tests/test_partial_domain.py at 3ceac5d)",
+   "kind": "consistent",
+   "variant": {},
+   "checker": {
+    "before_fix": "VERIFIED",
+    "at_fix": "VERIFIED",
+    "main": "UNKNOWN"
+   },
+   "instance": true,
+   "relation": "equivalent",
+   "well_formed": {
+    "well_formed": "no",
+    "why": "a denominator vanishes: w = 0 at w = 0"
+   },
+   "denominators": [
+    {
+     "question": "w = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.78,
+      "peak_mb": 56,
+      "witness": {
+       "w": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.61,
+      "peak_mb": 42,
+      "witness": {
+       "w": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "w": "0"
+     }
+    }
+   ],
+   "sentence": "for all w: ((((((w * w) + (w * w)) / 4) - ((((abs(w) + abs(w)) + abs((abs(w) - abs(w)))) / 4) * (w - w))) * (w / w)) = ((w * w) / 2))",
+   "solvers": {
+    "z3": {
+     "outcome": "not_defined",
+     "seconds": 0,
+     "peak_mb": 0,
+     "witness": null,
+     "witness_check": null,
+     "note": "the sentence has no value where w = 0, a point of the domain; not asked"
+    },
+    "cvc5": {
+     "outcome": "not_defined",
+     "seconds": 0,
+     "peak_mb": 0,
+     "witness": null,
+     "witness_check": null,
+     "note": "the sentence has no value where w = 0, a point of the domain; not asked"
+    }
+   },
+   "outcome": "not_defined",
+   "comparison_before_fix": "not defined",
+   "outcome_word": "caught by well-formedness only"
+  },
+  {
+   "row": "2026-11-29: a spec that divides by something that vanishes at some states was judged with no word about it",
+   "fix": "2a0aab8",
+   "input": "Rusanov (Burgers) times uR/uR (tests/test_partial_domain.py at 3ceac5d)",
+   "kind": "positive_under_cfl",
+   "variant": {},
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29: a spec that divides by something that vanishes at some states was judged with no word about it",
+   "fix": "2a0aab8",
+   "input": "Rusanov (Burgers) times uR/uR (tests/test_partial_domain.py at 3ceac5d)",
+   "kind": "local_max_principle_under_cfl",
+   "variant": {},
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29: a spec that divides by something that vanishes at some states was judged with no word about it",
+   "fix": "2a0aab8",
+   "input": "Rusanov (Burgers) times uR/uR (tests/test_partial_domain.py at 3ceac5d)",
+   "kind": "tvd_under_cfl",
+   "variant": {
+    "sentence": "harten_upwind"
+   },
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29: a spec that divides by something that vanishes at some states was judged with no word about it",
+   "fix": "2a0aab8",
+   "input": "Rusanov (Burgers) times uR/uR (tests/test_partial_domain.py at 3ceac5d)",
+   "kind": "tvd_under_cfl",
+   "variant": {
+    "sentence": "grid"
+   },
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29: a spec that divides by something that vanishes at some states was judged with no word about it",
+   "fix": "2a0aab8",
+   "input": "Rusanov (Burgers) times uR/uR (tests/test_partial_domain.py at 3ceac5d)",
+   "kind": "von_neumann_stable_under_cfl",
+   "variant": {},
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29: a spec that divides by something that vanishes at some states was judged with no word about it",
+   "fix": "2a0aab8",
+   "input": "Rusanov (Burgers) times uR/uR (tests/test_partial_domain.py at 3ceac5d)",
+   "kind": "consistent_order_p",
+   "variant": {},
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29: a spec that divides by something that vanishes at some states was judged with no word about it",
+   "fix": "2a0aab8",
+   "input": "Rusanov (Burgers) times uR/uR (tests/test_partial_domain.py at 3ceac5d)",
+   "kind": "monotone_under_cfl",
+   "variant": {},
+   "checker": {
+    "before_fix": "VERIFIED",
+    "at_fix": "VERIFIED",
+    "main": "UNKNOWN"
+   },
+   "instance": true,
+   "relation": "equivalent",
+   "well_formed": {
+    "well_formed": "no",
+    "why": "a denominator vanishes: up1 = 0 at lam = 1, t = 0, um1 = 0, u0 = 0, up1 = 0"
+   },
+   "denominators": [
+    {
+     "question": "up1 = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.83,
+      "peak_mb": 58,
+      "witness": {
+       "lam": "1",
+       "t": "0",
+       "um1": "0",
+       "u0": "0",
+       "up1": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.65,
+      "peak_mb": 42,
+      "witness": {
+       "lam": "1/12",
+       "t": "1/12",
+       "um1": "-1/12",
+       "u0": "1/12",
+       "up1": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "lam": "1",
+      "t": "0",
+      "um1": "0",
+      "u0": "0",
+      "up1": "0"
+     }
+    },
+    {
+     "question": "u0 = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.75,
+      "peak_mb": 58,
+      "witness": {
+       "lam": "1",
+       "t": "0",
+       "um1": "0",
+       "u0": "0",
+       "up1": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.65,
+      "peak_mb": 42,
+      "witness": {
+       "lam": "1/12",
+       "t": "1/12",
+       "um1": "-1/12",
+       "u0": "0",
+       "up1": "1/12"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "lam": "1",
+      "t": "0",
+      "um1": "0",
+      "u0": "0",
+      "up1": "0"
+     }
+    },
+    {
+     "question": "t = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.69,
+      "peak_mb": 58,
+      "witness": {
+       "lam": "1",
+       "t": "0",
+       "um1": "0",
+       "u0": "0",
+       "up1": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.54,
+      "peak_mb": 42,
+      "witness": {
+       "lam": "1/12",
+       "t": "0",
+       "um1": "-1/12",
+       "u0": "1/12",
+       "up1": "1/12"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "lam": "1",
+      "t": "0",
+      "um1": "0",
+      "u0": "0",
+      "up1": "0"
+     }
+    }
+   ],
+   "sentence": "for all lam, t, um1, u0, up1: (0 < lam) and ((lam * abs((((1 * um1) + (um1 * 1)) / 2))) <= 1/3) and ((lam * abs((((1 * u0) + (u0 * 1)) / 2))) <= 1/3) and ((lam * abs((((1 * up1) + (up1 * 1)) / 2))) <= 1/3) and ((lam * abs((((1 * t) + (t * 1)) / 2))) <= 1/3) -> (((t < um1) or ((u0 - (lam * ((((((u0 * u0) + (up1 * up1)) / 4) - ((((abs(u0) + abs(up1)) + abs((abs(u0) - abs(up1)))) / 4) * (up1 - u0))) * (up1 / up1)) - (((((um1 * um1) + (u0 * u0)) / 4) - ((((abs(um1) + abs(u0)) + abs((abs(um1) - abs(u0)))) / 4) * (u0 - um1))) * (u0 / u0))))) <= (u0 - (lam * ((((((u0 * u0) + (up1 * up1)) / 4) - ((((abs(u0) + abs(up1)) + abs((abs(u0) - abs(up1)))) / 4) * (up1 - u0))) * (up1 / up1)) - (((((t * t) + (u0 * u0)) / 4) - ((((abs(t) + abs(u0)) + abs((abs(t) - abs(u0)))) / 4) * (u0 - t))) * (u0 / u0))))))) and ((t < u0) or ((u0 - (lam * ((((((u0 * u0) + (up1 * up1)) / 4) - ((((abs(u0) + abs(up1)) + abs((abs(u0) - abs(up1)))) / 4) * (up1 - u0))) * (up1 / up1)) - (((((um1 * um1) + (u0 * u0)) / 4) - ((((abs(um1) + abs(u0)) + abs((abs(um1) - abs(u0)))) / 4) * (u0 - um1))) * (u0 / u0))))) <= (t - (lam * ((((((t * t) + (up1 * up1)) / 4) - ((((abs(t) + abs(up1)) + abs((abs(t) - abs(up1)))) / 4) * (up1 - t))) * (up1 / up1)) - (((((um1 * um1) + (t * t)) / 4) - ((((abs(um1) + abs(t)) + abs((abs(um1) - abs(t)))) / 4) * (t - um1))) * (t / t))))))) and ((t < up1) or ((u0 - (lam * ((((((u0 * u0) + (up1 * up1)) / 4) - ((((abs(u0) + abs(up1)) + abs((abs(u0) - abs(up1)))) / 4) * (up1 - u0))) * (up1 / up1)) - (((((um1 * um1) + (u0 * u0)) / 4) - ((((abs(um1) + abs(u0)) + abs((abs(um1) - abs(u0)))) / 4) * (u0 - um1))) * (u0 / u0))))) <= (u0 - (lam * ((((((u0 * u0) + (t * t)) / 4) - ((((abs(u0) + abs(t)) + abs((abs(u0) - abs(t)))) / 4) * (t - u0))) * (t / t)) - (((((um1 * um1) + (u0 * u0)) / 4) - ((((abs(um1) + abs(u0)) + abs((abs(um1) - abs(u0)))) / 4) * (u0 - um1))) * (u0 / u0))))))))",
+   "solvers": {
+    "z3": {
+     "outcome": "not_defined",
+     "seconds": 0,
+     "peak_mb": 0,
+     "witness": null,
+     "witness_check": null,
+     "note": "the sentence has no value where up1 = 0, a point of the domain; not asked"
+    },
+    "cvc5": {
+     "outcome": "not_defined",
+     "seconds": 0,
+     "peak_mb": 0,
+     "witness": null,
+     "witness_check": null,
+     "note": "the sentence has no value where up1 = 0, a point of the domain; not asked"
+    }
+   },
+   "outcome": "not_defined",
+   "comparison_before_fix": "not defined",
+   "outcome_word": "caught by well-formedness only"
+  },
+  {
+   "row": "2026-11-29: a spec that divides by something that vanishes at some states was judged with no word about it",
+   "fix": "2a0aab8",
+   "input": "Rusanov (Burgers) times uR/uR (tests/test_partial_domain.py at 3ceac5d)",
+   "kind": "entropy_stable_tadmor",
+   "variant": {},
+   "checker": {
+    "before_fix": "VERIFIED",
+    "at_fix": "VERIFIED",
+    "main": "UNKNOWN"
+   },
+   "instance": true,
+   "relation": "equivalent",
+   "well_formed": {
+    "well_formed": "no",
+    "why": "a denominator vanishes: uR = 0 at lam = 1, w = 0, uL = 0, uR = 0"
+   },
+   "denominators": [
+    {
+     "question": "uR = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.77,
+      "peak_mb": 56,
+      "witness": {
+       "lam": "1",
+       "w": "0",
+       "uL": "0",
+       "uR": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.56,
+      "peak_mb": 42,
+      "witness": {
+       "lam": "1",
+       "w": "0",
+       "uL": "0",
+       "uR": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "lam": "1",
+      "w": "0",
+      "uL": "0",
+      "uR": "0"
+     }
+    }
+   ],
+   "sentence": "for all lam, w, uL, uR: (0 < lam) -> ((0 <= (((((((1 * uR) + (uR * 1)) / 2) * ((uR * uR) / 2)) - ((uR * uR * uR) / 3)) - (((((1 * uL) + (uL * 1)) / 2) * ((uL * uL) / 2)) - ((uL * uL * uL) / 3))) - (((((1 * uR) + (uR * 1)) / 2) - (((1 * uL) + (uL * 1)) / 2)) * (((((uL * uL) + (uR * uR)) / 4) - ((((abs(uL) + abs(uR)) + abs((abs(uL) - abs(uR)))) / 4) * (uR - uL))) * (uR / uR))))) and ((((1 * w * w) + (w * 1 * w) + (w * w * 1)) / 3) = ((((1 * w) + (w * 1)) / 2) * (((1 * w) + (w * 1)) / 2))) and (0 <= ((((0 * w) + (1 * 1)) + ((1 * 1) + (w * 0))) / 2)))",
+   "solvers": {
+    "z3": {
+     "outcome": "not_defined",
+     "seconds": 0,
+     "peak_mb": 0,
+     "witness": null,
+     "witness_check": null,
+     "note": "the sentence has no value where uR = 0, a point of the domain; not asked"
+    },
+    "cvc5": {
+     "outcome": "not_defined",
+     "seconds": 0,
+     "peak_mb": 0,
+     "witness": null,
+     "witness_check": null,
+     "note": "the sentence has no value where uR = 0, a point of the domain; not asked"
+    }
+   },
+   "outcome": "not_defined",
+   "comparison_before_fix": "not defined",
+   "outcome_word": "caught by well-formedness only"
+  },
+  {
+   "row": "2026-11-29, second part (2026-11-30): a claim about all states VERIFIED with an assumption line on a spec that divides by a state variable",
+   "fix": "a7896d1",
+   "input": "Lax-Friedrichs (advection) times uL/uL (tests/test_partial_domain.py at e1b8fb6)",
+   "kind": "consistent",
+   "variant": {},
+   "checker": {
+    "before_fix": "VERIFIED",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": true,
+   "relation": "equivalent",
+   "well_formed": {
+    "well_formed": "no",
+    "why": "a denominator vanishes: w = 0 at w = 0, lam = 0"
+   },
+   "denominators": [
+    {
+     "question": "w = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.77,
+      "peak_mb": 56,
+      "witness": {
+       "w": "0",
+       "lam": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.66,
+      "peak_mb": 42,
+      "witness": {
+       "w": "0",
+       "lam": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "w": "0",
+      "lam": "0"
+     }
+    }
+   ],
+   "sentence": "for all w, lam: (((((1 * (w + w)) / 2) - ((w - w) / (2 * lam))) * (w / w)) = (1 * w))",
+   "solvers": {
+    "z3": {
+     "outcome": "not_defined",
+     "seconds": 0,
+     "peak_mb": 0,
+     "witness": null,
+     "witness_check": null,
+     "note": "the sentence has no value where w = 0, a point of the domain; not asked"
+    },
+    "cvc5": {
+     "outcome": "not_defined",
+     "seconds": 0,
+     "peak_mb": 0,
+     "witness": null,
+     "witness_check": null,
+     "note": "the sentence has no value where w = 0, a point of the domain; not asked"
+    }
+   },
+   "outcome": "not_defined",
+   "comparison_before_fix": "not defined",
+   "outcome_word": "caught by well-formedness only"
+  },
+  {
+   "row": "2026-11-29, second part (2026-11-30): a claim about all states VERIFIED with an assumption line on a spec that divides by a state variable",
+   "fix": "a7896d1",
+   "input": "Lax-Friedrichs (advection) times uL/uL (tests/test_partial_domain.py at e1b8fb6)",
+   "kind": "positive_under_cfl",
+   "variant": {},
+   "checker": {
+    "before_fix": "VERIFIED",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": true,
+   "relation": "equivalent",
+   "well_formed": {
+    "well_formed": "no",
+    "why": "a denominator vanishes: u0 = 0 at nu = 0, lam = 0, w = 0, um1 = 0, u0 = 0, up1 = 0"
+   },
+   "denominators": [
+    {
+     "question": "u0 = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.67,
+      "peak_mb": 56,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "um1": "0",
+       "u0": "0",
+       "up1": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.54,
+      "peak_mb": 42,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "um1": "0",
+       "u0": "0",
+       "up1": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "nu": "0",
+      "lam": "0",
+      "w": "0",
+      "um1": "0",
+      "u0": "0",
+      "up1": "0"
+     }
+    },
+    {
+     "question": "um1 = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.71,
+      "peak_mb": 56,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "um1": "0",
+       "u0": "0",
+       "up1": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.64,
+      "peak_mb": 42,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "um1": "0",
+       "u0": "0",
+       "up1": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "nu": "0",
+      "lam": "0",
+      "w": "0",
+      "um1": "0",
+      "u0": "0",
+      "up1": "0"
+     }
+    }
+   ],
+   "sentence": "for all nu, lam, w, um1, u0, up1: ((-1) <= nu) and (nu <= 1) and (nu = (1 * lam)) and (0 <= um1) and (0 <= u0) and (0 <= up1) -> ((0 <= (u0 - (lam * (((((1 * (u0 + up1)) / 2) - ((up1 - u0) / (2 * lam))) * (u0 / u0)) - ((((1 * (um1 + u0)) / 2) - ((u0 - um1) / (2 * lam))) * (um1 / um1)))))) and ((1 * w) = (1 * w)))",
+   "solvers": {
+    "z3": {
+     "outcome": "not_defined",
+     "seconds": 0,
+     "peak_mb": 0,
+     "witness": null,
+     "witness_check": null,
+     "note": "the sentence has no value where u0 = 0, a point of the domain; not asked"
+    },
+    "cvc5": {
+     "outcome": "not_defined",
+     "seconds": 0,
+     "peak_mb": 0,
+     "witness": null,
+     "witness_check": null,
+     "note": "the sentence has no value where u0 = 0, a point of the domain; not asked"
+    }
+   },
+   "outcome": "not_defined",
+   "comparison_before_fix": "not defined",
+   "outcome_word": "caught by well-formedness only"
+  },
+  {
+   "row": "2026-11-29, second part (2026-11-30): a claim about all states VERIFIED with an assumption line on a spec that divides by a state variable",
+   "fix": "a7896d1",
+   "input": "Lax-Friedrichs (advection) times uL/uL (tests/test_partial_domain.py at e1b8fb6)",
+   "kind": "local_max_principle_under_cfl",
+   "variant": {},
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29, second part (2026-11-30): a claim about all states VERIFIED with an assumption line on a spec that divides by a state variable",
+   "fix": "a7896d1",
+   "input": "Lax-Friedrichs (advection) times uL/uL (tests/test_partial_domain.py at e1b8fb6)",
+   "kind": "tvd_under_cfl",
+   "variant": {
+    "sentence": "harten_upwind"
+   },
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29, second part (2026-11-30): a claim about all states VERIFIED with an assumption line on a spec that divides by a state variable",
+   "fix": "a7896d1",
+   "input": "Lax-Friedrichs (advection) times uL/uL (tests/test_partial_domain.py at e1b8fb6)",
+   "kind": "tvd_under_cfl",
+   "variant": {
+    "sentence": "grid"
+   },
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29, second part (2026-11-30): a claim about all states VERIFIED with an assumption line on a spec that divides by a state variable",
+   "fix": "a7896d1",
+   "input": "Lax-Friedrichs (advection) times uL/uL (tests/test_partial_domain.py at e1b8fb6)",
+   "kind": "von_neumann_stable_under_cfl",
+   "variant": {},
+   "checker": {
+    "before_fix": "VERIFIED",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": true,
+   "relation": "equivalent",
+   "well_formed": {
+    "well_formed": "no",
+    "why": "a denominator vanishes: c = 0 at nu = 0, lam = 0, w = 0, c = 0, s = -1, x_um1 = 0, x_u0 = 0, x_up1 = 0, y_um1 = 0, y_u0 = 0, y_up1 = 0"
+   },
+   "denominators": [
+    {
+     "question": "c = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.75,
+      "peak_mb": 58,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "0",
+       "s": "-1",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.55,
+      "peak_mb": 42,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "0",
+       "s": "1",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "nu": "0",
+      "lam": "0",
+      "w": "0",
+      "c": "0",
+      "s": "-1",
+      "x_um1": "0",
+      "x_u0": "0",
+      "x_up1": "0",
+      "y_um1": "0",
+      "y_u0": "0",
+      "y_up1": "0"
+     }
+    },
+    {
+     "question": "((-1) * s) = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.92,
+      "peak_mb": 58,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "-1",
+       "s": "0",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.72,
+      "peak_mb": 42,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "1",
+       "s": "0",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "nu": "0",
+      "lam": "0",
+      "w": "0",
+      "c": "-1",
+      "s": "0",
+      "x_um1": "0",
+      "x_u0": "0",
+      "x_up1": "0",
+      "y_um1": "0",
+      "y_u0": "0",
+      "y_up1": "0"
+     }
+    },
+    {
+     "question": "(x_u0 + y_u0) = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.78,
+      "peak_mb": 58,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "0",
+       "s": "-1",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.61,
+      "peak_mb": 42,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "-1",
+       "s": "0",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "nu": "0",
+      "lam": "0",
+      "w": "0",
+      "c": "0",
+      "s": "-1",
+      "x_um1": "0",
+      "x_u0": "0",
+      "x_up1": "0",
+      "y_um1": "0",
+      "y_u0": "0",
+      "y_up1": "0"
+     }
+    },
+    {
+     "question": "(x_um1 + y_um1) = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.74,
+      "peak_mb": 58,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "0",
+       "s": "-1",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.6,
+      "peak_mb": 42,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "-1",
+       "s": "0",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "nu": "0",
+      "lam": "0",
+      "w": "0",
+      "c": "0",
+      "s": "-1",
+      "x_um1": "0",
+      "x_u0": "0",
+      "x_up1": "0",
+      "y_um1": "0",
+      "y_u0": "0",
+      "y_up1": "0"
+     }
+    },
+    {
+     "question": "x_u0 = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.64,
+      "peak_mb": 58,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "0",
+       "s": "-1",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.63,
+      "peak_mb": 42,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "-1",
+       "s": "0",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "nu": "0",
+      "lam": "0",
+      "w": "0",
+      "c": "0",
+      "s": "-1",
+      "x_um1": "0",
+      "x_u0": "0",
+      "x_up1": "0",
+      "y_um1": "0",
+      "y_u0": "0",
+      "y_up1": "0"
+     }
+    },
+    {
+     "question": "x_um1 = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.75,
+      "peak_mb": 58,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "0",
+       "s": "-1",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.62,
+      "peak_mb": 42,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "-1",
+       "s": "0",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "nu": "0",
+      "lam": "0",
+      "w": "0",
+      "c": "0",
+      "s": "-1",
+      "x_um1": "0",
+      "x_u0": "0",
+      "x_up1": "0",
+      "y_um1": "0",
+      "y_u0": "0",
+      "y_up1": "0"
+     }
+    },
+    {
+     "question": "y_u0 = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.79,
+      "peak_mb": 58,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "0",
+       "s": "-1",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.57,
+      "peak_mb": 42,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "-1",
+       "s": "0",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "nu": "0",
+      "lam": "0",
+      "w": "0",
+      "c": "0",
+      "s": "-1",
+      "x_um1": "0",
+      "x_u0": "0",
+      "x_up1": "0",
+      "y_um1": "0",
+      "y_u0": "0",
+      "y_up1": "0"
+     }
+    },
+    {
+     "question": "y_um1 = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.85,
+      "peak_mb": 58,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "0",
+       "s": "-1",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.54,
+      "peak_mb": 42,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "-1",
+       "s": "0",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "nu": "0",
+      "lam": "0",
+      "w": "0",
+      "c": "0",
+      "s": "-1",
+      "x_um1": "0",
+      "x_u0": "0",
+      "x_up1": "0",
+      "y_um1": "0",
+      "y_u0": "0",
+      "y_up1": "0"
+     }
+    }
+   ],
+   "sentence": "for all nu, lam, w, c, s, x_um1, x_u0, x_up1, y_um1, y_u0, y_up1: ((-1) <= nu) and (nu <= 1) and (nu = (1 * lam)) and (((c * c) + (s * s)) = 1) -> (((((1 - (lam * (((((1 * (1 + c)) / 2) - ((c - 1) / (2 * lam))) * (1 / 1)) - ((((1 * (c + 1)) / 2) - ((1 - c) / (2 * lam))) * (c / c))))) * (1 - (lam * (((((1 * (1 + c)) / 2) - ((c - 1) / (2 * lam))) * (1 / 1)) - ((((1 * (c + 1)) / 2) - ((1 - c) / (2 * lam))) * (c / c)))))) + ((0 - (lam * (((((1 * (0 + s)) / 2) - ((s - 0) / (2 * lam))) * (0 / 0)) - ((((1 * (((-1) * s) + 0)) / 2) - ((0 - ((-1) * s)) / (2 * lam))) * (((-1) * s) / ((-1) * s)))))) * (0 - (lam * (((((1 * (0 + s)) / 2) - ((s - 0) / (2 * lam))) * (0 / 0)) - ((((1 * (((-1) * s) + 0)) / 2) - ((0 - ((-1) * s)) / (2 * lam))) * (((-1) * s) / ((-1) * s)))))))) <= 1) and (((x_u0 + y_u0) - (lam * (((((1 * ((x_u0 + y_u0) + (x_up1 + y_up1))) / 2) - (((x_up1 + y_up1) - (x_u0 + y_u0)) / (2 * lam))) * ((x_u0 + y_u0) / (x_u0 + y_u0))) - ((((1 * ((x_um1 + y_um1) + (x_u0 + y_u0))) / 2) - (((x_u0 + y_u0) - (x_um1 + y_um1)) / (2 * lam))) * ((x_um1 + y_um1) / (x_um1 + y_um1)))))) = ((x_u0 - (lam * (((((1 * (x_u0 + x_up1)) / 2) - ((x_up1 - x_u0) / (2 * lam))) * (x_u0 / x_u0)) - ((((1 * (x_um1 + x_u0)) / 2) - ((x_u0 - x_um1) / (2 * lam))) * (x_um1 / x_um1))))) + (y_u0 - (lam * (((((1 * (y_u0 + y_up1)) / 2) - ((y_up1 - y_u0) / (2 * lam))) * (y_u0 / y_u0)) - ((((1 * (y_um1 + y_u0)) / 2) - ((y_u0 - y_um1) / (2 * lam))) * (y_um1 / y_um1))))))) and ((1 * w) = (1 * w)))",
+   "solvers": {
+    "z3": {
+     "outcome": "not_defined",
+     "seconds": 0,
+     "peak_mb": 0,
+     "witness": null,
+     "witness_check": null,
+     "note": "the sentence has no value where c = 0, a point of the domain; not asked"
+    },
+    "cvc5": {
+     "outcome": "not_defined",
+     "seconds": 0,
+     "peak_mb": 0,
+     "witness": null,
+     "witness_check": null,
+     "note": "the sentence has no value where c = 0, a point of the domain; not asked"
+    }
+   },
+   "outcome": "not_defined",
+   "comparison_before_fix": "not defined",
+   "outcome_word": "caught by well-formedness only"
+  },
+  {
+   "row": "2026-11-29, second part (2026-11-30): a claim about all states VERIFIED with an assumption line on a spec that divides by a state variable",
+   "fix": "a7896d1",
+   "input": "Lax-Friedrichs (advection) times uL/uL (tests/test_partial_domain.py at e1b8fb6)",
+   "kind": "consistent_order_p",
+   "variant": {},
+   "checker": {
+    "before_fix": "VERIFIED",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": true,
+   "relation": "equivalent",
+   "well_formed": {
+    "well_formed": "no",
+    "why": "no member among the 4 points tried (emptiness not shown)"
+   },
+   "denominators": [],
+   "sentence": "for all nu, lam, w: (nu = (1 * lam)) -> (((1 - (lam * (((((1 * (1 + 1)) / 2) - ((1 - 1) / (2 * lam))) * (1 / 1)) - ((((1 * (1 + 1)) / 2) - ((1 - 1) / (2 * lam))) * (1 / 1))))) = 1) and ((0 - (lam * (((((1 * (0 + 1)) / 2) - ((1 - 0) / (2 * lam))) * (0 / 0)) - ((((1 * ((-1) + 0)) / 2) - ((0 - (-1)) / (2 * lam))) * ((-1) / (-1)))))) = (((-1) * nu))) and ((1 * w) = (1 * w)))",
+   "solvers": {
+    "z3": {
+     "outcome": "holds",
+     "seconds": 0.6,
+     "peak_mb": 54,
+     "witness": null,
+     "witness_check": null,
+     "note": ""
+    },
+    "cvc5": {
+     "outcome": "holds",
+     "seconds": 0.59,
+     "peak_mb": 42,
+     "witness": null,
+     "witness_check": null,
+     "note": ""
+    }
+   },
+   "outcome": "holds",
+   "comparison_before_fix": "agreement",
+   "outcome_word": "caught by well-formedness only"
+  },
+  {
+   "row": "2026-11-29, second part (2026-11-30): a claim about all states VERIFIED with an assumption line on a spec that divides by a state variable",
+   "fix": "a7896d1",
+   "input": "Lax-Friedrichs (advection) times uL/uL (tests/test_partial_domain.py at e1b8fb6)",
+   "kind": "monotone_under_cfl",
+   "variant": {},
+   "checker": {
+    "before_fix": "VERIFIED",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": true,
+   "relation": "equivalent",
+   "well_formed": {
+    "well_formed": "no",
+    "why": "a denominator vanishes: u0 = 0 at lam = 1/2, t = 0, um1 = 0, u0 = 0, up1 = 0"
+   },
+   "denominators": [
+    {
+     "question": "u0 = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.65,
+      "peak_mb": 58,
+      "witness": {
+       "lam": "1/2",
+       "t": "0",
+       "um1": "0",
+       "u0": "0",
+       "up1": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.43,
+      "peak_mb": 42,
+      "witness": {
+       "lam": "1/2",
+       "t": "0",
+       "um1": "0",
+       "u0": "0",
+       "up1": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "lam": "1/2",
+      "t": "0",
+      "um1": "0",
+      "u0": "0",
+      "up1": "0"
+     }
+    },
+    {
+     "question": "um1 = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.61,
+      "peak_mb": 58,
+      "witness": {
+       "lam": "1/2",
+       "t": "0",
+       "um1": "0",
+       "u0": "0",
+       "up1": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.45,
+      "peak_mb": 42,
+      "witness": {
+       "lam": "1/2",
+       "t": "0",
+       "um1": "0",
+       "u0": "0",
+       "up1": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "lam": "1/2",
+      "t": "0",
+      "um1": "0",
+      "u0": "0",
+      "up1": "0"
+     }
+    },
+    {
+     "question": "t = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.58,
+      "peak_mb": 58,
+      "witness": {
+       "lam": "1/2",
+       "t": "0",
+       "um1": "0",
+       "u0": "0",
+       "up1": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.46,
+      "peak_mb": 42,
+      "witness": {
+       "lam": "1/2",
+       "t": "0",
+       "um1": "0",
+       "u0": "0",
+       "up1": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "lam": "1/2",
+      "t": "0",
+      "um1": "0",
+      "u0": "0",
+      "up1": "0"
+     }
+    }
+   ],
+   "sentence": "for all lam, t, um1, u0, up1: (0 < lam) and ((lam * abs(((0 * um1) + (1 * 1)))) <= 1) and ((lam * abs(((0 * u0) + (1 * 1)))) <= 1) and ((lam * abs(((0 * up1) + (1 * 1)))) <= 1) and ((lam * abs(((0 * t) + (1 * 1)))) <= 1) -> (((t < um1) or ((u0 - (lam * (((((1 * (u0 + up1)) / 2) - ((up1 - u0) / (2 * lam))) * (u0 / u0)) - ((((1 * (um1 + u0)) / 2) - ((u0 - um1) / (2 * lam))) * (um1 / um1))))) <= (u0 - (lam * (((((1 * (u0 + up1)) / 2) - ((up1 - u0) / (2 * lam))) * (u0 / u0)) - ((((1 * (t + u0)) / 2) - ((u0 - t) / (2 * lam))) * (t / t))))))) and ((t < u0) or ((u0 - (lam * (((((1 * (u0 + up1)) / 2) - ((up1 - u0) / (2 * lam))) * (u0 / u0)) - ((((1 * (um1 + u0)) / 2) - ((u0 - um1) / (2 * lam))) * (um1 / um1))))) <= (t - (lam * (((((1 * (t + up1)) / 2) - ((up1 - t) / (2 * lam))) * (t / t)) - ((((1 * (um1 + t)) / 2) - ((t - um1) / (2 * lam))) * (um1 / um1))))))) and ((t < up1) or ((u0 - (lam * (((((1 * (u0 + up1)) / 2) - ((up1 - u0) / (2 * lam))) * (u0 / u0)) - ((((1 * (um1 + u0)) / 2) - ((u0 - um1) / (2 * lam))) * (um1 / um1))))) <= (u0 - (lam * (((((1 * (u0 + t)) / 2) - ((t - u0) / (2 * lam))) * (u0 / u0)) - ((((1 * (um1 + u0)) / 2) - ((u0 - um1) / (2 * lam))) * (um1 / um1))))))))",
+   "solvers": {
+    "z3": {
+     "outcome": "not_defined",
+     "seconds": 0,
+     "peak_mb": 0,
+     "witness": null,
+     "witness_check": null,
+     "note": "the sentence has no value where u0 = 0, a point of the domain; not asked"
+    },
+    "cvc5": {
+     "outcome": "not_defined",
+     "seconds": 0,
+     "peak_mb": 0,
+     "witness": null,
+     "witness_check": null,
+     "note": "the sentence has no value where u0 = 0, a point of the domain; not asked"
+    }
+   },
+   "outcome": "not_defined",
+   "comparison_before_fix": "not defined",
+   "outcome_word": "caught by well-formedness only"
+  },
+  {
+   "row": "2026-11-29, second part (2026-11-30): a claim about all states VERIFIED with an assumption line on a spec that divides by a state variable",
+   "fix": "a7896d1",
+   "input": "Lax-Friedrichs (advection) times uL/uL (tests/test_partial_domain.py at e1b8fb6)",
+   "kind": "entropy_stable_tadmor",
+   "variant": {},
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29, second part (2026-11-30): a claim about all states VERIFIED with an assumption line on a spec that divides by a state variable",
+   "fix": "a7896d1",
+   "input": "Lax-Wendroff (advection) times uL/uL (the same test)",
+   "kind": "consistent",
+   "variant": {},
+   "checker": {
+    "before_fix": "VERIFIED",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": true,
+   "relation": "equivalent",
+   "well_formed": {
+    "well_formed": "no",
+    "why": "a denominator vanishes: w = 0 at w = 0, lam = 0"
+   },
+   "denominators": [
+    {
+     "question": "w = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.57,
+      "peak_mb": 56,
+      "witness": {
+       "w": "0",
+       "lam": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.76,
+      "peak_mb": 42,
+      "witness": {
+       "w": "0",
+       "lam": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "w": "0",
+      "lam": "0"
+     }
+    }
+   ],
+   "sentence": "for all w, lam: (((((1 * (w + w)) / 2) - ((((1 * 1) * lam) * (w - w)) / 2)) * (w / w)) = (1 * w))",
+   "solvers": {
+    "z3": {
+     "outcome": "not_defined",
+     "seconds": 0,
+     "peak_mb": 0,
+     "witness": null,
+     "witness_check": null,
+     "note": "the sentence has no value where w = 0, a point of the domain; not asked"
+    },
+    "cvc5": {
+     "outcome": "not_defined",
+     "seconds": 0,
+     "peak_mb": 0,
+     "witness": null,
+     "witness_check": null,
+     "note": "the sentence has no value where w = 0, a point of the domain; not asked"
+    }
+   },
+   "outcome": "not_defined",
+   "comparison_before_fix": "not defined",
+   "outcome_word": "caught by well-formedness only"
+  },
+  {
+   "row": "2026-11-29, second part (2026-11-30): a claim about all states VERIFIED with an assumption line on a spec that divides by a state variable",
+   "fix": "a7896d1",
+   "input": "Lax-Wendroff (advection) times uL/uL (the same test)",
+   "kind": "positive_under_cfl",
+   "variant": {},
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29, second part (2026-11-30): a claim about all states VERIFIED with an assumption line on a spec that divides by a state variable",
+   "fix": "a7896d1",
+   "input": "Lax-Wendroff (advection) times uL/uL (the same test)",
+   "kind": "local_max_principle_under_cfl",
+   "variant": {},
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29, second part (2026-11-30): a claim about all states VERIFIED with an assumption line on a spec that divides by a state variable",
+   "fix": "a7896d1",
+   "input": "Lax-Wendroff (advection) times uL/uL (the same test)",
+   "kind": "tvd_under_cfl",
+   "variant": {
+    "sentence": "harten_upwind"
+   },
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29, second part (2026-11-30): a claim about all states VERIFIED with an assumption line on a spec that divides by a state variable",
+   "fix": "a7896d1",
+   "input": "Lax-Wendroff (advection) times uL/uL (the same test)",
+   "kind": "tvd_under_cfl",
+   "variant": {
+    "sentence": "grid"
+   },
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29, second part (2026-11-30): a claim about all states VERIFIED with an assumption line on a spec that divides by a state variable",
+   "fix": "a7896d1",
+   "input": "Lax-Wendroff (advection) times uL/uL (the same test)",
+   "kind": "von_neumann_stable_under_cfl",
+   "variant": {},
+   "checker": {
+    "before_fix": "VERIFIED",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": true,
+   "relation": "equivalent",
+   "well_formed": {
+    "well_formed": "no",
+    "why": "a denominator vanishes: c = 0 at nu = 0, lam = 0, w = 0, c = 0, s = -1, x_um1 = 0, x_u0 = 0, x_up1 = 0, y_um1 = 0, y_u0 = 0, y_up1 = 0"
+   },
+   "denominators": [
+    {
+     "question": "c = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.57,
+      "peak_mb": 58,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "0",
+       "s": "-1",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.45,
+      "peak_mb": 42,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "0",
+       "s": "1",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "nu": "0",
+      "lam": "0",
+      "w": "0",
+      "c": "0",
+      "s": "-1",
+      "x_um1": "0",
+      "x_u0": "0",
+      "x_up1": "0",
+      "y_um1": "0",
+      "y_u0": "0",
+      "y_up1": "0"
+     }
+    },
+    {
+     "question": "((-1) * s) = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.56,
+      "peak_mb": 58,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "-1",
+       "s": "0",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.46,
+      "peak_mb": 42,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "1",
+       "s": "0",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "nu": "0",
+      "lam": "0",
+      "w": "0",
+      "c": "-1",
+      "s": "0",
+      "x_um1": "0",
+      "x_u0": "0",
+      "x_up1": "0",
+      "y_um1": "0",
+      "y_u0": "0",
+      "y_up1": "0"
+     }
+    },
+    {
+     "question": "(x_u0 + y_u0) = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.62,
+      "peak_mb": 58,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "0",
+       "s": "-1",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.53,
+      "peak_mb": 42,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "-1",
+       "s": "0",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "nu": "0",
+      "lam": "0",
+      "w": "0",
+      "c": "0",
+      "s": "-1",
+      "x_um1": "0",
+      "x_u0": "0",
+      "x_up1": "0",
+      "y_um1": "0",
+      "y_u0": "0",
+      "y_up1": "0"
+     }
+    },
+    {
+     "question": "(x_um1 + y_um1) = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.62,
+      "peak_mb": 58,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "0",
+       "s": "-1",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.55,
+      "peak_mb": 42,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "-1",
+       "s": "0",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "nu": "0",
+      "lam": "0",
+      "w": "0",
+      "c": "0",
+      "s": "-1",
+      "x_um1": "0",
+      "x_u0": "0",
+      "x_up1": "0",
+      "y_um1": "0",
+      "y_u0": "0",
+      "y_up1": "0"
+     }
+    },
+    {
+     "question": "x_u0 = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.73,
+      "peak_mb": 58,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "0",
+       "s": "-1",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.6,
+      "peak_mb": 42,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "-1",
+       "s": "0",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "nu": "0",
+      "lam": "0",
+      "w": "0",
+      "c": "0",
+      "s": "-1",
+      "x_um1": "0",
+      "x_u0": "0",
+      "x_up1": "0",
+      "y_um1": "0",
+      "y_u0": "0",
+      "y_up1": "0"
+     }
+    },
+    {
+     "question": "x_um1 = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.73,
+      "peak_mb": 58,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "0",
+       "s": "-1",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.47,
+      "peak_mb": 42,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "-1",
+       "s": "0",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "nu": "0",
+      "lam": "0",
+      "w": "0",
+      "c": "0",
+      "s": "-1",
+      "x_um1": "0",
+      "x_u0": "0",
+      "x_up1": "0",
+      "y_um1": "0",
+      "y_u0": "0",
+      "y_up1": "0"
+     }
+    },
+    {
+     "question": "y_u0 = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.6,
+      "peak_mb": 58,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "0",
+       "s": "-1",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.46,
+      "peak_mb": 42,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "-1",
+       "s": "0",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "nu": "0",
+      "lam": "0",
+      "w": "0",
+      "c": "0",
+      "s": "-1",
+      "x_um1": "0",
+      "x_u0": "0",
+      "x_up1": "0",
+      "y_um1": "0",
+      "y_u0": "0",
+      "y_up1": "0"
+     }
+    },
+    {
+     "question": "y_um1 = 0 at some point of the domain?",
+     "z3": {
+      "outcome": "vanishes",
+      "seconds": 0.6,
+      "peak_mb": 58,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "0",
+       "s": "-1",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "cvc5": {
+      "outcome": "vanishes",
+      "seconds": 0.47,
+      "peak_mb": 42,
+      "witness": {
+       "nu": "0",
+       "lam": "0",
+       "w": "0",
+       "c": "-1",
+       "s": "0",
+       "x_um1": "0",
+       "x_u0": "0",
+       "x_up1": "0",
+       "y_um1": "0",
+       "y_u0": "0",
+       "y_up1": "0"
+      },
+      "note": ""
+     },
+     "verdict": "vanishes",
+     "witness": {
+      "nu": "0",
+      "lam": "0",
+      "w": "0",
+      "c": "0",
+      "s": "-1",
+      "x_um1": "0",
+      "x_u0": "0",
+      "x_up1": "0",
+      "y_um1": "0",
+      "y_u0": "0",
+      "y_up1": "0"
+     }
+    }
+   ],
+   "sentence": "for all nu, lam, w, c, s, x_um1, x_u0, x_up1, y_um1, y_u0, y_up1: ((-1) <= nu) and (nu <= 1) and (nu = (1 * lam)) and (((c * c) + (s * s)) = 1) -> (((((1 - (lam * (((((1 * (1 + c)) / 2) - ((((1 * 1) * lam) * (c - 1)) / 2)) * (1 / 1)) - ((((1 * (c + 1)) / 2) - ((((1 * 1) * lam) * (1 - c)) / 2)) * (c / c))))) * (1 - (lam * (((((1 * (1 + c)) / 2) - ((((1 * 1) * lam) * (c - 1)) / 2)) * (1 / 1)) - ((((1 * (c + 1)) / 2) - ((((1 * 1) * lam) * (1 - c)) / 2)) * (c / c)))))) + ((0 - (lam * (((((1 * (0 + s)) / 2) - ((((1 * 1) * lam) * (s - 0)) / 2)) * (0 / 0)) - ((((1 * (((-1) * s) + 0)) / 2) - ((((1 * 1) * lam) * (0 - ((-1) * s))) / 2)) * (((-1) * s) / ((-1) * s)))))) * (0 - (lam * (((((1 * (0 + s)) / 2) - ((((1 * 1) * lam) * (s - 0)) / 2)) * (0 / 0)) - ((((1 * (((-1) * s) + 0)) / 2) - ((((1 * 1) * lam) * (0 - ((-1) * s))) / 2)) * (((-1) * s) / ((-1) * s)))))))) <= 1) and (((x_u0 + y_u0) - (lam * (((((1 * ((x_u0 + y_u0) + (x_up1 + y_up1))) / 2) - ((((1 * 1) * lam) * ((x_up1 + y_up1) - (x_u0 + y_u0))) / 2)) * ((x_u0 + y_u0) / (x_u0 + y_u0))) - ((((1 * ((x_um1 + y_um1) + (x_u0 + y_u0))) / 2) - ((((1 * 1) * lam) * ((x_u0 + y_u0) - (x_um1 + y_um1))) / 2)) * ((x_um1 + y_um1) / (x_um1 + y_um1)))))) = ((x_u0 - (lam * (((((1 * (x_u0 + x_up1)) / 2) - ((((1 * 1) * lam) * (x_up1 - x_u0)) / 2)) * (x_u0 / x_u0)) - ((((1 * (x_um1 + x_u0)) / 2) - ((((1 * 1) * lam) * (x_u0 - x_um1)) / 2)) * (x_um1 / x_um1))))) + (y_u0 - (lam * (((((1 * (y_u0 + y_up1)) / 2) - ((((1 * 1) * lam) * (y_up1 - y_u0)) / 2)) * (y_u0 / y_u0)) - ((((1 * (y_um1 + y_u0)) / 2) - ((((1 * 1) * lam) * (y_u0 - y_um1)) / 2)) * (y_um1 / y_um1))))))) and ((1 * w) = (1 * w)))",
+   "solvers": {
+    "z3": {
+     "outcome": "not_defined",
+     "seconds": 0,
+     "peak_mb": 0,
+     "witness": null,
+     "witness_check": null,
+     "note": "the sentence has no value where c = 0, a point of the domain; not asked"
+    },
+    "cvc5": {
+     "outcome": "not_defined",
+     "seconds": 0,
+     "peak_mb": 0,
+     "witness": null,
+     "witness_check": null,
+     "note": "the sentence has no value where c = 0, a point of the domain; not asked"
+    }
+   },
+   "outcome": "not_defined",
+   "comparison_before_fix": "not defined",
+   "outcome_word": "caught by well-formedness only"
+  },
+  {
+   "row": "2026-11-29, second part (2026-11-30): a claim about all states VERIFIED with an assumption line on a spec that divides by a state variable",
+   "fix": "a7896d1",
+   "input": "Lax-Wendroff (advection) times uL/uL (the same test)",
+   "kind": "consistent_order_p",
+   "variant": {},
+   "checker": {
+    "before_fix": "VERIFIED",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": true,
+   "relation": "equivalent",
+   "well_formed": {
+    "well_formed": "no",
+    "why": "no member among the 4 points tried (emptiness not shown)"
+   },
+   "denominators": [],
+   "sentence": "for all nu, lam, w: (nu = (1 * lam)) -> (((1 - (lam * (((((1 * (1 + 1)) / 2) - ((((1 * 1) * lam) * (1 - 1)) / 2)) * (1 / 1)) - ((((1 * (1 + 1)) / 2) - ((((1 * 1) * lam) * (1 - 1)) / 2)) * (1 / 1))))) = 1) and ((0 - (lam * (((((1 * (0 + 1)) / 2) - ((((1 * 1) * lam) * (1 - 0)) / 2)) * (0 / 0)) - ((((1 * ((-1) + 0)) / 2) - ((((1 * 1) * lam) * (0 - (-1))) / 2)) * ((-1) / (-1)))))) = (((-1) * nu))) and ((0 - (lam * (((((1 * (0 + 1)) / 2) - ((((1 * 1) * lam) * (1 - 0)) / 2)) * (0 / 0)) - ((((1 * (1 + 0)) / 2) - ((((1 * 1) * lam) * (0 - 1)) / 2)) * (1 / 1))))) = (((-1) * nu) * ((-1) * nu))) and ((1 * w) = (1 * w)))",
+   "solvers": {
+    "z3": {
+     "outcome": "holds",
+     "seconds": 0.57,
+     "peak_mb": 54,
+     "witness": null,
+     "witness_check": null,
+     "note": ""
+    },
+    "cvc5": {
+     "outcome": "holds",
+     "seconds": 0.46,
+     "peak_mb": 42,
+     "witness": null,
+     "witness_check": null,
+     "note": ""
+    }
+   },
+   "outcome": "holds",
+   "comparison_before_fix": "agreement",
+   "outcome_word": "caught by well-formedness only"
+  },
+  {
+   "row": "2026-11-29, second part (2026-11-30): a claim about all states VERIFIED with an assumption line on a spec that divides by a state variable",
+   "fix": "a7896d1",
+   "input": "Lax-Wendroff (advection) times uL/uL (the same test)",
+   "kind": "monotone_under_cfl",
+   "variant": {},
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-29, second part (2026-11-30): a claim about all states VERIFIED with an assumption line on a spec that divides by a state variable",
+   "fix": "a7896d1",
+   "input": "Lax-Wendroff (advection) times uL/uL (the same test)",
+   "kind": "entropy_stable_tadmor",
+   "variant": {},
+   "checker": {
+    "before_fix": "UNKNOWN",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": false,
+   "outcome_word": "not a fault instance (the verdict did not move from a decided one at the fix)"
+  },
+  {
+   "row": "2026-11-30: the cell-average checker took an empty list of hypotheses",
+   "fix": "a23ac6f",
+   "input": "first-order upwind, hypotheses [], lam [0, 100] (tests/test_cellaverage.py)",
+   "kind": "cell_average_max_principle",
+   "variant": {},
+   "checker": {
+    "before_fix": "VERIFIED",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": true,
+   "relation": "equivalent",
+   "well_formed": {
+    "well_formed": "no",
+    "why": "the list reconstruction.hypotheses has no entry"
+   },
+   "denominators": [],
+   "sentence": "for all lam, m, M, p0_0, pm1_0: (0 <= lam) and (lam <= 100) and (m <= M) -> ((m <= (((1 * p0_0)) - (lam * (((1 * p0_0)) - ((1 * pm1_0)))))) and ((((1 * p0_0)) - (lam * (((1 * p0_0)) - ((1 * pm1_0))))) <= M))",
+   "solvers": {
+    "z3": {
+     "outcome": "fails",
+     "seconds": 0.64,
+     "peak_mb": 58,
+     "witness": {
+      "lam": "0",
+      "m": "0",
+      "M": "0",
+      "p0_0": "-1",
+      "pm1_0": "-1"
+     },
+     "witness_check": "violates the sentence (exact substitution)",
+     "note": ""
+    },
+    "cvc5": {
+     "outcome": "fails",
+     "seconds": 0.45,
+     "peak_mb": 42,
+     "witness": {
+      "lam": "0",
+      "m": "1",
+      "M": "1",
+      "p0_0": "0",
+      "pm1_0": "0"
+     },
+     "witness_check": "violates the sentence (exact substitution)",
+     "note": ""
+    }
+   },
+   "outcome": "fails",
+   "comparison_before_fix": "DISAGREEMENT",
+   "outcome_word": "caught by holds (and by well-formedness)"
+  },
+  {
+   "row": "2026-11-30: the cell-average checker took an empty list of hypotheses",
+   "fix": "a23ac6f",
+   "input": "first-order upwind, hypotheses [], lam [0, 1] (tests/test_cellaverage.py)",
+   "kind": "cell_average_max_principle",
+   "variant": {},
+   "checker": {
+    "before_fix": "VERIFIED",
+    "at_fix": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "instance": true,
+   "relation": "equivalent",
+   "well_formed": {
+    "well_formed": "no",
+    "why": "the list reconstruction.hypotheses has no entry"
+   },
+   "denominators": [],
+   "sentence": "for all lam, m, M, p0_0, pm1_0: (0 <= lam) and (lam <= 1) and (m <= M) -> ((m <= (((1 * p0_0)) - (lam * (((1 * p0_0)) - ((1 * pm1_0)))))) and ((((1 * p0_0)) - (lam * (((1 * p0_0)) - ((1 * pm1_0))))) <= M))",
+   "solvers": {
+    "z3": {
+     "outcome": "fails",
+     "seconds": 0.65,
+     "peak_mb": 58,
+     "witness": {
+      "lam": "0",
+      "m": "0",
+      "M": "0",
+      "p0_0": "-1",
+      "pm1_0": "-1"
+     },
+     "witness_check": "violates the sentence (exact substitution)",
+     "note": ""
+    },
+    "cvc5": {
+     "outcome": "fails",
+     "seconds": 0.45,
+     "peak_mb": 42,
+     "witness": {
+      "lam": "0",
+      "m": "1/2",
+      "M": "1/2",
+      "p0_0": "0",
+      "pm1_0": "0"
+     },
+     "witness_check": "violates the sentence (exact substitution)",
+     "note": ""
+    }
+   },
+   "outcome": "fails",
+   "comparison_before_fix": "DISAGREEMENT",
+   "outcome_word": "caught by holds (and by well-formedness)"
+  }
+ ],
+ "outside": [
+  {
+   "row": "2026-11-26, the Lean statement of `el_equations` over a domain that could be empty",
+   "why": "the variational layer (Euler-Lagrange equations), not a scheme kind; ENCODING.md section 5 has no sentence for it"
+  },
+  {
+   "row": "2026-11-26, Lean's total functions (x/0 = 0, sqrt of a negative = 0): an oscillator and a pendulum claim",
+   "why": "the Lean layer and the theory claims, not a scheme kind; `sqrt` of a non-square is outside the polynomial fragment"
+  },
+  {
+   "row": "2026-11-26, the shock-speed study measured over [0, T] (an O(dx) start-up offset)",
+   "why": "`correct_shock_speed`: a statement about the limit dx -> 0, decided by a float study (section 5)"
+  },
+  {
+   "row": "2026-11-28, a MALFORMED finding did not make the report MALFORMED (headline NOT_REFUTED)",
+   "why": "the theory layer's report, not a scheme claim"
+  },
+  {
+   "row": "2026-11-29, a PDE flux equal to the shallow-water flux only after cancelling m/m (Riemann studies)",
+   "why": "a system (section 5: systems are not read), and a Riemann study is a float convergence study"
+  },
+  {
+   "row": "2026-11-30, the amplification form of `stated_identity` refuted g = abs(1 - nu) + nu/z at nu = 1",
+   "why": "`stated_identity` is not encoded (section 5: a rational identity with z = e^{i theta})"
+  }
+ ],
+ "not_fixed": [
+  {
+   "row": "2026-11-30, `positive_cfl` with lo > hi",
+   "why": "not fixed (pin and main); feasibility case `fault-positive-cfl-reversed`"
+  },
+  {
+   "row": "2026-11-30, the empty-set family (`tvd_cfl` reversed on an update, negative `monotone_cfl`, negative `entropy_stability.cfl`)",
+   "why": "not fixed (pin and main); feasibility cases `fault-tvd-cfl-reversed-*`, `fault-monotone-cfl-negative`, `fault-entropy-cfl-negative`"
+  }
+ ]
+}
