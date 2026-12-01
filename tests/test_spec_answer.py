@@ -61,9 +61,11 @@ def left_behind(tmp: Path) -> list:
     return procs + [str(p) for p in (tmp / "scratch").iterdir()]
 
 
-def worktrees() -> str:
-    return subprocess.run(["git", "worktree", "list", "--porcelain"], cwd=ROOT, capture_output=True, text=True,
-                          timeout=60).stdout
+def worktrees(tmp: Path) -> list:
+    """The worktrees of the repository under tmp (the list is shared with other checkouts, which move on their own)."""
+    out = subprocess.run(["git", "worktree", "list", "--porcelain"], cwd=ROOT, capture_output=True, text=True,
+                         timeout=60).stdout
+    return [line for line in out.splitlines() if line.startswith("worktree ") and str(tmp) in line]
 
 
 def write(path: Path, value) -> Path:
@@ -80,14 +82,13 @@ def one_spec(name: str, body: dict, kind: str = T.STABLE) -> dict:
 @needs_pin
 def test_a_spec_with_a_huge_exponent_has_no_answer_twice_and_nothing_is_left(tmp_path):
     root = T.new_repo(tmp_path / "r")
-    before = worktrees()
     huge = {**T.UPWIND, "pde": {**T.UPWIND["pde"], "flux": f"{HUGE}*u"}, "claims": T.ONLY_STABLE}
     p, rep, wall = tool(root, write(tmp_path / "b.json", one_spec("huge", huge)), tmp_path, limit=5)
     assert p.returncode == 3, p.stdout + p.stderr
     row = rep["specs"]["huge"]
     assert row["status"] == "no answer" and len(row["seconds"]) == 2 and all(5 <= s < 8 for s in row["seconds"])
     assert wall < 2 * 5 + 60                                      # two limits and the start-up, not an open end
-    assert left_behind(tmp_path) == [] and worktrees() == before
+    assert left_behind(tmp_path) == [] and worktrees(tmp_path) == []
     assert rep["limit_seconds"] == 5 and rep["checker_commit"] == T.PIN
     assert rep["bundle_sha256"] == T.sha((tmp_path / "b.json").read_bytes())
     assert rep["tool_sha256"] == T.sha(TOOL.read_bytes()) and rep["run_later_sha256"] == T.sha(
@@ -106,14 +107,14 @@ def test_on_a_bundle_where_every_spec_answers_the_unchanged_runner_accepts_exact
     seen = T.check(root)
     validation = (root / L.validate_specs(root, root / SET, "r1")).read_bytes()
     (root / rel).unlink()                                          # not committed: as if it had never been written
-    before, status = worktrees(), T.sh(root, "status", "--porcelain", "--ignored")
+    status = T.sh(root, "status", "--porcelain", "--ignored")
     p, rep, wall = tool(root, root / SET / "specs_r1.json", tmp_path, limit=60)
     assert p.returncode == 0, p.stdout + p.stderr
     assert {n: r["status"] for n, r in rep["specs"].items()} == {n: "answered" for n in T.SPECS}
     assert rep["specs"]["weno3"]["kinds"] == [T.ORDER] and rep["specs"]["upwind"]["kinds"] == [T.STABLE]
     assert all(len(r["seconds"]) == 1 for r in rep["specs"].values())
     # (the runner's own checks leave __pycache__ of the files they load; the tool adds nothing)
-    assert T.sh(root, "status", "--porcelain", "--ignored") == status and worktrees() == before
+    assert T.sh(root, "status", "--porcelain", "--ignored") == status and worktrees(tmp_path) == []
     assert left_behind(tmp_path) == []
     assert T.check(root) == seen
     assert (root / L.validate_specs(root, root / SET, "r1")).read_bytes() == validation
