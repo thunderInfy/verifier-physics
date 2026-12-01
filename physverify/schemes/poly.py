@@ -23,6 +23,7 @@ changes.
 
 from __future__ import annotations
 
+import functools
 from fractions import Fraction
 from math import isqrt
 
@@ -55,8 +56,91 @@ class _Atom(tuple):
             return self._r
 
 
-def _key(x) -> str:
-    return repr(x)
+_ATOMS: dict = {}           # hash-consing of square-root atoms: one object per value
+_ATOMS_MAX = 1 << 16        # cleared when it grows past this (only sharing is lost, never a value)
+
+
+def _atom(items: tuple) -> _Atom:
+    """The square-root atom ("s", items), shared: an equal atom built earlier is returned instead of a new
+    one, so equal atoms are the same object and comparing two atoms never re-walks a shared sub-atom."""
+    a = _Atom(("s", items))
+    got = _ATOMS.get(a)
+    if got is not None:
+        return got
+    if len(_ATOMS) >= _ATOMS_MAX:
+        _ATOMS.clear()
+    _ATOMS[a] = a
+    return a
+
+
+def _key(x):
+    """Sort key: orders as repr(x) would (the order every normal form, witness and certificate has always
+    been written in), without building repr(x). Nested limiters make an atom's repr grow by a factor of
+    about 100 per level (its sub-atoms are written out each time they occur: 250 MB at minmod depth 4),
+    while the distinct atoms stay few; `_repr_cmp` compares two values element by element and decides a
+    pair of atoms once."""
+    return _REPR_ORDER(x)
+
+
+_CMP: dict = {}             # (id a, id b) -> (a, b, cmp(repr a, repr b)) for atoms a, b
+
+
+def _first(x) -> str:
+    return "(" if isinstance(x, tuple) else repr(x)[0]
+
+
+def _repr_cmp(x, y) -> int:
+    """The sign of cmp(repr(x), repr(y)), for the values a normal form is made of: tuples (and atoms), and
+    the variable names, int exponents and Fraction coefficients in them.
+
+    Why element by element is the same order. Values of different kinds have reprs that differ at the first
+    character ('(' a tuple, a quote a name, a digit or '-' an int, 'F' a Fraction). Two tuples' reprs are
+    "(" + ", ".join(element reprs) + ")" (",)" for one element), so they are ordered by the first pair of
+    elements that differ, PROVIDED a difference of two element reprs is decided inside the elements. It is,
+    or one repr is a proper prefix of the other: tuples, names and Fractions close at their last character,
+    so only an int can be a proper prefix of another (1 and 12); then the shorter continues with ',' or ')'
+    and the longer with a digit, so the shorter is smaller, as in the comparison of the two strings. When
+    every common element is equal, the shorter tuple continues with ')', the longer with ', ': the shorter
+    is smaller, except a tuple of one element (",)" against ", ": the longer is smaller) and the empty tuple
+    (')' against the first character of the other's first element)."""
+    if x is y:
+        return 0
+    tx, ty = isinstance(x, tuple), isinstance(y, tuple)
+    if not (tx and ty):
+        if tx or ty or type(x) is not type(y):
+            a, b = _first(x), _first(y)
+            if a != b:
+                return -1 if a < b else 1
+        a, b = repr(x), repr(y)
+        return (a > b) - (a < b)
+    atoms = isinstance(x, _Atom) and isinstance(y, _Atom)
+    if atoms:
+        hit = _CMP.get((id(x), id(y)))
+        if hit is not None and hit[0] is x and hit[1] is y:
+            return hit[2]
+    out = 0
+    for a, b in zip(x, y):
+        out = _repr_cmp(a, b)
+        if out:
+            break
+    else:
+        if len(x) != len(y):
+            short, sign = (x, -1) if len(x) < len(y) else (y, 1)
+            other = y if short is x else x
+            if not short:
+                out = sign if ")" < _first(other[0]) else -sign
+            elif len(short) == 1:
+                out = -sign
+            else:
+                out = sign
+    if atoms:
+        if len(_CMP) >= _ATOMS_MAX:
+            _CMP.clear()
+        _CMP[id(x), id(y)] = (x, y, out)
+    return out
+
+
+_REPR_ORDER = functools.cmp_to_key(_repr_cmp)
 
 
 def _mono(pairs: dict) -> tuple:
@@ -156,7 +240,7 @@ def sqrt(p: Poly, nonneg: bool = False) -> Poly:
         return const(_exact_sqrt(p[()]))
     if not (nonneg or _obviously_nonneg(p)):
         raise Undecided(f"cannot show sqrt argument {show(p)} is non-negative")
-    return {((_Atom(("s", tuple(sorted(p.items(), key=_key)))), 1),): Fraction(1)}
+    return {((_atom(tuple(sorted(p.items(), key=_key))), 1),): Fraction(1)}
 
 
 def from_expr(e: E, sqrt_hook=None, positive=(), _memo: dict | None = None) -> Poly:
@@ -235,8 +319,17 @@ def variables(p: Poly) -> set[str]:
     out: set[str] = set()
     for m in p:
         for a, _ in m:
-            out |= {a[1]} if a[0] == "v" else variables(dict(a[1]))
+            out |= {a[1]} if a[0] == "v" else _atom_variables(a)
     return out
+
+
+def _atom_variables(a: _Atom) -> frozenset:
+    """The variables of a square-root atom, kept on the atom (a shared sub-atom is walked once)."""
+    try:
+        return a._v
+    except AttributeError:
+        a._v = frozenset(variables(dict(a[1])))
+        return a._v
 
 
 def divide_difference(p: Poly, x: str, y: str, k: int) -> Poly | None:
@@ -294,13 +387,53 @@ def positive_by_form(p: Poly, positive=()) -> bool:
         all(a[0] == "v" and a[1] in positive for a, _ in m) for m in p)
 
 
+SHOW_MAX = 1 << 20          # characters of a written-out normal form before atoms are named instead
+
+
+class _TooLong(Exception):
+    pass
+
+
 def show(p: Poly) -> str:
+    """p as text, every square-root atom written out where it occurs. Past SHOW_MAX characters (nested
+    limiters: the written-out form grows by a factor of about 100 per level of minmod) the atoms are
+    named instead, `@1`, `@2`, ..., inner first, and defined once after the polynomial:
+    `<p> where @1 = sqrt(...), @2 = sqrt(... @1 ...)`."""
+    try:
+        return _show(p, lambda a: _atom_text(a), [0])
+    except _TooLong:
+        names: dict = {}
+        defs: list = []
+
+        def name(a):
+            if a not in names:
+                inner = _show(dict(a[1]), name, None)
+                names[a] = f"@{len(names) + 1}"
+                defs.append(f"{names[a]} = sqrt({inner})")
+            return names[a]
+        body = _show(p, name, None)
+        return f"{body} where " + ", ".join(defs)
+
+
+def _atom_text(a: _Atom) -> str:
+    """sqrt(<argument>) written out, kept on the atom; _TooLong past SHOW_MAX."""
+    try:
+        return a._s
+    except AttributeError:
+        a._s = f"sqrt({_show(dict(a[1]), _atom_text, [0])})"
+        return a._s
+
+
+def _show(p: Poly, atom_text, used: list | None) -> str:
     if not p:
         return "0"
     terms = []
     for m, c in sorted(p.items(), key=lambda mc: _key(mc[0])):
-        factors = [(a[1] if a[0] == "v" else f"sqrt({show(dict(a[1]))})") + (f"^{k}" if k != 1 else "")
-                   for a, k in m]
+        factors = [(a[1] if a[0] == "v" else atom_text(a)) + (f"^{k}" if k != 1 else "") for a, k in m]
+        if used is not None:
+            used[0] += sum(map(len, factors))
+            if used[0] > SHOW_MAX:
+                raise _TooLong
         head = [] if c == 1 and factors else ["-"] if c == -1 and factors else [limits.printable(c)]
         terms.append("".join(head) + ("*" if head != ["-"] and head and factors else "") + "*".join(factors))
     return " + ".join(terms).replace("+ -", "- ")

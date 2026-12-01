@@ -89,18 +89,29 @@ class Overflowed(Exception):
     UNKNOWN with this reason (claims.check_claim). Not a refusal and not a verdict."""
 
 
-def neval(e: E, env: dict) -> mp.mpf:
+def neval(e: E, env: dict, memo: dict | None = None) -> mp.mpf:
     """e in mpmath floats at env. An OverflowError of the library (docs/FAULTS.md, inputs without a verdict,
-    root cause 6) is raised as `Overflowed` with the reason, never as the library's exception."""
+    root cause 6) is raised as `Overflowed` with the reason, never as the library's exception. `memo` (for one
+    env) keeps the value of each subexpression that is one object, so it is evaluated once."""
     try:
-        return _neval(e, env)
+        return _neval(e, env, {} if memo is None else memo)
     except OverflowError as ex:
         raise Overflowed(f"the numeric evaluation overflowed (tools.eulerlagrange.neval: OverflowError: "
                          f"{str(ex)[:120]})") from None
 
 
-def _neval(e: E, env: dict) -> mp.mpf:
-    neval = _neval
+def _neval(e: E, env: dict, memo: dict) -> mp.mpf:
+    if e.args:
+        key = ("n", id(e))
+        if key not in memo:
+            memo[key] = (e, _neval1(e, env, memo))
+        return memo[key][1]
+    return _neval1(e, env, memo)
+
+
+def _neval1(e: E, env: dict, memo: dict) -> mp.mpf:
+    def neval(x, env):
+        return _neval(x, env, memo)
     k, a = e.kind, e.args
     if k == "var": return mp.mpf(env[e.name].numerator) / env[e.name].denominator \
         if isinstance(env[e.name], Fraction) else env[e.name]
@@ -121,13 +132,22 @@ def _neval(e: E, env: dict) -> mp.mpf:
     return {"sin": mp.sin, "cos": mp.cos, "exp": mp.exp, "log": mp.log}[e.name](x)
 
 
-def qeval(e: E, env: dict[str, Fraction]) -> Fraction | None:
-    """Exact rational value, or None if a transcendental value is irrational."""
+def qeval(e: E, env: dict[str, Fraction], _memo: dict | None = None) -> Fraction | None:
+    """Exact rational value, or None if a transcendental value is irrational (a subexpression that is one
+    object is evaluated once)."""
     k, a = e.kind, e.args
     if k == "var": return env[e.name]
     if k == "lit": return Fraction(e.q)
     if k == "pi": return None
-    xs = [qeval(x, env) for x in a]
+    memo = {} if _memo is None else _memo
+    if id(e) not in memo:
+        memo[id(e)] = (e, _qeval1(e, env, memo))
+    return memo[id(e)][1]
+
+
+def _qeval1(e: E, env: dict[str, Fraction], memo: dict) -> Fraction | None:
+    k, a = e.kind, e.args
+    xs = [qeval(x, env, memo) for x in a]
     if any(x is None for x in xs): return None
     x = xs[0]
     if k == "neg": return -x
@@ -143,17 +163,26 @@ def qeval(e: E, env: dict[str, Fraction]) -> Fraction | None:
     return None
 
 
-def phys_ok(e: E, env: dict) -> bool:
-    """Mirror of Lean's `Expr.physOK`: no junk division, negative power, sqrt, log or rpow."""
-    if not all(phys_ok(a, env) for a in e.args):
+def phys_ok(e: E, env: dict, _memo: dict | None = None) -> bool:
+    """Mirror of Lean's `Expr.physOK`: no junk division, negative power, sqrt, log or rpow. A subexpression
+    that is one object is checked (and evaluated) once."""
+    memo = {} if _memo is None else _memo
+    key = ("p", id(e))
+    if key not in memo:
+        memo[key] = (e, _phys_ok1(e, env, memo))
+    return memo[key][1]
+
+
+def _phys_ok1(e: E, env: dict, memo: dict) -> bool:
+    if not all(phys_ok(a, env, memo) for a in e.args):
         return False
     if e.kind == "div":
-        return neval(e.args[1], env) != 0
-    if e.kind in ("powi", "rpow") and e.q < 0 and neval(e.args[0], env) == 0:
+        return neval(e.args[1], env, memo) != 0
+    if e.kind in ("powi", "rpow") and e.q < 0 and neval(e.args[0], env, memo) == 0:
         return False
     if e.kind == "sqrt" or e.kind == "app" and e.name == "log" or \
             e.kind == "rpow" and Fraction(e.q).denominator != 1:
-        return neval(e.args[0], env) > 0
+        return neval(e.args[0], env, memo) > 0
     return True
 
 
@@ -163,7 +192,8 @@ def in_domain(c: Claim, env: dict) -> bool:
         if not {">": x > y, "<": x < y, "!=": x != y}[op]:
             return False
     # points with junk values are no use: Verified and Refuted both require PhysOK
-    return all(phys_ok(e, env) for e in [c.lagrangian, *(x for eq in c.eom for x in eq)])
+    memo: dict = {}
+    return all(phys_ok(e, env, memo) for e in [c.lagrangian, *(x for eq in c.eom for x in eq)])
 
 
 def _points(c: Claim, rng: random.Random, count: int):
@@ -427,7 +457,12 @@ def _trig_hints(c: Claim, env: dict) -> list[str]:
     full = dict(env)
     seen = set()
 
+    visited: dict = {}                     # a subexpression that is one object gives the same hints again
+
     def walk(e: E):
+        if id(e) in visited:
+            return
+        visited[id(e)] = e
         if e.kind == "app" and e.name in ("sin", "cos"):
             x = qeval(e.args[0], full)
             if x is not None and x != 0 and abs(x) <= 1 and x not in seen:

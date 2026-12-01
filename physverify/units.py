@@ -43,8 +43,20 @@ class DimError(ValueError):
     pass
 
 
-def dim_of(e: E, ctx: dict[str, Dim]) -> Dim:
-    """Mirror of `Expr.dimOf`; raises DimError where Lean would return `none`."""
+def dim_of(e: E, ctx: dict[str, Dim], _memo: dict | None = None) -> Dim:
+    """Mirror of `Expr.dimOf`; raises DimError where Lean would return `none`. A subexpression that is one
+    object is looked at once."""
+    if not e.args:
+        return _dim_of(e, ctx, _memo)
+    memo = {} if _memo is None else _memo
+    if id(e) not in memo:
+        memo[id(e)] = (e, _dim_of(e, ctx, memo))
+    return memo[id(e)][1]
+
+
+def _dim_of(e: E, ctx: dict[str, Dim], memo) -> Dim:
+    def rec(x, ctx):
+        return dim_of(x, ctx, memo)
     k, a = e.kind, e.args
     if k == "var":
         if e.name not in ctx:
@@ -53,25 +65,25 @@ def dim_of(e: E, ctx: dict[str, Dim]) -> Dim:
     if k in ("lit", "pi"):
         return ZERO
     if k == "neg":
-        return dim_of(a[0], ctx)
+        return rec(a[0], ctx)
     if k in ("add", "sub"):
-        x, y = dim_of(a[0], ctx), dim_of(a[1], ctx)
+        x, y = rec(a[0], ctx), rec(a[1], ctx)
         if x != y:
             raise DimError(f"{k} of {fmt_dim(x)} and {fmt_dim(y)} in {e!r}")
         return x
     if k == "mul":
-        return add(dim_of(a[0], ctx), dim_of(a[1], ctx))
+        return add(rec(a[0], ctx), rec(a[1], ctx))
     if k == "div":
-        return sub(dim_of(a[0], ctx), dim_of(a[1], ctx))
+        return sub(rec(a[0], ctx), rec(a[1], ctx))
     if k == "powi":
-        return smul(e.q, dim_of(a[0], ctx))
+        return smul(e.q, rec(a[0], ctx))
     if k == "sqrt":
-        x = dim_of(a[0], ctx)
+        x = rec(a[0], ctx)
         if any(v % 2 for v in x):
             raise DimError(f"sqrt of {fmt_dim(x)} (odd exponent) in {e!r}")
         return tuple(v // 2 for v in x)
     if k in ("rpow", "app"):
-        x = dim_of(a[0], ctx)
+        x = rec(a[0], ctx)
         if x != ZERO:
             what = f"^{e.q}" if k == "rpow" else e.name
             raise DimError(f"{what} needs a dimensionless argument, got {fmt_dim(x)} in {e!r}")

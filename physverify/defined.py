@@ -157,8 +157,12 @@ def as_written(d: E) -> str:
 def denominator_nodes(e: E) -> list[E]:
     """The subexpressions e divides by that are not non-zero constants, each once, in the order written."""
     out: dict = {}
+    seen: dict = {}                  # a subexpression that is one object has the same denominators again
 
     def walk(x: E):
+        if id(x) in seen:
+            return
+        seen[id(x)] = x
         for a in x.args:
             walk(a)
         d = x.args[1] if x.kind == "div" else x.args[0] if x.kind in ("powi", "rpow") and x.q < 0 else None

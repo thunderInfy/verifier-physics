@@ -172,27 +172,47 @@ def parse(s: str) -> E:
 
 # ---------------------------------------------------------------- utilities
 
-def variables(e: E) -> set[str]:
+def variables(e: E, _memo: dict | None = None) -> set[str]:
+    """The variable names of e. Walks a subexpression that is one object once (piecewise functions write
+    each argument several times as the same object, so a nested limiter is a small DAG and a large tree)."""
+    memo = {} if _memo is None else _memo
     if e.kind == "var":
         return {e.name}
+    if id(e) in memo:
+        return memo[id(e)][1]
     out: set[str] = set()
     for a in e.args:
-        out |= variables(a)
-    return out
+        out |= variables(a, memo)
+    memo[id(e)] = (e, out)
+    return out if _memo is not None else set(out)
 
 
 def intern(e: E, table: dict | None = None) -> E:
     """The same expression with equal subtrees shared (hash-consing), so a walk memoized by node
     identity visits each distinct subexpression once (limiters nest min/max several levels deep)."""
     table = {} if table is None else table
+    seen = table.setdefault(None, {})                    # id(node) -> (node, its shared copy)
+    if id(e) in seen:
+        return seen[id(e)][1]
     args = tuple(intern(x, table) for x in e.args)
     key = (e.kind, tuple(id(x) for x in args), e.name, e.q)
     if key not in table:
         table[key] = E(e.kind, args, e.name, e.q)
+    seen[id(e)] = (e, table[key])
     return table[key]
 
 
-def to_str(e: E) -> str:
+def to_str(e: E, _memo: dict | None = None) -> str:
+    """e as text (the text of a subexpression that is one object is built once; the text repeats it)."""
+    if not e.args:
+        return _to_str(e, to_str)
+    memo = {} if _memo is None else _memo
+    if id(e) not in memo:
+        memo[id(e)] = (e, _to_str(e, lambda x: to_str(x, memo)))
+    return memo[id(e)][1]
+
+
+def _to_str(e: E, to_str) -> str:
     k, a = e.kind, e.args
     if k == "var": return e.name
     if k == "lit": return limits.printable(e.q)
@@ -207,23 +227,35 @@ def to_str(e: E) -> str:
     raise ValueError(k)
 
 
-def substitute(e: E, env: dict[str, E]) -> E:
+def substitute(e: E, env: dict[str, E], _memo: dict | None = None) -> E:
+    """e with variables replaced; a subexpression that is one object is replaced once and stays one object."""
     if e.kind == "var":
         return env.get(e.name, e)
     if not e.args:
         return e
-    return E(e.kind, tuple(substitute(x, env) for x in e.args), e.name, e.q)
+    memo = {} if _memo is None else _memo
+    if id(e) not in memo:
+        memo[id(e)] = (e, E(e.kind, tuple(substitute(x, env, memo) for x in e.args), e.name, e.q))
+    return memo[id(e)][1]
 
 
 def _is(e: E, v) -> bool:
     return e.kind == "lit" and e.q == v
 
 
-def simplify(e: E) -> E:
-    """Constant folding for 0 and 1 (keeps derivative expressions small)."""
+def simplify(e: E, _memo: dict | None = None) -> E:
+    """Constant folding for 0 and 1 (keeps derivative expressions small). A subexpression that is one object
+    is simplified once and stays one object."""
     if not e.args:
         return e
-    a = tuple(simplify(x) for x in e.args)
+    memo = {} if _memo is None else _memo
+    if id(e) not in memo:
+        memo[id(e)] = (e, _simplify(e, memo))
+    return memo[id(e)][1]
+
+
+def _simplify(e: E, memo: dict) -> E:
+    a = tuple(simplify(x, memo) for x in e.args)
     k = e.kind
     if k == "mul":
         if _is(a[0], 0) or _is(a[1], 0): return lit(0)
@@ -233,7 +265,7 @@ def simplify(e: E) -> E:
         if _is(a[0], 0): return a[1]
         if _is(a[1], 0): return a[0]
     if k == "sub" and _is(a[1], 0): return a[0]
-    if k == "sub" and _is(a[0], 0): return simplify(E("neg", (a[1],)))
+    if k == "sub" and _is(a[0], 0): return simplify(E("neg", (a[1],)), memo)
     if k == "div" and _is(a[0], 0): return lit(0)
     if k == "neg":
         if _is(a[0], 0): return lit(0)
@@ -249,29 +281,37 @@ def simplify(e: E) -> E:
 
 def diff(e: E, x: str) -> E:
     """Simplified symbolic derivative d e / d x (used by the validated integrator)."""
-    return simplify(_diff(e, x))
+    return simplify(_diff(e, x, {}))
 
 
-def _diff(e: E, x: str) -> E:
+def _diff(e: E, x: str, memo: dict) -> E:
+    """d e / d x unsimplified; a subexpression that is one object is differentiated once (its derivative is
+    then one object too)."""
+    if id(e) not in memo:
+        memo[id(e)] = (e, _diff1(e, x, lambda y: _diff(y, x, memo)))
+    return memo[id(e)][1]
+
+
+def _diff1(e: E, x: str, _diff) -> E:
     k, a = e.kind, e.args
     zero, one = lit(0), lit(1)
     if k == "var": return one if e.name == x else zero
     if k in ("lit", "pi"): return zero
-    if k == "neg": return E("neg", (_diff(a[0], x),))
-    if k in ("add", "sub"): return E(k, (_diff(a[0], x), _diff(a[1], x)))
+    if k == "neg": return E("neg", (_diff(a[0]),))
+    if k in ("add", "sub"): return E(k, (_diff(a[0]), _diff(a[1])))
     if k == "mul":
-        return E("add", (E("mul", (_diff(a[0], x), a[1])), E("mul", (a[0], _diff(a[1], x)))))
+        return E("add", (E("mul", (_diff(a[0]), a[1])), E("mul", (a[0], _diff(a[1])))))
     if k == "div":
-        num = E("sub", (E("mul", (_diff(a[0], x), a[1])), E("mul", (a[0], _diff(a[1], x)))))
+        num = E("sub", (E("mul", (_diff(a[0]), a[1])), E("mul", (a[0], _diff(a[1])))))
         return E("div", (num, E("powi", (a[1],), q=2)))
     if k == "powi":
-        return E("mul", (E("mul", (lit(e.q), E("powi", (a[0],), q=e.q - 1))), _diff(a[0], x)))
+        return E("mul", (E("mul", (lit(e.q), E("powi", (a[0],), q=e.q - 1))), _diff(a[0])))
     if k == "rpow":
-        return E("mul", (E("mul", (lit(e.q), E("rpow", (a[0],), q=e.q - 1))), _diff(a[0], x)))
+        return E("mul", (E("mul", (lit(e.q), E("rpow", (a[0],), q=e.q - 1))), _diff(a[0])))
     if k == "sqrt":
-        return E("div", (_diff(a[0], x), E("mul", (lit(2), e))))
+        return E("div", (_diff(a[0]), E("mul", (lit(2), e))))
     if k == "app":
-        u, du = a[0], _diff(a[0], x)
+        u, du = a[0], _diff(a[0])
         outer = {"sin": E("app", (u,), name="cos"),
                  "cos": E("neg", (E("app", (u,), name="sin"),)),
                  "exp": e,
@@ -288,17 +328,26 @@ def _lean_rat(q: Fraction) -> str:
     return f"({n} : ℚ)" if q.denominator == 1 else f"(({n} : ℚ) / {d})"
 
 
-def to_lean(e: E, index: dict[str, int]) -> str:
-    """Serialize to a `PhysVerify.Expr` literal; variables become `.var i`."""
-    k, a = e.kind, e.args
+def to_lean(e: E, index: dict[str, int], _memo: dict | None = None) -> str:
+    """Serialize to a `PhysVerify.Expr` literal; variables become `.var i`. The text of a subexpression that
+    is one object is built once (the text itself is a tree: it repeats it)."""
+    k = e.kind
     if k == "var": return f"(.var {index[e.name]})"
     if k == "lit": return f"(.lit {_lean_rat(e.q)})"
     if k == "pi": return ".pi"
-    if k == "neg": return f"(.neg {to_lean(a[0], index)})"
+    memo = {} if _memo is None else _memo
+    if id(e) not in memo:
+        memo[id(e)] = (e, _to_lean(e, lambda x: to_lean(x, index, memo)))
+    return memo[id(e)][1]
+
+
+def _to_lean(e: E, to_lean) -> str:
+    k, a = e.kind, e.args
+    if k == "neg": return f"(.neg {to_lean(a[0])})"
     if k in ("add", "sub", "mul", "div"):
-        return f"(.{k} {to_lean(a[0], index)} {to_lean(a[1], index)})"
-    if k == "powi": return f"(.powi {to_lean(a[0], index)} ({e.q}))"
-    if k == "rpow": return f"(.rpow {to_lean(a[0], index)} {_lean_rat(e.q)})"
-    if k == "sqrt": return f"(.sqrt {to_lean(a[0], index)})"
-    if k == "app": return f"(.app .{e.name} {to_lean(a[0], index)})"
+        return f"(.{k} {to_lean(a[0])} {to_lean(a[1])})"
+    if k == "powi": return f"(.powi {to_lean(a[0])} ({e.q}))"
+    if k == "rpow": return f"(.rpow {to_lean(a[0])} {_lean_rat(e.q)})"
+    if k == "sqrt": return f"(.sqrt {to_lean(a[0])})"
+    if k == "app": return f"(.app .{e.name} {to_lean(a[0])})"
     raise ValueError(k)
