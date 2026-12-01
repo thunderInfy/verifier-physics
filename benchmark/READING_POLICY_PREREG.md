@@ -1766,4 +1766,40 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   condition of the row fails 15 / 19; direction 2 / 1. So 125 claims of `r1` and 130 of `r2` have no kind.
   Recounted by program from the two files and `lookup` of `benchmark/reading_layer_b.py` (counts only); `lookup`
   gives every stored entry again, and layer A of each copy equals its readings file.
+- 2026-12-01, after the line above. **The coverage bins of set 4, before any binner starts.** The rules are
+  `benchmark/later_readings/COVERAGE_BINS_V4.md` (sha256
+  `cc0638811e783754b474d9230b09739e93138661411368e00027fb293e5ce03a`), fixed before any binner has seen a claim:
+  each claim of set 4 that layer B gives no kind (125 of `r1`, 130 of `r2`, the line above) goes into one of four
+  bins, K (an existing kind fits), X (not checkable as stated), F (a new kind inside the current spec format), L
+  (a new layer is needed), by the rules' questions in order. Two binners, each in a clean room, are started with
+  the same title and the same brief, `benchmark/later_readings/binner_brief_v4.md` (sha256
+  `910b9ab56a68885a284317a0fc3f8aa39a29f604d4699d912d86937b844ba552`), and the same files:
+  `benchmark/later_readings/view_v4.jsonl` (sha256
+  `cf46be48b4776f97ce960b01cb6f7dda990634fb566e01de946fb73001b61dcd`),
+  `benchmark/later_readings/readings_v4_r1.json` (sha256
+  `446763a54ff4b910b497d6173d933a468b03276307e7a51b525d396f93bfe494`),
+  `benchmark/later_readings/readings_v4_r2.json` (sha256
+  `b529a67287430816891dd5903a4c884b61a2bfdce334efb02eb7401c4d40af22`),
+  `benchmark/later_readings/layer_b_v4_r1.json` (sha256
+  `82576290b86ed53d692f9b3b8c3597d646d7650ce4776fcad1551a9829d60e4d`),
+  `benchmark/later_readings/layer_b_v4_r2.json` (sha256
+  `7bee9260999e3f934e3ac0001b3a2e30b3f1354a9cc6d3bb2e8bc8d956fb870a`), `docs/claim-kinds.md` (sha256
+  `b42247d4f65d9f77f1d38b23bff2807e3f513a0d4ddbabfb2a801347bd89f006`), `docs/spec-format.md` (sha256
+  `de139c757be5b0ece28bb2d71c7ecddc973e8fbb281e1fa7585c31fb01d0291b`), `docs/reconstruction-spec-format.md`
+  (sha256 `0da7f70206120f48ba45e804d63888a8f49fba7be2a844dbde1f3d18cd3bd657`) and `docs/systems.md` (sha256
+  `233ae4030b2f5d10c6429e990ad5304422fcd79f9634032613bdbcf756d08062`), and the rules. No verdicts, no specs, no
+  code. Their outputs are `benchmark/later_readings/bins_v4_b1.json` and `benchmark/later_readings/bins_v4_b2.json`.
+  The report gives each binner's counts side by side, per reader, with F, F? (the L claims marked "F?") and L
+  separately, K by sub-reason, the raw agreement and Cohen's kappa of the two binners on the four bins, and the
+  disagreements by claim id; no adjudication. The bins are about the claim as read, not about the team's roadmap.
+  No prediction of the proportions was recorded.
+- 2026-12-01, after the line above. **Printed rounding, fixed before any spec of set 4 is scored.** When a spec
+  states an equality (`=`) between a computed quantity and a value the source prints as a finite decimal with d
+  digits after the point, and the computed value differs from it by no more than half a unit in the last printed
+  place (|computed - printed| <= 0.5 x 10^-d), a verdict that is not `VERIFIED` on that statement is labelled
+  `printed_rounding` (sentence-level). It is counted neither as a wrong claim of the source nor as a checker
+  fault, and it is reported in its own row. A difference larger than that bound is not this label. Exposure:
+  before this line, one spec writer of set 4 noted in its own output that a printed coefficient it states with `=`
+  may differ from the computed value below the printed precision; no spec of set 4 has been validated past the
+  parser's answer check (`tools/spec_answer.py`) or run, and no verdict of set 4 has been seen.
 <!-- later-readings-followup:end -->
