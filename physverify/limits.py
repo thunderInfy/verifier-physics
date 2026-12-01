@@ -22,7 +22,9 @@ MAX_DECIMAL_EXPONENT = 300        # |e| of a decimal literal 1.5e<e> (the parser
 MAX_POWER_EXPONENT = 32           # |k| of an integer power x^k carried out exactly
 MAX_EXPANSION_TERMS = 20_000      # terms of an exact expansion (a product of polynomials)
 MAX_COEFFICIENT_BITS = 20_000     # bits of a numerator or denominator of an exact coefficient
-MAX_PIECEWISE_DEPTH = 8           # nesting of abs, min, max, minmod, counted at parse
+MAX_PIECEWISE_DEPTH = 8           # nesting of abs, min, max, minmod, counted at parse. A resource limit, not a fix:
+# measured in benchmark/differential/fix1/nesting_bound.json, minmod has no answer in 10 s from depth 4 (and a
+# balanced tree of depth 3), so no depth bound >= 5 answers every probe; the walks do not share subtrees.
 # the language's own limit on printing an integer (sys.get_int_max_str_digits, 4300 by default): a ValueError
 # from it that reaches a caller is turned into a refusal by `printable`
 PRINT_LIMIT_MESSAGE = "Exceeds the limit ("
