@@ -14,12 +14,104 @@
   "z3": "5.4.1",
   "cvc5": "1.4.2-modified"
  },
- "prereg_commit": "c9f3166",
- "first_results_commit": "0161f70",
+ "prereg_order": "PREREG_FULL.md is added by a commit that is an ancestor of the commit adding full_rows.jsonl (the first generated-case results), and is not modified after it; checked from the git history by tests/test_differential.py::test_the_full_preregistration_is_added_before_the_first_full_results. No commit hash is stored: a rebase changes them.",
  "cases_planned": 516,
  "cases_run": 516,
  "wall_seconds": 2574.2,
  "retry_wall_seconds": 3984.5,
+ "summary": {
+  "compared": {
+   "cases": 486,
+   "kinds_run": 8,
+   "scheme_kinds": 27,
+   "parts": {
+    "agreement": 428,
+    "DISAGREEMENT": 0,
+    "consistent (weaker sentence)": 1,
+    "not compared": 57,
+    "solvers differ": 0,
+    "not defined": 0,
+    "denominator undecided": 0
+   },
+   "not_compared_groups": [
+    {
+     "group": "sufficient",
+     "short": "the sentence is only sufficient",
+     "reason": "the solvers answer `fails` on a SUFFICIENT sentence (the Harten sentence of `tvd_under_cfl`); a sufficient sentence that fails says nothing of the claim, so no comparison with the checker exists, whatever it answered",
+     "count": 32,
+     "by": {
+      "`tvd_under_cfl, harten_upwind`, checker REFUTED, solvers fails": 27,
+      "`tvd_under_cfl, harten_upwind`, checker VERIFIED, solvers fails": 5
+     }
+    },
+    {
+     "group": "checker_undecided",
+     "short": "the checker said UNKNOWN",
+     "reason": "the checker answered UNKNOWN and both solvers (or one, the other timing out) decided an EQUIVALENT sentence: a coverage loss of the checker; the solvers did better there",
+     "count": 20,
+     "by": {
+      "`entropy_stable_tadmor`, checker UNKNOWN, solvers fails": 11,
+      "`entropy_stable_tadmor`, checker UNKNOWN, solvers holds": 7,
+      "`positive_under_cfl`, checker UNKNOWN, solvers fails": 2
+     }
+    },
+    {
+     "group": "both_timeout",
+     "short": "both solvers timed out",
+     "reason": "both solvers timed out at the 60 s limit, so there is no solver answer to compare",
+     "count": 5,
+     "by": {
+      "`tvd_under_cfl, grid`, checker VERIFIED, solvers timeout": 5
+     }
+    }
+   ],
+   "timeout_any": 21,
+   "timeout_decided_by_the_other": 16,
+   "timeout_undecided_by_both": 5
+  },
+  "emptying": {
+   "cases": 30,
+   "agreement_with_a_wrong_verified": 12,
+   "agreement": 12,
+   "flagged_by_well_formedness": 30
+  },
+  "retry": {
+   "retried": 11,
+   "not_retried": 10,
+   "decided_as_the_row_already_was": [
+    "`g150-local_max_principle_under_cfl` cvc5 holds",
+    "`g153-local_max_principle_under_cfl` cvc5 holds",
+    "`g220-tvd_under_cfl-harten_upwind` cvc5 fails"
+   ],
+   "decided_otherwise": [],
+   "timeout_again": [
+    "`g159-local_max_principle_under_cfl` cvc5 timeout",
+    "`g213-tvd_under_cfl-harten_upwind` cvc5 timeout",
+    "`g230-tvd_under_cfl-grid` cvc5 timeout",
+    "`g233-tvd_under_cfl-grid` z3 timeout",
+    "`g233-tvd_under_cfl-grid` cvc5 timeout",
+    "`g234-tvd_under_cfl-grid` z3 timeout",
+    "`g234-tvd_under_cfl-grid` cvc5 timeout",
+    "`g235-tvd_under_cfl-grid` z3 timeout",
+    "`g235-tvd_under_cfl-grid` cvc5 timeout",
+    "`g236-tvd_under_cfl-grid` z3 timeout",
+    "`g236-tvd_under_cfl-grid` cvc5 timeout"
+   ],
+   "other": [
+    "`g149-local_max_principle_under_cfl` cvc5 unknown"
+   ],
+   "case_outcomes_changed": 0
+  },
+  "power": {
+   "instances": 16,
+   "wrong_answers": 5,
+   "inputs": 6,
+   "faults_rows": 4,
+   "well_formedness_only": 14,
+   "solvers_too": 2,
+   "missed": 0
+  }
+ },
  "table": [
   {
    "kind": "consistent",
@@ -148,7 +240,21 @@
    "denominator_undecided": 0
   },
   {
-   "kind": "emptying",
+   "kind": "compared cases",
+   "cases": 486,
+   "decided_z3": 480,
+   "decided_cvc5": 466,
+   "agreement": 428,
+   "DISAGREEMENT": 0,
+   "consistent": 1,
+   "not_compared": 57,
+   "solvers_differ": 0,
+   "timeout_any": 21,
+   "not_defined": 0,
+   "denominator_undecided": 0
+  },
+  {
+   "kind": "emptying spellings",
    "cases": 30,
    "decided_z3": 24,
    "decided_cvc5": 24,
@@ -158,20 +264,6 @@
    "not_compared": 12,
    "solvers_differ": 0,
    "timeout_any": 0,
-   "not_defined": 6,
-   "denominator_undecided": 0
-  },
-  {
-   "kind": "all",
-   "cases": 516,
-   "decided_z3": 504,
-   "decided_cvc5": 490,
-   "agreement": 440,
-   "DISAGREEMENT": 0,
-   "consistent": 1,
-   "not_compared": 69,
-   "solvers_differ": 0,
-   "timeout_any": 21,
    "not_defined": 6,
    "denominator_undecided": 0
   }

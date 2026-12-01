@@ -256,8 +256,8 @@ def test_the_generator_is_deterministic_from_the_seed_and_has_the_preregistered_
 def test_the_full_results_file_has_its_fields_and_its_tables_are_its_rows():
     RP = _load("report")
     res = json.loads((DIFF / "results_full.json").read_text())
-    assert list(res) == ["about", "start", "physverify_tree", "model", "seed", "limits", "versions", "prereg_commit",
-                         "first_results_commit", "cases_planned", "cases_run", "wall_seconds", "retry_wall_seconds",
+    assert list(res) == ["about", "start", "physverify_tree", "model", "seed", "limits", "versions", "prereg_order",
+                         "cases_planned", "cases_run", "wall_seconds", "retry_wall_seconds", "summary",
                          "table", "shares", "well_formed", "checker", "seconds_per_query", "cases", "retry"]
     rows = res["cases"]
     assert res["cases_run"] == len(rows) == res["cases_planned"] == 516 and res["seed"] == G.SEED
@@ -269,11 +269,98 @@ def test_the_full_results_file_has_its_fields_and_its_tables_are_its_rows():
         assert r["comparison"] in R.COMPARISONS and set(r["solvers"]) == set(R.SOLVERS)
         assert all(x["outcome"] in R.OUTCOMES for x in r["solvers"].values())
     assert res["table"] == RP.table(rows) and res["shares"] == RP.shares(rows)
-    # the preregistration is an ancestor of the first commit with generated-case results
+    assert res["prereg_order"] == RP.ORDER and RP.ORDER_TEST.endswith(
+        test_the_full_preregistration_is_added_before_the_first_full_results.__name__)
+    assert res["summary"] == RP.summary(rows, res["retry"], json.loads((DIFF / "power.json").read_text()))
+    # no stored commit hash: the merge gate rebases the branch, so a hash of the branch would not exist on main
+    assert not ({"prereg_commit", "first_results_commit"} & set(res))
+
+
+# Commits that modified PREREG_FULL.md after the first results commit, each with its reason. Empty: none did.
+PREREG_FULL_LATER_EDITS: dict = {}
+
+
+def test_the_full_preregistration_is_added_before_the_first_full_results():
+    """Found by path in the history, so the check survives any rebase (CI fetches the full history)."""
     import subprocess
-    got = subprocess.run(["git", "merge-base", "--is-ancestor", res["prereg_commit"], res["first_results_commit"]],
-                         cwd=ROOT, capture_output=True)
-    assert got.returncode == 0
+
+    def git(*a):
+        return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+
+    prereg = git("log", "--diff-filter=A", "--format=%H", "--", "benchmark/differential/PREREG_FULL.md")
+    first = git("log", "--diff-filter=A", "--format=%H", "--", "benchmark/differential/full_rows.jsonl")
+    if not prereg or not first:
+        pytest.skip("shallow history: the commits that add the files are not here")
+    prereg, first = prereg[-1], first[-1]                  # the last line is the first add
+    assert prereg != first
+    assert subprocess.run(["git", "merge-base", "--is-ancestor", prereg, first], cwd=ROOT).returncode == 0
+    later = git("log", "--format=%H", f"{first}..", "--", "benchmark/differential/PREREG_FULL.md")
+    assert set(later) <= set(PREREG_FULL_LATER_EDITS), later
+
+
+def test_the_printable_sentences_have_the_numbers_of_the_data_files():
+    """Each number of 'Sentences we can print' in RESULTS_FULL.md, counted again here from full_rows.jsonl,
+    full_retry.jsonl and power.json (not from report.py)."""
+    import re
+    from collections import Counter
+    rows = [json.loads(x) for x in (DIFF / "full_rows.jsonl").read_text().splitlines() if x.strip()]
+    retry = [json.loads(x) for x in (DIFF / "full_retry.jsonl").read_text().splitlines() if x.strip()]
+    power = json.loads((DIFF / "power.json").read_text())
+    md = (DIFF / "RESULTS_FULL.md").read_text()
+    comp = [r for r in rows if r["purpose"] == "compare"]
+    emp = [r for r in rows if r["purpose"] != "compare"]
+    c = Counter(r["comparison"] for r in comp)
+    assert len(comp) + len(emp) == 516 and sum(c.values()) == len(comp)
+    sufficient = sum(r["comparison"] == "not compared" and r["relation"] == "sufficient" for r in comp)
+    unknown = sum(r["comparison"] == "not compared" and r["checker"] == "UNKNOWN" for r in comp)
+    both = sum(r["comparison"] == "not compared" and r["outcome"] == "timeout" for r in comp)
+    assert sufficient + unknown + both == c["not compared"]
+    from physverify.claimkinds import KINDS
+    scheme_kinds = sum("schemes" in v["layers"] for v in KINDS.values())
+    s1 = (f"> Checked against two SMT solvers on {len(comp)} generated cases in {len({r['kind'] for r in comp})} of "
+          f"{scheme_kinds} scheme kinds: {c['agreement']} agreed with the checker, "
+          f"{c['consistent (weaker sentence)']} was consistent with it on a weaker sentence, none disagreed, "
+          f"{c['not compared']} could not be compared ({sufficient} the sentence is only sufficient, {unknown} the "
+          f"checker said UNKNOWN, {both} both solvers timed out).")
+    assert c["DISAGREEMENT"] == 0 and s1 in md, s1
+    assert (len(comp), c["agreement"], c["not compared"], scheme_kinds) == (486, 428, 57, 27)
+    eq = (f"{c['agreement']} agreement + 0 disagreement + {c['consistent (weaker sentence)']} consistent (weaker "
+          f"sentence) + {c['not compared']} not compared + 0 solvers differ + 0 not defined + 0 denominator "
+          f"undecided = {len(comp)}, the compared cases")
+    assert eq in md
+    tmo = [r for r in comp if any(x["outcome"] == "timeout" for x in r["solvers"].values())]
+    dec = sum(r["outcome"] in ("holds", "fails") for r in tmo)
+    assert (f"{len(tmo)} compared cases had AT LEAST ONE solver time out at 60 s; {dec} of them were decided by the "
+            f"other solver and compared as above, {len(tmo) - dec} were undecided by both") in md
+    assert len(tmo) - dec == both
+    inst = [e for e in power["entries"] if e["instance"]]
+    w = Counter(e["outcome_word"] for e in inst)
+    wrong = {re.sub(r", lam \[[^\]]*\]", "", e["input"]) for e in inst}
+    assert set(w) <= {"caught by well-formedness only", "caught by holds (and by well-formedness)"}
+    s2 = (f"> Of {len(inst)} instances of {len(wrong)} known wrong answers, run at the commit before each fix, "
+          f"{w['caught by well-formedness only']} are caught only by the well-formedness rule and "
+          f"{w['caught by holds (and by well-formedness)']} by the solvers' answer as well; none is missed.")
+    assert s2 in md and (len(inst), len(wrong)) == (16, 5), s2
+    agree = sum(r["comparison"] == "agreement" and r["checker"] == "VERIFIED" for r in emp)
+    assert all(r["well_formed"]["well_formed"] == "no" for r in emp)
+    s3 = (f"> On {agree} of {len(emp)} spellings that empty a domain, the solvers agree with the checker's wrong "
+          f"VERIFIED; the well-formedness rule flags all {len(emp)}.")
+    assert s3 in md and (agree, len(emp)) == (12, 30), s3
+    retried = [t for t in retry if t.get("retried")]
+    assert (len(retried), len(retry) - len(retried)) == (11, 10)
+    assert f"Of the 21 cases with a timeout, 11 were retried and 10 were not" in md
+    assert "So the retry changes the outcome of no case." in md
+    by_id = {r["id"]: r for r in rows}
+    assert all(x["outcome"] == by_id[t["id"]]["outcome"] for t in retried for x in t["solvers"].values()
+               if x["outcome"] in ("holds", "fails"))
+    # the clauses the sentences do not ship without
+    for clause in ("What agreement means: the solvers decide OUR encoding", "In-sample: ",
+                   "it is not an estimate of the power against faults we do not know",
+                   "a coverage loss of the checker; the solvers did better there",
+                   "8 of the 27 claim kinds of the scheme layer", "the run stopped at case g224"):
+        assert clause in md, clause
+    # the old mixed total is gone
+    assert "| **all** | 516" not in md and "440" not in md.split("## Per kind")[0]
 
 
 @pytest.mark.xfail(strict=True, raises=ValueError, reason=(

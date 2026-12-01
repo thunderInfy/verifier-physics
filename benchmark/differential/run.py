@@ -360,6 +360,11 @@ def render(res: dict) -> str:
     L += [f"| {k} | " + " | ".join(str(t["comparison"][k].get(c, 0)) for c in COMPARISONS) + " |" for k in ("pin", "main")]
     L += ["", "Well-formed: " + ", ".join(f"{k} {v}" for k, v in t["well_formed"].items()) + ". Decided by one solver only: "
           + (", ".join(f"`{i}`" for i in t["decided_by_one_solver_only"]) or "none") + ".", "",
+          "Note: the agreement counts above include the cases with well-formed `no` ("
+          + ", ".join(f"{k} {sum(r['comparison'][k] == 'agreement' and (r['well_formed'] or {}).get('well_formed') == 'no' for r in rows)}"
+                      for k in ("pin", "main"))
+          + "), agreements with a wrong VERIFIED over an empty set; RESULTS_FULL.md keeps such cases in a total "
+          "of their own and never adds them to the compared cases.", "",
           "## The cases", "", "| Case | Kind (sentence) | Relation | Pin | Main | Well-formed | z3 | cvc5 | Against pin | Against main |",
           "|---|---|---|---|---|---|---|---|---|---|"]
     L += [f"| `{r['id']}` | `{kind(r)}` | {r['relation'] or '-'} | {r['checker']['pin']} | {r['checker']['main']} | {_wf(r)} | "

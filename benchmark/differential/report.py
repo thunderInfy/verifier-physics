@@ -4,9 +4,12 @@ Never edit the two outputs by hand."""
 from __future__ import annotations
 
 import json
+import re
 import statistics
 import subprocess
 from collections import Counter
+
+from physverify.claimkinds import KINDS  # read only: the number of claim kinds of the scheme layer
 
 import full as F
 import gen as G
@@ -38,10 +41,21 @@ def _git(*a) -> str:
     return subprocess.run(["git", *a], cwd=R.ROOT, capture_output=True, text=True).stdout.strip()
 
 
+COMPARED, EMPTYING = "compared cases", "emptying spellings"      # the two total rows; never summed
+ORDER_TEST = ("tests/test_differential.py::"
+              "test_the_full_preregistration_is_added_before_the_first_full_results")
+ORDER = ("PREREG_FULL.md is added by a commit that is an ancestor of the commit adding full_rows.jsonl (the first "
+         "generated-case results), and is not modified after it; checked from the git history by " + ORDER_TEST +
+         ". No commit hash is stored: a rebase changes them.")
+
+
 def table(rows: list) -> list:
+    """One row per compared kind, the total of the compared cases, then the emptying spellings on their own: an
+    `agreement` among those is an agreement with a wrong VERIFIED over an empty set, so the two are never added."""
     out = []
-    for k in KIND_ORDER + ["all"]:
-        rs = [r for r in rows if k == "all" or kind_of(r) == k]
+    for k in KIND_ORDER[:-1] + [COMPARED, EMPTYING]:
+        rs = [r for r in rows if (r["purpose"] == "compare" if k == COMPARED else
+                                  kind_of(r) == "emptying" if k == EMPTYING else kind_of(r) == k)]
         if not rs:
             continue
         c = Counter(r["comparison"] for r in rs)
@@ -71,6 +85,163 @@ def shares(rows: list) -> list:
     return out
 
 
+def _decided(o: str) -> bool:
+    return o in ("holds", "fails")
+
+
+def not_compared_groups(rows: list) -> list:
+    """The compared cases with comparison `not compared`, in groups by their reason. Every case falls in exactly
+    one group; a case none of the named reasons fits gets a group of its own, keyed by what the row says."""
+    groups: dict = {}
+    for r in rows:
+        if r["purpose"] != "compare" or r["comparison"] != "not compared":
+            continue
+        if r["relation"] == "sufficient" and r["outcome"] == "fails" and r["checker"] in ("VERIFIED", "REFUTED"):
+            key = ("sufficient", "the sentence is only sufficient",
+                   "the solvers answer `fails` on a SUFFICIENT sentence (the Harten sentence of `tvd_under_cfl`); a "
+                   "sufficient sentence that fails says nothing of the claim, so no comparison with the checker "
+                   "exists, whatever it answered")
+        elif r["checker"] not in ("VERIFIED", "REFUTED") and _decided(r["outcome"]) and r["relation"] == "equivalent":
+            key = ("checker_undecided", "the checker said UNKNOWN",
+                   "the checker answered UNKNOWN and both solvers (or one, the other timing out) decided an "
+                   "EQUIVALENT sentence: a coverage loss of the checker; the solvers did better there")
+        elif all(x["outcome"] == "timeout" for x in r["solvers"].values()):
+            key = ("both_timeout", "both solvers timed out",
+                   "both solvers timed out at the 60 s limit, so there is no solver answer to compare")
+        else:
+            key = (f"other: checker {r['checker']}, solvers {r['outcome']}, {r['relation']}",
+                   f"checker {r['checker']}, solvers {r['outcome']}", f"checker {r['checker']}, solvers "
+                   f"{r['outcome']}, the sentence {r['relation']}")
+        g = groups.setdefault(key[0], {"group": key[0], "short": key[1], "reason": key[2], "count": 0,
+                                       "by": Counter()})
+        g["count"] += 1
+        g["by"][f"`{kind_of(r)}`, checker {r['checker']}, solvers {r['outcome']}"] += 1
+    return [{**g, "by": dict(sorted(g["by"].items()))} for g in sorted(groups.values(), key=lambda g: -g["count"])]
+
+
+def wrong_answer_of(e: dict) -> str:
+    """A known wrong answer: the input of a power.json entry with its step-ratio range left out (the cell-average
+    input is run at two ranges of lam; it is one wrong answer)."""
+    return re.sub(r", lam \[[^\]]*\]", "", e["input"])
+
+
+def summary(rows: list, retry: list, power: dict | None) -> dict:
+    """Every number the printable sentences use, from the rows, the retry and power.json."""
+    comp = [r for r in rows if r["purpose"] == "compare"]
+    emp = [r for r in rows if r["purpose"] != "compare"]
+    c = Counter(r["comparison"] for r in comp)
+    parts = {"agreement": c["agreement"], "DISAGREEMENT": c["DISAGREEMENT"],
+             "consistent (weaker sentence)": c["consistent (weaker sentence)"], "not compared": c["not compared"],
+             "solvers differ": c["solvers differ"], "not defined": c["not defined"],
+             "denominator undecided": c["denominator undecided"]}
+    assert sum(parts.values()) == len(comp) and set(c) <= set(parts), (c, len(comp))
+    tmo = [r for r in comp if any(x["outcome"] == "timeout" for x in r["solvers"].values())]
+    by_id = {r["id"]: r for r in rows}
+    changed, same, again, other = [], [], [], []
+    for t in retry:
+        if not t.get("retried"):
+            continue
+        for n, x in t["solvers"].items():
+            item = f"`{t['id']}` {n} {x['outcome']}"
+            if _decided(x["outcome"]):
+                (same if x["outcome"] == by_id[t["id"]]["outcome"] else changed).append(item)
+            elif x["outcome"] == "timeout":
+                again.append(item)
+            else:
+                other.append(item)
+    ec = Counter(r["comparison"] for r in emp)
+    out = {"compared": {"cases": len(comp), "kinds_run": len({r["kind"] for r in comp}),
+                        "scheme_kinds": len([k for k, v in KINDS.items() if "schemes" in v["layers"]]),
+                        "parts": parts, "not_compared_groups": not_compared_groups(rows),
+                        "timeout_any": len(tmo),
+                        "timeout_decided_by_the_other": sum(_decided(r["outcome"]) for r in tmo),
+                        "timeout_undecided_by_both": sum(not _decided(r["outcome"]) for r in tmo)},
+           "emptying": {"cases": len(emp), "agreement_with_a_wrong_verified": sum(
+                            r["comparison"] == "agreement" and r["checker"] == "VERIFIED" for r in emp),
+                        "agreement": ec["agreement"],
+                        "flagged_by_well_formedness": sum((r["well_formed"] or {}).get("well_formed") == "no"
+                                                          for r in emp)},
+           "retry": {"retried": sum(bool(t.get("retried")) for t in retry),
+                     "not_retried": sum(not t.get("retried") for t in retry),
+                     "decided_as_the_row_already_was": same, "decided_otherwise": changed,
+                     "timeout_again": again, "other": other,
+                     "case_outcomes_changed": len(changed)}}
+    if power:
+        inst = [e for e in power["entries"] if e["instance"]]
+        w = Counter(e["outcome_word"] for e in inst)
+        out["power"] = {"instances": len(inst), "wrong_answers": len({wrong_answer_of(e) for e in inst}),
+                        "inputs": len({e["input"] for e in inst}), "faults_rows": len({e["row"] for e in inst}),
+                        "well_formedness_only": w["caught by well-formedness only"],
+                        "solvers_too": sum(v for k, v in w.items() if k.startswith("caught by holds")),
+                        "missed": sum(v for k, v in w.items() if not k.startswith("caught"))}
+    return out
+
+
+def sentences(s: dict) -> list:
+    """The sentences we can print, each with the clauses it does not ship without (generated from `summary`)."""
+    cm, em = s["compared"], s["emptying"]
+    p = cm["parts"]
+    num = lambda n: "none" if n == 0 else str(n)
+    why = ", ".join(f"{g['count']} {g['short']}" for g in cm["not_compared_groups"])
+    extra = "".join(f", {p[k]} {k}" for k in ("solvers differ", "not defined", "denominator undecided") if p[k])
+    L = ["## Sentences we can print", "",
+         "Generated from the data by `report.py`; `tests/test_differential.py` checks every number against "
+         "`full_rows.jsonl`, `full_retry.jsonl` and `power.json`. Each sentence ships only with the clauses under it.",
+         "", "### (i) The compared run", "",
+         f"> Checked against two SMT solvers on {cm['cases']} generated cases in {cm['kinds_run']} of "
+         f"{cm['scheme_kinds']} scheme kinds: {p['agreement']} agreed with the checker, "
+         + (f"{p['consistent (weaker sentence)']} was consistent with it on a weaker sentence, "
+            if p["consistent (weaker sentence)"] else "")
+         + f"{num(p['DISAGREEMENT'])} disagreed, {p['not compared']} could not be compared ({why}){extra}.", "",
+         f"- The cases add up: {p['agreement']} agreement + {p['DISAGREEMENT']} disagreement + "
+         f"{p['consistent (weaker sentence)']} consistent (weaker sentence) + {p['not compared']} not compared + "
+         f"{p['solvers differ']} solvers differ + {p['not defined']} not defined + {p['denominator undecided']} "
+         f"denominator undecided = {sum(p.values())}, the compared cases. The {em['cases']} emptying spellings are "
+         "not in this sum (sentence iii).",
+         f"- What agreement means: the solvers decide OUR encoding of the stated sentence (ENCODING.md), not the "
+         "paper's intent; an agreement checks the logic of that sentence, and a misformalization shared by the spec "
+         "and the encoding passes.",
+         "- Not compared, by reason:"]
+    for g in cm["not_compared_groups"]:
+        L.append(f"  - {g['count']}: {g['reason']} (" + "; ".join(f"{k}: {v}" for k, v in g["by"].items()) + ").")
+    L += [f"- Timeouts: {cm['timeout_any']} compared cases had AT LEAST ONE solver time out at 60 s; "
+          f"{cm['timeout_decided_by_the_other']} of them were decided by the other solver and compared as above, "
+          f"{cm['timeout_undecided_by_both']} were undecided by both (the group 'both solvers timed out'). The "
+          "timeout count overlaps the columns above and is not added to them.",
+          f"- Scope: {cm['kinds_run']} of the {cm['scheme_kinds']} claim kinds of the scheme layer "
+          "(`physverify/claimkinds.py`, layer `schemes`); the other kinds were not tested.",
+          "- Assumptions of the encoding about the step ratio lam = dt/dx: for a spec that divides by an expression "
+          "in lam alone the quantifier runs over the lam at which it is non-zero (ENCODING.md convention 1); "
+          "`monotone_under_cfl` and `entropy_stable_tadmor` assume lam > 0 (section 1 convention 7, section 4 "
+          "item 5); for the ranges of `positive_cfl`, `von_neumann_cfl` and `tvd_cfl` lam > 0 is not assumed "
+          "(convention 6).",
+          "- The encoding was corrected once during the run (an encoding error, section 'Changes to the encoding "
+          "during the run'): the run stopped at case g224 before any solver was asked such a sentence.",
+          f"- The generator and the encoding are ours. {ORDER}", ""]
+    if "power" in s:
+        pw = s["power"]
+        L += ["### (ii) Power", "",
+              f"> Of {pw['instances']} instances of {pw['wrong_answers']} known wrong answers, run at the commit "
+              f"before each fix, {pw['well_formedness_only']} are caught only by the well-formedness rule and "
+              f"{pw['solvers_too']} by the solvers' answer as well; "
+              + ("none is missed." if pw["missed"] == 0 else f"{pw['missed']} are missed.") + "", "",
+              f"- In-sample: the {pw['wrong_answers']} wrong answers ({pw['inputs']} inputs, {pw['faults_rows']} rows of "
+              "docs/FAULTS.md) were known before the well-formedness rule was written, and the rule was written "
+              "with them in view. 'Caught' shows the rule catches what it was built for; it is not an estimate of "
+              "the power against faults we do not know. The only out-of-sample part of this work is the "
+              f"{cm['cases']} generated cases of sentence (i), whose generator is ours and was fixed in "
+              "PREREG_FULL.md before any of them was asked (see the last clause of (i)).", ""]
+    L += ["### (iii) The blind spot", "",
+          f"> On {em['agreement_with_a_wrong_verified']} of {em['cases']} spellings that empty a domain, the solvers "
+          "agree with the checker's wrong VERIFIED; the well-formedness rule flags "
+          + (f"all {em['cases']}" if em["flagged_by_well_formedness"] == em["cases"] else
+             f"{em['flagged_by_well_formedness']} of them") + ".", "",
+          "- A universal sentence over an empty set is true, so a solver answers `holds`; no decision procedure "
+          "can see the empty domain from the sentence (ENCODING.md section 2). These agreements are with a known "
+          "wrong answer (the empty-set family of docs/FAULTS.md, not fixed on main) and are not counted in (i).", ""]
+    return L
+
+
 def write() -> None:
     rows_by_id, retry = F._done(F.ROWS), F._done(F.RETRY)
     order = [c["id"] for c in G.cases()]
@@ -78,17 +249,18 @@ def write() -> None:
     power = json.loads(F.POWER.read_text()) if F.POWER.exists() else None
     qsec = {n: [r["solvers"][n]["seconds"] for r in rows if r["solvers"][n]["outcome"] != "not_defined"]
             + [x[n]["seconds"] for r in rows for x in r["denominators"]] for n in R.SOLVERS}
-    prereg = _git("log", "--format=%h", "--diff-filter=A", "--", "benchmark/differential/PREREG_FULL.md")
-    first = _git("log", "--format=%h", "--reverse", "--diff-filter=A", "--", "benchmark/differential/full_rows.jsonl")
+    retry_list = [retry[i] for i in order if i in retry]
     res = {"about": "The full run of the differential test (benchmark/differential/full.py; never edited by hand). "
                     "PREREG_FULL.md fixes the cases (gen.py, from the seed), the comparison and the predictions.",
-           "start": F.START, "physverify_tree": _git("rev-parse", "--short", "HEAD:physverify"), "model": F.MODEL,
+           "start": F.START, "physverify_tree": _git("rev-parse", "--short", f"{F.START}:physverify"),
+           "model": F.MODEL,
            "seed": G.SEED, "limits": {"seconds": R.SECONDS, "address_space_gb": R.ADDRESS_SPACE // 1024 ** 3,
                                       "retry_seconds": F.RETRY_SECONDS, "retry_budget_seconds": F.RETRY_BUDGET},
-           "versions": R.versions(), "prereg_commit": prereg, "first_results_commit": first.splitlines()[0] if first else None,
+           "versions": R.versions(), "prereg_order": ORDER,
            "cases_planned": len(order), "cases_run": len(rows),
            "wall_seconds": round(sum(r["wall_seconds"] for r in rows), 1),
            "retry_wall_seconds": round(sum(r.get("wall_seconds", 0) for r in retry.values()), 1),
+           "summary": summary(rows, retry_list, power),
            "table": table(rows), "shares": shares(rows),
            "well_formed": {k: dict(Counter((r["well_formed"] or {}).get("well_formed", "not_encoded") for r in rows
                                            if (kind_of(r) == "emptying") == (k == "emptying")))
@@ -97,7 +269,7 @@ def write() -> None:
            "seconds_per_query": {n: {"queries": len(v), "median": statistics.median(v) if v else None,
                                      "mean": round(statistics.mean(v), 2) if v else None, "max": max(v) if v else None}
                                  for n, v in qsec.items()},
-           "cases": rows, "retry": [retry[i] for i in order if i in retry]}
+           "cases": rows, "retry": retry_list}
     F.OUT.write_text(json.dumps(res, indent=1) + "\n")
     F.REPORT.write_text(render(res, power))
 
@@ -110,8 +282,8 @@ def render(res: dict, power: dict | None) -> str:
     rows = res["cases"]
     L = ["# Full run: the checker against z3 and cvc5 on generated cases", "",
          "Generated by `benchmark/differential/full.py --render` from `full_rows.jsonl`, `full_retry.jsonl` and",
-         "`power.json`; never edited by hand. Fixed in advance by [PREREG_FULL.md](PREREG_FULL.md) (commit "
-         f"`{res['prereg_commit']}`; the first commit with generated-case results is `{res['first_results_commit']}`).", "",
+         "`power.json`; never edited by hand. Fixed in advance by [PREREG_FULL.md](PREREG_FULL.md). "
+         + res["prereg_order"], "",
          f"- Checker: `physverify/` of main at `{res['start']}` (git tree `{res['physverify_tree']}`), the column Checker.",
          f"- Solvers: z3 {res['versions']['z3']}, cvc5 {res['versions']['cvc5']}; each query in its own process, limits "
          f"{res['limits']['seconds']} s and {res['limits']['address_space_gb']} GB; one retry at "
@@ -119,19 +291,42 @@ def render(res: dict, power: dict | None) -> str:
          f"- Cases: {res['cases_run']} of {res['cases_planned']} from `gen.py`, seed {res['seed']}.",
          f"- Wall time: {res['wall_seconds']} s for the run (checker and every query), {res['retry_wall_seconds']} s for "
          "the retries.",
-         f"- Made by: {res['model']}.", "",
-         "## Per kind", "",
+         f"- Made by: {res['model']}.", ""]
+    L += sentences(res["summary"])
+    L += ["## Per kind", "",
          "Comparison with the checker on main (PREREG.md's table; `not defined` and `denominator undecided` are the "
-         "rows PREREG_FULL.md adds). Timeouts: cases where at least one solver timed out.", "",
+         "rows PREREG_FULL.md adds). Two total rows, never added: the compared cases, and the emptying spellings "
+         "(built to be malformed; see the note under the table).", "",
          _row(["Kind", "cases", "decided z3", "decided cvc5", "agreement", "DISAGREEMENT", "consistent (weaker)",
-               "not compared", "solvers differ", "timeout", "not defined", "denominator undecided"]),
+               "not compared", "solvers differ", "timeout (at least one solver)", "not defined",
+               "denominator undecided"]),
          "|---" * 12 + "|"]
-    L += [_row([f"**{t['kind']}**" if t["kind"] == "all" else f"`{t['kind']}`", t["cases"], t["decided_z3"],
-                t["decided_cvc5"], t["agreement"], t["DISAGREEMENT"], t["consistent"], t["not_compared"],
-                t["solvers_differ"], t["timeout_any"], t["not_defined"], t["denominator_undecided"]]) for t in res["table"]]
-    L += ["", f"Checker verdicts: " + ", ".join(f"{k} {v}" for k, v in sorted(res["checker"].items())) + ".", "",
-          "Why a case is not compared (checker verdict, solver outcome, relation of the sentence to the claim):", ""]
-    nc = Counter((r["checker"], r["outcome"], r["relation"]) for r in rows if r["comparison"] == "not compared")
+    for t in res["table"]:
+        total = t["kind"] in (COMPARED, EMPTYING)
+        L.append(_row([f"**{t['kind']}**" if total else f"`{t['kind']}`", t["cases"], t["decided_z3"],
+                       t["decided_cvc5"], f"{t['agreement']}" + ("*" if t["kind"] == EMPTYING else ""),
+                       t["DISAGREEMENT"], t["consistent"], t["not_compared"], t["solvers_differ"], t["timeout_any"],
+                       t["not_defined"], t["denominator_undecided"]]))
+    s = res["summary"]
+    cm, p = s["compared"], s["compared"]["parts"]
+    L += ["", f"\\* For the **{EMPTYING}**, `agreement` is an agreement with a wrong VERIFIED over an empty set: "
+          "only the well-formedness column catches these. They are not real agreements and are never added to the "
+          "compared cases.", "",
+          f"The compared cases add up: " + " + ".join(f"{v} {k}" for k, v in p.items()) + f" = {sum(p.values())}.",
+          "",
+          f"Timeout (at least one solver): a case is counted when one solver or both timed out at "
+          f"{res['limits']['seconds']} s; it may still be decided by the other solver and compared. Of the "
+          f"{cm['timeout_any']} compared cases with a timeout, {cm['timeout_decided_by_the_other']} were decided by "
+          f"the other solver, {cm['timeout_undecided_by_both']} by neither. The column overlaps the others and is "
+          "never added to them.", "",
+          "Checker verdicts: " + "; ".join(
+              f"{k}: " + ", ".join(f"{v} {n}" for v, n in sorted(Counter(
+                  r["checker"] for r in rows if (kind_of(r) == "emptying") == (k == EMPTYING)).items()))
+              for k in (COMPARED, EMPTYING)) + ".", "",
+          "Why a compared case is not compared (checker verdict, solver outcome, relation of the sentence to the "
+          "claim; the emptying spellings are in their own table below):", ""]
+    nc = Counter((r["checker"], r["outcome"], r["relation"]) for r in rows
+                 if r["comparison"] == "not compared" and r["purpose"] == "compare")
     L += [f"- {n}: checker {v}, solvers {o}, {rel}" for (v, o, rel), n in sorted(nc.items(), key=lambda x: -x[1])]
     und = Counter((kind_of(r), r["checker"], r["outcome"]) for r in rows if r["checker"] not in ("VERIFIED", "REFUTED")
                   and r["outcome"] in ("holds", "fails") and r["purpose"] == "compare")
@@ -192,6 +387,16 @@ def render(res: dict, power: dict | None) -> str:
     L += [f"## The timeouts again, with {res['limits']['retry_seconds']} s", "",
           "Not part of the tables above. The budget is checked before a case is started, so the last case retried may "
           "end past it.", ""]
+    rt = s["retry"]
+    lst = lambda xs: ", ".join(xs) if xs else "none"
+    L += [f"Of the {rt['retried'] + rt['not_retried']} cases with a timeout, {rt['retried']} were retried and "
+          f"{rt['not_retried']} were not: the {res['limits']['retry_budget_seconds']} s budget was spent (it is "
+          f"checked before a case starts; the retries took {res['retry_wall_seconds']} s in all). At "
+          f"{res['limits']['retry_seconds']} s the solver that had timed out decided: {lst(rt['decided_as_the_row_already_was'])} "
+          f"(each as the case already stood from the other solver); decided otherwise than the case stood: "
+          f"{lst(rt['decided_otherwise'])}; another answer: {lst(rt['other'])}; timed out again: "
+          f"{lst(rt['timeout_again'])}. So the retry changes the outcome of "
+          + ("no case." if rt["case_outcomes_changed"] == 0 else f"{rt['case_outcomes_changed']} cases.") + "", ""]
     if res["retry"]:
         L += [_row(["Case", "z3", "cvc5", "against the checker", "prediction"]), "|---" * 5 + "|"]
         for t in res["retry"]:
