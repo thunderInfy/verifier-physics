@@ -1600,4 +1600,59 @@ commit subjects on the main branch name no result, no item, no topic of an item,
                "gloss": "the SSP coefficient C of an explicit Runge-Kutta method (its radius of absolute monotonicity) "
                         "stands in the stated relation (=, <=, >=, <, >) to a value or to another method's C",
 
+- 2026-12-01 (amendment), before any reader or spec writer of v4 was started. `docs/claim-kinds.md`, a writer
+  document, changes from sha256 `495186bf7474e6df632f12f966a1ee2cbbfc73bcfcd29342e37a29b77fd5da76` to
+  `b42247d4f65d9f77f1d38b23bff2807e3f513a0d4ddbabfb2a801347bd89f006`: its generated table (`python -m
+  physverify.claimkinds --write`) gains the seven rows of the registry edit declared above and changes no other line.
+  No reader or writer of a later set has used either text: the set-3 spec writers were not run, and no reader or
+  spec writer of v4 has started. The file in force for the runner: `docs/claim-kinds.md` (sha256
+  `b42247d4f65d9f77f1d38b23bff2807e3f513a0d4ddbabfb2a801347bd89f006`).
+- 2026-12-01 (amendment), before any reader or spec writer of v4 was started. `docs/spec-format.md` changes from
+  sha256 `9a18bde49831ba738c485bcdc9e64aaa6e3043a3adbc2c68b752531a0a686074` to
+  `d9251abd34ff2114b749c96f3e2fa6a92c887bc526ff12d345c5eb831d179430`: the keys of the seven class kinds (section 3.2)
+  and their rows in the table of keys per claim kind (3.3), each marked "added after dbcf669", and one clause of 1.4
+  that names them among the class kinds. No sentence about an existing kind changes. No reader or writer of a later
+  set has used either text (as the line above). The marked rows are not read by the key-file generator
+  (`benchmark/run_later.py`, `NOT_AT_PIN`): the key file is that of the pinned checker, dbcf669, which has none of
+  these kinds, so `benchmark/later_readings/spec_keys.json` is unchanged (sha256
+  `80abacb3aec8a435edef66d68e126ad67142f33bb3d3763f933e852b8c43b88c`); `tests/test_spec_format_doc.py` checks the
+  marked keys on the working tree only. The file in force for the runner: `docs/spec-format.md` (sha256
+  `d9251abd34ff2114b749c96f3e2fa6a92c887bc526ff12d345c5eb831d179430`).
+- 2026-12-01, rows for v4, frozen before any v4 reader. **The rows.** `benchmark/reading_layer_b.py` gains the rows
+  B32 (class, `conservative_scheme`, `maximum_principle`, points 3 and bounds `stencil` ->
+  `local_max_principle_monotone_class`), B33 (class, `linear_scheme`, `order_of_accuracy`, problem
+  `linear_advection`, hypothesis `premise:monotone`, order 1, bound `at_most` -> `godunov_order_barrier`), B34 (the
+  same with bound `at_least` and order an integer >= 2, `high` or `arbitrary` -> `godunov_order_barrier` with the
+  negation flipped: "monotone linear schemes are second order" is the barrier negated) and B35 (class,
+  `conservative_scheme`, `conservation`, hypothesis `boundary_condition` -> `conservation_class`), written from the
+  shapes brief, the closed vocabularies of section 4 of the policy and the policy only. **The existential rule.** An
+  existential claim no longer goes missing before the rows: if it matches B01, B02, B03 or B32 it gets the kind's
+  existential form as the registry defines it (positive: the `_exists` kind; negative, "not every member has P":
+  the universal kind negated); a positive existential matching B34 is the barrier negated; anything else is
+  missing with why `existential_scheme`, as before. Direction `necessary`/`equivalent` is unchanged (missing).
+  **Gaps** (a tag the kind needs that the vocabularies do not have; none is invented): `conservation_class`, periodic
+  data (layer A has only `boundary_condition`, which does not say which boundary; B35 requires that tag and leaves
+  the boundary to the spec writer). Known gap of the registry: no kind for von Neumann stability of a class of
+  linear schemes (`von_neumann_linear_class` not provided), so `stability` on a class has no row. **Catch counts on
+  v1/v2** (the four readings of the policy's development rounds, `benchmark/policy_dev/readings_a1.json`,
+  `readings_a2.json`, `readings_b1.json`, `readings_b2.json`, 271 items each, already scored; counts only, no row
+  changed after they were run): B32, B33, B34 and B35 catch 0 claims in each of the four files, and the existential
+  rule gives a kind to 0 claims in each; no layer-B entry of these files changes. Class claims still without a kind,
+  by why (no_row / existential_scheme / direction): a1 183 / 41 / 16 (240 of 263 class claims), a2 179 / 44 / 19
+  (242 of 265), b1 192 / 35 / 17 (244 of 265), b2 188 / 36 / 16 (240 of 262), the same as before the rows.
+  **Exposure.** The rows' author opened no reading, layer-B copy, view or item of v3 or v4. The class-kinds worker
+  saw one v2 item id in a test file it read; v2 is already scored. **The hashes.** `CLAIMKINDS_SHA256` moves with
+  the rows to `1fa4b8ce89d5923326f7d277f426f80cde979fa4140917ce647e3bb68bcc1c9e`, the registry declared above. The
+  pins whose checker carries the registry before the edit keep it, recorded per pin in the same file
+  (`CLAIMKINDS_SHA256_AT_PIN`: dbcf669 -> `4061f09215e06ad36f1b464b83c6c017b879323290c76e41bf5cbc8b26934090`); the
+  runner's check at a pin (`at_pin`) reads that record. The recorded runs of the re-read of set 3 are not run again
+  and their files are not edited (a run started today at dbcf669 would look claims up with today's rows: the
+  runner's lookup is the working tree's), and the layer-B copies of set 3 are not made again (the paper counts them
+  with the table at the commit that wrote them). `benchmark/reading_layer_b.py` changes from sha256
+  `dee73bdd950dcb626d95277f4fc7d08f99ad75b3b40507bde10e35a42d36ffef` to `benchmark/reading_layer_b.py` (sha256
+  `1fb544740c3839a0f17489eeecaa48f5bc62d8b395fa15c9a85c0c1b6456b920`). `benchmark/run_later.py` changes in two
+  places only (`at_pin` reads the per-pin record; the key-file generator skips rows marked `NOT_AT_PIN`), from sha256
+  `b44949ef51b7e19535b264a634c77b4dc8dfe53d47a8e9f596fcceeb7c25cc40` to `benchmark/run_later.py` (sha256
+  `829884edaf125af5814c2148d53c8c2956d7072ad879f4d8bc8f33291681e7eb`). `physverify/claimkinds.py` stays at the
+  sha256 the line above records. The pin of v4 (`benchmark/later_readings/V4_PIN.md`) records these in a dated line.
 <!-- later-readings-followup:end -->

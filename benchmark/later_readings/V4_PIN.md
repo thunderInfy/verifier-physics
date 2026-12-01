@@ -85,3 +85,22 @@ directory of a set before it is read (the follow-up line of section 11 on the vi
  "results": "benchmark/later_readings/RESULTS_v4.md"
 }
 ```
+
+## Dated lines
+
+- 2026-12-01, rows for v4, frozen before any reader of this set is started (section 11, the line of the same date
+  on the rows for v4). The files a reader's layer B and a spec writer of this set are held to:
+  `benchmark/reading_layer_b.py` (sha256 `1fb544740c3839a0f17489eeecaa48f5bc62d8b395fa15c9a85c0c1b6456b920`),
+  `physverify/claimkinds.py` (sha256 `1fa4b8ce89d5923326f7d277f426f80cde979fa4140917ce647e3bb68bcc1c9e`),
+  `docs/claim-kinds.md` (sha256 `b42247d4f65d9f77f1d38b23bff2807e3f513a0d4ddbabfb2a801347bd89f006`) and
+  `docs/spec-format.md` (sha256 `d9251abd34ff2114b749c96f3e2fa6a92c887bc526ff12d345c5eb831d179430`).
+  v4 readers do not start until the real Lean run of ClassKinds.lean and Harten.lean passes; if it forces a change
+  to any pinned file, a dated pin amendment is written before any v4 reader starts.
+  The block above still names the checker dbcf669 and its store. That checker has none of the seven class kinds, so
+  before any reader starts a dated pin amendment moves `checker_commit` and `lean_store` to the commit of that Lean
+  run and its store, drops the marks "added after dbcf669" from `docs/spec-format.md`, and generates
+  `spec_keys.json` again (with the list types of the new list keys in the generator's table); each file it changes
+  gets a new sha256 in section 11. Known gap: no kind decides von Neumann stability of a class of linear schemes
+  (`von_neumann_linear_class` is not provided); a class `stability` claim gets no kind. Gaps of the rows (a tag the
+  kind needs that the closed vocabularies do not have): `conservation_class`, periodic data (row B35 asks for
+  `boundary_condition`, which does not say which boundary).
