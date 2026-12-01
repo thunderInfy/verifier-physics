@@ -5,9 +5,11 @@ memory limit, or an exception that is no refusal. That is not a wrong verdict; a
 waits for ever. The table records, for 67 inputs in 9 classes on 8 carriers, what the pin of the later readings
 and the tree it was written from give, each probe in its own subprocess with a 10 s and a 2 GB limit.
 
-Nothing here is fixed: physverify/expr.py and physverify/schemes are key paths of the measured Lean store, so
-the fixes are scheduled with the next real Lean measurement. The strict xfails below are what they must turn
-green, one per root cause, each naming the functions at fault.
+docs/no_answer_sweep.json is the record before the key-path batch and is not rewritten. The batch bounds the
+checker (physverify/limits.py, the bounds fixed by the team); the sweep on the working tree after it is
+benchmark/differential/fix1/no_answer_after.json (AFTER). The six root causes had one strict xfail each; their
+marks are removed, the tests pass. One family is still without an answer (minmod nested 7 deep, inside the depth
+bound 8): pinned by a strict xfail of its own.
 
 SLOW ON PURPOSE. `test_a_small_fixed_subset_gives_today_what_the_table_says` runs 8 probes (4 of them wait
 for the 10 s limit) and each strict xfail waits for the limit once while its fault is there: about two minutes
@@ -35,6 +37,9 @@ def _load(name: str, path: Path):
 S = _load("no_answer_sweep_for_the_test", ROOT / "tools" / "no_answer_sweep.py")
 T = json.loads(S.TABLE.read_text())
 ROWS = {(r["class"], r["input"], r["carrier"]): r for r in T["probes"]}
+AFTER_TABLE = ROOT / "benchmark" / "differential" / "fix1" / "no_answer_after.json"
+AFTER = json.loads(AFTER_TABLE.read_text())
+AROWS = {(r["class"], r["input"], r["carrier"]): r for r in AFTER["probes"]}
 NO_VERDICT = S.OUTCOMES[2:]
 PARSE, FLUX, NUMERICAL, PARAM = list(S.CARRIERS)[:4]
 LAW, DYNAMICS, LAGRANGIAN, EOM = list(S.CARRIERS)[4:]
@@ -161,12 +166,14 @@ def test_a_small_fixed_subset_gives_today_what_the_table_says():
     outcome was the same. For an `exception` the file is always compared (it comes from the traceback)."""
     assert len(SUBSET) == 8 and all(k in ROWS for k in SUBSET)
     assert [S.kind(ROWS[k]["on_main"]) for k in SUBSET] == ["answer", "refusal", "answer", "answer"] + [S.NO_ANSWER] * 4
+    # the working tree since the key-path batch (AFTER): the four that waited for the limit are refused
+    assert [S.kind(AROWS[k]["on_main"]) for k in SUBSET] == ["answer", "refusal", "answer", "answer"] + ["refusal"] * 4
     for k in SUBSET:
         got = S.probe(ROOT, k[2], k[1])
-        assert got["outcome"] == ROWS[k]["on_main"], (k, got)
+        assert got["outcome"] == AROWS[k]["on_main"], (k, got)
         if S.kind(got["outcome"]) in (S.NO_ANSWER, S.MEMORY_LIMIT) and not got["at"]:
             continue
-        assert got["at"].split(":")[0] == ROWS[k]["at"]["on_main"].split(":")[0], (k, got)
+        assert got["at"].split(":")[0] == AROWS[k]["at"]["on_main"].split(":")[0], (k, got)
 
 
 # ---------------------------------------------------------------- (iii) the root causes, one strict xfail each
@@ -212,66 +219,31 @@ def test_the_table_names_the_functions_of_each_root_cause():
     assert "OverflowError" in ROWS[FUNCTION, tower, EOM]["on_main"]
 
 
-_NOT_FIXED = ("Not fixed here: a key path of the measured Lean store; the fix goes with the next real Lean "
-              "measurement. docs/no_answer_sweep.json has the rows.")
+# Root causes 1 to 6 (the rows above): each test below was a strict xfail up to the key-path batch, which bounds
+# the checker (physverify/limits.py); the marks are removed and each now passes.
 
-
-@pytest.mark.xfail(strict=True, reason=(
-    "Root cause 1, the places other than the parser's atom: a decimal literal is converted with Fraction(text), "
-    "which computes 10**exponent exactly whatever the exponent. `physverify.expr._Parser._exponent` does it for "
-    "an exponent (x^1e999999999) and `physverify.schemes.undefined` (and `expressions`) for a value under "
-    "`params`. The parser's atom (`_Parser.atom`) is the same root cause and has its own strict xfail, "
-    "tests/test_division_by_zero.py::test_a_number_with_a_huge_exponent_gets_an_answer_from_the_parser. " + _NOT_FIXED))
 @pytest.mark.parametrize("carrier, text", [(PARSE, "x^1e999999999"), (PARAM, "1e999999999")],
                          ids=["expr._Parser._exponent", "schemes.undefined"])
 def test_a_literal_with_a_huge_exponent_gets_an_answer_wherever_it_is_read(carrier, text):
     _answers(carrier, text)
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "Root cause 2: an integer power is carried out whatever its exponent. In a scheme spec the first to meet "
-    "it is `physverify.defined._pow` (k multiplications; LIMIT bounds the monomials, not k), then "
-    "`physverify.schemes.poly.power`; in a theory with data `physverify.tools.algebra` (`node`: l ** n exactly); "
-    "in a claim `physverify.tools.eulerlagrange.qeval`. " + _NOT_FIXED))
 def test_a_power_with_a_huge_integer_exponent_gets_an_answer():
     _answers(FLUX, "x^1000000000")
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "Root cause 3: an exact expansion has no budget of time or size. `physverify.schemes.poly.mul` (under "
-    "`power` and `from_expr`) and `physverify.defined._mul` (under `_pow`) multiply out whatever is written: "
-    "(1+x)^3000 as a flux gives no answer in 150 s, (1+x)^300 answers after about 20 s on the machine of the "
-    "sweep. " + _NOT_FIXED))
 def test_a_product_whose_expansion_is_large_gets_an_answer():
     _answers(FLUX, "(1+x)^3000")
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "Root cause 4: a number of more than 4300 digits cannot be printed (the language raises a ValueError: "
-    "`sys.set_int_max_str_digits`), and what prints numbers does not expect it: `physverify.schemes.poly.show`, "
-    "`physverify.expr.to_str`, `physverify.expr._lean_rat`, the detail string of "
-    "`physverify.schemes.checks.consistency`. The ValueError leaves `physverify.schemes.check` (and the theory "
-    "and claim judges) uncaught; from the command lines it is a traceback and exit code 1, which is also the "
-    "code of a refuted claim. " + _NOT_FIXED))
 def test_a_number_too_long_to_print_gets_an_answer():
     _answers(FLUX, "1e100000")
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "Root cause 5: min, max and minmod nested. `physverify.expr.piecewise` writes each argument several times "
-    "(max twice, minmod eight times), so the tree grows as a power of the depth, and the walks that do not "
-    "share subtrees pay for it (`expr.simplify`, `expr.substitute`, `expr.variables`, `expr.to_str`); in a "
-    "scheme the sign cells of `physverify.schemes.poly` double with every absolute value (`_key` on the stack). "
-    "max nested 11 deep is 78 characters. " + _NOT_FIXED))
 def test_min_and_max_nested_deep_get_an_answer():
     _answers(FLUX, "max(" * 11 + "x" + ",1)" * 11)
 
 
-@pytest.mark.xfail(strict=True, raises=OverflowError, reason=(
-    "Root cause 6: `physverify.tools.eulerlagrange.neval` evaluates exp of a huge number with the numeric "
-    "library, whose OverflowError ('too many digits in integer') nothing catches: "
-    "`physverify.claims.check_claim` raises it for an equation of motion with exp nested 8 deep on 1000. "
-    "No hang, so this one is asked in the test's own process. " + _NOT_FIXED))
 def test_an_overflow_of_the_numeric_library_is_not_an_uncaught_exception(tmp_path):
     from physverify import claims
 
@@ -281,8 +253,39 @@ def test_an_overflow_of_the_numeric_library_is_not_an_uncaught_exception(tmp_pat
     assert claims.check_claim(tmp_path / "claim.json")[1].verdict in ("VERIFIED", "REFUTED", "UNKNOWN")
 
 
-def test_the_existing_xfail_of_the_parser_is_still_there():
-    """Root cause 1 at `_Parser.atom` is pinned in tests/test_division_by_zero.py and not duplicated here."""
+def test_the_test_of_the_parser_is_still_there_and_no_longer_an_xfail():
+    """Root cause 1 at `_Parser.atom` is tested in tests/test_division_by_zero.py and not duplicated here; its
+    strict xfail mark was removed with the key-path batch."""
     text = (ROOT / "tests/test_division_by_zero.py").read_text()
     at = text.index("def test_a_number_with_a_huge_exponent_gets_an_answer_from_the_parser")
-    assert "@pytest.mark.xfail(strict=True" in text[at - 600:at] and "70e7408073140154" in text[at:at + 900]
+    assert "@pytest.mark.xfail" not in text[at - 600:at] and "70e7408073140154" in text[at:at + 900]
+
+
+# ---------------------------------------------------------------- (iv) bar (f) of the key-path batch, on AFTER
+
+# the probes with no verdict on the working tree after the batch: minmod nested 7 deep (inside
+# limits.MAX_PIECEWISE_DEPTH = 8). `expr.piecewise` writes each argument of minmod eight times, so the tree has
+# about 8^7 nodes and the walks that do not share subtrees (`expr.substitute`, `expr.variables`, `poly.show`) run
+# out of time. Not fixed: the depth bound is the team's, and sharing subtrees is a change of its own.
+MINMOD7 = "minmod(" * 7 + "x" + ",1)" * 7
+MINMOD_TREE = "minmod(minmod(minmod(x,1),minmod(x,2)),minmod(minmod(x,3),minmod(x,4)))"
+STILL_NO_VERDICT = sorted([(NESTING, MINMOD7, c) for c in (FLUX, NUMERICAL, LAGRANGIAN, EOM)]
+                          + [(NESTING, MINMOD_TREE, c) for c in (FLUX, NUMERICAL, LAGRANGIAN)])
+
+
+def test_bar_f_every_other_probe_gets_an_answer_or_a_refusal_on_the_working_tree():
+    """PREREG_FIX1.md (f): every probe gets a verdict or a refusal within 10 s. Met for every probe but those
+    of STILL_NO_VERDICT. The table is the same rows as the record (same classes, inputs, carriers)."""
+    assert [(r["class"], r["input"], r["carrier"]) for r in AFTER["probes"]] == list(ROWS)
+    assert AFTER["pin"] == T["pin"] and AFTER["limits"] == T["limits"]
+    bad = sorted(k for k, r in AROWS.items() if S.kind(r["on_main"]) not in ("answer", "refusal"))
+    assert bad == STILL_NO_VERDICT
+    # no answer in the time, or (the nested tree on the Lagrangian) the process dies on its stack: either is no verdict
+    assert all(S.kind(AROWS[k]["on_main"]) in NO_VERDICT for k in bad)
+
+
+@pytest.mark.xfail(strict=True, reason=(
+    "Bar (f) of the key-path batch, not met for one family: minmod nested 7 deep (inside the depth bound 8 "
+    "the team fixed) gives no answer within 10 s; see STILL_NO_VERDICT."))
+def test_minmod_nested_seven_deep_gets_an_answer():
+    _answers(FLUX, MINMOD7)

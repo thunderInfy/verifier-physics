@@ -111,7 +111,11 @@ def _neval(e: E, env: dict) -> mp.mpf:
     if k in ("add", "sub", "mul", "div"):
         y = neval(a[1], env)
         return {"add": x + y, "sub": x - y, "mul": x * y}[k] if k != "div" else (x / y if y else mp.mpf(0))
-    if k == "powi": return x ** int(e.q) if (x != 0 or e.q >= 0) else mp.mpf(0)
+    if k == "powi":
+        # bound 2 (limits.MAX_POWER_EXPONENT) here too, as in qeval: exp or sin of 2^1000000000 in floats has no
+        # answer in time (the no-answer sweep after the key-path batch found it)
+        limits.power_ok(int(e.q), "tools.eulerlagrange.neval")
+        return x ** int(e.q) if (x != 0 or e.q >= 0) else mp.mpf(0)
     if k == "sqrt": return mp.sqrt(x) if x >= 0 else mp.mpf(0)
     if k == "rpow": return x ** (mp.mpf(e.q.numerator) / e.q.denominator) if x > 0 else mp.mpf("nan")
     return {"sin": mp.sin, "cos": mp.cos, "exp": mp.exp, "log": mp.log}[e.name](x)
