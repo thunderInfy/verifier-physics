@@ -62,7 +62,7 @@ def prediction(case: dict, outcome: str) -> str:
 
 
 def float_check(case: dict, witness: dict) -> str:
-    """PREREG_FULL.md section 6: for a disagreement, the update as the checker builds it, evaluated in floats by
+    """PREREG_FULL.md section 5: for a disagreement, the update as the checker builds it, evaluated in floats by
     the checker's own evaluator at the witness's states, in a child process (physverify is imported only there)."""
     p = subprocess.run([sys.executable, str(Path(__file__).resolve()), "--float-child"], input=json.dumps(
         {"spec": case["spec"], "witness": witness}), capture_output=True, text=True, timeout=120)

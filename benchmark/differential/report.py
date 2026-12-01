@@ -12,6 +12,17 @@ import full as F
 import gen as G
 import run as R
 
+# changes to the encoding during the run (PREREG.md, "No retuning": an encoding ERROR only), with what they touched
+CHANGES = [
+    "2026-12-01, during the run, an encoding ERROR: the Harten sentence of `tvd_under_cfl` writes D = u0 - um1 but "
+    "quantified only the stencil names the update reads, so for an update that does not read u_{i-1} (the upwind "
+    "flux on the wrong side, `a*uR` with a > 0, and its spellings) um1 was a free name; ENCODING.md's sentence "
+    "quantifies it. Found when case g224 stopped the run (the exact well-formedness rule raised KeyError 'um1'); "
+    "no solver had been asked about such a sentence, and none of the 224 rows written before it changes (their "
+    "stored sentences are equal to the corrected encoder's). Old: `for all nu, lam, w, u0, up1: ...` (um1 free); "
+    "new: `for all nu, lam, w, um1, u0, up1: ...`. Outcome before: none (the run stopped); after: as in the table. "
+    "The feasibility cases all read u_{i-1} and are unchanged.",
+]
 KIND_ORDER = ["consistent", "positive_under_cfl", "local_max_principle_under_cfl", "tvd_under_cfl, harten_upwind",
               "tvd_under_cfl, grid", "von_neumann_stable_under_cfl", "consistent_order_p", "monotone_under_cfl",
               "entropy_stable_tadmor", "emptying"]
@@ -174,6 +185,7 @@ def render(res: dict, power: dict | None) -> str:
                                               for n in R.SOLVERS] + [t.get("comparison", "-"), t.get("prediction", "-")]))
     else:
         L += ["No retry was run."]
+    L += ["", "## Changes to the encoding during the run", ""] + [f"- {c}" for c in CHANGES]
     L += [""] + power_section(power)
     return "\n".join(L) + "\n"
 

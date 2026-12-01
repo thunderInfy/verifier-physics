@@ -134,6 +134,14 @@ def test_a_denominator_in_a_state_is_a_well_formedness_question_and_one_in_lam_a
     assert R.well_formed(never, [{**open_, "verdict": "fine"}])["well_formed"] == "yes"
 
 
+def test_the_harten_sentence_quantifies_the_upwind_side_also_when_the_update_does_not_read_it():
+    """Found by the full run (case g224): an update that does not read u_{i-1} left um1 free in D = u0 - um1."""
+    s = E.encode({**UPWIND, "scheme": {"numerical_flux": "a*uR"}, "claims": {"tvd_cfl": ["0", "1"]}}, "tvd_under_cfl",
+                 sentence="harten_upwind")
+    assert s["vars"] == ["nu", "lam", "w", "um1", "u0", "up1"]
+    assert E.violates(s, dict(nu=Q(1, 2), lam=Q(1, 2), w=Q(0), um1=Q(0), u0=Q(0), up1=Q(1)))   # D = 0, G != 0
+
+
 def test_what_is_not_encoded_says_so():
     for spec, kind in (({**UPWIND, "claims": {}}, "converges_order_p"),
                        ({**UPWIND, "scheme": {"numerical_flux": "a*uL + sin(uL)"}, "claims": {"positive_cfl": ["0", "1"]}}, "positive_under_cfl"),

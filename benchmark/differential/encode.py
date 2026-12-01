@@ -322,7 +322,9 @@ def tvd_under_cfl(spec, sentence="grid", N=5):
         D, G = ("-", "u0", "um1"), ("-", "u0", h)
         concl = ("and", ("<=", ZERO, ("*", G, D)), ("<=", ("*", G, D), ("*", D, D)),
                  ("or", ("not", ("=", D, ZERO)), ("=", G, ZERO)), flin)
-        return _sentence(["nu", "lam", "w", *used], hyp, concl, sp, empty, relation="sufficient")
+        # D reads u_{i-1} and u_i whether or not H does (corrected 2026-12-01: they were left unquantified)
+        vs = [n for n in STENCIL if n in used or n in ("um1", "u0")]
+        return _sentence(["nu", "lam", "w", *vs], hyp, concl, sp, empty, relation="sufficient")
     v = [f"v{i}" for i in range(N)]
     new = [H({n: v[(i + k) % N] for n, k in zip(STENCIL, range(-2, 3))}) for i in range(N)]
 
