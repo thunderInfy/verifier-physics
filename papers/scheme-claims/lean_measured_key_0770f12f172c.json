@@ -1,6 +1,6 @@
 {
- "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
- "file_commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+ "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
+ "file_commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
  "carried": {
   "from": "lean_measured_41167ab.json",
   "from_commit": "41167ab4b6ac618089fb71981b1c7163c79ff32f",
@@ -21,7 +21,7 @@
     "physverify/reconstruction_planner.py": "96d37afb3877200279cad27739b9c2b2435b820d"
    }
   },
-  "to_commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+  "to_commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
   "date": "2026-12-01",
   "theorems_carried": 686,
   "theorems_dropped": 0,
@@ -54,7 +54,7 @@
       "physverify/reconstruction_planner.py": "96d37afb3877200279cad27739b9c2b2435b820d"
      }
     },
-    "to_commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+    "to_commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
     "date": "2026-12-01",
     "theorems_carried": 686,
     "theorems_dropped": 0,
@@ -313,7 +313,7 @@
  "specs": {
   "schemes/advection-lax-friedrichs.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -436,7 +436,7 @@
   },
   "schemes/advection-lax-wendroff.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -519,7 +519,7 @@
   },
   "schemes/advection-upwind.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -642,7 +642,7 @@
   },
   "schemes/broken-advection-downwind.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -721,7 +721,7 @@
   },
   "schemes/broken-advection-fake-second-order.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -799,7 +799,7 @@
   },
   "schemes/broken-advection-ftcs.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -882,7 +882,7 @@
   },
   "schemes/broken-advection-inconsistent-flux.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -950,7 +950,7 @@
   },
   "schemes/broken-advection-lax-friedrichs-wide-cfl.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -1050,7 +1050,7 @@
   },
   "schemes/broken-advection-lax-wendroff-monotone.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -1129,7 +1129,7 @@
   },
   "schemes/broken-burgers-nonconservative.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -1231,7 +1231,7 @@
   },
   "schemes/broken-burgers-roe-no-entropy-fix.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -1392,7 +1392,7 @@
   },
   "schemes/broken-burgers-rusanov-wide-cfl.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -1483,7 +1483,7 @@
   },
   "schemes/broken-burgers-scaled-flux.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -1551,7 +1551,7 @@
   },
   "schemes/burgers-engquist-osher.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -1756,7 +1756,7 @@
   },
   "schemes/burgers-lax-friedrichs.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -1869,7 +1869,7 @@
   },
   "schemes/burgers-roe-harten-fix.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -1974,7 +1974,7 @@
   },
   "schemes/burgers-rusanov.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -2467,7 +2467,7 @@
   },
   "schemes/identity/amplification-upwind.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -2523,7 +2523,7 @@
   },
   "schemes/identity/broken-amplification-upwind.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -2579,7 +2579,7 @@
   },
   "schemes/identity/broken-entropy-balance-burgers-printed.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -2635,7 +2635,7 @@
   },
   "schemes/identity/broken-entropy-balance-zero-flux-printed.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -2691,7 +2691,7 @@
   },
   "schemes/identity/broken-entropy-pair-burgers.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -2747,7 +2747,7 @@
   },
   "schemes/identity/broken-viscosity-lax-friedrichs.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -2803,7 +2803,7 @@
   },
   "schemes/identity/entropy-balance-burgers-corrected.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -2859,7 +2859,7 @@
   },
   "schemes/identity/entropy-balance-zero-flux-corrected.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -2915,7 +2915,7 @@
   },
   "schemes/identity/entropy-conservative-burgers.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -2971,7 +2971,7 @@
   },
   "schemes/identity/entropy-pair-burgers-exp.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -3027,7 +3027,7 @@
   },
   "schemes/identity/entropy-pair-burgers-log.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -3083,7 +3083,7 @@
   },
   "schemes/identity/entropy-pair-burgers.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -3139,7 +3139,7 @@
   },
   "schemes/identity/viscosity-lax-friedrichs.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -3195,7 +3195,7 @@
   },
   "schemes/limiters/advection-minmod.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -3441,7 +3441,7 @@
   },
   "schemes/limiters/advection-superbee.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -3932,7 +3932,7 @@
   },
   "schemes/limiters/broken-advection-lw-flux-form-tvd.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -4027,7 +4027,7 @@
   },
   "schemes/limiters/broken-advection-minmod-monotone.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -4118,7 +4118,7 @@
   },
   "schemes/limiters/broken-advection-minmod-second-order.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -4192,7 +4192,7 @@
   },
   "schemes/limiters/broken-advection-superbee-monotone.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -4283,7 +4283,7 @@
   },
   "schemes/limiters/broken-advection-superbee-wide-cfl.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -4362,7 +4362,7 @@
   },
   "schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -4473,7 +4473,7 @@
   },
   "schemes/limiters/burgers-muscl-minmod-rusanov.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -4554,7 +4554,7 @@
   },
   "schemes/ssp/advection-muscl-minmod-negative-weights.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -4630,7 +4630,7 @@
   },
   "schemes/ssp/advection-muscl-minmod-rk4.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -4706,7 +4706,7 @@
   },
   "schemes/ssp/advection-muscl-minmod-ssprk33-max-principle.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -4782,7 +4782,7 @@
   },
   "schemes/ssp/advection-muscl-minmod-ssprk33.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -4858,7 +4858,7 @@
   },
   "schemes/ssp/advection-muscl-minmod-ssprk54.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -4934,7 +4934,7 @@
   },
   "schemes/ssp/advection-upwind-rk4.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -5002,7 +5002,7 @@
   },
   "schemes/ssp/advection-upwind-ssprk33.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -5070,7 +5070,7 @@
   },
   "schemes/ssp/broken-advection-upwind-ssprk33-wide-cfl.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -5138,7 +5138,7 @@
   },
   "schemes/systems/broken-shallow-water-elliptic.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -5214,7 +5214,7 @@
   },
   "schemes/systems/broken-shallow-water-nonconservative.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -5304,7 +5304,7 @@
   },
   "schemes/systems/shallow-water-lax-friedrichs.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -5413,7 +5413,7 @@
   },
   "schemes/systems/shallow-water-rusanov.json": {
    "kind": "schemes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -6034,7 +6034,7 @@
   },
   "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -6101,7 +6101,7 @@
   },
   "benchmark/scheme-claims [\"../../schemes/advection-lax-wendroff.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"1\"]}}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -6168,7 +6168,7 @@
   },
   "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-lw-flux-form-tvd.json\", {}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -6235,7 +6235,7 @@
   },
   "benchmark/scheme-claims [\"specs/burgers-lax-wendroff.json\", {}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -6318,7 +6318,7 @@
   },
   "benchmark/scheme-claims [\"../../schemes/advection-upwind.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -6403,7 +6403,7 @@
   },
   "benchmark/scheme-claims [\"../../schemes/advection-upwind.json\", {\"claims\": {\"von_neumann_cfl\": [\"0\", \"2\"]}}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -6487,7 +6487,7 @@
   },
   "benchmark/scheme-claims [\"../../schemes/advection-lax-friedrichs.json\", {}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -6572,7 +6572,7 @@
   },
   "benchmark/scheme-claims [\"specs/advection-ftcs.json\", {}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -6640,7 +6640,7 @@
   },
   "benchmark/scheme-claims [\"../../schemes/broken-burgers-rusanov-wide-cfl.json\", {}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -6719,7 +6719,7 @@
   },
   "benchmark/scheme-claims [\"../../schemes/burgers-rusanov.json\", {}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -7174,7 +7174,7 @@
   },
   "benchmark/scheme-claims [\"../../schemes/burgers-engquist-osher.json\", {}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -7347,7 +7347,7 @@
   },
   "benchmark/scheme-claims [\"specs/burgers-engquist-osher-integral.json\", {}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -7411,7 +7411,7 @@
   },
   "benchmark/scheme-claims [\"../../schemes/broken-burgers-roe-no-entropy-fix.json\", {}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -7538,7 +7538,7 @@
   },
   "benchmark/scheme-claims [\"../../schemes/burgers-roe-harten-fix.json\", {}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -7602,7 +7602,7 @@
   },
   "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -7692,7 +7692,7 @@
   },
   "benchmark/scheme-claims [\"../../schemes/broken-burgers-nonconservative.json\", {}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -7777,7 +7777,7 @@
   },
   "benchmark/scheme-claims [\"specs/advection-upwind-update-form.json\", {}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -7851,7 +7851,7 @@
   },
   "benchmark/scheme-claims [\"specs/advection-lax-friedrichs-update-form.json\", {}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -7914,7 +7914,7 @@
   },
   "benchmark/scheme-claims [\"../../schemes/burgers-lax-friedrichs.json\", {\"claims\": {\"entropy_stability\": {}}}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -7999,7 +7999,7 @@
   },
   "benchmark/scheme-claims [\"specs/burgers-godunov.json\", {}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -8054,7 +8054,7 @@
   },
   "benchmark/scheme-claims [\"specs/burgers-godunov-squared-form.json\", {}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -8124,7 +8124,7 @@
   },
   "benchmark/scheme-claims [\"../../schemes/limiters/advection-minmod.json\", {}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -8352,7 +8352,7 @@
   },
   "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-minmod-second-order.json\", {}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -8426,7 +8426,7 @@
   },
   "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-minmod-second-order.json\", {\"test\": {\"T\": 0.2371, \"lam\": 0.37}}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -8490,7 +8490,7 @@
   },
   "benchmark/scheme-claims [\"../../schemes/advection-upwind.json\", {\"claims\": {\"order\": {\"combined\": 1}}}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -8574,7 +8574,7 @@
   },
   "benchmark/scheme-claims [\"../../schemes/advection-upwind.json\", {}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -8658,7 +8658,7 @@
   },
   "benchmark/scheme-claims [\"../../schemes/advection-upwind.json\", {\"claims\": {\"order\": {\"space\": 1, \"time\": 1}}}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -8742,7 +8742,7 @@
   },
   "benchmark/scheme-claims [\"specs/burgers-rusanov-u-squared.json\", {}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -8812,7 +8812,7 @@
   },
   "benchmark/scheme-claims [\"../../schemes/limiters/advection-superbee.json\", {}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -9291,7 +9291,7 @@
   },
   "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-superbee-wide-cfl.json\", {}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -9370,7 +9370,7 @@
   },
   "benchmark/scheme-claims [\"../../schemes/limiters/broken-advection-minmod-monotone.json\", {}]": {
    "kind": "bench",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -9449,7 +9449,7 @@
   },
   "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {}]": {
    "kind": "outside",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -9508,7 +9508,7 @@
   },
   "benchmark/outside [\"ssp-rk2-upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}]": {
    "kind": "outside",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -9567,7 +9567,7 @@
   },
   "benchmark/outside [\"lax-friedrichs-global-advection.json\", {}]": {
    "kind": "outside",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -9650,7 +9650,7 @@
   },
   "benchmark/outside [\"lax-friedrichs-global-advection.json\", {\"claims\": {\"tvd_cfl\": [\"0\", \"2\"]}}]": {
    "kind": "outside",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -9727,7 +9727,7 @@
   },
   "benchmark/outside [\"harten-second-order-q1-advection.json\", {}]": {
    "kind": "outside",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -9791,7 +9791,7 @@
   },
   "benchmark/outside [\"harten-q-quadratic-advection.json\", {}]": {
    "kind": "outside",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -9874,7 +9874,7 @@
   },
   "benchmark/outside [\"upwind-advection.json\", {}]": {
    "kind": "outside",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -9946,7 +9946,7 @@
   },
   "benchmark/outside [\"upwind-advection.json\", {\"claims\": {\"von_neumann_cfl\": [\"0\", \"2\"]}}]": {
    "kind": "outside",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -10012,7 +10012,7 @@
   },
   "benchmark/outside [\"upwind-advection.json\", {\"claims\": {\"positive_cfl\": [\"0\", \"2\"]}}]": {
    "kind": "outside",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -10079,7 +10079,7 @@
   },
   "benchmark/outside [\"tecno-entropy-conservative-burgers.json\", {}]": {
    "kind": "outside",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -10135,7 +10135,7 @@
   },
   "benchmark/outside [\"half-entropy-conservative-burgers.json\", {}]": {
    "kind": "outside",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -10192,7 +10192,7 @@
   },
   "benchmark/outside [\"tecno-entropy-balance-burgers-as-transcribed.json\", {}]": {
    "kind": "outside",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -10248,7 +10248,7 @@
   },
   "benchmark/classes/broken-limiter-class-above-2.json": {
    "kind": "classes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -10280,7 +10280,7 @@
   },
   "benchmark/classes/broken-monotone-flux-class-wide-cfl.json": {
    "kind": "classes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -10312,7 +10312,7 @@
   },
   "benchmark/classes/monotone-flux-class.json": {
    "kind": "classes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -10359,7 +10359,7 @@
   },
   "benchmark/classes/sweby-region-class.json": {
    "kind": "classes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -10391,7 +10391,7 @@
   },
   "benchmark/classes/van-leer-limiter-class.json": {
    "kind": "classes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -10423,7 +10423,7 @@
   },
   "benchmark/outside/posthoc_tvd/monotone-flux-class.json": {
    "kind": "classes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -10470,7 +10470,7 @@
   },
   "benchmark/outside_v2/posthoc_tvd/monotone-flux-class.json": {
    "kind": "classes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -10517,7 +10517,7 @@
   },
   "benchmark/outside_v3/specs/three-point-monotone-flux-class.json": {
    "kind": "classes",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -10564,7 +10564,7 @@
   },
   "benchmark/variational/anharmonic-trapezoid.json": {
    "kind": "variational",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -10613,7 +10613,7 @@
   },
   "benchmark/variational/central-quartic-explicit-euler.json": {
    "kind": "variational",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -10681,7 +10681,7 @@
   },
   "benchmark/variational/central-quartic-symplectic-euler.json": {
    "kind": "variational",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -10736,7 +10736,7 @@
   },
   "benchmark/variational/central-quartic-trapezoid.json": {
    "kind": "variational",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -10811,7 +10811,7 @@
   },
   "benchmark/variational/central-quartic-verlet.json": {
    "kind": "variational",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -10866,7 +10866,7 @@
   },
   "benchmark/variational/free-particle-2d.json": {
    "kind": "variational",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -10928,7 +10928,7 @@
   },
   "benchmark/variational/isotropic-oscillator-mixed-quadrature.json": {
    "kind": "variational",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -10977,7 +10977,7 @@
   },
   "benchmark/variational/kepler-trapezoid.json": {
    "kind": "variational",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -11026,7 +11026,7 @@
   },
   "benchmark/variational/oscillator-implicit-midpoint-map.json": {
    "kind": "variational",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -11088,7 +11088,7 @@
   },
   "benchmark/variational/oscillator-midpoint.json": {
    "kind": "variational",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -11150,7 +11150,7 @@
   },
   "benchmark/variational/oscillator-rectangle-rule.json": {
    "kind": "variational",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -11226,7 +11226,7 @@
   },
   "benchmark/variational/oscillator-symplectic-euler-map.json": {
    "kind": "variational",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -11307,7 +11307,7 @@
   },
   "benchmark/variational/position-dependent-mass-midpoint.json": {
    "kind": "variational",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -11340,7 +11340,7 @@
   },
   "benchmark/variational/position-dependent-mass-rectangle.json": {
    "kind": "variational",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -11380,7 +11380,7 @@
   },
   "benchmark/kernels/central-quartic-adjoint-symplectic-euler.json": {
    "kind": "kernels",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -11448,7 +11448,7 @@
   },
   "benchmark/kernels/central-quartic-explicit-euler.json": {
    "kind": "kernels",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -11516,7 +11516,7 @@
   },
   "benchmark/kernels/central-quartic-symplectic-euler.json": {
    "kind": "kernels",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -11571,7 +11571,7 @@
   },
   "benchmark/kernels/central-quartic-verlet.json": {
    "kind": "kernels",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -11626,7 +11626,7 @@
   },
   "benchmark/kernels/oscillator-adjoint-symplectic-euler.json": {
    "kind": "kernels",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -11681,7 +11681,7 @@
   },
   "benchmark/kernels/oscillator-implicit-midpoint.json": {
    "kind": "kernels",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -11743,7 +11743,7 @@
   },
   "benchmark/kernels/oscillator-symplectic-euler.json": {
    "kind": "kernels",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -11824,7 +11824,7 @@
   },
   "benchmark/reconstruction/weno3-js-fd.json": {
    "kind": "reconstruction",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -11913,7 +11913,7 @@
   },
   "benchmark/reconstruction/weno5-js-fd-typo.json": {
    "kind": "reconstruction",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -12002,7 +12002,7 @@
   },
   "benchmark/reconstruction/weno5-js-fd.json": {
    "kind": "reconstruction",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -12211,7 +12211,7 @@
   },
   "benchmark/reconstruction/weno5-js-fv.json": {
    "kind": "reconstruction",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -12290,7 +12290,7 @@
   },
   "benchmark/reconstruction/weno5-linear.json": {
    "kind": "reconstruction",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -12399,7 +12399,7 @@
   },
   "benchmark/reconstruction/weno5-m-fd.json": {
    "kind": "reconstruction",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -12534,7 +12534,7 @@
   },
   "benchmark/reconstruction/weno5-z-fd.json": {
    "kind": "reconstruction",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
@@ -12743,7 +12743,7 @@
   },
   "benchmark/reconstruction/weno5-z2-fd.json": {
    "kind": "reconstruction",
-   "commit": "b285d5fd85dc4dc2f40fb9a797d542578bb222bf",
+   "commit": "996cc22016518a4c60145c670c4670fc00c6efa6",
    "key": {
     "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
     "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
