@@ -51,6 +51,10 @@ Checker verdicts, compared cases: e91b53f REFUTED 298, UNKNOWN 27, VERIFIED 161;
 Emptying spellings: e91b53f UNKNOWN 14, VERIFIED 12, raises ValueError 4; after MALFORMED 24, UNKNOWN 6.
 Checker seconds, all cases: e91b53f 612.8, after 246.8.
 
+## After the run: the partial-domain rule (IN-SAMPLE)
+
+The 6 emptying spellings `times uR/uR` (`g487-positive_under_cfl`, `g490-positive_under_cfl`, `g498-positive_under_cfl`, `g504-positive_under_cfl`, `g509-positive_under_cfl`, `g512-positive_under_cfl`) are UNKNOWN in the column **after** above, which is the checker when the run was made. The partial-domain rule added later (2026-12-01; [PARTIAL_DOMAIN.md](PARTIAL_DOMAIN.md)) answers 6 of them MALFORMED, with the state uR = 0 as the witness. IN-SAMPLE: the rule was chosen after these cases (and the 6 of the full run, seed 20261201) were seen, so they are no test of it; the counts above are the run's and are not changed. None of them is a compared case, so the out-of-sample judgment (bars (a) and (b)) does not move.
+
 ## Every case whose verdict moved
 
 | Case | Kind | Solvers | e91b53f | after | Comparison e91b53f -> after | Reason after |

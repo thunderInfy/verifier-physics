@@ -35,6 +35,7 @@ BASE = "e91b53f"
 ROWS, RETRY, AFTER, POWER_AFTER = (FIX1 / n for n in ("rows_fix1.jsonl", "retry_fix1.jsonl", "after_fix1.jsonl",
                                                        "power_after_fix1.json"))
 OUT, REPORT = FIX1 / "results_fix1.json", FIX1 / "RESULTS_FIX1.md"
+PARTIAL = FIX1 / "partial_domain.json"           # partial_domain.py: the spellings the later rule moves (in-sample)
 BASE_DETAILS = FIX1 / "base_details_fix1.jsonl"
 ROOT = HERE.parents[1]                            # the tree this file is in: the checker after the fix
 
@@ -369,8 +370,19 @@ def render(res: dict) -> str:
           + "; after " + ", ".join(f"{k} {v}" for k, v in a["verdicts_compared"].items()) + ".",
           "Emptying spellings: e91b53f " + ", ".join(f"{k} {v}" for k, v in b["verdicts_emptying"].items())
           + "; after " + ", ".join(f"{k} {v}" for k, v in a["verdicts_emptying"].items()) + ".",
-          f"Checker seconds, all cases: e91b53f {b['checker_seconds']}, after {a['checker_seconds']}.", "",
-          "## Every case whose verdict moved", "",
+          f"Checker seconds, all cases: e91b53f {b['checker_seconds']}, after {a['checker_seconds']}.", ""]
+    if PARTIAL.exists():
+        pd = [x for x in json.loads(PARTIAL.read_text())["b"] if x["run"].startswith("judged run")]
+        moved = [x["id"] for x in pd if x["stored"] == "UNKNOWN" and "MALFORMED" in x["after"].values()]
+        L += ["## After the run: the partial-domain rule (IN-SAMPLE)", "",
+              f"The {len(pd)} emptying spellings `times uR/uR` ({', '.join(f'`{i}`' for i in moved)}) are UNKNOWN in "
+              "the column **after** above, which is the checker when the run was made. The partial-domain rule added "
+              f"later (2026-12-01; [PARTIAL_DOMAIN.md](PARTIAL_DOMAIN.md)) answers {len(moved)} of them MALFORMED, "
+              "with the state uR = 0 as the witness. IN-SAMPLE: the rule was chosen after these cases (and the 6 of "
+              "the full run, seed 20261201) were seen, so they are no test of it; the counts above are the run's and "
+              "are not changed. None of them is a compared case, so the out-of-sample judgment (bars (a) and (b)) "
+              "does not move.", ""]
+    L += ["## Every case whose verdict moved", "",
           "| Case | Kind | Solvers | e91b53f | after | Comparison e91b53f -> after | Reason after |", "|---|---|---|---|---|---|---|"]
     for r in rows:
         if r["checker_base"]["verdict"] != r["checker_after"]["verdict"]:

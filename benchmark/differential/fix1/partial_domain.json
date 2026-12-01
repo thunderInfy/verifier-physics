@@ -1,0 +1,190 @@
+{
+ "a": {
+  "files": 320,
+  "specs": 123,
+  "rows": [
+   {
+    "file": "benchmark/differential/cases.json",
+    "where": "/cases[43]/spec",
+    "claims": [],
+    "denominators": [
+     "uR"
+    ],
+    "vanishes": {
+     "denominator": "uR",
+     "state": {
+      "uR": "0"
+     }
+    },
+    "before": {
+     "row consistency": "UNKNOWN",
+     "row conservation": "UNKNOWN",
+     "row monotonicity": "UNKNOWN"
+    },
+    "after": {
+     "row consistency": "MALFORMED",
+     "row conservation": "MALFORMED",
+     "row monotonicity": "MALFORMED"
+    }
+   }
+  ]
+ },
+ "b": [
+  {
+   "run": "judged run (fix1, seed 20261202)",
+   "id": "g487-positive_under_cfl",
+   "kind": "positive_under_cfl",
+   "spelling": "times uR/uR",
+   "stored": "UNKNOWN",
+   "before": {
+    "positive_under_cfl": "UNKNOWN"
+   },
+   "after": {
+    "positive_under_cfl": "MALFORMED"
+   }
+  },
+  {
+   "run": "judged run (fix1, seed 20261202)",
+   "id": "g490-positive_under_cfl",
+   "kind": "positive_under_cfl",
+   "spelling": "times uR/uR",
+   "stored": "UNKNOWN",
+   "before": {
+    "positive_under_cfl": "UNKNOWN"
+   },
+   "after": {
+    "positive_under_cfl": "MALFORMED"
+   }
+  },
+  {
+   "run": "judged run (fix1, seed 20261202)",
+   "id": "g498-positive_under_cfl",
+   "kind": "positive_under_cfl",
+   "spelling": "times uR/uR",
+   "stored": "UNKNOWN",
+   "before": {
+    "positive_under_cfl": "UNKNOWN"
+   },
+   "after": {
+    "positive_under_cfl": "MALFORMED"
+   }
+  },
+  {
+   "run": "judged run (fix1, seed 20261202)",
+   "id": "g504-positive_under_cfl",
+   "kind": "positive_under_cfl",
+   "spelling": "times uR/uR",
+   "stored": "UNKNOWN",
+   "before": {
+    "positive_under_cfl": "UNKNOWN"
+   },
+   "after": {
+    "positive_under_cfl": "MALFORMED"
+   }
+  },
+  {
+   "run": "judged run (fix1, seed 20261202)",
+   "id": "g509-positive_under_cfl",
+   "kind": "positive_under_cfl",
+   "spelling": "times uR/uR",
+   "stored": "UNKNOWN",
+   "before": {
+    "positive_under_cfl": "UNKNOWN"
+   },
+   "after": {
+    "positive_under_cfl": "MALFORMED"
+   }
+  },
+  {
+   "run": "judged run (fix1, seed 20261202)",
+   "id": "g512-positive_under_cfl",
+   "kind": "positive_under_cfl",
+   "spelling": "times uR/uR",
+   "stored": "UNKNOWN",
+   "before": {
+    "positive_under_cfl": "UNKNOWN"
+   },
+   "after": {
+    "positive_under_cfl": "MALFORMED"
+   }
+  },
+  {
+   "run": "full run (seed 20261201)",
+   "id": "g488-positive_under_cfl",
+   "kind": "positive_under_cfl",
+   "spelling": "times uR/uR",
+   "stored": "UNKNOWN",
+   "before": {
+    "positive_under_cfl": "UNKNOWN"
+   },
+   "after": {
+    "positive_under_cfl": "MALFORMED"
+   }
+  },
+  {
+   "run": "full run (seed 20261201)",
+   "id": "g489-positive_under_cfl",
+   "kind": "positive_under_cfl",
+   "spelling": "times uR/uR",
+   "stored": "UNKNOWN",
+   "before": {
+    "positive_under_cfl": "UNKNOWN"
+   },
+   "after": {
+    "positive_under_cfl": "MALFORMED"
+   }
+  },
+  {
+   "run": "full run (seed 20261201)",
+   "id": "g500-positive_under_cfl",
+   "kind": "positive_under_cfl",
+   "spelling": "times uR/uR",
+   "stored": "UNKNOWN",
+   "before": {
+    "positive_under_cfl": "UNKNOWN"
+   },
+   "after": {
+    "positive_under_cfl": "MALFORMED"
+   }
+  },
+  {
+   "run": "full run (seed 20261201)",
+   "id": "g507-positive_under_cfl",
+   "kind": "positive_under_cfl",
+   "spelling": "times uR/uR",
+   "stored": "UNKNOWN",
+   "before": {
+    "positive_under_cfl": "UNKNOWN"
+   },
+   "after": {
+    "positive_under_cfl": "MALFORMED"
+   }
+  },
+  {
+   "run": "full run (seed 20261201)",
+   "id": "g512-positive_under_cfl",
+   "kind": "positive_under_cfl",
+   "spelling": "times uR/uR",
+   "stored": "UNKNOWN",
+   "before": {
+    "positive_under_cfl": "UNKNOWN"
+   },
+   "after": {
+    "positive_under_cfl": "MALFORMED"
+   }
+  },
+  {
+   "run": "full run (seed 20261201)",
+   "id": "g514-positive_under_cfl",
+   "kind": "positive_under_cfl",
+   "spelling": "times uR/uR",
+   "stored": "UNKNOWN",
+   "before": {
+    "positive_under_cfl": "UNKNOWN"
+   },
+   "after": {
+    "positive_under_cfl": "MALFORMED"
+   }
+  }
+ ]
+}
