@@ -1,0 +1,3149 @@
+{
+ "policy_sha256": "6af94bdf36be403655a7595e5666270320714cd9b3ad1ed238311dd5b0b7a2c0",
+ "reader": "reader",
+ "items": [
+  {
+   "id": "jiang_shu_1993_dg_cell_entropy:01",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "dg",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "scalar_conservation_law",
+      "dimension": "any",
+      "order": "high"
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [],
+     "alternative": [
+      {
+       "tie": "unlisted",
+       "changes": {
+        "class_params.problem": "hyperbolic_system"
+       }
+      }
+     ],
+     "sub_checks": []
+    },
+    {
+     "scope": "class",
+     "class_family": "dg",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "scalar_conservation_law",
+      "dimension": 1,
+      "order": "high"
+     },
+     "property": "convergence",
+     "property_params": {
+      "limit": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "flux_condition",
+      "unstated:conservation_form",
+      "unstated:consistency"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "Free element: 'a class of high order discontinuous Galerkin ... methods' (plural). time from scheme field 'Semi-discrete'. Claim 1 (cell entropy inequality): bare 'conservation laws' -> scalar with system tie; dimension 'any' from div f(u) in scheme field. Claim 2 (convergence): 'one dimensional scalar convex case' gives scalar, dimension 1, convex -> flux_condition."
+  },
+  {
+   "id": "jiang_shu_1993_dg_cell_entropy:02",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "dg",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "scalar_conservation_law",
+      "dimension": "any"
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "other:for the square entropy"
+     ],
+     "alternative": [
+      {
+       "tie": "unlisted",
+       "changes": {
+        "class_params.problem": "hyperbolic_system"
+       }
+      }
+     ],
+     "sub_checks": []
+    }
+   ],
+   "note": "Free element (c): scheme field 'monotone or E-flux' with a condition in place of a formula. 'or equivalent Hermite type finite difference method' read as another name of the same scheme, one claim. 'in multi space dimensions' -> dimension any. problem via pointer to item :01 scheme field (u_t + div f(u) = 0, neither scalar nor system) -> scalar + tie."
+  },
+  {
+   "id": "jiang_shu_1993_dg_cell_entropy:03",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "polynomial_limiter",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "existential",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [],
+     "alternative": [
+      {
+       "tie": "T5"
+      }
+     ],
+     "sub_checks": []
+    }
+   ],
+   "note": "'can be designed' = passive of the construction verb design, no universal word: existential, T5; family and class_params from the sentence alone ('Limiters'). 'this cell entropy inequality' selects entropy_stability by its printed words. Dropped: 'to enforce total variation or maximum norm stability' (N4, purpose)."
+  },
+  {
+   "id": "shu_osher_1988_eno2:01",
+   "reason": "not-checkable",
+   "note": "Pairs dropped: 'we also consider two improvements' (N4); 'sharper shock transitions', 'improved overall accuracy', 'lower computational cost than previous implementation' (N1, comparative with no stated measure)."
+  },
+  {
+   "id": "shu_osher_1988_eno2:02",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "eno",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "convergence",
+     "property_params": {
+      "limit": "entropy_solution"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:conservation_form",
+      "unstated:consistency"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "Kept: 'seems always to converge to the correct entropy solution' (hedge 'seems' with the quantifier 'always' behind it, so N3 does not drop it). Dropped: 'seems preferred' (N1/N3), 'half as expensive as ENO-LLF or ENO-LF' (N1, cost), 'gives better resolution' (N1). Free element (b): r-th order in scheme field -> class. time: pointer to item :01 scheme field 'Conservative semi-discrete scheme' -> semi_discrete."
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:01",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "relaxation_runge_kutta",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "ode",
+      "dimension": "not_applicable"
+     },
+     "property": "conserves_functional",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "other:with respect to any convex functional"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    },
+    {
+     "scope": "class",
+     "class_family": "relaxation_runge_kutta",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "ode",
+      "dimension": "not_applicable"
+     },
+     "property": "other:dissipation",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "other:with respect to any convex functional",
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "Subject: Runge-Kutta methods with a relaxation parameter multiplying the update (generic). Dropped: 'other solution properties' (no determinate predicate, N1)."
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:02",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "relaxation_runge_kutta",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "ode",
+      "dimension": "not_applicable"
+     },
+     "property": "ssp",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "context_hypotheses",
+      "premise:ssp"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "'Moreover' -> context_hypotheses. 'stability (such as strong stability preservation) ... properties are preserved': the relaxation method keeps the SSP property of the original method (premise:ssp). Dropped: 'other desirable stability properties' in general (no stated property) and 'efficiency (such as low storage requirements)' (N1)."
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:03",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "relaxation_runge_kutta",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "ode",
+      "dimension": "not_applicable"
+     },
+     "property": "conservation",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "universal",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "Free element (c): the RK coefficients a_ij, b_i of (1.5a)/(2.1) carry no values. 'conservative' selects the row conservation by its printed word (rule 5.7), although the scheme field defines it for the functional eta. gamma_n printed (rule 1.8) -> params universal. 'where gamma_n is a root of (2.4)' read as part of the definition of the method, not a condition."
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:04",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "relaxation_runge_kutta",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "ode",
+      "dimension": "not_applicable"
+     },
+     "property": "other:dissipation preserving",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "universal",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "coefficient_condition",
+      "parameter_range",
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "Free element (c): 'the weights b_i' with a sign condition. b_i >= 0 -> coefficient_condition; gamma_n >= 0 -> parameter_range; gamma printed -> params universal. No row word for 'dissipation preserving'."
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:05",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "runge_kutta",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "ode",
+      "dimension": "not_applicable"
+     },
+     "property": "stated_formula",
+     "property_params": {
+      "relation": "inequality"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "existential_bound",
+      "params": "none",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_some",
+      "coefficient_condition",
+      "data_condition"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "'a Runge-Kutta method' generic. sum b_i a_ij > 0 -> coefficient_condition; eta''(u^n)(f_0,f_0) > 0 -> data_condition (current state); 'sufficiently small dt' -> cfl_some. Property r'(0) < 0: displayed inequality."
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:06",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "runge_kutta",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "ode",
+      "dimension": "not_applicable"
+     },
+     "property": "stated_formula",
+     "property_params": {
+      "relation": "inequality"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "existential_bound",
+      "params": "none",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_some",
+      "coefficient_condition",
+      "data_condition"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "As item :05: coefficient condition, eta'' > 0 (data_condition), sufficiently small dt; property r'(1) > 0."
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:07",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "runge_kutta",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "ode",
+      "dimension": "not_applicable",
+      "order": 2
+     },
+     "property": "coefficient_condition",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "not_applicable"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [],
+     "alternative": [],
+     "sub_checks": []
+    },
+    {
+     "scope": "class",
+     "class_family": "runge_kutta",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "ode",
+      "dimension": "not_applicable"
+     },
+     "property": "other:has a positive root",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "existential_bound",
+      "params": "none",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_some",
+      "coefficient_condition",
+      "data_condition"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "Claim 1: 'which is true for all (at least) second order accurate schemes' -> all second order RK methods satisfy the coefficient conditions. Claim 2: under the coefficient conditions and eta'' > 0, r (2.4) has a positive root for sufficiently small dt."
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:08",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "relaxation_runge_kutta",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "ode",
+      "dimension": "not_applicable"
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": "p-1",
+      "bound": "at_least",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "universal",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "coefficient_condition",
+      "premise:order_of_accuracy",
+      "unstated:smoothness"
+     ],
+     "alternative": [
+      {
+       "tie": "T1"
+      }
+     ],
+     "sub_checks": []
+    },
+    {
+     "scope": "class",
+     "class_family": "relaxation_runge_kutta",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "ode",
+      "dimension": "not_applicable"
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": "p",
+      "bound": "at_least",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "universal",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "coefficient_condition",
+      "premise:order_of_accuracy",
+      "unstated:smoothness"
+     ],
+     "alternative": [
+      {
+       "tie": "T1"
+      }
+     ],
+     "sub_checks": []
+    }
+   ],
+   "note": "Two subjects of the same family: IDT method (order p-1) and relaxation method (order p). 'Let the given RK method be of order p' -> premise:order_of_accuracy; 'gamma_n = 1 + O(dt^{p-1})' -> coefficient_condition. p free -> params universal. 'has order p' read as order_of_accuracy."
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:09",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "runge_kutta",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "ode",
+      "dimension": "not_applicable",
+      "order": "p"
+     },
+     "property": "stated_formula",
+     "property_params": {
+      "relation": "asymptotic"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "universal",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "other:ψ : [0, T] × H → W a smooth function"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "'coefficients of a Runge-Kutta method of order p' -> class, order p. Displayed equality with an O(dt^p) term -> asymptotic. psi smooth is not solution/data/flux smoothness -> other:."
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:10",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "runge_kutta",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "ode",
+      "dimension": "not_applicable"
+     },
+     "property": "stated_formula",
+     "property_params": {
+      "relation": "asymptotic"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "universal",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "other:η is smooth",
+      "premise:order_of_accuracy"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "'If eta is smooth' -> other: (eta is the functional, not solution/data/flux); 'the given Runge-Kutta method is p-th order accurate' -> premise:order_of_accuracy; p printed -> params universal."
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:11",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "relaxation_runge_kutta",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "ode",
+      "dimension": "not_applicable"
+     },
+     "property": "other:there exists a unique positive root γn of r (2.4)",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "existential_bound",
+      "params": "universal",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_some",
+      "coefficient_condition",
+      "data_condition"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    },
+    {
+     "scope": "class",
+     "class_family": "relaxation_runge_kutta",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "ode",
+      "dimension": "not_applicable"
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": "p-1",
+      "bound": "at_least",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "existential_bound",
+      "params": "universal",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_some",
+      "coefficient_condition",
+      "data_condition",
+      "premise:order_of_accuracy",
+      "unstated:smoothness"
+     ],
+     "alternative": [
+      {
+       "tie": "T1"
+      }
+     ],
+     "sub_checks": []
+    },
+    {
+     "scope": "class",
+     "class_family": "relaxation_runge_kutta",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "ode",
+      "dimension": "not_applicable"
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": "p",
+      "bound": "at_least",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "existential_bound",
+      "params": "universal",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_some",
+      "coefficient_condition",
+      "data_condition",
+      "premise:order_of_accuracy",
+      "unstated:smoothness"
+     ],
+     "alternative": [
+      {
+       "tie": "T1"
+      }
+     ],
+     "sub_checks": []
+    }
+   ],
+   "note": "'the conditions of Theorem 2.7' tagged by the scheme field (rule 3.6): coefficient conditions, eta''(u^n)(f_0,f_0) > 0 (data_condition), dt sufficiently small (cfl_some). They stand before the first predicate and cover all claims. 'suppose that the given RK method is p-th order accurate' read as a premise of the enumerated claims 1 and 2."
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:12",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "relaxation_runge_kutta",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "ode",
+      "dimension": "not_applicable"
+     },
+     "property": "other:has a positive root γn = 1 + O(∆t^{p−1})",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "universal",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "data_condition",
+      "parameter_range",
+      "premise:order_of_accuracy",
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    },
+    {
+     "scope": "class",
+     "class_family": "relaxation_runge_kutta",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "ode",
+      "dimension": "not_applicable"
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": "p-1",
+      "bound": "at_least",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "universal",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "data_condition",
+      "parameter_range",
+      "premise:order_of_accuracy",
+      "unstated:smoothness"
+     ],
+     "alternative": [
+      {
+       "tie": "T1"
+      }
+     ],
+     "sub_checks": []
+    },
+    {
+     "scope": "class",
+     "class_family": "relaxation_runge_kutta",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "ode",
+      "dimension": "not_applicable"
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": "p",
+      "bound": "at_least",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "universal",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "data_condition",
+      "parameter_range",
+      "premise:order_of_accuracy",
+      "unstated:smoothness"
+     ],
+     "alternative": [
+      {
+       "tie": "T1"
+      }
+     ],
+     "sub_checks": []
+    }
+   ],
+   "note": "'p-th order accurate with p >= 2' -> premise:order_of_accuracy, parameter_range; the condition on <eta'(u^{n+1}), ...> = B dt + O(dt^2), B != 0 -> data_condition. All conditions stand before the first predicate."
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:13",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "runge_kutta",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "ode",
+      "dimension": "not_applicable"
+     },
+     "property": "other:preserve the correct time evolution of an arbitrary functional",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    },
+    {
+     "scope": "class",
+     "class_family": "runge_kutta",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "ode",
+      "dimension": "not_applicable"
+     },
+     "property": "other:linear covariance",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "other:linear covariance ... of the original method",
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    },
+    {
+     "scope": "class",
+     "class_family": "runge_kutta",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "ode",
+      "dimension": "not_applicable"
+     },
+     "property": "stability",
+     "property_params": {
+      "sense": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "premise:stability",
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "Construction verb 'proposed' but universal word 'any Runge-Kutta method': universal, no T5; family from the sentence alone (runge_kutta). 'without sacrificing linear covariance ... or stability properties of the original method' read as: kept when the original has them. Dropped: 'accuracy' with no order (rule 5.6/N5); 'demonstrated'."
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:14",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "relaxation_runge_kutta",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "ode",
+      "dimension": "not_applicable"
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "existential",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "other:In the case of convex functionals",
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "'the possibility to add entropy dissipation by the time integration scheme' -> there is a (relaxation) time integration scheme that dissipates entropy; 'the time integration scheme' resolved by the scheme field (relaxation update). 'additional insights' (N1) dropped."
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:15",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "relaxation_runge_kutta",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "other:computational fluid dynamics",
+      "dimension": "unspecified"
+     },
+     "property": "conservation",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "universal",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "mesh_condition",
+      "premise:entropy_stability"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    },
+    {
+     "scope": "class",
+     "class_family": "relaxation_runge_kutta",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "other:computational fluid dynamics",
+      "dimension": "unspecified"
+     },
+     "property": "entropy_conservation",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "universal_range",
+      "params": "universal",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound",
+      "mesh_condition",
+      "premise:entropy_conservation"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    },
+    {
+     "scope": "class",
+     "class_family": "relaxation_runge_kutta",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "other:computational fluid dynamics",
+      "dimension": "unspecified"
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "universal_range",
+      "params": "universal",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound",
+      "mesh_condition",
+      "premise:entropy_stability"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    },
+    {
+     "scope": "class",
+     "class_family": "relaxation_runge_kutta",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "other:computational fluid dynamics",
+      "dimension": "unspecified"
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": "arbitrary",
+      "bound": "at_least",
+      "in": "combined",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "universal",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "mesh_condition",
+      "premise:entropy_stability",
+      "unstated:smoothness"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "'The new approach ... yields' (generic, rule 1.7) -> universal. 'combined with an appropriate entropy-conservative/entropy-stable semi-discretization on unstructured grids' -> premise on the named component, mesh_condition. Bullet 2 split into EC and ES claims, each with its own premise and dt = O(dx) (cfl_bound). 'Explicit' word -> time explicit. Dropped: 'Explicit, except for the solution of a scalar algebraic equation' (N4) and 'the first' (N1). 'Arbitrarily high-order' -> params universal for the subject."
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:01",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "general_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "scalar_conservation_law",
+      "dimension": "unspecified",
+      "points": 5
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": 2,
+      "bound": "at_least",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "existential",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:smoothness"
+     ],
+     "alternative": [
+      {
+       "tie": "T1"
+      },
+      {
+       "tie": "T5"
+      }
+     ],
+     "sub_checks": []
+    },
+    {
+     "scope": "class",
+     "class_family": "general_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "scalar_conservation_law",
+      "dimension": "unspecified",
+      "points": 5
+     },
+     "property": "tvd",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "existential",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [],
+     "alternative": [
+      {
+       "tie": "T5"
+      }
+     ],
+     "sub_checks": []
+    }
+   ],
+   "note": "Construction sentence ('A systematic procedure for constructing ... is presented'), no universal word: existential, T5; family and class_params from the sentence ('semidiscrete', 'five point band width', 'scalar conservation laws'). 'variation diminishing' -> tvd."
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:02",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "existential",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [],
+     "alternative": [
+      {
+       "tie": "T5"
+      }
+     ],
+     "sub_checks": []
+    }
+   ],
+   "note": "'are constructed' (passive construction verb), no universal word: existential, T5. 'These schemes' resolved by the scheme field (ACR version of the TVD scheme, flux differences, semi-discrete scheme (4.12)). 'a single discrete entropy inequality' -> entropy_stability."
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:03",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "convergence",
+     "property_params": {
+      "limit": "entropy_solution"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "context_hypotheses",
+      "flux_condition"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "'Thus' read as a context marker like 'Hence'/'Consequently' -> context_hypotheses, no flags. 'in the convex flux case' -> flux_condition. 'the unique physically correct solution' -> entropy_solution. Scheme via pointer to item :02 (Lipschitz ACR coefficients: free element (c))."
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:04",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "general_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "hyperbolic_system",
+      "dimension": "unspecified"
+     },
+     "property": "limit_entropy_solution",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "other:under some minor technical hypotheses",
+      "unstated:cfl",
+      "unstated:conservation_form",
+      "unstated:consistency"
+     ],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": []
+    }
+   ],
+   "note": "Kept: 'limit solutions satisfy an entropy inequality' (property of limits -> limit_entropy_solution). Dropped: 'we formally use this construction to extend the first author's first order accurate scheme' (N4). No free element quotable and no update printed (displays illegible): class with T3."
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:05",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "incremental_form_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "maximum_principle",
+     "property_params": {
+      "bounds": "global"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "Scheme field: incremental form du_j/dt = C Delta_+ u - D Delta_- u with free C, D >= 0 (free element (c)). m <= u_j(t) <= M with m, M the min and max of the initial data -> global bounds. 'Let max ... = M' is a definition, not a condition."
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:06",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "incremental_form_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "scalar_conservation_law",
+      "dimension": 1
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": 1,
+      "bound": "at_most",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "critical_points"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:smoothness"
+     ],
+     "alternative": [
+      {
+       "tie": "unlisted",
+       "changes": {
+        "class_params.problem": "hyperbolic_system"
+       }
+      }
+     ],
+     "sub_checks": []
+    }
+   ],
+   "note": "'at most first accurate' -> at_most, no tie. 'at nonsonic critical points' -> region critical_points. Scheme field prints u_t + f(u)_x = 0 (bare) -> scalar + tie, dimension 1."
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:07",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "limited_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "unspecified",
+      "dimension": "unspecified",
+      "limiter": "flux"
+     },
+     "property": "convergence",
+     "property_params": {
+      "limit": "weak_solution"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "data_condition",
+      "unstated:conservation_form",
+      "unstated:consistency"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "Scheme field: semi-discrete TVD scheme with five-point flux built from a free E flux h and a limiter psi satisfying (3.8) (free element (c)). u_0 in L1, Linf, BV -> data_condition. A converging subsequence to a weak solution -> convergence, limit weak_solution."
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:08",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "limited_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified",
+      "limiter": "flux"
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": 2,
+      "bound": "at_least",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "smooth"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:smoothness"
+     ],
+     "alternative": [
+      {
+       "tie": "T1"
+      }
+     ],
+     "sub_checks": []
+    }
+   ],
+   "note": "'The approximation (3.10)': scheme field gives a five-point flux with limiter psi whose formula is not given (free element (c)). 'except at isolated zeros of h_1(w,w)w_x or h_0(w,w)w_x' (away from extrema) read as region smooth. Flux formula only, no update: time unspecified."
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:09",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "general_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "limit_entropy_solution",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "coefficient_condition",
+      "unstated:conservation_form",
+      "unstated:consistency"
+     ],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": []
+    }
+   ],
+   "note": "'(4.6) and (4.11)' tagged by the hypotheses field ('inequalities on the ACR coefficients') -> coefficient_condition. 'du_j/dt = ...' printed -> semi_discrete. No free element quotable in sentence or scheme field and no update printed: T3."
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:10",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "scalar_conservation_law",
+      "dimension": "unspecified"
+     },
+     "property": "convergence",
+     "property_params": {
+      "limit": "exact_solution"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "data_condition",
+      "flux_condition",
+      "other:inequalities (4.6) and (4.11) are valid",
+      "unstated:consistency"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "'scalar convex conservation law' -> scalar, flux_condition; initial data in BV -> data_condition; (4.6), (4.11) not identified by this item's fields nor the pointed scheme fields -> other:. Scheme via pointers to :02 (flux differences, free ACR coefficients) and :09."
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:11",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "general_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "other:sharp, discrete, shock solutions",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "data_condition",
+      "unstated:cfl"
+     ],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": []
+    },
+    {
+     "scope": "class",
+     "class_family": "general_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "other:sharp, discrete, shock solutions",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "data_condition",
+      "unstated:cfl"
+     ],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": []
+    }
+   ],
+   "note": "Two asserted pairs: existence of a family of discrete shock solutions with 0 < u_0 small enough, and the symmetric statement with -u_L small enough (data_condition each). Scheme (4.12) only by number, no update printed: T3."
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:12",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "limited_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "linear_system",
+      "dimension": "unspecified",
+      "limiter": "flux"
+     },
+     "property": "convergence",
+     "property_params": {
+      "limit": "exact_solution"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "data_condition",
+      "unstated:cfl",
+      "unstated:conservation_form",
+      "unstated:consistency"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "Scheme field: first-order three-point scheme plus 'limited corrections' with no formula (free element (c)). Initial data in L1, Linf, BV -> data_condition. 'the unique solution' -> exact_solution."
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:13",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "general_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "hyperbolic_system",
+      "dimension": "unspecified"
+     },
+     "property": "limit_entropy_solution",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "existential",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "convergence_assumed",
+      "data_condition",
+      "mesh_condition",
+      "unstated:cfl",
+      "unstated:conservation_form",
+      "unstated:consistency"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "'There exists values of alpha' -> existential over the ACR coefficients. (a) small oscillation, (b) degenerate eigenvalues bounded away from zero -> data_condition; 'for Delta small enough' -> mesh_condition; 'bounded a.e. limits' -> convergence_assumed. 'systems' in scheme field -> hyperbolic_system."
+  },
+  {
+   "id": "yee_1989_tvd_tm:01",
+   "reason": "not-checkable",
+   "note": "'convergence rate ... is in general slower than the inviscid counterpart' (N1 comparative, no measure; also an experimental observation); 'improvement in this area is the current pacing item' (N1)."
+  },
+  {
+   "id": "yee_1989_tvd_tm:02",
+   "reason": "not-checkable",
+   "note": "'converges faster than the loosely coupled method' (N1 comparative); 'no additional constraints are involved' (N4, description of the procedure)."
+  },
+  {
+   "id": "yee_1989_tvd_tm:03",
+   "reason": "not-checkable",
+   "note": "'Preliminary results ... show that ...' (N2, numerical experiments)."
+  },
+  {
+   "id": "yee_1989_tvd_tm:04",
+   "reason": "not-checkable",
+   "note": "'advantages ... remain', 'slightly less dissipation at the discontinuities' (N1 comparative, no measure)."
+  },
+  {
+   "id": "yee_1989_tvd_tm:05",
+   "reason": "not-checkable",
+   "note": "'gives results very similar to' (N1 / N2)."
+  },
+  {
+   "id": "yee_1989_tvd_tm:06",
+   "reason": "not-checkable",
+   "note": "'give better results for contact discontinuities' (N1 / N2)."
+  },
+  {
+   "id": "yee_1989_tvd_tm:07",
+   "reason": "not-checkable",
+   "note": "'have better stability', 'similar shock resolution', 'require less CPU time', 'less sensitive' (N1 comparatives with no stated measure)."
+  },
+  {
+   "id": "yee_1989_tvd_tm:08",
+   "reason": "not-checkable",
+   "note": "'is the most accurate among (4.33c)-(4.33e)' (N1 comparative, no measure; experimental)."
+  },
+  {
+   "id": "yee_1989_tvd_tm:09",
+   "reason": "not-checkable",
+   "note": "'very similar', 'very accurate results', 'too compressive, causing slight oscillations' (N1 / N2)."
+  },
+  {
+   "id": "yee_1989_tvd_tm:10",
+   "reason": "not-checkable",
+   "note": "'only limiters (4.34c) and (4.34e) were studied' (N4/N2); 'produces better shock resolution than' (N1)."
+  },
+  {
+   "id": "perthame_shu_1993_positivity:01",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "cell_average_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "euler",
+      "dimension": 1
+     },
+     "property": "positivity",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "premise:positivity",
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "'A general framework ... shows the positivity of density and pressure whenever the ... first order building block ... and the reconstruction are both positivity preserving' -> premise:positivity on named components. Reconstruction left free (ENO or DG offered as alternatives, not a mark): cell_average_scheme. 'one dimensional' -> dimension 1; scheme field '1D Euler' -> euler."
+  },
+  {
+   "id": "perthame_shu_1993_positivity:02",
+   "reason": "not-checkable",
+   "note": "'Appropriate limitation to achieve high order positivity preserving reconstruction is described': the only predicate is 'is described' (N4, what the limitation is meant for); 'high order' alone (N5)."
+  },
+  {
+   "id": "perthame_shu_1993_positivity:03",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "cell_average_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "euler",
+      "dimension": 1
+     },
+     "property": "positivity",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "universal_range",
+      "params": "none",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound",
+      "data_condition",
+      "premise:positivity"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "Assumption 1 (scheme field via pointer to :01: first-order scheme keeps rho, p > 0) and positive reconstructed nodal values -> premise:positivity. Printed CFL bound -> cfl_bound. '0 < alpha <= 1 sufficiently small such that V_j has positive density and pressure' -> part of the CFL bound plus a condition on the current state (data_condition)."
+  },
+  {
+   "id": "perthame_shu_1993_positivity:04",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "polynomial_limiter",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "conservation",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "existential",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [],
+     "alternative": [],
+     "sub_checks": []
+    },
+    {
+     "scope": "class",
+     "class_family": "polynomial_limiter",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "positivity",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "existential",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "'we can always perform a limitation of their coefficients so that' -> existential limiter. (i) means preserved -> conservation; (ii) positive density and pressure at nodes -> positivity."
+  },
+  {
+   "id": "perthame_shu_1993_positivity:05",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "euler",
+      "dimension": 2
+     },
+     "property": "positivity",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "universal_range",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound",
+      "premise:consistency",
+      "premise:positivity"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "Scheme (3.4) printed with free flux h (free element (c)). (3.5) conservativity is expressed by the family; (3.6) consistency -> premise:consistency; Assumption 1 -> premise:positivity; CFL (3.8) printed -> cfl_bound. '2D Euler' in scheme field."
+  },
+  {
+   "id": "perthame_shu_1993_positivity:06",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "cell_average_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "positivity",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "universal_range",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound",
+      "coefficient_condition",
+      "premise:positivity"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "Scheme (4.1) with free second-order edge values (free element (c)). Assumption 1 -> premise:positivity; (4.2) conservative edge values (scheme field) -> coefficient_condition; CFL (4.4) -> cfl_bound."
+  },
+  {
+   "id": "perthame_shu_1993_positivity:07",
+   "reason": "not-checkable",
+   "note": "'A general framework is established to obtain positivity preserving first and higher order schemes' -> N4 (what the framework is meant for; 'established' is not a construction verb of rule 1.7), 'higher order' N5."
+  },
+  {
+   "id": "shu_am257_notes:01",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "scalar_conservation_law",
+      "dimension": "unspecified"
+     },
+     "property": "limit_weak_solution",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "convergence_assumed",
+      "unstated:cfl",
+      "unstated:consistency"
+     ],
+     "alternative": [
+      {
+       "tie": "unlisted",
+       "changes": {
+        "class_params.problem": "hyperbolic_system"
+       }
+      }
+     ],
+     "sub_checks": []
+    }
+   ],
+   "note": "'a conservative scheme' generic. 'If the solution converges boundedly a.e.' -> convergence_assumed. 'the conservation law' bare -> scalar + tie. Consistency is only in the scheme field -> flagged."
+  },
+  {
+   "id": "shu_am257_notes:02",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "stated_formula",
+     "property_params": {
+      "relation": "inequality"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "premise:monotone"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    },
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "maximum_principle",
+     "property_params": {
+      "bounds": "stencil"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "premise:monotone",
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    },
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "other:L^1-contraction",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "premise:monotone",
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    },
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "tvd",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "premise:monotone",
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "Four listed properties of monotone schemes (premise:monotone). 1. u <= v implies G(u) <= G(v): display with no row word -> stated_formula. 2. Local maximum principle over the stencil. 3. L1-contraction (named, no row) -> other:. 4. TVD. 'Good properties' (N1) ignored."
+  },
+  {
+   "id": "shu_am257_notes:03",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "premise:monotone",
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "'monotone schemes' generic, premise:monotone; 'satisfy all entropy conditions' -> entropy_stability."
+  },
+  {
+   "id": "shu_am257_notes:04",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": 1,
+      "bound": "at_most",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "premise:monotone",
+      "unstated:smoothness"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "'at most first-order' -> at_most, no tie. Conservation form from scheme field -> conservative_scheme."
+  },
+  {
+   "id": "shu_am257_notes:05",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "general_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "monotonicity_preserving",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "premise:tvd",
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "'A TVD scheme' generic, premise:tvd; no structure stated -> general_scheme; no update printed -> time unspecified."
+  },
+  {
+   "id": "shu_am257_notes:06",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "linear_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "linear_advection",
+      "dimension": 1
+     },
+     "property": "monotone",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "premise:monotonicity_preserving",
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "'For linear schemes, monotonicity-preserving => monotone': property monotone, premise:monotonicity_preserving. Scheme field: u_t + u_x = 0 and update u^{n+1} = sum c_l u^n."
+  },
+  {
+   "id": "shu_am257_notes:07",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "linear_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "linear_advection",
+      "dimension": 1
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": 1,
+      "bound": "at_most",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "premise:monotonicity_preserving",
+      "unstated:smoothness"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    },
+    {
+     "scope": "class",
+     "class_family": "linear_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "linear_advection",
+      "dimension": 1
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": 1,
+      "bound": "at_most",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "premise:tvd",
+      "unstated:smoothness"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "Two conjoined subjects (monotonicity-preserving linear schemes, TVD linear schemes), one claim each with its own premise."
+  },
+  {
+   "id": "shu_am257_notes:08",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "linear_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "linear_advection",
+      "dimension": 1
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": 1,
+      "bound": "at_most",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "premise:monotone",
+      "unstated:smoothness"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "'A linear monotone (TVD) scheme': premise:monotone; the parenthetical '(TVD)' read as an equivalent name for linear schemes, not a second premise."
+  },
+  {
+   "id": "shu_am257_notes:09",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "incremental_form_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "tvd",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "universal_range",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound",
+      "coefficient_condition"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "Harten's lemma: 'a scheme' generic in incremental form. C, D >= 0 -> coefficient_condition; 1 - lambda(C + D) >= 0 with lambda = dt/dx printed -> cfl_bound."
+  },
+  {
+   "id": "shu_am257_notes:10",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "scalar_conservation_law",
+      "dimension": 1
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": 1,
+      "bound": "at_most",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "critical_points"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "premise:tvd",
+      "smooth_solution"
+     ],
+     "alternative": [
+      {
+       "tie": "unlisted",
+       "changes": {
+        "class_params.problem": "hyperbolic_system"
+       }
+      }
+     ],
+     "sub_checks": []
+    }
+   ],
+   "note": "'near smooth extrema' -> region critical_points and smooth_solution. Scheme field: conservative schemes for u_t + f(u)_x = 0 (bare) -> scalar + tie, dimension 1; no update printed."
+  },
+  {
+   "id": "shu_am257_notes:11",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "scalar_conservation_law",
+      "dimension": 2
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": 1,
+      "bound": "at_most",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "premise:tvd",
+      "unstated:smoothness"
+     ],
+     "alternative": [
+      {
+       "tie": "unlisted",
+       "changes": {
+        "class_params.problem": "hyperbolic_system"
+       }
+      }
+     ],
+     "sub_checks": []
+    }
+   ],
+   "note": "'In 2D' -> dimension 2. Scheme field: conservative schemes for u_t + f(u)_x + g(u)_y = 0 (bare) -> scalar + tie."
+  },
+  {
+   "id": "yang_xiong_qiu_xu_2014_mpp_fv:01",
+   "reason": "not-checkable",
+   "note": "The only pair is 'maintains high order accuracy of the original WENO scheme ... without any additional time step restriction': order 'high' with no number is its only content (N5, rule 5.2). 'we provide a general proof' stripped."
+  },
+  {
+   "id": "yang_xiong_qiu_xu_2014_mpp_fv:02",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "limiter_modified_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "other:general nonlinear convection-dominated problems",
+      "dimension": "unspecified",
+      "base": "weno"
+     },
+     "property": "stated_formula",
+     "property_params": {
+      "relation": "asymptotic"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unconditional",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "'the proposed flux limiter introduces up to O(dx^3 + dt^3) modification to the high order temporal integrated flux in the original WENO scheme' -> O(...) size, stated_formula asymptotic. 'without extra time step constraint' -> unconditional. Pointer to item :01 scheme field: (2k+1)-th order WENO (free k), semi-discrete form and RK update both printed; the limiter acts on the RK flux of the update -> explicit."
+  },
+  {
+   "id": "yang_xiong_qiu_xu_2014_mpp_fv:03",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "limiter_modified_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified",
+      "base": "conservative_scheme"
+     },
+     "property": "stated_formula",
+     "property_params": {
+      "relation": "asymptotic"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "universal",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "data_condition",
+      "other:|u_M − (ū_j − λ(f̌_{j+1/2} − ĥ_{j−1/2}))| = O(∆x^{2k+1} + ∆t^p)"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "'to prove (3.7), it suffices to have (3.8)': (3.8) is a condition for the estimate (3.7) (resolved by the scheme field as |H^rk - Htilde^rk| = O(dx^{2k+1} + dt^p)). 'case (b)' and 'if u_M - (...) < 0' -> data_condition. k, p printed -> params universal."
+  },
+  {
+   "id": "yang_xiong_qiu_xu_2014_mpp_fv:04",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "limiter_modified_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "other:pure convection",
+      "dimension": "unspecified",
+      "base": "cell_average_scheme"
+     },
+     "property": "stated_formula",
+     "property_params": {
+      "relation": "asymptotic"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "universal_range",
+      "params": "universal",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound",
+      "coefficient_condition",
+      "flux_condition",
+      "other:|f̌_{j+1/2} − Ĥ^rk_{j+1/2}| = O(∆x^{2k+1} + ∆t^p), ∀j"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "f'(u) > 0 or f'(u) < 0 -> flux_condition; lambda max|f'| <= 1 -> cfl_bound; 'if |fcheck - H^rk| = O(...)' -> other:; 'when hhat is the first order Godunov flux' -> coefficient_condition (choice of the scheme's own flux). k, p printed -> params universal."
+  },
+  {
+   "id": "yang_xiong_qiu_xu_2014_mpp_fv:05",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "limiter_modified_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "other:pure convection problem",
+      "dimension": "unspecified",
+      "base": "cell_average_scheme",
+      "order": 3
+     },
+     "property": "stated_formula",
+     "property_params": {
+      "relation": "asymptotic"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "universal_range",
+      "params": "listed",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound",
+      "parameter_range",
+      "premise:monotone"
+     ],
+     "alternative": [],
+     "sub_checks": []
+    }
+   ],
+   "note": "'a third order (or higher) finite volume RK discretization' -> class, order 3; 'first order monotone flux' -> premise:monotone; 'k = 1, p = 3' -> params listed, parameter_range; CFL 1 - lambda L >= 0 -> cfl_bound. (3.7) resolved by the scheme field as an O(...) estimate."
+  },
+  {
+   "id": "yang_xiong_qiu_xu_2014_mpp_fv:06",
+   "reason": "not-checkable",
+   "note": "'we have successfully generalized the MPP flux limiters to the high order FV RK WENO schemes' describes the construction and predicates no property (N4); 'high order' alone (N5)."
+  },
+  {
+   "id": "yang_xiong_qiu_xu_2014_mpp_fv:07",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "limiter_modified_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "other:pure convection",
+      "dimension": "unspecified",
+      "base": "weno",
+      "order": "high"
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": "high",
+      "bound": "at_least",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "coefficient_condition",
+      "flux_condition",
+      "unstated:smoothness"
+     ],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": []
+    },
+    {
+     "scope": "class",
+     "class_family": "limiter_modified_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "other:pure convection",
+      "dimension": "unspecified",
+      "base": "weno",
+      "order": "high"
+     },
+     "property": "maximum_principle",
+     "property_params": {
+      "bounds": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "coefficient_condition",
+      "flux_condition",
+      "unstated:cfl"
+     ],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": []
+    }
+   ],
+   "note": "'maintains high order accuracy and MPP property' -> two claims (high order kept because the MPP claim stands). f'(u) > 0 or f'(u) < 0 -> flux_condition (before both predicates); 'when Godunov type flux is used as the first order flux' -> coefficient_condition (after both). No free element and no update printed in sentence or scheme field: T3. problem from scheme field 'pure convection (3.1)'."
+  },
+  {
+   "id": "yang_xiong_qiu_xu_2014_mpp_fv:08",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "limiter_modified_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified",
+      "base": "cell_average_scheme"
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": 3,
+      "bound": "at_least",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unconditional",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:smoothness"
+     ],
+     "alternative": [
+      {
+       "tie": "T1"
+      }
+     ],
+     "sub_checks": []
+    }
+   ],
+   "note": "'the FV RK schemes with MPP flux limiters preserve up to third order accuracy without addition CFL constraint' -> order 3, cfl unconditional. Dropped: 'we rely on the Taylor expansion around extrema' (N4)."
+  }
+ ],
+ "about": {
+  "lengths": {
+   "jiang_shu_1993_dg_cell_entropy:01": {
+    "id": 33,
+    "sentence": 209,
+    "scheme": 822,
+    "hypotheses": 1147,
+    "location": 14
+   },
+   "jiang_shu_1993_dg_cell_entropy:02": {
+    "id": 33,
+    "sentence": 242,
+    "scheme": 467,
+    "hypotheses": 625,
+    "location": 38
+   },
+   "jiang_shu_1993_dg_cell_entropy:03": {
+    "id": 33,
+    "sentence": 122,
+    "scheme": 580,
+    "hypotheses": 577,
+    "location": 38
+   },
+   "shu_osher_1988_eno2:01": {
+    "id": 22,
+    "sentence": 240,
+    "scheme": 1232,
+    "hypotheses": 791,
+    "location": 26
+   },
+   "shu_osher_1988_eno2:02": {
+    "id": 22,
+    "sentence": 186,
+    "scheme": 677,
+    "hypotheses": 833,
+    "location": 39
+   },
+   "ranocha_etal_2020_rrk_entropy:01": {
+    "id": 32,
+    "sentence": 201,
+    "scheme": 658,
+    "hypotheses": 451,
+    "location": 26
+   },
+   "ranocha_etal_2020_rrk_entropy:02": {
+    "id": 32,
+    "sentence": 151,
+    "scheme": 278,
+    "hypotheses": 490,
+    "location": 26
+   },
+   "ranocha_etal_2020_rrk_entropy:03": {
+    "id": 32,
+    "sentence": 83,
+    "scheme": 358,
+    "hypotheses": 112,
+    "location": 31
+   },
+   "ranocha_etal_2020_rrk_entropy:04": {
+    "id": 32,
+    "sentence": 89,
+    "scheme": 196,
+    "hypotheses": 261,
+    "location": 31
+   },
+   "ranocha_etal_2020_rrk_entropy:05": {
+    "id": 32,
+    "sentence": 193,
+    "scheme": 331,
+    "hypotheses": 294,
+    "location": 19
+   },
+   "ranocha_etal_2020_rrk_entropy:06": {
+    "id": 32,
+    "sentence": 171,
+    "scheme": 84,
+    "hypotheses": 242,
+    "location": 19
+   },
+   "ranocha_etal_2020_rrk_entropy:07": {
+    "id": 32,
+    "sentence": 247,
+    "scheme": 118,
+    "hypotheses": 177,
+    "location": 21
+   },
+   "ranocha_etal_2020_rrk_entropy:08": {
+    "id": 32,
+    "sentence": 290,
+    "scheme": 268,
+    "hypotheses": 115,
+    "location": 67
+   },
+   "ranocha_etal_2020_rrk_entropy:09": {
+    "id": 32,
+    "sentence": 228,
+    "scheme": 78,
+    "hypotheses": 251,
+    "location": 22
+   },
+   "ranocha_etal_2020_rrk_entropy:10": {
+    "id": 32,
+    "sentence": 95,
+    "scheme": 201,
+    "hypotheses": 95,
+    "location": 24
+   },
+   "ranocha_etal_2020_rrk_entropy:11": {
+    "id": 32,
+    "sentence": 388,
+    "scheme": 274,
+    "hypotheses": 294,
+    "location": 22
+   },
+   "ranocha_etal_2020_rrk_entropy:12": {
+    "id": 32,
+    "sentence": 442,
+    "scheme": 283,
+    "hypotheses": 306,
+    "location": 26
+   },
+   "ranocha_etal_2020_rrk_entropy:13": {
+    "id": 32,
+    "sentence": 277,
+    "scheme": 149,
+    "hypotheses": 656,
+    "location": 31
+   },
+   "ranocha_etal_2020_rrk_entropy:14": {
+    "id": 32,
+    "sentence": 147,
+    "scheme": 119,
+    "hypotheses": 165,
+    "location": 31
+   },
+   "ranocha_etal_2020_rrk_entropy:15": {
+    "id": 32,
+    "sentence": 441,
+    "scheme": 334,
+    "hypotheses": 400,
+    "location": 67
+   },
+   "osher_chakravarthy_1983_entropy:01": {
+    "id": 34,
+    "sentence": 180,
+    "scheme": 1131,
+    "hypotheses": 791,
+    "location": 26
+   },
+   "osher_chakravarthy_1983_entropy:02": {
+    "id": 34,
+    "sentence": 83,
+    "scheme": 403,
+    "hypotheses": 368,
+    "location": 26
+   },
+   "osher_chakravarthy_1983_entropy:03": {
+    "id": 34,
+    "sentence": 94,
+    "scheme": 163,
+    "hypotheses": 394,
+    "location": 26
+   },
+   "osher_chakravarthy_1983_entropy:04": {
+    "id": 34,
+    "sentence": 237,
+    "scheme": 364,
+    "hypotheses": 440,
+    "location": 26
+   },
+   "osher_chakravarthy_1983_entropy:05": {
+    "id": 34,
+    "sentence": 79,
+    "scheme": 318,
+    "hypotheses": 226,
+    "location": 74
+   },
+   "osher_chakravarthy_1983_entropy:06": {
+    "id": 34,
+    "sentence": 125,
+    "scheme": 243,
+    "hypotheses": 227,
+    "location": 20
+   },
+   "osher_chakravarthy_1983_entropy:07": {
+    "id": 34,
+    "sentence": 236,
+    "scheme": 326,
+    "hypotheses": 356,
+    "location": 23
+   },
+   "osher_chakravarthy_1983_entropy:08": {
+    "id": 34,
+    "sentence": 106,
+    "scheme": 296,
+    "hypotheses": 300,
+    "location": 23
+   },
+   "osher_chakravarthy_1983_entropy:09": {
+    "id": 34,
+    "sentence": 251,
+    "scheme": 253,
+    "hypotheses": 187,
+    "location": 20
+   },
+   "osher_chakravarthy_1983_entropy:10": {
+    "id": 34,
+    "sentence": 222,
+    "scheme": 67,
+    "hypotheses": 290,
+    "location": 36
+   },
+   "osher_chakravarthy_1983_entropy:11": {
+    "id": 34,
+    "sentence": 234,
+    "scheme": 193,
+    "hypotheses": 344,
+    "location": 21
+   },
+   "osher_chakravarthy_1983_entropy:12": {
+    "id": 34,
+    "sentence": 187,
+    "scheme": 417,
+    "hypotheses": 316,
+    "location": 22
+   },
+   "osher_chakravarthy_1983_entropy:13": {
+    "id": 34,
+    "sentence": 378,
+    "scheme": 387,
+    "hypotheses": 343,
+    "location": 59
+   },
+   "yee_1989_tvd_tm:01": {
+    "id": 18,
+    "sentence": 186,
+    "scheme": 346,
+    "hypotheses": 210,
+    "location": 54
+   },
+   "yee_1989_tvd_tm:02": {
+    "id": 18,
+    "sentence": 162,
+    "scheme": 185,
+    "hypotheses": 156,
+    "location": 54
+   },
+   "yee_1989_tvd_tm:03": {
+    "id": 18,
+    "sentence": 237,
+    "scheme": 188,
+    "hypotheses": 139,
+    "location": 42
+   },
+   "yee_1989_tvd_tm:04": {
+    "id": 18,
+    "sentence": 246,
+    "scheme": 224,
+    "hypotheses": 105,
+    "location": 42
+   },
+   "yee_1989_tvd_tm:05": {
+    "id": 18,
+    "sentence": 152,
+    "scheme": 300,
+    "hypotheses": 77,
+    "location": 54
+   },
+   "yee_1989_tvd_tm:06": {
+    "id": 18,
+    "sentence": 67,
+    "scheme": 402,
+    "hypotheses": 120,
+    "location": 54
+   },
+   "yee_1989_tvd_tm:07": {
+    "id": 18,
+    "sentence": 238,
+    "scheme": 469,
+    "hypotheses": 95,
+    "location": 54
+   },
+   "yee_1989_tvd_tm:08": {
+    "id": 18,
+    "sentence": 127,
+    "scheme": 211,
+    "hypotheses": 112,
+    "location": 55
+   },
+   "yee_1989_tvd_tm:09": {
+    "id": 18,
+    "sentence": 264,
+    "scheme": 273,
+    "hypotheses": 79,
+    "location": 55
+   },
+   "yee_1989_tvd_tm:10": {
+    "id": 18,
+    "sentence": 163,
+    "scheme": 232,
+    "hypotheses": 95,
+    "location": 58
+   },
+   "perthame_shu_1993_positivity:01": {
+    "id": 31,
+    "sentence": 256,
+    "scheme": 852,
+    "hypotheses": 670,
+    "location": 26
+   },
+   "perthame_shu_1993_positivity:02": {
+    "id": 31,
+    "sentence": 95,
+    "scheme": 649,
+    "hypotheses": 409,
+    "location": 26
+   },
+   "perthame_shu_1993_positivity:03": {
+    "id": 31,
+    "sentence": 390,
+    "scheme": 421,
+    "hypotheses": 320,
+    "location": 17
+   },
+   "perthame_shu_1993_positivity:04": {
+    "id": 31,
+    "sentence": 237,
+    "scheme": 373,
+    "hypotheses": 162,
+    "location": 21
+   },
+   "perthame_shu_1993_positivity:05": {
+    "id": 31,
+    "sentence": 237,
+    "scheme": 602,
+    "hypotheses": 202,
+    "location": 17
+   },
+   "perthame_shu_1993_positivity:06": {
+    "id": 31,
+    "sentence": 171,
+    "scheme": 584,
+    "hypotheses": 396,
+    "location": 17
+   },
+   "perthame_shu_1993_positivity:07": {
+    "id": 31,
+    "sentence": 131,
+    "scheme": 220,
+    "hypotheses": 445,
+    "location": 30
+   },
+   "shu_am257_notes:01": {
+    "id": 18,
+    "sentence": 162,
+    "scheme": 210,
+    "hypotheses": 211,
+    "location": 49
+   },
+   "shu_am257_notes:02": {
+    "id": 18,
+    "sentence": 393,
+    "scheme": 449,
+    "hypotheses": 221,
+    "location": 24
+   },
+   "shu_am257_notes:03": {
+    "id": 18,
+    "sentence": 61,
+    "scheme": 327,
+    "hypotheses": 86,
+    "location": 25
+   },
+   "shu_am257_notes:04": {
+    "id": 18,
+    "sentence": 50,
+    "scheme": 126,
+    "hypotheses": 136,
+    "location": 35
+   },
+   "shu_am257_notes:05": {
+    "id": 18,
+    "sentence": 40,
+    "scheme": 161,
+    "hypotheses": 127,
+    "location": 25
+   },
+   "shu_am257_notes:06": {
+    "id": 18,
+    "sentence": 55,
+    "scheme": 259,
+    "hypotheses": 128,
+    "location": 25
+   },
+   "shu_am257_notes:07": {
+    "id": 18,
+    "sentence": 93,
+    "scheme": 235,
+    "hypotheses": 72,
+    "location": 27
+   },
+   "shu_am257_notes:08": {
+    "id": 18,
+    "sentence": 63,
+    "scheme": 288,
+    "hypotheses": 104,
+    "location": 35
+   },
+   "shu_am257_notes:09": {
+    "id": 18,
+    "sentence": 183,
+    "scheme": 222,
+    "hypotheses": 87,
+    "location": 34
+   },
+   "shu_am257_notes:10": {
+    "id": 18,
+    "sentence": 65,
+    "scheme": 213,
+    "hypotheses": 137,
+    "location": 35
+   },
+   "shu_am257_notes:11": {
+    "id": 18,
+    "sentence": 52,
+    "scheme": 226,
+    "hypotheses": 110,
+    "location": 45
+   },
+   "yang_xiong_qiu_xu_2014_mpp_fv:01": {
+    "id": 32,
+    "sentence": 258,
+    "scheme": 914,
+    "hypotheses": 579,
+    "location": 26
+   },
+   "yang_xiong_qiu_xu_2014_mpp_fv:02": {
+    "id": 32,
+    "sentence": 244,
+    "scheme": 366,
+    "hypotheses": 631,
+    "location": 26
+   },
+   "yang_xiong_qiu_xu_2014_mpp_fv:03": {
+    "id": 32,
+    "sentence": 249,
+    "scheme": 524,
+    "hypotheses": 254,
+    "location": 17
+   },
+   "yang_xiong_qiu_xu_2014_mpp_fv:04": {
+    "id": 32,
+    "sentence": 321,
+    "scheme": 211,
+    "hypotheses": 382,
+    "location": 19
+   },
+   "yang_xiong_qiu_xu_2014_mpp_fv:05": {
+    "id": 32,
+    "sentence": 253,
+    "scheme": 266,
+    "hypotheses": 466,
+    "location": 19
+   },
+   "yang_xiong_qiu_xu_2014_mpp_fv:06": {
+    "id": 32,
+    "sentence": 145,
+    "scheme": 375,
+    "hypotheses": 409,
+    "location": 30
+   },
+   "yang_xiong_qiu_xu_2014_mpp_fv:07": {
+    "id": 32,
+    "sentence": 314,
+    "scheme": 106,
+    "hypotheses": 431,
+    "location": 30
+   },
+   "yang_xiong_qiu_xu_2014_mpp_fv:08": {
+    "id": 32,
+    "sentence": 193,
+    "scheme": 127,
+    "hypotheses": 320,
+    "location": 57
+   }
+  },
+  "gaps": [
+   "jiang_shu_1993_dg_cell_entropy:01 (rule 2.11): 'scalar' and 'one dimensional' are printed only for the convergence case; the policy does not say whether such words fix problem/dimension for every claim of the sentence. Applied them to the convergence claim only.",
+   "jiang_shu_1993_dg_cell_entropy:03 (rules 1.7, 2.3, 2.8): 'can be designed' read as a passive construction verb (T5); rule 2.8 (limiter applied to DG -> limiter_modified_scheme) and the 'noun the property is predicated of' rule (Limiters -> polynomial_limiter) disagree; the construction rule (family from the sentence alone) decided.",
+   "shu_osher_1988_eno2:02 (step 4, N1/N3): 'half as expensive' has a measure but is a cost statement; 'seems always to converge' is a hedge with a quantifier behind it. The policy does not settle either; dropped the first, kept the second.",
+   "ranocha_etal_2020_rrk_entropy:03 (rules 1.8, 5.7): gamma_n is printed but fixed by (2.4), not free; rule 1.8 still gives params universal. 'conservative' selects conservation although the scheme field defines it for a functional.",
+   "ranocha_etal_2020_rrk_entropy:02 (rule 3.1): 'are preserved' implies the base method has the property; premise:ssp added although not printed as a condition.",
+   "ranocha_etal_2020_rrk_entropy:11 (rule 1.9): 'suppose ... p-th order accurate' stands between the root claim and the enumerated order claims; rule 1.9 would attach it to the preceding predicate only, but it is the premise of claims 1 and 2. Attached to claims 1 and 2.",
+   "ranocha_etal_2020_rrk_entropy:15 (section 4.2 problem for families 1-4; rules 1.5/1.8; step 4): 'for computational fluid dynamics' is neither a named PDE nor ode; used other:. The 'entropy-conservative/entropy-stable' premise on the non-entropy bullets recorded as premise:entropy_stability. 'Arbitrarily high-order' sets params universal for the whole subject.",
+   "osher_chakravarthy_1983_entropy:03 (rule 3.2 / 4.4 context_hypotheses): 'Thus' is not among the listed markers but works like 'Hence'; recorded context_hypotheses.",
+   "osher_chakravarthy_1983_entropy:04, :09, :13 (section 4.3): 'limits satisfy an entropy inequality' fits the wording of entropy_stability (earlier row) but the definition of limit_entropy_solution; chose limit_entropy_solution.",
+   "osher_chakravarthy_1983_entropy:08 (rule 5.4; rule 2.3): 'except at isolated zeros of h_1(w,w)w_x ...' is not a listed region phrase; read as region smooth. The subject 'approximation (3.10)' is defined by a numerical flux; chose limited_scheme over numerical_flux.",
+   "osher_chakravarthy_1983_entropy:04, :11, :13 and yang_xiong_qiu_xu_2014_mpp_fv:03 (rule 2.8): no family mark for the ACR scheme or for the base of the limiter; general_scheme / base conservative_scheme chosen.",
+   "shu_am257_notes:07 (step 4): conjoined subjects of the same family with different premises; step 4 splits only subjects of different families. Split into two claims. shu_am257_notes:08: 'monotone (TVD)' recorded with premise:monotone only.",
+   "shu_am257_notes:10 (rule 3.1, rule 5.4): 'near smooth extrema' recorded as region critical_points and smooth_solution.",
+   "perthame_shu_1993_positivity:01, :03, :06 (rule 2.8): the reconstruction is ENO or DG as alternatives; read as cell_average_scheme. :02 and :07 read as N4 ('is described', 'to obtain').",
+   "perthame_shu_1993_positivity:03 (section 4.4): positivity of the reconstructed nodal values recorded as premise:positivity; the auxiliary alpha condition as part of the CFL bound plus data_condition.",
+   "yang_xiong_qiu_xu_2014_mpp_fv:07 (rule 5.7): 'MPP property' prints only the acronym of maximum principle preserving; read as maximum_principle.",
+   "yang_xiong_qiu_xu_2014_mpp_fv:08 (rule 5.3): 'up to third order accuracy' is not in the bound table; recorded at_least with T1.",
+   "yang_xiong_qiu_xu_2014_mpp_fv:01 (rule 5.2, N5): the only pair is 'maintains high order accuracy' with no number: not-checkable."
+  ]
+ }
+}
