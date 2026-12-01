@@ -107,3 +107,18 @@ directory of a set before it is read (the follow-up line of section 11 on the vi
   Until that Lean run lands, the three Lean-store tests (`test_the_store_on_main_is_carried_to_the_code_at_hand`,
   `test_lean_measurement_is_current_and_complete`, `test_lean_measurement_covers_every_meaning_theorem_of_the_registry`)
   are strict xfails on main.
+- 2026-12-01, the real Lean run. Store `papers/scheme-claims/lean_measured_41167ab.json` (key digest
+  `0770f12f172c`), collected and measured at commit `41167ab4b6ac618089fb71981b1c7163c79ff32f` of main (the class
+  kinds and the minmod change that lets expression walks share subtrees are both in it), on lean-build (GCP
+  e2-standard-8, 8 CPUs, 32 GB; Lean 4.30.0-rc1, Mathlib `f369f66ea08e49c46a2fffaceb6699e6bef11555`). `lake build`
+  of PhysVerify, `ClassKinds.lean` and `Harten.lean` included, succeeded. 131 specs, 686 theorems: 686 accepted, 0
+  rejected, 0 error, 0 timeout (no retry was needed). Registry: 19 meaning theorems, 19 accepted on `propext`,
+  `Classical.choice` and `Quot.sound` only, among them `conservation_class`, `godunov_order_barrier` and
+  `local_max_principle_monotone_class`. Its copy carried at the same code, `lean_measured_key_0770f12f172c.json`,
+  has 0 verdict changes, and against the store on main before it no verdict and no label of any of the 131 specs
+  differs. The clause "v4 readers do not start until the real Lean run of ClassKinds.lean and Harten.lean
+  passes" is MET; the run forces no change to any pinned file. The pin amendment of the dated line above is not
+  part of this line and is still owed before any v4 reader starts. It cannot name `41167ab` as `checker_commit`:
+  the runner reads `lean_store` from the checker's own tree (`run_later.at_pin`), and that tree does not have the
+  store. So the amendment is written after this store is on main and names a commit of main that has the store
+  and the key `0770f12f172c`.
