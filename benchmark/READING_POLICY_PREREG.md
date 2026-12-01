@@ -1800,6 +1800,13 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   `printed_rounding` (sentence-level). It is counted neither as a wrong claim of the source nor as a checker
   fault, and it is reported in its own row. A difference larger than that bound is not this label. Exposure:
   before this line, one spec writer of set 4 noted in its own output that a printed coefficient it states with `=`
-  may differ from the computed value below the printed precision; no spec of set 4 has been validated past the
-  parser's answer check (`tools/spec_answer.py`) or run, and no verdict of set 4 has been seen.
+  may differ from the computed value below the printed precision; the specs of set 4 have been through
+  `tools/spec_answer.py` (twice each) and `run_later.py --validate-specs` at the pin (`r1` 5 of 5 `ok`, `r2` 2 of 2
+  `ok`; keys and types only, no check run: `benchmark/later_readings/specs_v4_r1_validation.json`, sha256
+  `f9a3988522f2d7ddc863dd00f524a53e412947e5aa5a484c951508d979215dfb`, and
+  `benchmark/later_readings/specs_v4_r2_validation.json`, sha256
+  `dc1aabbe51481c569bc75f75cae0d6dad03d32b30bd2e9c66c553b58f0692981`); no spec of set 4 has been run and no verdict of
+  set 4 has been seen. The team read that note before writing this line, and the bound was chosen after it; the values
+  the writer reported (a computed value of about 1.50818 against a printed 1.508) lie within the bound, so this line
+  decides how that row is labelled whatever its verdict.
 <!-- later-readings-followup:end -->
