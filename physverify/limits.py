@@ -1,0 +1,112 @@
+"""The checker's size bounds: inputs past them are refused, never left without an answer.
+
+docs/FAULTS.md (2026-11-30, inputs without a verdict; tools/no_answer_sweep.py) found short inputs on which the
+checker computes without a bound of time or size: a decimal literal with a huge exponent, an integer power with a
+huge exponent, an exact expansion that explodes, min/max nested deep, a number too long to print, an overflow of
+the numeric library. The bounds below were fixed by the team, far above anything the repository's own inputs use
+(largest decimal exponent 18, largest integer exponent 4, deepest nesting of abs/min/max/minmod 3).
+
+Each is a POLICY LIMIT OF THE CHECKER, not a mathematical claim about the input: an input past a bound may well
+be meaningful, and the checker says only that it does not compute with it. A refusal is `OutsideBounds`, a
+ValueError (the class of every refusal of the parser), raised where the bound is met; its message names the
+bound, the value met, and where the bound is defined (this module and the constant's name). It is never a
+verdict. This module imports nothing of the package.
+"""
+
+from __future__ import annotations
+
+import re
+from fractions import Fraction
+
+MAX_DECIMAL_EXPONENT = 300        # |e| of a decimal literal 1.5e<e> (the parser, and schemes' params)
+MAX_POWER_EXPONENT = 32           # |k| of an integer power x^k carried out exactly
+MAX_EXPANSION_TERMS = 20_000      # terms of an exact expansion (a product of polynomials)
+MAX_COEFFICIENT_BITS = 20_000     # bits of a numerator or denominator of an exact coefficient
+MAX_PIECEWISE_DEPTH = 8           # nesting of abs, min, max, minmod, counted at parse
+# the language's own limit on printing an integer (sys.get_int_max_str_digits, 4300 by default): a ValueError
+# from it that reaches a caller is turned into a refusal by `printable`
+PRINT_LIMIT_MESSAGE = "Exceeds the limit ("
+
+HERE = "physverify/limits.py"
+
+
+class OutsideBounds(ValueError):
+    """A refusal: the input is outside the checker's bounds. Not a verdict, and not a statement about the
+    input's mathematics."""
+
+
+def refuse(what: str, value, constant: str) -> OutsideBounds:
+    """The refusal for `what` = `value`, past the bound named `constant` of this module."""
+    bound = globals()[constant]
+    return OutsideBounds(f"outside the checker's bounds: {what}, {value}, bound {bound} ({HERE} {constant} = "
+                         f"{bound}; a policy limit of the checker, not a mathematical claim about the input)")
+
+
+_EXP = re.compile(r"[eE]([-+]?)(\d+)$")
+
+
+def decimal_exponent_ok(text: str) -> None:
+    """Refuse a decimal literal whose exponent exceeds MAX_DECIMAL_EXPONENT in size, from its text, before
+    anything converts it (Fraction('1e999999999') computes 10^999999999 exactly)."""
+    m = _EXP.search(text.strip())
+    if not m:
+        return
+    digits = m.group(2).lstrip("0") or "0"
+    if len(digits) > len(str(MAX_DECIMAL_EXPONENT)) or int(digits) > MAX_DECIMAL_EXPONENT:
+        shown = m.group(1) + (digits if len(digits) <= 20 else digits[:20] + "...")
+        raise refuse("the exponent of the decimal literal " + (text if len(text) <= 40 else text[:40] + "..."),
+                     shown, "MAX_DECIMAL_EXPONENT")
+
+
+def fraction(value) -> Fraction:
+    """Fraction(value), with a decimal text first checked against MAX_DECIMAL_EXPONENT."""
+    if isinstance(value, str):
+        decimal_exponent_ok(value)
+    return Fraction(value)
+
+
+def power_ok(k: int, where: str) -> None:
+    if abs(k) > MAX_POWER_EXPONENT:
+        raise refuse(f"the integer exponent of a power ({where})", k, "MAX_POWER_EXPONENT")
+
+
+def terms_ok(n: int, where: str) -> None:
+    if n > MAX_EXPANSION_TERMS:
+        raise refuse(f"the number of terms of an exact expansion ({where})", f"more than {n - 1}", "MAX_EXPANSION_TERMS")
+
+
+def coefficient_ok(c: Fraction, where: str) -> None:
+    bits = max(c.numerator.bit_length(), c.denominator.bit_length())
+    if bits > MAX_COEFFICIENT_BITS:
+        raise refuse(f"the size of an exact coefficient ({where})", f"{bits} bits", "MAX_COEFFICIENT_BITS")
+
+
+def depth_ok(depth: int, name: str) -> None:
+    if depth > MAX_PIECEWISE_DEPTH:
+        raise refuse(f"the nesting depth of abs, min, max and minmod (at {name})", depth, "MAX_PIECEWISE_DEPTH")
+
+
+def printable(x) -> str:
+    """str(x), refusing (not raising the language's ValueError) for a number too long to print."""
+    try:
+        return str(x)
+    except ValueError as ex:
+        if PRINT_LIMIT_MESSAGE not in str(ex):
+            raise
+        raise OutsideBounds(f"outside the checker's bounds: printing a number of more than the language's "
+                            f"{_digits()} digits ({HERE} PRINT_LIMIT_MESSAGE, the language's limit "
+                            "sys.get_int_max_str_digits; a policy limit of the checker, not a mathematical claim "
+                            "about the input)") from None
+
+
+def _digits() -> int:
+    import sys
+    return sys.get_int_max_str_digits()
+
+
+def refuse_unprintable(ex: Exception) -> None:
+    """Re-raise the language's ValueError on printing a long integer as a refusal; anything else unchanged."""
+    if isinstance(ex, ValueError) and not isinstance(ex, OutsideBounds) and PRINT_LIMIT_MESSAGE in str(ex):
+        raise OutsideBounds(f"outside the checker's bounds: printing a number of more than the language's "
+                            f"{_digits()} digits ({HERE} PRINT_LIMIT_MESSAGE; a policy limit of the checker, not a "
+                            "mathematical claim about the input)") from None

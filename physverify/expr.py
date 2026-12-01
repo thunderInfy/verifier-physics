@@ -11,6 +11,8 @@ import re
 from dataclasses import dataclass
 from fractions import Fraction
 
+from . import limits
+
 FUNCS = ("sin", "cos", "exp", "log")
 
 
@@ -49,7 +51,7 @@ def _tokens(s: str) -> list[str]:
 
 class _Parser:
     def __init__(self, s: str):
-        self.t, self.i = _tokens(s), 0
+        self.t, self.i, self.depth = _tokens(s), 0, 0
 
     def peek(self):
         return self.t[self.i] if self.i < len(self.t) else None
@@ -105,10 +107,10 @@ class _Parser:
         if self.peek() == "-":
             self.take()
             neg = True
-        q = Fraction(self.take())
+        q = limits.fraction(self.take())
         if paren and self.peek() == "/":
             self.take()
-            q /= Fraction(self.take())
+            q /= limits.fraction(self.take())
         return -q if neg else q
 
     def atom(self) -> E:
@@ -118,16 +120,19 @@ class _Parser:
             self.take(")")
             return node
         if re.match(r"[\d.]", tok):
-            return lit(Fraction(tok))
+            return lit(limits.fraction(tok))
         if tok == "pi":
             return PI
         if tok in PIECEWISE and self.peek() == "(":
             self.take("(")
+            self.depth += 1
+            limits.depth_ok(self.depth, tok)
             args = [self.expr()]
             while self.peek() == ",":
                 self.take(",")
                 args.append(self.expr())
             self.take(")")
+            self.depth -= 1
             if len(args) != PIECEWISE[tok]:
                 raise ValueError(f"{tok} takes {PIECEWISE[tok]} argument(s), got {len(args)}")
             return piecewise(tok, *args)
@@ -190,7 +195,7 @@ def intern(e: E, table: dict | None = None) -> E:
 def to_str(e: E) -> str:
     k, a = e.kind, e.args
     if k == "var": return e.name
-    if k == "lit": return str(e.q)
+    if k == "lit": return limits.printable(e.q)
     if k == "pi": return "pi"
     if k == "neg": return f"-({to_str(a[0])})"
     if k in ("add", "sub", "mul", "div"):
@@ -279,7 +284,8 @@ def _diff(e: E, x: str) -> E:
 
 def _lean_rat(q: Fraction) -> str:
     q = Fraction(q)
-    return f"({q.numerator} : ℚ)" if q.denominator == 1 else f"(({q.numerator} : ℚ) / {q.denominator})"
+    n, d = limits.printable(q.numerator), limits.printable(q.denominator)
+    return f"({n} : ℚ)" if q.denominator == 1 else f"(({n} : ℚ) / {d})"
 
 
 def to_lean(e: E, index: dict[str, int]) -> str:

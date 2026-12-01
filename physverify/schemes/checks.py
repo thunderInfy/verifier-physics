@@ -22,6 +22,7 @@ from fractions import Fraction
 from itertools import combinations
 from math import comb
 
+from .. import limits
 from ..expr import E, diff, intern, lit, parse, substitute, to_str, var, variables as expr_variables
 from . import poly as P, replay, univariate
 
@@ -70,6 +71,69 @@ def result(check, status, claim, detail="", witness=None, assumptions=()):
 NOT_CONFIRMED = (replay.Failed, replay.OutsideFragment, KeyError, ValueError, TypeError, ZeroDivisionError)
 
 
+ILL_POSED = "ill-posed: "
+
+
+def ill_posed(check, claim, why, witness=None, assumptions=()):
+    """The row of ill-posed input: the claim is about an empty set (a range with lo > hi, a bound of the wrong
+    sign), or its data are not what the claim kind says (an entropy pair that is none). UNKNOWN with the reason
+    and, where there is one, an exact witness: never VERIFIED, never REFUTED, never an exception. The same
+    answer as the `defined` row of `schemes.check` (an expression defined at no state: UNKNOWN, not judged) and
+    as `linear.von_neumann` / `linear._tvd_setup` (an empty CFL range: UNKNOWN); a well-formedness no, in the
+    differential test's words (benchmark/differential/ENCODING.md, section 2). Ill-posed claims are labelled
+    `"true": null` in the claim files: only UNKNOWN is right for them (physverify/claims.py)."""
+    return result(check, UNKNOWN, claim, ILL_POSED + why, witness, assumptions)
+
+
+def empty_range(check, claim, key, lo, hi):
+    """`ill_posed` for a claimed range [lo, hi] with lo > hi (no nu in it)."""
+    return ill_posed(check, claim, f"empty CFL range: claims.{key} = [{lo}, {hi}] has lo > hi, so the claim is "
+                     "about no nu", {"range": [str(lo), str(hi)]})
+
+
+def negative_bound(check, claim, key, c):
+    """`ill_posed` for a claimed bound c < 0 on lam*|.| (no state with lam > 0 meets it)."""
+    return ill_posed(check, claim, f"empty set of states: claims.{key} = {c} < 0, and lam*|x| <= {c} holds for no "
+                     "state", {"bound": str(c)})
+
+
+def no_value(ex) -> bool:
+    """Did a replay fail because the spec's expressions have no value at the witness (a denominator the spec
+    writes vanishes there, e.g. lam = 0 at nu = 0, or a square root is irrational)? Such a point is no state of
+    the claim, so a search moves on to another candidate instead of withdrawing the refutation."""
+    return isinstance(ex, ZeroDivisionError) or (isinstance(ex, replay.Failed) and str(ex).startswith("no value at the point"))
+
+
+def off_denominators(confirm, candidates: list, negative, lo: Fraction, hi: Fraction):
+    """(x, confirm(x)) for the first candidate nu in [lo, hi] that `confirm` (an exact replay) accepts. A
+    candidate where the replay finds no value (`no_value`: a denominator of the spec vanishes there, as lam
+    does at nu = 0) is passed over; the order is the search's own, so a witness that replayed before is the
+    one found now. When all are used up, rational points near each one, inside [lo, hi] and off 0, where
+    `negative` (the search's own test on the normal form) still holds are tried. Any other failed replay ends
+    the search with that failure, as before; if every candidate has no value, the first such failure is
+    raised. The judge stays the replay: nothing here is a verdict."""
+    first = None
+    order = list(candidates)
+    for x in order:
+        try:
+            return x, confirm(x)
+        except NOT_CONFIRMED as ex:
+            if not no_value(ex):
+                raise
+            first = first or ex
+    for x in order:
+        for k in range(1, 41):
+            for y in (x + (hi - lo) / 2 ** k, x - (hi - lo) / 2 ** k):
+                if y == 0 or not lo <= y <= hi or not negative(y):
+                    continue
+                try:
+                    return y, confirm(y)
+                except NOT_CONFIRMED as ex:
+                    if not no_value(ex):
+                        raise
+    raise first
+
+
 def unconfirmed(check, ex, claim, witness=None, assumptions=()):
     """The row of a refutation whose witness replay.py did not confirm: UNKNOWN, never REFUTED."""
     why = ex if isinstance(ex, (replay.Failed, str)) else f"the witness cannot be read ({type(ex).__name__}: {ex})"
@@ -77,7 +141,7 @@ def unconfirmed(check, ex, claim, witness=None, assumptions=()):
 
 
 def _expr(spec: dict, s: str) -> E:
-    return substitute(parse(s), {k: lit(Fraction(v)) for k, v in spec.get("params", {}).items()})
+    return substitute(parse(s), {k: lit(limits.fraction(v)) for k, v in spec.get("params", {}).items()})
 
 
 def pde_flux(spec: dict) -> E:
@@ -277,8 +341,8 @@ def consistency(spec: dict) -> dict:
     except NOT_CONFIRMED as ex:
         return unconfirmed("consistency", ex, claim, wit)
     v = Fuu - fu
-    wit.update(point=_fmt(pt), residual_value=str(v))
-    return result("consistency", REFUTED, claim, f"F(u,u) - f(u) = {v} at {_fmt(pt)}", wit)
+    wit.update(point=_fmt(pt), residual_value=limits.printable(v))
+    return result("consistency", REFUTED, claim, f"F(u,u) - f(u) = {limits.printable(v)} at {_fmt(pt)}", wit)
 
 
 def _completed(pt: dict, *exprs) -> dict:
@@ -442,6 +506,13 @@ def entropy_stability(spec: dict) -> dict:
     claim = ("semi-discrete entropy stability (Tadmor): Q = -(v(uR) - v(uL))*(F(uL, uR) - F*(uL, uR)) >= 0 "
              "for all uL, uR" + (f" with lam*|uL|, lam*|uR| <= {cfl}" if cfl else ""))
     assumptions = [SEMI_DISCRETE] + ([f"lam*|uL|, lam*|uR| <= {cfl} (a CFL-type bound on the states)"] if cfl else [])
+    if cfl is not None:
+        try:
+            c = Fraction(cfl)
+        except (ValueError, ZeroDivisionError, TypeError) as ex:
+            return result("entropy_stability", UNKNOWN, claim, f"claims.entropy_stability.cfl = {cfl!r} is no number ({ex})")
+        if c < 0:
+            return negative_bound("entropy_stability", claim, "entropy_stability.cfl", c)
     try:
         F_e = numerical_flux(spec)
         if F_e is None:
@@ -453,18 +524,18 @@ def entropy_stability(spec: dict) -> dict:
         f, v = P.from_expr(f_e), P.from_expr(diff(eta, "u"))
         compat = P.add(P.from_expr(diff(q, "u")), P.mul(v, P.from_expr(diff(f_e, "u"))), -1)
         if compat:
-            return result("entropy_stability", UNKNOWN, claim, f"q' - eta' f' = {P.show(compat)} != 0: not an entropy pair")
-        if not P.nonneg_by_form(P.from_expr(diff(diff(eta, "u"), "u"))):
-            return result("entropy_stability", UNKNOWN, claim, "eta'' >= 0 not shown by form")
+            return _not_a_pair(claim, eta, q, f_e, compat, assumptions)
+        convex = _convexity(eta)
+        if convex is not True:
+            return _not_convex(claim, eta, convex, assumptions)
         psi = P.add(P.mul(v, f), P.from_expr(q), -1)
         at = lambda p, x: P.subst(p, {"u": P.var(x)})
         jv, jpsi = (P.add(at(p, "uR"), at(p, "uL"), -1) for p in (v, psi))
-        g, h = (P.divide_difference(p, "uL", "uR", 1) for p in (jv, jpsi))
-        if g is None or h is None:
-            return result("entropy_stability", UNKNOWN, claim, "[v] or [psi] is not divisible by uR - uL")
-        Fstar = P.mul(h, P.inverse(g))
         F = P.from_expr(F_e)
-        Q = P.scale(P.mul(jv, P.add(F, Fstar, -1)), -1)
+        # Q = -[v](F - F*) = [psi] - [v] F, as [v] F* = [psi]: Q is formed without the division by [v] (a
+        # polynomial in uL, uR whenever F is), the same expression `_entropy_production` replays and the Lean
+        # statement of a refutation writes (lean_cert.refutation_obligations)
+        Q = P.add(jpsi, P.mul(jv, F), -1)
         cells = sign_cells(F_e)
     except P.Undecided as ex:
         return result("entropy_stability", UNKNOWN, claim, str(ex))
@@ -473,8 +544,8 @@ def entropy_stability(spec: dict) -> dict:
     if any(atoms for _, atoms in cells):
         assumptions.append("|x| = sqrt(x^2) is split into the cases x >= 0 and x <= 0")
     wit = {"entropy_pair": {"eta": to_str(eta), "q": to_str(q), "source": how, "v = eta'": P.show(v),
-                            "psi = v*f - q": P.show(psi), "q' - eta'*f'": "0"},
-           "F_star = [psi]/[v]": P.show(Fstar), "Q": P.show(Q)}
+                            "psi = v*f - q": P.show(psi), "q' - eta'*f'": "0", "eta''": convex_note(eta)},
+           "F_star = [psi]/[v]": _f_star(jv, jpsi), "Q": P.show(Q)}
     cons = _cfl_atoms(spec)
     try:        # divide_difference puts uR = uL + h into Q: a flux with 1/uR is then outside the fragment
         D = P.divide_difference(Q, "uL", "uR", 2)
@@ -482,12 +553,15 @@ def entropy_stability(spec: dict) -> dict:
         if cert:
             wit.update({"D = Q/(uR - uL)^2": P.show(D), "certificate": cert})
             return _entropy_result(VERIFIED, claim, "Q = (uR - uL)^2 * D with D >= 0 (certificate below)", wit, assumptions)
-        rows, failed = [], []
+        rows, failed, near = [], [], []
         for Fc, atoms in cells:
-            Qc = P.scale(P.mul(jv, P.add(Fc, Fstar, -1)), -1)
+            Qc = P.add(jpsi, P.mul(jv, Fc), -1)
             Dc = P.divide_difference(Qc, "uL", "uR", 2)
             target = Dc if Dc is not None else Qc
             c = certify_nonneg(target, atoms + cons)
+            if c is None and (bd := box_decide(target, atoms + cons)):
+                c = bd["certificate"] if bd["nonneg"] else None
+                near += [] if bd["nonneg"] else bd["points"]
             row = {"cell": [_show_atom(a) for a in atoms + cons], "F": P.show(Fc), "Q": P.show(Qc)}
             if Dc is not None:
                 row["D = Q/(uR - uL)^2"] = P.show(Dc)
@@ -502,10 +576,12 @@ def entropy_stability(spec: dict) -> dict:
     if not failed:
         return _entropy_result(VERIFIED, claim, f"Q >= 0 certified on each of {len(rows)} sign cells (they cover the plane)",
                                wit, assumptions)
-    hit = _entropy_producing_point(Q, cons)
+    hit = _entropy_producing_point(Q, cons) or _entropy_point_near(Q, cons, near)
     if hit is None:
         return result("entropy_stability", UNKNOWN, claim,
-                      f"no certificate on sign cells {failed} and no rational point with Q < 0 found", wit, assumptions)
+                      f"no certificate on sign cells {failed} and no rational point with Q < 0 found (searched: the "
+                      "points the exact line decision proposed, a grid of states, random rational states, and states "
+                      "uR = u + h near the diagonal, |h| = 2^-k, k <= 30)", wit, assumptions)
     full, found = hit
     try:
         val = _entropy_production(spec, eta, q, full, cfl)
@@ -513,28 +589,293 @@ def entropy_stability(spec: dict) -> dict:
     except NOT_CONFIRMED as ex:
         return unconfirmed("entropy_stability", ex, claim, wit, assumptions)
     pt = {k: v for k, v in full.items() if k != "lam" or "lam" in P.variables(Q)}
+    jump_v = P.evaluate(jv, pt)
     wit["counterexample"] = {"point": _fmt(pt), "Q": str(val), "F": str(P.evaluate(F, pt)),
-                             "F_star": str(P.evaluate(Fstar, pt)),
+                             "F_star": str(P.evaluate(jpsi, pt) / jump_v) if jump_v else "undefined ([v] = 0 here)",
                              "entropy_production [v]F - [psi]": str(-val)}
     return _entropy_result(REFUTED, claim, f"Q = {val} < 0 at {_fmt(pt)}: this interface produces entropy "
                            f"[v]F - [psi] = {-val} > 0", wit, assumptions)
 
 
+_W = ("uL", "uR")
+
+
+def _scale_states(p: P.Poly) -> P.Poly | None:
+    """lam^k * p(uL/lam, uR/lam) with k the least that leaves no negative power of lam (w = lam*u, written
+    uL, uR again); None if lam is left in it. lam^k > 0, so the sign is kept."""
+    q = P.subst(p, {x: P.mul(P.var(x), P.inverse(P.var("lam"))) for x in _W})
+    k = -min((dict(m).get(("v", "lam"), 0) for m in q), default=0)
+    q = P.mul(q, P.power(P.var("lam"), k))
+    return None if "lam" in P.variables(q) else q
+
+
+def _bidegree(p: P.Poly) -> dict | None:
+    """{(i, j): c} with p = sum c uL^i uR^j, or None if p is not a polynomial in uL, uR alone."""
+    out = {}
+    for m, c in p.items():
+        d = dict(m)
+        if any(a[0] != "v" or a[1] not in _W or k < 0 for a, k in d.items()):
+            return None
+        out[(d.get(("v", "uL"), 0), d.get(("v", "uR"), 0))] = c
+    return out
+
+
+def _region(atoms: list, scaled: bool):
+    """The region {a >= 0} in the coordinates of `box_decide`: (cone, c) with cone a list of (a0, a1),
+    a0*uL + a1*uR >= 0, and |uL|, |uR| <= c (c None: no bound). None if an atom is of another shape, or the
+    bounds are not one c for both coordinates on both sides. Unscaled (the target has no lam), an atom with
+    lam is a CFL bound that every state meets for lam small enough: it is left out, which leaves a superset."""
+    cone, bounds = [], {}
+    for a in atoms:
+        if "lam" in P.variables(a):
+            if not scaled:
+                continue
+            a = _scale_states(a)
+            if a is None:
+                return None
+        b = _bidegree(a)
+        if b is None or any(i + j > 1 for i, j in b):
+            return None
+        c0, cl, cr = b.get((0, 0), Fraction(0)), b.get((1, 0), Fraction(0)), b.get((0, 1), Fraction(0))
+        if not cl and not cr:
+            if c0 < 0:
+                return None
+            continue
+        if not c0:
+            cone.append((cl, cr))
+        elif c0 > 0 and (not cl or not cr):
+            x, k = ("uL", cl) if cl else ("uR", cr)
+            bounds.setdefault((x, k > 0), set()).add(c0 / abs(k))
+        else:
+            return None
+    if not bounds:
+        return cone, None
+    values = {min(v) for v in bounds.values()}
+    if len(bounds) != 4 or len(values) != 1:
+        return None
+    return cone, values.pop()
+
+
+def box_decide(T: P.Poly, atoms: list) -> dict | None:
+    """Decide T >= 0 on the cell {a >= 0 for a in atoms} for every lam > 0, exactly, for T of one shape: in
+    w = lam*u (or u itself when T has no lam), T is a polynomial in uL, uR whose homogeneous parts have degrees
+    m and m + 1 only, the cell is a cone of half-planes through 0 cut by |uL|, |uR| <= c (or by nothing).
+
+    Every point of the plane is x*(1, t) or x*(s, 1) with t, s in [-1, 1], and on that line
+    T = x^m (A(t) + x B(t)): linear in x after the factor x^m. On such a line the box is |x| <= c (as |t| <= 1)
+    and each cone atom fixes the sign of x, or nothing where it vanishes; so T >= 0 on the line iff a few
+    univariate polynomials in t are >= 0 (A, and A + e B at the far end e of each allowed half of the x-range,
+    with the sign of x^m; B's sign for an unbounded half). [-1, 1] is cut where a cone atom changes sign, each
+    piece and each cut point is decided by `univariate.nonneg_on` (square-free decomposition and Sturm). Returns
+    {"nonneg": True, "certificate"} or {"nonneg": False, "point": candidate state (uL, uR, lam)} (the caller
+    replays it), or None when T or the cell has another shape."""
+    scaled = "lam" in P.variables(T)
+    W = _scale_states(T) if scaled else T
+    b = None if W is None else _bidegree(W)
+    if not b:
+        return None
+    degs = sorted({i + j for i, j in b})
+    if len(degs) > 2 or (len(degs) == 2 and degs[1] != degs[0] + 1):
+        return None
+    m = degs[0]
+    reg = _region(atoms, scaled)
+    if reg is None:
+        return None
+    cone, c = reg
+    INF = None
+    checked = []
+    for which in ("t", "s"):                  # direction (1, t) or (s, 1)
+        def coeffs(deg):
+            out = [Fraction(0)] * (deg + 1)
+            for (i, j), v in b.items():
+                if i + j == deg:
+                    out[j if which == "t" else i] += v
+            return out
+        A, B = coeffs(m), (coeffs(m + 1) if len(degs) == 2 else [Fraction(0)])
+        lin = [(a0, a1) if which == "t" else (a1, a0) for a0, a1 in cone]      # atom . direction = p + r*t
+        cuts = sorted({-p / r for p, r in lin if r and -1 < -p / r < 1})
+        pts = [Fraction(-1)] + cuts + [Fraction(1)]
+        pieces = [(x, x) for x in cuts] + list(zip(pts, pts[1:]))
+        for lo, hi in pieces:
+            mid = (lo + hi) / 2
+            signs = {(p + r * mid > 0) - (p + r * mid < 0) for p, r in lin}
+            halves = [h for h in (1, -1) if -h not in signs]           # x >= 0 allowed unless an atom needs x <= 0
+            for h in halves:
+                sgn = 1 if h > 0 or m % 2 == 0 else -1
+                conds = [("A", univariate.trim([sgn * x for x in A]), Fraction(0))]
+                if c is not None:
+                    e = h * c
+                    conds.append((f"A + ({e})*B", univariate.add([sgn * x for x in A], [sgn * e * x for x in B]), e))
+                else:
+                    conds.append(("B" if h > 0 else "-B", univariate.trim([sgn * h * x for x in B]), INF))
+                for name, poly, e in conds:
+                    d = univariate.nonneg_on(poly, lo, hi)
+                    checked.append(f"{which} in [{lo}, {hi}], x {'>=' if h > 0 else '<='} 0: {name} >= 0")
+                    if d["nonneg"]:
+                        continue
+                    t = d["counterexample"]["x"]
+                    xs = [e] if e else [h * (c if c is not None else Fraction(1)) / 2 ** k for k in range(0, 40)]
+                    if e is INF:
+                        xs = [Fraction(h * 2 ** k) for k in range(0, 40)]
+                    d1 = (Fraction(1), t) if which == "t" else (t, Fraction(1))
+                    cands = [{"uL": x * d1[0], "uR": x * d1[1]} for x in xs]
+                    return {"nonneg": False, "points": [{**p, "lam": Fraction(1)} if scaled else p for p in cands],
+                            "scaled": scaled}
+    return {"nonneg": True, "certificate": {
+        "method": "lines through 0: T = x^m (A(t) + x B(t)) on x*(1, t) and x*(s, 1), t, s in [-1, 1]; each "
+                  "condition decided by square-free decomposition and Sturm (univariate.nonneg_on)",
+        "coordinates": "w = lam*u (written uL, uR), T = lam^k * target" if scaled else "uL, uR",
+        "T": P.show(W), "m": m, "box": "none" if c is None else f"|uL|, |uR| <= {c}",
+        "cone": [f"{a0}*uL + {a1}*uR >= 0" for a0, a1 in cone], "conditions": checked}}
+
+
+def certify_box(T: P.Poly, atoms: list) -> dict | None:
+    """The certificate of `box_decide` when it decides T >= 0, else None."""
+    d = box_decide(T, atoms)
+    return d["certificate"] if d and d["nonneg"] else None
+
+
+def _f_star(jv: P.Poly, jpsi: P.Poly) -> str:
+    """The entropy-conservative flux F* = [psi]/[v], shown for information where the normal form can write it
+    ([v]/(uR - uL) a monomial); the check itself works on Q = [psi] - [v] F and never forms F*."""
+    try:
+        g, h = (P.divide_difference(p, "uL", "uR", 1) for p in (jv, jpsi))
+        if g is not None and h is not None:
+            return P.show(P.mul(h, P.inverse(g)))
+    except P.Undecided:
+        pass
+    return "not written: [psi]/[v] is no polynomial here (Q = [psi] - [v] F is used)"
+
+
+def _in_u(p: P.Poly) -> list | None:
+    """[c_0, c_1, ...] with p = sum_j c_j u^j, or None if p is not a polynomial in u alone."""
+    if P.variables(p) - {"u"} or any(a[0] != "v" or k < 0 for m in p for a, k in m):
+        return None
+    c = [Fraction(0)] * (1 + max((k for m in p for _, k in m), default=0))
+    for m, v in p.items():
+        c[m[0][1] if m else 0] += v
+    return c
+
+
+def _convexity(eta: E):
+    """Decide eta'' >= 0 for every real u. True; or ("negative", u, eta''(u)) with eta''(u) < 0 at a rational u
+    (by exact substitution); or ("undecided", why). For eta'' a polynomial in u: every real root lies inside
+    (-B, B), B = 1 + max |c_i / c_n| (Cauchy's bound), so eta'' >= 0 on the line iff it is >= 0 on [-B, B]
+    (`univariate.nonneg_on`, exact) and, which then follows, positive at -B and B."""
+    e2 = P.from_expr(diff(diff(eta, "u"), "u"))
+    if P.nonneg_by_form(e2):
+        return True
+    c = _in_u(e2)
+    if c is None:
+        return ("undecided", f"eta'' = {P.show(e2)} is not a polynomial in u, and not >= 0 by form")
+    c = univariate.trim(c)
+    if not c:
+        return True
+    if len(c) == 1:
+        return True if c[0] >= 0 else ("negative", Fraction(0), c[0])
+    B = 1 + max(abs(x / c[-1]) for x in c[:-1])
+    d = univariate.nonneg_on(c, -B, B)
+    if not d["nonneg"]:
+        x = d["counterexample"]["x"]
+        return ("negative", x, univariate.ev(c, x))
+    assert univariate.ev(c, B) > 0 and univariate.ev(c, -B) > 0, "a root outside Cauchy's bound"
+    return True
+
+
+def convex_note(eta: E) -> str:
+    e2 = P.from_expr(diff(diff(eta, "u"), "u"))
+    return (f"{P.show(e2)} >= 0 " + ("by form" if P.nonneg_by_form(e2) else
+                                     "for every real u (exact: square-free decomposition and Sturm on Cauchy's "
+                                     "root bound)"))
+
+
+def _pair_text(eta: E, q: E) -> str:
+    return f"(eta, q) = ({to_str(eta)}, {to_str(q)})"
+
+
+def _not_a_pair(claim, eta: E, q: E, f_e: E, compat: P.Poly, assumptions) -> dict:
+    """q' != eta' f' as polynomials: ill-posed, with a rational u where they differ, checked by replay.py from
+    the expressions as written. UNKNOWN (no witness) if none is found or the replay does not confirm it."""
+    lhs, rhs = diff(q, "u"), E("mul", (diff(eta, "u"), diff(f_e, "u")))
+    hit = _nonzero_point(compat, ("u",))
+    if hit is not None:
+        pt, _ = hit
+        try:
+            a, b = replay.compare(lhs, "!=", rhs, _completed(pt, lhs, rhs))
+        except NOT_CONFIRMED:
+            hit = None
+    if hit is None:
+        return result("entropy_stability", UNKNOWN, claim,
+                      f"q' - eta' f' = {P.show(compat)} != 0 as a normal form, but no rational u where it is non-zero "
+                      "was confirmed: not an entropy pair as far as we can tell", assumptions=assumptions)
+    return ill_posed("entropy_stability", claim,
+                     f"entropy pair {_pair_text(eta, q)}: q' - eta' f' = {P.show(compat)} != 0; witness "
+                     f"{', '.join(f'{k} = {v}' for k, v in _fmt(pt).items())}: q' = {a}, eta' f' = {b} (exact "
+                     "substitution), so q is no entropy flux for eta: not an entropy pair",
+                     {"entropy_pair": {"eta": to_str(eta), "q": to_str(q), "q' - eta'*f'": P.show(compat)},
+                      "ill_posed": {"point": _fmt(pt), "q'": str(a), "eta'*f'": str(b)}}, assumptions)
+
+
+def _not_convex(claim, eta: E, convex, assumptions) -> dict:
+    """eta'' < 0 somewhere (ill-posed, with the point, checked by replay.py), or not decided (UNKNOWN)."""
+    if convex[0] == "negative":
+        x = convex[1]
+        e2 = diff(diff(eta, "u"), "u")
+        try:
+            val, _ = replay.compare(e2, "<", 0, _completed({"u": x}, e2))
+        except NOT_CONFIRMED as ex:
+            return unconfirmed("entropy_stability", ex, claim, assumptions=assumptions)
+        return ill_posed("entropy_stability", claim,
+                         f"entropy pair: eta = {to_str(eta)} is not convex; witness u = {x}: eta''(u) = {val} "
+                         "< 0 (exact substitution)",
+                         {"entropy_pair": {"eta": to_str(eta)}, "ill_posed": {"point": {"u": str(x)}, "eta''": str(val)}},
+                         assumptions)
+    return result("entropy_stability", UNKNOWN, claim, f"eta'' >= 0 not decided: {convex[1]}", assumptions=assumptions)
+
+
+def _lams(Q: P.Poly) -> list:
+    return [Fraction(1)] if "lam" not in P.variables(Q) else [Fraction(1, 2), Fraction(1), Fraction(1, 4), Fraction(2)]
+
+
+def _negative_q(Q: P.Poly, cons: list, pt: dict):
+    """Q at pt if pt is a state of the claim (lam > 0, the CFL atoms) and Q < 0 there, else None."""
+    if pt["lam"] == 0 or any(P.evaluate(a, pt) < 0 for a in cons):
+        return None
+    try:
+        val = P.evaluate(Q, pt)
+    except ZeroDivisionError:              # the flux divides by 0 at this point: it is no state of the scheme
+        return None
+    return val if val is not None and val < 0 else None
+
+
 def _entropy_producing_point(Q: P.Poly, cons: list):
     """(point with uL, uR, lam; Q there, < 0), or None. A search on the normal form only: entropy_stability
-    hands what it returns to replay.py before it refutes."""
-    lams = [Fraction(1)] if "lam" not in P.variables(Q) else [Fraction(1, 2), Fraction(1), Fraction(1, 4), Fraction(2)]
-    pts = [{"uL": a, "uR": b, "lam": l} for l in lams for a in _VALUES for b in _VALUES]
+    hands what it returns to replay.py before it refutes. A grid of states and random states (the search as it
+    was before 2026-12-01, so the witnesses it found are unchanged; `_entropy_point_near` comes after it)."""
+    pts = [{"uL": a, "uR": b, "lam": l} for l in _lams(Q) for a in _VALUES for b in _VALUES]
     pts += [{**pt, "lam": abs(pt["lam"])} for pt in _points(("uL", "uR", "lam"))]
     for pt in pts:
-        if pt["lam"] == 0 or any(P.evaluate(a, pt) < 0 for a in cons):
-            continue
-        try:
-            val = P.evaluate(Q, pt)
-        except ZeroDivisionError:              # the flux divides by 0 at this point: it is no state of the scheme
-            continue
-        if val is not None and val < 0:
+        if (val := _negative_q(Q, cons, pt)) is not None:
             return pt, val
+    return None
+
+
+def _entropy_point_near(Q: P.Poly, cons: list, near=()):
+    """After `_entropy_producing_point` found nothing: the points `box_decide` proposed (with lam = 1, or, for
+    a point without lam, the largest lam = 2^-j that meets the CFL bound), then the diagonal: Q vanishes on
+    uL = uR, so where it is negative nearby, it is at uR = u + h for h small (h = +-2^-k, k <= 30)."""
+    ok = lambda pt: _negative_q(Q, cons, pt)  # noqa: E731
+    lams = _lams(Q)
+    for pt in (p if "lam" in p else {**p, "lam": Fraction(1, 2 ** j)}
+               for p in near for j in ([0] if "lam" in p else range(41))):
+        if (val := ok(pt)) is not None:
+            return pt, val
+    for l in lams:
+        for u in _VALUES + [Fraction(j, 8) for j in range(-24, 25)]:
+            for k in range(1, 31):
+                for h in (Fraction(1, 2 ** k), -Fraction(1, 2 ** k)):
+                    if (val := ok({"uL": u, "uR": u + h, "lam": l})) is not None:
+                        return {"uL": u, "uR": u + h, "lam": l}, val
     return None
 
 
@@ -625,6 +966,8 @@ def positivity(spec: dict) -> dict:
         return result("positivity", NOT_APPLICABLE, "positivity", "no CFL range claimed")
     lo, hi = (Fraction(x) for x in cfl)
     claim = positivity_claim(lo, hi)
+    if lo > hi:              # the empty-set family (docs/FAULTS.md): ill-posed, never VERIFIED
+        return empty_range("positivity", claim, "positive_cfl", lo, hi)
     try:
         a, coeffs = linear_coefficients(spec)
     except P.Undecided as ex:
@@ -646,19 +989,23 @@ def positivity(spec: dict) -> dict:
         if min(b) >= 0:
             continue
         grid = [lo, hi] + [lo + (hi - lo) * Fraction(j, 64) for j in range(1, 64)]
-        bad = next((x for x in grid if _horner(c, x) < 0), None)
-        if bad is None:
+        bads = [x for x in grid if _horner(c, x) < 0]
+        if not bads:
             # Bernstein on the whole interval cannot certify an interior double root: decide exactly
             d = univariate.nonneg_on(c, lo, hi)
             wit.setdefault("exact_decision", {})[name] = univariate.jsonable(d["certificate"])
             if d["nonneg"]:
                 continue
-            bad = d["counterexample"]["x"]
-        try:
+            bads = [d["counterexample"]["x"]]
+
+        def confirm(bad):
             replay.in_range("nu", bad, lo, hi)
             got = replay.unit_response(intern(update(spec)), OFFSET5[name], bad / replay.speed(pde_flux(spec)))
             replay.agree(f"the coefficient of {name}", _horner(c, bad), got)
             replay.require(f"the coefficient of {name} is negative", got, "<", 0)
+            return got
+        try:
+            bad, got = off_denominators(confirm, bads, lambda x: _horner(c, x) < 0, lo, hi)
         except NOT_CONFIRMED as ex:
             return unconfirmed("positivity", ex, claim, wit)
         wit.update(offending=name, violating_nu=str(bad), value=str(got))
@@ -930,7 +1277,13 @@ def monotonicity(spec: dict) -> dict:
              f"lam*|f'(u)| <= {c}")
     if c is None:
         return result("monotonicity", NOT_APPLICABLE, "monotonicity", "no CFL bound claimed (claims.monotone_cfl)")
-    assumptions = ["lam = dt/dx > 0", f"every state u in the stencil has lam*|f'(u)| <= {c}"]
+    try:
+        bound = Fraction(c)
+    except (ValueError, ZeroDivisionError, TypeError) as ex:
+        return result("monotonicity", UNKNOWN, claim, f"claims.monotone_cfl = {c!r} is no number ({ex})")
+    if bound < 0:            # the empty-set family (docs/FAULTS.md): ill-posed, never VERIFIED
+        return negative_bound("monotonicity", claim, "monotone_cfl", bound)
+    assumptions =["lam = dt/dx > 0", f"every state u in the stencil has lam*|f'(u)| <= {c}"]
     try:
         e = update(spec)
         H = P.from_expr(e)

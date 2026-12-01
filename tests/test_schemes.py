@@ -321,11 +321,14 @@ def test_entropy_stability_is_sufficient_not_necessary(results):
 
 def test_entropy_outside_the_fragment_is_unknown():
     spec = load(S / "burgers-engquist-osher.json")
-    spec["claims"]["entropy_stability"] = {"eta": "u^4/4", "q": "u^5/5"}       # [v]/(uR - uL) not constant
-    assert checks.entropy_stability(spec)["status"] == checks.UNKNOWN
+    # [v]/(uR - uL) not constant: UNKNOWN up to the key-path batch (F* was formed by dividing by it); the check now
+    # works on Q = [psi] - [v] F and Engquist-Osher, an E-flux, is VERIFIED for this convex pair too
+    spec["claims"]["entropy_stability"] = {"eta": "u^4/4", "q": "u^5/5"}
+    assert checks.entropy_stability(spec)["status"] == checks.VERIFIED
     spec["claims"]["entropy_stability"] = {"eta": "u^2/2", "q": "u^3/2"}       # not an entropy pair
     r = checks.entropy_stability(spec)
     assert r["status"] == checks.UNKNOWN and "not an entropy pair" in r["detail"]
+    assert r["detail"].startswith("ill-posed: entropy pair") and r["witness"]["ill_posed"]["point"]
     adv = load(S / "advection-upwind.json")
     adv["claims"]["entropy_stability"] = {}
     assert checks.entropy_stability(adv)["status"] == checks.UNKNOWN            # no default pair for a*u
@@ -841,14 +844,11 @@ def test_ftcs_study_can_miss_the_instability():
     assert v["converges_order_p"] == C.NOT_REFUTED and v["von_neumann_stable_under_cfl"] == C.REFUTED
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "docs/FAULTS.md, 2026-11-30: claims.positive_cfl with lo > hi is not refused and positive_under_cfl can read "
-    "VERIFIED. Not fixed: the code is under physverify/schemes, a key path of the measured Lean store, so the fix "
-    "is scheduled with the next real Lean measurement. Remove this mark in the commit that fixes it."))
 def test_a_positive_cfl_range_with_lo_above_hi_is_not_verified():
     """First-order upwind is positive exactly for nu in [0, 1]. Written with the bounds exchanged, the range is
     empty and the claim says nothing: the checker must not answer VERIFIED. (von_neumann_cfl and tvd_cfl written
-    that way give UNKNOWN, "empty CFL range": the next test.)"""
+    that way give UNKNOWN, "empty CFL range": the next test.) docs/FAULTS.md, 2026-11-30: was VERIFIED; fixed
+    with the key-path batch (`checks.empty_range`: ill-posed, UNKNOWN)."""
     spec = {"name": "upwind, positive_cfl with lo > hi", "pde": {"flux": "a*u"}, "params": {"a": "1"},
             "scheme": {"numerical_flux": "a*uL"}, "named_claims": ["positive_under_cfl"],
             "claims": {"positive_cfl": ["1", "0"]}}
@@ -856,6 +856,7 @@ def test_a_positive_cfl_range_with_lo_above_hi_is_not_verified():
     row = next(r for r in rep["checks"] if r["check"] == "positivity")
     verdict = next(v for v in rep["claims"] if v["claim"] == "positive_under_cfl")
     assert row["status"] != checks.VERIFIED and verdict["verdict"] != C.VERIFIED, (row["status"], verdict["verdict"])
+    assert row["status"] == checks.UNKNOWN and row["detail"].startswith("ill-posed: empty CFL range"), row
 
 
 def test_a_von_neumann_range_with_lo_above_hi_is_unknown():

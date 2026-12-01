@@ -322,12 +322,11 @@ def test_no_expression_written_in_the_repository_is_called_undefined():
     assert n > 10000
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "physverify.expr.parse reads a number with Fraction(token), which computes 10**exponent exactly: a token "
-    "such as 70e7408073140154 gives no answer (not a wrong verdict: no verdict). Found when a receipt sidecar "
-    "whose sha256 starts with those characters made the scan above run without end. Not fixed here."))
 def test_a_number_with_a_huge_exponent_gets_an_answer_from_the_parser():
-    """The parser either reads the string or refuses it, within 5 seconds. Today it does neither."""
+    """The parser either reads the string or refuses it, within 5 seconds. physverify.expr.parse read a number
+    with Fraction(token), which computes 10**exponent exactly: a token such as 70e7408073140154 gave no answer
+    (found when a receipt sidecar whose sha256 starts with those characters made the scan above run without
+    end). Fixed with the key-path batch: the exponent is checked against limits.MAX_DECIMAL_EXPONENT first."""
     import signal
     from physverify.expr import parse
 

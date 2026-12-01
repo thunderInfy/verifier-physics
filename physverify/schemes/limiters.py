@@ -499,6 +499,8 @@ def tvd_harten(spec: dict) -> dict:
     r = _tvd_range(spec)
     if r is None:
         return result("tvd_harten", NOT_APPLICABLE, "TVD", "no CFL range claimed (claims.tvd_cfl)")
+    if r[0] > r[1]:          # the empty-set family (docs/FAULTS.md): ill-posed, never VERIFIED and never raised
+        return checks.empty_range("tvd_harten", tvd_claim(r), "tvd_cfl", *r)
     from . import harten
     out = _tvd_cells(spec, *r)
     try:

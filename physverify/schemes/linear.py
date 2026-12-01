@@ -254,7 +254,7 @@ def von_neumann(spec: dict) -> dict:
     lo, hi = (Fraction(x) for x in r)
     claim = f"von Neumann stable: |g(theta)|^2 <= 1 for every theta and every nu = a*dt/dx in [{lo}, {hi}]"
     if lo > hi:
-        return result("von_neumann", UNKNOWN, claim, "empty CFL range")
+        return checks.empty_range("von_neumann", claim, "von_neumann_cfl", lo, hi)
     got, bad = coefficients(spec, "von_neumann", claim)
     if bad:
         return bad
@@ -280,6 +280,7 @@ def von_neumann(spec: dict) -> dict:
     nus = list(dict.fromkeys([hi, lo, (lo + hi) / 2] + [lo + (hi - lo) * Fraction(t, 32) for t in range(33)]))
     zs = list(dict.fromkeys([Fraction(0), Fraction(1, 2), Fraction(-1, 2)] + [Fraction(t, 16) for t in range(-16, 17)]))
     pts = [(n, z) for n in nus for z in zs] + [((bn[0] + bn[1]) / 2, (bz[0] + bz[1]) / 2) for bn, bz in failing]
+    first = None
     for n, z in pts:
         v = _value(grid, n, z)
         if v < 0:
@@ -287,11 +288,16 @@ def von_neumann(spec: dict) -> dict:
                 replay.in_range("nu", n, lo, hi)
                 replay.agree("|g|^2", 1 - v, _growth(spec, n, z))
             except checks.NOT_CONFIRMED as ex:
+                if checks.no_value(ex):          # a denominator of the spec vanishes here (lam = 0 at nu = 0): next
+                    first = first or ex
+                    continue
                 return checks.unconfirmed("von_neumann", ex, claim, wit, assumptions)
             wit["counterexample"] = {"nu": str(n), "lam": str(n / a), "z = cos(theta)": str(z),
                                      "|g|^2": str(1 - v), "1 - |g|^2": str(v)}
             return result("von_neumann", REFUTED, claim,
                           f"|g|^2 = {1 - v} > 1 at nu = {n} (lam = {n / a}), cos(theta) = {z}", wit, assumptions)
+    if first is not None:
+        return checks.unconfirmed("von_neumann", first, claim, wit, assumptions)
     return result("von_neumann", UNKNOWN, claim,
                   f"no Bernstein certificate within {MAX_BOXES} boxes and no rational point with |g|^2 > 1 found",
                   wit, assumptions)
@@ -445,7 +451,7 @@ def _tvd_setup(spec: dict, check: str, claim_of) -> tuple:
     lo, hi = (Fraction(x) for x in r)
     claim = claim_of(lo, hi)
     if lo > hi:
-        return None, result(check, UNKNOWN, claim, "empty CFL range")
+        return None, checks.empty_range(check, claim, "tvd_cfl", lo, hi)
     got, bad = coefficients(spec, check, claim)
     if bad:
         return None, bad
@@ -476,6 +482,11 @@ def negative_coefficient(c: dict, lo: Fraction, hi: Fraction) -> tuple[dict, tup
         certs[k] = univariate.jsonable(d["certificate"])
         if not d["nonneg"]:
             x = d["counterexample"]["x"]
+            if x == 0 and lo < hi:
+                # nu = 0 is lam = 0, where a flux written with /lam has no value and the replay withdraws the
+                # witness: c_k(0) < 0, so c_k < 0 at rational points near 0 inside the range too; take one
+                x = next(y for k_ in range(1, 200) for y in ((hi - lo) / 2 ** k_, -(hi - lo) / 2 ** k_)
+                         if lo <= y <= hi and checks._horner(cl, y) < 0)
             return certs, (k, x, checks._horner(cl, x))
     return certs, None
 

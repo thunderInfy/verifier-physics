@@ -29,7 +29,13 @@ def check_claim(p: Path):
         c = conserved.load_conserved(spec)
         return c, conserved.judge(c, conserved_planner.propose(c))
     c = load_claim(spec)
-    return c, judge(c, eulerlagrange.propose(c))
+    try:
+        candidates = eulerlagrange.propose(c)
+    except eulerlagrange.Overflowed as ex:          # no candidate: the judge answers UNKNOWN, with the reason
+        res = judge(c, [])
+        res.detail = f"not decided: {ex}"
+        return c, res
+    return c, judge(c, candidates)
 
 
 def wrong(verdict: str, true: bool | None) -> bool:

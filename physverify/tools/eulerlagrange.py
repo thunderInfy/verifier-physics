@@ -20,6 +20,7 @@ from fractions import Fraction
 
 import mpmath as mp
 
+from .. import limits
 from ..derivation import Claim
 from ..expr import E, PI, diff, lit, simplify, to_lean, var
 
@@ -83,7 +84,23 @@ def cert_matrix(c: Claim, els: list[E]) -> list[list[E]] | None:
 # ---------------------------------------------------------------- evaluation
 
 
+class Overflowed(Exception):
+    """The numeric library overflowed in `neval` (exp of a huge number): the search stops, the claim is
+    UNKNOWN with this reason (claims.check_claim). Not a refusal and not a verdict."""
+
+
 def neval(e: E, env: dict) -> mp.mpf:
+    """e in mpmath floats at env. An OverflowError of the library (docs/FAULTS.md, inputs without a verdict,
+    root cause 6) is raised as `Overflowed` with the reason, never as the library's exception."""
+    try:
+        return _neval(e, env)
+    except OverflowError as ex:
+        raise Overflowed(f"the numeric evaluation overflowed (tools.eulerlagrange.neval: OverflowError: "
+                         f"{str(ex)[:120]})") from None
+
+
+def _neval(e: E, env: dict) -> mp.mpf:
+    neval = _neval
     k, a = e.kind, e.args
     if k == "var": return mp.mpf(env[e.name].numerator) / env[e.name].denominator \
         if isinstance(env[e.name], Fraction) else env[e.name]
@@ -114,7 +131,9 @@ def qeval(e: E, env: dict[str, Fraction]) -> Fraction | None:
     if k == "sub": return x - xs[1]
     if k == "mul": return x * xs[1]
     if k == "div": return None if xs[1] == 0 else x / xs[1]
-    if k == "powi": return None if (x == 0 and e.q < 0) else x ** int(e.q)
+    if k == "powi":
+        limits.power_ok(int(e.q), "tools.eulerlagrange.qeval")
+        return None if (x == 0 and e.q < 0) else x ** int(e.q)
     if k == "app" and x == 0: return {"sin": Fraction(0), "cos": Fraction(1), "exp": Fraction(1)}.get(e.name)
     if k == "app" and e.name == "log" and x == 1: return Fraction(0)
     return None

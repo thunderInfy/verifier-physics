@@ -30,6 +30,7 @@ from __future__ import annotations
 
 from fractions import Fraction
 
+from . import limits
 from .expr import E, to_str
 
 Poly = dict          # monomial ((variable, exponent > 0), ...) sorted by variable -> non-zero Fraction
@@ -48,6 +49,8 @@ def _add(a: Poly, b: Poly, s: int = 1) -> Poly:
 
 
 def _mul(a: Poly, b: Poly) -> Poly:
+    """a*b; refused (limits.OutsideBounds) while multiplying past MAX_EXPANSION_TERMS terms or a coefficient
+    of more than MAX_COEFFICIENT_BITS bits."""
     out: Poly = {}
     for m1, c1 in a.items():
         for m2, c2 in b.items():
@@ -55,15 +58,21 @@ def _mul(a: Poly, b: Poly) -> Poly:
             for v, k in m2:
                 e[v] = e.get(v, 0) + k
             m = tuple(sorted(e.items()))
-            c = out.get(m, 0) + c1 * c2
+            p = c1 * c2
+            if max(p.numerator.bit_length(), p.denominator.bit_length()) > limits.MAX_COEFFICIENT_BITS:
+                limits.coefficient_ok(p, "defined._mul")
+            c = out.get(m, 0) + p
             if c:
                 out[m] = c
             else:
                 out.pop(m, None)
+        if len(out) > limits.MAX_EXPANSION_TERMS:
+            limits.terms_ok(len(out), "defined._mul")
     return out
 
 
 def _pow(a: Poly, k: int) -> Poly | None:
+    limits.power_ok(k, "defined._pow")
     out: Poly = {(): Fraction(1)}
     for _ in range(k):
         out = _mul(out, a)

@@ -11,6 +11,7 @@ from __future__ import annotations
 import math
 from fractions import Fraction
 
+from .. import limits
 from ..core import Candidate
 from ..expr import E, to_lean
 from ..lean_terms import index, real
@@ -93,6 +94,7 @@ class _Chain:
                 lo, hi, extra = l1 / h2, h1 / l2, f" {side} {side}"
             return self._emit(f"Bnd.{k} {s1} {s2}{extra} (L := {{L}}) (U := {{U}}) {side} {side}", lo, hi)
         if k == "powi":
+            limits.power_ok(e.q, "tools.algebra")       # before the base: l ** n is exact
             s, l, h = self.node(a[0])
             n = e.q
             if n >= 0:

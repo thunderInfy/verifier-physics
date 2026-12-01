@@ -363,18 +363,20 @@ def test_the_printable_sentences_have_the_numbers_of_the_data_files():
     assert "| **all** | 516" not in md and "440" not in md.split("## Per kind")[0]
 
 
-@pytest.mark.xfail(strict=True, raises=ValueError, reason=(
-    "found by the full run (benchmark/differential/RESULTS_FULL.md, the emptying spellings, 4 cases): with "
-    "tvd_cfl written [hi, lo], hi > lo, on the viscosity-form flux, schemes.check raises ValueError('empty "
-    "interval') from harten.certify -> univariate.nonneg_on instead of answering; reported, not fixed here "
-    "(physverify/ is not changed by this branch)"))
 def test_a_reversed_tvd_cfl_on_a_viscosity_flux_is_answered_not_raised():
+    """Found by the full run (benchmark/differential/RESULTS_FULL.md, the emptying spellings, 4 cases): with
+    tvd_cfl written [hi, lo], hi > lo, on the viscosity-form flux, schemes.check raised ValueError('empty
+    interval') from harten.certify -> univariate.nonneg_on instead of answering (docs/FAULTS.md, 2026-12-01).
+    Fixed with the key-path batch: `limiters.tvd_harten` answers the reversed range as ill-posed first."""
     from physverify import schemes
     spec = {"pde": {"flux": "a*u"}, "params": {"a": "2", "q": "1/2"},
             "scheme": {"numerical_flux": "a*(uL + uR)/2 - q*(uR - uL)/(2*lam)"},
             "claims": {"tvd_cfl": ["1/2", "0"]}, "named_claims": ["local_max_principle_under_cfl"]}
-    verdict = next(v for v in schemes.check(spec)["claims"] if v["claim"] == "local_max_principle_under_cfl")
-    assert verdict["verdict"] != "VERIFIED"
+    rep = schemes.check(spec)
+    verdict = next(v for v in rep["claims"] if v["claim"] == "local_max_principle_under_cfl")
+    assert verdict["verdict"] == "UNKNOWN"
+    row = next(r for r in rep["checks"] if r["check"] == "tvd_harten")
+    assert row["status"] == "UNKNOWN" and row["detail"].startswith("ill-posed: empty CFL range"), row
 
 
 def test_the_predictions_of_two_hand_derivations():

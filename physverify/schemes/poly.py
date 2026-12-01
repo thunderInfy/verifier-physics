@@ -26,8 +26,10 @@ from __future__ import annotations
 from fractions import Fraction
 from math import isqrt
 
+from .. import limits
 from ..expr import E, intern
 
+MAX_TERMS, MAX_BITS = limits.MAX_EXPANSION_TERMS, limits.MAX_COEFFICIENT_BITS
 Poly = dict  # {monomial: Fraction}; monomial = tuple of (atom, exponent), sorted
 
 
@@ -102,14 +104,22 @@ def _add_into(out: Poly, q: Poly, sign: int = 1) -> None:
 
 
 def mul(p: Poly, q: Poly) -> Poly:
+    """p*q. Refused (limits.OutsideBounds) while multiplying, as soon as the result has more terms than
+    MAX_EXPANSION_TERMS or a product of coefficients more bits than MAX_COEFFICIENT_BITS."""
     out: Poly = {}
     for m1, c1 in p.items():
         for m2, c2 in q.items():
-            _add_into(out, scale(_mono_mul(m1, m2), c1 * c2))
+            c = c1 * c2
+            if c.denominator.bit_length() > MAX_BITS or c.numerator.bit_length() > MAX_BITS:
+                limits.coefficient_ok(c, "schemes.poly.mul")
+            _add_into(out, scale(_mono_mul(m1, m2), c))
+        if len(out) > MAX_TERMS:
+            limits.terms_ok(len(out), "schemes.poly.mul")
     return out
 
 
 def power(p: Poly, n: int) -> Poly:
+    limits.power_ok(n, "schemes.poly.power")
     if n < 0:
         return power(inverse(p), -n)
     out: Poly = {(): Fraction(1)}
@@ -291,6 +301,6 @@ def show(p: Poly) -> str:
     for m, c in sorted(p.items(), key=lambda mc: _key(mc[0])):
         factors = [(a[1] if a[0] == "v" else f"sqrt({show(dict(a[1]))})") + (f"^{k}" if k != 1 else "")
                    for a, k in m]
-        head = [] if c == 1 and factors else ["-"] if c == -1 and factors else [str(c)]
+        head = [] if c == 1 and factors else ["-"] if c == -1 and factors else [limits.printable(c)]
         terms.append("".join(head) + ("*" if head != ["-"] and head and factors else "") + "*".join(factors))
     return " + ".join(terms).replace("+ -", "- ")

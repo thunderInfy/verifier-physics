@@ -32,6 +32,7 @@ import re
 from fractions import Fraction
 from pathlib import Path
 
+from .. import limits
 from ..defined import as_written, denominator_nodes, monomial_in, not_decided, why_undefined
 from ..expr import lit, parse, substitute
 from . import checks, claims, convergence, entropy, fixedjump, identity, limiters, linear, shock, shockspeed, ssp, systems
@@ -58,7 +59,9 @@ def undefined(spec: dict) -> list[str]:
     out = []
     for k, v in spec.get("params", {}).items():
         try:
-            Fraction(v)
+            limits.fraction(v)
+        except limits.OutsideBounds:
+            raise                                                     # a refusal, not a malformed number
         except (ValueError, ZeroDivisionError, TypeError) as ex:      # TypeError: a list, a dict, null
             out.append(f"params.{k}: {v!r} is not a number ({ex})")
     for where, e in expressions(spec):
@@ -74,7 +77,9 @@ def expressions(spec: dict):
     params = {}
     for k, v in spec.get("params", {}).items():
         try:
-            params[k] = lit(Fraction(v))
+            params[k] = lit(limits.fraction(v))
+        except limits.OutsideBounds:
+            raise
         except (ValueError, ZeroDivisionError, TypeError):
             pass
 
@@ -88,9 +93,12 @@ def expressions(spec: dict):
         elif isinstance(x, str):
             for part in _RELATION.split(x):
                 try:
-                    yield where, substitute(parse(part), params)
+                    e = parse(part)
+                except limits.OutsideBounds:             # an expression past the bounds: refused, not skipped
+                    raise
                 except Exception:                        # noqa: BLE001 (not an expression)
                     continue
+                yield where, substitute(e, params)
     for key in ("pde", "scheme", "claims"):
         yield from walk(spec.get(key, {}), key)
 
@@ -297,6 +305,17 @@ def _run(f, *args) -> list[dict]:
 
 
 def check(spec: dict, shock_grids=shock.GRIDS, rarefaction_grids=entropy.GRIDS, riemann_grids=None) -> dict:
+    """The report of the spec. An input past the checker's bounds (physverify/limits.py) is refused: the
+    refusal (`limits.OutsideBounds`, a ValueError) is raised, as the parser's refusals are; so is the language's
+    ValueError on printing a number too long to print, turned into such a refusal here."""
+    try:
+        return _check(spec, shock_grids, rarefaction_grids, riemann_grids)
+    except ValueError as ex:
+        limits.refuse_unprintable(ex)
+        raise
+
+
+def _check(spec: dict, shock_grids, rarefaction_grids, riemann_grids) -> dict:
     names = spec.get("named_claims", [])
     claims.validate(names)
     why = undefined(spec)

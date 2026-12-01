@@ -692,14 +692,14 @@ def test_a_refutation_at_zero_cfl_is_read_from_the_witness():
     spec = {k: v for k, v in spec.items() if k != "test"}
     spec["scheme"]["update"] = "u0 - lam*(u0 - um1) - (up1 - 2*u0 + um1)/10 + (lam/lam - 1)*u0"
     spec["named_claims"] = ["positive_under_cfl"]
-    for rng, status, nu in ((["0", "1"], "UNKNOWN", 0), (["1/2", "1"], "REFUTED", Fraction(1, 2))):
+    # Since the key-path batch (docs/FAULTS.md, 2026-12-01, the lost refutation of positivity) the search passes
+    # over nu = 0, where the replay finds no value, and takes the next negative point of its grid: the coefficient
+    # of um1, 2/3*nu - 1/10 (a = 3/2), at nu = 1/64. The refutation that was withdrawn (UNKNOWN, "witness not
+    # confirmed by replay: no value at the point") now stands
+    for rng, status, nu in ((["0", "1"], "REFUTED", Fraction(1, 64)), (["1/2", "1"], "REFUTED", Fraction(1, 2))):
         spec["claims"] = {"positive_cfl": rng}
         raw = checks.positivity(spec)
-        if nu == 0:
-            assert raw["status"] == "UNKNOWN"
-            assert raw["detail"].startswith("witness not confirmed by replay: no value at the point")
-        else:
-            assert raw["status"] == "REFUTED" and schemes.witness_cfl(raw["witness"]) == [nu]
+        assert raw["status"] == "REFUTED" and schemes.witness_cfl(raw["witness"]) == [nu]
         row = _row(schemes.check(spec), "positivity")
         assert row["status"] == status, (rng, row)
     assert row["assumptions"] == [LINE + "lam"]
