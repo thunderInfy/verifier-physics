@@ -29,7 +29,7 @@ C15 & Lax--Friedrichs (update form): non-negative coefficients on $[-1, 1]$ & T 
 C16 & Lax--Friedrichs on Burgers: Tadmor entropy stable for every $\Delta t/\Delta x$ & F & \R & match \\
     & fully discrete entropy inequality for every $\Delta t/\Delta x$ & F & \UF & gap \\
 C17 & Godunov flux, $\max$ transcribed literally: consistent, entropy stable & T & \U & gap \\
-    & the same flux rewritten as $\max(a, -b)^2/2$ & T & \V & match \\
+    & the same flux rewritten as $\max(a, -b)^2/2$, $a = \max(u_L, 0)$, $b = \min(u_R, 0)$ & T & \V & match \\
 C18 & minmod MUSCL: order 2 in $L^1$ without extrema & T & \NR & gap \\
     & minmod MUSCL: order 2 in $L^\infty$ with extrema & F & \RE & match \\
     & minmod MUSCL: truncation error $O(\Delta x^2)$ at every point, extrema included & F & \R & match \\

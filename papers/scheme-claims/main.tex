@@ -110,7 +110,8 @@ over an empty set.
 
 Compilers check code, and proof assistants check mathematics. Claims about numerical schemes in computational
 physics papers (``our scheme is conservative and second order, and it captures shocks at the right speed'') are,
-as far as we know, checked by reviewers reading the paper: we know of no tool that checks them, and we have no
+as far as we know, checked by reviewers reading the paper: we did not find a tool that, given a scheme and such a claim,
+returns a counterexample or an identity checked by a proof assistant (Section~\ref{sec:related}), and have no
 survey of how reviewers work.
 
 A \emph{scheme} is a rule that updates a row of cell values from their neighbours, one time step at a time
@@ -118,9 +119,10 @@ A \emph{scheme} is a rule that updates a row of cell values from their neighbour
 \emph{conservative} if what leaves one cell enters the next, \emph{monotone} if raising any one input value never
 lowers an output value, and \emph{total-variation-diminishing} (TVD) if the sum of the jumps between neighbouring
 cells never grows in a step. The last two are inequalities over the cell values and the \emph{CFL number}, the
-number of cells a signal crosses in one time step. Claims about the limit of fine grids (convergence order, shock speed) follow from them through
-classical theorems \cite{laxrichtmyer1956,laxwendroff1960,crandallmajda1980,harten1983}, or can only be tested
-numerically. Appendix~\ref{app:glossary} is a glossary.
+number of cells a signal crosses in one time step. Classical theorems carry these to the limit of fine grids: a conservative, consistent scheme that converges does so to a weak solution, with shocks at the
+right speed \cite{laxwendroff1960}, a monotone one to the entropy solution
+\cite{crandallmajda1980}. The order of convergence is a separate claim (for linear schemes, truncation order with
+stability \cite{laxrichtmyer1956}). Others can only be tested numerically. Appendix~\ref{app:glossary} is a glossary.
 
 \begin{figure}[ht]\centering
 \begin{tikzpicture}[x=2.7cm,y=1cm,font=\small]
@@ -405,9 +407,10 @@ low-order and a high-order flux) or the Runge--Kutta coefficients stay symbols, 
 gives only bounds on them, such as bounds on the flux's \emph{difference quotients} (its change divided by the
 change of one argument); the claim ranges over every scheme
 within the bounds. The checker verifies it by showing, in exact arithmetic, that the bounds imply each hypothesis
-of a theorem about the whole class that is proved in our Lean files, such as \emph{Harten's lemma}: an update
-that moves each cell value towards its two neighbours by non-negative fractions of the two differences (the
-\emph{increment coefficients}), fractions that sum to at most one, is TVD \cite{harten1983}. A search (a \emph{linear program}) finds multipliers that write each implication as a non-negative combination
+of a theorem about the whole class that is proved in our Lean files, such as \emph{Harten's lemma}
+\cite{harten1983}: the update $u_j + C_{j+1/2}(u_{j+1} - u_j) - D_{j-1/2}(u_j - u_{j-1})$ (\emph{increment
+coefficients} $C, D$) is TVD if at every interface the two coefficients of the same difference $u_{j+1} - u_j$,
+$C_{j+1/2}$ in cell $j$'s update and $D_{j+1/2}$ in cell $j+1$'s, are non-negative and sum to at most one. A search (a \emph{linear program}) finds multipliers that write each implication as a non-negative combination
 of the bounds, and a second function checks them. The checker refutes a class claim only
 with one member of the class and exact data; anything else is \U.\repro{tests/test_paper_numbers.py::test_class_kinds_are_decided_through_a_class_theorem}
 A class kind does not by itself reach the printed sentence: in both readings of the blind sets that use one
@@ -788,14 +791,14 @@ the second reader of the held-out half, are in Table~\ref{tab:printedheldout}.\r
 
 \begin{table}[ht]\footnotesize
 \caption{Printed statements of outside set 2 that are refuted under our reading: as printed, with the reading
-recorded in the item's files (Appendix~\ref{app:outside}), each has this counterexample. No row says that the source is in error:
-the readers were automated sessions, no specialist checked a reading, and no erratum or later edition was looked
-up. These rows are outside every score. In the last row the counterexample lies outside a bound the source states
-elsewhere; the reading did not carry it. The development half has
+recorded in the item's files (Appendix~\ref{app:outside}), each has this counterexample \cite{kurganovtadmor2000,cockburnshu2001,barsukownotes}. No row says that the source is in error or its theorem false: the readers were automated sessions, no specialist checked a reading, and no erratum or later edition was looked
+up. These rows are outside every score. \rv{printed.body.stands} rows stand, by our audit; \rv{printed.body.literal} refute a literal reading only; in the
+last row the counterexample lies outside a
+bound the source states elsewhere; the reading did not carry it. The development half has
 \rv{dev.refuted} more refuted readings (Appendix~\ref{app:dev}).}\label{tab:printed}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.9cm}@{}}
 \toprule
-item & clause, as printed & counterexample & does it stand? \\ \midrule
+item & clause, as printed & counterexample & against the sentence as printed \\ \midrule
 \input{printed_statements_table.tex}
 \end{tabularx}
 \end{table}
@@ -845,7 +848,7 @@ Relation table (which check bears on which claim) and the judge of scheme claims
 
 Trusted for every verdict and checked by nothing in Table~\ref{tab:trust}: the formal reading, which a session chose and no
 specialist reviewed; the data files; and four theorems behind the relation table's rows that we have not formalised
-(Lax--Richtmyer, Lax--Wendroff, Crandall--Majda and Tadmor's entropy theory), each printed on the assumption list
+(Lax--Richtmyer, Lax--Wendroff, Crandall--Majda and Tadmor's entropy theory \cite{tadmor1987,tadmor2003}), each printed on the assumption list
 of the verdicts that use it. Harten's lemma is proved in our Lean
 files.\repro{tests/test_paper_numbers.py::test_hartens_lemma_is_formalised_and_four_premises_are_not}
 
@@ -921,7 +924,8 @@ were not. The sweep covers our key file's keys only: tested, not proven (Appendi
 conservation, consistency and depth positivity. Three-point stencils, and five-point stencils for limited schemes
 of linear advection. Polynomials, $|\cdot|$, $\min$, $\max$, $\mathrm{minmod}$ and square roots of even powers;
 division only by monomials, except in \code{stated\_identity}. Anything else is meant to return \U, and fault 1
-above is the known breach of that. The global order of accuracy of a nonlinear scheme is empirical only.
+above is the known breach of that. The global order of accuracy of a nonlinear scheme is empirical only. We have not
+compared our verdicts with a quantifier-elimination tool.
 
 % ====================================================================================================
 \section{Related work}\label{sec:related}
@@ -937,9 +941,12 @@ premises of our relation table be checked.
 analysis: Wirth's FSTAB \cite{wirth1980} for von Neumann analyses, Ganzha and Vorozhtsov \cite{ganzha1999} for
 schemes on curvilinear grids, Levandovskyy and Martin \cite{martin2012} with Gr\"obner bases and cylindrical
 algebraic decomposition, and PyModPDE \cite{pymodpde2020} for the modified equation. Their outputs are symbolic
-conditions or expressions. As far as we found, none decides monotonicity, TVD or positivity for an update formula given
-as input, which ours does only within its scope (one space dimension, scalar laws, three-point stencils:
-Section~\ref{sec:trust}), and none emits a certificate that a separate checker can replay.
+conditions or expressions. Monotonicity, positivity or Harten's conditions for a given update formula under a polynomial
+CFL constraint are sentences of the first-order theory of the reals, decidable by quantifier elimination,
+applied to the stability of difference schemes in the 1990s \cite{hongliskasteinberg1997}. General
+tools (cylindrical algebraic decomposition) can return the sharp bound; ours only certifies or refutes given bounds, within its scope (one space dimension, scalar laws, three-point stencils:
+Section~\ref{sec:trust}). We found no tool that returns a counterexample or an identity checked by a proof assistant for such a claim (two
+literature searches, below).
 
 \paragraph{Certified inequalities and certifying algorithms.} Solovyev and Hales \cite{solovyev2013} verify
 nonlinear inequalities in HOL Light with Taylor interval approximations, and Harrison \cite{harrison2007} uses
@@ -1158,10 +1165,15 @@ enough that the CFL condition holds at the finest grid: expected true, but Lax--
 fixed $\Delta t/\Delta x$, so only the refinement studies bear on it: \NR, a
 gap.\repro{paper_numbers.py::bench_counts}
 
-\paragraph{The failed check of Section~\ref{sec:judge}.} Roe's scheme for
-Burgers' equation with Harten's entropy fix fails Tadmor's entropy test, an inequality on the numerical flux that
-is \emph{sufficient} for ``the scheme with time left continuous (only space is discretised) selects the entropy
-solution''. Yet in our numerical study of a rarefaction, data whose entropy solution is a smooth fan, the scheme
+\paragraph{The failed check of Section~\ref{sec:judge}.} Roe's scheme \cite{roe1981} for
+Burgers' equation with Harten's entropy fix fails Tadmor's entropy test, an inequality on the numerical flux for one
+entropy pair. The table takes the test as \emph{sufficient} for ``the scheme with time left continuous (only space is
+discretised) selects the entropy solution'' on two premises: the flux is strictly convex (only then does one convex
+entropy identify the entropy solution), and the scheme converges boundedly almost everywhere. At this commit the
+checker does not check the first: convexity of the flux is an assumption printed with the verdict, which the checker
+could check and does not. The \rn{entropy.semi.verified} \V{} verdicts of this claim on the example specs are all
+for Burgers' flux $u^2/2$, which is strictly convex.\repro{paper_numbers.py::entropy_semidiscrete} This is not
+counted among the faults of Section~\ref{sec:trust}; a row will be added to \code{docs/FAULTS.md}. Yet in our numerical study of a rarefaction, data whose entropy solution is a smooth fan, the scheme
 converges to the fan. Both results are right: failing a sufficient test proves nothing.
 Reported as the verdict, the test's raw
 \R{} would have said that Harten's fix picks the wrong solution. Only the table turns check results into a
@@ -1169,7 +1181,13 @@ verdict: here the claim with time left continuous is \U, and the fully discrete 
 rarefaction study alone.
 
 Roe's scheme for Burgers' equation with Harten's entropy
-fix (a change to the flux that keeps the scheme from computing jumps the physics forbids) fails Tadmor's entropy test for the entropy $u^2/2$, exactly, at $(u_L, u_R) = (-1, 1)$. The rarefaction study
+fix (a change to the flux that keeps the scheme from computing jumps the physics forbids), with the fix's parameter
+$\delta = 1/2$ as in the spec, fails Tadmor's entropy test for the entropy $u^2/2$, exactly, at $(u_L, u_R) = (-1, 1)$:
+the entropy production $[v]F - [\psi]$ is $1/6 > 0$ there. For any fixed $\delta$, at $(-M, M)$ the Roe speed is $0$,
+the fixed viscosity is $\delta/2$, the flux is $M^2/2 - \delta M/2$ and the production is $2M^3/3 - \delta M^2$,
+positive exactly when $M > 3\delta/2$: the test fails once the states exceed $3\delta/2$, and at $(-1, 1)$ the
+production is not positive for $\delta \ge 2/3$. This is a derivation by hand; we compared it with the checker's
+polynomial for $\delta = 1/4, 2/3, 1$ in a scratch run that is not stored in the repository. The rarefaction study
 is on initial data whose correct solution spreads into a smooth fan; the scheme converges to the fan, which is the
 entropy solution, and the fix was designed to do
 that.\repro{tests/test_schemes.py::test_harten_is_not_refuted_by_tadmor}
@@ -1304,7 +1322,8 @@ verdict that counts in a blind set carries a Lean label from this
 run. For the specs of our benchmark Lean accepts \rn{benchlean.accepted} of \rn{benchlean.stated} theorems, and
 \rn{benchlean.label} of the \rn{benchlean.decisive} decisive verdicts carry a Lean label: for the other
 \rn{benchlean.unlabelled} a check they need states no theorem. A proof can fail in two ways that say nothing against its statement: a step fails
-(\rn{lean.pin.tactic} theorem), or Lean's own work limit runs out (\rn{lean.pin.heartbeat}). These are the
+(\rn{lean.pin.tactic} theorem), or Lean's own work limit runs out (\rn{lean.pin.heartbeat}: in the run this theorem
+reached the wall-clock limit first, a timeout, and Lean's work limit in its one retry). These are the
 \rn{lean.pin.notaccepted} theorems that Lean did not accept, and
 Lean rejects \rn{lean.pin.false} theorems for any other
 reason.\repro{tests/test_paper_numbers.py::test_lean_status_vocabulary}
@@ -1322,8 +1341,12 @@ commit & date & what was run & result \\ \midrule
 \code{\rn{lean.pin.keycommit}} (the pin) & \rn{lean.pin.date} & every theorem the judge states for the
   \rn{lean.pin.specs} specs this paper counts & \rn{lean.pin.accepted} of \rn{lean.pin.theorems} accepted; the
   rest are unfinished proofs \\ \addlinespace
-\code{\rn{lean.fixed.commit}} & \rn{lean.fixed.measured} & the same, after two fixes of the proof planner &
-  \rn{lean.fixed.accepted} of \rn{lean.fixed.theorems} accepted \\ \addlinespace
+\code{\rn{lean.fixed.commit}} & \rn{lean.fixed.measured} & after two fixes of the proof planner; the store has
+  \rn{lean.fixed.specs} specs, the pin's \rn{lean.pin.specs} and \rn{lean.fixed.more.specs} more
+  (\code{schemes/ssp/}) & over the pin's \rn{lean.pin.specs} specs: \rn{lean.fixed.pin.accepted} of
+  \rn{lean.fixed.pin.theorems} accepted; over all \rn{lean.fixed.specs}: \rn{lean.fixed.accepted} of
+  \rn{lean.fixed.theorems} (the \rn{lean.fixed.more.theorems} further theorems are of specs the pin did not
+  have) \\ \addlinespace
 \code{\rn{lean.main.twin}} & \rn{lean.main.date} & measured on a work branch (commit
   \code{\rn{lean.main.measured.commit}}, not in the public history) whose checked files are identical to those of
   this commit; after the SSP and Harten class kinds and the reconstruction replay were added:
@@ -1392,8 +1415,9 @@ their wall times in seconds (each theorem is its own Lean process, so each time 
 it was given, which says nothing about the statement; ``other rejection'' counts the rejections of any other
 kind (an extra axiom, for example), which would not show a statement false either.
 Theorems shared by several sets count once
-in the last row. Generated from \code{lean\_measured\_b2cafbe.json}; the last line names the commit and the
-machine.}\label{tab:leanmeasured}
+in the last row. ``Timeout'' counts a theorem whose first attempt reached the run's wall-clock limit, whatever its
+retry gave; it is in no other column. Generated from \code{lean\_measured\_b2cafbe.json}; the lines under the table
+name the commit and the machine, and give the retry of the timeout.}\label{tab:leanmeasured}
 {\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrrrrrrrr@{}}
 \toprule
@@ -1409,27 +1433,31 @@ Of the \rn{lean.all.theorems} distinct theorems, Lean accepts
 \rn{lean.all.wall} of wall time, plus one retry of
 \rn{lean.all.retry}; the median theorem takes
 \rn{lean.run.median}, and none needs more than
-\rn{lean.run.peak}. By cause: accepted
-\rn{lean.pin.accepted}, proof failed at a tactic \rn{lean.pin.tactic},
-proof stopped at the heartbeat cap \rn{lean.pin.heartbeat}, other rejections
-\rn{lean.pin.false}, wall-clock timeouts
-\rn{lean.pin.timeout}.\repro{tests/test_paper_numbers.py::test_lean_status_vocabulary} Both
+\rn{lean.run.peak}. By what the run did: accepted
+\rn{lean.pin.accepted}, proof failed at a tactic \rn{lean.pin.tactic}, wall-clock timeouts at the limit of
+\rn{lean.all.limit} \rn{lean.all.timedout}, other rejections
+\rn{lean.pin.false}. The theorem that timed out was retried once with a longer limit, and in the retry the
+proof stopped at the heartbeat cap (\rn{lean.pin.heartbeat} theorem, the same one): after the retry no theorem
+has the status timeout (\rn{lean.pin.timeout}), and the sum of times above counts the retry's time for that theorem,
+not the first attempt's.\repro{tests/test_paper_numbers.py::test_lean_status_vocabulary} Both
 failures of the pinned run are proofs the planner could not finish. They are findings
 about the planner, not about the verdicts, which do not change:\repro{paper_numbers.py::lean_replay_all}
 \begin{itemize}
 \item \code{s0\_consistency\_0} on \code{burgers-godunov-squared-form} (our benchmark's C17, the flux
-  rewritten as $\max(a, -b)^2/2$ with $\max$ written through $\sqrt{\cdot}$) is a \emph{tactic failure}. Lean's
+  rewritten as $\max(a, -b)^2/2$ with $a = \max(u_L, 0)$, $b = \min(u_R, 0)$ and each $\max$ and $\min$ written
+  through $\sqrt{\cdot}$) is a \emph{tactic failure}. Lean's
   error is ``\code{No goals to be solved}'': the planner's chain of tactic alternatives fails on the
   consistency identity $F(u, u) = u^2/2$. The check keeps its exact-Python label. The reading would
   not carry a Lean label even if this theorem were accepted, since its entropy claim rests on the
   entropy check's \V{} cells, which are not replayed.
 \item \code{s0\_tvd\_harten} on \code{advection-superbee} (the TVD claim itself, through Harten's lemma)
-  \emph{exceeds the heartbeat cap}. It reached the \rn{lean.all.limit} limit; in one retry with a \rn{lean.all.retrylimit} limit Lean
+  \emph{timed out} in the run: it reached the wall-clock limit of \rn{lean.all.limit}, and the table counts it as
+  the run's one timeout. In one retry with a \rn{lean.all.retrylimit} limit Lean
   stopped by itself after \rn{lean.all.retry} with
   ``\code{(deterministic) timeout at `«tactic execution»', maximum number of heartbeats (4000000) has
   been reached}'', at the heartbeat cap that the judge's preamble sets. Within that cap the planner's
-  proof (Harten's lemma with every limiter fact split into its sign cases) does not finish, so this is
-  a failed proof (status code \code{rejected}), not a wall-clock timeout; we did not raise the cap.
+  proof (Harten's lemma with every limiter fact split into its sign cases) does not finish, so the retry is
+  a failed proof (status code \code{rejected}), not a second wall-clock timeout; we did not raise the cap.
   Superbee's TVD verdict keeps the per-cell label of its sign-cell theorems, which are all accepted.
 \end{itemize}
 The table counts each distinct theorem once. Counted once for every spec that states it, the
@@ -1725,7 +1753,7 @@ a reading by the property the paper means gets an exact verdict that is scored w
 wrote the readings having read every expected value and justification. In
 \rn{dev.fromjustification} readings the special case is taken from the counterexample in the
 item's justification; they are flagged \code{instance\_from\_justification} in
-\code{dev\_readings.json} (two items from Zhang and Shu's maximum-principle paper and one from
+\code{dev\_readings.json} (two items from Zhang and Shu's maximum-principle paper \cite{zhangshu2010} and one from
 Fjordholm, Mishra and Tadmor). The rule that class theorems are never narrowed, not even to a refuting
 special case, was fixed before classifying, so that this could not turn into choosing FALSE items to refute.
 For the last two checker additions the checker itself was chosen by these items, not only the readings:
@@ -1736,7 +1764,7 @@ them names the items behind each claim kind.
 
 \paragraph{Contaminated sources.} A source is \emph{contaminated} if we had read it while building the
 checker, so that its sentences may have shaped what the checker can say. Two of the six held-out
-sources are: Henrick, Aslam and Powers 2005 (we built the mapped-WENO weights from it) and Tadmor's 2003
+sources are: Henrick, Aslam and Powers 2005 \cite{henrick2005} (we built the mapped-WENO weights from it) and Tadmor's 2003
 survey (cited as a source of the entropy-stability check in our benchmark; we cannot show which pages
 were read, so we treat it as read). Their \rn{heldout.contaminated} sentences are
 reported apart.
@@ -1807,10 +1835,11 @@ Table~\ref{tab:units}.\repro{tests/test_paper_numbers.py::test_printed_statement
 \begin{table}[ht]\footnotesize
 \caption{The two statements of the held-out half for which the frozen records hold an exact counterexample of the
 checker (its exact \R), both on contaminated sources: the rows that Table~\ref{tab:printed} leaves out, under the
-same reservations. Neither is in a score of clean sources.}\label{tab:printedheldout}
+same reservations: no erratum or later edition was looked up, and no row says that the source's theorem is false. The
+sources are \cite{henrick2005,tadmor2003}. Neither is in a score of clean sources.}\label{tab:printedheldout}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.9cm}@{}}
 \toprule
-item & clause, as printed & counterexample & does it stand? \\ \midrule
+item & clause, as printed & counterexample & against the sentence as printed \\ \midrule
 \input{printed_statements_heldout_table.tex}
 \end{tabularx}
 \end{table}
@@ -1819,7 +1848,7 @@ item & clause, as printed & counterexample & does it stand? \\ \midrule
 
 The set is in \code{benchmark/outside\_v2/}, frozen at commit \code{\rn{v2.frozen}}; the two pins of the checker
 are \code{\rn{v2.old}} (the pin of the held-out run of outside set 1) and \code{\rn{v2.new}}. The contaminated
-source is Borges et al.'s WENO-Z paper, of which the repository had a spec; its \rn{v2.contaminated.items}
+source is Borges et al.'s WENO-Z paper \cite{borges2006}, of which the repository had a spec; its \rn{v2.contaminated.items}
 sentences are reported apart. Per topic (the
 collector's description of each source), clean and contaminated:\repro{paper_numbers.py::outside_v2}
 \begin{center}\small
@@ -1881,7 +1910,14 @@ Standalone exact scripts (\code{errata\_checks.py}, rational arithmetic, outside
 central scheme that raises the maximum, a two-stage Runge--Kutta method with a negative coefficient that
 increases the total variation, and a sum-preserving map whose flux form forces a discontinuous numerical
 flux, so that it is not conservative in the source's own sense.\repro{paper_numbers.py::outside_v2}
-These are scripts, not verifier output, and they are not counted in any score.
+These are scripts, not verifier output, and they are not counted in any score. Of the \rn{v2.errata},
+\rn{printed.body.stands} stand against what the source prints, by our audit. \rn{printed.body.literal}, both on the
+central scheme, refute a literal reading only: the step that raises the maximum takes the local speed at the two end
+states, while for the scalar case the source specifies the maximum over the states between them, and with that speed
+the same forward-Euler step keeps the maximum (the script evaluates both; the item file records the source's speed
+among the hypotheses). They do not stand against the scheme the source
+defines.\repro{tests/test_paper_numbers.py::test_pass9_corrections_of_fact} The last lies outside a bound the source
+states (Table~\ref{tab:printed}).
 
 \subsection{The class kinds}\label{app:classkinds}
 
@@ -2188,7 +2224,7 @@ miss too: the centred quasilinear Burgers update $u_i - \tfrac{\lambda}{2}u_i(u_
 conservative, with flux $F(u_L, u_R) = u_L u_R/2$.\repro{paper_numbers.py::product_rule}
 
 \paragraph{Grid-commensurate coincidences.} Twice an empirical result looked exact to round-off for a
-reason unrelated to the scheme. In the shock-speed study, Engquist--Osher's error at crossing level
+reason unrelated to the scheme. In the shock-speed study, the error of Engquist--Osher's scheme \cite{engquistosher1981} at crossing level
 $0.5$ was zero because of the symmetry of its discrete profile, not because of accuracy. The endpoint
 speed estimate came out at round-off whenever the measuring window moved the profile a whole number of
 cells. We replaced the estimator by a least-squares slope over the late window at three levels, and
@@ -2232,10 +2268,10 @@ $\epsilon = 0$ or $\epsilon \propto \Delta x^4$, holds for the flux difference
 $(\hat f_{i+1/2} - \hat f_{i-1/2})/\Delta x$, not for a single face value $\hat f_{i+1/2}$, which stays
 fifth order there. With $\epsilon \propto \Delta x^2$, or $\epsilon$ fixed, the difference is fifth order
 too.\repro{tests/test_reconstruction.py::test_henrick_aslam_powers_drop_and_its_eps_dependence} The
-$r = 3$ weights of Liu, Osher and Chan show the same split one order lower: at a first-order critical
+$r = 3$ weights of Liu, Osher and Chan \cite{liuosherchan1994} show the same split one order lower: at a first-order critical
 point the face value is third order and the flux difference second
 order.\repro{tests/test_reconstruction_zm.py::test_original_measurement_critical_point_coefficients}
-Jiang and Shu's report counts the face value, so its statement there is consistent with this; we
+Jiang and Shu's report \cite{jiangshu1995} counts the face value, so its statement there is consistent with this; we
 record it as a refinement at a degenerate point, not as a correction of the source.
 
 Second, for the reading ``$\epsilon \to 0$'', the original smoothness measure of Liu, Osher and Chan
@@ -2356,8 +2392,11 @@ is, and the checks and the normal form still answer
   Tadmor's entropy theory are premises carried into each verdict as assumptions, and none of these four is
   formalised by us. Harten's lemma is formalised (an earlier version of this paper said it was not).
   \code{lean/PhysVerify/Harten.lean} has \code{harten\_tvd} and \code{harten\_tvd\_of\_form}: an update in
-  incremental form with $C, D \ge 0$ and $C + D \le 1$ does not raise the total variation on a periodic grid, over
-  an ordered field. It also has \code{monotone\_tvd}: a monotone three-point conservative scheme is TVD. (That is
+  incremental form, $u_j^{\mathrm{new}} = u_j + C_{j+1/2}(u_{j+1} - u_j) - D_{j-1/2}(u_j - u_{j-1})$, with
+  $C_{j+1/2} \ge 0$, $D_{j+1/2} \ge 0$ and $C_{j+1/2} + D_{j+1/2} \le 1$ at every interface (the two coefficients of
+  one difference $u_{j+1} - u_j$, in the updates of cells $j$ and $j + 1$) does not raise the total variation on a
+  periodic grid, over an ordered field. The sum within one cell's update, $C_{j+1/2} + D_{j-1/2} \le 1$, is another
+  condition: it is the one the maximum-principle check uses, and by itself it does not give TVD. It also has \code{monotone\_tvd}: a monotone three-point conservative scheme is TVD. (That is
   not the Crandall--Majda theorem, which is about convergence to the entropy solution.) \code{Scheme.lean} has the
   five-point real version the replay uses (\code{tvd\_of\_incremental}), the theorem that a telescoping update
   conserves the total, and the maximum principle of a non-negative combination; \code{SSP.lean} has the
@@ -2704,7 +2743,7 @@ list it today) and built the two mechanisms that covered the
 most of them. \code{cell\_average\_max\_principle} decides whether one cell-average step fed by
 polynomials stays in $[m, M]$ when given point values do: the update must be a convex combination
 of the hypotheses, an exact identity with weights non-negative on the CFL range (three sentences from
-Zhang and Shu's maximum-principle paper and their survey). \code{eno\_sign\_property} and
+Zhang and Shu's maximum-principle paper and their survey \cite{zhangshu2011}). \code{eno\_sign\_property} and
 \code{eno\_jump\_ratio\_at\_most} decide, for ENO interpolation of order 2 and 3 and all data, the sign
 property and a jump bound, by Fourier--Motzkin elimination over the finitely many polyhedral branches of
 the stencil selection (three sentences of the TeCNO paper). The exact suprema of the jump ratio that this
@@ -2904,7 +2943,10 @@ certificate is correct, while the step from the certificate to the claim's Engli
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{4.3cm}
   >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{3.1cm}@{}}
 \caption{The claim-kind registry (\code{physverify/claimkinds.py}): name and parameters, gloss,
-quantifier structure, and the Lean meaning theorem or ``gloss only''.}\label{tab:kinds}\\
+quantifier structure, and the Lean meaning theorem or ``gloss only''. The row
+\code{selects\_entropy\_solution\_semidiscrete} is verified only through Tadmor's test for one entropy pair, on two
+premises that no check tests: a strictly convex flux, which the checker could check and at this commit does not, and
+bounded convergence almost everywhere (Appendix~\ref{app:judge}).}\label{tab:kinds}\\
 \toprule
 name & gloss & quantifier & Lean meaning \\ \midrule\endfirsthead
 \toprule name & gloss & quantifier & Lean meaning \\ \midrule\endhead

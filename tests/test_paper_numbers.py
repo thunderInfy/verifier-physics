@@ -835,6 +835,46 @@ def test_lean_status_vocabulary():
         assert sum(n) == int(out[f"{name}: theorems"]) and n[1:] == bad, (name, n)
         assert out[f"{name}: timeout status"] == "0"
     assert (out["b2cafbe: theorems"], out["fixed: theorems"], out["main: theorems"]) == ("598", "600", "686")
+    # pass 9: what the pinned run did. The first attempt at one theorem reached the run's limit (a timeout); its one
+    # retry with the longer limit was rejected at the heartbeat cap, and the store keeps the retry's status. The
+    # paper prints both: the timeout as the run's, the heartbeat cap as the retry's
+    assert [out[f"{n}: timeouts at the limit (first attempt)"] for n in ("b2cafbe", "fixed", "main")] == ["1", "0", "0"]
+    a = _out("lean_replay_all")
+    assert (a["timeouts at the limit (first attempt)"], a["timeouts at the limit: names"]) == ("1", "s0_tvd_harten")
+    assert (a["limit per theorem (s)"], a["retry limit (s)"], a["timeouts at the limit: seconds of the first attempts"]) == ("1200", "3600", "1200")
+    assert a["timeouts at the limit: retries, status after seconds (limit)"] == "rejected after 1204 s (3600 s)"
+    assert a["timeouts at the limit: retries by kind"] == "heartbeat cap"
+    assert a["seconds summed for a retried theorem are the last attempt's"] == "True" and a["status timeout after the last attempt"] == "0"
+    pn = _paper_numbers()
+    store = json.loads(pn.PAPER_STORE.read_text())
+    (late,) = [t for t in store["theorems"].values() if t["attempts"][0]["status"] == "timeout"]
+    assert late["name"] == "s0_tvd_harten" and [(x["status"], x["limit_s"]) for x in late["attempts"]] == [("timeout", 1200), ("rejected", 3600)]
+    assert (late["status"], round(late["seconds"])) == ("rejected", 1204) and round(late["attempts"][0]["seconds"]) == 1200
+    lean = _section("app:lean")
+    for said in ("wall-clock timeouts at the limit of \\rn{lean.all.limit} \\rn{lean.all.timedout}",
+                 "The theorem that timed out was retried once with a longer limit, and in the retry the proof stopped at "
+                 "the heartbeat cap (\\rn{lean.pin.heartbeat} theorem, the same one)",
+                 "the sum of times above counts the retry's time for that theorem, not the first attempt's",
+                 "\\emph{timed out} in the run: it reached the wall-clock limit of \\rn{lean.all.limit}, and the table counts "
+                 "it as the run's one timeout",
+                 "so the retry is a failed proof (status code \\code{rejected}), not a second wall-clock timeout"):
+        assert said in lean, said
+    for gone in ("\\emph{exceeds the heartbeat cap}", "the same, after two fixes of the proof planner"):
+        assert gone not in lean, gone
+    # pass 9: 600 against 598. The later store has 8 more specs than the pin (schemes/ssp/); over the pin's 107 specs
+    # it has 598 theorems, all accepted, and the 2 further theorems are of specs the pin did not have
+    assert (out["b2cafbe: specs"], out["fixed: specs"], out["fixed: specs the pin does not have"]) == ("107", "115", "8")
+    assert out["fixed: directories of the specs the pin does not have"] == "schemes/ssp"
+    assert out["fixed: theorems over the pin's specs"] == out["fixed: accepted over the pin's specs"] == out["b2cafbe: theorems"] == "598"
+    assert out["fixed: theorems of no spec of the pin"] == "2"
+    assert int(out["fixed: theorems over the pin's specs"]) + int(out["fixed: theorems of no spec of the pin"]) == int(out["fixed: theorems"])
+    fixed, pin = json.loads(pn.FIXED_STORE.read_text()), store
+    assert set(pin["specs"]) < set(fixed["specs"])
+    assert all(u.startswith("schemes/ssp/") for u in set(fixed["specs"]) - set(pin["specs"]))
+    assert ("after two fixes of the proof planner; the store has \\rn{lean.fixed.specs} specs, the pin's \\rn{lean.pin.specs} "
+            "and \\rn{lean.fixed.more.specs} more (\\code{schemes/ssp/}) & over the pin's \\rn{lean.pin.specs} specs: "
+            "\\rn{lean.fixed.pin.accepted} of \\rn{lean.fixed.pin.theorems} accepted; over all \\rn{lean.fixed.specs}: "
+            "\\rn{lean.fixed.accepted} of \\rn{lean.fixed.theorems}") in lean
     assert out["b2cafbe: not accepted"] == "s0_consistency_0, s0_tvd_harten"
     assert out["main: not accepted"] == out["fixed: not accepted"] == "none"
     assert out["main: registry meanings accepted"] == "16/16"
@@ -868,8 +908,15 @@ def test_lean_table_separates_a_failed_proof_from_a_statement_proved_false():
         assert int(theorems) == sum(map(int, (accepted, failed, false, error, timeout))), label
         assert false == "0", label
     last = rows[-1]
-    assert last[0] == "all, distinct theorems" and last[2:5] == [out["b2cafbe: theorems"], out["b2cafbe: accepted"], "2"]
-    assert int(last[4]) == int(out["b2cafbe: tactic failure"]) + int(out["b2cafbe: heartbeat cap"])
+    # pass 9: the timeout column counts what the run did (a first attempt that reached the run's limit); that
+    # theorem's retry was a failed proof at the heartbeat cap, and a note under the table says so with both times
+    assert last[0] == "all, distinct theorems" and last[2:5] == [out["b2cafbe: theorems"], out["b2cafbe: accepted"], "1"]
+    assert last[7] == out["b2cafbe: timeouts at the limit (first attempt)"] == "1"
+    assert int(last[4]) + int(last[7]) == int(out["b2cafbe: tactic failure"]) + int(out["b2cafbe: heartbeat cap"])
+    assert [r[7] for r in rows] == ["1", "1", "0", "0", "0", "1"]        # the superbee spec is an example and in our benchmark
+    assert ("The timeout: \\code{s0\\_tvd\\_harten} reached the limit of 1200\\,s. One retry with a limit of 3600\\,s: rejected "
+            "(a failed proof, stopped at Lean's heartbeat cap) after 1204\\,s. The last column counts the retry's 1204\\,s for "
+            "this theorem, not the 1200\\,s of the first attempt.") in pn._lean_measured_tex()
     assert int(last[5]) == int(out["b2cafbe: found false"]) == 0
     assert pn._lean_failure({"message": "x: error: unsolved goals"}) == "tactic failure"
     assert pn._lean_failure({"message": "(deterministic) timeout, maximum number of heartbeats (4000000)"}) == "heartbeat cap"
@@ -1971,7 +2018,7 @@ def test_printed_statements_table_is_the_frozen_record():
     assert len(rows) == 7 and all(len(r) == 4 for r in rows)
     for word in ("error", "mistake", "wrong", "incorrect"):
         assert word not in file.replace("no erratum", "").replace("erratum: not checked", ""), word
-    assert file.count("erratum: not checked") == 4
+    assert file.count("erratum: not checked") == 3      # pass 9: the two literal rows no longer carry it (the caption does)
     # pass 6: the row whose counterexample lies outside a bound the source states is the last of the body's table,
     # and the caption says so. It is the only such row: every other script row is run inside the stated bound or
     # on a statement with no bound (the records: errata_checks.py, ERRATA.md)
@@ -1981,7 +2028,7 @@ def test_printed_statements_table_is_the_frozen_record():
     assert "needs the CFL condition (5.3), which is printed only in Theorem 5.1" in errata and "with lambda = dt/dx = 2" in errata
     assert t["kt:08 lambda, within the CFL bound, max after"].split(", ")[1] == "True"
     sec = _section("sec:printed")
-    assert ("In the last row the counterexample lies outside a bound the source states elsewhere; the reading did "
+    assert ("in the last row the counterexample lies outside a bound the source states elsewhere; the reading did "
             "not carry it.") in sec
     whole = " ".join(_tex_sources()["main.tex"].split())
     assert "\\input{printed_statements_heldout_table.tex}" in whole[whole.index("\\subsection{Outside set 1 (held-out half)}\\label{app:heldout}"):]
@@ -2083,9 +2130,12 @@ def test_pass5_overclaims_definitions_and_one_unit_per_count():
     for said in ("\\emph{consistent} ($F(u, u) = f(u)$)", "the \\emph{entropy solution}", "the \\emph{weak solutions}",
                  "the \\emph{CFL box} $\\lambda|u_j| \\le 1$",
                  "of two standard slope rules, minmod and superbee", "implies TVD by Harten's lemma",
-                 "\\emph{Harten's lemma}: an update that moves each cell value towards its two neighbours by non-negative "
-                 "fractions of the two differences (the \\emph{increment coefficients}), fractions that sum to at most one, "
-                 "is TVD",
+                 # pass 9: the lemma's condition is at one interface (the two coefficients of one difference), not
+                 # within one cell's update
+                 "\\emph{Harten's lemma} \\cite{harten1983}: the update $u_j + C_{j+1/2}(u_{j+1} - u_j) - D_{j-1/2}(u_j - "
+                 "u_{j-1})$ (\\emph{increment coefficients} $C, D$) is TVD if at every interface the two coefficients of "
+                 "the same difference $u_{j+1} - u_j$, $C_{j+1/2}$ in cell $j$'s update and $D_{j+1/2}$ in cell $j+1$'s, "
+                 "are non-negative and sum to at most one.",
                  "the flux's \\emph{difference quotients} (its change divided by the change of one argument)",
                  "the collector's \\emph{quantifier kind} (whether the sentence says ``every'' or ``some'')",
                  "are not a soundness result, that is, not evidence that a verdict is right",
@@ -3297,12 +3347,13 @@ def test_pass8_the_fifth_outside_read():
     assert ("hold an exact counterexample for \\rn{printed.rows} statements: \\rn{v2.errata} that scripts of ours found and "
             "\\rn{printed.checker} that the checker refuted.") in _section("sec:printed")
     stand = [status for *_, status in pn.PRINTED]
-    assert [("stands" in x or "stand " in x) or x == "as the row above" for x in stand] == [True] * 7
+    assert [("stands" in x or "stand " in x) or x.startswith("literal reading only") for x in stand] == [True] * 7
     assert [x.startswith("does not stand") for x in stand] == [False, False, False, False, True, False, False]
-    assert "does it stand? \\\\ \\midrule \\input{printed_statements_table.tex}" in body
-    # related work: the scope of ours in the same sentence
-    assert ("none decides monotonicity, TVD or positivity for an update formula given as input, which ours does only "
-            "within its scope (one space dimension, scalar laws, three-point stencils: Section~\\ref{sec:trust})") in body
+    # pass 9: the column says what is compared
+    assert "against the sentence as printed \\\\ \\midrule \\input{printed_statements_table.tex}" in body and "does it stand?" not in tex
+    # related work: the scope of ours in the same sentence (pass 9: what ours does, beside quantifier elimination)
+    assert ("ours only certifies or refutes given bounds, within its scope (one space dimension, scalar laws, three-point "
+            "stencils: Section~\\ref{sec:trust})") in body
     assert "\\paragraph{Scope.} One space dimension. Scalar conservation laws" in body and "Three-point stencils" in body
     # the excerpt of the worked example: the files', at most eight lines
     e = _out("rusanov_excerpt")
@@ -3337,3 +3388,169 @@ def test_pass8_the_fifth_outside_read():
         assert moved in appendix and moved not in body, moved
     assert "Table~\\ref{tab:trust} has the counts, and Appendix~\\ref{app:trust} what one session read in the survivors." in body
     assert "Mutation run: of \\rn{mutation.run} sampled faults the tests caught \\rn{mutation.killed} and missed \\rn{mutation.survived}." in body
+
+
+def test_pass9_corrections_of_fact():
+    """Pass 9, corrections of fact from a referee's read of the source: each changed statement with the record it
+    rests on.
+
+    - Harten's lemma is a condition at one interface. Lean's `harten_tvd` has C j >= 0, D j >= 0, C j + D j <= 1 with
+      `C i` playing C_{i+1/2} and `D (i-1)` playing D_{i-1/2}; the checker's conditions name both sums, and its
+      docstring says the sum within one cell is what the maximum-principle row rests on.
+    - Tadmor's test for one entropy pair gives "selects the entropy solution" only for a strictly convex flux and a
+      scheme that converges boundedly a.e.; no check tests the flux for convexity (it is an assumption line), and the
+      three VERIFIED verdicts of the claim on the example specs are for Burgers' flux. Not a row of FAULTS.md yet.
+    - No theorem gives an order of convergence from conservation, monotonicity and TVD.
+    - Godunov's flux in the squared form: a = max(uL, 0), b = min(uR, 0), as in the spec's name.
+    - Roe with Harten's fix: delta = 1/2 in the spec, the production 1/6 at (-1, 1); 2M^3/3 - delta M^2 at (-M, M) is
+      a hand derivation, here checked against the checker's own polynomial for three other values of delta.
+    - The two rows of the printed-statements table on the central scheme refute a literal reading only: the item
+      file records the speed the source specifies for the scalar case, and with it the step keeps the maximum.
+    - Every source named in the two tables and in the appendix of where we were wrong is in the bibliography, cited.
+    - Related work: quantifier elimination decides such properties; "we did not find", never "none"."""
+    from fractions import Fraction
+    pn = _paper_numbers()
+    tex = " ".join(_tex_sources()["main.tex"].split())
+    body = _body()
+    appendix = tex[tex.index("\\appendix"):]
+    # 1. Harten's lemma
+    lean = (ROOT / "lean/PhysVerify/Harten.lean").read_text()
+    assert "u i + C i * (u (i + 1) - u i) - D (i - 1) * (u i - u (i - 1))" in lean
+    assert "theorem harten_tvd (u C D : ZMod N → α) (hC : ∀ j, 0 ≤ C j) (hD : ∀ j, 0 ≤ D j)" in lean and "(hCD : ∀ j, C j + D j ≤ 1)" in lean
+    harten = (ROOT / "physverify/schemes/harten.py").read_text()
+    assert 'f"C_j + D_j <= 1 (Delta_(j+1/2) {s})"' in harten and 'f"C_i + D_(i-1) <= 1 (Delta_(i+1/2) {s}, Delta_(i-1/2) {t})"' in harten
+    assert "(the maximum-principle\n  row of claims.py rests on it" in harten
+    for gone in ("towards its two neighbours by non-negative fractions", "with $C, D \\ge 0$ and $C + D \\le 1$ does not raise"):
+        assert gone not in tex, gone
+    assert ("$C_{j+1/2} \\ge 0$, $D_{j+1/2} \\ge 0$ and $C_{j+1/2} + D_{j+1/2} \\le 1$ at every interface (the two coefficients "
+            "of one difference $u_{j+1} - u_j$, in the updates of cells $j$ and $j + 1$) does not raise the total variation") in appendix
+    assert ("The sum within one cell's update, $C_{j+1/2} + D_{j-1/2} \\le 1$, is another condition: it is the one the "
+            "maximum-principle check uses, and by itself it does not give TVD.") in appendix
+    # the per-cell condition alone does not give TVD: fractions (1, 0) in even cells and (0, 1) in odd cells swap
+    # neighbours, and a ramp gains variation (each cell's two fractions are >= 0 and sum to 1)
+    u = [Fraction(i) for i in (0, 1, 2, 3, 2, 1)]
+    n = len(u)
+    C = [Fraction(1 - i % 2) for i in range(n)]          # C_{i+1/2} as used in cell i
+    D = [Fraction((i + 1) % 2) for i in range(n)]        # D_{i+1/2} as used in cell i+1: 1 when i+1 is odd
+    assert all(C[i] >= 0 and D[i - 1] >= 0 and C[i] + D[i - 1] <= 1 for i in range(n))
+    assert any(C[j] + D[j] > 1 for j in range(n))                                   # the interface condition fails
+    v = [u[i] + C[i] * (u[(i + 1) % n] - u[i]) - D[i - 1] * (u[i] - u[i - 1]) for i in range(n)]
+    tv = lambda w: sum(abs(w[(i + 1) % n] - w[i]) for i in range(n))
+    assert tv(v) > tv(u)
+    # 2. the entropy row
+    e = _out("entropy_semidiscrete")
+    assert (e["specs naming the claim"], e["VERIFIED: specs"], e["VERIFIED: fluxes"]) == ("7", "3", "u^2/2")
+    assert {v.split(", ")[0] for k, v in e.items() if k.endswith("decided by")} == {"u^2/2"}
+    assert e["the relation table's note on the row names a convex flux"] == "True" and pn._value("entropy.semi.verified", e) == "3"
+    checks_src = (ROOT / "physverify/schemes/checks.py").read_text()
+    stab = checks_src[checks_src.index("def entropy_stability("):]
+    stab = stab[:stab.index("\ndef ", 1)]
+    assert "eta'' >= 0 not shown by form" in stab and "convex" not in stab.replace("eta'' >= 0", "")      # the entropy, not the flux
+    for said in ("an inequality on the numerical flux for one entropy pair",
+                 "on two premises: the flux is strictly convex (only then does one convex entropy identify the entropy "
+                 "solution), and the scheme converges boundedly almost everywhere",
+                 "At this commit the checker does not check the first: convexity of the flux is an assumption printed with "
+                 "the verdict, which the checker could check and does not.",
+                 "The \\rn{entropy.semi.verified} \\V{} verdicts of this claim on the example specs are all for Burgers' flux "
+                 "$u^2/2$, which is strictly convex.",
+                 "This is not counted among the faults of Section~\\ref{sec:trust}; a row will be added to \\code{docs/FAULTS.md}.",
+                 "The row \\code{selects\\_entropy\\_solution\\_semidiscrete} is verified only through Tadmor's test for one "
+                 "entropy pair, on two premises that no check tests: a strictly convex flux, which the checker could check "
+                 "and at this commit does not, and bounded convergence almost everywhere"):
+        assert said in appendix, said
+    assert "convex" not in (ROOT / "docs/FAULTS.md").read_text().lower()        # when a row exists, cite it and drop "will be added"
+    # 3. no order of convergence from conservation, monotonicity and TVD
+    intro = body[body.index("\\section{Introduction}"):body.index("\\section{Method}")]
+    assert ("Classical theorems carry these to the limit of fine grids: a conservative, consistent scheme that converges "
+            "does so to a weak solution, with shocks at the right speed \\cite{laxwendroff1960}, a monotone one to the "
+            "entropy solution \\cite{crandallmajda1980}. The order of convergence is a separate claim (for linear schemes, "
+            "truncation order with stability \\cite{laxrichtmyer1956}). Others can only be tested numerically.") in intro
+    assert "(convergence order, shock speed) follow from" not in tex
+    # 4. Godunov's flux
+    spec = json.loads((ROOT / "benchmark/scheme-claims/specs/burgers-godunov-squared-form.json").read_text())
+    assert "max(a, -b)^2/2 with a = max(uL, 0), b = min(uR, 0)" in spec["name"]
+    g = lambda x, y: (max(max(x, 0), -min(y, 0))) ** 2 / Fraction(2)
+    exact = lambda x, y: (min if x <= y else max)(w * w / Fraction(2) for w in ([x, y] + ([Fraction(0)] if x < 0 < y else [])))
+    pts = [Fraction(k, 2) for k in range(-4, 5)]
+    assert all(g(x, y) == exact(x, y) for x in pts for y in pts)
+    assert any(max(x, -y) ** 2 / Fraction(2) != exact(x, y) for x in pts for y in pts)       # with a = uL, b = uR it is another flux
+    assert tex.count("$\\max(a, -b)^2/2$") == 1 and "$\\max(a, -b)^2/2$ with $a = \\max(u_L, 0)$, $b = \\min(u_R, 0)$" in appendix
+    assert "$\\max(a, -b)^2/2$, $a = \\max(u_L, 0)$, $b = \\min(u_R, 0)$" in (PAPER / "bench_table.tex").read_text()
+    # 5. Roe with Harten's fix
+    roe = json.loads((ROOT / "schemes/burgers-roe-harten-fix.json").read_text())
+    assert roe["params"] == {"delta": "1/2"}
+    from physverify.schemes import checks
+    roe["claims"]["entropy_stability"] = {}
+    for delta in ("1/2", "1/4", "2/3", "1"):
+        roe["params"]["delta"] = delta
+        r = checks.entropy_stability(roe)
+        assert r["status"] == "REFUTED"
+        if delta == "1/2":
+            cx = r["witness"]["counterexample"]
+            assert (cx["point"], cx["entropy_production [v]F - [psi]"], cx["F"]) == ({"uL": "-1", "uR": "1"}, "1/6", "1/4")
+        (cell,) = [c for c in r["witness"]["cells"] if "+ 1/2*uR >= 0" in c["cell"][0] and c["cell"][1].startswith("-1/2*uL - 1/2*uR +")]
+        d = Fraction(delta)
+        for M in (Fraction(1, 2), Fraction(1), 3 * d / 2, Fraction(2), Fraction(3)):
+            q = eval(re.sub(r"(\d+)/(\d+)", r"Fraction(\1, \2)", cell["Q"]).replace("^", "**"), {"Fraction": Fraction, "uL": -M, "uR": M})
+            assert -q == 2 * M**3 / 3 - d * M * M and (-q > 0) == (M > 3 * d / 2), (delta, M)
+    for said in ("with the fix's parameter $\\delta = 1/2$ as in the spec",
+                 "the entropy production $[v]F - [\\psi]$ is $1/6 > 0$ there",
+                 "the production is $2M^3/3 - \\delta M^2$, positive exactly when $M > 3\\delta/2$",
+                 "This is a derivation by hand; we compared it with the checker's polynomial for $\\delta = 1/4, 2/3, 1$"):
+        assert said in appendix, said
+    # 6. the two literal rows
+    p = _out("printed_statements")
+    assert [pn._value(f"printed.body.{c}", p) for c in ("stands", "literal")] == ["2", "2"] and p["rows of the body's table: excluded"] == "1"
+    assert [pn._printed_class(st) for *_, st in pn.PRINTED[:pn.PRINTED_BODY]] == ["literal", "literal", "stands", "stands", "excluded"]
+    assert p["literal rows: the item file records the scalar speed"] == "True" and p["kt:08 max after with the interval speeds"] == "1"
+    errata = (ROOT / "benchmark/outside_v2/errata_checks.py").read_text()
+    assert 'a = max(abs(df(um)), abs(df(up)))' in errata and 'C = lambda v: kt_rhs(v, f, df, theta, "endpoint")' in errata
+    table = (PAPER / "printed_statements_table.tex").read_text()
+    assert table.count("literal reading only") == 2 and "does not stand against the scheme the source defines" in table
+    assert "the script ran these schemes with the end-state speeds only" in table
+    sec = _section("sec:printed")
+    for said in ("No row says that the source is in error or its theorem false",
+                 "no erratum or later edition was looked up",
+                 "\\rv{printed.body.stands} rows stand, by our audit; \\rv{printed.body.literal} refute a literal reading only"):
+        assert said in sec, said
+    assert "``Timeout'' counts a theorem whose first attempt reached the run's wall-clock limit" in _section("app:lean")
+    assert ("no erratum or later edition was looked up, and no row says that the source's theorem is false" in
+            _section("app:heldout"))
+    v2 = _section("app:v2")
+    for said in ("Of the \\rn{v2.errata}, \\rn{printed.body.stands} stand against what the source prints, by our audit.",
+                 "\\rn{printed.body.literal}, both on the central scheme, refute a literal reading only",
+                 "with that speed the same forward-Euler step keeps the maximum (the script evaluates both; the item file "
+                 "records the source's speed among the hypotheses)",
+                 "They do not stand against the scheme the source defines."):
+        assert said in v2, said
+    # 7. the sources
+    bib = (PAPER / "refs.bib").read_text()
+    cited = set(k.strip() for m in re.findall(r"\\cite\{([^}]*)\}", tex) for k in m.split(","))
+    for key in ("kurganovtadmor2000", "cockburnshu2001", "henrick2005", "jiangshu1995", "liuosherchan1994", "borges2006",
+                "zhangshu2010", "zhangshu2011", "tadmor1987", "tadmor2003", "barsukownotes", "roe1981", "engquistosher1981",
+                "hongliskasteinberg1997"):
+        assert key in cited and re.search(r"^@\w+\{" + key + ",", bib, re.M), key
+    sources = (ROOT / "benchmark/outside/SOURCES.md").read_text() + (ROOT / "benchmark/outside_v2/SOURCES.md").read_text()
+    for record in ("J. Comput. Phys. 160 (2000) 241–282", "J. Sci. Comput. 16 (2001) 173–261", "J. Comput. Phys. 207 (2005) 542–567",
+                   "NASA CR-198228, ICASE Report No. 95-73, October 1995; published in J. Comput. Phys. 126 (1996) 202–228",
+                   "UCLA CAM Report 93-22 (1993); J. Comput. Phys. 115 (1994) 200–212",
+                   "report dated June 23, 2006, DTIC ADA458949; journal version (with M. Carmona) J. Comput. Phys. 227 (2008) 3191–3211",
+                   "J. Comput. Phys. 229 (2010) 3091–3120", "Proc. R. Soc. A 467 (2011) 2752–2776"):
+        assert record in sources, record
+        for number in re.findall(r"\d{3,4}–\d{3,4}", record):
+            assert number.replace("–", "--") in bib, number
+    assert "doi" not in bib[bib.index("@article{hongliskasteinberg1997"):]        # no second source in the repository for it
+    # 10. related work and novelty
+    for gone in ("we know of no tool that checks them", "none decides monotonicity, TVD or positivity"):
+        assert gone not in tex, gone
+    related = _section("sec:related")
+    for said in ("are sentences of the first-order theory of the reals, decidable by quantifier elimination, applied to the "
+                 "stability of difference schemes in the 1990s \\cite{hongliskasteinberg1997}",
+                 "General tools (cylindrical algebraic decomposition) can return the sharp bound; ours only certifies or "
+                 "refutes given bounds",
+                 "We found no tool that returns a counterexample or an identity checked by a proof assistant for such a "
+                 "claim (two literature searches, below)."):
+        assert said in related, said
+    assert ("we did not find a tool that, given a scheme and such a claim, returns a counterexample or an identity checked by "
+            "a proof assistant (Section~\\ref{sec:related})") in intro
+    assert "We have not compared our verdicts with a quantifier-elimination tool." in _section("sec:trust")

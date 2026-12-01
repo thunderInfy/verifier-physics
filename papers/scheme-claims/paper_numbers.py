@@ -524,6 +524,13 @@ def _lean_failure(t: dict) -> str:
     return "heartbeat cap" if "maximum number of heartbeats" in msg else "tactic failure" if "error:" in msg else "found false"
 
 
+def _lean_timed_out(t: dict, limit: int) -> bool:
+    """Whether the run's first attempt at this theorem reached the wall-clock limit of the run (status `timeout`
+    at `limit` seconds). A theorem's own status is that of its last attempt, so a retried one shows the retry's."""
+    a = t.get("attempts") or []
+    return bool(a) and a[0]["status"] == "timeout" and a[0]["limit_s"] == limit
+
+
 def lean_replay_all() -> dict:
     """The whole measured run (lean_measured_b2cafbe.json, every spec the paper counts): distinct theorems by status,
     the run's wall time, and each theorem not accepted with its specs, its attempts and Lean's first error."""
@@ -541,6 +548,18 @@ def lean_replay_all() -> dict:
     secs = sorted(t["seconds"] for t in th.values())
     out["Lean seconds per theorem, median"] = f"{secs[len(secs) // 2]:.1f}"
     out["peak memory per theorem, max (GB)"] = f"{max(t['peak_rss_mb'] for t in th.values()) / 1024:.1f}"
+    # pass 9: what the run did. A theorem that reached the limit was retried once with the retry limit, and the
+    # store keeps the retry's status and seconds as the theorem's own; the first attempt is in `attempts`
+    late = [t for t in th.values() if _lean_timed_out(t, store["limits"]["per_theorem_s"])]
+    out["timeouts at the limit (first attempt)"] = str(len(late))
+    out["timeouts at the limit: names"] = ", ".join(sorted(t["name"] for t in late)) or "none"
+    out["timeouts at the limit: seconds of the first attempts"] = ", ".join(f"{t['attempts'][0]['seconds']:.0f}" for t in late)
+    out["timeouts at the limit: retries, status after seconds (limit)"] = "; ".join(
+        f"{a['status']} after {a['seconds']:.0f} s ({a['limit_s']} s)" for t in late for a in t["attempts"][1:])
+    out["timeouts at the limit: retries by kind"] = ", ".join(_lean_failure(t) for t in late if t["status"] == "rejected")
+    out["seconds summed for a retried theorem are the last attempt's"] = str(
+        all(t["seconds"] == t["attempts"][-1]["seconds"] and len(t["attempts"]) == 2 for t in late))
+    out["status timeout after the last attempt"] = str(sum(t["status"] == "timeout" for t in th.values()))
     for name, r in store["runs"].items():
         if r["starts"] and r["ends"]:
             out[f"run {name}: wall seconds, {r['parallel']} in parallel"] = str(r["ends"][-1] - r["starts"][0])
@@ -550,6 +569,35 @@ def lean_replay_all() -> dict:
             out[f"not accepted: {t['name']}"] = (f"{t['status']}; attempts "
                                                 f"{', '.join(f'''{a['status']} after {a['seconds']:.0f} s (limit {a['limit_s']} s)''' for a in t['attempts'])}; "
                                                 f"specs {'; '.join(used[h])}" + (f"; Lean: {first[0].split(': ', 1)[-1]}" if first else ""))
+    return out
+
+
+def entropy_semidiscrete() -> dict:
+    """Pass 9. The example specs that name `selects_entropy_solution_semidiscrete`, with the PDE flux of each and
+    the verdict of that claim alone (the spec cut down to the claim and to the entry of Tadmor's check; the row's
+    other check, the steady non-entropy step, needs no entry). The row's sufficiency needs a strictly convex flux
+    (claims.py prints it as an assumption, `_TADMOR`), and no check tests the flux for convexity: the count of
+    VERIFIED verdicts and the set of their fluxes show what that omission touches among the committed specs."""
+    name, out, fluxes = "selects_entropy_solution_semidiscrete", {}, {}
+    for path in sorted(S.rglob("*.json")):
+        spec = load(path)
+        if name not in spec.get("named_claims", []):
+            continue
+        spec["named_claims"] = [name]
+        spec.pop("test", None)
+        spec["claims"] = {k: v for k, v in spec["claims"].items() if k == "entropy_stability"}
+        (v,) = check(spec)["claims"]
+        out[f"{path.relative_to(S)}: flux, verdict, decided by"] = \
+            f"{spec['pde']['flux']}, {v['verdict']}, {', '.join(v['decided_by']) or 'nothing'}"
+        fluxes.setdefault(v["verdict"], set()).add(spec["pde"]["flux"])
+        if v["verdict"] == "VERIFIED":
+            assert any("convex scalar flux" in a for a in v["assumes"])       # printed with the verdict
+    out["specs naming the claim"] = str(len(out))
+    for verdict, fs in sorted(fluxes.items()):
+        out[f"{verdict}: specs"] = str(sum(v.split(", ")[1] == verdict for k, v in out.items() if k.endswith("decided by")))
+        out[f"{verdict}: fluxes"] = ", ".join(sorted(fs))
+    from physverify.schemes import claims as table
+    out["the relation table's note on the row names a convex flux"] = str("for a convex scalar flux" in table._TADMOR)
     return out
 
 
@@ -807,16 +855,25 @@ def _lean_measured_tex(store: dict | None = None) -> str:
     theorems by status, and the sum of their wall times (each theorem is its own Lean process, import
     included). Theorems shared by several sets count once in the last row. The store's status `rejected` is split
     into two columns by `_lean_failure`: "proof failed" (a tactic failure or the heartbeat cap) and "proved false"
-    (anything else), so that a failed proof is not printed as a rejected statement."""
+    (anything else), so that a failed proof is not printed as a rejected statement. Pass 9: the column "timeout"
+    counts what the run did, a theorem whose first attempt reached the run's limit (`_lean_timed_out`), whatever
+    its one retry with the longer limit gave; such a theorem is in no other column, and a note under the table
+    gives the retry's status and time and says which of the two times the last column sums."""
     store = store or _measure_lean().load_store(PAPER_STORE)
     out = ["% generated from lean_measured_b2cafbe.json by `paper_numbers.py --write-table`; do not edit"]
     every: set = set()
 
+    limit = store["limits"]["per_theorem_s"]
+
     def row(label, specs, hs):
         th = [store["theorems"][h] for h in hs]
-        rej = [_lean_failure(t) for t in th if t["status"] == "rejected"]
-        n = [sum(t["status"] == "accepted" for t in th), sum(f != "found false" for f in rej),
-             sum(f == "found false" for f in rej), *(sum(t["status"] == s for t in th) for s in ("error", "timeout"))]
+        late = [t for t in th if _lean_timed_out(t, limit)]
+        assert all(t["status"] == "rejected" for t in late)      # else the note below would not cover the retry
+        rest = [t for t in th if not _lean_timed_out(t, limit)]
+        rej = [_lean_failure(t) for t in rest if t["status"] == "rejected"]
+        n = [sum(t["status"] == "accepted" for t in rest), sum(f != "found false" for f in rej),
+             sum(f == "found false" for f in rej), sum(t["status"] == "error" for t in rest),
+             len(late) + sum(t["status"] == "timeout" for t in rest)]
         return f"{label} & {len(specs)} & {len(th)} & " + " & ".join(map(str, n)) + f" & {sum(t['seconds'] for t in th):.0f} \\\\"
 
     for kind, label in LEAN_KINDS.items():
@@ -835,6 +892,16 @@ def _lean_measured_tex(store: dict | None = None) -> str:
             f"\\code{{{store['commit'][:7]}}}{same}, on {h['name']} ({h['machine']}, {h['cpus']} vCPU, "
             f"{h['ram_gb']}\\,GB), Lean {k['lean_toolchain'].split(':v')[-1]}, Mathlib \\code{{{k['mathlib_rev'][:7]}}}; "
             f"file \\code{{{name}}}.}} \\\\"]
+    for t in (store["theorems"][h] for h in sorted(every)):
+        if _lean_timed_out(t, limit):
+            first, retry = t["attempts"]
+            kind = {"heartbeat cap": "a failed proof, stopped at Lean's heartbeat cap",
+                    "tactic failure": "a failed proof"}[_lean_failure(t)]
+            out += ["\\multicolumn{9}{@{}p{\\linewidth}@{}}{\\footnotesize The timeout: \\code{" + _tex(t["name"]) + "} "
+                    f"reached the limit of {first['limit_s']}\\,s. One retry with a limit of {retry['limit_s']}\\,s: "
+                    f"{retry['status']} ({kind}) after {retry['seconds']:.0f}\\,s. The last column counts the "
+                    f"retry's {retry['seconds']:.0f}\\,s for this theorem, not the {first['seconds']:.0f}\\,s of the "
+                    "first attempt.} \\\\"]
     return "\n".join(out + ["\\bottomrule"]) + "\n"
 
 
@@ -873,7 +940,7 @@ BENCH_READINGS = [
     r"Lax--Friedrichs on Burgers: Tadmor entropy stable for every $\Delta t/\Delta x$",
     r"fully discrete entropy inequality for every $\Delta t/\Delta x$",
     r"Godunov flux, $\max$ transcribed literally: consistent, entropy stable",
-    r"the same flux rewritten as $\max(a, -b)^2/2$",
+    r"the same flux rewritten as $\max(a, -b)^2/2$, $a = \max(u_L, 0)$, $b = \min(u_R, 0)$",
     r"minmod MUSCL: order 2 in $L^1$ without extrema",
     r"minmod MUSCL: order 2 in $L^\infty$ with extrema",
     r"minmod MUSCL: truncation error $O(\Delta x^2)$ at every point, extrema included",
@@ -1964,6 +2031,21 @@ def lean_current() -> dict:
         out[f"{name}: tactic failure"] = str(len(tac))
         out[f"{name}: found false"] = str(len(bad) - len(cap) - len(tac))
         out[f"{name}: timeout status"] = str(sum(t["status"] == "timeout" for t in th))
+        # pass 9: what the run did (first attempts that reached the run's limit), beside the last attempts' statuses
+        out[f"{name}: timeouts at the limit (first attempt)"] = str(
+            sum(_lean_timed_out(t, store["limits"]["per_theorem_s"]) for t in th))
+        if name == "fixed":
+            # pass 9: this store against the pin's specs: the specs the pin does not have, and the theorems that
+            # only they state
+            pin = ml.load_store(PAPER_STORE)["specs"]
+            assert set(pin) <= set(store["specs"])
+            over = {h for u, s in store["specs"].items() if u in pin for _, h in s["theorems"]}
+            more = sorted(u for u in store["specs"] if u not in pin)
+            out["fixed: theorems over the pin's specs"] = str(len(over))
+            out["fixed: accepted over the pin's specs"] = str(sum(store["theorems"][h]["status"] == "accepted" for h in over))
+            out["fixed: specs the pin does not have"] = str(len(more))
+            out["fixed: theorems of no spec of the pin"] = str(len(used - over))
+            out["fixed: directories of the specs the pin does not have"] = ", ".join(sorted({u.rsplit("/", 1)[0] for u in more}))
         out[f"{name}: not accepted"] = ", ".join(sorted(t["name"] for t in bad)) or "none"
         reg = store.get("registry")
         if reg:
@@ -2703,10 +2785,12 @@ def _unstatable_tex() -> str:
 PRINTED = (
     ("outside_v2", "kurganov_tadmor_2000_central:08",
      "Then the resulting fully discrete central scheme satisfies the maximum principle",
-     "stands against the statement as printed; with the wave speeds of a remark of the source the same step keeps "
-     "the maximum, so it does not stand against that reading; erratum: not checked"),
+     "literal reading only: does not stand against the scheme the source defines. The counterexample takes the "
+     "local speed at the two end states, where $f' = 0$; for the scalar case the source specifies the maximum of "
+     "$|f'|$ over the states between them (the item's record), and with it the same step keeps the maximum"),
     ("outside_v2", "kurganov_tadmor_2000_central:09", "satisfies the maximum principle (5.4)",
-     "as the row above"),
+     "literal reading only, for the reason of the row above; the script ran these schemes with the end-state "
+     "speeds only"),
     ("outside_v2", "cockburn_shu_2001_rkdg_review:06", r"Then we have $|\bar{u}^n_h|_{TV(0,1)} \le |u_0|_{TV(0,1)} + CMQ$",
      "stands: the source prints no sign condition on the coefficients, by our audit; erratum: not checked"),
     ("outside_v2", "barsukow_uzh_notes:03", "is conservative iff for any sequence",
@@ -2725,6 +2809,19 @@ PRINTED = (
      "the inequality, so it does not stand against that reading; erratum: not checked"),
 )
 PRINTED_BODY = 5          # the rows of outside set 2 (the body's table); the others are the appendix's
+# Pass 9: what each row of the body's table is, by the words its status starts with. "literal": the counterexample
+# refutes a literal reading that the source's own definition excludes (the speed of the scalar case, which the item
+# file records among the hypotheses), so it does not stand against the scheme the source defines. "excluded": it
+# lies outside a bound the source states. "stands": neither, by our audit of what the source prints. The two rows
+# of the appendix's table keep their statuses and are in none of these counts.
+PRINTED_CLASSES = {"literal": "literal reading only", "stands": "stands: ", "excluded": "does not stand under"}
+
+
+def _printed_class(status: str) -> str:
+    (c,) = [c for c, start in PRINTED_CLASSES.items() if status.startswith(start)]
+    return c
+
+
 PRINTED_FILE = HERE / "printed_statements_table.tex"
 PRINTED_HELDOUT_FILE = HERE / "printed_statements_heldout_table.tex"
 
@@ -2752,6 +2849,13 @@ def printed_statements() -> dict:
     out["erratum candidate"] = f"{e['id']}: {e['A2_reading_verdict']}; {e['as_printed']['detail']}"
     out["erratum candidate, with the factor"] = e["with_dv_factor"]["claim_verdict"]
     out["contaminated sources of the held-out half"] = ", ".join(sorted(H.CONTAMINATED))
+    for c in PRINTED_CLASSES:
+        out[f"rows of the body's table: {c}"] = str(sum(_printed_class(st) == c for *_, st in PRINTED[:PRINTED_BODY]))
+    # the two literal rows: the item file itself records the speed of the scalar case among the hypotheses (:08), or
+    # points to that row (:09)
+    out["literal rows: the item file records the scalar speed"] = str(
+        any("(4.10)" in h["hypothesis"] for h in items["outside_v2"]["kurganov_tadmor_2000_central:08"]["hypotheses"])
+        and "Same caveat on local speeds as item 08" in items["outside_v2"]["kurganov_tadmor_2000_central:09"]["justification"])
     for name, i, clause, _ in PRINTED:
         item = items[name][i]
         out[f"{i}: clause is in the item's sentence"] = str(_detex(clause) in item["sentence"])
@@ -3267,6 +3371,11 @@ NUMBERS = {
     "lean.main.date": ("lean_current", "main: measured"),
     "lean.fixed.theorems": ("lean_current", "fixed: theorems"),
     "lean.fixed.accepted": ("lean_current", "fixed: accepted"),
+    "lean.fixed.specs": ("lean_current", "fixed: specs"),
+    "lean.fixed.pin.theorems": ("lean_current", "fixed: theorems over the pin's specs"),
+    "lean.fixed.pin.accepted": ("lean_current", "fixed: accepted over the pin's specs"),
+    "lean.fixed.more.specs": ("lean_current", "fixed: specs the pin does not have"),
+    "lean.fixed.more.theorems": ("lean_current", "fixed: theorems of no spec of the pin"),
     "lean.examples.specs": ("lean_replay", "specs"),
     "lean.examples.theorems": ("lean_replay", "theorems stated"),
     "lean.examples.accepted": ("lean_replay", "accepted"),
@@ -3283,6 +3392,8 @@ NUMBERS = {
     "lean.all.retrylimit": ("lean_replay_all", lambda o: f"{int(o['retry limit (s)']) // 60}\\,min"),
     "lean.all.wall": ("lean_replay_all", _first("run results: wall seconds"), "{}\\,s"),
     "lean.all.retry": ("lean_replay_all", _first("run results_retry: wall seconds"), "{}\\,s"),
+    "lean.all.timedout": ("lean_replay_all", "timeouts at the limit (first attempt)"),
+    "entropy.semi.verified": ("entropy_semidiscrete", "VERIFIED: specs"),
     # the worked example and the certificates
     "rusanov.c1.state": ("rusanov_bounds", "c=1 state", _m),
     "rusanov.c1.before": ("rusanov_bounds", "c=1 H before", _m),
@@ -3437,6 +3548,8 @@ NUMBERS = {
     "units.dev.multi": ("units_example", "development: fields with more than one reading"),
     "replay.lines": ("replay_module", "lines"),
     "printed.rows": ("printed_statements", "rows"),
+    "printed.body.literal": ("printed_statements", "rows of the body's table: literal"),
+    "printed.body.stands": ("printed_statements", "rows of the body's table: stands"),
     "faults.rows": ("known_faults", "rows"),
     "faults.told": ("known_faults", "told"),
     "faults.told.rows": ("known_faults", "told rows"),
