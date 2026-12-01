@@ -66,43 +66,42 @@
 \newcommand{\NEC}{\textsf{NECESSARY}}
 \newcommand{\EQV}{\textsf{EQUIVALENT}}
 
-\title{A checker with certificates for claims about numerical schemes}
+\title{An exact checker for claims about numerical schemes, tested against two SMT solvers}
 \author{The verifier-physics team}
-\date{Draft, November 2026}
+\date{Draft, December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Papers in computational physics claim that a numerical scheme is conservative, second-order accurate or free of
-new oscillations. We built a checker that takes a scheme's update formula and such a claim and returns a verdict.
-Its certificates: an exact refutation prints a counterexample in rational numbers and part of
-the verifications an exact identity. Of these a second program can check a point counterexample, the
-multipliers of an identity and what the proof checker Lean replays. The other verifications rest on our exact
-computation alone, and a refutation by a numerical study has no such witness. On a benchmark we wrote ourselves the verdict agrees with the expected value we wrote on \rn{bench.match} of \rn{bench.scored} readings and
-contradicts it on \rn{bench.wrong}; the repository does not show that those values were fixed first. We then tested it on
-\rn{blind.sentences} sentences copied from published sources, in three sets, with the
-expected answers fixed before any run. Readers who did not know the answers could state \rn{blind.stated} of the
-sentences in the checker's formal language (such a statement is a \emph{reading}), each only in part or as a special case. The
-reason is the special case. Where a reader stated nothing, the reason given most often, in about half of the
-cases, is that the sentence speaks of every scheme of some kind; where a reader stated one case, a verdict on
-it cannot verify a statement about all. The checker verified \rn{blind.special.readings} such
-readings and decided none of the \rn{blind.sentences} sentences as printed: each of the
-\rn{blind.special.readings} is a special case of a sentence that says ``every''. Of the \rn{blind.special}
-fields these readings cover, \rn{blind.special.vtwo} are in the second set, where the rule that makes this zero was
-written, and the quantifiers marked, after its verdicts were seen; in the third both were fixed first. For \rn{nd.readings} more decided
-readings, on sources we had read or tuned the checker on, nobody recorded whether the sentence says ``every'', and
-the result as printed is not determined. Compared with the answer expected for the whole sentence, the
-verdicts on special cases agreed except for one sentence, which was expected false and which its reader had
-narrowed to a special case that is true. Collectors, readers and scorers were automated language-model sessions of
-one family of models; no specialist checked a reading or an expected answer. Zero decisions means zero chances to
-be wrong: we measured coverage, not accuracy. Lean accepted
-\rn{lean.pin.accepted} of the \rn{lean.pin.theorems} theorems that our code wrote from the certificates (the rest
-are proofs it could not finish); our Python writes those statements, and no verdict that counts in the three
-sets rests on a Lean proof. Outside the
-three sets we know of \rn{faults.told} faults in the checking itself, among them a false positive verdict for a
-formula that divides by zero (fixed), a true identity that was refuted (now undecided) and, not fixed, a claim verified
-over an empty set.
+Papers in computational physics claim that a numerical scheme is conservative, monotone or free of new
+oscillations. We built a checker that takes a scheme's update formula and such a claim and answers in exact
+rational arithmetic: an exact refutation prints a counterexample in rational numbers, and part of the
+verifications an exact identity. The other verifications rest on our exact computation alone. Our claim is an exact checker for a stated class of claims whose holds/fails
+answers agree with two independent decision procedures on generated cases, and the places where it stops. A
+generator fixed in a preregistration before any case was asked wrote specs and claims; an encoding of ours wrote
+each as a first-order sentence over the reals, and the SMT solvers z3 and cvc5 decided it.
+Checked against two SMT solvers on \rn{diff.cases} generated cases in \rn{diff.kinds} of \rn{diff.schemekinds}
+scheme kinds: \rn{diff.agree} agreed with the checker, \rn{diff.weaker} was consistent with it on a weaker sentence,
+\rn{diff.disagree} disagreed, \rn{diff.notcompared} could not be compared (\rn{diff.nc.sufficient} the sentence is
+only sufficient, \rn{diff.nc.unknown} the checker said \U, \rn{diff.nc.timeout} both solvers timed out).
+The solvers decide our encoding of each sentence, not what a source meant: an agreement checks the logic of the
+stated sentence, and a misformalization shared by the spec and the encoding passes. Where the checker said \U{}
+the solvers decided: there they did better. On \rn{diff.empty.agree} of \rn{diff.empty} spellings that empty a
+domain, the solvers agree with the checker's wrong \V; the well-formedness rule flags all \rn{diff.empty.flagged}.
+(A universal statement over an empty set is vacuously true.) Of \rn{diff.power.instances} instances of
+\rn{diff.power.wrong} known wrong answers, run at the commit before each fix, \rn{diff.power.wfonly} are caught only
+by the well-formedness rule and \rn{diff.power.solvers} by the solvers' answer as well; \rn{diff.power.missed} is
+missed. That is in sample: the rule was written after those faults were known. On \rn{blind.sentences} sentences
+copied from published sources, with the expected answers fixed before any run, a pilot of how much the checker's language can state, one blind reader stated
+\rn{blind.stated}, each only in part or as a special case, and the reason recorded most often for the rest is that
+the sentence speaks of every scheme of some kind; by the narrowing rule a verified special case of such a sentence
+leaves it open, so none is decided as printed. A fourth set, frozen before any reading, has not been read: this is
+a report in progress. The readers, the checker's authors and the generator are automated sessions of one family of
+models, and no specialist read any reading. Lean accepted \rn{lean.pin.accepted} of the \rn{lean.pin.theorems}
+theorems that our code wrote from the certificates; our Python writes those statements. Besides these tests we know of \rn{faults.told} faults in the checking
+itself, among them a false positive verdict for a formula that divides by zero (fixed), a true identity that was
+refuted (now undecided) and, not fixed, a claim verified over an empty set.
 \end{abstract}
 
 % ====================================================================================================
@@ -111,7 +110,7 @@ over an empty set.
 Compilers check code, and proof assistants check mathematics. Claims about numerical schemes in computational
 physics papers (``our scheme is conservative and second order, and it captures shocks at the right speed'') are,
 as far as we know, checked by reviewers reading the paper: we did not find a tool that, given a scheme and such a claim,
-returns a counterexample or an identity checked by a proof assistant (Section~\ref{sec:related}), and have no
+returns a counterexample or an identity that a proof assistant checks (Section~\ref{sec:related}), and have no
 survey of how reviewers work.
 
 A \emph{scheme} is a rule that updates a row of cell values from their neighbours, one time step at a time
@@ -152,10 +151,89 @@ verdict through it (\rn{judge.lines} lines in \rn{judge.functions} functions by 
 Table~\ref{tab:trust}).\repro{paper_numbers.py::judge_size} \emph{Lean}, a proof checker whose small kernel accepts a proof only if every step follows
 from the rules of logic, replays part of the certificates; our Python writes each statement it is given, and some
 kinds of check are never replayed. A \emph{scheme check} is a check of this checker, one part of a
-larger \emph{verifier} whose other tools are not our subject. The \emph{benchmarks} are one that we wrote and three \emph{outside sets} of
-sentences copied from published sources (Table~\ref{tab:names}; its last three rows are the blind tests).
+larger \emph{verifier} whose other tools are not our subject. The answers are tested on cases that a generator
+writes, against two SMT solvers (Section~\ref{sec:differential}). The \emph{benchmarks} of sentences are one that
+we wrote and three \emph{outside sets} copied from published sources (Table~\ref{tab:names} in
+Appendix~\ref{app:pilot}; its last three rows are the blind sets). A \emph{claim kind} is one named property the
+checker can be asked about (Table~\ref{tab:families}); a \emph{named claim} is a claim kind applied to one
+\emph{spec}, the file that holds a scheme's formulas. A \emph{pin} is a commit whose stored outputs the numbers
+are read from. SSP (strong-stability-preserving) time stepping, by Runge--Kutta methods built from forward-Euler
+steps so that they keep what forward Euler keeps, is the topic of one.
 
-\paragraph{Who collected, read and scored.}\label{par:who} Every collector (who copied sentences and fixed each
+\paragraph{What we claim.} An exact checker for a stated class of claims (the claim kinds of
+Table~\ref{tab:families}, on formulas within the Scope paragraph of Section~\ref{sec:trust}), whose holds/fails
+answers agree with two independent decision procedures on generated cases, and the places where it stops. A
+generator and an encoding of ours write each case as a first-order sentence over the reals, which the SMT solvers
+z3 \cite{z3} and cvc5 \cite{cvc5} decide (Section~\ref{sec:differential}). The three sentences below and the
+clauses under them are generated from the data (\code{benchmark/differential/RESULTS\_FULL.md}); none ships
+without its clauses.\repro{tests/test_paper_numbers.py::test_the_differential_sentences_are_the_generated_ones}
+
+\paragraph{The test against two SMT solvers.}
+\begin{itemize}
+\item \emph{The compared run.} Checked against two SMT solvers on \rn{diff.cases} generated cases in \rn{diff.kinds}
+  of \rn{diff.schemekinds} scheme kinds: \rn{diff.agree} agreed with the checker, \rn{diff.weaker} was consistent
+  with it on a weaker sentence, \rn{diff.disagree} disagreed, \rn{diff.notcompared} could not be compared
+  (\rn{diff.nc.sufficient} the sentence is only sufficient, \rn{diff.nc.unknown} the checker said \U,
+  \rn{diff.nc.timeout} both solvers timed out).
+  \begin{itemize}
+  \item \emph{Not compared, by reason.} \rn{diff.nc.sufficient}: the solvers answer \emph{fails} on a sentence that
+    is only sufficient for the claim (the Harten sentence of \code{tvd\_under\_cfl}); a sufficient sentence that
+    fails says nothing of the claim, so no comparison with the checker exists, whatever it answered.
+    \rn{diff.nc.unknown}: the checker answered \U{} and the solvers decided a sentence equivalent to the claim: a
+    coverage loss of the checker; the solvers did better there. \rn{diff.nc.timeout}: both solvers timed out at the
+    \rn{diff.limit}~s limit, so there is no solver answer to compare.
+  \item \emph{Timeouts.} \rn{diff.timeout.any} compared cases had at least one solver time out at
+    \rn{diff.limit}~s; \rn{diff.timeout.other} of them were decided by the other solver and compared as above,
+    \rn{diff.timeout.both} were undecided by both (the group ``both solvers timed out''). This count overlaps the
+    groups above and is not added to them.
+  \item \emph{What agreement means.} The solvers decide our encoding of the stated sentence
+    (\code{ENCODING.md}), not the intent of a paper: an agreement checks the logic of that sentence, and a
+    misformalization shared by the spec and the encoding passes.
+  \item \emph{Coverage.} \rn{diff.kinds} of the \rn{diff.schemekinds} claim kinds of the scheme checker; the
+    other kinds were not tested. On the step ratio $\lambda = \Delta t/\Delta x$ the encoding assumes only this: for
+    a spec that divides by an expression in $\lambda$ alone, the quantifier runs over the $\lambda$ at which that
+    expression is non-zero (\code{ENCODING.md}, convention 1); \code{monotone\_under\_cfl} and
+    \code{entropy\_stable\_tadmor} assume $\lambda > 0$ (convention 7; section 4, item 5); for the ranges of
+    \code{positive\_cfl}, \code{von\_neumann\_cfl} and \code{tvd\_cfl}, $\lambda > 0$ is not assumed
+    (convention 6).
+  \item \emph{An encoding error, fixed during the run.} The encoding was corrected once: a name of the Harten
+    sentence was left free for an update that does not read it, and this stopped the run at case
+    \code{\rn{diff.stop}} before any solver was asked such a sentence.
+  \item The generator and the encoding are ours. The preregistration was committed before the first generated-case
+    result and not changed after it, which a test checks from the git history.
+  \end{itemize}
+\item \emph{The blind spot.} On \rn{diff.empty.agree} of \rn{diff.empty} spellings that empty a domain, the solvers
+  agree with the checker's wrong \V; the well-formedness rule flags all \rn{diff.empty.flagged}. A universal
+  statement over an empty set is vacuously true, so a solver answers \emph{holds}, and no decision procedure can see
+  the empty domain from the sentence. These agreements are with a known wrong answer (fault 6,
+  Section~\ref{sec:trust}, not fixed on main) and are not counted in the compared run. The rule that flags them is
+  the test's (\code{ENCODING.md}, section 2), decided before any solver is asked; the checker's own well-formedness
+  layer is described in Section~\ref{sec:judge}.
+\item \emph{Power, in sample.} Of \rn{diff.power.instances} instances of \rn{diff.power.wrong} known wrong answers,
+  run at the commit before each fix, \rn{diff.power.wfonly} are caught only by the well-formedness rule and
+  \rn{diff.power.solvers} by the solvers' answer as well; \rn{diff.power.missed} is missed. The
+  \rn{diff.power.wrong} wrong answers are \rn{diff.power.inputs} inputs from \rn{diff.power.rows} rows of
+  \code{docs/FAULTS.md}. They were known before the well-formedness rule was written, and the rule was written with
+  them in view: ``caught'' shows that the rule catches what it was built for, and it is not an estimate of the power
+  against faults we do not know. The only out-of-sample test of the checker's answers is the \rn{diff.cases}
+  generated cases of the compared run.
+\end{itemize}
+
+\paragraph{Published sentences: a pilot.} Before this test we measured something else: how much of what papers
+print the checker's language can state. Of \rn{blind.sentences} sentences copied from published sources, in three
+sets with the expected answers fixed first, one blind reader stated \rn{blind.stated}, each only in part or as a
+special case (Section~\ref{sec:pilot}). That is a pilot of coverage, not a test of accuracy: no printed sentence is
+decided, and that zero follows from the narrowing rule (Section~\ref{sec:posthoc}), not from a measurement. The set
+that will be confirmatory for published sentences is a fourth one, frozen and not yet read
+(Section~\ref{sec:confirm}).
+
+\paragraph{What a reader gets.} An exact checker for the claim kinds of Table~\ref{tab:families}, whose exact \R{}
+prints a counterexample in rational numbers and whose \V{} prints an identity or a Farkas combination
+(Section~\ref{sec:example}) where one exists. A test of its answers against two SMT solvers on generated cases,
+with the places where it stops: the cases it leaves at \U{} that the solvers decide, the claims over an empty set
+that no decision procedure sees, and the \rn{faults.told} faults we know of in the checking itself, one not fixed
+(Section~\ref{sec:trust}). And a pilot of how much of what papers print can be stated at all.
+\paragraph{Who collected, read and scored, and who built the instruments.}\label{par:who} Every collector (who copied sentences and fixed each
 expected answer), reader (who wrote the formal readings) and scorer (who ran the checker and compared) was an
 automated language-model session: one run of a language model, started fresh with a written brief, all of one
 family of models. No human specialist read the sentences, checked a reading or checked an expected answer.
@@ -165,104 +243,15 @@ about a barrier. Three consequences bear on every number below. Two sessions of 
 so their agreement overstates that of independent readers. An expected answer is what one session concluded from
 the literature, with its citations unchecked. A breach of blindness is known only if a session reported it or a
 log showed it.\repro{tests/test_paper_numbers.py::test_the_repository_says_who_the_readers_are} Where ``we''
-wrote something in a benchmark, sessions that were not blind wrote it, not a person. Automated sessions also wrote and revised
+wrote something in a benchmark, sessions that were not blind wrote it, not a person. The instruments come from the
+same family: much of the checker, and the generator and the encoding of the differential test, were written by
+automated sessions, many of them on the models \code{claude-fable-5-2} and \code{claude-opus-5-5}; the full
+differential run was made by a \code{claude-opus-5-5} session, and the readers of outside set 3, its first reading
+and its re-read, ran on \code{claude-opus-5-5} (\code{benchmark/READING\_POLICY\_PREREG.md}; for the earlier sets
+the model of a session is not recorded). We could not fix this ourselves: no specialist read any reading, and the
+readers, the checker's authors and the generator are sessions of one model family, so an error they share passes
+every comparison in this paper. It is a limit on every number in it. Automated sessions also wrote and revised
 this text, and its outside readers were automated sessions (Appendix~\ref{app:who}).
-
-\paragraph{Words of Table~\ref{tab:names}.} \emph{Frozen} means committed to git before the checker ran. A source
-is \emph{clean} if we had not read it while building the checker, and \emph{contaminated} if we had; the model
-family may have seen it in training all the same. A
-\emph{claim kind} is one named property the checker can be asked about (Table~\ref{tab:families}); SSP
-(strong-stability-preserving) time stepping, by Runge--Kutta methods built from forward-Euler steps so that they
-keep what forward Euler keeps, is the topic of one. The checker is \emph{tuned} on sentences if it was changed after they were seen.
-
-\begin{table}[ht]\small
-\caption{The benchmarks and their fixed names. Outside set 1 was split by source into two halves. Collectors and
-readers are automated sessions, and ``we'' means sessions that were not blind.}\label{tab:names}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}X@{}}
-\toprule
-name (sentences) & who chose the sentences & who wrote the readings & was the checker changed afterwards & what its number can show \\ \midrule
-our benchmark (\rn{bench.sentences}) & we wrote them & we did & yes: the checker was built against them &
-  that the checks and the table agree with our reading of the literature \\ \addlinespace
-outside set 1 (development half) (\rn{dev.items}) & collectors who had not seen the checker & we did, with
-  the expected values in view & yes: tuned on these sentences & fit, not prediction \\ \addlinespace
-outside set 1 (held-out half) (\rn{heldout.all.items}, of which \rn{heldout.clean.items} clean) & the same
-  collectors & readers who did not see the expected values & no: frozen before the one scored run &
-  coverage out of sample \\ \addlinespace
-outside set 2 (\rn{v2.all.items}, of which \rn{v2.clean.items} clean) & collectors who had not seen the
-  checker; we wrote the list of topics & readers who did not see the expected values & yes, before any sentence was
-  read: a claim kind (SSP time stepping) was added after the freeze; no counted reading uses it. The narrowing
-  rule (below) came after the first score &
-  coverage, and verdicts on special cases of the sentences \\ \addlinespace
-outside set 3 (\rn{v3.items}) & collectors who had not seen the checker & readers who did not see the expected
-  values & two claim kinds were added after the freeze, by a session that had not been shown the sentences; scored once &
-  coverage at the level of the sentence, under a rule fixed in advance \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\paragraph{The units, on one sentence.} Table~\ref{tab:units} carries one sentence of outside set 1 through
-every unit the results count (item
-\code{\rn{units.id}}):
-\begin{quote}\small
-\input{units_sentence.tex}
-\end{quote}
-Each sentence of an outside set is scored twice, once \emph{alone} and once \emph{with the hypotheses} its source
-states, since a sentence can be false as it stands and true under conditions printed elsewhere; each of the two is a \emph{field}, the unit that is scored. Reader A1, the blind reader whose
-readings count (a second, A2, read a subset for agreement), wrote a reading for
-each.\repro{tests/test_paper_numbers.py::test_units_table_is_the_frozen_record} This sentence shows the units, not the usual outcome
-(a clean source, a reading verified, a sentence that says ``every'', hence \NR), which Section~\ref{sec:v3}
-walks through.
-
-\begin{table}[ht]\small
-\caption{One sentence through every counting unit. Verdicts and scores are those of the frozen run; the row on
-the sentence as printed is the later scoring under the narrowing rule.}\label{tab:units}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.8cm}@{}}
-\toprule
-unit & for this sentence & count \\ \midrule
-\input{units_table.tex}
-\end{tabularx}
-\end{table}
-
-\paragraph{Words used in the results.} A reading \emph{narrows} a sentence when it fixes a parameter the sentence
-leaves free (in Table~\ref{tab:units}, $r = 3$); it then states a
-\emph{special case}. A sentence is
-\emph{stated} if a reader could write it, or a part or a special case of it, in the checker's formal language. A
-field is \emph{decided on a special case} if the checker answers \V{} or \R{} for the narrower statement the reader
-wrote, and \emph{decided as printed} if a \V{} or \R{} holds for the whole printed sentence (or a refutation by a
-numerical study; the blind sets have
-none\repro{tests/test_paper_numbers.py::test_no_decision_in_the_blind_sets_is_empirical}). By the \emph{narrowing rule} (Section~\ref{sec:posthoc}) a verdict on a special case passes to the printed
-sentence one way only: for ``every'', a \R{} passes and a \V{} does not; for ``some'', the reverse. If nobody
-recorded which the sentence says, the result as printed is \emph{not determined}. We did not mark those fields
-afterwards: all are on sources we had read or tuned the checker on, so no result there would be out of sample,
-and a marking now would be made with the verdicts in view, as for outside set 2 (Table~\ref{tab:timeline}). A
-\emph{pin} is a commit whose stored outputs the numbers are read from, and a \emph{named claim} is a claim kind
-applied to one \emph{spec}, the file that holds a scheme's formulas.
-
-\paragraph{The result out of sample.} The \rn{blind.sentences} sentences are the clean ones of the three blind
-sets, \rn{heldout.clean.items} +
-\rn{v2.clean.items} + \rn{v3.items}; ``clean'' leaves out the \rn{heldout.contaminated} and
-\rn{v2.contaminated.items} sentences of three sources we had read.\repro{tests/test_paper_numbers.py::test_clean_sentences_are_the_sum_of_the_three_sets}
-In the clean half of outside set 1 no reading gets a decisive verdict even on its special
-case, so nothing can pass. In outside sets 2 and 3 the checker decides \rn{blind.special} fields on a
-special case (\rn{blind.special.readings} readings, every one \V), and the quantifier is on record: written by the
-reader in outside set 3, marked by a session of ours afterwards, with the verdicts in view, in outside set 2,
-which has \rn{blind.special.vtwo} of the \rn{blind.special} fields and whose verdicts the narrowing rule
-also came after.
-Every one is ``every'', and a verified special case leaves ``every'' open: a blind reader who narrows a universal
-sentence can only refute it.\repro{tests/test_paper_numbers.py::test_out_of_sample_headline} Not determined are
-\rn{nd.heldout} fields on the two contaminated sources of outside set 1, where \rn{nd.heldout.refuted} of
-\rn{nd.heldout.readings} decisive readings is a \R, and \rn{nd.dev} fields in its development
-half\repro{tests/test_paper_numbers.py::test_the_zero_as_printed_is_a_result_only_where_a_quantifier_is_on_record}
-(counts: Section~\ref{sec:results}, Figure~\ref{fig:funnel}).
-
-\paragraph{What a reader gets.} This paper describes a tool, and its main measured result is negative: out of
-sample the tool decides no printed sentence, and the reason is measured (the reason most often recorded for a sentence left unstated is that it speaks
-of a class of schemes, and every decided reading states less than its sentence). It offers a checker whose exact \R{} prints a counterexample in rational
-numbers and whose \V{} prints an identity or a Farkas combination (Section~\ref{sec:example}) where one exists,
-with the \rn{faults.told} faults we know of in the checking itself listed, one not fixed (Section~\ref{sec:trust}). A measurement, with
-the expected answers fixed first, of how much of what papers print blind readers can state at all. And the narrowing rule, which says
-when a verdict on a special case passes to the printed sentence.
-
 % ====================================================================================================
 \section{Method}\label{sec:method}
 
@@ -450,6 +439,13 @@ exactly it was
 computed\repro{tests/test_paper_numbers.py::test_not_refuted_is_a_passed_necessary_check_or_an_empirical_pass}
 (Appendix~\ref{app:judge} has the rows this paper uses).
 
+\paragraph{Well-formedness, a separate layer.} Whether a claim is well-formed, that is, whether the set of states it
+quantifies over is not empty and every term of the spec has a value at each of them, is a question apart from
+whether the claim holds. The checker answers it in a separate layer, which is tested less than its logic: the rule
+of fault 2 (a \V{} only where the formula has a value at every such state) and the family of fault 1 are there,
+and it does not yet see an empty set of states, so a claim over one can be verified (fault 6, not fixed). Its known
+faults are those of Section~\ref{sec:trust} and \code{docs/FAULTS.md}. The test against two SMT solvers checks
+the logic; its own well-formedness rule is outside the checker (Section~\ref{sec:differential}).
 \begin{table}[ht]\small
 \caption{The verdict words. A label says what a verdict rests on: ``exact'' is rational arithmetic in our Python,
 ``proven (Lean)'' a proof Lean accepted (per cell: with the cover of the cells left to Python), ``empirical'' a
@@ -511,6 +507,55 @@ run (Appendix~\ref{app:certs}, Table~\ref{tab:leanruns}).\repro{tests/test_paper
 replayed and are labelled ``exact'' at best (Appendix~\ref{app:lean}, Table~\ref{tab:leanscope}).
 
 % ====================================================================================================
+\section{The test against two SMT solvers}\label{sec:differential}
+
+\paragraph{What is compared.} A \emph{case} is a spec and a claim kind with its parameters. A generator of ours
+(\code{benchmark/differential/gen.py}, its seed fixed) writes \rn{diff.generated} cases in the \rn{diff.kinds}
+kinds: \rn{diff.cases} to compare, and \rn{diff.empty} spellings built to empty the domain of the claim. The
+preregistration (\code{PREREG\_FULL.md}) fixed the generator, the counts, the comparison table and the stop rules;
+it was committed before the first generated-case result, and none of the cases comes from the outside sets. The
+encoding (\code{encode.py}, written out line by line in \code{ENCODING.md}) writes each case as one sentence
+``for all real $x_1, \ldots, x_n$: hypotheses imply conclusion'' over $+$, $-$, $\times$, $/$ and $|\cdot|$, from
+the statement of each kind, not from the checker's checks. It shares one step with the checker, the parser of an
+expression, whose faults would reach both sides. Each solver is asked, in its own process and within \rn{diff.limit}~s,
+whether the negation of the sentence has a solution: \emph{holds} if it has none, \emph{fails} if it has one, with
+the solver's model put back into the sentence in exact arithmetic.
+
+\paragraph{When a comparison exists.} The relation of the sentence to the claim decides it, by the rule of
+Section~\ref{sec:example}. For most kinds the sentence is equivalent to the claim, and \emph{holds} or \emph{fails}
+is compared with the checker's \V{} or \R. A claim of \code{tvd\_under\_cfl} is about every periodic grid, and no
+one sentence with finitely many variables says it: one sentence (Harten's conditions at an interface) is
+sufficient, so only its \emph{holds} bears on the claim, and one (a grid of a few cells) is necessary, so its
+\emph{fails} refutes the claim and its \emph{holds} beside the checker's \V{} is only ``consistent on a weaker
+sentence'', not an agreement. A case the checker left at
+\U{} is not compared. Agreement is with the stated sentence: it tests the checker's logic against a second
+encoding of the same statement, not whether the statement is what a paper meant.
+
+\paragraph{Well-formedness, apart.} Before any solver is asked, the test decides whether the domain of the claim
+is non-empty and every term has a value on it (\code{ENCODING.md}, section 2), by exact evaluation and, for a
+denominator in a state, by a solver's witness checked exactly. A solver cannot decide this from the sentence. The
+rule is ours, written after faults 1, 2 and 6 (Section~\ref{sec:trust}) were known.
+
+\paragraph{The result.} The three generated sentences, with their clauses, are in Section~\ref{sec:intro}.
+\code{RESULTS\_FULL.md} has the table per kind, every timeout case by case and every case's sentence. No case
+disagreed. Most of the cases the checker left at \U{} and the solvers decided are of
+\code{entropy\_stable\_tadmor}. The timed-out cases were retried at a longer limit
+within a fixed budget, outside the tables; the retry changed the outcome of \rn{diff.retry.changed} of them.
+
+\paragraph{An encoding error, found during the run.} The Harten sentence writes $D = u_i - u_{i-1}$, but it
+quantified only the names of the stencil that the update reads, so for an update that does not read $u_{i-1}$ (the
+upwind flux on the wrong side) that name was free. The test's own well-formedness rule raised an error at case
+\code{\rn{diff.stop}}, which stopped the run before any solver was asked such a sentence. The sentence now
+quantifies $u_{i-1}$, and none of the rows written before that case changes.
+
+\paragraph{What the test does not show.} It tests \rn{diff.kinds} of the \rn{diff.schemekinds} kinds of the
+scheme checker; the class kinds, the claims about the limit $\Delta x \to 0$, the convergence studies in floating
+point and systems are among those not encoded (\code{ENCODING.md}, section 5, lists them). It tests the checker on the specs our
+generator writes, whose spellings we chose. It says nothing of the reading step that turns a printed sentence into
+a spec and a claim. And a misformalization shared by our statement of a kind and the encoding passes; both were
+written by sessions of one model family (paragraph ``Who collected, read and scored'' in
+Section~\ref{sec:intro}).
+% ====================================================================================================
 \section{Results}\label{sec:results}
 
 \subsection{Our benchmark}\label{sec:bench}
@@ -527,130 +572,47 @@ sentence that a checker of this kind would get wrong is one we were less likely 
 not show that the expected values were fixed before the first run (Appendix~\ref{app:bench}, which lists every
 reading). Most gaps are claims about limits, such as the global order of a nonlinear scheme.
 
-\subsection{The outside sets: design}\label{sec:outside}
+\subsection{Published sentences: a pilot of coverage}\label{sec:pilot}
 
-Outside set 1 has \rn{outside.items} sentences copied verbatim from \rn{outside.sources} published papers,
-technical reports and lecture notes on schemes for conservation laws. Its rules were committed before any sentence
-was collected (Appendix~\ref{app:outside}). From each source a collector takes every sentence that asserts a
-property of a named or explicitly defined scheme, or of a stated class of schemes, in the abstract, the theorem
-statements and the conclusions. The collector has not seen the checker
-and fixes two expected values per sentence from the literature, alone and with every hypothesis the source states:
-TRUE, FALSE or UNSURE, the last not scored. The values are frozen, and a later correction goes to a list of
-\emph{errata} beside them.
-A hash of the source identifier puts each source, with all its sentences, into a development half
-(\rn{dev.sources} sources, \rn{dev.items} sentences) or a held-out half (\rn{outside.heldout.items} sentences), so
-that a source's phrasing cannot leak from one half to the other.
+Three outside sets hold \rn{blind.sentences} clean sentences copied verbatim from published papers, reports and
+lecture notes on schemes for conservation laws, from sources we had not read while building the checker; collectors
+who had not seen the checker fixed two expected values per sentence, frozen before any reading
+(Appendix~\ref{app:pilot} has the sets one by one, their words and their counting units; Appendix~\ref{app:outside}
+the rules). The unit here is the sentence. One blind reader, A1, could state \rn{blind.stated} of them in the
+checker's formal language, each only in part or as a special case: a reading \emph{narrows} its sentence when it
+fixes a parameter the sentence leaves free. For each of the rest the reader recorded why, and the primary reason
+given most often is that the sentence is about a class of schemes (\rn{heldout.gaps.class} of \rn{heldout.gaps}
+unformalised entries in the clean half of outside set 1, \rn{v2.gaps.class} of \rn{v2.gaps} in clean outside set 2,
+\rn{v3.a1.gap.class} of \rn{v3.gaps} in outside set 3). Readers disagree on this: on the subset of the held-out
+half that a second reader read, the two made the same stated-or-not decision on \rn{heldout.agree.statable}
+sentences and gave the same primary reason on \rn{heldout.agree.reason} fields both left unformalised, and in
+outside set 3 one sentence that A1 left unformalised as a class statement the second reader
+narrowed to one scheme. Table~\ref{tab:stated} lists the \rn{stated.readings} readings of the stated sentences:
+\rn{stated.verified} are \V{} on what the reader wrote, the records store a witness for \rn{stated.witness} of
+them, and \rn{stated.printed} decide a sentence as printed. In outside sets 2 and 3
+the checker decides \rn{blind.special} fields on a special case (\rn{blind.special.readings} readings, every one
+\V), and the quantifier is on record: written by the reader in outside set 3, marked by a session of ours
+afterwards, with the verdicts in view, in outside set 2. Every one is ``every'', and a verified special case leaves
+``every'' open: a blind reader who narrows a universal sentence can only refute it. So none of the
+\rn{blind.sentences} sentences is decided as printed. That zero is what the narrowing rule
+(Section~\ref{sec:posthoc}) gives for a \V{} on a special case of ``every''; it is a consequence of the rule, not a
+measurement of the checker. On sources we had read or tuned the checker on, \rn{nd.readings} more decided readings
+have no quantifier on record, and there the result as printed is not determined.\repro{paper_numbers.py::outside_stated}
 
-\paragraph{From readings to fields.} A reading names the field or fields it is about. In the held-out half
-reader A1 wrote \rn{units.held.readings} readings of \rn{units.held.stated} of the \rn{heldout.all.items}
-sentences; \rn{units.held.both} cover both fields and \rn{units.held.one} cover one, so
-$2 \cdot{}$\rn{units.held.both}${} + {}$\rn{units.held.one}${} = {}$\rn{units.held.fields} of the
-$2 \cdot{}$\rn{heldout.all.items}${} = {}$\rn{units.held.allfields} fields have a reading, and every other field
-is a gap or is not scored. How several readings of one field are scored is in Appendix~\ref{app:design}. The
-column ``decided on a special case'' of Figure~\ref{fig:funnel} counts, as the scorers do, the scored fields
-(expected TRUE or FALSE) that have a reading with a decisive verdict; a field expected UNSURE never counts. In the
-clean held-out row and in outside set 3 every reading covers both fields, so the fields with a reading are twice
-the stated sentences.\repro{tests/test_paper_numbers.py::test_the_funnel_can_be_followed_from_column_to_column} The verdict on the sentence as printed is formed
-reading by reading, by the narrowing rule, and scored field by field in the same way.\repro{tests/test_paper_numbers.py::test_readings_roll_up_to_fields_by_the_scorers_rule}\repro{paper_numbers.py::funnel}
-
-\begin{figure}[ht]\centering
-\input{funnel_figure.tex}
-\caption{From sentences to fields, one row per outside set. A count can grow from the second column to the third
-because the unit changes from sentences to fields, two per sentence. Decided on a
-special case: the verdict on what the
-reader wrote, against the value expected for the whole sentence (for outside set 3 its
-secondary scoring). Decided as printed: under the narrowing rule (Table~\ref{tab:timeline}). n.d.: not determined, since no quantifier is on record for the fields decided on a special
-case.}\label{fig:funnel}
-\end{figure}
-
-\subsection{Outside set 1 (development half): fit}\label{sec:dev}
-
-We wrote the readings of this half with the expected values in view, and then changed the checker in response
-(Appendix~\ref{app:devhistory}), so its numbers measure fit. The checker states a reading for \rn{dev.stated} of
-the \rn{dev.items} sentences. Of the \rn{dev.readings} readings, \rn{dev.decided} get a decisive verdict
-(\rn{dev.verified} \V{} and \rn{dev.refuted} \R, all exact), each on a special case. In fields:
-\rn{funnel.dev.both} readings cover both fields and \rn{funnel.dev.one} one, and \rn{units.dev.multi} fields have
-two readings, so $2 \cdot{}$\rn{funnel.dev.both}${} + {}$\rn{funnel.dev.one}${} - {}$\rn{units.dev.multi}${} = {}$\rn{funnel.dev.fields}
-fields have a reading; \rn{funnel.dev.unscored} of them are expected UNSURE and not scored (among them both
-fields of the reading that is not decided), and the other
-\rn{nd.dev} are decided on a special case, of which
-\rn{dev.fields.match} match the expected value and \rn{dev.wrong} are wrong. Every reading narrows its sentence, and
-\rn{dev.tuned} use claim kinds added because they cover these sentences.\repro{paper_numbers.py::outside_dev}
-
-We rejected two natural readings because each gets an exact
-verdict against the expected value.\repro{paper_numbers.py::outside_naive_readings} One of them, of a lemma that
-prints an identity with a wrong sign \cite{fjordholm2012tecno}, led to a claim
-kind, \code{stated\_identity}, that checks a printed formula against its defining
-identity (Appendix~\ref{app:dev}).\repro{tests/test_stated_identity.py::test_residual_is_the_sign_flip}
-
-\subsection{Outside set 1 (held-out half)}\label{sec:heldout}
-
-Two readers saw only the sentence, the scheme, the hypotheses and their locations. Reader A1 read all
-\rn{heldout.all.items} sentences, and only A1's readings count; reader A2 read \rn{heldout.subset} for agreement.
-The checker was frozen at a commit before anything ran, the readings were committed before the run, and the run
-was scored once.\repro{tests/test_outside_heldout.py::test_results_md_is_generated_from_the_verdicts_json} Two of
-the six sources are contaminated
-(Appendix~\ref{app:outside}). Their \rn{heldout.contaminated} sentences are reported apart.
-
-Of the \rn{heldout.clean.items} clean sentences, A1 stated \rn{heldout.clean.stated}, and of their fields the
-checker decided \rn{heldout.clean.decided}, on a special case or as printed. Over all \rn{heldout.all.items}
-sentences A1 stated \rn{heldout.all.stated}. Of the \rn{units.held.fields} fields with a reading,
-\rn{funnel.held.unscored} are expected UNSURE and not scored, \rn{funnel.held.undecided} have no decisive reading
-(the \rn{funnel.held.undecided.clean} clean ones and \rn{funnel.held.undecided.dirty} more) and
-\rn{heldout.all.decided} were decided, each on a special
-case (every decided reading narrows its sentence): \rn{heldout.all.match} of these fields match and
-\rn{heldout.all.wrong} are wrong, with every match on a contaminated source.\repro{paper_numbers.py::outside_heldout}
-For these \rn{nd.heldout} fields the result as printed is not determined
-(Section~\ref{sec:intro}).\repro{tests/test_paper_numbers.py::test_funnel_agrees_with_the_text} The three clean sentences that were
-stated (two on SSP time stepping and one on TVD Runge--Kutta methods) each
-leave a part unformalised, so each conjunction is at best \U{} although the formal part is \V. Why so little is
-stated, by \emph{primary reason} (the first, in a fixed order, of the reasons the reader gave): of the
-\rn{heldout.gaps}
-unformalised entries of clean sentences, \rn{heldout.gaps.class} are statements about a class of schemes and
-\rn{heldout.gaps.notcheckable} are not checkable as stated.
-Appendix~\ref{app:outside} has the other reasons, this run's confounds and the readers' agreement.
-
-\subsection{Outside set 2}\label{sec:v2}
-
-Outside set 2 has \rn{v2.all.items} sentences from nine further sources, collected under the same rules and frozen
-before any reading was written; all of it is held out. One source turned out to be contaminated (the repository
-had a spec built from it), which leaves \rn{v2.clean.items} clean sentences. We wrote the collector's list of
-topics after seeing the gaps of outside set 1, so the mix of topics is not independent of the checker
-(Appendix~\ref{app:outside} gives the result per topic).
-
-Two readers worked blind, and A1's readings count. Table~\ref{tab:timeline} gives the order of events for
-this set and the next.\repro{tests/test_paper_numbers.py::test_the_timeline_is_the_record}
-The score is read
-from the newer of the two pins of step 3; the older one shows what the kind of step 2 changed: no reading of A1 uses the kind, and
-\rn{v2.changed} of the \rn{v2.compared} verdicts on named claims differ between the
-pins.\repro{tests/test_paper_numbers.py::test_outside_set_two_was_scored_at_a_pin_with_a_kind_added_after_its_freeze}
-
-\begin{table}[ht]\small
-\caption{Outside sets 2 and 3 in the order of the records. Each commit is an ancestor of the next.}\label{tab:timeline}
-\input{timeline_table.tex}
+\begin{table}[ht]\footnotesize
+\caption{Every reading of a stated sentence among the \rv{blind.sentences} clean sentences of the three blind sets
+(one reading per sentence), from the stored verdict files: the set, the item, the claim kinds the reading names, the
+verdict on what the reader wrote, its label as stored (the held-out half stores none; ``Lean: not measured'' and
+``Python-only'' say that no Lean label was measured or that the deciding checks have no Lean statement), whether the
+record stores a witness, and the verdict for the sentence as printed under the narrowing rule (for outside set 2
+with the quantifiers we marked after its verdicts were seen). A spec error is a spec the checker could not
+run.}\label{tab:stated}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{2.45cm}@{}}
+\toprule
+set & item & claim kinds read & verdict on the reading & label & witness stored & as printed \\ \midrule
+\input{outside_stated_table.tex}
+\end{tabularx}
 \end{table}
-
-As a row of Figure~\ref{fig:funnel}: of the \rn{v2.clean.items} clean sentences A1 stated
-\rn{v2.clean.stated}, each in one reading that covers both fields and narrows to a special case, so
-\rn{funnel.vtwo.fields} fields have a reading. In the first score (step 4) the checker decided
-\rn{v2.clean.decided} of them; \rn{v2.clean.specerror} belong to two specs it could not
-run (\emph{spec errors}) and \rn{funnel.vtwo.undecided} to a reading that is \U.
-\rn{v2.clean.match} of the decided fields match the value expected for the sentence and \rn{v2.clean.wrong} do not:
-\rn{v2.clean.wrongchecker} fields are wrong through a verdict of the checker, and \rn{v2.clean.wrongreading}
-through a \emph{reading error}. As printed (step 6), none is decided
-(Section~\ref{sec:posthoc}).\repro{tests/test_outside_v2_scores.py::test_headline_numbers_come_from_the_verdict_files}
-
-\paragraph{The reading error.} Item \code{\rn{example.id}} is a theorem of a set of lecture notes
-\cite{barsukownotes} that asserts stability and second-order accuracy of a family of schemes, one for each slope rule within a
-stated condition; both fields are expected FALSE. The reader could not write ``for every slope'', fixed the
-central slope, and stated \rn{example.claims} named claims of that one scheme. The checker answered \V{} for
-both: \rn{example.wrong} wrong fields in the first score. The verdict is right about the central slope and silent
-about the others: by the narrowing rule the sentence as printed gets \NR, a gap in both fields
-(Appendix~\ref{app:v2} follows this sentence step by step).\repro{tests/test_paper_numbers.py::test_followed_sentence_is_the_frozen_record}
-
-The worked example of Section~\ref{sec:example} differs in kind: we wrote its sentence, its reading narrows nothing, and so it is decided as printed. No
-sentence of a clean outside source is.
-
 \subsection{The narrowing rule}\label{sec:posthoc}
 
 This rule was written after the verdicts of outside set 2 were seen (Table~\ref{tab:timeline}, step 6). An example
@@ -689,96 +651,25 @@ class kinds of Table~\ref{tab:families} and a fourth kind, about the SSP coeffic
 outside set 2 after the fact, the two for SSP time stepping change no verdict
 (Appendix~\ref{app:classkinds}).\repro{tests/test_narrowing.py::test_posthoc_ssp_verdicts}
 
-\subsection{Outside set 3}\label{sec:v3}
+\subsection{What is confirmatory}\label{sec:confirm}
 
-Once we had seen the verdicts of the first two sets, both had become development data. Outside set 3
-(\rn{v3.items} sentences from \rn{v3.sources} further sources, all held out) was therefore collected blind and
-frozen \emph{before} the TVD class kinds were written, with the narrowing rule already fixed
-(Table~\ref{tab:timeline}).\repro{tests/test_paper_numbers.py::test_v3_protocol_order} Two blind readers saw the sentence,
-the scheme, the hypotheses, their locations and the collector's \emph{quantifier kind} (whether the sentence says
-``every'' or ``some''). A1's readings count, and A2 read
-\rn{v3.a2.items} sentences for agreement. The readings were scored once, at two pins: the freeze, and a later commit that has the class kinds.
-The \emph{primary scoring} is of the sentence as printed, under the narrowing rule (Table~\ref{tab:vthree}); the
-\emph{secondary scoring} takes each reading's verdict on its own special case, as the first score of
-outside set 2 did (Figure~\ref{fig:funnel}).
-
-Of the \rn{v3.items} sentences, \rn{v3.row.new.stated} were stated and none was decided as printed
-(\rn{v3.new.decided} fields; Table~\ref{tab:vthree}).\repro{paper_numbers.py::outside_v3} Three \emph{sensitivity rows}, the same count on a changed set of sentences or expected
-values, are in Appendix~\ref{app:v3}, Table~\ref{tab:vthreesens}.
-
-Both stated readings use \code{tvd\_monotone\_class}, on two sentences of one set of lecture notes: a theorem that
-monotone schemes are TVD, and Harten's lemma. The second:
-\begin{center}\small
-\input{set_three_example.tex}
-\end{center}
-The lemma as printed is about every scheme that \emph{can be written} in its form, with any coefficients $C$,
-$D$ that meet its inequalities; by the reader's note they may depend on the whole row of cell values, as in
-limited wide-stencil schemes. The class claim also says ``every scheme'', but of its own class: three-point
-schemes whose $C$ and $D$ are difference quotients of a two-point flux, each within one bound for all states. The
-checker verifies that claim: in exact arithmetic it finds multipliers which show that the stated conditions imply
-each hypothesis of a class theorem proved in Lean (label ``exact'': in the scored run that step ran in Python only). The lemma's other schemes are not in the class. So the class is a special case of the
-printed sentence, and by the narrowing rule a \V{} on a special case of ``every'' gives
-\NR.\repro{tests/test_paper_numbers.py::test_the_set_three_example_is_the_frozen_record}
-
-We have the lemma itself in Lean, proved by hand, with coefficients that may depend on the data
-(Section~\ref{sec:trust}). But a verdict answers a named claim, a claim kind applied to a spec, and no claim kind
-states the lemma's own class: both TVD class kinds are narrower (Appendix~\ref{app:v3}). A kind whose statement
-is the lemma and whose check points at our proof would be a kind written for this sentence after seeing it, and
-its \V{} would report that we proved a theorem, not that the checker decided anything. So \NR{} here measures
-what the checker's language can state, not whether the lemma is true.\repro{tests/test_paper_numbers.py::test_a_lemma_proved_in_lean_is_not_a_verdict}
-
-The other reading narrows
-in the same way, to three-point schemes. \rn{v3.stated.sentence} of the two states the sentence itself, not
-narrowed (Appendix~\ref{app:v3}). The other also leaves further conclusions unformalised, so its
-verdict is \U{} whatever the class claim gets. Hence, in the secondary scoring, \rn{v3.instance.decidedreadings} reading, not two, is decided on a special case; the
-\rn{v3.instance.match} fields of its sentence match and \rn{v3.instance.wrong} are wrong. These are the
-\rn{blind.special.vthree} fields of the figure's row; in the primary scoring that reading is \NR, which is why
-Table~\ref{tab:vthree} has \rn{v3.row.new.decided} fields decided.
-The sessions recorded six breaches of blindness (Appendix~\ref{app:v3}); none showed a session an expected value
-of this set.
-
-In all three blind sets the most frequent primary reason for an unformalised entry is that the sentence is
-about a \emph{class} of schemes: \rn{heldout.gaps.class} of \rn{heldout.gaps} entries in the clean held-out half,
-\rn{v2.gaps.class} of \rn{v2.gaps} in clean outside set 2 and \rn{v3.a1.gap.class} of \rn{v3.gaps}
-in outside set 3.\repro{tests/test_paper_numbers.py::test_v3_headline_and_three_blind_sets} The first kinds
-built for that gap made \rn{v3.new.stated} sentences statable (\rn{v3.old.stated} without
-them) and decided none as printed,
-because the readings that used them still narrowed. The two readers disagreed on exactly this point: one sentence that A1 left unformalised as a class statement
-A2 narrowed to one scheme, and the reading rules did not say which is right (Appendix~\ref{app:v3}). The \rn{v3.new.wrong} wrong fields of this run are not a soundness result, that is, not evidence that a
-verdict is right: nothing was decided.
-
-\subsection{The reading policy: do two readers write the same reading?}\label{sec:policy}
-
-We therefore wrote a \emph{reading policy}, rules for turning a sentence into a structured reading (a form of named \emph{slots}\footnote{The files call a slot a field; in this paper a
-field is only the unit that is scored.}; Appendix~\ref{app:policy}, Table~\ref{tab:slots}, shows one filled
-in), from the sentences of outside sets 1 and 2, and measured whether two fresh readers who follow it write the same reading of
-the same \rn{policy.items} sentences. Neither reader saw the other's file, the expected values or any earlier
-reading, by instruction.
-
-\paragraph{Two rounds, one bar.} The bar was fixed in advance, in a preregistration: on a subset of the items
-named beforehand, the two readers' complete readings identical on at least \rn{policy.bar.agreement} of the items,
-and Cohen's kappa (agreement beyond chance) at least \rn{policy.bar.kappa} on each of two slots. Round 1: identical
-on \rn{policy.agree} of \rn{policy.bar.items} items, \rn{policy.rate}. By its own bar the policy failed (the
-result file says \rn{policy.result}).\repro{tests/test_paper_numbers.py::test_reading_policy_round_one_failed_its_bar}
-Round 2, after the one revision the preregistration allows and with two fresh readers, passed (the result file
-says \rn{policy2.result}), by the smallest count that passes (\rn{policy2.smallest} is the least number of items
-that meets the bar), on the sentences the policy was written from and with a breach of the preregistration:
-identical on \rn{policy2.agreement}.\repro{tests/test_paper_numbers.py::test_reading_policy_round_two_prints_its_count_and_its_four_limits}
-Appendix~\ref{app:policy} has the kappas, what the readers of round 1 never read whole,
-and the breach.
-
-By the preregistration the policy is now
-frozen; outside set 3 is re-read under it, and then a fourth set, frozen and not yet read (\rn{v4.items} sentences
-from \rn{v4.sources} sources).\repro{tests/test_paper_numbers.py::test_v4_is_frozen_and_neither_read_nor_scored}
-Agreement is not correctness (Appendix~\ref{app:policy} also has the subset the bar is on).
-
+For published sentences only outside set 4 is confirmatory. Its reading rule (the reading policy), the policy's
+validator, the readers' briefs and the code that accepts and scores the readings were frozen before any reader of
+the later readings was started (\code{benchmark/READING\_POLICY\_PREREG.md}), and none of its \rn{v4.items}
+sentences from \rn{v4.sources} sources has been read yet.\repro{tests/test_paper_numbers.py::test_v4_is_frozen_and_neither_read_nor_scored} The
+policy was measured first: two fresh readers of the same sentences had to write identical readings on a share fixed
+in advance. By its own bar the policy failed in round 1; after the one revision the preregistration allows, it
+passed in round 2 by the smallest count that passes, on the sentences it was written from
+(Section~\ref{sec:policy}). Outside set 3 is being re-read under the frozen policy; that re-read is secondary, since
+its sentences had been seen before. Until outside set 4 is read and scored this paper is a report in progress, and
+no number in it is a result on that set.
 \subsection{Where we were wrong}\label{sec:corrected}
 
 Appendix~\ref{app:corrected} lists the places where the checker, or a rule we adopted because of it, showed
 us wrong. One is the worked example: we expected the bound $1$ to hold and then guessed $1/2$; the check refuted both and
 certified $1/3$.\repro{tests/test_schemes.py::test_rusanov_monotone_bound_is_one_third}
 
-\subsection{Printed statements with a counterexample (not a score)}\label{sec:printed}
+\subsection{Literal readings with a counterexample (not a score)}\label{sec:printed}
 
 The frozen records of the three blind sets
 hold an exact counterexample for \rn{printed.rows} statements: \rn{v2.errata} that scripts of ours found and
@@ -790,11 +681,14 @@ printed statements and nothing about the checker. The two that the checker refut
 the second reader of the held-out half, are in Table~\ref{tab:printedheldout}.\repro{paper_numbers.py::outside_v2}\repro{tests/test_paper_numbers.py::test_printed_statements_table_is_the_frozen_record}
 
 \begin{table}[ht]\footnotesize
-\caption{Printed statements of outside set 2 that are refuted under our reading: as printed, with the reading
-recorded in the item's files (Appendix~\ref{app:outside}), each has this counterexample \cite{kurganovtadmor2000,cockburnshu2001,barsukownotes}. No row says that the source is in error or its theorem false: the readers were automated sessions, no specialist checked a reading, and no erratum or later edition was looked
-up. These rows are outside every score. \rv{printed.body.stands} rows stand, by our audit; \rv{printed.body.literal} refute a literal reading only; in the
-last row the counterexample lies outside a
-bound the source states elsewhere; the reading did not carry it. The development half has
+\caption{Literal readings of printed statements of outside set 2, each with a counterexample: the clause as
+printed, the reading recorded in the item's files (Appendix~\ref{app:outside}) and this counterexample
+\cite{kurganovtadmor2000,cockburnshu2001,barsukownotes}. The last column compares the counterexample with the
+sentence as printed; no row gives a verdict on a source: the readers were automated sessions, no specialist checked
+a reading, and no later edition was looked up. These rows are outside every score. In
+\rv{printed.body.asprinted} rows our audit found no condition in the source that excludes the counterexample;
+\rv{printed.body.literal} refute a literal reading that the source's own definition excludes; in the last row the
+counterexample lies outside a bound the source states elsewhere, which the reading did not carry. The development half has
 \rv{dev.refuted} more refuted readings (Appendix~\ref{app:dev}).}\label{tab:printed}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.9cm}@{}}
 \toprule
@@ -924,8 +818,11 @@ were not. The sweep covers our key file's keys only: tested, not proven (Appendi
 conservation, consistency and depth positivity. Three-point stencils, and five-point stencils for limited schemes
 of linear advection. Polynomials, $|\cdot|$, $\min$, $\max$, $\mathrm{minmod}$ and square roots of even powers;
 division only by monomials, except in \code{stated\_identity}. Anything else is meant to return \U, and fault 1
-above is the known breach of that. The global order of accuracy of a nonlinear scheme is empirical only. We have not
-compared our verdicts with a quantifier-elimination tool.
+above is the known breach of that. The global order of accuracy of a nonlinear scheme is empirical only.
+Checked against two SMT solvers on \rn{diff.cases} generated cases in \rn{diff.kinds} of \rn{diff.schemekinds}
+scheme kinds: \rn{diff.agree} agreed with the checker, \rn{diff.weaker} was consistent with it on a weaker sentence,
+\rn{diff.disagree} disagreed, \rn{diff.notcompared} could not be compared (\rn{diff.nc.sufficient} the sentence is
+only sufficient, \rn{diff.nc.unknown} the checker said \U, \rn{diff.nc.timeout} both solvers timed out). The clauses of Section~\ref{sec:intro} go with this sentence; the other kinds were not compared.
 
 % ====================================================================================================
 \section{Related work}\label{sec:related}
@@ -945,8 +842,12 @@ conditions or expressions. Monotonicity, positivity or Harten's conditions for a
 CFL constraint are sentences of the first-order theory of the reals, decidable by quantifier elimination,
 applied to the stability of difference schemes in the 1990s \cite{hongliskasteinberg1997}. General
 tools (cylindrical algebraic decomposition) can return the sharp bound; ours only certifies or refutes given bounds, within its scope (one space dimension, scalar laws, three-point stencils:
-Section~\ref{sec:trust}). We found no tool that returns a counterexample or an identity checked by a proof assistant for such a claim (two
-literature searches, below).
+Section~\ref{sec:trust}). We found no tool that returns a counterexample or an identity that a proof assistant checks for such a claim (two
+literature searches, below). SMT solvers such as z3 \cite{z3} and cvc5 \cite{cvc5} decide these sentences too, and
+they are the reference of our test (Section~\ref{sec:differential}). What ours adds is an exact verdict with a
+witness or an identity that a proof assistant can replay, in a language that states the scheme (a spec and a named
+claim) and not the sentence. What it does not add is reach: on \rn{diff.nc.unknown} generated cases that the
+checker answered \U{} the solvers decided.
 
 \paragraph{Certified inequalities and certifying algorithms.} Solovyev and Hales \cite{solovyev2013} verify
 nonlinear inequalities in HOL Light with Taylor interval approximations, and Harrison \cite{harrison2007} uses
@@ -966,7 +867,11 @@ claims about properties of numerical methods. The textbook treatments we follow 
 \section{Conclusions}\label{sec:outlook}
 
 We built a checker that returns a verdict on a claim about a numerical scheme: an exact \R{} prints a
-counterexample in rational numbers, and a \V{} an identity or a Farkas combination where one exists. Lean accepts \rn{lean.pin.accepted} of the
+counterexample in rational numbers, and a \V{} an identity or a Farkas combination where one exists. Against two
+SMT solvers, on \rn{diff.cases} generated cases in \rn{diff.kinds} of its \rn{diff.schemekinds} scheme kinds, no
+answer disagreed; on \rn{diff.nc.unknown} cases it left at \U{} the solvers decided, and on claims over an empty set
+it and the solvers are wrong together, which only a well-formedness rule sees. That tests the logic of stated
+sentences, through a generator and an encoding of ours, not what a source meant. Lean accepts \rn{lean.pin.accepted} of the
 \rn{lean.pin.theorems} theorems that our code stated in the pinned run; Python writes those statements, and no
 verdict of the blind sets has a Lean label. Out of sample, blind readers could state \rn{blind.stated} of \rn{blind.sentences}
 published sentences, each only in part or as a special case. Of the \rn{blind.special} fields decided
@@ -976,12 +881,8 @@ on published sentences is still untested. What a
 verdict rests on is in Table~\ref{tab:trust}, with the \rn{faults.told} faults we know of in the checking itself: three fixed, one closed by a deny-list for the
 forms we tried, one padded and not proven, one not fixed.
 
-The outside sets ask for two things. In all three the largest gap is claims about classes of schemes, which need statements in which the scheme is a
-variable: Lean carries the quantifier over the class, and the exact checks certify that a given scheme belongs to
-it. The second need is a reading step that states the sentence and not a special case, and that records the
-quantifier when it does narrow.\repro{paper_numbers.py::outside_heldout} The reading policy written for that step
-failed its first measurement and passed its second by the smallest count that passes. After classes, the gaps are systems beyond $2\times2$, several
-space dimensions and time stepping.
+The pilot asks for statements in which the scheme is a variable, and for a reading step that states the
+sentence rather than a special case (Appendix~\ref{app:pilot} says more).
 
 A checker whose \V{} could be trusted could grade a model that writes schemes and claims about them, provided
 that \U{} and \NR{} earn nothing; this one decides no clean sentence as printed, so
@@ -1558,6 +1459,316 @@ notes, because of the counterexample in Section~\ref{sec:example}. ``\rn{bench.w
 checks and the table are consistent with our reading of the literature on the \rn{bench.scored} scored readings. It is
 not an error rate on claims from published papers.
 
+% ====================================================================================================
+\section{The outside sets: words, units and results set by set}\label{app:pilot}
+
+The body reports the outside sets as a pilot of coverage (Section~\ref{sec:pilot}). This appendix has what the
+body said of them before it was restructured around the test against two SMT solvers: the words and the
+names of the sets, the counting units on one sentence, the result out of sample, and each set's result,
+with the reading policy. Appendix~\ref{app:outside} has the rules and further details.
+
+\paragraph{Words of Table~\ref{tab:names}.} \emph{Frozen} means committed to git before the checker ran. A source
+is \emph{clean} if we had not read it while building the checker, and \emph{contaminated} if we had; the model
+family may have seen it in training all the same. A
+\emph{claim kind} is one named property the checker can be asked about (Table~\ref{tab:families}); SSP
+(strong-stability-preserving) time stepping, by Runge--Kutta methods built from forward-Euler steps so that they
+keep what forward Euler keeps, is the topic of one. The checker is \emph{tuned} on sentences if it was changed after they were seen.
+
+\begin{table}[ht]\small
+\caption{The benchmarks and their fixed names. Outside set 1 was split by source into two halves. Collectors and
+readers are automated sessions, and ``we'' means sessions that were not blind.}\label{tab:names}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+name (sentences) & who chose the sentences & who wrote the readings & was the checker changed afterwards & what its number can show \\ \midrule
+our benchmark (\rn{bench.sentences}) & we wrote them & we did & yes: the checker was built against them &
+  that the checks and the table agree with our reading of the literature \\ \addlinespace
+outside set 1 (development half) (\rn{dev.items}) & collectors who had not seen the checker & we did, with
+  the expected values in view & yes: tuned on these sentences & fit, not prediction \\ \addlinespace
+outside set 1 (held-out half) (\rn{heldout.all.items}, of which \rn{heldout.clean.items} clean) & the same
+  collectors & readers who did not see the expected values & no: frozen before the one scored run &
+  coverage out of sample \\ \addlinespace
+outside set 2 (\rn{v2.all.items}, of which \rn{v2.clean.items} clean) & collectors who had not seen the
+  checker; we wrote the list of topics & readers who did not see the expected values & yes, before any sentence was
+  read: a claim kind (SSP time stepping) was added after the freeze; no counted reading uses it. The narrowing
+  rule (below) came after the first score &
+  coverage, and verdicts on special cases of the sentences \\ \addlinespace
+outside set 3 (\rn{v3.items}) & collectors who had not seen the checker & readers who did not see the expected
+  values & two claim kinds were added after the freeze, by a session that had not been shown the sentences; scored once &
+  coverage at the level of the sentence, under a rule fixed in advance \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{The units, on one sentence.} Table~\ref{tab:units} carries one sentence of outside set 1 through
+every unit the results count (item
+\code{\rn{units.id}}):
+\begin{quote}\small
+\input{units_sentence.tex}
+\end{quote}
+Each sentence of an outside set is scored twice, once \emph{alone} and once \emph{with the hypotheses} its source
+states, since a sentence can be false on its own and true under conditions printed elsewhere; each of the two is a \emph{field}, the unit that is scored. Reader A1, the blind reader whose
+readings count (a second, A2, read a subset for agreement), wrote a reading for
+each.\repro{tests/test_paper_numbers.py::test_units_table_is_the_frozen_record} This sentence shows the units, not the usual outcome
+(a clean source, a reading verified, a sentence that says ``every'', hence \NR), which Section~\ref{sec:v3}
+walks through.
+
+\begin{table}[ht]\small
+\caption{One sentence through every counting unit. Verdicts and scores are those of the frozen run; the row on
+the sentence as printed is the later scoring under the narrowing rule.}\label{tab:units}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.8cm}@{}}
+\toprule
+unit & for this sentence & count \\ \midrule
+\input{units_table.tex}
+\end{tabularx}
+\end{table}
+
+\paragraph{Words used in the results.} A reading \emph{narrows} a sentence when it fixes a parameter the sentence
+leaves free (in Table~\ref{tab:units}, $r = 3$); it then states a
+\emph{special case}. A sentence is
+\emph{stated} if a reader could write it, or a part or a special case of it, in the checker's formal language. A
+field is \emph{decided on a special case} if the checker answers \V{} or \R{} for the narrower statement the reader
+wrote, and \emph{decided as printed} if a \V{} or \R{} holds for the whole printed sentence (or a refutation by a
+numerical study; the blind sets have
+none\repro{tests/test_paper_numbers.py::test_no_decision_in_the_blind_sets_is_empirical}). By the \emph{narrowing rule} (Section~\ref{sec:posthoc}) a verdict on a special case passes to the printed
+sentence one way only: for ``every'', a \R{} passes and a \V{} does not; for ``some'', the reverse. If nobody
+recorded which the sentence says, the result as printed is \emph{not determined}. We did not mark those fields
+afterwards: all are on sources we had read or tuned the checker on, so no result there would be out of sample,
+and a marking now would be made with the verdicts in view, as for outside set 2 (Table~\ref{tab:timeline}). A
+\emph{pin} is a commit whose stored outputs the numbers are read from, and a \emph{named claim} is a claim kind
+applied to one \emph{spec}, the file that holds a scheme's formulas.
+
+\paragraph{The result out of sample.} The \rn{blind.sentences} sentences are the clean ones of the three blind
+sets, \rn{heldout.clean.items} +
+\rn{v2.clean.items} + \rn{v3.items}; ``clean'' leaves out the \rn{heldout.contaminated} and
+\rn{v2.contaminated.items} sentences of three sources we had read.\repro{tests/test_paper_numbers.py::test_clean_sentences_are_the_sum_of_the_three_sets}
+In the clean half of outside set 1 no reading gets a decisive verdict even on its special
+case, so nothing can pass. In outside sets 2 and 3 the checker decides \rn{blind.special} fields on a
+special case (\rn{blind.special.readings} readings, every one \V), and the quantifier is on record: written by the
+reader in outside set 3, marked by a session of ours afterwards, with the verdicts in view, in outside set 2,
+which has \rn{blind.special.vtwo} of the \rn{blind.special} fields and whose verdicts the narrowing rule
+also came after.
+Every one is ``every'', and a verified special case leaves ``every'' open: a blind reader who narrows a universal
+sentence can only refute it.\repro{tests/test_paper_numbers.py::test_out_of_sample_headline} Not determined are
+\rn{nd.heldout} fields on the two contaminated sources of outside set 1, where \rn{nd.heldout.refuted} of
+\rn{nd.heldout.readings} decisive readings is a \R, and \rn{nd.dev} fields in its development
+half\repro{tests/test_paper_numbers.py::test_the_zero_as_printed_is_a_result_only_where_a_quantifier_is_on_record}
+(counts: Section~\ref{sec:results}, Figure~\ref{fig:funnel}).
+
+\paragraph{What the outside sets ask for (moved here from Section~\ref{sec:outlook}).} Two things. In all three the largest gap is claims about classes of schemes, which need statements in which the scheme is a
+variable: Lean carries the quantifier over the class, and the exact checks certify that a given scheme belongs to
+it. The second need is a reading step that states the sentence and not a special case, and that records the
+quantifier when it does narrow.\repro{paper_numbers.py::outside_heldout} The reading policy written for that step
+failed its first measurement and passed its second by the smallest count that passes. After classes, the gaps are systems beyond $2\times2$, several
+space dimensions and time stepping.
+
+\subsection{The outside sets: design}\label{sec:outside}
+
+Outside set 1 has \rn{outside.items} sentences copied verbatim from \rn{outside.sources} published papers,
+technical reports and lecture notes on schemes for conservation laws. Its rules were committed before any sentence
+was collected (Appendix~\ref{app:outside}). From each source a collector takes every sentence that asserts a
+property of a named or explicitly defined scheme, or of a stated class of schemes, in the abstract, the theorem
+statements and the conclusions. The collector has not seen the checker
+and fixes two expected values per sentence from the literature, alone and with every hypothesis the source states:
+TRUE, FALSE or UNSURE, the last not scored. The values are frozen, and a later correction goes to a list of
+\emph{errata} beside them.
+A hash of the source identifier puts each source, with all its sentences, into a development half
+(\rn{dev.sources} sources, \rn{dev.items} sentences) or a held-out half (\rn{outside.heldout.items} sentences), so
+that a source's phrasing cannot leak from one half to the other.
+
+\paragraph{From readings to fields.} A reading names the field or fields it is about. In the held-out half
+reader A1 wrote \rn{units.held.readings} readings of \rn{units.held.stated} of the \rn{heldout.all.items}
+sentences; \rn{units.held.both} cover both fields and \rn{units.held.one} cover one, so
+$2 \cdot{}$\rn{units.held.both}${} + {}$\rn{units.held.one}${} = {}$\rn{units.held.fields} of the
+$2 \cdot{}$\rn{heldout.all.items}${} = {}$\rn{units.held.allfields} fields have a reading, and every other field
+is a gap or is not scored. How several readings of one field are scored is in Appendix~\ref{app:design}. The
+column ``decided on a special case'' of Figure~\ref{fig:funnel} counts, as the scorers do, the scored fields
+(expected TRUE or FALSE) that have a reading with a decisive verdict; a field expected UNSURE never counts. In the
+clean held-out row and in outside set 3 every reading covers both fields, so the fields with a reading are twice
+the stated sentences.\repro{tests/test_paper_numbers.py::test_the_funnel_can_be_followed_from_column_to_column} The verdict on the sentence as printed is formed
+reading by reading, by the narrowing rule, and scored field by field in the same way.\repro{tests/test_paper_numbers.py::test_readings_roll_up_to_fields_by_the_scorers_rule}\repro{paper_numbers.py::funnel}
+
+\begin{figure}[ht]\centering
+\input{funnel_figure.tex}
+\caption{From sentences to fields, one row per outside set. A count can grow from the second column to the third
+because the unit changes from sentences to fields, two per sentence. Decided on a
+special case: the verdict on what the
+reader wrote, against the value expected for the whole sentence (for outside set 3 its
+secondary scoring). Decided as printed: under the narrowing rule (Table~\ref{tab:timeline}). n.d.: not determined, since no quantifier is on record for the fields decided on a special
+case.}\label{fig:funnel}
+\end{figure}
+
+\subsection{Outside set 1 (development half): fit}\label{sec:dev}
+
+We wrote the readings of this half with the expected values in view, and then changed the checker in response
+(Appendix~\ref{app:devhistory}), so its numbers measure fit. The checker states a reading for \rn{dev.stated} of
+the \rn{dev.items} sentences. Of the \rn{dev.readings} readings, \rn{dev.decided} get a decisive verdict
+(\rn{dev.verified} \V{} and \rn{dev.refuted} \R, all exact), each on a special case. In fields:
+\rn{funnel.dev.both} readings cover both fields and \rn{funnel.dev.one} one, and \rn{units.dev.multi} fields have
+two readings, so $2 \cdot{}$\rn{funnel.dev.both}${} + {}$\rn{funnel.dev.one}${} - {}$\rn{units.dev.multi}${} = {}$\rn{funnel.dev.fields}
+fields have a reading; \rn{funnel.dev.unscored} of them are expected UNSURE and not scored (among them both
+fields of the reading that is not decided), and the other
+\rn{nd.dev} are decided on a special case, of which
+\rn{dev.fields.match} match the expected value and \rn{dev.wrong} are wrong. Every reading narrows its sentence, and
+\rn{dev.tuned} use claim kinds added because they cover these sentences.\repro{paper_numbers.py::outside_dev}
+
+We rejected two natural readings because each gets an exact
+verdict against the expected value.\repro{paper_numbers.py::outside_naive_readings} One of them, of a lemma that
+prints an identity with a wrong sign \cite{fjordholm2012tecno}, led to a claim
+kind, \code{stated\_identity}, that checks a printed formula against its defining
+identity (Appendix~\ref{app:dev}).\repro{tests/test_stated_identity.py::test_residual_is_the_sign_flip}
+
+\subsection{Outside set 1 (held-out half)}\label{sec:heldout}
+
+Two readers saw only the sentence, the scheme, the hypotheses and their locations. Reader A1 read all
+\rn{heldout.all.items} sentences, and only A1's readings count; reader A2 read \rn{heldout.subset} for agreement.
+The checker was frozen at a commit before anything ran, the readings were committed before the run, and the run
+was scored once.\repro{tests/test_outside_heldout.py::test_results_md_is_generated_from_the_verdicts_json} Two of
+the six sources are contaminated
+(Appendix~\ref{app:outside}). Their \rn{heldout.contaminated} sentences are reported apart.
+
+Of the \rn{heldout.clean.items} clean sentences, A1 stated \rn{heldout.clean.stated}, and of their fields the
+checker decided \rn{heldout.clean.decided}, on a special case or as printed. Over all \rn{heldout.all.items}
+sentences A1 stated \rn{heldout.all.stated}. Of the \rn{units.held.fields} fields with a reading,
+\rn{funnel.held.unscored} are expected UNSURE and not scored, \rn{funnel.held.undecided} have no decisive reading
+(the \rn{funnel.held.undecided.clean} clean ones and \rn{funnel.held.undecided.dirty} more) and
+\rn{heldout.all.decided} were decided, each on a special
+case (every decided reading narrows its sentence): \rn{heldout.all.match} of these fields match and
+\rn{heldout.all.wrong} are wrong, with every match on a contaminated source.\repro{paper_numbers.py::outside_heldout}
+For these \rn{nd.heldout} fields the result as printed is not determined
+(Appendix~\ref{app:pilot}).\repro{tests/test_paper_numbers.py::test_funnel_agrees_with_the_text} The three clean sentences that were
+stated (two on SSP time stepping and one on TVD Runge--Kutta methods) each
+leave a part unformalised, so each conjunction is at best \U{} although the formal part is \V. Why so little is
+stated, by \emph{primary reason} (the first, in a fixed order, of the reasons the reader gave): of the
+\rn{heldout.gaps}
+unformalised entries of clean sentences, \rn{heldout.gaps.class} are statements about a class of schemes and
+\rn{heldout.gaps.notcheckable} are not checkable as stated.
+Appendix~\ref{app:outside} has the other reasons, this run's confounds and the readers' agreement.
+
+\subsection{Outside set 2}\label{sec:v2}
+
+Outside set 2 has \rn{v2.all.items} sentences from nine further sources, collected under the same rules and frozen
+before any reading was written; all of it is held out. One source turned out to be contaminated (the repository
+had a spec built from it), which leaves \rn{v2.clean.items} clean sentences. We wrote the collector's list of
+topics after seeing the gaps of outside set 1, so the mix of topics is not independent of the checker
+(Appendix~\ref{app:outside} gives the result per topic).
+
+Two readers worked blind, and A1's readings count. Table~\ref{tab:timeline} gives the order of events for
+this set and the next.\repro{tests/test_paper_numbers.py::test_the_timeline_is_the_record}
+The score is read
+from the newer of the two pins of step 3; the older one shows what the kind of step 2 changed: no reading of A1 uses the kind, and
+\rn{v2.changed} of the \rn{v2.compared} verdicts on named claims differ between the
+pins.\repro{tests/test_paper_numbers.py::test_outside_set_two_was_scored_at_a_pin_with_a_kind_added_after_its_freeze}
+
+\begin{table}[ht]\small
+\caption{Outside sets 2 and 3 in the order of the records. Each commit is an ancestor of the next.}\label{tab:timeline}
+\input{timeline_table.tex}
+\end{table}
+
+As a row of Figure~\ref{fig:funnel}: of the \rn{v2.clean.items} clean sentences A1 stated
+\rn{v2.clean.stated}, each in one reading that covers both fields and narrows to a special case, so
+\rn{funnel.vtwo.fields} fields have a reading. In the first score (step 4) the checker decided
+\rn{v2.clean.decided} of them; \rn{v2.clean.specerror} belong to two specs it could not
+run (\emph{spec errors}) and \rn{funnel.vtwo.undecided} to a reading that is \U.
+\rn{v2.clean.match} of the decided fields match the value expected for the sentence and \rn{v2.clean.wrong} do not:
+\rn{v2.clean.wrongchecker} fields are wrong through a verdict of the checker, and \rn{v2.clean.wrongreading}
+through a \emph{reading error}. As printed (step 6), none is decided
+(Section~\ref{sec:posthoc}).\repro{tests/test_outside_v2_scores.py::test_headline_numbers_come_from_the_verdict_files}
+
+\paragraph{The reading error.} Item \code{\rn{example.id}} is a theorem of a set of lecture notes
+\cite{barsukownotes} that asserts stability and second-order accuracy of a family of schemes, one for each slope rule within a
+stated condition; both fields are expected FALSE. The reader could not write ``for every slope'', fixed the
+central slope, and stated \rn{example.claims} named claims of that one scheme. The checker answered \V{} for
+both: \rn{example.wrong} wrong fields in the first score. The verdict is right about the central slope and silent
+about the others: by the narrowing rule the sentence as printed gets \NR, a gap in both fields
+(Appendix~\ref{app:v2} follows this sentence step by step).\repro{tests/test_paper_numbers.py::test_followed_sentence_is_the_frozen_record}
+
+The worked example of Section~\ref{sec:example} differs in kind: we wrote its sentence, its reading narrows nothing, and so it is decided as printed. No
+sentence of a clean outside source is.
+
+\subsection{Outside set 3}\label{sec:v3}
+
+Once we had seen the verdicts of the first two sets, both had become development data. Outside set 3
+(\rn{v3.items} sentences from \rn{v3.sources} further sources, all held out) was therefore collected blind and
+frozen \emph{before} the TVD class kinds were written, with the narrowing rule already fixed
+(Table~\ref{tab:timeline}).\repro{tests/test_paper_numbers.py::test_v3_protocol_order} Two blind readers saw the sentence,
+the scheme, the hypotheses, their locations and the collector's \emph{quantifier kind} (whether the sentence says
+``every'' or ``some''). A1's readings count, and A2 read
+\rn{v3.a2.items} sentences for agreement. The readings were scored once, at two pins: the freeze, and a later commit that has the class kinds.
+The \emph{primary scoring} is of the sentence as printed, under the narrowing rule (Table~\ref{tab:vthree}); the
+\emph{secondary scoring} takes each reading's verdict on its own special case, as the first score of
+outside set 2 did (Figure~\ref{fig:funnel}).
+
+Of the \rn{v3.items} sentences, \rn{v3.row.new.stated} were stated and none was decided as printed
+(\rn{v3.new.decided} fields; Table~\ref{tab:vthree}).\repro{paper_numbers.py::outside_v3} Three \emph{sensitivity rows}, the same count on a changed set of sentences or expected
+values, are in Appendix~\ref{app:v3}, Table~\ref{tab:vthreesens}.
+
+Both stated readings use \code{tvd\_monotone\_class}, on two sentences of one set of lecture notes: a theorem that
+monotone schemes are TVD, and Harten's lemma. The second:
+\begin{center}\small
+\input{set_three_example.tex}
+\end{center}
+The lemma as printed is about every scheme that \emph{can be written} in its form, with any coefficients $C$,
+$D$ that meet its inequalities; by the reader's note they may depend on the whole row of cell values, as in
+limited wide-stencil schemes. The class claim also says ``every scheme'', but of its own class: three-point
+schemes whose $C$ and $D$ are difference quotients of a two-point flux, each within one bound for all states. The
+checker verifies that claim: in exact arithmetic it finds multipliers which show that the stated conditions imply
+each hypothesis of a class theorem proved in Lean (label ``exact'': in the scored run that step ran in Python only). The lemma's other schemes are not in the class. So the class is a special case of the
+printed sentence, and by the narrowing rule a \V{} on a special case of ``every'' gives
+\NR.\repro{tests/test_paper_numbers.py::test_the_set_three_example_is_the_frozen_record}
+
+We have the lemma itself in Lean, proved by hand, with coefficients that may depend on the data
+(Section~\ref{sec:trust}). But a verdict answers a named claim, a claim kind applied to a spec, and no claim kind
+states the lemma's own class: both TVD class kinds are narrower (Appendix~\ref{app:v3}). A kind whose statement
+is the lemma and whose check points at our proof would be a kind written for this sentence after seeing it, and
+its \V{} would report that we proved a theorem, not that the checker decided anything. So \NR{} here measures
+what the checker's language can state, not whether the lemma is true.\repro{tests/test_paper_numbers.py::test_a_lemma_proved_in_lean_is_not_a_verdict}
+
+The other reading narrows
+in the same way, to three-point schemes. \rn{v3.stated.sentence} of the two states the sentence itself, not
+narrowed (Appendix~\ref{app:v3}). The other also leaves further conclusions unformalised, so its
+verdict is \U{} whatever the class claim gets. Hence, in the secondary scoring, \rn{v3.instance.decidedreadings} reading, not two, is decided on a special case; the
+\rn{v3.instance.match} fields of its sentence match and \rn{v3.instance.wrong} are wrong. These are the
+\rn{blind.special.vthree} fields of the figure's row; in the primary scoring that reading is \NR, which is why
+Table~\ref{tab:vthree} has \rn{v3.row.new.decided} fields decided.
+The sessions recorded six breaches of blindness (Appendix~\ref{app:v3}); none showed a session an expected value
+of this set.
+
+In all three blind sets the most frequent primary reason for an unformalised entry is that the sentence is
+about a \emph{class} of schemes: \rn{heldout.gaps.class} of \rn{heldout.gaps} entries in the clean held-out half,
+\rn{v2.gaps.class} of \rn{v2.gaps} in clean outside set 2 and \rn{v3.a1.gap.class} of \rn{v3.gaps}
+in outside set 3.\repro{tests/test_paper_numbers.py::test_v3_headline_and_three_blind_sets} The first kinds
+built for that gap made \rn{v3.new.stated} sentences statable (\rn{v3.old.stated} without
+them) and decided none as printed,
+because the readings that used them still narrowed. The two readers disagreed on exactly this point: one sentence that A1 left unformalised as a class statement
+A2 narrowed to one scheme, and the reading rules did not say which is right (Appendix~\ref{app:v3}). The \rn{v3.new.wrong} wrong fields of this run are not a soundness result, that is, not evidence that a
+verdict is right: nothing was decided.
+
+\subsection{The reading policy: do two readers write the same reading?}\label{sec:policy}
+
+We therefore wrote a \emph{reading policy}, rules for turning a sentence into a structured reading (a form of named \emph{slots}\footnote{The files call a slot a field; in this paper a
+field is only the unit that is scored.}; Appendix~\ref{app:policy}, Table~\ref{tab:slots}, shows one filled
+in), from the sentences of outside sets 1 and 2, and measured whether two fresh readers who follow it write the same reading of
+the same \rn{policy.items} sentences. Neither reader saw the other's file, the expected values or any earlier
+reading, by instruction.
+
+\paragraph{Two rounds, one bar.} The bar was fixed in advance, in a preregistration: on a subset of the items
+named beforehand, the two readers' complete readings identical on at least \rn{policy.bar.agreement} of the items,
+and Cohen's kappa (agreement beyond chance) at least \rn{policy.bar.kappa} on each of two slots. Round 1: identical
+on \rn{policy.agree} of \rn{policy.bar.items} items, \rn{policy.rate}. By its own bar the policy failed (the
+result file says \rn{policy.result}).\repro{tests/test_paper_numbers.py::test_reading_policy_round_one_failed_its_bar}
+Round 2, after the one revision the preregistration allows and with two fresh readers, passed (the result file
+says \rn{policy2.result}), by the smallest count that passes (\rn{policy2.smallest} is the least number of items
+that meets the bar), on the sentences the policy was written from and with a breach of the preregistration:
+identical on \rn{policy2.agreement}.\repro{tests/test_paper_numbers.py::test_reading_policy_round_two_prints_its_count_and_its_four_limits}
+Appendix~\ref{app:policy} has the kappas, what the readers of round 1 never read whole,
+and the breach.
+
+By the preregistration the policy is now
+frozen; outside set 3 is re-read under it, and then a fourth set, frozen and not yet read (\rn{v4.items} sentences
+from \rn{v4.sources} sources).\repro{tests/test_paper_numbers.py::test_v4_is_frozen_and_neither_read_nor_scored}
+Agreement is not correctness (Appendix~\ref{app:policy} also has the subset the bar is on).
+
+
 \section{The outside sets: rules and details}\label{app:outside}
 
 \paragraph{The result out of sample, set by set.} Section~\ref{sec:outside} has the design and Figure~\ref{fig:funnel}\repro{paper_numbers.py::funnel} the counts.
@@ -1720,8 +1931,8 @@ shortened.\repro{paper_numbers.py::outside_naive_readings}
   printed sign. The repository's note records one of them as blind and made by a human team member who had not
   seen our item, on another copy of the paper on the author's site; it is the one human act the benchmarks
   record, and it checks a transcription, not a reading. Lemma~3.2 of the same paper and the authors' 2010
-  precursor both use the minus sign. We found no erratum or later version, but we did not check the
-  journal's own erratum links. See \code{benchmark/outside/notes/tecno04-transcription.md}.} At
+  precursor both use the minus sign. We found no corrected or later version, but we did not check the
+  journal's own links to corrections. See \code{benchmark/outside/notes/tecno04-transcription.md}.} At
   $f \equiv 0$, $D = 1$, $\Delta x = 1$ and
   $(u_{i-1}, u_i, u_{i+1}) = (0, 0, 1)$, the scheme gives $\tfrac{d}{dt}E(u_i) =
   \rn{naive.tecno.scheme}$; the identity with $+\tfrac12$ requires
@@ -1823,12 +2034,12 @@ one cannot be read as one effect.
 kinds and quantifiers on \rn{heldout.agree.kinds} fields both formalised. On those
 fields A2's readings score as A1's.
 
-\paragraph{An erratum candidate.} One held-out sentence, on Tadmor's scheme (6.14) (item
+\paragraph{A literal reading with a counterexample, never scored.} One held-out sentence, on Tadmor's scheme (6.14) (item
 \code{tadmor:17}, expected UNSURE in both fields, so never scored), was read by A2 only, as ``second order and
 semi-discretely entropy stable for $U = u^2/2$''. On that reading the checker refutes the entropy
 inequality for the scheme as printed, at $u_L = 0$, $u_R = 2$; with the factor $\langle l, \Delta v\rangle$
 that the neighbouring formula (6.13) carries on the viscosity term, it verifies
-it.\repro{paper_numbers.py::outside_heldout} We record this as an erratum candidate under our reading, with the
+it.\repro{paper_numbers.py::outside_heldout} We record this as a counterexample to that literal reading, with the
 expected value left UNSURE; it is not a finding about the source, whose notation we may be reading too
 literally. The second-order part is not checked. Table~\ref{tab:printedheldout} has this statement and the one
 refuted reading of reader A1, the sentence of
@@ -1837,7 +2048,7 @@ Table~\ref{tab:units}.\repro{tests/test_paper_numbers.py::test_printed_statement
 \begin{table}[ht]\footnotesize
 \caption{The two statements of the held-out half for which the frozen records hold an exact counterexample of the
 checker (its exact \R), both on contaminated sources: the rows that Table~\ref{tab:printed} leaves out, under the
-same reservations: no erratum or later edition was looked up, and no row says that the source's theorem is false. The
+same reservations: no later edition was looked up, and no row gives a verdict on a source. The
 sources are \cite{henrick2005,tadmor2003}. Neither is in a score of clean sources.}\label{tab:printedheldout}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.9cm}@{}}
 \toprule
@@ -1912,12 +2123,12 @@ Standalone exact scripts (\code{errata\_checks.py}, rational arithmetic, outside
 central scheme that raises the maximum, a two-stage Runge--Kutta method with a negative coefficient that
 increases the total variation, and a sum-preserving map whose flux form forces a discontinuous numerical
 flux, so that it is not conservative in the source's own sense.\repro{paper_numbers.py::outside_v2}
-These are scripts, not verifier output, and they are not counted in any score. Of the \rn{v2.errata},
-\rn{printed.body.stands} stand against what the source prints, by our audit. \rn{printed.body.literal}, both on the
+These are scripts, not verifier output, and they are not counted in any score. Of the \rn{v2.errata}, in
+\rn{printed.body.asprinted} our audit found no condition in the source that excludes the counterexample. \rn{printed.body.literal}, both on the
 central scheme, refute a literal reading only: the step that raises the maximum takes the local speed at the two end
 states, while for the scalar case the source specifies the maximum over the states between them, and with that speed
 the same forward-Euler step keeps the maximum (the script evaluates both; the item file records the source's speed
-among the hypotheses). They do not stand against the scheme the source
+among the hypotheses). They are not counterexamples for the scheme the source
 defines.\repro{tests/test_paper_numbers.py::test_pass9_corrections_of_fact} The last lies outside a bound the source
 states (Table~\ref{tab:printed}).
 
@@ -2110,7 +2321,7 @@ reason on \rn{v3.agree.reason} fields both left unformalised. They formalised \r
 common, so their agreement on claim kinds is not measured here. Of their \rn{v3.agree.disagreements}
 disagreements, \rn{v3.agree.policy} are the two fields of one sentence about monotone schemes, which A1 left
 unformalised as a class statement and A2 narrowed to the upwind scheme. The reading rules did not say which is
-right, and we did not resolve it before scoring; the readings stand as written.
+right, and we did not resolve it before scoring; the readings are scored as written.
 
 \section{The reading policy: one disagreement, and round 2 in detail}\label{app:policy}
 
