@@ -19,7 +19,10 @@ claim does not quantify over: dt/dx, a parameter, a domain the spec declares (h 
 claim's own quantifier: when a denominator involves a state variable (`reached`) and the check is a statement
 about every state or all data (`QUANTIFIES`), a row that would be VERIFIED is UNKNOWN, and so is a named claim
 that would be VERIFIED by it; what was established where the denominators are non-zero is printed in the
-detail as a finding. A REFUTED row whose witness is
+detail as a finding. Since the amendment of 2026-12-01: when such a denominator is exactly 0 at a rational
+state (`undefined_state`), the input is ill-posed (the claim is about a set on which the spec has no value
+somewhere), and every VERIFIED or REFUTED row of a for-all check is MALFORMED with that state as the witness
+(`partial_domain_row`); UNKNOWN as above only when no such state is found. A REFUTED row whose witness is
 not known to lie where the denominators are non-zero is reported UNKNOWN. The grid studies stop at a state
 where a written denominator is 0 and answer UNKNOWN (`convergence.UndefinedState`). `check` raises on no
 spec whose expressions parse: a checker that leaves the polynomial fragment late (`poly.Undecided`) or
@@ -34,7 +37,7 @@ from fractions import Fraction
 from pathlib import Path
 
 from .. import limits
-from ..defined import as_written, denominator_nodes, monomial_in, not_decided, why_undefined
+from ..defined import as_written, denominator_nodes, monomial_in, not_decided, why_undefined, zero_state
 from ..expr import lit, parse, substitute
 from . import checks, claims, convergence, entropy, fixedjump, identity, limiters, linear, shock, shockspeed, ssp, systems
 from . import harten_class, ssp_class
@@ -239,11 +242,46 @@ def reached(spec: dict) -> list[str]:
     amplification factor, the Fourier variable z = e^{i theta} (the identity is one of Laurent polynomials in
     z; |z| = 1). Everything else counts as a state variable: a stencil value, a sum, a symbol we do not know,
     something outside the fragment of `defined`."""
+    outside = _not_states(spec)
+    return [text for text, d in _denominators(spec).items() if not monomial_in(d, outside)]
+
+
+def _not_states(spec: dict) -> set:
+    """The names no claim here quantifies over as a state (see `reached`)."""
     outside = {"lam", "nu", "pi"} | set(spec.get("params", {})) | _declared_positive(spec)
     block = spec.get("claims", {}).get("stated_identity")
     if isinstance(block, dict) and block.get("form") == "amplification":
         outside.add("z")
-    return [text for text, d in _denominators(spec).items() if not monomial_in(d, outside)]
+    return outside
+
+
+def undefined_state(spec: dict) -> tuple[str, dict] | None:
+    """(denominator as written, state) for the first reached denominator (`reached`) that is exactly 0 at a
+    state (`defined.zero_state`: the state variables get rational values, and the denominator is then the zero
+    function of what is left, dt/dx and the params whatever their values); None when no such state is found.
+    At that state the spec's expressions have no value, so a claim about every state is about a set on which
+    the spec is not defined: ill-posed input (MALFORMED), with the state as the witness (`vanishes_at` replays
+    it). The state is a point of every set the for-all checks quantify over that does not bound the variable:
+    all states, the stencil states within a CFL bound (lam free), the states of a system's stated domain (the
+    variables it declares positive are not assigned)."""
+    outside = _not_states(spec)
+    nodes = _denominators(spec)
+    for text in reached(spec):
+        state = zero_state(nodes[text], outside)
+        if state is not None:
+            return text, state
+    return None
+
+
+def partial_domain_row(r: dict, text: str, state: dict) -> dict:
+    """The MALFORMED row of a for-all check on a spec whose denominator `text` is 0 at `state`."""
+    shown = ", ".join(f"{v} = {q}" for v, q in state.items())
+    return checks.ill_posed(
+        r["check"], r["claim"],
+        f"the claim is about every state, and the spec is undefined at some of them: it divides by {text}, which "
+        f"is 0 at {shown} (exact: those values put in, {text} is identically 0 in what is left); the check's "
+        f"{r['status']} would be about the states where {text} is non-zero only. What it found there: {r['detail']}",
+        {"denominator": text, "state": {v: str(q) for v, q in state.items()}}, r["assumptions"])
 
 
 def _on_the_domain(spec: dict, rows: list[dict], narrow: bool = False) -> list[dict]:
@@ -254,10 +292,14 @@ def _on_the_domain(spec: dict, rows: list[dict], narrow: bool = False) -> list[d
     if not dens:
         return rows
     states = [] if narrow else reached(spec)
+    zero = undefined_state(spec) if states else None
     out = []
     for r in rows:
         if r["status"] not in (checks.VERIFIED, checks.REFUTED) or r["check"] in PROVES_ITS_DENOMINATORS:
             out.append(r)
+            continue
+        if zero and QUANTIFIES.get(r["check"], (FOR_ALL,))[0] == FOR_ALL:
+            out.append(partial_domain_row(r, *zero))
             continue
         if r["status"] == checks.VERIFIED and states and QUANTIFIES.get(r["check"], (FOR_ALL,))[0] == FOR_ALL:
             out.append(checks.result(r["check"], checks.UNKNOWN, r["claim"], not_decided(states, r["detail"]),
@@ -337,7 +379,7 @@ def _check(spec: dict, shock_grids, rarefaction_grids, riemann_grids) -> dict:
         # a claim that would be VERIFIED where every denominator is non-zero, and is not: the reason, and the
         # narrower statement as a finding
         for v, n in zip(verdicts, claims.judge(names, _on_the_domain(spec, raw, narrow=True))):
-            if n["verdict"] == claims.VERIFIED != v["verdict"]:
+            if n["verdict"] == claims.VERIFIED != v["verdict"] != claims.MALFORMED:
                 by = claims.rests_on(v["claim"], n["decided_by"])
                 v["detail"] = not_decided(reached(spec), f"this claim (by {', '.join(by)}: see the "
                                           f"row{'s' if len(by) > 1 else ''} below)")

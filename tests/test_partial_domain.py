@@ -9,8 +9,11 @@ scheme as written is then defined on part of the state space, and a verdict is a
   P3  `schemes.check` raises on no spec whose expressions parse;
   P4  the line of P1 may restrict what a claim does not quantify over (dt/dx, a parameter, a domain the spec
       declares), never the claim's own quantifier: with a denominator in a state variable, a check about every
-      state or all data does not answer VERIFIED (UNKNOWN, with what holds where the denominator is non-zero
-      in the detail). A stated identity is, by its reading, a claim about the states where it is defined.
+      state or all data does not answer VERIFIED. Since the amendment of 2026-12-01 (docs/spec-format.md,
+      benchmark/READING_POLICY_PREREG.md section 11) such a row, VERIFIED or REFUTED, is MALFORMED when the
+      denominator is exactly 0 at a rational state (`schemes.undefined_state`; the state is the witness and
+      replays exactly); UNKNOWN, with what holds where the denominator is non-zero, only when no such state is
+      found. A stated identity is, by its reading, a claim about the states where it is defined.
 
 tests/test_division_by_zero.py is the neighbouring file (D identically zero: every answer UNKNOWN). The probes
 here put `base + 1/D` or `base*(D/D)` into a field of a spec whose claims are otherwise decided; the second is
@@ -50,6 +53,8 @@ SMOOTH = "schemes/limiters/broken-advection-minmod-second-order.json"
 UPDATE_MAP = "benchmark/variational/oscillator-symplectic-euler-map.json"
 LINE = "every denominator the spec writes is non-zero: "
 NOT_DECIDED = "the spec divides by {d}, a state variable the claim's data reach; the claim as stated is not decided"
+ILL_POSED = ("ill-posed: the claim is about every state, and the spec is undefined at some of them: it divides by {d}, "
+             "which is 0 at {s} (exact: ")
 
 
 def probed(rel: str, path, change, studies: bool = False) -> dict:
@@ -87,7 +92,9 @@ def test_a_removable_singularity_is_not_refuted_by_a_nan():
 def test_a_cancelled_denominator_is_named_scalar_scheme():
     """A factor D/D in the numerical flux. D = lam (dt/dx, which no claim quantifies over as a state): every
     exact row keeps its verdict and names lam. D = uR, a state: the rows that were VERIFIED with the line naming
-    uR (this test, before the quantifier rule) are UNKNOWN and say what holds where uR is non-zero."""
+    uR (this test, before the quantifier rule) were UNKNOWN under the rule and are MALFORMED since the
+    amendment of 2026-12-01 (the spec has no value at uR = 0, a state the claims quantify over: ill-posed input,
+    with that state as the witness); the detail still says what holds where uR is non-zero."""
     from physverify import schemes
     rep = schemes.check(probed(BURGERS, FLUX, times("lam/lam")))
     exact = [r for r in rep["checks"] if r["status"] in ("VERIFIED", "REFUTED")]
@@ -97,7 +104,8 @@ def test_a_cancelled_denominator_is_named_scalar_scheme():
     assert not [r["check"] for r in rep["checks"] if r["status"] == "VERIFIED"]
     for c, held in (("consistency", "F(u,u) - f(u) normalizes to 0"), ("conservation", "update telescopes: ")):
         r = _row(rep, c)
-        assert r["status"] == "UNKNOWN" and r["detail"].startswith(NOT_DECIDED.format(d="uR") + ". What holds: " + held)
+        assert r["status"] == "MALFORMED" and r["detail"].startswith(ILL_POSED.format(d="uR", s="uR = 0"))
+        assert "What it found there: " + held in r["detail"] and r["witness"] == {"denominator": "uR", "state": {"uR": "0"}}
 
 
 def test_a_cancelled_denominator_is_named_update_map():
@@ -199,16 +207,65 @@ def test_a_verdict_does_not_shrink_the_claims_quantifier(rel):
     spec["test"]["grids"] = [25, 50, 100]
     assert {v["claim"]: v["verdict"] for v in schemes.check(spec)["claims"]}["converges_order_p"] == "VERIFIED"
     rep = schemes.check(_set(spec, FLUX, f"({spec['scheme']['numerical_flux']})*(uL/uL)"))
-    why = NOT_DECIDED.format(d="uL")
+    why = ILL_POSED.format(d="uL", s="uL = 0")
     assert not [r["check"] for r in rep["checks"] if r["status"] == "VERIFIED"]
     assert not [v["claim"] for v in rep["claims"] if v["verdict"] == "VERIFIED"]
     row = _row(rep, "truncation_order")
-    assert row["status"] == "UNKNOWN" and row["guarantee"] == "" and row["witness"]
-    assert row["detail"].startswith(why + ". What holds: e_0..e_") and row["detail"].endswith(
-        ", on the states where uL is non-zero")
+    assert row["status"] == "MALFORMED" and row["witness"] == {"denominator": "uL", "state": {"uL": "0"}}
+    assert row["detail"].startswith(why) and "What it found there: e_0..e_" in row["detail"]
     v = next(v for v in rep["claims"] if v["claim"] == "converges_order_p")
-    assert v["verdict"] == "UNKNOWN" and v["detail"].startswith(why + ". What holds: ") and not v["assumes"]
-    assert "[UNKNOWN] (converges_order_p)" in schemes.render(spec, rep)
+    assert v["verdict"] == "MALFORMED" and why in v["detail"]
+    assert "[MALFORMED] (converges_order_p)" in schemes.render(spec, rep)
+
+
+@pytest.mark.parametrize("factor", ("uR/uR", "(lam*uR)/(lam*uR)", "(uR - uL)/(uR - uL)",
+                                    "(uR - 2*uL + 1/3)*(uR - 2*uL + 1/3)^(-1)", "(uL*uR - 1)/(uL*uR - 1)"))
+def test_the_witness_of_a_partial_domain_replays_exactly(factor):
+    """The amendment of 2026-12-01: a for-all row on a spec that divides by a state variable is MALFORMED with a
+    witness state. Replayed here without the search: the state's values put into the denominator as written
+    (parsed again from the witness's text) give an expression whose normal form is the zero polynomial, and the
+    spec's flux, evaluated at that state with a value for lam, raises ZeroDivisionError. A monomial denominator
+    keeps consistency and conservation in the fragment, so their rows are the MALFORMED ones; a sum leaves them
+    UNKNOWN (outside the fragment), and the rule has no exact row to replace."""
+    from fractions import Fraction
+    from physverify import defined, schemes
+    from physverify.expr import lit, parse, substitute
+    spec = probed(BURGERS, FLUX, times(factor))
+    text, found = schemes.undefined_state(spec)
+    w = {"denominator": text, "state": {v: str(q) for v, q in found.items()}}
+    rows = [r for r in schemes.check(spec)["checks"] if r["status"] == "MALFORMED"]
+    if factor in ("uR/uR", "(lam*uR)/(lam*uR)"):
+        assert {r["check"] for r in rows} >= {"consistency", "conservation"}
+    assert all(r["witness"] == w for r in rows)
+    state = {v: Fraction(q) for v, q in w["state"].items()}
+    assert defined.vanishes_at(parse(w["denominator"]), state)
+    point = {"lam": lit(Fraction(1, 2)), "uL": lit(5), "uR": lit(7), **{v: lit(q) for v, q in state.items()}}
+    with pytest.raises(ZeroDivisionError):
+        _eval(substitute(parse(factor), point))          # the factor as the spec writes it (Rusanov's abs aside)
+
+
+def _eval(e):
+    """Exact value of a closed expression of + - * / and integer powers (ZeroDivisionError at a zero divisor)."""
+    from fractions import Fraction
+    k, a = e.kind, e.args
+    if k == "lit":
+        return e.q
+    if k == "neg":
+        return -_eval(a[0])
+    if k in ("add", "sub", "mul", "div"):
+        x, y = _eval(a[0]), _eval(a[1])
+        return {"add": x + y, "sub": x - y, "mul": x * y}[k] if k != "div" else x / y
+    if k == "powi":
+        return Fraction(_eval(a[0])) ** int(e.q)
+    raise ValueError(k)
+
+
+def test_a_denominator_without_a_rational_zero_keeps_the_old_answer():
+    """No zero found (uR^2 + 1 has none): the row is UNKNOWN as before, with what holds where it is non-zero."""
+    from physverify import schemes
+    rep = schemes.check(probed(BURGERS, FLUX, times("(uR^2 + 1)/(uR^2 + 1)")))
+    assert schemes.undefined_state(probed(BURGERS, FLUX, times("(uR^2 + 1)/(uR^2 + 1)"))) is None
+    assert not [r["check"] for r in rep["checks"] if r["status"] in ("VERIFIED", "MALFORMED")]
 
 
 def test_the_quantifier_table_covers_the_exact_checks():
@@ -261,7 +318,7 @@ def test_a_stated_identity_is_a_claim_about_the_states_where_it_is_defined():
     row = _row(rep, "stated_identity")
     assert row["status"] == "VERIFIED" and _line(row["assumptions"]).endswith("uL")
     assert {v["claim"]: v["verdict"] for v in rep["claims"]} == {"stated_identity": "VERIFIED"}
-    assert _row(rep, "consistency")["status"] == _row(rep, "conservation")["status"] == "UNKNOWN"
+    assert _row(rep, "consistency")["status"] == _row(rep, "conservation")["status"] == "MALFORMED"
 
 
 def test_a_declared_domain_or_a_parameter_keeps_the_verdict():
@@ -275,7 +332,7 @@ def test_a_declared_domain_or_a_parameter_keeps_the_verdict():
     assert all(_line(r["assumptions"]) for r in rep["checks"] if r["status"] == "VERIFIED")
     rep = schemes.check(probed(SHALLOW, FLUX + (0,), times("mL/mL")))
     assert not [r["check"] for r in rep["checks"] if r["status"] == "VERIFIED"]
-    assert _row(rep, "conservation")["detail"].startswith(NOT_DECIDED.format(d="mL") + ". What holds: ")
+    assert _row(rep, "conservation")["detail"].startswith(ILL_POSED.format(d="mL", s="mL = 0"))
     rep = schemes.check(probed("schemes/advection-lax-friedrichs.json", FLUX, plus("0")))
     assert {r["check"] for r in rep["checks"] if r["status"] == "VERIFIED"} >= {"consistency", "truncation_order", "von_neumann"}
 

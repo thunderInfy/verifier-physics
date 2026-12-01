@@ -28,10 +28,11 @@ denominator hidden in a name the spec does not spell out.
 
 from __future__ import annotations
 
+import itertools
 from fractions import Fraction
 
 from . import limits
-from .expr import E, to_str
+from .expr import E, lit, substitute, to_str, variables
 
 Poly = dict          # monomial ((variable, exponent > 0), ...) sorted by variable -> non-zero Fraction
 LIMIT = 4000         # monomials; beyond this a normal form is given up (the subexpression is then "not known")
@@ -192,6 +193,60 @@ def not_decided(reached: list[str], held: str) -> str:
             "which involves a state variable" if one else "which involve state variables")
     return (f"the spec divides by {d}, {what} the claim's data reach; the claim as stated is not decided. "
             f"What holds: {held}, on the states where {d} {'is' if one else 'are'} non-zero")
+
+
+# The values tried for each state variable of a denominator, 0 first (in every set a scheme claim quantifies over:
+# all states, the positive states, the states within a bound).
+_TRIED = tuple(Fraction(x) for x in ("0", "1", "-1", "1/2", "2", "-1/2", "-2", "3", "-3", "1/3", "-1/3"))
+_MAX_TRIED = 2000            # assignments tried per denominator
+
+
+def vanishes_at(d: E, state: dict) -> bool:
+    """The replay of a zero: is d, with the values `state` (variable -> Fraction) put in, identically zero in the
+    variables left (dt/dx, the Fourier variable, ...)? Exact: its normal form's numerator is the zero polynomial.
+    False when the substituted d is outside the fragment of `_nf` or divides by an identically zero expression
+    of its own (that is a denominator of its own, asked separately)."""
+    try:
+        nf = _nf(substitute(d, {v: lit(q) for v, q in state.items()}), {})
+    except (_Undefined, RecursionError, limits.OutsideBounds):
+        return False
+    return nf is not None and not nf[0]
+
+
+def zero_state(d: E, outside) -> dict | None:
+    """A state at which the denominator d is exactly 0, whatever the values of the variables in `outside` (dt/dx,
+    a param, a variable a domain declares positive, which are not assigned): {state variable: Fraction}, each
+    confirmed by `vanishes_at`; None when none is found. Tried: every assignment of the values `_TRIED` to the
+    state variables of d (at most `_MAX_TRIED`), then, for each variable, the root of d where d is linear in it
+    with rational coefficients once the others have values. None does not mean d is non-zero on the states (a
+    root that depends on lam, an irrational root, uR^2 + 1 are not found or do not exist)."""
+    names = sorted(variables(d) - set(outside))
+    if not names:
+        return None
+    for n, values in enumerate(itertools.product(_TRIED, repeat=len(names))):
+        if n >= _MAX_TRIED:
+            break
+        state = dict(zip(names, values))
+        if vanishes_at(d, state):
+            return state
+    for v in names:
+        others = [w for w in names if w != v]
+        for n, values in enumerate(itertools.product(_TRIED, repeat=len(others))):
+            if n >= _MAX_TRIED // len(names):
+                break
+            state = dict(zip(others, values))
+            try:
+                nf = _nf(substitute(d, {w: lit(q) for w, q in state.items()}), {})
+            except (_Undefined, RecursionError, limits.OutsideBounds):
+                continue
+            if not nf or any(w != v for m in nf[0] for w, _ in m):
+                continue
+            c1, c0 = nf[0].get(((v, 1),), Fraction(0)), nf[0].get((), Fraction(0))
+            if c1 and set(nf[0]) <= {((v, 1),), ()}:
+                state[v] = -c0 / c1
+                if vanishes_at(d, state):
+                    return state
+    return None
 
 
 def denominators(e: E) -> list[str]:
