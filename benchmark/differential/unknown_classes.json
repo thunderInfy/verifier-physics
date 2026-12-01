@@ -1,0 +1,215 @@
+{
+ "about": "The 20 compared cases of the full differential run where the checker answered UNKNOWN and the solvers decided an EQUIVALENT sentence, one entry each, taken from UNKNOWN_INVESTIGATION.md. Line numbers are at e91b53f (physverify/ there is the same as at the run's commit dda51a7). tests/test_differential_unknowns.py checks the ids against full_rows.jsonl and results_full.json.",
+ "classes": {
+  "A": "missing procedure: Q is a polynomial, but the checker first builds F* = [psi]/[v] and poly.inverse refuses a division by a sum",
+  "B-pair": "the declared pair is not an entropy pair (q' != eta' f'); the checker decides this exactly and answers UNKNOWN on purpose",
+  "B-convexity": "eta'' >= 0 is not shown by form, and here it is false",
+  "C": "positivity: the witness search starts at nu = 0, where the flux divides by lam; replay finds no value there and the refutation is withdrawn"
+ },
+ "groups": {
+  "coverage loss": "a coverage loss of the checker (classes A and C): the solvers did better there",
+  "invalid entropy pair": "classes B-pair and B-convexity: the declared entropy pair is invalid; the checker says UNKNOWN, our encoding (encode.py, the Tadmor sentence) puts the pair conditions in the conclusion and so says fails, and both should have said ill-posed (ENCODING.md convention 1). A fault of our encoding (docs/FAULTS.md), recorded, not fixed: PREREG_FULL.md fixed this reading before the run"
+ },
+ "cases": [
+  {
+   "id": "g426-entropy_stable_tadmor",
+   "kind": "entropy_stable_tadmor",
+   "checker": "UNKNOWN",
+   "solvers": "holds",
+   "class": "A",
+   "group": "coverage loss",
+   "give_up": "physverify/schemes/checks.py:entropy_stability:465 -> physverify/schemes/poly.py:inverse:124 (Undecided, caught at checks.py:entropy_stability:469-470)",
+   "reason": "[v]/(uR - uL) = uL^2 + uL*uR + uR^2 is a sum, and P.inverse refuses it while building F* = [psi]/[v]; Q = [psi] - [v]F is a polynomial and needs no F*"
+  },
+  {
+   "id": "g433-entropy_stable_tadmor",
+   "kind": "entropy_stable_tadmor",
+   "checker": "UNKNOWN",
+   "solvers": "holds",
+   "class": "A",
+   "group": "coverage loss",
+   "give_up": "physverify/schemes/checks.py:entropy_stability:465 -> physverify/schemes/poly.py:inverse:124 (Undecided, caught at checks.py:entropy_stability:469-470)",
+   "reason": "[v]/(uR - uL) = uL^2 + uL*uR + uR^2 is a sum, and P.inverse refuses it while building F* = [psi]/[v]; Q = [psi] - [v]F is a polynomial and needs no F*"
+  },
+  {
+   "id": "g437-entropy_stable_tadmor",
+   "kind": "entropy_stable_tadmor",
+   "checker": "UNKNOWN",
+   "solvers": "holds",
+   "class": "A",
+   "group": "coverage loss",
+   "give_up": "physverify/schemes/checks.py:entropy_stability:465 -> physverify/schemes/poly.py:inverse:124 (Undecided, caught at checks.py:entropy_stability:469-470)",
+   "reason": "[v]/(uR - uL) = uL^2 + uL*uR + uR^2 is a sum, and P.inverse refuses it while building F* = [psi]/[v]; Q = [psi] - [v]F is a polynomial and needs no F*"
+  },
+  {
+   "id": "g439-entropy_stable_tadmor",
+   "kind": "entropy_stable_tadmor",
+   "checker": "UNKNOWN",
+   "solvers": "holds",
+   "class": "A",
+   "group": "coverage loss",
+   "give_up": "physverify/schemes/checks.py:entropy_stability:465 -> physverify/schemes/poly.py:inverse:124 (Undecided, caught at checks.py:entropy_stability:469-470)",
+   "reason": "[v]/(uR - uL) = uL^2 + uL*uR + uR^2 is a sum, and P.inverse refuses it while building F* = [psi]/[v]; Q = [psi] - [v]F is a polynomial and needs no F*"
+  },
+  {
+   "id": "g441-entropy_stable_tadmor",
+   "kind": "entropy_stable_tadmor",
+   "checker": "UNKNOWN",
+   "solvers": "holds",
+   "class": "A",
+   "group": "coverage loss",
+   "give_up": "physverify/schemes/checks.py:entropy_stability:465 -> physverify/schemes/poly.py:inverse:124 (Undecided, caught at checks.py:entropy_stability:469-470)",
+   "reason": "[v]/(uR - uL) = uL^2 + uL*uR + uR^2 is a sum, and P.inverse refuses it while building F* = [psi]/[v]; Q = [psi] - [v]F is a polynomial and needs no F*"
+  },
+  {
+   "id": "g442-entropy_stable_tadmor",
+   "kind": "entropy_stable_tadmor",
+   "checker": "UNKNOWN",
+   "solvers": "holds",
+   "class": "A",
+   "group": "coverage loss",
+   "give_up": "physverify/schemes/checks.py:entropy_stability:465 -> physverify/schemes/poly.py:inverse:124 (Undecided, caught at checks.py:entropy_stability:469-470)",
+   "reason": "[v]/(uR - uL) = uL^2 + uL*uR + uR^2 is a sum, and P.inverse refuses it while building F* = [psi]/[v]; Q = [psi] - [v]F is a polynomial and needs no F*"
+  },
+  {
+   "id": "g450-entropy_stable_tadmor",
+   "kind": "entropy_stable_tadmor",
+   "checker": "UNKNOWN",
+   "solvers": "holds",
+   "class": "A",
+   "group": "coverage loss",
+   "give_up": "physverify/schemes/checks.py:entropy_stability:465 -> physverify/schemes/poly.py:inverse:124 (Undecided, caught at checks.py:entropy_stability:469-470)",
+   "reason": "[v]/(uR - uL) = uL^2 + uL*uR + uR^2 is a sum, and P.inverse refuses it while building F* = [psi]/[v]; Q = [psi] - [v]F is a polynomial and needs no F*"
+  },
+  {
+   "id": "g471-entropy_stable_tadmor",
+   "kind": "entropy_stable_tadmor",
+   "checker": "UNKNOWN",
+   "solvers": "fails",
+   "class": "A",
+   "group": "coverage loss",
+   "give_up": "physverify/schemes/checks.py:entropy_stability:465 -> physverify/schemes/poly.py:inverse:124 (Undecided, caught at checks.py:entropy_stability:469-470)",
+   "reason": "[v]/(uR - uL) = uL^2 + uL*uR + uR^2 is a sum, and P.inverse refuses it while building F* = [psi]/[v]; Q = [psi] - [v]F is a polynomial and needs no F*"
+  },
+  {
+   "id": "g480-entropy_stable_tadmor",
+   "kind": "entropy_stable_tadmor",
+   "checker": "UNKNOWN",
+   "solvers": "fails",
+   "class": "A",
+   "group": "coverage loss",
+   "give_up": "physverify/schemes/checks.py:entropy_stability:465 -> physverify/schemes/poly.py:inverse:124 (Undecided, caught at checks.py:entropy_stability:469-470)",
+   "reason": "[v]/(uR - uL) = uL^2 + uL*uR + uR^2 is a sum, and P.inverse refuses it while building F* = [psi]/[v]; Q = [psi] - [v]F is a polynomial and needs no F*"
+  },
+  {
+   "id": "g464-entropy_stable_tadmor",
+   "kind": "entropy_stable_tadmor",
+   "checker": "UNKNOWN",
+   "solvers": "fails",
+   "class": "B-convexity",
+   "group": "invalid entropy pair",
+   "give_up": "physverify/schemes/checks.py:entropy_stability:457-458",
+   "reason": "eta = -u^2/2, eta'' = -1: not non-negative by form, and in fact negative"
+  },
+  {
+   "id": "g465-entropy_stable_tadmor",
+   "kind": "entropy_stable_tadmor",
+   "checker": "UNKNOWN",
+   "solvers": "fails",
+   "class": "B-convexity",
+   "group": "invalid entropy pair",
+   "give_up": "physverify/schemes/checks.py:entropy_stability:457-458",
+   "reason": "eta = -u^2/2, eta'' = -1; Q = 8 lam (uR - uL)^2 >= 0 at every state, so the solvers' fails rests on eta'' >= 0 alone"
+  },
+  {
+   "id": "g474-entropy_stable_tadmor",
+   "kind": "entropy_stable_tadmor",
+   "checker": "UNKNOWN",
+   "solvers": "fails",
+   "class": "B-convexity",
+   "group": "invalid entropy pair",
+   "give_up": "physverify/schemes/checks.py:entropy_stability:457-458",
+   "reason": "eta = u^3/3, eta'' = 2u, negative for u < 0"
+  },
+  {
+   "id": "g473-entropy_stable_tadmor",
+   "kind": "entropy_stable_tadmor",
+   "checker": "UNKNOWN",
+   "solvers": "fails",
+   "class": "B-pair",
+   "group": "invalid entropy pair",
+   "give_up": "physverify/schemes/checks.py:entropy_stability:455-456",
+   "reason": "q' - eta' f' = -4u != 0, decided exactly: not an entropy pair"
+  },
+  {
+   "id": "g475-entropy_stable_tadmor",
+   "kind": "entropy_stable_tadmor",
+   "checker": "UNKNOWN",
+   "solvers": "fails",
+   "class": "B-pair",
+   "group": "invalid entropy pair",
+   "give_up": "physverify/schemes/checks.py:entropy_stability:455-456",
+   "reason": "q' - eta' f' = -4u != 0, decided exactly: not an entropy pair"
+  },
+  {
+   "id": "g476-entropy_stable_tadmor",
+   "kind": "entropy_stable_tadmor",
+   "checker": "UNKNOWN",
+   "solvers": "fails",
+   "class": "B-pair",
+   "group": "invalid entropy pair",
+   "give_up": "physverify/schemes/checks.py:entropy_stability:455-456",
+   "reason": "q' - eta' f' = -2u/3 != 0, decided exactly: not an entropy pair"
+  },
+  {
+   "id": "g479-entropy_stable_tadmor",
+   "kind": "entropy_stable_tadmor",
+   "checker": "UNKNOWN",
+   "solvers": "fails",
+   "class": "B-pair",
+   "group": "invalid entropy pair",
+   "give_up": "physverify/schemes/checks.py:entropy_stability:455-456",
+   "reason": "q' - eta' f' = -2u/3 != 0, decided exactly: not an entropy pair"
+  },
+  {
+   "id": "g482-entropy_stable_tadmor",
+   "kind": "entropy_stable_tadmor",
+   "checker": "UNKNOWN",
+   "solvers": "fails",
+   "class": "B-pair",
+   "group": "invalid entropy pair",
+   "give_up": "physverify/schemes/checks.py:entropy_stability:455-456",
+   "reason": "q' - eta' f' = -2u^2 != 0, decided exactly: not an entropy pair"
+  },
+  {
+   "id": "g484-entropy_stable_tadmor",
+   "kind": "entropy_stable_tadmor",
+   "checker": "UNKNOWN",
+   "solvers": "fails",
+   "class": "B-pair",
+   "group": "invalid entropy pair",
+   "give_up": "physverify/schemes/checks.py:entropy_stability:455-456",
+   "reason": "q' - eta' f' = -2u/3 != 0, decided exactly: not an entropy pair"
+  },
+  {
+   "id": "g067-positive_under_cfl",
+   "kind": "positive_under_cfl",
+   "checker": "UNKNOWN",
+   "solvers": "fails",
+   "class": "C",
+   "group": "coverage loss",
+   "give_up": "physverify/schemes/checks.py:positivity:648-649 (witness nu = lo = 0) -> checks.py:positivity:659 replay.unit_response -> physverify/schemes/replay.py:value:82 (Failed; caught at checks.py:positivity:662-663, unconfirmed)",
+   "reason": "the coefficient of u0 is -9/16 < 0 at every nu, but the first grid point is nu = 0, where the flux divides by lam = 0 and replay finds no value, so the refutation is withdrawn"
+  },
+  {
+   "id": "g094-positive_under_cfl",
+   "kind": "positive_under_cfl",
+   "checker": "UNKNOWN",
+   "solvers": "fails",
+   "class": "C",
+   "group": "coverage loss",
+   "give_up": "physverify/schemes/checks.py:positivity:648-649 (witness nu = lo = 0) -> checks.py:positivity:659 replay.unit_response -> physverify/schemes/replay.py:value:82 (Failed; caught at checks.py:positivity:662-663, unconfirmed)",
+   "reason": "the coefficient of um1 is nu/2 - 25/32 < 0 on the whole range, witness nu = 0 again, where the flux divides by lam = 0"
+  }
+ ]
+}

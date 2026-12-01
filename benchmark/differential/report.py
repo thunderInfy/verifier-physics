@@ -96,27 +96,115 @@ def not_compared_groups(rows: list) -> list:
     for r in rows:
         if r["purpose"] != "compare" or r["comparison"] != "not compared":
             continue
-        if r["relation"] == "sufficient" and r["outcome"] == "fails" and r["checker"] in ("VERIFIED", "REFUTED"):
-            key = ("sufficient", "the sentence is only sufficient",
-                   "the solvers answer `fails` on a SUFFICIENT sentence (the Harten sentence of `tvd_under_cfl`); a "
-                   "sufficient sentence that fails says nothing of the claim, so no comparison with the checker "
-                   "exists, whatever it answered")
-        elif r["checker"] not in ("VERIFIED", "REFUTED") and _decided(r["outcome"]) and r["relation"] == "equivalent":
-            key = ("checker_undecided", "the checker said UNKNOWN",
-                   "the checker answered UNKNOWN and both solvers (or one, the other timing out) decided an "
-                   "EQUIVALENT sentence: a coverage loss of the checker; the solvers did better there")
-        elif all(x["outcome"] == "timeout" for x in r["solvers"].values()):
-            key = ("both_timeout", "both solvers timed out",
-                   "both solvers timed out at the 60 s limit, so there is no solver answer to compare")
-        else:
-            key = (f"other: checker {r['checker']}, solvers {r['outcome']}, {r['relation']}",
-                   f"checker {r['checker']}, solvers {r['outcome']}", f"checker {r['checker']}, solvers "
-                   f"{r['outcome']}, the sentence {r['relation']}")
+        key = _group_of(r)
         g = groups.setdefault(key[0], {"group": key[0], "short": key[1], "reason": key[2], "count": 0,
                                        "by": Counter()})
         g["count"] += 1
         g["by"][f"`{kind_of(r)}`, checker {r['checker']}, solvers {r['outcome']}"] += 1
     return [{**g, "by": dict(sorted(g["by"].items()))} for g in sorted(groups.values(), key=lambda g: -g["count"])]
+
+
+def _group_of(r: dict) -> tuple:
+    """(group, short, reason) of a compared case that is `not compared`."""
+    if r["relation"] == "sufficient" and r["outcome"] == "fails" and r["checker"] in ("VERIFIED", "REFUTED"):
+        key = ("sufficient", "the sentence is only sufficient",
+               "the solvers answer `fails` on a SUFFICIENT sentence (the Harten sentence of `tvd_under_cfl`); a "
+               "sufficient sentence that fails says nothing of the claim, so no comparison with the checker "
+               "exists, whatever it answered")
+    elif r["checker"] not in ("VERIFIED", "REFUTED") and _decided(r["outcome"]) and r["relation"] == "equivalent":
+        key = ("checker_undecided", "the checker said UNKNOWN",
+               "the checker answered UNKNOWN and both solvers (or one, the other timing out) decided an "
+               "EQUIVALENT sentence: a coverage loss of the checker; the solvers did better there")
+    elif all(x["outcome"] == "timeout" for x in r["solvers"].values()):
+        key = ("both_timeout", "both solvers timed out",
+               "both solvers timed out at the 60 s limit, so there is no solver answer to compare")
+    else:
+        key = (f"other: checker {r['checker']}, solvers {r['outcome']}, {r['relation']}",
+               f"checker {r['checker']}, solvers {r['outcome']}", f"checker {r['checker']}, solvers "
+               f"{r['outcome']}, the sentence {r['relation']}")
+    return key
+
+
+# The 20 cases of the group `checker_undecided`, split after the run by the investigation
+# (UNKNOWN_INVESTIGATION.md) into the classes of unknown_classes.json. Added to RESULTS_FULL.md under sentence (i);
+# the run's rows, results_full.json and sentence (i) itself are not changed.
+UNKNOWN_CLASSES = F.HERE / "unknown_classes.json"
+CLASS_ORDER = ("A", "C", "B-pair", "B-convexity")
+COVERAGE, INVALID_PAIR = "coverage loss", "invalid entropy pair"
+GROUP_OF_CLASS = {"A": COVERAGE, "C": COVERAGE, "B-pair": INVALID_PAIR, "B-convexity": INVALID_PAIR}
+
+
+def unknown_split(rows: list, classes: dict) -> dict:
+    """The cases of the group `checker_undecided` counted by the class unknown_classes.json gives each. Raises
+    unless the ids of the file are exactly the ids of the group and each entry has its row's kind, checker
+    verdict and solvers' answer, and its class's group."""
+    group = {r["id"]: r for r in rows if r["purpose"] == "compare" and r["comparison"] == "not compared"
+             and _group_of(r)[0] == "checker_undecided"}
+    cases = classes["cases"]
+    ids = [c["id"] for c in cases]
+    if len(ids) != len(set(ids)) or set(ids) != set(group):
+        raise ValueError(f"unknown_classes.json does not list the cases of the group: {sorted(set(ids) ^ set(group))}")
+    for c in cases:
+        r = group[c["id"]]
+        if (c["kind"], c["checker"], c["solvers"]) != (r["kind"], r["checker"], r["outcome"]):
+            raise ValueError(f"{c['id']}: the entry is not its row")
+        if c["class"] not in GROUP_OF_CLASS or c["group"] != GROUP_OF_CLASS[c["class"]]:
+            raise ValueError(f"{c['id']}: class {c['class']!r}, group {c['group']!r}")
+    by = Counter(c["class"] for c in cases)
+    return {"cases": len(cases), "by_class": {k: by[k] for k in CLASS_ORDER},
+            "ids": {k: sorted(c["id"].split("-")[0] for c in cases if c["class"] == k) for k in CLASS_ORDER},
+            COVERAGE: by["A"] + by["C"], INVALID_PAIR: by["B-pair"] + by["B-convexity"]}
+
+
+def split_clause(n: int, u: dict) -> str:
+    """The clause of sentence (i) for the group `checker_undecided`, with the split."""
+    b = u["by_class"]
+    return (f"{n} the checker said UNKNOWN: in {u[COVERAGE]} a coverage loss of the checker ({b['A']} a missing "
+            f"procedure, {b['C']} a witness search started where a denominator vanishes), where the solvers did "
+            f"better, and in {u[INVALID_PAIR]} the declared entropy pair is invalid, which the checker leaves UNKNOWN "
+            "and our encoding counts as fails, and both should have called ill-posed")
+
+
+def split_sentence(s: dict, u: dict) -> str:
+    """Sentence (i) with the 20 split: every number of sentence (i) kept, the groups joined by ';'."""
+    cm = s["compared"]
+    p = cm["parts"]
+    num = lambda n: "none" if n == 0 else str(n)
+    if u["cases"] != next(g["count"] for g in cm["not_compared_groups"] if g["group"] == "checker_undecided"):
+        raise ValueError("the split does not count the group")
+    why = "; ".join(split_clause(g["count"], u) if g["group"] == "checker_undecided" else f"{g['count']} {g['short']}"
+                    for g in cm["not_compared_groups"])
+    extra = "".join(f", {p[k]} {k}" for k in ("solvers differ", "not defined", "denominator undecided") if p[k])
+    return (f"Checked against two SMT solvers on {cm['cases']} generated cases in {cm['kinds_run']} of "
+            f"{cm['scheme_kinds']} scheme kinds: {p['agreement']} agreed with the checker, "
+            + (f"{p['consistent (weaker sentence)']} was consistent with it on a weaker sentence, "
+               if p["consistent (weaker sentence)"] else "")
+            + f"{num(p['DISAGREEMENT'])} disagreed, {p['not compared']} could not be compared ({why}){extra}.")
+
+
+def split_section(s: dict, u: dict) -> list:
+    ids = lambda k: ", ".join(f"`{i}`" for i in u["ids"][k])
+    b = u["by_class"]
+    return ["### (i), with the cases the checker left UNKNOWN split (added after the run)", "",
+            f"> {split_sentence(s, u)}", "",
+            "- Added after the run from `unknown_classes.json` (one entry per case, with the checker's give-up point "
+            "at e91b53f, from UNKNOWN_INVESTIGATION.md); `tests/test_differential_unknowns.py` recounts it from "
+            "`full_rows.jsonl`. Sentence (i) above, the rows and `results_full.json` are the record of the run and "
+            "are not changed; every number of (i) is kept, and only the group of the cases the checker left "
+            "UNKNOWN is split. It ships with every clause of (i) and with these.",
+            f"- By class: A, a missing procedure (the checker builds F* = [psi]/[v] and `poly.inverse` refuses a "
+            f"division by a sum, though Q is a polynomial), {b['A']}: {ids('A')}; C, a witness search started at "
+            f"nu = 0, where the flux divides by lam (replay finds no value there and the refutation is withdrawn), "
+            f"{b['C']}: {ids('C')}; B-pair, the declared pair is not an entropy pair (q' != eta' f', decided exactly by "
+            f"the checker), {b['B-pair']}: {ids('B-pair')}; B-convexity, eta'' >= 0 is false, {b['B-convexity']}: "
+            f"{ids('B-convexity')}.",
+            f"- 'The solvers did better' is said of the {u[COVERAGE]} only. The {u[INVALID_PAIR]} are a fault of our "
+            "encoding, not of the checker (docs/FAULTS.md, the row of our test harness, 2026-12-01): the Tadmor "
+            "sentence of `encode.py` puts the pair conditions q' = eta' f' and eta'' >= 0 into the conclusion, "
+            "against ENCODING.md convention 1 (an ill-posed input is a well-formedness no, not a false claim). "
+            "PREREG_FULL.md (line 114) fixed this reading before the run, so the record stands; `encode.py` is not "
+            "changed (a preregistered harness; any change goes with a run on a fresh seed). In `g465` the solvers' "
+            "fails rests on eta'' >= 0 alone: Q = 8 lam (uR - uL)^2 >= 0 at every state (lam > 0).", ""]
 
 
 def wrong_answer_of(e: dict) -> str:
@@ -177,8 +265,9 @@ def summary(rows: list, retry: list, power: dict | None) -> dict:
     return out
 
 
-def sentences(s: dict) -> list:
-    """The sentences we can print, each with the clauses it does not ship without (generated from `summary`)."""
+def sentences(s: dict, split: dict | None = None) -> list:
+    """The sentences we can print, each with the clauses it does not ship without (generated from `summary`);
+    with `split` (unknown_split), sentence (i) with the cases the checker left UNKNOWN split is added under (i)."""
     cm, em = s["compared"], s["emptying"]
     p = cm["parts"]
     num = lambda n: "none" if n == 0 else str(n)
@@ -218,6 +307,8 @@ def sentences(s: dict) -> list:
           "- The encoding was corrected once during the run (an encoding error, section 'Changes to the encoding "
           "during the run'): the run stopped at case g224 before any solver was asked such a sentence.",
           f"- The generator and the encoding are ours. {ORDER}", ""]
+    if split:
+        L += split_section(s, split)
     if "power" in s:
         pw = s["power"]
         L += ["### (ii) Power", "",
@@ -240,6 +331,13 @@ def sentences(s: dict) -> list:
           "can see the empty domain from the sentence (ENCODING.md section 2). These agreements are with a known "
           "wrong answer (the empty-set family of docs/FAULTS.md, not fixed on main) and are not counted in (i).", ""]
     return L
+
+
+def write_report() -> None:
+    """RESULTS_FULL.md again from the stored results_full.json and power.json; results_full.json is not written
+    (`uv run python benchmark/differential/report.py`). For what was added after the run (unknown_classes.json)."""
+    power = json.loads(F.POWER.read_text()) if F.POWER.exists() else None
+    F.REPORT.write_text(render(json.loads(F.OUT.read_text()), power))
 
 
 def write() -> None:
@@ -292,7 +390,8 @@ def render(res: dict, power: dict | None) -> str:
          f"- Wall time: {res['wall_seconds']} s for the run (checker and every query), {res['retry_wall_seconds']} s for "
          "the retries.",
          f"- Made by: {res['model']}.", ""]
-    L += sentences(res["summary"])
+    split = unknown_split(rows, json.loads(UNKNOWN_CLASSES.read_text())) if UNKNOWN_CLASSES.exists() else None
+    L += sentences(res["summary"], split)
     L += ["## Per kind", "",
          "Comparison with the checker on main (PREREG.md's table; `not defined` and `denominator undecided` are the "
          "rows PREREG_FULL.md adds). Two total rows, never added: the compared cases, and the emptying spellings "
@@ -441,3 +540,7 @@ def power_section(power: dict | None) -> list:
     L += ["", "Rows with a wrong answer in an encoded kind and no fixing commit (so no `<fix>^` to run):", ""]
     L += [f"- {o['row']}: {o['why']}." for o in power["not_fixed"]]
     return L
+
+
+if __name__ == "__main__":
+    write_report()
