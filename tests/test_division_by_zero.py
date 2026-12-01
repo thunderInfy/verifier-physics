@@ -291,6 +291,7 @@ def test_every_spelling_is_called_undefined_and_nothing_else_is():
 # the no-answer sweep's table after the key-path batch: its inputs are built to stall the parser (x^1000000000,
 # 1e999999999), and the checker refuses them past its bounds; a record of probes, not a spec
 NO_ANSWER_AFTER = ROOT / "benchmark" / "differential" / "fix1" / "no_answer_after.json"
+NO_ANSWER_AFTER_NESTING = ROOT / "benchmark" / "differential" / "fix1" / "no_answer_after_nesting.json"   # the same probes
 
 
 def test_no_expression_written_in_the_repository_is_called_undefined():
@@ -308,7 +309,7 @@ def test_no_expression_written_in_the_repository_is_called_undefined():
     n = 0
     for top in ("schemes", "benchmark", "theories", "claims", "data"):
         for path in sorted((ROOT / top).rglob("*.json")):
-            if path.parent == ROOT / "theories" / "receipts" or path == NO_ANSWER_AFTER:
+            if path.parent == ROOT / "theories" / "receipts" or path in (NO_ANSWER_AFTER, NO_ANSWER_AFTER_NESTING):
                 continue    # sidecars of judge transcripts: records of a run (hashes, versions), no expression;
                 #             a sha256 that starts like a number with an exponent stalls the parser, see below
             try:
