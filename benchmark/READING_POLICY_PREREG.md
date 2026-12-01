@@ -1736,4 +1736,15 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   a4c87bcace4a0b3f5d2c13e987d1cd39c4e0611613a248f28e3d1e98c24d52a2); place `r2` of v4 now has one void (the limit
   is three). The fresh `r2` is started with the title "Reading r1", r1's exact title, so the two prompts are
   byte-identical. No pin, policy, runner, scorer, view or `accept.py` change.
+- 2026-12-01, after the pin amendment of v4, before any spec writer. **The empty-set sweep at the v4 checker.**
+  `benchmark/later_readings/empty_set_sweep.py` gets a `--pin` option (default `dbcf669`; its two tables unchanged):
+  sha256 `a46a7b2d6b0d8e799277d760304f646b6cd6669cae296ac9bd2ea6ba9c6e5f78` ->
+  `b07224c174cd726c803aea8334dc88527e4a8bb018ff1628550592d87e4d825a`. The new table
+  `benchmark/later_readings/empty_set_sweep_v4.json` (checker `49ecde2`; 56 pairs, 267 inputs, none raising) sweeps
+  the seven class kinds too: no input reads `VERIFIED` or raises on an empty set that validation accepts, except
+  empty lists at keys typed `list`, where the empty list means no restriction (a larger class), so a stronger claim
+  is checked, never a vacuous one. At the pin a reversed `nu_range` or `stencil` of `godunov_order_barrier` reads
+  `UNKNOWN`, where `docs/spec-format.md` says `MALFORMED` (a `docs/FAULTS.md` row; no wrong verdict; no pin
+  amendment, since `UNKNOWN` fails safe). The sentence of the pin-amendment line above that the seven kinds are not
+  swept is out of date from this line on.
 <!-- later-readings-followup:end -->
