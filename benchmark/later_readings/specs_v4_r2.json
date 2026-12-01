@@ -1,0 +1,35 @@
+{"reader": "r2",
+ "readings_sha256": "b529a67287430816891dd5903a4c884b61a2bfdce334efb02eb7401c4d40af22",
+ "entries": [
+  {"id": "spiteri_ruuth_2002_ssp:04", "claim": 0, "kind": "ssp_class_preserves",
+   "spec": "shu-osher-3stage-beta-nonneg-c1", "cfl_with_hypotheses": "universal_range",
+   "notes": ["cfl_chosen_by_writer"],
+   "relations": {
+    "alone": {"scheme": "narrowed", "cfl": "narrowed", "params": "same", "data": "same", "spec_cfl": "range",
+     "text": "The spec takes the explicit Shu-Osher methods with 3 stages, alpha_ik >= 0, row sums 1, beta_ik >= 0 and min alpha_ik/beta_ik >= 1, a proper part of the sentence's methods of any stage count and any coefficient c; it states the property for every dt in [0, dt_FE], which for a member whose own c exceeds 1 is a proper part of the sentence's dt <= c dt_FE. The data (every operator whose forward Euler step keeps the convex property) are the sentence's."},
+    "with_hypotheses": {"scheme": "narrowed", "cfl": "narrowed", "params": "same", "data": "same", "spec_cfl": "range",
+     "text": "The hypotheses repeat the conditions of the sentence (form (3), alpha_ik >= 0, row sums 1, beta_ik >= 0, forward Euler strongly stable for dt <= dt_FE, dt <= c dt_FE): as for the sentence alone, with one stage count and c = 1 chosen by the writer."}}},
+  {"id": "spiteri_ruuth_2002_ssp:05", "claim": 0, "kind": "ssp_class_preserves",
+   "spec": "shu-osher-3stage-abs-ratio-c1", "cfl_with_hypotheses": "universal_range",
+   "notes": ["cfl_chosen_by_writer"],
+   "relations": {
+    "alone": {"scheme": "narrowed", "cfl": "narrowed", "params": "same", "data": "incomparable", "spec_cfl": "range",
+     "text": "The spec takes the 3-stage Shu-Osher methods with alpha_ik >= 0, row sums 1 and abs(beta_ik) <= alpha_ik (c = 1), betas of either sign, a proper part of the sentence's methods, and every dt in [0, dt_FE] against the sentence's dt <= c dt_FE. The sentence's data are pairs (L, L-tilde), L-tilde used where beta_ik < 0 and strongly stable for backward Euler; the format's statement has one operator F with forward Euler keeping the set, so the data sets are incomparable."},
+    "with_hypotheses": {"scheme": "narrowed", "cfl": "narrowed", "params": "same", "data": "incomparable", "spec_cfl": "range",
+     "text": "The hypotheses restate the form (3) and the two strong-stability premises on L and L-tilde for dt <= dt_FE; nothing changes from the sentence alone: the L-tilde replacement still has no spelling, and c = 1 and 3 stages are the writer's."}}},
+  {"id": "zhang_xia_shu_2012_triangles:06", "claim": 0, "kind": "cell_average_max_principle",
+   "reason": "outside-documented-fragment"}],
+ "specs": {
+  "shu-osher-3stage-beta-nonneg-c1": {
+   "name": "explicit 3-stage Shu-Osher methods, alpha_ik >= 0, rows summing to 1, beta_ik >= 0, min alpha_ik/beta_ik >= 1: SSP under dt <= dt_FE",
+   "claims": {"ssp_class": {"stages": 3, "c": "1",
+     "families": ["alpha_nonneg", "beta_nonneg", "alpha_row_sums_1", "ratio_c"]}}},
+  "shu-osher-3stage-abs-ratio-c1": {
+   "name": "explicit 3-stage Shu-Osher methods, alpha_ik >= 0, rows summing to 1, abs(beta_ik) <= alpha_ik (betas of either sign): SSP under dt <= dt_FE",
+   "claims": {"ssp_class": {"stages": 3, "c": "1",
+     "families": ["alpha_nonneg", "alpha_row_sums_1", "abs_ratio_c"]}}}},
+ "document_gaps": [
+  "spec-format.md 3.2 lists the family abs_ratio_c (c abs(beta_ik) <= alpha_ik) for claims.ssp_class, which admits negative beta_ik, but the statement of ssp_class_preserves in claim-kinds.md ('every F with forward Euler keeping S') names one operator only and no downwind operator (L-tilde, stable for backward Euler) for the negative coefficients; neither document says how a class with abs_ratio_c is read.",
+  "spec-format.md 3.2: claims.ssp_class.c is one fixed number and the families give only c beta_ik <= alpha_ik (the method's coefficient at least c); there is no spelling of a step bound dt <= c dt_FE with c the method's own coefficient min alpha_ik/beta_ik, nor of a class over every stage count s.",
+  "spec-format.md 3.2 / 3.3: for ssp_class both families and conditions are optional, and the documents do not say what a block with neither means.",
+  "reconstruction-spec-format.md 1.2 and 5: the cell-average step is one-dimensional with an update linear in the values; there is no spelling for a cell-average scheme on a two-dimensional triangulation or with a nonlinear (Lax-Friedrichs) flux, so the two-dimensional cell_average_max_principle claim cannot be written."]}

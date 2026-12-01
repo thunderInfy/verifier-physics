@@ -1,0 +1,410 @@
+{
+  "team": "founders",
+  "worker": "w0416",
+  "staged_at": "2026-12-01T18:24:03Z",
+  "repo_main": "357d1edc60ee0a025b573ae0ec37c819795b376c",
+  "files": [
+    {
+      "from": "main@357d1edc60ee:benchmark/later_readings/view_v4.jsonl",
+      "path": "/work/benchmark/later_readings/view_v4.jsonl",
+      "sha256": "cf46be48b4776f97ce960b01cb6f7dda990634fb566e01de946fb73001b61dcd"
+    },
+    {
+      "from": "main@357d1edc60ee:benchmark/later_readings/readings_v4_r2.json",
+      "path": "/work/benchmark/later_readings/readings_v4_r2.json",
+      "sha256": "b529a67287430816891dd5903a4c884b61a2bfdce334efb02eb7401c4d40af22"
+    },
+    {
+      "from": "main@357d1edc60ee:benchmark/later_readings/layer_b_v4_r2.json",
+      "path": "/work/benchmark/later_readings/layer_b_v4_r2.json",
+      "sha256": "7bee9260999e3f934e3ac0001b3a2e30b3f1354a9cc6d3bb2e8bc8d956fb870a"
+    },
+    {
+      "from": "main@357d1edc60ee:docs/spec-format.md",
+      "path": "/work/docs/spec-format.md",
+      "sha256": "de139c757be5b0ece28bb2d71c7ecddc973e8fbb281e1fa7585c31fb01d0291b"
+    },
+    {
+      "from": "main@357d1edc60ee:docs/reconstruction-spec-format.md",
+      "path": "/work/docs/reconstruction-spec-format.md",
+      "sha256": "0da7f70206120f48ba45e804d63888a8f49fba7be2a844dbde1f3d18cd3bd657"
+    },
+    {
+      "from": "main@357d1edc60ee:docs/claim-kinds.md",
+      "path": "/work/docs/claim-kinds.md",
+      "sha256": "b42247d4f65d9f77f1d38b23bff2807e3f513a0d4ddbabfb2a801347bd89f006"
+    },
+    {
+      "from": "main@357d1edc60ee:docs/systems.md",
+      "path": "/work/docs/systems.md",
+      "sha256": "233ae4030b2f5d10c6429e990ad5304422fcd79f9634032613bdbcf756d08062"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/broken-advection-ftcs.json",
+      "sha256": "48b0955a69b4604988cc11fc1f2a1349697dc547efcc9f0cedb38eae2b533e26"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/advection-lax-wendroff.json",
+      "sha256": "2f1f520a6a65b1c26d6632617f1b37c0ad3ef8dab5049812134add29105964e8"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/broken-burgers-roe-no-entropy-fix.json",
+      "sha256": "67532b33318c49ee91562d677179eea4d6c033a124dc6716fef814d762297958"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/broken-advection-lax-wendroff-monotone.json",
+      "sha256": "255c9de0d8f7b0286f3d2f8ecf1ef6b94e0601e6980f2ee880991651a6928d52"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/broken-burgers-nonconservative.json",
+      "sha256": "e6a2b96a46417155fe90e3ac1acd679214cd33def303d25be144b96582b82aac"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/burgers-roe-harten-fix.json",
+      "sha256": "562eec9a2539c123c223259e1883b6c7747fda463003bfcc46a698dc3130b99d"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/broken-advection-downwind.json",
+      "sha256": "fc3e1825774aaa4d96881caa479d34f1cbf1aa02c62bf9cfdf4fbc3f4251ed58"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/burgers-rusanov.json",
+      "sha256": "fb7c63fd77bfa24f66602b7bfeb197d55851e961ff231373d5cc144baf964e15"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/burgers-lax-friedrichs.json",
+      "sha256": "aa11c7e3d9bf5a6b9463f7895c0f281c544c61f9ba1edd2b8c3689f5d5db7d72"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/broken-advection-lax-friedrichs-wide-cfl.json",
+      "sha256": "d917d2173e467d553babdbda238f6a22dad98fbbffe4f1b4355aa28069aa755d"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/advection-lax-friedrichs.json",
+      "sha256": "9f4d786b63b20de249de2536d3fcc45a51c859829fede515fc18c010b524bdd5"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/broken-burgers-scaled-flux.json",
+      "sha256": "c53194f8dda275669ea47fd2faad39a42d633930392349c826b29870273cc9e9"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/broken-advection-inconsistent-flux.json",
+      "sha256": "02a957c1d42c368d8849e1e451cb21c39a8580f099903118b581eb5e0ab9f60f"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/advection-upwind.json",
+      "sha256": "4c989e34b8d44f80f97e958452c9108f74e3f2db461269e9a8f704930fce8519"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/broken-advection-fake-second-order.json",
+      "sha256": "89f93301a7a9ccf38d60e879832ea28d76835e23264b519ad89a0a9295b57323"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/broken-burgers-rusanov-wide-cfl.json",
+      "sha256": "6ee97d539441770089a09b95795122be754681ad91cc65adbead5a3467297284"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/burgers-engquist-osher.json",
+      "sha256": "06026543bede816e5578cf5fba0eb019d7a798f5a46dc83aa5ef0b2714252edc"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/identity/broken-viscosity-lax-friedrichs.json",
+      "sha256": "1ecbca01626789ef16a58c01713f0f488a4ffc6984bf7b5bd1ef5ef20b7c66fd"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/identity/entropy-pair-burgers.json",
+      "sha256": "ac37e322d8489186bb00b42e21b4e370d1d31a33041ef2271769de344f7a7a81"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/identity/broken-entropy-balance-burgers-printed.json",
+      "sha256": "64d36def8056116c09504e4baee5def45f27344dd2f29db93220c61f62853562"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/identity/entropy-balance-zero-flux-corrected.json",
+      "sha256": "75ad63106ba7ca96958c346b0447cdd2d6632b62e47e3b7dd8d3f8f54767de28"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/identity/entropy-balance-burgers-corrected.json",
+      "sha256": "54ff9e0cd08607f70200c3a08b265d1aa61c9a5637a0966039e3d13d089f1bb2"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/identity/broken-amplification-upwind.json",
+      "sha256": "30d2ccf98afb7e5930adf9470a4fd43fbe87e24bcb6b62b3131661a7ba1eeb7c"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/identity/amplification-upwind.json",
+      "sha256": "ba74aa1c0febfca6d93015024acdc6101d242491285d390720c55ad8aa4690a6"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/identity/entropy-conservative-burgers.json",
+      "sha256": "c6efccd2c5f193c92e6266852eb3e3096b813618e47be98ed1124c096daa203d"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/identity/broken-entropy-balance-zero-flux-printed.json",
+      "sha256": "4c11bbf5380e1e810bac0e8dc68b496d6e88fd7cb6a114321a97800f9d77f1bd"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/identity/entropy-pair-burgers-log.json",
+      "sha256": "fb7cb3166ec2c7dda1c33e39c61a6b4eaa3705c714dfb6ec92a6c9d8eb9cf6a1"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/identity/viscosity-lax-friedrichs.json",
+      "sha256": "8e85c4d5c10e79efbdda09dc87f54354b78b216b85fa3f7a447986e97fe46869"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/identity/broken-entropy-pair-burgers.json",
+      "sha256": "e57eb14df6e95b1a0917dcb721c0c71a54b9eb227c588c5a8c14900a5935e4bb"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/identity/entropy-pair-burgers-exp.json",
+      "sha256": "b4e9e90baade87a8fc630918fce23e3a53305db1dbd4c72ce19dbfd9b6e5e07d"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/limiters/advection-superbee.json",
+      "sha256": "bfe3a81a5fdd7d556646109ab48a40b5783c95a71c76b7a3ec28e8608271dda5"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/limiters/broken-advection-superbee-monotone.json",
+      "sha256": "0459ff90efbaeb70e065c69cc30f5138eba04fdd3111c05f4f570fdbdac7bfc6"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/limiters/broken-advection-lw-flux-form-tvd.json",
+      "sha256": "ebef539cc8f9f872dc28404b96e4cea35a6c332ae6a7eea30cb16c290c8ae2e2"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/limiters/broken-advection-superbee-wide-cfl.json",
+      "sha256": "6d07766bc3f9adc509916054195ec26acada0091a809e7ac1cde95de7d000768"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/limiters/broken-advection-minmod-monotone.json",
+      "sha256": "b360efe3532c03174a9f88fc9237f01bfb1c9997054be9f0e5791472ab7fe89e"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/limiters/burgers-muscl-minmod-rusanov.json",
+      "sha256": "d448d672040ef4851024a8c3df863224c674fa83e49687f98bd6a9cf11923c2b"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/limiters/broken-advection-minmod-second-order.json",
+      "sha256": "731ca5953ccb5876266e55b6455609f159c674ead410b034c5ae44f031f8aeff"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/limiters/broken-burgers-muscl-minmod-roe-no-entropy-fix.json",
+      "sha256": "5a3854b6ff16e96c22d3d520b0aeb022c46152fd2537d699fd3b69449c933640"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/limiters/advection-minmod.json",
+      "sha256": "ca5fe92a042546deada179200c22d1421f0ca873902be37932eb2606b694cd96"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/ssp/advection-muscl-minmod-ssprk33.json",
+      "sha256": "a622708ba25d3a84703c26fc17535320f464409f214dc4f6d6e15cd04876c32e"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/ssp/broken-advection-upwind-ssprk33-wide-cfl.json",
+      "sha256": "83d6c7dafee821e589ffd3e2f282f0a8f0d0e4614f1d3274a237e517f2cd6cdf"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/ssp/advection-muscl-minmod-rk4.json",
+      "sha256": "27f1556f7dd29f124b0836414806bf9b419ef47166565dcf362b1bf1400da9b9"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/ssp/advection-upwind-ssprk33.json",
+      "sha256": "0b064d548bfb93c8d4e7b5d9b9aeae0276c646c6bc10e803b2cc9e93cca282bf"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/ssp/advection-upwind-rk4.json",
+      "sha256": "62ae1fe30bd74698865f1205441d8065d44b6f3712edc30d4c0e48f42900a6b5"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/ssp/advection-muscl-minmod-negative-weights.json",
+      "sha256": "ef5fd1c81a65817194ca54b3a945c8606d822675fdafddc8a5557ce96b28f653"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/ssp/advection-muscl-minmod-ssprk54.json",
+      "sha256": "c4e05a3221a2247513bf2eea9bb5269b38cb9b9facd24e95fd656222c13021d1"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/ssp/advection-muscl-minmod-ssprk33-max-principle.json",
+      "sha256": "310f07c573a35f55aecf3de84c0c206fc19d8f1885afbc54ff60e50cfd98180e"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/systems/shallow-water-rusanov.json",
+      "sha256": "d869473fabe3c380dc7f825c39b2094978ef6b552b27e9e868376603349b228f"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/systems/shallow-water-lax-friedrichs.json",
+      "sha256": "b8a3c5acc053c4d820a9f31c06113fbf6661ccaf77401d55a7ee6664c185e50b"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/systems/broken-shallow-water-nonconservative.json",
+      "sha256": "c4690ddd540b2a2a20af01e862f19c7e30567f0962df8f69d263241d511d1be8"
+    },
+    {
+      "from": "main@357d1edc60ee:schemes",
+      "path": "/work/schemes/systems/broken-shallow-water-elliptic.json",
+      "sha256": "870363e930e3172037657af3f162c8c7cc5be0c88678416acb05bbc4258f13a8"
+    }
+  ],
+  "output": "specs.json",
+  "save_as": "benchmark/later_readings/specs_v4_r2.json",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "session_id": "3196c3b7-c83c-4119-8aaa-858b2e09831b",
+  "started": "2026-12-01T18:24:08Z",
+  "allowed_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "Bash(python3:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(sort:*)",
+    "Bash(diff:*)",
+    "Bash(mkdir:*)",
+    "Bash(sha256sum:*)"
+  ],
+  "denied_tools": [
+    "WebSearch",
+    "WebFetch",
+    "Agent",
+    "Skill",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(pip:*)",
+    "Bash(pip3:*)",
+    "Bash(git:*)",
+    "Bash(ssh:*)",
+    "Bash(nc:*)"
+  ],
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "~/.local/share/claude/versions/2.1.332",
+    "/opt/claude",
+    "--bind",
+    "<clean-room>/w0416/cfg",
+    "/cfg",
+    "--bind",
+    "<clean-room>/w0416/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "/opt/claude",
+    "<claude args: see session log>"
+  ],
+  "env_names": [
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CONFIG_DIR",
+    "HOME",
+    "LANG",
+    "PATH"
+  ],
+  "brief_sha256": "f6baf9e1dda334179fbeaacee1566f6044c08481171ed7a42fb736d6ae5faa5a",
+  "prompt_sha256": "c1f19c18f8accc6bebb935dfc58eeb03aa96f6e46dcf46c9656f2137a9532773",
+  "ended": "2026-12-01T18:25:45Z",
+  "session_ok": true,
+  "tool_calls": 10,
+  "tool_calls_naming_outside_paths": 1,
+  "session_log": "w0416.jsonl",
+  "output_sha256": "f4598cc1e6a023d4bc6b5ce5abcd92583de6f57e06bbfda35a7fb679a65f9336"
+}
