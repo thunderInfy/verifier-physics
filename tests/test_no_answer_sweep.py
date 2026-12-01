@@ -154,13 +154,18 @@ SUBSET = [
 
 def test_a_small_fixed_subset_gives_today_what_the_table_says():
     """Slow on purpose (see the module docstring): 8 probes on this tree, at most 10 s each after the import,
-    one at a time. The outcome is compared as a string; of the function on the stack only the file (the
-    innermost frame of a loop depends on the instant of the dump)."""
+    one at a time. The outcome is compared as a string. Of the function on the stack only the file (the
+    innermost frame of a loop depends on the instant of the dump). For `no answer` and `memory limit` the file
+    is compared only when the probe gave one: that `at` comes from a faulthandler dump shortly before the
+    limit, and on another machine (CI) it came back empty (no frame of physverify/ in the dump) while the
+    outcome was the same. For an `exception` the file is always compared (it comes from the traceback)."""
     assert len(SUBSET) == 8 and all(k in ROWS for k in SUBSET)
     assert [S.kind(ROWS[k]["on_main"]) for k in SUBSET] == ["answer", "refusal", "answer", "answer"] + [S.NO_ANSWER] * 4
     for k in SUBSET:
         got = S.probe(ROOT, k[2], k[1])
         assert got["outcome"] == ROWS[k]["on_main"], (k, got)
+        if S.kind(got["outcome"]) in (S.NO_ANSWER, S.MEMORY_LIMIT) and not got["at"]:
+            continue
         assert got["at"].split(":")[0] == ROWS[k]["at"]["on_main"].split(":")[0], (k, got)
 
 
