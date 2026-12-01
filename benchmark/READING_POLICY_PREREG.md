@@ -1809,4 +1809,24 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   set 4 has been seen. The team read that note before writing this line, and the bound was chosen after it; the values
   the writer reported (a computed value of about 1.50818 against a printed 1.508) lie within the bound, so this line
   decides how that row is labelled whatever its verdict.
+- 2026-12-01, after the line above. **The computed value for printed rounding in set 4, fixed before it is
+  computed.** Set 4 was scored at the pin (`benchmark/later_readings/verdicts_v4_r1.json`, sha256
+  `77657f492a85134740573336cd340d4281c604cd23addfd2527dea15483b2f1c`;
+  `benchmark/later_readings/verdicts_v4_r2.json`, sha256
+  `0b29d8bfc96e29bbdae440adbcf56140aeed43d5d2d333487c3ff22a324bebc6`;
+  `benchmark/later_readings/RESULTS_v4.md`, sha256
+  `4868b78bbaf9ca23cf42555b74aeb1d8a67c1654b58817eba4b561fd0d71f1a3`). One row not `VERIFIED` states `=` against a
+  printed decimal: `r1`, spec `ssp54-printed-coefficient`, kind `ssp_coefficient`, printed 1.508, verdict
+  `REFUTED`. Its verdict entry has an empty `detail` and no computed value, so the label of the line above could
+  not be applied to it. The computed value is read as follows. In a scratch git worktree of the pin's checker
+  commit (`49ecde2ca192d7496d1b46e32b5c3015eda6ca0b`, `benchmark/later_readings/V4_PIN.md`), call
+  `physverify.schemes.ssp_class.ssp_coefficient` on that spec exactly as it stands in
+  `benchmark/later_readings/specs_v4_r1.json` (sha256
+  `d324b187c44050591f54f563deca4633bd0810a331b032b3c90703776dc6ee9d`), and take the value `C` of the witness it
+  returns. If `C` is an exact rational, that is the computed value; if it is an enclosure `in [lo, hi)`, the bound
+  of the line above must hold at both ends, lo and hi. `C` is recorded exactly and as a decimal to 6 digits. The
+  label is decided by that bound alone (|C - 1.508| <= 0.5 x 10^-3): within it, the row is labelled
+  `printed_rounding`; outside it, the row stays `REFUTED`, unlabelled. Nothing else is recomputed or relabelled.
+  Exposure: the value the spec writer reported (about 1.50818) is recorded in the line above; the verdict
+  `REFUTED` is known; the value the pinned routine returns has not been computed by anyone.
 <!-- later-readings-followup:end -->
