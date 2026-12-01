@@ -721,11 +721,14 @@ def _claim_kinds_tex() -> str:
     fails if that file drifts from this function."""
     from physverify.claimkinds import KINDS
     code = lambda s: "\\code{" + _tex(s).replace("\\_", "\\_\\allowbreak{}").replace(".", ".\\allowbreak{}") + "}"
+    # in the text columns too a line may break after an underscore: a kind name in a quantifier
+    # (`local_max_principle_monotone_class negated`) is wider than its column otherwise. The words do not change
+    text = lambda s: _tex(s).replace("\\_", "\\_\\allowbreak{}")
     out = ["% generated from physverify/claimkinds.py by `paper_numbers.py --write-table`; do not edit"]
     for name, k in KINDS.items():
         params = f" ({', '.join(k['params'])})" if k["params"] else ""
         meaning = code(k["meaning"]) if k["meaning"] else "gloss only"
-        out.append(f"{code(name)}{_tex(params)} & {_tex(k['gloss'])} & {_tex(k['quantifier'])} & {meaning} \\\\")
+        out.append(f"{code(name)}{_tex(params)} & {text(k['gloss'])} & {text(k['quantifier'])} & {meaning} \\\\")
     # the closing rule is part of the file: after \input, \bottomrule would be a misplaced \noalign
     return "\n".join(out + ["\\bottomrule"]) + "\n"
 
