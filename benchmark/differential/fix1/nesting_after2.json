@@ -1,0 +1,3827 @@
+{
+ "about": "nesting_after2.py (never edited by hand): the probes of nesting_after.json and depth 8, each as the no-answer sweep runs it (10 s, 2 GiB), timed from the end of the child's imports to its result, on physverify/ of 75a37a8 (before) and of the working tree (after), both with the depth bound at 8 in the copy only. seconds null = no answer in 10 s.",
+ "limits": {
+  "wall_seconds": 10,
+  "address_space_bytes": 2147483648
+ },
+ "before_rev": "75a37a8",
+ "depths": [
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "functions": [
+  "minmod",
+  "max",
+  "min",
+  "abs"
+ ],
+ "by_depth": {
+  "2": {
+   "probes": 32,
+   "no verdict before": 0,
+   "no verdict after": 0,
+   "slowest seconds before": 0.68,
+   "slowest seconds after": 0.32
+  },
+  "3": {
+   "probes": 32,
+   "no verdict before": 0,
+   "no verdict after": 0,
+   "slowest seconds before": 1.12,
+   "slowest seconds after": 0.85
+  },
+  "4": {
+   "probes": 32,
+   "no verdict before": 0,
+   "no verdict after": 0,
+   "slowest seconds before": 1.49,
+   "slowest seconds after": 0.75
+  },
+  "5": {
+   "probes": 32,
+   "no verdict before": 0,
+   "no verdict after": 0,
+   "slowest seconds before": 2.35,
+   "slowest seconds after": 1.13
+  },
+  "6": {
+   "probes": 32,
+   "no verdict before": 0,
+   "no verdict after": 0,
+   "slowest seconds before": 4.4,
+   "slowest seconds after": 1.91
+  },
+  "7": {
+   "probes": 32,
+   "no verdict before": 0,
+   "no verdict after": 0,
+   "slowest seconds before": 6.81,
+   "slowest seconds after": 2.7
+  },
+  "8": {
+   "probes": 32,
+   "no verdict before": 1,
+   "no verdict after": 0,
+   "slowest seconds before": null,
+   "slowest seconds after": 4.1
+  }
+ },
+ "minmod_as_numerical_flux_seconds": {
+  "2": {
+   "before": 0.68,
+   "after": 0.32
+  },
+  "3": {
+   "before": 1.12,
+   "after": 0.85
+  },
+  "4": {
+   "before": 1.49,
+   "after": 0.75
+  },
+  "5": {
+   "before": 2.35,
+   "after": 1.13
+  },
+  "6": {
+   "before": 4.4,
+   "after": 1.91
+  },
+  "7": {
+   "before": 6.81,
+   "after": 2.7
+  },
+  "8": {
+   "before": null,
+   "after": 4.1
+  }
+ },
+ "balanced_tree": {
+  "input": "minmod(minmod(minmod(x,1),minmod(x,2)),minmod(minmod(x,3),minmod(x,4)))",
+  "probes": 8,
+  "no verdict before": 0,
+  "no verdict after": 0,
+  "slowest seconds before": 3.54,
+  "slowest seconds after": 3.06
+ },
+ "outcomes_differ": [],
+ "probes": [
+  {
+   "depth": 2,
+   "function": "minmod",
+   "input": "minmod(minmod(x,1),1)",
+   "carrier": "expr.parse",
+   "before": {
+    "outcome": "answer: parsed, a `add` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: parsed, a `add` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "minmod",
+   "input": "minmod(minmod(x,1),1)",
+   "carrier": "scheme, pde.flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.09,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.05,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "minmod",
+   "input": "minmod(minmod(x,1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.68,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.32,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "minmod",
+   "input": "minmod(minmod(x,1),1)",
+   "carrier": "scheme, a value under params",
+   "before": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "minmod",
+   "input": "minmod(minmod(x,1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "before": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.06,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "minmod",
+   "input": "minmod(minmod(x,1),1)",
+   "carrier": "theory, a dynamics law",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.03,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "minmod",
+   "input": "minmod(minmod(x,1),1)",
+   "carrier": "claim, the Lagrangian",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.14,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.07,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "minmod",
+   "input": "minmod(minmod(x,1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.04,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.04,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "max",
+   "input": "max(max(x,1),1)",
+   "carrier": "expr.parse",
+   "before": {
+    "outcome": "answer: parsed, a `div` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: parsed, a `div` node",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "max",
+   "input": "max(max(x,1),1)",
+   "carrier": "scheme, pde.flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.04,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "max",
+   "input": "max(max(x,1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.05,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.03,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "max",
+   "input": "max(max(x,1),1)",
+   "carrier": "scheme, a value under params",
+   "before": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "max",
+   "input": "max(max(x,1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "before": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "max",
+   "input": "max(max(x,1),1)",
+   "carrier": "theory, a dynamics law",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "max",
+   "input": "max(max(x,1),1)",
+   "carrier": "claim, the Lagrangian",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.03,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.06,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "max",
+   "input": "max(max(x,1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.03,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.03,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "min",
+   "input": "min(min(x,1),1)",
+   "carrier": "expr.parse",
+   "before": {
+    "outcome": "answer: parsed, a `div` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: parsed, a `div` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "min",
+   "input": "min(min(x,1),1)",
+   "carrier": "scheme, pde.flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.04,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "min",
+   "input": "min(min(x,1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.05,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.04,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "min",
+   "input": "min(min(x,1),1)",
+   "carrier": "scheme, a value under params",
+   "before": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "min",
+   "input": "min(min(x,1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "before": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "min",
+   "input": "min(min(x,1),1)",
+   "carrier": "theory, a dynamics law",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "min",
+   "input": "min(min(x,1),1)",
+   "carrier": "claim, the Lagrangian",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.03,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.05,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "min",
+   "input": "min(min(x,1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.14,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.1,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "abs",
+   "input": "abs(abs(x))",
+   "carrier": "expr.parse",
+   "before": {
+    "outcome": "answer: parsed, a `sqrt` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: parsed, a `sqrt` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "abs",
+   "input": "abs(abs(x))",
+   "carrier": "scheme, pde.flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "abs",
+   "input": "abs(abs(x))",
+   "carrier": "scheme, scheme.numerical_flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=REFUTED",
+    "seconds": 0.11,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=REFUTED",
+    "seconds": 0.1,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "abs",
+   "input": "abs(abs(x))",
+   "carrier": "scheme, a value under params",
+   "before": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "abs",
+   "input": "abs(abs(x))",
+   "carrier": "theory, the right side of a law (with data)",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "abs",
+   "input": "abs(abs(x))",
+   "carrier": "theory, a dynamics law",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "abs",
+   "input": "abs(abs(x))",
+   "carrier": "claim, the Lagrangian",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.03,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 2,
+   "function": "abs",
+   "input": "abs(abs(x))",
+   "carrier": "claim, the right side of an equation of motion",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(x,1),1),1)",
+   "carrier": "expr.parse",
+   "before": {
+    "outcome": "answer: parsed, a `add` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: parsed, a `add` node",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(x,1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.27,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.06,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(x,1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 1.12,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.85,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(x,1),1),1)",
+   "carrier": "scheme, a value under params",
+   "before": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(x,1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "before": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(x,1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(x,1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.18,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.13,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(x,1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.07,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.07,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "max",
+   "input": "max(max(max(x,1),1),1)",
+   "carrier": "expr.parse",
+   "before": {
+    "outcome": "answer: parsed, a `div` node",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: parsed, a `div` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "max",
+   "input": "max(max(max(x,1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.03,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.03,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "max",
+   "input": "max(max(max(x,1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.08,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.05,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "max",
+   "input": "max(max(max(x,1),1),1)",
+   "carrier": "scheme, a value under params",
+   "before": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "max",
+   "input": "max(max(max(x,1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "before": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "max",
+   "input": "max(max(max(x,1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "max",
+   "input": "max(max(max(x,1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.03,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.03,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "max",
+   "input": "max(max(max(x,1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.03,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.03,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "min",
+   "input": "min(min(min(x,1),1),1)",
+   "carrier": "expr.parse",
+   "before": {
+    "outcome": "answer: parsed, a `div` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: parsed, a `div` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "min",
+   "input": "min(min(min(x,1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "min",
+   "input": "min(min(min(x,1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.07,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.06,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "min",
+   "input": "min(min(min(x,1),1),1)",
+   "carrier": "scheme, a value under params",
+   "before": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "min",
+   "input": "min(min(min(x,1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "before": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "min",
+   "input": "min(min(min(x,1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "min",
+   "input": "min(min(min(x,1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "min",
+   "input": "min(min(min(x,1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.05,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.05,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "abs",
+   "input": "abs(abs(abs(x)))",
+   "carrier": "expr.parse",
+   "before": {
+    "outcome": "answer: parsed, a `sqrt` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: parsed, a `sqrt` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "abs",
+   "input": "abs(abs(abs(x)))",
+   "carrier": "scheme, pde.flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "abs",
+   "input": "abs(abs(abs(x)))",
+   "carrier": "scheme, scheme.numerical_flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=REFUTED",
+    "seconds": 0.06,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=REFUTED",
+    "seconds": 0.05,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "abs",
+   "input": "abs(abs(abs(x)))",
+   "carrier": "scheme, a value under params",
+   "before": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "abs",
+   "input": "abs(abs(abs(x)))",
+   "carrier": "theory, the right side of a law (with data)",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "abs",
+   "input": "abs(abs(abs(x)))",
+   "carrier": "theory, a dynamics law",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "abs",
+   "input": "abs(abs(abs(x)))",
+   "carrier": "claim, the Lagrangian",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "abs",
+   "input": "abs(abs(abs(x)))",
+   "carrier": "claim, the right side of an equation of motion",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(x,1),1),1),1)",
+   "carrier": "expr.parse",
+   "before": {
+    "outcome": "answer: parsed, a `add` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: parsed, a `add` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(x,1),1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.4,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.11,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(x,1),1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 1.49,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.75,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(x,1),1),1),1)",
+   "carrier": "scheme, a value under params",
+   "before": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(x,1),1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "before": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(x,1),1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(x,1),1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.23,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.23,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(x,1),1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.31,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.33,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "max",
+   "input": "max(max(max(max(x,1),1),1),1)",
+   "carrier": "expr.parse",
+   "before": {
+    "outcome": "answer: parsed, a `div` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: parsed, a `div` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "max",
+   "input": "max(max(max(max(x,1),1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.04,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "max",
+   "input": "max(max(max(max(x,1),1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.12,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.07,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "max",
+   "input": "max(max(max(max(x,1),1),1),1)",
+   "carrier": "scheme, a value under params",
+   "before": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "max",
+   "input": "max(max(max(max(x,1),1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "before": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "max",
+   "input": "max(max(max(max(x,1),1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "max",
+   "input": "max(max(max(max(x,1),1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.03,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.03,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "max",
+   "input": "max(max(max(max(x,1),1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.03,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.05,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "min",
+   "input": "min(min(min(min(x,1),1),1),1)",
+   "carrier": "expr.parse",
+   "before": {
+    "outcome": "answer: parsed, a `div` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: parsed, a `div` node",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "min",
+   "input": "min(min(min(min(x,1),1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.05,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "min",
+   "input": "min(min(min(min(x,1),1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.13,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.08,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "min",
+   "input": "min(min(min(min(x,1),1),1),1)",
+   "carrier": "scheme, a value under params",
+   "before": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "min",
+   "input": "min(min(min(min(x,1),1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "before": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "min",
+   "input": "min(min(min(min(x,1),1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "min",
+   "input": "min(min(min(min(x,1),1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "min",
+   "input": "min(min(min(min(x,1),1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.05,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.06,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(x))))",
+   "carrier": "expr.parse",
+   "before": {
+    "outcome": "answer: parsed, a `sqrt` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: parsed, a `sqrt` node",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(x))))",
+   "carrier": "scheme, pde.flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(x))))",
+   "carrier": "scheme, scheme.numerical_flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=REFUTED",
+    "seconds": 0.1,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=REFUTED",
+    "seconds": 0.11,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(x))))",
+   "carrier": "scheme, a value under params",
+   "before": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(x))))",
+   "carrier": "theory, the right side of a law (with data)",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(x))))",
+   "carrier": "theory, a dynamics law",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(x))))",
+   "carrier": "claim, the Lagrangian",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 4,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(x))))",
+   "carrier": "claim, the right side of an equation of motion",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1)",
+   "carrier": "expr.parse",
+   "before": {
+    "outcome": "answer: parsed, a `add` node",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: parsed, a `add` node",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.83,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.18,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 2.35,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 1.13,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1)",
+   "carrier": "scheme, a value under params",
+   "before": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "before": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "before": {
+    "outcome": "refusal: OutsideBounds: outside the checker's bounds: the length of an expression written as a Lean term (expr.to_lean), more than 1469811 chara",
+    "seconds": 0.35,
+    "kind": "refusal"
+   },
+   "after": {
+    "outcome": "refusal: OutsideBounds: outside the checker's bounds: the length of an expression written as a Lean term (expr.to_lean), more than 1469811 chara",
+    "seconds": 0.36,
+    "kind": "refusal"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "before": {
+    "outcome": "refusal: OutsideBounds: outside the checker's bounds: the length of an expression written as a Lean term (expr.to_lean), more than 1469811 chara",
+    "seconds": 0.09,
+    "kind": "refusal"
+   },
+   "after": {
+    "outcome": "refusal: OutsideBounds: outside the checker's bounds: the length of an expression written as a Lean term (expr.to_lean), more than 1469811 chara",
+    "seconds": 0.08,
+    "kind": "refusal"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "max",
+   "input": "max(max(max(max(max(x,1),1),1),1),1)",
+   "carrier": "expr.parse",
+   "before": {
+    "outcome": "answer: parsed, a `div` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: parsed, a `div` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "max",
+   "input": "max(max(max(max(max(x,1),1),1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.06,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "max",
+   "input": "max(max(max(max(max(x,1),1),1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.17,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.1,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "max",
+   "input": "max(max(max(max(max(x,1),1),1),1),1)",
+   "carrier": "scheme, a value under params",
+   "before": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "max",
+   "input": "max(max(max(max(max(x,1),1),1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "before": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "max",
+   "input": "max(max(max(max(max(x,1),1),1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "max",
+   "input": "max(max(max(max(max(x,1),1),1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.03,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.03,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "max",
+   "input": "max(max(max(max(max(x,1),1),1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.03,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.03,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "min",
+   "input": "min(min(min(min(min(x,1),1),1),1),1)",
+   "carrier": "expr.parse",
+   "before": {
+    "outcome": "answer: parsed, a `div` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: parsed, a `div` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "min",
+   "input": "min(min(min(min(min(x,1),1),1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.07,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.03,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "min",
+   "input": "min(min(min(min(min(x,1),1),1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.41,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.13,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "min",
+   "input": "min(min(min(min(min(x,1),1),1),1),1)",
+   "carrier": "scheme, a value under params",
+   "before": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "min",
+   "input": "min(min(min(min(min(x,1),1),1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "before": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "min",
+   "input": "min(min(min(min(min(x,1),1),1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.09,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "min",
+   "input": "min(min(min(min(min(x,1),1),1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.03,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "min",
+   "input": "min(min(min(min(min(x,1),1),1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.11,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.06,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(x)))))",
+   "carrier": "expr.parse",
+   "before": {
+    "outcome": "answer: parsed, a `sqrt` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: parsed, a `sqrt` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(x)))))",
+   "carrier": "scheme, pde.flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(x)))))",
+   "carrier": "scheme, scheme.numerical_flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=REFUTED",
+    "seconds": 0.06,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=REFUTED",
+    "seconds": 0.06,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(x)))))",
+   "carrier": "scheme, a value under params",
+   "before": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(x)))))",
+   "carrier": "theory, the right side of a law (with data)",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(x)))))",
+   "carrier": "theory, a dynamics law",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(x)))))",
+   "carrier": "claim, the Lagrangian",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 5,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(x)))))",
+   "carrier": "claim, the right side of an equation of motion",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1)",
+   "carrier": "expr.parse",
+   "before": {
+    "outcome": "answer: parsed, a `add` node",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: parsed, a `add` node",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 1.46,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.32,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 4.4,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 1.91,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1)",
+   "carrier": "scheme, a value under params",
+   "before": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "before": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "before": {
+    "outcome": "refusal: OutsideBounds: outside the checker's bounds: the length of an expression written as a Lean term (expr.to_lean), more than 1469811 chara",
+    "seconds": 0.46,
+    "kind": "refusal"
+   },
+   "after": {
+    "outcome": "refusal: OutsideBounds: outside the checker's bounds: the length of an expression written as a Lean term (expr.to_lean), more than 1469811 chara",
+    "seconds": 0.48,
+    "kind": "refusal"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "before": {
+    "outcome": "refusal: OutsideBounds: outside the checker's bounds: the length of an expression written as a Lean term (expr.to_lean), more than 1469811 chara",
+    "seconds": 0.11,
+    "kind": "refusal"
+   },
+   "after": {
+    "outcome": "refusal: OutsideBounds: outside the checker's bounds: the length of an expression written as a Lean term (expr.to_lean), more than 1469811 chara",
+    "seconds": 0.11,
+    "kind": "refusal"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "max",
+   "input": "max(max(max(max(max(max(x,1),1),1),1),1),1)",
+   "carrier": "expr.parse",
+   "before": {
+    "outcome": "answer: parsed, a `div` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: parsed, a `div` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "max",
+   "input": "max(max(max(max(max(max(x,1),1),1),1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.1,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.04,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "max",
+   "input": "max(max(max(max(max(max(x,1),1),1),1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.29,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.15,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "max",
+   "input": "max(max(max(max(max(max(x,1),1),1),1),1),1)",
+   "carrier": "scheme, a value under params",
+   "before": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "max",
+   "input": "max(max(max(max(max(max(x,1),1),1),1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "before": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "max",
+   "input": "max(max(max(max(max(max(x,1),1),1),1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "max",
+   "input": "max(max(max(max(max(max(x,1),1),1),1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.04,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.04,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "max",
+   "input": "max(max(max(max(max(max(x,1),1),1),1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.03,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.04,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "min",
+   "input": "min(min(min(min(min(min(x,1),1),1),1),1),1)",
+   "carrier": "expr.parse",
+   "before": {
+    "outcome": "answer: parsed, a `div` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: parsed, a `div` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "min",
+   "input": "min(min(min(min(min(min(x,1),1),1),1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.11,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.04,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "min",
+   "input": "min(min(min(min(min(min(x,1),1),1),1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.3,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.17,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "min",
+   "input": "min(min(min(min(min(min(x,1),1),1),1),1),1)",
+   "carrier": "scheme, a value under params",
+   "before": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "min",
+   "input": "min(min(min(min(min(min(x,1),1),1),1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "before": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "min",
+   "input": "min(min(min(min(min(min(x,1),1),1),1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "min",
+   "input": "min(min(min(min(min(min(x,1),1),1),1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.03,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.03,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "min",
+   "input": "min(min(min(min(min(min(x,1),1),1),1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.07,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.07,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(x))))))",
+   "carrier": "expr.parse",
+   "before": {
+    "outcome": "answer: parsed, a `sqrt` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: parsed, a `sqrt` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(x))))))",
+   "carrier": "scheme, pde.flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(x))))))",
+   "carrier": "scheme, scheme.numerical_flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=REFUTED",
+    "seconds": 0.06,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=REFUTED",
+    "seconds": 0.06,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(x))))))",
+   "carrier": "scheme, a value under params",
+   "before": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(x))))))",
+   "carrier": "theory, the right side of a law (with data)",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(x))))))",
+   "carrier": "theory, a dynamics law",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(x))))))",
+   "carrier": "claim, the Lagrangian",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 6,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(x))))))",
+   "carrier": "claim, the right side of an equation of motion",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1),1)",
+   "carrier": "expr.parse",
+   "before": {
+    "outcome": "answer: parsed, a `add` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: parsed, a `add` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 2.35,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.45,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 6.81,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 2.7,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1),1)",
+   "carrier": "scheme, a value under params",
+   "before": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "before": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "before": {
+    "outcome": "refusal: OutsideBounds: outside the checker's bounds: the length of an expression written as a Lean term (expr.to_lean), more than 1469811 chara",
+    "seconds": 0.6,
+    "kind": "refusal"
+   },
+   "after": {
+    "outcome": "refusal: OutsideBounds: outside the checker's bounds: the length of an expression written as a Lean term (expr.to_lean), more than 1469811 chara",
+    "seconds": 0.61,
+    "kind": "refusal"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "before": {
+    "outcome": "refusal: OutsideBounds: outside the checker's bounds: the length of an expression written as a Lean term (expr.to_lean), more than 1469811 chara",
+    "seconds": 0.12,
+    "kind": "refusal"
+   },
+   "after": {
+    "outcome": "refusal: OutsideBounds: outside the checker's bounds: the length of an expression written as a Lean term (expr.to_lean), more than 1469811 chara",
+    "seconds": 0.14,
+    "kind": "refusal"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "max",
+   "input": "max(max(max(max(max(max(max(x,1),1),1),1),1),1),1)",
+   "carrier": "expr.parse",
+   "before": {
+    "outcome": "answer: parsed, a `div` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: parsed, a `div` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "max",
+   "input": "max(max(max(max(max(max(max(x,1),1),1),1),1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.17,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.07,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "max",
+   "input": "max(max(max(max(max(max(max(x,1),1),1),1),1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.47,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.26,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "max",
+   "input": "max(max(max(max(max(max(max(x,1),1),1),1),1),1),1)",
+   "carrier": "scheme, a value under params",
+   "before": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "max",
+   "input": "max(max(max(max(max(max(max(x,1),1),1),1),1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "before": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "max",
+   "input": "max(max(max(max(max(max(max(x,1),1),1),1),1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "max",
+   "input": "max(max(max(max(max(max(max(x,1),1),1),1),1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.04,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.04,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "max",
+   "input": "max(max(max(max(max(max(max(x,1),1),1),1),1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.04,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.03,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "min",
+   "input": "min(min(min(min(min(min(min(x,1),1),1),1),1),1),1)",
+   "carrier": "expr.parse",
+   "before": {
+    "outcome": "answer: parsed, a `div` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: parsed, a `div` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "min",
+   "input": "min(min(min(min(min(min(min(x,1),1),1),1),1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.18,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.08,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "min",
+   "input": "min(min(min(min(min(min(min(x,1),1),1),1),1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.49,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.29,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "min",
+   "input": "min(min(min(min(min(min(min(x,1),1),1),1),1),1),1)",
+   "carrier": "scheme, a value under params",
+   "before": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "min",
+   "input": "min(min(min(min(min(min(min(x,1),1),1),1),1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "before": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "min",
+   "input": "min(min(min(min(min(min(min(x,1),1),1),1),1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "min",
+   "input": "min(min(min(min(min(min(min(x,1),1),1),1),1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.04,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.04,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "min",
+   "input": "min(min(min(min(min(min(min(x,1),1),1),1),1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.08,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.08,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(abs(x)))))))",
+   "carrier": "expr.parse",
+   "before": {
+    "outcome": "answer: parsed, a `sqrt` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: parsed, a `sqrt` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(abs(x)))))))",
+   "carrier": "scheme, pde.flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(abs(x)))))))",
+   "carrier": "scheme, scheme.numerical_flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=REFUTED",
+    "seconds": 0.07,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=REFUTED",
+    "seconds": 0.06,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(abs(x)))))))",
+   "carrier": "scheme, a value under params",
+   "before": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(abs(x)))))))",
+   "carrier": "theory, the right side of a law (with data)",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(abs(x)))))))",
+   "carrier": "theory, a dynamics law",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(abs(x)))))))",
+   "carrier": "claim, the Lagrangian",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 7,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(abs(x)))))))",
+   "carrier": "claim, the right side of an equation of motion",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1),1),1)",
+   "carrier": "expr.parse",
+   "before": {
+    "outcome": "answer: parsed, a `add` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: parsed, a `add` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 3.9,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.75,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "before": {
+    "outcome": "exception: the process ended with code -11",
+    "seconds": null,
+    "kind": "exception"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 4.1,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1),1),1)",
+   "carrier": "scheme, a value under params",
+   "before": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "before": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "before": {
+    "outcome": "refusal: OutsideBounds: outside the checker's bounds: the length of an expression written as a Lean term (expr.to_lean), more than 1469811 chara",
+    "seconds": 0.75,
+    "kind": "refusal"
+   },
+   "after": {
+    "outcome": "refusal: OutsideBounds: outside the checker's bounds: the length of an expression written as a Lean term (expr.to_lean), more than 1469811 chara",
+    "seconds": 0.75,
+    "kind": "refusal"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "before": {
+    "outcome": "refusal: OutsideBounds: outside the checker's bounds: the length of an expression written as a Lean term (expr.to_lean), more than 1469811 chara",
+    "seconds": 0.19,
+    "kind": "refusal"
+   },
+   "after": {
+    "outcome": "refusal: OutsideBounds: outside the checker's bounds: the length of an expression written as a Lean term (expr.to_lean), more than 1469811 chara",
+    "seconds": 0.13,
+    "kind": "refusal"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "max",
+   "input": "max(max(max(max(max(max(max(max(x,1),1),1),1),1),1),1),1)",
+   "carrier": "expr.parse",
+   "before": {
+    "outcome": "answer: parsed, a `div` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: parsed, a `div` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "max",
+   "input": "max(max(max(max(max(max(max(max(x,1),1),1),1),1),1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.31,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.08,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "max",
+   "input": "max(max(max(max(max(max(max(max(x,1),1),1),1),1),1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.66,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.34,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "max",
+   "input": "max(max(max(max(max(max(max(max(x,1),1),1),1),1),1),1),1)",
+   "carrier": "scheme, a value under params",
+   "before": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "max",
+   "input": "max(max(max(max(max(max(max(max(x,1),1),1),1),1),1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "before": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "max",
+   "input": "max(max(max(max(max(max(max(max(x,1),1),1),1),1),1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "max",
+   "input": "max(max(max(max(max(max(max(max(x,1),1),1),1),1),1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.04,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.04,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "max",
+   "input": "max(max(max(max(max(max(max(max(x,1),1),1),1),1),1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.04,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.04,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "min",
+   "input": "min(min(min(min(min(min(min(min(x,1),1),1),1),1),1),1),1)",
+   "carrier": "expr.parse",
+   "before": {
+    "outcome": "answer: parsed, a `div` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: parsed, a `div` node",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "min",
+   "input": "min(min(min(min(min(min(min(min(x,1),1),1),1),1),1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.25,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.1,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "min",
+   "input": "min(min(min(min(min(min(min(min(x,1),1),1),1),1),1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.74,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+    "seconds": 0.36,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "min",
+   "input": "min(min(min(min(min(min(min(min(x,1),1),1),1),1),1),1),1)",
+   "carrier": "scheme, a value under params",
+   "before": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "min",
+   "input": "min(min(min(min(min(min(min(min(x,1),1),1),1),1),1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "before": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "min",
+   "input": "min(min(min(min(min(min(min(min(x,1),1),1),1),1),1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "min",
+   "input": "min(min(min(min(min(min(min(min(x,1),1),1),1),1),1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.04,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.04,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "min",
+   "input": "min(min(min(min(min(min(min(min(x,1),1),1),1),1),1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.09,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.09,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(abs(abs(x))))))))",
+   "carrier": "expr.parse",
+   "before": {
+    "outcome": "answer: parsed, a `sqrt` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: parsed, a `sqrt` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(abs(abs(x))))))))",
+   "carrier": "scheme, pde.flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(abs(abs(x))))))))",
+   "carrier": "scheme, scheme.numerical_flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=REFUTED",
+    "seconds": 0.07,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=REFUTED",
+    "seconds": 0.06,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(abs(abs(x))))))))",
+   "carrier": "scheme, a value under params",
+   "before": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(abs(abs(x))))))))",
+   "carrier": "theory, the right side of a law (with data)",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(abs(abs(x))))))))",
+   "carrier": "theory, a dynamics law",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(abs(abs(x))))))))",
+   "carrier": "claim, the Lagrangian",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.03,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 8,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(abs(abs(x))))))))",
+   "carrier": "claim, the right side of an equation of motion",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.02,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "minmod (balanced: 7 minmods)",
+   "input": "minmod(minmod(minmod(x,1),minmod(x,2)),minmod(minmod(x,3),minmod(x,4)))",
+   "carrier": "expr.parse",
+   "before": {
+    "outcome": "answer: parsed, a `add` node",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: parsed, a `add` node",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "minmod (balanced: 7 minmods)",
+   "input": "minmod(minmod(minmod(x,1),minmod(x,2)),minmod(minmod(x,3),minmod(x,4)))",
+   "carrier": "scheme, pde.flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.67,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 0.22,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "minmod (balanced: 7 minmods)",
+   "input": "minmod(minmod(minmod(x,1),minmod(x,2)),minmod(minmod(x,3),minmod(x,4)))",
+   "carrier": "scheme, scheme.numerical_flux",
+   "before": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 3.54,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+    "seconds": 3.06,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "minmod (balanced: 7 minmods)",
+   "input": "minmod(minmod(minmod(x,1),minmod(x,2)),minmod(minmod(x,3),minmod(x,4)))",
+   "carrier": "scheme, a value under params",
+   "before": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "minmod (balanced: 7 minmods)",
+   "input": "minmod(minmod(minmod(x,1),minmod(x,2)),minmod(minmod(x,3),minmod(x,4)))",
+   "carrier": "theory, the right side of a law (with data)",
+   "before": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: MALFORMED",
+    "seconds": 0.01,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "minmod (balanced: 7 minmods)",
+   "input": "minmod(minmod(minmod(x,1),minmod(x,2)),minmod(minmod(x,3),minmod(x,4)))",
+   "carrier": "theory, a dynamics law",
+   "before": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: NOT_REFUTED",
+    "seconds": 0.0,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "minmod (balanced: 7 minmods)",
+   "input": "minmod(minmod(minmod(x,1),minmod(x,2)),minmod(minmod(x,3),minmod(x,4)))",
+   "carrier": "claim, the Lagrangian",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.17,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.17,
+    "kind": "answer"
+   }
+  },
+  {
+   "depth": 3,
+   "function": "minmod (balanced: 7 minmods)",
+   "input": "minmod(minmod(minmod(x,1),minmod(x,2)),minmod(minmod(x,3),minmod(x,4)))",
+   "carrier": "claim, the right side of an equation of motion",
+   "before": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.1,
+    "kind": "answer"
+   },
+   "after": {
+    "outcome": "answer: UNKNOWN",
+    "seconds": 0.09,
+    "kind": "answer"
+   }
+  }
+ ]
+}
