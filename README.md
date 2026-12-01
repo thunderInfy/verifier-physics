@@ -108,6 +108,7 @@ quantifier, parameters) is [docs/claim-kinds.md](docs/claim-kinds.md); this one 
 | `local_max_principle_monotone_class_exists` | schemes | exact Python | none (gloss only) |
 | `tvd_limiter_class_exists` | schemes | exact Python | none (gloss only) |
 | `ssp_class_preserves_exists` | schemes | exact Python | none (gloss only) |
+| `godunov_order_barrier` | schemes | exact Python | `godunov_order_barrier_meaning` |
 | `ssp_coefficient` | schemes | exact Python | none (gloss only) |
 | `del_equations` | variational | Lean | `del_verified_meaning` |
 | `discrete_momentum_conserved` | variational | Lean | `dmomentum_meaning` |

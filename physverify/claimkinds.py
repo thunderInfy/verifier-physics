@@ -258,6 +258,19 @@ KINDS: dict[str, dict] = {
                    "c": {"schemes": "claims.ssp_class_preserves_exists.c"},
                    "conditions": {"schemes": "claims.ssp_class_preserves_exists.conditions?"},
                    "families": {"schemes": "claims.ssp_class_preserves_exists.families?"}}},
+    # Godunov's order barrier (physverify/schemes/class_theorems.py). THE VERDICT DIRECTION: the positive form is
+    # "at most first order". "Monotone linear schemes are (can be) second order" is this kind NEGATED, REFUTED with
+    # the reason; it is not another kind.
+    "godunov_order_barrier": {
+        "gloss": "every linear scheme v_i = sum_j c_j u_{i+j} that is monotone (c_j >= 0) and consistent with "
+                 "u_t + a u_x = 0 (sum_j c_j = 1, sum_j j c_j = -nu) is at most first order, for every nu that is not "
+                 "an integer (at an integer nu the exact shift is a member: excluded)",
+        "quantifier": "for every non-integer nu in the stated range (every nu if none) and all c_j on the stated "
+                      "stencil (any finite stencil if none) with c_j >= 0, sum_j c_j = 1, sum_j j c_j = -nu: "
+                      "sum_j j^2 c_j != nu^2. 'Such schemes are second order' is this kind negated",
+        "layers": ["schemes"], "meaning": "godunov_order_barrier_meaning",
+        "params": {"stencil": {"schemes": "claims.godunov_order_barrier.stencil?"},
+                   "nu_range": {"schemes": "claims.godunov_order_barrier.nu_range?"}}},
     "ssp_coefficient": {
         "gloss": "the SSP coefficient C of an explicit Runge-Kutta method (its radius of absolute monotonicity) "
                  "stands in the stated relation (=, <=, >=, <, >) to a value or to another method's C",

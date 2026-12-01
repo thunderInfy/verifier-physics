@@ -239,3 +239,85 @@ def test_existential_kinds_state_their_quantifier_and_the_negated_universal():
         ((c, rel, _),) = claims.CLAIMS[kind][1]
         assert (c, rel) == (check, claims.SUFFICIENT)              # the check can only verify
         assert set(KINDS[kind]["params"]) == set(KINDS[universal]["params"])
+
+
+# ---------------------------------------------------------------- (5) godunov_order_barrier
+
+CLASSKINDS = (ROOT / "lean/PhysVerify/ClassKinds.lean").read_text()
+
+
+def barrier(**cfg):
+    return _check("godunov_order_barrier", cfg)
+
+
+@pytest.mark.parametrize("cfg", [{"stencil": [-1, 1], "nu_range": ["1/10", "9/10"]}, {"stencil": [-1, 1]}, {},
+                                 {"stencil": [-2, 2], "nu_range": ["-1", "1"]}, {"nu_range": ["0", "1"]}])
+def test_barrier_verified_with_the_identity_and_the_lp_cross_check(cfg):
+    from physverify.schemes import class_theorems as T
+    r = barrier(**cfg)
+    assert r["check"] == "godunov_barrier" and r["status"] == "VERIFIED", r["detail"]
+    assert T.LEAN_BARRIER in r["detail"] and "negated" in r["detail"]
+    for nu, entry in r["witness"]["cross-check at"].items():
+        nu = Fraction(nu)
+        assert nu.denominator != 1
+        d = T.dist_to_integers(nu)
+        assert Fraction(entry["dist(nu, Z)^2"]) == d * d > 0
+        if "stencil" in cfg:
+            assert Fraction(entry["LP minimum of sum j^2 c_j - nu^2"]) >= d * d
+
+
+def test_barrier_names_the_excluded_integer_shifts():
+    r = barrier(stencil=[-1, 1], nu_range=["0", "1"])
+    assert "nu = 0 (the shift v_i = u_i is" in r["detail"] and "nu = 1 (the shift v_i = u_(i-1)" in r["detail"]
+    assert "Excluded" not in barrier(stencil=[-1, 1], nu_range=["1/4", "3/4"])["detail"]
+
+
+def test_barrier_by_hand():
+    """3 points, nu = 1/2: the class is c_-1 + c_0 + c_1 = 1, c_1 - c_-1 = -1/2. Then sum j^2 c_j = c_-1 + c_1 =
+    2 c_-1 - 1/2, smallest at the least c_-1 = 1/2 (c_1 = 0, c_0 = 1/2): 1/2, and 1/2 - 1/4 = 1/4 = dist(1/2, Z)^2.
+    Lax-Wendroff (weights nu(1 + nu)/2, 1 - nu^2, -nu(1 - nu)/2 on u_i-1, u_i, u_i+1) is second order and its last
+    weight is negative: it is not in the class."""
+    from physverify.schemes import class_theorems as T
+    m = T.lp_minimum([-1, 0, 1], Fraction(1, 2))
+    assert (m["status"], m["value"]) == ("optimal", Fraction(1, 4))
+    nu = Fraction(1, 2)
+    lw = {-1: nu * (1 + nu) / 2, 0: 1 - nu * nu, 1: -nu * (1 - nu) / 2}
+    assert sum(lw.values()) == 1 and sum(j * c for j, c in lw.items()) == -nu
+    assert sum(j * j * c for j, c in lw.items()) == nu * nu and min(lw.values()) < 0
+
+
+def test_barrier_identity_replay_and_tampering():
+    from physverify.schemes import class_theorems as T, poly as P
+    for js in ([-1, 0, 1], [-3, -2, -1, 0, 1, 2], [0, 1]):
+        assert T.replay_identity(js)
+    parts = T.identity_parts([-1, 0, 1])
+    assert P.add(parts["lhs"], P.add(parts["rhs"], P.var("nu")), -1)       # a wrong right side does not replay
+
+
+@pytest.mark.parametrize("cfg,status,why", [
+    ({"stencil": [-1, 1], "nu_range": ["1", "1"]}, "UNKNOWN", "vacuous"),
+    ({"stencil": [0, 1], "nu_range": ["1/4", "3/4"]}, "UNKNOWN", "vacuous"),     # -nu must lie in [0, 1]
+    ({"stencil": [1, -1]}, "UNKNOWN", "malformed"),
+    ({"nu_range": ["1", "0"]}, "UNKNOWN", "malformed"),
+    ({"stencil": [-1, "1"]}, "UNKNOWN", "malformed"),
+])
+def test_barrier_vacuous_or_malformed(cfg, status, why):
+    r = barrier(**cfg)
+    assert r["status"] == status and why in r["detail"], r["detail"]
+
+
+def test_barrier_verdict_direction_is_stated():
+    q = KINDS["godunov_order_barrier"]["quantifier"]
+    assert "sum_j j^2 c_j != nu^2" in q and "negated" in q
+    assert KINDS["godunov_order_barrier"]["meaning"] == "godunov_order_barrier_meaning"
+    assert "at most first order" in KINDS["godunov_order_barrier"]["gloss"]
+
+
+def test_barrier_lean_text():
+    for name in ("second_moment_identity", "godunov_order_barrier_meaning"):
+        assert f"theorem {name} " in CLASSKINDS
+    assert "sorry" not in CLASSKINDS and "import PhysVerify.ClassKinds" in (ROOT / "lean/PhysVerify.lean").read_text()
+    body = CLASSKINDS.split("theorem godunov_order_barrier_meaning", 1)[1].split("\n\n", 1)[0]
+    for hyp in ("(hν : ∀ k ∈ s, j k + ν ≠ 0)", "(hc : ∀ k ∈ s, 0 ≤ c k)", "(h1 : ∑ k ∈ s, c k = 1)",
+                "(h2 : ∑ k ∈ s, j k * c k = -ν)", "∑ k ∈ s, j k ^ 2 * c k ≠ ν ^ 2"):
+        assert hyp in body, hyp
