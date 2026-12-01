@@ -1747,4 +1747,23 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   `UNKNOWN`, where `docs/spec-format.md` says `MALFORMED` (a `docs/FAULTS.md` row; no wrong verdict; no pin
   amendment, since `UNKNOWN` fails safe). The sentence of the pin-amendment line above that the seven kinds are not
   swept is out of date from this line on.
+- 2026-12-01, after layer B was applied to the two readings of v4. **Set 4: layer B gives a kind to 7 of 132
+  claims of `r1` and 3 of 133 of `r2`.** The layer-B copies, made as this section says (a copy of each readings
+  file, then `reading_layer_b.py <copy> --write`; layer A not touched; `benchmark/reading_layer_b.py` sha256
+  `52ebb6cfff259f2d20139ff9bea90b59c428263413bd6f09a6864f9f2a53cdcf`):
+  `benchmark/later_readings/layer_b_v4_r1.json` (sha256
+  `82576290b86ed53d692f9b3b8c3597d646d7650ce4776fcad1551a9829d60e4d`) and
+  `benchmark/later_readings/layer_b_v4_r2.json` (sha256
+  `7bee9260999e3f934e3ac0001b3a2e30b3f1354a9cc6d3bb2e8bc8d956fb870a`), of
+  `benchmark/later_readings/readings_v4_r1.json` (sha256
+  `446763a54ff4b910b497d6173d933a468b03276307e7a51b525d396f93bfe494`) and
+  `benchmark/later_readings/readings_v4_r2.json` (sha256
+  `b529a67287430816891dd5903a4c884b61a2bfdce334efb02eb7401c4d40af22`). Claims: `r1` 132 (105 of scope class, 27
+  instance), `r2` 133 (106 class, 27 instance). With a kind, `r1` / `r2`: `ssp_class_preserves` 2 / 2 (row B01),
+  `cell_average_max_principle` 1 / 1 (row B04), `ssp_coefficient` 4 / 0 (row B11); 7 / 3 in all, none negated.
+  The misses, `r1` / `r2`: existential scheme 26 / 23; no row 46+36+15 / 50+37+19, that is, the family is in no row
+  46 / 50, the family matches a row but the property does not 36 / 37, and the property matches but another
+  condition of the row fails 15 / 19; direction 2 / 1. So 125 claims of `r1` and 130 of `r2` have no kind.
+  Recounted by program from the two files and `lookup` of `benchmark/reading_layer_b.py` (counts only); `lookup`
+  gives every stored entry again, and layer A of each copy equals its readings file.
 <!-- later-readings-followup:end -->
