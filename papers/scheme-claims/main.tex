@@ -2496,8 +2496,9 @@ fault 6, because they have one cause (the row of the family and two rows of inpu
 family was seen). By our reading of the other rows, \rn{faults.otherpart} are wrong verdicts or a wrong
 headline of other parts of the verifier, fixed before 2026-11-29 and not told in this paper (a Lean statement over
 a domain that could be empty, Lean's total functions letting a junk value through, and a malformed theory whose
-report was not marked malformed), and \rn{faults.rest} are faults of a label, an assumption line, a numerical
-study, a printed count or the documentation.\repro{tests/test_paper_numbers.py::test_the_faults_the_paper_counts_are_rows_of_faults_md}
+report was not marked malformed), \rn{faults.rest} are faults of a label, an assumption line, a numerical
+study, a printed count or the documentation, and \rn{faults.noverdict} is a family of short inputs on which the
+checker gives no verdict at all (no answer in any time we would wait, or an exception), not a wrong one.\repro{tests/test_paper_numbers.py::test_the_faults_the_paper_counts_are_rows_of_faults_md}
 
 \paragraph{Fault 1: the family and the fixes.} What was checked for ``no reported verdict changes'': of the
 \rn{fault.specs} spec files behind the paper's verdicts, none divides by an identically zero expression

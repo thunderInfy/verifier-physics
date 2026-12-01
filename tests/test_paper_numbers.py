@@ -2291,7 +2291,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     t = _out("known_faults")
     text = pn.FAULTS_MD.read_text()
     table = [l for l in text.split("\n## ")[0].splitlines() if re.match(r"\| 2026-\d\d-\d\d \|", l)]
-    assert len(table) == len(pn.FAULT_ROWS) == int(t["rows"]) == 24
+    assert len(table) == len(pn.FAULT_ROWS) == int(t["rows"]) == 25
     assert all(l.split("|")[2].strip().startswith(start) and l.split("|")[1].strip() == date
                for l, (date, start, _) in zip(table, pn.FAULT_ROWS))
     assert (t["told: scheme checks"], t["told: Lean path"], t["told: another tool"]) == ("3", "1", "1")
@@ -2309,7 +2309,12 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     # non-convex flux): the 13th of the rows that are not told and not a wrong verdict
     assert [c for _, start, c in pn.FAULT_ROWS if start.startswith("`selects_entropy_solution_semidiscrete` takes")] == [
         "label or assumption line"]
-    assert (t["other part"], t["not told and not a verdict"]) == ("3", "13") and 8 + 3 + 13 == 24
+    assert (t["other part"], t["not told and not a verdict"]) == ("3", "13")
+    # the row of 2026-11-30 on short inputs that get no verdict (tools/no_answer_sweep.py) is neither a wrong verdict
+    # nor a fault of a label, a line, a study, a count or the text: its own class, which the appendix names
+    assert [start for _, start, c in pn.FAULT_ROWS if c == "no verdict"] == [
+        "Short inputs on which the checker gives no verdict"] and t["no verdict"] == "1"
+    assert 8 + 3 + 13 + 1 == 25                                                      # the classes sum to the rows
     family = next(l for l in table if "The empty-set family" in l)
     assert "The two rows above are two inputs of it." in family                # one cause, by the row's own words
     real = pn.FAULTS_MD
@@ -2371,6 +2376,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
                  "\\rn{faults.told.scheme} on the exact scheme checks (faults 1 to 3), one on the Lean path, one on the "
                  "trajectory tool, and \\rn{faults.told.emptyset} that we count as one fault, fault 6, because they "
                  "have one cause",
+                 "\\rn{faults.noverdict} is a family of short inputs on which the checker gives no verdict at all",
                  "\\paragraph{Fault 6: the sweep, the spellings and the status.}",
                  "\\paragraph{Fault 3 in four steps.}", "\\paragraph{Fault 4: the batch file and the deny-list.}",
                  "\\paragraph{Fault 5 in four steps.}", "It is still a deny-list, so it refuses what we thought of",

@@ -2920,8 +2920,10 @@ FAULTS_MD = ROOT / "docs" / "FAULTS.md"
 # does not tell. "told: empty set" (pass 8b): the three rows of 2026-11-30 on a claim over an empty set, which the
 # paper tells as ONE fault (one cause: a universal statement over a set the spec leaves empty, and no member asked
 # for): the row of the family and the two rows of inputs of it that were written first. So the faults the paper
-# numbers (`told`) are fewer than their rows (`told rows`). A row added to the document is in no class, and
-# `known_faults` then raises.
+# numbers (`told`) are fewer than their rows (`told rows`). "no verdict" (2026-12-01): a row of inputs on which the
+# checker gives no verdict at all (no answer in a time limit, or an exception that is no refusal), and no wrong
+# verdict; the paper does not number it and it is not among the rest (a label, a line, a study, a count, the text).
+# A row added to the document is in no class, and `known_faults` then raises.
 ONE_FAULT = ("told: empty set",)        # the classes whose rows are one fault together
 FAULT_ROWS = (
     ("2026-11-26", "The Lean statement for `el_equations`", "other part"),
@@ -2948,6 +2950,7 @@ FAULT_ROWS = (
     ("2026-11-30", "The cell-average checker took `reconstruction.hypotheses`", "told: empty set"),
     ("2026-11-30", "The empty-set family", "told: empty set"),
     ("2026-11-30", "`selects_entropy_solution_semidiscrete` takes", "label or assumption line"),
+    ("2026-11-30", "Short inputs on which the checker gives no verdict", "no verdict"),
 )
 
 
@@ -3558,6 +3561,7 @@ NUMBERS = {
     "faults.told.emptyset": ("known_faults", "told: empty set"),
     "faults.otherpart": ("known_faults", "other part"),
     "faults.rest": ("known_faults", "not told and not a verdict"),
+    "faults.noverdict": ("known_faults", "no verdict"),
     "faults.amp.specs": ("known_faults", "specs with the amplification form"),
     "faults.amp.sqrt": ("known_faults", "of these, a stated g with a square-root node"),
     "faults.amp.bench": ("known_faults", "of these, under benchmark/"),
