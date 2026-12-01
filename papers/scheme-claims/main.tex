@@ -180,7 +180,9 @@ without its clauses.\repro{tests/test_paper_numbers.py::test_the_differential_se
     is only sufficient for the claim (the Harten sentence of \code{tvd\_under\_cfl}); a sufficient sentence that
     fails says nothing of the claim, so no comparison with the checker exists, whatever it answered.
     \rn{diff.nc.unknown}: the checker answered \U{} and the solvers decided a sentence equivalent to the claim: a
-    coverage loss of the checker; the solvers did better there. \rn{diff.nc.timeout}: both solvers timed out at the
+    coverage loss of the checker; the solvers did better there (for some of these cases an investigation after the
+    run puts in doubt that the sentence is equivalent to the claim; Section~\ref{sec:differential}).
+    \rn{diff.nc.timeout}: both solvers timed out at the
     \rn{diff.limit}~s limit, so there is no solver answer to compare.
   \item \emph{Timeouts.} \rn{diff.timeout.any} compared cases had at least one solver time out at
     \rn{diff.limit}~s; \rn{diff.timeout.other} of them were decided by the other solver and compared as above,
@@ -539,7 +541,10 @@ rule is ours, written after faults 1, 2 and 6 (Section~\ref{sec:trust}) were kno
 \paragraph{The result.} The three generated sentences, with their clauses, are in Section~\ref{sec:intro}.
 \code{RESULTS\_FULL.md} has the table per kind, every timeout case by case and every case's sentence. No case
 disagreed. Most of the cases the checker left at \U{} and the solvers decided are of
-\code{entropy\_stable\_tadmor}. The timed-out cases were retried at a longer limit
+\code{entropy\_stable\_tadmor}. An investigation after the run (\code{UNKNOWN\_INVESTIGATION.md}, no verdict
+changed) traces each to where the checker gives up, and it puts in doubt the encoding's ``equivalent'' where the
+declared entropy pair is not an entropy pair or is not convex: the sentence puts those conditions in its
+conclusion, so there a solver's \emph{fails} can come from the pair alone and say nothing of the flux. The timed-out cases were retried at a longer limit
 within a fixed budget, outside the tables; the retry changed the outcome of \rn{diff.retry.changed} of them.
 
 \paragraph{An encoding error, found during the run.} The Harten sentence writes $D = u_i - u_{i-1}$, but it
@@ -847,7 +852,8 @@ literature searches, below). SMT solvers such as z3 \cite{z3} and cvc5 \cite{cvc
 they are the reference of our test (Section~\ref{sec:differential}). What ours adds is an exact verdict with a
 witness or an identity that a proof assistant can replay, in a language that states the scheme (a spec and a named
 claim) and not the sentence. What it does not add is reach: on \rn{diff.nc.unknown} generated cases that the
-checker answered \U{} the solvers decided.
+checker answered \U{} the solvers decided (for some of them the sentence may not be equivalent to the claim;
+Section~\ref{sec:differential}).
 
 \paragraph{Certified inequalities and certifying algorithms.} Solovyev and Hales \cite{solovyev2013} verify
 nonlinear inequalities in HOL Light with Taylor interval approximations, and Harrison \cite{harrison2007} uses

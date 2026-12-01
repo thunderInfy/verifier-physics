@@ -3662,8 +3662,13 @@ def test_the_differential_sentences_are_the_generated_ones():
     assert generated[0] in trust and "quantifier-elimination tool" not in tex
     related = _section("sec:related")
     assert "\\cite{hongliskasteinberg1997}" in related and "\\cite{z3}" in related and "\\cite{cvc5}" in related
-    assert ("What it does not add is reach: on 20 generated cases that the checker answered UNKNOWN the solvers decided."
+    assert ("What it does not add is reach: on 20 generated cases that the checker answered UNKNOWN the solvers decided"
             in _rendered(related))
+    # the investigation of those cases on main (no verdict changed) weakens "the solvers did better there" where
+    # the encoding's "equivalent" is in doubt; the paper says so where it gives the count
+    inv = (ROOT / "benchmark" / "differential" / "UNKNOWN_INVESTIGATION.md").read_text()
+    assert "**The encoding's \"equivalent\" is in doubt for all 9 class-B cases.**" in inv
+    assert "\\code{UNKNOWN\\_INVESTIGATION.md}" in _section("sec:differential") and "an investigation after the" in intro
     # the generated sentence of power and of the blind spot are in the abstract with what they are
     assert "That is in sample: the rule was written after those faults were known." in abstract
     assert "this is a report in progress" in abstract or "this paper is a report in progress" in _rendered(body)
