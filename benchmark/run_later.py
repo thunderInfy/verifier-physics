@@ -141,6 +141,20 @@ LIST_TYPES = {
     "claims.ssp_class.conditions": (LIST, "no extra condition: the class the families give, or every method; a larger class"),
     "claims.tvd_monotone_class.conditions": (LIST, "no condition: every three-point conservative scheme; a larger class"),
     "claims.tvd_limiter_class.pieces": (LIST, "no piece: every limiter; a larger class"),
+    # the keys of the seven class kinds (pin amendment of v4, 2026-12-01), each run empty at the checker of the v4
+    # pin (49ecde2), the other keys of the minimal block of docs/spec-format.md 3.3 kept
+    "claims.local_max_principle_monotone_class.conditions": (LIST, "no condition: every three-point conservative "
+                                                             "scheme; a larger class [UNKNOWN]"),
+    "claims.tvd_monotone_class_exists.conditions": (LIST, "no condition: some member of every three-point "
+                                                    "conservative scheme; a larger class [UNKNOWN]"),
+    "claims.local_max_principle_monotone_class_exists.conditions": (LIST, "no condition: some member of every "
+                                                                    "three-point conservative scheme; a larger class "
+                                                                    "[UNKNOWN]"),
+    "claims.tvd_limiter_class_exists.pieces": (LIST, "no piece: some limiter of every limiter; a larger class [UNKNOWN]"),
+    "claims.ssp_class_preserves_exists.families": (LIST, "no named family: the class is the one `conditions` gives, as "
+                                                   "without the key [VERIFIED for stages 1, c 1]"),
+    "claims.ssp_class_preserves_exists.conditions": (LIST, "no extra condition: the class the families give, or every "
+                                                     "method; a larger class [VERIFIED for stages 1, c 1]"),
     "claims[].on": (NONEMPTY_LIST, "the points where the bounds are claimed: with none the claim is about no point " + _BAD_SPEC),
     "reconstruction.candidates": (NONEMPTY_LIST, "a reconstruction has a candidate [the pin's parse rejects an empty "
                                   "list only by its length against `weights.d`, and accepts both empty]"),

@@ -48,14 +48,17 @@ def ticked(cell: str) -> list[str]:
     return re.findall(r"`([^`]+)`", cell)
 
 
-ADDED = "added after dbcf669"
+def claims_keys(text: str, absent: frozenset[str] = frozenset()) -> set[str]:
+    """Every `claims.x.y` the table of keys names, except the keys of a claim kind in `absent` (`claims.<kind>.*`):
+    at dbcf669, the class kinds of the amendment of 2026-12-01, which that code does not have."""
+    keys = set(re.findall(r"`(claims\.[A-Za-z_0-9.]+)`", region(text, "claims-keys")))
+    return {k for k in keys if k.split(".")[1] not in absent}
 
 
-def claims_keys(text: str, at_pin: bool = False) -> set[str]:
-    """Every `claims.x.y` the table of keys names. At the pin, the keys of a row marked "added after dbcf669" (the
-    class kinds of the amendment of 2026-12-01) are left out: the pin's code does not have them."""
-    lines = [ln for ln in region(text, "claims-keys").splitlines() if not (at_pin and ADDED in ln)]
-    return set(re.findall(r"`(claims\.[A-Za-z_0-9.]+)`", "\n".join(lines)))
+def absent_kinds(text: str) -> frozenset[str]:
+    """The claim kinds the document's table names that the importable physverify does not have."""
+    from physverify.schemes import claims as C
+    return frozenset(name for r in rows(region(text, "claim-kinds")) for name in ticked(r[0])[:1]) - set(C.CLAIMS)
 
 
 def function_table(text: str) -> list[tuple[str, int]]:
@@ -226,19 +229,20 @@ def examine(text: str, at_pin: bool = False) -> dict:
     return {"file": physverify.__file__, "failures": bad, "counts": counts}
 
 
-def unread_keys(text: str, source_dir: Path, at_pin: bool = False) -> list[str]:
+def unread_keys(text: str, source_dir: Path, absent: frozenset[str] = frozenset()) -> list[str]:
     """The documented keys under `claims`, and the documented top-level fields, that the scheme code under
     `source_dir` never reads: a component that occurs nowhere as a string literal (the test of
-    tests/test_claimkinds.py for the registry's keys). At the pin, rows marked "added after dbcf669" are not asked."""
+    tests/test_claimkinds.py for the registry's keys). The keys of a kind in `absent` are not asked."""
     code = "\n".join(p.read_text() for p in sorted(source_dir.glob("*.py")))
     fields = [name for r in rows(region(text, "top-level")) for name in ticked(r[0])]
-    return [key for key in sorted(claims_keys(text, at_pin)) + fields
+    return [key for key in sorted(claims_keys(text, absent)) + fields
             for part in key.removeprefix("claims.").split(".") if f'"{part}"' not in code]
 
 
 if __name__ == "__main__":                               # the subprocess of test_true_of_the_pin
-    doc, source = Path(sys.argv[1]).read_text(), Path(sys.argv[2])
-    print(json.dumps({**examine(doc, at_pin=True), "unread": unread_keys(doc, source, at_pin=True)}))
+    doc, source, old = Path(sys.argv[1]).read_text(), Path(sys.argv[2]), sys.argv[3] == "old"
+    absent = absent_kinds(doc) if old else frozenset()
+    print(json.dumps({**examine(doc, at_pin=old), "unread": unread_keys(doc, source, absent), "absent": sorted(absent)}))
     sys.exit(0)
 
 
@@ -329,8 +333,14 @@ def test_the_example_files_exist_and_none_is_a_benchmark_file():
     assert "benchmark/" not in TEXT
 
 
-def _has_pin() -> bool:
-    return subprocess.run(["git", "cat-file", "-e", PIN + "^{commit}"], cwd=ROOT, capture_output=True).returncode == 0
+def _has_pin(commit: str = PIN) -> bool:
+    return subprocess.run(["git", "cat-file", "-e", commit + "^{commit}"], cwd=ROOT, capture_output=True).returncode == 0
+
+
+def _v4_checker() -> str:
+    """The checker of the pin of outside set 4 (its `checker_commit`): the document is true of it as written."""
+    text = (ROOT / "benchmark/later_readings/V4_PIN.md").read_text()
+    return json.loads(text.split("```json\n")[1].split("```")[0])["checker_commit"]
 
 
 def test_the_last_section_names_the_pin_and_files_that_exist_there():
@@ -346,20 +356,26 @@ def test_the_last_section_names_the_pin_and_files_that_exist_there():
     assert [p for p in files if p not in listed] == []
 
 
-def test_true_of_the_pin(tmp_path):
-    """The document against `physverify/` of the pinned commit, extracted and imported in a subprocess: every
-    tagged example behaves as documented there, and every documented key and field is read by that code."""
-    if not _has_pin():
-        pytest.skip(f"commit {PIN} is not in this checkout (shallow clone): the pin's code cannot be extracted")
-    archive = subprocess.run(["git", "archive", PIN, "physverify"], cwd=ROOT, capture_output=True, check=True).stdout
+@pytest.mark.parametrize("which", ["old", "v4"])
+def test_true_of_the_pin(tmp_path, which):
+    """The document against `physverify/` of a pinned commit, extracted and imported in a subprocess: every
+    tagged example behaves as documented there, and every documented key and field is read by that code.
+    `old`: dbcf669, with the answers after "at dbcf669" and without the keys of the seven class kinds it does not
+    have. `v4`: the checker of the pin of outside set 4, with the first answers and every key."""
+    commit = PIN if which == "old" else _v4_checker()
+    if not _has_pin(commit):
+        pytest.skip(f"commit {commit} is not in this checkout (shallow clone): the pin's code cannot be extracted")
+    archive = subprocess.run(["git", "archive", commit, "physverify"], cwd=ROOT, capture_output=True, check=True).stdout
     subprocess.run(["tar", "-x", "-C", str(tmp_path)], input=archive, check=True)
     site = {sysconfig.get_paths()[k] for k in ("purelib", "platlib")}
     env = {**os.environ, "PYTHONPATH": os.pathsep.join([str(tmp_path), *sorted(site)])}
     run = subprocess.run([sys.executable, "-S", str(Path(__file__).resolve()), str(DOC),
-                          str(tmp_path / "physverify/schemes")], cwd=tmp_path, env=env, capture_output=True, text=True)
+                          str(tmp_path / "physverify/schemes"), which], cwd=tmp_path, env=env, capture_output=True, text=True)
     assert run.returncode == 0, run.stderr[-2000:]
     got = json.loads(run.stdout.strip().splitlines()[-1])
     assert Path(got["file"]).resolve().is_relative_to(tmp_path.resolve()), got["file"]
     assert got["failures"] == []
     assert got["unread"] == []
     assert all(got["counts"][k] >= n for k, n in MINIMUM.items()), got["counts"]
+    # at dbcf669 exactly the seven class kinds are skipped; at the checker of the v4 pin none
+    assert len(got["absent"]) == (7 if which == "old" else 0), got["absent"]

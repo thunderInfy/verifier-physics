@@ -240,6 +240,63 @@
    ],
    "ranges": []
   },
+  "local_max_principle_monotone_class": {
+   "layer": "schemes",
+   "keys": [
+    "claims.local_max_principle_monotone_class.conditions"
+   ],
+   "ranges": []
+  },
+  "tvd_monotone_class_exists": {
+   "layer": "schemes",
+   "keys": [
+    "claims.tvd_monotone_class_exists.conditions"
+   ],
+   "ranges": []
+  },
+  "local_max_principle_monotone_class_exists": {
+   "layer": "schemes",
+   "keys": [
+    "claims.local_max_principle_monotone_class_exists.conditions"
+   ],
+   "ranges": []
+  },
+  "tvd_limiter_class_exists": {
+   "layer": "schemes",
+   "keys": [
+    "claims.tvd_limiter_class_exists.nu_max",
+    "claims.tvd_limiter_class_exists.pieces",
+    "claims.tvd_limiter_class_exists.zero_for_nonpositive_r"
+   ],
+   "ranges": []
+  },
+  "ssp_class_preserves_exists": {
+   "layer": "schemes",
+   "keys": [
+    "claims.ssp_class_preserves_exists.stages",
+    "claims.ssp_class_preserves_exists.c",
+    "claims.ssp_class_preserves_exists.families",
+    "claims.ssp_class_preserves_exists.conditions"
+   ],
+   "ranges": []
+  },
+  "godunov_order_barrier": {
+   "layer": "schemes",
+   "keys": [
+    "claims.godunov_order_barrier.stencil",
+    "claims.godunov_order_barrier.nu_range"
+   ],
+   "ranges": [
+    "claims.godunov_order_barrier.nu_range"
+   ]
+  },
+  "conservation_class": {
+   "layer": "schemes",
+   "keys": [
+    "claims.conservation_class.stencil"
+   ],
+   "ranges": []
+  },
   "reconstruction_order_p": {
    "layer": "reconstruction",
    "keys": [
@@ -399,6 +456,19 @@
   "claims.tvd_limiter_class.nu_max": "positive_number",
   "claims.tvd_limiter_class.pieces": "list",
   "claims.tvd_limiter_class.zero_for_nonpositive_r": "other",
+  "claims.local_max_principle_monotone_class.conditions": "list",
+  "claims.tvd_monotone_class_exists.conditions": "list",
+  "claims.local_max_principle_monotone_class_exists.conditions": "list",
+  "claims.tvd_limiter_class_exists.nu_max": "positive_number",
+  "claims.tvd_limiter_class_exists.pieces": "list",
+  "claims.tvd_limiter_class_exists.zero_for_nonpositive_r": "other",
+  "claims.ssp_class_preserves_exists.stages": "other",
+  "claims.ssp_class_preserves_exists.c": "positive_number",
+  "claims.ssp_class_preserves_exists.families": "list",
+  "claims.ssp_class_preserves_exists.conditions": "list",
+  "claims.godunov_order_barrier.stencil": "other",
+  "claims.godunov_order_barrier.nu_range": "range",
+  "claims.conservation_class.stencil": "other",
   "claims.ssp_coefficient.method": "other",
   "claims.ssp_coefficient.relation": "other",
   "claims.ssp_coefficient.value": "other",

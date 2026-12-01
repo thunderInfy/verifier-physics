@@ -7,7 +7,8 @@ The empty-set sweep. A claim of the checker is a universal statement over a set 
 range, every state inside a bound, every member of a list (hypotheses, conditions, cases). Where the spec makes
 that set empty and nothing asks for a member, the statement is true of nothing and a check can still answer
 `VERIFIED`. docs/FAULTS.md has the inputs that were found by reading. This script builds the others: for every
-claim kind of the two layers and every key the key file (benchmark/later_readings/spec_keys.json) lists for it
+claim kind of the two layers and every key the key file of the pin (benchmark/later_readings/spec_keys_dbcf669.json,
+the key file as it was at dbcf669; see KEY_FILE) lists for it
 whose value is a range, a bound or a list, it writes the inputs that empty the set
 
 - a range: `["1", "0"]` (reversed, both ends inside the usual range) and `["2", "1"]` (reversed, outside it);
@@ -47,7 +48,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 PIN = "dbcf669"
-KEY_FILE = HERE / "spec_keys.json"
+# The key file of dbcf669, the pin of this sweep: a byte copy of spec_keys.json as it was before the pin amendment of
+# v4 (2026-12-01, sha256 80abacb3...). spec_keys.json now also holds the keys of the seven class kinds, which
+# dbcf669 does not have; they are not swept here (a sweep of them would run at the checker of the v4 pin)
+KEY_FILE = HERE / "spec_keys_dbcf669.json"
 TABLE = HERE / "empty_set_sweep.json"
 AFTER = ROOT / "benchmark" / "differential" / "fix1" / "empty_set_sweep_after.json"
 RUNNER = ROOT / "benchmark" / "run_later.py"
@@ -134,7 +138,9 @@ def list_keys(L, root: Path = ROOT) -> list[str]:
                 keys, parts = L.TICK.findall(row[0]), [x.strip() for x in row[1].split(";")]
                 out += [k for k, part in zip(keys, parts if len(parts) == len(keys) else [row[1]] * len(keys))
                         if re.search(r"\blists?\b", part)]
-    return out
+    # only keys of the key file of the pin (KEY_FILE): the keys of the class kinds added after dbcf669 are left out
+    known = {k for v in json.loads(KEY_FILE.read_text())["kinds"].values() for k in v["keys"]}
+    return [k for k in out if k in known]
 
 
 def swept_type(K: dict, lists: list[str], key: str) -> str | None:
@@ -156,7 +162,9 @@ def minimal(L, root: Path = ROOT) -> dict:
     for layer in DOCS:
         for row in L._doc_table((root / DOCS[layer]).read_text(), "claim-kinds", DOCS[layer]):
             out.update({kind: json.loads(row[2].strip("`")) for kind in L.TICK.findall(row[0])})
-    return out
+    # only the kinds of the key file of the pin (KEY_FILE), as in list_keys
+    known = json.loads(KEY_FILE.read_text())["kinds"]
+    return {kind: block for kind, block in out.items() if kind in known}
 
 
 def carriers(kind: str) -> tuple:

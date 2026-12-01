@@ -1673,4 +1673,43 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   with them: the runner's `--render` looks layer B up with the working tree's file. `tests/test_results_v3_record.py`
   checks the page's sha256 and its counts against the two copies; no test renders it again at `3c45a5d` (CI checks
   out shallow). The page, the copies and the readings of set 3 are not edited after this line.
+- 2026-12-01 (amendment), the pin amendment of v4 that the line of 2026-12-01 on the rows for v4 requires, written
+  before any reader or spec writer of v4 is started. No reader or writer of a later set has used any text below,
+  old or new: the set-3 spec writers were not run and no reader or spec writer of v4 has started. **The pin.**
+  `benchmark/later_readings/V4_PIN.md`: `checker_commit` `dbcf669ff824acfeb90a216455cb9177e3748dd7` ->
+  `49ecde2ca192d7496d1b46e32b5c3015eda6ca0b` (main with the store of the real Lean run of the class kinds),
+  `lean_store` `papers/scheme-claims/lean_measured_key_b89134dffe34.json` ->
+  `papers/scheme-claims/lean_measured_key_0770f12f172c.json`, `lean_store_key` `b89134dffe34` -> `0770f12f172c`;
+  `measure_lean.lean_key(49ecde2)` equals that store's `key` (checked before this line and by
+  `tests/test_run_later.py`). The pin of the re-read of v3 (`REREAD_PIN.md`) is not changed. **The documents.**
+  `docs/spec-format.md` changes from sha256 `d9251abd34ff2114b749c96f3e2fa6a92c887bc526ff12d345c5eb831d179430` to
+  `de139c757be5b0ece28bb2d71c7ecddc973e8fbb281e1fa7585c31fb01d0291b`: the marks "added after dbcf669" are dropped
+  (the pinned checker of v4 has the seven class kinds), the clause of 1.4 names the seven kinds, and the opening
+  and section 7 say that the document is also true of the checker of the v4 pin (`tests/test_spec_format_doc.py`
+  now runs it there too; at dbcf669 the keys of the kinds dbcf669 does not have are left out). No sentence about
+  an existing kind changes. The file in force for the runner: `docs/spec-format.md` (sha256
+  `de139c757be5b0ece28bb2d71c7ecddc973e8fbb281e1fa7585c31fb01d0291b`). **The key file.**
+  `benchmark/later_readings/spec_keys.json`, generated again (`--spec-keys --write`), changes from sha256
+  `80abacb3aec8a435edef66d68e126ad67142f33bb3d3763f933e852b8c43b88c` to
+  `65fe01eab5be0e3cd4a1549d177ab85647090b39cb9d4f1ef7daef127851f9d1`: it gains the seven kinds and their 13 keys;
+  no entry of another kind changes. The file in force for the runner: `benchmark/later_readings/spec_keys.json`
+  (sha256 `65fe01eab5be0e3cd4a1549d177ab85647090b39cb9d4f1ef7daef127851f9d1`). **The generator.** Its table
+  `LIST_TYPES` gains the six new list keys, all of the type `list` (each run empty at 49ecde2: the four
+  universal or existential Harten-class and limiter-class keys answer UNKNOWN, the two keys of
+  `ssp_class_preserves_exists` VERIFIED for one stage and c = 1; an empty list there is a larger class, as for the
+  same keys of the universal kinds). So 27 list keys have their type in the table, not 21 as
+  `benchmark/LATER_RUNNER.md` says; that document is not edited. `benchmark/run_later.py` changes from sha256
+  `829884edaf125af5814c2148d53c8c2956d7072ad879f4d8bc8f33291681e7eb` to `benchmark/run_later.py` (sha256
+  `f7a91cbb33d0b3f0239f31d1f071a26d2363e292e8d27fca46dbdb78c9c77f50`); nothing else in it changes (`NOT_AT_PIN`
+  stays; no row of the documents carries the mark now). **The empty-set sweep** is a sweep at dbcf669 and keeps
+  the key file of dbcf669: `benchmark/later_readings/spec_keys_dbcf669.json` is a byte copy of the old key file
+  (sha256 `80abacb3aec8a435edef66d68e126ad67142f33bb3d3763f933e852b8c43b88c`), and
+  `benchmark/later_readings/empty_set_sweep.py` reads it and leaves out the kinds it does not hold (sha256
+  `e76755245cb5a6f85a2cb1d6c81b5176eab6c263d9896678b6ac00395da2d916` ->
+  `a46a7b2d6b0d8e799277d760304f646b6cd6669cae296ac9bd2ea6ba9c6e5f78`). Its two tables, its counts (255 inputs, 47
+  pairs, 244 refused, 11 empty lists) and the row of `docs/FAULTS.md` do not move. The keys of the seven class
+  kinds are not swept: an empty range or bound at them is refused by the key file's types; their six list keys
+  are of the type `list`. **Tests that pin these:** `tests/test_run_later.py` (the v4 pin's checker and store; its
+  synthetic sets now take the checker and store of `REREAD_PIN.md`, which are those they were written against),
+  `tests/test_spec_format_doc.py` (above); `tests/test_spec_writer_brief.py` reads this line.
 <!-- later-readings-followup:end -->

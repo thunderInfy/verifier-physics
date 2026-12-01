@@ -29,6 +29,9 @@ def _load(name, path):
 
 L = _load("run_later_under_test", BENCH / "run_later.py")
 PIN = "dbcf669ff824acfeb90a216455cb9177e3748dd7"
+# the checker of the pin of v4 since its amendment of 2026-12-01 (section 11): the commit of main with the store of the
+# real Lean run of the class kinds (key 0770f12f172c). The synthetic sets below keep the checker of the re-read of v3
+V4_CHECKER = "49ecde2ca192d7496d1b46e32b5c3015eda6ca0b"
 SET = "benchmark/setx"
 RULE = f"{SET}/carry_rule.json"
 KEYS = f"{SET}/spec_keys.json"
@@ -574,7 +577,7 @@ def new_repo(root: Path, with_rule: bool = True, with_keys: bool = True, **pin_o
         put(root, KEYS, REAL_KEYS.read_text())
     put(root, "benchmark/PREREG.md", prereg(root, sha((root / RULE).read_bytes()) if with_rule else None,
                                             sha((root / KEYS).read_bytes()) if with_keys else None))
-    real = L.load_pin(BENCH / "later_readings" / "V4_PIN.md")
+    real = L.load_pin(BENCH / "later_readings" / "REREAD_PIN.md")
     put(root, f"{SET}/LATER_PIN.json", {
         **{k: real[k] for k in ("checker_commit", "lean_toolchain", "mathlib_rev", "lean_store", "lean_store_key",
                                 "lean_store_carried")},
@@ -1398,7 +1401,8 @@ def test_a_second_run_gives_the_same_verdict_file_and_the_command_line_reports_r
 
 SCHEME_EXAMPLES = sorted((ROOT / "schemes").rglob("*.json"))
 RECONSTRUCTION_EXAMPLES = sorted((BENCH / "reconstruction").rglob("*.json"))
-RANGE_KEYS = ("claims.positive_cfl", "claims.von_neumann_cfl", "claims.tvd_cfl", "claims[].lam")
+RANGE_KEYS = ("claims.positive_cfl", "claims.von_neumann_cfl", "claims.tvd_cfl", "claims[].lam",
+              "claims.godunov_order_barrier.nu_range")
 FAKE_VARIABLES = lambda text: set(re.findall(r"[A-Za-z_][A-Za-z0-9_]*", text))        # noqa: E731: the pin's parser is not here
 STEP = {"reconstruction": {"degree": 0, "values": {"u0": [0, "avg"], "um1": [-1, "avg"]}, "update": "u0 - lam*(u0 - um1)",
                            "hypotheses": ["u0", "um1"]},
@@ -1417,7 +1421,8 @@ def test_the_key_file_is_what_the_generator_gives_from_the_two_documents():
     assert REAL_KEYS.read_text() == L.spec_keys_text(ROOT)
     assert list(K) == list(L.SPEC_KEYS_ENTRIES) and isinstance(K["about"], str)
     layers = {layer: [k for k, v in K["kinds"].items() if v["layer"] == layer] for layer in ("schemes", "reconstruction")}
-    assert (len(layers["schemes"]), len(layers["reconstruction"]), len(K["kinds"])) == (27, 7, 34)
+    # 27 scheme kinds at dbcf669, and the seven class kinds since the pin amendment of v4 (2026-12-01)
+    assert (len(layers["schemes"]), len(layers["reconstruction"]), len(K["kinds"])) == (34, 7, 41)
     for kind, v in K["kinds"].items():
         assert set(v) == {"layer", "keys", "ranges"} and set(v["ranges"]) <= set(v["keys"]) and len(set(v["keys"])) == len(v["keys"])
         assert all(k.startswith("claims." if v["layer"] == "schemes" else ("claims[].", "reconstruction.")) for k in v["keys"])
@@ -1438,11 +1443,12 @@ def test_the_types_of_the_bound_keys():
     typed = {k: t for k, t in K["types"].items() if t not in (L.OTHER, L.LIST, L.NONEMPTY_LIST)}
     assert {k: t for k, t in typed.items() if t in (L.RANGE, L.RANGE_FROM_0)} == {
         "claims.positive_cfl": "range", "claims.von_neumann_cfl": "range", "claims.tvd_cfl": "range",
-        "claims[].lam": "nonnegative_range"}
+        "claims[].lam": "nonnegative_range", "claims.godunov_order_barrier.nu_range": "range"}
     assert {k: typed[k] for k in typed if k.startswith("claims.") and typed[k] not in (L.RANGE, L.RANGE_FROM_0)} == {
         "claims.monotone_cfl": "positive_number", "claims.entropy_stability.cfl": "positive_number",
         "claims.riemann.cfl": "positive_number", "claims.ssp.cfl": "nonnegative_number",
-        "claims.ssp_class.c": "positive_number", "claims.tvd_limiter_class.nu_max": "positive_number"}
+        "claims.ssp_class.c": "positive_number", "claims.tvd_limiter_class.nu_max": "positive_number",
+        "claims.tvd_limiter_class_exists.nu_max": "positive_number", "claims.ssp_class_preserves_exists.c": "positive_number"}
     assert set(L.GIVEN_TYPES) <= set(typed)
     # the table of the CFL keys of the scheme document (its section 3.1, when the document has it): every key of
     # the table whose type is a range or a number has a type here
@@ -1456,14 +1462,20 @@ def test_the_types_of_the_bound_keys():
 
 
 LISTS_THAT_MAY_BE_EMPTY = ("claims.stated_identity.domain", "claims.ssp_class.families", "claims.ssp_class.conditions",
-                           "claims.tvd_monotone_class.conditions", "claims.tvd_limiter_class.pieces")
+                           "claims.tvd_monotone_class.conditions", "claims.tvd_limiter_class.pieces",
+                           # the keys of the class kinds of the pin amendment of v4 (2026-12-01)
+                           "claims.local_max_principle_monotone_class.conditions",
+                           "claims.tvd_monotone_class_exists.conditions",
+                           "claims.local_max_principle_monotone_class_exists.conditions",
+                           "claims.tvd_limiter_class_exists.pieces", "claims.ssp_class_preserves_exists.families",
+                           "claims.ssp_class_preserves_exists.conditions")
 
 
 def test_every_list_key_has_a_type_and_the_generators_table_is_its_source():
     """A list key is a key whose Type cell says `list` and that is no range. Each is `nonempty_list` or `list`;
     no Type cell says `non-empty list` today, so every one comes from LIST_TYPES, with a reason."""
     lists = {k: t for k, t in K["types"].items() if t in (L.LIST, L.NONEMPTY_LIST)}
-    assert lists == {k: v[0] for k, v in L.LIST_TYPES.items()} and len(lists) == 21
+    assert lists == {k: v[0] for k, v in L.LIST_TYPES.items()} and len(lists) == 27
     assert tuple(k for k, t in lists.items() if t == L.LIST) == LISTS_THAT_MAY_BE_EMPTY
     assert all(isinstance(why, str) and why for _, why in L.LIST_TYPES.values())
     assert K["types"]["claims[].lam"] == L.RANGE_FROM_0 and "claims[].lam" not in L.LIST_TYPES      # a range wins
@@ -1507,8 +1519,9 @@ def test_an_empty_list_is_refused_at_a_key_that_takes_a_non_empty_list_and_at_no
     assert len(errs) == 1 and "a key of another kind (cell_average_max_principle)" in errs[0]
 
 
-def _pin_tree(tmp_path) -> Path:
-    archive = subprocess.run(["git", "archive", PIN, "physverify"], cwd=ROOT, capture_output=True, check=True).stdout
+def _pin_tree(tmp_path, commit: str = V4_CHECKER) -> Path:
+    """physverify/ of the checker the key file is for: since the pin amendment of v4, the v4 pin's checker."""
+    archive = subprocess.run(["git", "archive", commit, "physverify"], cwd=ROOT, capture_output=True, check=True).stdout
     subprocess.run(["tar", "-x", "-C", str(tmp_path)], input=archive, check=True)
     return tmp_path
 
@@ -1638,12 +1651,14 @@ def test_an_unknown_sub_key_and_an_unknown_top_level_field():
 
 @pytest.mark.parametrize("key", RANGE_KEYS)
 def test_a_range_with_lo_above_hi_is_refused_for_every_range_key_and_lo_equal_hi_is_not(key):
-    kind = next(k for k, v in K["kinds"].items() if key in v["ranges"] and len(v["keys"]) in (1, 8))
+    # `godunov_order_barrier` (two keys, both optional) since the pin amendment of v4
+    kind = next(k for k, v in K["kinds"].items() if key in v["ranges"] and len(v["keys"]) in (1, 2, 8))
 
     def body(value):
         if key.startswith("claims[]."):
             return {**STEP, "claims": [{"claim": kind, "lam": value}]}
-        return {"claims": {key.removeprefix("claims."): value}}
+        block, _, sub = key.removeprefix("claims.").partition(".")
+        return {"claims": {block: {sub: value} if sub else value}}
     for ok in (["0", "1"], ["1/2", "1/2"], [0, 0], ["0.5", 1], ["1e-6", "1/10"]):
         assert kerr(body(ok), kind) == [], ok
     for lo, hi in (("1", "0"), ("1/2", "1/3"), (1, 0.5), ("0.11", "1/10")):
@@ -1864,7 +1879,7 @@ def test_pin_files(d, name, tag):
     assert all(str(Path(pin[k]).parent) == later for k in ("view", "void", "results", "accept", "carry_rule", "spec_keys"))
     assert pin["void"] == f"{later}/void" and pin["carry_rule"] == f"{later}/carry_rule.json"
     assert pin["spec_keys"] == f"{later}/spec_keys.json" and (ROOT / pin["spec_keys"]).is_file()
-    assert (pin["set"], pin["checker_commit"], pin["primary"]) == (tag, PIN, "r1")
+    assert (pin["set"], pin["checker_commit"], pin["primary"]) == (tag, PIN if tag == "v3" else V4_CHECKER, "r1")
     assert pin["readers"] == {r: f"{later}/readings_{tag}_{r}.json" for r in ("r1", "r2")}
     assert pin["view"] == f"{later}/view_{tag}.jsonl" and pin["reader_brief"] == f"{later}/reader_brief_{tag}.md"
     assert pin.get("after_record") == (f"{later}/RESULTS_v3.md" if tag == "v4" else None)
@@ -1901,18 +1916,25 @@ def test_a_follow_up_line_of_the_protocol_section_records_a_hash(tmp_path):
 
 
 @needs_pin
-def test_lean_key_at_the_pin_is_the_stores_key():
+@pytest.mark.parametrize("name, commit, digest", [("REREAD_PIN.md", PIN, "b89134dffe34"),
+                                                  ("V4_PIN.md", V4_CHECKER, "0770f12f172c")])
+def test_lean_key_at_the_pin_is_the_stores_key(name, commit, digest):
+    """The store a pin names, read from the pin's own tree, has the key `lean_key(pin)`. v4: since the amendment of
+    2026-12-01 the checker is the commit of main with the store of the real Lean run of the class kinds."""
     ML = _load("measure_lean_for_later", ROOT / "papers/scheme-claims/measure_lean.py")
-    pin, same = L.load_pin(BENCH / "later_readings" / "V4_PIN.md"), ("checker_commit", "lean_toolchain", "mathlib_rev", "lean_store",
-                                                   "lean_store_key", "lean_store_carried")
-    assert [pin[k] for k in same] == [L.load_pin(BENCH / "later_readings" / "REREAD_PIN.md")[k] for k in same]
-    store = json.loads(subprocess.run(["git", "show", f"{PIN}:{pin['lean_store']}"], cwd=ROOT, check=True,
+    pin = L.load_pin(BENCH / "later_readings" / name)
+    assert (pin["checker_commit"], pin["lean_store_key"]) == (commit, digest)
+    assert pin["lean_store"] == f"papers/scheme-claims/lean_measured_key_{digest}.json"
+    if subprocess.run(["git", "cat-file", "-e", commit + "^{commit}"], cwd=ROOT, capture_output=True).returncode:
+        pytest.skip(f"commit {commit} is not in this checkout (shallow clone)")
+    store = json.loads(subprocess.run(["git", "show", f"{commit}:{pin['lean_store']}"], cwd=ROOT, check=True,
                                       capture_output=True, text=True).stdout)
-    key = ML.lean_key(PIN)
+    key = ML.lean_key(commit)
     assert key == store["key"]
     assert ML.key_digest(key) == pin["lean_store_key"]
     assert (key["lean_toolchain"], key["mathlib_rev"]) == (pin["lean_toolchain"], pin["mathlib_rev"])
-    subprocess.run(["git", "merge-base", "--is-ancestor", PIN, "HEAD"], cwd=ROOT, check=True)
+    assert ("carried" in store) == bool(pin["lean_store_carried"])
+    subprocess.run(["git", "merge-base", "--is-ancestor", commit, "HEAD"], cwd=ROOT, check=True)
 
 
 def test_the_items_of_set_4_have_the_hash_of_the_protocol_section():
