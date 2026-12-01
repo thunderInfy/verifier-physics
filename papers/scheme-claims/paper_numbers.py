@@ -1974,7 +1974,8 @@ def outside_v4_result() -> dict:
         lean = {e["lean"] for g in v["groups"].values() for k, e in g.items() if not k.startswith("_")}
         out[f"{r}: Lean labels"] = ", ".join(sorted(lean))
         n = int(out[f"{r}: run"])
-        out[f"{r}: rule of three, %"] = str(round(300 / n))           # 95% upper bound with 0 wrong in n: about 3/n
+        # 95% upper bound with 0 wrong in n: about 3/n; above 100% (n < 3) it says nothing, and is not printed
+        out[f"{r}: rule of three, %"] = str(round(300 / n)) if n >= 3 else "no information"
     # the coverage bins: each reader's claims without a kind, both binners, percent of those claims
     m = re.search(r"exactly the claims of .* whose layer-B entry has no kind \(r1: (\d+), r2: (\d+)\)", cov)
     assert m.groups() == (out["r1: without a kind"], out["r2: without a kind"]), m.groups()
@@ -4031,7 +4032,7 @@ NUMBERS = {
         ("miss.existential", "miss existential"), ("miss.norow", "miss no row"), ("K", "K range"),
         ("X", "X range"), ("F", "F range"), ("L", "L range"), ("K.n", "K count range"),
         ("K.direction", "K direction range"), ("K.norow", "K no_row range"))},
-    **{f"v4.{r}.bound": ("outside_v4_result", f"{r}: rule of three, %", "{}\\%") for r in ("r1", "r2")},
+    "v4.r1.bound": ("outside_v4_result", "r1: rule of three, %", "{}\\%"),
     **{f"v4.{r}.{b}.{k}": ("outside_v4_result", f"{r} {b}: {v}") for r in ("r1", "r2") for b in ("b1", "b2")
        for k, v in (("K", "K"), ("X", "X"), ("F", "F"), ("Fq", "F?"), ("L", "L without F?"))},
     **{f"v4.bins.{k}": ("outside_v4_result", f"bins: {v}") for k, v in (

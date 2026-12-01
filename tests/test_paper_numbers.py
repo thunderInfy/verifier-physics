@@ -545,12 +545,13 @@ def test_v4_special_cases_and_printed_rounding():
     interval of width about 2.7e-20 at 1.508180, |C - 1.508| about 1.8e-4 <= 5e-4 at both ends: the label
     printed_rounding, the REFUTED unchanged (RESULTS_v4_LABELS.md, generated before, labels 0 of 4). r2's two wrong
     fields are one claim whose spec drops the second operator, its data slot marked incomparable by the writer. The
-    bound sentence: 0 wrong in n claims run gives a 95% upper bound of about 3/n, 50% for r1 (n = 6) and above 100%
-    for r2 (n = 2)."""
+    bound sentence: 0 wrong in n claims run gives a 95% upper bound of about 3/n, 50% for r1 (n = 6); for r2 (n = 2)
+    it would be above 100%, so the page prints no bound, only "no information" (no key v4.r2.bound). r2's REFUTED
+    class claim has its witness in WITNESS_v4_r2_abs_ratio.md, checked there with Fractions alone."""
     r = _out("outside_v4_result")
     assert (r["r1: special"], r["r1: special match"], r["r1: special wrong"]) == ("5", "4", "1")
     assert (r["r2: special"], r["r2: special match"], r["r2: special wrong"]) == ("4", "2", "2")
-    assert (r["r1: run"], r["r2: run"], r["r1: rule of three, %"], r["r2: rule of three, %"]) == ("6", "2", "50", "150")
+    assert (r["r1: run"], r["r2: run"], r["r1: rule of three, %"], r["r2: rule of three, %"]) == ("6", "2", "50", "no information")
     assert r["r1: Lean labels"] == r["r2: Lean labels"] == "Python-only"
     assert (r["rounding: C"], r["rounding: width"], r["rounding: difference"], r["rounding: bound"]) == (
         "1.508180", "2.7e-20", "1.8e-04", "5e-04")
@@ -570,14 +571,22 @@ def test_v4_special_cases_and_printed_rounding():
                  "the preregistered rule labels the row printed rounding; the \\R{} is kept as recorded.",
                  "a misformalization of precision, not a checker fault or an error of the source.",
                  "The relation slots stopped a misformalization.",
-                 "the 95\\% upper bound on the error rate is about $3/n$: \\rn{v4.r1.bound} and \\rn{v4.r2.bound} (no "
-                 "information).",
+                 "the 95\\% upper bound on the error rate is about $3/n$, \\rn{v4.r1.bound} for the primary reader; for "
+                 "the second reader, $n$ = \\rn{v4.r2.run}: no information.",
+                 "\\R, with an exhibited counterexample checked independently; the counterexample uses a negative "
+                 "coefficient on the same operator, which the source handles with a downwind operator the spec does "
+                 "not model",
                  "The \\V{} verdicts are no evidence of soundness."):
         assert said in confirm, said
     app = _app_v4()
     assert "committed to main (commit \\code{78574f4}) before the value was computed" in app
     assert "the bound was chosen after that note" in app
     assert "a fault of our scoring code, not of the checker" in app
+    assert "\\rn{v4.r2.bound}" not in _body() + app and "v4.r2.bound" not in _paper_numbers().NUMBERS
+    assert "fixed on main after the pin (commit \\code{344e331}); the set-4 records keep the" in app
+    w = (ROOT / "benchmark" / "later_readings" / "WITNESS_v4_r2_abs_ratio.md").read_text()
+    assert "REFUTED by hand: True" in w and "The independent check agrees with the pin's witness." in w
+    assert _git("log", "-1", "--format=%s", "344e331").stdout.startswith("run_later: each verdict entry carries")
 
 
 def test_not_refuted_is_a_passed_necessary_check_or_an_empirical_pass():

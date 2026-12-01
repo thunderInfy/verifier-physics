@@ -732,9 +732,13 @@ of the last printed digit, so the preregistered rule labels the row printed roun
 is kept as recorded. An exact checker refuted a true statement read too literally: a misformalization of precision, not a
 checker fault or an error of the source. The second reader's two wrong fields are one claim: its class spec admits
 negative coefficients but drops the sentence's second operator $\tilde L$; the writer marked the data slot
-incomparable, so nothing passes to the sentence. The relation slots stopped a misformalization. No verdict on the
-\rn{v4.r1.run} and \rn{v4.r2.run} claims run is known wrong, but the 95\% upper bound on the error rate is about
-$3/n$: \rn{v4.r1.bound} and \rn{v4.r2.bound} (no information). The \V{} verdicts are no evidence of
+incomparable, so nothing passes to the sentence. The relation slots stopped a misformalization. Its verdict is
+\R, with an exhibited counterexample checked independently; the counterexample uses a negative coefficient on
+the same operator, which the source handles with a downwind operator the spec does not model
+(\code{WITNESS\_v4\_r2\_abs\_ratio.md}). No verdict on the \rn{v4.r1.run} and \rn{v4.r2.run} claims run is known
+wrong: the second reader's \R{} is confirmed independently, the primary reader's rests on the pinned routine's
+exact enclosure of $C$. But the 95\% upper bound on the error rate is about $3/n$, \rn{v4.r1.bound} for the
+primary reader; for the second reader, $n$ = \rn{v4.r2.run}: no information. The \V{} verdicts are no evidence of
 soundness.\repro{tests/test_paper_numbers.py::test_v4_special_cases_and_printed_rounding}
 
 \paragraph{Outside set 3, re-read.} Two fresh readers re-read it under the frozen policy, which is secondary since
@@ -2493,9 +2497,14 @@ counts neither as an error of the source nor as a checker fault. Exposure: befor
 one spec writer's note that a printed coefficient it stated with ``='' might differ from the computed value below
 the printed precision, and the bound was chosen after that note; the line records this. Of the
 \rn{v4.round.rows} rows that state ``='' against a printed decimal, one is not \V, and
-its verdict file held no computed value: the runner's group assembly keeps the verdict and drops the check's
+its verdict file held no computed value: the runner at the v4 pin kept the verdict and dropped the check's
 witness (a fault of our scoring code, not of the checker; it is a row of \code{docs/FAULTS.md},
-Appendix~\ref{app:trust}). A further line, committed to main (commit \code{78574f4}) before the value was
+Appendix~\ref{app:trust}). It was fixed on main after the pin (commit \code{344e331}); the set-4 records keep the
+fault. It hit every scheme kind, since the judge step blanked the detail of every verdict except
+\textsf{MALFORMED} and \textsf{INCONSISTENT}; set 4 exposed it only for the two SSP kinds, and reconstruction
+witnesses are a separate, open gap. The one other \R{} of set 4, the second reader's class claim, now has its
+witness on record: a counterexample from the pinned check, confirmed by a separate exact-fraction computation
+(\code{WITNESS\_v4\_r2\_abs\_ratio.md}); the record is not rescored. A further line, committed to main (commit \code{78574f4}) before the value was
 computed, said how to read it: call the pinned routine on the spec exactly as committed and require the bound at both ends
 of the enclosure it returns. That gives $C$ in an interval of width \rn{v4.round.width} about \rn{v4.round.C},
 and $C$ differs from \rn{v4.round.printed} by about \rn{v4.round.diff}, at most \rn{v4.round.bound}, at both ends
@@ -2901,8 +2910,11 @@ checker gives no verdict at all (no answer within the sweep's limit of 10 s, or 
 \rn{faults.lost} are refutations the checker lost, fixed: it answered \U{} where a refuting point existed, because
 its witness search started where a denominator of the spec vanishes. And \rn{faults.harness} rows are faults of our own test and scoring code, not of the checker: the sentence of the differential
 test for \code{entropy\_stable\_tadmor} puts the conditions of the entropy pair in its conclusion, and the scorer of
-the later readings records the \R{} and \V{} verdicts of \code{ssp\_coefficient} and
-\code{ssp\_class\_preserves} without the check's detail or witness (no verdict changes).\repro{tests/test_paper_numbers.py::test_the_faults_the_paper_counts_are_rows_of_faults_md}
+the later readings at the v4 pin recorded the \R{} and \V{} verdicts of \code{ssp\_coefficient} and
+\code{ssp\_class\_preserves} without the check's detail or witness (no verdict changes; fixed on main after the
+pin, commit \code{344e331}; the set-4 records keep the fault). The judge step it calls blanked the detail, and so
+the witness, of every verdict except \textsf{MALFORMED} and \textsf{INCONSISTENT}, so the fault hit every scheme
+kind; set 4 exposed it only for the two SSP kinds. Reconstruction witnesses are a separate, open gap.\repro{tests/test_paper_numbers.py::test_the_faults_the_paper_counts_are_rows_of_faults_md}
 
 \paragraph{Fault 1: the family and the fixes.} What was checked for ``no reported verdict changes'': of the
 \rn{fault.specs} spec files behind the paper's verdicts, none divides by an identically zero expression
