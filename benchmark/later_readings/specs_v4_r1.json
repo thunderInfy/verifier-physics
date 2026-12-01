@@ -1,0 +1,381 @@
+{
+ "reader": "r1",
+ "readings_sha256": "446763a54ff4b910b497d6173d933a468b03276307e7a51b525d396f93bfe494",
+ "entries": [
+  {
+   "id": "spiteri_ruuth_2002_ssp:04",
+   "claim": 0,
+   "kind": "ssp_class_preserves",
+   "spec": "shu-osher-3stage-c1-class",
+   "cfl_with_hypotheses": "universal_range",
+   "notes": [
+    "cfl_chosen_by_writer"
+   ],
+   "relations": {
+    "alone": {
+     "scheme": "narrowed",
+     "cfl": "narrowed",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "range",
+     "text": "The sentence is about every s-stage method (3) with beta_ik >= 0 at its own c = min alpha_ik/beta_ik; the spec fixes s = 3 and the number c = 1 (the subclass with beta_ik <= alpha_ik) and states the property for every dt in [0, dt_FE], which for each member lies inside the sentence's dt <= c dt_FE."
+    },
+    "with_hypotheses": {
+     "scheme": "narrowed",
+     "cfl": "narrowed",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "range",
+     "text": "The hypotheses repeat alpha_ik >= 0, row sums 1, beta_ik >= 0 and the printed bound dt <= c dt_FE; the spec is still one subclass (s = 3, c = 1) with the range dt <= dt_FE, inside each member's own bound."
+    }
+   }
+  },
+  {
+   "id": "spiteri_ruuth_2002_ssp:05",
+   "claim": 0,
+   "kind": "ssp_class_preserves",
+   "spec": "shu-osher-3stage-c1-class",
+   "cfl_with_hypotheses": "universal_range",
+   "notes": [
+    "cfl_chosen_by_writer"
+   ],
+   "relations": {
+    "alone": {
+     "scheme": "narrowed",
+     "cfl": "narrowed",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "range",
+     "text": "The sentence covers every method (3), negative beta_ik allowed (with the backward operator L~); the spec keeps only 3-stage methods with 0 <= beta_ik <= alpha_ik (c = 1), where L~ is never used, and every dt in [0, dt_FE], inside the sentence's dt <= c dt_FE."
+    },
+    "with_hypotheses": {
+     "scheme": "narrowed",
+     "cfl": "narrowed",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "range",
+     "text": "The hypotheses add the stability of forward Euler with L and of backward-in-time Euler with L~ under dt <= dt_FE; the spec is the same subclass and range, a part of the sentence's set of methods and steps."
+    }
+   }
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:06",
+   "claim": 0,
+   "kind": "cell_average_max_principle",
+   "reason": "outside-documented-fragment"
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:03",
+   "claim": 1,
+   "kind": "ssp_coefficient",
+   "spec": "ssp22-printed-coefficient",
+   "cfl_with_hypotheses": "universal_range",
+   "relations": {
+    "alone": {
+     "scheme": "same",
+     "cfl": "same",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "none",
+     "text": "The spec writes SSP(2,2) with the coefficients printed in the scheme field and states its SSP coefficient = 1, the value the sentence gives; neither side has a CFL number, a parameter or data."
+    },
+    "with_hypotheses": {
+     "scheme": "same",
+     "cfl": "incomparable",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "none",
+     "text": "Read with the hypotheses the item prints the bound dt <= alpha dt_FE, a range of steps; the spec states only the number C = 1 for SSP(2,2) and has nothing in the cfl slot, so that slot is incomparable; the other slots are as alone."
+    }
+   }
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:03",
+   "claim": 2,
+   "kind": "ssp_coefficient",
+   "spec": "ssp33-printed-coefficient",
+   "cfl_with_hypotheses": "universal_range",
+   "relations": {
+    "alone": {
+     "scheme": "same",
+     "cfl": "same",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "none",
+     "text": "The spec writes SSP(3,3) with the coefficients printed in the scheme field and states its SSP coefficient = 1, the value the sentence gives; neither side has a CFL number, a parameter or data."
+    },
+    "with_hypotheses": {
+     "scheme": "same",
+     "cfl": "incomparable",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "none",
+     "text": "Read with the hypotheses the item prints the bound dt <= alpha dt_FE, a range of steps; the spec states only the number C = 1 for SSP(3,3) and has nothing in the cfl slot, so that slot is incomparable; the other slots are as alone."
+    }
+   }
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:03",
+   "claim": 3,
+   "kind": "ssp_coefficient",
+   "spec": "ssp43-printed-coefficient",
+   "cfl_with_hypotheses": "universal_range",
+   "relations": {
+    "alone": {
+     "scheme": "same",
+     "cfl": "same",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "none",
+     "text": "The spec writes the 4-stage third-order method with the coefficients printed in the scheme field and states its SSP coefficient = 2, the value the sentence gives; neither side has a CFL number, a parameter or data."
+    },
+    "with_hypotheses": {
+     "scheme": "same",
+     "cfl": "incomparable",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "none",
+     "text": "Read with the hypotheses the item prints the bound dt <= alpha dt_FE, a range of steps; the spec states only the number C = 2 for the 4-stage third-order method and has nothing in the cfl slot, so that slot is incomparable; the other slots are as alone."
+    }
+   }
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:03",
+   "claim": 4,
+   "kind": "ssp_coefficient",
+   "spec": "ssp54-printed-coefficient",
+   "cfl_with_hypotheses": "universal_range",
+   "relations": {
+    "alone": {
+     "scheme": "same",
+     "cfl": "same",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "none",
+     "text": "The spec writes the 5-stage fourth-order method with the coefficients printed in the scheme field and states its SSP coefficient = 1.508, the value the sentence gives; neither side has a CFL number, a parameter or data."
+    },
+    "with_hypotheses": {
+     "scheme": "same",
+     "cfl": "incomparable",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "none",
+     "text": "Read with the hypotheses the item prints the bound dt <= alpha dt_FE, a range of steps; the spec states only the number C = 1.508 for the 5-stage fourth-order method and has nothing in the cfl slot, so that slot is incomparable; the other slots are as alone."
+    }
+   }
+  }
+ ],
+ "specs": {
+  "shu-osher-3stage-c1-class": {
+   "name": "every explicit 3-stage Shu-Osher Runge-Kutta method with alpha_ik >= 0, beta_ik >= 0, rows of alpha summing to 1 and beta_ik <= alpha_ik (c = 1) keeps what forward Euler keeps, for dt <= dt_FE",
+   "claims": {
+    "ssp_class": {
+     "stages": 3,
+     "c": "1",
+     "families": [
+      "alpha_nonneg",
+      "beta_nonneg",
+      "alpha_row_sums_1",
+      "ratio_c"
+     ]
+    }
+   }
+  },
+  "ssp22-printed-coefficient": {
+   "name": "SSP(2,2) as printed: C = 1",
+   "claims": {
+    "ssp_coefficient": {
+     "method": {
+      "shu_osher": {
+       "alpha": [
+        [
+         "1"
+        ],
+        [
+         "1/2",
+         "1/2"
+        ]
+       ],
+       "beta": [
+        [
+         "1"
+        ],
+        [
+         "0",
+         "1/2"
+        ]
+       ]
+      }
+     },
+     "relation": "=",
+     "value": "1"
+    }
+   }
+  },
+  "ssp33-printed-coefficient": {
+   "name": "SSP(3,3) as printed: C = 1",
+   "claims": {
+    "ssp_coefficient": {
+     "method": {
+      "shu_osher": {
+       "alpha": [
+        [
+         "1"
+        ],
+        [
+         "3/4",
+         "1/4"
+        ],
+        [
+         "1/3",
+         "0",
+         "2/3"
+        ]
+       ],
+       "beta": [
+        [
+         "1"
+        ],
+        [
+         "0",
+         "1/4"
+        ],
+        [
+         "0",
+         "0",
+         "2/3"
+        ]
+       ]
+      }
+     },
+     "relation": "=",
+     "value": "1"
+    }
+   }
+  },
+  "ssp43-printed-coefficient": {
+   "name": "the printed 4-stage third-order SSP method: C = 2",
+   "claims": {
+    "ssp_coefficient": {
+     "method": {
+      "shu_osher": {
+       "alpha": [
+        [
+         "1"
+        ],
+        [
+         "0",
+         "1"
+        ],
+        [
+         "2/3",
+         "0",
+         "1/3"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "1"
+        ]
+       ],
+       "beta": [
+        [
+         "1/2"
+        ],
+        [
+         "0",
+         "1/2"
+        ],
+        [
+         "0",
+         "0",
+         "1/6"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "1/2"
+        ]
+       ]
+      }
+     },
+     "relation": "=",
+     "value": "2"
+    }
+   }
+  },
+  "ssp54-printed-coefficient": {
+   "name": "the printed 5-stage fourth-order SSP method (coefficients c_ij as printed): C = 1.508",
+   "claims": {
+    "ssp_coefficient": {
+     "method": {
+      "shu_osher": {
+       "alpha": [
+        [
+         "1"
+        ],
+        [
+         "0.444370493651235",
+         "0.555629506348765"
+        ],
+        [
+         "0.620101851488403",
+         "0",
+         "0.379898148511597"
+        ],
+        [
+         "0.178079954393132",
+         "0",
+         "0",
+         "0.821920045606868"
+        ],
+        [
+         "0",
+         "0",
+         "0.517231671970585",
+         "0.096059710526147",
+         "0.386708617503268"
+        ]
+       ],
+       "beta": [
+        [
+         "0.391752226571890"
+        ],
+        [
+         "0",
+         "0.368410593050371"
+        ],
+        [
+         "0",
+         "0",
+         "0.251891774271694"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0.544974750228521"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0.063692468666290",
+         "0.226007483236906"
+        ]
+       ]
+      }
+     },
+     "relation": "=",
+     "value": "1.508"
+    }
+   }
+  }
+ },
+ "document_gaps": [
+  "docs/spec-format.md 3.2 lists the family \"abs_ratio_c\" (c abs(beta_ik) <= alpha_ik) for claims.ssp_class, but neither it nor claim-kinds.md says what a negative beta_ik means in ssp_class_preserves: whether F(u_k) is then replaced by an operator whose backward-in-time Euler step keeps the set, or is kept as F. A class with negative betas therefore has no documented reading.",
+  "docs/reconstruction-spec-format.md (1.2, section 5) spells a cell-average step only in one space dimension with a linear update; claim-kinds.md states cell_average_max_principle without that restriction, and no document says how a two-dimensional (triangular) cell-average scheme, or a nonlinear monotone flux inside the update, is to be written."
+ ]
+}
