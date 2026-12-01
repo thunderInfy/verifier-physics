@@ -2291,7 +2291,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     t = _out("known_faults")
     text = pn.FAULTS_MD.read_text()
     table = [l for l in text.split("\n## ")[0].splitlines() if re.match(r"\| 2026-\d\d-\d\d \|", l)]
-    assert len(table) == len(pn.FAULT_ROWS) == int(t["rows"]) == 23
+    assert len(table) == len(pn.FAULT_ROWS) == int(t["rows"]) == 24
     assert all(l.split("|")[2].strip().startswith(start) and l.split("|")[1].strip() == date
                for l, (date, start, _) in zip(table, pn.FAULT_ROWS))
     assert (t["told: scheme checks"], t["told: Lean path"], t["told: another tool"]) == ("3", "1", "1")
@@ -2304,7 +2304,12 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
         "The empty-set family"] and t["told: empty set"] == "3" and pn.ONE_FAULT == ("told: empty set",)
     assert (t["told"], t["told rows"]) == ("6", "8") and 3 + 1 + 1 + 1 == 6 and 3 + 1 + 1 + 3 == 8
     assert "not told yet" not in t and not [c for *_, c in pn.FAULT_ROWS if c == "not told yet"]
-    assert (t["other part"], t["not told and not a verdict"]) == ("3", "12") and 8 + 3 + 12 == 23
+    # the row of 2026-11-30 on the convexity that `selects_entropy_solution_semidiscrete` assumes and does not
+    # check is a fault of an assumption line (the verdict lists the assumption; no verdict of the paper has a
+    # non-convex flux): the 13th of the rows that are not told and not a wrong verdict
+    assert [c for _, start, c in pn.FAULT_ROWS if start.startswith("`selects_entropy_solution_semidiscrete` takes")] == [
+        "label or assumption line"]
+    assert (t["other part"], t["not told and not a verdict"]) == ("3", "13") and 8 + 3 + 13 == 24
     family = next(l for l in table if "The empty-set family" in l)
     assert "The two rows above are two inputs of it." in family                # one cause, by the row's own words
     real = pn.FAULTS_MD

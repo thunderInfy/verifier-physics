@@ -2947,6 +2947,7 @@ FAULT_ROWS = (
     ("2026-11-30", "The scheme checker does not refuse `claims.positive_cfl`", "told: empty set"),
     ("2026-11-30", "The cell-average checker took `reconstruction.hypotheses`", "told: empty set"),
     ("2026-11-30", "The empty-set family", "told: empty set"),
+    ("2026-11-30", "`selects_entropy_solution_semidiscrete` takes", "label or assumption line"),
 )
 
 
