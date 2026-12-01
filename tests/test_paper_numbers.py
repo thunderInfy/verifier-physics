@@ -159,7 +159,7 @@ def test_numbers_check_recomputes_when_an_input_changes(tmp_path):
     elsewhere = {"bench_counts", "bench_lean_labels", "outside_v4", "mutation", "zero_denominator_table", "iv_rounding",
                  "reading_policy", "reading_policy_round2", "quantifier_rule", "trust_size", "claim_families",
                  "judge_size", "replay_module", "empty_set_fault",      # the sweep's table and docs/FAULTS.md
-                 "differential",                                         # benchmark/differential only
+                 "differential", "differential_fix1",                    # benchmark/differential only
                  "set3_layer_b"}             # the two layer-B copies of set 3, reading_layer_b.py and the policy
     assert set(stale) == set(copy.READS) - elsewhere | copy.ALWAYS == set(ran)
     assert differ == {"heldout.pin": (_out("outside_heldout")["pin"], "0000000")}
@@ -171,10 +171,10 @@ def test_numbers_check_recomputes_when_an_input_changes(tmp_path):
 
 def test_lean_stores_are_named_explicitly():
     """The paper's Lean numbers read named stores, never "the latest": the pin (b2cafbe), the store on main
-    (named after its Lean key, lean_measured_key_b89134dffe34.json: the branch that carried it is rebased before
+    (named after its Lean key, lean_measured_key_b855749be605.json: the branch that carried it is rebased before
     the merge, so it is named after no commit) and the run that first accepted the pin's two failures (fee9d14).
     A newer lean_measured_*.json next to them does not move the paper. The store on main was not measured: it is
-    carried (measure_lean.py carry), in seven links, from the re-measurement at 991f974, whose theorem files the
+    carried (measure_lean.py carry), in eight links, from the re-measurement at 991f974, whose theorem files the
     checker still writes byte for byte; every record in it is that run's, none re-run. First link, to 1edb304:
     six check rows with the reworded exact label. Second link, to 06223a3 (after the division-by-zero fixes and
     the undecided trajectory findings, which change files of the Lean key): no verdict and no label differs.
@@ -191,38 +191,44 @@ def test_lean_stores_are_named_explicitly():
     REFUTED row is built; the command words added to the deny-list of lean_backend.py): no verdict and no label
     differs, and no proof text the planners write is refused. Seventh link, to the code that replays the
     amplification form of a stated identity and the steady non-entropy step (schemes/replay.py, identity.py,
-    checks.py; the detail line of von_neumann_small_cfl): no verdict and no label differs. The commit a link from
+    checks.py; the detail line of von_neumann_small_cfl): no verdict and no label differs. Eighth link, to the code of
+    the key-path batch (Tadmor's check on Q, ill-posed input as MALFORMED, witnesses off vanishing denominators,
+    the size bounds of limits.py, the partial-domain rule; in schemes/, tools/ and expr.py): the theorem files are
+    the same, and no verdict and no label of the carried specs differs. The commit a link from
     the fifth on records is the HEAD of the branch at the carry and is not pinned here (it does not survive the
     rebase of the merge gate); the link is pinned by the store it came from and by the key it leads to."""
     pn = _paper_numbers()
-    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_b89134dffe34.json"
+    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_b855749be605.json"
     assert pn.FIXED_STORE.name == "lean_measured_fee9d14.json" and pn.MAIN_MEASURED_STORE.name == "lean_measured_991f974.json"
-    main, sixth, last, prev, fourth, third, mid, run = (
+    main, seventh, sixth, last, prev, fourth, third, mid, run = (
         json.loads((PAPER / f"lean_measured_{c}.json").read_text())
-        for c in ("key_b89134dffe34", "key_43f046d327a6", "key_0f220de9407b", "15d6fee", "8b5d9ea", "06223a3", "1edb304",
-                  "991f974"))
+        for c in ("key_b855749be605", "key_b89134dffe34", "key_43f046d327a6", "key_0f220de9407b", "15d6fee", "8b5d9ea",
+                  "06223a3", "1edb304", "991f974"))
     c = main["carried"]
-    assert (c["from"], c["measured_store"], c["theorems_rerun"]) == ("lean_measured_key_43f046d327a6.json",
+    assert (c["from"], c["measured_store"], c["theorems_rerun"]) == ("lean_measured_key_b89134dffe34.json",
                                                                      "lean_measured_991f974.json", 0)
-    assert c["from_key"] == sixth["key"] and c["measured_commit"] == run["file_commit"] and "carried" not in run
+    assert c["from_key"] == seventh["key"] and c["measured_commit"] == run["file_commit"] and "carried" not in run
     assert [(x["from"], x["to_commit"][:7]) for x in c["chain"][:4]] == [("lean_measured_991f974.json", "1edb304"),
                                                                           ("lean_measured_1edb304.json", "06223a3"),
                                                                           ("lean_measured_06223a3.json", "8b5d9ea"),
                                                                           ("lean_measured_8b5d9ea.json", "15d6fee")]
-    assert len(c["chain"]) == 7 and c["chain"][4]["from"] == "lean_measured_15d6fee.json"
+    assert len(c["chain"]) == 8 and c["chain"][4]["from"] == "lean_measured_15d6fee.json"
+    assert c["chain"][7]["from"] == "lean_measured_key_b89134dffe34.json" and c["chain"][7]["from_key"] == seventh["key"]
+    assert c["chain"][6]["to_commit"] == seventh["commit"] and c["chain"][7]["to_commit"] == main["commit"]
+    assert c["chain"][:7] == seventh["carried"]["chain"] and main["key"] != seventh["key"]
     assert c["chain"][5]["from"] == "lean_measured_key_0f220de9407b.json" and c["chain"][5]["from_key"] == last["key"]
     assert c["chain"][6]["from"] == "lean_measured_key_43f046d327a6.json" and c["chain"][6]["from_key"] == sixth["key"]
     assert c["chain"][4]["to_commit"] == last["commit"] and c["chain"][5]["to_commit"] == sixth["commit"]
-    assert c["chain"][6]["to_commit"] == main["commit"] and main["key"] != sixth["key"] != last["key"] != prev["key"]
+    assert seventh["key"] != sixth["key"] != last["key"] != prev["key"]
     assert c["chain"][:6] == sixth["carried"]["chain"] and c["chain"][:5] == last["carried"]["chain"]
     assert c["chain"][:4] == prev["carried"]["chain"] and c["chain"][:3] == fourth["carried"]["chain"]
     assert c["chain"][:2] == third["carried"]["chain"]
     assert c["chain"][0] == mid["carried"]["chain"][0] and c["chain"][0]["from_key"] == run["key"]
     assert main["theorems"] == run["theorems"] and main["measured"] == run["measured"] and main["registry"] == run["registry"]
     assert (c["theorems_carried"], c["theorems_dropped"], c["claims_changed"], c["checks_changed"]) == (686, 0, [], [])
-    assert all(_measure_lean().verdict_changes(old, main) == [] for old in (sixth, last, prev, fourth, third, mid, run))
+    assert all(_measure_lean().verdict_changes(old, main) == [] for old in (seventh, sixth, last, prev, fourth, third, mid, run))
     assert all((old["carried"]["claims_changed"], old["carried"]["checks_changed"]) == ([], [])
-               for old in (sixth, last, prev, fourth, third))
+               for old in (seventh, sixth, last, prev, fourth, third))
     # the only labels that differ from the run's: six check rows whose exact-Python label was reworded (first link)
     assert [(x["count"], x["only_exact_label_reworded"]) for x in mid["carried"]["checks_changed"]] == [(6, True)]
     assert _measure_lean().PAPER_STORE == pn.PAPER_STORE
@@ -884,7 +890,7 @@ def test_lean_status_vocabulary():
     assert (out["main: reconstruction specs"], out["main: reconstruction theorems"]) == ("8", "84")
     assert out["main: reconstruction accepted"] == out["main: reconstruction theorems"]
     assert (out["main: reconstruction order claims labelled"], out["main: reconstruction order claims decided"]) == ("69", "70")
-    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_b89134dffe34.json", "fee9d14")
+    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_b855749be605.json", "fee9d14")
     assert "main: file commit" not in out          # named after its key: no commit of a branch is printed
     assert (out["main: measured commit"], out["main: carried from"]) == ("991f974", "991f974")
     assert out["main: theorems re-run since the measured commit"] == "0"
@@ -1185,7 +1191,8 @@ def test_main_body_keeps_what_a_cut_may_not_remove():
 
 
 RULE_SENTENCE = ("The checker now returns \\V{} for a claim only if the formula has a value at every state the claim "
-                 "quantifies over; where it does not, the verdict is \\U, and the narrower statement that holds on the "
+                 "quantifies over; where it does not, the verdict is \\textsf{MALFORMED}, with a state where the formula "
+                 "has no value as the witness (\\U{} if no such state is found), and the narrower statement that holds on the "
                  "states where the formula is defined is reported as a finding, never as the verdict.")
 STEP_RANGE_SENTENCE = ("For claims over a range of the CFL number the printed range can include values that need "
                        "$\\Delta t/\\Delta x \\le 0$, where there is no scheme and some specs are undefined; the verdict "
@@ -1223,11 +1230,12 @@ def test_related_fault_is_described_as_the_checker_answers_now():
                                       "stated is not decided")
     assert (t[old + "named claims"], t[old + "claims VERIFIED (exact)"]) == ("8", "7 of 8")
     assert t[old + f"VERIFIED (exact) claims that print '{pn.PARTIAL_LINE}'"] == "0 of 7"
-    assert (t[new + "named claims"], t[new + "claims VERIFIED"], t[new + "claims UNKNOWN"]) == ("8", "0", "8")
+    assert (t[new + "named claims"], t[new + "claims VERIFIED"], t[new + "claims UNKNOWN"]) == ("8", "0", "0")
+    assert t[new + "claims MALFORMED"] == "8"                         # the partial-domain rule of 2026-12-01
     assert (t[new + "claims VERIFIED (exact)"], t[new + "exact rows VERIFIED"]) == ("0 of 8", "0")
     assert t[new + f"VERIFIED (exact) claims that print '{pn.PARTIAL_LINE}'"] == "0 of 0"
-    assert t[new + f"claims that say '{pn.PARTIAL_NOT_DECIDED}' and what holds '{pn.PARTIAL_WHERE}'"] == "7"
-    assert t[new + "other verdicts"].count("UNKNOWN") == 8
+    assert t[new + f"claims that say '{pn.PARTIAL_NOT_DECIDED}' and what holds '{pn.PARTIAL_WHERE}'"] == "0"
+    assert t[new + "other verdicts"].count("MALFORMED") == 8
     assert t[new + "grid-study rows"].startswith("UNKNOWN (the scheme is undefined at a state the study reaches")
     assert pn.NUMBERS["partial.example.claims"] == ("partial_denominator", new + "named claims")
 
@@ -1273,11 +1281,12 @@ def test_related_fault_is_described_as_the_checker_answers_now():
         "Then came the rule of Section~\\ref{sec:trust}. As implemented: a check that is a statement about every "
         "state, all data or every member of a class does not answer \\V{} on a spec that writes a denominator in a "
         "state variable",
-        "All \\rn{partial.example.claims} named claims of the example now answer \\U.",
+        "All \\rn{partial.example.claims} named claims of the example now answer \\textsf{MALFORMED}, with the "
+        "witness $u_L = 0$.",
         "The line may still restrict a parameter or a declared domain, not the claim's own quantifier.",
         "Not a state, for this rule:",
-        "The rule works per spec: a state denominator makes every for-all row of the spec \\U, also rows that never "
-        "read it.",
+        "The rule works per spec: a state denominator makes every for-all row of the spec \\textsf{MALFORMED} (or "
+        "\\U), also rows that never read it.",
         "A stated identity keeps \\V{} with the line, because that claim kind is read as ``where every denominator is "
         "non-zero''.",
         STEP_RANGE_SENTENCE,
@@ -1400,7 +1409,7 @@ def test_trust_size_keys_are_the_total_row_of_trust_md():
     assert row in text.split("\n## Size\n")[1].split("\n## ")[0]
     assert int(out["lines trusted"]) + int(out["lines untrusted"]) == int(out["lines"]) == int(out["lines the document states"])
     assert out["trusted percent"] == out["percent the document states"]
-    assert [pn._value(f"trust.size.{k}", out) for k in ("percent", "trusted", "lines")] == ["71", "9\\,895", "14\\,017"]
+    assert [pn._value(f"trust.size.{k}", out) for k in ("percent", "trusted", "lines")] == ["71", "10\\,247", "14\\,477"]
     body = " ".join(_tex_sources()["main.tex"].split())
     assert ("\\rn{trust.size.percent}\\% of the package (\\rn{trust.size.trusted} of \\rn{trust.size.lines} lines) is "
             "trusted by the count in \\code{docs/TRUST.md}.") in body[:body.index("\\appendix")]
@@ -2070,12 +2079,12 @@ def test_the_judge_of_scheme_claims_is_sized_and_was_in_the_mutation_run():
     row keeps "unit tests only; not in the mutation run"."""
     pn = _paper_numbers()
     t = _out("judge_size")
-    assert (t["functions"], t["lines"], t["TRUST.md marks the row"]) == ("11", "75", "T")
+    assert (t["functions"], t["lines"], t["TRUST.md marks the row"]) == ("11", "86", "T")
     assert t["names"].split(", ")[-2:] == ["judge_one", "judge"]
     src = (ROOT / pn.JUDGE_FILE).read_text()
     assert all(re.search(rf"^def {n}\(", src, re.M) for n in t["names"].split(", "))
     counted = pn._code_lines(ROOT / pn.JUDGE_FILE)
-    assert sum(counted[n] for n in t["names"].split(", ")) == 75
+    assert sum(counted[n] for n in t["names"].split(", ")) == 86
     blank_or_comment = sum(1 for line in src.splitlines() if not line.strip() or line.strip().startswith("#"))
     assert sum(counted.values()) <= len(src.splitlines()) - blank_or_comment
     sample = json.loads((ROOT / "benchmark/mutation/sample.json").read_text())
@@ -2313,7 +2322,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     t = _out("known_faults")
     text = pn.FAULTS_MD.read_text()
     table = [l for l in text.split("\n## ")[0].splitlines() if re.match(r"\| 2026-\d\d-\d\d \|", l)]
-    assert len(table) == len(pn.FAULT_ROWS) == int(t["rows"]) == 27
+    assert len(table) == len(pn.FAULT_ROWS) == int(t["rows"]) == 30
     assert all(l.split("|")[2].strip().startswith(start) and l.split("|")[1].strip() == date
                for l, (date, start, _) in zip(table, pn.FAULT_ROWS))
     assert (t["told: scheme checks"], t["told: Lean path"], t["told: another tool"]) == ("3", "1", "1")
@@ -2346,7 +2355,10 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     harness = next(l for l in table if "Our test harness, not the checker" in l)
     for said in ("9 of those 20", "Example `g465`", "PREREG_FULL.md` (line 114)", "recorded, not fixed"):
         assert said in harness, said
-    assert 8 + 3 + 13 + 2 + 1 == 27                                                  # the classes sum to the rows
+    assert [start for _, start, c in pn.FAULT_ROWS if c == "lost refutation"] == [
+        "A lost refutation: `checks.positivity`", "A lost refutation, of the same cause as the row above",
+        "A lost refutation, of the same cause: `linear.negative_coefficient`"] and t["lost refutation"] == "3"
+    assert 8 + 3 + 13 + 2 + 3 + 1 == 30                                              # the classes sum to the rows
     assert "And \\rn{faults.harness} row is a fault of our test harness, not of the checker" in " ".join(
         _tex_sources()["main.tex"].split())
     family = next(l for l in table if "The empty-set family" in l)
@@ -2384,7 +2396,8 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
                  "deny-list refuses the forms we tried (Appendix~\\ref{app:trust}).",
                  "exp and log could round the wrong way and are now padded outward, which is tested, not proven",
                  "a false positive verdict for a formula that divides by zero (fixed), a true identity that was "
-                 "refuted (now undecided) and, not fixed, a claim verified over an empty set.",        # the abstract
+                 "refuted (now undecided) and a claim verified over an empty set (fixed: the "
+                 "\\rn{emptyset.wrong.main} such verdicts are now answered as ill-posed input).",        # the abstract
                  "Known: the trial of the sabotage experiment told below, and fault 4.", "Known: faults 1 to 3 below"):
         assert said in body, said
     # pass 8b: what the body said of the committed specs with the amplification form, and that the Lean counts
@@ -2807,7 +2820,7 @@ def test_the_fault_of_the_empty_set_is_counted_from_the_sweep():
     assert "`positive_under_cfl` `VERIFIED` (exact)" in one and "not by a test and not by the mutation run" in one
     assert "not by a test and not by the mutation run" in two and "fixed on main: `UNKNOWN`" in two
     # status, as the rows give it
-    assert f"not fixed, on main and at `{t['pin']}`, for the {t['wrong on main']}" in family
+    assert f"fixed for the {t['wrong on main']} by the key-path batch" in family
     assert "under `physverify/schemes`, a key path of the measured Lean store" in family
     assert "the fix is scheduled with the next real Lean measurement" in family
     assert f"holds each of the {t['wrong on main']} as `xfail(strict=True)`" in family
@@ -2906,7 +2919,8 @@ def test_the_fault_of_the_empty_set_is_counted_from_the_sweep():
     assert tex.count("All are fixed") == 1 and ("other spellings of a zero denominator gave the same fault at other entry "
                                                 "points. All are fixed, and a table test now holds them") in body
     for said in ("faults we know of in the checking itself, one not fixed (Section~\\ref{sec:trust})",
-                 "one padded and not proven, one not fixed.", "and, not fixed, a claim verified over an empty set.",
+                 "one padded and not proven, one not fixed.",
+                 "and a claim verified over an empty set (fixed: the \\rn{emptyset.wrong.main} such verdicts",
                  "(tested, not proven), and fault 6, not fixed."):
         assert said in body, said
 
@@ -3492,7 +3506,12 @@ def test_pass9_corrections_of_fact():
     checks_src = (ROOT / "physverify/schemes/checks.py").read_text()
     stab = checks_src[checks_src.index("def entropy_stability("):]
     stab = stab[:stab.index("\ndef ", 1)]
-    assert "eta'' >= 0 not shown by form" in stab and "convex" not in stab.replace("eta'' >= 0", "")      # the entropy, not the flux
+    # since the key-path batch the convexity of eta is decided in two helpers the function calls on eta
+    helpers = checks_src[checks_src.index("def _not_convex("):]
+    helpers = helpers[:helpers.index("\ndef ", 1)]
+    assert "eta'' >= 0 not decided" in helpers and "is not convex" in helpers                # the entropy, not the flux
+    assert "convex" not in re.sub(r"_convexity\(eta\)|_not_convex\(claim, eta, convex|convex_note\(eta\)|convex = |"
+                                  r"convex is not True", "", stab)
     for said in ("an inequality on the numerical flux for one entropy pair",
                  "on two premises: the flux is strictly convex (only then does one convex entropy identify the entropy "
                  "solution), and the scheme converges boundedly almost everywhere",

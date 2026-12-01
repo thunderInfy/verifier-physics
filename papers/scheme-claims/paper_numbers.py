@@ -25,7 +25,7 @@ B = ROOT / "benchmark" / "scheme-claims"
 HERE = Path(__file__).resolve().parent
 # the measured Lean runs the paper reads, each named: a newer store next to them must not move the paper
 PAPER_STORE = HERE / "lean_measured_b2cafbe.json"   # the paper's pin (the held-out commit): every Lean number
-MAIN_STORE = HERE / "lean_measured_key_b89134dffe34.json"   # the "on main" sentences only: carried from the run at 991f974
+MAIN_STORE = HERE / "lean_measured_key_b855749be605.json"   # the "on main" sentences only: carried from the run at 991f974
 FIXED_STORE = HERE / "lean_measured_fee9d14.json"   # the run at which the pin's two failures were first accepted
 MAIN_MEASURED_STORE = HERE / "lean_measured_991f974.json"   # the run whose records MAIN_STORE holds (its `measured_store`)
 # No number may be the id of a commit made on the branch that changes it. The merge gate rebases a branch onto
@@ -2336,6 +2336,7 @@ def partial_denominator() -> dict:
         out[f"{name}: claims VERIFIED (exact)"] = f"{len(exact)} of {len(rep['claims'])}"
         out[f"{name}: claims VERIFIED"] = str(sum(c["verdict"] == "VERIFIED" for c in rep["claims"]))
         out[f"{name}: claims UNKNOWN"] = str(sum(c["verdict"] == "UNKNOWN" for c in rep["claims"]))
+        out[f"{name}: claims MALFORMED"] = str(sum(c["verdict"] == "MALFORMED" for c in rep["claims"]))
         out[f"{name}: other verdicts"] = ", ".join(f"{c['claim']} {c['verdict']}" for c in rep["claims"]
                                                     if c not in exact) or "none"
         out[f"{name}: VERIFIED (exact) claims that print '{PARTIAL_LINE}'"] = (
@@ -3139,6 +3140,9 @@ FAULT_ROWS = (
     ("2026-11-30", "`selects_entropy_solution_semidiscrete` takes", "label or assumption line"),
     ("2026-11-30", "Short inputs on which the checker gives no verdict", "no verdict"),
     ("2026-12-01", "An exception instead of a verdict on an input of the empty-set family", "no verdict"),
+    ("2026-12-01", "A lost refutation: `checks.positivity`", "lost refutation"),
+    ("2026-12-01", "A lost refutation, of the same cause as the row above", "lost refutation"),
+    ("2026-12-01", "A lost refutation, of the same cause: `linear.negative_coefficient`", "lost refutation"),
     ("2026-12-01", "Our test harness, not the checker", "test harness"),
 )
 
@@ -3752,6 +3756,7 @@ NUMBERS = {
     "faults.rest": ("known_faults", "not told and not a verdict"),
     "faults.noverdict": ("known_faults", "no verdict"),
     "faults.harness": ("known_faults", "test harness"),
+    "faults.lost": ("known_faults", "lost refutation"),
     "faults.amp.specs": ("known_faults", "specs with the amplification form"),
     "faults.amp.sqrt": ("known_faults", "of these, a stated g with a square-root node"),
     "faults.amp.bench": ("known_faults", "of these, under benchmark/"),

@@ -810,8 +810,9 @@ answers).
 by a quotient that is $1$ wherever it is defined: \code{(a*uL)*(uL/uL)}. At
 commit \code{d28397c} the checker cancelled the quotient without a word: the seven exact claims of the spec stayed
 \V{} and no assumption $u_L \neq 0$ was printed. The checker now returns \V{} for a claim only
-if the formula has a value at every state the claim quantifies over; where it does not, the verdict is \U, and the
-narrower statement that holds on the states where the formula is defined is reported as a finding, never as the
+if the formula has a value at every state the claim quantifies over; where it does not, the verdict is
+\textsf{MALFORMED}, with a state where the formula has no value as the witness (\U{} if no such state is
+found), and the narrower statement that holds on the states where the formula is defined is reported as a finding, never as the
 verdict.\repro{paper_numbers.py::partial_denominator}\repro{tests/test_partial_domain.py::test_a_verdict_does_not_shrink_the_claims_quantifier}
 More cases of this kind were reported to us and are fixed (Appendix~\ref{app:trust}, which also has what the
 rule changed on our specs: nothing). The rule is tested, not
@@ -2744,7 +2745,8 @@ a domain that could be empty, Lean's total functions letting a junk value throug
 report was not marked malformed), \rn{faults.rest} are faults of a label, an assumption line, a numerical
 study, a printed count or the documentation, and \rn{faults.noverdict} are rows on which the
 checker gives no verdict at all (no answer within the sweep's limit of 10 s, or an exception), not a wrong one.
-And \rn{faults.harness} row is a fault of our test harness, not of the checker: the sentence of the differential
+\rn{faults.lost} are refutations the checker lost, fixed: it answered \U{} where a refuting point existed, because
+its witness search started where a denominator of the spec vanishes. And \rn{faults.harness} row is a fault of our test harness, not of the checker: the sentence of the differential
 test for \code{entropy\_stable\_tadmor} puts the conditions of the entropy pair in its conclusion.\repro{tests/test_paper_numbers.py::test_the_faults_the_paper_counts_are_rows_of_faults_md}
 
 \paragraph{Fault 1: the family and the fixes.} What was checked for ``no reported verdict changes'': of the
@@ -2783,9 +2785,10 @@ On the \rn{partial.rule.all} scheme specs of the Lean measurement this changed \
 Then came the rule of Section~\ref{sec:trust}. As implemented: a check that is a statement about every state, all
 data or every member of a class does not answer \V{} on a spec that writes a denominator in a state variable, and
 neither does a named claim that such a row would have verified; the detail of the row says what was established
-where the denominator is non-zero.\repro{tests/test_partial_domain.py::test_the_quantifier_table_covers_the_exact_checks}
+where the denominator is non-zero. Since 2026-12-01 such a row is \textsf{MALFORMED} when the denominator is
+zero at a rational state, with that state as the witness, and \U{} only when no such state is found.\repro{tests/test_partial_domain.py::test_the_quantifier_table_covers_the_exact_checks}
 All \rn{partial.example.claims} named claims of the example now answer
-\U.\repro{paper_numbers.py::partial_denominator}
+\textsf{MALFORMED}, with the witness $u_L = 0$.\repro{paper_numbers.py::partial_denominator}
 The line may still restrict a parameter or a declared domain, not the claim's own
 quantifier.\repro{tests/test_partial_domain.py::test_a_declared_domain_or_a_parameter_keeps_the_verdict}
 Not a state, for this rule:
@@ -2795,7 +2798,7 @@ Only a monomial in these is known to be non-zero, so a sum of parameters counts 
 denominator.\repro{tests/test_partial_domain.py::test_what_counts_as_a_state_variable}
 
 Three limits of the rule as implemented. The rule works per spec: a state denominator makes every for-all row of
-the spec \U, also rows that never read it. A stated identity keeps \V{} with the line, because that claim kind is
+the spec \textsf{MALFORMED} (or \U), also rows that never read it. A stated identity keeps \V{} with the line, because that claim kind is
 read as ``where every denominator is
 non-zero''.\repro{tests/test_partial_domain.py::test_a_stated_identity_is_a_claim_about_the_states_where_it_is_defined}
 For claims over a range of the CFL number the printed range can include values that need
