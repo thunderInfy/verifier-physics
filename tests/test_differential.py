@@ -218,3 +218,41 @@ def test_one_live_query_on_the_smallest_case(solver, wheel):
         if want == "fails":
             assert got["witness_check"] == "violates the sentence (exact substitution)"
             assert Q(got["witness"]["nu"]) > 1
+
+
+# ---------------------------------------------------------------- the full run (PREREG_FULL.md)
+
+G = _load("gen")
+
+
+def test_the_generator_is_deterministic_from_the_seed_and_has_the_preregistered_counts():
+    a, b = G.cases(), G.cases()
+    assert json.dumps(a, default=str) == json.dumps(b, default=str)
+    assert len(a) == 516 and len({c["id"] for c in a}) == 516
+    tab = G.counts(a)
+    assert {k: v["cases"] for k, v in tab.items()} == {
+        "consistent": 40, "positive_under_cfl": 80, "local_max_principle_under_cfl": 70,
+        "tvd_under_cfl, harten_upwind": 40, "tvd_under_cfl, grid": 16, "von_neumann_stable_under_cfl": 70,
+        "consistent_order_p": 40, "monotone_under_cfl": 70, "entropy_stable_tadmor": 60, "emptying": 30}
+    comp = [c for c in a if c["purpose"] == "compare"]
+    for k, v in tab.items():                                # 2/5 perturbed in every kind, at least a third overall
+        if k != "emptying":
+            assert v["perturbed"] == -(-v["cases"] * 2 // 5), k
+    assert sum(c["perturbed"] for c in comp) == 195 and 195 * 3 >= len(comp)
+    pred = [c for c in comp if c["expected"]]
+    assert (len(pred), sum(c["expected"] == "fails" for c in pred)) == (457, 285)   # PREREG_FULL.md 3.5
+    assert {c["axes"]["a"] for c in comp if c["axes"].get("family") == "viscosity"} == {"-1", "2", "1/3"}
+    assert {c["axes"]["range_end"] for c in comp if "range_end" in c["axes"]} == {"99/100", "1", "101/100"}
+
+
+def test_the_predictions_of_two_hand_derivations():
+    """Upwind (a = 2) is positive on [0, 1] and not on [0, 101/100]; the viscosity form with q = 1/4 is von
+    Neumann stable for |nu| <= 1/2 and not beyond; the u0-weighted update is not."""
+    up = G.linear("upwind", None, "none", "flux", G.Q(2))[1]
+    assert G.predict_linear(up, "positive_under_cfl", G.Q(0), G.Q(1))
+    assert not G.predict_linear(up, "positive_under_cfl", G.Q(0), G.Q(101, 100))
+    v = G.linear("viscosity", G.Q(1, 4), "none", "update", G.Q(-1))[1]
+    assert G.predict_linear(v, "von_neumann_stable_under_cfl", G.Q(-1, 2), G.Q(1, 2))
+    assert not G.predict_linear(v, "von_neumann_stable_under_cfl", G.Q(-51, 100), G.Q(0))
+    w = G.linear("viscosity", G.Q(1, 4), "u0-weight", "update", G.Q(-1))[1]
+    assert not G.predict_linear(w, "von_neumann_stable_under_cfl", G.Q(-1, 2), G.Q(0))
