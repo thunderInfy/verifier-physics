@@ -30,9 +30,9 @@ proves it through `Scheme.tvd_of_incremental` with the certificate's C and D.
   scheme (`harten_1982_highres:05`), first-order Lax-Friedrichs.
 - Superbee is not in that test. For it there is a stored measurement, not a replay in the suite: the Lean store
   for main (`papers/scheme-claims/lean_measured_*.json`, the file `paper_numbers.MAIN_STORE` names; its records
-  are those of the run at 991f974, carried since without a re-run) has, under
+  are those of the run at 41167ab, carried since without a re-run) has, under
   `schemes/limiters/advection-superbee.json`, "TVD through Harten's lemma: 2 theorems accepted; cells: 100
-  theorems accepted" for `tvd_harten` (the TVD theorem accepted in 110.53 s, standard axioms), and the label of
+  theorems accepted" for `tvd_harten` (the TVD theorem accepted in 127.83 s, standard axioms), and the label of
   `tvd_under_cfl` there is `proven (Lean)`.
 - The theorem states TVD only, so it labels `tvd_under_cfl` and `correct_shock_speed` and not
   `local_max_principle_under_cfl`, which keeps the cell label where the sign-cell certificate also holds and
@@ -50,7 +50,7 @@ meaning theorems are in [claim-kinds.md](claim-kinds.md), and what Lean checks f
 `lean/PhysVerify/SSP.lean` quantifies over the time stepper. An explicit Runge-Kutta method in Shu-Osher form
 has stages `u 0 = uⁿ`, `u i = Σ_{k<i} (α i k • u k + (Δt β i k) • F (u k))`; it is admissible when `α, β ≥ 0`,
 each row of `α` sums to 1 and `β i k = 0` wherever `α i k = 0`. `S` is any convex set of any vector space over
-a linearly ordered field, `F` any map. The stored Lean receipt `papers/scheme-claims/lean_measured_991f974.json`
+a linearly ordered field, `F` any map. The stored Lean receipt `papers/scheme-claims/lean_measured_41167ab.json`
 (block `registry`) records `ssp_preserves_meaning` as accepted, with the axioms `Classical.choice`,
 `Quot.sound` and `propext`.
 

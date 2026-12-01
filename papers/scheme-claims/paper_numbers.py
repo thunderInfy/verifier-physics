@@ -25,9 +25,9 @@ B = ROOT / "benchmark" / "scheme-claims"
 HERE = Path(__file__).resolve().parent
 # the measured Lean runs the paper reads, each named: a newer store next to them must not move the paper
 PAPER_STORE = HERE / "lean_measured_b2cafbe.json"   # the paper's pin (the held-out commit): every Lean number
-MAIN_STORE = HERE / "lean_measured_key_7c0342b3eb64.json"   # the "on main" sentences only: carried from the run at 991f974
+MAIN_STORE = HERE / "lean_measured_key_0770f12f172c.json"   # the "on main" sentences only: carried from the run at 41167ab
 FIXED_STORE = HERE / "lean_measured_fee9d14.json"   # the run at which the pin's two failures were first accepted
-MAIN_MEASURED_STORE = HERE / "lean_measured_991f974.json"   # the run whose records MAIN_STORE holds (its `measured_store`)
+MAIN_MEASURED_STORE = HERE / "lean_measured_41167ab.json"   # the run whose records MAIN_STORE holds (its `measured_store`)
 # No number may be the id of a commit made on the branch that changes it. The merge gate rebases a branch onto
 # main, after which the ids of its commits do not exist; a rebase keeps contents, so what must follow the code is
 # tied to it by git tree ids. Hence: a carried MAIN_STORE is named after its Lean key (measure_lean.carried_path),
@@ -2102,7 +2102,9 @@ def _lw_tv_tex(t: dict | None = None) -> str:
     return "\n".join(out) + "\n"
 
 
-MAIN_MEASURED_TWIN = "08305841ea2e31842c412c649cd900aa1cd46edc"     # docs/lean-certificates.md; tests/test_measure_lean_carry.py
+# the commit of main with the measured run's key: the run at 41167ab was made at a commit of main, so it is its own
+# twin (the run before it, at 991f974, was made on a work branch; its twin is 0830584: docs/lean-certificates.md)
+MAIN_MEASURED_TWIN = "41167ab4b6ac618089fb71981b1c7163c79ff32f"
 
 
 def _measured_twin(ml) -> str:

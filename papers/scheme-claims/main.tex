@@ -1285,9 +1285,8 @@ commit & date & what was run & result \\ \midrule
   \rn{lean.fixed.pin.theorems} accepted; over all \rn{lean.fixed.specs}: \rn{lean.fixed.accepted} of
   \rn{lean.fixed.theorems} (the \rn{lean.fixed.more.theorems} further theorems are of specs the pin did not
   have) \\ \addlinespace
-\code{\rn{lean.main.twin}} & \rn{lean.main.date} & measured on a work branch (commit
-  \code{\rn{lean.main.measured.commit}}, not in the public history) whose checked files are identical to those of
-  this commit; after the SSP and Harten class kinds and the reconstruction replay were added:
+\code{\rn{lean.main.twin}} & \rn{lean.main.date} & measured at this commit of main; after the SSP and
+  Harten class kinds, the reconstruction replay and the class kinds of the fourth set's pin were added:
   \rn{lean.main.specs} specs & \rn{lean.main.accepted} of
   \rn{lean.main.theorems} accepted; \rn{lean.main.registry} meaning theorems accepted \\ \addlinespace
 current main (no commit) & not run & carried from the row above
@@ -1409,17 +1408,16 @@ introduction gives.
 which the held-out verdicts were scored, and the Lean labels in our tables hold there. On main both failures were
 fixed in the planner (a tactic chain that survives an early-closed goal; superbee's TVD case splits run without
 the earlier hypotheses in context), which is the second row. The third row is the re-measurement after the SSP
-(strong-stability-preserving time stepping) and Harten class kinds of Section~\ref{sec:posthoc} were added; it
+(strong-stability-preserving time stepping) and Harten class kinds of Section~\ref{sec:posthoc} and the class
+kinds of the fourth set's pin were added; it
 includes the \rn{lean.main.registry} meaning theorems of the claim-kind registry
 (Appendix~\ref{app:glossary}), each on the standard axioms
 only.\repro{tests/test_paper_numbers.py::test_lean_measurement_covers_every_meaning_theorem_of_the_registry}
 Two of those are new to the reconstruction layer: the weak sign property of ENO interpolation of orders 1--3
 (either tie rule, all data), and the convex-combination step behind \code{cell\_average\_max\_principle}.
-The run of the third row was made on a work branch, at commit \code{\rn{lean.main.measured.commit}}, which is
-not in the history of main. The commit the row names, \code{\rn{lean.main.twin}}, is on main and has the key the
-run's store file records (the git tree ids of the paths the theorem files
-depend on, the Lean toolchain and the Mathlib revision), so the files Lean checked are identical
-there.\repro{tests/test_paper_numbers.py::test_the_measured_lean_run_has_a_twin_on_main} All four rows are of one machine (\rn{lean.main.machine}). The store for current main is the fourth row. It is
+The run of the third row was made at commit \code{\rn{lean.main.measured.commit}}, the commit the row names, which
+is on main and has the key the run's store file records (the git tree ids of the paths the theorem files
+depend on, the Lean toolchain and the Mathlib revision).\repro{tests/test_paper_numbers.py::test_the_measured_lean_run_has_a_twin_on_main} All four rows are of one machine (\rn{lean.main.machine}). The store for current main is the fourth row. It is
 carried to the code at hand and named after no commit: its key is the git tree ids of the paths the theorem files
 depend on, as they are at the commit being
 read.\repro{tests/test_paper_numbers.py::test_the_store_on_main_is_carried_to_the_code_at_hand} Where a later section speaks of ``the run measured on main'', it

@@ -171,9 +171,10 @@ def test_numbers_check_recomputes_when_an_input_changes(tmp_path):
 
 def test_lean_stores_are_named_explicitly():
     """The paper's Lean numbers read named stores, never "the latest": the pin (b2cafbe), the store on main
-    (named after its Lean key, lean_measured_key_7c0342b3eb64.json: the branch that carried it is rebased before
+    (named after its Lean key, lean_measured_key_0770f12f172c.json: the branch that carried it is rebased before
     the merge, so it is named after no commit) and the run that first accepted the pin's two failures (fee9d14).
-    A newer lean_measured_*.json next to them does not move the paper. The store on main was not measured: it is
+    A newer lean_measured_*.json next to them does not move the paper. The store on main before it
+    (lean_measured_key_7c0342b3eb64.json) was not measured: it was
     carried (measure_lean.py carry), in nine links, from the re-measurement at 991f974, whose theorem files the
     checker still writes byte for byte; every record in it is that run's, none re-run. First link, to 1edb304:
     six check rows with the reworded exact label. Second link, to 06223a3 (after the division-by-zero fixes and
@@ -199,10 +200,21 @@ def test_lean_stores_are_named_explicitly():
     depth bound 7, the Lean-term and sign-cell bounds): the theorem files are the same, and no verdict and no label
     differs. The commit a link from
     the fifth on records is the HEAD of the branch at the carry and is not pinned here (it does not survive the
-    rebase of the merge gate); the link is pinned by the store it came from and by the key it leads to."""
+    rebase of the merge gate); the link is pinned by the store it came from and by the key it leads to. Since
+    2026-12-01 the store on main is lean_measured_key_0770f12f172c.json, carried in one link from a real run at
+    41167ab (the class kinds of the fourth set's pin changed the Lean project, so no carry was possible); the nine
+    links above are those of the store before it, lean_measured_key_7c0342b3eb64.json."""
     pn = _paper_numbers()
-    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_7c0342b3eb64.json"
-    assert pn.FIXED_STORE.name == "lean_measured_fee9d14.json" and pn.MAIN_MEASURED_STORE.name == "lean_measured_991f974.json"
+    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_0770f12f172c.json"
+    assert pn.FIXED_STORE.name == "lean_measured_fee9d14.json" and pn.MAIN_MEASURED_STORE.name == "lean_measured_41167ab.json"
+    # since the class kinds of the fourth set's pin (2026-12-01): a real run at 41167ab (a commit of main), and the
+    # store on main carried from it in one link at the same code; the chain below is that of the store before it
+    now, measured = (json.loads((PAPER / f"lean_measured_{c}.json").read_text()) for c in ("key_0770f12f172c", "41167ab"))
+    c = now["carried"]
+    assert (c["from"], c["measured_store"], c["theorems_rerun"], len(c["chain"])) == ("lean_measured_41167ab.json",
+                                                                                   "lean_measured_41167ab.json", 0, 1)
+    assert c["from_key"] == measured["key"] == now["key"] and "carried" not in measured
+    assert (c["claims_changed"], c["checks_changed"]) == ([], [])
     main, eighth, seventh, sixth, last, prev, fourth, third, mid, run = (
         json.loads((PAPER / f"lean_measured_{c}.json").read_text())
         for c in ("key_7c0342b3eb64", "key_b855749be605", "key_b89134dffe34", "key_43f046d327a6", "key_0f220de9407b", "15d6fee", "8b5d9ea",
@@ -507,13 +519,11 @@ def _current_store() -> dict:
     return current[0]
 
 
-@pytest.mark.xfail(strict=True, reason="no Lean store for the class kinds' Lean files until the real Lean run "
-                                      "(V4_PIN.md, dated line 2026-12-01); that run removes this mark")
 def test_the_store_on_main_is_carried_to_the_code_at_hand():
     """What "the stored Lean answers belong to this code" means, in a form that a rebase of the branch cannot
     break: the key of paper_numbers.MAIN_STORE equals the Lean key computed from HEAD (the git tree ids of
     measure_lean.KEY_PATHS, the toolchain, the Mathlib rev), and the file is named after that key, not after a
-    commit. It is a carried store: no theorem re-run, its records those of the run at 991f974, whose store is the
+    commit. It is a carried store: no theorem re-run, its records those of the run at 41167ab, whose store is the
     one paper_numbers.DATA lists. Nothing the paper prints is the commit the store was carried at: lean_current
     gives no commit for it, and neither numbers.tex nor main.tex contains that id. (That the theorem files HEAD
     writes are the ones that run compiled is what `measure_lean.py carry` checked when it wrote the file; it is
@@ -524,7 +534,7 @@ def test_the_store_on_main_is_carried_to_the_code_at_hand():
     assert pn.MAIN_STORE == ml.carried_path(store["key"]) and pn.MAIN_STORE.name.startswith("lean_measured_key_")
     assert ml.structure_problems(store, pn.MAIN_STORE.name) == []
     c = store["carried"]
-    assert (c["theorems_rerun"], c["measured_store"], c["measured_commit"][:7]) == (0, pn.MAIN_MEASURED_STORE.name, "991f974")
+    assert (c["theorems_rerun"], c["measured_store"], c["measured_commit"][:7]) == (0, pn.MAIN_MEASURED_STORE.name, "41167ab")
     assert str(pn.MAIN_MEASURED_STORE.relative_to(ROOT)) in pn.DATA and str(pn.MAIN_STORE.relative_to(ROOT)) not in pn.DATA
     out = _out("lean_current")
     assert "main: commit" not in out and "main: file commit" not in out
@@ -539,8 +549,6 @@ def test_the_store_on_main_is_carried_to_the_code_at_hand():
     assert "current main (no commit) & not run & carried from the row above" in tex
 
 
-@pytest.mark.xfail(strict=True, reason="no Lean store for the class kinds' Lean files until the real Lean run "
-                                      "(V4_PIN.md, dated line 2026-12-01); that run removes this mark")
 def test_lean_measurement_is_current_and_complete():
     """A measured run has the Lean key of HEAD, covers every spec the paper counts now (the example specs,
     schemes/ssp/ included) and names the machine it ran on: CPUs, RAM, and the Lean and Mathlib versions."""
@@ -555,8 +563,6 @@ def test_lean_measurement_is_current_and_complete():
     assert store["key"]["mathlib_rev"] == h["mathlib_rev"]
 
 
-@pytest.mark.xfail(strict=True, reason="no Lean store for the class kinds' Lean files until the real Lean run "
-                                      "(V4_PIN.md, dated line 2026-12-01); that run removes this mark")
 def test_lean_measurement_covers_every_meaning_theorem_of_the_registry():
     """The current run also ran `#print axioms` on the Lean meaning theorem of every claim kind that has one
     (physverify/claimkinds.py; ssp_preserves's PhysVerify.SSP.ssp_preserves_meaning among them), on the same
@@ -846,7 +852,7 @@ def test_v3_class_instance_is_replayed_in_lean_on_main_not_at_the_pin():
 def test_lean_status_vocabulary():
     """The paper's Lean vocabulary (accepted / tactic failure / heartbeat cap / found false) covers every theorem
     of the pinned run (b2cafbe), of the run that fixed its two failures (fee9d14) and of the current store on
-    main (named after its key, carried from the run measured at 991f974), and Lean found no statement false: the pin has one
+    main (named after its key, carried from the run measured at 41167ab), and Lean found no statement false: the pin has one
     tactic failure and one heartbeat cap, the later two none."""
     out = _out("lean_current")
     for name, bad in (("b2cafbe", [1, 1, 0]), ("fixed", [0, 0, 0]), ("main", [0, 0, 0])):
@@ -896,14 +902,14 @@ def test_lean_status_vocabulary():
             "\\rn{lean.fixed.accepted} of \\rn{lean.fixed.theorems}") in lean
     assert out["b2cafbe: not accepted"] == "s0_consistency_0, s0_tvd_harten"
     assert out["main: not accepted"] == out["fixed: not accepted"] == "none"
-    assert out["main: registry meanings accepted"] == "16/16"
+    assert out["main: registry meanings accepted"] == "19/19"
     # the reconstruction replay: every theorem accepted; one decided order claim is not stated (too large for `ring`)
     assert (out["main: reconstruction specs"], out["main: reconstruction theorems"]) == ("8", "84")
     assert out["main: reconstruction accepted"] == out["main: reconstruction theorems"]
     assert (out["main: reconstruction order claims labelled"], out["main: reconstruction order claims decided"]) == ("69", "70")
-    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_7c0342b3eb64.json", "fee9d14")
+    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_0770f12f172c.json", "fee9d14")
     assert "main: file commit" not in out          # named after its key: no commit of a branch is printed
-    assert (out["main: measured commit"], out["main: carried from"]) == ("991f974", "991f974")
+    assert (out["main: measured commit"], out["main: carried from"]) == ("41167ab", "41167ab")
     assert out["main: theorems re-run since the measured commit"] == "0"
     assert (out["fixed: measured commit"], out["fixed: carried from"]) == ("fee9d14", "not carried")
     assert out["main: machine"] == out["fixed: machine"] == out["b2cafbe: machine"]
@@ -1474,13 +1480,12 @@ def test_trust_section_says_which_searches_are_replayed_today():
             "point on the formula as written)") in tex
 
 
-OFF_HISTORY = {"991f974": "the commit of the Lean run that the store on main is carried from: a side branch",
-               "0a6f383": "v3.translation.recorded, a commit id as a record of outside set 3 wrote it down"}
+OFF_HISTORY = {"0a6f383": "v3.translation.recorded, a commit id as a record of outside set 3 wrote it down"}
 
 
 def test_every_commit_the_paper_names_is_an_ancestor_of_head():
     """Every commit id that numbers.tex gives as a value, or that main.tex prints in a code span, is an ancestor
-    of HEAD, except the two of OFF_HISTORY, which were never on main and are named as what they are.
+    of HEAD, except the one of OFF_HISTORY, which was never on main and is named as what it is.
 
     The rule behind it, which no test can ask (main is not known where CI runs): a file committed on a branch
     names NO commit of that branch. The merge gate rebases the branch onto main, and after that the ids of its
@@ -2218,9 +2223,10 @@ def test_pass5_overclaims_definitions_and_one_unit_per_count():
     assert t3["stated readings: instance verdicts"] == "UNKNOWN, VERIFIED"      # why one reading and not two
     new = json.loads((ROOT / "benchmark/outside_v3/verdicts_new.json").read_text())["a1"]["readings"]
     assert [[c["named"] for c in r["components"]] for r in new] == [["VERIFIED", "UNFORMALIZED"], ["VERIFIED"]]
-    # the Lean runs: the third row's commit is a work-branch commit, off the public history
+    # the Lean runs: since 2026-12-01 the third row's run was made at a commit of main (before, at a work-branch
+    # commit off the public history), so the commit it was measured at is the commit the row names
     lc = _out("lean_current")
-    assert lc["main: measured commit"] in OFF_HISTORY
+    assert lc["main: measured commit"] == lc["main: twin on main"] and lc["main: measured commit"] not in OFF_HISTORY
     # (pass 6: the row names the commit of main with the same key; test_the_measured_lean_run_has_a_twin_on_main)
     assert "is on main and has the key the run's store file records" in appendix
     # who wrote and who checked this text
@@ -2453,23 +2459,25 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
 
 
 def test_the_measured_lean_run_has_a_twin_on_main():
-    """The third row of the table of Lean runs names a commit of main (key lean.main.twin), not the work-branch
-    commit the run was made at: the key that the run's store records (the git tree id of every key path, the
-    toolchain, the Mathlib revision) is the key of that commit, computed here with measure_lean.lean_key.
-    Skipped where the history does not hold the commit (a shallow checkout)."""
+    """The third row of the table of Lean runs names a commit of main (key lean.main.twin): the key that the run's
+    store records (the git tree id of every key path, the toolchain, the Mathlib revision) is the key of that commit,
+    computed here with measure_lean.lean_key. Since 2026-12-01 the run of that row (41167ab) was made at a commit of
+    main, so the twin is the measured commit itself; the run before it (991f974) was made on a work branch and its
+    twin, 0830584, is still named in docs/lean-certificates.md. Skipped where the history does not hold the commit
+    (a shallow checkout)."""
     pn = _paper_numbers()
     out = _out("lean_current")
-    assert out["main: twin on main"] == pn.MAIN_MEASURED_TWIN[:7] == "0830584" != out["main: measured commit"]
-    assert out["main: measured commit"] in OFF_HISTORY and out["main: twin on main"] not in OFF_HISTORY
+    assert out["main: twin on main"] == pn.MAIN_MEASURED_TWIN[:7] == "41167ab" == out["main: measured commit"]
+    assert out["main: twin on main"] not in OFF_HISTORY
     tex = " ".join(_tex_sources()["main.tex"].split())
-    assert ("\\code{\\rn{lean.main.twin}} & \\rn{lean.main.date} & measured on a work branch (commit "
-            "\\code{\\rn{lean.main.measured.commit}}, not in the public history) whose checked files are identical to "
-            "those of this commit") in tex
-    assert "a work-branch commit that is not in the public history; after" not in tex
+    assert "\\code{\\rn{lean.main.twin}} & \\rn{lean.main.date} & measured at this commit of main;" in tex
+    assert ("The run of the third row was made at commit \\code{\\rn{lean.main.measured.commit}}, the commit the row "
+            "names, which is on main and has the key the run's store file records") in tex
+    assert "not in the public history" not in tex and "a work-branch commit that is not in the public history; after" not in tex
     docs = (ROOT / "docs" / "lean-certificates.md").read_text()
-    assert "Its twin on main is `0830584`" in docs
+    assert "Its twin on main is `0830584`" in docs and "at commit `41167ab` of main" in docs
     if _git("cat-file", "-e", pn.MAIN_MEASURED_TWIN + "^{commit}").returncode != 0:
-        pytest.skip("commit 0830584 is not in this checkout (shallow, or no git): its key cannot be computed")
+        pytest.skip("commit 41167ab is not in this checkout (shallow, or no git): its key cannot be computed")
     ml = _measure_lean()
     store = json.loads(pn.MAIN_MEASURED_STORE.read_text())
     assert store["commit"].startswith(out["main: measured commit"])

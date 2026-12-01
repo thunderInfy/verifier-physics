@@ -83,7 +83,11 @@ shows that the checker at HEAD states exactly the theorems Lean accepted in that
 project. It does not show a Lean run at HEAD, and its times are not new measurements. The verdicts and labels
 it records per spec are recomputed at HEAD, because Python decides them.
 
-The run the stores on main carry (`lean_measured_991f974.json`) was made at commit `991f974`, on a work branch
+The run the store on main carries (`lean_measured_41167ab.json`, carried as `lean_measured_key_0770f12f172c.json`)
+was made on 2026-12-01 at commit `41167ab` of main, after the class kinds of the fourth set's pin (`ClassKinds.lean`
+and the new theorems of `Harten.lean`): 686 theorems and 19 registry meaning theorems, all accepted.
+
+The run the stores on main carried before it (`lean_measured_991f974.json`) was made at commit `991f974`, on a work branch
 that was rebased when it was merged, so that commit is in no public ref. Its twin on main is `0830584`
 (2026-11-28): every key path has the same tree id there, with the same toolchain and Mathlib rev. To see it
 (`True` and the full id of `0830584`; `tests/test_measure_lean_carry.py` makes the first comparison where the
