@@ -6,8 +6,8 @@ Two checks, one per claim kind; neither needs a scheme, only Runge-Kutta coeffic
 coefficients satisfy the conditions K keeps every convex property forward Euler keeps, under
 dt <= c * dt_FE". K is a finite list of linear (in)equalities over alpha_ik, beta_ik (1 <= i <= s,
 0 <= k < i), written out or taken from named families (`FAMILIES`). Its Lean statement,
-`PhysVerify.SSP.ssp_class_preserves_meaning`, is a corollary of `ssp_preserves_meaning` (written, not
-yet checked by a Lean build, so the registry lists the kind as gloss only for now): it holds
+`PhysVerify.SSP.ssp_class_preserves_meaning`, is a corollary of `ssp_preserves_meaning` (checked by
+a Lean build: the measured Lean store records it accepted, standard axioms only): it holds
 for the class as soon as K implies, for every k < i <= s,
 
     alpha_ik >= 0,   beta_ik >= 0,   c beta_ik <= alpha_ik,   sum_k alpha_ik = 1,

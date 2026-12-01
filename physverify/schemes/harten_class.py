@@ -61,7 +61,7 @@ the targets.
 
 Nothing here samples or uses floats: every VERIFIED and REFUTED is exact. Malformed K (a nonlinear
 or unparsable condition, an interval that does not parse, a denominator that is not positive on its
-piece) is UNKNOWN, and so is an empty class (the claim is then vacuous; `EMPTY_CLASS` below).
+piece) is UNKNOWN; an empty class is MALFORMED (the claim is then vacuous; `EMPTY_CLASS` below).
 """
 
 from __future__ import annotations
@@ -71,16 +71,16 @@ from itertools import product
 
 from ..expr import parse
 from . import exactlp, poly as P, univariate as U
-from .checks import NOT_APPLICABLE, REFUTED, UNKNOWN, VERIFIED, ill_posed, result, unconfirmed
+from .checks import MALFORMED, NOT_APPLICABLE, REFUTED, UNKNOWN, VERIFIED, ill_posed, result, unconfirmed
 
 LEAN_MONOTONE = "PhysVerify.Harten.tvd_monotone_class_meaning"
 LEAN_LIMITER = "PhysVerify.Harten.tvd_limiter_class_meaning"
 LEAN_MAX_PRINCIPLE = "PhysVerify.Harten.local_max_principle_monotone_class_meaning"
 RELS = ("<=", ">=", "<", ">", "=")
-# The verdict of a class whose conditions have no member. The claim is then vacuous and the input ill-posed; on this
-# branch that is UNKNOWN with the reason. When the verdict MALFORMED (physverify/core.py) is on main, this one line
-# becomes `EMPTY_CLASS = MALFORMED`; every class check (here, class_exists.py, class_theorems.py) reads it from here.
-EMPTY_CLASS = UNKNOWN
+# The verdict of a class whose conditions have no member. The claim is then vacuous and the input ill-posed:
+# MALFORMED (physverify/core.py), as the rest of the schemes layer answers ill-posed input. Every class check (here,
+# class_exists.py, class_theorems.py) reads it from here.
+EMPTY_CLASS = MALFORMED
 BOUNDS = ("lam", "a_lo", "a_hi", "b_lo", "b_hi")
 
 

@@ -77,7 +77,7 @@ def test_max_principle_by_hand():
 
 @pytest.mark.parametrize("conds,status,why", [
     ((), "UNKNOWN", "no conditions"),
-    (("a_lo >= 0", "a_lo <= -1"), "UNKNOWN", "empty"),
+    (("a_lo >= 0", "a_lo <= -1"), "MALFORMED", "empty"),   # ill-posed: harten_class.EMPTY_CLASS
     (("lam*a_lo*b_hi >= 0",), "UNKNOWN", "no exact counterexample"),
     (("sqrt(lam) >= 0",), "UNKNOWN", "sqrt"),
 ])
@@ -87,10 +87,10 @@ def test_max_principle_class_unknown(conds, status, why):
 
 
 def test_empty_class_verdict_is_one_constant():
-    """An empty class is ill-posed; on this branch the verdict is UNKNOWN, read from harten_class.EMPTY_CLASS (the
-    one line to change when MALFORMED exists)."""
-    assert H.EMPTY_CLASS == "UNKNOWN"
-    assert maxp("a_lo >= 0", "a_lo <= -1")["status"] == H.EMPTY_CLASS
+    """An empty class is ill-posed: MALFORMED, read from harten_class.EMPTY_CLASS by every class check (the max
+    principle here; the existential forms and the order barrier below)."""
+    assert H.EMPTY_CLASS == "MALFORMED"
+    assert maxp("a_lo >= 0", "a_lo <= -1")["status"] == "MALFORMED"
 
 
 def test_tvd_class_outputs_are_unchanged_by_the_shared_driver():
@@ -295,8 +295,8 @@ def test_barrier_identity_replay_and_tampering():
 
 
 @pytest.mark.parametrize("cfg,status,why", [
-    ({"stencil": [-1, 1], "nu_range": ["1", "1"]}, "UNKNOWN", "vacuous"),
-    ({"stencil": [0, 1], "nu_range": ["1/4", "3/4"]}, "UNKNOWN", "vacuous"),     # -nu must lie in [0, 1]
+    ({"stencil": [-1, 1], "nu_range": ["1", "1"]}, "MALFORMED", "vacuous"),   # harten_class.EMPTY_CLASS
+    ({"stencil": [0, 1], "nu_range": ["1/4", "3/4"]}, "MALFORMED", "vacuous"),     # -nu must lie in [0, 1]
     ({"stencil": [1, -1]}, "UNKNOWN", "malformed"),
     ({"nu_range": ["1", "0"]}, "UNKNOWN", "malformed"),
     ({"stencil": [-1, "1"]}, "UNKNOWN", "malformed"),
