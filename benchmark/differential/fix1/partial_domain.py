@@ -99,7 +99,7 @@ def list_a() -> dict:
                             "vanishes": None if zero is None else {"denominator": zero[0],
                                                                    "state": {k: str(q) for k, q in zero[1].items()}},
                             "before": verdicts(spec, False), "after": verdicts(spec, True)})
-    return {"files": len(files), "specs": scanned, "rows": out}
+    return {"specs": scanned, "rows": out}
 
 
 def list_b() -> list[dict]:
@@ -143,8 +143,8 @@ def render(a: dict, b: list[dict]) -> str:
         "",
         "## (a) Committed specs that write a denominator in a state variable",
         "",
-        f"{a['files']} JSON and JSON-lines files tracked by git, outside the paths of the later sets and their "
-        f"readings (not opened); {a['specs']} scheme spec objects in them (an object with a `scheme` and a `pde` "
+        "The JSON and JSON-lines files tracked by git, outside the paths of the later sets and their readings "
+        f"(not opened), hold {a['specs']} scheme spec objects (an object with a `scheme` and a `pde` "
         f"block; the other checkers' files, such as the update maps of `physverify.variational`, are not under "
         f"the rule). Of these, {len(rows)} write a denominator involving a state variable; in {len(vanish)} it is "
         f"exactly 0 at a rational state; the answers move in {len(moved)} (a named claim's verdict, or, for a "
