@@ -567,7 +567,7 @@ def test_v4_special_cases_and_printed_rounding():
     assert e["relations"]["alone"]["data"] == "incomparable" and "L-tilde" in e["relations"]["alone"]["text"]
     confirm = _section("sec:confirm")
     for said in ("All Python-only, no Lean label.",
-                 "the preregistered rule labels the row printed rounding; the \\R{} stands.",
+                 "the preregistered rule labels the row printed rounding; the \\R{} is kept as recorded.",
                  "a misformalization of precision, not a checker fault or an error of the source.",
                  "The relation slots stopped a misformalization.",
                  "the 95\\% upper bound on the error rate is about $3/n$: \\rn{v4.r1.bound} and \\rn{v4.r2.bound} (no "

@@ -686,7 +686,8 @@ printed, with its split into match and wrong, out of the fields whose expected v
 decided it is not informative: the comparison has no power, and it is neither confirmed nor refuted.
 
 Only outside set 4 is confirmatory: the reading policy, the briefs, the scorer and the checker's commit were fixed
-before any of its \rn{v4.items} sentences from \rn{v4.sources} sources was read. Two blind readers read every
+before any of its \rn{v4.items} sentences from \rn{v4.sources} sources was read. By its own bar the policy failed in round 1 and passed in round 2
+(Section~\ref{sec:policy}). Two blind readers read every
 sentence, two blind spec writers wrote specs for the claims our lookup gave a kind, and these ran at the pinned
 commit (Appendix~\ref{app:v4}). Measured: the primary reader decides \rn{v4.r1.printed} of the \rn{v4.fields}
 fields as printed, the second \rn{v4.r2.printed} (Table~\ref{tab:vfour}). The zero follows from the narrowing rule
@@ -698,7 +699,7 @@ Two blind binners put each claim without a kind into four bins, an interpretatio
 (Table~\ref{tab:vfour}). X and K are stable across the binners; F and L trade against each other. On the four bins
 they agree on a share \rn{v4.bins.raw} of the \rn{v4.bins.claims} claims (kappa \rn{v4.bins.kappa}); of the
 \rn{v4.bins.disagree} disagreements \rn{v4.bins.disagree.fl} are at the F/L boundary and \rn{v4.bins.disagree.kl}
-at K/L, the places ``F?'' marks. More claims fit an existing kind without being mapped (K: \rn{v4.K.n}, by
+at K/L, and \rn{v4.bins.disagree.fq} involve a claim one binner marked ``F?''. More claims fit an existing kind without being mapped (K: \rn{v4.K.n}, by
 binner) than were mapped (\rn{v4.kinded}); how K splits between direction (the lookup refuses necessary and
 equivalent claims on purpose, the conservative choice, not the only one) and missing rows depends on the
 binner.\repro{tests/test_paper_numbers.py::test_v4_coverage_bins_are_ranges_over_the_two_binners}
@@ -728,7 +729,7 @@ L & \rn{v4.r1.L} & \rn{v4.r2.L} \\
 that an SSP coefficient equals \rn{v4.round.printed}, as the source prints; the checker encloses it exactly ($C$ is
 about \rn{v4.round.C}) and refutes the equality. The difference, about \rn{v4.round.diff}, is within half a unit
 of the last printed digit, so the preregistered rule labels the row printed rounding; the \R{}
-stands. An exact checker refuted a true statement read too literally: a misformalization of precision, not a
+is kept as recorded. An exact checker refuted a true statement read too literally: a misformalization of precision, not a
 checker fault or an error of the source. The second reader's two wrong fields are one claim: its class spec admits
 negative coefficients but drops the sentence's second operator $\tilde L$; the writer marked the data slot
 incomparable, so nothing passes to the sentence. The relation slots stopped a misformalization. No verdict on the
@@ -2495,11 +2496,11 @@ the printed precision, and the bound was chosen after that note; the line record
 its verdict file held no computed value: the runner's group assembly keeps the verdict and drops the check's
 witness (a fault of our scoring code, not of the checker; it is a row of \code{docs/FAULTS.md},
 Appendix~\ref{app:trust}). A further line, committed to main (commit \code{78574f4}) before the value was
-computed, said how to read it: call the pinned routine on the spec as it stands and require the bound at both ends
+computed, said how to read it: call the pinned routine on the spec exactly as committed and require the bound at both ends
 of the enclosure it returns. That gives $C$ in an interval of width \rn{v4.round.width} about \rn{v4.round.C},
 and $C$ differs from \rn{v4.round.printed} by about \rn{v4.round.diff}, at most \rn{v4.round.bound}, at both ends
 (\code{PRINTED\_ROUNDING\_v4.md}), so the row is labelled, \rn{v4.round.labelled} of \rn{v4.round.rows}; the \R{}
-stands as recorded.\repro{tests/test_paper_numbers.py::test_v4_special_cases_and_printed_rounding}
+is kept as recorded.\repro{tests/test_paper_numbers.py::test_v4_special_cases_and_printed_rounding}
 
 \paragraph{The re-read of outside set 3.} Two fresh readers, each over all sentences of outside set 3, under the
 frozen policy; not out of sample, since the set had been read once and the policy was written with its outcome in
