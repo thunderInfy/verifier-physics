@@ -23,6 +23,15 @@ The certificate, for the stated stencil, exact in Fractions:
 VERIFIED when the range has a point that is not an integer and where the class is non-empty (-nu on the
 stencil's hull); otherwise the claim is vacuous: `harten_class.EMPTY_CLASS`. The check has no REFUTED of its
 own: the statement is a theorem. A malformed stencil or range is UNKNOWN.
+
+`conservation` (claim `conservation_class`): "every scheme in conservation form v_i = u_i - lam (F_{i+1/2} -
+F_{i-1/2}), with any numerical flux F_{i+1/2} = Phi(u_{i+jmin}, ..., u_{i+jmax}) on the stated stencil (any
+stencil, any formula, if none is stated), conserves sum_i u_i on every periodic grid". One interface flux, the same
+F_{i+1/2} for the cell on its left and the cell on its right, is what conservation form means; a scheme that
+computes two different values at one interface is not in the class. Decided by the theorem
+`ClassKinds.conservation_class_meaning` (the sum telescopes); the check replays the telescoping exactly, as a
+polynomial identity in lam, the u_i and the flux values G_i (free variables: Phi is arbitrary) on periodic grids
+of N = 1..6 cells. No REFUTED of its own; a malformed stencil is UNKNOWN.
 """
 
 from __future__ import annotations
@@ -167,8 +176,52 @@ def godunov_barrier(spec: dict) -> dict:
     return result("godunov_barrier", VERIFIED, claim,
                   f"for nu not an integer, sum_j j^2 c_j - nu^2 = sum_j c_j (j + nu)^2 >= dist(nu, Z)^2 > 0 on the "
                   f"class ({LEAN_IDENTITY}, {LEAN_BARRIER}; the identity replayed exactly, the LP minimum checked at "
-                  f"{len(checks)} value{'s' if len(checks) > 1 else ''} of nu): no monotone consistent linear scheme there is second order. The "
-                  "sentence 'such schemes are second order' is this claim negated, so it is REFUTED for this reason."
-                  + excluded, wit,
+                  f"{len(checks)} value{'s' if len(checks) > 1 else ''} of nu): no monotone consistent linear scheme "
+                  "there is second order. The sentence 'such schemes are second order' is this claim negated, so it "
+                  "is REFUTED for this reason." + excluded, wit,
                   ["linear constant-coefficient schemes for u_t + a u_x = 0; order measured by the Taylor moments of "
                    "the weights (second order needs sum_j j^2 c_j = nu^2)"])
+
+
+# ---------------------------------------------------------------- conservation_class
+
+LEAN_CONSERVATION = "PhysVerify.ClassKinds.conservation_class_meaning"
+GRIDS = range(1, 7)
+
+
+def telescoping_residual(n: int) -> P.Poly:
+    """sum_i (u_i - lam (G_i - G_{i-1})) - sum_i u_i on the periodic grid of n cells, as a polynomial in lam, the
+    u_i and the interface fluxes G_i (G_{-1} is G_{n-1}): the zero polynomial when the step conserves."""
+    lam, total = P.var("lam"), P.const(0)
+    for i in range(n):
+        g = P.add(P.var(f"G_{i}"), P.var(f"G_{(i - 1) % n}"), -1)
+        total = P.add(total, P.add(P.var(f"u_{i}"), P.mul(lam, g), -1))
+        total = P.add(total, P.var(f"u_{i}"), -1)
+    return total
+
+
+def conservation(spec: dict) -> dict:
+    cfg = spec.get("claims", {}).get("conservation_class")
+    if cfg is None:
+        return result("conservation_class", NOT_APPLICABLE, "conservation class",
+                      "no class claim (claims.conservation_class)")
+    st = cfg.get("stencil")
+    if st is not None and not (isinstance(st, list) and len(st) == 2 and all(isinstance(x, int) for x in st)
+                               and st[0] <= st[1]):
+        return result("conservation_class", UNKNOWN, "conservation class",
+                      "malformed claim: stencil is [jmin, jmax], two integers with jmin <= jmax (F_(i+1/2) reads "
+                      "u_(i+jmin) .. u_(i+jmax))")
+    where = "any stencil" if st is None else f"the stencil u_(i{st[0]:+d}) .. u_(i{st[1]:+d})"
+    claim = (f"every scheme in conservation form v_i = u_i - lam (F_(i+1/2) - F_(i-1/2)), with any numerical flux on "
+             f"{where}, conserves sum_i u_i on every periodic grid")
+    bad = [n for n in GRIDS if telescoping_residual(n)]
+    if bad:
+        return result("conservation_class", UNKNOWN, claim, f"the telescoping did not replay on N = {bad} (a bug in "
+                                                            "class_theorems.py)")
+    return result("conservation_class", VERIFIED, claim,
+                  f"the sum telescopes for every flux, whatever its stencil or formula ({LEAN_CONSERVATION}); "
+                  f"replayed exactly as a polynomial identity in lam, u_i and the fluxes G_i on N = "
+                  f"{GRIDS[0]}..{GRIDS[-1]} periodic cells",
+                  {"identity": "sum_i (u_i - lam (G_i - G_(i-1))) = sum_i u_i, G_(-1) = G_(N-1)",
+                   "replayed on N": list(GRIDS)},
+                  ["periodic grids; conservation form: one flux value per interface, used by both neighbouring cells"])

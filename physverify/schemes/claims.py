@@ -333,6 +333,14 @@ CLAIMS["godunov_order_barrier"] = (   # class_theorems.py
     "for every non-integer nu in the stated range",
     (("godunov_barrier", EQUIVALENT, _BARRIER),))
 GUARANTEE["godunov_barrier"] = EXACT
+CLAIMS["conservation_class"] = (   # class_theorems.py
+    "every scheme in conservation form, with any numerical flux on the stated stencil, conserves the total on every "
+    "periodic grid",
+    (("conservation_class", EQUIVALENT,
+      "a theorem for the whole class (PhysVerify.ClassKinds.conservation_class_meaning: the sum telescopes for every "
+      "flux); the telescoping replayed exactly on N = 1..6 periodic cells with the fluxes as free variables; no "
+      "REFUTED of its own"),))
+GUARANTEE["conservation_class"] = EXACT
 claimkinds.require("schemes", CLAIMS)            # one reading per name, shared with the other layers
 
 # (relation, outcome) -> polarity of the evidence for the claim

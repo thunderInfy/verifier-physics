@@ -49,6 +49,7 @@ from . import class_exists  # noqa: E402  (existential forms of the class kinds)
 CLASS_ONLY.update(class_exists.CHECKS)
 from . import class_theorems  # noqa: E402  (class claims a theorem decides for the whole class)
 CLASS_ONLY["godunov_order_barrier"] = class_theorems.godunov_barrier
+CLASS_ONLY["conservation_class"] = class_theorems.conservation
 
 
 def load(path) -> dict:
@@ -173,6 +174,7 @@ QUANTIFIES = {
     **{c: (FOR_ALL, "every state, for one member of the class (found by the check)")
        for c in ("monotone_class_exists", "max_principle_class_exists", "limiter_class_exists", "ssp_class_exists")},
     "godunov_barrier": (FOR_ALL, "every scheme of the class, every non-integer nu of the range"),
+    "conservation_class": (FOR_ALL, "every flux of the class, every periodic state"),
     "limiter_class": (FOR_ALL, "every limiter of the class, every state (PROVES_ITS_DENOMINATORS: no rule needed)"),
 }
 # A refuting witness at dt/dx = 0. The witness dict of every check that refutes at a value of nu or lam carries

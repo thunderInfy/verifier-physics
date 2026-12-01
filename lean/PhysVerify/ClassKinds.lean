@@ -52,4 +52,19 @@ theorem godunov_order_barrier_meaning {ι : Type*} (s : Finset ι) (j c : ι →
   rw [Finset.sum_eq_zero h0] at h1
   exact zero_ne_one h1
 
+omit [LinearOrder α] [IsStrictOrderedRing α] in
+/-- **Every scheme in conservation form conserves.** On the periodic grid `ZMod N`, the update
+`v_i = u_i - λ (G_i - G_{i-1})` keeps `Σ_i u_i` for every interface flux `G` (`G i` is the flux
+at `i + 1/2`, computed from the data by any stencil and any formula: the sum telescopes). -/
+theorem conservation_class_meaning {N : ℕ} [NeZero N] (G : ZMod N → α) (lam : α)
+    (u : ZMod N → α) : ∑ i, (u i - lam * (G i - G (i - 1))) = ∑ i, u i := by
+  have hG : ∑ i, lam * G (i - 1) = ∑ i, lam * G i := by
+    have h := PhysVerify.Harten.sum_shift (fun i => lam * G (i - 1))
+    simp only [add_sub_cancel_right] at h
+    exact h.symm
+  have e : ∀ i, u i - lam * (G i - G (i - 1)) = u i - (lam * G i - lam * G (i - 1)) :=
+    fun i => by ring
+  simp only [e]
+  rw [Finset.sum_sub_distrib, Finset.sum_sub_distrib, hG, sub_self, sub_zero]
+
 end PhysVerify.ClassKinds

@@ -271,6 +271,13 @@ KINDS: dict[str, dict] = {
         "layers": ["schemes"], "meaning": "godunov_order_barrier_meaning",
         "params": {"stencil": {"schemes": "claims.godunov_order_barrier.stencil?"},
                    "nu_range": {"schemes": "claims.godunov_order_barrier.nu_range?"}}},
+    "conservation_class": {
+        "gloss": "every scheme in conservation form v_i = u_i - lam (F_{i+1/2} - F_{i-1/2}), one flux value per "
+                 "interface computed by any formula from the stated stencil, conserves sum_i u_i on periodic grids",
+        "quantifier": "for every flux F_{i+1/2} = Phi(u_{i+jmin}, ..., u_{i+jmax}) on the stated stencil (any stencil "
+                      "if none), every lam, every periodic grid and every state: sum_i u_i^{n+1} = sum_i u_i^n",
+        "layers": ["schemes"], "meaning": "conservation_class_meaning",
+        "params": {"stencil": {"schemes": "claims.conservation_class.stencil?"}}},
     "ssp_coefficient": {
         "gloss": "the SSP coefficient C of an explicit Runge-Kutta method (its radius of absolute monotonicity) "
                  "stands in the stated relation (=, <=, >=, <, >) to a value or to another method's C",

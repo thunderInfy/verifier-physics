@@ -321,3 +321,42 @@ def test_barrier_lean_text():
     for hyp in ("(hν : ∀ k ∈ s, j k + ν ≠ 0)", "(hc : ∀ k ∈ s, 0 ≤ c k)", "(h1 : ∑ k ∈ s, c k = 1)",
                 "(h2 : ∑ k ∈ s, j k * c k = -ν)", "∑ k ∈ s, j k ^ 2 * c k ≠ ν ^ 2"):
         assert hyp in body, hyp
+
+
+# ---------------------------------------------------------------- (6) conservation_class
+
+@pytest.mark.parametrize("cfg", [{}, {"stencil": [0, 1]}, {"stencil": [-2, 3]}])
+def test_conservation_class_verified_by_the_telescoping(cfg):
+    from physverify.schemes import class_theorems as T
+    r = _check("conservation_class", cfg)
+    assert r["check"] == "conservation_class" and r["status"] == "VERIFIED"
+    assert T.LEAN_CONSERVATION in r["detail"] and r["witness"]["replayed on N"] == [1, 2, 3, 4, 5, 6]
+
+
+def test_conservation_by_hand_and_a_non_conservative_update_is_caught():
+    """On 3 cells with fluxes G = (1, 5, -2) and lam = 1/3 the changes are -(1 - (-2))/3 = -1, -(5 - 1)/3 = -4/3 and
+    -(-2 - 5)/3 = 7/3, which sum to 0. Two different values at one interface (G_0 for the cell on the left, G_0 + 1
+    for the cell on the right) leave a residual: the replay would see it."""
+    from physverify.schemes import class_theorems as T, poly as P
+    G, lam = [Fraction(1), Fraction(5), Fraction(-2)], Fraction(1, 3)
+    changes = [-lam * (G[i] - G[i - 1]) for i in range(3)]
+    assert changes == [-1, Fraction(-4, 3), Fraction(7, 3)] and sum(changes) == 0
+    for n in range(1, 7):
+        assert not T.telescoping_residual(n)
+    # not in conservation form: cell i reads its right interface as A_i and its left one as B_(i-1), two values
+    total = P.const(0)
+    for i in range(3):
+        total = P.add(total, P.mul(P.var("lam"), P.add(P.var(f"A_{i}"), P.var(f"B_{(i - 1) % 3}"), -1)), -1)
+    assert total and not P.subst(total, {f"B_{i}": P.var(f"A_{i}") for i in range(3)})
+
+
+@pytest.mark.parametrize("cfg", [{"stencil": [1, 0]}, {"stencil": [0]}, {"stencil": ["0", 1]}])
+def test_conservation_class_malformed_stencil(cfg):
+    r = _check("conservation_class", cfg)
+    assert r["status"] == "UNKNOWN" and "malformed" in r["detail"]
+
+
+def test_conservation_lean_text():
+    assert KINDS["conservation_class"]["meaning"] == "conservation_class_meaning"
+    body = CLASSKINDS.split("theorem conservation_class_meaning", 1)[1]
+    assert "∑ i, (u i - lam * (G i - G (i - 1))) = ∑ i, u i" in body and "PhysVerify.Harten.sum_shift" in body
