@@ -3458,12 +3458,17 @@ def test_pass9_corrections_of_fact():
                  "the verdict, which the checker could check and does not.",
                  "The \\rn{entropy.semi.verified} \\V{} verdicts of this claim on the example specs are all for Burgers' flux "
                  "$u^2/2$, which is strictly convex.",
-                 "This is not counted among the faults of Section~\\ref{sec:trust}; a row will be added to \\code{docs/FAULTS.md}.",
+                 "It is not one of the faults numbered in Section~\\ref{sec:trust}: \\code{docs/FAULTS.md} has it as a row of an "
+                 "assumption line, among the \\rn{faults.rest} of Appendix~\\ref{app:trust}; no stored \\V{} verdict rests on it "
+                 "(each is for Burgers' flux).",
                  "The row \\code{selects\\_entropy\\_solution\\_semidiscrete} is verified only through Tadmor's test for one "
                  "entropy pair, on two premises that no check tests: a strictly convex flux, which the checker could check "
                  "and at this commit does not, and bounded convergence almost everywhere"):
         assert said in appendix, said
-    assert "convex" not in (ROOT / "docs/FAULTS.md").read_text().lower()        # when a row exists, cite it and drop "will be added"
+    # the row exists (docs/FAULTS.md, 2026-11-30): the paper cites it, counted in faults.rest, and no longer says "will be added"
+    assert "will be added" not in tex
+    assert "`selects_entropy_solution_semidiscrete` takes the result of `entropy_stability`" in (ROOT / "docs/FAULTS.md").read_text()
+    assert "\\rn{faults.rest} of Appendix~\\ref{app:trust}" in appendix
     # 3. no order of convergence from conservation, monotonicity and TVD
     intro = body[body.index("\\section{Introduction}"):body.index("\\section{Method}")]
     assert ("Classical theorems carry these to the limit of fine grids: a conservative, consistent scheme that converges "

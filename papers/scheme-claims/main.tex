@@ -1172,8 +1172,8 @@ discretised) selects the entropy solution'' on two premises: the flux is strictl
 entropy identify the entropy solution), and the scheme converges boundedly almost everywhere. At this commit the
 checker does not check the first: convexity of the flux is an assumption printed with the verdict, which the checker
 could check and does not. The \rn{entropy.semi.verified} \V{} verdicts of this claim on the example specs are all
-for Burgers' flux $u^2/2$, which is strictly convex.\repro{paper_numbers.py::entropy_semidiscrete} This is not
-counted among the faults of Section~\ref{sec:trust}; a row will be added to \code{docs/FAULTS.md}. Yet in our numerical study of a rarefaction, data whose entropy solution is a smooth fan, the scheme
+for Burgers' flux $u^2/2$, which is strictly convex.\repro{paper_numbers.py::entropy_semidiscrete} It is not
+one of the faults numbered in Section~\ref{sec:trust}: \code{docs/FAULTS.md} has it as a row of an assumption line, among the \rn{faults.rest} of Appendix~\ref{app:trust}; no stored \V{} verdict rests on it (each is for Burgers' flux). Yet in our numerical study of a rarefaction, data whose entropy solution is a smooth fan, the scheme
 converges to the fan. Both results are right: failing a sufficient test proves nothing.
 Reported as the verdict, the test's raw
 \R{} would have said that Harten's fix picks the wrong solution. Only the table turns check results into a
