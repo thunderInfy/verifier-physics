@@ -1913,6 +1913,43 @@ def outside_v4() -> dict:
                                                               for n in names))}
 
 
+DIFFERENTIAL = ROOT / "benchmark" / "differential"
+
+
+def differential() -> dict:
+    """The full differential run (benchmark/differential): every number of the three sentences RESULTS_FULL.md
+    prints, read from the summary of results_full.json (which report.py writes, and which
+    tests/test_differential.py checks against the rows), the solvers' limit and the case at which the run stopped
+    for the encoding error, read from RESULTS_FULL.md. No solver or checker runs here."""
+    res = json.loads((DIFFERENTIAL / "results_full.json").read_text())
+    s, md = res["summary"], (DIFFERENTIAL / "RESULTS_FULL.md").read_text()
+    cm, em, pw = s["compared"], s["emptying"], s["power"]
+    p = cm["parts"]
+    groups = {g["group"]: g for g in cm["not_compared_groups"]}
+    assert list(groups) == ["sufficient", "checker_undecided", "both_timeout"], list(groups)
+    assert p["solvers differ"] == p["not defined"] == p["denominator undecided"] == 0
+    word = lambda n: "none" if n == 0 else str(n)
+    limit = re.search(r"limits (\d+) s and", md).group(1)
+    stop = re.search(r"the run stopped at case (g\d+) before any solver", md).group(1)
+    return {"cases": str(cm["cases"]), "cases generated": str(len(res["cases"])), "kinds run": str(cm["kinds_run"]),
+            "scheme kinds": str(cm["scheme_kinds"]), "agreement": str(p["agreement"]),
+            "consistent (weaker sentence)": str(p["consistent (weaker sentence)"]),
+            "disagreement": word(p["DISAGREEMENT"]), "not compared": str(p["not compared"]),
+            **{f"not compared: {k}": str(g["count"]) for k, g in groups.items()},
+            "timeout, at least one solver": str(cm["timeout_any"]),
+            "timeout, decided by the other": str(cm["timeout_decided_by_the_other"]),
+            "timeout, undecided by both": str(cm["timeout_undecided_by_both"]),
+            "emptying spellings": str(em["cases"]),
+            "emptying: agreement with a wrong VERIFIED": str(em["agreement_with_a_wrong_verified"]),
+            "emptying: flagged by well-formedness": str(em["flagged_by_well_formedness"]),
+            "power: instances": str(pw["instances"]), "power: wrong answers": str(pw["wrong_answers"]),
+            "power: inputs": str(pw["inputs"]), "power: FAULTS rows": str(pw["faults_rows"]),
+            "power: well-formedness only": str(pw["well_formedness_only"]),
+            "power: solvers too": str(pw["solvers_too"]), "power: missed": word(pw["missed"]),
+            "solver limit, s": limit, "stopped at case": stop,
+            "retry: case outcomes changed": word(s["retry"]["case_outcomes_changed"])}
+
+
 LW_TV_TEX = HERE / "lw_tv_figure.tex"
 
 
@@ -2785,36 +2822,37 @@ def _unstatable_tex() -> str:
 PRINTED = (
     ("outside_v2", "kurganov_tadmor_2000_central:08",
      "Then the resulting fully discrete central scheme satisfies the maximum principle",
-     "literal reading only: does not stand against the scheme the source defines. The counterexample takes the "
+     "literal reading only, not the scheme the source defines: the counterexample takes the "
      "local speed at the two end states, where $f' = 0$; for the scalar case the source specifies the maximum of "
      "$|f'|$ over the states between them (the item's record), and with it the same step keeps the maximum"),
     ("outside_v2", "kurganov_tadmor_2000_central:09", "satisfies the maximum principle (5.4)",
      "literal reading only, for the reason of the row above; the script ran these schemes with the end-state "
      "speeds only"),
     ("outside_v2", "cockburn_shu_2001_rkdg_review:06", r"Then we have $|\bar{u}^n_h|_{TV(0,1)} \le |u_0|_{TV(0,1)} + CMQ$",
-     "stands: the source prints no sign condition on the coefficients, by our audit; erratum: not checked"),
+     "as printed: our audit found no sign condition on the coefficients in the source; later editions not looked up"),
     ("outside_v2", "barsukow_uzh_notes:03", "is conservative iff for any sequence",
-     "stands: the source prints no continuity of $H$, by our audit; erratum: not checked"),
+     "as printed: our audit found no continuity of $H$ in the source; later editions not looked up"),
     # last of the body's rows: its counterexample lies outside a bound the source states elsewhere (the caption)
     ("outside_v2", "kurganov_tadmor_2000_central:06", "the maximum principle in two-space dimensions",
-     "does not stand under the CFL bound, which the source states in its Theorem 5.1 and the reading left out"),
+     "outside the CFL bound that the source states in its Theorem 5.1 and the reading left out"),
     # the two rows on contaminated sources of the held-out half: the appendix's table (PRINTED_HELDOUT_FILE)
     ("outside", "henrick_aslam_powers_2005_mapped:09",
      r"achieves the full $(2r - 1)$th order accuracy in the neighborhood of critical points where $f' = 0$",
-     "contaminated source; stands for $r = 3$; by the collector's note the source's own Table 10 reports this case"),
+     "contaminated source; as printed, for $r = 3$; by the collector's note the source's own Table 10 reports this case"),
     ("outside", "tadmor_2003_acta:17",
      "is a second-order accurate entropy-stable approximation of (2.1)",
-     "contaminated source; the second reader's reading only, expected UNSURE and never scored; stands against the "
-     "scheme as the item prints it; with the factor that the source's formula (6.13) carries the checker verifies "
-     "the inequality, so it does not stand against that reading; erratum: not checked"),
+     "contaminated source; the second reader's reading only, expected UNSURE and never scored; against the scheme "
+     "as the item prints it; with the factor that the source's formula (6.13) carries the checker verifies the "
+     "inequality, so there is no counterexample to that reading; later editions not looked up"),
 )
 PRINTED_BODY = 5          # the rows of outside set 2 (the body's table); the others are the appendix's
 # Pass 9: what each row of the body's table is, by the words its status starts with. "literal": the counterexample
 # refutes a literal reading that the source's own definition excludes (the speed of the scalar case, which the item
-# file records among the hypotheses), so it does not stand against the scheme the source defines. "excluded": it
-# lies outside a bound the source states. "stands": neither, by our audit of what the source prints. The two rows
-# of the appendix's table keep their statuses and are in none of these counts.
-PRINTED_CLASSES = {"literal": "literal reading only", "stands": "stands: ", "excluded": "does not stand under"}
+# file records among the hypotheses), so it is not a counterexample for the scheme the source defines. "excluded":
+# it lies outside a bound the source states. "asprinted": neither, by our audit of what the source prints. No status
+# says whether a source "stands" (the restructure around the differential test): each row is a literal reading with
+# a counterexample. The two rows of the appendix's table are in none of these counts.
+PRINTED_CLASSES = {"literal": "literal reading only", "asprinted": "as printed: ", "excluded": "outside the CFL bound"}
 
 
 def _printed_class(status: str) -> str:
@@ -2824,6 +2862,77 @@ def _printed_class(status: str) -> str:
 
 PRINTED_FILE = HERE / "printed_statements_table.tex"
 PRINTED_HELDOUT_FILE = HERE / "printed_statements_heldout_table.tex"
+
+
+STATED_FILE = HERE / "outside_stated_table.tex"
+
+
+def outside_stated() -> dict:
+    """The pilot's one table: every reading of a stated sentence among the clean sentences of the three blind sets
+    (the held-out half of outside set 1 without its contaminated sources, outside set 2 without its contaminated
+    source, outside set 3), from the stored verdict files, no checker run. Per reading: the set, the item, the claim
+    kinds it names (and whether a part is left unformalised), the verdict on what the reader wrote, its label as the
+    file stores it (the held-out half stores none), whether the file stores a witness, and the verdict for the
+    sentence as printed (the narrowing rule: outside set 3 as frozen, outside set 2 with our annotation made after
+    its verdicts were seen, the held-out half as benchmark/tally.py scores it)."""
+    T = _tally()
+    H, R2, R3 = (T._mod(n) for n in ("run_heldout", "run_v2", "run_v3"))
+    out_rows = []
+    hi = H.heldout_items()
+    v = json.loads((T.V1 / "heldout_verdicts.json").read_text())
+    a1 = H.load()
+    V = T.heldout_verdicts(v, a1)
+    off, on = H.evaluate(a1, hi, V, False), H.evaluate(a1, hi, V, True)
+    for e, r, p in zip(a1["items"], off, on, strict=True):
+        if hi[e["id"]]["source_id"] in H.CONTAMINATED or not e["readings"]:
+            continue
+        for rd, x, y in zip(e["readings"], r["readings"], p["readings"], strict=True):
+            out_rows.append({"set": "1 (held-out half)", "id": e["id"],
+                             "kinds": [c["claim"] for c in rd["formalization"] if "claim" in c],
+                             "unformalised": any("unformalized" in c for c in rd["formalization"]),
+                             "verdict": x["verdict"], "label": "not stored", "witness": "no",
+                             "as printed": y["verdict"]})
+    for name, R, V, printed in (("2", R2, json.loads((T.V2 / "verdicts_new.json").read_text()), None),
+                                ("3", R3, R3.verdict_files()["NEW"], "sentence_verdict")):
+        its = R.items()
+        if printed is None:
+            exp, _ = R.expected_rows(its, {c["id"]: c["confirmed"] for c in R.errata_confirmed().values()})
+            narrowed = _load_module(ROOT / "benchmark" / "outside_v2" / "posthoc.py", "pn_posthoc").NARROWED
+            scored = R.evaluate(R.load("readings.json"), V["a1"], its, exp["P"], narrowing_rule=True, narrowed=narrowed)
+            as_printed = {(r["id"], k): a["verdict"] for r in scored for k, a in enumerate(r["readings"])}
+        for x in V["a1"]["readings"]:
+            if name == "2" and its[x["id"]]["source_id"] in R2.CONTAMINATED:
+                continue
+            comps = [c for c in x["components"] if "claim" in c]
+            groups = [V["a1"]["groups"][c["key"]][c["claim"]] for c in comps]
+            labels = list(dict.fromkeys(
+                (g["guarantee"].split(" (")[0] + "; Lean: " + g["lean"]) if g["guarantee"] else "spec error, not run"
+                for g in groups))
+            out_rows.append({"set": name, "id": x["id"], "kinds": [c["claim"] for c in comps],
+                             "unformalised": len(comps) < len(x["components"]), "verdict": x["verdict"],
+                             "label": ", ".join(labels),
+                             "witness": "yes" if any(g.get("detail") and g["verdict"] in ("VERIFIED", "REFUTED")
+                                                     for g in groups) else "no",
+                             "as printed": x[printed] if printed else as_printed[(x["id"], x["index"])]})
+    sentences = len({(r["set"], r["id"]) for r in out_rows})
+    return {"rows": json.dumps(out_rows), "readings": str(len(out_rows)), "sentences": str(sentences),
+            "verified": str(sum(r["verdict"] == "VERIFIED" for r in out_rows)),
+            "witness stored": str(sum(r["witness"] == "yes" for r in out_rows)),
+            "decided as printed": str(sum(r["as printed"] in ("VERIFIED", "REFUTED") for r in out_rows))}
+
+
+def _outside_stated_tex(o: dict | None = None) -> str:
+    """outside_stated_table.tex: the rows of `outside_stated`, one per reading."""
+    o = o or outside_stated()
+    word = {"VERIFIED": "\\V", "REFUTED": "\\R", "UNKNOWN": "\\U", "NOT_REFUTED": "\\NR", "SPEC_ERROR": "spec error"}
+    out = ["% generated from the stored verdict files by `paper_numbers.py --write-table`; do not edit"]
+    for r in json.loads(o["rows"]):
+        ident = _tex(r["id"]).replace("\\_", "\\_\\allowbreak{}")
+        kinds = ", ".join("\\code{" + _tex(k).replace("\\_", "\\_\\allowbreak{}") + "}" for k in dict.fromkeys(r["kinds"]))
+        kinds += " + an unformalised part" if r["unformalised"] else ""
+        out.append(f"{r['set']} & \\code{{{ident}}} & {kinds} & {word[r['verdict']]} & {_tex(r['label'])} & "
+                   f"{r['witness']} & {word[r['as printed']]} \\\\")
+    return "\n".join(out + ["\\bottomrule"]) + "\n"
 
 
 def printed_statements() -> dict:
@@ -3554,7 +3663,7 @@ NUMBERS = {
     "replay.lines": ("replay_module", "lines"),
     "printed.rows": ("printed_statements", "rows"),
     "printed.body.literal": ("printed_statements", "rows of the body's table: literal"),
-    "printed.body.stands": ("printed_statements", "rows of the body's table: stands"),
+    "printed.body.asprinted": ("printed_statements", "rows of the body's table: asprinted"),
     "faults.rows": ("known_faults", "rows"),
     "faults.told": ("known_faults", "told"),
     "faults.told.rows": ("known_faults", "told rows"),
@@ -3619,6 +3728,25 @@ NUMBERS = {
     "tl.v2.kind": ("timeline", "kind for SSP time stepping"),
     "tl.v2.firstrun": ("timeline", "set 2 first run"),
     "tl.v2.classkinds": ("timeline", "SSP class kinds"),
+    # the differential test: the checker against two SMT solvers on generated cases (benchmark/differential)
+    **{f"diff.{k}": ("differential", v) for k, v in (
+        ("cases", "cases"), ("generated", "cases generated"), ("kinds", "kinds run"), ("schemekinds", "scheme kinds"),
+        ("agree", "agreement"), ("weaker", "consistent (weaker sentence)"), ("disagree", "disagreement"),
+        ("notcompared", "not compared"), ("nc.sufficient", "not compared: sufficient"),
+        ("nc.unknown", "not compared: checker_undecided"), ("nc.timeout", "not compared: both_timeout"),
+        ("timeout.any", "timeout, at least one solver"), ("timeout.other", "timeout, decided by the other"),
+        ("timeout.both", "timeout, undecided by both"), ("empty", "emptying spellings"),
+        ("empty.agree", "emptying: agreement with a wrong VERIFIED"),
+        ("empty.flagged", "emptying: flagged by well-formedness"), ("power.instances", "power: instances"),
+        ("power.wrong", "power: wrong answers"), ("power.inputs", "power: inputs"), ("power.rows", "power: FAULTS rows"),
+        ("power.wfonly", "power: well-formedness only"), ("power.solvers", "power: solvers too"),
+        ("power.missed", "power: missed"), ("limit", "solver limit, s"), ("stop", "stopped at case"),
+        ("retry.changed", "retry: case outcomes changed"))},
+    # the pilot's table of stated sentences (outside_stated_table.tex)
+    "stated.readings": ("outside_stated", "readings"),
+    "stated.verified": ("outside_stated", "verified"),
+    "stated.witness": ("outside_stated", "witness stored"),
+    "stated.printed": ("outside_stated", "decided as printed"),
     # where they come from
     "data.commit": ("data_commit", "commit"),
 }
@@ -3660,7 +3788,7 @@ READS = {"bench_counts": ("benchmark/scheme-claims",), "bench_lean_labels": ("be
          **{fn: _OUTSIDE for fn in ("outside_dev", "outside_dev_first_run", "outside_naive_readings",
                                      "outside_lean_labels", "outside_heldout", "outside_v2", "outside_v2_posthoc",
                                      "outside_v3", "outside_example", "fault_exposure", "printed_statements",
-                                     "funnel_steps", "timeline")},
+                                     "funnel_steps", "timeline", "outside_stated")},
          "units_example": _OUTSIDE + ("benchmark/policy_dev",), "claim_families": (),
          "judge_size": ("docs/TRUST.md", "benchmark/mutation"),
          "replay_module": ("docs/TRUST.md",),
@@ -3673,7 +3801,7 @@ READS = {"bench_counts": ("benchmark/scheme-claims",), "bench_lean_labels": ("be
          "reading_policy_round2": ("benchmark/policy_dev",),
          "quantifier_rule": ("papers/scheme-claims/quantifier_rule_measured.json",
                              "papers/scheme-claims/measure_quantifier_rule.py"),
-         "trust_size": ("docs/TRUST.md",)}
+         "trust_size": ("docs/TRUST.md",), "differential": ("benchmark/differential",)}
 ALWAYS = {"data_commit"}        # reads git history, not files: recomputed every time (a git log)
 _SKIP = {"__pycache__", ".lake", ".pytest_cache", ".git", "build_certs"}     # caches and Lean scratch (.gitignore)
 
@@ -3756,6 +3884,7 @@ if __name__ == "__main__":
         UNSTATABLE_FILE.write_text(_unstatable_tex())
         PRINTED_FILE.write_text(_printed_statements_tex())
         PRINTED_HELDOUT_FILE.write_text(_printed_statements_tex(heldout=True))
+        STATED_FILE.write_text(_outside_stated_tex())
         FUNNEL_TEX.write_text(_funnel_tex())
         V3_EXAMPLE_FILE.write_text(_v3_example_tex())
         TIMELINE_FILE.write_text(_timeline_tex())
