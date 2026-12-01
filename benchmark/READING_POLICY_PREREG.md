@@ -1841,4 +1841,20 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   `docs/FAULTS.md` dated 2026-12-01 on our scorer (a refutation recorded without its witness) on main, after the
   pin; the pin's runner and the records of set 4 keep the fault. **Test that pins this:**
   `tests/test_run_later_checks.py`.
+- 2026-12-01, after the line above, written on main at commit `4885c88599eb1778ce6d799d33a9d7f7e0100e78`. **Sets 3
+  and 4 become development data for coverage work.** From this line on, sets 3 and 4 (their readings, layer-B files,
+  specs, verdicts, bins and the binners' notes) are development data for coverage work: new claim kinds inside the
+  present format, and a layer for claims "for every time step n" built by induction from a one-step kind. No
+  coverage, accuracy or soundness claim will be made on set 3 or set 4 after this line. Their recorded results
+  (`benchmark/later_readings/RESULTS_v3.md`, `benchmark/later_readings/RESULTS_v4.md`,
+  `benchmark/later_readings/COVERAGE_V4.md`, `benchmark/later_readings/PRINTED_ROUNDING_v4.md`,
+  `benchmark/later_readings/WITNESS_v4_r2_abs_ratio.md`) stay as they are and are never rescored or rebinned; at
+  the commit above, `benchmark/later_readings/RESULTS_v4.md` (sha256
+  `4868b78bbaf9ca23cf42555b74aeb1d8a67c1654b58817eba4b561fd0d71f1a3`) and
+  `benchmark/later_readings/COVERAGE_V4.md` (sha256
+  `e4f5646b057b9f7c43d2e89fbca9616ca7df304ca6d13396f699aed808620a42`). Any later measurement of coverage on set 3
+  or set 4 (for example to estimate the decided fraction p) is labelled "development, not a result". A later
+  confirmatory set (set 5) will be read under its own frozen protocol, fixed before any of its sentences is read;
+  its size will be set by a rule written down before it is drawn (fields >= 30 / p, with p estimated on the
+  development data), not by a guessed number.
 <!-- later-readings-followup:end -->
