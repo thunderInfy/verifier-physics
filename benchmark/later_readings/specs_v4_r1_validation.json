@@ -1,0 +1,15 @@
+{
+ "about": "Validation of the first-draft specs at the pin (run_later.py --validate-specs): per spec `ok` or the list of its errors (the parse at the pin; a key the pin does not read for the kinds the spec is used for; an unknown top-level field; a range with lo > hi; an undeclared symbol; the key rules of a reconstruction spec). No check was run. This file is what a repair session is given.",
+ "set": "v4",
+ "reader": "r1",
+ "checker_commit": "49ecde2ca192d7496d1b46e32b5c3015eda6ca0b",
+ "specs_sha256": "d324b187c44050591f54f563deca4633bd0810a331b032b3c90703776dc6ee9d",
+ "spec_keys_sha256": "65fe01eab5be0e3cd4a1549d177ab85647090b39cb9d4f1ef7daef127851f9d1",
+ "specs": {
+  "shu-osher-3stage-c1-class": "ok",
+  "ssp22-printed-coefficient": "ok",
+  "ssp33-printed-coefficient": "ok",
+  "ssp43-printed-coefficient": "ok",
+  "ssp54-printed-coefficient": "ok"
+ }
+}
