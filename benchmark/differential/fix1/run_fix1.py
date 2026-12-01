@@ -35,6 +35,7 @@ BASE = "e91b53f"
 ROWS, RETRY, AFTER, POWER_AFTER = (FIX1 / n for n in ("rows_fix1.jsonl", "retry_fix1.jsonl", "after_fix1.jsonl",
                                                        "power_after_fix1.json"))
 OUT, REPORT = FIX1 / "results_fix1.json", FIX1 / "RESULTS_FIX1.md"
+BASE_DETAILS = FIX1 / "base_details_fix1.jsonl"
 ROOT = HERE.parents[1]                            # the tree this file is in: the checker after the fix
 
 
@@ -53,8 +54,12 @@ def _checker_child(root: str) -> None:
     try:
         from physverify import schemes as layer
         assert Path(layer.__file__).resolve().is_relative_to(Path(root).resolve()), layer.__file__
-        v = next(c for c in layer.check({**case["spec"], "named_claims": [case["kind"]]})["claims"])
-        out = {"verdict": v["verdict"], "detail": str(v.get("detail", ""))[:2000]}
+        rep = layer.check({**case["spec"], "named_claims": [case["kind"]]})
+        v = next(c for c in rep["claims"])
+        used = {e["check"] for e in v.get("evidence", [])}
+        rows = [f"{r['check']} {r['status']}: {r['detail']}"[:600] for r in rep["checks"] if r["check"] in used]
+        out = {"verdict": v["verdict"], "detail": " || ".join([str(v.get("detail", ""))[:1000]] + rows)[:3000],
+               "with_rows": True}
     except Exception as ex:  # noqa: BLE001  (an exception of the checker is its answer to the spec)
         out = {"verdict": f"raises {type(ex).__name__}: {ex}"[:120], "detail": ""}
     print(json.dumps(out))
@@ -130,6 +135,20 @@ def run_after() -> None:
         print(f"{c['id']:52s} {got['verdict']:12s} {got['seconds']:6.1f} s", flush=True)
 
 
+def refresh_base(base: Path) -> None:
+    """The rows written before the checker child returned the evidence rows' details (the first cases of the
+    run): the e91b53f checker asked again for its detail only (deterministic), into base_details_fix1.jsonl.
+    `build` checks that the verdict is the same and takes the detail from there."""
+    rows, done, by_id = _done(ROWS), _done(BASE_DETAILS), {c["id"]: c for c in cases()}
+    for i, r in rows.items():
+        if r["checker_base"].get("with_rows") or i in done:
+            continue
+        got = checker(base, by_id[i])
+        with BASE_DETAILS.open("a") as f:
+            f.write(json.dumps({"id": i, "checker_base": got}) + "\n")
+        print(f"{i:52s} {got['verdict']}", flush=True)
+
+
 def run_power() -> None:
     """Bar (d): each fault instance of power.json, its input rebuilt by power.faults(), asked of the checker of
     this tree; compared with the solver outcome stored in power.json."""
@@ -178,7 +197,7 @@ def comparison(row: dict, verdict: str) -> str:
 
 
 C_MARKS = ("witness not confirmed by replay", "not counted as a refutation: the spec divides by")
-PAIR_MARKS = ("not an entropy pair", "eta'' >= 0", "ill-posed entropy pair")
+PAIR_MARKS = ("not an entropy pair", "eta'' >= 0", "ill-posed: entropy pair")
 
 
 def unknown_class(row: dict, ans: dict) -> str:
@@ -202,7 +221,7 @@ def solvers_did_better(row: dict, verdict: str) -> bool:
 
 
 def ill_posed_pair(ans: dict) -> bool:
-    return ans["verdict"] == "UNKNOWN" and "ill-posed entropy pair" in ans["detail"] and "witness" in ans["detail"]
+    return ans["verdict"] == "UNKNOWN" and "ill-posed: entropy pair" in ans["detail"] and "witness" in ans["detail"]
 
 
 def overlap() -> dict:
@@ -217,32 +236,43 @@ def overlap() -> dict:
     ours = [c for c in cases() if c["purpose"] == "compare"]
     same = [c for c in ours if key(c) in full]
     return {"the_20": len(the20), "compared_cases_also_in_the_full_run": len(same),
+            "also_in_the_full_run": sorted(c["id"] for c in same),
             "of_which_among_the_20": sorted(c["id"] for c in same if full[key(c)] in the20)}
 
 
 def build() -> dict:
-    rows, after, rt = _done(ROWS), _done(AFTER), _done(RETRY)
+    rows, after, rt, details = _done(ROWS), _done(AFTER), _done(RETRY), _done(BASE_DETAILS)
     cs = cases()
     missing = [c["id"] for c in cs if c["id"] not in rows or c["id"] not in after]
+    missing += [i for i, r in rows.items() if not r["checker_base"].get("with_rows") and i not in details]
     if missing:
-        raise SystemExit(f"{len(missing)} cases have no row yet: {missing[:5]}")
+        raise SystemExit(f"{len(missing)} cases have no row (or no e91b53f detail) yet: {missing[:5]}")
     out = []
     for c in cs:
         r = {**rows[c["id"]], "checker_after": after[c["id"]]["checker_after"]}
+        if not r["checker_base"].get("with_rows"):
+            again = details[c["id"]]["checker_base"]
+            assert again["verdict"] == r["checker_base"]["verdict"], c["id"]
+            r["checker_base"] = {**r["checker_base"], "detail": again["detail"], "with_rows": True}
         r["comparison_after"] = comparison(r, r["checker_after"]["verdict"])
         assert r["comparison_base"] == comparison(r, r["checker_base"]["verdict"]), c["id"]
         for col in ("base", "after"):
             ans = r[f"checker_{col}"]
             r[f"class_{col}"] = unknown_class(r, ans) if solvers_did_better(r, ans["verdict"]) else None
         out.append(r)
-    return {"rows": out, "retry": [rt[i] for i in sorted(rt)], "totals": totals(out, rt), "overlap": overlap()}
+    ov = overlap()
+    seen = set(ov["also_in_the_full_run"])
+    for r in out:
+        r["in_the_full_run"] = r["id"] in seen
+    return {"rows": out, "retry": [rt[i] for i in sorted(rt)], "totals": totals(out, rt), "overlap": ov}
 
 
 def totals(rows: list, rt: dict) -> dict:
     comp = [r for r in rows if r["purpose"] == "compare"]
     emp = [r for r in rows if r["purpose"] != "compare"]
     word = lambda v: v if v.isupper() else v.split(":")[0]  # noqa: E731
-    t = {"cases": len(rows), "compared": len(comp), "emptying": len(emp)}
+    t = {"cases": len(rows), "compared": len(comp), "emptying": len(emp),
+         "compared_out_of_sample": sum(not r["in_the_full_run"] for r in comp)}
     for col in ("base", "after"):
         t[col] = {
             "verdicts_compared": dict(sorted(Counter(word(r[f"checker_{col}"]["verdict"]) for r in comp).items())),
@@ -251,6 +281,16 @@ def totals(rows: list, rt: dict) -> dict:
             "disagreements": sorted(r["id"] for r in comp if r[f"comparison_{col}"] == "DISAGREEMENT"
                                     or r[f"checker_{col}"]["verdict"] == "INCONSISTENT"),
             "unknown_solvers_decided": dict(sorted(Counter(r[f"class_{col}"] for r in comp if r[f"class_{col}"]).items())),
+            # PREREG_FIX1.md (b) on the out-of-sample subset (the leads, after the prereg): the compared cases whose
+            # spec, kind and variant the full run (seed 20261201) did not draw
+            "unknown_solvers_decided_out_of_sample": dict(sorted(Counter(
+                r[f"class_{col}"] for r in comp if r[f"class_{col}"] and not r["in_the_full_run"]).items())),
+            "unknown_compared_by_class": dict(sorted(Counter(
+                unknown_class(r, r[f"checker_{col}"]) for r in comp
+                if r[f"checker_{col}"]["verdict"] not in ("VERIFIED", "REFUTED")).items())),
+            "unknown_compared_by_class_out_of_sample": dict(sorted(Counter(
+                unknown_class(r, r[f"checker_{col}"]) for r in comp if not r["in_the_full_run"]
+                and r[f"checker_{col}"]["verdict"] not in ("VERIFIED", "REFUTED")).items())),
             "ill_posed_pair_with_witness": sum(ill_posed_pair(r[f"checker_{col}"]) for r in comp),
             "checker_seconds": round(sum(r[f"checker_{col}"]["seconds"] for r in rows), 1)}
     t["moved"] = sorted(r["id"] for r in rows if r["checker_base"]["verdict"] != r["checker_after"]["verdict"])
@@ -282,13 +322,28 @@ def render(res: dict) -> str:
          f"({', '.join(a['disagreements']) or 'none'}); at e91b53f: {len(b['disagreements'])}. "
          f"**{'met' if not a['disagreements'] else 'NOT met'}**.", "",
          "(b) Compared cases where the checker says UNKNOWN (or another undecided answer) and the solvers decide an",
-         "equivalent sentence, by class of the checker's stated reason:", "",
-         "| Class | e91b53f | after | change |", "|---|---|---|---|"]
-    for k in cls:
-        x, y = b["unknown_solvers_decided"].get(k, 0), a["unknown_solvers_decided"].get(k, 0)
-        L.append(f"| {k} | {x} | {y} | {y - x:+d} |")
-    sb, sa = sum(b["unknown_solvers_decided"].values()), sum(a["unknown_solvers_decided"].values())
-    L += [f"| all | {sb} | {sa} | {sa - sb:+d} |", "",
+         "equivalent sentence, by class of the checker's stated reason. Twice: on the "
+         f"**{t['compared_out_of_sample']} out-of-sample cases** (compared cases whose spec, kind and variant the "
+         "full run did not draw; the judgment of the fix) and on all "
+         f"{t['compared']} compared cases (context). The {res['overlap']['compared_cases_also_in_the_full_run']} "
+         "cases left out of the first table are listed at the end"
+         + (f"; {len(res['overlap']['of_which_among_the_20'])} of them ("
+            + ", ".join(f"`{i}`" for i in res['overlap']['of_which_among_the_20'])
+            + ") are specs of the 20 cases the investigation read (FLAGGED)." if res['overlap']['of_which_among_the_20']
+            else "; none of them is a spec of the 20 cases the investigation read."), ""]
+    for label, key in (("out of sample", "unknown_solvers_decided_out_of_sample"), ("all compared cases", "unknown_solvers_decided")):
+        L += [f"| Class ({label}) | e91b53f | after | change |", "|---|---|---|---|"]
+        for k in cls:
+            x, y = b[key].get(k, 0), a[key].get(k, 0)
+            L.append(f"| {k} | {x} | {y} | {y - x:+d} |")
+        sb, sa = sum(b[key].values()), sum(a[key].values())
+        L += [f"| all | {sb} | {sa} | {sa - sb:+d} |", ""]
+    L += ["Every UNKNOWN (or other undecided answer) of the checker on the compared cases, whatever the solvers "
+          "said, by the same classes: out of sample, e91b53f "
+          + (", ".join(f"{k} {v}" for k, v in b["unknown_compared_by_class_out_of_sample"].items()) or "none")
+          + "; after " + (", ".join(f"{k} {v}" for k, v in a["unknown_compared_by_class_out_of_sample"].items()) or "none")
+          + ". All compared cases: e91b53f " + (", ".join(f"{k} {v}" for k, v in b["unknown_compared_by_class"].items()) or "none")
+          + "; after " + (", ".join(f"{k} {v}" for k, v in a["unknown_compared_by_class"].items()) or "none") + ".", "",
           f"(c) Compared cases where the checker after the fix answers that the entropy pair is ill-posed, with an "
           f"exact witness: {a['ill_posed_pair_with_witness']} (e91b53f: {b['ill_posed_pair_with_witness']}).", "",
           f"(d) The fault instances of power.json asked of the checker after the fix: {len(pw['entries'])}; "
@@ -318,6 +373,9 @@ def render(res: dict) -> str:
         if r["class_after"]:
             L.append(f"| `{r['id']}` | {r['class_after']} | {r['outcome']} | "
                      f"{r['checker_after']['detail'].replace('|', '/').replace(chr(10), ' ')[:200]} |")
+    L += ["", "## The compared cases the full run also drew (left out of the out-of-sample table)", "",
+          ", ".join(f"`{i}`" + (" (FLAGGED: a spec of the 20)" if i in res["overlap"]["of_which_among_the_20"] else "")
+                    for i in res["overlap"]["also_in_the_full_run"]) or "None."]
     rt = res["retry"]
     L += ["", "## The timeouts again, at 300 s (not part of the counts above)", "",
           f"{t['retry']['retried']} cases retried, {t['retry']['not_retried']} not (budget spent)." if rt else "No timeouts."]
@@ -336,7 +394,8 @@ def write() -> None:
                                "rows": [{k: r[k] for k in ("id", "kind", "variant", "purpose", "perturbed", "expected",
                                                            "relation", "outcome", "checker_base", "checker_after",
                                                            "comparison_base", "comparison_after", "class_base",
-                                                           "class_after", "prediction")} for r in res["rows"]],
+                                                           "class_after", "prediction", "in_the_full_run")}
+                                        for r in res["rows"]],
                                "retry": res["retry"]}, indent=1) + "\n")
     REPORT.write_text(render(res))
 
@@ -346,6 +405,7 @@ def main() -> None:
     ap.add_argument("--solvers", action="store_true")
     ap.add_argument("--base")
     ap.add_argument("--retry", action="store_true")
+    ap.add_argument("--refresh-base", action="store_true")
     ap.add_argument("--after", action="store_true")
     ap.add_argument("--power", action="store_true")
     ap.add_argument("--render", action="store_true")
@@ -358,6 +418,8 @@ def main() -> None:
         return retry()
     if a.retry:
         return retry()
+    if a.refresh_base:
+        return refresh_base(Path(a.base))
     if a.after:
         return run_after()
     if a.power:

@@ -1,0 +1,1 @@
+{"id": "g131-local_max_principle_under_cfl", "retried": true, "solvers": {"cvc5": {"outcome": "timeout", "seconds": 300.04, "peak_mb": 51, "witness": null, "witness_check": null, "note": "killed after 300 s"}}, "wall_seconds": 300.04}
