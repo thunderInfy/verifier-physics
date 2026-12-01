@@ -330,14 +330,18 @@ def _lean_rat(q: Fraction) -> str:
 
 def to_lean(e: E, index: dict[str, int], _memo: dict | None = None) -> str:
     """Serialize to a `PhysVerify.Expr` literal; variables become `.var i`. The text of a subexpression that
-    is one object is built once (the text itself is a tree: it repeats it)."""
+    is one object is built once (the text itself is a tree: it repeats it). Refused (limits.OutsideBounds)
+    past MAX_LEAN_TERM_CHARS characters."""
     k = e.kind
     if k == "var": return f"(.var {index[e.name]})"
     if k == "lit": return f"(.lit {_lean_rat(e.q)})"
     if k == "pi": return ".pi"
     memo = {} if _memo is None else _memo
     if id(e) not in memo:
-        memo[id(e)] = (e, _to_lean(e, lambda x: to_lean(x, index, memo)))
+        text = _to_lean(e, lambda x: to_lean(x, index, memo))
+        if len(text) > limits.MAX_LEAN_TERM_CHARS:
+            limits.lean_term_ok(len(text))
+        memo[id(e)] = (e, text)
     return memo[id(e)][1]
 
 

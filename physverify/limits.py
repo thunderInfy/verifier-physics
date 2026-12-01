@@ -25,6 +25,9 @@ MAX_COEFFICIENT_BITS = 20_000     # bits of a numerator or denominator of an exa
 MAX_PIECEWISE_DEPTH = 8           # nesting of abs, min, max, minmod, counted at parse. A resource limit, not a fix:
 # measured in benchmark/differential/fix1/nesting_bound.json, minmod has no answer in 10 s from depth 4 (and a
 # balanced tree of depth 3), so no depth bound >= 5 answers every probe; the walks do not share subtrees.
+MAX_LEAN_TERM_CHARS = 1_000_000   # characters of one expression written as a Lean `Expr` term (expr.to_lean). The
+# term is a tree: a subexpression written several times is written out each time (minmod nested d deep: about
+# 45,000 characters at d = 3, 370,000 at 4, 2.9 million at 5, 23 million at 6).
 # the language's own limit on printing an integer (sys.get_int_max_str_digits, 4300 by default): a ValueError
 # from it that reaches a caller is turned into a refusal by `printable`
 PRINT_LIMIT_MESSAGE = "Exceeds the limit ("
@@ -86,6 +89,12 @@ def coefficient_ok(c: Fraction, where: str) -> None:
 def depth_ok(depth: int, name: str) -> None:
     if depth > MAX_PIECEWISE_DEPTH:
         raise refuse(f"the nesting depth of abs, min, max and minmod (at {name})", depth, "MAX_PIECEWISE_DEPTH")
+
+
+def lean_term_ok(n: int) -> None:
+    if n > MAX_LEAN_TERM_CHARS:
+        raise refuse("the length of an expression written as a Lean term (expr.to_lean)", f"more than {n - 1} characters",
+                     "MAX_LEAN_TERM_CHARS")
 
 
 def printable(x) -> str:
