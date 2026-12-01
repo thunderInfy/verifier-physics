@@ -374,9 +374,9 @@ def test_a_reversed_tvd_cfl_on_a_viscosity_flux_is_answered_not_raised():
             "claims": {"tvd_cfl": ["1/2", "0"]}, "named_claims": ["local_max_principle_under_cfl"]}
     rep = schemes.check(spec)
     verdict = next(v for v in rep["claims"] if v["claim"] == "local_max_principle_under_cfl")
-    assert verdict["verdict"] == "UNKNOWN"
+    assert verdict["verdict"] == "MALFORMED"
     row = next(r for r in rep["checks"] if r["check"] == "tvd_harten")
-    assert row["status"] == "UNKNOWN" and row["detail"].startswith("ill-posed: empty CFL range"), row
+    assert row["status"] == "MALFORMED" and row["detail"].startswith("ill-posed: empty CFL range"), row
 
 
 def test_the_predictions_of_two_hand_derivations():

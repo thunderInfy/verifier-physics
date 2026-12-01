@@ -91,10 +91,15 @@ def test_missing_row_sums_refuted_with_the_point_set():
 @pytest.mark.parametrize("cfg", [dict(c="1", families=ALL),                       # no stage count
                                  dict(stages="s", c="1", families=ALL),
                                  dict(stages=2, c="1", conditions=["alpha_10*beta_10 >= 0"]),  # nonlinear
-                                 dict(stages=2, c="1", conditions=["gamma_10 >= 0"]),          # unknown variable
-                                 dict(stages=2, c="1", families=ALL, conditions=["alpha_10 = 2"])])  # empty class
+                                 dict(stages=2, c="1", conditions=["gamma_10 >= 0"])])         # unknown variable
 def test_unstatable_classes_are_unknown(cfg):
     assert cls(**cfg)["status"] == "UNKNOWN"
+
+
+def test_an_empty_class_is_ill_posed():
+    """Conditions with no solution: UNKNOWN ("vacuous") up to the key-path batch, MALFORMED now."""
+    r = cls(stages=2, c="1", families=ALL, conditions=["alpha_10 = 2"])
+    assert r["status"] == "MALFORMED" and r["detail"].startswith("ill-posed: empty class"), r["detail"]
 
 
 def test_rk4_coefficient():

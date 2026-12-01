@@ -288,6 +288,11 @@ def test_every_spelling_is_called_undefined_and_nothing_else_is():
         assert why_undefined(parse(t)) is None, t
 
 
+# the no-answer sweep's table after the key-path batch: its inputs are built to stall the parser (x^1000000000,
+# 1e999999999), and the checker refuses them past its bounds; a record of probes, not a spec
+NO_ANSWER_AFTER = ROOT / "benchmark" / "differential" / "fix1" / "no_answer_after.json"
+
+
 def test_no_expression_written_in_the_repository_is_called_undefined():
     """Every string of every spec, benchmark and data file that parses as an expression (about 17 000): none
     divides by an identically zero expression, so the question changes no verdict on them."""
@@ -303,7 +308,7 @@ def test_no_expression_written_in_the_repository_is_called_undefined():
     n = 0
     for top in ("schemes", "benchmark", "theories", "claims", "data"):
         for path in sorted((ROOT / top).rglob("*.json")):
-            if path.parent == ROOT / "theories" / "receipts":
+            if path.parent == ROOT / "theories" / "receipts" or path == NO_ANSWER_AFTER:
                 continue    # sidecars of judge transcripts: records of a run (hashes, versions), no expression;
                 #             a sha256 that starts like a number with an exponent stalls the parser, see below
             try:

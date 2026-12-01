@@ -71,7 +71,6 @@ def test_monotone_class_negative_lower_bound_refuted():
 @pytest.mark.parametrize("conds,why", [
     ((), "no conditions"),
     (("lam*a_lo*b_hi >= 0",), "no exact counterexample"),
-    (("a_lo >= 0", "a_lo <= -1"), "empty"),
     (("sqrt(lam) >= 0",), "sqrt"),
     (("a_lo/lam >= 0",), "not a polynomial"),
     (("lam >= 0 >= a_lo",), "one relation"),
@@ -79,6 +78,13 @@ def test_monotone_class_negative_lower_bound_refuted():
 def test_monotone_class_unknown(conds, why):
     r, _ = mono(*conds)
     assert r["status"] == "UNKNOWN" and why in r["detail"], r["detail"]
+
+
+def test_an_empty_monotone_class_is_ill_posed():
+    """Conditions with no solution: the claim is about no flux. UNKNOWN ("vacuous") up to the key-path batch;
+    now ill-posed input, MALFORMED (no infeasibility certificate is carried in the row yet)."""
+    r, _ = mono("a_lo >= 0", "a_lo <= -1")
+    assert r["status"] == "MALFORMED" and r["detail"].startswith("ill-posed: empty class"), r["detail"]
 
 
 # ---------------------------------------------------------------- tvd_limiter_class
@@ -138,12 +144,19 @@ def test_outside_sweby_but_not_refuted_is_unknown():
     ({"pieces": [{"on": "(0, 1]", "hi": "r/(r - 1/2)"}], "nu_max": "1"}, "denominator"),
     ({"pieces": [{"on": "(0, 1]", "hi": "sin(r)"}], "nu_max": "1"}, "malformed"),
     ({"pieces": SWEBY}, "malformed"),
-    ({"pieces": [{"on": "(0, 1]", "lo": "1", "hi": "0"}], "nu_max": "1"}, "empty"),
     ({"pieces": SWEBY, "zero_for_nonpositive_r": True, "nu_max": "0"}, "nu_max must be > 0"),
 ])
 def test_limiter_class_malformed_or_empty_is_unknown(cfg, why):
     r, _ = lim(**cfg)
     assert r["status"] == "UNKNOWN" and why in r["detail"], r["detail"]
+
+
+def test_an_empty_limiter_class_is_ill_posed_with_the_point():
+    """A piece with lo > hi: no limiter meets K there. UNKNOWN ("vacuous") up to the key-path batch; now
+    MALFORMED, with the point r as witness."""
+    r, _ = lim(pieces=[{"on": "(0, 1]", "lo": "1", "hi": "0"}], nu_max="1")
+    assert r["status"] == "MALFORMED" and r["detail"].startswith("ill-posed: empty class"), r["detail"]
+    assert "r" in r["witness"]["empty_class"]
 
 
 def test_nu_max_above_one_is_not_verified():
