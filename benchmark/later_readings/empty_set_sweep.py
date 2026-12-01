@@ -2,6 +2,7 @@
     uv run python benchmark/later_readings/empty_set_sweep.py            # the sweep now against the committed table
     uv run python benchmark/later_readings/empty_set_sweep.py --write    # write the table
     ... empty_set_sweep.py [--write] --table PATH                        # the same, against / into PATH
+    ... empty_set_sweep.py [--write] --pin COMMIT --table PATH           # at another pin (key file: spec_keys.json)
 
 The empty-set sweep. A claim of the checker is a universal statement over a set the spec gives: every nu of a
 range, every state inside a bound, every member of a list (hypotheses, conditions, cases). Where the spec makes
@@ -52,6 +53,7 @@ PIN = "dbcf669"
 # v4 (2026-12-01, sha256 80abacb3...). spec_keys.json now also holds the keys of the seven class kinds, which
 # dbcf669 does not have; they are not swept here (a sweep of them would run at the checker of the v4 pin)
 KEY_FILE = HERE / "spec_keys_dbcf669.json"
+DEFAULT_PIN, DEFAULT_KEY_FILE = PIN, KEY_FILE
 TABLE = HERE / "empty_set_sweep.json"
 AFTER = ROOT / "benchmark" / "differential" / "fix1" / "empty_set_sweep_after.json"
 RUNNER = ROOT / "benchmark" / "run_later.py"
@@ -89,7 +91,11 @@ CARRIERS = {
 }
 SCALAR = tuple(n for n in CARRIERS if n.startswith(("upwind", "Lax", "minmod", "Burgers")))
 SYSTEM_KINDS = ("hyperbolic", "positive_depth_under_cfl", "converges_to_riemann_solution")
-CLASS_KINDS = ("ssp_class_preserves", "ssp_coefficient", "tvd_monotone_class", "tvd_limiter_class")
+CLASS_KINDS = ("ssp_class_preserves", "ssp_coefficient", "tvd_monotone_class", "tvd_limiter_class",
+               # the seven class kinds of the v4 pin amendment (not in the key file of dbcf669, so not swept there)
+               "local_max_principle_monotone_class", "tvd_monotone_class_exists",
+               "local_max_principle_monotone_class_exists", "tvd_limiter_class_exists", "ssp_class_preserves_exists",
+               "godunov_order_barrier", "conservation_class")
 # the one block of the scheme format that no minimal block of the per-kind table holds
 EXTRA_BLOCKS = {"entropy_rarefaction": {"cases": [{"uL": "-1", "uR": "1", "T": "1/10"}]}}
 # the shock study is a float run on fixed grids up to the final time of each case, and it runs whenever its block
@@ -315,6 +321,14 @@ def run_tree(tree: Path, js: list[dict], validate: bool = False) -> list[dict]:
     if not Path(got["file"]).resolve().is_relative_to(tree.resolve()):
         raise RuntimeError(f"physverify was imported from {got['file']}, not from {tree}")
     return got["results"]
+
+
+def use_pin(commit: str) -> None:
+    """Sweep at `commit` instead of dbcf669. Any other pin reads the key file of the working tree
+    (benchmark/later_readings/spec_keys.json, the key file of the v4 pin and its seven class kinds); dbcf669 keeps
+    its byte copy, so the committed record is what the default gives."""
+    global PIN, KEY_FILE
+    PIN, KEY_FILE = commit, DEFAULT_KEY_FILE if commit == DEFAULT_PIN else HERE / "spec_keys.json"
 
 
 def has_pin(root: Path = ROOT) -> bool:
@@ -583,6 +597,8 @@ def main(argv: list[str]) -> int:
         rest = argv[argv.index("--child") + 1:]
         child(Path(rest[0]), *(rest[1:3] if len(rest) >= 3 else (None, None)))
         return 0
+    if "--pin" in argv:
+        use_pin(argv[argv.index("--pin") + 1])
     if not has_pin():
         print(f"commit {PIN} is not in this checkout: the sweep needs the pin's code")
         return 2
