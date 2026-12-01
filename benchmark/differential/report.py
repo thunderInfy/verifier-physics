@@ -156,42 +156,29 @@ def unknown_split(rows: list, classes: dict) -> dict:
             COVERAGE: by["A"] + by["C"], INVALID_PAIR: by["B-pair"] + by["B-convexity"]}
 
 
-def split_clause(n: int, u: dict) -> str:
-    """The clause of sentence (i) for the group `checker_undecided`, with the split."""
-    b = u["by_class"]
-    return (f"{n} the checker said UNKNOWN: in {u[COVERAGE]} a coverage loss of the checker ({b['A']} a missing "
-            f"procedure, {b['C']} a witness search started where a denominator vanishes), where the solvers did "
-            f"better, and in {u[INVALID_PAIR]} the declared entropy pair is invalid, which the checker leaves UNKNOWN "
-            "and our encoding counts as fails, and both should have called ill-posed")
-
-
 def split_sentence(s: dict, u: dict) -> str:
-    """Sentence (i) with the 20 split: every number of sentence (i) kept, the groups joined by ';'."""
+    """The sentence that follows sentence (i): the cases of its group `checker_undecided` split by class."""
     cm = s["compared"]
-    p = cm["parts"]
-    num = lambda n: "none" if n == 0 else str(n)
-    if u["cases"] != next(g["count"] for g in cm["not_compared_groups"] if g["group"] == "checker_undecided"):
+    n = next(g["count"] for g in cm["not_compared_groups"] if g["group"] == "checker_undecided")
+    if u["cases"] != n:
         raise ValueError("the split does not count the group")
-    why = "; ".join(split_clause(g["count"], u) if g["group"] == "checker_undecided" else f"{g['count']} {g['short']}"
-                    for g in cm["not_compared_groups"])
-    extra = "".join(f", {p[k]} {k}" for k in ("solvers differ", "not defined", "denominator undecided") if p[k])
-    return (f"Checked against two SMT solvers on {cm['cases']} generated cases in {cm['kinds_run']} of "
-            f"{cm['scheme_kinds']} scheme kinds: {p['agreement']} agreed with the checker, "
-            + (f"{p['consistent (weaker sentence)']} was consistent with it on a weaker sentence, "
-               if p["consistent (weaker sentence)"] else "")
-            + f"{num(p['DISAGREEMENT'])} disagreed, {p['not compared']} could not be compared ({why}){extra}.")
+    b = u["by_class"]
+    return (f"Of the {n}, {u[COVERAGE]} are a coverage loss of the checker ({b['A']} a missing procedure, {b['C']} a "
+            f"witness search started where a denominator vanishes), where the solvers did better, and in "
+            f"{u[INVALID_PAIR]} the declared entropy pair is invalid, which the checker leaves UNKNOWN and our encoding "
+            "counts as fails, and both should have called ill-posed.")
 
 
 def split_section(s: dict, u: dict) -> list:
     ids = lambda k: ", ".join(f"`{i}`" for i in u["ids"][k])
     b = u["by_class"]
-    return ["### (i), with the cases the checker left UNKNOWN split (added after the run)", "",
+    return ["### (i), continued: the cases the checker left UNKNOWN, split (added after the run)", "",
             f"> {split_sentence(s, u)}", "",
             "- Added after the run from `unknown_classes.json` (one entry per case, with the checker's give-up point "
             "at e91b53f, from UNKNOWN_INVESTIGATION.md); `tests/test_differential_unknowns.py` recounts it from "
             "`full_rows.jsonl`. Sentence (i) above, the rows and `results_full.json` are the record of the run and "
-            "are not changed; every number of (i) is kept, and only the group of the cases the checker left "
-            "UNKNOWN is split. It ships with every clause of (i) and with these.",
+            "are not changed. This sentence is printed right after (i), and ships with every clause of (i) and with "
+            "these.",
             f"- By class: A, a missing procedure (the checker builds F* = [psi]/[v] and `poly.inverse` refuses a "
             f"division by a sum, though Q is a polynomial), {b['A']}: {ids('A')}; C, a witness search started at "
             f"nu = 0, where the flux divides by lam (replay finds no value there and the refutation is withdrawn), "

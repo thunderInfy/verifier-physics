@@ -81,9 +81,9 @@ def _report():
     return m
 
 
-def test_the_split_sentence_is_generated_with_every_number_of_sentence_i():
-    """RESULTS_FULL.md keeps sentence (i) as the run printed it and adds the split version under it; the split
-    version is rebuilt here from the rows, with every number of (i) kept."""
+def test_the_split_sentence_is_generated_after_sentence_i():
+    """RESULTS_FULL.md keeps sentence (i) as the run printed it and adds under it one sentence that splits the cases
+    the checker left UNKNOWN; that sentence is rebuilt here from the rows and the classes file."""
     md = (DIFF / "RESULTS_FULL.md").read_text()
     rows = _rows("full_rows.jsonl")
     comp = [r for r in rows if r["purpose"] == "compare"]
@@ -93,18 +93,15 @@ def test_the_split_sentence_is_generated_with_every_number_of_sentence_i():
     both = sum(r["comparison"] == "not compared" and r["outcome"] == "timeout" for r in comp)
     assert sufficient + len(und) + both == c["not compared"] == 57
     by = Counter(x["class"] for x in _classes()["cases"])
-    old = ("57 could not be compared (32 the sentence is only sufficient, 20 the checker said UNKNOWN, 5 both "
-           "solvers timed out).")
-    new = (f"{c['not compared']} could not be compared ({sufficient} the sentence is only sufficient; {len(und)} the "
-           f"checker said UNKNOWN: in {by['A'] + by['C']} a coverage loss of the checker ({by['A']} a missing "
+    old = (f"{c['not compared']} could not be compared ({sufficient} the sentence is only sufficient, {len(und)} the "
+           f"checker said UNKNOWN, {both} both solvers timed out).")
+    new = (f"> Of the {len(und)}, {by['A'] + by['C']} are a coverage loss of the checker ({by['A']} a missing "
            f"procedure, {by['C']} a witness search started where a denominator vanishes), where the solvers did "
            f"better, and in {by['B-pair'] + by['B-convexity']} the declared entropy pair is invalid, which the "
-           f"checker leaves UNKNOWN and our encoding counts as fails, and both should have called ill-posed; {both} "
-           "both solvers timed out).")
-    quoted = [x for x in md.splitlines() if x.startswith("> Checked against two SMT solvers")]
-    assert len(quoted) == 2 and quoted[0].endswith(old) and quoted[1].endswith(new)
-    assert quoted[0][:-len(old)] == quoted[1][:-len(new)]          # the head of the sentence is the same
-    assert md.index(quoted[0]) < md.index("### (i), with the cases the checker left UNKNOWN split") \
+           "checker leaves UNKNOWN and our encoding counts as fails, and both should have called ill-posed.")
+    quoted = [x for x in md.splitlines() if x.startswith("> ")]
+    assert len(quoted) == 4 and quoted[0].endswith(old) and quoted[1] == new
+    assert md.index(quoted[0]) < md.index("### (i), continued: the cases the checker left UNKNOWN, split") \
         < md.index(quoted[1]) < md.index("### (ii) Power")
     assert "'The solvers did better' is said of the 11 only. The 9 are a fault of our encoding" in md
     # the page is what report.py renders from the stored results, and the split refuses a wrong classes file

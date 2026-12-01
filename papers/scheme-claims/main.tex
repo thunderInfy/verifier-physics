@@ -85,7 +85,11 @@ each as a first-order sentence over the reals, and the SMT solvers z3 and cvc5 d
 Checked against two SMT solvers on \rn{diff.cases} generated cases in \rn{diff.kinds} of \rn{diff.schemekinds}
 scheme kinds: \rn{diff.agree} agreed with the checker, \rn{diff.weaker} was consistent with it on a weaker sentence,
 \rn{diff.disagree} disagreed, \rn{diff.notcompared} could not be compared (\rn{diff.nc.sufficient} the sentence is
-only sufficient; \rn{diff.nc.unknown} the checker said \U: in \rn{diff.nc.unknown.coverage} a coverage loss of the checker (\rn{diff.nc.unknown.procedure} a missing procedure, \rn{diff.nc.unknown.witness} a witness search started where a denominator vanishes), where the solvers did better, and in \rn{diff.nc.unknown.pair} the declared entropy pair is invalid, which the checker leaves \U{} and our encoding counts as fails, and both should have called ill-posed; \rn{diff.nc.timeout} both solvers timed out).
+only sufficient, \rn{diff.nc.unknown} the checker said \U, \rn{diff.nc.timeout} both solvers timed out). Of the \rn{diff.nc.unknown},
+\rn{diff.nc.unknown.coverage} are a coverage loss of the checker (\rn{diff.nc.unknown.procedure} a missing procedure,
+\rn{diff.nc.unknown.witness} a witness search started where a denominator vanishes), where the solvers did better,
+and in \rn{diff.nc.unknown.pair} the declared entropy pair is invalid, which the checker leaves \U{} and our encoding
+counts as fails, and both should have called ill-posed.
 The solvers decide our encoding of each sentence, not what a source meant: an agreement checks the logic of the
 stated sentence, and a misformalization shared by the spec and the encoding passes. The invalid pairs are a
 fault of our encoding; the preregistration set that reading before the run, so we record it and do not change it. On \rn{diff.empty.agree} of \rn{diff.empty} spellings that empty a
@@ -180,7 +184,11 @@ without its clauses.\repro{tests/test_paper_numbers.py::test_the_differential_se
 \item \emph{The compared run.} Checked against two SMT solvers on \rn{diff.cases} generated cases in \rn{diff.kinds}
   of \rn{diff.schemekinds} scheme kinds: \rn{diff.agree} agreed with the checker, \rn{diff.weaker} was consistent
   with it on a weaker sentence, \rn{diff.disagree} disagreed, \rn{diff.notcompared} could not be compared
-  (\rn{diff.nc.sufficient} the sentence is only sufficient; \rn{diff.nc.unknown} the checker said \U: in \rn{diff.nc.unknown.coverage} a coverage loss of the checker (\rn{diff.nc.unknown.procedure} a missing procedure, \rn{diff.nc.unknown.witness} a witness search started where a denominator vanishes), where the solvers did better, and in \rn{diff.nc.unknown.pair} the declared entropy pair is invalid, which the checker leaves \U{} and our encoding counts as fails, and both should have called ill-posed; \rn{diff.nc.timeout} both solvers timed out).
+  (\rn{diff.nc.sufficient} the sentence is only sufficient, \rn{diff.nc.unknown} the checker said \U, \rn{diff.nc.timeout} both solvers timed out). Of the \rn{diff.nc.unknown},
+\rn{diff.nc.unknown.coverage} are a coverage loss of the checker (\rn{diff.nc.unknown.procedure} a missing procedure,
+\rn{diff.nc.unknown.witness} a witness search started where a denominator vanishes), where the solvers did better,
+and in \rn{diff.nc.unknown.pair} the declared entropy pair is invalid, which the checker leaves \U{} and our encoding
+counts as fails, and both should have called ill-posed.
   \begin{itemize}
   \item \emph{Not compared, by reason.} \rn{diff.nc.sufficient}: the solvers answer \emph{fails} on a sentence that
     is only sufficient for the claim (the Harten sentence of \code{tvd\_under\_cfl}); a sufficient sentence that
@@ -837,7 +845,11 @@ above is the known breach of that. The global order of accuracy of a nonlinear s
 Checked against two SMT solvers on \rn{diff.cases} generated cases in \rn{diff.kinds} of \rn{diff.schemekinds}
 scheme kinds: \rn{diff.agree} agreed with the checker, \rn{diff.weaker} was consistent with it on a weaker sentence,
 \rn{diff.disagree} disagreed, \rn{diff.notcompared} could not be compared (\rn{diff.nc.sufficient} the sentence is
-only sufficient; \rn{diff.nc.unknown} the checker said \U: in \rn{diff.nc.unknown.coverage} a coverage loss of the checker (\rn{diff.nc.unknown.procedure} a missing procedure, \rn{diff.nc.unknown.witness} a witness search started where a denominator vanishes), where the solvers did better, and in \rn{diff.nc.unknown.pair} the declared entropy pair is invalid, which the checker leaves \U{} and our encoding counts as fails, and both should have called ill-posed; \rn{diff.nc.timeout} both solvers timed out). The clauses of Section~\ref{sec:intro} go with this sentence; the other kinds were not compared.
+only sufficient, \rn{diff.nc.unknown} the checker said \U, \rn{diff.nc.timeout} both solvers timed out). Of the \rn{diff.nc.unknown},
+\rn{diff.nc.unknown.coverage} are a coverage loss of the checker (\rn{diff.nc.unknown.procedure} a missing procedure,
+\rn{diff.nc.unknown.witness} a witness search started where a denominator vanishes), where the solvers did better,
+and in \rn{diff.nc.unknown.pair} the declared entropy pair is invalid, which the checker leaves \U{} and our encoding
+counts as fails, and both should have called ill-posed. The clauses of Section~\ref{sec:intro} go with this sentence; the other kinds were not compared.
 
 % ====================================================================================================
 \section{Related work}\label{sec:related}

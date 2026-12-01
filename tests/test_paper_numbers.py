@@ -3635,14 +3635,13 @@ def test_the_differential_sentences_are_the_generated_ones():
     the scope paragraph prints sentence (i) where it said that no comparison with a decision procedure was made; the
     related work keeps the 1997 citation and says what the checker adds and what it does not.
 
-    2026-12-01: RESULTS_FULL.md keeps sentence (i) as the run printed it and adds under it the version with the 20
-    cases the checker left UNKNOWN split (benchmark/differential/unknown_classes.json); the paper prints the split
-    version wherever it printed (i), and the run's version nowhere."""
+    2026-12-01: RESULTS_FULL.md keeps sentence (i) as the run printed it and adds after it one generated sentence
+    that splits the 20 cases the checker left UNKNOWN (benchmark/differential/unknown_classes.json); the paper prints
+    that sentence right after (i), wherever it prints (i)."""
     md = (ROOT / "benchmark" / "differential" / "RESULTS_FULL.md").read_text()
-    quoted = [s.replace("`", "") for s in re.findall(r"^> (.*)$", md, re.M)]
-    assert len(quoted) == 4 and all(s.startswith("Checked against two SMT solvers") for s in quoted[:2])
-    run_i, generated = quoted[0], quoted[1:]
-    assert "20 the checker said UNKNOWN: in 11 a coverage loss of the checker" in generated[0]
+    generated = [s.replace("`", "") for s in re.findall(r"^> (.*)$", md, re.M)]
+    assert len(generated) == 4 and generated[0].startswith("Checked against two SMT solvers")
+    assert generated[1].startswith("Of the 20, 11 are a coverage loss of the checker")
     tex = _tex_sources()["main.tex"]
     body = _body()
     abstract = _rendered(body[:body.index("\\section{Introduction}")])
@@ -3652,10 +3651,11 @@ def test_the_differential_sentences_are_the_generated_ones():
         assert s in abstract, s
         assert s in rintro, s
         assert rintro.count(s) == 1, s
-    assert run_i not in _rendered(body)
+    for printed in (abstract, rintro, _rendered(_section("sec:trust"))):    # the split follows (i) directly
+        assert generated[0] + " " + generated[1] in printed
     # the three sentences stand next to each other in Section 1, with their clauses between them
     at = [rintro.index(s) for s in generated]
-    assert at[0] < at[2] < at[1] and at[1] - at[0] < 6000
+    assert at[0] < at[1] < at[3] < at[2] and at[2] - at[0] < 7000
     for clause in ("the solvers answer fails on a sentence that is only sufficient for the claim",
                    "a coverage loss of the checker; the solvers did better there",
                    "both solvers timed out at the 60 s limit, so there is no solver answer to compare",
