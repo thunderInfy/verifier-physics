@@ -39,12 +39,21 @@ SOLVERS = ("z3", "cvc5")
 SECONDS, ADDRESS_SPACE = 60, 2 * 1024 ** 3
 CASES, RESULTS, REPORT, CHANGES, RETRY = (HERE / n for n in ("cases.json", "results.json", "RESULTS.md", "changes.json",
                                                             "retry.json"))
-OUTCOMES = ("holds", "fails", "unknown", "timeout", "memory", "not_encoded")
-COMPARISONS = ("agreement", "DISAGREEMENT", "consistent (weaker sentence)", "not compared", "solvers differ")
+OUTCOMES = ("holds", "fails", "unknown", "timeout", "memory", "not_encoded", "not_defined")
+COMPARISONS = ("agreement", "DISAGREEMENT", "consistent (weaker sentence)", "not compared", "solvers differ",
+               "not defined", "denominator undecided")
 # the fields of results.json (tests/test_differential.py compares the file with these)
 TOP_FIELDS = ("about", "pin", "main", "limits", "versions", "cases", "totals")
 CASE_FIELDS = ("id", "layer", "kind", "variant", "relation", "source", "known_fault", "checker", "well_formed",
-               "sentence", "solvers", "outcome", "comparison")
+               "denominators", "sentence", "solvers", "outcome", "comparison")
+DENOMINATOR_FIELDS = ("question", "z3", "cvc5", "verdict", "witness")
+# the question is stored as a sentence, never as the bare denominator: tests/test_division_by_zero.py parses every
+# string of every committed JSON file and refuses one that divides by an identically zero expression
+ASKED = " = 0 at some point of the domain?"
+
+
+def _d(x: dict) -> str:
+    return x["question"].removesuffix(ASKED)
 SOLVER_FIELDS = ("outcome", "seconds", "peak_mb", "witness", "witness_check", "note")
 
 
@@ -151,25 +160,82 @@ def text_of(sentence: dict) -> str:
             + (" -> " if sentence["hyp"] else "") + E.show(sentence["concl"]))
 
 
+def judge_zero(sentence: dict, d, got: dict) -> dict:
+    """One solver on the question of convention 1 (ENCODING.md) for the denominator d: `vanishes` (sat, with a
+    witness checked by exact substitution), `fine` (unsat), or unknown / timeout / memory."""
+    r = {"outcome": {"unsat": "fine", "sat": "vanishes"}.get(got["result"], got["result"]), "seconds": got["seconds"],
+         "peak_mb": got["peak_mb"], "witness": None, "note": got.get("note", "")}
+    if r["outcome"] == "vanishes":
+        r["witness"] = {v: got["model"].get(v, "0") for v in sentence["vars"]}
+        if any(x.startswith("not rational") for x in r["witness"].values()):
+            r.update(outcome="unknown", note="a model that is not rational: not checked, so not counted")
+        elif not E.zero_at(sentence, d, {k: Fraction(x) for k, x in r["witness"].items()}):
+            r.update(outcome="unknown", note="a model at which d is not 0 in the domain (exact substitution): a fault of "
+                                             "the solver or of our reading of its model")
+    return r
+
+
+def denominator_question(s: dict, d, seconds: float, log, ident: str) -> dict:
+    """Both solvers on one denominator. `vanishes` as soon as one gives a checked witness (exact substitution
+    settles it, whatever the other says); `fine` if one says unsat and none gives a witness; else `undecided`."""
+    text, got = E.smt_zero(s, d), {}
+    for name in SOLVERS:
+        got[name] = judge_zero(s, d, ask(name, text, seconds))
+        log(f"  {ident:44s} {name:5s} d = {E.show(d)[:40]:40s} {got[name]['outcome']:8s} {got[name]['seconds']:6.1f} s")
+    seen = {r["outcome"] for r in got.values()}
+    hit = next((r for r in got.values() if r["outcome"] == "vanishes"), None)
+    verdict = "vanishes" if hit else "fine" if "fine" in seen else "undecided"
+    return {"question": f"{E.show(d)}{ASKED}", **got, "verdict": verdict, "witness": hit["witness"] if hit else None}
+
+
+def well_formed(s: dict, dens: list) -> dict:
+    """ENCODING.md, section 2: the exact rule of `encode.well_formed`, with the denominators of convention 1
+    before it. An emptied domain is named first; then a denominator that vanishes at a point of the domain
+    (`no`, with the rational witness); then one the solvers did not settle (`undecided`)."""
+    w = E.well_formed(s)
+    if s["empty"]:
+        return w
+    for x in dens:
+        if x["verdict"] == "vanishes":
+            at = ", ".join(f"{k} = {v}" for k, v in x["witness"].items())
+            return {"well_formed": "no", "why": f"a denominator vanishes: {_d(x)} = 0 at {at}"}
+    open_ = [x for x in dens if x["verdict"] == "undecided"]
+    if open_:
+        why = "; ".join(f"{_d(x)} = 0 somewhere: " + ", ".join(f"{n} {x[n]['outcome']}" for n in SOLVERS) for x in open_)
+        return {"well_formed": "undecided", "why": f"whether a denominator vanishes in the domain is not decided ({why})"}
+    return w
+
+
 def run_case(case: dict, seconds: float = SECONDS, log=lambda *_: None) -> dict:
     row = {k: case.get(k) for k in ("id", "layer", "kind", "variant", "source", "known_fault", "checker")}
     try:
         s = E.encode(case["spec"], case["kind"], **(case.get("variant") or {}))
     except E.NotEncoded as ex:
         dead = {"outcome": "not_encoded", "seconds": 0, "peak_mb": 0, "witness": None, "witness_check": None, "note": str(ex)}
-        return {**row, "relation": None, "well_formed": None, "sentence": None, "solvers": {n: dead for n in SOLVERS},
-                "outcome": "not_encoded", "comparison": {k: "not compared" for k in ("pin", "main")}}
-    text, solvers = E.smt(s), {}
-    for name in SOLVERS:
-        solvers[name] = judge(s, ask(name, text, seconds))
-        log(f"  {case['id']:44s} {name:5s} {solvers[name]['outcome']:8s} {solvers[name]['seconds']:6.1f} s "
-            f"{solvers[name]['peak_mb']:5d} MB")
-    decided = {r["outcome"] for r in solvers.values()} & {"holds", "fails"}
-    outcome = ("solvers differ" if len(decided) == 2 else decided.pop() if decided
-               else "/".join(sorted({r["outcome"] for r in solvers.values()})))
-    comparison = {k: "solvers differ" if outcome == "solvers differ" else compare(s["relation"], case["checker"][k], outcome)
-                  for k in ("pin", "main")}
-    return {**row, "relation": s["relation"], "well_formed": E.well_formed(s), "sentence": text_of(s),
+        return {**row, "relation": None, "well_formed": None, "denominators": [], "sentence": None,
+                "solvers": {n: dead for n in SOLVERS}, "outcome": "not_encoded",
+                "comparison": {k: "not compared" for k in ("pin", "main")}}
+    dens = [denominator_question(s, d, seconds, log, case["id"]) for d in E.denominators(s)]
+    wf, solvers = well_formed(s, dens), {}
+    if any(x["verdict"] == "vanishes" for x in dens):
+        # the sentence has no truth value at the witness: there is no un-narrowed sentence to ask (convention 1)
+        x = next(x for x in dens if x["verdict"] == "vanishes")
+        solvers = {n: {"outcome": "not_defined", "seconds": 0, "peak_mb": 0, "witness": None, "witness_check": None,
+                       "note": f"the sentence has no value where {_d(x)} = 0, a point of the domain; not asked"}
+                   for n in SOLVERS}
+    else:
+        text = E.smt(s)
+        for name in SOLVERS:
+            solvers[name] = judge(s, ask(name, text, seconds))
+            log(f"  {case['id']:44s} {name:5s} {solvers[name]['outcome']:8s} {solvers[name]['seconds']:6.1f} s "
+                f"{solvers[name]['peak_mb']:5d} MB")
+    outcomes = {r["outcome"] for r in solvers.values()}
+    decided = outcomes & {"holds", "fails"}
+    outcome = ("solvers differ" if len(decided) == 2 else decided.pop() if decided else "/".join(sorted(outcomes)))
+    comparison = {k: "solvers differ" if outcome == "solvers differ" else "not defined" if outcome == "not_defined"
+                  else "denominator undecided" if wf["well_formed"] == "undecided"
+                  else compare(s["relation"], case["checker"][k], outcome) for k in ("pin", "main")}
+    return {**row, "relation": s["relation"], "well_formed": wf, "denominators": dens, "sentence": text_of(s),
             "solvers": solvers, "outcome": outcome, "comparison": comparison}
 
 
@@ -185,7 +251,8 @@ def totals(rows: list) -> dict:
     count = lambda xs: {x: xs.count(x) for x in sorted(set(xs))}
     return {"cases": len(rows),
             "outcome": {n: count([r["solvers"][n]["outcome"] for r in rows]) for n in SOLVERS},
-            "seconds": {n: round(sum(r["solvers"][n]["seconds"] for r in rows), 1) for n in SOLVERS},
+            "seconds": {n: round(sum(r["solvers"][n]["seconds"] + sum(x[n]["seconds"] for x in r.get("denominators") or [])
+                                     for r in rows), 1) for n in SOLVERS},
             "well_formed": count([(r["well_formed"] or {}).get("well_formed", "not_encoded") for r in rows]),
             "comparison": {k: count([r["comparison"][k] for r in rows]) for k in ("pin", "main")},
             "decided_by_one_solver_only": sorted(r["id"] for r in rows if len(
@@ -287,7 +354,7 @@ def render(res: dict) -> str:
          "  is asked: a malformed domain is a fault of the description language, and no decision procedure can",
          "  find it from the sentence.", "",
          "## Totals", "", f"{t['cases']} cases.", "",
-         "| | " + " | ".join(OUTCOMES) + " | seconds, all cases |", "|---|" + "---|" * (len(OUTCOMES) + 1)]
+         "| | " + " | ".join(OUTCOMES) + " | seconds, all queries (denominators included) |", "|---|" + "---|" * (len(OUTCOMES) + 1)]
     L += [f"| {n} | " + " | ".join(str(t["outcome"][n].get(o, 0)) for o in OUTCOMES) + f" | {t['seconds'][n]} |" for n in SOLVERS]
     L += ["", "| Against | " + " | ".join(COMPARISONS) + " |", "|---|" + "---|" * len(COMPARISONS)]
     L += [f"| {k} | " + " | ".join(str(t["comparison"][k].get(c, 0)) for c in COMPARISONS) + " |" for k in ("pin", "main")]
@@ -304,7 +371,7 @@ def render(res: dict) -> str:
         before = r.get("before_fix")
         L.append(f"| `{r['id']}` | {r['known_fault']} | {before['verdict'] + ' at `' + before['commit'] + '`' if before else '-'} | {r['checker']['pin']} | {r['checker']['main']} | "
                  f"{(r['well_formed'] or {}).get('well_formed', '-')} | {r['outcome']} | "
-                 f"{'yes' if r['outcome'] == 'fails' else 'NO' if r['outcome'] == 'holds' else 'not decided'} | "
+                 f"{'yes' if r['outcome'] == 'fails' else 'NO' if r['outcome'] == 'holds' else 'not_defined (not asked)' if r['outcome'] == 'not_defined' else 'not decided'} | "
                  f"{'yes' if (r['well_formed'] or {}).get('well_formed') == 'no' else 'NO'} |")
     bad = [r for r in rows if "DISAGREEMENT" in r["comparison"].values() or r["outcome"] == "solvers differ"]
     L += ["", "## Disagreements", ""] + ([] if bad else ["None."])
@@ -337,6 +404,7 @@ def main() -> None:
     ap.add_argument("--checker", action="store_true")
     ap.add_argument("--render", action="store_true")
     ap.add_argument("--retry", type=float, metavar="SECONDS")
+    ap.add_argument("--rerun-touched", action="store_true")
     ap.add_argument("--seconds", type=float, default=SECONDS)
     ap.add_argument("--solve", nargs=2)
     ap.add_argument("--checker-child")
@@ -360,6 +428,22 @@ def main() -> None:
         for c in (c for c in cases if c["id"] in a.case):
             print(json.dumps(run_case(c, a.seconds, print), indent=1))
         return
+    if a.rerun_touched:
+        # ENCODING.md convention 1, as corrected on 2026-12-01: the cases whose sentence has a denominator of the
+        # well-formedness question are asked again; every other row gets its empty list of denominators
+        res, by_id = json.loads(RESULTS.read_text()), {c["id"]: c for c in cases}
+        for i, r in enumerate(res["cases"]):
+            c = by_id[r["id"]]
+            try:
+                touched = bool(E.denominators(E.encode(c["spec"], c["kind"], **(c.get("variant") or {}))))
+            except E.NotEncoded:
+                touched = False
+            new = {**run_case(c, a.seconds, print), **({"before_fix": c["before_fix"]} if c.get("before_fix") else {})} \
+                if touched else {**r, "denominators": []}
+            res["cases"][i] = {k: new[k] for k in [*CASE_FIELDS, *(["before_fix"] if "before_fix" in new else [])]}
+        res["totals"] = totals(res["cases"])
+        RESULTS.write_text(json.dumps(res, indent=1) + "\n")
+        return void(REPORT.write_text(render(res)))
     if a.all:
         rows = []
         for c in cases:

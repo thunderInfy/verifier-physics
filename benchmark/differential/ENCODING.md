@@ -21,12 +21,34 @@ with terms built from rational numbers, variables, `+ - * /` and `abs`, and form
 
 Conventions that could be read two ways:
 
-1. **Division.** The quantifier runs over the points at which every term of the sentence has a value, that is,
-   where every denominator the spec writes is non-zero. A quotient `n/d` with d not a constant is replaced by a
-   new variable q with `d != 0 and q*d = n`; division by a non-zero constant is multiplication; division by the
-   constant 0 makes the negation `false`. So a spec that divides by `lam` says nothing at `lam = 0`, and an
-   expression that divides by something identically zero gives a sentence over no point (it holds, vacuously,
-   and section 2 calls it malformed).
+1. **Division** (corrected on 2026-12-01; the first form is quoted at the end of this item). Division by a
+   non-zero constant is multiplication. Every other denominator d is one of two sorts:
+   - **d has no variable but `lam`** (for example `2*lam` in Lax-Friedrichs): the quantifier runs over the
+     step ratios at which d is non-zero. lam = dt/dx is the scheme's own parameter, and a spec that divides by
+     it defines no scheme at that ratio; the checker reads such a denominator as an assumption, and so does
+     the row of 2026-11-29 in `docs/FAULTS.md`. So a spec that divides by `lam` says nothing at `lam = 0`.
+   - **any other d** (a state, `w`, `t`, a product with a state, a constant expression such as `uL - uL` that
+     the parser has not folded): a **well-formedness question** (section 2), not a narrowing. Each solver is
+     asked the existential sentence "some point of the domain (every hypothesis has a value and holds) has
+     d = 0" (`encode.smt_zero`). `sat`, with a rational witness at which exact substitution gives every
+     hypothesis true and d = 0 (`encode.zero_at`): d **vanishes**; `unsat`: d is fine; otherwise undecided.
+     Where d vanishes the sentence, read over the whole domain the claim names, has a term with no value, so
+     it has no truth value: there is no un-narrowed sentence to ask, and the `holds` column reads
+     `not_defined` (neither solver is asked the sentence). Where every such d is fine, the narrowed and the
+     un-narrowed sentence are the same sentence (no point of the domain is removed), and it is asked.
+
+   Why this choice: the claim is about every point of its domain; a sentence restricted to the points where
+   d is non-zero is a narrower claim under the same word, which is the misformalization recorded in
+   `docs/FAULTS.md` (2026-11-29, a flux that divides by a state). Reading `n/d` at d = 0 as some value (0, as
+   Lean does) would invent a scheme; reading the claim as false there would make a malformed input a
+   refutation. So a vanishing denominator is a fault of the input, reported as one, and never a verdict.
+
+   In the SMT-LIB text the quotient `n/d` is still a new variable q with `d != 0 and q*d = n`, and division by
+   the constant 0 makes the negation `false`; for a d of the second sort that is asked only once the
+   denominator question has shown that `d != 0` removes no point of the domain.
+
+   The first form (2026-11-30), for the record: "The quantifier runs over the points at which every term of
+   the sentence has a value, that is, where every denominator the spec writes is non-zero", for every d.
 2. **`abs`, and with it `min`, `max`, `minmod`, `sqrt(x^2)`: the case split.** The parser has already written
    max(a, b) = (a + b + abs(a - b))/2, min(a, b) = (a + b - abs(a - b))/2, minmod(a, b) = max(0, min(a, b)) +
    min(0, max(a, b)) and abs(x) = sqrt(x^2). Each distinct `abs(x)` is replaced by a new variable t with
@@ -65,6 +87,19 @@ solver's answer:
   midpoint with lam = nu/a (a bound: lam in 1, 1/2, c, c/2, c/4, 1/100), every other variable equal to one of
   0, 1, -1, 1/2 (von Neumann: theta = 0; the max principle: m = -1, M = 1);
 - `no`, "no member among the points tried (emptiness not shown)", otherwise.
+
+Before the list above is tried, and only when no key has emptied the domain by its form, the denominators of
+the second sort of convention 1 are asked of the two solvers (`run.well_formed`; this part is not exact
+evaluation alone, it rests on a solver's `sat` and an exact check of its witness, or on a solver's `unsat`):
+
+- `no`, "denominator d vanishes at <witness>", when one solver gives a witness that passes the exact check
+  (whatever the other solver says: the check settles it);
+- `undecided`, with the solvers' outcomes, when no witness was found and neither solver said `unsat` for some
+  denominator (`unknown`, `timeout`, `memory`). The `holds` column of such a case is still asked and
+  reported, but it is not compared: whether its sentence is the claim is not known;
+- otherwise the list above decides.
+
+The checks of the form of a key (a range with lo > hi, a negative bound, an empty list) are unchanged.
 
 What each side answers on an empty domain: a solver finds the negation unsatisfiable, so `holds`; the report
 shows `well_formed: no` beside it. The differential test compares the `holds` column only. A malformed domain is
@@ -114,11 +149,15 @@ disagreement.
 7. `von_neumann_stable_under_cfl`: additivity is part of the sentence, so an update with a constant term or a
    limiter fails it, where the checker answers `NOT_APPLICABLE`.
 8. nu = 0 (dt = 0) is in a range that contains it, except for a spec that divides by `lam` (convention 1).
-9. Convention 1 narrows the quantifier wherever the spec divides, also by a state variable (`uR/uR`). The
-   checker on main answers `UNKNOWN` for a claim about all states on such a spec, and reads a denominator in
-   `lam` or a param as an assumption. The sentence makes no such difference, and well-formedness does not see
-   it (the narrowed domain is not empty): a `holds` on such a spec is about the states where the denominator
-   is non-zero.
+9. Convention 1 (corrected 2026-12-01) narrows the quantifier only for a denominator in `lam` alone; one in a
+   state variable (`uR/uR`) is a well-formedness question, and where it vanishes in the domain the `holds`
+   column is `not_defined`. The checker on main answers `UNKNOWN` for a claim about all states on such a
+   spec, and reads a denominator in `lam` or a param as an assumption; the two now draw the line in the same
+   place for `lam` and for a state. Two places they may differ: a param is substituted before the sentence is
+   written, so a denominator in a param is a constant here (0 or not); and a denominator in `lam` and a state
+   together (`lam*uR`) is of the second sort here. Until 2026-12-01 every denominator narrowed the
+   quantifier, so a `holds` on `uR/uR` was about the states where uR is non-zero: an encoding error, listed in
+   `RESULTS.md`.
 
 ## 5. Out of scope
 

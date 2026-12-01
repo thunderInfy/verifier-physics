@@ -141,6 +141,44 @@ def smt(s):
     """The negation of the sentence as an SMT-LIB script without `check-sat`: satisfiable iff the sentence
     fails. `abs(x)` becomes a new variable t with (x >= 0 and t = x) or (x <= 0 and t = -x); `n/d` becomes a new
     variable q with d != 0 and q*d = n (a constant d: multiplication by 1/d; the constant 0: no point)."""
+    return _smt(s["vars"], [*s["hyp"], ("not", s["concl"])])
+
+
+def denominators(s):
+    """The denominators of the sentence that go to the well-formedness question (ENCODING.md, convention 1):
+    every term d of a quotient n/d, in a hypothesis or the conclusion, nested ones included, that is not a
+    rational constant and has a variable other than lam, or no variable at all. In order, each once."""
+    out = []
+
+    def walk(t):
+        if isinstance(t, (Q, str)):
+            return
+        if t[0] == "/" and not isinstance(t[2], Q) and (names(t[2]) - {"lam"} or not names(t[2])) and t[2] not in out:
+            out.append(t[2])
+        for x in t[1:]:
+            walk(x)
+
+    for f in [*s["hyp"], s["concl"]]:
+        walk(f)
+    return out
+
+
+def smt_zero(s, d):
+    """The existential question of convention 1 as an SMT-LIB script: is there a point of the domain (every
+    hypothesis has a value and holds) at which d has a value and is 0? Satisfiable iff d vanishes there."""
+    return _smt(s["vars"], [*s["hyp"], ("=", d, ZERO)])
+
+
+def zero_at(s, d, pt):
+    """Exact check of a witness of `smt_zero`: every hypothesis holds at pt and d has the value 0 there."""
+    try:
+        return all([truth(h, pt) for h in s["hyp"]]) and value(d, pt) == 0
+    except Undefined:
+        return False
+
+
+def _smt(vs, formulas):
+    """Every formula asserted, as SMT-LIB without `check-sat`; the case splits and quotients as in `smt`."""
     aux, out = {}, []
 
     def tm(t):
@@ -166,8 +204,8 @@ def smt(s):
     def fm(f):
         return f"({f[0]} {' '.join(map(fm if f[0] in ('and', 'or', 'not') else tm, f[1:]))})"
 
-    out += [f"(assert {fm(h)})" for h in s["hyp"]] + [f"(assert (not {fm(s['concl'])}))"]
-    decl = [f"(declare-const {v} Real)" for v in [*s["vars"], *aux.values()]]
+    out += [f"(assert {fm(f)})" for f in formulas]
+    decl = [f"(declare-const {v} Real)" for v in [*vs, *aux.values()]]
     return "\n".join(["(set-logic QF_NRA)", *decl, *out]) + "\n"
 
 

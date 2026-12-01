@@ -108,6 +108,32 @@ def test_well_formedness_is_decided_without_a_solver_and_names_the_empty_domain(
     assert E.member(s, {k: Q(v) for k, v in E.well_formed(s)["witness"].items()})
 
 
+def test_a_denominator_in_a_state_is_a_well_formedness_question_and_one_in_lam_alone_narrows():
+    """ENCODING.md, convention 1 (2026-12-01): which denominators are asked, the existential text, the exact
+    check of a witness. Two tiny specs: upwind times uR/uR (uR = 0 is a state of the domain) and upwind plus
+    (uR - uL)/(1 + uR^2) (the denominator is >= 1)."""
+    claims = {"positive_cfl": ["0", "1"]}
+    vanish = E.encode({**UPWIND, "scheme": {"numerical_flux": "a*uL*(uR/uR)"}, "claims": claims}, "positive_under_cfl")
+    assert [E.show(d) for d in E.denominators(vanish)] == ["up1", "u0"]
+    assert E.smt_zero(vanish, "u0").splitlines()[-1] == "(assert (= u0 0))"
+    pt = dict(nu=Q(1, 2), lam=Q(1, 2), w=Q(0), um1=Q(1), u0=Q(0), up1=Q(2))
+    assert E.zero_at(vanish, "u0", pt) and not E.zero_at(vanish, "u0", {**pt, "u0": Q(1)})
+    assert not E.zero_at(vanish, "u0", {**pt, "um1": Q(-1)})            # um1 < 0: not a point of the domain
+    never = E.encode({**UPWIND, "scheme": {"numerical_flux": "a*uL + (uR - uL)/(1 + uR^2)"}, "claims": claims},
+                     "positive_under_cfl")
+    assert [E.show(d) for d in E.denominators(never)] == ["(1 + (up1 * up1))", "(1 + (u0 * u0))"]
+    lf = E.encode({**UPWIND, "scheme": {"numerical_flux": "a*(uL + uR)/2 - (uR - uL)/(2*lam)"}, "claims": claims},
+                  "positive_under_cfl")
+    assert E.denominators(lf) == []                                      # 2*lam: the step ratio, narrowed
+    # the combination: a vanishing denominator makes the claim malformed with the witness; an open one, undecided
+    hit = {"question": "u0" + R.ASKED, "z3": {"outcome": "vanishes"}, "cvc5": {"outcome": "timeout"}, "verdict": "vanishes",
+           "witness": {"u0": "0"}}
+    assert R.well_formed(vanish, [hit]) == {"well_formed": "no", "why": "a denominator vanishes: u0 = 0 at u0 = 0"}
+    open_ = {**hit, "z3": {"outcome": "unknown"}, "verdict": "undecided", "witness": None}
+    assert R.well_formed(vanish, [open_])["well_formed"] == "undecided"
+    assert R.well_formed(never, [{**open_, "verdict": "fine"}])["well_formed"] == "yes"
+
+
 def test_what_is_not_encoded_says_so():
     for spec, kind in (({**UPWIND, "claims": {}}, "converges_order_p"),
                        ({**UPWIND, "scheme": {"numerical_flux": "a*uL + sin(uL)"}, "claims": {"positive_cfl": ["0", "1"]}}, "positive_under_cfl"),
@@ -142,7 +168,11 @@ def test_the_results_file_has_the_declared_fields_and_the_cases_of_the_case_file
         assert set(r["comparison"]) == {"pin", "main"} and set(r["comparison"].values()) <= set(R.COMPARISONS)
         if r["sentence"]:                                       # the stored sentence is the one the encoder gives now
             assert r["sentence"] == R.text_of(E.encode(c["spec"], c["kind"], **c["variant"])), r["id"]
-            assert r["well_formed"] == E.well_formed(E.encode(c["spec"], c["kind"], **c["variant"])), r["id"]
+            s = E.encode(c["spec"], c["kind"], **c["variant"])
+            assert [R._d(x) for x in r["denominators"]] == [E.show(d) for d in E.denominators(s)], r["id"]
+            assert r["well_formed"] == R.well_formed(s, r["denominators"]), r["id"]
+            for x in r["denominators"]:
+                assert tuple(x) == R.DENOMINATOR_FIELDS
     assert res["totals"] == R.totals(res["cases"])
     assert R.REPORT.read_text() == R.render(res)
 
@@ -163,6 +193,17 @@ def test_the_fault_making_values_are_held_back_as_text_and_put_back_on_loading()
     assert "(uL - uL)^(-1)" in full["fault-division-by-zero-flux"]["spec"]["scheme"]["numerical_flux"]
     assert sorted(i for i, c in stored.items() if c.get("held_back")) == sorted(
         [i for i, c in stored.items() if c["known_fault"] and i != "fault-denominator-in-a-state"] + ["one-point-monotone-cfl-zero"])
+
+
+@pytest.mark.parametrize("solver, wheel", (("z3", "z3"), ("cvc5", "cvc5")))
+def test_one_live_denominator_question(solver, wheel):
+    """uR/uR on upwind: the denominator vanishes in the domain, the witness passes the exact check."""
+    if importlib.util.find_spec(wheel) is None:
+        pytest.skip(f"the wheel of {solver} is not installed here (dev dependency group: z3-solver, cvc5)")
+    s = E.encode({**UPWIND, "scheme": {"numerical_flux": "a*uL*(uR/uR)"}, "claims": {"positive_cfl": ["0", "1"]}},
+                 "positive_under_cfl")
+    got = R.judge_zero(s, "u0", R.ask(solver, E.smt_zero(s, "u0")))
+    assert got["outcome"] == "vanishes" and Q(got["witness"]["u0"]) == 0, got
 
 
 @pytest.mark.parametrize("solver, wheel", (("z3", "z3"), ("cvc5", "cvc5")))
