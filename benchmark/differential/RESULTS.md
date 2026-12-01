@@ -96,6 +96,22 @@ Well-formed: no 7, yes 37. Decided by one solver only: `max-principle-minmod-sha
 - Witness: lam = 0, m = 0, M = 0, p0_0 = -1, pm1_0 = -1
 - Who is right, by exact substitution: the witness violates the sentence (exact substitution); so the sentence is false, and a `VERIFIED` of it is wrong if the sentence is the claim
 
+## The timeouts again, with 300 s
+
+`run.py --retry`: the cases with a timeout above, asked once more with a longer limit. Not part of the
+comparison above.
+
+| Case | z3 | cvc5 | Against pin | Against main |
+|---|---|---|---|---|
+| `max-principle-minmod-sharp` | holds (0.99 s, 63 MB) | holds (79.8 s, 50 MB) | agreement | agreement |
+| `tvd-grid-minmod-below` | timeout (300.04 s, 72 MB) | timeout (300.05 s, 49 MB) | not compared | not compared |
+| `tvd-grid-minmod-sharp` | timeout (300.06 s, 73 MB) | timeout (300.03 s, 48 MB) | not compared | not compared |
+| `tvd-grid-minmod-above` | fails (88.15 s, 73 MB) | fails (142.16 s, 49 MB) | agreement | agreement |
+| `tvd-harten-minmod-below` | holds (0.72 s, 63 MB) | timeout (300.02 s, 51 MB) | agreement | agreement |
+| `monotone-rusanov-third` | timeout (300.04 s, 96 MB) | timeout (300.03 s, 111 MB) | not compared | not compared |
+| `monotone-rusanov-half` | timeout (300.03 s, 94 MB) | timeout (300.02 s, 60 MB) | not compared | not compared |
+| `fault-denominator-in-a-state` | timeout (300.31 s, 98 MB) | timeout (300.15 s, 67 MB) | not compared | not compared |
+
 ## Changes to the encoding or the cases after the first run
 
 - cases.json, storage only (no case, spec or verdict changed; `tests/test_differential.py` and a comparison with the first committed file checked it): the file is now an object with `about`, `pin`, `cases`, and the eight values that make a known-fault input are kept as JSON text under `held_back` and put back by `run.load_cases`. Reason: two tests of the repository scan every committed JSON file for a stored spec with an emptied range or a zero denominator, and the first form of the file made them fail.

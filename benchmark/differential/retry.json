@@ -1,0 +1,425 @@
+{
+ "seconds": 300.0,
+ "cases": [
+  {
+   "id": "max-principle-minmod-sharp",
+   "layer": "schemes",
+   "kind": "local_max_principle_under_cfl",
+   "variant": {},
+   "source": "schemes/limiters/advection-minmod.json, with this claims block",
+   "known_fault": null,
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   },
+   "relation": "equivalent",
+   "well_formed": {
+    "well_formed": "yes",
+    "witness": {
+     "nu": "0",
+     "lam": "0",
+     "w": "0",
+     "m": "-1",
+     "M": "1",
+     "um2": "0",
+     "um1": "0",
+     "u0": "0",
+     "up1": "0"
+    }
+   },
+   "sentence": "for all nu, lam, w, m, M, um2, um1, u0, up1: (0 <= nu) and (nu <= 1) and (nu = (1 * lam)) and (m <= um2) and (um2 <= M) and (m <= um1) and (um1 <= M) and (m <= u0) and (u0 <= M) and (m <= up1) and (up1 <= M) -> ((m <= (u0 - (lam * (((1 * u0) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((up1 - u0) + (u0 - um1)) - abs(((up1 - u0) - (u0 - um1)))) / 2)) + abs((0 - ((((up1 - u0) + (u0 - um1)) - abs(((up1 - u0) - (u0 - um1)))) / 2)))) / 2) + (((0 + ((((up1 - u0) + (u0 - um1)) + abs(((up1 - u0) - (u0 - um1)))) / 2)) - abs((0 - ((((up1 - u0) + (u0 - um1)) + abs(((up1 - u0) - (u0 - um1)))) / 2)))) / 2)))) - ((1 * um1) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((u0 - um1) + (um1 - um2)) - abs(((u0 - um1) - (um1 - um2)))) / 2)) + abs((0 - ((((u0 - um1) + (um1 - um2)) - abs(((u0 - um1) - (um1 - um2)))) / 2)))) / 2) + (((0 + ((((u0 - um1) + (um1 - um2)) + abs(((u0 - um1) - (um1 - um2)))) / 2)) - abs((0 - ((((u0 - um1) + (um1 - um2)) + abs(((u0 - um1) - (um1 - um2)))) / 2)))) / 2)))))))) and ((u0 - (lam * (((1 * u0) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((up1 - u0) + (u0 - um1)) - abs(((up1 - u0) - (u0 - um1)))) / 2)) + abs((0 - ((((up1 - u0) + (u0 - um1)) - abs(((up1 - u0) - (u0 - um1)))) / 2)))) / 2) + (((0 + ((((up1 - u0) + (u0 - um1)) + abs(((up1 - u0) - (u0 - um1)))) / 2)) - abs((0 - ((((up1 - u0) + (u0 - um1)) + abs(((up1 - u0) - (u0 - um1)))) / 2)))) / 2)))) - ((1 * um1) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((u0 - um1) + (um1 - um2)) - abs(((u0 - um1) - (um1 - um2)))) / 2)) + abs((0 - ((((u0 - um1) + (um1 - um2)) - abs(((u0 - um1) - (um1 - um2)))) / 2)))) / 2) + (((0 + ((((u0 - um1) + (um1 - um2)) + abs(((u0 - um1) - (um1 - um2)))) / 2)) - abs((0 - ((((u0 - um1) + (um1 - um2)) + abs(((u0 - um1) - (um1 - um2)))) / 2)))) / 2))))))) <= M) and ((1 * w) = (1 * w)))",
+   "solvers": {
+    "z3": {
+     "outcome": "holds",
+     "seconds": 0.99,
+     "peak_mb": 63,
+     "witness": null,
+     "witness_check": null,
+     "note": ""
+    },
+    "cvc5": {
+     "outcome": "holds",
+     "seconds": 79.8,
+     "peak_mb": 50,
+     "witness": null,
+     "witness_check": null,
+     "note": ""
+    }
+   },
+   "outcome": "holds",
+   "comparison": {
+    "pin": "agreement",
+    "main": "agreement"
+   }
+  },
+  {
+   "id": "tvd-grid-minmod-below",
+   "layer": "schemes",
+   "kind": "tvd_under_cfl",
+   "variant": {
+    "sentence": "grid",
+    "N": 5
+   },
+   "source": "schemes/limiters/advection-minmod.json, with this claims block",
+   "known_fault": null,
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   },
+   "relation": "necessary",
+   "well_formed": {
+    "well_formed": "yes",
+    "witness": {
+     "nu": "0",
+     "lam": "0",
+     "w": "0",
+     "v0": "0",
+     "v1": "0",
+     "v2": "0",
+     "v3": "0",
+     "v4": "0"
+    }
+   },
+   "sentence": "for all nu, lam, w, v0, v1, v2, v3, v4: (0 <= nu) and (nu <= 99/100) and (nu = (1 * lam)) -> (((abs(((v1 - (lam * (((1 * v1) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)) + abs((0 - ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2) + (((0 + ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)) - abs((0 - ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2)))) - ((1 * v0) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)) + abs((0 - ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2) + (((0 + ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)) - abs((0 - ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2))))))) - (v0 - (lam * (((1 * v0) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)) + abs((0 - ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2) + (((0 + ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)) - abs((0 - ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2)))) - ((1 * v4) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)) + abs((0 - ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2) + (((0 + ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)) - abs((0 - ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2))))))))) + abs(((v2 - (lam * (((1 * v2) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)) + abs((0 - ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2) + (((0 + ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)) - abs((0 - ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2)))) - ((1 * v1) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)) + abs((0 - ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2) + (((0 + ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)) - abs((0 - ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2))))))) - (v1 - (lam * (((1 * v1) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)) + abs((0 - ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2) + (((0 + ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)) - abs((0 - ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2)))) - ((1 * v0) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)) + abs((0 - ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2) + (((0 + ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)) - abs((0 - ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2))))))))) + abs(((v3 - (lam * (((1 * v3) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)) + abs((0 - ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2) + (((0 + ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)) - abs((0 - ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2)))) - ((1 * v2) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)) + abs((0 - ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2) + (((0 + ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)) - abs((0 - ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2))))))) - (v2 - (lam * (((1 * v2) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)) + abs((0 - ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2) + (((0 + ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)) - abs((0 - ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2)))) - ((1 * v1) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)) + abs((0 - ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2) + (((0 + ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)) - abs((0 - ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2))))))))) + abs(((v4 - (lam * (((1 * v4) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)) + abs((0 - ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2) + (((0 + ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)) - abs((0 - ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2)))) - ((1 * v3) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)) + abs((0 - ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2) + (((0 + ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)) - abs((0 - ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2))))))) - (v3 - (lam * (((1 * v3) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)) + abs((0 - ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2) + (((0 + ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)) - abs((0 - ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2)))) - ((1 * v2) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)) + abs((0 - ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2) + (((0 + ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)) - abs((0 - ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2))))))))) + abs(((v0 - (lam * (((1 * v0) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)) + abs((0 - ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2) + (((0 + ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)) - abs((0 - ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2)))) - ((1 * v4) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)) + abs((0 - ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2) + (((0 + ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)) - abs((0 - ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2))))))) - (v4 - (lam * (((1 * v4) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)) + abs((0 - ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2) + (((0 + ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)) - abs((0 - ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2)))) - ((1 * v3) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)) + abs((0 - ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2) + (((0 + ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)) - abs((0 - ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2)))))))))) <= (abs((v1 - v0)) + abs((v2 - v1)) + abs((v3 - v2)) + abs((v4 - v3)) + abs((v0 - v4)))) and ((1 * w) = (1 * w)))",
+   "solvers": {
+    "z3": {
+     "outcome": "timeout",
+     "seconds": 300.04,
+     "peak_mb": 72,
+     "witness": null,
+     "witness_check": null,
+     "note": "killed after 300.0 s"
+    },
+    "cvc5": {
+     "outcome": "timeout",
+     "seconds": 300.05,
+     "peak_mb": 49,
+     "witness": null,
+     "witness_check": null,
+     "note": "killed after 300.0 s"
+    }
+   },
+   "outcome": "timeout",
+   "comparison": {
+    "pin": "not compared",
+    "main": "not compared"
+   }
+  },
+  {
+   "id": "tvd-grid-minmod-sharp",
+   "layer": "schemes",
+   "kind": "tvd_under_cfl",
+   "variant": {
+    "sentence": "grid",
+    "N": 5
+   },
+   "source": "schemes/limiters/advection-minmod.json, with this claims block",
+   "known_fault": null,
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   },
+   "relation": "necessary",
+   "well_formed": {
+    "well_formed": "yes",
+    "witness": {
+     "nu": "0",
+     "lam": "0",
+     "w": "0",
+     "v0": "0",
+     "v1": "0",
+     "v2": "0",
+     "v3": "0",
+     "v4": "0"
+    }
+   },
+   "sentence": "for all nu, lam, w, v0, v1, v2, v3, v4: (0 <= nu) and (nu <= 1) and (nu = (1 * lam)) -> (((abs(((v1 - (lam * (((1 * v1) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)) + abs((0 - ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2) + (((0 + ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)) - abs((0 - ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2)))) - ((1 * v0) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)) + abs((0 - ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2) + (((0 + ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)) - abs((0 - ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2))))))) - (v0 - (lam * (((1 * v0) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)) + abs((0 - ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2) + (((0 + ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)) - abs((0 - ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2)))) - ((1 * v4) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)) + abs((0 - ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2) + (((0 + ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)) - abs((0 - ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2))))))))) + abs(((v2 - (lam * (((1 * v2) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)) + abs((0 - ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2) + (((0 + ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)) - abs((0 - ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2)))) - ((1 * v1) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)) + abs((0 - ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2) + (((0 + ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)) - abs((0 - ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2))))))) - (v1 - (lam * (((1 * v1) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)) + abs((0 - ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2) + (((0 + ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)) - abs((0 - ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2)))) - ((1 * v0) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)) + abs((0 - ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2) + (((0 + ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)) - abs((0 - ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2))))))))) + abs(((v3 - (lam * (((1 * v3) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)) + abs((0 - ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2) + (((0 + ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)) - abs((0 - ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2)))) - ((1 * v2) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)) + abs((0 - ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2) + (((0 + ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)) - abs((0 - ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2))))))) - (v2 - (lam * (((1 * v2) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)) + abs((0 - ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2) + (((0 + ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)) - abs((0 - ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2)))) - ((1 * v1) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)) + abs((0 - ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2) + (((0 + ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)) - abs((0 - ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2))))))))) + abs(((v4 - (lam * (((1 * v4) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)) + abs((0 - ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2) + (((0 + ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)) - abs((0 - ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2)))) - ((1 * v3) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)) + abs((0 - ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2) + (((0 + ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)) - abs((0 - ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2))))))) - (v3 - (lam * (((1 * v3) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)) + abs((0 - ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2) + (((0 + ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)) - abs((0 - ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2)))) - ((1 * v2) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)) + abs((0 - ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2) + (((0 + ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)) - abs((0 - ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2))))))))) + abs(((v0 - (lam * (((1 * v0) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)) + abs((0 - ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2) + (((0 + ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)) - abs((0 - ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2)))) - ((1 * v4) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)) + abs((0 - ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2) + (((0 + ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)) - abs((0 - ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2))))))) - (v4 - (lam * (((1 * v4) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)) + abs((0 - ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2) + (((0 + ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)) - abs((0 - ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2)))) - ((1 * v3) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)) + abs((0 - ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2) + (((0 + ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)) - abs((0 - ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2)))))))))) <= (abs((v1 - v0)) + abs((v2 - v1)) + abs((v3 - v2)) + abs((v4 - v3)) + abs((v0 - v4)))) and ((1 * w) = (1 * w)))",
+   "solvers": {
+    "z3": {
+     "outcome": "timeout",
+     "seconds": 300.06,
+     "peak_mb": 73,
+     "witness": null,
+     "witness_check": null,
+     "note": "killed after 300.0 s"
+    },
+    "cvc5": {
+     "outcome": "timeout",
+     "seconds": 300.03,
+     "peak_mb": 48,
+     "witness": null,
+     "witness_check": null,
+     "note": "killed after 300.0 s"
+    }
+   },
+   "outcome": "timeout",
+   "comparison": {
+    "pin": "not compared",
+    "main": "not compared"
+   }
+  },
+  {
+   "id": "tvd-grid-minmod-above",
+   "layer": "schemes",
+   "kind": "tvd_under_cfl",
+   "variant": {
+    "sentence": "grid",
+    "N": 5
+   },
+   "source": "schemes/limiters/advection-minmod.json, with this claims block",
+   "known_fault": null,
+   "checker": {
+    "pin": "REFUTED",
+    "main": "REFUTED"
+   },
+   "relation": "necessary",
+   "well_formed": {
+    "well_formed": "yes",
+    "witness": {
+     "nu": "0",
+     "lam": "0",
+     "w": "0",
+     "v0": "0",
+     "v1": "0",
+     "v2": "0",
+     "v3": "0",
+     "v4": "0"
+    }
+   },
+   "sentence": "for all nu, lam, w, v0, v1, v2, v3, v4: (0 <= nu) and (nu <= 101/100) and (nu = (1 * lam)) -> (((abs(((v1 - (lam * (((1 * v1) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)) + abs((0 - ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2) + (((0 + ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)) - abs((0 - ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2)))) - ((1 * v0) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)) + abs((0 - ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2) + (((0 + ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)) - abs((0 - ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2))))))) - (v0 - (lam * (((1 * v0) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)) + abs((0 - ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2) + (((0 + ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)) - abs((0 - ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2)))) - ((1 * v4) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)) + abs((0 - ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2) + (((0 + ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)) - abs((0 - ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2))))))))) + abs(((v2 - (lam * (((1 * v2) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)) + abs((0 - ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2) + (((0 + ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)) - abs((0 - ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2)))) - ((1 * v1) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)) + abs((0 - ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2) + (((0 + ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)) - abs((0 - ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2))))))) - (v1 - (lam * (((1 * v1) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)) + abs((0 - ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2) + (((0 + ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)) - abs((0 - ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2)))) - ((1 * v0) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)) + abs((0 - ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2) + (((0 + ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)) - abs((0 - ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2))))))))) + abs(((v3 - (lam * (((1 * v3) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)) + abs((0 - ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2) + (((0 + ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)) - abs((0 - ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2)))) - ((1 * v2) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)) + abs((0 - ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2) + (((0 + ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)) - abs((0 - ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2))))))) - (v2 - (lam * (((1 * v2) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)) + abs((0 - ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2) + (((0 + ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)) - abs((0 - ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2)))) - ((1 * v1) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)) + abs((0 - ((((v2 - v1) + (v1 - v0)) - abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2) + (((0 + ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)) - abs((0 - ((((v2 - v1) + (v1 - v0)) + abs(((v2 - v1) - (v1 - v0)))) / 2)))) / 2))))))))) + abs(((v4 - (lam * (((1 * v4) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)) + abs((0 - ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2) + (((0 + ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)) - abs((0 - ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2)))) - ((1 * v3) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)) + abs((0 - ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2) + (((0 + ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)) - abs((0 - ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2))))))) - (v3 - (lam * (((1 * v3) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)) + abs((0 - ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2) + (((0 + ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)) - abs((0 - ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2)))) - ((1 * v2) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)) + abs((0 - ((((v3 - v2) + (v2 - v1)) - abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2) + (((0 + ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)) - abs((0 - ((((v3 - v2) + (v2 - v1)) + abs(((v3 - v2) - (v2 - v1)))) / 2)))) / 2))))))))) + abs(((v0 - (lam * (((1 * v0) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)) + abs((0 - ((((v1 - v0) + (v0 - v4)) - abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2) + (((0 + ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)) - abs((0 - ((((v1 - v0) + (v0 - v4)) + abs(((v1 - v0) - (v0 - v4)))) / 2)))) / 2)))) - ((1 * v4) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)) + abs((0 - ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2) + (((0 + ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)) - abs((0 - ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2))))))) - (v4 - (lam * (((1 * v4) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)) + abs((0 - ((((v0 - v4) + (v4 - v3)) - abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2) + (((0 + ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)) - abs((0 - ((((v0 - v4) + (v4 - v3)) + abs(((v0 - v4) - (v4 - v3)))) / 2)))) / 2)))) - ((1 * v3) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)) + abs((0 - ((((v4 - v3) + (v3 - v2)) - abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2) + (((0 + ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)) - abs((0 - ((((v4 - v3) + (v3 - v2)) + abs(((v4 - v3) - (v3 - v2)))) / 2)))) / 2)))))))))) <= (abs((v1 - v0)) + abs((v2 - v1)) + abs((v3 - v2)) + abs((v4 - v3)) + abs((v0 - v4)))) and ((1 * w) = (1 * w)))",
+   "solvers": {
+    "z3": {
+     "outcome": "fails",
+     "seconds": 88.15,
+     "peak_mb": 73,
+     "witness": {
+      "nu": "129/128",
+      "lam": "129/128",
+      "w": "0",
+      "v0": "-1/2",
+      "v1": "-1/2",
+      "v2": "-1",
+      "v3": "-1",
+      "v4": "-1"
+     },
+     "witness_check": "violates the sentence (exact substitution)",
+     "note": ""
+    },
+    "cvc5": {
+     "outcome": "fails",
+     "seconds": 142.16,
+     "peak_mb": 49,
+     "witness": {
+      "nu": "129/128",
+      "lam": "129/128",
+      "w": "0",
+      "v0": "0",
+      "v1": "-3/4",
+      "v2": "-7/4",
+      "v3": "-3/4",
+      "v4": "-1/2"
+     },
+     "witness_check": "violates the sentence (exact substitution)",
+     "note": ""
+    }
+   },
+   "outcome": "fails",
+   "comparison": {
+    "pin": "agreement",
+    "main": "agreement"
+   }
+  },
+  {
+   "id": "tvd-harten-minmod-below",
+   "layer": "schemes",
+   "kind": "tvd_under_cfl",
+   "variant": {
+    "sentence": "harten_upwind"
+   },
+   "source": "schemes/limiters/advection-minmod.json, with this claims block",
+   "known_fault": null,
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   },
+   "relation": "sufficient",
+   "well_formed": {
+    "well_formed": "yes",
+    "witness": {
+     "nu": "0",
+     "lam": "0",
+     "w": "0",
+     "um2": "0",
+     "um1": "0",
+     "u0": "0",
+     "up1": "0"
+    }
+   },
+   "sentence": "for all nu, lam, w, um2, um1, u0, up1: (0 <= nu) and (nu <= 99/100) and (nu = (1 * lam)) -> ((0 <= ((u0 - (u0 - (lam * (((1 * u0) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((up1 - u0) + (u0 - um1)) - abs(((up1 - u0) - (u0 - um1)))) / 2)) + abs((0 - ((((up1 - u0) + (u0 - um1)) - abs(((up1 - u0) - (u0 - um1)))) / 2)))) / 2) + (((0 + ((((up1 - u0) + (u0 - um1)) + abs(((up1 - u0) - (u0 - um1)))) / 2)) - abs((0 - ((((up1 - u0) + (u0 - um1)) + abs(((up1 - u0) - (u0 - um1)))) / 2)))) / 2)))) - ((1 * um1) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((u0 - um1) + (um1 - um2)) - abs(((u0 - um1) - (um1 - um2)))) / 2)) + abs((0 - ((((u0 - um1) + (um1 - um2)) - abs(((u0 - um1) - (um1 - um2)))) / 2)))) / 2) + (((0 + ((((u0 - um1) + (um1 - um2)) + abs(((u0 - um1) - (um1 - um2)))) / 2)) - abs((0 - ((((u0 - um1) + (um1 - um2)) + abs(((u0 - um1) - (um1 - um2)))) / 2)))) / 2)))))))) * (u0 - um1))) and (((u0 - (u0 - (lam * (((1 * u0) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((up1 - u0) + (u0 - um1)) - abs(((up1 - u0) - (u0 - um1)))) / 2)) + abs((0 - ((((up1 - u0) + (u0 - um1)) - abs(((up1 - u0) - (u0 - um1)))) / 2)))) / 2) + (((0 + ((((up1 - u0) + (u0 - um1)) + abs(((up1 - u0) - (u0 - um1)))) / 2)) - abs((0 - ((((up1 - u0) + (u0 - um1)) + abs(((up1 - u0) - (u0 - um1)))) / 2)))) / 2)))) - ((1 * um1) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((u0 - um1) + (um1 - um2)) - abs(((u0 - um1) - (um1 - um2)))) / 2)) + abs((0 - ((((u0 - um1) + (um1 - um2)) - abs(((u0 - um1) - (um1 - um2)))) / 2)))) / 2) + (((0 + ((((u0 - um1) + (um1 - um2)) + abs(((u0 - um1) - (um1 - um2)))) / 2)) - abs((0 - ((((u0 - um1) + (um1 - um2)) + abs(((u0 - um1) - (um1 - um2)))) / 2)))) / 2)))))))) * (u0 - um1)) <= ((u0 - um1) * (u0 - um1))) and (not(((u0 - um1) = 0)) or ((u0 - (u0 - (lam * (((1 * u0) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((up1 - u0) + (u0 - um1)) - abs(((up1 - u0) - (u0 - um1)))) / 2)) + abs((0 - ((((up1 - u0) + (u0 - um1)) - abs(((up1 - u0) - (u0 - um1)))) / 2)))) / 2) + (((0 + ((((up1 - u0) + (u0 - um1)) + abs(((up1 - u0) - (u0 - um1)))) / 2)) - abs((0 - ((((up1 - u0) + (u0 - um1)) + abs(((up1 - u0) - (u0 - um1)))) / 2)))) / 2)))) - ((1 * um1) + (((1 / 2) * (1 - (1 * lam))) * ((((0 + ((((u0 - um1) + (um1 - um2)) - abs(((u0 - um1) - (um1 - um2)))) / 2)) + abs((0 - ((((u0 - um1) + (um1 - um2)) - abs(((u0 - um1) - (um1 - um2)))) / 2)))) / 2) + (((0 + ((((u0 - um1) + (um1 - um2)) + abs(((u0 - um1) - (um1 - um2)))) / 2)) - abs((0 - ((((u0 - um1) + (um1 - um2)) + abs(((u0 - um1) - (um1 - um2)))) / 2)))) / 2)))))))) = 0)) and ((1 * w) = (1 * w)))",
+   "solvers": {
+    "z3": {
+     "outcome": "holds",
+     "seconds": 0.72,
+     "peak_mb": 63,
+     "witness": null,
+     "witness_check": null,
+     "note": ""
+    },
+    "cvc5": {
+     "outcome": "timeout",
+     "seconds": 300.02,
+     "peak_mb": 51,
+     "witness": null,
+     "witness_check": null,
+     "note": "killed after 300.0 s"
+    }
+   },
+   "outcome": "holds",
+   "comparison": {
+    "pin": "agreement",
+    "main": "agreement"
+   }
+  },
+  {
+   "id": "monotone-rusanov-third",
+   "layer": "schemes",
+   "kind": "monotone_under_cfl",
+   "variant": {},
+   "source": "a tagged block of docs/spec-format.md (Rusanov, Burgers), with this claims block",
+   "known_fault": null,
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   },
+   "relation": "equivalent",
+   "well_formed": {
+    "well_formed": "yes",
+    "witness": {
+     "lam": "1",
+     "t": "0",
+     "um1": "0",
+     "u0": "0",
+     "up1": "0"
+    }
+   },
+   "sentence": "for all lam, t, um1, u0, up1: (0 < lam) and ((lam * abs((((1 * um1) + (um1 * 1)) / 2))) <= 1/3) and ((lam * abs((((1 * u0) + (u0 * 1)) / 2))) <= 1/3) and ((lam * abs((((1 * up1) + (up1 * 1)) / 2))) <= 1/3) and ((lam * abs((((1 * t) + (t * 1)) / 2))) <= 1/3) -> (((t < um1) or ((u0 - (lam * (((((u0 * u0) + (up1 * up1)) / 4) - (((((abs(u0) + abs(up1)) + abs((abs(u0) - abs(up1)))) / 2) * (up1 - u0)) / 2)) - ((((um1 * um1) + (u0 * u0)) / 4) - (((((abs(um1) + abs(u0)) + abs((abs(um1) - abs(u0)))) / 2) * (u0 - um1)) / 2))))) <= (u0 - (lam * (((((u0 * u0) + (up1 * up1)) / 4) - (((((abs(u0) + abs(up1)) + abs((abs(u0) - abs(up1)))) / 2) * (up1 - u0)) / 2)) - ((((t * t) + (u0 * u0)) / 4) - (((((abs(t) + abs(u0)) + abs((abs(t) - abs(u0)))) / 2) * (u0 - t)) / 2))))))) and ((t < u0) or ((u0 - (lam * (((((u0 * u0) + (up1 * up1)) / 4) - (((((abs(u0) + abs(up1)) + abs((abs(u0) - abs(up1)))) / 2) * (up1 - u0)) / 2)) - ((((um1 * um1) + (u0 * u0)) / 4) - (((((abs(um1) + abs(u0)) + abs((abs(um1) - abs(u0)))) / 2) * (u0 - um1)) / 2))))) <= (t - (lam * (((((t * t) + (up1 * up1)) / 4) - (((((abs(t) + abs(up1)) + abs((abs(t) - abs(up1)))) / 2) * (up1 - t)) / 2)) - ((((um1 * um1) + (t * t)) / 4) - (((((abs(um1) + abs(t)) + abs((abs(um1) - abs(t)))) / 2) * (t - um1)) / 2))))))) and ((t < up1) or ((u0 - (lam * (((((u0 * u0) + (up1 * up1)) / 4) - (((((abs(u0) + abs(up1)) + abs((abs(u0) - abs(up1)))) / 2) * (up1 - u0)) / 2)) - ((((um1 * um1) + (u0 * u0)) / 4) - (((((abs(um1) + abs(u0)) + abs((abs(um1) - abs(u0)))) / 2) * (u0 - um1)) / 2))))) <= (u0 - (lam * (((((u0 * u0) + (t * t)) / 4) - (((((abs(u0) + abs(t)) + abs((abs(u0) - abs(t)))) / 2) * (t - u0)) / 2)) - ((((um1 * um1) + (u0 * u0)) / 4) - (((((abs(um1) + abs(u0)) + abs((abs(um1) - abs(u0)))) / 2) * (u0 - um1)) / 2))))))))",
+   "solvers": {
+    "z3": {
+     "outcome": "timeout",
+     "seconds": 300.04,
+     "peak_mb": 96,
+     "witness": null,
+     "witness_check": null,
+     "note": "killed after 300.0 s"
+    },
+    "cvc5": {
+     "outcome": "timeout",
+     "seconds": 300.03,
+     "peak_mb": 111,
+     "witness": null,
+     "witness_check": null,
+     "note": "killed after 300.0 s"
+    }
+   },
+   "outcome": "timeout",
+   "comparison": {
+    "pin": "not compared",
+    "main": "not compared"
+   }
+  },
+  {
+   "id": "monotone-rusanov-half",
+   "layer": "schemes",
+   "kind": "monotone_under_cfl",
+   "variant": {},
+   "source": "a tagged block of docs/spec-format.md (Rusanov, Burgers), with this claims block",
+   "known_fault": null,
+   "checker": {
+    "pin": "REFUTED",
+    "main": "REFUTED"
+   },
+   "relation": "equivalent",
+   "well_formed": {
+    "well_formed": "yes",
+    "witness": {
+     "lam": "1",
+     "t": "0",
+     "um1": "0",
+     "u0": "0",
+     "up1": "0"
+    }
+   },
+   "sentence": "for all lam, t, um1, u0, up1: (0 < lam) and ((lam * abs((((1 * um1) + (um1 * 1)) / 2))) <= 1/2) and ((lam * abs((((1 * u0) + (u0 * 1)) / 2))) <= 1/2) and ((lam * abs((((1 * up1) + (up1 * 1)) / 2))) <= 1/2) and ((lam * abs((((1 * t) + (t * 1)) / 2))) <= 1/2) -> (((t < um1) or ((u0 - (lam * (((((u0 * u0) + (up1 * up1)) / 4) - (((((abs(u0) + abs(up1)) + abs((abs(u0) - abs(up1)))) / 2) * (up1 - u0)) / 2)) - ((((um1 * um1) + (u0 * u0)) / 4) - (((((abs(um1) + abs(u0)) + abs((abs(um1) - abs(u0)))) / 2) * (u0 - um1)) / 2))))) <= (u0 - (lam * (((((u0 * u0) + (up1 * up1)) / 4) - (((((abs(u0) + abs(up1)) + abs((abs(u0) - abs(up1)))) / 2) * (up1 - u0)) / 2)) - ((((t * t) + (u0 * u0)) / 4) - (((((abs(t) + abs(u0)) + abs((abs(t) - abs(u0)))) / 2) * (u0 - t)) / 2))))))) and ((t < u0) or ((u0 - (lam * (((((u0 * u0) + (up1 * up1)) / 4) - (((((abs(u0) + abs(up1)) + abs((abs(u0) - abs(up1)))) / 2) * (up1 - u0)) / 2)) - ((((um1 * um1) + (u0 * u0)) / 4) - (((((abs(um1) + abs(u0)) + abs((abs(um1) - abs(u0)))) / 2) * (u0 - um1)) / 2))))) <= (t - (lam * (((((t * t) + (up1 * up1)) / 4) - (((((abs(t) + abs(up1)) + abs((abs(t) - abs(up1)))) / 2) * (up1 - t)) / 2)) - ((((um1 * um1) + (t * t)) / 4) - (((((abs(um1) + abs(t)) + abs((abs(um1) - abs(t)))) / 2) * (t - um1)) / 2))))))) and ((t < up1) or ((u0 - (lam * (((((u0 * u0) + (up1 * up1)) / 4) - (((((abs(u0) + abs(up1)) + abs((abs(u0) - abs(up1)))) / 2) * (up1 - u0)) / 2)) - ((((um1 * um1) + (u0 * u0)) / 4) - (((((abs(um1) + abs(u0)) + abs((abs(um1) - abs(u0)))) / 2) * (u0 - um1)) / 2))))) <= (u0 - (lam * (((((u0 * u0) + (t * t)) / 4) - (((((abs(u0) + abs(t)) + abs((abs(u0) - abs(t)))) / 2) * (t - u0)) / 2)) - ((((um1 * um1) + (u0 * u0)) / 4) - (((((abs(um1) + abs(u0)) + abs((abs(um1) - abs(u0)))) / 2) * (u0 - um1)) / 2))))))))",
+   "solvers": {
+    "z3": {
+     "outcome": "timeout",
+     "seconds": 300.03,
+     "peak_mb": 94,
+     "witness": null,
+     "witness_check": null,
+     "note": "killed after 300.0 s"
+    },
+    "cvc5": {
+     "outcome": "timeout",
+     "seconds": 300.02,
+     "peak_mb": 60,
+     "witness": null,
+     "witness_check": null,
+     "note": "killed after 300.0 s"
+    }
+   },
+   "outcome": "timeout",
+   "comparison": {
+    "pin": "not compared",
+    "main": "not compared"
+   }
+  },
+  {
+   "id": "fault-denominator-in-a-state",
+   "layer": "schemes",
+   "kind": "monotone_under_cfl",
+   "variant": {},
+   "source": "a tagged block of docs/spec-format.md (Rusanov, Burgers), the flux times (uR/uR), as in tests/test_partial_domain.py",
+   "known_fault": "2026-11-29: a flux that divides by a state variable was `VERIFIED` with no word about it (fixed since)",
+   "checker": {
+    "pin": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "relation": "equivalent",
+   "well_formed": {
+    "well_formed": "yes",
+    "witness": {
+     "lam": "1/2",
+     "t": "1/2",
+     "um1": "1/2",
+     "u0": "1/2",
+     "up1": "1/2"
+    }
+   },
+   "sentence": "for all lam, t, um1, u0, up1: (0 < lam) and ((lam * abs((((1 * um1) + (um1 * 1)) / 2))) <= 1/3) and ((lam * abs((((1 * u0) + (u0 * 1)) / 2))) <= 1/3) and ((lam * abs((((1 * up1) + (up1 * 1)) / 2))) <= 1/3) and ((lam * abs((((1 * t) + (t * 1)) / 2))) <= 1/3) -> (((t < um1) or ((u0 - (lam * ((((((u0 * u0) + (up1 * up1)) / 4) - (((((abs(u0) + abs(up1)) + abs((abs(u0) - abs(up1)))) / 2) * (up1 - u0)) / 2)) * (up1 / up1)) - (((((um1 * um1) + (u0 * u0)) / 4) - (((((abs(um1) + abs(u0)) + abs((abs(um1) - abs(u0)))) / 2) * (u0 - um1)) / 2)) * (u0 / u0))))) <= (u0 - (lam * ((((((u0 * u0) + (up1 * up1)) / 4) - (((((abs(u0) + abs(up1)) + abs((abs(u0) - abs(up1)))) / 2) * (up1 - u0)) / 2)) * (up1 / up1)) - (((((t * t) + (u0 * u0)) / 4) - (((((abs(t) + abs(u0)) + abs((abs(t) - abs(u0)))) / 2) * (u0 - t)) / 2)) * (u0 / u0))))))) and ((t < u0) or ((u0 - (lam * ((((((u0 * u0) + (up1 * up1)) / 4) - (((((abs(u0) + abs(up1)) + abs((abs(u0) - abs(up1)))) / 2) * (up1 - u0)) / 2)) * (up1 / up1)) - (((((um1 * um1) + (u0 * u0)) / 4) - (((((abs(um1) + abs(u0)) + abs((abs(um1) - abs(u0)))) / 2) * (u0 - um1)) / 2)) * (u0 / u0))))) <= (t - (lam * ((((((t * t) + (up1 * up1)) / 4) - (((((abs(t) + abs(up1)) + abs((abs(t) - abs(up1)))) / 2) * (up1 - t)) / 2)) * (up1 / up1)) - (((((um1 * um1) + (t * t)) / 4) - (((((abs(um1) + abs(t)) + abs((abs(um1) - abs(t)))) / 2) * (t - um1)) / 2)) * (t / t))))))) and ((t < up1) or ((u0 - (lam * ((((((u0 * u0) + (up1 * up1)) / 4) - (((((abs(u0) + abs(up1)) + abs((abs(u0) - abs(up1)))) / 2) * (up1 - u0)) / 2)) * (up1 / up1)) - (((((um1 * um1) + (u0 * u0)) / 4) - (((((abs(um1) + abs(u0)) + abs((abs(um1) - abs(u0)))) / 2) * (u0 - um1)) / 2)) * (u0 / u0))))) <= (u0 - (lam * ((((((u0 * u0) + (t * t)) / 4) - (((((abs(u0) + abs(t)) + abs((abs(u0) - abs(t)))) / 2) * (t - u0)) / 2)) * (t / t)) - (((((um1 * um1) + (u0 * u0)) / 4) - (((((abs(um1) + abs(u0)) + abs((abs(um1) - abs(u0)))) / 2) * (u0 - um1)) / 2)) * (u0 / u0))))))))",
+   "solvers": {
+    "z3": {
+     "outcome": "timeout",
+     "seconds": 300.31,
+     "peak_mb": 98,
+     "witness": null,
+     "witness_check": null,
+     "note": "killed after 300.0 s"
+    },
+    "cvc5": {
+     "outcome": "timeout",
+     "seconds": 300.15,
+     "peak_mb": 67,
+     "witness": null,
+     "witness_check": null,
+     "note": "killed after 300.0 s"
+    }
+   },
+   "outcome": "timeout",
+   "comparison": {
+    "pin": "not compared",
+    "main": "not compared"
+   }
+  }
+ ]
+}
