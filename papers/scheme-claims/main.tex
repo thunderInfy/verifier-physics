@@ -2733,7 +2733,7 @@ Tools and planner that search for proofs & no & \code{physverify/tools/}, \code{
 \end{table}
 
 \paragraph{The rows of \code{docs/FAULTS.md}.} That file has one row per fault of the checker, its labels or
-its documentation that we know of, and one of our test harness: \rn{faults.rows} rows. The \rn{faults.told} faults numbered in
+its documentation that we know of, and rows of our own benchmark code: \rn{faults.rows} rows. The \rn{faults.told} faults numbered in
 Section~\ref{sec:trust} are \rn{faults.told.rows} rows: \rn{faults.told.scheme} on the exact scheme checks (faults 1
 to 3), one on the Lean path, one on the trajectory tool, and \rn{faults.told.emptyset} that we count as one fault,
 fault 6, because they have one cause (the row of the family and two rows of inputs of it, written before the
@@ -2744,8 +2744,10 @@ report was not marked malformed), \rn{faults.rest} are faults of a label, an ass
 study, a printed count or the documentation, and \rn{faults.noverdict} are rows on which the
 checker gives no verdict at all (no answer within the sweep's limit of 10 s, or an exception), not a wrong one.
 \rn{faults.lost} are refutations the checker lost, fixed: it answered \U{} where a refuting point existed, because
-its witness search started where a denominator of the spec vanishes. And \rn{faults.harness} row is a fault of our test harness, not of the checker: the sentence of the differential
-test for \code{entropy\_stable\_tadmor} puts the conditions of the entropy pair in its conclusion.\repro{tests/test_paper_numbers.py::test_the_faults_the_paper_counts_are_rows_of_faults_md}
+its witness search started where a denominator of the spec vanishes. And \rn{faults.harness} rows are faults of our own benchmark code, not of the checker: the sentence of the differential
+test for \code{entropy\_stable\_tadmor} puts the conditions of the entropy pair in its conclusion, and the scorer of
+the later readings records the \R{} and \V{} verdicts of \code{ssp\_coefficient} and
+\code{ssp\_class\_preserves} without the check's detail or witness (no verdict changes).\repro{tests/test_paper_numbers.py::test_the_faults_the_paper_counts_are_rows_of_faults_md}
 
 \paragraph{Fault 1: the family and the fixes.} What was checked for ``no reported verdict changes'': of the
 \rn{fault.specs} spec files behind the paper's verdicts, none divides by an identically zero expression

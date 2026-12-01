@@ -2347,7 +2347,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     t = _out("known_faults")
     text = pn.FAULTS_MD.read_text()
     table = [l for l in text.split("\n## ")[0].splitlines() if re.match(r"\| 2026-\d\d-\d\d \|", l)]
-    assert len(table) == len(pn.FAULT_ROWS) == int(t["rows"]) == 31
+    assert len(table) == len(pn.FAULT_ROWS) == int(t["rows"]) == 32
     assert all(l.split("|")[2].strip().startswith(start) and l.split("|")[1].strip() == date
                for l, (date, start, _) in zip(table, pn.FAULT_ROWS))
     assert (t["told: scheme checks"], t["told: Lean path"], t["told: another tool"]) == ("3", "1", "1")
@@ -2375,17 +2375,18 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
         "Short inputs on which the checker gives no verdict",
         "An exception instead of a verdict on an input of the empty-set family"] and t["no verdict"] == "2"
     # the row of 2026-12-01 on the Tadmor sentence of the differential test: a fault of our test harness, not of
-    # the checker; its own class, printed in the appendix, not a told fault
+    # the checker; its own class, printed in the appendix, not a told fault. The row of 2026-12-01 on the scorer of
+    # the later readings (a refutation recorded without its witness) is of our own benchmark code too: same class
     assert [start for _, start, c in pn.FAULT_ROWS if c == "test harness"] == [
-        "Our test harness, not the checker"] and t["test harness"] == "1"
+        "Our test harness, not the checker", "Our scorer, not the checker"] and t["test harness"] == "2"
     harness = next(l for l in table if "Our test harness, not the checker" in l)
     for said in ("9 of those 20", "Example `g465`", "PREREG_FULL.md` (line 114)", "recorded, not fixed"):
         assert said in harness, said
     assert [start for _, start, c in pn.FAULT_ROWS if c == "lost refutation"] == [
         "A lost refutation: `checks.positivity`", "A lost refutation, of the same cause as the row above",
         "A lost refutation, of the same cause: `linear.negative_coefficient`"] and t["lost refutation"] == "3"
-    assert 8 + 3 + 14 + 2 + 3 + 1 == 31                                              # the classes sum to the rows
-    assert "And \\rn{faults.harness} row is a fault of our test harness, not of the checker" in " ".join(
+    assert 8 + 3 + 14 + 2 + 3 + 2 == 32                                              # the classes sum to the rows
+    assert "And \\rn{faults.harness} rows are faults of our own benchmark code, not of the checker" in " ".join(
         _tex_sources()["main.tex"].split())
     family = next(l for l in table if "The empty-set family" in l)
     assert "The two rows above are two inputs of it." in family                # one cause, by the row's own words

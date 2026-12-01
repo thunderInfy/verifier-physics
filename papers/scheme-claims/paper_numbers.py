@@ -3172,6 +3172,9 @@ FAULT_ROWS = (
     ("2026-12-01", "A lost refutation, of the same cause: `linear.negative_coefficient`", "lost refutation"),
     ("2026-12-01", "Our test harness, not the checker", "test harness"),
     ("2026-12-01", "A format document and the checker disagree", "documentation"),
+    # a fault of our own benchmark code, like the row of the differential test above: the class "test harness" is
+    # the class of rows on our code and not the checker's, and it is not among the told faults
+    ("2026-12-01", "Our scorer, not the checker", "test harness"),
 )
 
 
