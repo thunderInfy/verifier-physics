@@ -35,7 +35,7 @@ RELATIONS = ("same", "necessary", "sufficient")
 
 def through(relation: str, verdict: str) -> str:
     """What a named claim's verdict says about the reading's conjunct."""
-    if verdict == C.INCONSISTENT or relation == "same":
+    if verdict in (C.INCONSISTENT, C.MALFORMED) or relation == "same":   # ill-posed input stays so through any relation
         return verdict
     if relation == "necessary":
         return C.NOT_REFUTED if verdict == C.VERIFIED else verdict
@@ -43,7 +43,7 @@ def through(relation: str, verdict: str) -> str:
 
 
 def conjunction(verdicts: list[str]) -> str:
-    for v in (C.INCONSISTENT, C.REFUTED, C.REFUTED_EMPIRICALLY):
+    for v in (C.INCONSISTENT, C.MALFORMED, C.REFUTED, C.REFUTED_EMPIRICALLY):   # MALFORMED: never NOT_REFUTED
         if v in verdicts:
             return v
     if all(v == C.VERIFIED for v in verdicts):

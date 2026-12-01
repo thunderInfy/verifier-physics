@@ -62,7 +62,7 @@ from itertools import product
 
 from ..expr import parse
 from . import exactlp, poly as P, univariate as U
-from .checks import NOT_APPLICABLE, REFUTED, UNKNOWN, VERIFIED, result, unconfirmed
+from .checks import NOT_APPLICABLE, REFUTED, UNKNOWN, VERIFIED, ill_posed, result, unconfirmed
 
 LEAN_MONOTONE = "PhysVerify.Harten.tvd_monotone_class_meaning"
 LEAN_LIMITER = "PhysVerify.Harten.tvd_limiter_class_meaning"
@@ -289,9 +289,11 @@ def monotone_class(spec: dict) -> dict:
     for label, p, tgt in tg:
         m = exactlp.minimize_affine(lp, tgt, names)
         if m["status"] == "infeasible":
-            return result("monotone_class", UNKNOWN, claim, "the conditions have no solution (even with strict "
-                                                            "inequalities relaxed): the class is empty, so the claim is "
-                                                            "vacuous")
+            # ill-posed (the empty-set family): MALFORMED, not UNKNOWN; the LP's infeasibility is exact, but no
+            # certificate of it is carried in the row yet
+            return ill_posed("monotone_class", claim, "empty class: the conditions have no solution (even with "
+                                                      "strict inequalities relaxed; exact LP), so the claim is about "
+                                                      "no flux", {"empty_class": "exact LP infeasible"})
         if m["status"] == "optimal" and m["value"] >= 0:
             cert = exactlp.farkas(lp, tgt, names)
             if cert is None:
@@ -667,9 +669,9 @@ def limiter_class(spec: dict) -> dict:
         d = nonneg_on(diff, K)
         if not d["nonneg"]:
             x = d["counterexample"]["x"]
-            return result("limiter_class", UNKNOWN, claim, f"the class is empty: no phi meets K at r = {x} "
-                                                           f"({_show_bound(lo1)} > {_show_bound(hi2)} there), so the "
-                                                           "claim is vacuous")
+            return ill_posed("limiter_class", claim, f"empty class: no phi meets K at r = {x} "
+                                                     f"({_show_bound(lo1)} > {_show_bound(hi2)} there), so the "
+                                                     "claim is about no limiter", {"empty_class": {"r": str(x)}})
     nus = sorted({nu_max * k for k in (Fraction(1), Fraction(1, 2), Fraction(1, 4), Fraction(1, 16), Fraction(1, 100))}
                  | ({Fraction(1)} if nu_max > 1 else set()), reverse=True)
     certs, failures = {}, []

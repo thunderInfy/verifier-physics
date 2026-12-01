@@ -135,7 +135,7 @@ quantifier, parameters) is [docs/claim-kinds.md](docs/claim-kinds.md); this one 
 | `NOT_REFUTED` | nothing refuted the claim. For a scheme claim: the studies that bear on it agree with it. It is not `VERIFIED` |
 | `UNKNOWN` | no decision: a search failed, a proof failed or timed out, Lean is missing, or the input is outside the fragment |
 | `OUT_OF_REGIME`, `NOT_APPLICABLE` | the theory, or the check, makes no statement about this input |
-| `MALFORMED` | the input breaks the format (for example an ill-dimensioned law); nothing else is checked; exit code 3 |
+| `MALFORMED` | the input breaks the contract; not a verdict on physics. Theory layer: an ill-dimensioned law; nothing else is checked. Scheme claims: ill-posed input, with the exact witness (a range with lo > hi, a bound of the wrong sign, an empty class, an entropy pair that is none or a non-convex entropy, an expression with a value at no state); the claim is MALFORMED whatever its other rows say. Exit code 3 |
 | `INCONSISTENT` | two checks decided one claim both ways: a checker, a spec or the relation table is wrong; exit code 3 |
 
 Each finding carries a label in parentheses saying what backs it:

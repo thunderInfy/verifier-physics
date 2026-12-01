@@ -90,10 +90,14 @@ def test_the_comparisons_and_the_disagreements_are_recounted():
 
 def test_the_ill_posed_pairs_and_the_moved_verdicts_are_recounted():
     t = RES["totals"]
-    n = sum(r["checker_after"]["verdict"] == "UNKNOWN" and "ill-posed: entropy pair" in r["checker_after"]["detail"]
+    n = sum(r["checker_after"]["verdict"] == "MALFORMED" and "ill-posed: entropy pair" in r["checker_after"]["detail"]
             and "witness" in r["checker_after"]["detail"] for r in COMP)
     assert n == t["after"]["ill_posed_pair_with_witness"] and f"exact witness: {n} (e91b53f: 0)" in MD
     assert t["base"]["ill_posed_pair_with_witness"] == 0
+    for col in ("base", "after"):
+        assert t[col]["malformed_compared"] == sorted(r["id"] for r in COMP if r[f"checker_{col}"]["verdict"] == "MALFORMED")
+        # MALFORMED is never counted as an UNKNOWN of bar (b)
+        assert not [r["id"] for r in COMP if r[f"checker_{col}"]["verdict"] == "MALFORMED" and r[f"class_{col}"]]
     moved = sorted(r["id"] for r in ROWS if r["checker_base"]["verdict"] != r["checker_after"]["verdict"])
     assert moved == t["moved"] and all(f"`{i}`" in MD for i in moved)
 

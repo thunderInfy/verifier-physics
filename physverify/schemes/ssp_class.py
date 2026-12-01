@@ -40,7 +40,7 @@ from fractions import Fraction
 
 from ..expr import parse
 from . import checks, exactlp, poly as P, ssp, univariate as U
-from .checks import NOT_APPLICABLE, REFUTED, UNKNOWN, VERIFIED, result
+from .checks import NOT_APPLICABLE, REFUTED, UNKNOWN, VERIFIED, ill_posed, result
 
 LEAN_CLASS = "PhysVerify.SSP.ssp_class_preserves_meaning"
 RELS = ("<=", ">=", "<", ">", "=")
@@ -199,8 +199,10 @@ def ssp_class(spec: dict) -> dict:
     for label, tgt in targets(s, c):
         m = exactlp.minimize_affine(conds, tgt, vs)
         if m["status"] == "infeasible":
-            return result("ssp_class", UNKNOWN, claim, "the conditions have no solution (even with strict inequalities "
-                                                        "relaxed): the class is empty, so the claim is vacuous")
+            # ill-posed (the empty-set family): MALFORMED, not UNKNOWN; no infeasibility certificate carried yet
+            return ill_posed("ssp_class", claim, "empty class: the conditions have no solution (even with strict "
+                                                 "inequalities relaxed; exact LP), so the claim is about no scheme",
+                             {"empty_class": "exact LP infeasible"})
         if m["status"] == "optimal" and m["value"] >= 0:
             cert = exactlp.farkas(conds, tgt, vs)
             if cert is None:

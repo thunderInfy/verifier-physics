@@ -214,14 +214,18 @@ def unknown_class(row: dict, ans: dict) -> str:
 
 def solvers_did_better(row: dict, verdict: str) -> bool:
     """report.py's group 'the checker said UNKNOWN': compared, not compared, checker undecided, solvers decided
-    an equivalent sentence."""
+    an equivalent sentence. MALFORMED (ill-posed input, with a witness: a well-formedness no) is not in this group:
+    the checker did not fail to decide, it said the input breaks the contract; it is counted under (c)."""
     return (row["purpose"] == "compare" and comparison(row, verdict) == "not compared"
-            and verdict not in ("VERIFIED", "REFUTED") and row["outcome"] in ("holds", "fails")
+            and verdict not in ("VERIFIED", "REFUTED", MALFORMED) and row["outcome"] in ("holds", "fails")
             and row["relation"] == "equivalent")
 
 
+MALFORMED = "MALFORMED"   # physverify/core.py: "input violates the contract; not a verdict on physics"
+
+
 def ill_posed_pair(ans: dict) -> bool:
-    return ans["verdict"] == "UNKNOWN" and "ill-posed: entropy pair" in ans["detail"] and "witness" in ans["detail"]
+    return ans["verdict"] == MALFORMED and "ill-posed: entropy pair" in ans["detail"] and "witness" in ans["detail"]
 
 
 def overlap() -> dict:
@@ -287,11 +291,13 @@ def totals(rows: list, rt: dict) -> dict:
                 r[f"class_{col}"] for r in comp if r[f"class_{col}"] and not r["in_the_full_run"]).items())),
             "unknown_compared_by_class": dict(sorted(Counter(
                 unknown_class(r, r[f"checker_{col}"]) for r in comp
-                if r[f"checker_{col}"]["verdict"] not in ("VERIFIED", "REFUTED")).items())),
+                if r[f"checker_{col}"]["verdict"] not in ("VERIFIED", "REFUTED", MALFORMED)).items())),
             "unknown_compared_by_class_out_of_sample": dict(sorted(Counter(
                 unknown_class(r, r[f"checker_{col}"]) for r in comp if not r["in_the_full_run"]
-                and r[f"checker_{col}"]["verdict"] not in ("VERIFIED", "REFUTED")).items())),
+                and r[f"checker_{col}"]["verdict"] not in ("VERIFIED", "REFUTED", MALFORMED)).items())),
             "ill_posed_pair_with_witness": sum(ill_posed_pair(r[f"checker_{col}"]) for r in comp),
+            "malformed_compared": sorted(r["id"] for r in comp if r[f"checker_{col}"]["verdict"] == MALFORMED),
+            "malformed_emptying": sorted(r["id"] for r in emp if r[f"checker_{col}"]["verdict"] == MALFORMED),
             "checker_seconds": round(sum(r[f"checker_{col}"]["seconds"] for r in rows), 1)}
     t["moved"] = sorted(r["id"] for r in rows if r["checker_base"]["verdict"] != r["checker_after"]["verdict"])
     t["retry"] = {"retried": sum(1 for x in rt.values() if x.get("retried")),
@@ -345,7 +351,11 @@ def render(res: dict) -> str:
           + ". All compared cases: e91b53f " + (", ".join(f"{k} {v}" for k, v in b["unknown_compared_by_class"].items()) or "none")
           + "; after " + (", ".join(f"{k} {v}" for k, v in a["unknown_compared_by_class"].items()) or "none") + ".", "",
           f"(c) Compared cases where the checker after the fix answers that the entropy pair is ill-posed, with an "
-          f"exact witness: {a['ill_posed_pair_with_witness']} (e91b53f: {b['ill_posed_pair_with_witness']}).", "",
+          f"exact witness: {a['ill_posed_pair_with_witness']} (e91b53f: {b['ill_posed_pair_with_witness']}). The "
+          "checker after the fix says MALFORMED (the verdict of physverify/core.py for input that breaks the "
+          "contract; never UNKNOWN, which is kept for what it could not decide) on "
+          f"{len(a['malformed_compared'])} compared cases and {len(a['malformed_emptying'])} emptying spellings "
+          f"(e91b53f: {len(b['malformed_compared'])} and {len(b['malformed_emptying'])}).", "",
           f"(d) The fault instances of power.json asked of the checker after the fix: {len(pw['entries'])}; "
           f"with no disagreement against the solvers' stored outcome: "
           f"{sum(e['after_against_solvers'] != 'DISAGREEMENT' for e in pw['entries'])}. The table's own column "

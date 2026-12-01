@@ -69,14 +69,14 @@ def test_the_previous_verdicts_and_witnesses_of_the_quadratic_entropy_are_kept()
 
 def test_an_invalid_entropy_pair_is_ill_posed_with_a_rational_witness():
     r = _entropy(BURGERS_EO, "u^2/2", "-u^3/3")
-    assert r["status"] == checks.UNKNOWN and r["detail"].startswith("ill-posed: entropy pair")
+    assert r["status"] == checks.MALFORMED and r["detail"].startswith("ill-posed: entropy pair")
     w = r["witness"]["ill_posed"]
     assert w["point"] == {"u": "1"} and Fraction(w["q'"]) != Fraction(w["eta'*f'"])
 
 
 def test_a_non_convex_entropy_is_ill_posed_with_a_rational_witness():
     r = _entropy(BURGERS_EO, "u^3/3", "u^4/4")
-    assert r["status"] == checks.UNKNOWN and "is not convex" in r["detail"]
+    assert r["status"] == checks.MALFORMED and "is not convex" in r["detail"]
     assert Fraction(r["witness"]["ill_posed"]["eta''"]) < 0
 
 
@@ -133,8 +133,8 @@ def test_an_empty_range_or_a_negative_bound_is_ill_posed_on_a_flux_with_lam(clai
         spec["claims"]["entropy_stability"].update(eta="u^2/2", q="a*u^2/2")
     rep = check(json.loads(json.dumps(spec)))
     r = next(x for x in rep["checks"] if x["check"] == row)
-    assert r["status"] == checks.UNKNOWN and r["detail"].startswith("ill-posed: "), r
-    assert next(v for v in rep["claims"] if v["claim"] == named)["verdict"] == "UNKNOWN"
+    assert r["status"] == checks.MALFORMED and r["detail"].startswith("ill-posed: "), r
+    assert next(v for v in rep["claims"] if v["claim"] == named)["verdict"] == "MALFORMED"
 
 
 # ---------------------------------------------------------------- 5. the checker's bounds

@@ -7,8 +7,9 @@ named claims (`named_claims`); the trusted table in `claims.py` decides what eac
 means for them.
 
 A spec that writes an expression which divides by something identically zero (1/(uL - uL), 0^(-1)) is
-not judged: such an expression has a value at no state. `check` then returns one UNKNOWN row (`defined`,
-naming the field and the subexpression) and UNKNOWN for every named claim (`undefined`, below).
+not judged: such an expression has a value at no state. `check` then returns one MALFORMED row (`defined`,
+naming the field and the subexpression; `checks.ill_posed`) and MALFORMED for every named claim (`undefined`,
+below): the input breaks the contract, which is not UNKNOWN (the checker did not fail to decide anything).
 
 A spec that writes a denominator which is 0 at SOME states (1/uR, m^2/h, (uL - uR)/(2*lam)) is judged on the
 states where it is defined, and the report says so (`partial_domain`, below): every exact VERIFIED or
@@ -320,10 +321,15 @@ def _check(spec: dict, shock_grids, rarefaction_grids, riemann_grids) -> dict:
     claims.validate(names)
     why = undefined(spec)
     if why:                                               # defined at no state: nothing is run, nothing is decided
-        row = checks.result("defined", checks.UNKNOWN, "every expression of the spec is defined at some state",
-                            "; ".join(why))
-        return {"checks": [row], "claims": [{**v, "detail": "not judged: " + row["detail"]}
-                                            for v in claims.judge(names, [row])]}
+        row = checks.ill_posed("defined", "every expression of the spec is defined at some state",
+                               "; ".join(why),
+                               {"undefined": why})
+        # no claim's table row reads `defined`, so the verdicts are set here: every named claim needs the spec's
+        # expressions, and one of them has no value anywhere
+        return {"checks": [row], "claims": [
+            {**v, "verdict": claims.MALFORMED, "decided_by": ["defined"],
+             "detail": "not judged: input violates the contract; not a verdict on physics: " + row["detail"]}
+            for v in claims.judge(names, [row])]}
     raw = _rows(spec, names, shock_grids, rarefaction_grids, riemann_grids)
     out = _on_the_domain(spec, raw)
     verdicts = claims.judge(names, out)
@@ -405,6 +411,14 @@ def _rows(spec: dict, names, shock_grids, rarefaction_grids, riemann_grids) -> l
 FAILURES = (checks.REFUTED, convergence.REFUTED_EMPIRICALLY, convergence.SUSPICIOUS)
 
 
+def malformed(report: dict) -> list[str]:
+    """The named claims whose input is ill-posed (MALFORMED: `checks.ill_posed`); with no named claims, the raw
+    checks that say so. Not failures of the claims: the input breaks the contract."""
+    if report["claims"]:
+        return [v["claim"] for v in report["claims"] if v["verdict"] == claims.MALFORMED]
+    return [r["check"] for r in report["checks"] if r["status"] == checks.MALFORMED]
+
+
 def failed(report: dict) -> list[str]:
     """The failing named claims; with no named claims, the failing raw checks."""
     if report["claims"]:
@@ -413,8 +427,9 @@ def failed(report: dict) -> list[str]:
 
 
 def render(spec: dict, report: dict) -> str:
-    bad, results = failed(report), report["checks"]
-    lines = [f"## {spec['name']}: " + (f"FAILS {', '.join(bad)}" if bad else "no claim refuted")]
+    bad, ill, results = failed(report), malformed(report), report["checks"]
+    head = "; ".join([f"FAILS {', '.join(bad)}"] * bool(bad) + [f"MALFORMED {', '.join(ill)}"] * bool(ill))
+    lines = [f"## {spec['name']}: " + (head or "no claim refuted")]
     if report["claims"]:
         lines.append("claims (judged by the table in claims.py):")
     for v in report["claims"]:

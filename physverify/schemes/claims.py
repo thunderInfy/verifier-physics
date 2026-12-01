@@ -30,6 +30,10 @@ SUFFICIENT, NECESSARY, EQUIVALENT = "SUFFICIENT", "NECESSARY", "EQUIVALENT"
 EXACT, EMPIRICAL = "exact", "empirical"
 VERIFIED, REFUTED, NOT_REFUTED, REFUTED_EMPIRICALLY = "VERIFIED", "REFUTED", "NOT_REFUTED", "REFUTED_EMPIRICALLY"
 UNKNOWN, SUSPICIOUS, INCONSISTENT = "UNKNOWN", "SUSPICIOUS", "INCONSISTENT"
+# Ill-posed input (checks.ill_posed): the word of physverify/core.py, "input violates the contract; not a verdict on
+# physics". A claim with such a row is MALFORMED, whatever its other rows say: they were run on an input that
+# breaks the contract, so none of them is a verdict on it. Not a failure of the claim and not UNKNOWN.
+MALFORMED = "MALFORMED"
 FAILURES = (REFUTED, REFUTED_EMPIRICALLY, SUSPICIOUS, INCONSISTENT)
 
 # The strength of each check, fixed here rather than read from the check's own result.
@@ -306,7 +310,7 @@ _LABEL = {("verified", EXACT): VERIFIED,
 def outcome(status: str) -> str:
     """pass | fail | suspicious | unknown, from a check's status string."""
     return {"VERIFIED": "pass", "NOT_REFUTED": "pass", "REFUTED": "fail", "REFUTED_EMPIRICALLY": "fail",
-            "SUSPICIOUS": "suspicious"}.get(status, "unknown")
+            "SUSPICIOUS": "suspicious", MALFORMED: "malformed"}.get(status, "unknown")
 
 
 def strength(check: str, status: str) -> str:
@@ -325,7 +329,8 @@ def bear(relation: str, check: str, status: str) -> tuple[str, str]:
 
 
 def label(polarity: str, guarantee: str) -> str:
-    return _LABEL.get((polarity, guarantee)) or {"not_refuted": NOT_REFUTED, "suspicious": SUSPICIOUS}.get(polarity, UNKNOWN)
+    return _LABEL.get((polarity, guarantee)) or {"not_refuted": NOT_REFUTED, "suspicious": SUSPICIOUS,
+                                                 "malformed": MALFORMED}.get(polarity, UNKNOWN)
 
 
 def unmet_requirements(requires, by_check: dict) -> list[str]:
@@ -374,7 +379,8 @@ def judge_one(name: str, results: list[dict], table=CLAIMS) -> dict:
             continue
         polarity, g = bear(relation, check, r["status"])
         unmet = unmet_requirements(requires[0] if requires else (), by_check)
-        if unmet:                                        # the relation's premises fail, so the row says nothing
+        # the relation's premises fail, so the row says nothing (an ill-posed input stays ill-posed whatever they are)
+        if unmet and polarity != "malformed":
             polarity, g = "unknown", ""
         evidence.append({"check": check, "relation": relation, "status": r["status"], "polarity": polarity,
                          "guarantee": g, "gives": label(polarity, g),
@@ -383,7 +389,9 @@ def judge_one(name: str, results: list[dict], table=CLAIMS) -> dict:
             evidence[-1]["unmet"] = unmet
     pick = lambda p: [e for e in evidence if e["polarity"] == p]
     ver, ref = pick("verified"), pick("refuted")
-    if ver and ref:
+    if pick("malformed"):
+        verdict, guarantee, decided = MALFORMED, "", pick("malformed")
+    elif ver and ref:
         verdict, guarantee, decided = INCONSISTENT, "", ver + ref
     elif ref or ver:
         decided = ref or ver
@@ -402,8 +410,16 @@ def judge_one(name: str, results: list[dict], table=CLAIMS) -> dict:
     assumes = list(dict.fromkeys(a for e in decided for a in e.pop("assumes")))
     for e in evidence:
         e.pop("assumes", None)
-    detail = ("checker, spec or claims-table bug: " + ", ".join(f"{e['check']} gives {e['gives']}" for e in decided)
-              if verdict == INCONSISTENT else "" if evidence else "no check bearing on this claim was run")
+    if verdict == INCONSISTENT:
+        detail = "checker, spec or claims-table bug: " + ", ".join(f"{e['check']} gives {e['gives']}" for e in decided)
+    elif verdict == MALFORMED:
+        detail = ("input violates the contract; not a verdict on physics: "
+                  + "; ".join(by_check[e["check"]]["detail"] for e in decided))
+        others = [f"{e['check']} {e['status']}" for e in evidence if e["polarity"] != "malformed"]
+        if others:
+            detail += f" (the other rows ran on this input and are no verdict on it: {', '.join(others)})"
+    else:
+        detail = "" if evidence else "no check bearing on this claim was run"
     return {"claim": name, "statement": statement, "verdict": verdict, "guarantee": guarantee,
             "decided_by": [e["check"] for e in decided], "evidence": evidence, "assumes": assumes, "detail": detail}
 

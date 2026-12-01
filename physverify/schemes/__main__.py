@@ -6,12 +6,14 @@ exact-Python label. Lean never changes a verdict.
 
 Exit code 1 if any named claim is refuted (exactly or empirically), suspicious or INCONSISTENT
 (for a spec with no named claims: if any raw check is). Exit code 3 if any claim is INCONSISTENT,
-which is a checker, spec or claims-table bug, not a physics result."""
+which is a checker, spec or claims-table bug, not a physics result, and if any claim is MALFORMED (ill-posed
+input: an empty range, a bound of the wrong sign, no entropy pair, an expression with a value at no state), as
+for a MALFORMED theory (README, Verdicts)."""
 
 import json
 import sys
 
-from . import check, claims, failed, load, render
+from . import check, claims, failed, load, malformed, render
 
 
 def main(argv: list[str]) -> int:
@@ -19,7 +21,7 @@ def main(argv: list[str]) -> int:
     if not paths:
         print(__doc__)
         return 2
-    bad = inconsistent = False
+    bad = inconsistent = ill = False
     runs = [(spec, check(spec)) for spec in map(load, paths)]
     if "--lean" in argv:
         from .lean_cert import certify
@@ -27,9 +29,10 @@ def main(argv: list[str]) -> int:
     for spec, report in runs:
         bad |= bool(failed(report))
         inconsistent |= any(v["verdict"] == claims.INCONSISTENT for v in report["claims"])
+        ill |= bool(malformed(report))
         print(json.dumps({"scheme": spec["name"], **report}, indent=1)
               if "--json" in argv else render(spec, report))
-    return 3 if inconsistent else 1 if bad else 0
+    return 3 if inconsistent or ill else 1 if bad else 0
 
 
 if __name__ == "__main__":

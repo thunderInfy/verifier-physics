@@ -327,7 +327,7 @@ def test_entropy_outside_the_fragment_is_unknown():
     assert checks.entropy_stability(spec)["status"] == checks.VERIFIED
     spec["claims"]["entropy_stability"] = {"eta": "u^2/2", "q": "u^3/2"}       # not an entropy pair
     r = checks.entropy_stability(spec)
-    assert r["status"] == checks.UNKNOWN and "not an entropy pair" in r["detail"]
+    assert r["status"] == checks.MALFORMED and "not an entropy pair" in r["detail"]
     assert r["detail"].startswith("ill-posed: entropy pair") and r["witness"]["ill_posed"]["point"]
     adv = load(S / "advection-upwind.json")
     adv["claims"]["entropy_stability"] = {}
@@ -847,8 +847,8 @@ def test_ftcs_study_can_miss_the_instability():
 def test_a_positive_cfl_range_with_lo_above_hi_is_not_verified():
     """First-order upwind is positive exactly for nu in [0, 1]. Written with the bounds exchanged, the range is
     empty and the claim says nothing: the checker must not answer VERIFIED. (von_neumann_cfl and tvd_cfl written
-    that way give UNKNOWN, "empty CFL range": the next test.) docs/FAULTS.md, 2026-11-30: was VERIFIED; fixed
-    with the key-path batch (`checks.empty_range`: ill-posed, UNKNOWN)."""
+    that way give MALFORMED, "empty CFL range": the next test.) docs/FAULTS.md, 2026-11-30: was VERIFIED; fixed
+    with the key-path batch (`checks.empty_range`: ill-posed, MALFORMED)."""
     spec = {"name": "upwind, positive_cfl with lo > hi", "pde": {"flux": "a*u"}, "params": {"a": "1"},
             "scheme": {"numerical_flux": "a*uL"}, "named_claims": ["positive_under_cfl"],
             "claims": {"positive_cfl": ["1", "0"]}}
@@ -856,17 +856,18 @@ def test_a_positive_cfl_range_with_lo_above_hi_is_not_verified():
     row = next(r for r in rep["checks"] if r["check"] == "positivity")
     verdict = next(v for v in rep["claims"] if v["claim"] == "positive_under_cfl")
     assert row["status"] != checks.VERIFIED and verdict["verdict"] != C.VERIFIED, (row["status"], verdict["verdict"])
-    assert row["status"] == checks.UNKNOWN and row["detail"].startswith("ill-posed: empty CFL range"), row
+    assert row["status"] == checks.MALFORMED and row["detail"].startswith("ill-posed: empty CFL range"), row
+    assert verdict["verdict"] == C.MALFORMED
 
 
-def test_a_von_neumann_range_with_lo_above_hi_is_unknown():
-    """What von_neumann_cfl answers to exchanged bounds: UNKNOWN, "empty CFL range". (tvd_cfl written that way
-    gives the same row from the TVD check of linear schemes, and `tvd_under_cfl` on this spec raises ValueError
-    "empty interval" from the increment-form check: an error, not a verdict, and not pinned here.)"""
+def test_a_von_neumann_range_with_lo_above_hi_is_malformed():
+    """What von_neumann_cfl answers to exchanged bounds: MALFORMED (UNKNOWN up to the key-path batch), "empty CFL
+    range". (tvd_cfl written that way gives the same row from the TVD check of linear schemes and, since the
+    key-path batch, from the increment-form check, which raised ValueError "empty interval" before.)"""
     spec = {"name": "upwind, exchanged bounds", "pde": {"flux": "a*u"}, "params": {"a": "1"},
             "scheme": {"numerical_flux": "a*uL"}, "named_claims": ["von_neumann_stable_under_cfl"],
             "claims": {"von_neumann_cfl": ["1", "0"]}}
     rep = check(spec)
-    assert [v["verdict"] for v in rep["claims"]] == [C.UNKNOWN], rep["claims"]
+    assert [v["verdict"] for v in rep["claims"]] == [C.MALFORMED], rep["claims"]
     row = next(r for r in rep["checks"] if r["check"] == "von_neumann")
-    assert row["status"] == checks.UNKNOWN and "empty CFL range" in str(row), row
+    assert row["status"] == checks.MALFORMED and "empty CFL range" in str(row), row

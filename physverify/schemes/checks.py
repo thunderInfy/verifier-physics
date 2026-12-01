@@ -22,7 +22,7 @@ from fractions import Fraction
 from itertools import combinations
 from math import comb
 
-from .. import limits
+from .. import core, limits
 from ..expr import E, diff, intern, lit, parse, substitute, to_str, var, variables as expr_variables
 from . import poly as P, replay, univariate
 
@@ -72,17 +72,21 @@ NOT_CONFIRMED = (replay.Failed, replay.OutsideFragment, KeyError, ValueError, Ty
 
 
 ILL_POSED = "ill-posed: "
+# The verdict of the theory layer for input that breaks the contract (physverify/core.py; judge.py gives it to an
+# ill-dimensioned theory). The schemes layer uses the same word for ill-posed input; it is not a new class, and
+# it is never UNKNOWN: UNKNOWN says the checker could not decide (coverage), MALFORMED that there is nothing to
+# decide.
+MALFORMED = core.MALFORMED
 
 
 def ill_posed(check, claim, why, witness=None, assumptions=()):
     """The row of ill-posed input: the claim is about an empty set (a range with lo > hi, a bound of the wrong
-    sign), or its data are not what the claim kind says (an entropy pair that is none). UNKNOWN with the reason
-    and, where there is one, an exact witness: never VERIFIED, never REFUTED, never an exception. The same
-    answer as the `defined` row of `schemes.check` (an expression defined at no state: UNKNOWN, not judged) and
-    as `linear.von_neumann` / `linear._tvd_setup` (an empty CFL range: UNKNOWN); a well-formedness no, in the
-    differential test's words (benchmark/differential/ENCODING.md, section 2). Ill-posed claims are labelled
-    `"true": null` in the claim files: only UNKNOWN is right for them (physverify/claims.py)."""
-    return result(check, UNKNOWN, claim, ILL_POSED + why, witness, assumptions)
+    sign), its data are not what the claim kind says (an entropy pair that is none, a non-convex entropy), or an
+    expression it needs has a value at no state (`schemes.check`, the `defined` row). MALFORMED, with the reason
+    ("ill-posed: ...") and the exact witness (the empty range, the bound, the rational point and the values
+    replayed there, the subexpression): never VERIFIED, never REFUTED, never UNKNOWN, never an exception. A
+    well-formedness no, in the differential test's words (benchmark/differential/ENCODING.md, section 2)."""
+    return result(check, MALFORMED, claim, ILL_POSED + why, witness, assumptions)
 
 
 def empty_range(check, claim, key, lo, hi):

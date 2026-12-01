@@ -345,10 +345,11 @@ def test_a_number_with_a_huge_exponent_gets_an_answer_from_the_parser():
 
 
 def test_a_scheme_spec_with_such_an_expression_is_not_judged_at_all(capsys, tmp_path):
-    """`schemes.check` asks first: one UNKNOWN row naming the field and the subexpression, every named claim
-    UNKNOWN with the reason, no grid study run (they used to raise ZeroDivisionError on 1/0, and to answer
-    NOT_REFUTED or REFUTED_EMPIRICALLY on 1/(1/(uL - uL)), which floating point reads as 0). Params are put in
-    first; a condition is read on both sides; the command prints it and exits 0 (nothing refuted)."""
+    """`schemes.check` asks first: one MALFORMED row (ill-posed input, `checks.ill_posed`; UNKNOWN up to the
+    key-path batch) naming the field and the subexpression, every named claim MALFORMED with the reason, no grid
+    study run (they used to raise ZeroDivisionError on 1/0, and to answer NOT_REFUTED or REFUTED_EMPIRICALLY on
+    1/(1/(uL - uL)), which floating point reads as 0). Params are put in first; a condition is read on both
+    sides; the command prints it and exits 3 (as for a MALFORMED theory; nothing refuted)."""
     from physverify import schemes
     from physverify.schemes.__main__ import main
     spec = _json("schemes/burgers-rusanov.json")
@@ -356,9 +357,12 @@ def test_a_scheme_spec_with_such_an_expression_is_not_judged_at_all(capsys, tmp_
     for bad in ("1/0", "1/(1/(uL - uL))", "0^(-1)"):
         rep = schemes.check(_set(spec, FLUX, f"{flux} + {bad}"))
         (row,) = rep["checks"]
-        assert (row["check"], row["status"]) == ("defined", "UNKNOWN") and row["detail"].startswith("scheme.numerical_flux: division by 0: ")
-        assert rep["claims"] and all(v["verdict"] == "UNKNOWN" and v["detail"] == "not judged: " + row["detail"] for v in rep["claims"])
-        assert schemes.failed(rep) == [] and "[UNKNOWN] (defined)" in schemes.render(spec, rep)
+        assert (row["check"], row["status"]) == ("defined", "MALFORMED")
+        assert row["detail"].startswith("ill-posed: scheme.numerical_flux: division by 0: ")
+        assert rep["claims"] and all(v["verdict"] == "MALFORMED" and v["detail"].endswith(row["detail"])
+                                     and v["detail"].startswith("not judged: ") for v in rep["claims"])
+        assert schemes.failed(rep) == [] and "[MALFORMED] (defined)" in schemes.render(spec, rep)
+        assert schemes.malformed(rep) == [v["claim"] for v in rep["claims"]]
     adv = _json("schemes/advection-upwind.json")                               # params: a = 1
     assert schemes.undefined(adv) == []
     assert schemes.undefined(_set(adv, FLUX, adv["scheme"]["numerical_flux"] + " + uL/(a - 1)")) == [
@@ -368,16 +372,17 @@ def test_a_scheme_spec_with_such_an_expression_is_not_judged_at_all(capsys, tmp_
         (why,) = schemes.undefined({**adv, "params": {"a": bad}})
         assert why.startswith(f"params.a: {bad!r} is not a number (")
         (row,) = schemes.check({**adv, "params": {"a": bad}})["checks"]
-        assert (row["check"], row["status"]) == ("defined", "UNKNOWN") and row["detail"] == why
+        assert (row["check"], row["status"]) == ("defined", "MALFORMED") and row["detail"] == "ill-posed: " + why
     cls = _json("benchmark/classes/monotone-flux-class.json")
     why = schemes.undefined(_set(cls, ("claims", "tvd_monotone_class", "conditions", 0), "a_lo >= 0/(L1 - L1)"))
     assert len(why) == 1 and why[0].startswith("claims.tvd_monotone_class.conditions[0]: division by 0: (0 / (L1 - L1))")
     assert all(schemes.undefined(json.loads(p.read_text())) == [] for p in sorted((ROOT / "schemes").rglob("*.json")))
     path = tmp_path / "undefined-flux.json"
     path.write_text(json.dumps({k: v for k, v in _set(spec, FLUX, f"{flux} + 1/(uL - uL)").items() if k != "test"}))
-    assert main([str(path)]) == 0
+    assert main([str(path)]) == 3
     out = capsys.readouterr().out
-    assert "no claim refuted" in out and "- [UNKNOWN] (defined) every expression of the spec is defined at some state" in out
+    assert "FAILS" not in out and ": MALFORMED " in out.splitlines()[0]
+    assert "- [MALFORMED] (defined) every expression of the spec is defined at some state" in out
 
 
 def test_flux_lipschitz_does_not_pass_a_state_free_division_by_zero():
