@@ -1275,11 +1275,103 @@ def pin_spec_keys(pin: dict, job: dict) -> dict:
     return read_json(root, pin["spec_keys"])
 
 
+def plain(x):
+    """A check's witness as JSON: a Fraction as its exact text ("a/b"), a sympy object or anything else that JSON
+    has no type for as its str, containers element by element (dict keys as text). The parent never imports
+    physverify or sympy, so this goes by type, not by import."""
+    if x is None or isinstance(x, (bool, int, float, str)):
+        return x
+    if isinstance(x, dict):
+        return {k if isinstance(k, str) else str(k): plain(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [plain(v) for v in x]
+    return str(x)
+
+
+def deciding_checks(v: dict, checks_: dict) -> list[dict]:
+    """One item per check of the claim's `decided_by`, from that check's row: its status, detail and witness. The
+    claim verdict's own `detail` is "" when evidence exists and it carries no witness (claims.judge_one), so this
+    is where the verdict file says why (docs/FAULTS.md, the row on a refutation recorded without its witness). A
+    claim with no `decided_by` (a reconstruction claim; a check row absent) gives no item for it."""
+    return [{"check": d, "status": checks_[d].get("status"), "detail": checks_[d].get("detail", ""),
+             "witness": plain(checks_[d].get("witness") or {})} for d in v.get("decided_by", []) if d in checks_]
+
+
+def lean_status(P: dict, v: dict, checks_: dict, rp, prefix: str) -> tuple[str, str]:
+    """run_v3.pin_run's lean_status; for a reconstruction claim (prefix r0_) the theorems are the run's."""
+    store = P["store"]
+    if v.get("guarantee", "").startswith("proven (Lean") or v.get("guarantee") == P["reconstruction_lean"].LABEL:
+        return "kernel-checked", v["guarantee"]
+    msgs, shas = [], []
+    for d in v.get("decided_by", []):
+        m = checks_.get(d, {}).get("lean")
+        if m:
+            msgs.append(f"{d}: {m}")
+        shas += [h for n, h in rp.used if n.startswith(f"s0_{d}_")]
+    if prefix == "r0_":
+        msgs, shas = [v["lean"]] if v.get("lean") else [], [h for n, h in rp.used]
+    det = "; ".join(msgs) or "no Lean statement for the deciding checks"
+    if not shas:
+        return "Python-only", det
+    if any(h not in store["theorems"] for h in shas):
+        return "not measured", det
+    if all(store["theorems"][h]["status"] == "accepted" for h in shas):
+        return "Python-only (its checks' theorems accepted, the verdict's label needs more)", det
+    return "measured, not accepted", det
+
+
+def run_group(P: dict, body: dict, scratch: Path, name: str, names: list[str]) -> dict:
+    """The verdicts of one spec (`body[name]`) for the kinds `names`, at the checker `P` (pin_run's group)."""
+    bench, ML, store = P["bench"], P["ML"], P["store"]
+    res: dict = {}
+
+    def go():
+        if names[0] in P["reconstruction"].CLAIMS:
+            spec = copy.deepcopy(body[name])
+            py = P["reconstruction"].check(spec)["claims"]
+            rows = copy.deepcopy(py)
+            with ML.Replay(store) as rp:
+                P["reconstruction_lean"].certify([(spec, rows)])
+            return py, rows, {}, rp, "r0_"
+        (scratch / f"{name}.json").write_text(json.dumps(body[name]))
+        spec = bench._spec(scratch, f"{name}.json", {}, list(names))
+        report = P["schemes"].check(copy.deepcopy(spec))
+        py = copy.deepcopy(report)
+        with ML.Replay(store) as rp:
+            P["lean_cert"].certify([(spec, report)])
+        if [r["status"] for r in py["checks"]] != [r["status"] for r in report["checks"]]:
+            raise Stop(f"{name}: an answer from the Lean store changed the status of a check")
+        return py["claims"], report["claims"], {r["check"]: r for r in report["checks"]}, rp, "s0_"
+
+    try:
+        py, lean, checks_, rp, prefix = RV3._with_timeout(go)
+        if [v["verdict"] for v in py] != [v["verdict"] for v in lean]:
+            raise Stop(f"{name}: an answer from the Lean store changed a verdict")
+        used = {h for _, h in rp.used}
+        for v, vl in zip(py, lean):
+            st, det = lean_status(P, vl, checks_, rp, prefix)
+            res[v["claim"]] = {"verdict": v["verdict"], "guarantee": v.get("guarantee", ""),
+                               "detail": v.get("detail", v.get("reason", "")), "lean": st, "lean_detail": det,
+                               "lean_guarantee": vl.get("guarantee", ""), "checks": deciding_checks(vl, checks_)}
+        res["_theorems"] = {"from_store": len(used) - len(rp.pending), "not_measured": len(rp.pending)}
+    except RV3._Timeout:
+        for n in names:
+            res[n] = {"verdict": UNKNOWN, "reason": RV3.TIMEOUT_REASON, "guarantee": "",
+                      "detail": f"no verdict within {RV3.TIMEOUT} s", "lean": "n/a", "lean_detail": "",
+                      "checks": []}
+    except Stop:
+        raise
+    except Exception as ex:  # noqa: BLE001: the spec, not the scorer, is at fault; recorded, not repaired
+        for n in names:
+            res[n] = {"verdict": SPEC_ERROR, "guarantee": "", "detail": f"{type(ex).__name__}: {ex}",
+                      "lean": "n/a", "lean_detail": "", "checks": []}
+    return res
+
+
 def pin_run(P: dict, pin: dict, job: dict) -> dict:
     """One reader's verdict file. As run_v3.pin_run (run_group, lean_status and the rows are copied from it and
     changed where the inputs differ): a group is one spec with the kinds its entries name."""
     root, reader = Path(job["root"]), job["reader"]
-    bench, ML, store = P["bench"], P["ML"], P["store"]
     readings, bundle = read_json(root, pin["readers"][reader]), read_json(root, pin["specs"][reader])
     rule = read_json(root, pin["carry_rule"])
     if sha_of(root, pin["carry_rule"]) != job["inputs"]["carry_rule"] or rule_errors(rule):
@@ -1298,72 +1390,7 @@ def pin_run(P: dict, pin: dict, job: dict) -> dict:
     body.update({n: repaired[n] for n in repaired if validate(P, K, n, repaired[n], kinds[n]) == OK})
     scratch = Path(tempfile.mkdtemp(prefix="later-specs-"))
 
-    def lean_status(v: dict, checks_: dict, rp, prefix: str) -> tuple[str, str]:
-        """run_v3.pin_run's lean_status; for a reconstruction claim (prefix r0_) the theorems are the run's."""
-        if v.get("guarantee", "").startswith("proven (Lean") or v.get("guarantee") == P["reconstruction_lean"].LABEL:
-            return "kernel-checked", v["guarantee"]
-        msgs, shas = [], []
-        for d in v.get("decided_by", []):
-            m = checks_.get(d, {}).get("lean")
-            if m:
-                msgs.append(f"{d}: {m}")
-            shas += [h for n, h in rp.used if n.startswith(f"s0_{d}_")]
-        if prefix == "r0_":
-            msgs, shas = [v["lean"]] if v.get("lean") else [], [h for n, h in rp.used]
-        det = "; ".join(msgs) or "no Lean statement for the deciding checks"
-        if not shas:
-            return "Python-only", det
-        if any(h not in store["theorems"] for h in shas):
-            return "not measured", det
-        if all(store["theorems"][h]["status"] == "accepted" for h in shas):
-            return "Python-only (its checks' theorems accepted, the verdict's label needs more)", det
-        return "measured, not accepted", det
-
-    def run_group(name: str, names: list[str]) -> dict:
-        res: dict = {}
-
-        def go():
-            if names[0] in P["reconstruction"].CLAIMS:
-                spec = copy.deepcopy(body[name])
-                py = P["reconstruction"].check(spec)["claims"]
-                rows = copy.deepcopy(py)
-                with ML.Replay(store) as rp:
-                    P["reconstruction_lean"].certify([(spec, rows)])
-                return py, rows, {}, rp, "r0_"
-            (scratch / f"{name}.json").write_text(json.dumps(body[name]))
-            spec = bench._spec(scratch, f"{name}.json", {}, list(names))
-            report = P["schemes"].check(copy.deepcopy(spec))
-            py = copy.deepcopy(report)
-            with ML.Replay(store) as rp:
-                P["lean_cert"].certify([(spec, report)])
-            if [r["status"] for r in py["checks"]] != [r["status"] for r in report["checks"]]:
-                raise Stop(f"{name}: an answer from the Lean store changed the status of a check")
-            return py["claims"], report["claims"], {r["check"]: r for r in report["checks"]}, rp, "s0_"
-
-        try:
-            py, lean, checks_, rp, prefix = RV3._with_timeout(go)
-            if [v["verdict"] for v in py] != [v["verdict"] for v in lean]:
-                raise Stop(f"{name}: an answer from the Lean store changed a verdict")
-            used = {h for _, h in rp.used}
-            for v, vl in zip(py, lean):
-                st, det = lean_status(vl, checks_, rp, prefix)
-                res[v["claim"]] = {"verdict": v["verdict"], "guarantee": v.get("guarantee", ""),
-                                   "detail": v.get("detail", v.get("reason", "")), "lean": st, "lean_detail": det,
-                                   "lean_guarantee": vl.get("guarantee", "")}
-            res["_theorems"] = {"from_store": len(used) - len(rp.pending), "not_measured": len(rp.pending)}
-        except RV3._Timeout:
-            for n in names:
-                res[n] = {"verdict": UNKNOWN, "reason": RV3.TIMEOUT_REASON, "guarantee": "",
-                          "detail": f"no verdict within {RV3.TIMEOUT} s", "lean": "n/a", "lean_detail": ""}
-        except Stop:
-            raise
-        except Exception as ex:  # noqa: BLE001: the spec, not the scorer, is at fault; recorded, not repaired
-            for n in names:
-                res[n] = {"verdict": SPEC_ERROR, "guarantee": "", "detail": f"{type(ex).__name__}: {ex}",
-                          "lean": "n/a", "lean_detail": ""}
-        return res
-
-    V = {n: run_group(n, kinds[n]) for n in sorted(body) if kinds[n]}
+    V = {n: run_group(P, body, scratch, n, kinds[n]) for n in sorted(body) if kinds[n]}
     index = {(e["id"], e["claim"]): e for e in bundle["entries"]}
     claims, rows = [], []
     for it in readings["items"]:
