@@ -171,10 +171,10 @@ def test_numbers_check_recomputes_when_an_input_changes(tmp_path):
 
 def test_lean_stores_are_named_explicitly():
     """The paper's Lean numbers read named stores, never "the latest": the pin (b2cafbe), the store on main
-    (named after its Lean key, lean_measured_key_b855749be605.json: the branch that carried it is rebased before
+    (named after its Lean key, lean_measured_key_7c0342b3eb64.json: the branch that carried it is rebased before
     the merge, so it is named after no commit) and the run that first accepted the pin's two failures (fee9d14).
     A newer lean_measured_*.json next to them does not move the paper. The store on main was not measured: it is
-    carried (measure_lean.py carry), in eight links, from the re-measurement at 991f974, whose theorem files the
+    carried (measure_lean.py carry), in nine links, from the re-measurement at 991f974, whose theorem files the
     checker still writes byte for byte; every record in it is that run's, none re-run. First link, to 1edb304:
     six check rows with the reworded exact label. Second link, to 06223a3 (after the division-by-zero fixes and
     the undecided trajectory findings, which change files of the Lean key): no verdict and no label differs.
@@ -194,28 +194,33 @@ def test_lean_stores_are_named_explicitly():
     checks.py; the detail line of von_neumann_small_cfl): no verdict and no label differs. Eighth link, to the code of
     the key-path batch (Tadmor's check on Q, ill-posed input as MALFORMED, witnesses off vanishing denominators,
     the size bounds of limits.py, the partial-domain rule; in schemes/, tools/ and expr.py): the theorem files are
-    the same, and no verdict and no label of the carried specs differs. The commit a link from
+    the same, and no verdict and no label of the carried specs differs. Ninth link, to the code whose walks share
+    repeated subtrees (nested abs/min/max/minmod; expr.py, schemes/poly.py, defined.py, units.py, tools/; the
+    depth bound 7, the Lean-term and sign-cell bounds): the theorem files are the same, and no verdict and no label
+    differs. The commit a link from
     the fifth on records is the HEAD of the branch at the carry and is not pinned here (it does not survive the
     rebase of the merge gate); the link is pinned by the store it came from and by the key it leads to."""
     pn = _paper_numbers()
-    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_b855749be605.json"
+    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_7c0342b3eb64.json"
     assert pn.FIXED_STORE.name == "lean_measured_fee9d14.json" and pn.MAIN_MEASURED_STORE.name == "lean_measured_991f974.json"
-    main, seventh, sixth, last, prev, fourth, third, mid, run = (
+    main, eighth, seventh, sixth, last, prev, fourth, third, mid, run = (
         json.loads((PAPER / f"lean_measured_{c}.json").read_text())
-        for c in ("key_b855749be605", "key_b89134dffe34", "key_43f046d327a6", "key_0f220de9407b", "15d6fee", "8b5d9ea",
+        for c in ("key_7c0342b3eb64", "key_b855749be605", "key_b89134dffe34", "key_43f046d327a6", "key_0f220de9407b", "15d6fee", "8b5d9ea",
                   "06223a3", "1edb304", "991f974"))
     c = main["carried"]
-    assert (c["from"], c["measured_store"], c["theorems_rerun"]) == ("lean_measured_key_b89134dffe34.json",
+    assert (c["from"], c["measured_store"], c["theorems_rerun"]) == ("lean_measured_key_b855749be605.json",
                                                                      "lean_measured_991f974.json", 0)
-    assert c["from_key"] == seventh["key"] and c["measured_commit"] == run["file_commit"] and "carried" not in run
+    assert c["from_key"] == eighth["key"] and c["measured_commit"] == run["file_commit"] and "carried" not in run
     assert [(x["from"], x["to_commit"][:7]) for x in c["chain"][:4]] == [("lean_measured_991f974.json", "1edb304"),
                                                                           ("lean_measured_1edb304.json", "06223a3"),
                                                                           ("lean_measured_06223a3.json", "8b5d9ea"),
                                                                           ("lean_measured_8b5d9ea.json", "15d6fee")]
-    assert len(c["chain"]) == 8 and c["chain"][4]["from"] == "lean_measured_15d6fee.json"
+    assert len(c["chain"]) == 9 and c["chain"][4]["from"] == "lean_measured_15d6fee.json"
     assert c["chain"][7]["from"] == "lean_measured_key_b89134dffe34.json" and c["chain"][7]["from_key"] == seventh["key"]
-    assert c["chain"][6]["to_commit"] == seventh["commit"] and c["chain"][7]["to_commit"] == main["commit"]
-    assert c["chain"][:7] == seventh["carried"]["chain"] and main["key"] != seventh["key"]
+    assert c["chain"][8]["from"] == "lean_measured_key_b855749be605.json" and c["chain"][8]["from_key"] == eighth["key"]
+    assert c["chain"][6]["to_commit"] == seventh["commit"] and c["chain"][7]["to_commit"] == eighth["commit"]
+    assert c["chain"][8]["to_commit"] == main["commit"] and c["chain"][:8] == eighth["carried"]["chain"]
+    assert c["chain"][:7] == seventh["carried"]["chain"] and main["key"] != eighth["key"] != seventh["key"]
     assert c["chain"][5]["from"] == "lean_measured_key_0f220de9407b.json" and c["chain"][5]["from_key"] == last["key"]
     assert c["chain"][6]["from"] == "lean_measured_key_43f046d327a6.json" and c["chain"][6]["from_key"] == sixth["key"]
     assert c["chain"][4]["to_commit"] == last["commit"] and c["chain"][5]["to_commit"] == sixth["commit"]
@@ -226,9 +231,9 @@ def test_lean_stores_are_named_explicitly():
     assert c["chain"][0] == mid["carried"]["chain"][0] and c["chain"][0]["from_key"] == run["key"]
     assert main["theorems"] == run["theorems"] and main["measured"] == run["measured"] and main["registry"] == run["registry"]
     assert (c["theorems_carried"], c["theorems_dropped"], c["claims_changed"], c["checks_changed"]) == (686, 0, [], [])
-    assert all(_measure_lean().verdict_changes(old, main) == [] for old in (seventh, sixth, last, prev, fourth, third, mid, run))
+    assert all(_measure_lean().verdict_changes(old, main) == [] for old in (eighth, seventh, sixth, last, prev, fourth, third, mid, run))
     assert all((old["carried"]["claims_changed"], old["carried"]["checks_changed"]) == ([], [])
-               for old in (seventh, sixth, last, prev, fourth, third))
+               for old in (eighth, seventh, sixth, last, prev, fourth, third))
     # the only labels that differ from the run's: six check rows whose exact-Python label was reworded (first link)
     assert [(x["count"], x["only_exact_label_reworded"]) for x in mid["carried"]["checks_changed"]] == [(6, True)]
     assert _measure_lean().PAPER_STORE == pn.PAPER_STORE
@@ -890,7 +895,7 @@ def test_lean_status_vocabulary():
     assert (out["main: reconstruction specs"], out["main: reconstruction theorems"]) == ("8", "84")
     assert out["main: reconstruction accepted"] == out["main: reconstruction theorems"]
     assert (out["main: reconstruction order claims labelled"], out["main: reconstruction order claims decided"]) == ("69", "70")
-    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_b855749be605.json", "fee9d14")
+    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_7c0342b3eb64.json", "fee9d14")
     assert "main: file commit" not in out          # named after its key: no commit of a branch is printed
     assert (out["main: measured commit"], out["main: carried from"]) == ("991f974", "991f974")
     assert out["main: theorems re-run since the measured commit"] == "0"
@@ -1409,7 +1414,7 @@ def test_trust_size_keys_are_the_total_row_of_trust_md():
     assert row in text.split("\n## Size\n")[1].split("\n## ")[0]
     assert int(out["lines trusted"]) + int(out["lines untrusted"]) == int(out["lines"]) == int(out["lines the document states"])
     assert out["trusted percent"] == out["percent the document states"]
-    assert [pn._value(f"trust.size.{k}", out) for k in ("percent", "trusted", "lines")] == ["71", "10\\,247", "14\\,477"]
+    assert [pn._value(f"trust.size.{k}", out) for k in ("percent", "trusted", "lines")] == ["71", "10\\,384", "14\\,644"]
     body = " ".join(_tex_sources()["main.tex"].split())
     assert ("\\rn{trust.size.percent}\\% of the package (\\rn{trust.size.trusted} of \\rn{trust.size.lines} lines) is "
             "trusted by the count in \\code{docs/TRUST.md}.") in body[:body.index("\\appendix")]
