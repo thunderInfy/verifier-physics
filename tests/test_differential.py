@@ -130,7 +130,7 @@ def test_the_comparison_table_of_the_preregistration():
 
 
 def test_the_results_file_has_the_declared_fields_and_the_cases_of_the_case_file():
-    res, cases = json.loads(R.RESULTS.read_text()), json.loads(R.CASES.read_text())
+    res, cases = json.loads(R.RESULTS.read_text()), R.load_cases()
     assert tuple(res) == R.TOP_FIELDS and res["pin"] == R.PIN
     assert [r["id"] for r in res["cases"]] == [c["id"] for c in cases] and len({c["id"] for c in cases}) == len(cases)
     for r, c in zip(res["cases"], cases):
@@ -149,6 +149,20 @@ def test_the_results_file_has_the_declared_fields_and_the_cases_of_the_case_file
 
 def test_no_case_comes_from_the_outside_sets():
     assert "outside_v" not in R.CASES.read_text()
+
+
+def test_the_fault_making_values_are_held_back_as_text_and_put_back_on_loading():
+    """cases.json keeps no reversed range, negative bound, empty list or zero denominator inside a spec (the
+    scans of tests/test_empty_set_sweep.py and tests/test_division_by_zero.py read every committed JSON file);
+    `load_cases` gives the whole spec."""
+    stored = {c["id"]: c for c in json.loads(R.CASES.read_text())["cases"]}
+    full = {c["id"]: c for c in R.load_cases()}
+    assert "positive_cfl" not in stored["fault-positive-cfl-reversed"]["spec"]["claims"]
+    assert full["fault-positive-cfl-reversed"]["spec"]["claims"]["positive_cfl"] == ["1", "0"]
+    assert full["fault-hypotheses-empty"]["spec"]["reconstruction"]["hypotheses"] == []
+    assert "(uL - uL)^(-1)" in full["fault-division-by-zero-flux"]["spec"]["scheme"]["numerical_flux"]
+    assert sorted(i for i, c in stored.items() if c.get("held_back")) == sorted(
+        [i for i, c in stored.items() if c["known_fault"] and i != "fault-denominator-in-a-state"] + ["one-point-monotone-cfl-zero"])
 
 
 @pytest.mark.parametrize("solver, wheel", (("z3", "z3"), ("cvc5", "cvc5")))

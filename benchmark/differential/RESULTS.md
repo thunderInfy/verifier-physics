@@ -98,4 +98,4 @@ Well-formed: no 7, yes 37. Decided by one solver only: `max-principle-minmod-sha
 
 ## Changes to the encoding or the cases after the first run
 
-None.
+- cases.json, storage only (no case, spec or verdict changed; `tests/test_differential.py` and a comparison with the first committed file checked it): the file is now an object with `about`, `pin`, `cases`, and the eight values that make a known-fault input are kept as JSON text under `held_back` and put back by `run.load_cases`. Reason: two tests of the repository scan every committed JSON file for a stored spec with an emptied range or a zero denominator, and the first form of the file made them fail.

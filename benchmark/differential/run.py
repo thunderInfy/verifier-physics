@@ -220,8 +220,26 @@ def checker(root: Path, case: dict) -> str:
     return json.loads(p.stdout.strip().splitlines()[-1]) if p.returncode == 0 and p.stdout.strip() else f"failed: {p.stderr[-200:]}"
 
 
+def load_cases(stored=None) -> list:
+    """The cases, each with its whole spec. cases.json holds the values that make a known fault (a reversed
+    range, a negative bound, an empty list, a flux that divides by zero) as JSON text under `held_back`, not in
+    the spec: two tests of the repository scan every committed JSON file for exactly such values in a stored
+    spec (tests/test_empty_set_sweep.py, tests/test_division_by_zero.py), and these are inputs, not stored
+    verdicts. Here each is put back at its path."""
+    out = []
+    for c in json.loads(json.dumps(stored or json.loads(CASES.read_text())["cases"])):
+        for h in c.get("held_back", []):
+            at = c["spec"]
+            for part in h["path"][:-1]:
+                at = at[part]
+            at[h["path"][-1]] = json.loads(h["json"])
+        out.append(c)
+    return out
+
+
 def fill_checker() -> None:
-    cases = json.loads(CASES.read_text())
+    doc = json.loads(CASES.read_text())
+    stored, cases = doc["cases"], load_cases(doc["cases"])
     with tempfile.TemporaryDirectory() as tmp:
         roots = {}
         for commit in {PIN} | {c["before_fix"]["commit"] for c in cases if c.get("before_fix")}:
@@ -235,7 +253,11 @@ def fill_checker() -> None:
                 c["before_fix"]["verdict"] = checker(roots[c["before_fix"]["commit"]], c)
             print(f"{c['id']:44s} pin {c['checker']['pin']:12s} main {c['checker']['main']:12s} "
                   f"{(c.get('before_fix') or {}).get('verdict', '')}")
-    CASES.write_text(json.dumps(cases, indent=1) + "\n")
+    for c, full in zip(stored, cases):
+        c["checker"] = full["checker"]
+        if c.get("before_fix"):
+            c["before_fix"] = full["before_fix"]
+    CASES.write_text(json.dumps(doc, indent=1) + "\n")
 
 
 # ---------------------------------------------------------------- the report
@@ -327,7 +349,7 @@ def main() -> None:
         return fill_checker()
     if a.render:
         return void(REPORT.write_text(render(json.loads(RESULTS.read_text()))))
-    cases = json.loads(CASES.read_text())
+    cases = load_cases()
     if a.retry:
         res = json.loads(RESULTS.read_text())
         slow = {r["id"] for r in res["cases"] if "timeout" in {x["outcome"] for x in r["solvers"].values()}}

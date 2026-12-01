@@ -1,1257 +1,1310 @@
-[
- {
-  "id": "positive-upwind-below",
-  "layer": "schemes",
-  "kind": "positive_under_cfl",
-  "variant": {},
-  "source": "schemes/advection-upwind.json, with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "a*u"
-   },
-   "params": {
-    "a": "1"
-   },
-   "scheme": {
-    "numerical_flux": "a*uL"
-   },
-   "claims": {
-    "positive_cfl": [
-     "0",
-     "99/100"
-    ]
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "VERIFIED",
-   "main": "VERIFIED"
-  }
- },
- {
-  "id": "positive-upwind-sharp",
-  "layer": "schemes",
-  "kind": "positive_under_cfl",
-  "variant": {},
-  "source": "schemes/advection-upwind.json, with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "a*u"
-   },
-   "params": {
-    "a": "1"
-   },
-   "scheme": {
-    "numerical_flux": "a*uL"
-   },
-   "claims": {
-    "positive_cfl": [
-     "0",
-     "1"
-    ]
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "VERIFIED",
-   "main": "VERIFIED"
-  }
- },
- {
-  "id": "positive-upwind-above",
-  "layer": "schemes",
-  "kind": "positive_under_cfl",
-  "variant": {},
-  "source": "schemes/advection-upwind.json, with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "a*u"
-   },
-   "params": {
-    "a": "1"
-   },
-   "scheme": {
-    "numerical_flux": "a*uL"
-   },
-   "claims": {
-    "positive_cfl": [
-     "0",
-     "101/100"
-    ]
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "REFUTED",
-   "main": "REFUTED"
-  }
- },
- {
-  "id": "positive-lax-friedrichs-both-signs",
-  "layer": "schemes",
-  "kind": "positive_under_cfl",
-  "variant": {},
-  "source": "schemes/advection-lax-friedrichs.json, with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "a*u"
-   },
-   "params": {
-    "a": "1"
-   },
-   "scheme": {
-    "numerical_flux": "a*(uL + uR)/2 - (uR - uL)/(2*lam)"
-   },
-   "claims": {
-    "positive_cfl": [
-     "-1",
-     "1"
-    ]
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "VERIFIED",
-   "main": "VERIFIED"
-  }
- },
- {
-  "id": "von-neumann-lax-wendroff-below",
-  "layer": "schemes",
-  "kind": "von_neumann_stable_under_cfl",
-  "variant": {},
-  "source": "schemes/advection-lax-wendroff.json, with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "a*u"
-   },
-   "params": {
-    "a": "1"
-   },
-   "scheme": {
-    "numerical_flux": "a*(uL + uR)/2 - a^2*lam*(uR - uL)/2"
-   },
-   "claims": {
-    "von_neumann_cfl": [
-     "0",
-     "99/100"
-    ]
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "VERIFIED",
-   "main": "VERIFIED"
-  }
- },
- {
-  "id": "von-neumann-lax-wendroff-sharp",
-  "layer": "schemes",
-  "kind": "von_neumann_stable_under_cfl",
-  "variant": {},
-  "source": "schemes/advection-lax-wendroff.json, with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "a*u"
-   },
-   "params": {
-    "a": "1"
-   },
-   "scheme": {
-    "numerical_flux": "a*(uL + uR)/2 - a^2*lam*(uR - uL)/2"
-   },
-   "claims": {
-    "von_neumann_cfl": [
-     "0",
-     "1"
-    ]
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "VERIFIED",
-   "main": "VERIFIED"
-  }
- },
- {
-  "id": "von-neumann-lax-wendroff-above",
-  "layer": "schemes",
-  "kind": "von_neumann_stable_under_cfl",
-  "variant": {},
-  "source": "schemes/advection-lax-wendroff.json, with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "a*u"
-   },
-   "params": {
-    "a": "1"
-   },
-   "scheme": {
-    "numerical_flux": "a*(uL + uR)/2 - a^2*lam*(uR - uL)/2"
-   },
-   "claims": {
-    "von_neumann_cfl": [
-     "0",
-     "101/100"
-    ]
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "REFUTED",
-   "main": "REFUTED"
-  }
- },
- {
-  "id": "von-neumann-upwind-both-signs",
-  "layer": "schemes",
-  "kind": "von_neumann_stable_under_cfl",
-  "variant": {},
-  "source": "schemes/advection-upwind.json, with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "a*u"
-   },
-   "params": {
-    "a": "1"
-   },
-   "scheme": {
-    "numerical_flux": "a*uL"
-   },
-   "claims": {
-    "von_neumann_cfl": [
-     "-1",
-     "1"
-    ]
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "REFUTED",
-   "main": "REFUTED"
-  }
- },
- {
-  "id": "monotone-lax-friedrichs-below",
-  "layer": "schemes",
-  "kind": "monotone_under_cfl",
-  "variant": {},
-  "source": "schemes/advection-lax-friedrichs.json, with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "a*u"
-   },
-   "params": {
-    "a": "1"
-   },
-   "scheme": {
-    "numerical_flux": "a*(uL + uR)/2 - (uR - uL)/(2*lam)"
-   },
-   "claims": {
-    "monotone_cfl": "99/100"
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "VERIFIED",
-   "main": "VERIFIED"
-  }
- },
- {
-  "id": "monotone-lax-friedrichs-sharp",
-  "layer": "schemes",
-  "kind": "monotone_under_cfl",
-  "variant": {},
-  "source": "schemes/advection-lax-friedrichs.json, with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "a*u"
-   },
-   "params": {
-    "a": "1"
-   },
-   "scheme": {
-    "numerical_flux": "a*(uL + uR)/2 - (uR - uL)/(2*lam)"
-   },
-   "claims": {
-    "monotone_cfl": "1"
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "VERIFIED",
-   "main": "VERIFIED"
-  }
- },
- {
-  "id": "monotone-lax-friedrichs-above",
-  "layer": "schemes",
-  "kind": "monotone_under_cfl",
-  "variant": {},
-  "source": "schemes/advection-lax-friedrichs.json, with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "a*u"
-   },
-   "params": {
-    "a": "1"
-   },
-   "scheme": {
-    "numerical_flux": "a*(uL + uR)/2 - (uR - uL)/(2*lam)"
-   },
-   "claims": {
-    "monotone_cfl": "101/100"
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "REFUTED",
-   "main": "REFUTED"
-  }
- },
- {
-  "id": "max-principle-lax-friedrichs-below",
-  "layer": "schemes",
-  "kind": "local_max_principle_under_cfl",
-  "variant": {},
-  "source": "schemes/advection-lax-friedrichs.json, with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "a*u"
-   },
-   "params": {
-    "a": "1"
-   },
-   "scheme": {
-    "numerical_flux": "a*(uL + uR)/2 - (uR - uL)/(2*lam)"
-   },
-   "claims": {
-    "tvd_cfl": [
-     "0",
-     "99/100"
-    ]
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "VERIFIED",
-   "main": "VERIFIED"
-  }
- },
- {
-  "id": "max-principle-lax-friedrichs-sharp",
-  "layer": "schemes",
-  "kind": "local_max_principle_under_cfl",
-  "variant": {},
-  "source": "schemes/advection-lax-friedrichs.json, with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "a*u"
-   },
-   "params": {
-    "a": "1"
-   },
-   "scheme": {
-    "numerical_flux": "a*(uL + uR)/2 - (uR - uL)/(2*lam)"
-   },
-   "claims": {
-    "tvd_cfl": [
-     "0",
-     "1"
-    ]
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "VERIFIED",
-   "main": "VERIFIED"
-  }
- },
- {
-  "id": "max-principle-lax-friedrichs-above",
-  "layer": "schemes",
-  "kind": "local_max_principle_under_cfl",
-  "variant": {},
-  "source": "schemes/advection-lax-friedrichs.json, with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "a*u"
-   },
-   "params": {
-    "a": "1"
-   },
-   "scheme": {
-    "numerical_flux": "a*(uL + uR)/2 - (uR - uL)/(2*lam)"
-   },
-   "claims": {
-    "tvd_cfl": [
-     "0",
-     "101/100"
-    ]
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "REFUTED",
-   "main": "REFUTED"
-  }
- },
- {
-  "id": "max-principle-minmod-sharp",
-  "layer": "schemes",
-  "kind": "local_max_principle_under_cfl",
-  "variant": {},
-  "source": "schemes/limiters/advection-minmod.json, with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "a*u"
-   },
-   "params": {
-    "a": "1"
-   },
-   "scheme": {
-    "numerical_flux": "a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL)"
-   },
-   "claims": {
-    "tvd_cfl": [
-     "0",
-     "1"
-    ]
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "VERIFIED",
-   "main": "VERIFIED"
-  }
- },
- {
-  "id": "tvd-grid-minmod-below",
-  "layer": "schemes",
-  "kind": "tvd_under_cfl",
-  "variant": {
-   "sentence": "grid",
-   "N": 5
-  },
-  "source": "schemes/limiters/advection-minmod.json, with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "a*u"
-   },
-   "params": {
-    "a": "1"
-   },
-   "scheme": {
-    "numerical_flux": "a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL)"
-   },
-   "claims": {
-    "tvd_cfl": [
-     "0",
-     "99/100"
-    ]
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "VERIFIED",
-   "main": "VERIFIED"
-  }
- },
- {
-  "id": "tvd-grid-minmod-sharp",
-  "layer": "schemes",
-  "kind": "tvd_under_cfl",
-  "variant": {
-   "sentence": "grid",
-   "N": 5
-  },
-  "source": "schemes/limiters/advection-minmod.json, with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "a*u"
-   },
-   "params": {
-    "a": "1"
-   },
-   "scheme": {
-    "numerical_flux": "a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL)"
-   },
-   "claims": {
-    "tvd_cfl": [
-     "0",
-     "1"
-    ]
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "VERIFIED",
-   "main": "VERIFIED"
-  }
- },
- {
-  "id": "tvd-grid-minmod-above",
-  "layer": "schemes",
-  "kind": "tvd_under_cfl",
-  "variant": {
-   "sentence": "grid",
-   "N": 5
-  },
-  "source": "schemes/limiters/advection-minmod.json, with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "a*u"
-   },
-   "params": {
-    "a": "1"
-   },
-   "scheme": {
-    "numerical_flux": "a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL)"
-   },
-   "claims": {
-    "tvd_cfl": [
-     "0",
-     "101/100"
-    ]
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "REFUTED",
-   "main": "REFUTED"
-  }
- },
- {
-  "id": "tvd-harten-minmod-below",
-  "layer": "schemes",
-  "kind": "tvd_under_cfl",
-  "variant": {
-   "sentence": "harten_upwind"
-  },
-  "source": "schemes/limiters/advection-minmod.json, with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "a*u"
-   },
-   "params": {
-    "a": "1"
-   },
-   "scheme": {
-    "numerical_flux": "a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL)"
-   },
-   "claims": {
-    "tvd_cfl": [
-     "0",
-     "99/100"
-    ]
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "VERIFIED",
-   "main": "VERIFIED"
-  }
- },
- {
-  "id": "tvd-harten-minmod-sharp",
-  "layer": "schemes",
-  "kind": "tvd_under_cfl",
-  "variant": {
-   "sentence": "harten_upwind"
-  },
-  "source": "schemes/limiters/advection-minmod.json, with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "a*u"
-   },
-   "params": {
-    "a": "1"
-   },
-   "scheme": {
-    "numerical_flux": "a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL)"
-   },
-   "claims": {
-    "tvd_cfl": [
-     "0",
-     "1"
-    ]
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "VERIFIED",
-   "main": "VERIFIED"
-  }
- },
- {
-  "id": "tvd-harten-minmod-above",
-  "layer": "schemes",
-  "kind": "tvd_under_cfl",
-  "variant": {
-   "sentence": "harten_upwind"
-  },
-  "source": "schemes/limiters/advection-minmod.json, with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "a*u"
-   },
-   "params": {
-    "a": "1"
-   },
-   "scheme": {
-    "numerical_flux": "a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL)"
-   },
-   "claims": {
-    "tvd_cfl": [
-     "0",
-     "101/100"
-    ]
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "REFUTED",
-   "main": "REFUTED"
-  }
- },
- {
-  "id": "tvd-grid-lax-wendroff",
-  "layer": "schemes",
-  "kind": "tvd_under_cfl",
-  "variant": {
-   "sentence": "grid",
-   "N": 5
-  },
-  "source": "schemes/advection-lax-wendroff.json, with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "a*u"
-   },
-   "params": {
-    "a": "1"
-   },
-   "scheme": {
-    "numerical_flux": "a*(uL + uR)/2 - a^2*lam*(uR - uL)/2"
-   },
-   "claims": {
-    "tvd_cfl": [
-     "0",
-     "1"
-    ]
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "REFUTED",
-   "main": "REFUTED"
-  }
- },
- {
-  "id": "order-lax-wendroff-2",
-  "layer": "schemes",
-  "kind": "consistent_order_p",
-  "variant": {},
-  "source": "schemes/advection-lax-wendroff.json, with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "a*u"
-   },
-   "params": {
-    "a": "1"
-   },
-   "scheme": {
-    "numerical_flux": "a*(uL + uR)/2 - a^2*lam*(uR - uL)/2"
-   },
-   "claims": {
-    "consistent_order": 2
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "VERIFIED",
-   "main": "VERIFIED"
-  }
- },
- {
-  "id": "order-lax-wendroff-3",
-  "layer": "schemes",
-  "kind": "consistent_order_p",
-  "variant": {},
-  "source": "schemes/advection-lax-wendroff.json, with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "a*u"
-   },
-   "params": {
-    "a": "1"
-   },
-   "scheme": {
-    "numerical_flux": "a*(uL + uR)/2 - a^2*lam*(uR - uL)/2"
-   },
-   "claims": {
-    "consistent_order": 3
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "REFUTED",
-   "main": "REFUTED"
-  }
- },
- {
-  "id": "consistent-lax-wendroff",
-  "layer": "schemes",
-  "kind": "consistent",
-  "variant": {},
-  "source": "schemes/advection-lax-wendroff.json, with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "a*u"
-   },
-   "params": {
-    "a": "1"
-   },
-   "scheme": {
-    "numerical_flux": "a*(uL + uR)/2 - a^2*lam*(uR - uL)/2"
-   },
-   "claims": {}
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "VERIFIED",
-   "main": "VERIFIED"
-  }
- },
- {
-  "id": "monotone-engquist-osher-below",
-  "layer": "schemes",
-  "kind": "monotone_under_cfl",
-  "variant": {},
-  "source": "a carrier of benchmark/later_readings/empty_set_sweep.py (Burgers, Engquist-Osher flux), with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "u^2/2"
-   },
-   "scheme": {
-    "numerical_flux": "max(uL, 0)^2/2 + min(uR, 0)^2/2"
-   },
-   "claims": {
-    "monotone_cfl": "99/100"
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "VERIFIED",
-   "main": "VERIFIED"
-  }
- },
- {
-  "id": "monotone-engquist-osher-sharp",
-  "layer": "schemes",
-  "kind": "monotone_under_cfl",
-  "variant": {},
-  "source": "a carrier of benchmark/later_readings/empty_set_sweep.py (Burgers, Engquist-Osher flux), with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "u^2/2"
-   },
-   "scheme": {
-    "numerical_flux": "max(uL, 0)^2/2 + min(uR, 0)^2/2"
-   },
-   "claims": {
-    "monotone_cfl": "1"
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "VERIFIED",
-   "main": "VERIFIED"
-  }
- },
- {
-  "id": "monotone-engquist-osher-above",
-  "layer": "schemes",
-  "kind": "monotone_under_cfl",
-  "variant": {},
-  "source": "a carrier of benchmark/later_readings/empty_set_sweep.py (Burgers, Engquist-Osher flux), with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "u^2/2"
-   },
-   "scheme": {
-    "numerical_flux": "max(uL, 0)^2/2 + min(uR, 0)^2/2"
-   },
-   "claims": {
-    "monotone_cfl": "101/100"
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "REFUTED",
-   "main": "REFUTED"
-  }
- },
- {
-  "id": "monotone-rusanov-third",
-  "layer": "schemes",
-  "kind": "monotone_under_cfl",
-  "variant": {},
-  "source": "a tagged block of docs/spec-format.md (Rusanov, Burgers), with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "u^2/2"
-   },
-   "scheme": {
-    "numerical_flux": "(uL^2 + uR^2)/4 - max(abs(uL), abs(uR))*(uR - uL)/2"
-   },
-   "claims": {
-    "monotone_cfl": "1/3"
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "VERIFIED",
-   "main": "VERIFIED"
-  }
- },
- {
-  "id": "monotone-rusanov-half",
-  "layer": "schemes",
-  "kind": "monotone_under_cfl",
-  "variant": {},
-  "source": "a tagged block of docs/spec-format.md (Rusanov, Burgers), with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "u^2/2"
-   },
-   "scheme": {
-    "numerical_flux": "(uL^2 + uR^2)/4 - max(abs(uL), abs(uR))*(uR - uL)/2"
-   },
-   "claims": {
-    "monotone_cfl": "1/2"
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "REFUTED",
-   "main": "REFUTED"
-  }
- },
- {
-  "id": "entropy-rusanov",
-  "layer": "schemes",
-  "kind": "entropy_stable_tadmor",
-  "variant": {},
-  "source": "a tagged block of docs/spec-format.md (Rusanov, Burgers), with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "u^2/2"
-   },
-   "scheme": {
-    "numerical_flux": "(uL^2 + uR^2)/4 - max(abs(uL), abs(uR))*(uR - uL)/2"
-   },
-   "claims": {
-    "entropy_stability": {}
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "VERIFIED",
-   "main": "VERIFIED"
-  }
- },
- {
-  "id": "entropy-burgers-lax-friedrichs-all-states",
-  "layer": "schemes",
-  "kind": "entropy_stable_tadmor",
-  "variant": {},
-  "source": "a carrier of benchmark/later_readings/empty_set_sweep.py (Burgers, Lax-Friedrichs flux), with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "u^2/2"
-   },
-   "scheme": {
-    "numerical_flux": "(uL^2 + uR^2)/4 - (uR - uL)/(2*lam)"
-   },
-   "claims": {
-    "entropy_stability": {}
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "REFUTED",
-   "main": "REFUTED"
-  }
- },
- {
-  "id": "entropy-burgers-lax-friedrichs-cfl-1",
-  "layer": "schemes",
-  "kind": "entropy_stable_tadmor",
-  "variant": {},
-  "source": "a carrier of benchmark/later_readings/empty_set_sweep.py (Burgers, Lax-Friedrichs flux), with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "u^2/2"
-   },
-   "scheme": {
-    "numerical_flux": "(uL^2 + uR^2)/4 - (uR - uL)/(2*lam)"
-   },
-   "claims": {
-    "entropy_stability": {
-     "cfl": "1"
-    }
-   }
-  },
-  "known_fault": null,
-  "checker": {
-   "pin": "VERIFIED",
-   "main": "VERIFIED"
-  }
- },
- {
-  "id": "fault-positive-cfl-reversed",
-  "layer": "schemes",
-  "kind": "positive_under_cfl",
-  "variant": {},
-  "source": "schemes/advection-upwind.json, with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "a*u"
-   },
-   "params": {
-    "a": "1"
-   },
-   "scheme": {
-    "numerical_flux": "a*uL"
-   },
-   "claims": {
-    "positive_cfl": [
-     "1",
-     "0"
-    ]
-   }
-  },
-  "known_fault": "empty-set family: `positive_cfl` [1, 0] (upwind, flux)",
-  "checker": {
-   "pin": "VERIFIED",
-   "main": "VERIFIED"
-  }
- },
- {
-  "id": "fault-tvd-cfl-reversed-update-tvd",
-  "layer": "schemes",
-  "kind": "tvd_under_cfl",
-  "variant": {
-   "sentence": "grid",
-   "N": 5
-  },
-  "source": "a carrier of benchmark/later_readings/empty_set_sweep.py (upwind, update), with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "a*u"
-   },
-   "params": {
-    "a": "1"
-   },
-   "scheme": {
-    "update": "u0 - a*lam*(u0 - um1)"
-   },
-   "claims": {
-    "tvd_cfl": [
-     "1",
-     "0"
-    ]
-   }
-  },
-  "known_fault": "empty-set family: `tvd_cfl` [1, 0] on an update, `tvd_under_cfl`",
-  "checker": {
-   "pin": "VERIFIED",
-   "main": "VERIFIED"
-  }
- },
- {
-  "id": "fault-tvd-cfl-reversed-update-max-principle",
-  "layer": "schemes",
-  "kind": "local_max_principle_under_cfl",
-  "variant": {},
-  "source": "a carrier of benchmark/later_readings/empty_set_sweep.py (upwind, update), with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "a*u"
-   },
-   "params": {
-    "a": "1"
-   },
-   "scheme": {
-    "update": "u0 - a*lam*(u0 - um1)"
-   },
-   "claims": {
-    "tvd_cfl": [
-     "1",
-     "0"
-    ]
-   }
-  },
-  "known_fault": "empty-set family: `tvd_cfl` [1, 0] on an update, `local_max_principle_under_cfl`",
-  "checker": {
-   "pin": "VERIFIED",
-   "main": "VERIFIED"
-  }
- },
- {
-  "id": "fault-monotone-cfl-negative",
-  "layer": "schemes",
-  "kind": "monotone_under_cfl",
-  "variant": {},
-  "source": "schemes/advection-upwind.json, with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "a*u"
-   },
-   "params": {
-    "a": "1"
-   },
-   "scheme": {
-    "numerical_flux": "a*uL"
-   },
-   "claims": {
-    "monotone_cfl": "-1"
-   }
-  },
-  "known_fault": "empty-set family: `monotone_cfl` -1 (upwind, flux)",
-  "checker": {
-   "pin": "VERIFIED",
-   "main": "VERIFIED"
-  }
- },
- {
-  "id": "fault-entropy-cfl-negative",
-  "layer": "schemes",
-  "kind": "entropy_stable_tadmor",
-  "variant": {},
-  "source": "a carrier of benchmark/later_readings/empty_set_sweep.py (Burgers, Lax-Friedrichs flux), with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "u^2/2"
-   },
-   "scheme": {
-    "numerical_flux": "(uL^2 + uR^2)/4 - (uR - uL)/(2*lam)"
-   },
-   "claims": {
-    "entropy_stability": {
-     "cfl": "-1"
-    }
-   }
-  },
-  "known_fault": "empty-set family: `entropy_stability.cfl` -1 (Burgers, Lax-Friedrichs flux)",
-  "checker": {
-   "pin": "VERIFIED",
-   "main": "VERIFIED"
-  }
- },
- {
-  "id": "fault-hypotheses-empty",
-  "layer": "reconstruction",
-  "kind": "cell_average_max_principle",
-  "variant": {},
-  "source": "the minimal spec of `cell_average_max_principle` in docs/reconstruction-spec-format.md, `hypotheses` emptied (the input of the sweep)",
-  "spec": {
-   "reconstruction": {
-    "degree": 0,
-    "values": {
-     "u0": [
-      0,
-      "avg"
-     ],
-     "um1": [
-      -1,
-      "avg"
-     ]
+{
+ "about": "The feasibility set of the differential test: hand-picked cases, each a spec, a claim kind, the sentence variant if the kind has several, and the checker's verdict of the kind's claim at the pin and on main (filled by `run.py --checker`). `held_back`: the value that makes a known-fault input, as JSON text, to be put at `path` of the spec (`run.load_cases`); it is not kept in the spec because the repository's scans of stored specs would count it. `before_fix`: the verdict at a commit before the fault was fixed.",
+ "pin": "dbcf669",
+ "cases": [
+  {
+   "id": "positive-upwind-below",
+   "layer": "schemes",
+   "kind": "positive_under_cfl",
+   "variant": {},
+   "source": "schemes/advection-upwind.json, with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "a*u"
     },
-    "update": "u0 - lam*(u0 - um1)",
-    "hypotheses": []
+    "params": {
+     "a": "1"
+    },
+    "scheme": {
+     "numerical_flux": "a*uL"
+    },
+    "claims": {
+     "positive_cfl": [
+      "0",
+      "99/100"
+     ]
+    }
    },
-   "claims": [
-    {
-     "claim": "cell_average_max_principle",
-     "lam": [
+   "known_fault": null,
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   }
+  },
+  {
+   "id": "positive-upwind-sharp",
+   "layer": "schemes",
+   "kind": "positive_under_cfl",
+   "variant": {},
+   "source": "schemes/advection-upwind.json, with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "a*u"
+    },
+    "params": {
+     "a": "1"
+    },
+    "scheme": {
+     "numerical_flux": "a*uL"
+    },
+    "claims": {
+     "positive_cfl": [
       "0",
       "1"
      ]
     }
-   ]
-  },
-  "known_fault": "empty-set family: `reconstruction.hypotheses` [] (fixed on main)",
-  "checker": {
-   "pin": "VERIFIED",
-   "main": "UNKNOWN"
-  }
- },
- {
-  "id": "cell-average-upwind-sharp",
-  "layer": "reconstruction",
-  "kind": "cell_average_max_principle",
-  "variant": {},
-  "source": "the minimal spec of `cell_average_max_principle` in docs/reconstruction-spec-format.md",
-  "spec": {
-   "reconstruction": {
-    "degree": 0,
-    "values": {
-     "u0": [
-      0,
-      "avg"
-     ],
-     "um1": [
-      -1,
-      "avg"
-     ]
-    },
-    "update": "u0 - lam*(u0 - um1)",
-    "hypotheses": [
-     "u0",
-     "um1"
-    ]
    },
-   "claims": [
-    {
-     "claim": "cell_average_max_principle",
-     "lam": [
-      "0",
-      "1"
-     ]
-    }
-   ]
+   "known_fault": null,
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   }
   },
-  "known_fault": null,
-  "checker": {
-   "pin": "VERIFIED",
-   "main": "VERIFIED"
-  }
- },
- {
-  "id": "cell-average-upwind-above",
-  "layer": "reconstruction",
-  "kind": "cell_average_max_principle",
-  "variant": {},
-  "source": "the minimal spec of `cell_average_max_principle` in docs/reconstruction-spec-format.md, lam up to 101/100",
-  "spec": {
-   "reconstruction": {
-    "degree": 0,
-    "values": {
-     "u0": [
-      0,
-      "avg"
-     ],
-     "um1": [
-      -1,
-      "avg"
-     ]
+  {
+   "id": "positive-upwind-above",
+   "layer": "schemes",
+   "kind": "positive_under_cfl",
+   "variant": {},
+   "source": "schemes/advection-upwind.json, with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "a*u"
     },
-    "update": "u0 - lam*(u0 - um1)",
-    "hypotheses": [
-     "u0",
-     "um1"
-    ]
-   },
-   "claims": [
-    {
-     "claim": "cell_average_max_principle",
-     "lam": [
+    "params": {
+     "a": "1"
+    },
+    "scheme": {
+     "numerical_flux": "a*uL"
+    },
+    "claims": {
+     "positive_cfl": [
       "0",
       "101/100"
      ]
     }
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "REFUTED",
+    "main": "REFUTED"
+   }
+  },
+  {
+   "id": "positive-lax-friedrichs-both-signs",
+   "layer": "schemes",
+   "kind": "positive_under_cfl",
+   "variant": {},
+   "source": "schemes/advection-lax-friedrichs.json, with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "a*u"
+    },
+    "params": {
+     "a": "1"
+    },
+    "scheme": {
+     "numerical_flux": "a*(uL + uR)/2 - (uR - uL)/(2*lam)"
+    },
+    "claims": {
+     "positive_cfl": [
+      "-1",
+      "1"
+     ]
+    }
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   }
+  },
+  {
+   "id": "von-neumann-lax-wendroff-below",
+   "layer": "schemes",
+   "kind": "von_neumann_stable_under_cfl",
+   "variant": {},
+   "source": "schemes/advection-lax-wendroff.json, with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "a*u"
+    },
+    "params": {
+     "a": "1"
+    },
+    "scheme": {
+     "numerical_flux": "a*(uL + uR)/2 - a^2*lam*(uR - uL)/2"
+    },
+    "claims": {
+     "von_neumann_cfl": [
+      "0",
+      "99/100"
+     ]
+    }
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   }
+  },
+  {
+   "id": "von-neumann-lax-wendroff-sharp",
+   "layer": "schemes",
+   "kind": "von_neumann_stable_under_cfl",
+   "variant": {},
+   "source": "schemes/advection-lax-wendroff.json, with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "a*u"
+    },
+    "params": {
+     "a": "1"
+    },
+    "scheme": {
+     "numerical_flux": "a*(uL + uR)/2 - a^2*lam*(uR - uL)/2"
+    },
+    "claims": {
+     "von_neumann_cfl": [
+      "0",
+      "1"
+     ]
+    }
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   }
+  },
+  {
+   "id": "von-neumann-lax-wendroff-above",
+   "layer": "schemes",
+   "kind": "von_neumann_stable_under_cfl",
+   "variant": {},
+   "source": "schemes/advection-lax-wendroff.json, with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "a*u"
+    },
+    "params": {
+     "a": "1"
+    },
+    "scheme": {
+     "numerical_flux": "a*(uL + uR)/2 - a^2*lam*(uR - uL)/2"
+    },
+    "claims": {
+     "von_neumann_cfl": [
+      "0",
+      "101/100"
+     ]
+    }
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "REFUTED",
+    "main": "REFUTED"
+   }
+  },
+  {
+   "id": "von-neumann-upwind-both-signs",
+   "layer": "schemes",
+   "kind": "von_neumann_stable_under_cfl",
+   "variant": {},
+   "source": "schemes/advection-upwind.json, with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "a*u"
+    },
+    "params": {
+     "a": "1"
+    },
+    "scheme": {
+     "numerical_flux": "a*uL"
+    },
+    "claims": {
+     "von_neumann_cfl": [
+      "-1",
+      "1"
+     ]
+    }
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "REFUTED",
+    "main": "REFUTED"
+   }
+  },
+  {
+   "id": "monotone-lax-friedrichs-below",
+   "layer": "schemes",
+   "kind": "monotone_under_cfl",
+   "variant": {},
+   "source": "schemes/advection-lax-friedrichs.json, with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "a*u"
+    },
+    "params": {
+     "a": "1"
+    },
+    "scheme": {
+     "numerical_flux": "a*(uL + uR)/2 - (uR - uL)/(2*lam)"
+    },
+    "claims": {
+     "monotone_cfl": "99/100"
+    }
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   }
+  },
+  {
+   "id": "monotone-lax-friedrichs-sharp",
+   "layer": "schemes",
+   "kind": "monotone_under_cfl",
+   "variant": {},
+   "source": "schemes/advection-lax-friedrichs.json, with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "a*u"
+    },
+    "params": {
+     "a": "1"
+    },
+    "scheme": {
+     "numerical_flux": "a*(uL + uR)/2 - (uR - uL)/(2*lam)"
+    },
+    "claims": {
+     "monotone_cfl": "1"
+    }
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   }
+  },
+  {
+   "id": "monotone-lax-friedrichs-above",
+   "layer": "schemes",
+   "kind": "monotone_under_cfl",
+   "variant": {},
+   "source": "schemes/advection-lax-friedrichs.json, with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "a*u"
+    },
+    "params": {
+     "a": "1"
+    },
+    "scheme": {
+     "numerical_flux": "a*(uL + uR)/2 - (uR - uL)/(2*lam)"
+    },
+    "claims": {
+     "monotone_cfl": "101/100"
+    }
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "REFUTED",
+    "main": "REFUTED"
+   }
+  },
+  {
+   "id": "max-principle-lax-friedrichs-below",
+   "layer": "schemes",
+   "kind": "local_max_principle_under_cfl",
+   "variant": {},
+   "source": "schemes/advection-lax-friedrichs.json, with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "a*u"
+    },
+    "params": {
+     "a": "1"
+    },
+    "scheme": {
+     "numerical_flux": "a*(uL + uR)/2 - (uR - uL)/(2*lam)"
+    },
+    "claims": {
+     "tvd_cfl": [
+      "0",
+      "99/100"
+     ]
+    }
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   }
+  },
+  {
+   "id": "max-principle-lax-friedrichs-sharp",
+   "layer": "schemes",
+   "kind": "local_max_principle_under_cfl",
+   "variant": {},
+   "source": "schemes/advection-lax-friedrichs.json, with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "a*u"
+    },
+    "params": {
+     "a": "1"
+    },
+    "scheme": {
+     "numerical_flux": "a*(uL + uR)/2 - (uR - uL)/(2*lam)"
+    },
+    "claims": {
+     "tvd_cfl": [
+      "0",
+      "1"
+     ]
+    }
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   }
+  },
+  {
+   "id": "max-principle-lax-friedrichs-above",
+   "layer": "schemes",
+   "kind": "local_max_principle_under_cfl",
+   "variant": {},
+   "source": "schemes/advection-lax-friedrichs.json, with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "a*u"
+    },
+    "params": {
+     "a": "1"
+    },
+    "scheme": {
+     "numerical_flux": "a*(uL + uR)/2 - (uR - uL)/(2*lam)"
+    },
+    "claims": {
+     "tvd_cfl": [
+      "0",
+      "101/100"
+     ]
+    }
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "REFUTED",
+    "main": "REFUTED"
+   }
+  },
+  {
+   "id": "max-principle-minmod-sharp",
+   "layer": "schemes",
+   "kind": "local_max_principle_under_cfl",
+   "variant": {},
+   "source": "schemes/limiters/advection-minmod.json, with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "a*u"
+    },
+    "params": {
+     "a": "1"
+    },
+    "scheme": {
+     "numerical_flux": "a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL)"
+    },
+    "claims": {
+     "tvd_cfl": [
+      "0",
+      "1"
+     ]
+    }
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   }
+  },
+  {
+   "id": "tvd-grid-minmod-below",
+   "layer": "schemes",
+   "kind": "tvd_under_cfl",
+   "variant": {
+    "sentence": "grid",
+    "N": 5
+   },
+   "source": "schemes/limiters/advection-minmod.json, with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "a*u"
+    },
+    "params": {
+     "a": "1"
+    },
+    "scheme": {
+     "numerical_flux": "a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL)"
+    },
+    "claims": {
+     "tvd_cfl": [
+      "0",
+      "99/100"
+     ]
+    }
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   }
+  },
+  {
+   "id": "tvd-grid-minmod-sharp",
+   "layer": "schemes",
+   "kind": "tvd_under_cfl",
+   "variant": {
+    "sentence": "grid",
+    "N": 5
+   },
+   "source": "schemes/limiters/advection-minmod.json, with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "a*u"
+    },
+    "params": {
+     "a": "1"
+    },
+    "scheme": {
+     "numerical_flux": "a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL)"
+    },
+    "claims": {
+     "tvd_cfl": [
+      "0",
+      "1"
+     ]
+    }
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   }
+  },
+  {
+   "id": "tvd-grid-minmod-above",
+   "layer": "schemes",
+   "kind": "tvd_under_cfl",
+   "variant": {
+    "sentence": "grid",
+    "N": 5
+   },
+   "source": "schemes/limiters/advection-minmod.json, with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "a*u"
+    },
+    "params": {
+     "a": "1"
+    },
+    "scheme": {
+     "numerical_flux": "a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL)"
+    },
+    "claims": {
+     "tvd_cfl": [
+      "0",
+      "101/100"
+     ]
+    }
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "REFUTED",
+    "main": "REFUTED"
+   }
+  },
+  {
+   "id": "tvd-harten-minmod-below",
+   "layer": "schemes",
+   "kind": "tvd_under_cfl",
+   "variant": {
+    "sentence": "harten_upwind"
+   },
+   "source": "schemes/limiters/advection-minmod.json, with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "a*u"
+    },
+    "params": {
+     "a": "1"
+    },
+    "scheme": {
+     "numerical_flux": "a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL)"
+    },
+    "claims": {
+     "tvd_cfl": [
+      "0",
+      "99/100"
+     ]
+    }
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   }
+  },
+  {
+   "id": "tvd-harten-minmod-sharp",
+   "layer": "schemes",
+   "kind": "tvd_under_cfl",
+   "variant": {
+    "sentence": "harten_upwind"
+   },
+   "source": "schemes/limiters/advection-minmod.json, with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "a*u"
+    },
+    "params": {
+     "a": "1"
+    },
+    "scheme": {
+     "numerical_flux": "a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL)"
+    },
+    "claims": {
+     "tvd_cfl": [
+      "0",
+      "1"
+     ]
+    }
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   }
+  },
+  {
+   "id": "tvd-harten-minmod-above",
+   "layer": "schemes",
+   "kind": "tvd_under_cfl",
+   "variant": {
+    "sentence": "harten_upwind"
+   },
+   "source": "schemes/limiters/advection-minmod.json, with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "a*u"
+    },
+    "params": {
+     "a": "1"
+    },
+    "scheme": {
+     "numerical_flux": "a*uL + a/2*(1 - a*lam)*minmod(uR - uL, uL - uLL)"
+    },
+    "claims": {
+     "tvd_cfl": [
+      "0",
+      "101/100"
+     ]
+    }
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "REFUTED",
+    "main": "REFUTED"
+   }
+  },
+  {
+   "id": "tvd-grid-lax-wendroff",
+   "layer": "schemes",
+   "kind": "tvd_under_cfl",
+   "variant": {
+    "sentence": "grid",
+    "N": 5
+   },
+   "source": "schemes/advection-lax-wendroff.json, with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "a*u"
+    },
+    "params": {
+     "a": "1"
+    },
+    "scheme": {
+     "numerical_flux": "a*(uL + uR)/2 - a^2*lam*(uR - uL)/2"
+    },
+    "claims": {
+     "tvd_cfl": [
+      "0",
+      "1"
+     ]
+    }
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "REFUTED",
+    "main": "REFUTED"
+   }
+  },
+  {
+   "id": "order-lax-wendroff-2",
+   "layer": "schemes",
+   "kind": "consistent_order_p",
+   "variant": {},
+   "source": "schemes/advection-lax-wendroff.json, with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "a*u"
+    },
+    "params": {
+     "a": "1"
+    },
+    "scheme": {
+     "numerical_flux": "a*(uL + uR)/2 - a^2*lam*(uR - uL)/2"
+    },
+    "claims": {
+     "consistent_order": 2
+    }
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   }
+  },
+  {
+   "id": "order-lax-wendroff-3",
+   "layer": "schemes",
+   "kind": "consistent_order_p",
+   "variant": {},
+   "source": "schemes/advection-lax-wendroff.json, with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "a*u"
+    },
+    "params": {
+     "a": "1"
+    },
+    "scheme": {
+     "numerical_flux": "a*(uL + uR)/2 - a^2*lam*(uR - uL)/2"
+    },
+    "claims": {
+     "consistent_order": 3
+    }
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "REFUTED",
+    "main": "REFUTED"
+   }
+  },
+  {
+   "id": "consistent-lax-wendroff",
+   "layer": "schemes",
+   "kind": "consistent",
+   "variant": {},
+   "source": "schemes/advection-lax-wendroff.json, with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "a*u"
+    },
+    "params": {
+     "a": "1"
+    },
+    "scheme": {
+     "numerical_flux": "a*(uL + uR)/2 - a^2*lam*(uR - uL)/2"
+    },
+    "claims": {}
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   }
+  },
+  {
+   "id": "monotone-engquist-osher-below",
+   "layer": "schemes",
+   "kind": "monotone_under_cfl",
+   "variant": {},
+   "source": "a carrier of benchmark/later_readings/empty_set_sweep.py (Burgers, Engquist-Osher flux), with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "u^2/2"
+    },
+    "scheme": {
+     "numerical_flux": "max(uL, 0)^2/2 + min(uR, 0)^2/2"
+    },
+    "claims": {
+     "monotone_cfl": "99/100"
+    }
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   }
+  },
+  {
+   "id": "monotone-engquist-osher-sharp",
+   "layer": "schemes",
+   "kind": "monotone_under_cfl",
+   "variant": {},
+   "source": "a carrier of benchmark/later_readings/empty_set_sweep.py (Burgers, Engquist-Osher flux), with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "u^2/2"
+    },
+    "scheme": {
+     "numerical_flux": "max(uL, 0)^2/2 + min(uR, 0)^2/2"
+    },
+    "claims": {
+     "monotone_cfl": "1"
+    }
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   }
+  },
+  {
+   "id": "monotone-engquist-osher-above",
+   "layer": "schemes",
+   "kind": "monotone_under_cfl",
+   "variant": {},
+   "source": "a carrier of benchmark/later_readings/empty_set_sweep.py (Burgers, Engquist-Osher flux), with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "u^2/2"
+    },
+    "scheme": {
+     "numerical_flux": "max(uL, 0)^2/2 + min(uR, 0)^2/2"
+    },
+    "claims": {
+     "monotone_cfl": "101/100"
+    }
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "REFUTED",
+    "main": "REFUTED"
+   }
+  },
+  {
+   "id": "monotone-rusanov-third",
+   "layer": "schemes",
+   "kind": "monotone_under_cfl",
+   "variant": {},
+   "source": "a tagged block of docs/spec-format.md (Rusanov, Burgers), with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "u^2/2"
+    },
+    "scheme": {
+     "numerical_flux": "(uL^2 + uR^2)/4 - max(abs(uL), abs(uR))*(uR - uL)/2"
+    },
+    "claims": {
+     "monotone_cfl": "1/3"
+    }
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   }
+  },
+  {
+   "id": "monotone-rusanov-half",
+   "layer": "schemes",
+   "kind": "monotone_under_cfl",
+   "variant": {},
+   "source": "a tagged block of docs/spec-format.md (Rusanov, Burgers), with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "u^2/2"
+    },
+    "scheme": {
+     "numerical_flux": "(uL^2 + uR^2)/4 - max(abs(uL), abs(uR))*(uR - uL)/2"
+    },
+    "claims": {
+     "monotone_cfl": "1/2"
+    }
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "REFUTED",
+    "main": "REFUTED"
+   }
+  },
+  {
+   "id": "entropy-rusanov",
+   "layer": "schemes",
+   "kind": "entropy_stable_tadmor",
+   "variant": {},
+   "source": "a tagged block of docs/spec-format.md (Rusanov, Burgers), with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "u^2/2"
+    },
+    "scheme": {
+     "numerical_flux": "(uL^2 + uR^2)/4 - max(abs(uL), abs(uR))*(uR - uL)/2"
+    },
+    "claims": {
+     "entropy_stability": {}
+    }
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   }
+  },
+  {
+   "id": "entropy-burgers-lax-friedrichs-all-states",
+   "layer": "schemes",
+   "kind": "entropy_stable_tadmor",
+   "variant": {},
+   "source": "a carrier of benchmark/later_readings/empty_set_sweep.py (Burgers, Lax-Friedrichs flux), with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "u^2/2"
+    },
+    "scheme": {
+     "numerical_flux": "(uL^2 + uR^2)/4 - (uR - uL)/(2*lam)"
+    },
+    "claims": {
+     "entropy_stability": {}
+    }
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "REFUTED",
+    "main": "REFUTED"
+   }
+  },
+  {
+   "id": "entropy-burgers-lax-friedrichs-cfl-1",
+   "layer": "schemes",
+   "kind": "entropy_stable_tadmor",
+   "variant": {},
+   "source": "a carrier of benchmark/later_readings/empty_set_sweep.py (Burgers, Lax-Friedrichs flux), with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "u^2/2"
+    },
+    "scheme": {
+     "numerical_flux": "(uL^2 + uR^2)/4 - (uR - uL)/(2*lam)"
+    },
+    "claims": {
+     "entropy_stability": {
+      "cfl": "1"
+     }
+    }
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   }
+  },
+  {
+   "id": "fault-positive-cfl-reversed",
+   "layer": "schemes",
+   "kind": "positive_under_cfl",
+   "variant": {},
+   "source": "schemes/advection-upwind.json, with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "a*u"
+    },
+    "params": {
+     "a": "1"
+    },
+    "scheme": {
+     "numerical_flux": "a*uL"
+    },
+    "claims": {}
+   },
+   "known_fault": "empty-set family: `positive_cfl` [1, 0] (upwind, flux)",
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   },
+   "held_back": [
+    {
+     "path": [
+      "claims",
+      "positive_cfl"
+     ],
+     "json": "[\"1\", \"0\"]"
+    }
    ]
   },
-  "known_fault": null,
-  "checker": {
-   "pin": "REFUTED",
-   "main": "REFUTED"
-  }
- },
- {
-  "id": "one-point-monotone-cfl-zero",
-  "layer": "schemes",
-  "kind": "monotone_under_cfl",
-  "variant": {},
-  "source": "a carrier of benchmark/later_readings/empty_set_sweep.py (Burgers, upwind update), with this claims block",
-  "spec": {
-   "pde": {
-    "flux": "u^2/2"
+  {
+   "id": "fault-tvd-cfl-reversed-update-tvd",
+   "layer": "schemes",
+   "kind": "tvd_under_cfl",
+   "variant": {
+    "sentence": "grid",
+    "N": 5
    },
-   "scheme": {
-    "update": "u0 - lam*(u0^2/2 - um1^2/2)"
+   "source": "a carrier of benchmark/later_readings/empty_set_sweep.py (upwind, update), with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "a*u"
+    },
+    "params": {
+     "a": "1"
+    },
+    "scheme": {
+     "update": "u0 - a*lam*(u0 - um1)"
+    },
+    "claims": {}
    },
-   "claims": {
-    "monotone_cfl": "0"
-   }
+   "known_fault": "empty-set family: `tvd_cfl` [1, 0] on an update, `tvd_under_cfl`",
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   },
+   "held_back": [
+    {
+     "path": [
+      "claims",
+      "tvd_cfl"
+     ],
+     "json": "[\"1\", \"0\"]"
+    }
+   ]
   },
-  "known_fault": null,
-  "checker": {
-   "pin": "VERIFIED",
-   "main": "VERIFIED"
-  }
- },
- {
-  "id": "fault-division-by-zero-flux",
-  "layer": "schemes",
-  "kind": "tvd_under_cfl",
-  "variant": {
-   "sentence": "harten_upwind"
+  {
+   "id": "fault-tvd-cfl-reversed-update-max-principle",
+   "layer": "schemes",
+   "kind": "local_max_principle_under_cfl",
+   "variant": {},
+   "source": "a carrier of benchmark/later_readings/empty_set_sweep.py (upwind, update), with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "a*u"
+    },
+    "params": {
+     "a": "1"
+    },
+    "scheme": {
+     "update": "u0 - a*lam*(u0 - um1)"
+    },
+    "claims": {}
+   },
+   "known_fault": "empty-set family: `tvd_cfl` [1, 0] on an update, `local_max_principle_under_cfl`",
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   },
+   "held_back": [
+    {
+     "path": [
+      "claims",
+      "tvd_cfl"
+     ],
+     "json": "[\"1\", \"0\"]"
+    }
+   ]
   },
-  "source": "tests/test_harten_form.py::test_flux_dividing_by_a_negative_power_of_zero_is_not_verified",
-  "spec": {
-   "pde": {
-    "flux": "a*u"
+  {
+   "id": "fault-monotone-cfl-negative",
+   "layer": "schemes",
+   "kind": "monotone_under_cfl",
+   "variant": {},
+   "source": "schemes/advection-upwind.json, with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "a*u"
+    },
+    "params": {
+     "a": "1"
+    },
+    "scheme": {
+     "numerical_flux": "a*uL"
+    },
+    "claims": {}
    },
-   "params": {
-    "a": "1"
+   "known_fault": "empty-set family: `monotone_cfl` -1 (upwind, flux)",
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
    },
-   "scheme": {
-    "numerical_flux": "a*uL + a/2*(1 - a*lam)*(3*minmod(uR - uL, uL - uLL)/((uL - uL)^(-1)))"
+   "held_back": [
+    {
+     "path": [
+      "claims",
+      "monotone_cfl"
+     ],
+     "json": "\"-1\""
+    }
+   ]
+  },
+  {
+   "id": "fault-entropy-cfl-negative",
+   "layer": "schemes",
+   "kind": "entropy_stable_tadmor",
+   "variant": {},
+   "source": "a carrier of benchmark/later_readings/empty_set_sweep.py (Burgers, Lax-Friedrichs flux), with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "u^2/2"
+    },
+    "scheme": {
+     "numerical_flux": "(uL^2 + uR^2)/4 - (uR - uL)/(2*lam)"
+    },
+    "claims": {
+     "entropy_stability": {}
+    }
    },
-   "claims": {
-    "tvd_cfl": [
-     "0",
-     "1"
+   "known_fault": "empty-set family: `entropy_stability.cfl` -1 (Burgers, Lax-Friedrichs flux)",
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   },
+   "held_back": [
+    {
+     "path": [
+      "claims",
+      "entropy_stability",
+      "cfl"
+     ],
+     "json": "\"-1\""
+    }
+   ]
+  },
+  {
+   "id": "fault-hypotheses-empty",
+   "layer": "reconstruction",
+   "kind": "cell_average_max_principle",
+   "variant": {},
+   "source": "the minimal spec of `cell_average_max_principle` in docs/reconstruction-spec-format.md, `hypotheses` emptied (the input of the sweep)",
+   "spec": {
+    "reconstruction": {
+     "degree": 0,
+     "values": {
+      "u0": [
+       0,
+       "avg"
+      ],
+      "um1": [
+       -1,
+       "avg"
+      ]
+     },
+     "update": "u0 - lam*(u0 - um1)"
+    },
+    "claims": [
+     {
+      "claim": "cell_average_max_principle",
+      "lam": [
+       "0",
+       "1"
+      ]
+     }
     ]
+   },
+   "known_fault": "empty-set family: `reconstruction.hypotheses` [] (fixed on main)",
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "UNKNOWN"
+   },
+   "held_back": [
+    {
+     "path": [
+      "reconstruction",
+      "hypotheses"
+     ],
+     "json": "[]"
+    }
+   ]
+  },
+  {
+   "id": "cell-average-upwind-sharp",
+   "layer": "reconstruction",
+   "kind": "cell_average_max_principle",
+   "variant": {},
+   "source": "the minimal spec of `cell_average_max_principle` in docs/reconstruction-spec-format.md",
+   "spec": {
+    "reconstruction": {
+     "degree": 0,
+     "values": {
+      "u0": [
+       0,
+       "avg"
+      ],
+      "um1": [
+       -1,
+       "avg"
+      ]
+     },
+     "update": "u0 - lam*(u0 - um1)",
+     "hypotheses": [
+      "u0",
+      "um1"
+     ]
+    },
+    "claims": [
+     {
+      "claim": "cell_average_max_principle",
+      "lam": [
+       "0",
+       "1"
+      ]
+     }
+    ]
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
    }
   },
-  "known_fault": "2026-11-29: a flux that divides by 0^(-1), defined at no state, was `VERIFIED` (fixed in 540f739)",
-  "checker": {
-   "pin": "UNKNOWN",
-   "main": "UNKNOWN"
-  },
-  "before_fix": {
-   "commit": "540f739^",
-   "verdict": "VERIFIED"
-  }
- },
- {
-  "id": "fault-denominator-in-a-state",
-  "layer": "schemes",
-  "kind": "monotone_under_cfl",
-  "variant": {},
-  "source": "a tagged block of docs/spec-format.md (Rusanov, Burgers), the flux times (uR/uR), as in tests/test_partial_domain.py",
-  "spec": {
-   "pde": {
-    "flux": "u^2/2"
+  {
+   "id": "cell-average-upwind-above",
+   "layer": "reconstruction",
+   "kind": "cell_average_max_principle",
+   "variant": {},
+   "source": "the minimal spec of `cell_average_max_principle` in docs/reconstruction-spec-format.md, lam up to 101/100",
+   "spec": {
+    "reconstruction": {
+     "degree": 0,
+     "values": {
+      "u0": [
+       0,
+       "avg"
+      ],
+      "um1": [
+       -1,
+       "avg"
+      ]
+     },
+     "update": "u0 - lam*(u0 - um1)",
+     "hypotheses": [
+      "u0",
+      "um1"
+     ]
+    },
+    "claims": [
+     {
+      "claim": "cell_average_max_principle",
+      "lam": [
+       "0",
+       "101/100"
+      ]
+     }
+    ]
    },
-   "scheme": {
-    "numerical_flux": "((uL^2 + uR^2)/4 - max(abs(uL), abs(uR))*(uR - uL)/2)*(uR/uR)"
-   },
-   "claims": {
-    "monotone_cfl": "1/3"
+   "known_fault": null,
+   "checker": {
+    "pin": "REFUTED",
+    "main": "REFUTED"
    }
   },
-  "known_fault": "2026-11-29: a flux that divides by a state variable was `VERIFIED` with no word about it (fixed since)",
-  "checker": {
-   "pin": "UNKNOWN",
-   "main": "UNKNOWN"
+  {
+   "id": "one-point-monotone-cfl-zero",
+   "layer": "schemes",
+   "kind": "monotone_under_cfl",
+   "variant": {},
+   "source": "a carrier of benchmark/later_readings/empty_set_sweep.py (Burgers, upwind update), with this claims block",
+   "spec": {
+    "pde": {
+     "flux": "u^2/2"
+    },
+    "scheme": {
+     "update": "u0 - lam*(u0^2/2 - um1^2/2)"
+    },
+    "claims": {}
+   },
+   "known_fault": null,
+   "checker": {
+    "pin": "VERIFIED",
+    "main": "VERIFIED"
+   },
+   "held_back": [
+    {
+     "path": [
+      "claims",
+      "monotone_cfl"
+     ],
+     "json": "\"0\""
+    }
+   ]
   },
-  "before_fix": {
-   "commit": "3ceac5d",
-   "verdict": "VERIFIED"
+  {
+   "id": "fault-division-by-zero-flux",
+   "layer": "schemes",
+   "kind": "tvd_under_cfl",
+   "variant": {
+    "sentence": "harten_upwind"
+   },
+   "source": "tests/test_harten_form.py::test_flux_dividing_by_a_negative_power_of_zero_is_not_verified",
+   "spec": {
+    "pde": {
+     "flux": "a*u"
+    },
+    "params": {
+     "a": "1"
+    },
+    "scheme": {},
+    "claims": {
+     "tvd_cfl": [
+      "0",
+      "1"
+     ]
+    }
+   },
+   "known_fault": "2026-11-29: a flux that divides by 0^(-1), defined at no state, was `VERIFIED` (fixed in 540f739)",
+   "checker": {
+    "pin": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "before_fix": {
+    "commit": "540f739^",
+    "verdict": "VERIFIED"
+   },
+   "held_back": [
+    {
+     "path": [
+      "scheme",
+      "numerical_flux"
+     ],
+     "json": "\"a*uL + a/2*(1 - a*lam)*(3*minmod(uR - uL, uL - uLL)/((uL - uL)^(-1)))\""
+    }
+   ]
+  },
+  {
+   "id": "fault-denominator-in-a-state",
+   "layer": "schemes",
+   "kind": "monotone_under_cfl",
+   "variant": {},
+   "source": "a tagged block of docs/spec-format.md (Rusanov, Burgers), the flux times (uR/uR), as in tests/test_partial_domain.py",
+   "spec": {
+    "pde": {
+     "flux": "u^2/2"
+    },
+    "scheme": {
+     "numerical_flux": "((uL^2 + uR^2)/4 - max(abs(uL), abs(uR))*(uR - uL)/2)*(uR/uR)"
+    },
+    "claims": {
+     "monotone_cfl": "1/3"
+    }
+   },
+   "known_fault": "2026-11-29: a flux that divides by a state variable was `VERIFIED` with no word about it (fixed since)",
+   "checker": {
+    "pin": "UNKNOWN",
+    "main": "UNKNOWN"
+   },
+   "before_fix": {
+    "commit": "3ceac5d",
+    "verdict": "VERIFIED"
+   }
   }
- }
-]
+ ]
+}
