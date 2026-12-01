@@ -171,7 +171,7 @@ def test_numbers_check_recomputes_when_an_input_changes(tmp_path):
 
 def test_lean_stores_are_named_explicitly():
     """The paper's Lean numbers read named stores, never "the latest": the pin (b2cafbe), the store on main
-    (named after its Lean key, lean_measured_key_0770f12f172c.json: the branch that carried it is rebased before
+    (named after its Lean key, lean_measured_key_08664a3c968a.json: the branch that carried it is rebased before
     the merge, so it is named after no commit) and the run that first accepted the pin's two failures (fee9d14).
     A newer lean_measured_*.json next to them does not move the paper. The store on main before it
     (lean_measured_key_7c0342b3eb64.json) was not measured: it was
@@ -201,19 +201,27 @@ def test_lean_stores_are_named_explicitly():
     differs. The commit a link from
     the fifth on records is the HEAD of the branch at the carry and is not pinned here (it does not survive the
     rebase of the merge gate); the link is pinned by the store it came from and by the key it leads to. Since
-    2026-12-01 the store on main is lean_measured_key_0770f12f172c.json, carried in one link from a real run at
-    41167ab (the class kinds of the fourth set's pin changed the Lean project, so no carry was possible); the nine
-    links above are those of the store before it, lean_measured_key_7c0342b3eb64.json."""
+    2026-12-01 the store on main is carried from a real run at 41167ab (the class kinds of the fourth set's pin
+    changed the Lean project, so no carry was possible): first lean_measured_key_0770f12f172c.json, in one link at
+    the same code; then lean_measured_key_08664a3c968a.json, a second link, to the code that keeps the normal form
+    of schemes/poly.py across calls (and MAX_SIGN_CELLS moved to limits.py): the theorem files are the same, and no
+    verdict and no label differs. The nine links above are those of the store before them,
+    lean_measured_key_7c0342b3eb64.json."""
     pn = _paper_numbers()
-    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_0770f12f172c.json"
+    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_08664a3c968a.json"
     assert pn.FIXED_STORE.name == "lean_measured_fee9d14.json" and pn.MAIN_MEASURED_STORE.name == "lean_measured_41167ab.json"
     # since the class kinds of the fourth set's pin (2026-12-01): a real run at 41167ab (a commit of main), and the
-    # store on main carried from it in one link at the same code; the chain below is that of the store before it
-    now, measured = (json.loads((PAPER / f"lean_measured_{c}.json").read_text()) for c in ("key_0770f12f172c", "41167ab"))
+    # store on main carried from it in one link at the same code, then in a second; the chain below is that of the
+    # store before them
+    first = json.loads((PAPER / "lean_measured_key_0770f12f172c.json").read_text())["carried"]
+    assert (first["from"], first["measured_store"], first["theorems_rerun"], len(first["chain"])) == (
+        "lean_measured_41167ab.json", "lean_measured_41167ab.json", 0, 1)
+    now, measured = (json.loads((PAPER / f"lean_measured_{c}.json").read_text()) for c in ("key_08664a3c968a", "41167ab"))
     c = now["carried"]
-    assert (c["from"], c["measured_store"], c["theorems_rerun"], len(c["chain"])) == ("lean_measured_41167ab.json",
-                                                                                   "lean_measured_41167ab.json", 0, 1)
-    assert c["from_key"] == measured["key"] == now["key"] and "carried" not in measured
+    assert (c["from"], c["measured_store"], c["theorems_rerun"], len(c["chain"])) == (
+        "lean_measured_key_0770f12f172c.json", "lean_measured_41167ab.json", 0, 2)
+    assert c["chain"][0]["from"] == "lean_measured_41167ab.json" and not c["claims_changed"] and not c["checks_changed"]
+    assert c["from_key"] == measured["key"] != now["key"] and "carried" not in measured   # the first link: same key
     assert (c["claims_changed"], c["checks_changed"]) == ([], [])
     main, eighth, seventh, sixth, last, prev, fourth, third, mid, run = (
         json.loads((PAPER / f"lean_measured_{c}.json").read_text())
@@ -907,7 +915,7 @@ def test_lean_status_vocabulary():
     assert (out["main: reconstruction specs"], out["main: reconstruction theorems"]) == ("8", "84")
     assert out["main: reconstruction accepted"] == out["main: reconstruction theorems"]
     assert (out["main: reconstruction order claims labelled"], out["main: reconstruction order claims decided"]) == ("69", "70")
-    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_0770f12f172c.json", "fee9d14")
+    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_08664a3c968a.json", "fee9d14")
     assert "main: file commit" not in out          # named after its key: no commit of a branch is printed
     assert (out["main: measured commit"], out["main: carried from"]) == ("41167ab", "41167ab")
     assert out["main: theorems re-run since the measured commit"] == "0"
