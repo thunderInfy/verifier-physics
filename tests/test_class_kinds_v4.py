@@ -323,6 +323,39 @@ def test_barrier_lean_text():
         assert hyp in body, hyp
 
 
+# ---------------------------------------------------------------- the shapes brief (physverify/claimkinds_readme.py)
+
+NEW_KINDS = {"local_max_principle_monotone_class", "tvd_monotone_class_exists",
+             "local_max_principle_monotone_class_exists", "tvd_limiter_class_exists", "ssp_class_preserves_exists",
+             "godunov_order_barrier", "conservation_class"}
+
+
+def test_shapes_cover_the_new_kinds_in_the_reading_vocabulary():
+    import importlib.util
+    from physverify import claimkinds_readme as R
+    s = importlib.util.spec_from_file_location("reading_schema", ROOT / "benchmark/reading_schema.py")
+    S = importlib.util.module_from_spec(s)
+    s.loader.exec_module(S)
+    assert {row[0] for row in R.SHAPES} == NEW_KINDS and NEW_KINDS <= set(KINDS)
+    for kind, scope, q, fam, cp, (prop, pp), tags, direction, _ in R.SHAPES:
+        assert scope in S.SCOPE and q in S.QUANTIFIER["scheme"] and fam in S.FAMILIES and prop in S.PROPERTIES, kind
+        assert direction in S.DIRECTION
+        for k, v in pp.items():
+            allowed = S.PROPERTY_PARAMS[prop][k]
+            assert allowed is None or v in allowed, (kind, k, v)
+        for k, v in cp.items():
+            assert k in S.CLASS_PARAMS_REQUIRED or k in S.CLASS_PARAMS_SYMBOLIC or k in S.CLASS_PARAMS_OPTIONAL, k
+        for t in tags:
+            assert t in S.HYPOTHESIS_TAGS or (t.startswith("premise:") and t[len("premise:"):] in S.PROPERTIES), t
+    text = R.shapes()
+    assert "von Neumann" in text and "not built" in text and "ssp_class_preserves is unchanged" in text
+    # no layer-B row uses a new kind yet: the rows are the leads' to write
+    lb = importlib.util.spec_from_file_location("reading_layer_b_v4", ROOT / "benchmark/reading_layer_b.py")
+    B = importlib.util.module_from_spec(lb)
+    lb.loader.exec_module(B)
+    assert not {row[5] for row in B.ROWS} & NEW_KINDS
+
+
 # ---------------------------------------------------------------- (6) conservation_class
 
 @pytest.mark.parametrize("cfg", [{}, {"stencil": [0, 1]}, {"stencil": [-2, 3]}])
