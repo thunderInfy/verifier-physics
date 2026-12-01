@@ -2951,6 +2951,7 @@ FAULT_ROWS = (
     ("2026-11-30", "The empty-set family", "told: empty set"),
     ("2026-11-30", "`selects_entropy_solution_semidiscrete` takes", "label or assumption line"),
     ("2026-11-30", "Short inputs on which the checker gives no verdict", "no verdict"),
+    ("2026-12-01", "An exception instead of a verdict on an input of the empty-set family", "no verdict"),
 )
 
 

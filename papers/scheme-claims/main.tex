@@ -2497,8 +2497,8 @@ family was seen). By our reading of the other rows, \rn{faults.otherpart} are wr
 headline of other parts of the verifier, fixed before 2026-11-29 and not told in this paper (a Lean statement over
 a domain that could be empty, Lean's total functions letting a junk value through, and a malformed theory whose
 report was not marked malformed), \rn{faults.rest} are faults of a label, an assumption line, a numerical
-study, a printed count or the documentation, and \rn{faults.noverdict} is a family of short inputs on which the
-checker gives no verdict at all (no answer in any time we would wait, or an exception), not a wrong one.\repro{tests/test_paper_numbers.py::test_the_faults_the_paper_counts_are_rows_of_faults_md}
+study, a printed count or the documentation, and \rn{faults.noverdict} are rows on which the
+checker gives no verdict at all (no answer within the sweep's limit of 10 s, or an exception), not a wrong one.\repro{tests/test_paper_numbers.py::test_the_faults_the_paper_counts_are_rows_of_faults_md}
 
 \paragraph{Fault 1: the family and the fixes.} What was checked for ``no reported verdict changes'': of the
 \rn{fault.specs} spec files behind the paper's verdicts, none divides by an identically zero expression
