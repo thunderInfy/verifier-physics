@@ -114,6 +114,11 @@ disagreement.
 7. `von_neumann_stable_under_cfl`: additivity is part of the sentence, so an update with a constant term or a
    limiter fails it, where the checker answers `NOT_APPLICABLE`.
 8. nu = 0 (dt = 0) is in a range that contains it, except for a spec that divides by `lam` (convention 1).
+9. Convention 1 narrows the quantifier wherever the spec divides, also by a state variable (`uR/uR`). The
+   checker on main answers `UNKNOWN` for a claim about all states on such a spec, and reads a denominator in
+   `lam` or a param as an assumption. The sentence makes no such difference, and well-formedness does not see
+   it (the narrowed domain is not empty): a `holds` on such a spec is about the states where the denominator
+   is non-zero.
 
 ## 5. Out of scope
 

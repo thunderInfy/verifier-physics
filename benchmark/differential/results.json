@@ -1,7 +1,7 @@
 {
  "about": "The feasibility run of the differential test (benchmark/differential/run.py --all; never edited by hand). Per case: the checker's verdicts from cases.json, the well-formedness of the claim, the sentence, the outcome of each solver with seconds, peak memory and the exact check of its witness, and the comparison of PREREG.md.",
  "pin": "dbcf669",
- "main": "bc7fd26",
+ "main": "8c5a3dd",
  "limits": {
   "seconds": 60,
   "address_space_gb": 2
@@ -37,16 +37,16 @@
    "solvers": {
     "z3": {
      "outcome": "holds",
-     "seconds": 0.6,
-     "peak_mb": 63,
+     "seconds": 0.67,
+     "peak_mb": 61,
      "witness": null,
      "witness_check": null,
      "note": ""
     },
     "cvc5": {
      "outcome": "holds",
-     "seconds": 0.64,
-     "peak_mb": 45,
+     "seconds": 0.45,
+     "peak_mb": 43,
      "witness": null,
      "witness_check": null,
      "note": ""
@@ -84,16 +84,16 @@
    "solvers": {
     "z3": {
      "outcome": "holds",
-     "seconds": 0.68,
-     "peak_mb": 63,
+     "seconds": 0.74,
+     "peak_mb": 61,
      "witness": null,
      "witness_check": null,
      "note": ""
     },
     "cvc5": {
      "outcome": "holds",
-     "seconds": 0.51,
-     "peak_mb": 45,
+     "seconds": 0.45,
+     "peak_mb": 43,
      "witness": null,
      "witness_check": null,
      "note": ""
@@ -132,7 +132,7 @@
     "z3": {
      "outcome": "fails",
      "seconds": 0.62,
-     "peak_mb": 62,
+     "peak_mb": 61,
      "witness": {
       "nu": "129/128",
       "lam": "129/128",
@@ -145,8 +145,8 @@
     },
     "cvc5": {
      "outcome": "fails",
-     "seconds": 0.69,
-     "peak_mb": 45,
+     "seconds": 0.46,
+     "peak_mb": 43,
      "witness": {
       "nu": "129/128",
       "lam": "129/128",
@@ -191,16 +191,16 @@
    "solvers": {
     "z3": {
      "outcome": "holds",
-     "seconds": 0.6,
-     "peak_mb": 63,
+     "seconds": 0.56,
+     "peak_mb": 61,
      "witness": null,
      "witness_check": null,
      "note": ""
     },
     "cvc5": {
      "outcome": "holds",
-     "seconds": 0.58,
-     "peak_mb": 45,
+     "seconds": 0.59,
+     "peak_mb": 43,
      "witness": null,
      "witness_check": null,
      "note": ""
@@ -244,16 +244,16 @@
    "solvers": {
     "z3": {
      "outcome": "holds",
-     "seconds": 0.58,
-     "peak_mb": 62,
+     "seconds": 0.6,
+     "peak_mb": 60,
      "witness": null,
      "witness_check": null,
      "note": ""
     },
     "cvc5": {
      "outcome": "holds",
-     "seconds": 0.63,
-     "peak_mb": 46,
+     "seconds": 0.62,
+     "peak_mb": 44,
      "witness": null,
      "witness_check": null,
      "note": ""
@@ -297,16 +297,16 @@
    "solvers": {
     "z3": {
      "outcome": "holds",
-     "seconds": 0.61,
-     "peak_mb": 62,
+     "seconds": 0.57,
+     "peak_mb": 60,
      "witness": null,
      "witness_check": null,
      "note": ""
     },
     "cvc5": {
      "outcome": "holds",
-     "seconds": 0.69,
-     "peak_mb": 46,
+     "seconds": 0.72,
+     "peak_mb": 43,
      "witness": null,
      "witness_check": null,
      "note": ""
@@ -350,8 +350,8 @@
    "solvers": {
     "z3": {
      "outcome": "fails",
-     "seconds": 0.59,
-     "peak_mb": 62,
+     "seconds": 0.57,
+     "peak_mb": 60,
      "witness": {
       "nu": "129/128",
       "lam": "129/128",
@@ -370,8 +370,8 @@
     },
     "cvc5": {
      "outcome": "fails",
-     "seconds": 0.48,
-     "peak_mb": 46,
+     "seconds": 0.47,
+     "peak_mb": 43,
      "witness": {
       "nu": "129/128",
       "lam": "129/128",
@@ -425,8 +425,8 @@
    "solvers": {
     "z3": {
      "outcome": "fails",
-     "seconds": 0.57,
-     "peak_mb": 61,
+     "seconds": 0.53,
+     "peak_mb": 60,
      "witness": {
       "nu": "-1/2",
       "lam": "-1/2",
@@ -443,8 +443,8 @@
     },
     "cvc5": {
      "outcome": "fails",
-     "seconds": 0.48,
-     "peak_mb": 45,
+     "seconds": 0.47,
+     "peak_mb": 43,
      "witness": {
       "nu": "-1/4",
       "lam": "-1/4",
@@ -492,16 +492,16 @@
    "solvers": {
     "z3": {
      "outcome": "holds",
-     "seconds": 0.67,
-     "peak_mb": 61,
+     "seconds": 0.55,
+     "peak_mb": 60,
      "witness": null,
      "witness_check": null,
      "note": ""
     },
     "cvc5": {
      "outcome": "holds",
-     "seconds": 0.81,
-     "peak_mb": 46,
+     "seconds": 0.62,
+     "peak_mb": 44,
      "witness": null,
      "witness_check": null,
      "note": ""
@@ -539,16 +539,16 @@
    "solvers": {
     "z3": {
      "outcome": "holds",
-     "seconds": 0.72,
-     "peak_mb": 62,
+     "seconds": 0.56,
+     "peak_mb": 60,
      "witness": null,
      "witness_check": null,
      "note": ""
     },
     "cvc5": {
      "outcome": "holds",
-     "seconds": 0.65,
-     "peak_mb": 46,
+     "seconds": 0.62,
+     "peak_mb": 44,
      "witness": null,
      "witness_check": null,
      "note": ""
@@ -586,8 +586,8 @@
    "solvers": {
     "z3": {
      "outcome": "fails",
-     "seconds": 0.6,
-     "peak_mb": 62,
+     "seconds": 0.64,
+     "peak_mb": 60,
      "witness": {
       "lam": "129/128",
       "t": "0",
@@ -600,8 +600,8 @@
     },
     "cvc5": {
      "outcome": "fails",
-     "seconds": 0.52,
-     "peak_mb": 46,
+     "seconds": 0.55,
+     "peak_mb": 43,
      "witness": {
       "lam": "129/128",
       "t": "129/64",
@@ -649,15 +649,15 @@
     "z3": {
      "outcome": "holds",
      "seconds": 0.57,
-     "peak_mb": 63,
+     "peak_mb": 61,
      "witness": null,
      "witness_check": null,
      "note": ""
     },
     "cvc5": {
      "outcome": "holds",
-     "seconds": 0.62,
-     "peak_mb": 45,
+     "seconds": 0.42,
+     "peak_mb": 43,
      "witness": null,
      "witness_check": null,
      "note": ""
@@ -698,16 +698,16 @@
    "solvers": {
     "z3": {
      "outcome": "holds",
-     "seconds": 0.75,
-     "peak_mb": 63,
+     "seconds": 0.45,
+     "peak_mb": 61,
      "witness": null,
      "witness_check": null,
      "note": ""
     },
     "cvc5": {
      "outcome": "holds",
-     "seconds": 0.91,
-     "peak_mb": 46,
+     "seconds": 0.89,
+     "peak_mb": 44,
      "witness": null,
      "witness_check": null,
      "note": ""
@@ -748,8 +748,8 @@
    "solvers": {
     "z3": {
      "outcome": "fails",
-     "seconds": 0.49,
-     "peak_mb": 63,
+     "seconds": 0.56,
+     "peak_mb": 61,
      "witness": {
       "nu": "129/128",
       "lam": "129/128",
@@ -765,8 +765,8 @@
     },
     "cvc5": {
      "outcome": "fails",
-     "seconds": 0.51,
-     "peak_mb": 46,
+     "seconds": 0.67,
+     "peak_mb": 44,
      "witness": {
       "nu": "129/128",
       "lam": "129/128",
@@ -817,19 +817,19 @@
    "solvers": {
     "z3": {
      "outcome": "holds",
-     "seconds": 0.82,
-     "peak_mb": 63,
+     "seconds": 0.86,
+     "peak_mb": 61,
      "witness": null,
      "witness_check": null,
      "note": ""
     },
     "cvc5": {
-     "outcome": "timeout",
-     "seconds": 60.02,
-     "peak_mb": 49,
+     "outcome": "holds",
+     "seconds": 53.54,
+     "peak_mb": 48,
      "witness": null,
      "witness_check": null,
-     "note": "killed after 60 s"
+     "note": ""
     }
    },
    "outcome": "holds",
@@ -870,16 +870,16 @@
    "solvers": {
     "z3": {
      "outcome": "timeout",
-     "seconds": 60.04,
-     "peak_mb": 72,
+     "seconds": 60.06,
+     "peak_mb": 70,
      "witness": null,
      "witness_check": null,
      "note": "killed after 60 s"
     },
     "cvc5": {
      "outcome": "timeout",
-     "seconds": 60.03,
-     "peak_mb": 49,
+     "seconds": 60.06,
+     "peak_mb": 46,
      "witness": null,
      "witness_check": null,
      "note": "killed after 60 s"
@@ -924,15 +924,15 @@
     "z3": {
      "outcome": "timeout",
      "seconds": 60.03,
-     "peak_mb": 71,
+     "peak_mb": 70,
      "witness": null,
      "witness_check": null,
      "note": "killed after 60 s"
     },
     "cvc5": {
      "outcome": "timeout",
-     "seconds": 60.02,
-     "peak_mb": 48,
+     "seconds": 60.03,
+     "peak_mb": 46,
      "witness": null,
      "witness_check": null,
      "note": "killed after 60 s"
@@ -977,15 +977,15 @@
     "z3": {
      "outcome": "timeout",
      "seconds": 60.03,
-     "peak_mb": 71,
+     "peak_mb": 69,
      "witness": null,
      "witness_check": null,
      "note": "killed after 60 s"
     },
     "cvc5": {
      "outcome": "timeout",
-     "seconds": 60.03,
-     "peak_mb": 48,
+     "seconds": 60.02,
+     "peak_mb": 46,
      "witness": null,
      "witness_check": null,
      "note": "killed after 60 s"
@@ -1027,16 +1027,16 @@
    "solvers": {
     "z3": {
      "outcome": "holds",
-     "seconds": 0.96,
-     "peak_mb": 63,
+     "seconds": 0.69,
+     "peak_mb": 61,
      "witness": null,
      "witness_check": null,
      "note": ""
     },
     "cvc5": {
      "outcome": "timeout",
-     "seconds": 60.03,
-     "peak_mb": 50,
+     "seconds": 60.02,
+     "peak_mb": 48,
      "witness": null,
      "witness_check": null,
      "note": "killed after 60 s"
@@ -1078,16 +1078,16 @@
    "solvers": {
     "z3": {
      "outcome": "holds",
-     "seconds": 0.97,
-     "peak_mb": 63,
+     "seconds": 0.78,
+     "peak_mb": 61,
      "witness": null,
      "witness_check": null,
      "note": ""
     },
     "cvc5": {
      "outcome": "holds",
-     "seconds": 59.93,
-     "peak_mb": 50,
+     "seconds": 50.09,
+     "peak_mb": 48,
      "witness": null,
      "witness_check": null,
      "note": ""
@@ -1129,8 +1129,8 @@
    "solvers": {
     "z3": {
      "outcome": "fails",
-     "seconds": 0.98,
-     "peak_mb": 63,
+     "seconds": 0.83,
+     "peak_mb": 61,
      "witness": {
       "nu": "129/128",
       "lam": "129/128",
@@ -1145,8 +1145,8 @@
     },
     "cvc5": {
      "outcome": "fails",
-     "seconds": 6.95,
-     "peak_mb": 49,
+     "seconds": 5.45,
+     "peak_mb": 46,
      "witness": {
       "nu": "129/128",
       "lam": "129/128",
@@ -1198,8 +1198,8 @@
    "solvers": {
     "z3": {
      "outcome": "fails",
-     "seconds": 55.39,
-     "peak_mb": 67,
+     "seconds": 54.44,
+     "peak_mb": 65,
      "witness": {
       "nu": "1/4",
       "lam": "1/4",
@@ -1215,8 +1215,8 @@
     },
     "cvc5": {
      "outcome": "fails",
-     "seconds": 0.89,
-     "peak_mb": 46,
+     "seconds": 0.77,
+     "peak_mb": 44,
      "witness": {
       "nu": "1/4",
       "lam": "1/4",
@@ -1261,16 +1261,16 @@
    "solvers": {
     "z3": {
      "outcome": "holds",
-     "seconds": 0.81,
-     "peak_mb": 61,
+     "seconds": 0.61,
+     "peak_mb": 60,
      "witness": null,
      "witness_check": null,
      "note": ""
     },
     "cvc5": {
      "outcome": "holds",
-     "seconds": 0.54,
-     "peak_mb": 44,
+     "seconds": 0.48,
+     "peak_mb": 42,
      "witness": null,
      "witness_check": null,
      "note": ""
@@ -1306,8 +1306,8 @@
    "solvers": {
     "z3": {
      "outcome": "fails",
-     "seconds": 0.83,
-     "peak_mb": 61,
+     "seconds": 0.59,
+     "peak_mb": 60,
      "witness": {
       "nu": "-2",
       "lam": "-2",
@@ -1318,8 +1318,8 @@
     },
     "cvc5": {
      "outcome": "fails",
-     "seconds": 0.65,
-     "peak_mb": 45,
+     "seconds": 0.36,
+     "peak_mb": 43,
      "witness": {
       "nu": "1/2",
       "lam": "1/2",
@@ -1358,16 +1358,16 @@
    "solvers": {
     "z3": {
      "outcome": "holds",
-     "seconds": 0.68,
-     "peak_mb": 58,
+     "seconds": 0.64,
+     "peak_mb": 57,
      "witness": null,
      "witness_check": null,
      "note": ""
     },
     "cvc5": {
      "outcome": "holds",
-     "seconds": 0.56,
-     "peak_mb": 45,
+     "seconds": 0.45,
+     "peak_mb": 42,
      "witness": null,
      "witness_check": null,
      "note": ""
@@ -1405,16 +1405,16 @@
    "solvers": {
     "z3": {
      "outcome": "holds",
-     "seconds": 0.82,
-     "peak_mb": 63,
+     "seconds": 0.6,
+     "peak_mb": 61,
      "witness": null,
      "witness_check": null,
      "note": ""
     },
     "cvc5": {
      "outcome": "holds",
-     "seconds": 1.65,
-     "peak_mb": 46,
+     "seconds": 1.22,
+     "peak_mb": 44,
      "witness": null,
      "witness_check": null,
      "note": ""
@@ -1452,16 +1452,16 @@
    "solvers": {
     "z3": {
      "outcome": "holds",
-     "seconds": 0.78,
-     "peak_mb": 63,
+     "seconds": 0.62,
+     "peak_mb": 61,
      "witness": null,
      "witness_check": null,
      "note": ""
     },
     "cvc5": {
      "outcome": "holds",
-     "seconds": 1.75,
-     "peak_mb": 47,
+     "seconds": 1.34,
+     "peak_mb": 45,
      "witness": null,
      "witness_check": null,
      "note": ""
@@ -1499,8 +1499,8 @@
    "solvers": {
     "z3": {
      "outcome": "fails",
-     "seconds": 0.74,
-     "peak_mb": 63,
+     "seconds": 0.65,
+     "peak_mb": 61,
      "witness": {
       "lam": "8209/8192",
       "t": "1",
@@ -1513,8 +1513,8 @@
     },
     "cvc5": {
      "outcome": "fails",
-     "seconds": 0.67,
-     "peak_mb": 46,
+     "seconds": 0.6,
+     "peak_mb": 44,
      "witness": {
       "lam": "517/512",
       "t": "1",
@@ -1558,8 +1558,8 @@
    "solvers": {
     "z3": {
      "outcome": "timeout",
-     "seconds": 60.04,
-     "peak_mb": 96,
+     "seconds": 60.03,
+     "peak_mb": 93,
      "witness": null,
      "witness_check": null,
      "note": "killed after 60 s"
@@ -1567,7 +1567,7 @@
     "cvc5": {
      "outcome": "timeout",
      "seconds": 60.03,
-     "peak_mb": 59,
+     "peak_mb": 57,
      "witness": null,
      "witness_check": null,
      "note": "killed after 60 s"
@@ -1605,16 +1605,16 @@
    "solvers": {
     "z3": {
      "outcome": "timeout",
-     "seconds": 60.04,
-     "peak_mb": 76,
+     "seconds": 60.1,
+     "peak_mb": 67,
      "witness": null,
      "witness_check": null,
      "note": "killed after 60 s"
     },
     "cvc5": {
      "outcome": "timeout",
-     "seconds": 60.03,
-     "peak_mb": 59,
+     "seconds": 60.06,
+     "peak_mb": 55,
      "witness": null,
      "witness_check": null,
      "note": "killed after 60 s"
@@ -1651,16 +1651,16 @@
    "solvers": {
     "z3": {
      "outcome": "holds",
-     "seconds": 0.73,
-     "peak_mb": 63,
+     "seconds": 0.61,
+     "peak_mb": 58,
      "witness": null,
      "witness_check": null,
      "note": ""
     },
     "cvc5": {
      "outcome": "holds",
-     "seconds": 1.07,
-     "peak_mb": 47,
+     "seconds": 1.0,
+     "peak_mb": 43,
      "witness": null,
      "witness_check": null,
      "note": ""
@@ -1697,8 +1697,8 @@
    "solvers": {
     "z3": {
      "outcome": "fails",
-     "seconds": 0.67,
-     "peak_mb": 61,
+     "seconds": 0.61,
+     "peak_mb": 57,
      "witness": {
       "lam": "1",
       "w": "0",
@@ -1710,8 +1710,8 @@
     },
     "cvc5": {
      "outcome": "fails",
-     "seconds": 0.55,
-     "peak_mb": 45,
+     "seconds": 0.45,
+     "peak_mb": 42,
      "witness": {
       "lam": "1/2",
       "w": "0",
@@ -1753,16 +1753,16 @@
    "solvers": {
     "z3": {
      "outcome": "holds",
-     "seconds": 0.7,
-     "peak_mb": 63,
+     "seconds": 0.61,
+     "peak_mb": 58,
      "witness": null,
      "witness_check": null,
      "note": ""
     },
     "cvc5": {
      "outcome": "holds",
-     "seconds": 0.64,
-     "peak_mb": 45,
+     "seconds": 0.57,
+     "peak_mb": 42,
      "witness": null,
      "witness_check": null,
      "note": ""
@@ -1794,16 +1794,16 @@
    "solvers": {
     "z3": {
      "outcome": "holds",
-     "seconds": 0.65,
-     "peak_mb": 61,
+     "seconds": 0.61,
+     "peak_mb": 57,
      "witness": null,
      "witness_check": null,
      "note": ""
     },
     "cvc5": {
      "outcome": "holds",
-     "seconds": 0.49,
-     "peak_mb": 45,
+     "seconds": 0.45,
+     "peak_mb": 41,
      "witness": null,
      "witness_check": null,
      "note": ""
@@ -1838,16 +1838,16 @@
    "solvers": {
     "z3": {
      "outcome": "holds",
-     "seconds": 0.74,
-     "peak_mb": 62,
+     "seconds": 0.78,
+     "peak_mb": 57,
      "witness": null,
      "witness_check": null,
      "note": ""
     },
     "cvc5": {
      "outcome": "holds",
-     "seconds": 0.62,
-     "peak_mb": 45,
+     "seconds": 0.61,
+     "peak_mb": 42,
      "witness": null,
      "witness_check": null,
      "note": ""
@@ -1879,16 +1879,16 @@
    "solvers": {
     "z3": {
      "outcome": "holds",
-     "seconds": 0.73,
-     "peak_mb": 62,
+     "seconds": 0.62,
+     "peak_mb": 57,
      "witness": null,
      "witness_check": null,
      "note": ""
     },
     "cvc5": {
      "outcome": "holds",
-     "seconds": 0.67,
-     "peak_mb": 45,
+     "seconds": 0.45,
+     "peak_mb": 42,
      "witness": null,
      "witness_check": null,
      "note": ""
@@ -1920,16 +1920,16 @@
    "solvers": {
     "z3": {
      "outcome": "holds",
-     "seconds": 0.73,
-     "peak_mb": 63,
+     "seconds": 0.64,
+     "peak_mb": 57,
      "witness": null,
      "witness_check": null,
      "note": ""
     },
     "cvc5": {
      "outcome": "holds",
-     "seconds": 0.52,
-     "peak_mb": 45,
+     "seconds": 0.46,
+     "peak_mb": 42,
      "witness": null,
      "witness_check": null,
      "note": ""
@@ -1961,16 +1961,16 @@
    "solvers": {
     "z3": {
      "outcome": "holds",
-     "seconds": 0.73,
-     "peak_mb": 62,
+     "seconds": 0.7,
+     "peak_mb": 58,
      "witness": null,
      "witness_check": null,
      "note": ""
     },
     "cvc5": {
      "outcome": "holds",
-     "seconds": 0.52,
-     "peak_mb": 45,
+     "seconds": 0.53,
+     "peak_mb": 42,
      "witness": null,
      "witness_check": null,
      "note": ""
@@ -2002,8 +2002,8 @@
    "solvers": {
     "z3": {
      "outcome": "fails",
-     "seconds": 0.78,
-     "peak_mb": 62,
+     "seconds": 0.52,
+     "peak_mb": 58,
      "witness": {
       "lam": "0",
       "m": "0",
@@ -2016,8 +2016,8 @@
     },
     "cvc5": {
      "outcome": "fails",
-     "seconds": 0.58,
-     "peak_mb": 45,
+     "seconds": 0.48,
+     "peak_mb": 42,
      "witness": {
       "lam": "0",
       "m": "1/2",
@@ -2061,16 +2061,16 @@
    "solvers": {
     "z3": {
      "outcome": "holds",
-     "seconds": 0.91,
-     "peak_mb": 62,
+     "seconds": 0.61,
+     "peak_mb": 57,
      "witness": null,
      "witness_check": null,
      "note": ""
     },
     "cvc5": {
      "outcome": "holds",
-     "seconds": 0.67,
-     "peak_mb": 45,
+     "seconds": 0.94,
+     "peak_mb": 42,
      "witness": null,
      "witness_check": null,
      "note": ""
@@ -2108,8 +2108,8 @@
    "solvers": {
     "z3": {
      "outcome": "fails",
-     "seconds": 0.69,
-     "peak_mb": 63,
+     "seconds": 1.12,
+     "peak_mb": 58,
      "witness": {
       "lam": "129/128",
       "m": "0",
@@ -2122,8 +2122,8 @@
     },
     "cvc5": {
      "outcome": "fails",
-     "seconds": 0.6,
-     "peak_mb": 45,
+     "seconds": 0.87,
+     "peak_mb": 43,
      "witness": {
       "lam": "201/200",
       "m": "0",
@@ -2166,16 +2166,16 @@
    "solvers": {
     "z3": {
      "outcome": "holds",
-     "seconds": 0.83,
-     "peak_mb": 62,
+     "seconds": 0.72,
+     "peak_mb": 57,
      "witness": null,
      "witness_check": null,
      "note": ""
     },
     "cvc5": {
      "outcome": "holds",
-     "seconds": 0.68,
-     "peak_mb": 45,
+     "seconds": 0.49,
+     "peak_mb": 42,
      "witness": null,
      "witness_check": null,
      "note": ""
@@ -2209,16 +2209,16 @@
    "solvers": {
     "z3": {
      "outcome": "holds",
-     "seconds": 0.75,
-     "peak_mb": 58,
+     "seconds": 0.55,
+     "peak_mb": 54,
      "witness": null,
      "witness_check": null,
      "note": ""
     },
     "cvc5": {
      "outcome": "holds",
-     "seconds": 0.57,
-     "peak_mb": 45,
+     "seconds": 0.44,
+     "peak_mb": 41,
      "witness": null,
      "witness_check": null,
      "note": ""
@@ -2261,15 +2261,15 @@
     "z3": {
      "outcome": "timeout",
      "seconds": 60.03,
-     "peak_mb": 71,
+     "peak_mb": 67,
      "witness": null,
      "witness_check": null,
      "note": "killed after 60 s"
     },
     "cvc5": {
      "outcome": "timeout",
-     "seconds": 60.03,
-     "peak_mb": 60,
+     "seconds": 60.02,
+     "peak_mb": 57,
      "witness": null,
      "witness_check": null,
      "note": "killed after 60 s"
@@ -2296,13 +2296,13 @@
    },
    "cvc5": {
     "fails": 12,
-    "holds": 24,
-    "timeout": 8
+    "holds": 25,
+    "timeout": 7
    }
   },
   "seconds": {
-   "z3": 442.3,
-   "cvc5": 570.7
+   "z3": 438.5,
+   "cvc5": 550.3
   },
   "well_formed": {
    "no": 7,
@@ -2322,7 +2322,6 @@
    }
   },
   "decided_by_one_solver_only": [
-   "max-principle-minmod-sharp",
    "tvd-harten-minmod-below"
   ]
  }
