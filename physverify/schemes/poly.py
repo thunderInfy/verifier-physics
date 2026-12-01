@@ -173,10 +173,26 @@ def _mono_mul(m1: tuple, m2: tuple) -> Poly:
     out: Poly = {(): Fraction(1)}
     for a, k in pairs.items():
         if a[0] == "s" and k >= 2:  # sqrt(p)^k = sqrt(p)^(k mod 2) * p^(k div 2)
-            out = mul(out, power(dict(a[1]), k // 2))
+            out = mul(out, _atom_power(a, k // 2))
             pairs[a] = k % 2
     rest = {_mono(pairs): Fraction(1)}
     return rest if out == {(): Fraction(1)} else mul(out, rest)
+
+
+def _atom_power(a, n: int) -> Poly:
+    """power(p, n) for the radicand p of the square-root atom a, kept on the atom (a._pw) when a is an _Atom:
+    the rewrite sqrt(p)^2 = p meets the same atom again and again under nested limiters. Exact: the value
+    depends on the atom's value and n alone, and nothing mutates a Poly it is given (mul, add and scale build
+    new dicts), so the stored dict is never changed by its users."""
+    if not isinstance(a, _Atom):
+        return power(dict(a[1]), n)
+    try:
+        got = a._pw
+    except AttributeError:
+        got = a._pw = {}
+    if n not in got:
+        got[n] = power(dict(a[1]), n)
+    return got[n]
 
 
 def _add_into(out: Poly, q: Poly, sign: int = 1) -> None:
@@ -243,18 +259,59 @@ def sqrt(p: Poly, nonneg: bool = False) -> Poly:
     return {((_atom(tuple(sorted(p.items(), key=_key))), 1),): Fraction(1)}
 
 
+# The normal form without a sqrt hook, kept across calls. The checks of one scheme normalise the same update
+# several times (conservation, linear_coefficients, monotonicity: each builds it afresh), and with nested
+# limiters one normalisation is seconds. _SHARED is an `expr.intern` table kept across calls, so equal trees
+# get the same shared node whatever call they come from; _DEFAULT maps (id of a shared node, positive) to
+# (node, its normal form). Exact: without a hook the normal form of a node is a function of the node's value
+# and `positive` alone (the same code on the same value; the atoms are equal values whether or not _ATOMS
+# was cleared in between), and a stored node is kept alive, so its id is never reused while the entry is
+# there. With a hook the result depends on the hook (the sign cells' assignment), so nothing is kept across
+# calls. Both are cleared together, before a call and never during one, when _DEFAULT grows past _ATOMS_MAX
+# entries or the intern table (or its map of the input nodes seen, under the key None) past 4 * _ATOMS_MAX:
+# only time is lost, never a value. No expression is hashed: the table's keys are kinds, ids, names, numbers.
+_SHARED: dict = {}
+_DEFAULT: dict = {}
+
+
 def from_expr(e: E, sqrt_hook=None, positive=(), _memo: dict | None = None) -> Poly:
     """Normal form of e. `sqrt_hook(e, rec)`, if given, replaces the default handling of every
     sqrt node (rec normalises a subexpression with the same hook). `positive`: variables known to
     be > 0 on the caller's domain (see the module docstring); they only widen which sqrt arguments
-    are accepted. Equal subtrees are normalised once per call (the result is the same)."""
+    are accepted. Equal subtrees are normalised once per call (the result is the same); without a hook,
+    once across calls too (_DEFAULT). The caller gets its own copy of the dict."""
     if _memo is None:
-        e, _memo = intern(e), {}
+        if sqrt_hook is not None:
+            e, _memo = intern(e), {}
+        else:
+            if (len(_DEFAULT) >= _ATOMS_MAX or len(_SHARED) >= 4 * _ATOMS_MAX
+                    or len(_SHARED.get(None, ())) >= 4 * _ATOMS_MAX):
+                _DEFAULT.clear()
+                _SHARED.clear()
+            e, _memo = intern(e, _SHARED), _DefaultMemo(tuple(sorted(positive)))
+        return dict(from_expr(e, sqrt_hook, positive, _memo))
     if id(e) in _memo:
         return _memo[id(e)][1]
     out = _from_expr(e, sqrt_hook, positive, _memo)
     _memo[id(e)] = (e, out)
     return out
+
+
+class _DefaultMemo:
+    """The memo of a call without a hook: a view of _DEFAULT for one value of `positive`."""
+    __slots__ = ("positive",)
+
+    def __init__(self, positive: tuple):
+        self.positive = positive
+
+    def __contains__(self, i) -> bool:
+        return (i, self.positive) in _DEFAULT
+
+    def __getitem__(self, i):
+        return _DEFAULT[i, self.positive]
+
+    def __setitem__(self, i, value) -> None:
+        _DEFAULT[i, self.positive] = value
 
 
 def _from_expr(e: E, sqrt_hook, positive, _memo) -> Poly:
