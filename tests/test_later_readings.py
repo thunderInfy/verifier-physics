@@ -58,13 +58,37 @@ def _keys(value) -> set:
     return set()
 
 
+FOLLOW_UP_HASH = re.compile(r"`([^`\s]+)` \(sha256 `([0-9a-f]{64})`\)")
+
+
 def _recorded() -> list:
-    block = PREREG.read_text().split("<!-- later-readings-hashes:begin -->", 1)[1]
+    """The list of (c), each hash superseded by the last "`path` (sha256 `...`)" of the follow-up lines that names
+    its file: the rule of the runner (benchmark/run_later.py, `recorded_hashes`). The list itself is never edited."""
+    text = PREREG.read_text()
+    block = text.split("<!-- later-readings-hashes:begin -->", 1)[1]
     block = block.split("<!-- later-readings-hashes:end -->", 1)[0]
     lines = [ln for ln in block.splitlines() if ln.strip()]
     matches = [LINE.match(ln) for ln in lines]
     assert lines and all(matches), "every line of the list is '- reader|ours `path` `sha256`'"
-    return [m.groups() for m in matches]
+    followup = text.split("<!-- later-readings-followup:begin -->", 1)[1].split("<!-- later-readings-followup:end -->", 1)[0]
+    later = dict(FOLLOW_UP_HASH.findall(" ".join(followup.split())))
+    return [(who, path, later.get(path, sha)) for who, path, sha in (m.groups() for m in matches)]
+
+
+def test_the_list_of_c_is_read_as_the_runner_reads_it():
+    """Same hashes as `run_later.recorded_hashes` for every file of the list, and a follow-up line supersedes no
+    file a reader is given (those are frozen outright)."""
+    spec = importlib.util.spec_from_file_location("run_later_hashes", BENCH / "run_later.py")
+    R = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = R
+    spec.loader.exec_module(R)
+    rec = R.recorded_hashes(ROOT, {"hashes_in": str(PREREG.relative_to(ROOT))})
+    ours = _recorded()
+    assert all(rec[path] == sha for _, path, sha in ours)
+    text = PREREG.read_text()
+    block = text.split("<!-- later-readings-hashes:begin -->", 1)[1].split("<!-- later-readings-hashes:end -->", 1)[0]
+    original = {m.group(2): m.group(3) for m in map(LINE.match, block.splitlines()) if m}
+    assert all(sha == original[path] for who, path, sha in ours if who == "reader")
 
 
 def _sha(path: Path) -> str:

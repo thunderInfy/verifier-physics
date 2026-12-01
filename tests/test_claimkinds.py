@@ -6,6 +6,8 @@ import json
 import re
 from pathlib import Path
 
+import pytest
+
 from physverify import claimkinds, conserved, derivation, obligations, reconstruction, variational
 from physverify.claimkinds import KINDS, LAYERS
 from physverify.schemes import bench as scheme_bench, claims as scheme_claims
@@ -230,51 +232,56 @@ def test_write_is_clean_and_idempotent(tmp_path, monkeypatch):
     assert copy.read_text() == f"head\n{claimkinds.BEGIN}\n{claimkinds.table()}\n{claimkinds.END}\ntail\n"
 
 
-# physverify/claimkinds.py at the commit round 2 of the reading-policy measurement was scored at, and after the one
-# edit declared in section 10 of benchmark/READING_POLICY_PREREG.md (2026-11-30)
+# physverify/claimkinds.py at the commit round 2 of the reading-policy measurement was scored at, after the one
+# edit declared in section 10 of benchmark/READING_POLICY_PREREG.md (2026-11-30), and after the seven class kinds
+# declared in the follow-up line of section 11 dated 2026-12-01
 SHA256_AS_SCORED = "51fc7fd6fe2b332b7f38e18332495628615b912ce3d8faee6c5a3e96ee0a2cf4"
-SHA256_AMENDED = "4061f09215e06ad36f1b464b83c6c017b879323290c76e41bf5cbc8b26934090"
-OLD_SENTENCE = ("Kinds with a Lean meaning theorem have a proven semantics; the rest have a gloss only (a reading a "
-                "person chose, checked by review).")
-NEW_SENTENCE = ("Kinds with a Lean meaning theorem have a proven semantics; the rest have a gloss only: a sentence we "
-                "wrote in the registry (by an automated session); nothing checks it against the code and no "
-                "specialist reviewed it.")
+SHA256_SECTION_10 = "4061f09215e06ad36f1b464b83c6c017b879323290c76e41bf5cbc8b26934090"
+SHA256_AMENDED = "1fa4b8ce89d5923326f7d277f426f80cde979fa4140917ce647e3bb68bcc1c9e"
+SECTION_10_COMMIT = "e88fe9c"          # the commit on main that made the edit of section 10
+ADDED = ("local_max_principle_monotone_class", "tvd_monotone_class_exists", "local_max_principle_monotone_class_exists",
+         "tvd_limiter_class_exists", "ssp_class_preserves_exists", "godunov_order_barrier", "conservation_class")
 
 
-def test_the_amended_registry_is_the_scored_one_but_for_the_declared_edit(scored_tree):
-    """What section 10 of the prereg states about its edit of physverify/claimkinds.py, checked against the file
-    of the scored commit (the `scored_tree` export; skips without the history): the registry (`LAYERS`, `KINDS`,
-    `require`: every line from the imports to the markers) is byte-identical, so no gloss, quantifier, layer,
-    parameter or meaning theorem of any kind changed; the generated table differs in its first line only, by the
-    one sentence; and the section gives both hashes and both sentences.
+def test_the_amended_registry_adds_the_declared_kinds_and_changes_nothing_else(tmp_path):
+    """What the follow-up line of section 11 dated 2026-12-01 states about its edit of physverify/claimkinds.py,
+    checked against the file as section 10 left it (read from the git history; skips without it): the seven kinds
+    are added; every other kind is the same entry, in the same order; every line of the file outside the added
+    entries is kept; the generated table gains the seven rows and changes no other; the line gives both hashes and
+    every added kind.
 
-    This test describes ONE amendment. The next declared edit of the registry (a new kind, say) replaces it by a
-    test of that amendment."""
+    This test describes ONE amendment. The next declared edit of the registry replaces it by a test of that one."""
     import hashlib
     import importlib.util
-    old_path, new_path = scored_tree / "physverify" / "claimkinds.py", ROOT / "physverify" / "claimkinds.py"
-    assert hashlib.sha256(old_path.read_bytes()).hexdigest() == SHA256_AS_SCORED
+    import subprocess
+    got = subprocess.run(["git", "-C", str(ROOT), "show", f"{SECTION_10_COMMIT}:physverify/claimkinds.py"],
+                         capture_output=True)
+    if got.returncode:
+        pytest.skip(f"commit {SECTION_10_COMMIT} is not in this clone: the registry before the edit cannot be read")
+    old_path, new_path = tmp_path / "claimkinds_section10.py", ROOT / "physverify" / "claimkinds.py"
+    old_path.write_bytes(got.stdout)
+    assert hashlib.sha256(old_path.read_bytes()).hexdigest() == SHA256_SECTION_10
     assert hashlib.sha256(new_path.read_bytes()).hexdigest() == SHA256_AMENDED
-
-    def registry(text):
-        body = text.split("from __future__ import annotations\n", 1)[1].split("\nBEGIN, END = ", 1)[0]
-        assert "KINDS: dict[str, dict] = {" in body and "def require(" in body and "LAYERS = (" in body
-        return body
-    assert registry(old_path.read_text()) == registry(new_path.read_text())
-    spec = importlib.util.spec_from_file_location("claimkinds_as_scored", old_path)
+    spec = importlib.util.spec_from_file_location("claimkinds_section10", old_path)
     old = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(old)
-    assert old.KINDS == KINDS and list(old.KINDS) == list(KINDS) and old.LAYERS == LAYERS
-    assert (old.BEGIN, old.END) == (claimkinds.BEGIN, claimkinds.END)
-    was, now = old.table().split("\n"), claimkinds.table().split("\n")
-    assert was[1:] == now[1:]
-    assert was[0].startswith(OLD_SENTENCE + " ") and now[0].startswith(NEW_SENTENCE + " ")
-    assert was[0].removeprefix(OLD_SENTENCE) == now[0].removeprefix(NEW_SENTENCE)
-    # the lines of the file that differ: 2 of the module docstring, 1 path, the docstring and the sentence of
-    # table() (2 lines become 3), 2 uses of the path in main()
+    assert set(KINDS) - set(old.KINDS) == set(ADDED) and set(old.KINDS) <= set(KINDS)
+    assert [k for k in KINDS if k not in ADDED] == list(old.KINDS)
+    assert all(KINDS[k] == old.KINDS[k] for k in old.KINDS) and old.LAYERS == LAYERS
+    # only lines are added: the old file is the new one with the added lines taken out, in order
     a, b = old_path.read_text().split("\n"), new_path.read_text().split("\n")
-    assert (len([x for x in a if x not in b]), len([x for x in b if x not in a])) == (8, 9)
-    section = (ROOT / "benchmark" / "READING_POLICY_PREREG.md").read_text().split("\n## 10. Amendment of 2026-11-30", 1)[1]
-    flat = " ".join(section.replace("\n> ", "\n").split())
-    for phrase in (OLD_SENTENCE, NEW_SENTENCE, f"`{SHA256_AS_SCORED}`", f"`{SHA256_AMENDED}`"):
-        assert phrase in flat, phrase
+    it = iter(b)
+    assert all(any(x == y for y in it) for x in a)
+    was, now = old.table().split("\n"), claimkinds.table().split("\n")
+    assert [r for r in now if not any(f"| `{k}` |" in r for k in ADDED)] == was and len(now) == len(was) + len(ADDED)
+    prereg = (ROOT / "benchmark" / "READING_POLICY_PREREG.md").read_text()
+    line = prereg.split("<!-- later-readings-followup:begin -->", 1)[1].split("<!-- later-readings-followup:end -->")[0]
+    line = line.split("\n- 2026-12-01, before any reader of v4 was started", 1)[1]
+    for phrase in (f"`{SHA256_SECTION_10}`", f"`{SHA256_AMENDED}`", *[f"`{k}`" for k in ADDED]):
+        assert phrase in line, phrase
+
+
+def test_the_registry_as_scored_still_has_its_recorded_hash(scored_tree):
+    """Section 9.8 and 10 record the registry of the scored commit by this hash; it does not move."""
+    import hashlib
+    assert hashlib.sha256((scored_tree / "physverify" / "claimkinds.py").read_bytes()).hexdigest() == SHA256_AS_SCORED
