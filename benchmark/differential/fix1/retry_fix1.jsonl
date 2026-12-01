@@ -1,1 +1,17 @@
 {"id": "g131-local_max_principle_under_cfl", "retried": true, "solvers": {"cvc5": {"outcome": "timeout", "seconds": 300.04, "peak_mb": 51, "witness": null, "witness_check": null, "note": "killed after 300 s"}}, "wall_seconds": 300.04}
+{"id": "g147-local_max_principle_under_cfl", "retried": true, "solvers": {"cvc5": {"outcome": "timeout", "seconds": 300.03, "peak_mb": 109, "witness": null, "witness_check": null, "note": "killed after 300 s"}}, "wall_seconds": 300.03}
+{"id": "g232-tvd_under_cfl-grid", "retried": true, "solvers": {"z3": {"outcome": "timeout", "seconds": 300.02, "peak_mb": 74, "witness": null, "witness_check": null, "note": "killed after 300 s"}, "cvc5": {"outcome": "timeout", "seconds": 300.03, "peak_mb": 138, "witness": null, "witness_check": null, "note": "killed after 300 s"}}, "wall_seconds": 600.05}
+{"id": "g235-tvd_under_cfl-grid", "retried": true, "solvers": {"z3": {"outcome": "timeout", "seconds": 300.02, "peak_mb": 71, "witness": null, "witness_check": null, "note": "killed after 300 s"}, "cvc5": {"outcome": "holds", "seconds": 77.15, "peak_mb": 49, "witness": null, "witness_check": null, "note": ""}}, "wall_seconds": 377.17}
+{"id": "g236-tvd_under_cfl-grid", "retried": true, "solvers": {"z3": {"outcome": "timeout", "seconds": 300.03, "peak_mb": 64, "witness": null, "witness_check": null, "note": "killed after 300 s"}, "cvc5": {"outcome": "timeout", "seconds": 300.03, "peak_mb": 51, "witness": null, "witness_check": null, "note": "killed after 300 s"}}, "wall_seconds": 600.06}
+{"id": "g237-tvd_under_cfl-grid", "retried": true, "solvers": {"z3": {"outcome": "timeout", "seconds": 300.02, "peak_mb": 64, "witness": null, "witness_check": null, "note": "killed after 300 s"}, "cvc5": {"outcome": "timeout", "seconds": 300.02, "peak_mb": 66, "witness": null, "witness_check": null, "note": "killed after 300 s"}}, "wall_seconds": 600.05}
+{"id": "g238-tvd_under_cfl-grid", "retried": true, "solvers": {"z3": {"outcome": "timeout", "seconds": 300.02, "peak_mb": 64, "witness": null, "witness_check": null, "note": "killed after 300 s"}, "cvc5": {"outcome": "timeout", "seconds": 300.01, "peak_mb": 51, "witness": null, "witness_check": null, "note": "killed after 300 s"}}, "wall_seconds": 600.04}
+{"id": "g241-tvd_under_cfl-grid", "retried": true, "solvers": {"cvc5": {"outcome": "memory", "seconds": 260.44, "peak_mb": 2021, "witness": null, "witness_check": null, "note": "the process ended with: GNU MP: Cannot allocate memory (size=240)"}}, "wall_seconds": 260.45}
+{"id": "g248-von_neumann_stable_under_cfl", "retried": false, "why": "the 3600 s budget was spent"}
+{"id": "g256-von_neumann_stable_under_cfl", "retried": false, "why": "the 3600 s budget was spent"}
+{"id": "g281-von_neumann_stable_under_cfl", "retried": false, "why": "the 3600 s budget was spent"}
+{"id": "g284-von_neumann_stable_under_cfl", "retried": false, "why": "the 3600 s budget was spent"}
+{"id": "g288-von_neumann_stable_under_cfl", "retried": false, "why": "the 3600 s budget was spent"}
+{"id": "g298-von_neumann_stable_under_cfl", "retried": false, "why": "the 3600 s budget was spent"}
+{"id": "g365-monotone_under_cfl", "retried": false, "why": "the 3600 s budget was spent"}
+{"id": "g395-monotone_under_cfl", "retried": false, "why": "the 3600 s budget was spent"}
+{"id": "g397-monotone_under_cfl", "retried": false, "why": "the 3600 s budget was spent"}
