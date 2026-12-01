@@ -4,7 +4,9 @@ benchmark/later_readings/empty_set_sweep.py builds, for every (claim kind, key) 
 range, a bound or a list, the inputs that empty the set, and runs them at the pin and on the working tree. Its
 table is committed. The tests here: the table is what the sweep gives now; it covers every such key; which inputs
 the later-readings runner refuses before any check; and exactly which inputs read `VERIFIED`, each with its
-class. A wrong `VERIFIED` on main is pinned by a strict xfail, so no fix lands silently.
+class. The wrong `VERIFIED`s were pinned by a strict xfail; the key-path batch fixed all 18 (they read
+`MALFORMED` on the working tree: ill-posed input, `checks.ill_posed`), and the test now asks for that answer. The
+column `at_pin` is the record of the pin and does not move; `on_main` is the working tree.
 """
 
 from __future__ import annotations
@@ -98,7 +100,17 @@ LEGITIMATE = {
 
 N_INPUTS, N_PAIRS = 255, 47                              # docs/FAULTS.md states these
 N_REFUSED, N_LEGITIMATE = 244, 11                        # and these: refused by validation; at a LEGITIMATE key
-N_VERIFIED_AT_PIN, N_VERIFIED_ON_MAIN = 60, 59
+N_VERIFIED_AT_PIN, N_VERIFIED_ON_MAIN_BEFORE = 60, 59       # docs/FAULTS.md: at the pin, and on main before the batch
+N_VERIFIED_ON_MAIN = 33                                   # on the working tree since the key-path batch
+
+# NOT_READ inputs that read MALFORMED on the working tree since the key-path batch, not VERIFIED: a negative
+# `entropy_stability.cfl` is ill-posed also where the flux has no `lam` (checks.negative_bound), and a reversed
+# `tvd_cfl` makes the `tvd_harten` row MALFORMED (checks.empty_range), which is evidence of `correct_shock_speed`
+# (a MALFORMED row makes its claim MALFORMED, schemes.claims.judge_one)
+NOT_READ_NOW_MALFORMED = {("entropy_stable_tadmor", "claims.entropy_stability.cfl", "negative", EO),
+                          ("selects_entropy_solution_semidiscrete", "claims.entropy_stability.cfl", "negative", EO)} | {
+    ("correct_shock_speed", "claims.tvd_cfl", r, c) for r in ("reversed, inside", "reversed, outside")
+    for c in (UPWIND_U, EO, BLF)}
 
 
 def _flat(groups) -> set:
@@ -162,15 +174,21 @@ def test_what_the_inputs_give_by_word():
     words = lambda col: Counter(i[col].split(":")[0] for i in INPUTS)  # noqa: E731
     assert words("at_pin") == {"UNKNOWN": 136, V: N_VERIFIED_AT_PIN, "NOT_REFUTED": 25, "raises ValueError": 18,
                                "REFUTED_EMPIRICALLY": 8, "REFUTED": 6, "INCONSISTENT": 2}
-    assert words("on_main") == {"UNKNOWN": 137, V: N_VERIFIED_ON_MAIN, "NOT_REFUTED": 25, "raises ValueError": 18,
-                                "REFUTED_EMPIRICALLY": 8, "REFUTED": 6, "INCONSISTENT": 2}
-    # the one exception: `tvd_cfl` with lo > hi on a numerical flux of f = a*u (the scheme document, section 4)
+    assert words("on_main") == {"MALFORMED": 105, "UNKNOWN": 83, V: N_VERIFIED_ON_MAIN, "NOT_REFUTED": 20,
+                                "REFUTED_EMPIRICALLY": 8, "REFUTED": 5, "INCONSISTENT": 1}
+    # the one exception at the pin: `tvd_cfl` with lo > hi on a numerical flux of f = a*u (the scheme document,
+    # section 4); on the working tree it is ill-posed input, as the other spellings of the family
     raised = [i for i in INPUTS if i["at_pin"].startswith("raises")]
-    assert {i["at_pin"] for i in raised} == {"raises ValueError: empty interval"} == {i["on_main"] for i in raised}
+    assert {i["at_pin"] for i in raised} == {"raises ValueError: empty interval"}
     assert {(i["key"], i["type"]) for i in raised} == {("claims.tvd_cfl", "range")}
-    assert not [i for i in INPUTS if i["at_pin"].startswith("not run") or i["on_main"].startswith("not run")]
-    # the two trees differ in one input: the fault that is fixed on main
-    assert [_key(i) for i in INPUTS if i["at_pin"] != i["on_main"]] == sorted(_flat(FAULT_2))
+    assert {i["on_main"] for i in raised} == {"MALFORMED"}
+    assert not [i for i in INPUTS if i["on_main"].startswith(("raises", "not run")) or i["at_pin"].startswith("not run")]
+    # the two trees differ in the fault fixed on main before the batch, and in inputs that read MALFORMED now:
+    # each such input is a range or a bound of the family, refused by the runner's validation
+    differ = [i for i in INPUTS if i["at_pin"] != i["on_main"] and _key(i) not in _flat(FAULT_2)]
+    assert all(i["on_main"] == "MALFORMED" and i["type"] in ("range", "bound") and i["refused_by_validation"]
+               for i in differ)
+    assert [_key(i) for i in INPUTS if i["on_main"] == "MALFORMED"] == [_key(i) for i in differ] and len(differ) == 105
 
 
 # ---------------------------------------------------------------- what the runner refuses
@@ -210,7 +228,8 @@ def test_the_inputs_that_read_verified_are_exactly_these():
     at_pin = {_key(i) for i in INPUTS if i["at_pin"] == V}
     on_main = {_key(i) for i in INPUTS if i["on_main"] == V}
     assert at_pin == _flat(WRONG_AT_PIN) | _flat(ONE_POINT) | _flat(NOT_READ)
-    assert on_main == at_pin - _flat(FAULT_2) and len(on_main) == N_VERIFIED_ON_MAIN
+    assert on_main == at_pin - _flat(FAULT_2) - _flat(WRONG_ON_MAIN) - NOT_READ_NOW_MALFORMED
+    assert len(on_main) == N_VERIFIED_ON_MAIN == N_VERIFIED_ON_MAIN_BEFORE - 18 - len(NOT_READ_NOW_MALFORMED)
     assert (len(_flat(WRONG_AT_PIN)), len(_flat(WRONG_ON_MAIN)), len(_flat(ONE_POINT)), len(_flat(NOT_READ))) == (19, 18, 9, 32)
 
 
@@ -220,8 +239,11 @@ def test_a_verified_that_is_listed_as_not_read_is_the_carriers_own():
         assert why
         for c in on:
             i, base = by[kind, key, label, c], CARRIERS[kind, c]
-            for col in ("at_pin", "on_main"):
+            moved = (kind, key, label, c) in NOT_READ_NOW_MALFORMED
+            for col in ("at_pin",) if moved else ("at_pin", "on_main"):
                 assert base[col] == i[col] == V and base["decided_by"][col] == i["decided_by"][col] != [], (kind, key, c)
+            if moved:
+                assert i["on_main"] == "MALFORMED" and base["on_main"] == V, (kind, key, c)
 
 
 def test_the_wrong_verdicts_are_decided_by_the_check_that_reads_the_key():
@@ -229,7 +251,8 @@ def test_the_wrong_verdicts_are_decided_by_the_check_that_reads_the_key():
     reads = {"claims.positive_cfl": "positivity", "claims.tvd_cfl": "tvd_harten", "claims.monotone_cfl": "monotonicity",
              "claims.entropy_stability.cfl": "entropy_stability"}
     for k in sorted(_flat(WRONG_ON_MAIN)):
-        assert by[k]["decided_by"] == {"at_pin": [reads[k[1]]], "on_main": [reads[k[1]]]}, k
+        # on the working tree the MALFORMED rows decide; the row of the check that reads the key is one of them
+        assert by[k]["decided_by"]["at_pin"] == [reads[k[1]]] and reads[k[1]] in by[k]["decided_by"]["on_main"], k
     # where the code of each is: under a key path of the measured Lean store, or not
     ML = _load("measure_lean_for_the_sweep", ROOT / "papers/scheme-claims/measure_lean.py")
     assert "physverify/schemes" in ML.KEY_PATHS and "physverify/cellaverage.py" not in ML.KEY_PATHS
@@ -240,19 +263,16 @@ def _wrong_on_main():
     return [pytest.param(SPEC[k], k[0], id=" | ".join(k)) for k in sorted(_flat(WRONG_ON_MAIN))]
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "docs/FAULTS.md, 2026-11-30, the empty-set family: a range with lo > hi (`positive_cfl`; `tvd_cfl` on an "
-    "update) and a negative bound (`monotone_cfl`; `entropy_stability.cfl` on a flux with `lam`) leave the claim "
-    "about no state, and the checker answers VERIFIED. Not fixed: the code is under physverify/schemes, a key path "
-    "of the measured Lean store, so the fix is scheduled with the next real Lean measurement. Remove an input "
-    "from WRONG_ON_MAIN in the commit that fixes it."))
 @pytest.mark.parametrize("spec, kind", _wrong_on_main())
 def test_a_claim_over_an_empty_set_is_not_verified(spec, kind):
-    """The right answer to each wrong input of the family: anything but VERIFIED."""
+    """docs/FAULTS.md, 2026-11-30, the empty-set family: a range with lo > hi (`positive_cfl`; `tvd_cfl` on an
+    update) and a negative bound (`monotone_cfl`; `entropy_stability.cfl` on a flux with `lam`) leave the claim
+    about no state, and the checker answered VERIFIED (strict xfails up to the key-path batch). The answer now:
+    MALFORMED, ill-posed input, with the reason."""
     from physverify.schemes import check
 
     verdict = next(v for v in check(json.loads(json.dumps(spec)))["claims"] if v["claim"] == kind)
-    assert verdict["verdict"] != V, verdict["verdict"]
+    assert verdict["verdict"] == "MALFORMED" and "ill-posed: " in verdict["detail"], verdict
 
 
 def test_the_fault_that_is_fixed_on_main_stays_fixed():
@@ -266,7 +286,7 @@ def test_the_fault_that_is_fixed_on_main_stays_fixed():
 def test_the_row_of_faults_md_states_the_counts_of_the_table():
     row = next(r for r in (ROOT / "docs/FAULTS.md").read_text().splitlines() if "empty-set family" in r)
     for said in (f"{N_INPUTS} inputs", f"{N_PAIRS} (kind, key) pairs", f"{N_VERIFIED_AT_PIN} read `VERIFIED` at the pin",
-                 f"{N_VERIFIED_ON_MAIN} on main", "19 of them wrong", "18 of them wrong", "32 are decided by a check",
+                 f"{N_VERIFIED_ON_MAIN_BEFORE} on main", f"{N_VERIFIED_ON_MAIN} on the working tree after the batch", "19 of them wrong", "18 of them wrong", "32 are decided by a check",
                  "9 have the bound 0", f"refuses {N_REFUSED} of the {N_INPUTS}", f"The other {N_LEGITIMATE} are",
                  f"at the {len(LEGITIMATE)} keys",
                  "test_the_runner_refuses_every_range_and_bound_input_and_every_wrong_verified",
