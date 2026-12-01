@@ -214,6 +214,50 @@ KINDS: dict[str, dict] = {
         "params": {"pieces": {"schemes": "claims.tvd_limiter_class.pieces"},
                    "nu_max": {"schemes": "claims.tvd_limiter_class.nu_max"},
                    "zero_left": {"schemes":"claims.tvd_limiter_class.zero_for_nonpositive_r?"}}},
+    # existential forms of the class kinds (physverify/schemes/class_exists.py). The positive form is "some member
+    # of the class has the property". "Some member of the class fails the property" is NOT one of these kinds: it
+    # is the universal class kind above, NEGATED.
+    "tvd_monotone_class_exists": {
+        "gloss": "some three-point conservative scheme whose flux has difference quotients in [a_lo, a_hi] x "
+                 "[b_lo, b_hi], with the stated polynomial conditions on those bounds and lam = dt/dx, is TVD",
+        "quantifier": "there exist (lam, a_lo, a_hi, b_lo, b_hi) satisfying the conditions and an F with those bounds "
+                      "such that for every periodic state: TV(u^{n+1}) <= TV(u^n). VERIFIED by one member the "
+                      "check finds, never refuted; 'some member is not TVD' is tvd_monotone_class negated",
+        "layers": ["schemes"], "meaning": None,
+        "params": {"conditions": {"schemes": "claims.tvd_monotone_class_exists.conditions"}}},
+    "local_max_principle_monotone_class_exists": {
+        "gloss": "some three-point conservative scheme whose flux has difference quotients in [a_lo, a_hi] x "
+                 "[b_lo, b_hi], with the stated polynomial conditions on those bounds and lam = dt/dx, keeps the local "
+                 "maximum principle",
+        "quantifier": "there exist (lam, a_lo, a_hi, b_lo, b_hi) satisfying the conditions and an F with those bounds "
+                      "such that for every periodic state and every i: min(u_i-1, u_i, u_i+1) <= u_i^{n+1} <= "
+                      "max(u_i-1, u_i, u_i+1). VERIFIED by one member the check finds, never "
+                      "refuted; 'some member breaks it' is local_max_principle_monotone_class negated",
+        "layers": ["schemes"], "meaning": None,
+        "params": {"conditions": {"schemes": "claims.local_max_principle_monotone_class_exists.conditions"}}},
+    "tvd_limiter_class_exists": {
+        "gloss": "some flux-limited (Sweby) scheme for linear advection whose limiter phi(r) meets the stated "
+                 "piecewise bounds is TVD for 0 <= nu <= nu_max",
+        "quantifier": "there exists phi with lo(r) <= phi(r) <= hi(r) on each stated piece (and phi = 0 on r <= 0 if "
+                      "stated) such that for every nu in [0, nu_max] and every periodic state: TV(u^{n+1}) <= "
+                      "TV(u^n). VERIFIED by one limiter the check finds, never refuted; 'some limiter "
+                      "of the class is not TVD' is tvd_limiter_class negated",
+        "layers": ["schemes"], "meaning": None,
+        "params": {"pieces": {"schemes": "claims.tvd_limiter_class_exists.pieces"},
+                   "nu_max": {"schemes": "claims.tvd_limiter_class_exists.nu_max"},
+                   "zero_left": {"schemes": "claims.tvd_limiter_class_exists.zero_for_nonpositive_r?"}}},
+    "ssp_class_preserves_exists": {
+        "gloss": "some explicit s-stage Runge-Kutta method in Shu-Osher form whose coefficients satisfy the stated "
+                 "linear conditions keeps every convex property forward Euler keeps, under dt <= c dt_FE",
+        "quantifier": "there exist alpha, beta satisfying the conditions such that for every convex set S, every F with "
+                      "forward Euler keeping S on [0, dt_FE], every u^n in S and every dt in [0, c dt_FE]: every stage "
+                      "is in S. VERIFIED by one method the check finds, never refuted; 'some method "
+                      "of the class does not keep it' is ssp_class_preserves negated",
+        "layers": ["schemes"], "meaning": None,
+        "params": {"stages": {"schemes": "claims.ssp_class_preserves_exists.stages"},
+                   "c": {"schemes": "claims.ssp_class_preserves_exists.c"},
+                   "conditions": {"schemes": "claims.ssp_class_preserves_exists.conditions?"},
+                   "families": {"schemes": "claims.ssp_class_preserves_exists.families?"}}},
     "ssp_coefficient": {
         "gloss": "the SSP coefficient C of an explicit Runge-Kutta method (its radius of absolute monotonicity) "
                  "stands in the stated relation (=, <=, >=, <, >) to a value or to another method's C",

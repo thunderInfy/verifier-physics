@@ -1,5 +1,5 @@
 """The class claim kinds added for v4: local_max_principle_monotone_class (harten_class.py), the existential forms
-of the class kinds (class_exists.py), godunov_order_barrier and conservation_class (barrier.py). No Lean is run
+of the class kinds (class_exists.py), godunov_order_barrier and conservation_class (class_theorems.py). No Lean is run
 here: the Lean theorems are read as text, and the per-spec statements and proofs are checked as text."""
 
 from fractions import Fraction
@@ -152,3 +152,90 @@ def test_max_principle_lean_theorems_exist():
         assert f"theorem {name} " in HARTEN
     body = HARTEN.split("theorem local_max_principle_monotone_class_meaning", 1)[1].split("\n\n", 1)[0]
     assert "monotone3_of_bounds hF h1 h2 h3 h4" in body and "sorry" not in HARTEN
+
+
+# ---------------------------------------------------------------- (8) existential forms of the class kinds
+
+SWEBY = [{"on": "(0, 1]", "lo": "0", "hi": "2*r"}, {"on": "[1, inf)", "lo": "0", "hi": "2"}]
+RK2 = {"stages": 2, "c": "1", "families": ["alpha_nonneg", "beta_nonneg", "alpha_row_sums_1"]}
+
+
+@pytest.mark.parametrize("kind,cfg", [
+    ("tvd_monotone_class_exists", {"conditions": STANDARD}),
+    ("local_max_principle_monotone_class_exists", {"conditions": STANDARD[:-1] + ["lam*(L1 + L2) <= 2"]}),
+    ("tvd_limiter_class_exists", {"pieces": SWEBY, "zero_for_nonpositive_r": True, "nu_max": "1"}),
+    ("tvd_limiter_class_exists", {"pieces": SWEBY, "nu_max": "1"}),
+    ("ssp_class_preserves_exists", RK2),
+])
+def test_existential_verified_by_one_member_in_the_class(kind, cfg):
+    from physverify.schemes import class_exists as CE
+    r = _check(kind, cfg)
+    assert r["status"] == "VERIFIED" and r["check"] == CE.KINDS[kind][0]
+    w = r["witness"]
+    assert "note" not in w["member"], w["member"]               # a non-degenerate member is found first
+    assert w["instance check"]["status"] == "VERIFIED"
+    base = CE.KINDS[kind][1]
+    again = CE.UNIVERSAL[base]({"claims": {base: w["one-member class"]}})   # the instance check, run again
+    assert again["status"] == "VERIFIED"
+    if base == "tvd_limiter_class":
+        assert CE.in_limiter_class(cfg, w["one-member class"])
+    elif base == "ssp_class":
+        assert CE.in_ssp_class(cfg, w["member"])
+    else:
+        assert CE.in_monotone_class(cfg, w["member"])
+
+
+def test_existential_member_by_hand():
+    """STANDARD at lam = 1/2: the member of widest spread meeting the class theorem's hypotheses has a_hi = L1 = 2,
+    and its flux F = 2a gives v_i = u_i - (1/2)(2u_i - 2u_i-1) = u_i-1, a shift (weights 1, 0, 0): TVD."""
+    r = _check("tvd_monotone_class_exists", {"conditions": STANDARD})
+    m = r["witness"]["member"]
+    assert (m["lam"], m["p"], m["q"]) == ("1/2", "2", "0")
+    u = [Fraction(x) for x in (0, 3, 1, 4)]
+    assert H.cons_step(lambda a, b: 2 * a, Fraction(1, 2), u) == [u[-1], *u[:-1]]
+
+
+def test_existential_never_refuted_and_members_that_fail_are_reported():
+    # no Sweby-region limiter in phi in [3, 4]: both members tried fail (REFUTED as instances); still UNKNOWN
+    r = _check("tvd_limiter_class_exists", {"pieces": [{"on": "(0, inf)", "lo": "3", "hi": "4"}],
+                                            "zero_for_nonpositive_r": True, "nu_max": "1"})
+    assert r["status"] == "UNKNOWN" and "never refuted" in r["detail"] and "REFUTED (this member fails" in r["detail"]
+    one = _check("ssp_class_preserves_exists", {"stages": 1, "c": "2", "conditions": ["alpha_10 = 1", "beta_10 = 1"]})
+    assert one["status"] == "UNKNOWN" and "REFUTED (this member fails" in one["detail"]
+    # every member has lam = 2 and a_hi - b_lo >= 1: none is monotone
+    r = _check("tvd_monotone_class_exists",
+               {"conditions": ["a_lo >= 1", "a_hi <= 2", "b_lo >= -1", "b_hi <= 0", "lam = 2"]})
+    assert r["status"] == "UNKNOWN"
+
+
+def test_existential_degenerate_member_is_said_so():
+    r = _check("tvd_monotone_class_exists", {"conditions": ["lam = 0", "a_lo >= 1", "a_hi <= 2", "b_lo >= 0",
+                                                            "b_hi <= 0"]})
+    assert r["status"] == "VERIFIED" and "a degenerate member: dt = 0" in r["detail"]
+
+
+@pytest.mark.parametrize("kind,cfg,why", [
+    ("tvd_monotone_class_exists", {"conditions": ["a_lo >= 0", "a_lo <= -1"]}, "the class is empty"),
+    ("ssp_class_preserves_exists", {"stages": 1, "c": "1", "conditions": ["alpha_10 >= 1", "alpha_10 <= 0"]},
+     "the class is empty"),
+    ("tvd_limiter_class_exists", {"pieces": [{"on": "(0, 1]", "lo": "1", "hi": "0"}], "nu_max": "1"},
+     "the class is empty"),
+    ("tvd_monotone_class_exists", {"conditions": []}, "malformed"),
+    ("tvd_limiter_class_exists", {"pieces": SWEBY}, "malformed"),
+    ("ssp_class_preserves_exists", {"stages": 0, "c": "1"}, "malformed"),
+])
+def test_existential_empty_or_malformed(kind, cfg, why):
+    r = _check(kind, cfg)
+    assert r["status"] == (H.EMPTY_CLASS if "empty" in why else "UNKNOWN") and why in r["detail"], r["detail"]
+
+
+def test_existential_kinds_state_their_quantifier_and_the_negated_universal():
+    from physverify.schemes import class_exists as CE, claims
+    for kind, (check, base, _) in CE.KINDS.items():
+        q = KINDS[kind]["quantifier"]
+        assert q.startswith("there exist") and "never refuted" in q, kind
+        universal = "ssp_class_preserves" if base == "ssp_class" else base
+        assert universal in KINDS and f"{universal} negated" in q
+        ((c, rel, _),) = claims.CLAIMS[kind][1]
+        assert (c, rel) == (check, claims.SUFFICIENT)              # the check can only verify
+        assert set(KINDS[kind]["params"]) == set(KINDS[universal]["params"])

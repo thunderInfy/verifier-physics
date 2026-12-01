@@ -305,6 +305,25 @@ CLAIMS["tvd_limiter_class"] = (
     "every flux-limited (Sweby) scheme for linear advection whose limiter meets the stated bounds is TVD for "
     "0 <= nu <= nu_max",
     (("limiter_class", EQUIVALENT, _TVD_LIM),))
+_EXISTS = ("VERIFIED only with one member of the class, found by the check and shown to be in the class exactly, "
+           "whose instance check (the universal check on the class with that member alone) is VERIFIED; never "
+           "REFUTED (that needs every member to fail: the universal claim of the negated property); anything else is "
+           "UNKNOWN")
+for _kind, _check, _what in (
+        ("tvd_monotone_class_exists", "monotone_class_exists",
+         "some three-point conservative scheme whose flux has difference quotients within the stated bounds, under "
+         "the stated conditions on the bounds and lam, is TVD"),
+        ("local_max_principle_monotone_class_exists", "max_principle_class_exists",
+         "some three-point conservative scheme whose flux has difference quotients within the stated bounds, under "
+         "the stated conditions on the bounds and lam, keeps the local maximum principle"),
+        ("tvd_limiter_class_exists", "limiter_class_exists",
+         "some flux-limited (Sweby) scheme for linear advection whose limiter meets the stated bounds is TVD for "
+         "0 <= nu <= nu_max"),
+        ("ssp_class_preserves_exists", "ssp_class_exists",
+         "some explicit Runge-Kutta method in Shu-Osher form whose coefficients satisfy the stated linear conditions "
+         "keeps every convex property forward Euler keeps, for dt <= c dt_FE")):
+    CLAIMS[_kind] = (_what, ((_check, SUFFICIENT, _EXISTS),))      # class_exists.py
+    GUARANTEE[_check] = EXACT
 claimkinds.require("schemes", CLAIMS)            # one reading per name, shared with the other layers
 
 # (relation, outcome) -> polarity of the evidence for the claim

@@ -104,6 +104,10 @@ quantifier, parameters) is [docs/claim-kinds.md](docs/claim-kinds.md); this one 
 | `tvd_monotone_class` | schemes | exact Python | `tvd_monotone_class_meaning` |
 | `local_max_principle_monotone_class` | schemes | exact Python | `local_max_principle_monotone_class_meaning` |
 | `tvd_limiter_class` | schemes | exact Python | `tvd_limiter_class_meaning` |
+| `tvd_monotone_class_exists` | schemes | exact Python | none (gloss only) |
+| `local_max_principle_monotone_class_exists` | schemes | exact Python | none (gloss only) |
+| `tvd_limiter_class_exists` | schemes | exact Python | none (gloss only) |
+| `ssp_class_preserves_exists` | schemes | exact Python | none (gloss only) |
 | `ssp_coefficient` | schemes | exact Python | none (gloss only) |
 | `del_equations` | variational | Lean | `del_verified_meaning` |
 | `discrete_momentum_conserved` | variational | Lean | `dmomentum_meaning` |

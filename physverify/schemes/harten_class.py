@@ -79,7 +79,7 @@ LEAN_MAX_PRINCIPLE = "PhysVerify.Harten.local_max_principle_monotone_class_meani
 RELS = ("<=", ">=", "<", ">", "=")
 # The verdict of a class whose conditions have no member. The claim is then vacuous and the input ill-posed; on this
 # branch that is UNKNOWN with the reason. When the verdict MALFORMED (physverify/core.py) is on main, this one line
-# becomes `EMPTY_CLASS = MALFORMED`; every class check (here, class_exists.py, barrier.py) reads it from here.
+# becomes `EMPTY_CLASS = MALFORMED`; every class check (here, class_exists.py, class_theorems.py) reads it from here.
 EMPTY_CLASS = UNKNOWN
 BOUNDS = ("lam", "a_lo", "a_hi", "b_lo", "b_hi")
 
@@ -717,6 +717,20 @@ def parse_pieces(cfg: dict) -> list:
     return pieces
 
 
+def _empty_at(pieces: list) -> tuple | None:
+    """(r, lower bound, upper bound) at a point where two overlapping pieces leave no value for phi (lo > hi), or
+    None: the class is non-empty at every r (Sturm on every overlap)."""
+    for (I, lo1, _), (J, _, hi2) in product(pieces, pieces):
+        K = intersect(I, J)
+        if K is None or lo1 is None or hi2 is None:
+            continue
+        diff = U.add(U.mul(hi2[0], lo1[1]), U.mul(lo1[0], hi2[1]), -1)
+        d = nonneg_on(diff, K)
+        if not d["nonneg"]:
+            return d["counterexample"]["x"], lo1, hi2
+    return None
+
+
 def _limiter_claim(cfg: dict) -> str:
     ps = "; ".join(f"{p.get('lo', '-inf')} <= phi(r) <= {p.get('hi', 'inf')} on {p.get('on')}"
                    for p in cfg.get("pieces", []))
@@ -752,17 +766,12 @@ def limiter_class(spec: dict) -> dict:
     if nu_max <= 0:
         return result("limiter_class", UNKNOWN, claim, "nu_max must be > 0")
     # the class is non-empty at every r: lo <= hi on every pair of overlapping pieces
-    for (I, lo1, _), (J, _, hi2) in product(pieces, pieces):
-        K = intersect(I, J)
-        if K is None or lo1 is None or hi2 is None:
-            continue
-        diff = U.add(U.mul(hi2[0], lo1[1]), U.mul(lo1[0], hi2[1]), -1)
-        d = nonneg_on(diff, K)
-        if not d["nonneg"]:
-            x = d["counterexample"]["x"]
-            return ill_posed("limiter_class", claim, f"empty class: no phi meets K at r = {x} "
-                                                     f"({_show_bound(lo1)} > {_show_bound(hi2)} there), so the "
-                                                     "claim is about no limiter", {"empty_class": {"r": str(x)}})
+    empty = _empty_at(pieces)
+    if empty is not None:
+        x, lo1, hi2 = empty
+        return ill_posed("limiter_class", claim, f"empty class: no phi meets K at r = {x} "
+                                                 f"({_show_bound(lo1)} > {_show_bound(hi2)} there), so the "
+                                                 "claim is about no limiter", {"empty_class": {"r": str(x)}})
     nus = sorted({nu_max * k for k in (Fraction(1), Fraction(1, 2), Fraction(1, 4), Fraction(1, 16), Fraction(1, 100))}
                  | ({Fraction(1)} if nu_max > 1 else set()), reverse=True)
     certs, failures = {}, []
