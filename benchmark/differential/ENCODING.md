@@ -138,7 +138,9 @@ disagreement.
    (all five points) would be a weaker claim.
 3. `tvd_under_cfl` is a claim for every periodic grid; no single sentence with finitely many real variables
    says it. `grid` can refute and `harten_upwind` can confirm; neither is the claim. `harten_upwind` takes the
-   upwind side to be u_{i-1}, which is the side for a > 0 and dt > 0.
+   upwind side to be u_{i-1}, which is the side for a > 0 and dt > 0. Its variables are the states H reads and
+   always u_{i-1}, u_i (D reads them; until 2026-12-01 they were left out when H did not read them, an encoding
+   error found by the full run, RESULTS_FULL.md).
 4. `consistent_order_p`: for a linear scheme sum_k c_k u_{i+k}, truncation error O(dx^p) per unit time at fixed
    nu is the same as exactness on the solutions (x - a t)^j, j = 0..p, which at x = 0, dx = 1 reads
    sum_k c_k k^j = (-nu)^j. The lemma is ours and is not checked by anything here; nu ranges over all reals.

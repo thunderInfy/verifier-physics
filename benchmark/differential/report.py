@@ -159,8 +159,15 @@ def render(res: dict, power: dict | None) -> str:
     L += (["Cases where the column is not what the case was built for (emptying: `no`; compared: `yes`):", ""]
           + [f"- `{r['id']}` ({r['scheme']}; {r['claim']}): {r['well_formed']}" for r in odd] if odd else
           ["Every emptying spelling reads `no` and every compared case reads `yes`."]) + [""]
+    emp = Counter((r["kind"], r["axes"].get("emptying"), r["checker"], r["outcome"], r["comparison"])
+                  for r in rows if kind_of(r) == "emptying")
+    L += ["The emptying spellings, by what the checker and the solvers answer. An `agreement` here is an agreement "
+          "with a WRONG `VERIFIED` over an empty set (the empty-set family of docs/FAULTS.md, 2026-11-30, not fixed on "
+          "main): the solvers answer `holds` vacuously, and only the well-formedness column catches it.", "",
+          _row(["Kind", "emptying", "checker", "solvers", "comparison", "cases"]), "|---" * 6 + "|"]
+    L += [_row([f"`{k}`", e, v, o, c, n]) for (k, e, v, o, c), n in sorted(emp.items())] + [""]
     bad = [r for r in rows if r["comparison"] in ("DISAGREEMENT", "solvers differ")]
-    L += ["## Disagreements", ""] + ([] if bad else ["None."])
+    L += ["## Disagreements", ""] + ([] if bad else ["None.", ""])
     for r in bad:
         d = r.get("disagreement") or {}
         L += [f"### `{r['id']}`: checker {r['checker']}, solvers {r['outcome']}", "",
@@ -183,7 +190,8 @@ def render(res: dict, power: dict | None) -> str:
     L += [_row([n, v["queries"], v["median"], v["mean"], v["max"]]) for n, v in q.items()]
     L += ["", "Seconds are the wall clock of the solver's process, the import included.", ""]
     L += [f"## The timeouts again, with {res['limits']['retry_seconds']} s", "",
-          "Not part of the tables above.", ""]
+          "Not part of the tables above. The budget is checked before a case is started, so the last case retried may "
+          "end past it.", ""]
     if res["retry"]:
         L += [_row(["Case", "z3", "cvc5", "against the checker", "prediction"]), "|---" * 5 + "|"]
         for t in res["retry"]:

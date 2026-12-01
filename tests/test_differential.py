@@ -276,6 +276,20 @@ def test_the_full_results_file_has_its_fields_and_its_tables_are_its_rows():
     assert got.returncode == 0
 
 
+@pytest.mark.xfail(strict=True, raises=ValueError, reason=(
+    "found by the full run (benchmark/differential/RESULTS_FULL.md, the emptying spellings, 4 cases): with "
+    "tvd_cfl written [hi, lo], hi > lo, on the viscosity-form flux, schemes.check raises ValueError('empty "
+    "interval') from harten.certify -> univariate.nonneg_on instead of answering; reported, not fixed here "
+    "(physverify/ is not changed by this branch)"))
+def test_a_reversed_tvd_cfl_on_a_viscosity_flux_is_answered_not_raised():
+    from physverify import schemes
+    spec = {"pde": {"flux": "a*u"}, "params": {"a": "2", "q": "1/2"},
+            "scheme": {"numerical_flux": "a*(uL + uR)/2 - q*(uR - uL)/(2*lam)"},
+            "claims": {"tvd_cfl": ["1/2", "0"]}, "named_claims": ["local_max_principle_under_cfl"]}
+    verdict = next(v for v in schemes.check(spec)["claims"] if v["claim"] == "local_max_principle_under_cfl")
+    assert verdict["verdict"] != "VERIFIED"
+
+
 def test_the_predictions_of_two_hand_derivations():
     """Upwind (a = 2) is positive on [0, 1] and not on [0, 101/100]; the viscosity form with q = 1/4 is von
     Neumann stable for |nu| <= 1/2 and not beyond; the u0-weighted update is not."""
