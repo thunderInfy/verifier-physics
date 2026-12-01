@@ -1,0 +1,31 @@
+{"id": "g000-consistent", "checker_base": {"verdict": "VERIFIED", "detail": " || consistency VERIFIED: F(u,u) - f(u) normalizes to 0", "with_rows": true, "seconds": 0.66}}
+{"id": "g001-consistent", "checker_base": {"verdict": "VERIFIED", "detail": " || consistency VERIFIED: F(u,u) - f(u) normalizes to 0", "with_rows": true, "seconds": 0.3}}
+{"id": "g002-consistent", "checker_base": {"verdict": "VERIFIED", "detail": " || consistency VERIFIED: F(u,u) - f(u) normalizes to 0", "with_rows": true, "seconds": 0.28}}
+{"id": "g003-consistent", "checker_base": {"verdict": "VERIFIED", "detail": " || consistency VERIFIED: F(u,u) - f(u) normalizes to 0", "with_rows": true, "seconds": 0.25}}
+{"id": "g004-consistent", "checker_base": {"verdict": "VERIFIED", "detail": " || consistency VERIFIED: F(u,u) - f(u) normalizes to 0", "with_rows": true, "seconds": 0.26}}
+{"id": "g005-consistent", "checker_base": {"verdict": "VERIFIED", "detail": " || consistency VERIFIED: F(u,u) - f(u) normalizes to 0", "with_rows": true, "seconds": 0.26}}
+{"id": "g006-consistent", "checker_base": {"verdict": "VERIFIED", "detail": " || consistency VERIFIED: F(u,u) - f(u) normalizes to 0", "with_rows": true, "seconds": 0.27}}
+{"id": "g007-consistent", "checker_base": {"verdict": "VERIFIED", "detail": " || consistency VERIFIED: F(u,u) - f(u) normalizes to 0", "with_rows": true, "seconds": 0.29}}
+{"id": "g008-consistent", "checker_base": {"verdict": "VERIFIED", "detail": " || consistency VERIFIED: F(u,u) - f(u) normalizes to 0", "with_rows": true, "seconds": 0.25}}
+{"id": "g009-consistent", "checker_base": {"verdict": "VERIFIED", "detail": " || consistency VERIFIED: F(u,u) - f(u) normalizes to 0", "with_rows": true, "seconds": 0.26}}
+{"id": "g010-consistent", "checker_base": {"verdict": "VERIFIED", "detail": " || consistency VERIFIED: F(u,u) - f(u) normalizes to 0", "with_rows": true, "seconds": 0.25}}
+{"id": "g011-consistent", "checker_base": {"verdict": "VERIFIED", "detail": " || consistency VERIFIED: F(u,u) - f(u) normalizes to 0", "with_rows": true, "seconds": 0.26}}
+{"id": "g012-consistent", "checker_base": {"verdict": "VERIFIED", "detail": " || consistency VERIFIED: F(u,u) - f(u) normalizes to 0", "with_rows": true, "seconds": 0.26}}
+{"id": "g013-consistent", "checker_base": {"verdict": "VERIFIED", "detail": " || consistency VERIFIED: F(u,u) - f(u) normalizes to 0", "with_rows": true, "seconds": 0.28}}
+{"id": "g014-consistent", "checker_base": {"verdict": "VERIFIED", "detail": " || consistency VERIFIED: F(u,u) - f(u) normalizes to 0", "with_rows": true, "seconds": 0.27}}
+{"id": "g015-consistent", "checker_base": {"verdict": "VERIFIED", "detail": " || consistency VERIFIED: F(u,u) - f(u) normalizes to 0", "with_rows": true, "seconds": 0.25}}
+{"id": "g016-consistent", "checker_base": {"verdict": "VERIFIED", "detail": " || consistency VERIFIED: F(u,u) - f(u) normalizes to 0", "with_rows": true, "seconds": 0.25}}
+{"id": "g017-consistent", "checker_base": {"verdict": "VERIFIED", "detail": " || consistency VERIFIED: F(u,u) - f(u) normalizes to 0", "with_rows": true, "seconds": 0.26}}
+{"id": "g018-consistent", "checker_base": {"verdict": "VERIFIED", "detail": " || consistency VERIFIED: F(u,u) - f(u) normalizes to 0", "with_rows": true, "seconds": 0.25}}
+{"id": "g019-consistent", "checker_base": {"verdict": "VERIFIED", "detail": " || consistency VERIFIED: F(u,u) - f(u) normalizes to 0", "with_rows": true, "seconds": 0.36}}
+{"id": "g020-consistent", "checker_base": {"verdict": "VERIFIED", "detail": " || consistency VERIFIED: F(u,u) - f(u) normalizes to 0", "with_rows": true, "seconds": 0.41}}
+{"id": "g021-consistent", "checker_base": {"verdict": "VERIFIED", "detail": " || consistency VERIFIED: F(u,u) - f(u) normalizes to 0", "with_rows": true, "seconds": 0.34}}
+{"id": "g022-consistent", "checker_base": {"verdict": "VERIFIED", "detail": " || consistency VERIFIED: F(u,u) - f(u) normalizes to 0", "with_rows": true, "seconds": 0.27}}
+{"id": "g023-consistent", "checker_base": {"verdict": "VERIFIED", "detail": " || consistency VERIFIED: F(u,u) - f(u) normalizes to 0", "with_rows": true, "seconds": 0.33}}
+{"id": "g024-consistent", "checker_base": {"verdict": "REFUTED", "detail": " || consistency REFUTED: F(u,u) - f(u) = -1/10 at {'u': '1'}", "with_rows": true, "seconds": 0.26}}
+{"id": "g025-consistent", "checker_base": {"verdict": "VERIFIED", "detail": " || consistency VERIFIED: F(u,u) - f(u) normalizes to 0", "with_rows": true, "seconds": 0.26}}
+{"id": "g026-consistent", "checker_base": {"verdict": "VERIFIED", "detail": " || consistency VERIFIED: F(u,u) - f(u) normalizes to 0", "with_rows": true, "seconds": 0.26}}
+{"id": "g491-local_max_principle_under_cfl", "checker_base": {"verdict": "raises ValueError: empty interval", "detail": "", "seconds": 0.25}}
+{"id": "g493-local_max_principle_under_cfl", "checker_base": {"verdict": "raises ValueError: empty interval", "detail": "", "seconds": 0.26}}
+{"id": "g506-local_max_principle_under_cfl", "checker_base": {"verdict": "raises ValueError: empty interval", "detail": "", "seconds": 0.25}}
+{"id": "g507-local_max_principle_under_cfl", "checker_base": {"verdict": "raises ValueError: empty interval", "detail": "", "seconds": 0.26}}
