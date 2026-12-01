@@ -1314,4 +1314,124 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   `benchmark/later_readings/spec_writer_brief.md` (sha256
   `191215fc718ac61eeb7865673ae2a3e1351cc5dba7aa0adceddbd3434261074d`); the sha256 recorded for it two lines above
   is void. No spec writer was started with either version. The other files a spec writer is given did not change.
+- 2026-12-01, after the readings of the re-read of v3 were delivered and before any spec writer was started.
+  **Rulings before the spec writers.** Nothing here changes a reading, the policy, the rule file, the runner or the
+  scorer.
+  - (0) **The first two re-readings of v3 are VOID.** The re-readers of sessions w0376 (`r1`) and w0377 (`r2`) were
+    given `benchmark/later_readings/reader_brief_v3.md` as a file besides the three `reader_files` of
+    `REREAD_PIN.md`: VOID by (e) ("a session that was given a file that is not in the list of (c)"); the error was
+    ours, when the sessions were started. The runner's `--check` refused both, for this and for unequal
+    `prompt_sha256`. The cause of the latter, reproduced by program from the two manifests and the template of the
+    tool that starts a session: the prompt is the template filled with the list of files, the session's title, the
+    brief and the name of the output, and the only difference was the title ('reader v3 r1' / 'reader v3 r2'). Both
+    files and their manifests were moved to `benchmark/later_readings/void/` in commit `de1f390`; each place now has
+    one void (the limit is three). Fresh readers: commits `6de431d` (`r1`, session w0384) and `d8dcef2` (`r2`, session
+    w0385), started with exactly the `reader_files` as files, the brief only as the prompt's task, and the same
+    title for both, so that the two prompts are byte-identical. The readers of v4 are started the same way. No pin,
+    policy or runner change. The fresh readers: audits of 18 and 17 tool calls, none naming a path outside `/work`;
+    each manifest lists exactly the three `reader_files`; `brief_sha256`
+    b10d81455aec8b9ba6597c241e9bf5d2b301077ef13e52609a3b46412789b76a; both `prompt_sha256`
+    77b7a38ca60446e3d565368e113cb0c829d36968a65004f3248961e0bfec1f61 (equal); `accept.py` ACCEPTED both (69 items,
+    0 errors, the frozen policy hash, 0 length mismatches; gaps 31 and 17); the runner's `--check` on
+    `REREAD_PIN.md` at `d8dcef2`: "the order and manifest checks pass", exit 0. Both on claude-opus-5-5, effort
+    medium.
+  - (1) **The voided pair, as delivered** (kept as the record of what they were). `accept.py` accepted both (69
+    items each, 0 validator errors, the frozen policy hash, 0 length mismatches; gaps 32 and 18): `accept.py`
+    checks the schema and the policy hash, not the list of files. Commits `dda51a7` (`r1`) and `a5b79f2` (`r2`);
+    manifests `readings_v3_r1.json.clean.json` and `readings_v3_r2.json.clean.json` (now under `void/` as
+    `readings_v3_r{1,2}.void1.json.clean.json`); `brief_sha256`
+    b10d81455aec8b9ba6597c241e9bf5d2b301077ef13e52609a3b46412789b76a. The audit of `r2` flagged one tool call as
+    naming a path outside `/work`; on inspection the flagged tokens were slashes inside text written to a file
+    ("(1.5a)/(2.1)", "N1 / N2"), not paths. Recorded; this alone did not void it.
+  - (2) **The model, under (b).** Both readers of the re-read of v3 ran on claude-opus-5-5, effort medium. The first
+    reading of v3 (the A1 reader session of 2026-11-28, before any model was pinned for our sessions) ran on
+    claude-opus-5-5 as well; that is taken from the session's log, not from a manifest (none existed then), and its
+    effort was not recorded. So the reader of the first reading and the re-readers share a model family and a model.
+    That is a limitation (correlated readers, limit 6a), not a strength. Many checker and paper sessions between
+    2026-11-28 19:33 and 2026-12-01 00:38 ran on claude-fable-5-2. The readers of v4 run on the same model, with
+    the same effort, as the re-readers of v3.
+  - (3) **No time limit in the runner; a detect-only tool before a bundle is committed.** No time limit is set at
+    the run or at validation (`TIMEOUT` is None). Instead the detect-only tool `tools/spec_answer.py` (sha256
+    `f59fd463454958cbfa320a1c283df26c61fd73051ec6aded963a35bafd789106`), on main at `66e7818`, is run on every
+    spec of a bundle BEFORE the bundle is committed at the pin's path: one subprocess per spec, 60 s counted after
+    the pin's import, the import bounded by 300 s, killed with its process group; exit 0 every spec answered, 3 a
+    spec has no answer, 2 an error (among them a spec on which `validate` raises). It is run twice per bundle,
+    with no other worker session active. A spec has "no answer" when it has no answer within 60 s on both runs
+    (within one run the tool already tries such a spec once more, alone).
+  - (4) **A bundle with a spec that has no answer** (the frozen fallback of `benchmark/LATER_RUNNER.md`: "a fresh
+    spec-writer session replaces it"). The bundle is kept at a side path as a record and is not committed at the
+    pin's path; a FRESH spec writer replaces it. At most TWO replacements per set and reader, counted and reported;
+    after that the bundle is "not delivered" and its fields are lost. No spec is substituted by a stub, and no
+    bundle is edited (its manifest's hash forbids it).
+  - (5) **Repair sessions.** A repair bundle that cannot be delivered (a spec with no answer by (3), or a void) is
+    replaced by ONE fresh repair session; if that also fails, the first draft stands: with no repair bundle the
+    runner scores the first draft, its invalid specs are never run and their entries are `spec-invalid` (read
+    from the runner, and tested at the pin, point (9)). A repair session is given exactly two files, the first
+    bundle and the committed validation file of it, each under its path, and its brief as its prompt; it delivers
+    one repair bundle in the shape of `benchmark/LATER_RUNNER.md`, holding only specs whose first draft has an error
+    in the validation file, with no entries. The brief tells it nothing about the items beyond what the two files
+    hold. The VOID and RESTART rules of the line on the spec writer apply to it. The brief:
+    `benchmark/later_readings/repair_brief.md` (sha256
+    `7a4d8f2748add538346ab2d2f8d609690a20a660bb910439a084a72d02385d2e`), frozen from this line on.
+  - (6) **What we claim of the time limit.** Only this: a spec on which the pin's parser gives no answer never
+    reaches the runner. A check that never ends inside the runner would hang the run; none is known. If one
+    happens, the run is stopped and a dated ruling is added here before anything resumes.
+  - (7) **The data slot, not the scheme slot.** A specification that fixes the flux, or the sign of the speed,
+    where the sentence leaves it open narrows the DATA slot: by policy rule 2.1 the flux and the speed are data of
+    the problem ("nothing in it is left free except the data of the problem (the flux f, the speed a, ...)"), not
+    something of the scheme. This CORRECTS the line on the spec writer above, which recorded such a case on the
+    scheme slot (`incomparable` where the reader's scheme is `single`, `narrowed` where it has a set), and in the
+    same respect the sentence of `benchmark/LATER_RUNNER.md` that puts a condition "on the flux, the problem" on the
+    scheme slot; neither file is edited. A condition on a coefficient of the scheme stays on the scheme slot. Where
+    the reader's data class admits no `narrowed` (`fixed`, `not_applicable`), the writer records `incomparable` and
+    nothing passes, by the general rule of the brief. The brief of the spec writer, third version, says this in two
+    places (the slot list and the rule on the sign of the speed) and nothing else in it changed:
+    `benchmark/later_readings/spec_writer_brief.md` (sha256
+    `f6baf9e1dda334179fbeaacee1566f6044c08481171ed7a42fb736d6ae5faa5a`). The sha256 of the second version
+    (`191215fc718ac61eeb7865673ae2a3e1351cc5dba7aa0adceddbd3434261074d`) is void. No spec writer was started with
+    any version.
+  - (8) **Exposure records**, additions to (h) and to the line on what the sessions that wrote the scorer saw.
+    - (a) As the team recorded it, verbatim: "w0364 (2026-11-30, a worker session, not a reader; Fable 5.2), the
+      program-only scan of the spec files of the first reading of set 3: one search for the string outside_v3 over
+      benchmark/**/*.{py,md} printed lines of files inside benchmark/outside_v3 (TRANSLATION.md 3 lines, one naming
+      the spec file three-point-monotone-flux-class.json; V3_PIN.md 8 lines of hashes and freeze statements;
+      V3_RESULTS.md 1 line; run_v3.py 7 lines; strip_v3.py and validate_specs.py one docstring line each) and one
+      line of benchmark/outside_v4/SOURCES.md naming the source files of sets 2 and 3. No item text, no id of an
+      item or source of any set, no key value, no spec content, nothing of set 4 beyond that one line. A breach of
+      its brief, reported by the session itself and confirmed by our own scans of its log. The scan's integer (1
+      file, 1 value, 0 emptying) does not cover the specs behind the scored verdicts, which are embedded in the
+      readings files; see the w0373 line." The record it cites is on main at `0065b92`.
+    - (b) The scan of the readings (w0373, part 1), verbatim with one correction made by our scan of its session:
+      "The specs the scorers of the three outside sets actually ran for the blind readings (a spec file with the
+      override merged in, and the claim entries built from params) were rebuilt by the scorers' own functions and
+      scanned by program with the same keys as the empty-set scan, integers only: sets 1, 2, 3: 11, 18 and 3 specs;
+      6, 11 and 1 of them behind a reading that reads VERIFIED; 0 emptying. No readings or items file of set 3 or 4
+      was displayed; the set-3 scorer's code was (see the w0373 record below)." This covers every spec behind a
+      VERIFIED blind reading, the nine blind VERIFIED verdicts of the paper among them. Commit `03e4350`.
+    - (b2) Records under (h), verbatim, from `tools/session_scan.py` run on both session logs; they supersede our
+      earlier wording on w0378 and our statement that w0373 had no access to `outside_v3`, which the scan showed
+      wrong: "w0373 (2026-11-30/12-01, a worker, not a reader; Fable 5.2): saw item ids of set 3 in the code of its
+      scorer benchmark/outside_v3/run_v3.py (read to rebuild the scored specs by the scorer's own functions, as its
+      brief required) and in one grep of FAULTS.md and the paper-number test; no item text, no readings content
+      displayed; nothing of set 4 (session_scan: no id of set 4 in any call or result)." "w0378 (12-01, a worker;
+      Opus 5.5): one source id of set 3 in a grep of run_v3.py (caused by a wrong path in its brief) and item ids of
+      set 3 in tests/test_run_later.py, which it read for helpers; no item text; nothing of set 4." Our first
+      statement (no access to `outside_v3`) was wrong, and the scan corrected it before it was printed here. OUR
+      RULING: recorded, not void: no reader or spec writer saw any of this, and the readers and writers in the
+      sandbox receive only their listed files. The limit of the session scan: it cannot see a paraphrase, quoted
+      text without its id, or what a program read without printing it.
+    - (c) No amendment of the brief of the spec writer from the no-answer sweep (`docs/no_answer_sweep.json`: 45 of
+      67 inputs give no verdict on some carrier, six root causes, no wrong verdict). Why: telling writers to avoid
+      the checker's weak inputs would shape what they write by the checker's limits; the detect-only tool of (3) and
+      the fresh writer of (4) handle a spec with no answer instead. Recorded as a fact and not as a rule: the
+      headroom of the repository's own committed examples, re-measured by w0383, is a decimal exponent of at most
+      18 in absolute value, an integer power of 4 and a min/max nesting depth of 3.
+  - (9) **Tested at the pin (w0378).** (a) With no repair bundle, the runner's checks accept at `--check` and at
+    the run, invalid specs are never run, and their entries are `spec-invalid`. (b) The empty object `{}` passes
+    validation for every scheme kind.
+  - (10) **A correction of a frozen document; no code change.** `benchmark/LATER_RUNNER.md` says that a spec no
+    entry names "is not validated and never run". The code validates it: `kinds_of` gives every spec of the bundle,
+    `pin_validate` and `pin_run` call `validate` on each (the key checks find no kind and skip it; the parse runs).
+    So such a spec can also hang validation; the tool of (3) covers it. The code is what runs and the sentence of
+    the document is wrong. The document is not edited.
 <!-- later-readings-followup:end -->

@@ -129,8 +129,8 @@ field.
 
 The checker decides one statement: for every member of the spec's set, in every slot, the property holds. A
 spec at one scheme or one value has a set of one member. The four slots are those of the reader's
-`quantifier`: `scheme` (the scheme together with its problem: a condition on the flux, the problem or a
-coefficient belongs here), `cfl`, `params`, `data`. For each slot you record the relation of two SETS, the
+`quantifier`: `scheme` (the scheme: a condition on a coefficient of the scheme belongs here), `cfl`, `params`,
+`data` (the data of the problem: the flux, the speed a, the system, the initial data). For each slot you record the relation of two SETS, the
 spec's S' against the sentence's S, and nothing about a quantifier:
 
 - `same`: S' = S. Also: both have nothing in the slot; or, on the cfl slot, both state "there is a bound below
@@ -175,7 +175,9 @@ Further rules:
   `ssp_coefficient`, `sign_property`, `stated_formula`, `entropy_conservation`. Otherwise `unstated`. You do
   not supply a CFL condition that neither the sentence nor the `hypotheses` field states.
 - A sentence's range (0, c] against the spec's `["0", "c"]` is `same`.
-- If the sentence does not fix the sign of the speed a and the spec does, that narrows the scheme slot.
+- If the sentence does not fix the flux, or the sign of the speed a, and the spec does, that narrows the data
+  slot, not the scheme slot: the flux and the speed are data of the problem. Where `narrowed` cannot be
+  recorded for the reader's data value (the table below), record `incomparable`.
 - The kinds decided on the spec's own data (`converges_order_p`, `converges_order_p_l1`,
   `converges_order_p_linf`, `converges_to_riemann_solution`, `correct_shock_speed`) have a set of one datum,
   chosen by you: against a sentence about all data that is `narrowed`.

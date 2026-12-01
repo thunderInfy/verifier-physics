@@ -220,3 +220,36 @@ def test_the_worked_entry_of_the_brief_is_a_bundle_the_runner_takes():
     bad = json.loads(json.dumps(worked))
     bad["entries"][0]["relations"]["alone"]["scheme"] = "narrowed"
     assert L.rule_input_errors(RULE, bad, readings)
+
+
+# ---------------------------------------------------------------- the brief of the repair session
+
+REPAIR_BRIEF = "benchmark/later_readings/repair_brief.md"
+
+
+def test_the_repair_brief_has_the_hash_of_section_11_and_the_rules_of_the_sandbox():
+    assert recorded().get(REPAIR_BRIEF) == sha(REPAIR_BRIEF), \
+        f"{REPAIR_BRIEF} changed: a change needs a new dated follow-up line in section 11"
+    text = (ROOT / REPAIR_BRIEF).read_text()
+    flat, low = " ".join(text.split()), text.lower()
+    for sentence in ("Do not use the network in any way: no URL, no web search, no download, no package installation,"
+                     " no command that opens a connection.",
+                     "Do not try to read, list or search anything outside your working folder.",
+                     "Do not start another session or hand items to a helper session.",
+                     "Do not look for the source of a sentence."):
+        assert sentence in flat, sentence
+    # the shape is the runner's repair bundle: the two hashes and `specs`, no entries
+    shape, = [json.loads(b) for b in re.findall(r"```json\n(.*?)```", text, flags=re.S)]
+    assert set(shape) == {"reader", "repairs_sha256", "validation_sha256", "specs"}
+    bundle = {"specs": {"a": {}, "b": {}}}
+    validation = {"specs": {"a": L.OK, "b": ["an error"]}}
+    good = {**shape, "repairs_sha256": "1", "validation_sha256": "2", "specs": {"b": {}}}
+    assert L.repair_errors(good, bundle, "1", validation, "2") == []
+    assert L.repair_errors({**good, "specs": {"a": {}}}, bundle, "1", validation, "2")    # a valid first draft
+    # nothing about items, sets or verdicts beyond the two files; no exponent notation
+    names, _ = W.matched_names()
+    assert not [n for n in names if re.search(r"(?<![A-Za-z0-9_])" + re.escape(n) + r"(?![A-Za-z0-9_])", text)]
+    assert not re.search(r"outside_v?\d|outside/", text)
+    assert not re.search(r"\d[eE][-+]?\d", text)
+    for word in ("expected value", "git", "repository", "prereg", "docs/", "view_", "readings_"):
+        assert word not in low, word
