@@ -1829,4 +1829,16 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   `printed_rounding`; outside it, the row stays `REFUTED`, unlabelled. Nothing else is recomputed or relabelled.
   Exposure: the value the spec writer reported (about 1.50818) is recorded in the line above; the verdict
   `REFUTED` is known; the value the pinned routine returns has not been computed by anyone.
+- 2026-12-01, after the line above. **The scorer records the deciding checks; no record moves.**
+  `benchmark/run_later.py` changes from sha256
+  `f7a91cbb33d0b3f0239f31d1f071a26d2363e292e8d27fca46dbdb78c9c77f50` to `benchmark/run_later.py` (sha256
+  `f7ffc27beeb6f5dc5a5b3de709d78ab3e5848fd3f4f670240daa6f8641742b3a`). Each verdict entry it writes gains a
+  field `checks`, one item per deciding check (the checks of the claim's `decided_by`), each with that check's
+  status, detail and witness (Fractions written as "a/b"). `verdict`, `guarantee`, the claim-level `detail` and
+  every other field are unchanged. `lean_status` and `run_group` move to module level with unchanged bodies. No
+  committed verdict, RESULTS or labels file is regenerated; the v4 pin and its runner stay as recorded in
+  `benchmark/later_readings/V4_PIN.md`, and the records of sets 1-4 do not carry the field. This fixes the row of
+  `docs/FAULTS.md` dated 2026-12-01 on our scorer (a refutation recorded without its witness) on main, after the
+  pin; the pin's runner and the records of set 4 keep the fault. **Test that pins this:**
+  `tests/test_run_later_checks.py`.
 <!-- later-readings-followup:end -->
