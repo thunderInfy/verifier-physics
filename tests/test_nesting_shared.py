@@ -4,7 +4,7 @@
 DAG and a tree of about 8^d nodes. The walks of the checker now visit a shared subexpression once (expr,
 schemes/poly, defined, units, tools/eulerlagrange); the sort key of the normal form keeps repr's order without
 writing repr out; `poly.show` names the atoms past SHOW_MAX characters; a Lean term past
-limits.MAX_LEAN_TERM_CHARS is refused and a sign-cell split past checks.MAX_SIGN_CELLS is undecided. Measured in
+limits.MAX_LEAN_TERM_CHARS is refused and a sign-cell split past limits.MAX_SIGN_CELLS is undecided. Measured in
 benchmark/differential/fix1/nesting_after.json. These tests pin that the answers did not move: each shared walk
 against the plain tree walk it replaced, on inputs small enough for the tree."""
 

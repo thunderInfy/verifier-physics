@@ -8,7 +8,7 @@ imports, 2 GiB of address space) gets a verdict or a refusal: minmod failed from
 tree. This script runs the very same probes (nesting_bound.inputs) on this tree, which shares repeated subtrees
 in its walks (expr, schemes/poly, defined, units, tools/eulerlagrange), compares the sort keys of the normal
 form without writing them out, refuses a Lean term past limits.MAX_LEAN_TERM_CHARS and answers UNKNOWN past
-checks.MAX_SIGN_CELLS. It is measured with the depth bound set to 8, above every depth here, so that no probe is
+limits.MAX_SIGN_CELLS. It is measured with the depth bound set to 8, above every depth here, so that no probe is
 refused for its depth; the table gives, per depth, the probes without a verdict before (nesting_bound.json)
 and after, and the largest depth d such that every depth up to d is good.
 """

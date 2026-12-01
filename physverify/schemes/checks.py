@@ -401,12 +401,6 @@ class _Split(Exception):
         self.p = p
 
 
-# The most sign cells a split may reach before it gives up as undecided (UNKNOWN, not a refusal). The cells are
-# not pruned, so |.| on independent arguments multiplies them: the balanced minmod tree of depth 3 in a numerical
-# flux needs far more, the repository's specs at most 32 (burgers-rusanov), the balanced tree of depth 2 169.
-MAX_SIGN_CELLS = 256
-
-
 def sign_cells(e: E) -> list[tuple[P.Poly, list]]:
     """Split every |x| = sqrt(x^(2k)) in e into sign cases. Returns [(poly, atoms)]: on the closed
     cell {a >= 0 for a in atoms} the expression equals poly, and the cells cover every (uL, uR).
@@ -431,8 +425,8 @@ def sign_cells(e: E) -> list[tuple[P.Poly, list]]:
             p = P.from_expr(e, hook(assign))
         except _Split as s:
             todo += [{**assign, _key(s.p): (s.p, sgn)} for sgn in (1, -1)]
-            if len(out) + len(todo) > MAX_SIGN_CELLS:
-                raise P.Undecided(f"more than {MAX_SIGN_CELLS} sign cells (checks.MAX_SIGN_CELLS: |.| nested "
+            if len(out) + len(todo) > limits.MAX_SIGN_CELLS:
+                raise P.Undecided(f"more than {limits.MAX_SIGN_CELLS} sign cells (limits.MAX_SIGN_CELLS: |.| nested "
                                   "or repeated on independent arguments; the cells are not pruned)")
             continue
         out.append((p, [P.scale(x, sgn) for x, sgn in assign.values()]))

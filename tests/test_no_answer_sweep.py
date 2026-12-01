@@ -289,7 +289,7 @@ def test_bar_f_every_other_probe_gets_an_answer_or_a_refusal_on_the_working_tree
 
 # benchmark/differential/fix1/no_answer_after_nesting.json: the sweep again, after the walks of the checker share
 # repeated subtrees (expr, schemes/poly, defined, units, tools/eulerlagrange), a Lean term past
-# limits.MAX_LEAN_TERM_CHARS is refused and a sign-cell split past checks.MAX_SIGN_CELLS is undecided, with
+# limits.MAX_LEAN_TERM_CHARS is refused and a sign-cell split past limits.MAX_SIGN_CELLS is undecided, with
 # limits.MAX_PIECEWISE_DEPTH = 7 (benchmark/differential/fix1/nesting_after.json). Its pin column is the one of
 # no_answer_after.json (the pin's code is the same), carried into the sweep's state file; the working tree's
 # column was probed.

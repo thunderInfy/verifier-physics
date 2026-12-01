@@ -10,7 +10,8 @@ Each is a POLICY LIMIT OF THE CHECKER, not a mathematical claim about the input:
 be meaningful, and the checker says only that it does not compute with it. A refusal is `OutsideBounds`, a
 ValueError (the class of every refusal of the parser), raised where the bound is met; its message names the
 bound, the value met, and where the bound is defined (this module and the constant's name). It is never a
-verdict. This module imports nothing of the package.
+verdict. One bound is not a refusal: past MAX_SIGN_CELLS a claim is UNKNOWN (see its comment). This module
+imports nothing of the package.
 """
 
 from __future__ import annotations
@@ -30,6 +31,12 @@ MAX_PIECEWISE_DEPTH = 7           # nesting of abs, min, max, minmod, counted at
 MAX_LEAN_TERM_CHARS = 1_000_000   # characters of one expression written as a Lean `Expr` term (expr.to_lean). The
 # term is a tree: a subexpression written several times is written out each time (minmod nested d deep: about
 # 45,000 characters at d = 3, 370,000 at 4, 2.9 million at 5, 23 million at 6).
+MAX_SIGN_CELLS = 256              # sign cells of one split of |.| into cases (schemes.checks.sign_cells). The one
+# bound here that is not a refusal: past it the claim is UNKNOWN (poly.Undecided, "not decided"), not "input
+# refused", because the input itself is within every bound and well formed; only the way the checker decides
+# it (sign cells, not pruned, so |.| on independent arguments multiplies them) runs out of budget, and another
+# method could still decide it. The repository's specs reach at most 32 cells (burgers-rusanov), the balanced
+# minmod tree of depth 2 in a numerical flux 169, of depth 3 far more.
 # the language's own limit on printing an integer (sys.get_int_max_str_digits, 4300 by default): a ValueError
 # from it that reaches a caller is turned into a refusal by `printable`
 PRINT_LIMIT_MESSAGE = "Exceeds the limit ("
