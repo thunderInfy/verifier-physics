@@ -1414,7 +1414,7 @@ def test_trust_size_keys_are_the_total_row_of_trust_md():
     assert row in text.split("\n## Size\n")[1].split("\n## ")[0]
     assert int(out["lines trusted"]) + int(out["lines untrusted"]) == int(out["lines"]) == int(out["lines the document states"])
     assert out["trusted percent"] == out["percent the document states"]
-    assert [pn._value(f"trust.size.{k}", out) for k in ("percent", "trusted", "lines")] == ["71", "10\\,384", "14\\,644"]
+    assert [pn._value(f"trust.size.{k}", out) for k in ("percent", "trusted", "lines")] == ["71", "10\\,808", "15\\,262"]
     body = " ".join(_tex_sources()["main.tex"].split())
     assert ("\\rn{trust.size.percent}\\% of the package (\\rn{trust.size.trusted} of \\rn{trust.size.lines} lines) is "
             "trusted by the count in \\code{docs/TRUST.md}.") in body[:body.index("\\appendix")]
@@ -1936,12 +1936,12 @@ def test_claim_families_and_unstatable_sentences_are_the_records():
     t = _out("claim_families")
     ours = [n for n, k in KINDS.items() if set(k["layers"]) & set(pn.CHECKER_LAYERS)]
     listed = [n for _, names in pn.CLAIM_FAMILIES for n in names]
-    assert sorted(listed) == sorted(ours) and len(set(listed)) == len(listed) == 34
-    assert (t["kinds of the scheme checker and its reconstruction layer"], t["kinds of the other parts of the verifier"]) == ("34", "11")
-    assert len(KINDS) == 34 + 11 and t["listed once each and no other"] == "True"
+    assert sorted(listed) == sorted(ours) and len(set(listed)) == len(listed) == 41
+    assert (t["kinds of the scheme checker and its reconstruction layer"], t["kinds of the other parts of the verifier"]) == ("41", "11")
+    assert len(KINDS) == 41 + 11 and t["listed once each and no other"] == "True"
     text = (PAPER / "claim_families_table.tex").read_text()
     rows = [line for line in text.splitlines() if line.endswith("\\\\")]
-    assert len(rows) == len(pn.CLAIM_FAMILIES) == 9
+    assert len(rows) == len(pn.CLAIM_FAMILIES) == 10
     for n in listed:
         assert "\\code{" + n.replace("_", "\\_\\allowbreak{}") + "}" in text, n
     git = subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "physverify/claimkinds.py"], cwd=ROOT)
@@ -3286,7 +3286,10 @@ def test_a_lemma_proved_in_lean_is_not_a_verdict():
             "with the certificate's C and D.") in doc
     assert "`tvd_under_cfl` has no registry meaning theorem" in doc
     assert not [k for k, v in KINDS.items() if "harten_tvd" in str(v.get("meaning"))]
-    assert sorted(k for k in KINDS if "tvd" in k) == ["tvd_limiter_class", "tvd_monotone_class", "tvd_under_cfl"]
+    # since 2026-12-01 the two class kinds also have existential forms ("some member is TVD"); neither is the lemma
+    assert sorted(k for k in KINDS if "tvd" in k) == ["tvd_limiter_class", "tvd_limiter_class_exists",
+                                                     "tvd_monotone_class", "tvd_monotone_class_exists", "tvd_under_cfl"]
+    assert all("there exist" in KINDS[k]["quantifier"] for k in KINDS if k.endswith("_class_exists") and "tvd" in k)
     assert (KINDS["tvd_monotone_class"]["meaning"], KINDS["tvd_limiter_class"]["meaning"]) == (
         "tvd_monotone_class_meaning", "tvd_limiter_class_meaning")
     assert C.CLAIMS["tvd_monotone_class"][0].startswith("every three-point conservative scheme")

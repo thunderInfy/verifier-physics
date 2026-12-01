@@ -1992,13 +1992,29 @@ def differential_fix1() -> dict:
 LAYER_B_V3 = {r: ROOT / "benchmark" / "later_readings" / f"layer_b_v3_{r}.json" for r in ("r1", "r2")}
 
 
+def _layer_b_at_copies():
+    """benchmark/reading_layer_b.py as it was at the commit that last wrote the two layer-B copies of set 3: the table
+    the copies were made with (the rows for v4 of 2026-12-01 came later, with another registry hash; the copies are a
+    record and are not made again). Loaded from the git history into a fresh module."""
+    import importlib.util
+    rels = [str(p.relative_to(ROOT)) for p in LAYER_B_V3.values()]
+    commit = subprocess.run(["git", "log", "-1", "--format=%H", "--", *rels], cwd=ROOT, capture_output=True,
+                            text=True, check=True).stdout.strip()
+    src = subprocess.run(["git", "show", f"{commit}:benchmark/reading_layer_b.py"], cwd=ROOT, capture_output=True,
+                         text=True, check=True).stdout
+    spec = importlib.util.spec_from_loader(f"reading_layer_b_at_{commit[:12]}", loader=None)
+    mod = importlib.util.module_from_spec(spec)
+    mod.__file__ = str(ROOT / "benchmark" / "reading_layer_b.py")
+    exec(compile(src, f"{commit[:12]}:benchmark/reading_layer_b.py", "exec"), mod.__dict__)
+    return mod
+
+
 def set3_layer_b() -> dict:
     """Set 3, the re-read (READING_POLICY_PREREG.md, section 11, the line of 2026-12-01): how many claims of the two
     readings layer B gives a kind, counted from the two layer-B copies that line names, with the frozen table
     (benchmark/reading_layer_b.py). Counts only; the misses `no_row` are split as that line splits them (no row
     names the family; a row names it but not the property; the property matches but another condition fails)."""
-    sys.path.insert(0, str(ROOT / "benchmark"))
-    import reading_layer_b as B
+    B = _layer_b_at_copies()
     out = {}
     missing = (B.CLASS_MISSING, B.INSTANCE_MISSING)
     for r, path in LAYER_B_V3.items():
@@ -2827,6 +2843,12 @@ CLAIM_FAMILIES = (
                                  "correct_shock_speed", "limit_is_weak_solution", "converges_to_riemann_solution")),
     ("one Runge--Kutta method", ("ssp_preserves", "ssp_coefficient")),
     ("every scheme of a class", ("ssp_class_preserves", "tvd_monotone_class", "tvd_limiter_class")),
+    # added on 2026-12-01 for the fourth outside set; no scored run has used them, and their Lean files have not
+    # been built yet. Kept apart from the row above, which the Method describes (class theorems' hypotheses)
+    ("a class of schemes, added for set 4", ("local_max_principle_monotone_class", "godunov_order_barrier",
+                                             "conservation_class", "tvd_monotone_class_exists",
+                                             "local_max_principle_monotone_class_exists", "tvd_limiter_class_exists",
+                                             "ssp_class_preserves_exists")),
     ("reconstructions and limiters", ("cell_average_max_principle", "eno_sign_property", "eno_jump_ratio_at_most",
                                       "limiter_keeps_average", "limiter_bounds", "limiter_accuracy")),
 )

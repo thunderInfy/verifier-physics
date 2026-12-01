@@ -3155,8 +3155,9 @@ table in the paper drifts from it.\repro{tests/test_paper_numbers.py::test_claim
 Of the \rn{kinds} kinds, \rn{kinds.meaning} have a
 Lean meaning theorem; of the \rn{kinds.schemes} kinds used for schemes, only
 \rn{kinds.schemes.meaning} do (\code{conservative}, \code{positive\_under\_cfl},
-\code{ssp\_preserves}, \code{ssp\_class\_preserves}, \code{tvd\_monotone\_class} and
-\code{tvd\_limiter\_class}).
+\code{ssp\_preserves}, \code{ssp\_class\_preserves}, \code{tvd\_monotone\_class},
+\code{tvd\_limiter\_class}, and three class kinds whose theorems no Lean build has checked yet:
+\code{local\_max\_principle\_monotone\_class}, \code{godunov\_order\_barrier} and \code{conservation\_class}).
 
 A Lean \emph{label} on a verdict is a different thing: it says that the certificate behind the verdict
 was replayed by the kernel, against a statement the judge wrote from the spec. In the measured Lean
