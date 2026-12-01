@@ -110,7 +110,8 @@ a report in progress. The readers, the checker's authors and the generator are a
 models, and no specialist read any reading. Lean accepted \rn{lean.pin.accepted} of the \rn{lean.pin.theorems}
 theorems that our code wrote from the certificates; our Python writes those statements. Besides these tests we know of \rn{faults.told} faults in the checking
 itself, among them a false positive verdict for a formula that divides by zero (fixed), a true identity that was
-refuted (now undecided) and, not fixed, a claim verified over an empty set.
+refuted (now undecided) and a claim verified over an empty set (fixed: the \rn{emptyset.wrong.main} such verdicts
+are now answered as ill-posed input).
 \end{abstract}
 
 % ====================================================================================================
@@ -189,6 +190,10 @@ without its clauses.\repro{tests/test_paper_numbers.py::test_the_differential_se
 \rn{diff.nc.unknown.witness} a witness search started where a denominator vanishes), where the solvers did better,
 and in \rn{diff.nc.unknown.pair} the declared entropy pair is invalid, which the checker leaves \U{} and our encoding
 counts as fails, and both should have called ill-posed.
+After a fix of the checker, a judged run on \rn{fix1.oos} compared cases that this run had not drawn has
+\rn{fix1.oos.unknown.after} such case (from \rn{fix1.oos.unknown.before}) and \rn{fix1.disagree} disagreements; the
+\rn{fix1.partial} emptying spellings that the fix calls ill-posed because a denominator vanishes on the domain are
+in sample.
   \begin{itemize}
   \item \emph{Not compared, by reason.} \rn{diff.nc.sufficient}: the solvers answer \emph{fails} on a sentence that
     is only sufficient for the claim (the Harten sentence of \code{tvd\_under\_cfl}); a sufficient sentence that

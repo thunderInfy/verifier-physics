@@ -49,19 +49,19 @@ Three kinds of U appear in the last column:
 
 Counting rule: lines that are not blank, not a comment and not part of a docstring, attributed to the top-level
 function or class they sit in; module-level statements (imports, constants, tables) are the file's "(module level)"
-row. 64 files, 1,037 top-level functions and classes, 14,417 lines.
+row. 64 files, 1,042 top-level functions and classes, 14,477 lines.
 
 | target | functions | lines T | lines U |
 |---|---|---|---|
-| kernel | 534 | 7,735 | 12 (one replay function that no verdict path calls yet) |
+| kernel | 537 | 7,758 | 12 (one replay function that no verdict path calls yet) |
 | domain | 37 | 817 | 9 |
 | io | 69 | 856 | 67 |
-| utils | 108 | 754 | 283 |
+| utils | 110 | 791 | 283 |
 | services | 259 | 0 | 3,448 |
 | cli | 30 | 25 (bench plumbing, bench tables only) | 411 |
-| total | 1,037 | 10,187 | 4,230 |
+| total | 1,042 | 10,247 | 4,230 |
 
-So 71% of the package is trusted today, and kernel/ would hold 7,747 lines (54%). Most of the kernel is the exact
+So 71% of the package is trusted today, and kernel/ would hold 7,770 lines (54%). Most of the kernel is the exact
 Python checkers: a verdict labelled `exact` that Lean has not replayed rests on them, and a verdict Lean has
 replayed keeps its Python status when a proof is rejected (only the label depends on Lean). The untrusted 29% is
 the Lean planners (about 2,000 lines), the floating-point studies (about 620), the witness searches of the scheme
@@ -79,7 +79,7 @@ the quantifier rule, whose ten new functions were not in the table. With the rep
 With its second step: 9,893 of 14,015 (71%). That count also takes in `claimkinds_readme.py` (42 lines, cli, U),
 a file added after the count before it and missing from the table until now, so the sentence "every function is
 in the table" was false in between. With the two lines of `cellaverage.parse_spec` that refuse an empty list of
-hypotheses ([FAULTS.md](FAULTS.md)): 9,895 of 14,017 (71%). With the key-path batch (Tadmor's check on Q and its exact box decision, ill-posed input as MALFORMED, witnesses off vanishing denominators, and `physverify/limits.py`, the checker's size bounds, whose guards are io U): 10,187 of 14,417 (71%).
+hypotheses ([FAULTS.md](FAULTS.md)): 9,895 of 14,017 (71%). With the key-path batch (Tadmor's check on Q and its exact box decision, ill-posed input as MALFORMED, witnesses off vanishing denominators, and `physverify/limits.py`, the checker's size bounds, whose guards are io U): 10,187 of 14,417 (71%). With the partial-domain rule of 2026-12-01 (a for-all row on a spec whose denominator is 0 at a rational state is MALFORMED with that state; `defined.vanishes_at`, `defined.zero_state` utils T, `schemes._not_states`, `undefined_state`, `partial_domain_row` kernel T): 10,247 of 14,477 (71%).
 
 What the replay changed in this count, and what it did not. The untrusted lines rose by 337: the searches that
 are U now, as functions that moved from T or as loops split out of their checks. The trusted total did not
@@ -156,7 +156,7 @@ domain, io, utils, kernel, services, cli.
 | `conserved.py` | `dims_ok` | services | U | fills Result.dims only; the `(Expr.dimOf ctx L).isSome` and `(Expr.dimOf ctx Q).isSome` conjuncts are in conserved.py:statement and proved by `decide` (PREFIX) |
 | `core.py` | (module level) | domain | T | status and guarantee strings (PROVEN, VALIDATED, STATISTICAL, REFUTED, EXCLUDED, ...) printed as the verdict and compared by judge.py:judge (policy.allowed, hit = EXCLUDED if STATISTICAL) |
 | `core.py` | `Candidate`, `Finding` | domain | T | record types; Finding carries status/claim/guarantee/assumptions to judge.py:render. Candidate content itself is untrusted input (only kind+args name an obligation; proof is re-checked) |
-| `defined.py` | `_add`, `_mul`, `_pow`, `_Undefined`, `_nf`, `_constant`, `as_written`, `denominator_nodes`, `denominators`, `why_undefined`, `monomial_in`, `not_decided`, (module level) | utils | T | exact 'divides by identically zero' / 'which denominators are written' analysis; no claim knowledge. Trusted as a guard: schemes/__init__.py:undefined (spec not judged) and schemes/__init__.py:_on_the_domain (assumption line, demotion of REFUTED to UNKNOWN) rely on it; a missed denominator drops the assumption or lets an unchecked witness stand |
+| `defined.py` | `_add`, `_mul`, `_pow`, `_Undefined`, `_nf`, `_constant`, `as_written`, `denominator_nodes`, `denominators`, `why_undefined`, `monomial_in`, `not_decided`, `vanishes_at`, `zero_state`, (module level) | utils | T | exact 'divides by identically zero' / 'which denominators are written' analysis; no claim knowledge. Trusted as a guard: schemes/__init__.py:undefined (spec not judged) and schemes/__init__.py:_on_the_domain (assumption line, demotion of REFUTED to UNKNOWN) rely on it; a missed denominator drops the assumption or lets an unchecked witness stand |
 | `derivation.py` | `Claim`, `Result` | domain | T | Claim.index is the Lean variable layout every statement is serialized with (a wrong index is a statement about other variables); Result carries the verdict and the meaning text |
 | `derivation.py` | (module level) | domain | T | status strings, KIND, _ATOM (the syntax of a domain atom) and MEANING, the text printed as the verdict's detail; ASSUMPTIONS is defined but read nowhere in physverify/ (the serialization assumption is not printed with these verdicts); _WITNESS_VALUES belongs to find_witness (untrusted) |
 | `derivation.py` | `load_claim` | io | T | parses the claim file into what the statement is written from; no read-back of the Lean statement against the file |
@@ -255,7 +255,7 @@ domain, io, utils, kernel, services, cli.
 | `variational.py` | `update_dims_ok`, `dims_ok` | services | U | fill Result.dims only (variational.py:main does not print it); the statements carry `Expr.dimOf`, `UpdDims`, `ProgDims` conjuncts proved by `decide`. The [L_d] = [L]·T comparison exists only here and gates nothing |
 | `variational.py` | `main` | cli | U | entry point: prints the table from judge_file and guarantee |
 | `schemes/__init__.py` | `load` | io | T | reads the spec file (json); a misread spec is judged as read, no read-back |
-| `schemes/__init__.py` | `undefined`, `expressions`, `partial_domain`, `_denominators`, `_declared_positive`, `reached`, `witness_cfl`, `_at_zero_cfl`, `_on_the_domain` | kernel | T | partial-domain policy: decides which exact rows keep REFUTED, which for-all rows are UNKNOWN because a written denominator is 0 at a state the claim reaches, and which assumption line (DENOMINATORS) every exact row and verdict carries; nothing downstream re-checks it |
+| `schemes/__init__.py` | `undefined`, `expressions`, `partial_domain`, `_denominators`, `_declared_positive`, `reached`, `witness_cfl`, `_at_zero_cfl`, `_on_the_domain`, `_not_states`, `undefined_state`, `partial_domain_row` | kernel | T | partial-domain policy: decides which exact rows keep REFUTED, which for-all rows are UNKNOWN because a written denominator is 0 at a state the claim reaches, and which assumption line (DENOMINATORS) every exact row and verdict carries; nothing downstream re-checks it |
 | `schemes/__init__.py` | `_run`, `rows_of`, `check`, `_check`, `_rows` | kernel | T | chooses which checkers run on which (possibly modified) spec and hands the rows to schemes/claims.py:judge; a wrong routing (e.g. the entropy_stability defaults put into the spec) gives a row about another spec |
 | `schemes/__init__.py` | `failed`, `malformed`, `render` | kernel | T | prints verdict, guarantee, statement, evidence and assumptions of every claim and row, and the FAILS / MALFORMED headline / exit code |
 | `schemes/__init__.py` | (module level) | kernel | T | CLASS_ONLY routing table, DENOMINATORS text, PROVES_ITS_DENOMINATORS and WITNESS_WHERE_DEFINED (exemptions from the partial-domain downgrade), FAILURES |

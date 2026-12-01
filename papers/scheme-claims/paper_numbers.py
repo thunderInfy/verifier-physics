@@ -1970,6 +1970,25 @@ def _differential_unknowns(res: dict, group: int) -> dict:
             "unknown: eta'' >= 0 false": n("B-convexity")}
 
 
+def differential_fix1() -> dict:
+    """The judged run of the key-path fix (benchmark/differential/fix1, PREREG_FIX1.md): its out-of-sample judgment,
+    read from results_fix1.json (run_fix1.py --render, checked against the rows by tests/test_differential_fix1.py):
+    the compared cases whose spec, kind and variant the full run did not draw, the cases among them where the
+    checker said UNKNOWN and the solvers decided (before the fix and after it), and the disagreements after it.
+    And the emptying spellings of that run that the later partial-domain rule moves to MALFORMED, which are in
+    sample (partial_domain.json). No solver or checker runs here."""
+    fix1 = DIFFERENTIAL / "fix1"
+    t = json.loads((fix1 / "results_fix1.json").read_text())["totals"]
+    b, a = t["base"], t["after"]
+    pd = [x for x in json.loads((fix1 / "partial_domain.json").read_text())["b"] if x["run"].startswith("judged run")]
+    return {"out of sample": str(t["compared_out_of_sample"]),
+            "unknown, solvers decide, before": str(sum(b["unknown_solvers_decided_out_of_sample"].values())),
+            "unknown, solvers decide, after": str(sum(a["unknown_solvers_decided_out_of_sample"].values())),
+            "disagreements after": str(len(a["disagreements"])),
+            "partial domain, in sample": str(sum(x["stored"] == "UNKNOWN" and "MALFORMED" in x["after"].values()
+                                                 for x in pd))}
+
+
 LAYER_B_V3 = {r: ROOT / "benchmark" / "later_readings" / f"layer_b_v3_{r}.json" for r in ("r1", "r2")}
 
 
@@ -3807,6 +3826,11 @@ NUMBERS = {
         ("nc.unknown.witness", "unknown: witness where a denominator vanishes"),
         ("nc.unknown.pair", "unknown: invalid entropy pair"), ("nc.unknown.notpair", "unknown: not an entropy pair"),
         ("nc.unknown.convexity", "unknown: eta'' >= 0 false"))},
+    # the judged run of the key-path fix (benchmark/differential/fix1): the out-of-sample judgment
+    **{f"fix1.{k}": ("differential_fix1", v) for k, v in (
+        ("oos", "out of sample"), ("oos.unknown.before", "unknown, solvers decide, before"),
+        ("oos.unknown.after", "unknown, solvers decide, after"), ("disagree", "disagreements after"),
+        ("partial", "partial domain, in sample"))},
     # set 3, the re-read: layer B gives no claim a kind (READING_POLICY_PREREG.md, section 11, 2026-12-01)
     **{f"v3b.{k}": ("set3_layer_b", v) for k, v in (
         ("claims", "claims"), ("kinded", "with a kind"), ("r1", "r1: claims"), ("r2", "r2: claims"),
@@ -3871,6 +3895,7 @@ READS = {"bench_counts": ("benchmark/scheme-claims",), "bench_lean_labels": ("be
          "quantifier_rule": ("papers/scheme-claims/quantifier_rule_measured.json",
                              "papers/scheme-claims/measure_quantifier_rule.py"),
          "trust_size": ("docs/TRUST.md",), "differential": ("benchmark/differential",),
+         "differential_fix1": ("benchmark/differential",),
          "set3_layer_b": ("benchmark/later_readings/layer_b_v3_r1.json", "benchmark/later_readings/layer_b_v3_r2.json",
                           "benchmark/reading_layer_b.py", "benchmark/READING_POLICY_PREREG.md")}
 ALWAYS = {"data_commit"}        # reads git history, not files: recomputed every time (a git log)
