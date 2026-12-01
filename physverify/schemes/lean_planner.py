@@ -248,19 +248,23 @@ def class_combination(C: dict, cert: dict) -> str:
 
 
 def class_proof(spec: dict, r: dict) -> str:
-    """Proof of `lean_cert.class_statement`: `Harten.tvd_monotone_class_meaning` with K the spec's
-    conditions, and its hypothesis hK (K implies the four targets) from the check's certificates."""
+    """Proof of `lean_cert.class_statement`: the class theorem of the check (`Harten.tvd_monotone_class_meaning`
+    or `Harten.local_max_principle_monotone_class_meaning`) with K the spec's conditions, and its hypothesis hK
+    (K implies the four targets) from the check's certificates."""
     from . import harten_class as HC
-    from .lean_cert import class_layout
-    C = class_layout(spec)
+    from .lean_cert import CLASS_FORMS, class_layout
+    check = r.get("check", "monotone_class")
+    theorem = CLASS_FORMS[check][1]
+    point = check == "max_principle_class"          # that conclusion is about one i: introduce it and pass it on
+    C = class_layout(spec, check)
     names, n = C["names"], len(C["conds"])
     hs = [f"h{i}" for i in range(n)]
     bounds = " ".join(names[b] for b in HC.BOUNDS)
     certs = r["witness"]["farkas"]
     weak = [f"have g{i} := le_of_lt h{i}" for i, (_, rel) in enumerate(C["conds"]) if rel == ">"]
     tup = "⟨" + ", ".join(hs) + "⟩" if n > 1 else "h0"
-    lines = [f"intro {' '.join(names.values())} {' '.join(hs)} N _ F hF u",
-             "exact PhysVerify.Harten.tvd_monotone_class_meaning (α := ℝ) (N := N)",
+    lines = [f"intro {' '.join(names.values())} {' '.join(hs)} N _ F hF u" + (" i" if point else ""),
+             f"exact PhysVerify.Harten.{theorem} (α := ℝ) (N := N)",
              f"  (K := fun ({bounds} : ℝ) => {' ∧ '.join(C['lean'])})",
              "  (by",
              f"    intro {bounds} hk",
@@ -269,7 +273,7 @@ def class_proof(spec: dict, r: dict) -> str:
              "    refine ⟨?_, ?_, ?_, ?_⟩",
              *[f"    · {class_combination(C, certs[label])}" for label, _ in HC.monotone_targets()],
              "  )",
-             f"  {tup} hF u"]
+             f"  {tup} hF u" + (" i" if point else "")]
     return "\n".join(lines)
 
 

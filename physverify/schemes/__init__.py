@@ -44,6 +44,7 @@ from . import harten_class, ssp_class
 
 CLASS_ONLY = {"ssp_class_preserves": ssp_class.ssp_class, "ssp_coefficient": ssp_class.ssp_coefficient,
               "tvd_monotone_class": harten_class.monotone_class, "tvd_limiter_class": harten_class.limiter_class}
+CLASS_ONLY["local_max_principle_monotone_class"] = harten_class.max_principle_class
 
 
 def load(path) -> dict:
@@ -164,6 +165,7 @@ QUANTIFIES = {
     "ssp_class": (FOR_ALL, "every method of the class, every convex set and forward-Euler operator"),
     "ssp_coefficient": (LISTED, "nothing: a relation between numbers computed from the stated tableau"),
     "monotone_class": (FOR_ALL, "every flux of the class, every state"),
+    "max_principle_class": (FOR_ALL, "every flux of the class, every state"),
     "limiter_class": (FOR_ALL, "every limiter of the class, every state (PROVES_ITS_DENOMINATORS: no rule needed)"),
 }
 # A refuting witness at dt/dx = 0. The witness dict of every check that refutes at a value of nu or lam carries

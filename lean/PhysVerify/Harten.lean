@@ -36,6 +36,9 @@ so `C i` plays `C_{i+1/2}` and `D (i-1)` plays `D_{i-1/2}`. Then, with `Δu_i = 
 * `tvd_monotone_class_meaning`: every such scheme whose flux has difference quotients in stated
   bounds is TVD, for any class whose conditions imply `0 ≤ λ`, `0 ≤ λ aLo`, `λ bHi ≤ 0`,
   `λ (aHi - bLo) ≤ 1` (through `monotone3_of_bounds`).
+* `monotone_max_principle`, `local_max_principle_monotone_class_meaning`: a monotone three-point
+  conservative scheme keeps each new value between the smallest and the largest value of its
+  stencil; so does every scheme of a class as above.
 * `tvd_limiter_class_meaning`: the flux-limited scheme is TVD for `0 ≤ ν ≤ νmax ≤ 1` and every
   limiter `φ` with `φ = 0` on `r ≤ 0` and `0 ≤ φ ≤ 2`, `νmax φ(r) ≤ 2r` on `r > 0`.
 -/
@@ -235,8 +238,8 @@ theorem monotone_tvd (F : α → α → α) (lam : α) (hmono : Monotone3 F lam)
 
 /-! ### Classes of schemes: the scheme is a variable
 
-The claim kinds `tvd_monotone_class` and `tvd_limiter_class` (physverify/schemes/harten_class.py)
-state TVD for every scheme of a class given by conditions on its flux or its limiter. The theorems
+The claim kinds `tvd_monotone_class`, `local_max_principle_monotone_class` and `tvd_limiter_class`
+(physverify/schemes/harten_class.py) state TVD (or the local maximum principle) for every scheme of a class given by conditions on its flux or its limiter. The theorems
 below take the class as a predicate `K` and need only that `K` implies their hypotheses; the
 checker decides that implication exactly. -/
 
@@ -277,6 +280,43 @@ theorem tvd_monotone_class_meaning {K : α → α → α → α → α → Prop}
     (hF : FluxBounds F aLo aHi bLo bHi) (u : ZMod N → α) : TV (consStep F lam u) ≤ TV u := by
   obtain ⟨h1, h2, h3, h4⟩ := hK _ _ _ _ _ hk
   exact monotone_tvd F lam (monotone3_of_bounds hF h1 h2 h3 h4) u
+
+omit [NeZero N] in
+/-- **Monotone ⇒ local maximum principle.** A monotone three-point conservative scheme puts each
+new value between the smallest and the largest value of its stencil: `consH F lam k k k = k`, so
+monotonicity gives `H(m, m, m) ≤ H(u_{i-1}, u_i, u_{i+1}) ≤ H(M, M, M)`. -/
+theorem monotone_max_principle (F : α → α → α) (lam : α) (hmono : Monotone3 F lam)
+    (u : ZMod N → α) (i : ZMod N) :
+    min (u (i - 1)) (min (u i) (u (i + 1))) ≤ consStep F lam u i ∧
+      consStep F lam u i ≤ max (u (i - 1)) (max (u i) (u (i + 1))) := by
+  have flat : ∀ k : α, consH F lam k k k = k := fun k => by simp only [consH]; ring
+  have hm1 : min (u (i - 1)) (min (u i) (u (i + 1))) ≤ u (i - 1) := min_le_left _ _
+  have hm2 : min (u (i - 1)) (min (u i) (u (i + 1))) ≤ u i :=
+    le_trans (min_le_right _ _) (min_le_left _ _)
+  have hm3 : min (u (i - 1)) (min (u i) (u (i + 1))) ≤ u (i + 1) :=
+    le_trans (min_le_right _ _) (min_le_right _ _)
+  have hM1 : u (i - 1) ≤ max (u (i - 1)) (max (u i) (u (i + 1))) := le_max_left _ _
+  have hM2 : u i ≤ max (u (i - 1)) (max (u i) (u (i + 1))) :=
+    le_trans (le_max_left _ _) (le_max_right _ _)
+  have hM3 : u (i + 1) ≤ max (u (i - 1)) (max (u i) (u (i + 1))) :=
+    le_trans (le_max_right _ _) (le_max_right _ _)
+  have lo := hmono _ _ _ _ _ _ hm1 hm2 hm3
+  have hi := hmono _ _ _ _ _ _ hM1 hM2 hM3
+  rw [flat] at lo hi
+  exact ⟨lo, hi⟩
+
+omit [NeZero N] in
+/-- **Every monotone-flux scheme of a class keeps the local maximum principle**, under the same
+hypotheses on the class as `tvd_monotone_class_meaning` (through `monotone3_of_bounds`). -/
+theorem local_max_principle_monotone_class_meaning {K : α → α → α → α → α → Prop}
+    (hK : ∀ lam aLo aHi bLo bHi, K lam aLo aHi bLo bHi →
+      0 ≤ lam ∧ 0 ≤ lam * aLo ∧ lam * bHi ≤ 0 ∧ lam * (aHi - bLo) ≤ 1)
+    {F : α → α → α} {lam aLo aHi bLo bHi : α} (hk : K lam aLo aHi bLo bHi)
+    (hF : FluxBounds F aLo aHi bLo bHi) (u : ZMod N → α) (i : ZMod N) :
+    min (u (i - 1)) (min (u i) (u (i + 1))) ≤ consStep F lam u i ∧
+      consStep F lam u i ≤ max (u (i - 1)) (max (u i) (u (i + 1))) := by
+  obtain ⟨h1, h2, h3, h4⟩ := hK _ _ _ _ _ hk
+  exact monotone_max_principle F lam (monotone3_of_bounds hF h1 h2 h3 h4) u i
 
 /-- The smoothness ratio `r_j = Δu_{j-1} / Δu_j` (with `x / 0 = 0`). -/
 def ratio (u : ZMod N → α) (j : ZMod N) : α := (u j - u (j - 1)) / (u (j + 1) - u j)

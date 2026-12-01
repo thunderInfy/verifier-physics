@@ -52,7 +52,7 @@ GUARANTEE.update({"stationary_rh_violation": EXACT, "stationary_shock_rh_violati
 GUARANTEE.update({"stated_identity": EXACT})  # identity.py
 GUARANTEE.update({"ssp": EXACT, "ssp_linear": EXACT, "ssp_violation": EXACT})  # ssp.py
 GUARANTEE.update({"ssp_class": EXACT, "ssp_coefficient": EXACT})  # ssp_class.py
-GUARANTEE.update({"monotone_class": EXACT, "limiter_class": EXACT})  # harten_class.py
+GUARANTEE.update({"monotone_class": EXACT, "limiter_class": EXACT, "max_principle_class": EXACT})  # harten_class.py
 
 _ORDER = ("only on the spec's smooth test problem and grids; blind to conservation (a non-conservative "
           "scheme converges at order 1 on smooth data)")
@@ -293,6 +293,14 @@ CLAIMS["tvd_monotone_class"] = (   # classes of schemes (harten_class.py)
     "every three-point conservative scheme whose flux has difference quotients within the stated bounds, under the "
     "stated conditions on the bounds and lam, is TVD",
     (("monotone_class", EQUIVALENT, _TVD_MONO),))
+_MAX_MONO = ("decided both ways: VERIFIED when the conditions imply every hypothesis of "
+             "PhysVerify.Harten.local_max_principle_monotone_class_meaning (the four targets of tvd_monotone_class, a "
+             "Farkas certificate each, replayed exactly); REFUTED only with a linear flux of the class and periodic "
+             "rational data with one new value outside the range of its stencil (Fractions); anything else is UNKNOWN")
+CLAIMS["local_max_principle_monotone_class"] = (
+    "every three-point conservative scheme whose flux has difference quotients within the stated bounds, under the "
+    "stated conditions on the bounds and lam, keeps the local maximum principle",
+    (("max_principle_class", EQUIVALENT, _MAX_MONO),))
 CLAIMS["tvd_limiter_class"] = (
     "every flux-limited (Sweby) scheme for linear advection whose limiter meets the stated bounds is TVD for "
     "0 <= nu <= nu_max",

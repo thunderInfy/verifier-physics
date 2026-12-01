@@ -12,10 +12,11 @@ Four families of exact verdicts are stated:
 - exact rational refutations of `tv_increase`, `max_principle_violation`, `monotonicity`,
   `entropy_stability` (a point with Q < 0) and the steady-step identities: the negated claim (`TVD`, `LocalMaxPrinciple`, `MonotoneOn3`) or the step
   identities, checked at the witness's point by norm_num. Guarantee "proven (Lean)".
-- the class check `monotone_class` (VERIFIED): the class claim itself, TVD of every three-point
-  conservative scheme whose flux meets the stated bounds, for all parameters meeting the spec's
-  conditions (`class_statement`); proven through `Harten.tvd_monotone_class_meaning` with the check's
-  Farkas multipliers written out. Guarantee "proven (Lean)".
+- the class checks `monotone_class` and `max_principle_class` (VERIFIED): the class claim itself, TVD
+  (or the local maximum principle) of every three-point conservative scheme whose flux meets the stated
+  bounds, for all parameters meeting the spec's conditions (`class_statement`); proven through
+  `Harten.tvd_monotone_class_meaning` (or `Harten.local_max_principle_monotone_class_meaning`) with the
+  check's Farkas multipliers written out. Guarantee "proven (Lean)".
 The untrusted planner (`lean_planner.py`) supplies only tactic text, from the check's witness. All
 statements of a run go into one file checked by `lean_backend.check_batch`; a verdict's guarantee is
 upgraded only if every theorem behind it is accepted, and otherwise stays the exact-Python label.
@@ -357,18 +358,28 @@ def cell_obligations(spec: dict, r: dict, tag: str, planner=None) -> list[tuple[
             for j, (p, atoms, hint) in enumerate(CELL_GOALS[r["check"]](spec, r))]
 
 
-# ---------------------------------------------------------------- TVD for a class of fluxes
+# ---------------------------------------------------------------- TVD (or the local maximum principle) for a class of fluxes
 
-CLASS_SCOPE = ("monotone_class",)
+CLASS_SCOPE = ("monotone_class", "max_principle_class")
+# check -> (the spec's claim key, the Lean theorem the planner proves it through, the conclusion of the statement
+# with {H} the namespace, {lam} the name of lam; the statement quantifies over u, or over u and i, before it)
+CLASS_FORMS = {
+    "monotone_class": ("tvd_monotone_class", "tvd_monotone_class_meaning", "∀ u : ZMod N → ℝ, ",
+                       "{H}.TV ({H}.consStep F {lam} u) ≤ {H}.TV u"),
+    "max_principle_class": ("local_max_principle_monotone_class", "local_max_principle_monotone_class_meaning",
+                            "∀ (u : ZMod N → ℝ) (i : ZMod N), ",
+                            "min (u (i - 1)) (min (u i) (u (i + 1))) ≤ {H}.consStep F {lam} u i ∧ "
+                            "{H}.consStep F {lam} u i ≤ max (u (i - 1)) (max (u i) (u (i + 1)))"),
+}
 
 
-def class_layout(spec: dict) -> dict:
-    """The class conditions of claims.tvd_monotone_class as `harten_class.monotone_class` reads them
-    (`parse_condition`: each a polynomial p with p >= 0, p > 0 or p = 0), their variables (the other
-    named parameters first, then lam and the four bounds) and the Lean text of each condition. A strict
-    condition is stated strict."""
+def class_layout(spec: dict, check: str = "monotone_class") -> dict:
+    """The class conditions of the claim of `check` (claims.tvd_monotone_class, or
+    claims.local_max_principle_monotone_class) as `harten_class` reads them (`parse_condition`: each a
+    polynomial p with p >= 0, p > 0 or p = 0), their variables (the other named parameters first, then lam and
+    the four bounds) and the Lean text of each condition. A strict condition is stated strict."""
     from . import harten_class as HC
-    conds = [HC.parse_condition(t) for t in spec["claims"]["tvd_monotone_class"].get("conditions", [])]
+    conds = [HC.parse_condition(t) for t in spec["claims"][CLASS_FORMS[check][0]].get("conditions", [])]
     if not conds:
         raise Unsupported("no conditions")
     extra = sorted(set().union(*(P.variables(p) for p, _ in conds)) - set(HC.BOUNDS))
@@ -380,28 +391,32 @@ def class_layout(spec: dict) -> dict:
             "lean": [form[rel].format(poly_lean(p, names)) for p, rel in conds]}
 
 
-def class_statement(spec: dict) -> str:
+def class_statement(spec: dict, check: str = "monotone_class") -> str:
     """The class claim itself: for all parameters meeting every condition, every grid size N, every flux F
     whose difference quotients lie in the bounds (`Harten.FluxBounds`) and all periodic data u, one step of
-    the three-point conservative scheme does not raise the total variation. The four inequalities that
-    `tvd_monotone_class_meaning` needs are not part of the statement: the proof has to derive them."""
+    the three-point conservative scheme does not raise the total variation (`monotone_class`), or keeps every
+    new value between the smallest and the largest value of its stencil (`max_principle_class`). The four
+    inequalities that the class theorem needs are not part of the statement: the proof has to derive them."""
     from . import harten_class as HC
-    C = class_layout(spec)
+    C = class_layout(spec, check)
     n = C["names"]
     lam, *bounds = (n[b] for b in HC.BOUNDS)
     H = "PhysVerify.Harten"
+    _, _, over, concl = CLASS_FORMS[check]
     return (f"∀ ({' '.join(n.values())} : ℝ), " + "".join(f"{c} → " for c in C["lean"])
             + f"∀ (N : ℕ) [NeZero N] (F : ℝ → ℝ → ℝ), {H}.FluxBounds F {' '.join(bounds)} → "
-            f"∀ u : ZMod N → ℝ, {H}.TV ({H}.consStep F {lam} u) ≤ {H}.TV u")
+            + over + concl.format(H=H, lam=lam))
 
 
 def class_obligations(spec: dict, r: dict, tag: str, planner=None) -> list[tuple[str, str, str]]:
-    """For a monotone_class VERIFIED: the class claim (`class_statement`). The planner proves it through
-    `Harten.tvd_monotone_class_meaning`, deriving that theorem's four hypotheses from the conditions with
-    the check's Farkas multipliers written out."""
+    """For a monotone_class or max_principle_class VERIFIED: the class claim (`class_statement`). The planner
+    proves it through the class theorem (`Harten.tvd_monotone_class_meaning`, or
+    `Harten.local_max_principle_monotone_class_meaning`), deriving that theorem's four hypotheses from the
+    conditions with the check's Farkas multipliers written out."""
     if planner is None:
         from . import lean_planner as planner
-    return [(f"{tag}_monotone_class", class_statement(spec), planner.class_proof(spec, r))]
+    check = r["check"]
+    return [(f"{tag}_{check}", class_statement(spec, check), planner.class_proof(spec, r))]
 
 
 # ---------------------------------------------------------------- exact rational refutations

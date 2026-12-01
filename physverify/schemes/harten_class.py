@@ -1,6 +1,6 @@
-"""TVD claims about a class of schemes: the flux or the limiter is a variable (exact).
+"""TVD and local-maximum-principle claims about a class of schemes: the flux or the limiter is a variable (exact).
 
-Two checks, one per claim kind. Each decides whether the stated class conditions K imply the
+Three checks, one per claim kind. Each decides whether the stated class conditions K imply the
 hypotheses of a Lean theorem that quantifies over the class (lean/PhysVerify/Harten.lean); neither
 looks at one scheme.
 
@@ -27,6 +27,15 @@ linear fluxes F(a, b) = p a + q b with p in {a_lo, a_hi}, q in {b_lo, b_hi} (mem
 are run on a few periodic rational data vectors in Fractions. REFUTED only when one step raises TV
 exactly; else UNKNOWN.
 
+`max_principle_class` (claim `local_max_principle_monotone_class`): the same family, conditions and four
+targets, and the property min(u_i-1, u_i, u_i+1) <= v_i <= max(u_i-1, u_i, u_i+1) for every i. The targets make
+the scheme monotone, and a monotone conservative scheme has H(k, k, k) = k, so H(m, m, m) <= v_i <= H(M, M, M)
+with m, M the stencil's min and max (`Harten.monotone_max_principle`; the class theorem is
+`Harten.local_max_principle_monotone_class_meaning`, stated and proven per spec as for TVD). A refutation is a
+linear member of the class (as above) and periodic data with one v_i outside the range of its stencil, exactly:
+for a linear three-point member that happens exactly when one of its weights lam p, 1 - lam (p - q), -lam q is
+negative.
+
 `limiter_class` (claim `tvd_limiter_class`): "every flux-limited scheme for u_t + a u_x = 0, a > 0,
 v_i = u_i - (G_i - G_i-1), G_j = nu u_j + nu (1 - nu)/2 phi(r_j) (u_j+1 - u_j), r_j = (u_j - u_j-1) /
 (u_j+1 - u_j) (r_j = 0 when u_j+1 = u_j), whose limiter phi meets K is TVD for 0 <= nu <= nu_max". This
@@ -52,7 +61,7 @@ the targets.
 
 Nothing here samples or uses floats: every VERIFIED and REFUTED is exact. Malformed K (a nonlinear
 or unparsable condition, an interval that does not parse, a denominator that is not positive on its
-piece) is UNKNOWN, and so is an empty class (the claim is then vacuous).
+piece) is UNKNOWN, and so is an empty class (the claim is then vacuous; `EMPTY_CLASS` below).
 """
 
 from __future__ import annotations
@@ -66,7 +75,12 @@ from .checks import NOT_APPLICABLE, REFUTED, UNKNOWN, VERIFIED, ill_posed, resul
 
 LEAN_MONOTONE = "PhysVerify.Harten.tvd_monotone_class_meaning"
 LEAN_LIMITER = "PhysVerify.Harten.tvd_limiter_class_meaning"
+LEAN_MAX_PRINCIPLE = "PhysVerify.Harten.local_max_principle_monotone_class_meaning"
 RELS = ("<=", ">=", "<", ">", "=")
+# The verdict of a class whose conditions have no member. The claim is then vacuous and the input ill-posed; on this
+# branch that is UNKNOWN with the reason. When the verdict MALFORMED (physverify/core.py) is on main, this one line
+# becomes `EMPTY_CLASS = MALFORMED`; every class check (here, class_exists.py, barrier.py) reads it from here.
+EMPTY_CLASS = UNKNOWN
 BOUNDS = ("lam", "a_lo", "a_hi", "b_lo", "b_hi")
 
 
@@ -203,6 +217,40 @@ def monotone_counterexample(x: dict) -> dict | None:
     return None
 
 
+def stencil_violation(u: list, v: list) -> int | None:
+    """The first i with v_i outside [min, max] of (u_i-1, u_i, u_i+1) on the periodic grid, or None."""
+    n = len(u)
+    for i in range(n):
+        st = (u[i - 1], u[i], u[(i + 1) % n])
+        if not min(st) <= v[i] <= max(st):
+            return i
+    return None
+
+
+def max_principle_counterexample(x: dict) -> dict | None:
+    """A linear flux in the class at parameters x and periodic data with some v_i outside the range of its stencil
+    after one step, or None. A linear member v_i = lam p u_i-1 + (1 - lam (p - q)) u_i - lam q u_i+1 keeps the
+    principle iff its three weights are >= 0; a unit spike at the position of a negative weight breaks it."""
+    lam, alo, ahi, blo, bhi = (x[n] for n in BOUNDS)
+    if alo > ahi or blo > bhi:
+        return None
+    for p, q in product(dict.fromkeys((alo, ahi)), dict.fromkeys((blo, bhi))):
+        F = lambda a, b, p=p, q=q: p * a + q * b
+        for data in MONO_DATA:
+            u = [Fraction(d) for d in data]
+            v = cons_step(F, lam, u)
+            i = stencil_violation(u, v)
+            if i is not None:
+                st = (u[i - 1], u[i], u[(i + 1) % len(u)])
+                return {"parameters": {n: str(x[n]) for n in sorted(x)}, "flux": "F(a, b) = p*a + q*b",
+                        "p": str(p), "q": str(q),
+                        "flux difference quotients": f"{p} in [{alo}, {ahi}] (first argument), {q} in [{blo}, {bhi}] "
+                                                     "(second argument)",
+                        "lam": str(lam), "u": [str(y) for y in u], "v": [str(y) for y in v], "i": i,
+                        "v_i": str(v[i]), "stencil min": str(min(st)), "stencil max": str(max(st))}
+    return None
+
+
 def replay_farkas(cfg: dict, label: str, cert: dict) -> bool:
     """Re-check a reported certificate for one target from the claim's own conditions: the multipliers
     (keyed by the rows' labels) must be >= 0 on inequalities and give target = remainder + sum y_j row_j,
@@ -222,8 +270,19 @@ def replay_farkas(cfg: dict, label: str, cert: dict) -> bool:
 
 def replay_counterexample(ce: dict, kind: str, cfg: dict | None = None) -> bool:
     """Recompute a reported counterexample's step and TVs in Fractions from its own fields; for a limiter
-    with the claim's cfg, also that each phi value meets K at its ratio."""
+    with the claim's cfg, also that each phi value meets K at its ratio. Kind `max_principle`: the step, and that
+    v_i lies outside the range of its stencil."""
     u = [Fraction(x) for x in ce["u"]]
+    if kind == "max_principle":
+        p, q = Fraction(ce["p"]), Fraction(ce["q"])
+        x = {k: Fraction(v) for k, v in ce["parameters"].items()}
+        if not (x["a_lo"] <= p <= x["a_hi"] and x["b_lo"] <= q <= x["b_hi"] and Fraction(ce["lam"]) == x["lam"]):
+            return False
+        v = cons_step(lambda a, b: p * a + q * b, Fraction(ce["lam"]), u)
+        i = int(ce["i"])
+        st = (u[i - 1], u[i], u[(i + 1) % len(u)])
+        return ([str(y) for y in v] == ce["v"] and str(v[i]) == ce["v_i"] and stencil_violation(u, v) is not None
+                and not min(st) <= v[i] <= max(st))
     if kind == "monotone":
         p, q = Fraction(ce["p"]), Fraction(ce["q"])
         x = {k: Fraction(v) for k, v in ce["parameters"].items()}
@@ -263,24 +322,54 @@ def _points_at_lam(conds: list, target: P.Poly, base: list, lam: Fraction) -> li
     return [{**x, "lam": lam} for x in pts]
 
 
-def _monotone_claim(cfg: dict) -> str:
+def _monotone_claim(cfg: dict, prop: str = "is TVD") -> str:
     return ("every 3-point conservative scheme whose flux has difference quotients in [a_lo, a_hi] x [b_lo, b_hi], "
-            f"with {', '.join(cfg.get('conditions', [])) or '(no conditions)'}, is TVD")
+            f"with {', '.join(cfg.get('conditions', [])) or '(no conditions)'}, {prop}")
+
+
+# The two properties decided over the monotone-flux family: (check name, claim key, Lean meaning theorem, the
+# property as the claim prints it, how the VERIFIED detail ends, the replay kind of its counterexample, and how
+# the REFUTED detail ends).
+_MONO_PROPS = {
+    "tvd": ("monotone_class", "tvd_monotone_class", LEAN_MONOTONE, "is TVD",
+            "every scheme of the class is monotone, so TVD (Harten)", "monotone",
+            lambda ce: f"raises TV in one step: {ce['TV(u)']} -> {ce['TV(v)']}"),
+    "max": ("max_principle_class", "local_max_principle_monotone_class", LEAN_MAX_PRINCIPLE,
+            "keeps the local maximum principle min(u_i-1, u_i, u_i+1) <= v_i <= max(u_i-1, u_i, u_i+1)",
+            "every scheme of the class is monotone, and a monotone scheme with H(k, k, k) = k keeps v_i between "
+            "the smallest and the largest value of its stencil", "max_principle",
+            lambda ce: f"puts v_{ce['i']} = {ce['v_i']} outside [{ce['stencil min']}, {ce['stencil max']}], the "
+                       "range of its stencil, in one step"),
+}
 
 
 def monotone_class(spec: dict) -> dict:
-    cfg = spec.get("claims", {}).get("tvd_monotone_class")
+    """tvd_monotone_class: every scheme of the class is TVD."""
+    return _monotone_family(spec, "tvd")
+
+
+def max_principle_class(spec: dict) -> dict:
+    """local_max_principle_monotone_class: every scheme of the class keeps the local maximum principle. The
+    same family, conditions and Farkas targets as `monotone_class` (monotone3_of_bounds needs exactly them);
+    only the property, the Lean theorem and the counterexample differ."""
+    return _monotone_family(spec, "max")
+
+
+def _monotone_family(spec: dict, prop: str) -> dict:
+    check, key, lean, says, why, ce_kind, ce_text = _MONO_PROPS[prop]
+    cfg = spec.get("claims", {}).get(key)
     if cfg is None:
-        return result("monotone_class", NOT_APPLICABLE, "TVD class (monotone flux)",
-                      "no class claim (claims.tvd_monotone_class)")
-    claim = _monotone_claim(cfg)
+        return result(check, NOT_APPLICABLE, f"{'TVD' if prop == 'tvd' else 'local maximum principle'} class "
+                                             "(monotone flux)", f"no class claim (claims.{key})")
+    claim = _monotone_claim(cfg, says)
     try:
         conds = [parse_condition(t) for t in cfg.get("conditions", [])]
     except ValueError as ex:
-        return result("monotone_class", UNKNOWN, claim, str(ex))
+        return result(check, UNKNOWN, claim, str(ex))
     if not conds:
-        return result("monotone_class", UNKNOWN, claim, "no conditions: the class contains schemes that are not TVD "
-                                                        "and gives no bound to decide")
+        bad = "are not TVD" if prop == "tvd" else "break the local maximum principle"
+        return result(check, UNKNOWN, claim, f"no conditions: the class contains schemes that {bad} and gives no "
+                                             "bound to decide")
     rows = products(conds)
     lp = [(c0, lin, rel) for _, p, rel in rows for c0, lin in [_lin(p)]]
     tg = [(label, p, _lin(p)) for label, p in monotone_targets()]
@@ -291,14 +380,14 @@ def monotone_class(spec: dict) -> dict:
         if m["status"] == "infeasible":
             # ill-posed (the empty-set family): MALFORMED, not UNKNOWN; the LP's infeasibility is exact, but no
             # certificate of it is carried in the row yet
-            return ill_posed("monotone_class", claim, "empty class: the conditions have no solution (even with "
-                                                      "strict inequalities relaxed; exact LP), so the claim is about "
-                                                      "no flux", {"empty_class": "exact LP infeasible"})
+            return ill_posed(check, claim, "empty class: the conditions have no solution (even with "
+                                     "strict inequalities relaxed; exact LP), so the claim is about "
+                                     "no flux", {"empty_class": "exact LP infeasible"})
         if m["status"] == "optimal" and m["value"] >= 0:
             cert = exactlp.farkas(lp, tgt, names)
             if cert is None:
-                return result("monotone_class", UNKNOWN, claim, f"{label}: the LP minimum is >= 0 but no Farkas "
-                                                                "certificate replayed (a bug in exactlp.py)")
+                return result(check, UNKNOWN, claim, f"{label}: the LP minimum is >= 0 but no Farkas "
+                                                     "certificate replayed (a bug in exactlp.py)")
             certs[label] = {"remainder": str(cert["remainder"]),
                             "multipliers": {row[0]: str(y) for row, y in zip(rows, cert["multipliers"]) if y}}
             continue
@@ -306,12 +395,13 @@ def monotone_class(spec: dict) -> dict:
     assumes = ["three-point conservative schemes on the periodic grid; the flux is any function F of two arguments "
                "with (F(a', b) - F(a, b))/(a' - a) in [a_lo, a_hi] and (F(a, b') - F(a, b))/(b' - b) in [b_lo, b_hi]"]
     if not failed:
-        return result("monotone_class", VERIFIED, claim,
-                      f"the conditions imply every hypothesis of {LEAN_MONOTONE} ({len(certs)} targets, each with a "
-                      "Farkas certificate over the conditions and their pairwise products, replayed exactly): every "
-                      "scheme of the class is monotone, so TVD (Harten)", {"farkas": certs}, assumes)
+        return result(check, VERIFIED, claim,
+                      f"the conditions imply every hypothesis of {lean} ({len(certs)} targets, each with a "
+                      f"Farkas certificate over the conditions and their pairwise products, replayed exactly): {why}",
+                      {"farkas": certs}, assumes)
     tried = []
     base = sorted(set(BOUNDS) | {v for q, _ in conds for v in P.variables(q)})
+    search = monotone_counterexample if prop == "tvd" else max_principle_counterexample
     for label, p, m in failed:
         pt = m["point"]
         if m["status"] == "unbounded":
@@ -324,17 +414,18 @@ def monotone_class(spec: dict) -> dict:
             if not all(_holds(q, r, x) for q, r in conds) or _value(p, x) >= 0:
                 tried.append(f"{label}: an LP point does not meet the conditions with its true products")
                 continue
-            ce = monotone_counterexample(x)
+            ce = search(x)
             if ce is not None:
-                if not _reproduced(ce, "monotone"):
-                    return unconfirmed("monotone_class", "replay_counterexample does not reproduce the step, the "
-                                       "rise of the total variation or the flux bounds", claim, {"farkas": certs}, assumes)
-                return result("monotone_class", REFUTED, claim,
-                              f"parameters in the class violate {label}, and a linear flux with those bounds raises TV "
-                              f"in one step: {ce['TV(u)']} -> {ce['TV(v)']}", {"counterexample": ce, "farkas": certs},
-                              assumes)
-            tried.append(f"{label}: no linear flux at the points tried raised TV on the data tried")
-    return result("monotone_class", UNKNOWN, claim,
+                if not _reproduced(ce, ce_kind):
+                    seen = "rise of the total variation" if prop == "tvd" else "value outside the stencil's range"
+                    return unconfirmed(check, f"replay_counterexample does not reproduce the step, the {seen} or the "
+                                       "flux bounds", claim, {"farkas": certs}, assumes)
+                return result(check, REFUTED, claim,
+                              f"parameters in the class violate {label}, and a linear flux with those bounds "
+                              + ce_text(ce), {"counterexample": ce, "farkas": certs}, assumes)
+            did = "raised TV" if prop == "tvd" else "broke the local maximum principle"
+            tried.append(f"{label}: no linear flux at the points tried {did} on the data tried")
+    return result(check, UNKNOWN, claim,
                   f"not implied (no certificate from the conditions and their pairwise products): "
                   f"{', '.join(lab for lab, _, _ in failed)}; no exact counterexample found ("
                   + "; ".join(dict.fromkeys(tried)) + ")", {"farkas": certs}, assumes)

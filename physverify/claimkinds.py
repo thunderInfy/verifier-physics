@@ -197,6 +197,14 @@ KINDS: dict[str, dict] = {
                       "every periodic state: TV(u^{n+1}) <= TV(u^n)",
         "layers": ["schemes"], "meaning": "tvd_monotone_class_meaning",
         "params": {"conditions": {"schemes": "claims.tvd_monotone_class.conditions"}}},
+    "local_max_principle_monotone_class": {
+        "gloss": "every three-point conservative scheme whose flux F has difference quotients (dF/da, dF/db) in "
+                 "[a_lo, a_hi] x [b_lo, b_hi], with the stated polynomial conditions on those bounds and lam = dt/dx, "
+                 "keeps the local maximum principle",
+        "quantifier": "for every (lam, a_lo, a_hi, b_lo, b_hi) satisfying the conditions, every F with those bounds, "
+                      "every periodic state and every i: min(u_i-1, u_i, u_i+1) <= u_i^{n+1} <= max(u_i-1, u_i, u_i+1)",
+        "layers": ["schemes"], "meaning": "local_max_principle_monotone_class_meaning",
+        "params": {"conditions": {"schemes": "claims.local_max_principle_monotone_class.conditions"}}},
     "tvd_limiter_class": {
         "gloss": "every flux-limited (Sweby) scheme for linear advection whose limiter phi(r) meets the stated "
                  "piecewise bounds is TVD for 0 <= nu <= nu_max",
