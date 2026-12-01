@@ -156,9 +156,9 @@ def test_each_refusal_names_its_bound_and_says_it_is_a_policy_limit(text, consta
 
 def test_the_bounds_are_the_ones_the_team_fixed_and_the_repository_is_far_below_them():
     assert (limits.MAX_DECIMAL_EXPONENT, limits.MAX_POWER_EXPONENT, limits.MAX_EXPANSION_TERMS,
-            limits.MAX_COEFFICIENT_BITS, limits.MAX_PIECEWISE_DEPTH) == (300, 32, 20_000, 20_000, 8)
+            limits.MAX_COEFFICIENT_BITS, limits.MAX_PIECEWISE_DEPTH) == (300, 32, 20_000, 20_000, 7)
     assert expr.parse("1e300").q == Fraction(10) ** 300 and expr.parse("x^32").q == 32
-    expr.parse("max(" * 8 + "x" + ",1)" * 8)
+    expr.parse("max(" * 7 + "x" + ",1)" * 7)     # 7: benchmark/differential/fix1/nesting_after.json (8 until then)
 
 
 def test_a_coefficient_past_the_bit_bound_is_refused_while_multiplying():

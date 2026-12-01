@@ -1,0 +1,1677 @@
+{
+ "about": "nesting_after.py (never edited by hand): the probes of nesting_bound.json (each as the no-answer sweep runs it, 10 s, 2 GiB) on this tree, with the depth bound at 8; before = nesting_bound.json.",
+ "limits": {
+  "wall_seconds": 10,
+  "address_space_bytes": 2147483648
+ },
+ "depths": [
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "functions": [
+  "minmod",
+  "max",
+  "min",
+  "abs"
+ ],
+ "by_depth": {
+  "2": {
+   "probes": 32,
+   "no verdict before": 0,
+   "no verdict after": 0,
+   "refusals after": 0
+  },
+  "3": {
+   "probes": 32,
+   "no verdict before": 0,
+   "no verdict after": 0,
+   "refusals after": 0
+  },
+  "4": {
+   "probes": 32,
+   "no verdict before": 3,
+   "no verdict after": 0,
+   "refusals after": 0
+  },
+  "5": {
+   "probes": 32,
+   "no verdict before": 4,
+   "no verdict after": 0,
+   "refusals after": 2
+  },
+  "6": {
+   "probes": 32,
+   "no verdict before": 4,
+   "no verdict after": 0,
+   "refusals after": 2
+  },
+  "7": {
+   "probes": 32,
+   "no verdict before": 4,
+   "no verdict after": 0,
+   "refusals after": 2
+  }
+ },
+ "balanced_tree": {
+  "input": "minmod(minmod(minmod(x,1),minmod(x,2)),minmod(minmod(x,3),minmod(x,4)))",
+  "probes": 8,
+  "no verdict before": 3,
+  "no verdict after": 0
+ },
+ "good_depths": [
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "largest_good_depth": 7,
+ "outcomes_changed_on_answered_probes": [],
+ "probes": [
+  {
+   "depth": 2,
+   "function": "minmod",
+   "input": "minmod(minmod(x,1),1)",
+   "carrier": "expr.parse",
+   "outcome": "answer: parsed, a `add` node",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "minmod",
+   "input": "minmod(minmod(x,1),1)",
+   "carrier": "scheme, pde.flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "minmod",
+   "input": "minmod(minmod(x,1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "minmod",
+   "input": "minmod(minmod(x,1),1)",
+   "carrier": "scheme, a value under params",
+   "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "minmod",
+   "input": "minmod(minmod(x,1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "outcome": "answer: MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "minmod",
+   "input": "minmod(minmod(x,1),1)",
+   "carrier": "theory, a dynamics law",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "minmod",
+   "input": "minmod(minmod(x,1),1)",
+   "carrier": "claim, the Lagrangian",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "minmod",
+   "input": "minmod(minmod(x,1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "max",
+   "input": "max(max(x,1),1)",
+   "carrier": "expr.parse",
+   "outcome": "answer: parsed, a `div` node",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "max",
+   "input": "max(max(x,1),1)",
+   "carrier": "scheme, pde.flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "max",
+   "input": "max(max(x,1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "max",
+   "input": "max(max(x,1),1)",
+   "carrier": "scheme, a value under params",
+   "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "max",
+   "input": "max(max(x,1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "outcome": "answer: MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "max",
+   "input": "max(max(x,1),1)",
+   "carrier": "theory, a dynamics law",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "max",
+   "input": "max(max(x,1),1)",
+   "carrier": "claim, the Lagrangian",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "max",
+   "input": "max(max(x,1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "min",
+   "input": "min(min(x,1),1)",
+   "carrier": "expr.parse",
+   "outcome": "answer: parsed, a `div` node",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "min",
+   "input": "min(min(x,1),1)",
+   "carrier": "scheme, pde.flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "min",
+   "input": "min(min(x,1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "min",
+   "input": "min(min(x,1),1)",
+   "carrier": "scheme, a value under params",
+   "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "min",
+   "input": "min(min(x,1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "outcome": "answer: MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "min",
+   "input": "min(min(x,1),1)",
+   "carrier": "theory, a dynamics law",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "min",
+   "input": "min(min(x,1),1)",
+   "carrier": "claim, the Lagrangian",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "min",
+   "input": "min(min(x,1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "abs",
+   "input": "abs(abs(x))",
+   "carrier": "expr.parse",
+   "outcome": "answer: parsed, a `sqrt` node",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "abs",
+   "input": "abs(abs(x))",
+   "carrier": "scheme, pde.flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "abs",
+   "input": "abs(abs(x))",
+   "carrier": "scheme, scheme.numerical_flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "abs",
+   "input": "abs(abs(x))",
+   "carrier": "scheme, a value under params",
+   "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "abs",
+   "input": "abs(abs(x))",
+   "carrier": "theory, the right side of a law (with data)",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "abs",
+   "input": "abs(abs(x))",
+   "carrier": "theory, a dynamics law",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "abs",
+   "input": "abs(abs(x))",
+   "carrier": "claim, the Lagrangian",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 2,
+   "function": "abs",
+   "input": "abs(abs(x))",
+   "carrier": "claim, the right side of an equation of motion",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(x,1),1),1)",
+   "carrier": "expr.parse",
+   "outcome": "answer: parsed, a `add` node",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(x,1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(x,1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(x,1),1),1)",
+   "carrier": "scheme, a value under params",
+   "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(x,1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "outcome": "answer: MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(x,1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(x,1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(x,1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "max",
+   "input": "max(max(max(x,1),1),1)",
+   "carrier": "expr.parse",
+   "outcome": "answer: parsed, a `div` node",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "max",
+   "input": "max(max(max(x,1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "max",
+   "input": "max(max(max(x,1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "max",
+   "input": "max(max(max(x,1),1),1)",
+   "carrier": "scheme, a value under params",
+   "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "max",
+   "input": "max(max(max(x,1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "outcome": "answer: MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "max",
+   "input": "max(max(max(x,1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "max",
+   "input": "max(max(max(x,1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "max",
+   "input": "max(max(max(x,1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "min",
+   "input": "min(min(min(x,1),1),1)",
+   "carrier": "expr.parse",
+   "outcome": "answer: parsed, a `div` node",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "min",
+   "input": "min(min(min(x,1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "min",
+   "input": "min(min(min(x,1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "min",
+   "input": "min(min(min(x,1),1),1)",
+   "carrier": "scheme, a value under params",
+   "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "min",
+   "input": "min(min(min(x,1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "outcome": "answer: MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "min",
+   "input": "min(min(min(x,1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "min",
+   "input": "min(min(min(x,1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "min",
+   "input": "min(min(min(x,1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "abs",
+   "input": "abs(abs(abs(x)))",
+   "carrier": "expr.parse",
+   "outcome": "answer: parsed, a `sqrt` node",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "abs",
+   "input": "abs(abs(abs(x)))",
+   "carrier": "scheme, pde.flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "abs",
+   "input": "abs(abs(abs(x)))",
+   "carrier": "scheme, scheme.numerical_flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "abs",
+   "input": "abs(abs(abs(x)))",
+   "carrier": "scheme, a value under params",
+   "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "abs",
+   "input": "abs(abs(abs(x)))",
+   "carrier": "theory, the right side of a law (with data)",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "abs",
+   "input": "abs(abs(abs(x)))",
+   "carrier": "theory, a dynamics law",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "abs",
+   "input": "abs(abs(abs(x)))",
+   "carrier": "claim, the Lagrangian",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "abs",
+   "input": "abs(abs(abs(x)))",
+   "carrier": "claim, the right side of an equation of motion",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(x,1),1),1),1)",
+   "carrier": "expr.parse",
+   "outcome": "answer: parsed, a `add` node",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(x,1),1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(x,1),1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(x,1),1),1),1)",
+   "carrier": "scheme, a value under params",
+   "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(x,1),1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "outcome": "answer: MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(x,1),1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(x,1),1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(x,1),1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "max",
+   "input": "max(max(max(max(x,1),1),1),1)",
+   "carrier": "expr.parse",
+   "outcome": "answer: parsed, a `div` node",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "max",
+   "input": "max(max(max(max(x,1),1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "max",
+   "input": "max(max(max(max(x,1),1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "max",
+   "input": "max(max(max(max(x,1),1),1),1)",
+   "carrier": "scheme, a value under params",
+   "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "max",
+   "input": "max(max(max(max(x,1),1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "outcome": "answer: MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "max",
+   "input": "max(max(max(max(x,1),1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "max",
+   "input": "max(max(max(max(x,1),1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "max",
+   "input": "max(max(max(max(x,1),1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "min",
+   "input": "min(min(min(min(x,1),1),1),1)",
+   "carrier": "expr.parse",
+   "outcome": "answer: parsed, a `div` node",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "min",
+   "input": "min(min(min(min(x,1),1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "min",
+   "input": "min(min(min(min(x,1),1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "min",
+   "input": "min(min(min(min(x,1),1),1),1)",
+   "carrier": "scheme, a value under params",
+   "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "min",
+   "input": "min(min(min(min(x,1),1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "outcome": "answer: MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "min",
+   "input": "min(min(min(min(x,1),1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "min",
+   "input": "min(min(min(min(x,1),1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "min",
+   "input": "min(min(min(min(x,1),1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(x))))",
+   "carrier": "expr.parse",
+   "outcome": "answer: parsed, a `sqrt` node",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(x))))",
+   "carrier": "scheme, pde.flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(x))))",
+   "carrier": "scheme, scheme.numerical_flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(x))))",
+   "carrier": "scheme, a value under params",
+   "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(x))))",
+   "carrier": "theory, the right side of a law (with data)",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(x))))",
+   "carrier": "theory, a dynamics law",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(x))))",
+   "carrier": "claim, the Lagrangian",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 4,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(x))))",
+   "carrier": "claim, the right side of an equation of motion",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 5,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1)",
+   "carrier": "expr.parse",
+   "outcome": "answer: parsed, a `add` node",
+   "kind": "answer"
+  },
+  {
+   "depth": 5,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 5,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+   "kind": "answer"
+  },
+  {
+   "depth": 5,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1)",
+   "carrier": "scheme, a value under params",
+   "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 5,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "outcome": "answer: MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 5,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 5,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "outcome": "refusal: OutsideBounds: outside the checker's bounds: the length of an expression written as a Lean term (expr.to_lean), more than 1469811 chara",
+   "kind": "refusal"
+  },
+  {
+   "depth": 5,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "outcome": "refusal: OutsideBounds: outside the checker's bounds: the length of an expression written as a Lean term (expr.to_lean), more than 1469811 chara",
+   "kind": "refusal"
+  },
+  {
+   "depth": 5,
+   "function": "max",
+   "input": "max(max(max(max(max(x,1),1),1),1),1)",
+   "carrier": "expr.parse",
+   "outcome": "answer: parsed, a `div` node",
+   "kind": "answer"
+  },
+  {
+   "depth": 5,
+   "function": "max",
+   "input": "max(max(max(max(max(x,1),1),1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 5,
+   "function": "max",
+   "input": "max(max(max(max(max(x,1),1),1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+   "kind": "answer"
+  },
+  {
+   "depth": 5,
+   "function": "max",
+   "input": "max(max(max(max(max(x,1),1),1),1),1)",
+   "carrier": "scheme, a value under params",
+   "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 5,
+   "function": "max",
+   "input": "max(max(max(max(max(x,1),1),1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "outcome": "answer: MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 5,
+   "function": "max",
+   "input": "max(max(max(max(max(x,1),1),1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 5,
+   "function": "max",
+   "input": "max(max(max(max(max(x,1),1),1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 5,
+   "function": "max",
+   "input": "max(max(max(max(max(x,1),1),1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 5,
+   "function": "min",
+   "input": "min(min(min(min(min(x,1),1),1),1),1)",
+   "carrier": "expr.parse",
+   "outcome": "answer: parsed, a `div` node",
+   "kind": "answer"
+  },
+  {
+   "depth": 5,
+   "function": "min",
+   "input": "min(min(min(min(min(x,1),1),1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 5,
+   "function": "min",
+   "input": "min(min(min(min(min(x,1),1),1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+   "kind": "answer"
+  },
+  {
+   "depth": 5,
+   "function": "min",
+   "input": "min(min(min(min(min(x,1),1),1),1),1)",
+   "carrier": "scheme, a value under params",
+   "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 5,
+   "function": "min",
+   "input": "min(min(min(min(min(x,1),1),1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "outcome": "answer: MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 5,
+   "function": "min",
+   "input": "min(min(min(min(min(x,1),1),1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 5,
+   "function": "min",
+   "input": "min(min(min(min(min(x,1),1),1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 5,
+   "function": "min",
+   "input": "min(min(min(min(min(x,1),1),1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 5,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(x)))))",
+   "carrier": "expr.parse",
+   "outcome": "answer: parsed, a `sqrt` node",
+   "kind": "answer"
+  },
+  {
+   "depth": 5,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(x)))))",
+   "carrier": "scheme, pde.flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 5,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(x)))))",
+   "carrier": "scheme, scheme.numerical_flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 5,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(x)))))",
+   "carrier": "scheme, a value under params",
+   "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 5,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(x)))))",
+   "carrier": "theory, the right side of a law (with data)",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 5,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(x)))))",
+   "carrier": "theory, a dynamics law",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 5,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(x)))))",
+   "carrier": "claim, the Lagrangian",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 5,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(x)))))",
+   "carrier": "claim, the right side of an equation of motion",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 6,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1)",
+   "carrier": "expr.parse",
+   "outcome": "answer: parsed, a `add` node",
+   "kind": "answer"
+  },
+  {
+   "depth": 6,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 6,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+   "kind": "answer"
+  },
+  {
+   "depth": 6,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1)",
+   "carrier": "scheme, a value under params",
+   "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 6,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "outcome": "answer: MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 6,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 6,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "outcome": "refusal: OutsideBounds: outside the checker's bounds: the length of an expression written as a Lean term (expr.to_lean), more than 1469811 chara",
+   "kind": "refusal"
+  },
+  {
+   "depth": 6,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "outcome": "refusal: OutsideBounds: outside the checker's bounds: the length of an expression written as a Lean term (expr.to_lean), more than 1469811 chara",
+   "kind": "refusal"
+  },
+  {
+   "depth": 6,
+   "function": "max",
+   "input": "max(max(max(max(max(max(x,1),1),1),1),1),1)",
+   "carrier": "expr.parse",
+   "outcome": "answer: parsed, a `div` node",
+   "kind": "answer"
+  },
+  {
+   "depth": 6,
+   "function": "max",
+   "input": "max(max(max(max(max(max(x,1),1),1),1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 6,
+   "function": "max",
+   "input": "max(max(max(max(max(max(x,1),1),1),1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+   "kind": "answer"
+  },
+  {
+   "depth": 6,
+   "function": "max",
+   "input": "max(max(max(max(max(max(x,1),1),1),1),1),1)",
+   "carrier": "scheme, a value under params",
+   "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 6,
+   "function": "max",
+   "input": "max(max(max(max(max(max(x,1),1),1),1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "outcome": "answer: MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 6,
+   "function": "max",
+   "input": "max(max(max(max(max(max(x,1),1),1),1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 6,
+   "function": "max",
+   "input": "max(max(max(max(max(max(x,1),1),1),1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 6,
+   "function": "max",
+   "input": "max(max(max(max(max(max(x,1),1),1),1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 6,
+   "function": "min",
+   "input": "min(min(min(min(min(min(x,1),1),1),1),1),1)",
+   "carrier": "expr.parse",
+   "outcome": "answer: parsed, a `div` node",
+   "kind": "answer"
+  },
+  {
+   "depth": 6,
+   "function": "min",
+   "input": "min(min(min(min(min(min(x,1),1),1),1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 6,
+   "function": "min",
+   "input": "min(min(min(min(min(min(x,1),1),1),1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+   "kind": "answer"
+  },
+  {
+   "depth": 6,
+   "function": "min",
+   "input": "min(min(min(min(min(min(x,1),1),1),1),1),1)",
+   "carrier": "scheme, a value under params",
+   "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 6,
+   "function": "min",
+   "input": "min(min(min(min(min(min(x,1),1),1),1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "outcome": "answer: MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 6,
+   "function": "min",
+   "input": "min(min(min(min(min(min(x,1),1),1),1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 6,
+   "function": "min",
+   "input": "min(min(min(min(min(min(x,1),1),1),1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 6,
+   "function": "min",
+   "input": "min(min(min(min(min(min(x,1),1),1),1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 6,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(x))))))",
+   "carrier": "expr.parse",
+   "outcome": "answer: parsed, a `sqrt` node",
+   "kind": "answer"
+  },
+  {
+   "depth": 6,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(x))))))",
+   "carrier": "scheme, pde.flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 6,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(x))))))",
+   "carrier": "scheme, scheme.numerical_flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 6,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(x))))))",
+   "carrier": "scheme, a value under params",
+   "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 6,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(x))))))",
+   "carrier": "theory, the right side of a law (with data)",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 6,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(x))))))",
+   "carrier": "theory, a dynamics law",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 6,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(x))))))",
+   "carrier": "claim, the Lagrangian",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 6,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(x))))))",
+   "carrier": "claim, the right side of an equation of motion",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 7,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1),1)",
+   "carrier": "expr.parse",
+   "outcome": "answer: parsed, a `add` node",
+   "kind": "answer"
+  },
+  {
+   "depth": 7,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 7,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+   "kind": "answer"
+  },
+  {
+   "depth": 7,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1),1)",
+   "carrier": "scheme, a value under params",
+   "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 7,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "outcome": "answer: MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 7,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 7,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "outcome": "refusal: OutsideBounds: outside the checker's bounds: the length of an expression written as a Lean term (expr.to_lean), more than 1469811 chara",
+   "kind": "refusal"
+  },
+  {
+   "depth": 7,
+   "function": "minmod",
+   "input": "minmod(minmod(minmod(minmod(minmod(minmod(minmod(x,1),1),1),1),1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "outcome": "refusal: OutsideBounds: outside the checker's bounds: the length of an expression written as a Lean term (expr.to_lean), more than 1469811 chara",
+   "kind": "refusal"
+  },
+  {
+   "depth": 7,
+   "function": "max",
+   "input": "max(max(max(max(max(max(max(x,1),1),1),1),1),1),1)",
+   "carrier": "expr.parse",
+   "outcome": "answer: parsed, a `div` node",
+   "kind": "answer"
+  },
+  {
+   "depth": 7,
+   "function": "max",
+   "input": "max(max(max(max(max(max(max(x,1),1),1),1),1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 7,
+   "function": "max",
+   "input": "max(max(max(max(max(max(max(x,1),1),1),1),1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+   "kind": "answer"
+  },
+  {
+   "depth": 7,
+   "function": "max",
+   "input": "max(max(max(max(max(max(max(x,1),1),1),1),1),1),1)",
+   "carrier": "scheme, a value under params",
+   "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 7,
+   "function": "max",
+   "input": "max(max(max(max(max(max(max(x,1),1),1),1),1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "outcome": "answer: MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 7,
+   "function": "max",
+   "input": "max(max(max(max(max(max(max(x,1),1),1),1),1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 7,
+   "function": "max",
+   "input": "max(max(max(max(max(max(max(x,1),1),1),1),1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 7,
+   "function": "max",
+   "input": "max(max(max(max(max(max(max(x,1),1),1),1),1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 7,
+   "function": "min",
+   "input": "min(min(min(min(min(min(min(x,1),1),1),1),1),1),1)",
+   "carrier": "expr.parse",
+   "outcome": "answer: parsed, a `div` node",
+   "kind": "answer"
+  },
+  {
+   "depth": 7,
+   "function": "min",
+   "input": "min(min(min(min(min(min(min(x,1),1),1),1),1),1),1)",
+   "carrier": "scheme, pde.flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 7,
+   "function": "min",
+   "input": "min(min(min(min(min(min(min(x,1),1),1),1),1),1),1)",
+   "carrier": "scheme, scheme.numerical_flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=VERIFIED",
+   "kind": "answer"
+  },
+  {
+   "depth": 7,
+   "function": "min",
+   "input": "min(min(min(min(min(min(min(x,1),1),1),1),1),1),1)",
+   "carrier": "scheme, a value under params",
+   "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 7,
+   "function": "min",
+   "input": "min(min(min(min(min(min(min(x,1),1),1),1),1),1),1)",
+   "carrier": "theory, the right side of a law (with data)",
+   "outcome": "answer: MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 7,
+   "function": "min",
+   "input": "min(min(min(min(min(min(min(x,1),1),1),1),1),1),1)",
+   "carrier": "theory, a dynamics law",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 7,
+   "function": "min",
+   "input": "min(min(min(min(min(min(min(x,1),1),1),1),1),1),1)",
+   "carrier": "claim, the Lagrangian",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 7,
+   "function": "min",
+   "input": "min(min(min(min(min(min(min(x,1),1),1),1),1),1),1)",
+   "carrier": "claim, the right side of an equation of motion",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 7,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(abs(x)))))))",
+   "carrier": "expr.parse",
+   "outcome": "answer: parsed, a `sqrt` node",
+   "kind": "answer"
+  },
+  {
+   "depth": 7,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(abs(x)))))))",
+   "carrier": "scheme, pde.flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 7,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(abs(x)))))))",
+   "carrier": "scheme, scheme.numerical_flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 7,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(abs(x)))))))",
+   "carrier": "scheme, a value under params",
+   "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 7,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(abs(x)))))))",
+   "carrier": "theory, the right side of a law (with data)",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 7,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(abs(x)))))))",
+   "carrier": "theory, a dynamics law",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 7,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(abs(x)))))))",
+   "carrier": "claim, the Lagrangian",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 7,
+   "function": "abs",
+   "input": "abs(abs(abs(abs(abs(abs(abs(x)))))))",
+   "carrier": "claim, the right side of an equation of motion",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "minmod (balanced: 7 minmods)",
+   "input": "minmod(minmod(minmod(x,1),minmod(x,2)),minmod(minmod(x,3),minmod(x,4)))",
+   "carrier": "expr.parse",
+   "outcome": "answer: parsed, a `add` node",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "minmod (balanced: 7 minmods)",
+   "input": "minmod(minmod(minmod(x,1),minmod(x,2)),minmod(minmod(x,3),minmod(x,4)))",
+   "carrier": "scheme, pde.flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "minmod (balanced: 7 minmods)",
+   "input": "minmod(minmod(minmod(x,1),minmod(x,2)),minmod(minmod(x,3),minmod(x,4)))",
+   "carrier": "scheme, scheme.numerical_flux",
+   "outcome": "answer: consistent=REFUTED conservative=VERIFIED positive_under_cfl=UNKNOWN monotone_under_cfl=UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "minmod (balanced: 7 minmods)",
+   "input": "minmod(minmod(minmod(x,1),minmod(x,2)),minmod(minmod(x,3),minmod(x,4)))",
+   "carrier": "scheme, a value under params",
+   "outcome": "answer: consistent=MALFORMED conservative=MALFORMED positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "minmod (balanced: 7 minmods)",
+   "input": "minmod(minmod(minmod(x,1),minmod(x,2)),minmod(minmod(x,3),minmod(x,4)))",
+   "carrier": "theory, the right side of a law (with data)",
+   "outcome": "answer: MALFORMED",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "minmod (balanced: 7 minmods)",
+   "input": "minmod(minmod(minmod(x,1),minmod(x,2)),minmod(minmod(x,3),minmod(x,4)))",
+   "carrier": "theory, a dynamics law",
+   "outcome": "answer: NOT_REFUTED",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "minmod (balanced: 7 minmods)",
+   "input": "minmod(minmod(minmod(x,1),minmod(x,2)),minmod(minmod(x,3),minmod(x,4)))",
+   "carrier": "claim, the Lagrangian",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  },
+  {
+   "depth": 3,
+   "function": "minmod (balanced: 7 minmods)",
+   "input": "minmod(minmod(minmod(x,1),minmod(x,2)),minmod(minmod(x,3),minmod(x,4)))",
+   "carrier": "claim, the right side of an equation of motion",
+   "outcome": "answer: UNKNOWN",
+   "kind": "answer"
+  }
+ ]
+}

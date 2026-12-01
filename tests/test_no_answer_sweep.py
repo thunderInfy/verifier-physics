@@ -8,8 +8,9 @@ and the tree it was written from give, each probe in its own subprocess with a 1
 docs/no_answer_sweep.json is the record before the key-path batch and is not rewritten. The batch bounds the
 checker (physverify/limits.py, the bounds fixed by the team); the sweep on the working tree after it is
 benchmark/differential/fix1/no_answer_after.json (AFTER). The six root causes had one strict xfail each; their
-marks are removed, the tests pass. One family is still without an answer (minmod nested 7 deep, inside the depth
-bound 8): pinned by a strict xfail of its own.
+marks are removed, the tests pass. One family was still without an answer (minmod nested 7 deep, inside the depth
+bound 8); since the walks share repeated subtrees it gets one (no_answer_after_nesting.json, section (v)), and its
+strict xfail mark is removed.
 
 SLOW ON PURPOSE. `test_a_small_fixed_subset_gives_today_what_the_table_says` runs 8 probes (4 of them wait
 for the 10 s limit) and each strict xfail waits for the limit once while its fault is there: about two minutes
@@ -284,8 +285,38 @@ def test_bar_f_every_other_probe_gets_an_answer_or_a_refusal_on_the_working_tree
     assert all(S.kind(AROWS[k]["on_main"]) in NO_VERDICT for k in bad)
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "Bar (f) of the key-path batch, not met for one family: minmod nested 7 deep (inside the depth bound 8 "
-    "the team fixed) gives no answer within 10 s; see STILL_NO_VERDICT."))
+# ---------------------------------------------------------------- (v) after the walks share subtrees
+
+# benchmark/differential/fix1/no_answer_after_nesting.json: the sweep again, after the walks of the checker share
+# repeated subtrees (expr, schemes/poly, defined, units, tools/eulerlagrange), a Lean term past
+# limits.MAX_LEAN_TERM_CHARS is refused and a sign-cell split past checks.MAX_SIGN_CELLS is undecided, with
+# limits.MAX_PIECEWISE_DEPTH = 7 (benchmark/differential/fix1/nesting_after.json). Its pin column is the one of
+# no_answer_after.json (the pin's code is the same), carried into the sweep's state file; the working tree's
+# column was probed.
+NESTING_TABLE = ROOT / "benchmark" / "differential" / "fix1" / "no_answer_after_nesting.json"
+
+
+def test_after_the_shared_walks_every_probe_gets_an_answer_or_a_refusal_on_the_working_tree():
+    """PREREG_FIX1.md (f), now met for every probe: STILL_NO_VERDICT answers or is refused."""
+    t = json.loads(NESTING_TABLE.read_text())
+    assert [(r["class"], r["input"], r["carrier"]) for r in t["probes"]] == list(AROWS)
+    assert t["pin"] == AFTER["pin"] and t["limits"] == AFTER["limits"]
+    assert all(r["at_pin"] == AROWS[r["class"], r["input"], r["carrier"]]["at_pin"] for r in t["probes"])
+    assert [r for r in t["probes"] if S.kind(r["on_main"]) not in ("answer", "refusal")] == []
+    # every probe that had an answer or a refusal before has the same one now, except in the nesting class (the
+    # depth bound's message says 7, a Lean term is refused) and one probe that main moved before this change (the
+    # partial-domain amendment of 2026-12-01: `conservative` UNKNOWN -> MALFORMED; the same on main's tree)
+    moved = [(r["class"], r["input"], r["carrier"]) for r in t["probes"]
+             if S.kind(AROWS[r["class"], r["input"], r["carrier"]]["on_main"]) in ("answer", "refusal")
+             and AROWS[r["class"], r["input"], r["carrier"]]["on_main"] != r["on_main"]]
+    assert [k for k in moved if k[0] != NESTING] == [(RATIONAL, "x^(-1000000001/2)", FLUX)]
+
+
 def test_minmod_nested_seven_deep_gets_an_answer():
+    """Was a strict xfail (bar (f) of the key-path batch not met for this family): minmod nested 7 deep, inside
+    the depth bound, gave no answer within 10 s. About 7.5 s as a numerical flux on the VM of the measurement."""
     _answers(FLUX, MINMOD7)
+
+
+def test_the_balanced_minmod_tree_gets_an_answer_as_a_numerical_flux():
+    _answers(NUMERICAL, MINMOD_TREE)
