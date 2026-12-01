@@ -1480,4 +1480,124 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   were written and scored against 61a85fab4639d7100cb2ce94096d1b6299b6cf53fa451847d822b93792d1e330 and keep those
   scores; the new text is frozen with the v4 pin. The file in force for the runner: `docs/spec-format.md` (sha256
   `9a18bde49831ba738c485bcdc9e64aaa6e3043a3adbc2c68b752531a0a686074`).
+- 2026-12-01, before any reader of v4 was started (as far as the record of this repository shows; a reader of v4
+  started before this line lands is reported with the files it was given, as (i) says). **An edit of
+  `physverify/claimkinds.py`: seven class kinds are added, and nothing else changes.** Declared here before the
+  commits that make it, as (i) requires. The added kinds: `local_max_principle_monotone_class`,
+  `tvd_monotone_class_exists`, `local_max_principle_monotone_class_exists`, `tvd_limiter_class_exists`,
+  `ssp_class_preserves_exists`, `godunov_order_barrier`, `conservation_class` (decided by checks in
+  `physverify/schemes/harten_class.py`, `class_exists.py`, `class_theorems.py`; their Lean meaning theorems are in
+  `lean/PhysVerify/Harten.lean` and the new `lean/PhysVerify/ClassKinds.lean`, not compiled on the machine that
+  wrote them). The existential kinds state their quantifier in the registry: "some member of the class has the
+  property", decided by one member, never refuted; "some member fails the property" is the universal kind negated,
+  not a new kind. `godunov_order_barrier` states its direction: the positive form is "at most first order", and
+  "monotone linear schemes are second order" is the same kind negated. **What does not change:** every line of the
+  file outside the added entries and their comments is byte-identical, so no gloss, quantifier, layer, parameter or
+  meaning theorem of an existing kind moves, and the generated table gains seven rows and changes no other line.
+  **Who sees it:** no layer-A reader (section 1 and the policy: a layer-A reader does not open the registry or its
+  table). **Rows:** no row of `ROWS` is added or changed by this line; rows for the new kinds are written later from
+  the documents and the checker only, and frozen before the readings of v4 are read (the line above). A brief of
+  the claim shapes each new kind expects is `python -m physverify.claimkinds_readme --shapes` (outside the hashed
+  file). **The hashes:** sha256 of `physverify/claimkinds.py` before the edit
+  `4061f09215e06ad36f1b464b83c6c017b879323290c76e41bf5cbc8b26934090`, after it `physverify/claimkinds.py` (sha256
+  `1fa4b8ce89d5923326f7d277f426f80cde979fa4140917ce647e3bb68bcc1c9e`); this line supersedes the hash the list of
+  (c) gives for the file, which is not edited (the runner reads such a line, a later one winning). **What this line
+  does not move:** `CLAIMKINDS_SHA256` in `benchmark/reading_layer_b.py` stays the hash above it, the registry
+  `ROWS` was last checked against, and so does every pin: the runner checks that the registry at a pin's
+  `checker_commit` is the one of `CLAIMKINDS_SHA256` (`at_pin`), so moving the hash alone would break every pinned
+  run. The hash moves together with the rows for the new kinds and the pin of v4, in the step that writes those
+  rows; until then `tests/test_reading_layer_b.py::test_recorded_hash_is_the_registry_at_head` fails, as it is
+  meant to when the registry changes. **Set 3** keeps its layer-B copies as they were made (registry at the hash
+  above); they are not re-run. **The diff**, complete (the `index` line left out):
+
+      diff --git a/physverify/claimkinds.py b/physverify/claimkinds.py
+      --- a/physverify/claimkinds.py
+      +++ b/physverify/claimkinds.py
+      @@ -197,6 +197,14 @@ KINDS: dict[str, dict] = {
+                             "every periodic state: TV(u^{n+1}) <= TV(u^n)",
+               "layers": ["schemes"], "meaning": "tvd_monotone_class_meaning",
+               "params": {"conditions": {"schemes": "claims.tvd_monotone_class.conditions"}}},
+      +    "local_max_principle_monotone_class": {
+      +        "gloss": "every three-point conservative scheme whose flux F has difference quotients (dF/da, dF/db) in "
+      +                 "[a_lo, a_hi] x [b_lo, b_hi], with the stated polynomial conditions on those bounds and lam = dt/dx, "
+      +                 "keeps the local maximum principle",
+      +        "quantifier": "for every (lam, a_lo, a_hi, b_lo, b_hi) satisfying the conditions, every F with those bounds, "
+      +                      "every periodic state and every i: min(u_i-1, u_i, u_i+1) <= u_i^{n+1} <= max(u_i-1, u_i, u_i+1)",
+      +        "layers": ["schemes"], "meaning": "local_max_principle_monotone_class_meaning",
+      +        "params": {"conditions": {"schemes": "claims.local_max_principle_monotone_class.conditions"}}},
+           "tvd_limiter_class": {
+               "gloss": "every flux-limited (Sweby) scheme for linear advection whose limiter phi(r) meets the stated "
+                        "piecewise bounds is TVD for 0 <= nu <= nu_max",
+      @@ -206,6 +214,70 @@ KINDS: dict[str, dict] = {
+               "params": {"pieces": {"schemes": "claims.tvd_limiter_class.pieces"},
+                          "nu_max": {"schemes": "claims.tvd_limiter_class.nu_max"},
+                          "zero_left": {"schemes":"claims.tvd_limiter_class.zero_for_nonpositive_r?"}}},
+      +    # existential forms of the class kinds (physverify/schemes/class_exists.py). The positive form is "some member
+      +    # of the class has the property". "Some member of the class fails the property" is NOT one of these kinds: it
+      +    # is the universal class kind above, NEGATED.
+      +    "tvd_monotone_class_exists": {
+      +        "gloss": "some three-point conservative scheme whose flux has difference quotients in [a_lo, a_hi] x "
+      +                 "[b_lo, b_hi], with the stated polynomial conditions on those bounds and lam = dt/dx, is TVD",
+      +        "quantifier": "there exist (lam, a_lo, a_hi, b_lo, b_hi) satisfying the conditions and an F with those bounds "
+      +                      "such that for every periodic state: TV(u^{n+1}) <= TV(u^n). VERIFIED by one member the "
+      +                      "check finds, never refuted; 'some member is not TVD' is tvd_monotone_class negated",
+      +        "layers": ["schemes"], "meaning": None,
+      +        "params": {"conditions": {"schemes": "claims.tvd_monotone_class_exists.conditions"}}},
+      +    "local_max_principle_monotone_class_exists": {
+      +        "gloss": "some three-point conservative scheme whose flux has difference quotients in [a_lo, a_hi] x "
+      +                 "[b_lo, b_hi], with the stated polynomial conditions on those bounds and lam = dt/dx, keeps the local "
+      +                 "maximum principle",
+      +        "quantifier": "there exist (lam, a_lo, a_hi, b_lo, b_hi) satisfying the conditions and an F with those bounds "
+      +                      "such that for every periodic state and every i: min(u_i-1, u_i, u_i+1) <= u_i^{n+1} <= "
+      +                      "max(u_i-1, u_i, u_i+1). VERIFIED by one member the check finds, never "
+      +                      "refuted; 'some member breaks it' is local_max_principle_monotone_class negated",
+      +        "layers": ["schemes"], "meaning": None,
+      +        "params": {"conditions": {"schemes": "claims.local_max_principle_monotone_class_exists.conditions"}}},
+      +    "tvd_limiter_class_exists": {
+      +        "gloss": "some flux-limited (Sweby) scheme for linear advection whose limiter phi(r) meets the stated "
+      +                 "piecewise bounds is TVD for 0 <= nu <= nu_max",
+      +        "quantifier": "there exists phi with lo(r) <= phi(r) <= hi(r) on each stated piece (and phi = 0 on r <= 0 if "
+      +                      "stated) such that for every nu in [0, nu_max] and every periodic state: TV(u^{n+1}) <= "
+      +                      "TV(u^n). VERIFIED by one limiter the check finds, never refuted; 'some limiter "
+      +                      "of the class is not TVD' is tvd_limiter_class negated",
+      +        "layers": ["schemes"], "meaning": None,
+      +        "params": {"pieces": {"schemes": "claims.tvd_limiter_class_exists.pieces"},
+      +                   "nu_max": {"schemes": "claims.tvd_limiter_class_exists.nu_max"},
+      +                   "zero_left": {"schemes": "claims.tvd_limiter_class_exists.zero_for_nonpositive_r?"}}},
+      +    "ssp_class_preserves_exists": {
+      +        "gloss": "some explicit s-stage Runge-Kutta method in Shu-Osher form whose coefficients satisfy the stated "
+      +                 "linear conditions keeps every convex property forward Euler keeps, under dt <= c dt_FE",
+      +        "quantifier": "there exist alpha, beta satisfying the conditions such that for every convex set S, every F with "
+      +                      "forward Euler keeping S on [0, dt_FE], every u^n in S and every dt in [0, c dt_FE]: every stage "
+      +                      "is in S. VERIFIED by one method the check finds, never refuted; 'some method "
+      +                      "of the class does not keep it' is ssp_class_preserves negated",
+      +        "layers": ["schemes"], "meaning": None,
+      +        "params": {"stages": {"schemes": "claims.ssp_class_preserves_exists.stages"},
+      +                   "c": {"schemes": "claims.ssp_class_preserves_exists.c"},
+      +                   "conditions": {"schemes": "claims.ssp_class_preserves_exists.conditions?"},
+      +                   "families": {"schemes": "claims.ssp_class_preserves_exists.families?"}}},
+      +    # Godunov's order barrier (physverify/schemes/class_theorems.py). THE VERDICT DIRECTION: the positive form is
+      +    # "at most first order". "Monotone linear schemes are (can be) second order" is this kind NEGATED, REFUTED with
+      +    # the reason; it is not another kind.
+      +    "godunov_order_barrier": {
+      +        "gloss": "every linear scheme v_i = sum_j c_j u_{i+j} that is monotone (c_j >= 0) and consistent with "
+      +                 "u_t + a u_x = 0 (sum_j c_j = 1, sum_j j c_j = -nu) is at most first order, for every nu that is not "
+      +                 "an integer (at an integer nu the exact shift is a member: excluded)",
+      +        "quantifier": "for every non-integer nu in the stated range (every nu if none) and all c_j on the stated "
+      +                      "stencil (any finite stencil if none) with c_j >= 0, sum_j c_j = 1, sum_j j c_j = -nu: "
+      +                      "sum_j j^2 c_j != nu^2. 'Such schemes are second order' is this kind negated",
+      +        "layers": ["schemes"], "meaning": "godunov_order_barrier_meaning",
+      +        "params": {"stencil": {"schemes": "claims.godunov_order_barrier.stencil?"},
+      +                   "nu_range": {"schemes": "claims.godunov_order_barrier.nu_range?"}}},
+      +    "conservation_class": {
+      +        "gloss": "every scheme in conservation form v_i = u_i - lam (F_{i+1/2} - F_{i-1/2}), one flux value per "
+      +                 "interface computed by any formula from the stated stencil, conserves sum_i u_i on periodic grids",
+      +        "quantifier": "for every flux F_{i+1/2} = Phi(u_{i+jmin}, ..., u_{i+jmax}) on the stated stencil (any stencil "
+      +                      "if none), every lam, every periodic grid and every state: sum_i u_i^{n+1} = sum_i u_i^n",
+      +        "layers": ["schemes"], "meaning": "conservation_class_meaning",
+      +        "params": {"stencil": {"schemes": "claims.conservation_class.stencil?"}}},
+           "ssp_coefficient": {
+               "gloss": "the SSP coefficient C of an explicit Runge-Kutta method (its radius of absolute monotonicity) "
+                        "stands in the stated relation (=, <=, >=, <, >) to a value or to another method's C",
+
 <!-- later-readings-followup:end -->
