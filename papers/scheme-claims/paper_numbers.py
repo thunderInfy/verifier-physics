@@ -3171,6 +3171,7 @@ FAULT_ROWS = (
     ("2026-12-01", "A lost refutation, of the same cause as the row above", "lost refutation"),
     ("2026-12-01", "A lost refutation, of the same cause: `linear.negative_coefficient`", "lost refutation"),
     ("2026-12-01", "Our test harness, not the checker", "test harness"),
+    ("2026-12-01", "A format document and the checker disagree", "documentation"),
 )
 
 

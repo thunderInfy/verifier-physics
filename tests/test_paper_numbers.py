@@ -2339,7 +2339,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     t = _out("known_faults")
     text = pn.FAULTS_MD.read_text()
     table = [l for l in text.split("\n## ")[0].splitlines() if re.match(r"\| 2026-\d\d-\d\d \|", l)]
-    assert len(table) == len(pn.FAULT_ROWS) == int(t["rows"]) == 30
+    assert len(table) == len(pn.FAULT_ROWS) == int(t["rows"]) == 31
     assert all(l.split("|")[2].strip().startswith(start) and l.split("|")[1].strip() == date
                for l, (date, start, _) in zip(table, pn.FAULT_ROWS))
     assert (t["told: scheme checks"], t["told: Lean path"], t["told: another tool"]) == ("3", "1", "1")
@@ -2354,10 +2354,11 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     assert "not told yet" not in t and not [c for *_, c in pn.FAULT_ROWS if c == "not told yet"]
     # the row of 2026-11-30 on the convexity that `selects_entropy_solution_semidiscrete` assumes and does not
     # check is a fault of an assumption line (the verdict lists the assumption; no verdict of the paper has a
-    # non-convex flux): the 13th of the rows that are not told and not a wrong verdict
+    # non-convex flux): the 13th of the rows that are not told and not a wrong verdict. The 14th: the row of
+    # 2026-12-01 where a format document says MALFORMED and the checker answers UNKNOWN (documentation)
     assert [c for _, start, c in pn.FAULT_ROWS if start.startswith("`selects_entropy_solution_semidiscrete` takes")] == [
         "label or assumption line"]
-    assert (t["other part"], t["not told and not a verdict"]) == ("3", "13")
+    assert (t["other part"], t["not told and not a verdict"]) == ("3", "14")
     # the row of 2026-11-30 on short inputs that get no verdict (tools/no_answer_sweep.py) is neither a wrong verdict
     # nor a fault of a label, a line, a study, a count or the text: its own class, which the appendix names
     # the row of 2026-12-01 (found by the differential full run): an exception instead of a verdict on a spelling of
@@ -2375,7 +2376,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     assert [start for _, start, c in pn.FAULT_ROWS if c == "lost refutation"] == [
         "A lost refutation: `checks.positivity`", "A lost refutation, of the same cause as the row above",
         "A lost refutation, of the same cause: `linear.negative_coefficient`"] and t["lost refutation"] == "3"
-    assert 8 + 3 + 13 + 2 + 3 + 1 == 30                                              # the classes sum to the rows
+    assert 8 + 3 + 14 + 2 + 3 + 1 == 31                                              # the classes sum to the rows
     assert "And \\rn{faults.harness} row is a fault of our test harness, not of the checker" in " ".join(
         _tex_sources()["main.tex"].split())
     family = next(l for l in table if "The empty-set family" in l)
