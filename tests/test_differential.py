@@ -253,6 +253,29 @@ def test_the_generator_is_deterministic_from_the_seed_and_has_the_preregistered_
     assert {c["axes"]["range_end"] for c in comp if "range_end" in c["axes"]} == {"99/100", "1", "101/100"}
 
 
+def test_the_full_results_file_has_its_fields_and_its_tables_are_its_rows():
+    RP = _load("report")
+    res = json.loads((DIFF / "results_full.json").read_text())
+    assert list(res) == ["about", "start", "physverify_tree", "model", "seed", "limits", "versions", "prereg_commit",
+                         "first_results_commit", "cases_planned", "cases_run", "wall_seconds", "retry_wall_seconds",
+                         "table", "shares", "well_formed", "checker", "seconds_per_query", "cases", "retry"]
+    rows = res["cases"]
+    assert res["cases_run"] == len(rows) == res["cases_planned"] == 516 and res["seed"] == G.SEED
+    assert "Opus 5.5" in res["model"] and "Fable 5.2" in res["model"]
+    for r in rows:
+        assert {"id", "kind", "variant", "purpose", "axes", "perturbed", "expected", "scheme", "claim", "checker",
+                "relation", "well_formed", "denominators", "sentence", "solvers", "outcome", "comparison",
+                "prediction", "wall_seconds"} <= set(r), r["id"]
+        assert r["comparison"] in R.COMPARISONS and set(r["solvers"]) == set(R.SOLVERS)
+        assert all(x["outcome"] in R.OUTCOMES for x in r["solvers"].values())
+    assert res["table"] == RP.table(rows) and res["shares"] == RP.shares(rows)
+    # the preregistration is an ancestor of the first commit with generated-case results
+    import subprocess
+    got = subprocess.run(["git", "merge-base", "--is-ancestor", res["prereg_commit"], res["first_results_commit"]],
+                         cwd=ROOT, capture_output=True)
+    assert got.returncode == 0
+
+
 def test_the_predictions_of_two_hand_derivations():
     """Upwind (a = 2) is positive on [0, 1] and not on [0, 101/100]; the viscosity form with q = 1/4 is von
     Neumann stable for |nu| <= 1/2 and not beyond; the u0-weighted update is not."""

@@ -1,0 +1,21 @@
+{"id": "g149-local_max_principle_under_cfl", "retried": true, "solvers": {"cvc5": {"outcome": "unknown", "seconds": 60.0, "peak_mb": 48, "witness": null, "witness_check": null, "note": "UnknownExplanation.INCOMPLETE"}}, "wall_seconds": 60.01}
+{"id": "g150-local_max_principle_under_cfl", "retried": true, "solvers": {"cvc5": {"outcome": "holds", "seconds": 80.26, "peak_mb": 48, "witness": null, "witness_check": null, "note": ""}}, "wall_seconds": 80.26, "comparison": "agreement", "prediction": "as predicted"}
+{"id": "g153-local_max_principle_under_cfl", "retried": true, "solvers": {"cvc5": {"outcome": "holds", "seconds": 244.66, "peak_mb": 56, "witness": null, "witness_check": null, "note": ""}}, "wall_seconds": 244.66, "comparison": "agreement", "prediction": "as predicted"}
+{"id": "g159-local_max_principle_under_cfl", "retried": true, "solvers": {"cvc5": {"outcome": "timeout", "seconds": 300.04, "peak_mb": 55, "witness": null, "witness_check": null, "note": "killed after 300 s"}}, "wall_seconds": 300.04}
+{"id": "g213-tvd_under_cfl-harten_upwind", "retried": true, "solvers": {"cvc5": {"outcome": "timeout", "seconds": 300.03, "peak_mb": 51, "witness": null, "witness_check": null, "note": "killed after 300 s"}}, "wall_seconds": 300.03}
+{"id": "g220-tvd_under_cfl-harten_upwind", "retried": true, "solvers": {"cvc5": {"outcome": "fails", "seconds": 299.19, "peak_mb": 50, "witness": {"nu": "1/192", "lam": "1/64", "w": "0", "um2": "-64", "um1": "-20", "u0": "-1", "up1": "-33"}, "witness_check": "violates the sentence (exact substitution)", "note": ""}}, "wall_seconds": 299.2, "comparison": "not compared", "prediction": "as predicted"}
+{"id": "g230-tvd_under_cfl-grid", "retried": true, "solvers": {"cvc5": {"outcome": "timeout", "seconds": 300.03, "peak_mb": 112, "witness": null, "witness_check": null, "note": "killed after 300 s"}}, "wall_seconds": 300.03}
+{"id": "g233-tvd_under_cfl-grid", "retried": true, "solvers": {"z3": {"outcome": "timeout", "seconds": 300.02, "peak_mb": 64, "witness": null, "witness_check": null, "note": "killed after 300 s"}, "cvc5": {"outcome": "timeout", "seconds": 300.04, "peak_mb": 155, "witness": null, "witness_check": null, "note": "killed after 300 s"}}, "wall_seconds": 600.07}
+{"id": "g234-tvd_under_cfl-grid", "retried": true, "solvers": {"z3": {"outcome": "timeout", "seconds": 300.02, "peak_mb": 68, "witness": null, "witness_check": null, "note": "killed after 300 s"}, "cvc5": {"outcome": "timeout", "seconds": 300.02, "peak_mb": 96, "witness": null, "witness_check": null, "note": "killed after 300 s"}}, "wall_seconds": 600.04}
+{"id": "g235-tvd_under_cfl-grid", "retried": true, "solvers": {"z3": {"outcome": "timeout", "seconds": 300.01, "peak_mb": 64, "witness": null, "witness_check": null, "note": "killed after 300 s"}, "cvc5": {"outcome": "timeout", "seconds": 300.01, "peak_mb": 51, "witness": null, "witness_check": null, "note": "killed after 300 s"}}, "wall_seconds": 600.03}
+{"id": "g236-tvd_under_cfl-grid", "retried": true, "solvers": {"z3": {"outcome": "timeout", "seconds": 300.03, "peak_mb": 72, "witness": null, "witness_check": null, "note": "killed after 300 s"}, "cvc5": {"outcome": "timeout", "seconds": 300.05, "peak_mb": 142, "witness": null, "witness_check": null, "note": "killed after 300 s"}}, "wall_seconds": 600.09}
+{"id": "g237-tvd_under_cfl-grid", "retried": false, "why": "the 3600 s budget was spent"}
+{"id": "g246-von_neumann_stable_under_cfl", "retried": false, "why": "the 3600 s budget was spent"}
+{"id": "g254-von_neumann_stable_under_cfl", "retried": false, "why": "the 3600 s budget was spent"}
+{"id": "g255-von_neumann_stable_under_cfl", "retried": false, "why": "the 3600 s budget was spent"}
+{"id": "g262-von_neumann_stable_under_cfl", "retried": false, "why": "the 3600 s budget was spent"}
+{"id": "g270-von_neumann_stable_under_cfl", "retried": false, "why": "the 3600 s budget was spent"}
+{"id": "g274-von_neumann_stable_under_cfl", "retried": false, "why": "the 3600 s budget was spent"}
+{"id": "g287-von_neumann_stable_under_cfl", "retried": false, "why": "the 3600 s budget was spent"}
+{"id": "g302-von_neumann_stable_under_cfl", "retried": false, "why": "the 3600 s budget was spent"}
+{"id": "g368-monotone_under_cfl", "retried": false, "why": "the 3600 s budget was spent"}

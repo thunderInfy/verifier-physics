@@ -78,7 +78,7 @@ def write() -> None:
     power = json.loads(F.POWER.read_text()) if F.POWER.exists() else None
     qsec = {n: [r["solvers"][n]["seconds"] for r in rows if r["solvers"][n]["outcome"] != "not_defined"]
             + [x[n]["seconds"] for r in rows for x in r["denominators"]] for n in R.SOLVERS}
-    prereg = _git("log", "--format=%h", "-1", "--", "benchmark/differential/PREREG_FULL.md")
+    prereg = _git("log", "--format=%h", "--diff-filter=A", "--", "benchmark/differential/PREREG_FULL.md")
     first = _git("log", "--format=%h", "--reverse", "--diff-filter=A", "--", "benchmark/differential/full_rows.jsonl")
     res = {"about": "The full run of the differential test (benchmark/differential/full.py; never edited by hand). "
                     "PREREG_FULL.md fixes the cases (gen.py, from the seed), the comparison and the predictions.",
@@ -130,6 +130,16 @@ def render(res: dict, power: dict | None) -> str:
                 t["decided_cvc5"], t["agreement"], t["DISAGREEMENT"], t["consistent"], t["not_compared"],
                 t["solvers_differ"], t["timeout_any"], t["not_defined"], t["denominator_undecided"]]) for t in res["table"]]
     L += ["", f"Checker verdicts: " + ", ".join(f"{k} {v}" for k, v in sorted(res["checker"].items())) + ".", "",
+          "Why a case is not compared (checker verdict, solver outcome, relation of the sentence to the claim):", ""]
+    nc = Counter((r["checker"], r["outcome"], r["relation"]) for r in rows if r["comparison"] == "not compared")
+    L += [f"- {n}: checker {v}, solvers {o}, {rel}" for (v, o, rel), n in sorted(nc.items(), key=lambda x: -x[1])]
+    und = Counter((kind_of(r), r["checker"], r["outcome"]) for r in rows if r["checker"] not in ("VERIFIED", "REFUTED")
+                  and r["outcome"] in ("holds", "fails") and r["purpose"] == "compare")
+    L += ["", "Where the checker does not decide and the solvers do (compared cases; the sentence is equivalent to the "
+          "claim unless the kind says otherwise): " + ("; ".join(f"`{k}`, checker {v}, solvers {o}: {n}"
+                                                                  for (k, v, o), n in sorted(und.items())) or "none") + ".",
+          ""]
+    L += [
           "## The share of `fails`, seen against the prediction", "",
           "Seen: among the compared cases with a decided outcome (`holds` or `fails`, the two solvers agreeing or "
           "one deciding). Predicted: `gen.py`'s hand derivation, made before the run (PREREG_FULL.md section 3).", "",
