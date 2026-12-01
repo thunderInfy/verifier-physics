@@ -1916,6 +1916,155 @@ def outside_v4() -> dict:
                                                               for n in names))}
 
 
+LATER = ROOT / "benchmark" / "later_readings"
+
+
+def _pct(n: int, d: int) -> str:
+    return f"{100 * n / d:.1f}"
+
+
+def _span(values: list) -> str:
+    """The range of a list of percent strings, low to high, as the paper prints it ("3.2--7.2\\%")."""
+    lo, hi = min(values, key=float), max(values, key=float)
+    return f"{lo}\\%" if lo == hi else f"{lo}--{hi}\\%"
+
+
+def outside_v4_result() -> dict:
+    """Outside set 4, read and scored (READING_POLICY_PREREG.md, section 11): the generated pages of the scored run
+    (RESULTS_v4.md, from the two verdict files), of the coverage bins (COVERAGE_V4.md, from the two binners' files)
+    and of the printed-rounding value (PRINTED_ROUNDING_v4.md). Each count is read from those pages and, where the
+    frozen files hold it too, recounted from them: the special-case verdicts from verdicts_v4_r{1,2}.json, the bins
+    from bins_v4_b{1,2}.json, the bound from the exact enclosure of C. Nothing here runs a checker."""
+    from collections import Counter
+    res = (LATER / "RESULTS_v4.md").read_text()
+    cov = (LATER / "COVERAGE_V4.md").read_text()
+    rnd = (LATER / "PRINTED_ROUNDING_v4.md").read_text()
+    out = {}
+    head = re.search(r"\*\*(\d+) of (\d+) fields with an expected value TRUE or FALSE are decided as printed: (\d+) "
+                     r"match, (\d+) wrong\.\*\* Items: (\d+); items stated \(a spec of at least one claim was run\): "
+                     r"(\d+); fields decided on a special case: (\d+)\.", res)
+    out["primary"] = re.search(r"\| (r\d) \(PRIMARY\) \|", res).group(1)
+    out["items"] = head.group(5)
+    rows = re.findall(r"^\| (r\d) \([^)]*\) \| (as printed|as printed, the sensitivity|on a special case) \| (\d+) \| "
+                      r"(\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \|$", res, re.M)
+    assert len(rows) == 6, rows
+    for r, how, fields, dec, match, wrong, gap, spec_err, look_err, unscored in rows:
+        tag = {"as printed": "printed", "as printed, the sensitivity": "sensitivity",
+               "on a special case": "special"}[how]
+        out[f"{r}: fields"], out[f"{r}: unscored"] = fields, unscored
+        out.update({f"{r}: {tag}": dec, f"{r}: {tag} match": match, f"{r}: {tag} wrong": wrong,
+                    f"{r}: {tag} spec errors": spec_err})
+    assert (head.group(1), head.group(2), head.group(3), head.group(4), head.group(7)) == (
+        out["r1: printed"], out["r1: fields"], out["r1: printed match"], out["r1: printed wrong"], out["r1: special"])
+    for r in ("r1", "r2"):
+        sec = res[res.index(f"## Claims of reader {r}"):]
+        m = re.search(r"- claims: (\d+); with a candidate kind \(layer B\): (\d+); run: (\d+)\.", sec)
+        out[f"{r}: claims"], out[f"{r}: with a kind"], out[f"{r}: run"] = m.groups()
+        out[f"{r}: without a kind"] = str(int(m.group(1)) - int(m.group(2)))
+        m = re.search(r"- no kind, by layer-B miss: direction (\d+), existential_scheme (\d+), no_row (\d+)\.", sec)
+        out[f"{r}: miss direction"], out[f"{r}: miss existential"], out[f"{r}: miss no row"] = m.groups()
+        # recounted from the verdict file: the fields decided on a special case, and the claims run
+        v = json.loads((LATER / f"verdicts_v4_{r}.json").read_text())
+        special = [f for f in v["fields"] if f["special"] in ("VERIFIED", "REFUTED")]
+        # decided as printed in the verdict file: only fields the page leaves unscored (expected value UNSURE)
+        out[f"{r}: printed, unscored fields"] = str(sum(f["printed"] in ("VERIFIED", "REFUTED") for f in v["fields"]))
+        stated = {f["id"] for f in v["fields"] if f["claims"]}
+        out[f"{r}: stated"] = str(len(stated))
+        assert len(special) >= int(out[f"{r}: special"])         # the page scores only TRUE/FALSE fields of these
+        lean = {e["lean"] for g in v["groups"].values() for k, e in g.items() if not k.startswith("_")}
+        out[f"{r}: Lean labels"] = ", ".join(sorted(lean))
+        n = int(out[f"{r}: run"])
+        out[f"{r}: rule of three, %"] = str(round(300 / n))           # 95% upper bound with 0 wrong in n: about 3/n
+    # the coverage bins: each reader's claims without a kind, both binners, percent of those claims
+    m = re.search(r"exactly the claims of .* whose layer-B entry has no kind \(r1: (\d+), r2: (\d+)\)", cov)
+    assert m.groups() == (out["r1: without a kind"], out["r2: without a kind"]), m.groups()
+    bins = {b: json.loads((LATER / f"bins_v4_{b}.json").read_text()) for b in ("b1", "b2")}
+    for r in ("r1", "r2"):
+        sec = cov[cov.index(f"### {r} ("):]
+        sec = sec[:sec.index("| total |")]
+        cells = {name: (int(a), int(b)) for name, a, b in
+                 re.findall(r"^\| ([^|]+?) \| (\d+) \([\d.]+%\) \| (\d+) \([\d.]+%\) \|$", sec, re.M)}
+        n = int(out[f"{r}: without a kind"])
+        for b_i, b in enumerate(("b1", "b2")):           # recount from the binners' files
+            entries = [e for e in bins[b]["entries"] if e["reader"] == r]
+            assert len(entries) == n, (b, r, len(entries))
+            got = Counter(e["bin"] for e in entries)
+            got["F?"] = sum(e["bin"] == "L" and bool(e["f_query"]) for e in entries)
+            got["K direction"] = sum(e["bin"] == "K" and e["sub"] == "direction" for e in entries)
+            assert (got["K"], got["X"], got["F"], got["L"], got["F?"], got["K direction"]) == (
+                cells["K"][b_i], cells["X"][b_i], cells["F"][b_i], cells["L (with F?)"][b_i],
+                cells["F? (L with F?)"][b_i], cells["K: direction"][b_i]), (r, b, got)
+            for name in ("K", "X", "F"):
+                out[f"{r} {b}: {name}"] = str(cells[name][b_i])
+            out[f"{r} {b}: F?"] = str(cells["F? (L with F?)"][b_i])
+            out[f"{r} {b}: L"] = str(cells["L (with F?)"][b_i])
+            out[f"{r} {b}: L without F?"] = str(cells["L without F?"][b_i])
+            out[f"{r} {b}: K direction"] = str(cells["K: direction"][b_i])
+            out[f"{r} {b}: K no_row"] = str(cells["K: no_row"][b_i])
+            assert sum(cells[x][b_i] for x in ("K", "X", "F", "L (with F?)")) == n
+        bb = ("b1", "b2")
+        out[f"{r}: K range"] = _span([_pct(int(out[f"{r} {b}: K"]), n) for b in bb])
+        out[f"{r}: X range"] = _span([_pct(int(out[f"{r} {b}: X"]), n) for b in bb])
+        # a new kind inside the format: F to F + F?; a new layer: L without F? to L (both binners)
+        out[f"{r}: F range"] = _span([_pct(int(out[f"{r} {b}: F"]) + d * int(out[f"{r} {b}: F?"]), n)
+                                      for b in bb for d in (0, 1)])
+        out[f"{r}: L range"] = _span([_pct(int(out[f"{r} {b}: L without F?"]) + d * int(out[f"{r} {b}: F?"]), n)
+                                      for b in bb for d in (0, 1)])
+        out[f"{r}: K count range"] = "--".join(sorted({out[f"{r} {b}: K"] for b in bb}, key=int))
+        out[f"{r}: K direction range"] = "--".join(sorted({out[f"{r} {b}: K direction"] for b in bb}, key=int))
+        out[f"{r}: K no_row range"] = "--".join(sorted({out[f"{r} {b}: K no_row"] for b in bb}, key=int))
+    m = re.search(r"^\| pooled \| (\d+) \| ([\d.]+) \| ([\d.]+) \| ([\d.]+) \| ([\d.]+) \|$", cov, re.M)
+    out["bins: claims"], out["bins: raw four"], out["bins: kappa four"], out["bins: raw five"], \
+        out["bins: kappa five"] = m.groups()
+    assert int(out["bins: claims"]) == int(out["r1: without a kind"]) + int(out["r2: without a kind"])
+    out["bins: disagree"] = re.search(r"^## Disagreements \(four bins\)\n\n(\d+) claims\.", cov, re.M).group(1)
+    dis = dict(((a, b), c) for a, b, c in re.findall(r"^\| ([KXFL]) \| ([KXFL]) \| (\d+) \|$", cov, re.M))
+    out["bins: disagree F/L"] = str(int(dis.get(("F", "L"), 0)) + int(dis.get(("L", "F"), 0)))
+    out["bins: disagree K/L"] = str(int(dis.get(("K", "L"), 0)) + int(dis.get(("L", "K"), 0)))
+    out["bins: disagree other"] = str(int(out["bins: disagree"]) - int(out["bins: disagree F/L"])
+                                      - int(out["bins: disagree K/L"]))
+    # recounted from the binners' files: the four-bin disagreements, and how many involve an L marked F?
+    by = {b: {(e["reader"], e["id"], e["claim_index"]): e for e in bins[b]["entries"]} for b in ("b1", "b2")}
+    dis4 = [k for k in by["b1"] if by["b1"][k]["bin"] != by["b2"][k]["bin"]]
+    assert str(len(dis4)) == out["bins: disagree"]
+    out["bins: disagree with F?"] = str(sum(any(by[b][k]["bin"] == "L" and by[b][k]["f_query"] for b in by)
+                                           for k in dis4))
+    # both readers together: claims layer B mapped, and claims a binner put in K (per binner)
+    out["kinded"] = str(int(out["r1: with a kind"]) + int(out["r2: with a kind"]))
+    out["K count range, both readers"] = "--".join(sorted({str(int(out[f"r1 {b}: K"]) + int(out[f"r2 {b}: K"]))
+                                                           for b in ("b1", "b2")}, key=int))
+    # the post hoc text match (labelled post hoc on the page): every binner, every reader, the same count
+    ph = re.findall(r"^\| (r\d) \| (\d+) \| (b\d) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \|$",
+                    cov[cov.index("## Post hoc"):], re.M)
+    assert len(ph) == 4 and len({p[1] for p in ph}) == 1 and all(p[7] == p[1] for p in ph), ph
+    out["post hoc: CFL text match"] = ph[0][1]
+    rep = _load_module(LATER / "coverage_bins_v4_report.py", "coverage_bins_v4_report")
+    hits = sorted({v["id"] for v in map(json.loads, (LATER / "view_v4.jsonl").read_text().splitlines())
+                   if rep.cfl_phrase(v)})
+    assert len(hits) == 1, hits
+    out["post hoc: item"] = hits[0]
+    for r in ("r1", "r2"):        # every binned claim of the item, per reader: the count of the page, all bin L
+        got = [by[b][k]["bin"] for b in by for k in by[b] if k[0] == r and k[1] == hits[0]]
+        assert len(got) == 2 * int(out["post hoc: CFL text match"]) and set(got) == {"L"}, (r, got)
+    # printed rounding: the exact enclosure of C, the printed value and the bound of section 11
+    lo = Fraction(re.search(r"^- lo = (\d+/\d+)$", rnd, re.M).group(1))
+    hi = Fraction(re.search(r"^- hi = (\d+/\d+)$", rnd, re.M).group(1))
+    printed = Fraction("1.508")
+    bound = Fraction(1, 2 * 10 ** 3)
+    assert lo < hi and abs(lo - printed) <= bound and abs(hi - printed) <= bound
+    assert "The row `r1`, `ssp54-printed-coefficient` is labelled `printed_rounding`." in rnd
+    out["rounding: C"] = f"{float(lo):.6f}"
+    assert f"{float(hi):.6f}" == out["rounding: C"]
+    out["rounding: width"] = f"{float(hi - lo):.1e}"
+    out["rounding: difference"] = f"{float(lo - printed):.1e}"
+    out["rounding: bound"] = f"{float(bound):.0e}"
+    out["rounding: printed"] = "1.508"
+    labels = (LATER / "RESULTS_v4_LABELS.md").read_text()
+    out["rounding: = rows"] = re.search(r"value printed as a finite decimal: (\d+)\.", labels).group(1)
+    out["rounding: labelled"] = "1"             # the one row PRINTED_ROUNDING_v4.md labels (asserted above)
+    return out
+
+
 DIFFERENTIAL = ROOT / "benchmark" / "differential"
 
 
@@ -3871,6 +4020,37 @@ NUMBERS = {
     **{f"v3b.{k}": ("set3_layer_b", v) for k, v in (
         ("claims", "claims"), ("kinded", "with a kind"), ("r1", "r1: claims"), ("r2", "r2: claims"),
         ("r1.nofamily", "r1: family in no row"), ("r2.nofamily", "r2: family in no row"))},
+    # outside set 4, read and scored (READING_POLICY_PREREG.md, section 11): RESULTS_v4.md, COVERAGE_V4.md and
+    # PRINTED_ROUNDING_v4.md, recounted from the verdict and bin files where they hold the count
+    "v4.fields": ("outside_v4_result", "r1: fields"),
+    "v4.unscored": ("outside_v4_result", "r1: unscored"),
+    **{f"v4.{r}.{k}": ("outside_v4_result", f"{r}: {v}") for r in ("r1", "r2") for k, v in (
+        ("printed", "printed"), ("sensitivity", "sensitivity"), ("claims", "claims"), ("kinded", "with a kind"),
+        ("untyped", "without a kind"), ("run", "run"), ("stated", "stated"), ("special", "special"),
+        ("special.match", "special match"), ("special.wrong", "special wrong"), ("miss.direction", "miss direction"),
+        ("miss.existential", "miss existential"), ("miss.norow", "miss no row"), ("K", "K range"),
+        ("X", "X range"), ("F", "F range"), ("L", "L range"), ("K.n", "K count range"),
+        ("K.direction", "K direction range"), ("K.norow", "K no_row range"))},
+    **{f"v4.{r}.bound": ("outside_v4_result", f"{r}: rule of three, %", "{}\\%") for r in ("r1", "r2")},
+    **{f"v4.{r}.{b}.{k}": ("outside_v4_result", f"{r} {b}: {v}") for r in ("r1", "r2") for b in ("b1", "b2")
+       for k, v in (("K", "K"), ("X", "X"), ("F", "F"), ("Fq", "F?"), ("L", "L without F?"))},
+    **{f"v4.bins.{k}": ("outside_v4_result", f"bins: {v}") for k, v in (
+        ("claims", "claims"), ("raw", "raw four"), ("kappa", "kappa four"), ("raw5", "raw five"),
+        ("kappa5", "kappa five"), ("disagree", "disagree"), ("disagree.fl", "disagree F/L"),
+        ("disagree.kl", "disagree K/L"), ("disagree.other", "disagree other"))},
+    "v4.posthoc": ("outside_v4_result", "post hoc: CFL text match"),
+    "v4.posthoc.item": ("outside_v4_result", "post hoc: item",           # a break after each _ (the repro table)
+                        lambda v: v.replace("_", "\\_\\allowbreak{}")),
+    "v4.round.C": ("outside_v4_result", "rounding: C"),
+    "v4.round.width": ("outside_v4_result", "rounding: width", _sci),
+    "v4.round.diff": ("outside_v4_result", "rounding: difference", _sci),
+    "v4.round.bound": ("outside_v4_result", "rounding: bound", _sci),
+    "v4.round.rows": ("outside_v4_result", "rounding: = rows"),
+    "v4.round.printed": ("outside_v4_result", "rounding: printed"),
+    "v4.bins.disagree.fq": ("outside_v4_result", "bins: disagree with F?"),
+    "v4.kinded": ("outside_v4_result", "kinded"),
+    "v4.K.n": ("outside_v4_result", "K count range, both readers"),
+    "v4.round.labelled": ("outside_v4_result", "rounding: labelled"),
     # the pilot's table of stated sentences (outside_stated_table.tex)
     "stated.readings": ("outside_stated", "readings"),
     "stated.verified": ("outside_stated", "verified"),
@@ -3932,6 +4112,10 @@ READS = {"bench_counts": ("benchmark/scheme-claims",), "bench_lean_labels": ("be
                              "papers/scheme-claims/measure_quantifier_rule.py"),
          "trust_size": ("docs/TRUST.md",), "differential": ("benchmark/differential",),
          "differential_fix1": ("benchmark/differential",),
+         "outside_v4_result": tuple(f"benchmark/later_readings/{n}" for n in (
+             "RESULTS_v4.md", "COVERAGE_V4.md", "PRINTED_ROUNDING_v4.md", "RESULTS_v4_LABELS.md", "verdicts_v4_r1.json",
+             "verdicts_v4_r2.json", "bins_v4_b1.json", "bins_v4_b2.json", "view_v4.jsonl",
+             "coverage_bins_v4_report.py")),
          "set3_layer_b": ("benchmark/later_readings/layer_b_v3_r1.json", "benchmark/later_readings/layer_b_v3_r2.json",
                           "benchmark/reading_layer_b.py", "benchmark/READING_POLICY_PREREG.md")}
 ALWAYS = {"data_commit"}        # reads git history, not files: recomputed every time (a git log)

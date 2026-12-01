@@ -160,7 +160,8 @@ def test_numbers_check_recomputes_when_an_input_changes(tmp_path):
                  "reading_policy", "reading_policy_round2", "quantifier_rule", "trust_size", "claim_families",
                  "judge_size", "replay_module", "empty_set_fault",      # the sweep's table and docs/FAULTS.md
                  "differential", "differential_fix1",                    # benchmark/differential only
-                 "set3_layer_b"}             # the two layer-B copies of set 3, reading_layer_b.py and the policy
+                 "set3_layer_b",             # the two layer-B copies of set 3, reading_layer_b.py and the policy
+                 "outside_v4_result"}        # the generated pages, verdicts, bins and view of set 4 (later_readings)
     assert set(stale) == set(copy.READS) - elsewhere | copy.ALWAYS == set(ran)
     assert differ == {"heldout.pin": (_out("outside_heldout")["pin"], "0000000")}
     edited = text.replace("\\pnset{bench.wrong}{0}", "\\pnset{bench.wrong}{1}")
@@ -442,16 +443,141 @@ def test_rounding_fault_figure_is_what_the_library_returns():
     assert "the true value lies above it by more than $2^{-127}$" in tex
 
 
-def test_v4_is_frozen_and_neither_read_nor_scored():
-    """The fourth outside set, as the outlook describes it: its freeze record is final, with 84 sentences from 10
-    sources, and the repository holds no reading, spec, verdict or result file for it. Only FROZEN.md and the
-    directory listing are read."""
+def _app_v4() -> str:
+    """The appendix section app:v4 (outside set 4 and the re-read of outside set 3), whitespace squeezed, up to the
+    next \\section."""
+    tex = _tex_sources()["main.tex"]
+    a = tex.index("\\label{app:v4}")
+    return " ".join(tex[a:tex.index("\\section{", a)].split())
+
+
+def test_v4_is_read_and_scored_and_decides_nothing_as_printed():
+    """2026-12-01: outside set 4, the confirmatory set, is read by two blind readers and scored at the pin
+    (benchmark/later_readings/RESULTS_v4.md, generated from the two verdict files). Its own directory still holds
+    no reading, spec, verdict or result (they are in benchmark/later_readings/). The headline: the primary reader
+    (r1) decides 0 of the 137 fields with an expected value TRUE or FALSE as printed, the second reader 0 too, and
+    so does the pre-declared sensitivity. The paper quotes the endpoint of section 11 (g) word for word, says under
+    the title that at zero decided it is not informative, and calls the zero a coverage result, the consequence of
+    the narrowing rule and of few claims with a kind; the abstract and the conclusions give the same headline, and
+    no "report in progress" is left."""
     t = _out("outside_v4")
     assert (t["status"], t["items"], t["items, summed over the sources"], t["sources"]) == ("FINAL", "84", "84", "10")
     assert t["reading, spec, verdict or result files"] == "0"
-    assert t["files"] == "ERRATA.md, FROZEN.md, README.md, SOURCES.md, items.jsonl, known_false.jsonl, skipped.jsonl"
-    assert subprocess.run(["git", "grep", "-l", "outside_v4", "--", "physverify", "benchmark/tally.py"], cwd=ROOT,
-                          capture_output=True, text=True).stdout == ""
+    r = _out("outside_v4_result")
+    assert (r["primary"], r["items"], r["r1: fields"], r["r2: fields"], r["r1: unscored"]) == ("r1", "84", "137", "137", "31")
+    assert (r["r1: printed"], r["r2: printed"], r["r1: sensitivity"], r["r2: sensitivity"]) == ("0", "0", "0", "0")
+    assert (r["r1: claims"], r["r1: with a kind"], r["r2: claims"], r["r2: with a kind"]) == ("132", "7", "133", "3")
+    assert (r["r1: without a kind"], r["r2: without a kind"]) == ("125", "130")
+    assert (r["r1: stated"], r["r2: stated"]) == ("3", "2")
+    assert sum(int(r[f"r1: miss {k}"]) for k in ("direction", "existential", "no row")) == 125
+    prereg = " ".join((ROOT / "benchmark" / "READING_POLICY_PREREG.md").read_text().split())
+    endpoint = ("the number of fields decided as printed, with its split into match and wrong, out of the fields whose "
+                "expected value is TRUE or FALSE")
+    assert f"*The primary endpoint* is, for v4 and reader `r1`: {endpoint}" in prereg
+    confirm = _section("sec:confirm")
+    assert confirm.startswith("\\label{sec:confirm} The preregistered primary endpoint is, for outside set 4 and its "
+                              f"primary reader, ``{endpoint}''. At zero decided it is not informative: the comparison "
+                              "has no power, and it is neither confirmed nor refuted.")
+    for said in ("Measured: the primary reader decides \\rn{v4.r1.printed} of the \\rn{v4.fields} fields as printed, "
+                 "the second \\rn{v4.r2.printed} (Table~\\ref{tab:vfour}).",
+                 "The zero follows from the narrowing rule and low coverage: few claims get a kind, and each that does "
+                 "narrows its sentence.",
+                 "It is a coverage result, not a soundness result: nothing decided is no evidence about wrong verdicts "
+                 "either way."):
+        assert said in confirm, said
+    body = _body()
+    abstract = body[:body.index("\\section{Introduction}")]
+    assert ("In outside set 4, the confirmatory set, the primary reader decides \\rn{v4.r1.printed} of \\rn{v4.fields} "
+            "fields as printed: our lookup from a reading to a claim kind gives a kind to \\rn{v4.r1.kinded} of its "
+            "\\rn{v4.r1.claims} claims") in abstract
+    assert ("The confirmatory set decides \\rn{v4.r1.printed} of \\rn{v4.fields} fields as printed: accuracy is "
+            "untested.") in _section("sec:outlook")
+    tex = _tex_sources()["main.tex"]
+    assert "report in progress" not in tex and "not yet read" not in tex and "being re-read" not in tex
+
+
+def test_v4_coverage_bins_are_ranges_over_the_two_binners():
+    """The coverage bins of set 4 (COVERAGE_V4.md, recounted from bins_v4_b1.json and bins_v4_b2.json): the body
+    prints each bin as the range over the two binners, as a share of the reader's claims without a kind (125, 130),
+    never one binner's number; F runs from F to F + F? and L from L without F? to L, over both binners. The four-bin
+    agreement and kappa are in the body, the five-category kappa only in the appendix, labelled extra. The
+    disagreements sit at F/L and K/L. More claims fit an existing kind without being mapped (K, per binner, both
+    readers) than were mapped. The post-hoc CFL count is worded as the page states it and never as a rate."""
+    r = _out("outside_v4_result")
+    assert (r["r1: K range"], r["r1: X range"], r["r1: F range"], r["r1: L range"]) == (
+        "3.2--7.2\\%", "10.4\\%", "22.4--47.2\\%", "39.2--64.0\\%")
+    assert (r["r2: K range"], r["r2: X range"], r["r2: F range"], r["r2: L range"]) == (
+        "6.2--10.0\\%", "10.0--10.8\\%", "22.3--46.2\\%", "36.9--60.8\\%")
+    assert (r["bins: claims"], r["bins: raw four"], r["bins: kappa four"], r["bins: kappa five"]) == (
+        "255", "0.859", "0.759", "0.787")
+    assert (r["bins: disagree"], r["bins: disagree F/L"], r["bins: disagree K/L"], r["bins: disagree other"]) == (
+        "36", "25", "10", "1")
+    assert r["bins: disagree with F?"] == "34"
+    lo = int(r["K count range, both readers"].split("--")[0])
+    assert (r["K count range, both readers"], r["kinded"]) == ("12--22", "10") and lo > int(r["kinded"])
+    assert (r["post hoc: CFL text match"], r["post hoc: item"]) == ("2", "zhang_xia_shu_2012_triangles:10")
+    body = _body()
+    assert not re.search(r"\\rn\{v4\.r[12]\.b[12]\.", body)            # no single binner's number in the body
+    assert "\\rn{v4.bins.kappa5}" not in body and "\\rn{v4.posthoc}" not in body
+    confirm = _section("sec:confirm")
+    for said in ("X and K are stable across the binners; F and L trade against each other.",
+                 "they agree on a share \\rn{v4.bins.raw} of the \\rn{v4.bins.claims} claims (kappa \\rn{v4.bins.kappa})",
+                 "More claims fit an existing kind without being mapped (K: \\rn{v4.K.n}, by binner) than were mapped "
+                 "(\\rn{v4.kinded}); how K splits between direction",
+                 "the conservative choice, not the only one) and missing rows depends on the binner."):
+        assert said in confirm, said
+    for k in ("K", "X", "F", "L"):
+        assert f"\\rn{{v4.r1.{k}}}" in confirm and f"\\rn{{v4.r2.{k}}}" in confirm
+    app = _app_v4()
+    assert "on five categories, F? apart (an extra, not asked for by the rules)" in app
+    assert ("at least \\rn{v4.posthoc} (both from \\code{\\rn{v4.posthoc.item}}, both binned L), by a text match "
+            "stated on the page.") in app and "the count is not a measured rate" in app
+    # the lookup refuses necessary and equivalent claims on purpose (benchmark/reading_layer_b.py)
+    src = (ROOT / "benchmark" / "reading_layer_b.py").read_text()
+    assert 'if claim["direction"] in ("necessary", "equivalent"):' in src
+    assert "a claim with direction `necessary` or `equivalent` gets no kind" in src
+
+
+def test_v4_special_cases_and_printed_rounding():
+    """Set 4 on a special case, every verdict Python-only: r1 decides 5 fields (4 match, 1 wrong), r2 4 (2, 2). r1's
+    wrong field is the spec that states an SSP coefficient = 1.508 as printed; the checker refutes the equality, and
+    PRINTED_ROUNDING_v4.md (the method fixed on main at 78574f4 before the value was computed) encloses C in an
+    interval of width about 2.7e-20 at 1.508180, |C - 1.508| about 1.8e-4 <= 5e-4 at both ends: the label
+    printed_rounding, the REFUTED unchanged (RESULTS_v4_LABELS.md, generated before, labels 0 of 4). r2's two wrong
+    fields are one claim whose spec drops the second operator, its data slot marked incomparable by the writer. The
+    bound sentence: 0 wrong in n claims run gives a 95% upper bound of about 3/n, 50% for r1 (n = 6) and above 100%
+    for r2 (n = 2)."""
+    r = _out("outside_v4_result")
+    assert (r["r1: special"], r["r1: special match"], r["r1: special wrong"]) == ("5", "4", "1")
+    assert (r["r2: special"], r["r2: special match"], r["r2: special wrong"]) == ("4", "2", "2")
+    assert (r["r1: run"], r["r2: run"], r["r1: rule of three, %"], r["r2: rule of three, %"]) == ("6", "2", "50", "150")
+    assert r["r1: Lean labels"] == r["r2: Lean labels"] == "Python-only"
+    assert (r["rounding: C"], r["rounding: width"], r["rounding: difference"], r["rounding: bound"]) == (
+        "1.508180", "2.7e-20", "1.8e-04", "5e-04")
+    assert (r["rounding: = rows"], r["rounding: labelled"], r["rounding: printed"]) == ("4", "1", "1.508")
+    labels = (ROOT / "benchmark" / "later_readings" / "RESULTS_v4_LABELS.md").read_text()
+    assert "No row qualifies: no row carries the label `printed_rounding`." in labels
+    # the method was on main before the value: 78574f4 adds the line, and precedes the file that applies it
+    first = _git("log", "--diff-filter=A", "--format=%H", "--",
+                 "benchmark/later_readings/PRINTED_ROUNDING_v4.md").stdout.split()[-1]
+    assert _git("merge-base", "--is-ancestor", "78574f4", first).returncode == 0 and not first.startswith("78574f4")
+    assert "fixed before it is" in _git("show", "78574f4", "--", "benchmark/READING_POLICY_PREREG.md").stdout
+    specs = json.loads((ROOT / "benchmark" / "later_readings" / "specs_v4_r2.json").read_text())
+    e = next(e for e in specs["entries"] if e.get("spec") == "shu-osher-3stage-abs-ratio-c1")
+    assert e["relations"]["alone"]["data"] == "incomparable" and "L-tilde" in e["relations"]["alone"]["text"]
+    confirm = _section("sec:confirm")
+    for said in ("All Python-only, no Lean label.",
+                 "the preregistered rule labels the row printed rounding; the \\R{} stands.",
+                 "a misformalization of precision, not a checker fault or an error of the source.",
+                 "The relation slots stopped a misformalization.",
+                 "the 95\\% upper bound on the error rate is about $3/n$: \\rn{v4.r1.bound} and \\rn{v4.r2.bound} (no "
+                 "information).",
+                 "The \\V{} verdicts are no evidence of soundness."):
+        assert said in confirm, said
+    app = _app_v4()
+    assert "committed to main (commit \\code{78574f4}) before the value was computed" in app
+    assert "the bound was chosen after that note" in app
+    assert "a fault of our scoring code, not of the checker" in app
 
 
 def test_not_refuted_is_a_passed_necessary_check_or_an_empirical_pass():
@@ -3746,7 +3872,7 @@ def test_the_differential_sentences_are_the_generated_ones():
     assert "\\code{UNKNOWN\\_INVESTIGATION.md}" in _section("sec:differential") and "an investigation after the" in intro
     # the generated sentence of power and of the blind spot are in the abstract with what they are
     assert "That is in sample: the rule was written after those faults were known." in abstract
-    assert "this is a report in progress" in abstract or "this paper is a report in progress" in _rendered(body)
+    assert "report in progress" not in body and "In outside set 4, the confirmatory set" in abstract
 
 
 def test_the_cases_the_checker_left_unknown_are_printed_split():
@@ -3790,13 +3916,17 @@ def test_the_pilot_sentence_carries_set_3_layer_b():
     class_kinds = [k for k in ("ssp_class_preserves", "tvd_monotone_class", "tvd_limiter_class") if k in KINDS]
     assert len(class_kinds) == 3
     abstract = " ".join(_body()[:_body().index("\\section{Introduction}")].split())
-    said = ("In two fresh readings of outside set 3, our lookup from a reading to a claim kind gives a kind to "
-            "\\rn{v3b.kinded} of \\rn{v3b.claims} claims, all about a class of schemes, most often because the family "
-            "of schemes is in no row of its table (\\rn{v3b.r1.nofamily} of \\rn{v3b.r1} and \\rn{v3b.r2.nofamily} of "
-            "\\rn{v3b.r2}): that is the coverage of our lookup vocabulary on outside sentences, not a finding that class "
-            "claims cannot be checked; the checker has three class kinds.")
-    assert said in abstract
-    assert abstract.index("so none is decided as printed") < abstract.index(said) < abstract.index("A fourth set")
+    # 2026-12-01, set 4 scored: the abstract gives set 3's count beside set 4's, and the sentence moved to the
+    # appendix of set 4, where the re-read is told
+    assert "(\\rn{v3b.kinded} of \\rn{v3b.claims} in a re-read of outside set 3)" in abstract
+    assert abstract.index("so none is decided as printed") < abstract.index("\\rn{v3b.claims}")
+    app = _app_v4()
+    said = ("Layer B gives a kind to \\rn{v3b.kinded} of their \\rn{v3b.claims} claims, all about a class of schemes, "
+            "most often because the family of schemes is in no row of its table (\\rn{v3b.r1.nofamily} of \\rn{v3b.r1} "
+            "and \\rn{v3b.r2.nofamily} of \\rn{v3b.r2}).")
+    assert said in app
+    assert ("That is the coverage of our lookup vocabulary on outside sentences, not a finding that class claims cannot "
+            "be checked; the checker has three class kinds.") in app
 
 
 def test_the_frame_is_said_once_early_and_names_the_models():
@@ -3861,8 +3991,9 @@ def test_the_pilot_table_is_the_stored_record():
     assert "it is a consequence of the rule, not a measurement of the checker" in pilot
     assert "Readers disagree on this" in pilot
     confirm = " ".join(_section("sec:confirm").split())
-    for said in ("only outside set 4 is confirmatory", "that re-read is secondary",
-                 "this paper is a report in progress", "By its own bar the policy failed"):
+    for said in ("Only outside set 4 is confirmatory", "which is secondary since its sentences had been seen",
+                 "it is neither confirmed nor refuted"):
         assert said in confirm, said
+    assert "report in progress" not in _tex_sources()["main.tex"]
     assert "\\title{An exact checker for claims about numerical schemes, tested against two SMT solvers}" in \
         _tex_sources()["main.tex"]
