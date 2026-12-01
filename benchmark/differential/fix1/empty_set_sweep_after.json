@@ -1,0 +1,6363 @@
+{
+ "about": "The empty-set sweep (benchmark/later_readings/empty_set_sweep.py --write; never edited by hand): every key of the key file whose value is a range, a bound or a list, given the value that empties the set the claim quantifies over, on the smallest specs of its kind. `at_pin`: the verdict of the kind's claim from `check` at dbcf669, or the exception, or `not run`. `on_main`: the same on the tree the table was written from. `decided_by`: the checks a verdict of the scheme layer names as deciding it (the reconstruction layer names none). `refused_by_validation`: whether `validate` of benchmark/run_later.py, at the pin, refuses the spec used for the kind. `carriers`: the specs the inputs were put into, as they are, with the same columns. The specs themselves are not kept here (a file under benchmark/ that held them would be counted among the committed specs): `jobs` of the script builds them, in the order of this table.",
+ "pin": "dbcf669",
+ "spec_keys_sha256": "80abacb3aec8a435edef66d68e126ad67142f33bb3d3763f933e852b8c43b88c",
+ "list_keys": [
+  "claims.smooth_truncation.nu",
+  "claims.smooth_truncation.data",
+  "claims.smooth_truncation.placements",
+  "claims.shock_speed.cases",
+  "claims.entropy_rarefaction.cases",
+  "claims.entropy_rarefaction.lams",
+  "claims.riemann.cases",
+  "claims.riemann.lams",
+  "claims.stated_identity.domain",
+  "claims.ssp_class.families",
+  "claims.ssp_class.conditions",
+  "claims.tvd_monotone_class.conditions",
+  "claims.tvd_limiter_class.pieces",
+  "claims[].lam",
+  "claims[].on",
+  "reconstruction.candidates",
+  "reconstruction.weights.d",
+  "reconstruction.weights.beta",
+  "reconstruction.weights.tau",
+  "reconstruction.hypotheses",
+  "reconstruction.theta",
+  "reconstruction.extrema_over"
+ ],
+ "pairs": [
+  [
+   "positive_under_cfl",
+   "claims.positive_cfl"
+  ],
+  [
+   "entropy_stable_tadmor",
+   "claims.entropy_stability.cfl"
+  ],
+  [
+   "selects_entropy_solution_semidiscrete",
+   "claims.entropy_stability.cfl"
+  ],
+  [
+   "monotone_under_cfl",
+   "claims.monotone_cfl"
+  ],
+  [
+   "selects_entropy_solution",
+   "claims.monotone_cfl"
+  ],
+  [
+   "selects_entropy_solution",
+   "claims.entropy_rarefaction.cases"
+  ],
+  [
+   "selects_entropy_solution",
+   "claims.entropy_rarefaction.lams"
+  ],
+  [
+   "von_neumann_stable_under_cfl",
+   "claims.von_neumann_cfl"
+  ],
+  [
+   "converges_order_p",
+   "claims.von_neumann_cfl"
+  ],
+  [
+   "correct_shock_speed",
+   "claims.monotone_cfl"
+  ],
+  [
+   "correct_shock_speed",
+   "claims.tvd_cfl"
+  ],
+  [
+   "correct_shock_speed",
+   "claims.shock_speed.cases"
+  ],
+  [
+   "limit_is_weak_solution",
+   "claims.shock_speed.cases"
+  ],
+  [
+   "tvd_under_cfl",
+   "claims.tvd_cfl"
+  ],
+  [
+   "local_max_principle_under_cfl",
+   "claims.tvd_cfl"
+  ],
+  [
+   "truncation_order_smooth_data",
+   "claims.smooth_truncation.nu"
+  ],
+  [
+   "truncation_order_smooth_data",
+   "claims.smooth_truncation.data"
+  ],
+  [
+   "truncation_order_smooth_data",
+   "claims.smooth_truncation.placements"
+  ],
+  [
+   "positive_depth_under_cfl",
+   "claims.riemann.cfl"
+  ],
+  [
+   "positive_depth_under_cfl",
+   "claims.riemann.cases"
+  ],
+  [
+   "positive_depth_under_cfl",
+   "claims.riemann.lams"
+  ],
+  [
+   "converges_to_riemann_solution",
+   "claims.riemann.cfl"
+  ],
+  [
+   "converges_to_riemann_solution",
+   "claims.riemann.cases"
+  ],
+  [
+   "converges_to_riemann_solution",
+   "claims.riemann.lams"
+  ],
+  [
+   "stated_identity",
+   "claims.stated_identity.domain"
+  ],
+  [
+   "ssp_preserves",
+   "claims.ssp.cfl"
+  ],
+  [
+   "ssp_class_preserves",
+   "claims.ssp_class.c"
+  ],
+  [
+   "ssp_class_preserves",
+   "claims.ssp_class.families"
+  ],
+  [
+   "ssp_class_preserves",
+   "claims.ssp_class.conditions"
+  ],
+  [
+   "tvd_monotone_class",
+   "claims.tvd_monotone_class.conditions"
+  ],
+  [
+   "tvd_limiter_class",
+   "claims.tvd_limiter_class.nu_max"
+  ],
+  [
+   "tvd_limiter_class",
+   "claims.tvd_limiter_class.pieces"
+  ],
+  [
+   "reconstruction_order_p",
+   "claims[].eps.c"
+  ],
+  [
+   "reconstruction_order_p",
+   "claims[].eps.m"
+  ],
+  [
+   "reconstruction_order_p",
+   "reconstruction.candidates"
+  ],
+  [
+   "reconstruction_order_p",
+   "reconstruction.weights.d"
+  ],
+  [
+   "reconstruction_order_p",
+   "reconstruction.weights.beta"
+  ],
+  [
+   "reconstruction_order_p",
+   "reconstruction.weights.tau"
+  ],
+  [
+   "cell_average_max_principle",
+   "claims[].lam"
+  ],
+  [
+   "cell_average_max_principle",
+   "reconstruction.hypotheses"
+  ],
+  [
+   "limiter_keeps_average",
+   "reconstruction.theta"
+  ],
+  [
+   "limiter_keeps_average",
+   "reconstruction.extrema_over"
+  ],
+  [
+   "limiter_bounds",
+   "claims[].on"
+  ],
+  [
+   "limiter_bounds",
+   "reconstruction.theta"
+  ],
+  [
+   "limiter_bounds",
+   "reconstruction.extrema_over"
+  ],
+  [
+   "limiter_accuracy",
+   "reconstruction.theta"
+  ],
+  [
+   "limiter_accuracy",
+   "reconstruction.extrema_over"
+  ]
+ ],
+ "carriers": [
+  {
+   "kind": "positive_under_cfl",
+   "carrier": "upwind, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "positivity"
+    ],
+    "on_main": [
+     "positivity"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "positive_under_cfl",
+   "carrier": "upwind, update",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "positivity"
+    ],
+    "on_main": [
+     "positivity"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "positive_under_cfl",
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "positivity"
+    ],
+    "on_main": [
+     "positivity"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "positive_under_cfl",
+   "carrier": "minmod limiter, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "positive_under_cfl",
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "positive_under_cfl",
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "positive_under_cfl",
+   "carrier": "Burgers, upwind update",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "entropy_stable_tadmor",
+   "carrier": "upwind, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "entropy_stable_tadmor",
+   "carrier": "upwind, update",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "entropy_stable_tadmor",
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "entropy_stable_tadmor",
+   "carrier": "minmod limiter, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "entropy_stable_tadmor",
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "entropy_stability"
+    ],
+    "on_main": [
+     "entropy_stability"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "entropy_stable_tadmor",
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "entropy_stability"
+    ],
+    "on_main": [
+     "entropy_stability"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "entropy_stable_tadmor",
+   "carrier": "Burgers, upwind update",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "selects_entropy_solution_semidiscrete",
+   "carrier": "upwind, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "selects_entropy_solution_semidiscrete",
+   "carrier": "upwind, update",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "selects_entropy_solution_semidiscrete",
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "selects_entropy_solution_semidiscrete",
+   "carrier": "minmod limiter, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "selects_entropy_solution_semidiscrete",
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "entropy_stability"
+    ],
+    "on_main": [
+     "entropy_stability"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "selects_entropy_solution_semidiscrete",
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "selects_entropy_solution_semidiscrete",
+   "carrier": "Burgers, upwind update",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "monotone_under_cfl",
+   "carrier": "upwind, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "monotone_under_cfl",
+   "carrier": "upwind, update",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "monotone_under_cfl",
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "monotone_under_cfl",
+   "carrier": "minmod limiter, flux",
+   "at_pin": "REFUTED",
+   "on_main": "REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "monotone_under_cfl",
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "monotone_under_cfl",
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "monotone_under_cfl",
+   "carrier": "Burgers, upwind update",
+   "at_pin": "REFUTED",
+   "on_main": "REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "carrier": "upwind, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "carrier": "upwind, update",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "carrier": "minmod limiter, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "carrier": "Burgers, upwind update",
+   "at_pin": "REFUTED",
+   "on_main": "REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "steady_nonentropy_step"
+    ],
+    "on_main": [
+     "steady_nonentropy_step"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "von_neumann_stable_under_cfl",
+   "carrier": "upwind, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "von_neumann"
+    ],
+    "on_main": [
+     "von_neumann"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "von_neumann_stable_under_cfl",
+   "carrier": "upwind, update",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "von_neumann"
+    ],
+    "on_main": [
+     "von_neumann"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "von_neumann_stable_under_cfl",
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "von_neumann"
+    ],
+    "on_main": [
+     "von_neumann"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "von_neumann_stable_under_cfl",
+   "carrier": "minmod limiter, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "von_neumann_stable_under_cfl",
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "von_neumann_stable_under_cfl",
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "von_neumann_stable_under_cfl",
+   "carrier": "Burgers, upwind update",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "converges_order_p",
+   "carrier": "upwind, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "truncation_order"
+    ],
+    "on_main": [
+     "truncation_order"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "converges_order_p",
+   "carrier": "upwind, update",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "truncation_order"
+    ],
+    "on_main": [
+     "truncation_order"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "converges_order_p",
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "truncation_order"
+    ],
+    "on_main": [
+     "truncation_order"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "converges_order_p",
+   "carrier": "minmod limiter, flux",
+   "at_pin": "REFUTED_EMPIRICALLY",
+   "on_main": "REFUTED_EMPIRICALLY",
+   "decided_by": {
+    "at_pin": [
+     "order/combined"
+    ],
+    "on_main": [
+     "order/combined"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "converges_order_p",
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "REFUTED_EMPIRICALLY",
+   "on_main": "REFUTED_EMPIRICALLY",
+   "decided_by": {
+    "at_pin": [
+     "order/combined"
+    ],
+    "on_main": [
+     "order/combined"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "converges_order_p",
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "REFUTED_EMPIRICALLY",
+   "on_main": "REFUTED_EMPIRICALLY",
+   "decided_by": {
+    "at_pin": [
+     "order/combined"
+    ],
+    "on_main": [
+     "order/combined"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "converges_order_p",
+   "carrier": "Burgers, upwind update",
+   "at_pin": "REFUTED_EMPIRICALLY",
+   "on_main": "REFUTED_EMPIRICALLY",
+   "decided_by": {
+    "at_pin": [
+     "order/combined"
+    ],
+    "on_main": [
+     "order/combined"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "correct_shock_speed",
+   "carrier": "upwind, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "correct_shock_speed",
+   "carrier": "upwind, update",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "correct_shock_speed",
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "correct_shock_speed",
+   "carrier": "minmod limiter, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "correct_shock_speed",
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "correct_shock_speed",
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "correct_shock_speed",
+   "carrier": "Burgers, upwind update",
+   "at_pin": "NOT_REFUTED",
+   "on_main": "NOT_REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "shock_speed"
+    ],
+    "on_main": [
+     "shock_speed"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "limit_is_weak_solution",
+   "carrier": "upwind, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "conservation"
+    ],
+    "on_main": [
+     "conservation"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "limit_is_weak_solution",
+   "carrier": "upwind, update",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "conservation"
+    ],
+    "on_main": [
+     "conservation"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "limit_is_weak_solution",
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "conservation"
+    ],
+    "on_main": [
+     "conservation"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "limit_is_weak_solution",
+   "carrier": "minmod limiter, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "conservation"
+    ],
+    "on_main": [
+     "conservation"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "limit_is_weak_solution",
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "conservation"
+    ],
+    "on_main": [
+     "conservation"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "limit_is_weak_solution",
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "conservation"
+    ],
+    "on_main": [
+     "conservation"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "limit_is_weak_solution",
+   "carrier": "Burgers, upwind update",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "conservation"
+    ],
+    "on_main": [
+     "conservation"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "tvd_under_cfl",
+   "carrier": "upwind, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "tvd_harten",
+     "tvd_linear"
+    ],
+    "on_main": [
+     "tvd_harten",
+     "tvd_linear"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "tvd_under_cfl",
+   "carrier": "upwind, update",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "tvd_harten",
+     "tvd_linear"
+    ],
+    "on_main": [
+     "tvd_harten",
+     "tvd_linear"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "tvd_under_cfl",
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "tvd_harten",
+     "tvd_linear"
+    ],
+    "on_main": [
+     "tvd_harten",
+     "tvd_linear"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "tvd_under_cfl",
+   "carrier": "minmod limiter, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "tvd_harten"
+    ],
+    "on_main": [
+     "tvd_harten"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "tvd_under_cfl",
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "tvd_under_cfl",
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "tvd_under_cfl",
+   "carrier": "Burgers, upwind update",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "local_max_principle_under_cfl",
+   "carrier": "upwind, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "tvd_harten",
+     "max_principle_linear"
+    ],
+    "on_main": [
+     "tvd_harten",
+     "max_principle_linear"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "local_max_principle_under_cfl",
+   "carrier": "upwind, update",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "tvd_harten",
+     "max_principle_linear"
+    ],
+    "on_main": [
+     "tvd_harten",
+     "max_principle_linear"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "local_max_principle_under_cfl",
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "tvd_harten",
+     "max_principle_linear"
+    ],
+    "on_main": [
+     "tvd_harten",
+     "max_principle_linear"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "local_max_principle_under_cfl",
+   "carrier": "minmod limiter, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "tvd_harten"
+    ],
+    "on_main": [
+     "tvd_harten"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "local_max_principle_under_cfl",
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "local_max_principle_under_cfl",
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "local_max_principle_under_cfl",
+   "carrier": "Burgers, upwind update",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "truncation_order_smooth_data",
+   "carrier": "upwind, flux",
+   "at_pin": "REFUTED",
+   "on_main": "REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "truncation_smooth_data"
+    ],
+    "on_main": [
+     "truncation_smooth_data"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "truncation_order_smooth_data",
+   "carrier": "upwind, update",
+   "at_pin": "REFUTED",
+   "on_main": "REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "truncation_smooth_data"
+    ],
+    "on_main": [
+     "truncation_smooth_data"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "truncation_order_smooth_data",
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "REFUTED",
+   "on_main": "REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "truncation_smooth_data"
+    ],
+    "on_main": [
+     "truncation_smooth_data"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "truncation_order_smooth_data",
+   "carrier": "minmod limiter, flux",
+   "at_pin": "REFUTED",
+   "on_main": "REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "truncation_smooth_data"
+    ],
+    "on_main": [
+     "truncation_smooth_data"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "truncation_order_smooth_data",
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "truncation_order_smooth_data",
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "truncation_order_smooth_data",
+   "carrier": "Burgers, upwind update",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "positive_depth_under_cfl",
+   "carrier": "shallow water, Lax-Friedrichs",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "depth_positivity_exact"
+    ],
+    "on_main": [
+     "depth_positivity_exact"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "converges_to_riemann_solution",
+   "carrier": "shallow water, Lax-Friedrichs",
+   "at_pin": "NOT_REFUTED",
+   "on_main": "NOT_REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "riemann_l1"
+    ],
+    "on_main": [
+     "riemann_l1"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "stated_identity",
+   "carrier": "upwind, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "stated_identity"
+    ],
+    "on_main": [
+     "stated_identity"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "stated_identity",
+   "carrier": "upwind, update",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "stated_identity"
+    ],
+    "on_main": [
+     "stated_identity"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "stated_identity",
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "REFUTED",
+   "on_main": "REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "stated_identity"
+    ],
+    "on_main": [
+     "stated_identity"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "stated_identity",
+   "carrier": "minmod limiter, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "stated_identity",
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "stated_identity",
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "stated_identity",
+   "carrier": "Burgers, upwind update",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "ssp_preserves",
+   "carrier": "upwind, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "ssp",
+     "ssp_linear"
+    ],
+    "on_main": [
+     "ssp",
+     "ssp_linear"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "ssp_preserves",
+   "carrier": "upwind, update",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "ssp",
+     "ssp_linear"
+    ],
+    "on_main": [
+     "ssp",
+     "ssp_linear"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "ssp_preserves",
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "ssp_preserves",
+   "carrier": "minmod limiter, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "ssp_preserves",
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "ssp_preserves",
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "ssp_preserves",
+   "carrier": "Burgers, upwind update",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "ssp_class_preserves",
+   "carrier": "no scheme (a class claim)",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "ssp_class"
+    ],
+    "on_main": [
+     "ssp_class"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "tvd_monotone_class",
+   "carrier": "no scheme (a class claim)",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotone_class"
+    ],
+    "on_main": [
+     "monotone_class"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "tvd_limiter_class",
+   "carrier": "no scheme (a class claim)",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "limiter_class"
+    ],
+    "on_main": [
+     "limiter_class"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "reconstruction_order_p",
+   "carrier": "the minimal spec of the document",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "reconstruction_order_p",
+   "carrier": "Jiang-Shu weights, eps = c*dx^m",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "reconstruction_order_p",
+   "carrier": "WENO-Z weights, eps = 0",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "cell_average_max_principle",
+   "carrier": "the minimal spec of the document",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "limiter_keeps_average",
+   "carrier": "the minimal spec of the document",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "limiter_bounds",
+   "carrier": "the minimal spec of the document",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "limiter_accuracy",
+   "carrier": "the minimal spec of the document",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "positive_under_cfl",
+   "key": "claims.positive_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "upwind, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "positivity"
+    ],
+    "on_main": [
+     "positivity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "positive_under_cfl",
+   "key": "claims.positive_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "upwind, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "positivity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "positive_under_cfl",
+   "key": "claims.positive_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "upwind, update",
+   "at_pin": "VERIFIED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "positivity"
+    ],
+    "on_main": [
+     "positivity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "positive_under_cfl",
+   "key": "claims.positive_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "upwind, update",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "positivity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "positive_under_cfl",
+   "key": "claims.positive_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "positivity"
+    ],
+    "on_main": [
+     "positivity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "positive_under_cfl",
+   "key": "claims.positive_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "positivity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "positive_under_cfl",
+   "key": "claims.positive_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "minmod limiter, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "positivity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "positive_under_cfl",
+   "key": "claims.positive_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "minmod limiter, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "positivity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "positive_under_cfl",
+   "key": "claims.positive_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "positivity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "positive_under_cfl",
+   "key": "claims.positive_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "positivity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "positive_under_cfl",
+   "key": "claims.positive_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "positivity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "positive_under_cfl",
+   "key": "claims.positive_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "positivity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "positive_under_cfl",
+   "key": "claims.positive_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "Burgers, upwind update",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "positivity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "positive_under_cfl",
+   "key": "claims.positive_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "Burgers, upwind update",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "positivity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "entropy_stable_tadmor",
+   "key": "claims.entropy_stability.cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "upwind, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "entropy_stable_tadmor",
+   "key": "claims.entropy_stability.cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "upwind, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "entropy_stability"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "entropy_stable_tadmor",
+   "key": "claims.entropy_stability.cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "upwind, update",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "entropy_stable_tadmor",
+   "key": "claims.entropy_stability.cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "upwind, update",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "entropy_stability"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "entropy_stable_tadmor",
+   "key": "claims.entropy_stability.cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "entropy_stable_tadmor",
+   "key": "claims.entropy_stability.cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "entropy_stability"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "entropy_stable_tadmor",
+   "key": "claims.entropy_stability.cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "minmod limiter, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "entropy_stable_tadmor",
+   "key": "claims.entropy_stability.cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "minmod limiter, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "entropy_stability"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "entropy_stable_tadmor",
+   "key": "claims.entropy_stability.cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "entropy_stability"
+    ],
+    "on_main": [
+     "entropy_stability"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "entropy_stable_tadmor",
+   "key": "claims.entropy_stability.cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "VERIFIED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "entropy_stability"
+    ],
+    "on_main": [
+     "entropy_stability"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "entropy_stable_tadmor",
+   "key": "claims.entropy_stability.cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "entropy_stability"
+    ],
+    "on_main": [
+     "entropy_stability"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "entropy_stable_tadmor",
+   "key": "claims.entropy_stability.cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "VERIFIED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "entropy_stability"
+    ],
+    "on_main": [
+     "entropy_stability"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "entropy_stable_tadmor",
+   "key": "claims.entropy_stability.cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "Burgers, upwind update",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "entropy_stable_tadmor",
+   "key": "claims.entropy_stability.cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "Burgers, upwind update",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "entropy_stability"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution_semidiscrete",
+   "key": "claims.entropy_stability.cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "upwind, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution_semidiscrete",
+   "key": "claims.entropy_stability.cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "upwind, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "entropy_stability"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution_semidiscrete",
+   "key": "claims.entropy_stability.cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "upwind, update",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution_semidiscrete",
+   "key": "claims.entropy_stability.cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "upwind, update",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "entropy_stability"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution_semidiscrete",
+   "key": "claims.entropy_stability.cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution_semidiscrete",
+   "key": "claims.entropy_stability.cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "entropy_stability"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution_semidiscrete",
+   "key": "claims.entropy_stability.cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "minmod limiter, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution_semidiscrete",
+   "key": "claims.entropy_stability.cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "minmod limiter, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "entropy_stability"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution_semidiscrete",
+   "key": "claims.entropy_stability.cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "entropy_stability"
+    ],
+    "on_main": [
+     "entropy_stability"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution_semidiscrete",
+   "key": "claims.entropy_stability.cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "VERIFIED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "entropy_stability"
+    ],
+    "on_main": [
+     "entropy_stability"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution_semidiscrete",
+   "key": "claims.entropy_stability.cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "entropy_stability"
+    ],
+    "on_main": [
+     "entropy_stability"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution_semidiscrete",
+   "key": "claims.entropy_stability.cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "VERIFIED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "entropy_stability"
+    ],
+    "on_main": [
+     "entropy_stability"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution_semidiscrete",
+   "key": "claims.entropy_stability.cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "Burgers, upwind update",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution_semidiscrete",
+   "key": "claims.entropy_stability.cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "Burgers, upwind update",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "entropy_stability"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "monotone_under_cfl",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "upwind, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "monotone_under_cfl",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "upwind, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "monotone_under_cfl",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "upwind, update",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "monotone_under_cfl",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "upwind, update",
+   "at_pin": "VERIFIED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "monotone_under_cfl",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "monotone_under_cfl",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "monotone_under_cfl",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "minmod limiter, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "monotone_under_cfl",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "minmod limiter, flux",
+   "at_pin": "REFUTED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "monotone_under_cfl",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "monotone_under_cfl",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "VERIFIED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "monotone_under_cfl",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "monotone_under_cfl",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "VERIFIED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "monotone_under_cfl",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "Burgers, upwind update",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "monotone_under_cfl",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "Burgers, upwind update",
+   "at_pin": "VERIFIED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "upwind, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "upwind, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "upwind, update",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "upwind, update",
+   "at_pin": "VERIFIED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "minmod limiter, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "minmod limiter, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "VERIFIED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "VERIFIED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "Burgers, upwind update",
+   "at_pin": "INCONSISTENT",
+   "on_main": "INCONSISTENT",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity",
+     "steady_nonentropy_step"
+    ],
+    "on_main": [
+     "monotonicity",
+     "steady_nonentropy_step"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "Burgers, upwind update",
+   "at_pin": "INCONSISTENT",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity",
+     "steady_nonentropy_step"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "key": "claims.entropy_rarefaction.cases",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "upwind, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "key": "claims.entropy_rarefaction.cases",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "upwind, update",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "key": "claims.entropy_rarefaction.cases",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "key": "claims.entropy_rarefaction.cases",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "minmod limiter, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "key": "claims.entropy_rarefaction.cases",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "key": "claims.entropy_rarefaction.cases",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "key": "claims.entropy_rarefaction.cases",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Burgers, upwind update",
+   "at_pin": "REFUTED",
+   "on_main": "REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "steady_nonentropy_step"
+    ],
+    "on_main": [
+     "steady_nonentropy_step"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "key": "claims.entropy_rarefaction.lams",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "upwind, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "key": "claims.entropy_rarefaction.lams",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "upwind, update",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "key": "claims.entropy_rarefaction.lams",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "key": "claims.entropy_rarefaction.lams",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "minmod limiter, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "key": "claims.entropy_rarefaction.lams",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "key": "claims.entropy_rarefaction.lams",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "selects_entropy_solution",
+   "key": "claims.entropy_rarefaction.lams",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Burgers, upwind update",
+   "at_pin": "REFUTED",
+   "on_main": "REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "steady_nonentropy_step"
+    ],
+    "on_main": [
+     "steady_nonentropy_step"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "von_neumann_stable_under_cfl",
+   "key": "claims.von_neumann_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "upwind, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "von_neumann"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "von_neumann_stable_under_cfl",
+   "key": "claims.von_neumann_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "upwind, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "von_neumann"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "von_neumann_stable_under_cfl",
+   "key": "claims.von_neumann_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "upwind, update",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "von_neumann"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "von_neumann_stable_under_cfl",
+   "key": "claims.von_neumann_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "upwind, update",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "von_neumann"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "von_neumann_stable_under_cfl",
+   "key": "claims.von_neumann_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "von_neumann"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "von_neumann_stable_under_cfl",
+   "key": "claims.von_neumann_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "von_neumann"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "von_neumann_stable_under_cfl",
+   "key": "claims.von_neumann_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "minmod limiter, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "von_neumann"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "von_neumann_stable_under_cfl",
+   "key": "claims.von_neumann_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "minmod limiter, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "von_neumann"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "von_neumann_stable_under_cfl",
+   "key": "claims.von_neumann_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "von_neumann"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "von_neumann_stable_under_cfl",
+   "key": "claims.von_neumann_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "von_neumann"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "von_neumann_stable_under_cfl",
+   "key": "claims.von_neumann_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "von_neumann"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "von_neumann_stable_under_cfl",
+   "key": "claims.von_neumann_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "von_neumann"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "von_neumann_stable_under_cfl",
+   "key": "claims.von_neumann_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "Burgers, upwind update",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "von_neumann"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "von_neumann_stable_under_cfl",
+   "key": "claims.von_neumann_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "Burgers, upwind update",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "von_neumann"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "converges_order_p",
+   "key": "claims.von_neumann_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "upwind, flux",
+   "at_pin": "NOT_REFUTED",
+   "on_main": "NOT_REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "order/combined"
+    ],
+    "on_main": [
+     "order/combined"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "converges_order_p",
+   "key": "claims.von_neumann_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "upwind, flux",
+   "at_pin": "NOT_REFUTED",
+   "on_main": "NOT_REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "order/combined"
+    ],
+    "on_main": [
+     "order/combined"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "converges_order_p",
+   "key": "claims.von_neumann_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "upwind, update",
+   "at_pin": "NOT_REFUTED",
+   "on_main": "NOT_REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "order/combined"
+    ],
+    "on_main": [
+     "order/combined"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "converges_order_p",
+   "key": "claims.von_neumann_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "upwind, update",
+   "at_pin": "NOT_REFUTED",
+   "on_main": "NOT_REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "order/combined"
+    ],
+    "on_main": [
+     "order/combined"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "converges_order_p",
+   "key": "claims.von_neumann_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "NOT_REFUTED",
+   "on_main": "NOT_REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "order/combined"
+    ],
+    "on_main": [
+     "order/combined"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "converges_order_p",
+   "key": "claims.von_neumann_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "NOT_REFUTED",
+   "on_main": "NOT_REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "order/combined"
+    ],
+    "on_main": [
+     "order/combined"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "converges_order_p",
+   "key": "claims.von_neumann_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "minmod limiter, flux",
+   "at_pin": "REFUTED_EMPIRICALLY",
+   "on_main": "REFUTED_EMPIRICALLY",
+   "decided_by": {
+    "at_pin": [
+     "order/combined"
+    ],
+    "on_main": [
+     "order/combined"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "converges_order_p",
+   "key": "claims.von_neumann_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "minmod limiter, flux",
+   "at_pin": "REFUTED_EMPIRICALLY",
+   "on_main": "REFUTED_EMPIRICALLY",
+   "decided_by": {
+    "at_pin": [
+     "order/combined"
+    ],
+    "on_main": [
+     "order/combined"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "converges_order_p",
+   "key": "claims.von_neumann_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "REFUTED_EMPIRICALLY",
+   "on_main": "REFUTED_EMPIRICALLY",
+   "decided_by": {
+    "at_pin": [
+     "order/combined"
+    ],
+    "on_main": [
+     "order/combined"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "converges_order_p",
+   "key": "claims.von_neumann_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "REFUTED_EMPIRICALLY",
+   "on_main": "REFUTED_EMPIRICALLY",
+   "decided_by": {
+    "at_pin": [
+     "order/combined"
+    ],
+    "on_main": [
+     "order/combined"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "converges_order_p",
+   "key": "claims.von_neumann_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "REFUTED_EMPIRICALLY",
+   "on_main": "REFUTED_EMPIRICALLY",
+   "decided_by": {
+    "at_pin": [
+     "order/combined"
+    ],
+    "on_main": [
+     "order/combined"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "converges_order_p",
+   "key": "claims.von_neumann_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "REFUTED_EMPIRICALLY",
+   "on_main": "REFUTED_EMPIRICALLY",
+   "decided_by": {
+    "at_pin": [
+     "order/combined"
+    ],
+    "on_main": [
+     "order/combined"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "converges_order_p",
+   "key": "claims.von_neumann_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "Burgers, upwind update",
+   "at_pin": "REFUTED_EMPIRICALLY",
+   "on_main": "REFUTED_EMPIRICALLY",
+   "decided_by": {
+    "at_pin": [
+     "order/combined"
+    ],
+    "on_main": [
+     "order/combined"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "converges_order_p",
+   "key": "claims.von_neumann_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "Burgers, upwind update",
+   "at_pin": "REFUTED_EMPIRICALLY",
+   "on_main": "REFUTED_EMPIRICALLY",
+   "decided_by": {
+    "at_pin": [
+     "order/combined"
+    ],
+    "on_main": [
+     "order/combined"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "upwind, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "upwind, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "upwind, update",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "upwind, update",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "minmod limiter, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "minmod limiter, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "NOT_REFUTED",
+   "on_main": "NOT_REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "shock_speed"
+    ],
+    "on_main": [
+     "shock_speed"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "NOT_REFUTED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "shock_speed"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "NOT_REFUTED",
+   "on_main": "NOT_REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "shock_speed"
+    ],
+    "on_main": [
+     "shock_speed"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "NOT_REFUTED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "shock_speed"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "Burgers, upwind update",
+   "at_pin": "NOT_REFUTED",
+   "on_main": "NOT_REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "shock_speed"
+    ],
+    "on_main": [
+     "shock_speed"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.monotone_cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "Burgers, upwind update",
+   "at_pin": "NOT_REFUTED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "shock_speed"
+    ],
+    "on_main": [
+     "monotonicity"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "upwind, flux",
+   "at_pin": "raises ValueError: empty interval",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "upwind, flux",
+   "at_pin": "raises ValueError: empty interval",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "upwind, update",
+   "at_pin": "VERIFIED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "tvd_harten"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "upwind, update",
+   "at_pin": "VERIFIED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "tvd_harten"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "raises ValueError: empty interval",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "raises ValueError: empty interval",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "minmod limiter, flux",
+   "at_pin": "raises ValueError: empty interval",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "minmod limiter, flux",
+   "at_pin": "raises ValueError: empty interval",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "VERIFIED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "tvd_harten"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "VERIFIED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "tvd_harten"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "VERIFIED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "tvd_harten"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "VERIFIED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "monotonicity"
+    ],
+    "on_main": [
+     "tvd_harten"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "Burgers, upwind update",
+   "at_pin": "NOT_REFUTED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "shock_speed"
+    ],
+    "on_main": [
+     "tvd_harten"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "Burgers, upwind update",
+   "at_pin": "NOT_REFUTED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "shock_speed"
+    ],
+    "on_main": [
+     "tvd_harten"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.shock_speed.cases",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "upwind, flux",
+   "at_pin": "NOT_REFUTED",
+   "on_main": "NOT_REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "shock_speed"
+    ],
+    "on_main": [
+     "shock_speed"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.shock_speed.cases",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "upwind, update",
+   "at_pin": "NOT_REFUTED",
+   "on_main": "NOT_REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "shock_speed"
+    ],
+    "on_main": [
+     "shock_speed"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.shock_speed.cases",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "NOT_REFUTED",
+   "on_main": "NOT_REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "shock_speed"
+    ],
+    "on_main": [
+     "shock_speed"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.shock_speed.cases",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "minmod limiter, flux",
+   "at_pin": "NOT_REFUTED",
+   "on_main": "NOT_REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "shock_speed"
+    ],
+    "on_main": [
+     "shock_speed"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.shock_speed.cases",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "NOT_REFUTED",
+   "on_main": "NOT_REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "shock_speed"
+    ],
+    "on_main": [
+     "shock_speed"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.shock_speed.cases",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "NOT_REFUTED",
+   "on_main": "NOT_REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "shock_speed"
+    ],
+    "on_main": [
+     "shock_speed"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "correct_shock_speed",
+   "key": "claims.shock_speed.cases",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Burgers, upwind update",
+   "at_pin": "NOT_REFUTED",
+   "on_main": "NOT_REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "shock_speed"
+    ],
+    "on_main": [
+     "shock_speed"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "limit_is_weak_solution",
+   "key": "claims.shock_speed.cases",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "upwind, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "conservation"
+    ],
+    "on_main": [
+     "conservation"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "limit_is_weak_solution",
+   "key": "claims.shock_speed.cases",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "upwind, update",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "conservation"
+    ],
+    "on_main": [
+     "conservation"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "limit_is_weak_solution",
+   "key": "claims.shock_speed.cases",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "conservation"
+    ],
+    "on_main": [
+     "conservation"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "limit_is_weak_solution",
+   "key": "claims.shock_speed.cases",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "minmod limiter, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "conservation"
+    ],
+    "on_main": [
+     "conservation"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "limit_is_weak_solution",
+   "key": "claims.shock_speed.cases",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "conservation"
+    ],
+    "on_main": [
+     "conservation"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "limit_is_weak_solution",
+   "key": "claims.shock_speed.cases",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "conservation"
+    ],
+    "on_main": [
+     "conservation"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "limit_is_weak_solution",
+   "key": "claims.shock_speed.cases",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Burgers, upwind update",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "conservation"
+    ],
+    "on_main": [
+     "conservation"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "tvd_under_cfl",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "upwind, flux",
+   "at_pin": "raises ValueError: empty interval",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten",
+     "tvd_linear"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "tvd_under_cfl",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "upwind, flux",
+   "at_pin": "raises ValueError: empty interval",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten",
+     "tvd_linear"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "tvd_under_cfl",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "upwind, update",
+   "at_pin": "VERIFIED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "tvd_harten"
+    ],
+    "on_main": [
+     "tvd_harten",
+     "tvd_linear"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "tvd_under_cfl",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "upwind, update",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten",
+     "tvd_linear"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "tvd_under_cfl",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "raises ValueError: empty interval",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten",
+     "tvd_linear"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "tvd_under_cfl",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "raises ValueError: empty interval",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten",
+     "tvd_linear"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "tvd_under_cfl",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "minmod limiter, flux",
+   "at_pin": "raises ValueError: empty interval",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten",
+     "tvd_linear"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "tvd_under_cfl",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "minmod limiter, flux",
+   "at_pin": "raises ValueError: empty interval",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten",
+     "tvd_linear"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "tvd_under_cfl",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten",
+     "tvd_linear"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "tvd_under_cfl",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten",
+     "tvd_linear"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "tvd_under_cfl",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten",
+     "tvd_linear"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "tvd_under_cfl",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten",
+     "tvd_linear"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "tvd_under_cfl",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "Burgers, upwind update",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten",
+     "tvd_linear"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "tvd_under_cfl",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "Burgers, upwind update",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten",
+     "tvd_linear"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "local_max_principle_under_cfl",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "upwind, flux",
+   "at_pin": "raises ValueError: empty interval",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten",
+     "max_principle_linear"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "local_max_principle_under_cfl",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "upwind, flux",
+   "at_pin": "raises ValueError: empty interval",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten",
+     "max_principle_linear"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "local_max_principle_under_cfl",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "upwind, update",
+   "at_pin": "VERIFIED",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [
+     "tvd_harten"
+    ],
+    "on_main": [
+     "tvd_harten",
+     "max_principle_linear"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "local_max_principle_under_cfl",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "upwind, update",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten",
+     "max_principle_linear"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "local_max_principle_under_cfl",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "raises ValueError: empty interval",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten",
+     "max_principle_linear"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "local_max_principle_under_cfl",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "raises ValueError: empty interval",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten",
+     "max_principle_linear"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "local_max_principle_under_cfl",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "minmod limiter, flux",
+   "at_pin": "raises ValueError: empty interval",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten",
+     "max_principle_linear"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "local_max_principle_under_cfl",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "minmod limiter, flux",
+   "at_pin": "raises ValueError: empty interval",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten",
+     "max_principle_linear"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "local_max_principle_under_cfl",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten",
+     "max_principle_linear"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "local_max_principle_under_cfl",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten",
+     "max_principle_linear"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "local_max_principle_under_cfl",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten",
+     "max_principle_linear"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "local_max_principle_under_cfl",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten",
+     "max_principle_linear"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "local_max_principle_under_cfl",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "Burgers, upwind update",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten",
+     "max_principle_linear"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "local_max_principle_under_cfl",
+   "key": "claims.tvd_cfl",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "Burgers, upwind update",
+   "at_pin": "UNKNOWN",
+   "on_main": "MALFORMED",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": [
+     "tvd_harten",
+     "max_principle_linear"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "truncation_order_smooth_data",
+   "key": "claims.smooth_truncation.nu",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "upwind, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "truncation_order_smooth_data",
+   "key": "claims.smooth_truncation.nu",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "upwind, update",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "truncation_order_smooth_data",
+   "key": "claims.smooth_truncation.nu",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "truncation_order_smooth_data",
+   "key": "claims.smooth_truncation.nu",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "minmod limiter, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "truncation_order_smooth_data",
+   "key": "claims.smooth_truncation.nu",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "truncation_order_smooth_data",
+   "key": "claims.smooth_truncation.nu",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "truncation_order_smooth_data",
+   "key": "claims.smooth_truncation.nu",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Burgers, upwind update",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "truncation_order_smooth_data",
+   "key": "claims.smooth_truncation.data",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "upwind, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "truncation_order_smooth_data",
+   "key": "claims.smooth_truncation.data",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "upwind, update",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "truncation_order_smooth_data",
+   "key": "claims.smooth_truncation.data",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "truncation_order_smooth_data",
+   "key": "claims.smooth_truncation.data",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "minmod limiter, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "truncation_order_smooth_data",
+   "key": "claims.smooth_truncation.data",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "truncation_order_smooth_data",
+   "key": "claims.smooth_truncation.data",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "truncation_order_smooth_data",
+   "key": "claims.smooth_truncation.data",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Burgers, upwind update",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "truncation_order_smooth_data",
+   "key": "claims.smooth_truncation.placements",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "upwind, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "truncation_order_smooth_data",
+   "key": "claims.smooth_truncation.placements",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "upwind, update",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "truncation_order_smooth_data",
+   "key": "claims.smooth_truncation.placements",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "truncation_order_smooth_data",
+   "key": "claims.smooth_truncation.placements",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "minmod limiter, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "truncation_order_smooth_data",
+   "key": "claims.smooth_truncation.placements",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "truncation_order_smooth_data",
+   "key": "claims.smooth_truncation.placements",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "truncation_order_smooth_data",
+   "key": "claims.smooth_truncation.placements",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Burgers, upwind update",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "positive_depth_under_cfl",
+   "key": "claims.riemann.cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "shallow water, Lax-Friedrichs",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "positive_depth_under_cfl",
+   "key": "claims.riemann.cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "shallow water, Lax-Friedrichs",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "positive_depth_under_cfl",
+   "key": "claims.riemann.cases",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "shallow water, Lax-Friedrichs",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "depth_positivity_exact"
+    ],
+    "on_main": [
+     "depth_positivity_exact"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "positive_depth_under_cfl",
+   "key": "claims.riemann.lams",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "shallow water, Lax-Friedrichs",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "depth_positivity_exact"
+    ],
+    "on_main": [
+     "depth_positivity_exact"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "converges_to_riemann_solution",
+   "key": "claims.riemann.cfl",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "shallow water, Lax-Friedrichs",
+   "at_pin": "NOT_REFUTED",
+   "on_main": "NOT_REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "riemann_l1"
+    ],
+    "on_main": [
+     "riemann_l1"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "converges_to_riemann_solution",
+   "key": "claims.riemann.cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "shallow water, Lax-Friedrichs",
+   "at_pin": "NOT_REFUTED",
+   "on_main": "NOT_REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "riemann_l1"
+    ],
+    "on_main": [
+     "riemann_l1"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "converges_to_riemann_solution",
+   "key": "claims.riemann.cases",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "shallow water, Lax-Friedrichs",
+   "at_pin": "NOT_REFUTED",
+   "on_main": "NOT_REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "riemann_l1"
+    ],
+    "on_main": [
+     "riemann_l1"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "converges_to_riemann_solution",
+   "key": "claims.riemann.lams",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "shallow water, Lax-Friedrichs",
+   "at_pin": "NOT_REFUTED",
+   "on_main": "NOT_REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "riemann_l1"
+    ],
+    "on_main": [
+     "riemann_l1"
+    ]
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "stated_identity",
+   "key": "claims.stated_identity.domain",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "upwind, flux",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "stated_identity"
+    ],
+    "on_main": [
+     "stated_identity"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "stated_identity",
+   "key": "claims.stated_identity.domain",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "upwind, update",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "stated_identity"
+    ],
+    "on_main": [
+     "stated_identity"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "stated_identity",
+   "key": "claims.stated_identity.domain",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "REFUTED",
+   "on_main": "REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "stated_identity"
+    ],
+    "on_main": [
+     "stated_identity"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "stated_identity",
+   "key": "claims.stated_identity.domain",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "minmod limiter, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "stated_identity",
+   "key": "claims.stated_identity.domain",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "stated_identity",
+   "key": "claims.stated_identity.domain",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "stated_identity",
+   "key": "claims.stated_identity.domain",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Burgers, upwind update",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "ssp_preserves",
+   "key": "claims.ssp.cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "upwind, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "ssp_preserves",
+   "key": "claims.ssp.cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "upwind, update",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "ssp_preserves",
+   "key": "claims.ssp.cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "Lax-Friedrichs, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "ssp_preserves",
+   "key": "claims.ssp.cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "minmod limiter, flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "ssp_preserves",
+   "key": "claims.ssp.cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "Burgers, Engquist-Osher flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "ssp_preserves",
+   "key": "claims.ssp.cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "Burgers, Lax-Friedrichs flux",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "ssp_preserves",
+   "key": "claims.ssp.cfl",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "Burgers, upwind update",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "ssp_class_preserves",
+   "key": "claims.ssp_class.c",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "no scheme (a class claim)",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "ssp_class_preserves",
+   "key": "claims.ssp_class.c",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "no scheme (a class claim)",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "ssp_class_preserves",
+   "key": "claims.ssp_class.families",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "no scheme (a class claim)",
+   "at_pin": "VERIFIED",
+   "on_main": "VERIFIED",
+   "decided_by": {
+    "at_pin": [
+     "ssp_class"
+    ],
+    "on_main": [
+     "ssp_class"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "ssp_class_preserves",
+   "key": "claims.ssp_class.conditions",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "no scheme (a class claim)",
+   "at_pin": "REFUTED",
+   "on_main": "REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "ssp_class"
+    ],
+    "on_main": [
+     "ssp_class"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "tvd_monotone_class",
+   "key": "claims.tvd_monotone_class.conditions",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "no scheme (a class claim)",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "tvd_limiter_class",
+   "key": "claims.tvd_limiter_class.nu_max",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "no scheme (a class claim)",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "tvd_limiter_class",
+   "key": "claims.tvd_limiter_class.nu_max",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "no scheme (a class claim)",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "tvd_limiter_class",
+   "key": "claims.tvd_limiter_class.pieces",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "no scheme (a class claim)",
+   "at_pin": "REFUTED",
+   "on_main": "REFUTED",
+   "decided_by": {
+    "at_pin": [
+     "limiter_class"
+    ],
+    "on_main": [
+     "limiter_class"
+    ]
+   },
+   "refused_by_validation": false
+  },
+  {
+   "kind": "reconstruction_order_p",
+   "key": "claims[].eps.c",
+   "type": "bound",
+   "input": "zero",
+   "value": "0",
+   "carrier": "Jiang-Shu weights, eps = c*dx^m",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "reconstruction_order_p",
+   "key": "claims[].eps.c",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "Jiang-Shu weights, eps = c*dx^m",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "reconstruction_order_p",
+   "key": "claims[].eps.m",
+   "type": "bound",
+   "input": "negative",
+   "value": "-1",
+   "carrier": "Jiang-Shu weights, eps = c*dx^m",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "reconstruction_order_p",
+   "key": "reconstruction.candidates",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "the minimal spec of the document",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "reconstruction_order_p",
+   "key": "reconstruction.candidates",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Jiang-Shu weights, eps = c*dx^m",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "reconstruction_order_p",
+   "key": "reconstruction.candidates",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "WENO-Z weights, eps = 0",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "reconstruction_order_p",
+   "key": "reconstruction.weights.d",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "the minimal spec of the document",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "reconstruction_order_p",
+   "key": "reconstruction.weights.d",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Jiang-Shu weights, eps = c*dx^m",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "reconstruction_order_p",
+   "key": "reconstruction.weights.d",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "WENO-Z weights, eps = 0",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "reconstruction_order_p",
+   "key": "reconstruction.weights.beta",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "Jiang-Shu weights, eps = c*dx^m",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "reconstruction_order_p",
+   "key": "reconstruction.weights.beta",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "WENO-Z weights, eps = 0",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "reconstruction_order_p",
+   "key": "reconstruction.weights.tau",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "WENO-Z weights, eps = 0",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "cell_average_max_principle",
+   "key": "claims[].lam",
+   "type": "range",
+   "input": "reversed, inside",
+   "value": [
+    "1",
+    "0"
+   ],
+   "carrier": "the minimal spec of the document",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "cell_average_max_principle",
+   "key": "claims[].lam",
+   "type": "range",
+   "input": "reversed, outside",
+   "value": [
+    "2",
+    "1"
+   ],
+   "carrier": "the minimal spec of the document",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "cell_average_max_principle",
+   "key": "reconstruction.hypotheses",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "the minimal spec of the document",
+   "at_pin": "VERIFIED",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "limiter_keeps_average",
+   "key": "reconstruction.theta",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "the minimal spec of the document",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "limiter_keeps_average",
+   "key": "reconstruction.extrema_over",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "the minimal spec of the document",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "limiter_bounds",
+   "key": "claims[].on",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "the minimal spec of the document",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "limiter_bounds",
+   "key": "reconstruction.theta",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "the minimal spec of the document",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "limiter_bounds",
+   "key": "reconstruction.extrema_over",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "the minimal spec of the document",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "limiter_accuracy",
+   "key": "reconstruction.theta",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "the minimal spec of the document",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  },
+  {
+   "kind": "limiter_accuracy",
+   "key": "reconstruction.extrema_over",
+   "type": "list",
+   "input": "empty list",
+   "value": [],
+   "carrier": "the minimal spec of the document",
+   "at_pin": "UNKNOWN",
+   "on_main": "UNKNOWN",
+   "decided_by": {
+    "at_pin": [],
+    "on_main": []
+   },
+   "refused_by_validation": true
+  }
+ ]
+}

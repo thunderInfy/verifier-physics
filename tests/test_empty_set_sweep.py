@@ -31,7 +31,10 @@ def _load(name, path):
 W = _load("empty_set_sweep_under_test", ROOT / "benchmark/later_readings/empty_set_sweep.py")
 L = W.runner()
 K = json.loads(W.KEY_FILE.read_text())
-T = json.loads(W.TABLE.read_text())
+# the table of the working tree (after the key-path batch); the record written before it stays at W.TABLE (cited by
+# benchmark/READING_POLICY_PREREG.md, read by the paper's numbers) with the same pin column
+T = json.loads(W.AFTER.read_text())
+RECORD = json.loads(W.TABLE.read_text())
 INPUTS, CARRIERS = T["inputs"], {(c["kind"], c["carrier"]): c for c in T["carriers"]}
 # the specs are not in the table: the script builds them, in the table's order (compared in the coverage test)
 BASE_JOBS, JOBS = W.jobs(K, L)
@@ -131,7 +134,18 @@ def now(tmp_path_factory):
 
 
 def test_the_committed_table_is_what_the_sweep_gives_at_the_pin_and_on_the_working_tree(now):
-    assert W.TABLE.read_text() == W.text_of(now), "run benchmark/later_readings/empty_set_sweep.py --write"
+    assert W.AFTER.read_text() == W.text_of(now), \
+        "run benchmark/later_readings/empty_set_sweep.py --write --table benchmark/differential/fix1/empty_set_sweep_after.json"
+
+
+def test_the_record_before_the_batch_is_kept_with_the_same_pin_column():
+    """W.TABLE is not rewritten: its pin column is the new table's, its main column what main gave before the
+    key-path batch (59 VERIFIED, 18 of them wrong; 18 inputs raised)."""
+    key = lambda i: (i["kind"], i["key"], i["input"], i["carrier"])  # noqa: E731
+    assert [(key(i), i["at_pin"]) for i in RECORD["inputs"]] == [(key(i), i["at_pin"]) for i in INPUTS]
+    assert RECORD["carriers"] == T["carriers"] and RECORD["pin"] == T["pin"]
+    words = Counter(i["on_main"].split(":")[0] for i in RECORD["inputs"])
+    assert (words[V], words["raises ValueError"], words["MALFORMED"]) == (N_VERIFIED_ON_MAIN_BEFORE, 18, 0)
 
 
 def test_the_table_covers_every_range_bound_and_list_key_of_the_key_file():

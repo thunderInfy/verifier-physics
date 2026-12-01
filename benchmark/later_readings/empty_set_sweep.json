@@ -1712,7 +1712,7 @@
    ],
    "carrier": "upwind, flux",
    "at_pin": "VERIFIED",
-   "on_main": "MALFORMED",
+   "on_main": "VERIFIED",
    "decided_by": {
     "at_pin": [
      "positivity"
@@ -1734,12 +1734,10 @@
    ],
    "carrier": "upwind, flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "positivity"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -1754,7 +1752,7 @@
    ],
    "carrier": "upwind, update",
    "at_pin": "VERIFIED",
-   "on_main": "MALFORMED",
+   "on_main": "VERIFIED",
    "decided_by": {
     "at_pin": [
      "positivity"
@@ -1776,12 +1774,10 @@
    ],
    "carrier": "upwind, update",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "positivity"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -1796,7 +1792,7 @@
    ],
    "carrier": "Lax-Friedrichs, flux",
    "at_pin": "VERIFIED",
-   "on_main": "MALFORMED",
+   "on_main": "VERIFIED",
    "decided_by": {
     "at_pin": [
      "positivity"
@@ -1818,12 +1814,10 @@
    ],
    "carrier": "Lax-Friedrichs, flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "positivity"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -1838,12 +1832,10 @@
    ],
    "carrier": "minmod limiter, flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "positivity"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -1858,12 +1850,10 @@
    ],
    "carrier": "minmod limiter, flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "positivity"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -1878,12 +1868,10 @@
    ],
    "carrier": "Burgers, Engquist-Osher flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "positivity"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -1898,12 +1886,10 @@
    ],
    "carrier": "Burgers, Engquist-Osher flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "positivity"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -1918,12 +1904,10 @@
    ],
    "carrier": "Burgers, Lax-Friedrichs flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "positivity"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -1938,12 +1922,10 @@
    ],
    "carrier": "Burgers, Lax-Friedrichs flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "positivity"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -1958,12 +1940,10 @@
    ],
    "carrier": "Burgers, upwind update",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "positivity"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -1978,12 +1958,10 @@
    ],
    "carrier": "Burgers, upwind update",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "positivity"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -2010,12 +1988,10 @@
    "value": "-1",
    "carrier": "upwind, flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "entropy_stability"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -2042,12 +2018,10 @@
    "value": "-1",
    "carrier": "upwind, update",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "entropy_stability"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -2074,12 +2048,10 @@
    "value": "-1",
    "carrier": "Lax-Friedrichs, flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "entropy_stability"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -2106,12 +2078,10 @@
    "value": "-1",
    "carrier": "minmod limiter, flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "entropy_stability"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -2142,7 +2112,7 @@
    "value": "-1",
    "carrier": "Burgers, Engquist-Osher flux",
    "at_pin": "VERIFIED",
-   "on_main": "MALFORMED",
+   "on_main": "VERIFIED",
    "decided_by": {
     "at_pin": [
      "entropy_stability"
@@ -2180,7 +2150,7 @@
    "value": "-1",
    "carrier": "Burgers, Lax-Friedrichs flux",
    "at_pin": "VERIFIED",
-   "on_main": "MALFORMED",
+   "on_main": "VERIFIED",
    "decided_by": {
     "at_pin": [
      "entropy_stability"
@@ -2214,12 +2184,10 @@
    "value": "-1",
    "carrier": "Burgers, upwind update",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "entropy_stability"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -2246,12 +2214,10 @@
    "value": "-1",
    "carrier": "upwind, flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "entropy_stability"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -2278,12 +2244,10 @@
    "value": "-1",
    "carrier": "upwind, update",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "entropy_stability"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -2310,12 +2274,10 @@
    "value": "-1",
    "carrier": "Lax-Friedrichs, flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "entropy_stability"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -2342,12 +2304,10 @@
    "value": "-1",
    "carrier": "minmod limiter, flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "entropy_stability"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -2378,7 +2338,7 @@
    "value": "-1",
    "carrier": "Burgers, Engquist-Osher flux",
    "at_pin": "VERIFIED",
-   "on_main": "MALFORMED",
+   "on_main": "VERIFIED",
    "decided_by": {
     "at_pin": [
      "entropy_stability"
@@ -2416,7 +2376,7 @@
    "value": "-1",
    "carrier": "Burgers, Lax-Friedrichs flux",
    "at_pin": "VERIFIED",
-   "on_main": "MALFORMED",
+   "on_main": "VERIFIED",
    "decided_by": {
     "at_pin": [
      "entropy_stability"
@@ -2450,12 +2410,10 @@
    "value": "-1",
    "carrier": "Burgers, upwind update",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "entropy_stability"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -2482,7 +2440,7 @@
    "value": "-1",
    "carrier": "upwind, flux",
    "at_pin": "VERIFIED",
-   "on_main": "MALFORMED",
+   "on_main": "VERIFIED",
    "decided_by": {
     "at_pin": [
      "monotonicity"
@@ -2516,7 +2474,7 @@
    "value": "-1",
    "carrier": "upwind, update",
    "at_pin": "VERIFIED",
-   "on_main": "MALFORMED",
+   "on_main": "VERIFIED",
    "decided_by": {
     "at_pin": [
      "monotonicity"
@@ -2550,7 +2508,7 @@
    "value": "-1",
    "carrier": "Lax-Friedrichs, flux",
    "at_pin": "VERIFIED",
-   "on_main": "MALFORMED",
+   "on_main": "VERIFIED",
    "decided_by": {
     "at_pin": [
      "monotonicity"
@@ -2588,7 +2546,7 @@
    "value": "-1",
    "carrier": "minmod limiter, flux",
    "at_pin": "REFUTED",
-   "on_main": "MALFORMED",
+   "on_main": "REFUTED",
    "decided_by": {
     "at_pin": [
      "monotonicity"
@@ -2626,7 +2584,7 @@
    "value": "-1",
    "carrier": "Burgers, Engquist-Osher flux",
    "at_pin": "VERIFIED",
-   "on_main": "MALFORMED",
+   "on_main": "VERIFIED",
    "decided_by": {
     "at_pin": [
      "monotonicity"
@@ -2664,7 +2622,7 @@
    "value": "-1",
    "carrier": "Burgers, Lax-Friedrichs flux",
    "at_pin": "VERIFIED",
-   "on_main": "MALFORMED",
+   "on_main": "VERIFIED",
    "decided_by": {
     "at_pin": [
      "monotonicity"
@@ -2702,7 +2660,7 @@
    "value": "-1",
    "carrier": "Burgers, upwind update",
    "at_pin": "VERIFIED",
-   "on_main": "MALFORMED",
+   "on_main": "VERIFIED",
    "decided_by": {
     "at_pin": [
      "monotonicity"
@@ -2736,7 +2694,7 @@
    "value": "-1",
    "carrier": "upwind, flux",
    "at_pin": "VERIFIED",
-   "on_main": "MALFORMED",
+   "on_main": "VERIFIED",
    "decided_by": {
     "at_pin": [
      "monotonicity"
@@ -2770,7 +2728,7 @@
    "value": "-1",
    "carrier": "upwind, update",
    "at_pin": "VERIFIED",
-   "on_main": "MALFORMED",
+   "on_main": "VERIFIED",
    "decided_by": {
     "at_pin": [
      "monotonicity"
@@ -2804,7 +2762,7 @@
    "value": "-1",
    "carrier": "Lax-Friedrichs, flux",
    "at_pin": "VERIFIED",
-   "on_main": "MALFORMED",
+   "on_main": "VERIFIED",
    "decided_by": {
     "at_pin": [
      "monotonicity"
@@ -2842,12 +2800,10 @@
    "value": "-1",
    "carrier": "minmod limiter, flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "monotonicity"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -2878,7 +2834,7 @@
    "value": "-1",
    "carrier": "Burgers, Engquist-Osher flux",
    "at_pin": "VERIFIED",
-   "on_main": "MALFORMED",
+   "on_main": "VERIFIED",
    "decided_by": {
     "at_pin": [
      "monotonicity"
@@ -2916,7 +2872,7 @@
    "value": "-1",
    "carrier": "Burgers, Lax-Friedrichs flux",
    "at_pin": "VERIFIED",
-   "on_main": "MALFORMED",
+   "on_main": "VERIFIED",
    "decided_by": {
     "at_pin": [
      "monotonicity"
@@ -2956,14 +2912,15 @@
    "value": "-1",
    "carrier": "Burgers, upwind update",
    "at_pin": "INCONSISTENT",
-   "on_main": "MALFORMED",
+   "on_main": "INCONSISTENT",
    "decided_by": {
     "at_pin": [
      "monotonicity",
      "steady_nonentropy_step"
     ],
     "on_main": [
-     "monotonicity"
+     "monotonicity",
+     "steady_nonentropy_step"
     ]
    },
    "refused_by_validation": true
@@ -3237,12 +3194,10 @@
    ],
    "carrier": "upwind, flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "von_neumann"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -3257,12 +3212,10 @@
    ],
    "carrier": "upwind, flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "von_neumann"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -3277,12 +3230,10 @@
    ],
    "carrier": "upwind, update",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "von_neumann"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -3297,12 +3248,10 @@
    ],
    "carrier": "upwind, update",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "von_neumann"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -3317,12 +3266,10 @@
    ],
    "carrier": "Lax-Friedrichs, flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "von_neumann"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -3337,12 +3284,10 @@
    ],
    "carrier": "Lax-Friedrichs, flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "von_neumann"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -3357,12 +3302,10 @@
    ],
    "carrier": "minmod limiter, flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "von_neumann"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -3377,12 +3320,10 @@
    ],
    "carrier": "minmod limiter, flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "von_neumann"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -3397,12 +3338,10 @@
    ],
    "carrier": "Burgers, Engquist-Osher flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "von_neumann"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -3417,12 +3356,10 @@
    ],
    "carrier": "Burgers, Engquist-Osher flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "von_neumann"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -3437,12 +3374,10 @@
    ],
    "carrier": "Burgers, Lax-Friedrichs flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "von_neumann"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -3457,12 +3392,10 @@
    ],
    "carrier": "Burgers, Lax-Friedrichs flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "von_neumann"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -3477,12 +3410,10 @@
    ],
    "carrier": "Burgers, upwind update",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "von_neumann"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -3497,12 +3428,10 @@
    ],
    "carrier": "Burgers, upwind update",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "von_neumann"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -3837,12 +3766,10 @@
    "value": "-1",
    "carrier": "upwind, flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "monotonicity"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -3869,12 +3796,10 @@
    "value": "-1",
    "carrier": "upwind, update",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "monotonicity"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -3901,12 +3826,10 @@
    "value": "-1",
    "carrier": "Lax-Friedrichs, flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "monotonicity"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -3933,12 +3856,10 @@
    "value": "-1",
    "carrier": "minmod limiter, flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "monotonicity"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -3969,13 +3890,13 @@
    "value": "-1",
    "carrier": "Burgers, Engquist-Osher flux",
    "at_pin": "NOT_REFUTED",
-   "on_main": "MALFORMED",
+   "on_main": "NOT_REFUTED",
    "decided_by": {
     "at_pin": [
      "shock_speed"
     ],
     "on_main": [
-     "monotonicity"
+     "shock_speed"
     ]
    },
    "refused_by_validation": true
@@ -4007,13 +3928,13 @@
    "value": "-1",
    "carrier": "Burgers, Lax-Friedrichs flux",
    "at_pin": "NOT_REFUTED",
-   "on_main": "MALFORMED",
+   "on_main": "NOT_REFUTED",
    "decided_by": {
     "at_pin": [
      "shock_speed"
     ],
     "on_main": [
-     "monotonicity"
+     "shock_speed"
     ]
    },
    "refused_by_validation": true
@@ -4045,13 +3966,13 @@
    "value": "-1",
    "carrier": "Burgers, upwind update",
    "at_pin": "NOT_REFUTED",
-   "on_main": "MALFORMED",
+   "on_main": "NOT_REFUTED",
    "decided_by": {
     "at_pin": [
      "shock_speed"
     ],
     "on_main": [
-     "monotonicity"
+     "shock_speed"
     ]
    },
    "refused_by_validation": true
@@ -4067,12 +3988,10 @@
    ],
    "carrier": "upwind, flux",
    "at_pin": "raises ValueError: empty interval",
-   "on_main": "MALFORMED",
+   "on_main": "raises ValueError: empty interval",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -4087,12 +4006,10 @@
    ],
    "carrier": "upwind, flux",
    "at_pin": "raises ValueError: empty interval",
-   "on_main": "MALFORMED",
+   "on_main": "raises ValueError: empty interval",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -4107,13 +4024,13 @@
    ],
    "carrier": "upwind, update",
    "at_pin": "VERIFIED",
-   "on_main": "MALFORMED",
+   "on_main": "VERIFIED",
    "decided_by": {
     "at_pin": [
      "monotonicity"
     ],
     "on_main": [
-     "tvd_harten"
+     "monotonicity"
     ]
    },
    "refused_by_validation": true
@@ -4129,13 +4046,13 @@
    ],
    "carrier": "upwind, update",
    "at_pin": "VERIFIED",
-   "on_main": "MALFORMED",
+   "on_main": "VERIFIED",
    "decided_by": {
     "at_pin": [
      "monotonicity"
     ],
     "on_main": [
-     "tvd_harten"
+     "monotonicity"
     ]
    },
    "refused_by_validation": true
@@ -4151,12 +4068,10 @@
    ],
    "carrier": "Lax-Friedrichs, flux",
    "at_pin": "raises ValueError: empty interval",
-   "on_main": "MALFORMED",
+   "on_main": "raises ValueError: empty interval",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -4171,12 +4086,10 @@
    ],
    "carrier": "Lax-Friedrichs, flux",
    "at_pin": "raises ValueError: empty interval",
-   "on_main": "MALFORMED",
+   "on_main": "raises ValueError: empty interval",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -4191,12 +4104,10 @@
    ],
    "carrier": "minmod limiter, flux",
    "at_pin": "raises ValueError: empty interval",
-   "on_main": "MALFORMED",
+   "on_main": "raises ValueError: empty interval",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -4211,12 +4122,10 @@
    ],
    "carrier": "minmod limiter, flux",
    "at_pin": "raises ValueError: empty interval",
-   "on_main": "MALFORMED",
+   "on_main": "raises ValueError: empty interval",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -4231,13 +4140,13 @@
    ],
    "carrier": "Burgers, Engquist-Osher flux",
    "at_pin": "VERIFIED",
-   "on_main": "MALFORMED",
+   "on_main": "VERIFIED",
    "decided_by": {
     "at_pin": [
      "monotonicity"
     ],
     "on_main": [
-     "tvd_harten"
+     "monotonicity"
     ]
    },
    "refused_by_validation": true
@@ -4253,13 +4162,13 @@
    ],
    "carrier": "Burgers, Engquist-Osher flux",
    "at_pin": "VERIFIED",
-   "on_main": "MALFORMED",
+   "on_main": "VERIFIED",
    "decided_by": {
     "at_pin": [
      "monotonicity"
     ],
     "on_main": [
-     "tvd_harten"
+     "monotonicity"
     ]
    },
    "refused_by_validation": true
@@ -4275,13 +4184,13 @@
    ],
    "carrier": "Burgers, Lax-Friedrichs flux",
    "at_pin": "VERIFIED",
-   "on_main": "MALFORMED",
+   "on_main": "VERIFIED",
    "decided_by": {
     "at_pin": [
      "monotonicity"
     ],
     "on_main": [
-     "tvd_harten"
+     "monotonicity"
     ]
    },
    "refused_by_validation": true
@@ -4297,13 +4206,13 @@
    ],
    "carrier": "Burgers, Lax-Friedrichs flux",
    "at_pin": "VERIFIED",
-   "on_main": "MALFORMED",
+   "on_main": "VERIFIED",
    "decided_by": {
     "at_pin": [
      "monotonicity"
     ],
     "on_main": [
-     "tvd_harten"
+     "monotonicity"
     ]
    },
    "refused_by_validation": true
@@ -4319,13 +4228,13 @@
    ],
    "carrier": "Burgers, upwind update",
    "at_pin": "NOT_REFUTED",
-   "on_main": "MALFORMED",
+   "on_main": "NOT_REFUTED",
    "decided_by": {
     "at_pin": [
      "shock_speed"
     ],
     "on_main": [
-     "tvd_harten"
+     "shock_speed"
     ]
    },
    "refused_by_validation": true
@@ -4341,13 +4250,13 @@
    ],
    "carrier": "Burgers, upwind update",
    "at_pin": "NOT_REFUTED",
-   "on_main": "MALFORMED",
+   "on_main": "NOT_REFUTED",
    "decided_by": {
     "at_pin": [
      "shock_speed"
     ],
     "on_main": [
-     "tvd_harten"
+     "shock_speed"
     ]
    },
    "refused_by_validation": true
@@ -4629,13 +4538,10 @@
    ],
    "carrier": "upwind, flux",
    "at_pin": "raises ValueError: empty interval",
-   "on_main": "MALFORMED",
+   "on_main": "raises ValueError: empty interval",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten",
-     "tvd_linear"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -4650,13 +4556,10 @@
    ],
    "carrier": "upwind, flux",
    "at_pin": "raises ValueError: empty interval",
-   "on_main": "MALFORMED",
+   "on_main": "raises ValueError: empty interval",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten",
-     "tvd_linear"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -4671,14 +4574,13 @@
    ],
    "carrier": "upwind, update",
    "at_pin": "VERIFIED",
-   "on_main": "MALFORMED",
+   "on_main": "VERIFIED",
    "decided_by": {
     "at_pin": [
      "tvd_harten"
     ],
     "on_main": [
-     "tvd_harten",
-     "tvd_linear"
+     "tvd_harten"
     ]
    },
    "refused_by_validation": true
@@ -4694,13 +4596,10 @@
    ],
    "carrier": "upwind, update",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten",
-     "tvd_linear"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -4715,13 +4614,10 @@
    ],
    "carrier": "Lax-Friedrichs, flux",
    "at_pin": "raises ValueError: empty interval",
-   "on_main": "MALFORMED",
+   "on_main": "raises ValueError: empty interval",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten",
-     "tvd_linear"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -4736,13 +4632,10 @@
    ],
    "carrier": "Lax-Friedrichs, flux",
    "at_pin": "raises ValueError: empty interval",
-   "on_main": "MALFORMED",
+   "on_main": "raises ValueError: empty interval",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten",
-     "tvd_linear"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -4757,13 +4650,10 @@
    ],
    "carrier": "minmod limiter, flux",
    "at_pin": "raises ValueError: empty interval",
-   "on_main": "MALFORMED",
+   "on_main": "raises ValueError: empty interval",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten",
-     "tvd_linear"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -4778,13 +4668,10 @@
    ],
    "carrier": "minmod limiter, flux",
    "at_pin": "raises ValueError: empty interval",
-   "on_main": "MALFORMED",
+   "on_main": "raises ValueError: empty interval",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten",
-     "tvd_linear"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -4799,13 +4686,10 @@
    ],
    "carrier": "Burgers, Engquist-Osher flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten",
-     "tvd_linear"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -4820,13 +4704,10 @@
    ],
    "carrier": "Burgers, Engquist-Osher flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten",
-     "tvd_linear"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -4841,13 +4722,10 @@
    ],
    "carrier": "Burgers, Lax-Friedrichs flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten",
-     "tvd_linear"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -4862,13 +4740,10 @@
    ],
    "carrier": "Burgers, Lax-Friedrichs flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten",
-     "tvd_linear"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -4883,13 +4758,10 @@
    ],
    "carrier": "Burgers, upwind update",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten",
-     "tvd_linear"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -4904,13 +4776,10 @@
    ],
    "carrier": "Burgers, upwind update",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten",
-     "tvd_linear"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -4925,13 +4794,10 @@
    ],
    "carrier": "upwind, flux",
    "at_pin": "raises ValueError: empty interval",
-   "on_main": "MALFORMED",
+   "on_main": "raises ValueError: empty interval",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten",
-     "max_principle_linear"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -4946,13 +4812,10 @@
    ],
    "carrier": "upwind, flux",
    "at_pin": "raises ValueError: empty interval",
-   "on_main": "MALFORMED",
+   "on_main": "raises ValueError: empty interval",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten",
-     "max_principle_linear"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -4967,14 +4830,13 @@
    ],
    "carrier": "upwind, update",
    "at_pin": "VERIFIED",
-   "on_main": "MALFORMED",
+   "on_main": "VERIFIED",
    "decided_by": {
     "at_pin": [
      "tvd_harten"
     ],
     "on_main": [
-     "tvd_harten",
-     "max_principle_linear"
+     "tvd_harten"
     ]
    },
    "refused_by_validation": true
@@ -4990,13 +4852,10 @@
    ],
    "carrier": "upwind, update",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten",
-     "max_principle_linear"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -5011,13 +4870,10 @@
    ],
    "carrier": "Lax-Friedrichs, flux",
    "at_pin": "raises ValueError: empty interval",
-   "on_main": "MALFORMED",
+   "on_main": "raises ValueError: empty interval",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten",
-     "max_principle_linear"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -5032,13 +4888,10 @@
    ],
    "carrier": "Lax-Friedrichs, flux",
    "at_pin": "raises ValueError: empty interval",
-   "on_main": "MALFORMED",
+   "on_main": "raises ValueError: empty interval",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten",
-     "max_principle_linear"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -5053,13 +4906,10 @@
    ],
    "carrier": "minmod limiter, flux",
    "at_pin": "raises ValueError: empty interval",
-   "on_main": "MALFORMED",
+   "on_main": "raises ValueError: empty interval",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten",
-     "max_principle_linear"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -5074,13 +4924,10 @@
    ],
    "carrier": "minmod limiter, flux",
    "at_pin": "raises ValueError: empty interval",
-   "on_main": "MALFORMED",
+   "on_main": "raises ValueError: empty interval",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten",
-     "max_principle_linear"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -5095,13 +4942,10 @@
    ],
    "carrier": "Burgers, Engquist-Osher flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten",
-     "max_principle_linear"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -5116,13 +4960,10 @@
    ],
    "carrier": "Burgers, Engquist-Osher flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten",
-     "max_principle_linear"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -5137,13 +4978,10 @@
    ],
    "carrier": "Burgers, Lax-Friedrichs flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten",
-     "max_principle_linear"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -5158,13 +4996,10 @@
    ],
    "carrier": "Burgers, Lax-Friedrichs flux",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten",
-     "max_principle_linear"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -5179,13 +5014,10 @@
    ],
    "carrier": "Burgers, upwind update",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten",
-     "max_principle_linear"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },
@@ -5200,13 +5032,10 @@
    ],
    "carrier": "Burgers, upwind update",
    "at_pin": "UNKNOWN",
-   "on_main": "MALFORMED",
+   "on_main": "UNKNOWN",
    "decided_by": {
     "at_pin": [],
-    "on_main": [
-     "tvd_harten",
-     "max_principle_linear"
-    ]
+    "on_main": []
    },
    "refused_by_validation": true
   },

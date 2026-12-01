@@ -1,6 +1,7 @@
 """Usage:
     uv run python benchmark/later_readings/empty_set_sweep.py            # the sweep now against the committed table
     uv run python benchmark/later_readings/empty_set_sweep.py --write    # write the table
+    ... empty_set_sweep.py [--write] --table PATH                        # the same, against / into PATH
 
 The empty-set sweep. A claim of the checker is a universal statement over a set the spec gives: every nu of a
 range, every state inside a bound, every member of a list (hypotheses, conditions, cases). Where the spec makes
@@ -24,8 +25,10 @@ The key file types a range, a bound and a list (`nonempty_list`, refused by the 
 or `list`). `list_keys` derives "list" from the Type cell of the documents' key tables (`list`, `lists`, `list
 of ...`), by the splitting rule of the runner's generator, and the test compares the two.
 
-The table is benchmark/later_readings/empty_set_sweep.json; tests/test_empty_set_sweep.py compares it with what
-the sweep gives and states which inputs read `VERIFIED`. Test code, not trusted code: nothing under physverify/
+The table is benchmark/later_readings/empty_set_sweep.json, the record written before the key-path batch (cited
+by benchmark/READING_POLICY_PREREG.md and read by the paper's numbers; not rewritten). The table of the working
+tree after the batch is benchmark/differential/fix1/empty_set_sweep_after.json (`--table`), same pin column;
+tests/test_empty_set_sweep.py compares that one with what the sweep gives and states which inputs read `VERIFIED`. Test code, not trusted code: nothing under physverify/
 imports it."""
 
 from __future__ import annotations
@@ -46,6 +49,7 @@ ROOT = HERE.parents[1]
 PIN = "dbcf669"
 KEY_FILE = HERE / "spec_keys.json"
 TABLE = HERE / "empty_set_sweep.json"
+AFTER = ROOT / "benchmark" / "differential" / "fix1" / "empty_set_sweep_after.json"
 RUNNER = ROOT / "benchmark" / "run_later.py"
 DOCS = {"schemes": "docs/spec-format.md", "reconstruction": "docs/reconstruction-spec-format.md"}
 CAP = 120                       # seconds for one input; an input over it is recorded as `not run`
@@ -576,10 +580,11 @@ def main(argv: list[str]) -> int:
         return 2
     with tempfile.TemporaryDirectory(prefix="empty-set-pin-") as tmp:
         text = text_of(sweep(pin_tree(Path(tmp))))
+    table = Path(argv[argv.index("--table") + 1]).resolve() if "--table" in argv else TABLE
     if "--write" in argv:
-        TABLE.write_text(text)
-    same = TABLE.is_file() and TABLE.read_text() == text
-    print(f"{TABLE.relative_to(ROOT)}: " + ("is what the sweep gives" if same else "NOT what the sweep gives (run with --write)"))
+        table.write_text(text)
+    same = table.is_file() and table.read_text() == text
+    print(f"{table}: " + ("is what the sweep gives" if same else "NOT what the sweep gives (run with --write)"))
     return 0 if same else 1
 
 
