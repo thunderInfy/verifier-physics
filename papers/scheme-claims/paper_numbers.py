@@ -1947,7 +1947,66 @@ def differential() -> dict:
             "power: well-formedness only": str(pw["well_formedness_only"]),
             "power: solvers too": str(pw["solvers_too"]), "power: missed": word(pw["missed"]),
             "solver limit, s": limit, "stopped at case": stop,
-            "retry: case outcomes changed": word(s["retry"]["case_outcomes_changed"])}
+            "retry: case outcomes changed": word(s["retry"]["case_outcomes_changed"]),
+            **_differential_unknowns(res, groups["checker_undecided"]["count"])}
+
+
+def _differential_unknowns(res: dict, group: int) -> dict:
+    """The cases the checker left UNKNOWN and the solvers decided (the group `checker_undecided`), split after the run
+    by benchmark/differential/unknown_classes.json (from UNKNOWN_INVESTIGATION.md). Its ids must be exactly the
+    cases of that group in results_full.json, each with its row's kind, verdict and answer."""
+    cases = json.loads((DIFFERENTIAL / "unknown_classes.json").read_text())["cases"]
+    und = {r["id"]: r for r in res["cases"] if r["purpose"] == "compare" and r["comparison"] == "not compared"
+           and r["checker"] not in ("VERIFIED", "REFUTED") and r["outcome"] in ("holds", "fails")
+           and r["relation"] == "equivalent"}
+    ids = [c["id"] for c in cases]
+    assert len(ids) == len(set(ids)) == group and set(ids) == set(und), sorted(set(ids) ^ set(und))
+    assert all((c["kind"], c["checker"], c["solvers"]) == (und[c["id"]]["kind"], und[c["id"]]["checker"],
+                                                           und[c["id"]]["outcome"]) for c in cases)
+    n = lambda *k: str(sum(c["class"] in k for c in cases))
+    return {"unknown: coverage loss": n("A", "C"), "unknown: missing procedure": n("A"),
+            "unknown: witness where a denominator vanishes": n("C"),
+            "unknown: invalid entropy pair": n("B-pair", "B-convexity"), "unknown: not an entropy pair": n("B-pair"),
+            "unknown: eta'' >= 0 false": n("B-convexity")}
+
+
+LAYER_B_V3 = {r: ROOT / "benchmark" / "later_readings" / f"layer_b_v3_{r}.json" for r in ("r1", "r2")}
+
+
+def set3_layer_b() -> dict:
+    """Set 3, the re-read (READING_POLICY_PREREG.md, section 11, the line of 2026-12-01): how many claims of the two
+    readings layer B gives a kind, counted from the two layer-B copies that line names, with the frozen table
+    (benchmark/reading_layer_b.py). Counts only; the misses `no_row` are split as that line splits them (no row
+    names the family; a row names it but not the property; the property matches but another condition fails)."""
+    sys.path.insert(0, str(ROOT / "benchmark"))
+    import reading_layer_b as B
+    out = {}
+    missing = (B.CLASS_MISSING, B.INSTANCE_MISSING)
+    for r, path in LAYER_B_V3.items():
+        claims = [c for it in json.loads(path.read_text())["items"] for c in it.get("claims", [])]
+        assert all(B.lookup(c) == c["layer_b"] for c in claims), r        # the stored entries are the table's
+        sub = {"family in no row": 0, "property in no row of the family": 0, "another condition fails": 0}
+        for c in claims:
+            if c["layer_b"].get("why") != "no_row":
+                continue
+            fam = [x for x in B.ROWS if x[1] in ("any", c["scope"]) and (x[2] is None or c["class_family"] in x[2])]
+            sub["family in no row" if not fam else "property in no row of the family"
+                if not [x for x in fam if x[3] == c["property"]] else "another condition fails"] += 1
+        out.update({f"{r}: claims": str(len(claims)),
+                    f"{r}: with a kind": str(sum(c["layer_b"]["kind"] not in missing for c in claims)),
+                    f"{r}: scope class": str(sum(c["scope"] == "class" for c in claims)),
+                    f"{r}: existential scheme": str(sum(c["layer_b"].get("why") == "existential_scheme" for c in claims)),
+                    **{f"{r}: {k}": str(v) for k, v in sub.items()}})
+    out["claims"] = str(int(out["r1: claims"]) + int(out["r2: claims"]))
+    out["with a kind"] = str(int(out["r1: with a kind"]) + int(out["r2: with a kind"]))
+    out["scope class"] = str(int(out["r1: scope class"]) + int(out["r2: scope class"]))
+    # the line of section 11 states the same counts
+    line = " ".join((ROOT / "benchmark" / "READING_POLICY_PREREG.md").read_text().split())
+    said = (f"Layer B gives a kind to {out['with a kind']} of {out['claims']} claims ({out['r1: claims']} of `r1` "
+            f"and {out['r2: claims']} of `r2`, all of scope `class`)")
+    assert said in line and out["scope class"] == out["claims"], said
+    assert (f"the family is in no row {out['r1: family in no row']} / {out['r2: family in no row']}" in line)
+    return out
 
 
 LW_TV_TEX = HERE / "lw_tv_figure.tex"
@@ -3061,6 +3120,7 @@ FAULT_ROWS = (
     ("2026-11-30", "`selects_entropy_solution_semidiscrete` takes", "label or assumption line"),
     ("2026-11-30", "Short inputs on which the checker gives no verdict", "no verdict"),
     ("2026-12-01", "An exception instead of a verdict on an input of the empty-set family", "no verdict"),
+    ("2026-12-01", "Our test harness, not the checker", "test harness"),
 )
 
 
@@ -3672,6 +3732,7 @@ NUMBERS = {
     "faults.otherpart": ("known_faults", "other part"),
     "faults.rest": ("known_faults", "not told and not a verdict"),
     "faults.noverdict": ("known_faults", "no verdict"),
+    "faults.harness": ("known_faults", "test harness"),
     "faults.amp.specs": ("known_faults", "specs with the amplification form"),
     "faults.amp.sqrt": ("known_faults", "of these, a stated g with a square-root node"),
     "faults.amp.bench": ("known_faults", "of these, under benchmark/"),
@@ -3741,7 +3802,15 @@ NUMBERS = {
         ("power.wrong", "power: wrong answers"), ("power.inputs", "power: inputs"), ("power.rows", "power: FAULTS rows"),
         ("power.wfonly", "power: well-formedness only"), ("power.solvers", "power: solvers too"),
         ("power.missed", "power: missed"), ("limit", "solver limit, s"), ("stop", "stopped at case"),
-        ("retry.changed", "retry: case outcomes changed"))},
+        ("retry.changed", "retry: case outcomes changed"), ("nc.unknown.coverage", "unknown: coverage loss"),
+        ("nc.unknown.procedure", "unknown: missing procedure"),
+        ("nc.unknown.witness", "unknown: witness where a denominator vanishes"),
+        ("nc.unknown.pair", "unknown: invalid entropy pair"), ("nc.unknown.notpair", "unknown: not an entropy pair"),
+        ("nc.unknown.convexity", "unknown: eta'' >= 0 false"))},
+    # set 3, the re-read: layer B gives no claim a kind (READING_POLICY_PREREG.md, section 11, 2026-12-01)
+    **{f"v3b.{k}": ("set3_layer_b", v) for k, v in (
+        ("claims", "claims"), ("kinded", "with a kind"), ("r1", "r1: claims"), ("r2", "r2: claims"),
+        ("r1.nofamily", "r1: family in no row"), ("r2.nofamily", "r2: family in no row"))},
     # the pilot's table of stated sentences (outside_stated_table.tex)
     "stated.readings": ("outside_stated", "readings"),
     "stated.verified": ("outside_stated", "verified"),
@@ -3801,7 +3870,9 @@ READS = {"bench_counts": ("benchmark/scheme-claims",), "bench_lean_labels": ("be
          "reading_policy_round2": ("benchmark/policy_dev",),
          "quantifier_rule": ("papers/scheme-claims/quantifier_rule_measured.json",
                              "papers/scheme-claims/measure_quantifier_rule.py"),
-         "trust_size": ("docs/TRUST.md",), "differential": ("benchmark/differential",)}
+         "trust_size": ("docs/TRUST.md",), "differential": ("benchmark/differential",),
+         "set3_layer_b": ("benchmark/later_readings/layer_b_v3_r1.json", "benchmark/later_readings/layer_b_v3_r2.json",
+                          "benchmark/reading_layer_b.py", "benchmark/READING_POLICY_PREREG.md")}
 ALWAYS = {"data_commit"}        # reads git history, not files: recomputed every time (a git log)
 _SKIP = {"__pycache__", ".lake", ".pytest_cache", ".git", "build_certs"}     # caches and Lean scratch (.gitignore)
 

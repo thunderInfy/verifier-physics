@@ -159,7 +159,8 @@ def test_numbers_check_recomputes_when_an_input_changes(tmp_path):
     elsewhere = {"bench_counts", "bench_lean_labels", "outside_v4", "mutation", "zero_denominator_table", "iv_rounding",
                  "reading_policy", "reading_policy_round2", "quantifier_rule", "trust_size", "claim_families",
                  "judge_size", "replay_module", "empty_set_fault",      # the sweep's table and docs/FAULTS.md
-                 "differential"}                                         # benchmark/differential only
+                 "differential",                                         # benchmark/differential only
+                 "set3_layer_b"}             # the two layer-B copies of set 3, reading_layer_b.py and the policy
     assert set(stale) == set(copy.READS) - elsewhere | copy.ALWAYS == set(ran)
     assert differ == {"heldout.pin": (_out("outside_heldout")["pin"], "0000000")}
     edited = text.replace("\\pnset{bench.wrong}{0}", "\\pnset{bench.wrong}{1}")
@@ -2110,8 +2111,13 @@ def test_pass5_overclaims_definitions_and_one_unit_per_count():
     # the restructure around the differential test rewrote the abstract: it keeps what a refutation and part of the
     # verifications print, that the others rest on our exact computation, and the Lean count with who writes the
     # statements; the benchmark's count and its caveat are in the body (sec:bench)
-    for said in ("an exact refutation prints a counterexample in rational numbers, and part of the verifications an "
+    # 2026-12-01: the garbled "and part of the verifications an exact identity. ... Our claim is" rewritten, one
+    # clean sentence each, the meaning unchanged
+    for said in ("an exact refutation prints a counterexample in rational numbers, and some verifications print an "
                  "exact identity.", "The other verifications rest on our exact computation alone.",
+                 "What we claim is an exact checker for a stated class of claims whose holds/fails answers agree "
+                 "with two independent decision procedures on generated cases, together with the places where it "
+                 "stops.",
                  "theorems that our code wrote from the certificates; our Python writes those statements."):
         assert said in abstract, said
     assert abstract.index("\\rn{lean.pin.accepted}") < abstract.index("our Python writes those statements")
@@ -2307,7 +2313,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     t = _out("known_faults")
     text = pn.FAULTS_MD.read_text()
     table = [l for l in text.split("\n## ")[0].splitlines() if re.match(r"\| 2026-\d\d-\d\d \|", l)]
-    assert len(table) == len(pn.FAULT_ROWS) == int(t["rows"]) == 26
+    assert len(table) == len(pn.FAULT_ROWS) == int(t["rows"]) == 27
     assert all(l.split("|")[2].strip().startswith(start) and l.split("|")[1].strip() == date
                for l, (date, start, _) in zip(table, pn.FAULT_ROWS))
     assert (t["told: scheme checks"], t["told: Lean path"], t["told: another tool"]) == ("3", "1", "1")
@@ -2333,7 +2339,16 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     assert [start for _, start, c in pn.FAULT_ROWS if c == "no verdict"] == [
         "Short inputs on which the checker gives no verdict",
         "An exception instead of a verdict on an input of the empty-set family"] and t["no verdict"] == "2"
-    assert 8 + 3 + 13 + 2 == 26                                                      # the classes sum to the rows
+    # the row of 2026-12-01 on the Tadmor sentence of the differential test: a fault of our test harness, not of
+    # the checker; its own class, printed in the appendix, not a told fault
+    assert [start for _, start, c in pn.FAULT_ROWS if c == "test harness"] == [
+        "Our test harness, not the checker"] and t["test harness"] == "1"
+    harness = next(l for l in table if "Our test harness, not the checker" in l)
+    for said in ("9 of those 20", "Example `g465`", "PREREG_FULL.md` (line 114)", "recorded, not fixed"):
+        assert said in harness, said
+    assert 8 + 3 + 13 + 2 + 1 == 27                                                  # the classes sum to the rows
+    assert "And \\rn{faults.harness} row is a fault of our test harness, not of the checker" in " ".join(
+        _tex_sources()["main.tex"].split())
     family = next(l for l in table if "The empty-set family" in l)
     assert "The two rows above are two inputs of it." in family                # one cause, by the row's own words
     real = pn.FAULTS_MD
@@ -3618,10 +3633,16 @@ def test_the_differential_sentences_are_the_generated_ones():
     another column, what agreement means, the step-ratio conventions as ENCODING.md states them, the encoding error,
     the emptying sentence's vacuous truth, the power labelled in sample with what '5 known wrong answers' counts);
     the scope paragraph prints sentence (i) where it said that no comparison with a decision procedure was made; the
-    related work keeps the 1997 citation and says what the checker adds and what it does not."""
+    related work keeps the 1997 citation and says what the checker adds and what it does not.
+
+    2026-12-01: RESULTS_FULL.md keeps sentence (i) as the run printed it and adds under it the version with the 20
+    cases the checker left UNKNOWN split (benchmark/differential/unknown_classes.json); the paper prints the split
+    version wherever it printed (i), and the run's version nowhere."""
     md = (ROOT / "benchmark" / "differential" / "RESULTS_FULL.md").read_text()
-    generated = [s.replace("`", "") for s in re.findall(r"^> (.*)$", md, re.M)]
-    assert len(generated) == 3 and generated[0].startswith("Checked against two SMT solvers")
+    quoted = [s.replace("`", "") for s in re.findall(r"^> (.*)$", md, re.M)]
+    assert len(quoted) == 4 and all(s.startswith("Checked against two SMT solvers") for s in quoted[:2])
+    run_i, generated = quoted[0], quoted[1:]
+    assert "20 the checker said UNKNOWN: in 11 a coverage loss of the checker" in generated[0]
     tex = _tex_sources()["main.tex"]
     body = _body()
     abstract = _rendered(body[:body.index("\\section{Introduction}")])
@@ -3631,6 +3652,7 @@ def test_the_differential_sentences_are_the_generated_ones():
         assert s in abstract, s
         assert s in rintro, s
         assert rintro.count(s) == 1, s
+    assert run_i not in _rendered(body)
     # the three sentences stand next to each other in Section 1, with their clauses between them
     at = [rintro.index(s) for s in generated]
     assert at[0] < at[2] < at[1] and at[1] - at[0] < 6000
@@ -3662,8 +3684,10 @@ def test_the_differential_sentences_are_the_generated_ones():
     assert generated[0] in trust and "quantifier-elimination tool" not in tex
     related = _section("sec:related")
     assert "\\cite{hongliskasteinberg1997}" in related and "\\cite{z3}" in related and "\\cite{cvc5}" in related
-    assert ("What it does not add is reach: on 20 generated cases that the checker answered UNKNOWN the solvers decided"
+    assert ("What it does not add is reach: on 11 generated cases that the checker answered UNKNOWN the solvers decided "
+            "an equivalent sentence (on 9 more the declared entropy pair is invalid, a fault of our encoding;"
             in _rendered(related))
+    assert "on 11 cases it left at UNKNOWN the solvers decided an equivalent sentence" in _rendered(_section("sec:outlook"))
     # the investigation of those cases on main (no verdict changed) weakens "the solvers did better there" where
     # the encoding's "equivalent" is in doubt; the paper says so where it gives the count
     inv = (ROOT / "benchmark" / "differential" / "UNKNOWN_INVESTIGATION.md").read_text()
@@ -3672,6 +3696,56 @@ def test_the_differential_sentences_are_the_generated_ones():
     # the generated sentence of power and of the blind spot are in the abstract with what they are
     assert "That is in sample: the rule was written after those faults were known." in abstract
     assert "this is a report in progress" in abstract or "this paper is a report in progress" in _rendered(body)
+
+
+def test_the_cases_the_checker_left_unknown_are_printed_split():
+    """2026-12-01, the leads' ruling on the 20 cases the checker left UNKNOWN and the solvers decided: printed split,
+    numbers kept. 11 a coverage loss of the checker (9 a missing procedure, 2 a witness search started where a
+    denominator vanishes), where the solvers did better; 9 where the declared entropy pair is invalid (6 not an entropy
+    pair, 3 with eta'' >= 0 false), a fault of our encoding. Every number through \\rn from
+    paper_numbers.differential, which reads benchmark/differential/unknown_classes.json; the abstract no longer says
+    the solvers did better on all of them."""
+    t = _out("differential")
+    assert (t["not compared: checker_undecided"], t["unknown: coverage loss"], t["unknown: missing procedure"],
+            t["unknown: witness where a denominator vanishes"], t["unknown: invalid entropy pair"],
+            t["unknown: not an entropy pair"], t["unknown: eta'' >= 0 false"]) == ("20", "11", "9", "2", "9", "6", "3")
+    body = _body()
+    abstract = body[:body.index("\\section{Introduction}")]
+    assert "there they did better" not in abstract and "the solvers did better there" not in abstract
+    assert ("The invalid pairs are a fault of our encoding; the preregistration set that reading before the run, "
+            "so we record it and do not change it.") in abstract
+    for typed in ("in 11 a coverage loss", "(9 a missing procedure", "2 a witness search", "in 9 the declared"):
+        assert typed not in body, typed                                     # numbers only through \\rn
+    intro = _rendered(body[body.index("\\section{Introduction}"):body.index("\\section{Method}")])
+    assert ("In 9 the declared entropy pair is invalid (6 not an entropy pair, 3 with $\\eta'' \\ge 0$ false)"
+            in intro)
+
+
+def test_the_pilot_sentence_carries_set_3_layer_b():
+    """2026-12-01: the abstract's pilot sentence carries set 3 (the re-read): layer B gives a kind to 0 of 151 claims
+    of two fresh readings, all about a class of schemes, the family in no row the most frequent miss (47 of 78 and 37
+    of 73), said as the coverage of our lookup vocabulary on outside sentences and not as a finding that class claims
+    cannot be checked (the checker has three class kinds). Counted by paper_numbers.set3_layer_b from the two
+    layer-B copies that READING_POLICY_PREREG.md section 11 names, against the counts that line states."""
+    t = _out("set3_layer_b")
+    assert (t["claims"], t["with a kind"], t["scope class"]) == ("151", "0", "151")
+    assert (t["r1: claims"], t["r2: claims"], t["r1: family in no row"], t["r2: family in no row"]) == ("78", "73", "47", "37")
+    assert (t["r1: existential scheme"], t["r1: property in no row of the family"], t["r1: another condition fails"],
+            t["r2: existential scheme"], t["r2: property in no row of the family"], t["r2: another condition fails"]) \
+        == ("8", "22", "1", "7", "28", "1")
+    assert all(int(t[f"{r}: claims"]) == int(t[f"{r}: existential scheme"]) + sum(int(t[f"{r}: {k}"]) for k in (
+        "family in no row", "property in no row of the family", "another condition fails")) for r in ("r1", "r2"))
+    from physverify.claimkinds import KINDS
+    class_kinds = [k for k in ("ssp_class_preserves", "tvd_monotone_class", "tvd_limiter_class") if k in KINDS]
+    assert len(class_kinds) == 3
+    abstract = " ".join(_body()[:_body().index("\\section{Introduction}")].split())
+    said = ("In two fresh readings of outside set 3, our lookup from a reading to a claim kind gives a kind to "
+            "\\rn{v3b.kinded} of \\rn{v3b.claims} claims, all about a class of schemes, most often because the family "
+            "of schemes is in no row of its table (\\rn{v3b.r1.nofamily} of \\rn{v3b.r1} and \\rn{v3b.r2.nofamily} of "
+            "\\rn{v3b.r2}): that is the coverage of our lookup vocabulary on outside sentences, not a finding that class "
+            "claims cannot be checked; the checker has three class kinds.")
+    assert said in abstract
+    assert abstract.index("so none is decided as printed") < abstract.index(said) < abstract.index("A fourth set")
 
 
 def test_the_frame_is_said_once_early_and_names_the_models():

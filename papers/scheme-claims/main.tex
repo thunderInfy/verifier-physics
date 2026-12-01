@@ -76,18 +76,19 @@
 \begin{abstract}
 Papers in computational physics claim that a numerical scheme is conservative, monotone or free of new
 oscillations. We built a checker that takes a scheme's update formula and such a claim and answers in exact
-rational arithmetic: an exact refutation prints a counterexample in rational numbers, and part of the
-verifications an exact identity. The other verifications rest on our exact computation alone. Our claim is an exact checker for a stated class of claims whose holds/fails
-answers agree with two independent decision procedures on generated cases, and the places where it stops. A
+rational arithmetic: an exact refutation prints a counterexample in rational numbers, and some verifications
+print an exact identity. The other verifications rest on our exact computation alone. What we claim is an exact
+checker for a stated class of claims whose holds/fails answers agree with two independent decision procedures on
+generated cases, together with the places where it stops. A
 generator fixed in a preregistration before any case was asked wrote specs and claims; an encoding of ours wrote
 each as a first-order sentence over the reals, and the SMT solvers z3 and cvc5 decided it.
 Checked against two SMT solvers on \rn{diff.cases} generated cases in \rn{diff.kinds} of \rn{diff.schemekinds}
 scheme kinds: \rn{diff.agree} agreed with the checker, \rn{diff.weaker} was consistent with it on a weaker sentence,
 \rn{diff.disagree} disagreed, \rn{diff.notcompared} could not be compared (\rn{diff.nc.sufficient} the sentence is
-only sufficient, \rn{diff.nc.unknown} the checker said \U, \rn{diff.nc.timeout} both solvers timed out).
+only sufficient; \rn{diff.nc.unknown} the checker said \U: in \rn{diff.nc.unknown.coverage} a coverage loss of the checker (\rn{diff.nc.unknown.procedure} a missing procedure, \rn{diff.nc.unknown.witness} a witness search started where a denominator vanishes), where the solvers did better, and in \rn{diff.nc.unknown.pair} the declared entropy pair is invalid, which the checker leaves \U{} and our encoding counts as fails, and both should have called ill-posed; \rn{diff.nc.timeout} both solvers timed out).
 The solvers decide our encoding of each sentence, not what a source meant: an agreement checks the logic of the
-stated sentence, and a misformalization shared by the spec and the encoding passes. Where the checker said \U{}
-the solvers decided: there they did better. On \rn{diff.empty.agree} of \rn{diff.empty} spellings that empty a
+stated sentence, and a misformalization shared by the spec and the encoding passes. The invalid pairs are a
+fault of our encoding; the preregistration set that reading before the run, so we record it and do not change it. On \rn{diff.empty.agree} of \rn{diff.empty} spellings that empty a
 domain, the solvers agree with the checker's wrong \V; the well-formedness rule flags all \rn{diff.empty.flagged}.
 (A universal statement over an empty set is vacuously true.) Of \rn{diff.power.instances} instances of
 \rn{diff.power.wrong} known wrong answers, run at the commit before each fix, \rn{diff.power.wfonly} are caught only
@@ -96,7 +97,11 @@ missed. That is in sample: the rule was written after those faults were known. O
 copied from published sources, with the expected answers fixed before any run, a pilot of how much the checker's language can state, one blind reader stated
 \rn{blind.stated}, each only in part or as a special case, and the reason recorded most often for the rest is that
 the sentence speaks of every scheme of some kind; by the narrowing rule a verified special case of such a sentence
-leaves it open, so none is decided as printed. A fourth set, frozen before any reading, has not been read: this is
+leaves it open, so none is decided as printed. In two fresh readings of outside set 3, our lookup from a reading
+to a claim kind gives a kind to \rn{v3b.kinded} of \rn{v3b.claims} claims, all about a class of schemes, most
+often because the family of schemes is in no row of its table (\rn{v3b.r1.nofamily} of \rn{v3b.r1} and
+\rn{v3b.r2.nofamily} of \rn{v3b.r2}): that is the coverage of our lookup vocabulary on outside sentences, not a
+finding that class claims cannot be checked; the checker has three class kinds. A fourth set, frozen before any reading, has not been read: this is
 a report in progress. The readers, the checker's authors and the generator are automated sessions of one family of
 models, and no specialist read any reading. Lean accepted \rn{lean.pin.accepted} of the \rn{lean.pin.theorems}
 theorems that our code wrote from the certificates; our Python writes those statements. Besides these tests we know of \rn{faults.told} faults in the checking
@@ -175,15 +180,18 @@ without its clauses.\repro{tests/test_paper_numbers.py::test_the_differential_se
 \item \emph{The compared run.} Checked against two SMT solvers on \rn{diff.cases} generated cases in \rn{diff.kinds}
   of \rn{diff.schemekinds} scheme kinds: \rn{diff.agree} agreed with the checker, \rn{diff.weaker} was consistent
   with it on a weaker sentence, \rn{diff.disagree} disagreed, \rn{diff.notcompared} could not be compared
-  (\rn{diff.nc.sufficient} the sentence is only sufficient, \rn{diff.nc.unknown} the checker said \U,
-  \rn{diff.nc.timeout} both solvers timed out).
+  (\rn{diff.nc.sufficient} the sentence is only sufficient; \rn{diff.nc.unknown} the checker said \U: in \rn{diff.nc.unknown.coverage} a coverage loss of the checker (\rn{diff.nc.unknown.procedure} a missing procedure, \rn{diff.nc.unknown.witness} a witness search started where a denominator vanishes), where the solvers did better, and in \rn{diff.nc.unknown.pair} the declared entropy pair is invalid, which the checker leaves \U{} and our encoding counts as fails, and both should have called ill-posed; \rn{diff.nc.timeout} both solvers timed out).
   \begin{itemize}
   \item \emph{Not compared, by reason.} \rn{diff.nc.sufficient}: the solvers answer \emph{fails} on a sentence that
     is only sufficient for the claim (the Harten sentence of \code{tvd\_under\_cfl}); a sufficient sentence that
     fails says nothing of the claim, so no comparison with the checker exists, whatever it answered.
-    \rn{diff.nc.unknown}: the checker answered \U{} and the solvers decided a sentence equivalent to the claim: a
-    coverage loss of the checker; the solvers did better there (for some of these cases an investigation after the
-    run puts in doubt that the sentence is equivalent to the claim; Section~\ref{sec:differential}).
+    \rn{diff.nc.unknown}: the checker answered \U{} and the solvers decided; an investigation after the run
+    (Section~\ref{sec:differential}) split them. In \rn{diff.nc.unknown.coverage} the sentence is equivalent to the
+    claim: a coverage loss of the checker; the solvers did better there. In \rn{diff.nc.unknown.pair} the declared
+    entropy pair is invalid (\rn{diff.nc.unknown.notpair} not an entropy pair, \rn{diff.nc.unknown.convexity} with
+    $\eta'' \ge 0$ false): our encoding puts the pair conditions in the conclusion, so the solvers say \emph{fails}
+    where both sides should have said ill-posed, a fault of our encoding (\code{docs/FAULTS.md}); the
+    preregistration set that reading before the run, and we have not changed it.
     \rn{diff.nc.timeout}: both solvers timed out at the
     \rn{diff.limit}~s limit, so there is no solver answer to compare.
   \item \emph{Timeouts.} \rn{diff.timeout.any} compared cases had at least one solver time out at
@@ -829,7 +837,7 @@ above is the known breach of that. The global order of accuracy of a nonlinear s
 Checked against two SMT solvers on \rn{diff.cases} generated cases in \rn{diff.kinds} of \rn{diff.schemekinds}
 scheme kinds: \rn{diff.agree} agreed with the checker, \rn{diff.weaker} was consistent with it on a weaker sentence,
 \rn{diff.disagree} disagreed, \rn{diff.notcompared} could not be compared (\rn{diff.nc.sufficient} the sentence is
-only sufficient, \rn{diff.nc.unknown} the checker said \U, \rn{diff.nc.timeout} both solvers timed out). The clauses of Section~\ref{sec:intro} go with this sentence; the other kinds were not compared.
+only sufficient; \rn{diff.nc.unknown} the checker said \U: in \rn{diff.nc.unknown.coverage} a coverage loss of the checker (\rn{diff.nc.unknown.procedure} a missing procedure, \rn{diff.nc.unknown.witness} a witness search started where a denominator vanishes), where the solvers did better, and in \rn{diff.nc.unknown.pair} the declared entropy pair is invalid, which the checker leaves \U{} and our encoding counts as fails, and both should have called ill-posed; \rn{diff.nc.timeout} both solvers timed out). The clauses of Section~\ref{sec:intro} go with this sentence; the other kinds were not compared.
 
 % ====================================================================================================
 \section{Related work}\label{sec:related}
@@ -853,9 +861,9 @@ Section~\ref{sec:trust}). We found no tool that returns a counterexample or an i
 literature searches, below). SMT solvers such as z3 \cite{z3} and cvc5 \cite{cvc5} decide these sentences too, and
 they are the reference of our test (Section~\ref{sec:differential}). What ours adds is an exact verdict with a
 witness or an identity that a proof assistant can replay, in a language that states the scheme (a spec and a named
-claim) and not the sentence. What it does not add is reach: on \rn{diff.nc.unknown} generated cases that the
-checker answered \U{} the solvers decided (for some of them the sentence may not be equivalent to the claim;
-Section~\ref{sec:differential}).
+claim) and not the sentence. What it does not add is reach: on \rn{diff.nc.unknown.coverage} generated cases that the
+checker answered \U{} the solvers decided an equivalent sentence (on \rn{diff.nc.unknown.pair} more the declared
+entropy pair is invalid, a fault of our encoding; Section~\ref{sec:differential}).
 
 \paragraph{Certified inequalities and certifying algorithms.} Solovyev and Hales \cite{solovyev2013} verify
 nonlinear inequalities in HOL Light with Taylor interval approximations, and Harrison \cite{harrison2007} uses
@@ -877,7 +885,8 @@ claims about properties of numerical methods. The textbook treatments we follow 
 We built a checker that returns a verdict on a claim about a numerical scheme: an exact \R{} prints a
 counterexample in rational numbers, and a \V{} an identity or a Farkas combination where one exists. Against two
 SMT solvers, on \rn{diff.cases} generated cases in \rn{diff.kinds} of its \rn{diff.schemekinds} scheme kinds, no
-answer disagreed; on \rn{diff.nc.unknown} cases it left at \U{} the solvers decided, and on claims over an empty set
+answer disagreed; on \rn{diff.nc.unknown.coverage} cases it left at \U{} the solvers decided an equivalent
+sentence, and on claims over an empty set
 it and the solvers are wrong together, which only a well-formedness rule sees. That tests the logic of stated
 sentences, through a generator and an encoding of ours, not what a source meant. Lean accepts \rn{lean.pin.accepted} of the
 \rn{lean.pin.theorems} theorems that our code stated in the pinned run; Python writes those statements, and no
@@ -2708,7 +2717,7 @@ Tools and planner that search for proofs & no & \code{physverify/tools/}, \code{
 \end{table}
 
 \paragraph{The rows of \code{docs/FAULTS.md}.} That file has one row per fault of the checker, its labels or
-its documentation that we know of: \rn{faults.rows} rows. The \rn{faults.told} faults numbered in
+its documentation that we know of, and one of our test harness: \rn{faults.rows} rows. The \rn{faults.told} faults numbered in
 Section~\ref{sec:trust} are \rn{faults.told.rows} rows: \rn{faults.told.scheme} on the exact scheme checks (faults 1
 to 3), one on the Lean path, one on the trajectory tool, and \rn{faults.told.emptyset} that we count as one fault,
 fault 6, because they have one cause (the row of the family and two rows of inputs of it, written before the
@@ -2717,7 +2726,9 @@ headline of other parts of the verifier, fixed before 2026-11-29 and not told in
 a domain that could be empty, Lean's total functions letting a junk value through, and a malformed theory whose
 report was not marked malformed), \rn{faults.rest} are faults of a label, an assumption line, a numerical
 study, a printed count or the documentation, and \rn{faults.noverdict} are rows on which the
-checker gives no verdict at all (no answer within the sweep's limit of 10 s, or an exception), not a wrong one.\repro{tests/test_paper_numbers.py::test_the_faults_the_paper_counts_are_rows_of_faults_md}
+checker gives no verdict at all (no answer within the sweep's limit of 10 s, or an exception), not a wrong one.
+And \rn{faults.harness} row is a fault of our test harness, not of the checker: the sentence of the differential
+test for \code{entropy\_stable\_tadmor} puts the conditions of the entropy pair in its conclusion.\repro{tests/test_paper_numbers.py::test_the_faults_the_paper_counts_are_rows_of_faults_md}
 
 \paragraph{Fault 1: the family and the fixes.} What was checked for ``no reported verdict changes'': of the
 \rn{fault.specs} spec files behind the paper's verdicts, none divides by an identically zero expression
