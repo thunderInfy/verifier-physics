@@ -1470,4 +1470,14 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   committed by this line; committing it is the record of point (a). The sentence of `docs/FAULTS.md` (the row of
   the empty-set sweep) that "the specs of the re-read will pass the runner's validation" no longer applies: there
   are none. That file is not edited here (it is an input of the paper's numbers); this line wins.
+- 2026-12-01 (amendment). docs/spec-format.md changes from sha256
+  61a85fab4639d7100cb2ce94096d1b6299b6cf53fa451847d822b93792d1e330 to
+  9a18bde49831ba738c485bcdc9e64aaa6e3043a3adbc2c68b752531a0a686074. Three behaviours it documented changed in the
+  checker: inputs that are ill-posed (a reversed interval, a negative bound, a parameter that is not a number, a
+  formula undefined at some state the claim quantifies over) are now answered MALFORMED with a witness, where the
+  document said VERIFIED, UNKNOWN or an error. No reading or spec of a later set was written against the old text:
+  the set-3 spec writers were not run (line of 2026-12-01 above) and no v4 reader has started. Specs of earlier sets
+  were written and scored against 61a85fab4639d7100cb2ce94096d1b6299b6cf53fa451847d822b93792d1e330 and keep those
+  scores; the new text is frozen with the v4 pin. The file in force for the runner: `docs/spec-format.md` (sha256
+  `9a18bde49831ba738c485bcdc9e64aaa6e3043a3adbc2c68b752531a0a686074`).
 <!-- later-readings-followup:end -->

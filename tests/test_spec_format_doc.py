@@ -108,17 +108,32 @@ def parse_spec(spec: dict) -> None:
         harten_class.parse_pieces(c["tvd_limiter_class"])
 
 
-def examine(text: str) -> dict:
+AT_PIN = f"; at {PIN} "
+
+
+def answer(comment: str, at_pin: bool) -> str:
+    """The answer a block's comment documents for the code asked: the whole comment, or, for a block whose
+    answer changed with the amendment of 2026-12-01 ("<now>; at dbcf669 <then>"), the part for the working tree
+    or the part for the pin. Each part is checked exactly against its own tree."""
+    now, _, then = comment.partition(AT_PIN)
+    return then if at_pin and then else now
+
+
+def examine(text: str, at_pin: bool = False) -> dict:
     """Every tagged example of the document against the importable physverify: {"file": where it was imported
-    from, "failures": [what the document says and the code does not do], "counts": how many of each were run}."""
+    from, "failures": [what the document says and the code does not do], "counts": how many of each were run}.
+    `at_pin`: the importable physverify is that of the pin (the answers after "at dbcf669" apply)."""
     import physverify
     from physverify import schemes as S
     from physverify.expr import parse
 
     bad, counts = [], {}
 
-    valid = blocks(text, "json spec")
-    counts["json spec"] = len(valid)
+    valid = [(b, answer(c, at_pin)) for b, c in blocks(text, "json spec")]
+    # a block whose answer at the pin is an exception (the amendment of 2026-12-01) is asked there as an invalid one
+    raised_at_pin = [(b, c) for b, c in valid if c.startswith("raises:")]
+    valid = [(b, c) for b, c in valid if not c.startswith("raises:")]
+    counts["json spec"] = len(valid) + len(raised_at_pin)
     for body, comment in valid:
         name = body.strip().splitlines()[0][:70]
         if not comment.startswith("verdicts:"):
@@ -135,9 +150,9 @@ def examine(text: str) -> dict:
         if got != want:
             bad.append(f"{name}: verdicts {got}, documented {want}")
 
-    invalid = blocks(text, "json invalid-spec")
+    invalid = [(b, answer(c, at_pin)) for b, c in blocks(text, "json invalid-spec")]
     counts["json invalid-spec"] = len(invalid)
-    for body, comment in invalid:
+    for body, comment in invalid + raised_at_pin:
         name = body.strip().splitlines()[0][:70]
         kind, _, message = comment.removeprefix("raises:").strip().partition(": ")
         try:
@@ -218,7 +233,7 @@ def unread_keys(text: str, source_dir: Path) -> list[str]:
 
 if __name__ == "__main__":                               # the subprocess of test_true_of_the_pin
     doc, source = Path(sys.argv[1]).read_text(), Path(sys.argv[2])
-    print(json.dumps({**examine(doc), "unread": unread_keys(doc, source)}))
+    print(json.dumps({**examine(doc, at_pin=True), "unread": unread_keys(doc, source)}))
     sys.exit(0)
 
 

@@ -9,10 +9,13 @@ separate validation step: a field is read when a check needs it, so a mistake is
 have another format: [reconstruction-spec-format.md](reconstruction-spec-format.md).
 
 Everything here is true of commit dbcf669 of main, called the pin below ([section 7](#7-true-of-commit-dbcf669)).
-Where the pin answers wrongly, the answer is described as it is and marked "a fault of the pin".
+Where the pin answers wrongly, the answer is described as it is and marked "a fault of the pin". Except: the
+amendment of 2026-12-01 (section 4) describes the answers to ill-posed input as the checker gives them after
+it, with the pin's answer beside them.
 
 Tagged blocks are tested (`tests/test_spec_format_doc.py`): `json spec` parses and gives the verdicts in the
-comment under it, `json invalid-spec` raises what its comment says, `expr valid` / `expr invalid` go through the
+comment under it (and, where the comment goes on with "at dbcf669", the pin's answer at the pin), `json
+invalid-spec` raises what its comment says, `expr valid` / `expr invalid` go through the
 expression parser.
 
 ## 1. Top-level fields
@@ -247,8 +250,12 @@ exceptions: a stated identity accepts division by a sum (it is decided as a rati
 Division has consequences of its own even inside the fragment. A denominator in `lam` (the `2*lam` of
 Lax-Friedrichs), in a param, or in a variable a system declares positive adds one line to every exact verdict it
 touches, "assumes: every denominator the spec writes is non-zero: 2 * lam"; the verdict word is unchanged. A
-denominator that involves a state variable (`1/uR`, `uL/uL`) makes every claim about all states `UNKNOWN`; a
-denominator that is identically zero (`1/(uL - uL)`) makes the whole spec not judged.
+denominator that involves a state variable (`1/uR`, `uL/uL`) makes every claim about all states `MALFORMED`
+when it is exactly 0 at a rational state (the spec is then undefined at a state the claim quantifies over; the
+witness is that state, e.g. uR = 0), and `UNKNOWN` when no such state is found (`1/(uR^2 + 1)`; the detail
+says what holds where the denominator is non-zero); a denominator that is identically zero (`1/(uL - uL)`)
+makes the whole spec not judged (`MALFORMED`). Since the amendment of 2026-12-01; at the pin (section 7) both
+were `UNKNOWN`.
 
 ### 2.3 Variables with a fixed meaning
 
@@ -285,7 +292,7 @@ not substituted in `claims.smooth_truncation.data`, in class conditions or in li
 
 Every symbol of a scalar scheme other than the stencil names and `lam` has to be a param: an undeclared
 symbol in the update makes `check` raise `KeyError` with the name (section 4). A value that is not a number
-makes the spec not judged (one `UNKNOWN` row, `defined`).
+makes the spec not judged (one `MALFORMED` row, `defined`; `UNKNOWN` at the pin).
 
 ## 3. The `claims` block and the verdicts
 
@@ -315,7 +322,8 @@ range. So, for a > 0:
   not counted for a spec that divides by `lam`: the row is `UNKNOWN`.
 - For a limiter scheme the two searches for a counterexample (`tv_increase`, `max_principle_violation`) try only
   nu with dt/dx > 0: the negative part of its range can be verified or left `UNKNOWN`, not refuted.
-- lo > hi is not rejected, and the keys do not treat it alike: what each does is in section 4.
+- lo > hi is answered `MALFORMED` ("ill-posed: empty CFL range") for every range key (section 4; at the pin it
+  was not rejected, and the keys did not treat it alike).
 
 The other keys assume lam > 0 where the table says so (the verdict lists "lam = dt/dx > 0") and say nothing
 about the sign of nu. `ssp.cfl` does not: for a < 0 its range is dt/dx <= 0, so an SSP spec needs a > 0 (third
@@ -580,8 +588,16 @@ is `VERIFIED`, and `selects_entropy_solution_semidiscrete` with it.
 ## 4. Invalid specs and undecided ones
 
 A spec is invalid when `load` or `check` raises; the command line then ends with a Python traceback and prints
-no report. Everything else is a report, in which a mistake shows as `UNKNOWN` or `NOT_APPLICABLE`, or does not
-show at all.
+no report. Everything else is a report, in which a mistake shows as `MALFORMED` (ill-posed input: the claim is
+about an empty set, or about states where the spec has no value; the row names a witness), `UNKNOWN` or
+`NOT_APPLICABLE`, or does not show at all.
+
+**Amendment of 2026-12-01.** Three behaviours this section documented changed in the checker after the pin:
+inputs that are ill-posed (a reversed interval, a negative bound, a parameter that is not a number, a formula
+undefined at some state the claim quantifies over) are now answered `MALFORMED` with a witness, where the
+pin answered `VERIFIED`, `UNKNOWN` or raised. The rows and blocks below give the answer now; each block
+whose answer changed gives the pin's answer after "at dbcf669", and `tests/test_spec_format_doc.py` checks
+both.
 
 Raises (the message is the exception's text at the pin):
 
@@ -593,7 +609,6 @@ Raises (the message is the exception's text at the pin):
 | no `pde`, or no `scheme`, in a spec with a scheme claim; a `scheme` with neither field | `KeyError: 'pde'`, `KeyError: 'scheme'`, `KeyError: 'update'` |
 | a symbol in a scalar update that is no stencil name, `lam` or param | `KeyError: '<the symbol>'` |
 | a range that is not a list of two | `ValueError: not enough values to unpack (expected 2, got 1)` |
-| `tvd_cfl` with lo > hi, when the spec has a numerical flux that the second certificate of `tvd_harten` reads (f = a*u, a > 0: upwind, Lax-Friedrichs, the minmod flux of 1.1) | `ValueError: empty interval` |
 | a number that is none (in a range, `monotone_cfl`, a case) | `ValueError: Invalid literal for Fraction: '...'` |
 | `consistent_order` that is no integer | `ValueError: invalid literal for int() with base 10: '...'` |
 | a required key missing inside a block that is present (`stated_identity`: the expressions of its form; `entropy_stability`: `q` beside `eta`; `ssp`; `shock_speed`, `entropy_rarefaction`: `cases`; `riemann`: `g`, `cfl`, `cases`; `smooth_truncation`: `order`) | `KeyError: '<the key>'` |
@@ -612,36 +627,47 @@ Raises (the message is the exception's text at the pin):
 <!-- raises: KeyError: 'a' -->
 
 ```json invalid-spec
-{"name": "tvd_cfl with lo > hi", "pde": {"flux": "a*u"}, "params": {"a": "1"}, "scheme": {"numerical_flux": "a*uL"}, "named_claims": ["tvd_under_cfl"],
- "claims": {"tvd_cfl": ["1", "0"]}}
+{"name": "a range that is not a list of two", "pde": {"flux": "a*u"}, "params": {"a": "1"}, "scheme": {"numerical_flux": "a*uL"}, "named_claims": ["positive_under_cfl"],
+ "claims": {"positive_cfl": ["1"]}}
 ```
-<!-- raises: ValueError: empty interval -->
+<!-- raises: ValueError: not enough values to unpack (expected 2, got 1) -->
 
 Does not raise:
 
 | Mistake | What the report shows |
 |---|---|
-| a value in `params` that is no number; an expression that divides by something identically zero | the spec is not judged: one row `defined`, `UNKNOWN`, and every named claim `UNKNOWN` |
+| a value in `params` that is no number; an expression that divides by something identically zero | the spec is not judged: one row `defined`, `MALFORMED` ("ill-posed: ...", naming the field), and every named claim `MALFORMED` (at the pin: `UNKNOWN` and `UNKNOWN`) |
 | an expression outside the exact fragment (2.2) | the exact rows that meet it are `UNKNOWN`, with the reason |
-| a denominator that involves a state variable | every claim about all states is `UNKNOWN`; the detail says what holds where it is non-zero |
+| a denominator that involves a state variable | every claim about all states is `MALFORMED` when the denominator is exactly 0 at a rational state (the witness: that state); `UNKNOWN` when no such state is found, and the detail says what holds where it is non-zero (at the pin: `UNKNOWN` in both cases) |
 | a named claim without its key under `claims`; a misspelt key | the check is `NOT_APPLICABLE`, the claim `UNKNOWN` |
 | an unknown `form`, `method`, `property`, family or `relation`; a class condition or piece that does not parse; `stages` or `c` missing | an `UNKNOWN` row with the reason |
 | a check outside its scope (3.5): positivity for a nonlinear flux, Tadmor's check for an update or a four-point flux | `NOT_APPLICABLE` or `UNKNOWN`, the claim `UNKNOWN` |
-| lo > hi in `von_neumann_cfl`; in `tvd_cfl` of a spec with an `update` | `UNKNOWN`, "empty CFL range"; for the `update`, `tvd_harten` does not test for it and can still read `VERIFIED` (a fault of the pin) |
-| lo > hi in `positive_cfl` | not tested: `VERIFIED` when the coefficients are >= 0 at both ends (the block below; a fault of the pin), else `UNKNOWN` |
-| c <= 0 in `monotone_cfl` or `entropy_stability.cfl`; `ssp.cfl` < 0; `nu_max` <= 0 | no message for the first two: the region is empty or a point, and upwind with `monotone_cfl` `"-1"` reads `VERIFIED`. `UNKNOWN` for the others ("negative CFL bound", "nu_max must be > 0") |
+| lo > hi in `positive_cfl`, `tvd_cfl` or `von_neumann_cfl` | `MALFORMED`, "ill-posed: empty CFL range", with the range as the witness, for a flux and for an `update`. At the pin: `positive_cfl` was not tested (`VERIFIED` when the coefficients are >= 0 at both ends, else `UNKNOWN`), `von_neumann_cfl` gave `UNKNOWN`, and `tvd_cfl` raised `ValueError: empty interval` for a numerical flux that the second certificate of `tvd_harten` reads (f = a*u, a > 0: upwind, Lax-Friedrichs, the minmod flux of 1.1) and could read `VERIFIED` for an `update` |
+| c < 0 in `monotone_cfl` or `entropy_stability.cfl`; `ssp.cfl` < 0; `nu_max` <= 0 | `MALFORMED` for the first two, "ill-posed: empty set of states", with the bound as the witness (at the pin: no message, and upwind with `monotone_cfl` `"-1"` read `VERIFIED`). c = 0 leaves one point and is not refused. `UNKNOWN` for the others ("negative CFL bound", "nu_max must be > 0") |
 | a stencil name inside a numerical flux; an unknown top-level field | nothing: the name is one more symbol, the field is ignored |
 
 ```json spec
-{"name": "a fault of the pin: lo > hi in positive_cfl, and a negative monotone_cfl, are not tested", "pde": {"flux": "a*u"}, "params": {"a": "1"},
+{"name": "ill-posed: lo > hi in positive_cfl, and a negative monotone_cfl", "pde": {"flux": "a*u"}, "params": {"a": "1"},
  "scheme": {"numerical_flux": "a*uL"}, "named_claims": ["positive_under_cfl", "monotone_under_cfl"], "claims": {"positive_cfl": ["1", "0"], "monotone_cfl": "-1"}}
 ```
-<!-- verdicts: positive_under_cfl=VERIFIED monotone_under_cfl=VERIFIED -->
+<!-- verdicts: positive_under_cfl=MALFORMED monotone_under_cfl=MALFORMED; at dbcf669 verdicts: positive_under_cfl=VERIFIED monotone_under_cfl=VERIFIED -->
+
+```json spec
+{"name": "ill-posed: tvd_cfl with lo > hi", "pde": {"flux": "a*u"}, "params": {"a": "1"}, "scheme": {"numerical_flux": "a*uL"}, "named_claims": ["tvd_under_cfl"],
+ "claims": {"tvd_cfl": ["1", "0"]}}
+```
+<!-- verdicts: tvd_under_cfl=MALFORMED; at dbcf669 raises: ValueError: empty interval -->
 
 ```json spec
 {"name": "not judged: a param that is no number", "pde": {"flux": "a*u"}, "params": {"a": "one"}, "scheme": {"numerical_flux": "a*uL"}, "named_claims": ["consistent"]}
 ```
-<!-- verdicts: consistent=UNKNOWN -->
+<!-- verdicts: consistent=MALFORMED; at dbcf669 verdicts: consistent=UNKNOWN -->
+
+```json spec
+{"name": "ill-posed: a denominator in a state variable, 0 at uR = 0", "pde": {"flux": "a*u"}, "params": {"a": "1"},
+ "scheme": {"numerical_flux": "a*uL*(uR/uR)"}, "named_claims": ["consistent", "positive_under_cfl"], "claims": {"positive_cfl": ["0", "1"]}}
+```
+<!-- verdicts: consistent=MALFORMED positive_under_cfl=MALFORMED; at dbcf669 verdicts: consistent=UNKNOWN positive_under_cfl=UNKNOWN -->
 
 ```json spec
 {"name": "undecided: sin is outside the exact fragment; the positivity range is missing", "pde": {"flux": "a*u"}, "params": {"a": "1"},
@@ -716,4 +742,6 @@ denominators); `physverify/schemes/linear.py` (`consistent_order`, `von_neumann_
 `ssp_coefficient`); `physverify/schemes/harten_class.py` (`tvd_monotone_class`, `tvd_limiter_class`).
 
 `tests/test_spec_format_doc.py` extracts `physverify/` of that commit and runs every tagged block of this
-document against it, and against the working tree.
+document against it, and against the working tree. Since the amendment of 2026-12-01 (section 4) the two can
+differ on ill-posed input: a block whose comment goes on with "at dbcf669" is checked against that answer at
+the pin and against the first answer on the working tree.
