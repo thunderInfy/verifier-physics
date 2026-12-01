@@ -349,11 +349,12 @@ def test_shapes_cover_the_new_kinds_in_the_reading_vocabulary():
             assert t in S.HYPOTHESIS_TAGS or (t.startswith("premise:") and t[len("premise:"):] in S.PROPERTIES), t
     text = R.shapes()
     assert "von Neumann" in text and "not built" in text and "ssp_class_preserves is unchanged" in text
-    # no layer-B row uses a new kind yet: the rows are the leads' to write
+    # the rows for v4 (2026-12-01): every new kind is reached by a row of layer B or by a row's existential form
     lb = importlib.util.spec_from_file_location("reading_layer_b_v4", ROOT / "benchmark/reading_layer_b.py")
     B = importlib.util.module_from_spec(lb)
     lb.loader.exec_module(B)
-    assert not {row[5] for row in B.ROWS} & NEW_KINDS
+    reached = {row[5] for row in B.ROWS} | {f[0] for forms in B.EXISTENTIAL.values() for f in forms if f}
+    assert NEW_KINDS <= reached
 
 
 # ---------------------------------------------------------------- (6) conservation_class

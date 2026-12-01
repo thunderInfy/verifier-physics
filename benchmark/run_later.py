@@ -829,12 +829,21 @@ WHOLE_BLOCK = "and the expressions its form requires"         # scheme document:
 EVERY_ENTRY = "are allowed in every entry; the rows do not repeat them"      # reconstruction document
 
 
+# A row of a document's table that says this is about code the pinned checker does not have (the class kinds of the
+# amendment of 2026-12-01, docs/spec-format.md). The key file is that of the pinned checker, so such a row is not
+# read; when a dated pin amendment moves the checker to a commit that has them, the documents drop the marker and the
+# key file is generated again.
+NOT_AT_PIN = "added after dbcf669"
+
+
 def _doc_table(text: str, region: str, doc: str) -> list[list[str]]:
-    """The rows of the one table between the markers of a region, header and rule aside: lists of cells."""
+    """The rows of the one table between the markers of a region, header and rule aside: lists of cells. Rows
+    marked NOT_AT_PIN are left out."""
     a, b = f"<!-- {region}:begin -->", f"<!-- {region}:end -->"
     if a not in text or b not in text:
         raise Refusal(f"{doc} has no region `{region}`")
-    lines = [x.strip() for x in text.split(a, 1)[1].split(b, 1)[0].splitlines() if x.strip().startswith("|")]
+    lines = [x.strip() for x in text.split(a, 1)[1].split(b, 1)[0].splitlines()
+             if x.strip().startswith("|") and NOT_AT_PIN not in x]
     rows = [[c.strip() for c in x.removeprefix("|").removesuffix("|").split(" | ")] for x in lines
             if not re.fullmatch(r"[|\- ]+", x)]
     if len(rows) < 2 or any(len(r) != len(rows[0]) for r in rows):
@@ -1206,7 +1215,7 @@ def at_pin(checker_root: Path, pin: dict) -> dict:
         "the Lean toolchain or the Mathlib rev at the pin is not the pin file's"
     assert bool(pin["lean_store_carried"]) == ("carried" in store), "lean_store_carried does not say what the store is"
     ck = sha256((root / "physverify/claimkinds.py").read_bytes())
-    assert ck == layer_b.CLAIMKINDS_SHA256, "physverify/claimkinds.py at the pin is not the file layer B was checked against"
+    assert ck == layer_b.registry_at_pin(head), "physverify/claimkinds.py at the pin is not the file layer B records for it"
     return {"root": root, "head": head, "mod": mod, "ML": ML, "store": store, "expr": expr,
             "reconstruction": reconstruction, "reconstruction_lean": reconstruction_lean, "schemes": schemes,
             "bench": bench, "C": C, "lean_cert": lean_cert}

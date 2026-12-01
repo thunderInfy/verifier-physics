@@ -32,17 +32,24 @@ reasons, and the instance is at most a sub-check.
 ## 2. Layer-B table
 
 The table in force is `ROWS` in `benchmark/reading_layer_b.py`, checked against `physverify/claimkinds.py` at sha256
-`4061f09215e06ad36f1b464b83c6c017b879323290c76e41bf5cbc8b26934090`. This copy is for reading;
+`1fa4b8ce89d5923326f7d277f426f80cde979fa4140917ce647e3bb68bcc1c9e`. This copy is for reading;
 `tests/test_reading_layer_b.py` checks that it lists the same rows. First match wins. Before the rows: a claim with
-`quantifier.scheme: existential` or with `direction` `necessary` or `equivalent` gets no kind. A claim no row
-matches gets `class_kind_missing` (scope class) or `claim-kind-missing` (scope instance). `polarity: negative`
-returns the kind with `negated: true`.
+`direction` `necessary` or `equivalent` gets no kind. A claim no row matches gets `class_kind_missing` (scope class)
+or `claim-kind-missing` (scope instance). `polarity: negative` returns the kind with `negated: true`; for B34 (a
+statement that the barrier fails) the negation is flipped. Since 2026-12-01 a claim with `quantifier.scheme:
+existential` gets a kind only through a row with an existential form (B01, B02, B03, B32: the `_exists` kind when
+positive, the universal kind negated when negative; B34: the barrier negated when positive); otherwise it is missing
+with why `existential_scheme`, as before.
 
 | row | scope | family | property | further conditions | kind | parameters copied |
 |---|---|---|---|---|---|---|
 | B01 | class | runge_kutta | `ssp` | - | `ssp_class_preserves` | stages from `class_params.stages` |
 | B02 | class | conservative_scheme | `tvd` | `class_params.points` in {3} | `tvd_monotone_class` | - |
 | B03 | class | limited_scheme | `tvd` | `class_params.limiter` in {flux}; `class_params.problem` in {linear_advection} | `tvd_limiter_class` | - |
+| B32 | class | conservative_scheme | `maximum_principle` | `class_params.points` in {3}; `property_params.bounds` in {stencil} | `local_max_principle_monotone_class` | - |
+| B33 | class | linear_scheme | `order_of_accuracy` | `class_params.problem` in {linear_advection}; `hypotheses` has premise:monotone; `property_params.order` in {1}; `property_params.bound` in {at_most} | `godunov_order_barrier` | - |
+| B34 | class | linear_scheme | `order_of_accuracy` | `class_params.problem` in {linear_advection}; `hypotheses` has premise:monotone; `property_params.order` an integer >= 2, high or arbitrary; `property_params.bound` in {at_least} | `godunov_order_barrier` | - (negation flipped) |
+| B35 | class | conservative_scheme | `conservation` | `hypotheses` has boundary_condition | `conservation_class` | - |
 | B04 | any | cell_average_scheme | `maximum_principle` | - | `cell_average_max_principle` | - |
 | B05 | any | polynomial_limiter | `order_of_accuracy` | `property_params.bound` in {at_least} | `limiter_accuracy` | - |
 | B06 | any | polynomial_limiter | `maximum_principle` | - | `limiter_bounds` | - |
@@ -72,7 +79,8 @@ returns the kind with `negated: true`.
 | B30 | instance | any | `shock_speed` | - | `correct_shock_speed` | - |
 | B31 | instance | any | `stated_formula` | `property_params.relation` in {equality}; `class_params.problem` in {scalar_conservation_law, linear_advection} | `stated_identity` | - |
 
-Three rows are for class statements proper (B01 to B03) and five more take a class or an instance (B04 to B08).
+Seven rows are for class statements proper (B01 to B03; B32 to B35, added on 2026-12-01 for the class kinds of v4)
+and five more take a class or an instance (B04 to B08).
 Everything else in the registry is a kind about one scheme. So most class forms of layer A will come out as
 `class_kind_missing`; that is the gap table, and it is the expected result, not a defect of the lookup.
 

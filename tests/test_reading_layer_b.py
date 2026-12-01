@@ -7,6 +7,8 @@ import json
 import re
 from pathlib import Path
 
+import pytest
+
 from physverify.claimkinds import KINDS
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -103,6 +105,139 @@ def test_integer_parameters_do_not_match_booleans():
     claim = copy.deepcopy(_examples()["mfa_oslo_notes:14"]["claims"][0])
     claim["class_params"]["points"] = 5
     assert B.lookup(claim)["kind"] == "class_kind_missing"
+
+
+# ---------------------------------------------------------------- the rows for v4 (2026-12-01): B32-B35, existential
+
+def _claim(**changes):
+    """A valid layer-A class claim: the TVD class sentence of the policy (mfa_oslo_notes:14) with `changes` set at
+    dotted paths (a value None for `instance_name` etc. is kept)."""
+    c = copy.deepcopy(_examples()["mfa_oslo_notes:14"]["claims"][0])
+    for path, value in changes.items():
+        *head, last = path.split("__")
+        cur = c
+        for k in head:
+            cur = cur[k]
+        cur[last] = value
+    assert S.validate_claim(c) == [], S.validate_claim(c)
+    return c
+
+
+def _form(out):
+    return (out["kind"], out.get("negated"), out.get("rule"), out.get("why"))
+
+
+MAXP = dict(property="maximum_principle", property_params={"bounds": "stencil"})
+BARRIER = dict(class_family="linear_scheme", class_params={"time": "explicit", "problem": "linear_advection",
+                                                            "dimension": 1},
+               property="order_of_accuracy", quantifier={"scheme": "universal", "cfl": "not_applicable",
+                                                         "params": "none", "data": "universal"},
+               hypotheses=["premise:consistency", "premise:monotone", "unstated:smoothness"])
+ORDER = {"in": "unspecified", "norm": "unspecified", "region": "unspecified"}
+CONS = dict(property="conservation", class_params={"time": "explicit", "problem": "unspecified",
+                                                   "dimension": "unspecified"},
+            quantifier={"scheme": "universal", "cfl": "not_applicable", "params": "none", "data": "universal"},
+            hypotheses=["boundary_condition"])
+
+
+def test_b32_local_max_principle_class():
+    assert _form(B.lookup(_claim(**MAXP))) == ("local_max_principle_monotone_class", False, "B32", None)
+    assert _form(B.lookup(_claim(**MAXP, polarity="negative"))) == ("local_max_principle_monotone_class", True,
+                                                                    "B32", None)
+    # near misses: a global maximum principle (a weaker claim) and a five-point class
+    assert B.lookup(_claim(property="maximum_principle", property_params={"bounds": "global"}))["why"] == "no_row"
+    five = _claim(**MAXP, class_params={"time": "explicit", "problem": "unspecified", "dimension": "unspecified",
+                                        "points": 5})
+    assert B.lookup(five)["why"] == "no_row"
+
+
+def test_b33_b34_order_barrier_both_directions():
+    at_most_1 = _claim(**BARRIER, property_params={**ORDER, "order": 1, "bound": "at_most"})
+    assert _form(B.lookup(at_most_1)) == ("godunov_order_barrier", False, "B33", None)
+    # "monotone linear schemes are second order": the barrier negated (REFUTED when checked)
+    second = _claim(**BARRIER, property_params={**ORDER, "order": 2, "bound": "at_least"})
+    assert _form(B.lookup(second)) == ("godunov_order_barrier", True, "B34", None)
+    high = _claim(**BARRIER, property_params={**ORDER, "order": "high", "bound": "at_least"})
+    assert _form(B.lookup(high)) == ("godunov_order_barrier", True, "B34", None)
+    # "no monotone linear scheme is second order": the barrier itself
+    no_second = _claim(**BARRIER, property_params={**ORDER, "order": 2, "bound": "at_least"}, polarity="negative")
+    assert _form(B.lookup(no_second)) == ("godunov_order_barrier", False, "B34", None)
+    # near misses: no monotone premise (Lax-Wendroff's class is second order); first order at least; order "p";
+    # exactly first order (a stronger claim than the barrier)
+    free = _claim(**{**BARRIER, "hypotheses": ["premise:consistency", "unstated:smoothness"]},
+                  property_params={**ORDER, "order": 2, "bound": "at_least"})
+    assert B.lookup(free)["why"] == "no_row"
+    for order, bound in ((1, "at_least"), ("p", "at_least"), (1, "exactly"), (True, "at_most")):
+        c = copy.deepcopy(at_most_1)
+        c["property_params"].update(order=order, bound=bound)
+        assert B.lookup(c)["why"] == "no_row", (order, bound)
+    other_problem = copy.deepcopy(second)
+    other_problem["class_params"]["problem"] = "scalar_conservation_law"
+    assert B.lookup(other_problem)["why"] == "no_row"
+
+
+def test_b35_conservation_class():
+    assert _form(B.lookup(_claim(**CONS))) == ("conservation_class", False, "B35", None)
+    # near miss: no boundary tag (the kind is about periodic data; policy has no periodic tag, see the gaps)
+    assert B.lookup(_claim(**{**CONS, "hypotheses": ["premise:consistency"]}))["why"] == "no_row"
+    assert B.lookup(_claim(**{**CONS, "class_family": "linear_scheme"}))["kind"] == "class_kind_missing"
+
+
+EXISTS = {"scheme": "existential", "cfl": "universal_range", "params": "none", "data": "universal"}
+
+
+@pytest.mark.parametrize("changes,positive,negative", [
+    ({}, ("tvd_monotone_class_exists", False, "B02"), ("tvd_monotone_class", True, "B02")),
+    (MAXP, ("local_max_principle_monotone_class_exists", False, "B32"),
+     ("local_max_principle_monotone_class", True, "B32")),
+    (dict(class_family="limited_scheme", class_params={"time": "explicit", "problem": "linear_advection",
+                                                       "dimension": 1, "limiter": "flux"}),
+     ("tvd_limiter_class_exists", False, "B03"), ("tvd_limiter_class", True, "B03")),
+    (dict(class_family="runge_kutta", property="ssp", class_params={"time": "explicit", "problem": "ode",
+                                                                     "dimension": "not_applicable", "stages": 3}),
+     ("ssp_class_preserves_exists", False, "B01"), ("ssp_class_preserves", True, "B01")),
+])
+def test_existential_claims_get_the_existential_form(changes, positive, negative):
+    pos = _claim(**changes, quantifier=dict(EXISTS))
+    neg = _claim(**changes, quantifier=dict(EXISTS), polarity="negative")
+    assert _form(B.lookup(pos))[:3] == positive
+    assert _form(B.lookup(neg))[:3] == negative
+    if positive[0] == "ssp_class_preserves_exists":
+        assert B.lookup(pos)["params"] == {"stages": 3} and B.lookup(neg)["params"] == {"stages": 3}
+    # near miss: the same existential sentence about a general scheme has no row
+    other = _claim(**{**changes, "class_family": "general_scheme"}, quantifier=dict(EXISTS))
+    assert _form(B.lookup(other)) == ("class_kind_missing", None, None, "existential_scheme")
+
+
+def test_existential_order_barrier_and_rows_without_an_existential_form():
+    q = {**BARRIER["quantifier"], "scheme": "existential"}
+    second = _claim(**{**BARRIER, "quantifier": q}, property_params={**ORDER, "order": 2, "bound": "at_least"})
+    assert _form(B.lookup(second)) == ("godunov_order_barrier", True, "B34", None)
+    neg = copy.deepcopy(second)
+    neg["polarity"] = "negative"
+    first = _claim(**{**BARRIER, "quantifier": q}, property_params={**ORDER, "order": 1, "bound": "at_most"})
+    cons = _claim(**{**CONS, "quantifier": {**CONS["quantifier"], "scheme": "existential"}})
+    for c in (neg, first, cons):
+        assert _form(B.lookup(c)) == ("class_kind_missing", None, None, "existential_scheme")
+
+
+def test_existential_forms_are_registered_and_belong_to_their_rows():
+    rows = {r[0]: r for r in B.ROWS}
+    assert B.FLIP <= set(rows)
+    for rid, forms in B.EXISTENTIAL.items():
+        assert rows[rid][1] == "class", rid
+        for form in forms:
+            if form is not None:
+                kind, _ = form
+                assert kind in KINDS and set(rows[rid][6]) <= set(KINDS[kind]["params"]), (rid, kind)
+                assert kind in (rows[rid][5], rows[rid][5] + "_exists"), (rid, kind)
+                if kind.endswith("_exists"):
+                    assert "there exist" in KINDS[kind]["quantifier"], kind
+
+
+def test_existential_necessary_keeps_its_old_why():
+    c = _claim(quantifier=dict(EXISTS), direction="necessary")
+    assert B.lookup(c)["why"] == "existential_scheme"
 
 
 def test_apply_and_gap_table():

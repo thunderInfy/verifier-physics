@@ -82,7 +82,9 @@ KIND = claim()                                             # a row of the layer-
 KIND_OTHER_HYP = claim(hypotheses=["cfl_bound", "premise:monotone"], quantifier={"params": "universal"},
                        alternative=[{"tie": "unlisted", "changes": {"polarity": "negative"}}])
 NO_ROW = claim(class_family="general_scheme")              # a miss, why = no_row
-EXISTENTIAL = claim(quantifier={"scheme": "existential"})  # a miss, why = existential_scheme
+# a miss, why = existential_scheme. Since the rows for v4 (2026-12-01) an existential claim of a class row gets the
+# kind's existential form (benchmark/reading_layer_b.py, EXISTENTIAL), so the miss is about a family no row names
+EXISTENTIAL = claim(class_family="general_scheme", quantifier={"scheme": "existential"})
 NECESSARY = claim(direction="necessary")                   # a miss, why = direction
 MONO = claim(property="monotone")                          # another miss with no row, another property
 
