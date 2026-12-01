@@ -1712,4 +1712,12 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   are of the type `list`. **Tests that pin these:** `tests/test_run_later.py` (the v4 pin's checker and store; its
   synthetic sets now take the checker and store of `REREAD_PIN.md`, which are those they were written against),
   `tests/test_spec_format_doc.py` (above); `tests/test_spec_writer_brief.py` reads this line.
+- 2026-12-01, after the record of set 3 and the pin amendment of v4. **Set 3 under today's rows, a diagnostic.**
+  `benchmark/later_readings/LAYER_B_V3_TODAY.md`, written by `benchmark/later_readings/layer_b_v3_today.py`
+  (counts only), applies the rows on main (`reading_layer_b.py` sha256 `52ebb6cf...`) to the two committed
+  readings of the re-read of set 3: 1 of 78 claims of `r1` and 1 of 73 of `r2` get a kind, both
+  `godunov_order_barrier` by row B33; the rest miss (`r1` / `r2`: existential scheme 8 / 7, direction 0 / 0, no row
+  69 / 65). It is not the record (`RESULTS_v3.md` is, 0 of 151), it scores nothing, and no row was or will be
+  changed because of it: the rows are frozen by the pin of v4. As the line on the rows for v4 asks of a fresh look
+  at an earlier set, the page names the rows it used.
 <!-- later-readings-followup:end -->
