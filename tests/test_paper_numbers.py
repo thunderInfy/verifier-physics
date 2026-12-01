@@ -2386,7 +2386,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
         "A lost refutation: `checks.positivity`", "A lost refutation, of the same cause as the row above",
         "A lost refutation, of the same cause: `linear.negative_coefficient`"] and t["lost refutation"] == "3"
     assert 8 + 3 + 14 + 2 + 3 + 2 == 32                                              # the classes sum to the rows
-    assert "And \\rn{faults.harness} rows are faults of our own benchmark code, not of the checker" in " ".join(
+    assert "And \\rn{faults.harness} rows are faults of our own test and scoring code, not of the checker" in " ".join(
         _tex_sources()["main.tex"].split())
     family = next(l for l in table if "The empty-set family" in l)
     assert "The two rows above are two inputs of it." in family                # one cause, by the row's own words
