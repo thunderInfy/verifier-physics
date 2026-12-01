@@ -672,6 +672,49 @@ def test_readings_in_order_pass_and_without_specs_the_check_stops_there(tmp_path
     assert set(got["readings"]) == {"r1", "r2"} and got["bundles"] == {} and got["notes"] == [] and got["rule"]
     with pytest.raises(L.Refusal, match="no specs bundle"):
         check(tmp_path / "r", "run")
+    assert L.no_kind(tmp_path / "r", pin_of(tmp_path / "r")) is None           # claims with a kind: not this case
+
+
+def no_kind_readings(n: int) -> dict:
+    """Readings in which layer B gives no claim a kind (an existential scheme), as for set 3, the re-read."""
+    items = [{"id": i, "claims": [claim(**EXISTS)] * (2 if k < n else 1)} for k, i in enumerate(IDS[:-1])]
+    return {"policy_sha256": POLICY_SHA, "reader": "reader",
+            "items": items + [{"id": IDS[-1], "reason": "not-checkable", "note": "synthetic"}]}
+
+
+def test_a_set_in_which_no_claim_has_a_kind_is_recorded_as_such_and_never_scored(tmp_path, capsys):
+    """Section 11, the line of 2026-12-01 on set 3: with no candidate kind for any claim of either reading no spec
+    writer is run and no bundle exists. --check passes and says so; validation and the run refuse with that
+    sentence (not 'no specs bundle for the primary reader') and write nothing; --render writes the results page with
+    that sentence and no endpoint (the page a later set comes after, by its pin's `after_record`)."""
+    r1, r2 = no_kind_readings(3), no_kind_readings(1)
+    assert all(L.schema.validate_file(x, IDS) == [] for x in (r1, r2))
+    assert {b["kind"] for x in (r1, r2) for b in L.candidates(x).values()} == {"class_kind_missing"}
+    root = with_readings(tmp_path / "r", r1=r1, r2=r2)
+    head = sh(root, "rev-parse", "HEAD")
+    said = "NO KIND FOR ANY CLAIM; NOTHING SCORED: layer B gives none of the 10 claims of reader r1 and none of the 8 "
+    assert L.main(["--set", str(root / SET), "--check"]) == 0
+    out = capsys.readouterr().out
+    assert out.startswith("the order and manifest checks pass\n") and said in out
+    for stage in (["--validate-specs"], ["--run"], ["--rerun"], ["--render", "--run"]):
+        assert L.main(["--set", str(root / SET), *stage]) == 2
+        out = capsys.readouterr().out
+        assert out.startswith("REFUSED:\n" + said) and "for the primary reader" not in out, stage
+    assert [x for x in sh(root, "status", "--porcelain").splitlines() if "__pycache__" not in x] == []
+    assert sh(root, "rev-parse", "HEAD") == head
+    assert not any((root / SET / n).exists() for n in ("verdicts_r1.json", "verdicts_r2.json", "RESULTS.md"))
+    assert L.main(["--set", str(root / SET), "--render"]) == 0
+    assert capsys.readouterr().out.startswith(said)
+    page = (root / SET / "RESULTS.md").read_text()
+    assert said in page and "There is no primary endpoint for this set" in page and "Primary endpoint" not in page
+    assert "| r1 | `" + sha((root / SET / "readings_r1.json").read_bytes()) + "` | 10 | 10 | 10 | 0 | 0 |" in page
+    assert "| r2 | `" + sha((root / SET / "readings_r2.json").read_bytes()) + "` | 8 | 8 | 8 | 0 | 0 |" in page
+    assert "same decision" in page and not any((root / SET / f"verdicts_{r}.json").exists() for r in ("r1", "r2"))
+    # one claim with a kind in either reading, and the record is not given
+    r2["items"][0]["claims"].append(claim())
+    assert L.no_kind(root, {**pin_of(root), "readers": {"r1": f"{SET}/readings_r1.json", "r2": f"{SET}/x.json"}}) is None
+    put(root, f"{SET}/x.json", r2)
+    assert L.no_kind(root, {**pin_of(root), "readers": {"r1": f"{SET}/readings_r1.json", "r2": f"{SET}/x.json"}}) is None
 
 
 # ---------------------------------------------------------------- order, manifests, acceptance, VOID

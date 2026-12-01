@@ -1434,4 +1434,40 @@ commit subjects on the main branch name no result, no item, no topic of an item,
     `pin_validate` and `pin_run` call `validate` on each (the key checks find no kind and skip it; the parse runs).
     So such a spec can also hang validation; the tool of (3) covers it. The code is what runs and the sentence of
     the document is wrong. The document is not edited.
+- 2026-12-01, after layer B was applied to the two readings of the re-read of v3 and before any spec writer was
+  started. **Set 3: layer B gives no claim a kind; the spec writers of set 3 are not run.** The layer-B copies,
+  made as this section says (a copy of each readings file, then `reading_layer_b.py <copy> --write`; layer A not
+  touched): `benchmark/later_readings/layer_b_v3_r1.json` (sha256
+  `09b8a24ef550fa21814746dd4ba3c7380d211cc21c8a7bcc35f57697621f164c`) and
+  `benchmark/later_readings/layer_b_v3_r2.json` (sha256
+  `0b61d395459aabc1922c1aa6ee8176ee770e1f6c702c292874d2d6197f820b95`). Layer B gives a kind to 0 of 151 claims
+  (78 of `r1` and 73 of `r2`, all of scope `class`). The misses, `r1` / `r2`: existential scheme 8 / 7; no row
+  47+22+1 / 37+28+1, that is, the family is in no row 47 / 37, the family matches a row but the property does not
+  22 / 28, and the property matches but another condition of the row fails 1 / 1; direction 0 / 0. Recounted by
+  program from the two files and `lookup` of `benchmark/reading_layer_b.py` (counts only); `lookup` gives every
+  stored entry again, and layer A of each copy equals its readings file. OUR RULING: the spec writers of set 3 are
+  not run, because their input is empty, and no spec bundle exists for set 3 (none of the paths of the pin's
+  `specs`, `specs_repaired`, `validation` or `verdicts`). No row of the layer-B table is changed for these
+  readings. Any new class rows are written later, from the documents and the checker only, and frozen before the
+  readings of v4 are read; v4 judges them. What this is: the limit of the layer-B vocabulary on outside sentences
+  that the policy foresaw (the policy's section 7, judgement call 12: "a measured limit of the vocabulary, not a
+  reading error"). What it is not: a judgement on whether class claims can be checked; the checker ships three
+  class kinds (`ssp_class_preserves`, `tvd_monotone_class`, `tvd_limiter_class`), and no sentence of these readings
+  was mapped to one by the frozen table. **The runner.** Before this line `--check` on `REREAD_PIN.md` passed
+  without a word on kinds, and validation, the run and `--render` refused with "no specs bundle ... for the primary
+  reader", as if a bundle were missing. The point (a) says the re-read of v3 is scored and its record committed
+  before any reader of v4, and the pin of v4 names that record (`after_record`, the results page `RESULTS_v3.md`),
+  which only `--render` writes: unchanged, the runner could never write it and no reading of v4 could be accepted.
+  The change, one function and its page, placed after `main` so that no line that `tools/spec_answer.py` and its
+  tests cite moves: when no claim of either reading has a candidate kind (`no_kind`), `--check` passes and prints
+  "NO KIND FOR ANY CLAIM; NOTHING SCORED: ..."; `--validate-specs`, `--run` and `--rerun` refuse with that sentence;
+  `--render` writes the results page with that sentence, the layer-B misses of each reader and the agreement of the
+  two readers, and no endpoint and no score. For every set with a candidate kind nothing changes. Tested in
+  `tests/test_run_later.py::test_a_set_in_which_no_claim_has_a_kind_is_recorded_as_such_and_never_scored`. The
+  runner is now `benchmark/run_later.py` (sha256
+  `b44949ef51b7e19535b264a634c77b4dc8dfe53d47a8e9f596fcceeb7c25cc40`); the sha256 recorded for it above is void.
+  `benchmark/LATER_RUNNER.md` is not edited and says nothing of such a set; this line is its rule. The page is not
+  committed by this line; committing it is the record of point (a). The sentence of `docs/FAULTS.md` (the row of
+  the empty-set sweep) that "the specs of the re-read will pass the runner's validation" no longer applies: there
+  are none. That file is not edited here (it is an input of the paper's numbers); this line wins.
 <!-- later-readings-followup:end -->
