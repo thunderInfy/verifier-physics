@@ -1658,4 +1658,19 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   `b44949ef51b7e19535b264a634c77b4dc8dfe53d47a8e9f596fcceeb7c25cc40` to `benchmark/run_later.py` (sha256
   `829884edaf125af5814c2148d53c8c2956d7072ad879f4d8bc8f33291681e7eb`). `physverify/claimkinds.py` stays at the
   sha256 the line above records. The pin of v4 (`benchmark/later_readings/V4_PIN.md`) records these in a dated line.
+- 2026-12-01, the record of the re-read of set 3 (point a), committed before any reader of v4 is started.
+  `benchmark/later_readings/RESULTS_v3.md` (sha256
+  `573793bcec13ca4272f5219e2f0de0ffeca9e4fc81d8fc6af17a9bb6e1dac956`) was rendered in a throwaway worktree at commit
+  `3c45a5d` of main, whose `benchmark/reading_layer_b.py` has sha256
+  `dee73bdd950dcb626d95277f4fc7d08f99ad75b3b40507bde10e35a42d36ffef` (the rows the layer-B copies of set 3 were made
+  with), by `git worktree add --detach <dir> 3c45a5d`, then in it `uv run python benchmark/run_later.py --set
+  benchmark/later_readings/REREAD_PIN.md --check` (passes: "NO KIND FOR ANY CLAIM; NOTHING SCORED") and `uv run
+  python benchmark/run_later.py --set benchmark/later_readings/REREAD_PIN.md --render`; the page was copied byte for
+  byte. Its counts equal those of `layer_b_v3_r1.json` and `layer_b_v3_r2.json` (recounted by program): `r1` 78
+  claims, all of scope class, 0 with a kind, missing by existential scheme 8, direction 0, no row 70; `r2` 73, 73, 0,
+  7, 0, 66; 151 claims in all. The rows on main since the line of 2026-12-01 on the rows for v4 (B32 to B34, the
+  existential rule; `reading_layer_b.py` sha256 `52ebb6cf...`) are NOT the record's rows, and the page is not rendered
+  with them: the runner's `--render` looks layer B up with the working tree's file. `tests/test_results_v3_record.py`
+  checks the page's sha256 and its counts against the two copies; no test renders it again at `3c45a5d` (CI checks
+  out shallow). The page, the copies and the readings of set 3 are not edited after this line.
 <!-- later-readings-followup:end -->
