@@ -6,6 +6,7 @@ where the wheel is not installed)."""
 import ast
 import importlib.util
 import json
+import subprocess
 import sys
 from fractions import Fraction as Q
 from pathlib import Path
@@ -271,6 +272,8 @@ def test_the_full_results_file_has_its_fields_and_its_tables_are_its_rows():
     assert res["table"] == RP.table(rows) and res["shares"] == RP.shares(rows)
     assert res["prereg_order"] == RP.ORDER and RP.ORDER_TEST.endswith(
         test_the_full_preregistration_is_added_before_the_first_full_results.__name__)
+    # the summary counts the registry's scheme kinds: the record has the registry at the run's commit, not today's
+    RP.KINDS = _kinds_at(RUN_COMMIT)
     assert res["summary"] == RP.summary(rows, res["retry"], json.loads((DIFF / "power.json").read_text()))
     # no stored commit hash: the merge gate rebases the branch, so a hash of the branch would not exist on main
     assert not ({"prereg_commit", "first_results_commit"} & set(res))
@@ -298,6 +301,21 @@ def test_the_full_preregistration_is_added_before_the_first_full_results():
     assert set(later) <= set(PREREG_FULL_LATER_EDITS), later
 
 
+RUN_COMMIT = "e91b53f"          # the checker of the full run (RESULTS_FULL.md: "the checker's give-up point at e91b53f")
+
+
+def _kinds_at(commit: str) -> dict:
+    """KINDS of physverify/claimkinds.py as the file was at `commit` (read from the git history, run in a fresh
+    namespace; the registry imports nothing of the package)."""
+    src = subprocess.run(["git", "show", f"{commit}:physverify/claimkinds.py"], cwd=ROOT, capture_output=True,
+                         text=True)
+    if src.returncode != 0:
+        pytest.skip(f"shallow history: commit {commit} is not here")
+    ns = {"__name__": "claimkinds_at_" + commit, "__file__": str(ROOT / "physverify" / "claimkinds.py")}
+    exec(compile(src.stdout, f"{commit}:physverify/claimkinds.py", "exec"), ns)
+    return ns["KINDS"]
+
+
 def test_the_printable_sentences_have_the_numbers_of_the_data_files():
     """Each number of 'Sentences we can print' in RESULTS_FULL.md, counted again here from full_rows.jsonl,
     full_retry.jsonl and power.json (not from report.py)."""
@@ -315,8 +333,9 @@ def test_the_printable_sentences_have_the_numbers_of_the_data_files():
     unknown = sum(r["comparison"] == "not compared" and r["checker"] == "UNKNOWN" for r in comp)
     both = sum(r["comparison"] == "not compared" and r["outcome"] == "timeout" for r in comp)
     assert sufficient + unknown + both == c["not compared"]
-    from physverify.claimkinds import KINDS
-    scheme_kinds = sum("schemes" in v["layers"] for v in KINDS.values())
+    # The record keeps the count of scheme kinds AT the run's commit (the registry then, not the registry now: kinds
+    # added later, as the class kinds of 2026-12-01, are not part of the run and the record is never edited).
+    scheme_kinds = sum("schemes" in v["layers"] for v in _kinds_at(RUN_COMMIT).values())
     s1 = (f"> Checked against two SMT solvers on {len(comp)} generated cases in {len({r['kind'] for r in comp})} of "
           f"{scheme_kinds} scheme kinds: {c['agreement']} agreed with the checker, "
           f"{c['consistent (weaker sentence)']} was consistent with it on a weaker sentence, none disagreed, "

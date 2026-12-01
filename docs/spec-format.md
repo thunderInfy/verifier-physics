@@ -144,8 +144,9 @@ Entries are numbers or strings (`"1/2"`, `"0.25"`).
 ### 1.4 Class specs
 
 When every named claim is one of `ssp_class_preserves`, `ssp_coefficient`, `tvd_monotone_class`,
-`tvd_limiter_class`, the spec is about a class of methods or schemes: `pde` and `scheme` are not read and may
-be left out. A class claim may also stand in a spec that has a scheme.
+`tvd_limiter_class` (after dbcf669 also the seven class kinds marked "added after dbcf669" in 3.3), the spec is
+about a class of methods or schemes: `pde` and `scheme` are not read and may be left out. A class claim may also
+stand in a spec that has a scheme.
 
 ```json spec
 {"name": "three classes and one coefficient: monotone flux bounds, Sweby's region, two-stage Shu-Osher methods, C(SSPRK(3,3)) = 1",
@@ -392,6 +393,16 @@ conditions. `stable_for_small_cfl` has no key: it is about dt > 0 and 0 < abs(nu
 | `claims.tvd_limiter_class.nu_max` | number > 0 | the claim is for 0 <= nu <= nu_max |
 | `claims.tvd_limiter_class.pieces` | list of objects | `{"on": interval, "lo": bound, "hi": bound}`, lo and hi optional: lo(r) <= phi(r) <= hi(r) on the interval. An interval is `"(a, b]"`, `"[a, inf)"`, `"(-inf, 0]"`. A bound is a polynomial in `r` or one quotient of two with a denominator positive on the piece |
 | `claims.tvd_limiter_class.zero_for_nonpositive_r` | boolean | `true` adds phi(r) = 0 for r <= 0; default false |
+| `claims.local_max_principle_monotone_class.conditions` | list of strings | as `claims.tvd_monotone_class.conditions`; the property is the local maximum principle (added after dbcf669) |
+| `claims.tvd_monotone_class_exists.conditions`, `claims.local_max_principle_monotone_class_exists.conditions` | list of strings | as `claims.tvd_monotone_class.conditions`; the claim is that SOME flux of the class has the property (added after dbcf669) |
+| `claims.tvd_limiter_class_exists.nu_max` | number > 0 | as `claims.tvd_limiter_class.nu_max` (added after dbcf669) |
+| `claims.tvd_limiter_class_exists.pieces` | list of objects | as `claims.tvd_limiter_class.pieces`; the claim is that SOME limiter within the pieces is TVD for 0 <= nu <= nu_max (added after dbcf669) |
+| `claims.tvd_limiter_class_exists.zero_for_nonpositive_r` | boolean | as `claims.tvd_limiter_class.zero_for_nonpositive_r` (added after dbcf669) |
+| `claims.ssp_class_preserves_exists.stages`, `claims.ssp_class_preserves_exists.c` | integer >= 1; number > 0 | as `claims.ssp_class.stages`, `claims.ssp_class.c`; the claim is that SOME method of the class keeps every convex property under dt <= c dt_FE (added after dbcf669) |
+| `claims.ssp_class_preserves_exists.families` | list of strings | as `claims.ssp_class.families` (added after dbcf669) |
+| `claims.ssp_class_preserves_exists.conditions` | list of strings | as `claims.ssp_class.conditions` (added after dbcf669) |
+| `claims.godunov_order_barrier.stencil`, `claims.godunov_order_barrier.nu_range` | `[jmin, jmax]`, two integers with jmin <= jmax; range | optional: the offsets j of v_i = sum_j c_j u_{i+j} (any finite stencil when absent) and the nu-range (every nu when absent). The claim is "monotone linear schemes are at most first order"; "they are second order" is this kind negated. A range or class with no member is `MALFORMED` (added after dbcf669) |
+| `claims.conservation_class.stencil` | `[jmin, jmax]`, two integers with jmin <= jmax | optional: the stencil of the numerical flux (any stencil when absent); the claim is conservation of sum_i u_i on periodic grids for every flux in conservation form (added after dbcf669) |
 | `claims.ssp_coefficient.method` | method (1.3) | required |
 | `claims.ssp_coefficient.relation` | string | `=`, `<=`, `>=`, `<`, `>`; default `=` |
 | `claims.ssp_coefficient.value`, `claims.ssp_coefficient.other` | number; method | the right side: a value, or the C of another method. One of them; `other` wins |
@@ -434,6 +445,13 @@ sufficient rows that can verify the claim.
 | `tvd_monotone_class` | `tvd_monotone_class.conditions` | `{"tvd_monotone_class": {"conditions": ["lam >= 0", "a_lo >= 0", "b_hi <= 0", "lam*(a_hi - b_lo) <= 1"]}}` |
 | `tvd_limiter_class` | `tvd_limiter_class.pieces`, `.nu_max`, `.zero_for_nonpositive_r` | `{"tvd_limiter_class": {"nu_max": "1", "zero_for_nonpositive_r": true, "pieces": [{"on": "(0, inf)", "lo": "0", "hi": "2*r/(1 + r)"}]}}` |
 | `ssp_coefficient` | `ssp_coefficient.method`, `.relation`, `.value`, `.other` | `{"ssp_coefficient": {"method": "ssprk33", "relation": ">", "other": "rk4"}}` |
+| `local_max_principle_monotone_class` (added after dbcf669) | `local_max_principle_monotone_class.conditions` | `{"local_max_principle_monotone_class": {"conditions": ["lam >= 0", "a_lo >= 0", "b_hi <= 0", "lam*(a_hi - b_lo) <= 1"]}}` |
+| `tvd_monotone_class_exists` (added after dbcf669) | `tvd_monotone_class_exists.conditions` | `{"tvd_monotone_class_exists": {"conditions": ["lam = 1/2", "a_lo >= 0", "b_hi <= 0", "a_hi <= 1", "b_lo >= -1"]}}` |
+| `local_max_principle_monotone_class_exists` (added after dbcf669) | `local_max_principle_monotone_class_exists.conditions` | `{"local_max_principle_monotone_class_exists": {"conditions": ["lam = 1/2", "a_lo >= 0", "b_hi <= 0", "a_hi <= 1", "b_lo >= -1"]}}` |
+| `tvd_limiter_class_exists` (added after dbcf669) | `tvd_limiter_class_exists.pieces`, `.nu_max`, `.zero_for_nonpositive_r` | `{"tvd_limiter_class_exists": {"nu_max": "1", "pieces": [{"on": "(0, inf)", "lo": "0", "hi": "2"}]}}` |
+| `ssp_class_preserves_exists` (added after dbcf669) | `ssp_class_preserves_exists.stages`, `.c`, `.families`, `.conditions` | `{"ssp_class_preserves_exists": {"stages": 1, "c": "1", "conditions": ["alpha_10 = 1", "beta_10 >= 0"]}}` |
+| `godunov_order_barrier` (added after dbcf669) | `godunov_order_barrier.stencil`, `.nu_range`, both optional | `{"godunov_order_barrier": {"stencil": [-1, 1], "nu_range": ["0", "1"]}}` |
+| `conservation_class` (added after dbcf669) | `conservation_class.stencil`, optional | `{"conservation_class": {}}` |
 <!-- claim-kinds:end -->
 
 A study block (`shock_speed`, `entropy_rarefaction`, `riemann`) runs whenever it is present, named claim or

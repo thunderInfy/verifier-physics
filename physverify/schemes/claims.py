@@ -327,7 +327,7 @@ for _kind, _check, _what in (
 _BARRIER = ("a theorem for the whole class: VERIFIED by the second-moment identity (replayed exactly for the stated "
             "stencil) and the bound dist(nu, Z)^2 > 0 at every non-integer nu (PhysVerify.ClassKinds."
             "godunov_order_barrier_meaning), with an exact LP cross-check at a few nu; no REFUTED of its own: the "
-            "sentence that such schemes are second order is this kind negated; a vacuous range is UNKNOWN")
+            "sentence that such schemes are second order is this kind negated; a vacuous range is MALFORMED")
 CLAIMS["godunov_order_barrier"] = (   # class_theorems.py
     "every monotone linear scheme consistent with linear advection, on the stated stencil, is at most first order "
     "for every non-integer nu in the stated range",

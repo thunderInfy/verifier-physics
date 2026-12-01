@@ -48,9 +48,14 @@ def ticked(cell: str) -> list[str]:
     return re.findall(r"`([^`]+)`", cell)
 
 
-def claims_keys(text: str) -> set[str]:
-    """Every `claims.x.y` the table of keys names."""
-    return set(re.findall(r"`(claims\.[A-Za-z_0-9.]+)`", region(text, "claims-keys")))
+ADDED = "added after dbcf669"
+
+
+def claims_keys(text: str, at_pin: bool = False) -> set[str]:
+    """Every `claims.x.y` the table of keys names. At the pin, the keys of a row marked "added after dbcf669" (the
+    class kinds of the amendment of 2026-12-01) are left out: the pin's code does not have them."""
+    lines = [ln for ln in region(text, "claims-keys").splitlines() if not (at_pin and ADDED in ln)]
+    return set(re.findall(r"`(claims\.[A-Za-z_0-9.]+)`", "\n".join(lines)))
 
 
 def function_table(text: str) -> list[tuple[str, int]]:
@@ -221,19 +226,19 @@ def examine(text: str, at_pin: bool = False) -> dict:
     return {"file": physverify.__file__, "failures": bad, "counts": counts}
 
 
-def unread_keys(text: str, source_dir: Path) -> list[str]:
+def unread_keys(text: str, source_dir: Path, at_pin: bool = False) -> list[str]:
     """The documented keys under `claims`, and the documented top-level fields, that the scheme code under
     `source_dir` never reads: a component that occurs nowhere as a string literal (the test of
-    tests/test_claimkinds.py for the registry's keys)."""
+    tests/test_claimkinds.py for the registry's keys). At the pin, rows marked "added after dbcf669" are not asked."""
     code = "\n".join(p.read_text() for p in sorted(source_dir.glob("*.py")))
     fields = [name for r in rows(region(text, "top-level")) for name in ticked(r[0])]
-    return [key for key in sorted(claims_keys(text)) + fields
+    return [key for key in sorted(claims_keys(text, at_pin)) + fields
             for part in key.removeprefix("claims.").split(".") if f'"{part}"' not in code]
 
 
 if __name__ == "__main__":                               # the subprocess of test_true_of_the_pin
     doc, source = Path(sys.argv[1]).read_text(), Path(sys.argv[2])
-    print(json.dumps({**examine(doc, at_pin=True), "unread": unread_keys(doc, source)}))
+    print(json.dumps({**examine(doc, at_pin=True), "unread": unread_keys(doc, source, at_pin=True)}))
     sys.exit(0)
 
 
