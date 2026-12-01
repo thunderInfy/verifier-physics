@@ -49,7 +49,6 @@ with why `existential_scheme`, as before.
 | B32 | class | conservative_scheme | `maximum_principle` | `class_params.points` in {3}; `property_params.bounds` in {stencil} | `local_max_principle_monotone_class` | - |
 | B33 | class | linear_scheme | `order_of_accuracy` | `class_params.problem` in {linear_advection}; `hypotheses` has premise:monotone; `property_params.order` in {1}; `property_params.bound` in {at_most} | `godunov_order_barrier` | - |
 | B34 | class | linear_scheme | `order_of_accuracy` | `class_params.problem` in {linear_advection}; `hypotheses` has premise:monotone; `property_params.order` an integer >= 2, high or arbitrary; `property_params.bound` in {at_least} | `godunov_order_barrier` | - (negation flipped) |
-| B35 | class | conservative_scheme | `conservation` | `hypotheses` has boundary_condition | `conservation_class` | - |
 | B04 | any | cell_average_scheme | `maximum_principle` | - | `cell_average_max_principle` | - |
 | B05 | any | polynomial_limiter | `order_of_accuracy` | `property_params.bound` in {at_least} | `limiter_accuracy` | - |
 | B06 | any | polynomial_limiter | `maximum_principle` | - | `limiter_bounds` | - |
@@ -79,7 +78,8 @@ with why `existential_scheme`, as before.
 | B30 | instance | any | `shock_speed` | - | `correct_shock_speed` | - |
 | B31 | instance | any | `stated_formula` | `property_params.relation` in {equality}; `class_params.problem` in {scalar_conservation_law, linear_advection} | `stated_identity` | - |
 
-Seven rows are for class statements proper (B01 to B03; B32 to B35, added on 2026-12-01 for the class kinds of v4)
+Six rows are for class statements proper (B01 to B03; B32 to B34, added on 2026-12-01 for the class kinds of v4;
+`conservation_class` has no row, as no tag says the data are periodic)
 and five more take a class or an instance (B04 to B08).
 Everything else in the registry is a kind about one scheme. So most class forms of layer A will come out as
 `class_kind_missing`; that is the gap table, and it is the expected result, not a defect of the lookup.

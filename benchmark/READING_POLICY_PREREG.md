@@ -1623,20 +1623,22 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   `local_max_principle_monotone_class`), B33 (class, `linear_scheme`, `order_of_accuracy`, problem
   `linear_advection`, hypothesis `premise:monotone`, order 1, bound `at_most` -> `godunov_order_barrier`), B34 (the
   same with bound `at_least` and order an integer >= 2, `high` or `arbitrary` -> `godunov_order_barrier` with the
-  negation flipped: "monotone linear schemes are second order" is the barrier negated) and B35 (class,
-  `conservative_scheme`, `conservation`, hypothesis `boundary_condition` -> `conservation_class`), written from the
-  shapes brief, the closed vocabularies of section 4 of the policy and the policy only. **The existential rule.** An
+  negation flipped: "monotone linear schemes are second order" is the barrier negated), written from the shapes
+  brief, the closed vocabularies of section 4 of the policy and the policy only. `conservation_class` gets no row
+  (see the gaps). **The existential rule.** An
   existential claim no longer goes missing before the rows: if it matches B01, B02, B03 or B32 it gets the kind's
   existential form as the registry defines it (positive: the `_exists` kind; negative, "not every member has P":
   the universal kind negated); a positive existential matching B34 is the barrier negated; anything else is
   missing with why `existential_scheme`, as before. Direction `necessary`/`equivalent` is unchanged (missing).
-  **Gaps** (a tag the kind needs that the vocabularies do not have; none is invented): `conservation_class`, periodic
-  data (layer A has only `boundary_condition`, which does not say which boundary; B35 requires that tag and leaves
-  the boundary to the spec writer). Known gap of the registry: no kind for von Neumann stability of a class of
+  **Gaps** (a tag the kind needs that the vocabularies do not have; none is invented): conservation_class has no
+  row: the closed vocabularies have no tag for periodic data (`boundary_condition` does not say which boundary). The
+  kind decides conservation for periodic data, so a row on `boundary_condition` would give a claim with a Dirichlet
+  or inflow boundary a kind that checks a different statement; a class `conservation` claim is missing (`no_row`). Known gap of the registry: no kind for von Neumann stability of a class of
   linear schemes (`von_neumann_linear_class` not provided), so `stability` on a class has no row. **Catch counts on
   v1/v2** (the four readings of the policy's development rounds, `benchmark/policy_dev/readings_a1.json`,
   `readings_a2.json`, `readings_b1.json`, `readings_b2.json`, 271 items each, already scored; counts only, no row
-  changed after they were run): B32, B33, B34 and B35 catch 0 claims in each of the four files, and the existential
+  changed after they were run): B32, B33 and B34 catch 0 claims in each of the four files (and 0 claims in each have
+  the form the dropped row would have caught: class, `conservative_scheme`, `conservation`, `boundary_condition`), and the existential
   rule gives a kind to 0 claims in each; no layer-B entry of these files changes. Class claims still without a kind,
   by why (no_row / existential_scheme / direction): a1 183 / 41 / 16 (240 of 263 class claims), a2 179 / 44 / 19
   (242 of 265), b1 192 / 35 / 17 (244 of 265), b2 188 / 36 / 16 (240 of 262), the same as before the rows.
@@ -1647,10 +1649,11 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   (`CLAIMKINDS_SHA256_AT_PIN`: dbcf669 -> `4061f09215e06ad36f1b464b83c6c017b879323290c76e41bf5cbc8b26934090`); the
   runner's check at a pin (`at_pin`) reads that record. The recorded runs of the re-read of set 3 are not run again
   and their files are not edited (a run started today at dbcf669 would look claims up with today's rows: the
-  runner's lookup is the working tree's), and the layer-B copies of set 3 are not made again (the paper counts them
+  runner's lookup is the working tree's). Recorded results stand as recorded; any fresh run of an earlier set uses
+  the rows at the run's commit and must say so; set 3's 0/151 is the record at its commit. And the layer-B copies of set 3 are not made again (the paper counts them
   with the table at the commit that wrote them). `benchmark/reading_layer_b.py` changes from sha256
   `dee73bdd950dcb626d95277f4fc7d08f99ad75b3b40507bde10e35a42d36ffef` to `benchmark/reading_layer_b.py` (sha256
-  `1fb544740c3839a0f17489eeecaa48f5bc62d8b395fa15c9a85c0c1b6456b920`). `benchmark/run_later.py` changes in two
+  `52ebb6cfff259f2d20139ff9bea90b59c428263413bd6f09a6864f9f2a53cdcf`). `benchmark/run_later.py` changes in two
   places only (`at_pin` reads the per-pin record; the key-file generator skips rows marked `NOT_AT_PIN`), from sha256
   `b44949ef51b7e19535b264a634c77b4dc8dfe53d47a8e9f596fcceeb7c25cc40` to `benchmark/run_later.py` (sha256
   `829884edaf125af5814c2148d53c8c2956d7072ad879f4d8bc8f33291681e7eb`). `physverify/claimkinds.py` stays at the

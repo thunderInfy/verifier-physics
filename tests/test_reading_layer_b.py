@@ -107,7 +107,7 @@ def test_integer_parameters_do_not_match_booleans():
     assert B.lookup(claim)["kind"] == "class_kind_missing"
 
 
-# ---------------------------------------------------------------- the rows for v4 (2026-12-01): B32-B35, existential
+# ---------------------------------------------------------------- the rows for v4 (2026-12-01): B32-B34, existential
 
 def _claim(**changes):
     """A valid layer-A class claim: the TVD class sentence of the policy (mfa_oslo_notes:14) with `changes` set at
@@ -176,11 +176,17 @@ def test_b33_b34_order_barrier_both_directions():
     assert B.lookup(other_problem)["why"] == "no_row"
 
 
-def test_b35_conservation_class():
-    assert _form(B.lookup(_claim(**CONS))) == ("conservation_class", False, "B35", None)
-    # near miss: no boundary tag (the kind is about periodic data; policy has no periodic tag, see the gaps)
-    assert B.lookup(_claim(**{**CONS, "hypotheses": ["premise:consistency"]}))["why"] == "no_row"
-    assert B.lookup(_claim(**{**CONS, "class_family": "linear_scheme"}))["kind"] == "class_kind_missing"
+def test_conservation_of_a_class_is_a_named_gap():
+    """conservation_class decides conservation for periodic data; the closed vocabularies have no tag for periodic
+    data (`boundary_condition` does not say which boundary), so no row gives a class conservation claim that kind:
+    with a Dirichlet or inflow boundary it would check a different statement. The claim is missing, and the gap is
+    named in the docstring."""
+    for hyps in (["boundary_condition"], ["premise:consistency"], ["boundary_condition", "premise:consistency"]):
+        out = B.lookup(_claim(**{**CONS, "hypotheses": hyps}))
+        assert _form(out) == ("class_kind_missing", None, None, "no_row"), (hyps, out)
+    assert not any(row[5] == "conservation_class" for row in B.ROWS)
+    assert "conservation_class" not in {k for forms in B.EXISTENTIAL.values() for f in forms if f for k in f[:1]}
+    assert "conservation_class has no row: the closed vocabularies have no tag for periodic data" in B.__doc__
 
 
 EXISTS = {"scheme": "existential", "cfl": "universal_range", "params": "none", "data": "universal"}

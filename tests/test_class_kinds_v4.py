@@ -349,12 +349,14 @@ def test_shapes_cover_the_new_kinds_in_the_reading_vocabulary():
             assert t in S.HYPOTHESIS_TAGS or (t.startswith("premise:") and t[len("premise:"):] in S.PROPERTIES), t
     text = R.shapes()
     assert "von Neumann" in text and "not built" in text and "ssp_class_preserves is unchanged" in text
-    # the rows for v4 (2026-12-01): every new kind is reached by a row of layer B or by a row's existential form
+    # the rows for v4 (2026-12-01): every new kind but conservation_class is reached by a row of layer B or by a
+    # row's existential form; conservation_class is a named gap (no tag says the data are periodic)
     lb = importlib.util.spec_from_file_location("reading_layer_b_v4", ROOT / "benchmark/reading_layer_b.py")
     B = importlib.util.module_from_spec(lb)
     lb.loader.exec_module(B)
     reached = {row[5] for row in B.ROWS} | {f[0] for forms in B.EXISTENTIAL.values() for f in forms if f}
-    assert NEW_KINDS <= reached
+    assert NEW_KINDS & reached == NEW_KINDS - {"conservation_class"}
+    assert "conservation_class has no row" in B.__doc__
 
 
 # ---------------------------------------------------------------- (6) conservation_class

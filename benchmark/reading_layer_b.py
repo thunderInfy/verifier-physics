@@ -26,9 +26,10 @@ row, is missing with why `existential_scheme`, as before the rule.
 
 Gaps (a kind whose expected shape needs a tag the closed vocabularies of the policy, section 4, do not
 have; no tag is invented, the row uses what exists):
-  - conservation_class: periodic data. The kind is about periodic grids; layer A has only the tag
-    `boundary_condition`, which does not say which boundary. Row B35 requires that tag; whether the
-    boundary is periodic is left to the spec writer.
+  - conservation_class has no row: the closed vocabularies have no tag for periodic data
+    (`boundary_condition` does not say which boundary). The kind decides conservation for periodic
+    data only; a row on `boundary_condition` would give a claim with a Dirichlet or inflow boundary a
+    kind that checks a different statement, so a class `conservation` claim is missing (`no_row`).
 Every other tag the new class kinds expect exists. Two choices of the rows that are not gaps: the order
 barrier rows (B33, B34) require `premise:monotone` (rule 1.2: a behavioural attribute of the subject),
 so a sentence about linear schemes with nonnegative coefficients read as `coefficient_condition`
@@ -46,7 +47,8 @@ What the table does not do, on purpose:
   - kinds no row reaches: `converges_to_riemann_solution` and `hyperbolic` (not statements a
     layer-A form distinguishes), `eno_jump_ratio_at_most` (a `stated_formula` inequality; the
     form does not say which), `exact_order_p` and every kind of the variational, conserved,
-    derivation and theory layers (not about schemes for conservation laws).
+    derivation and theory layers (not about schemes for conservation laws), and `conservation_class`
+    (no tag for periodic data, see the gaps).
 """
 
 from __future__ import annotations
@@ -114,7 +116,8 @@ MONOTONE_LINEAR = {"class_params.problem": ("linear_advection",), "hypotheses": 
 # A row: id, scope ("class", "instance" or "any"), the family (a tuple of tags, or None for any),
 # the property, further conditions as {dotted path: allowed values, or a condition such as Has(...)},
 # the kind, and the kind's parameters that can be copied from the claim as {kind parameter: dotted
-# path}. First match wins. B32-B35 were added on 2026-12-01 for the class kinds of v4.
+# path}. First match wins. B32-B34 were added on 2026-12-01 for the class kinds of v4 (conservation_class has no
+# row: see the gaps in the docstring).
 ROWS = [
     # class statements
     ("B01", "class", ("runge_kutta",), "ssp", {}, "ssp_class_preserves", {"stages": "class_params.stages"}),
@@ -129,8 +132,6 @@ ROWS = [
      "godunov_order_barrier", {}),
     ("B34", "class", ("linear_scheme",), "order_of_accuracy",
      {**MONOTONE_LINEAR, "property_params.order": OrderAtLeast(2), **AT_LEAST}, "godunov_order_barrier", {}),
-    ("B35", "class", ("conservative_scheme",), "conservation", {"hypotheses": Has("boundary_condition")},
-     "conservation_class", {}),
     # statements about a cell-average step, a limiter or a reconstruction (class or instance)
     ("B04", "any", ("cell_average_scheme",), "maximum_principle", {}, "cell_average_max_principle", {}),
     ("B05", "any", ("polynomial_limiter",), "order_of_accuracy", AT_LEAST, "limiter_accuracy", {}),
