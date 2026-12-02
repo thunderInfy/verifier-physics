@@ -1,0 +1,843 @@
+{
+ "digits": [
+  6,
+  10,
+  15
+ ],
+ "entry_format": "[a, b] means a + b*sqrt(2), a and b rationals",
+ "n_items": 1044,
+ "not_applicable": [
+  {
+   "missing": 2,
+   "tableau": "euler",
+   "what": "typo3 mutants, variant (i)",
+   "why": "fewer than 3 eligible decimal entries"
+  },
+  {
+   "missing": 2,
+   "tableau": "euler",
+   "what": "typo8 mutants, variant (i)",
+   "why": "fewer than 3 eligible decimal entries"
+  },
+  {
+   "missing": 2,
+   "tableau": "euler",
+   "what": "typo12 mutants, variant (i)",
+   "why": "fewer than 3 eligible decimal entries"
+  },
+  {
+   "missing": 3,
+   "tableau": "euler",
+   "what": "transpose mutants, variant (i)",
+   "why": "fewer than 3 eligible decimal entries"
+  },
+  {
+   "missing": 2,
+   "tableau": "euler",
+   "what": "scale mutants, variant (i)",
+   "why": "fewer than 3 eligible decimal entries"
+  },
+  {
+   "missing": 3,
+   "tableau": "euler",
+   "what": "typo3 mutants, variant (ii)",
+   "why": "fewer than 3 eligible decimal entries"
+  },
+  {
+   "missing": 3,
+   "tableau": "euler",
+   "what": "typo8 mutants, variant (ii)",
+   "why": "fewer than 3 eligible decimal entries"
+  },
+  {
+   "missing": 3,
+   "tableau": "euler",
+   "what": "typo12 mutants, variant (ii)",
+   "why": "fewer than 3 eligible decimal entries"
+  },
+  {
+   "missing": 3,
+   "tableau": "euler",
+   "what": "transpose mutants, variant (ii)",
+   "why": "fewer than 3 eligible decimal entries"
+  },
+  {
+   "missing": 3,
+   "tableau": "euler",
+   "what": "scale mutants, variant (ii)",
+   "why": "fewer than 3 eligible decimal entries"
+  },
+  {
+   "missing": 2,
+   "tableau": "midpoint",
+   "what": "transpose mutants, variant (i)",
+   "why": "fewer than 3 eligible decimal entries"
+  },
+  {
+   "missing": 1,
+   "tableau": "midpoint",
+   "what": "scale mutants, variant (i)",
+   "why": "fewer than 3 eligible decimal entries"
+  },
+  {
+   "missing": 3,
+   "tableau": "midpoint",
+   "what": "typo3 mutants, variant (ii)",
+   "why": "fewer than 3 eligible decimal entries"
+  },
+  {
+   "missing": 3,
+   "tableau": "midpoint",
+   "what": "typo8 mutants, variant (ii)",
+   "why": "fewer than 3 eligible decimal entries"
+  },
+  {
+   "missing": 3,
+   "tableau": "midpoint",
+   "what": "typo12 mutants, variant (ii)",
+   "why": "fewer than 3 eligible decimal entries"
+  },
+  {
+   "missing": 3,
+   "tableau": "midpoint",
+   "what": "transpose mutants, variant (ii)",
+   "why": "fewer than 3 eligible decimal entries"
+  },
+  {
+   "missing": 3,
+   "tableau": "midpoint",
+   "what": "scale mutants, variant (ii)",
+   "why": "fewer than 3 eligible decimal entries"
+  },
+  {
+   "missing": 1,
+   "tableau": "heun",
+   "what": "transpose mutants, variant (i)",
+   "why": "fewer than 3 eligible decimal entries"
+  },
+  {
+   "missing": 3,
+   "tableau": "heun",
+   "what": "typo3 mutants, variant (ii)",
+   "why": "fewer than 3 eligible decimal entries"
+  },
+  {
+   "missing": 3,
+   "tableau": "heun",
+   "what": "typo8 mutants, variant (ii)",
+   "why": "fewer than 3 eligible decimal entries"
+  },
+  {
+   "missing": 3,
+   "tableau": "heun",
+   "what": "typo12 mutants, variant (ii)",
+   "why": "fewer than 3 eligible decimal entries"
+  },
+  {
+   "missing": 3,
+   "tableau": "heun",
+   "what": "transpose mutants, variant (ii)",
+   "why": "fewer than 3 eligible decimal entries"
+  },
+  {
+   "missing": 3,
+   "tableau": "heun",
+   "what": "scale mutants, variant (ii)",
+   "why": "fewer than 3 eligible decimal entries"
+  },
+  {
+   "missing": 1,
+   "tableau": "ralston3",
+   "what": "transpose mutants, variant (i)",
+   "why": "fewer than 3 eligible decimal entries"
+  },
+  {
+   "missing": 2,
+   "tableau": "ralston3",
+   "what": "transpose mutants, variant (ii)",
+   "why": "fewer than 3 eligible decimal entries"
+  },
+  {
+   "missing": 1,
+   "tableau": "rk4",
+   "what": "transpose mutants, variant (ii)",
+   "why": "fewer than 3 eligible decimal entries"
+  },
+  {
+   "tableau": "gill",
+   "what": "exact item",
+   "why": "irrational entries have no exact text"
+  },
+  {
+   "tableau": "sqrt2rk2",
+   "what": "exact item",
+   "why": "irrational entries have no exact text"
+  }
+ ],
+ "not_defined": {
+  "ssprk54": "SSPRK(5,4) has no closed form we can write exactly; only its Shu-Osher items (as stored, as printed) are in the set"
+ },
+ "operators": [
+  "typo3",
+  "typo8",
+  "typo12",
+  "transpose",
+  "scale"
+ ],
+ "per_operator": 3,
+ "seed": 20261202,
+ "tableaux": {
+  "euler": {
+   "A": [
+    [
+     [
+      "0",
+      "0"
+     ]
+    ]
+   ],
+   "b": [
+    [
+     "1",
+     "0"
+    ]
+   ],
+   "known_order": 1,
+   "ref": "forward Euler",
+   "stages": 1
+  },
+  "gill": {
+   "A": [
+    [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ],
+    [
+     [
+      "1/2",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ],
+    [
+     [
+      "-1/2",
+      "1/2"
+     ],
+     [
+      "1",
+      "-1/2"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ],
+    [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "-1/2"
+     ],
+     [
+      "1",
+      "1/2"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ]
+   ],
+   "b": [
+    [
+     "1/6",
+     "0"
+    ],
+    [
+     "1/3",
+     "-1/6"
+    ],
+    [
+     "1/3",
+     "1/6"
+    ],
+    [
+     "1/6",
+     "0"
+    ]
+   ],
+   "known_order": 4,
+   "ref": "Gill's method (entries in Q(sqrt 2))",
+   "stages": 4
+  },
+  "heun": {
+   "A": [
+    [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ],
+    [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ]
+   ],
+   "b": [
+    [
+     "1/2",
+     "0"
+    ],
+    [
+     "1/2",
+     "0"
+    ]
+   ],
+   "known_order": 2,
+   "ref": "Heun (explicit trapezoid)",
+   "stages": 2
+  },
+  "kutta3": {
+   "A": [
+    [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ],
+    [
+     [
+      "1/2",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ],
+    [
+     [
+      "-1",
+      "0"
+     ],
+     [
+      "2",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ]
+   ],
+   "b": [
+    [
+     "1/6",
+     "0"
+    ],
+    [
+     "2/3",
+     "0"
+    ],
+    [
+     "1/6",
+     "0"
+    ]
+   ],
+   "known_order": 3,
+   "ref": "Kutta's third-order method",
+   "stages": 3
+  },
+  "midpoint": {
+   "A": [
+    [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ],
+    [
+     [
+      "1/2",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ]
+   ],
+   "b": [
+    [
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "0"
+    ]
+   ],
+   "known_order": 2,
+   "ref": "explicit midpoint",
+   "stages": 2
+  },
+  "ralston2": {
+   "A": [
+    [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ],
+    [
+     [
+      "2/3",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ]
+   ],
+   "b": [
+    [
+     "1/4",
+     "0"
+    ],
+    [
+     "3/4",
+     "0"
+    ]
+   ],
+   "known_order": 2,
+   "ref": "Ralston, 2 stages (a21 = 2/3)",
+   "stages": 2
+  },
+  "ralston3": {
+   "A": [
+    [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ],
+    [
+     [
+      "1/2",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ],
+    [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "3/4",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ]
+   ],
+   "b": [
+    [
+     "2/9",
+     "0"
+    ],
+    [
+     "1/3",
+     "0"
+    ],
+    [
+     "4/9",
+     "0"
+    ]
+   ],
+   "known_order": 3,
+   "ref": "Ralston, 3 stages",
+   "stages": 3
+  },
+  "rk38": {
+   "A": [
+    [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ],
+    [
+     [
+      "1/3",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ],
+    [
+     [
+      "-1/3",
+      "0"
+     ],
+     [
+      "1",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ],
+    [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "-1",
+      "0"
+     ],
+     [
+      "1",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ]
+   ],
+   "b": [
+    [
+     "1/8",
+     "0"
+    ],
+    [
+     "3/8",
+     "0"
+    ],
+    [
+     "3/8",
+     "0"
+    ],
+    [
+     "1/8",
+     "0"
+    ]
+   ],
+   "known_order": 4,
+   "ref": "Kutta's 3/8 rule",
+   "stages": 4
+  },
+  "rk4": {
+   "A": [
+    [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ],
+    [
+     [
+      "1/2",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ],
+    [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "1/2",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ],
+    [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "1",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ]
+   ],
+   "b": [
+    [
+     "1/6",
+     "0"
+    ],
+    [
+     "1/3",
+     "0"
+    ],
+    [
+     "1/3",
+     "0"
+    ],
+    [
+     "1/6",
+     "0"
+    ]
+   ],
+   "known_order": 4,
+   "ref": "classical RK4",
+   "stages": 4
+  },
+  "sqrt2rk2": {
+   "A": [
+    [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ],
+    [
+     [
+      "0",
+      "1/2"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ]
+   ],
+   "b": [
+    [
+     "1",
+     "-1/2"
+    ],
+    [
+     "0",
+     "1/2"
+    ]
+   ],
+   "known_order": 2,
+   "ref": "2 stages, a21 = sqrt(2)/2, b = (1 - sqrt(2)/2, sqrt(2)/2)",
+   "stages": 2
+  },
+  "ssprk33": {
+   "A": [
+    [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ],
+    [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ],
+    [
+     [
+      "1/4",
+      "0"
+     ],
+     [
+      "1/4",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ]
+   ],
+   "b": [
+    [
+     "1/6",
+     "0"
+    ],
+    [
+     "1/6",
+     "0"
+    ],
+    [
+     "2/3",
+     "0"
+    ]
+   ],
+   "known_order": 3,
+   "ref": "SSPRK(3,3), Butcher form",
+   "stages": 3
+  }
+ },
+ "typo_places": [
+  3,
+  8,
+  12
+ ]
+}
