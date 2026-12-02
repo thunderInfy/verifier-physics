@@ -3333,6 +3333,8 @@ FAULT_ROWS = (
     # a fault of our own benchmark code, like the row of the differential test above: the class "test harness" is
     # the class of rows on our code and not the checker's, and it is not among the told faults
     ("2026-12-01", "Our scorer, not the checker", "test harness"),
+    # the same scorer checked a frozen pin against the layer-B table of main, not of its pin: our code again
+    ("2026-12-02", "Our scorer, not the checker", "test harness"),
 )
 
 

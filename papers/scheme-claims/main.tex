@@ -2919,7 +2919,10 @@ the later readings at the v4 pin recorded the \R{} and \V{} verdicts of \code{ss
 \code{ssp\_class\_preserves} without the check's detail or witness (no verdict changes; fixed on main after the
 pin, commit \code{344e331}; the set-4 records keep the fault). The judge step it calls blanked the detail, and so
 the witness, of every verdict except \textsf{MALFORMED} and \textsf{INCONSISTENT}, so the fault hit every scheme
-kind; set 4 exposed it only for the two SSP kinds. Reconstruction witnesses are a separate, open gap.\repro{tests/test_paper_numbers.py::test_the_faults_the_paper_counts_are_rows_of_faults_md}
+kind; set 4 exposed it only for the two SSP kinds. Reconstruction witnesses are a separate, open gap. The same
+scorer later checked the frozen pins of sets 3 and 4 against the layer-B rows of main rather than those of their
+pins, so the v4 pin's own check failed once rows were added; it now reads the layer-B copies recorded at each pin
+(no recorded verdict or result changed).\repro{tests/test_paper_numbers.py::test_the_faults_the_paper_counts_are_rows_of_faults_md}
 
 \paragraph{Fault 1: the family and the fixes.} What was checked for ``no reported verdict changes'': of the
 \rn{fault.specs} spec files behind the paper's verdicts, none divides by an identically zero expression
