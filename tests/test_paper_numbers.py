@@ -207,10 +207,19 @@ def test_lean_stores_are_named_explicitly():
     the same code; then lean_measured_key_08664a3c968a.json, a second link, to the code that keeps the normal form
     of schemes/poly.py across calls (and MAX_SIGN_CELLS moved to limits.py): the theorem files are the same, and no
     verdict and no label differs. The nine links above are those of the store before them,
-    lean_measured_key_7c0342b3eb64.json."""
+    lean_measured_key_7c0342b3eb64.json. Since 2026-12-02 the store on main is carried from a real run at d8689dd
+    (the incremental-form kinds and the all-n layer changed the Lean project): lean_measured_key_ef0b8276dd4a.json,
+    in one link at the same code, no theorem re-run and no verdict changed; the stores of 41167ab stay as the
+    record of that run."""
     pn = _paper_numbers()
-    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_08664a3c968a.json"
-    assert pn.FIXED_STORE.name == "lean_measured_fee9d14.json" and pn.MAIN_MEASURED_STORE.name == "lean_measured_41167ab.json"
+    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_ef0b8276dd4a.json"
+    assert pn.FIXED_STORE.name == "lean_measured_fee9d14.json" and pn.MAIN_MEASURED_STORE.name == "lean_measured_d8689dd.json"
+    cur, run_ = (json.loads((PAPER / f"lean_measured_{c}.json").read_text()) for c in ("key_ef0b8276dd4a", "d8689dd"))
+    cc = cur["carried"]
+    assert (cc["from"], cc["measured_store"], cc["theorems_rerun"], len(cc["chain"])) == (
+        "lean_measured_d8689dd.json", "lean_measured_d8689dd.json", 0, 1)
+    assert cc["from_key"] == run_["key"] == cur["key"] and "carried" not in run_
+    assert (cc["claims_changed"], cc["checks_changed"]) == ([], [])
     # since the class kinds of the fourth set's pin (2026-12-01): a real run at 41167ab (a commit of main), and the
     # store on main carried from it in one link at the same code, then in a second; the chain below is that of the
     # store before them
@@ -697,7 +706,7 @@ def test_the_store_on_main_is_carried_to_the_code_at_hand():
     assert pn.MAIN_STORE == ml.carried_path(store["key"]) and pn.MAIN_STORE.name.startswith("lean_measured_key_")
     assert ml.structure_problems(store, pn.MAIN_STORE.name) == []
     c = store["carried"]
-    assert (c["theorems_rerun"], c["measured_store"], c["measured_commit"][:7]) == (0, pn.MAIN_MEASURED_STORE.name, "41167ab")
+    assert (c["theorems_rerun"], c["measured_store"], c["measured_commit"][:7]) == (0, pn.MAIN_MEASURED_STORE.name, "d8689dd")
     assert str(pn.MAIN_MEASURED_STORE.relative_to(ROOT)) in pn.DATA and str(pn.MAIN_STORE.relative_to(ROOT)) not in pn.DATA
     out = _out("lean_current")
     assert "main: commit" not in out and "main: file commit" not in out
@@ -1070,9 +1079,9 @@ def test_lean_status_vocabulary():
     assert (out["main: reconstruction specs"], out["main: reconstruction theorems"]) == ("8", "84")
     assert out["main: reconstruction accepted"] == out["main: reconstruction theorems"]
     assert (out["main: reconstruction order claims labelled"], out["main: reconstruction order claims decided"]) == ("69", "70")
-    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_08664a3c968a.json", "fee9d14")
+    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_ef0b8276dd4a.json", "fee9d14")
     assert "main: file commit" not in out          # named after its key: no commit of a branch is printed
-    assert (out["main: measured commit"], out["main: carried from"]) == ("41167ab", "41167ab")
+    assert (out["main: measured commit"], out["main: carried from"]) == ("d8689dd", "d8689dd")
     assert out["main: theorems re-run since the measured commit"] == "0"
     assert (out["fixed: measured commit"], out["fixed: carried from"]) == ("fee9d14", "not carried")
     assert out["main: machine"] == out["fixed: machine"] == out["b2cafbe: machine"]
@@ -1589,7 +1598,7 @@ def test_trust_size_keys_are_the_total_row_of_trust_md():
     assert row in text.split("\n## Size\n")[1].split("\n## ")[0]
     assert int(out["lines trusted"]) + int(out["lines untrusted"]) == int(out["lines"]) == int(out["lines the document states"])
     assert out["trusted percent"] == out["percent the document states"]
-    assert [pn._value(f"trust.size.{k}", out) for k in ("percent", "trusted", "lines")] == ["71", "10\\,837", "15\\,292"]
+    assert [pn._value(f"trust.size.{k}", out) for k in ("percent", "trusted", "lines")] == ["71", "11\\,404", "15\\,969"]
     body = " ".join(_tex_sources()["main.tex"].split())
     assert ("\\rn{trust.size.percent}\\% of the package (\\rn{trust.size.trusted} of \\rn{trust.size.lines} lines) is "
             "trusted by the count in \\code{docs/TRUST.md}.") in body[:body.index("\\appendix")]
@@ -2110,12 +2119,13 @@ def test_claim_families_and_unstatable_sentences_are_the_records():
     t = _out("claim_families")
     ours = [n for n, k in KINDS.items() if set(k["layers"]) & set(pn.CHECKER_LAYERS)]
     listed = [n for _, names in pn.CLAIM_FAMILIES for n in names]
-    assert sorted(listed) == sorted(ours) and len(set(listed)) == len(listed) == 41
-    assert (t["kinds of the scheme checker and its reconstruction layer"], t["kinds of the other parts of the verifier"]) == ("41", "11")
-    assert len(KINDS) == 41 + 11 and t["listed once each and no other"] == "True"
+    # 41 until 2026-12-02; then the two incremental-form kinds and the four of the all-n layer
+    assert sorted(listed) == sorted(ours) and len(set(listed)) == len(listed) == 47
+    assert (t["kinds of the scheme checker and its reconstruction layer"], t["kinds of the other parts of the verifier"]) == ("47", "11")
+    assert len(KINDS) == 47 + 11 and t["listed once each and no other"] == "True"
     text = (PAPER / "claim_families_table.tex").read_text()
     rows = [line for line in text.splitlines() if line.endswith("\\\\")]
-    assert len(rows) == len(pn.CLAIM_FAMILIES) == 10
+    assert len(rows) == len(pn.CLAIM_FAMILIES) == 11
     for n in listed:
         assert "\\code{" + n.replace("_", "\\_\\allowbreak{}") + "}" in text, n
     git = subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "physverify/claimkinds.py"], cwd=ROOT)
@@ -3465,9 +3475,15 @@ def test_a_lemma_proved_in_lean_is_not_a_verdict():
             "with the certificate's C and D.") in doc
     assert "`tvd_under_cfl` has no registry meaning theorem" in doc
     assert not [k for k, v in KINDS.items() if "harten_tvd" in str(v.get("meaning"))]
-    # since 2026-12-01 the two class kinds also have existential forms ("some member is TVD"); neither is the lemma
-    assert sorted(k for k in KINDS if "tvd" in k) == ["tvd_limiter_class", "tvd_limiter_class_exists",
-                                                     "tvd_monotone_class", "tvd_monotone_class_exists", "tvd_under_cfl"]
+    # since 2026-12-01 the two class kinds also have existential forms ("some member is TVD"); neither is the lemma.
+    # Since 2026-12-02 (READING_POLICY_PREREG.md section 11, after the record of set 3) `tvd_incremental_form` states
+    # the lemma's class, with its own meaning theorem (not `harten_tvd*`), and `tvd_under_cfl_all_n` lifts the
+    # one-step kind to every n. The scored run of set 3 had neither; the paper's paragraph on this example speaks
+    # of the checker of that run and still needs a sentence on the kind added after it (owed by the paper's editor)
+    assert sorted(k for k in KINDS if "tvd" in k) == ["tvd_incremental_form", "tvd_limiter_class",
+                                                     "tvd_limiter_class_exists", "tvd_monotone_class",
+                                                     "tvd_monotone_class_exists", "tvd_under_cfl", "tvd_under_cfl_all_n"]
+    assert KINDS["tvd_incremental_form"]["meaning"] == "tvd_incremental_form_meaning"
     assert all("there exist" in KINDS[k]["quantifier"] for k in KINDS if k.endswith("_class_exists") and "tvd" in k)
     assert (KINDS["tvd_monotone_class"]["meaning"], KINDS["tvd_limiter_class"]["meaning"]) == (
         "tvd_monotone_class_meaning", "tvd_limiter_class_meaning")

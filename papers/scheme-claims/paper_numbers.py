@@ -3008,9 +3008,14 @@ CLAIM_FAMILIES = (
                                              "ssp_class_preserves_exists")),
     ("reconstructions and limiters", ("cell_average_max_principle", "eno_sign_property", "eno_jump_ratio_at_most",
                                       "limiter_keeps_average", "limiter_bounds", "limiter_accuracy")),
+    # added on 2026-12-02 from development data (sets 3 and 4; READING_POLICY_PREREG.md section 11): Harten's lemma
+    # from incremental-form coefficients, and the all-n layer over four one-step kinds (physverify/all_n.py)
+    ("added from development data", ("tvd_incremental_form", "max_principle_incremental_form",
+                                     "positive_under_cfl_all_n", "local_max_principle_under_cfl_all_n",
+                                     "tvd_under_cfl_all_n", "ssp_preserves_all_n")),
 )
 CLAIM_FAMILIES_FILE = HERE / "claim_families_table.tex"
-CHECKER_LAYERS = ("schemes", "reconstruction")
+CHECKER_LAYERS = ("schemes", "reconstruction", "all_n")   # all_n: claims for every time step, over schemes kinds
 # Three sentences of the blind sets, from clean sources, for which reader A1 wrote no reading: (set, item).
 UNSTATABLE = (("outside_v3", "shu_am257_notes:04"), ("outside_v2", "chandrashekar_2013_kep_es:10"),
               ("outside", "zhang_shu_2010_euler_positivity:02"))
