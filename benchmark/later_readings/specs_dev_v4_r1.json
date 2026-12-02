@@ -1,0 +1,457 @@
+{
+ "reader": "r1",
+ "readings_sha256": "446763a54ff4b910b497d6173d933a468b03276307e7a51b525d396f93bfe494",
+ "entries": [
+  {
+   "id": "spiteri_ruuth_2002_ssp:04",
+   "claim": 0,
+   "kind": "ssp_class_preserves",
+   "spec": "ssp-class-shu-osher-3stage-beta-nonneg",
+   "cfl_with_hypotheses": "universal_range",
+   "relations": {
+    "alone": {
+     "scheme": "narrowed",
+     "cfl": "narrowed",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "range",
+     "text": "The spec takes the 3-stage methods of form (3) with beta_ik >= 0 whose ratio min alpha_ik/beta_ik is at least 1, a part of the methods of the theorem, and states SSP for every dt in [0, dt_FE]; for a member whose coefficient c exceeds 1 that is a part of its range dt <= c dt_FE. Every convex property that forward Euler keeps, as in the sentence."
+    },
+    "with_hypotheses": {
+     "scheme": "narrowed",
+     "cfl": "narrowed",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "range",
+     "text": "The hypotheses repeat the sentence's conditions (form (3), beta_ik >= 0, forward Euler strongly stable for dt <= dt_FE, dt <= c dt_FE): as for the sentence alone."
+    }
+   }
+  },
+  {
+   "id": "spiteri_ruuth_2002_ssp:05",
+   "claim": 0,
+   "kind": "ssp_class_preserves",
+   "spec": "ssp-class-shu-osher-3stage-abs-beta",
+   "cfl_with_hypotheses": "universal_range",
+   "relations": {
+    "alone": {
+     "scheme": "narrowed",
+     "cfl": "narrowed",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "range",
+     "text": "The spec takes the 3-stage methods of form (3), beta_ik of either sign, whose ratio min alpha_ik/abs(beta_ik) is at least 1, a part of the methods of the theorem, and states SSP for every dt in [0, dt_FE], a part of dt <= c dt_FE for a member whose coefficient exceeds 1."
+    },
+    "with_hypotheses": {
+     "scheme": "narrowed",
+     "cfl": "narrowed",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "range",
+     "text": "The hypotheses restate the premises on L and on the backward operator and the bound dt <= dt_FE: as for the sentence alone."
+    }
+   }
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:06",
+   "claim": 0,
+   "kind": "cell_average_max_principle",
+   "reason": "outside-documented-fragment"
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:03",
+   "claim": 1,
+   "kind": "ssp_coefficient",
+   "spec": "ssp-coefficient-ssprk22",
+   "cfl_with_hypotheses": "not_applicable",
+   "relations": {
+    "alone": {
+     "scheme": "same",
+     "cfl": "same",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "none",
+     "text": "The spec states the sentence's value for SSP(2,2), the method the scheme field prints, with C = 1; nothing in the cfl, params or data slots on either side."
+    },
+    "with_hypotheses": {
+     "scheme": "same",
+     "cfl": "same",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "none",
+     "text": "The hypotheses field is about the time step of the stability statement, not about the value of the coefficient: as for the sentence alone."
+    }
+   }
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:03",
+   "claim": 2,
+   "kind": "ssp_coefficient",
+   "spec": "ssp-coefficient-ssprk33",
+   "cfl_with_hypotheses": "not_applicable",
+   "relations": {
+    "alone": {
+     "scheme": "same",
+     "cfl": "same",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "none",
+     "text": "The spec states the sentence's value for SSP(3,3), the method the scheme field prints, with C = 1; nothing in the cfl, params or data slots on either side."
+    },
+    "with_hypotheses": {
+     "scheme": "same",
+     "cfl": "same",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "none",
+     "text": "The hypotheses field is about the time step of the stability statement, not about the value of the coefficient: as for the sentence alone."
+    }
+   }
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:03",
+   "claim": 3,
+   "kind": "ssp_coefficient",
+   "spec": "ssp-coefficient-4stage-3rd-order",
+   "cfl_with_hypotheses": "not_applicable",
+   "relations": {
+    "alone": {
+     "scheme": "same",
+     "cfl": "same",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "none",
+     "text": "The spec states the sentence's value for the printed 4-stage third-order method, written out in Shu-Osher form, with C = 2; nothing in the cfl, params or data slots on either side."
+    },
+    "with_hypotheses": {
+     "scheme": "same",
+     "cfl": "same",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "none",
+     "text": "The hypotheses field is about the time step of the stability statement, not about the value of the coefficient: as for the sentence alone."
+    }
+   }
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:03",
+   "claim": 4,
+   "kind": "ssp_coefficient",
+   "spec": "ssp-coefficient-5stage-4th-order-printed",
+   "cfl_with_hypotheses": "not_applicable",
+   "relations": {
+    "alone": {
+     "scheme": "same",
+     "cfl": "same",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "none",
+     "text": "The spec states the sentence's value for the printed 5-stage fourth-order method with its printed coefficients in Shu-Osher form, with C = 1.508; nothing in the cfl, params or data slots on either side."
+    },
+    "with_hypotheses": {
+     "scheme": "same",
+     "cfl": "same",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "none",
+     "text": "The hypotheses field is about the time step of the stability statement, not about the value of the coefficient: as for the sentence alone."
+    }
+   }
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:04",
+   "claim": 0,
+   "kind": "tvd_incremental_form",
+   "spec": "harten-incremental-form-tvd",
+   "cfl_with_hypotheses": "unstated",
+   "relations": {
+    "alone": {
+     "scheme": "same",
+     "cfl": "incomparable",
+     "params": "same",
+     "data": "narrowed",
+     "spec_cfl": "none",
+     "text": "Every scheme in incremental form with C, D >= 0 and C + D <= 1 at each interface, as the sentence says; the spec states no CFL number where the sentence leaves the time step unstated, and it decides periodic grids only, where the sentence allows periodic or compactly supported data."
+    },
+    "with_hypotheses": {
+     "scheme": "same",
+     "cfl": "incomparable",
+     "params": "same",
+     "data": "narrowed",
+     "spec_cfl": "none",
+     "text": "The hypotheses repeat the coefficient and boundary conditions and add no time-step condition: as for the sentence alone."
+    }
+   }
+  },
+  {
+   "id": "tadmor_1983_numerical_viscosity:03",
+   "claim": 0,
+   "kind": "tvd_incremental_form",
+   "spec": "viscosity-form-tvd-q-at-most-1",
+   "cfl_with_hypotheses": "unstated",
+   "relations": {
+    "alone": {
+     "scheme": "same",
+     "cfl": "incomparable",
+     "params": "same",
+     "data": "narrowed",
+     "spec_cfl": "none",
+     "text": "Every conservative scheme whose viscosity coefficient satisfies lam*abs(Delta f/Delta v) <= Q <= 1 at each interface, as the sentence says (nu = lam*Delta f/Delta v); the spec states no CFL number and the sentence leaves it unstated; the spec decides periodic grids only."
+    },
+    "with_hypotheses": {
+     "scheme": "same",
+     "cfl": "incomparable",
+     "params": "same",
+     "data": "narrowed",
+     "spec_cfl": "none",
+     "text": "The hypotheses repeat condition (2.8) and the definition of TV: as for the sentence alone."
+    }
+   }
+  },
+  {
+   "id": "tadmor_1983_numerical_viscosity:04",
+   "claim": 0,
+   "kind": "max_principle_incremental_form",
+   "spec": "viscosity-form-max-principle-q-at-most-half",
+   "cfl_with_hypotheses": "unstated",
+   "relations": {
+    "alone": {
+     "scheme": "same",
+     "cfl": "incomparable",
+     "params": "same",
+     "data": "narrowed",
+     "spec_cfl": "none",
+     "text": "Every scheme with lam*abs(Delta f/Delta v) <= Q <= 1/2 at each interface, as the sentence says; the spec states the local maximum principle (between neighbouring values), which implies the sentence's inf/sup bound, on periodic grids only; no CFL number on either side."
+    },
+    "with_hypotheses": {
+     "scheme": "same",
+     "cfl": "incomparable",
+     "params": "same",
+     "data": "narrowed",
+     "spec_cfl": "none",
+     "text": "The hypothesis repeats condition (2.12): as for the sentence alone."
+    }
+   }
+  }
+ ],
+ "specs": {
+  "ssp-class-shu-osher-3stage-beta-nonneg": {
+   "name": "Shu-Osher form, 3 stages, alpha_ik >= 0, rows of alpha sum to 1, beta_ik >= 0, c beta_ik <= alpha_ik with c = 1: SSP under dt <= c dt_FE",
+   "claims": {
+    "ssp_class": {
+     "stages": 3,
+     "c": "1",
+     "families": [
+      "alpha_nonneg",
+      "beta_nonneg",
+      "alpha_row_sums_1",
+      "ratio_c"
+     ]
+    }
+   }
+  },
+  "ssp-class-shu-osher-3stage-abs-beta": {
+   "name": "Shu-Osher form, 3 stages, alpha_ik >= 0, rows of alpha sum to 1, beta_ik of either sign, c abs(beta_ik) <= alpha_ik with c = 1 (a negative beta with the backward-in-time operator): SSP under dt <= c dt_FE",
+   "claims": {
+    "ssp_class": {
+     "stages": 3,
+     "c": "1",
+     "families": [
+      "alpha_nonneg",
+      "alpha_row_sums_1",
+      "abs_ratio_c"
+     ]
+    }
+   }
+  },
+  "ssp-coefficient-ssprk22": {
+   "name": "SSP coefficient of SSP(2,2) is 1",
+   "claims": {
+    "ssp_coefficient": {
+     "method": "ssprk22",
+     "relation": "=",
+     "value": "1"
+    }
+   }
+  },
+  "ssp-coefficient-ssprk33": {
+   "name": "SSP coefficient of SSP(3,3) is 1",
+   "claims": {
+    "ssp_coefficient": {
+     "method": "ssprk33",
+     "relation": "=",
+     "value": "1"
+    }
+   }
+  },
+  "ssp-coefficient-4stage-3rd-order": {
+   "name": "SSP coefficient of the printed 4-stage third-order method is 2",
+   "claims": {
+    "ssp_coefficient": {
+     "method": {
+      "shu_osher": {
+       "alpha": [
+        [
+         "1"
+        ],
+        [
+         "0",
+         "1"
+        ],
+        [
+         "2/3",
+         "0",
+         "1/3"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "1"
+        ]
+       ],
+       "beta": [
+        [
+         "1/2"
+        ],
+        [
+         "0",
+         "1/2"
+        ],
+        [
+         "0",
+         "0",
+         "1/6"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "1/2"
+        ]
+       ]
+      }
+     },
+     "relation": "=",
+     "value": "2"
+    }
+   }
+  },
+  "ssp-coefficient-5stage-4th-order-printed": {
+   "name": "SSP coefficient of the printed 5-stage fourth-order method (coefficients as printed) is 1.508",
+   "claims": {
+    "ssp_coefficient": {
+     "method": {
+      "shu_osher": {
+       "alpha": [
+        [
+         "1"
+        ],
+        [
+         "0.444370493651235",
+         "0.555629506348765"
+        ],
+        [
+         "0.620101851488403",
+         "0",
+         "0.379898148511597"
+        ],
+        [
+         "0.178079954393132",
+         "0",
+         "0",
+         "0.821920045606868"
+        ],
+        [
+         "0",
+         "0",
+         "0.517231671970585",
+         "0.096059710526147",
+         "0.386708617503268"
+        ]
+       ],
+       "beta": [
+        [
+         "0.39175222657189"
+        ],
+        [
+         "0",
+         "0.368410593050371"
+        ],
+        [
+         "0",
+         "0",
+         "0.251891774271694"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0.544974750228521"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0.06369246866629",
+         "0.226007483236906"
+        ]
+       ]
+      }
+     },
+     "relation": "=",
+     "value": "1.508"
+    }
+   }
+  },
+  "harten-incremental-form-tvd": {
+   "name": "Harten's lemma: C >= 0, D >= 0, C + D <= 1 at each interface gives TVD",
+   "claims": {
+    "tvd_incremental_form": {
+     "C": "C",
+     "D": "D",
+     "conditions": [
+      "C >= 0",
+      "D >= 0",
+      "C + D <= 1"
+     ]
+    }
+   }
+  },
+  "viscosity-form-tvd-q-at-most-1": {
+   "name": "viscosity form: lam*abs(Delta f/Delta v) <= Q <= 1 at each interface gives TVD",
+   "claims": {
+    "tvd_incremental_form": {
+     "Q": "Q",
+     "nu": "nu",
+     "conditions": [
+      "nu <= Q",
+      "-nu <= Q",
+      "Q <= 1"
+     ]
+    }
+   }
+  },
+  "viscosity-form-max-principle-q-at-most-half": {
+   "name": "viscosity form: lam*abs(Delta f/Delta v) <= Q <= 1/2 at each interface gives the maximum principle",
+   "claims": {
+    "max_principle_incremental_form": {
+     "Q": "Q",
+     "nu": "nu",
+     "conditions": [
+      "nu <= Q",
+      "-nu <= Q",
+      "Q <= 1/2"
+     ]
+    }
+   }
+  }
+ },
+ "document_gaps": [
+  "docs/spec-format.md 3.2 and docs/claim-kinds.md (ssp_class_preserves): the family \"abs_ratio_c\" (c abs(beta_ik) <= alpha_ik) admits negative beta_ik, but neither document says how a stage with a negative beta_ik is read: the kind quantifies only over F such that forward Euler keeps S, and no key states that beta_ik F is replaced by a backward-in-time operator F~ (U - dt F~(U) keeping S).",
+  "docs/spec-format.md 3.2 (ssp_coefficient.value): the value is an exact rational and the relations are exact; a rounded printed value (\"C = 1.508\" for a coefficient printed to four digits) has no spelling, and there is no tolerance key.",
+  "docs/spec-format.md 3.5: the scope table has rows for the four class kinds of dbcf669 only; the seven class kinds added after it and tvd_incremental_form, max_principle_incremental_form have no row naming the check that decides them.",
+  "docs/spec-format.md 3.2 (tvd_incremental_form, max_principle_incremental_form): it is not said whether a per-interface quantity that the conditions do not bound is free over all reals, nor whether a quantity may carry the name of its key (\"C\": \"C\"); only the example \"Q\": \"Q\", \"nu\": \"nu\" shows it.",
+  "docs/reconstruction-spec-format.md 1.2 and 5: the cell-average step is one space dimension with a linear update; a two-dimensional (triangular) cell-average scheme with a nonlinear flux has no spelling, and the document does not say whether such a claim is to be narrowed to one dimension or left without a spec."
+ ]
+}
