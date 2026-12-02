@@ -2086,4 +2086,19 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   (development, not a result). **Tests that pin this:** `tests/test_soundness_amendments.py`,
   `tests/test_claimkinds.py` (the registry before and after, both hashes in this line), `tests/test_dev_pin.py`,
   `tests/test_dev_p.py`.
+- 2026-12-02, after the line above, a change of bookkeeping only. **A checker fault, a binary float for a printed
+  decimal** (docs/FAULTS.md, row of 2026-12-02): the scheme checks read a JSON number with a fraction part (`1.508`)
+  as the binary float next to it, so an `=` against it was `REFUTED` even when the exact value equals the printed
+  decimal. `physverify/schemes/__init__.py` changes from sha256
+  `74b2056273f1de72a5bb62ace62e0ba6abc39ef041d35b70a13a9681702ab53e` to sha256
+  `58fa75a2e2d4fb208b8ac2634e161aebc571595d60ab81078abe28a1b631de8b` (`exact_numbers`: every JSON number of `params`
+  and `claims`, not the float studies' `claims.order*` and not `test`, is read as its decimal text, at `load` and
+  `check`); `physverify/schemes/lean_cert.py` from `a91f20ae74c5459f54d52396b5ee4427a93f320e8e0f8f7f24855cf1ab35d41b`
+  to `b4a999ca23fefdbb6718fae5a9436548de1160aaa6915f2701d11b131fad9562` and `physverify/all_n.py` from
+  `7a2d3831694b1c6fd8dcd6b50dab9e3093d696f56c8280a76672867112a223ae` to
+  `8d9d58aa3c9e8083b3a28c6c47e39f5fc993cb4eb0680ac12bf03a8a20b68f91` (the same reading where they take a spec).
+  `physverify/claimkinds.py`, `benchmark/reading_layer_b.py` and `benchmark/run_later.py` do not change. No pinned
+  bundle or repair has a JSON float (every number is a string), and every run of a pin uses the pin's checker
+  commit, so no verdict file, results page or `--rerun` changes; the next pin's checker reads decimals exactly.
+  **Tests that pin this:** `tests/test_exact_decimals.py`.
 <!-- later-readings-followup:end -->

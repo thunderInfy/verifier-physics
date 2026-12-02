@@ -137,3 +137,16 @@ def test_no_pinned_spec_has_a_json_float():
                     seen += 1
                     assert list(_floats(spec)) == [], (rel, name)
     assert seen == 27            # set 3's pin has no spec bundle; set 4: 5 + 2; dev: 3 + 3 + 9 + 5
+
+
+def test_the_section_11_line_records_the_files_before_the_fix():
+    """The line's before-hashes are the files at the parent of the commit that brought in `exact_numbers`."""
+    import hashlib
+    import subprocess
+    text = (ROOT / "benchmark" / "READING_POLICY_PREREG.md").read_text(encoding="utf-8")
+    line = " ".join(text.split("**A checker fault, a binary float for a printed")[1].split("\n- ")[0].split())
+    git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, check=True).stdout
+    fix = git("log", "--format=%H", "-S", "def exact_numbers", "--", "physverify/schemes/__init__.py").split()[-1].decode()
+    for f in ("physverify/schemes/__init__.py", "physverify/schemes/lean_cert.py", "physverify/all_n.py"):
+        old = git("show", f"{fix}^:{f}")
+        assert hashlib.sha256(old).hexdigest() in line, f
