@@ -80,4 +80,4 @@ def test_combine():
 
 
 def test_report_is_the_output():
-    assert (ROOT / "docs" / "d-rule-cost.md").read_text() == _tool().render()
+    assert (LATER / "d-rule-cost.md").read_text() == _tool().render()

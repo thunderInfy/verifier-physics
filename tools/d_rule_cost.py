@@ -1,8 +1,8 @@
 """What rule (d) of the amendment of 2026-12-02 (two pipelines must agree) would have cost on past scored runs.
 DEVELOPMENT, NOT A RESULT: a report on old data, after the fact; nothing here is a preregistered number.
 
-    uv run python tools/d_rule_cost.py            # print docs/d-rule-cost.md
-    uv run python tools/d_rule_cost.py --write    # write docs/d-rule-cost.md
+    uv run python tools/d_rule_cost.py            # print benchmark/later_readings/d-rule-cost.md
+    uv run python tools/d_rule_cost.py --write    # write benchmark/later_readings/d-rule-cost.md
 
 Every run counted here has two readers whose fields were scored by the run's own runner. The per-field outcome of
 each pipeline is taken from the run's verdict file through the run's own scoring code, and reader 1's counts are
@@ -39,7 +39,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BENCH = ROOT / "benchmark"
 LATER = BENCH / "later_readings"
-OUT = ROOT / "docs" / "d-rule-cost.md"
+OUT = LATER / "d-rule-cost.md"
 
 VERIFIED, REFUTED, NOT_PASSED, NONE = "VERIFIED", "REFUTED", "NOT_PASSED", "NONE"
 DEC = (VERIFIED, REFUTED)
