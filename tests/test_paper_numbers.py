@@ -589,6 +589,26 @@ def test_v4_special_cases_and_printed_rounding():
     assert _git("log", "-1", "--format=%s", "344e331").stdout.startswith("run_later: each verdict entry carries")
 
 
+def test_v4_r1_refuted_confirmed_by_second_method():
+    """r1's REFUTED (ssp54 printed coefficient) is confirmed by a second method: WITNESS_v4_r1_ssp54_independent.md
+    computes C as the radius of absolute monotonicity of the Butcher form with Fractions only, no physverify import,
+    and gets R in [1.508180049189775, 1.508180049189832), which contains the pinned enclosure. sec:confirm and
+    app:v4 cite it, say what "independent" means (method and code, not team or model family), and keep the label."""
+    w = (ROOT / "benchmark" / "later_readings" / "WITNESS_v4_r1_ssp54_independent.md").read_text()
+    assert "r_lo ~ 1.508180049189775, r_hi ~ 1.508180049189832" in w
+    assert "pinned enclosure inside [r_lo, r_hi): True" in w
+    assert "import physverify" not in w and "from physverify" not in w
+    assert "The verdict `REFUTED` and the label `printed_rounding` stand as recorded" in w
+    cite = "\\code{WITNESS\\_v4\\_r1\\_ssp54\\_independent.md}"
+    confirm = _section("sec:confirm")
+    assert cite in confirm and "rests on the pinned routine" not in confirm
+    assert "the primary reader's by a second method" in confirm
+    assert "independent here means a different method and code, not a different team or model family." in confirm
+    assert "The class claim's verdict is \\R, with" in confirm and "Its verdict is \\R" not in confirm
+    app = _app_v4()
+    assert cite in app and "the verdict and the label are unchanged, nothing is rescored." in app
+
+
 def test_not_refuted_is_a_passed_necessary_check_or_an_empirical_pass():
     """What NOT_REFUTED means in the judge (physverify/schemes/claims.py), as the paper's list of verdicts says: a
     passed check under a NECESSARY row, exact or empirical, or an empirical pass under another relation; the label

@@ -732,12 +732,14 @@ of the last printed digit, so the preregistered rule labels the row printed roun
 is kept as recorded. An exact checker refuted a true statement read too literally: a misformalization of precision, not a
 checker fault or an error of the source. The second reader's two wrong fields are one claim: its class spec admits
 negative coefficients but drops the sentence's second operator $\tilde L$; the writer marked the data slot
-incomparable, so nothing passes to the sentence. The relation slots stopped a misformalization. Its verdict is
-\R, with an exhibited counterexample checked independently; the counterexample uses a negative coefficient on
+incomparable, so nothing passes to the sentence. The relation slots stopped a misformalization. The class claim's
+verdict is \R, with an exhibited counterexample checked independently; the counterexample uses a negative coefficient on
 the same operator, which the source handles with a downwind operator the spec does not model
 (\code{WITNESS\_v4\_r2\_abs\_ratio.md}). No verdict on the \rn{v4.r1.run} and \rn{v4.r2.run} claims run is known
-wrong: the second reader's \R{} is confirmed independently, the primary reader's rests on the pinned routine's
-exact enclosure of $C$. But the 95\% upper bound on the error rate is about $3/n$, \rn{v4.r1.bound} for the
+wrong: the second reader's \R{} is confirmed independently, and the primary reader's by a second method, $C$ as the
+radius of absolute monotonicity of the Butcher form in exact fractions
+(\code{WITNESS\_v4\_r1\_ssp54\_independent.md}); independent here means a different method and code, not a
+different team or model family. But the 95\% upper bound on the error rate is about $3/n$, \rn{v4.r1.bound} for the
 primary reader; for the second reader, $n$ = \rn{v4.r2.run}: no information. The \V{} verdicts are no evidence of
 soundness.\repro{tests/test_paper_numbers.py::test_v4_special_cases_and_printed_rounding}
 
@@ -2509,7 +2511,10 @@ computed, said how to read it: call the pinned routine on the spec exactly as co
 of the enclosure it returns. That gives $C$ in an interval of width \rn{v4.round.width} about \rn{v4.round.C},
 and $C$ differs from \rn{v4.round.printed} by about \rn{v4.round.diff}, at most \rn{v4.round.bound}, at both ends
 (\code{PRINTED\_ROUNDING\_v4.md}), so the row is labelled, \rn{v4.round.labelled} of \rn{v4.round.rows}; the \R{}
-is kept as recorded.\repro{tests/test_paper_numbers.py::test_v4_special_cases_and_printed_rounding}
+is kept as recorded. A second method, the radius of absolute monotonicity of the Butcher form in exact fractions
+with no code of the checker, gives an interval for $C$ that contains this enclosure
+(\code{WITNESS\_v4\_r1\_ssp54\_independent.md}); the verdict and the label are unchanged, nothing is
+rescored.\repro{tests/test_paper_numbers.py::test_v4_special_cases_and_printed_rounding}
 
 \paragraph{The re-read of outside set 3.} Two fresh readers, each over all sentences of outside set 3, under the
 frozen policy; not out of sample, since the set had been read once and the policy was written with its outcome in
