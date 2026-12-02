@@ -1,0 +1,758 @@
+"""Order of a printed Runge-Kutta tableau, read with box semantics: three verdicts, each certified.
+
+THE QUESTION. A tableau harvested from code is printed to some number of decimal digits; "order p" is then only
+meaningful up to that precision. We read it so (the team's decision of 2026-12-02):
+
+    A printed tableau has order p iff SOME exact tableau within its printed half-ulp box satisfies all order
+    conditions up to p. Every entry is its own box: an entry printed with d digits after the point stands for the
+    closed interval [v - 5*10^-(d+1), v + 5*10^-(d+1)] around its exact decimal value v; an entry written exactly
+    (an integer such as "0", a fraction such as "1/6", a Fraction) is a point.
+
+The printed decimal is read exactly from its text (Fraction("0.4443...") is that decimal, never a binary float);
+a Python float as an entry is refused. Entries on or above the diagonal of A must be (printed as) zero and are
+taken as exact zeros: the kernel decides explicit methods only.
+
+THE CONDITIONS. For order p <= 5 the conditions are one per rooted tree t with |t| <= p (1, 2, 4, 8, 17 of them
+up to p = 1..5, counted in tests/test_rk_box.py): sum_i b_i Phi_i(t) = 1/gamma(t), with Phi_i(leaf) = 1 and
+Phi_i([t1..tk]) = prod_k sum_j a_ij Phi_j(tk), so a leaf child contributes a row sum of A (the autonomous form).
+If c is given, each c_i = sum_j a_ij is a condition too (s more). A Shu-Osher input (alpha, beta) is converted to
+Butcher form exactly: A and b are polynomials in alpha and beta (K_ik = beta_ik + sum_{k<l<i} alpha_il K_lk, as in
+physverify/schemes/ssp.py), the box is over the printed alpha and beta, and sum_k alpha_ik = 1 is a condition for every row.
+Every condition is a polynomial with rational coefficients in the box variables (the decimal entries), expanded.
+
+THE VERDICTS.
+* REFUTED: for some condition g(x) = 0, an interval enclosure of g over the WHOLE box excludes 0. Two enclosures
+  are tried, both exact rational interval arithmetic: the natural extension of the expanded polynomial, then the
+  mean-value form g(m) + sum_v [dg/dx_v](box) * (box_v - m_v) at the printed values m. The box is never shrunk.
+  Certificate: the condition (a tree in bracket notation, "t" a leaf), the box, the enclosure, the form.
+* VERIFIED (decimal input): an existence certificate by Krawczyk's interval Newton test.
+  1. A point inside the box near the order-p manifold. In the scaled variables u = (x - m)/h (h = half-widths)
+     the start is the solution of the linear program min max_i |u_i| subject to the conditions linearized at the
+     printed values, J_u u = -g(m) (the exact simplex of schemes/exactlp.py, data rounded to 64 bits). If that
+     minimum is >= 1 the verdict is UNKNOWN with it as the reason (a linearization: evidence that the box holds no
+     order-p tableau, not a proof; the reason says so). Then Gauss-Newton least-change steps
+     x <- x - h * J_u^T (J_u J_u^T)^{-1} g(x), arithmetic on rationals rounded
+     to 200 significant bits (rounding here is harmless: nothing below rests on this point being a root). If the
+     point leaves the box, the worst coordinate is clamped at |u| = 1 - 2^-10 and the step repeated with the
+     others (an active-set heuristic; at most n - m clamps).
+  2. Free sets: m free entries, m = the number of conditions that involve a box variable (conditions without one
+     are exact numbers and are checked exactly). The first set is the column choice of Gaussian elimination with
+     complete pivoting on J_u at that point; the next ones are the same elimination with one column of the first
+     set forbidden, the last-chosen (weakest) column first; duplicates dropped, at most MAX_FREE_SETS sets. A
+     caller may pass its own list instead (tests use this to force a bad set).
+  3. For a set F: the other box entries are fixed at the point's values (inside their boxes); X = the free
+     entries' sub-box of radius rho_i = min(h_i * 10^-12, room_i / 2) around the point (room_i: distance to the
+     box edge); Y ~ J_F(point)^{-1} (rounded); the Krawczyk image K = x~ - Y g(x~) + (I - Y J_F(X)) (X - x~) in
+     exact interval arithmetic. K strictly inside X proves a unique exact root in X, hence an exact tableau in the
+     box with order p. Certificate: conditions, free set, fixed values, center, sub-box, Y, image.
+* For an all-exact input (the box is a point) every condition is evaluated exactly: VERIFIED "this tableau has
+  order p" or REFUTED with the failing condition.
+* UNKNOWN otherwise, with the reason: nothing excluded and no free set certified (each set's failure is listed),
+  a rank-deficient Jacobian, Newton not converging, too few decimal entries, or a limit of this module.
+A small residual never gives VERIFIED; a failure never falls through to VERIFIED.
+
+THE RE-CHECK. Every REFUTED and VERIFIED certificate is re-checked by physverify/rk_box_recheck.py, which shares no
+code with this module (its own tree generator by grafting, its own parser of the printed entries, nested
+evaluation with interval forward-mode derivatives instead of expanded polynomials). A verdict is printed only after
+that passes; otherwise the verdict is UNKNOWN('certificate failed re-check: ...').
+
+THE PRINTED TEXT is generated by `text` from the verdict, never written by hand:
+  "VERIFIED: some exact tableau within the printed precision has order p (witness box + Krawczyk certificate)"
+  "REFUTED: no tableau within the printed precision has order p (condition <tree> excluded over the box)"
+  "UNKNOWN: <reason>"
+and, for an all-exact input, "VERIFIED: this tableau has order p" / "REFUTED: this tableau does not have order p
+(condition <tree> fails)".
+
+LIMITS (policy limits of this module, not claims about any input; same spirit as physverify/limits.py): order at
+most MAX_ORDER, at most MAX_STAGES stages, MAX_FREE_SETS free sets, and MAX_SECONDS of wall time per verdict, past
+which the verdict is UNKNOWN('limit: ...'). A time limit makes the verdict depend on the machine in principle; the
+4- and 5-stage tableaux of the tests take well under it (timings in tests/test_rk_box.py).
+
+Not decided here: the SSP coefficient over a box (a later step); implicit methods.
+"""
+
+from __future__ import annotations
+
+import re
+import time
+from fractions import Fraction
+
+from .schemes.checks import REFUTED, UNKNOWN, VERIFIED
+
+ONE = Fraction(1)
+MAX_ORDER = 5            # order conditions are generated up to this order
+MAX_STAGES = 8           # stages of a tableau
+MAX_FREE_SETS = 20       # free-set choices tried for the Krawczyk test
+MAX_SECONDS = 120.0      # wall time of one verdict; past it UNKNOWN('limit: ...')
+LP_BITS = 64             # significant bits of the data of the starting-point LP (a heuristic; nothing rests on it)
+MANTISSA_BITS = 200      # significant bits kept by the (harmless) rounding of the Newton point, Y, and the solves
+NEWTON_STEPS = 12        # Gauss-Newton steps per active set
+CLAMP = 1 - Fraction(1, 2 ** 10)   # |u| at which a coordinate that leaves the box is clamped
+SUBBOX = Fraction(1, 10 ** 12)     # radius of the Krawczyk sub-box, relative to the half-width h
+
+DECIMAL = re.compile(r"^\s*[+-]?\d+\.(\d+)\s*$")
+EXACT = re.compile(r"^\s*[+-]?\d+(/\d+)?\s*$")
+
+
+class Unsupported(ValueError):
+    """The input is outside what this module decides (implicit, malformed, a binary float)."""
+
+
+class _Limit(Exception):
+    pass
+
+
+# ---------------------------------------------------------------- entries
+
+def entry(x) -> tuple[Fraction, Fraction]:
+    """(value, half-width) of one printed entry: a decimal with d digits after the point has half-width
+    5*10^-(d+1); an integer, a fraction "a/b", an int or a Fraction is exact (half-width 0)."""
+    if isinstance(x, bool) or isinstance(x, float):
+        raise Unsupported(f"entry {x!r}: a binary float is not a printed decimal; give the entry as text")
+    if isinstance(x, (int, Fraction)):
+        return Fraction(x), Fraction(0)
+    if not isinstance(x, str):
+        raise Unsupported(f"entry {x!r}: expected text, an int or a Fraction")
+    m = DECIMAL.match(x)
+    if m:
+        return Fraction(x.strip()), Fraction(1, 2 * 10 ** len(m[1]))
+    if EXACT.match(x):
+        return Fraction(x.strip()), Fraction(0)
+    raise Unsupported(f"entry {x!r}: expected a decimal d.ddd, an integer or a fraction a/b")
+
+
+# ---------------------------------------------------------------- intervals (exact rational endpoints)
+
+def _imul(a, b):
+    p = (a[0] * b[0], a[0] * b[1], a[1] * b[0], a[1] * b[1])
+    return (min(p), max(p))
+
+
+def _iadd(a, b):
+    return (a[0] + b[0], a[1] + b[1])
+
+
+def _ipow(a, e):
+    if e == 1:
+        return a
+    lo, hi = a[0] ** e, a[1] ** e
+    if e % 2 == 0:
+        if a[0] <= 0 <= a[1]:
+            return (Fraction(0), max(lo, hi))
+        return (min(lo, hi), max(lo, hi))
+    return (lo, hi)
+
+
+def _iscale(c, a):
+    return (c * a[0], c * a[1]) if c >= 0 else (c * a[1], c * a[0])
+
+
+# ---------------------------------------------------------------- polynomials: {monomial: coefficient}
+# a monomial is a tuple of (variable index, exponent) pairs, sorted by index; () is the constant
+
+def _pconst(c):
+    return {(): Fraction(c)} if c else {}
+
+
+def _pvar(i):
+    return {((i, 1),): Fraction(1)}
+
+
+def _padd(P, Q):
+    R = dict(P)
+    for m, c in Q.items():
+        v = R.get(m, 0) + c
+        if v:
+            R[m] = v
+        else:
+            R.pop(m, None)
+    return R
+
+
+def _mmul(m, n):
+    d = dict(m)
+    for i, e in n:
+        d[i] = d.get(i, 0) + e
+    return tuple(sorted(d.items()))
+
+
+def _pmul(P, Q):
+    R: dict = {}
+    for m, c in P.items():
+        for n, d in Q.items():
+            k = _mmul(m, n)
+            v = R.get(k, 0) + c * d
+            if v:
+                R[k] = v
+            else:
+                R.pop(k, None)
+    return R
+
+
+def _pderiv(P, i):
+    R: dict = {}
+    for m, c in P.items():
+        for j, e in m:
+            if j == i:
+                k = tuple((v, f - 1 if v == i else f) for v, f in m if not (v == i and f == 1))
+                R[k] = R.get(k, 0) + c * e
+    return {m: c for m, c in R.items() if c}
+
+
+def _pvars(P):
+    return sorted({i for m in P for i, _ in m})
+
+
+def _peval(P, x):
+    """Exact value at the point x (a list of Fractions)."""
+    s = Fraction(0)
+    for m, c in P.items():
+        t = c
+        for i, e in m:
+            t *= x[i] ** e
+        s += t
+    return s
+
+
+def _pevali(P, X):
+    """Natural interval extension of the expanded polynomial over the box X (a list of intervals)."""
+    lo = hi = Fraction(0)
+    cache: dict = {}
+    for m, c in P.items():
+        t = (c, c)
+        for i, e in m:
+            if (i, e) not in cache:
+                cache[(i, e)] = _ipow(X[i], e)
+            t = _imul(t, cache[(i, e)])
+        lo += t[0]
+        hi += t[1]
+    return (lo, hi)
+
+
+# ---------------------------------------------------------------- rooted trees
+
+def trees(p: int) -> list[tuple[str, int, int]]:
+    """(label, order, gamma) of every rooted tree of order <= p, in order of order then label. A tree is "t"
+    (one node) or "[c1,c2,...]" (a root with those children, labels sorted)."""
+    by_order: dict[int, list[tuple[str, int]]] = {1: [("t", 1)]}
+
+    def multisets(pool, total, start):
+        if total == 0:
+            yield []
+            return
+        for k in range(start, len(pool)):
+            lab, n, g = pool[k]
+            if n <= total:
+                for rest in multisets(pool, total - n, k):
+                    yield [(lab, g)] + rest
+
+    for n in range(2, p + 1):
+        pool = [(lab, k, g) for k in range(1, n) for lab, g in by_order[k]]
+        found = {}
+        for kids in multisets(pool, n - 1, 0):
+            lab = "[" + ",".join(sorted(l for l, _ in kids)) + "]"
+            g = n
+            for _, gk in kids:
+                g *= gk
+            found[lab] = g
+        by_order[n] = sorted(found.items())
+    return [(lab, n, g) for n in range(1, p + 1) for lab, g in by_order.get(n, [])]
+
+
+def _children(label: str) -> list[str]:
+    if label == "t":
+        return []
+    out, depth, cur = [], 0, ""
+    for ch in label[1:-1]:
+        if ch == "," and depth == 0:
+            out.append(cur)
+            cur = ""
+            continue
+        depth += ch == "["
+        depth -= ch == "]"
+        cur += ch
+    out.append(cur)
+    return out
+
+
+# ---------------------------------------------------------------- the problem: variables and conditions
+
+class Problem:
+    """Box variables (name, value, half-width), A and b as polynomials in them, and the conditions g = 0, each
+    (label, g, required) with g = expression - required."""
+
+    def __init__(self, method: dict, p: int):
+        if not isinstance(p, int) or isinstance(p, bool) or not 1 <= p <= MAX_ORDER:
+            raise Unsupported(f"order {p!r}: this module decides orders 1..{MAX_ORDER}")
+        self.p = p
+        self.names: list[str] = []
+        self.center: list[Fraction] = []
+        self.half: list[Fraction] = []
+        self.extra: list[tuple[str, dict, Fraction]] = []
+        if not isinstance(method, dict) or len(method) != 1 or next(iter(method)) not in ("butcher", "shu_osher"):
+            raise Unsupported("method: {'butcher': {'A', 'b'[, 'c']}} or {'shu_osher': {'alpha', 'beta'}}")
+        self.form = next(iter(method))
+        body = method[self.form]
+        if self.form == "butcher":
+            self._butcher(body)
+        else:
+            self._shu_osher(body)
+        self.conditions = self._tree_conditions() + self.extra
+
+    def _poly(self, name, x):
+        v, h = entry(x)
+        if h == 0:
+            return _pconst(v)
+        self.names.append(name)
+        self.center.append(v)
+        self.half.append(h)
+        return _pvar(len(self.names) - 1)
+
+    def _butcher(self, body):
+        A, b, c = body.get("A"), body.get("b"), body.get("c")
+        if not isinstance(b, list) or not isinstance(A, list):
+            raise Unsupported("butcher: A (s rows of s) and b (s entries) are required")
+        s = len(b)
+        if not 1 <= s <= MAX_STAGES:
+            raise Unsupported(f"{s} stages: this module decides 1..{MAX_STAGES}")
+        if len(A) != s or any(not isinstance(r, list) or len(r) != s for r in A):
+            raise Unsupported(f"A must be {s} x {s} for {s} weights b")
+        for i in range(s):
+            for j in range(i, s):
+                v, h = entry(A[i][j])
+                if v != 0:
+                    raise Unsupported(f"A[{i + 1}][{j + 1}] = {A[i][j]}: explicit methods only (zero on and above "
+                                      "the diagonal)")
+        self.s = s
+        self.A = [[self._poly(f"A[{i + 1}][{j + 1}]", A[i][j]) if j < i else {} for j in range(s)] for i in range(s)]
+        self.b = [self._poly(f"b[{i + 1}]", b[i]) for i in range(s)]
+        if c is not None:
+            if not isinstance(c, list) or len(c) != s:
+                raise Unsupported(f"c must have {s} entries")
+            for i in range(s):
+                ci = self._poly(f"c[{i + 1}]", c[i])
+                g = ci
+                for j in range(i):
+                    g = _padd(g, {m: -v for m, v in self.A[i][j].items()})
+                self.extra.append((f"c[{i + 1}] = sum_j A[{i + 1}][j]", g, Fraction(0)))
+
+    def _shu_osher(self, body):
+        al, be = body.get("alpha"), body.get("beta")
+        if not isinstance(al, list) or not isinstance(be, list):
+            raise Unsupported("shu_osher: alpha and beta are required")
+        s = len(al)
+        if not 1 <= s <= MAX_STAGES:
+            raise Unsupported(f"{s} stages: this module decides 1..{MAX_STAGES}")
+        if len(be) != s or any(not isinstance(al[i], list) or not isinstance(be[i], list) or len(al[i]) != i + 1
+                               or len(be[i]) != i + 1 for i in range(s)):
+            raise Unsupported("Shu-Osher arrays: row i (i = 1..s) must list the coefficients of u_0..u_{i-1}")
+        self.s = s
+        alpha = [[self._poly(f"alpha[{i + 1}][{k}]", al[i][k]) for k in range(i + 1)] for i in range(s)]
+        beta = [[self._poly(f"beta[{i + 1}][{k}]", be[i][k]) for k in range(i + 1)] for i in range(s)]
+        for i in range(s):
+            g = _pconst(-1)
+            for k in range(i + 1):
+                g = _padd(g, alpha[i][k])
+            self.extra.append((f"sum_k alpha[{i + 1}][k] = 1", g, Fraction(0)))
+        # K[i][k], i = 0..s (u_i), k = 0..s-1; row i of alpha/beta (0-based i-1) defines u_i
+        K = [[{} for _ in range(s)] for _ in range(s + 1)]
+        for i in range(1, s + 1):
+            for k in range(i):
+                acc = dict(beta[i - 1][k])
+                for l in range(k + 1, i):
+                    acc = _padd(acc, _pmul(alpha[i - 1][l], K[l][k]))
+                K[i][k] = acc
+        self.A = [[K[i][j] for j in range(s)] for i in range(s)]
+        self.b = [K[s][j] for j in range(s)]
+
+    def _tree_conditions(self):
+        s, A = self.s, self.A
+        phi: dict[str, list] = {"t": [_pconst(1)] * s}
+
+        def weights(label):
+            if label not in phi:
+                vec = [_pconst(1)] * s
+                for ch in _children(label):
+                    w = weights(ch)
+                    vec = [_pmul(vec[i], self._row(i, w)) for i in range(s)]
+                phi[label] = vec
+            return phi[label]
+
+        self._rowcache = {}
+        out = []
+        for label, n, gamma in trees(self.p):
+            w = weights(label)
+            g = _pconst(Fraction(-1, gamma))
+            for i in range(s):
+                g = _padd(g, _pmul(self.b[i], w[i]))
+            out.append((label, g, Fraction(1, gamma)))
+        return out
+
+    def _row(self, i, w):
+        key = (i, id(w))
+        if key not in self._rowcache:
+            acc: dict = {}
+            for j in range(i):
+                acc = _padd(acc, _pmul(self.A[i][j], w[j]))
+            self._rowcache[key] = (acc, w)
+        return self._rowcache[key][0]
+
+    def box(self):
+        return [(c - h, c + h) for c, h in zip(self.center, self.half)]
+
+
+# ---------------------------------------------------------------- rounded rational helpers (search only)
+
+def _rnd(x: Fraction, bits: int = MANTISSA_BITS) -> Fraction:
+    if x == 0:
+        return Fraction(0)
+    sh = x.numerator.bit_length() - x.denominator.bit_length() - bits
+    if sh <= 0:
+        q = Fraction(1, 2 ** -sh) if sh < 0 else Fraction(1)
+        return Fraction(round(x / q)) * q
+    q = Fraction(2 ** sh)
+    return Fraction(round(x / q)) * q
+
+
+def _solve(M, rhs):
+    """M y = rhs by Gaussian elimination with partial pivoting, rounded; None if a pivot is zero."""
+    n = len(M)
+    a = [list(M[i]) + [rhs[i]] for i in range(n)]
+    for k in range(n):
+        piv = max(range(k, n), key=lambda r: abs(a[r][k]))
+        if a[piv][k] == 0:
+            return None
+        a[k], a[piv] = a[piv], a[k]
+        for r in range(k + 1, n):
+            f = _rnd(a[r][k] / a[k][k])
+            if f:
+                a[r] = [_rnd(a[r][j] - f * a[k][j]) for j in range(n + 1)]
+    y = [Fraction(0)] * n
+    for k in range(n - 1, -1, -1):
+        y[k] = _rnd((a[k][n] - sum(a[k][j] * y[j] for j in range(k + 1, n))) / a[k][k])
+    return y
+
+
+def _inverse(M):
+    n = len(M)
+    cols = []
+    for j in range(n):
+        y = _solve(M, [Fraction(int(i == j)) for i in range(n)])
+        if y is None:
+            return None
+        cols.append(y)
+    return [[cols[j][i] for j in range(n)] for i in range(n)]
+
+
+# ---------------------------------------------------------------- the search
+
+def _dec(x: Fraction, places: int = 3) -> str:
+    """x rounded to `places` decimals, as text (for reasons only)."""
+    q = round(x * 10 ** places)
+    sign = "-" if q < 0 else ""
+    q = abs(q)
+    return f"{sign}{q // 10 ** places}.{q % 10 ** places:0{places}d}"
+
+
+def _fstr(x: Fraction) -> str:
+    return str(x)
+
+
+def _ivstr(a) -> list[str]:
+    return [str(a[0]), str(a[1])]
+
+
+class _Search:
+    def __init__(self, prob: Problem, deadline: float):
+        self.P = prob
+        self.deadline = deadline
+        self.box = prob.box()
+        self.grad: dict = {}
+
+    def tick(self, what):
+        if time.monotonic() > self.deadline:
+            raise _Limit(f"limit: more than {MAX_SECONDS} s ({what}; physverify/rk_box.py MAX_SECONDS)")
+
+    def dg(self, k, i):
+        if (k, i) not in self.grad:
+            self.grad[(k, i)] = _pderiv(self.P.conditions[k][1], i)
+        return self.grad[(k, i)]
+
+    # REFUTED
+    def refute(self):
+        n = len(self.box)
+        mid = self.P.center
+        for k, (label, g, req) in enumerate(self.P.conditions):
+            self.tick("refutation")
+            enc = _pevali(g, self.box)
+            form = "natural"
+            if enc[0] <= 0 <= enc[1] and n:
+                v = _peval(g, mid)
+                mv = (v, v)
+                for i in _pvars(g):
+                    d = _pevali(self.dg(k, i), self.box)
+                    mv = _iadd(mv, _imul(d, (-self.P.half[i], self.P.half[i])))
+                enc, form = mv, "mean_value"
+            if not enc[0] <= 0 <= enc[1]:
+                return {"condition": label, "required": str(req),
+                        "enclosure": _ivstr((enc[0] + req, enc[1] + req)), "interval_form": form}
+        return None
+
+    # VERIFIED
+    def jac(self, rows, cols, x):
+        return [[_peval(self.dg(k, i), x) for i in cols] for k in rows]
+
+    def lp_start(self, rows):
+        """u minimising max |u_i| subject to the conditions linearized at the printed values (J_u u = -g), by
+        the exact simplex of exactlp.py on data rounded to LP_BITS; (u, t) or (None, None) if the LP fails."""
+        from .schemes.exactlp import minimize
+        P, n, m = self.P, len(self.P.names), len(rows)
+        x = P.center
+        Jx = self.jac(rows, list(range(n)), x)
+        Ju = [[_rnd(Jx[r][i] * P.half[i], LP_BITS) for i in range(n)] for r in range(m)]
+        f = [_rnd(_peval(P.conditions[k][1], x), LP_BITS) for k in rows]
+        # z = (u+ [n], u- [n], t, s [n], s' [n]) >= 0
+        N = 4 * n + 1
+        M, r = [], []
+        for a in range(m):
+            M.append(Ju[a] + [-v for v in Ju[a]] + [Fraction(0)] * (2 * n + 1))
+            r.append(-f[a])
+        for i in range(n):
+            row = [Fraction(0)] * N
+            row[i], row[n + i], row[2 * n], row[2 * n + 1 + i] = ONE, -ONE, -ONE, ONE
+            M.append(row)
+            r.append(Fraction(0))
+            row = [Fraction(0)] * N
+            row[i], row[n + i], row[2 * n], row[3 * n + 1 + i] = -ONE, ONE, -ONE, ONE
+            M.append(row)
+            r.append(Fraction(0))
+        cost = [Fraction(0)] * N
+        cost[2 * n] = Fraction(1)
+        self.tick("LP")
+        sol = minimize(cost, M, r)
+        if sol["status"] != "optimal":
+            return None, None
+        z = sol["z"]
+        return [z[i] - z[n + i] for i in range(n)], sol["value"]
+
+    def newton_point(self, rows):
+        """A point of the box near the order-p conditions, or (None, reason)."""
+        P, n = self.P, len(self.P.names)
+        h = P.half
+        u, t = self.lp_start(rows)
+        if u is None:
+            u = [Fraction(0)] * n
+        elif t >= 1:
+            return None, (f"the conditions linearized at the printed values need max |u| = {_dec(t)} > 1 "
+                          "(u = shift / half-width): no point of the box is found near them (a linearization, "
+                          "not a proof of absence)")
+        clamped: set[int] = set()
+        for _ in range(n - len(rows) + 1):
+            for _step in range(NEWTON_STEPS):
+                self.tick("Newton")
+                x = [P.center[i] + h[i] * u[i] for i in range(n)]
+                f = [_peval(P.conditions[k][1], x) for k in rows]
+                if all(abs(v) < Fraction(1, 2 ** (MANTISSA_BITS - 30)) * (1 + max(h)) for v in f) and _step:
+                    break
+                cols = [i for i in range(n) if i not in clamped]
+                if len(cols) < len(rows):
+                    return None, "fewer unclamped entries than conditions"
+                Jx = self.jac(rows, cols, x)
+                Ju = [[_rnd(Jx[r][c] * h[cols[c]]) for c in range(len(cols))] for r in range(len(rows))]
+                G = [[_rnd(sum(Ju[r][c] * Ju[q][c] for c in range(len(cols)))) for q in range(len(rows))]
+                     for r in range(len(rows))]
+                y = _solve(G, f)
+                if y is None:
+                    return None, "the Jacobian of the conditions is rank-deficient at the printed tableau"
+                for c, i in enumerate(cols):
+                    u[i] = _rnd(u[i] - sum(Ju[r][c] * y[r] for r in range(len(rows))))
+            else:
+                return None, f"Newton did not converge in {NEWTON_STEPS} steps"
+            out = [i for i in range(n) if abs(u[i]) >= CLAMP and i not in clamped]
+            if not out:
+                return [P.center[i] + h[i] * u[i] for i in range(n)], None
+            worst = max(out, key=lambda i: abs(u[i]))
+            u[worst] = CLAMP if u[worst] > 0 else -CLAMP
+            clamped.add(worst)
+        return None, "the least-change point leaves the box"
+
+    def free_sets(self, rows, x):
+        P, n, m = self.P, len(self.P.names), len(rows)
+        Jx = self.jac(rows, list(range(n)), x)
+        Ju = [[_rnd(Jx[r][i] * P.half[i]) for i in range(n)] for r in range(m)]
+
+        def greedy(forbid):
+            a = [list(r) for r in Ju]
+            rows_left, chosen = list(range(m)), []
+            for _ in range(m):
+                best, br, bc = Fraction(0), None, None
+                for r in rows_left:
+                    for c in range(n):
+                        if c not in forbid and c not in chosen and abs(a[r][c]) > best:
+                            best, br, bc = abs(a[r][c]), r, c
+                if br is None:
+                    return None
+                for r in rows_left:
+                    if r != br and a[r][bc]:
+                        f = _rnd(a[r][bc] / a[br][bc])
+                        a[r] = [_rnd(a[r][j] - f * a[br][j]) for j in range(n)]
+                rows_left.remove(br)
+                chosen.append(bc)
+            return chosen
+
+        first = greedy(set())
+        if first is None:
+            return []
+        sets = [sorted(first)]
+        for c in reversed(first):
+            if len(sets) >= MAX_FREE_SETS:
+                break
+            self.tick("free sets")
+            alt = greedy({c})
+            if alt is not None and sorted(alt) not in sets:
+                sets.append(sorted(alt))
+        return sets
+
+    def krawczyk(self, rows, F, x):
+        """The certificate for free set F around the point x, or (None, reason)."""
+        P = self.P
+        m = len(rows)
+        lo_box = self.box
+        for i in range(len(x)):
+            if not lo_box[i][0] <= x[i] <= lo_box[i][1]:
+                return None, f"the point is outside the box in {P.names[i]}"
+        rho = []
+        for i in F:
+            room = min(x[i] - lo_box[i][0], lo_box[i][1] - x[i])
+            r = min(P.half[i] * SUBBOX, room / 2)
+            if r <= 0:
+                return None, f"no room in the box around the point in {P.names[i]}"
+            rho.append(r)
+        Jc = self.jac(rows, F, x)
+        Y = _inverse([[_rnd(v) for v in row] for row in Jc])
+        if Y is None:
+            return None, "the Jacobian on this free set is singular at the point"
+        X = [(x[i] - r, x[i] + r) for i, r in zip(F, rho)]
+        Xfull = [(v, v) for v in x]
+        for i, iv in zip(F, X):
+            Xfull[i] = iv
+        f = [_peval(P.conditions[k][1], x) for k in rows]
+        JX = []
+        for k in rows:
+            self.tick("Krawczyk")
+            JX.append([_pevali(self.dg(k, i), Xfull) for i in F])
+        image = []
+        for a in range(m):
+            yf = sum(Y[a][r] * f[r] for r in range(m))
+            acc = (x[F[a]] - yf, x[F[a]] - yf)
+            for j in range(m):
+                # M_aj = delta_aj - sum_r Y_ar J_rj(X)
+                Maj = (Fraction(int(a == j)), Fraction(int(a == j)))
+                for r in range(m):
+                    Maj = _iadd(Maj, _iscale(-Y[a][r], JX[r][j]))
+                acc = _iadd(acc, _imul(Maj, (-rho[j], rho[j])))
+            image.append(acc)
+        inside = all(X[a][0] < image[a][0] and image[a][1] < X[a][1] for a in range(m))
+        if not inside:
+            return None, "the Krawczyk image is not strictly inside the sub-box"
+        fixed = {P.names[i]: _fstr(x[i]) for i in range(len(x)) if i not in F}
+        return {"conditions": [P.conditions[k][0] for k in rows], "free": [P.names[i] for i in F],
+                "fixed": fixed, "center": {P.names[i]: _fstr(x[i]) for i in F},
+                "subbox": {P.names[i]: _ivstr(iv) for i, iv in zip(F, X)},
+                "Y": [[_fstr(v) for v in row] for row in Y],
+                "image": {P.names[i]: _ivstr(iv) for i, iv in zip(F, image)}}, None
+
+    def verify(self, free_sets=None):
+        P = self.P
+        rows, exact_ok = [], []
+        for k, (label, g, req) in enumerate(P.conditions):
+            if _pvars(g):
+                rows.append(k)
+            elif g:
+                return None, f"condition {label} fails exactly"   # not reached: refute() catches it
+            else:
+                exact_ok.append(label)
+        if not rows:
+            return {"conditions": [], "free": [], "fixed": {P.names[i]: _fstr(P.center[i])
+                                                            for i in range(len(P.names))},
+                    "center": {}, "subbox": {}, "Y": [], "image": {}, "exact": exact_ok}, None
+        if len(P.names) < len(rows):
+            return None, (f"fewer decimal entries ({len(P.names)}) than conditions that involve them ({len(rows)}): "
+                          "no square system to certify")
+        x, why = self.newton_point(rows)
+        if x is None:
+            return None, why
+        if free_sets is None:
+            sets = self.free_sets(rows, x)
+            if not sets:
+                return None, "no free set: the Jacobian at the point has rank below the number of conditions"
+        else:
+            idx = {n: i for i, n in enumerate(P.names)}
+            sets = []
+            for S in free_sets:
+                if len(S) != len(rows) or any(v not in idx for v in S):
+                    raise Unsupported(f"free set {S}: {len(rows)} names of decimal entries {P.names} expected")
+                sets.append(sorted(idx[v] for v in S))
+        fails = []
+        for t, F in enumerate(sets):
+            cert, why = self.krawczyk(rows, F, x)
+            if cert is not None:
+                cert["free_set_tried"] = t + 1
+                cert["free_sets_total"] = len(sets)
+                cert["exact"] = exact_ok
+                return cert, None
+            fails.append(f"set {t + 1} {[P.names[i] for i in F]}: {why}")
+        return None, "Krawczyk failed for all tried free sets (" + "; ".join(fails) + ")"
+
+
+# ---------------------------------------------------------------- the verdict
+
+def text(verdict: str, p: int, *, exact: bool, condition: str | None = None, reason: str | None = None) -> str:
+    """The printed sentence of a verdict, generated from it."""
+    if verdict == VERIFIED:
+        if exact:
+            return f"VERIFIED: this tableau has order {p}"
+        return (f"VERIFIED: some exact tableau within the printed precision has order {p} "
+                "(witness box + Krawczyk certificate)")
+    if verdict == REFUTED:
+        if exact:
+            return f"REFUTED: this tableau does not have order {p} (condition {condition} fails)"
+        return (f"REFUTED: no tableau within the printed precision has order {p} "
+                f"(condition {condition} excluded over the box)")
+    return f"UNKNOWN: {reason}"
+
+
+def order(method: dict, p: int, *, free_sets: list | None = None, seconds: float | None = None) -> dict:
+    """The verdict on "the printed tableau `method` has order p" (box semantics; see the module docstring).
+    Returns {"verdict", "text", "certificate", "reason", "exact", "seconds"}. `free_sets`, if given, replaces
+    the heuristic's list of free sets (each a list of entry names such as "A[2][1]", "b[3]", "alpha[2][0]")."""
+    from . import rk_box_recheck
+    t0 = time.monotonic()
+    limit = MAX_SECONDS if seconds is None else seconds
+    prob = Problem(method, p)
+    exact = not prob.names
+    out = {"exact": exact}
+
+    def done(verdict, cert=None, reason=None, condition=None):
+        if verdict in (VERIFIED, REFUTED):
+            ok, why = rk_box_recheck.recheck(cert)
+            if not ok:
+                verdict, reason, cert = UNKNOWN, f"certificate failed re-check: {why}", cert
+        out.update(verdict=verdict, certificate=cert, reason=reason,
+                   text=text(verdict, p, exact=exact, condition=condition, reason=reason),
+                   seconds=time.monotonic() - t0)
+        return out
+
+    base = {"form": prob.form, "input": method[prob.form], "p": p,
+            "box": {n: _ivstr(iv) for n, iv in zip(prob.names, prob.box())}}
+    search = _Search(prob, t0 + limit)
+    try:
+        ref = search.refute()
+        if ref is not None:
+            return done(REFUTED, {**base, "kind": "refuted", **ref}, condition=ref["condition"])
+        cert, why = search.verify(free_sets)
+    except _Limit as e:
+        return done(UNKNOWN, reason=str(e))
+    if cert is None:
+        return done(UNKNOWN, reason=f"no condition excluded over the box; {why}")
+    return done(VERIFIED, {**base, "kind": "verified", **cert})
