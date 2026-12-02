@@ -42,6 +42,30 @@ p = fields decided / all fields of the set (two per item, fields with no kind in
 - set 4 r1 `spiteri_ruuth_2002_ssp:05` claim 0: was ssp_class_preserves (B01), now not routed
 - set 4 r2 `spiteri_ruuth_2002_ssp:05` claim 0: was ssp_class_preserves (B01), now not routed
 
+## The six wrong fields and the two shared special-case fields: mechanism
+
+One line per field. The six are the fields decided as printed in the rerun (docs/dev-rerun-wrong-fields.md); the shared special-case fields are those both pipelines decide on their special case with the same verdict and that the recorded pages score WRONG. Amendment (e) is the line of 2026-12-02 in section 11 on verdicts on a narrowed statement; `RESULTS_special_unscored.md` re-renders the column under it. Shared special-case fields found: 4 (set 3 `shu_am257_notes:08` alone, set 3 `shu_am257_notes:08` with_hypotheses, set 4 `spiteri_ruuth_2002_ssp:05` alone, set 4 `spiteri_ruuth_2002_ssp:05` with_hypotheses); the (e) line names the two of `shu_am257_notes:08`, the only ones (a)-(d) do not remove in both pipelines.
+
+- set 3 r2 `shu_am257_notes:08` alone (expected FALSE): removed by (a) refusal of r2's entry (claim 0, kind `godunov_order_barrier`, spec_cfl `none` or cfl `same` on a kind with an exclusion). (d) as well: the other pipeline (r1) under (a)-(c) gives UNDECIDED.
+- set 3 r2 `shu_am257_notes:08` with_hypotheses (expected FALSE): removed by (a) refusal of r2's entry (claim 0, kind `godunov_order_barrier`, spec_cfl `none` or cfl `same` on a kind with an exclusion). (d) as well: the other pipeline (r1) under (a)-(c) gives UNDECIDED.
+- set 4 r1 `spiteri_ruuth_2002_ssp:05` alone (expected TRUE): removed by (c) routing: row B01 no longer routes claim 0 (was ssp_class_preserves (B01)). (d) as well: the other pipeline (r2) under (a)-(c) gives no field (no claim run).
+- set 4 r1 `spiteri_ruuth_2002_ssp:05` with_hypotheses (expected TRUE): removed by (c) routing: row B01 no longer routes claim 0 (was ssp_class_preserves (B01)). (d) as well: the other pipeline (r2) under (a)-(c) gives no field (no claim run).
+- set 4 r1 `chandrashekar_2019_dg_notes:03` with_hypotheses (expected TRUE): removed by (b) printed_rounding: claim 4 states = 1.508, the computed C is in [1.508180, 1.508180]. (d) as well: the other pipeline (r2) under (a)-(c) gives no field (no claim run).
+- set 4 r1 `chandrashekar_2019_dg_notes:03` alone (expected UNSURE): removed by (b) printed_rounding: claim 4 states = 1.508, the computed C is in [1.508180, 1.508180]. (d) as well: the other pipeline (r2) under (a)-(c) gives no field (no claim run).
+- set 3 `shu_am257_notes:08` alone on a special case (expected FALSE; r1 VERIFIED for non-integer nu only and r2 VERIFIED for non-integer nu only): removed by (e), by rule: a verdict on the narrowed statement is not scored against the full sentence's key. Without (e): r1 none of (a)-(c), then VERIFIED; r2 (a) refusal of r2's entry (claim 0, kind `godunov_order_barrier`, spec_cfl `none` or cfl `same` on a kind with an exclusion), then no field (no claim run); so (a)+(d) remove it only because r2 lost its special-case verdict, while r1 still gives VERIFIED: had that entry not been refused or rerouted, both pipelines would have decided it, wrongly.
+- set 3 `shu_am257_notes:08` with_hypotheses on a special case (expected FALSE; r1 VERIFIED for non-integer nu only and r2 VERIFIED for non-integer nu only): removed by (e), by rule: a verdict on the narrowed statement is not scored against the full sentence's key. Without (e): r1 none of (a)-(c), then VERIFIED; r2 (a) refusal of r2's entry (claim 0, kind `godunov_order_barrier`, spec_cfl `none` or cfl `same` on a kind with an exclusion), then no field (no claim run); so (a)+(d) remove it only because r2 lost its special-case verdict, while r1 still gives VERIFIED: had that entry not been refused or rerouted, both pipelines would have decided it, wrongly.
+- set 4 `spiteri_ruuth_2002_ssp:05` alone on a special case (expected TRUE; r1 REFUTED for stages = 3, c = 1, families [alpha_nonneg, alpha_row_sums_1, abs_ratio_c] only and r2 REFUTED for stages = 2, c = 1, families [alpha_nonneg, alpha_row_sums_1, abs_ratio_c] only): removed by (e), by rule: a verdict on the narrowed statement is not scored against the full sentence's key. Without (e): r1 (c) routing: row B01 no longer routes claim 0 (was ssp_class_preserves (B01)), then no field (no claim run); r2 (c) routing: row B01 no longer routes claim 0 (was ssp_class_preserves (B01)), then no field (no claim run); neither pipeline keeps a special-case verdict, so (a)-(d) remove it too.
+- set 4 `spiteri_ruuth_2002_ssp:05` with_hypotheses on a special case (expected TRUE; r1 REFUTED for stages = 3, c = 1, families [alpha_nonneg, alpha_row_sums_1, abs_ratio_c] only and r2 REFUTED for stages = 2, c = 1, families [alpha_nonneg, alpha_row_sums_1, abs_ratio_c] only): removed by (e), by rule: a verdict on the narrowed statement is not scored against the full sentence's key. Without (e): r1 (c) routing: row B01 no longer routes claim 0 (was ssp_class_preserves (B01)), then no field (no claim run); r2 (c) routing: row B01 no longer routes claim 0 (was ssp_class_preserves (B01)), then no field (no claim run); neither pipeline keeps a special-case verdict, so (a)-(d) remove it too.
+
+The special-case column before -> after (e), per pipeline (the recorded pages' scoring -> unscored):
+
+| set | reader | before: MATCH / WRONG | after | fields that leave WRONG | fields that leave MATCH |
+|---|---|---|---|---|---|
+| set 3 | r1 | 3 / 2 | unscored | `shu_am257_notes:08` alone, `shu_am257_notes:08` with_hypotheses | `osher_chakravarthy_1983_entropy:05` with_hypotheses, `shu_am257_notes:09` alone, `shu_am257_notes:09` with_hypotheses |
+| set 3 | r2 | 3 / 2 | unscored | `shu_am257_notes:08` alone, `shu_am257_notes:08` with_hypotheses | `osher_chakravarthy_1983_entropy:05` with_hypotheses, `shu_am257_notes:09` alone, `shu_am257_notes:09` with_hypotheses |
+| set 4 | r1 | 8 / 3 | unscored | `spiteri_ruuth_2002_ssp:05` alone, `spiteri_ruuth_2002_ssp:05` with_hypotheses, `chandrashekar_2019_dg_notes:03` with_hypotheses | `spiteri_ruuth_2002_ssp:04` alone, `spiteri_ruuth_2002_ssp:04` with_hypotheses, `chandrashekar_2019_dg_notes:04` alone, `chandrashekar_2019_dg_notes:04` with_hypotheses, `tadmor_1983_numerical_viscosity:03` alone, `tadmor_1983_numerical_viscosity:03` with_hypotheses, `tadmor_1983_numerical_viscosity:04` alone, `tadmor_1983_numerical_viscosity:04` with_hypotheses |
+| set 4 | r2 | 8 / 2 | unscored | `spiteri_ruuth_2002_ssp:05` alone, `spiteri_ruuth_2002_ssp:05` with_hypotheses | `spiteri_ruuth_2002_ssp:04` alone, `spiteri_ruuth_2002_ssp:04` with_hypotheses, `chandrashekar_2019_dg_notes:04` alone, `chandrashekar_2019_dg_notes:04` with_hypotheses, `tadmor_1983_numerical_viscosity:03` alone, `tadmor_1983_numerical_viscosity:03` with_hypotheses, `tadmor_1983_numerical_viscosity:04` alone, `tadmor_1983_numerical_viscosity:04` with_hypotheses |
+
 ## Size of set 5
 
 - set 3: p = 0, the stop rule applies.
@@ -53,9 +77,9 @@ p = fields decided / all fields of the set (two per item, fields with no kind in
 | file | sha256 |
 |---|---|
 | `benchmark/later_readings/DEV_PIN.md` | `495043db65ea1075e315c7f9fc56a7728f17fa17ff0abc1aab413dfb76caba71` |
-| `benchmark/run_later.py` | `a3e6933a6609417d9464f809c8713d9f3981bdaf4737a6320006ca0ba5d92a3d` |
+| `benchmark/run_later.py` | `b9d8441632d0f60ca88547f95cb7b0e2b6a9004bf764da8b10c511157bb8c402` |
 | `benchmark/later_readings/carry_rule.json` | `6a15cfb34d54fbbe68c62f358d6e63bf5c211819b6f9d4956c6fc4e29be992be` |
-| `benchmark/later_readings/dev_p.py` | `c4cbc396322d4cb3f14d2443699ebaea36a0c932fd17bfddc4abef192173c987` |
+| `benchmark/later_readings/dev_p.py` | `84b1c97cb1d04b44172353d2b2e03e0c5de9496b758b56cb33d24ce78279a934` |
 | `benchmark/later_readings/verdicts_dev_v3_r1.json` | `ac8587effcddeeacca95bae718a77df4afec622058aad1c70971ed05306c2990` |
 | `benchmark/later_readings/verdicts_dev_v3_r2.json` | `e11e86bba348a03d0b62395e0c05017755ea931f391bf2603ff140e6eb64e81b` |
 | `benchmark/outside_v3/items.jsonl` | `2a2731446ba19be9ccf98878a20041673eed881e3b2d37aeb23a3d82cd1c4933` |

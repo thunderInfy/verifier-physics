@@ -299,6 +299,15 @@ Section 11, the line of 2026-12-02 after the development rerun. They change what
 (the pages of the runs before the amendments) do not apply them, so those pages and `--rerun` stay as recorded.
 `benchmark/later_readings/dev_p.py --amended` writes `RESULTS_dev_amended.md` for the development pin.
 
+Amendment (e) (section 11, the line of 2026-12-02 on verdicts on a narrowed statement): the column 'on a special
+case' is never scored against the sentence's expected value. For a pin other than those whose pages were rendered
+before (e) (`RECORDED_BEFORE_E`: `V4_PIN.md`, `DEV_PIN.md`), `compute` counts the column per verdict
+(`special_counts`) and `render` prints no scoring row for it; every special-case verdict is printed as
+'<VERDICT> for <domain> only' (`special_labels`), the domain generated from the spec's entry for the kind and the
+kind's `excludes` record when a slot relation is `narrowed` or `incomparable` or the kind has an exclusion. The
+recorded pages render as before, byte for byte; `benchmark/later_readings/special_unscored.py` writes
+`RESULTS_special_unscored.md`, their special-case column under (e).
+
 ## Validation, the one repair round, and what gets no repair
 
 `--validate-specs` checks out the pin, and in the same isolated subprocess as a run it reads every spec of the

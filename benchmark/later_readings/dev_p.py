@@ -237,6 +237,85 @@ def _was(y: dict) -> str:
     return f"{y['was']['alone']} / {y['was']['with_hypotheses']}"
 
 
+def _removed_by(x: dict, r: str, i: str) -> list[str]:
+    """Which of (a)-(c) changes pipeline r's claims of item i, in words generated from the amended rows."""
+    out = []
+    for y in x["per"][r]["excluded"]:
+        if y["id"] == i:
+            out.append(f"(a) refusal of {r}'s entry (claim {y['claim']}, kind `{y['kind']}`, spec_cfl `none` or cfl "
+                       "`same` on a kind with an exclusion)")
+    for y in x["per"][r]["rounding"]:
+        if y["id"] == i:
+            out.append(f"(b) printed_rounding: claim {y['claim']} states = {y['value']}, the computed C is in "
+                       f"[{float(y['lo']):.6f}, {float(y['hi']):.6f}]")
+    for y in x["per"][r]["routing"]:
+        if y["id"] == i:
+            out.append(f"(c) routing: row B01 no longer routes claim {y['claim']} (was {y['from']})")
+    return out
+
+
+def _special_before(root: Path, part: str) -> dict:
+    """{reader: {(id, field): (special verdict, score)}} of the recorded special-case column (decided fields)."""
+    c = L.compute(root, DEV, part)
+    out = {}
+    for r in READERS:
+        sc = c["readers"][r]["special"]["scores"]
+        out[r] = {(f["id"], f["field"]): (f["special"], sc[f["id"], f["field"]])
+                  for f in c["readers"][r]["v"]["fields"] if f["special"] in DECIDED}
+    return out
+
+
+def mechanism(root: Path, nums: dict) -> list[str]:
+    """The section on the six decided fields and the two special-case fields both pipelines decide wrongly:
+    which amendment removes each, and the special-case column before and after amendment (e)."""
+    before = {part: _special_before(root, part) for part in PARTS}
+    shared = [(part, k) for part in PARTS for k, (s, sc) in before[part]["r1"].items()
+              if sc == "WRONG" and before[part]["r2"].get(k) == (s, sc)]
+    lines = ["", "## The six wrong fields and the two shared special-case fields: mechanism", "",
+             "One line per field. The six are the fields decided as printed in the rerun "
+             "(docs/dev-rerun-wrong-fields.md); the shared special-case fields are those both pipelines decide on "
+             "their special case with the same verdict and that the recorded pages score WRONG. Amendment (e) is the "
+             "line of 2026-12-02 in section 11 on verdicts on a narrowed statement; "
+             "`RESULTS_special_unscored.md` re-renders the column under it. Shared special-case fields found: "
+             f"{len(shared)} (" + ", ".join(f"set {p[1]} `{i}` {f}" for p, (i, f) in shared) + "); the (e) line "
+             "names the two of `shu_am257_notes:08`, the only ones (a)-(d) do not remove in both pipelines.", ""]
+    for part, r, i, f in SIX:
+        x, other = nums[part], "r2" if r == "r1" else "r1"
+        how = _removed_by(x, r, i) or ["none of (a)-(c)"]
+        lines.append(f"- set {part[1]} {r} `{i}` {f} (expected {x['expected'][i][f]}): removed by "
+                     + "; ".join(how) + f". (d) as well: the other pipeline ({other}) under (a)-(c) gives "
+                     f"{_status(x['per'][other]['fields'].get((i, f)))}.")
+    for part, (i, f) in shared:
+        x = nums[part]
+        lab = {r: L.special_labels(root, L.load_pin(DEV, part), r, json.loads(
+            (root / L.load_pin(DEV, part)["verdicts"][r]).read_text()))["fields"][i, f] for r in READERS}
+        how = {r: _removed_by(x, r, i) for r in READERS}
+        now = {r: _status(x["per"][r]["special"].get((i, f))) for r in READERS}
+        kept = [r for r in READERS if now[r] in DECIDED]
+        lines.append(
+            f"- set {part[1]} `{i}` {f} on a special case (expected {x['expected'][i][f]}; "
+            + " and ".join(f"{r} {lab[r]}" for r in READERS) + "): removed by (e), by rule: a verdict on the "
+            "narrowed statement is not scored against the full sentence's key. Without (e): "
+            + "; ".join(f"{r} " + ("; ".join(how[r]) if how[r] else "none of (a)-(c)") + f", then {now[r]}"
+                        for r in READERS)
+            + (f"; so (a)+(d) remove it only because {', '.join(r for r in READERS if r not in kept)} lost its "
+               f"special-case verdict, while {', '.join(kept)} still gives {now[kept[0]]}: had that entry not been "
+               "refused or rerouted, both pipelines would have decided it, wrongly."
+               if kept else "; neither pipeline keeps a special-case verdict, so (a)-(d) remove it too."))
+    lines += ["", "The special-case column before -> after (e), per pipeline (the recorded pages' scoring -> "
+              "unscored):", "",
+              "| set | reader | before: MATCH / WRONG | after | fields that leave WRONG | fields that leave MATCH |",
+              "|---|---|---|---|---|---|"]
+    for part in PARTS:
+        for r in READERS:
+            b = before[part][r]
+            w = [f"`{i}` {f}" for (i, f), (_, sc) in b.items() if sc == "WRONG"]
+            m = [f"`{i}` {f}" for (i, f), (_, sc) in b.items() if sc == "MATCH"]
+            lines.append(f"| set {part[1]} | {r} | {len(m)} / {len(w)} | unscored | {', '.join(w) or 'none'} | "
+                         f"{', '.join(m) or 'none'} |")
+    return lines
+
+
 def amended_page(root: Path = ROOT) -> str:
     """RESULTS_dev_amended.md, from the tree. The page records no commit of its own: a branch is rebased before it
     is merged, so the commit a page was generated at is in no clone but the one it was made in. Its inputs are
@@ -297,8 +376,9 @@ def amended_page(root: Path = ROOT) -> str:
     rt = [(part, r, y) for part in PARTS for r in READERS for y in nums[part]["per"][r]["routing"]]
     lines += [f"- set {part[1]} {r} `{y['id']}` claim {y['claim']}: was {y['from']}, now not routed"
               for part, r, y in rt] or ["- none."]
+    lines += mechanism(root, nums)
     lines += ["", "## Size of set 5", ""]
-    sizes = {part: size(nums[part]["decided"], nums[part]["all"]) for part in PARTS}
+    sizes ={part: size(nums[part]["decided"], nums[part]["all"]) for part in PARTS}
     lines += [f"- set {part[1]}: " + ("p = 0, the stop rule applies." if n is None else f"n = {n}.")
               for part, n in sizes.items()]
     lines.append("- Stop rule applies: set 5 is not run as confirmatory." if None in sizes.values() else
