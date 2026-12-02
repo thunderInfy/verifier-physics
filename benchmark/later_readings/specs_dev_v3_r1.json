@@ -1,0 +1,49 @@
+{"reader": "r1",
+ "readings_sha256": "7da35f8874030af6b70a188c8bd61588487e6c80b847e1ec65aab3446d416957",
+ "entries": [
+  {"id": "osher_chakravarthy_1983_entropy:05", "claim": 0, "kind": "max_principle_incremental_form",
+   "spec": "incremental-semidiscrete-euler-step-max-principle",
+   "cfl_with_hypotheses": "not_applicable",
+   "notes": ["cfl_chosen_by_writer"],
+   "relations": {
+    "alone": {"scheme": "same", "cfl": "incomparable", "params": "same", "data": "narrowed", "spec_cfl": "range",
+              "text": "The spec takes every scheme of the incremental form with C, D >= 0 (bounded by a common Lipschitz bound K), as the sentence does, but states the local maximum principle for one forward-Euler step dt*(C, D) of the semi-discrete form with every dt in (0, 1/(2K)], a step bound the semi-discrete sentence does not have; the data are every periodic state, a part of the sentence's arbitrary initial data."},
+    "with_hypotheses": {"scheme": "same", "cfl": "incomparable", "params": "same", "data": "narrowed", "spec_cfl": "range",
+                        "text": "The hypotheses field repeats the class (type (2.8), C, D >= 0, Lipschitz) and adds no time-step condition, so the relation is as for the sentence alone: same class, a writer's step range against a semi-discrete statement, periodic data."}}},
+  {"id": "shu_am257_notes:08", "claim": 0, "kind": "godunov_order_barrier",
+   "spec": "godunov-barrier-any-stencil",
+   "cfl_with_hypotheses": "not_applicable",
+   "relations": {
+    "alone": {"scheme": "same", "cfl": "incomparable", "params": "same", "data": "same", "spec_cfl": "range",
+              "text": "The spec states the barrier for every linear scheme on any finite stencil with c_j >= 0 consistent with u_t + a u_x = 0, the sentence's class; it quantifies over every non-integer CFL number, where the reader recorded nothing in the cfl slot."},
+    "with_hypotheses": {"scheme": "same", "cfl": "incomparable", "params": "same", "data": "same", "spec_cfl": "range",
+                        "text": "The hypothesis (linear scheme with c_l >= 0) is the sentence's own class and states no CFL condition: as for the sentence alone."}}},
+  {"id": "shu_am257_notes:09", "claim": 0, "kind": "tvd_incremental_form",
+   "spec": "harten-lemma-incremental-form",
+   "cfl_with_hypotheses": "universal_range",
+   "relations": {
+    "alone": {"scheme": "same", "cfl": "same", "params": "same", "data": "narrowed", "spec_cfl": "range",
+              "text": "The spec writes the printed update with C_{j+1/2} = lam*c, D_{j+1/2} = lam*d and the printed conditions c, d >= 0, 1 - lam*(c + d) >= 0 at each interface, lam > 0 shared: the sentence's class and its bound on the time step; TVD is stated for every periodic state, a part of the sentence's arbitrary data."},
+    "with_hypotheses": {"scheme": "same", "cfl": "same", "params": "same", "data": "narrowed", "spec_cfl": "range",
+                        "text": "The hypotheses field repeats the conditions of the statement for all j, so the relation is as for the sentence alone."}}}],
+ "specs": {
+  "incremental-semidiscrete-euler-step-max-principle": {
+   "name": "Osher-Chakravarthy (2.8): du_j/dt = C_{j+1/2} Delta_+ u_j - D_{j-1/2} Delta_- u_j, C, D >= 0 with a common bound K; one forward-Euler step dt <= 1/(2K)",
+   "claims": {"max_principle_incremental_form": {
+     "C": "dt*c", "D": "dt*d",
+     "conditions": ["c >= 0", "d >= 0", "c <= K", "d <= K", "dt > 0", "2*dt*K <= 1"],
+     "global": ["dt", "K"]}}},
+  "godunov-barrier-any-stencil": {
+   "name": "Godunov: a monotone linear scheme for u_t + u_x = 0 on any finite stencil is at most first order",
+   "claims": {"godunov_order_barrier": {}}},
+  "harten-lemma-incremental-form": {
+   "name": "Harten's lemma: u_j^{n+1} = u_j + lam*(C_{j+1/2} Delta_+ u_j - D_{j-1/2} Delta_- u_j), C, D >= 0, 1 - lam*(C + D) >= 0",
+   "claims": {"tvd_incremental_form": {
+     "C": "lam*c", "D": "lam*d",
+     "conditions": ["c >= 0", "d >= 0", "lam > 0", "1 - lam*(c + d) >= 0"],
+     "global": ["lam"]}}}},
+ "document_gaps": [
+  "spec-format.md: tvd_incremental_form and max_principle_incremental_form (added 2026-12-02) and the seven later class kinds have no tagged example block; section 6 says the class claims have only the block of 1.4, which covers four other class kinds.",
+  "spec-format.md 3.2: the relations allowed in tvd_incremental_form.conditions and max_principle_incremental_form.conditions are not listed ('lhs REL rhs' without the set of REL, which is given only for ssp_class.conditions), and it is not said which names may be used as quantities (whether lam is reserved there, as it is in tvd_monotone_class.conditions, or one more quantity).",
+  "spec-format.md / claim-kinds.md: the incremental-form kinds state a property of one fully discrete step; the documents are silent on how a semi-discrete incremental form du_j/dt = C Delta_+ u_j - D Delta_- u_j (and a global maximum principle for all t > 0) is to be written, though section 5 says only that the time stepping is one forward-Euler-type step.",
+  "claim-kinds.md: godunov_order_barrier excludes integer nu, and spec-format.md 3.1 does not say whether the absent nu_range of this kind counts as a CFL range (every nu) or as no CFL statement."]}
