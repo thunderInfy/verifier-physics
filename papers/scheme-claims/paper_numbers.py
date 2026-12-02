@@ -745,6 +745,23 @@ def _tally():
     return _load_module(ROOT / "benchmark" / "tally.py", "pn_tally")
 
 
+_SPECIAL_CACHE: dict = {}
+
+
+def _special_unscored_outside() -> dict:
+    """Amendment (e) for the outside rounds (benchmark/outside_special_unscored.py, which writes the companion page
+    OUTSIDE_SPECIAL_UNSCORED.md): per rule-off row of benchmark/tally.py, keyed (bench, split, pin, expected, set),
+    the scored fields decided on a special case counted by verdict (a Counter) and the generated label of every
+    field a decisive reading covers. No checker runs."""
+    from collections import Counter
+    if "rows" not in _SPECIAL_CACHE:
+        O = _load_module(ROOT / "benchmark" / "outside_special_unscored.py", "pn_outside_special_unscored")
+        _SPECIAL_CACHE["rows"] = {e["key"]: {"scored": Counter(x[3] for x in e["scored"]),
+                                             "labels": {(x[0], x[1]): x[4] for x in e["all"]}}
+                                  for e in O.compute()}
+    return _SPECIAL_CACHE["rows"]
+
+
 def outside_dev() -> dict:
     """The dev half of the outside benchmark (benchmark/outside/run_dev.py summary), scored by benchmark/tally.py
     from the verdicts stored in dev_readings.json (tests/test_outside_dev.py checks that they are the checker's
@@ -1756,7 +1773,11 @@ def _funnel_rows() -> list:
         assert recorded in (0, len(rs))
         how = ("nothing decided" if c["decided_readings"] == 0 else "recorded" if recorded else
                "marked afterwards" if annotated else "not recorded")
-        more = {"fields with a reading": f["fields with a reading"], "spec error fields": c["spec_error"],
+        # amendment (e): the column on a special case by verdict, not by MATCH / WRONG (the same fields)
+        by = _special_unscored_outside()[tuple(special[k] for k in ("bench", "split", "pin", "expected", "set"))]["scored"]
+        assert sum(by.values()) == c["decided_fields"] and set(by) <= {"VERIFIED", "REFUTED"}, by
+        more = {"VERIFIED fields": by["VERIFIED"], "REFUTED fields": by["REFUTED"],
+                "fields with a reading": f["fields with a reading"], "spec error fields": c["spec_error"],
                 "decided readings": c["decided_readings"], "REFUTED readings": special["verdicts"].get("REFUTED", 0),
                 "VERIFIED readings": special["verdicts"].get("VERIFIED", 0),
                 "quantifier": how, "as printed": None if how == "not recorded" else p["decided_fields"]}
@@ -1778,7 +1799,8 @@ def _funnel_rows() -> list:
 
 def funnel() -> dict:
     """The funnel figure (funnel_figure.tex): per benchmark row, sentences -> stated, then in fields: with a
-    reading, decided on a special case, of these matching and wrong, and decided as printed (or not determined,
+    reading, decided on a special case, of these VERIFIED and REFUTED (not scored since amendment (e); before it
+    the scorers' MATCH and WRONG, which the rows still carry at index 5 and 6), and decided as printed (or not determined,
     where no quantifier is on record for the fields decided on a special case); from benchmark/tally.py and the
     readings files."""
     out = {}
@@ -1787,7 +1809,8 @@ def funnel() -> dict:
         printed = "not determined" if m["as printed"] is None else str(m["as printed"])
         out[f"{r[0]} ({r[1]})"] = (f"{r[2]} sentences -> {r[3]} stated; fields with a reading {m['fields with a reading']}"
                                    f" (spec error {m['spec error fields']}); fields decided on a special case {r[4]}, of "
-                                   f"these {r[5]} match and {r[6]} wrong; fields decided as printed {printed} "
+                                   f"these {m['VERIFIED fields']} VERIFIED and {m['REFUTED fields']} REFUTED (not "
+                                   f"scored, amendment (e)); fields decided as printed {printed} "
                                    f"(quantifier: {m['quantifier']})")
     return out
 
@@ -1859,7 +1882,8 @@ def funnel_steps() -> dict:
 
 def _funnel_tex(rows: list | None = None) -> str:
     """A TikZ picture: one row per benchmark and six boxes: sentences, stated, fields with a reading, fields
-    decided on a special case, of these the fields that match, and fields decided as printed ("n.d.", not
+    decided on a special case, of these the fields VERIFIED (the REFUTED ones beside it: by verdict, not scored,
+    amendment (e) of 2026-12-02), and fields decided as printed ("n.d.", not
     determined, where no quantifier is on record). Under each count a bar shows it as a share of what it could be:
     the sentences for the first two, two fields per sentence for the others. The unit changes after the second
     box, so each part carries its unit as a label, a dashed line separates them and no arrow crosses it; a second
@@ -1870,10 +1894,10 @@ def _funnel_tex(rows: list | None = None) -> str:
     out = ["% generated from the outside benchmarks' results by `paper_numbers.py --write-table`; do not edit",
            "\\begin{tikzpicture}[x=1cm,y=1cm,font=\\small]"]
     heads = ("sentences", "stated", "with a\\\\[-2pt]reading", "decided on a\\\\[-2pt]special case",
-             "of these,\\\\[-2pt]matching", "decided\\\\[-2pt]as printed")
+             "of these,\\\\[-2pt]\\V", "decided\\\\[-2pt]as printed")
     for x, t in zip(X, heads):
         out.append(f"\\node[font=\\scriptsize\\bfseries,align=center,anchor=south] at ({x},0.38) {{{t}}};")
-    out.append(f"\\node[font=\\scriptsize\\bfseries,anchor=south] at ({XW + 0.12:.2f},0.38) {{wrong}};")
+    out.append(f"\\node[font=\\scriptsize\\bfseries,anchor=south] at ({XW + 0.12:.2f},0.38) {{\\R}};")
     # the unit changes between the second and the third column: a label over each part and a line between them
     mid, last, bottom = (X[1] + X[2]) / 2, (XW + 0.6 + X[5] - W / 2) / 2, -1.05 * (len(rows) - 1) - 0.45
     for a, b, unit in ((X[0] - W / 2, X[1] + W / 2, "counted in sentences"),
@@ -1882,11 +1906,12 @@ def _funnel_tex(rows: list | None = None) -> str:
         out.append(f"\\node[font=\\footnotesize\\itshape] at ({(a + b) / 2:.3f},1.47) {{{unit}}};")
     out.append(f"\\draw[dashed,black!50] ({mid:.3f},1.65) -- ({mid:.3f},{bottom:.3f});")
     out.append(f"\\draw[dashed,black!50] ({last:.3f},1.15) -- ({last:.3f},{bottom:.3f});")
-    for k, (label, note, items, stated, special, match, wrong, _, more) in enumerate(rows):
+    for k, (label, note, items, stated, special, _, _, _, more) in enumerate(rows):
+        verified, refuted = more["VERIFIED fields"], more["REFUTED fields"]      # by verdict, not scored (amendment (e))
         y = -1.05 * k
         out.append(f"\\node[anchor=east,align=right,font=\\footnotesize] at ({X[0] - W / 2 - 0.1:.2f},{y:.2f}) "
                    f"{{{label}\\\\[-1pt]{{\\itshape {note}}}}};")
-        counts = (items, stated, more["fields with a reading"], special, match, more["as printed"])
+        counts = (items, stated, more["fields with a reading"], special, verified, more["as printed"])
         for i, (x, n, den) in enumerate(zip(X, counts, (items, items) + (2 * items,) * 4)):
             out.append(f"\\node[font=\\bfseries] at ({x},{y + 0.12:.2f}) {{{'n.d.' if n is None else n}}};")
             out.append(f"\\draw[black!25,fill=black!8] ({x - W / 2:.3f},{y - 0.28:.3f}) rectangle "
@@ -1897,7 +1922,7 @@ def _funnel_tex(rows: list | None = None) -> str:
             if i in (1, 3, 4):                    # no arrow across a dashed line
                 out.append(f"\\draw[->,black!50] ({X[i - 1] + W / 2 + 0.1:.3f},{y + 0.12:.3f}) -- "
                            f"({x - W / 2 - 0.1:.3f},{y + 0.12:.3f});")
-        out.append(f"\\node[anchor=west] at ({XW},{y + 0.12:.2f}) {{{wrong}}};")
+        out.append(f"\\node[anchor=west] at ({XW},{y + 0.12:.2f}) {{{refuted}}};")
     return "\n".join(out + ["\\end{tikzpicture}"]) + "\n"
 
 
@@ -2937,16 +2962,19 @@ def _units_table_tex(t: dict | None = None) -> str:
          f"{VT[g('reading 2: named verdicts').split(', ')[1]]} at critical order 2", g("named claims")),
         ("the verdict of each reading", f"the conjunction of its named claims: reading 1 {V('reading 1: verdict')}, "
          f"reading 2 {V('reading 2: verdict')}; each is a verdict on a special case", g("readings")),
-        ("the score of each field", f"alone: {V('reading 2: verdict')} against {g('expected alone')}, "
-         f"{score[g('alone: frozen score')]}. With the hypotheses: {score[g('with_hypotheses: frozen score')]}, "
-         f"whatever the verdict", f"{decided} decided, {g('fields matched on a special case')} match"),
+        # amendment (e) of 2026-12-02: a verdict on a special case is not scored against the sentence's value; the
+        # frozen score is kept as history
+        ("the score of each field", f"alone: {V('reading 2: verdict')} on a special case, not scored against "
+         f"{g('expected alone')} since amendment (e) (scored before it as {score[g('alone: frozen score')]}). With the "
+         f"hypotheses: {score[g('with_hypotheses: frozen score')]}, whatever the verdict",
+         f"{decided} {V('reading 2: verdict')}, unscored"),
         ("the sentence as printed", "not determined. Neither reading records whether the sentence says ``every "
          f"$r$''. If it does, the {V('reading 2: verdict')} of reading 2 refutes it alone, which would match "
          f"{g('expected alone')}; with no quantifier on record the narrowing rule returns "
          f"{V('reading 1: verdict under the rule')} by default, and we have not marked it", "not determined"),
         ("in Figure~\\ref{fig:funnel}", "the row of the held-out half with all sources counts it as 1 sentence, 1 "
-         f"stated, {g('readings')} fields with a reading, {decided} field decided on a special case, "
-         f"{g('fields matched on a special case')} of them matching, and as printed not determined (n.d.); the clean "
+         f"stated, {g('readings')} fields with a reading, {decided} field decided on a special case "
+         f"({V('reading 2: verdict')}), and as printed not determined (n.d.); the clean "
          "row does not count it", ""),
     ]
     out = ["% generated from benchmark/outside/ by `paper_numbers.py --write-table`; do not edit"]
@@ -3371,9 +3399,9 @@ FAULT_ROWS = (
     ("2026-12-02", "Our scorer, not the checker", "test harness"),
     # soundness end to end: the pipeline of the later readings (routing, spec relations, scorer), not one check
     ("2026-12-02", "Soundness end to end, not of one check", "test harness"),
-    # a wrong verdict of the scheme checks (REFUTED on an '=' a JSON decimal states) that the trust section does not
-    # number yet: its own class until the paper's owner decides how the text tells it
-    ("2026-12-02", "A checker fault, a binary float for a printed decimal", "not yet told: scheme checks"),
+    # a wrong verdict of the scheme checks (REFUTED on an '=' a JSON decimal states), latent (no recorded verdict
+    # went through it): fault 7 of the trust section
+    ("2026-12-02", "A checker fault, a binary float for a printed decimal", "told: scheme checks"),
 )
 
 
@@ -3391,6 +3419,95 @@ def _expr_kinds(e):
     yield e.kind
     for a in e.args:
         yield from _expr_kinds(a)
+
+
+def amendments() -> dict:
+    """The development rerun and the amendments of 2026-12-02 (READING_POLICY_PREREG.md, section 11), read from the
+    generated pages: RESULTS_dev.md (the rerun as printed), RESULTS_dev_amended.md (under (a)-(d)), d-rule-cost.md
+    (what rule (d) would have removed from earlier runs), RESULTS_special_unscored.md (the special-case column under
+    (e), with its generated labels), the set-4 verdict files with the items' expected values (set 4's special-case
+    column by verdict), and the outside rounds' companion page through benchmark/outside_special_unscored.py.
+    Development, not a result, for everything at the development pin. Nothing here runs a checker."""
+    from collections import Counter
+    out = {}
+    dev = (LATER / "RESULTS_dev.md").read_text()
+    rows = re.findall(r"^\| set (\d) \| (r\d)[^|]* \| (\d+) / (\d+) \| [^|]+ \| [^|]+ \| (\d+) / (\d+) \| (\d+) \| (\d+) \|",
+                      dev, re.M)
+    assert len(rows) == 4, rows
+    fields = {s: int(n) for s, _, _, n, *_ in rows}
+    out["set 3 fields"], out["set 4 fields"] = str(fields["3"]), str(fields["4"])
+    out["fields"] = str(fields["3"] + fields["4"])
+    out["readings"] = str(2 * (fields["3"] + fields["4"]))           # one reading per pipeline per field
+    decided = sum(int(d) for _, _, d, *_ in rows)
+    endpoint = sum(int(r[4]) for r in rows)
+    out["decided"], out["wrong"] = str(decided), str(sum(int(r[7]) for r in rows))
+    out["match"] = str(sum(int(r[6]) for r in rows))
+    out["decided, expected UNSURE"] = str(decided - endpoint)
+    assert (out["decided"], out["wrong"], out["match"], out["decided, expected UNSURE"]) == ("6", "5", "0", "1")
+    amended = (LATER / "RESULTS_dev_amended.md").read_text()
+    rows = re.findall(r"^\| set (\d) \| (\d+) / (\d+) \| [^|]+ \| [^|]+ \| [^|]+ \| (\d+) \| (\d+) \| (\d+) \| (\d+) \|$",
+                      amended, re.M)
+    assert len(rows) == 2 and {s: int(n) for s, _, n, *_ in rows} == fields, rows
+    out["amended: decided"] = str(sum(int(r[1]) for r in rows))
+    out["amended: r1 alone"] = str(sum(int(r[5]) for r in rows))
+    out["amended: r2 alone"] = str(sum(int(r[6]) for r in rows))
+    out["amended: readings decided"] = str(int(out["amended: r1 alone"]) + int(out["amended: r2 alone"]))
+    six = re.findall(r"^\| set \d \| r\d \| `[^`]+` \| (alone|with_hypotheses) \| (TRUE|FALSE|UNSURE) \| (VERIFIED|REFUTED) \|",
+                     amended, re.M)
+    assert len(six) == int(out["decided"]), six
+    out["six: VERIFIED on FALSE"] = str(sum(e == "FALSE" and v == "VERIFIED" for _, e, v in six))
+    out["(d) did not bind"] = str("none: after (a)-(c) no pipeline decides a field on its own" in amended)
+    # rule (d), STRICT, on the earlier runs where both pipelines existed (d-rule-cost.md's table)
+    cost = (LATER / "d-rule-cost.md").read_text()
+    both = ("set 4, on a special case", "dev set 3, on a special case", "dev set 4, on a special case",
+            "outside v1 held-out, A2 subset", "outside v2, A2 subset", "outside v3, A2 subset")
+    table = {r[0]: (int(r[1]), int(r[2])) for r in re.findall(
+        r"^\| ([^|]+?) \| STRICT \| [^|]+ \| [^|]+ \| [^|]+ \| (\d+) \| (\d+) \| \d+ \| [^|]+ \| \d+ \|$", cost, re.M)}
+    assert set(both) <= set(table), table
+    wrong = sum(table[r][0] for r in both)
+    right = sum(table[r][1] for r in both)
+    out["(d) removes: right"], out["(d) removes: wrong"] = str(right), str(wrong)
+    plain = [r for r in both if "special case" not in r]
+    out["(d) removes, no special rows: right"] = str(sum(table[r][1] for r in plain))
+    out["(d) removes, no special rows: wrong"] = str(sum(table[r][0] for r in plain))
+    out["(d) removes, no special rows: runs"] = str(sum(table[r] != (0, 0) for r in plain))
+    assert (right, wrong, out["(d) removes, no special rows: right"], out["(d) removes, no special rows: wrong"]) == (
+        6, 4, "4", "2") and table["outside v2, A2 subset"] == (2, 4)
+    # (e): the generated labels of RESULTS_special_unscored.md
+    su = (LATER / "RESULTS_special_unscored.md").read_text()
+    lab = {(run, r, i, f): l for run, r, i, f, l in re.findall(
+        r"^\| (set 4|dev set 3|dev set 4) \| (r\d) \| `([^`]+)` \| (alone|with_hypotheses) \| ([^|]+) \|$", su, re.M)}
+    out["label: dev shu_am257_notes:08"] = lab["dev set 3", "r2", "shu_am257_notes:08", "alone"]
+    assert all(lab["dev set 3", r, "shu_am257_notes:08", f] == out["label: dev shu_am257_notes:08"]
+               for r in ("r1", "r2") for f in FIELDS_)
+    out["label: set 4 r2 spiteri_ruuth_2002_ssp:05"] = lab["set 4", "r2", "spiteri_ruuth_2002_ssp:05", "alone"]
+    out["label: set 4 r1 chandrashekar_2019_dg_notes:03"] = lab["set 4", "r1", "chandrashekar_2019_dg_notes:03",
+                                                                "with_hypotheses"]
+    # set 4's special-case column by verdict, over the fields with an expected value TRUE or FALSE (the fields the
+    # recorded page scored), and over every field
+    items = {json.loads(l)["id"]: json.loads(l) for l in (ROOT / "benchmark/outside_v4/items.jsonl").read_text().splitlines() if l.strip()}
+    for r in ("r1", "r2"):
+        v = json.loads((LATER / f"verdicts_v4_{r}.json").read_text())
+        sp = [(f, items[f["id"]][f"expected_{f['field']}"]) for f in v["fields"] if f["special"] in ("VERIFIED", "REFUTED")]
+        scored = Counter(f["special"] for f, e in sp if e in ("TRUE", "FALSE"))
+        out[f"set 4 {r}: special VERIFIED"], out[f"set 4 {r}: special REFUTED"] = str(scored["VERIFIED"]), str(scored["REFUTED"])
+        alls = Counter(f["special"] for f, _ in sp)
+        out[f"set 4 {r}: special, all fields"] = ", ".join(f"{k} {alls[k]}" for k in ("VERIFIED", "REFUTED") if alls[k])
+    # the outside rounds (the funnel's rows, by verdict) and the followed sentence of outside set 2
+    held_clean, held_all, v2, v3, devrow = _funnel_rows()
+    for name, row in (("held-out all", held_all), ("held-out clean", held_clean), ("set 2", v2), ("set 3", v3),
+                      ("development half", devrow)):
+        out[f"{name}: special VERIFIED"] = str(row[8]["VERIFIED fields"])
+        out[f"{name}: special REFUTED"] = str(row[8]["REFUTED fields"])
+    S = _special_unscored_outside()
+    v2key = next(k for k in S if k[:2] == ("v2", "heldout") and k[2] == _v2().NEW and k[3:] == ("P", "all"))
+    ex = S[v2key]["labels"]
+    assert ex["barsukow_uzh_notes:13", "alone"] == ex["barsukow_uzh_notes:13", "with_hypotheses"]
+    out["label: set 2 barsukow_uzh_notes:13"] = ex["barsukow_uzh_notes:13", "alone"][0]
+    return out
+
+
+FIELDS_ = ("alone", "with_hypotheses")
 
 
 def known_faults() -> dict:
@@ -3426,7 +3543,33 @@ def known_faults() -> dict:
                 "their files": ", ".join(p for p, _ in found),
                 "of these, a stated g with a square-root node": str(sum("sqrt" in set(_expr_kinds(parse(g))) for _, g in found)),
                 "of these, under benchmark/": str(sum(p.startswith("benchmark/") for p, _ in found))})
+    # the latent fault of 2026-12-02 (a JSON number with a fraction part read as a binary float): the pinned spec
+    # bundles of the later readings, every spec of each, and how many hold such a number (tests/test_exact_decimals.py)
+    L = _load_module(ROOT / "benchmark" / "run_later.py", "pn_run_later_faults")
+    later = ROOT / "benchmark" / "later_readings"
+    pins = [L.load_pin(later / "REREAD_PIN.md"), L.load_pin(later / "V4_PIN.md"),
+            L.load_pin(later / "DEV_PIN.md", "v3"), L.load_pin(later / "DEV_PIN.md", "v4")]
+    seen = with_float = 0
+    for pin in pins:
+        for r in pin["specs"]:
+            for rel in [pin["specs"][r]] + ([pin["specs_repaired"][r]] if "specs_repaired" in pin else []):
+                if (ROOT / rel).is_file():
+                    for spec in json.loads((ROOT / rel).read_text()).get("specs", {}).values():
+                        seen += 1
+                        with_float += any(isinstance(d, float) for d in _json_values(spec))
+    out["pinned specs read"], out["pinned specs with a JSON float"] = str(seen), str(with_float)
     return out
+
+
+def _json_values(value):
+    if isinstance(value, dict):
+        for x in value.values():
+            yield from _json_values(x)
+    elif isinstance(value, list):
+        for x in value:
+            yield from _json_values(x)
+    else:
+        yield value
 
 
 # ---------------------------------------------------------------- pass 8b: the fault of a claim over an empty set
@@ -4000,6 +4143,37 @@ NUMBERS = {
     "faults.amp.specs": ("known_faults", "specs with the amplification form"),
     "faults.amp.sqrt": ("known_faults", "of these, a stated g with a square-root node"),
     "faults.amp.bench": ("known_faults", "of these, under benchmark/"),
+    "faults.float.specs": ("known_faults", "pinned specs read"),
+    "faults.float.found": ("known_faults", "pinned specs with a JSON float"),
+    # the development rerun and the amendments (a)-(e) of 2026-12-02: development, not a result
+    "devrerun.fields": ("amendments", "fields"),
+    "devrerun.fields.three": ("amendments", "set 3 fields"),
+    "devrerun.fields.four": ("amendments", "set 4 fields"),
+    "devrerun.readings": ("amendments", "readings"),
+    "devrerun.decided": ("amendments", "decided"),
+    "devrerun.wrong": ("amendments", "wrong"),
+    "devrerun.unsure": ("amendments", "decided, expected UNSURE"),
+    "devrerun.vonfalse": ("amendments", "six: VERIFIED on FALSE"),
+    "devrerun.amended.decided": ("amendments", "amended: decided"),
+    "devrerun.amended.readings": ("amendments", "amended: readings decided"),
+    "drule.right": ("amendments", "(d) removes: right"),
+    "drule.wrong": ("amendments", "(d) removes: wrong"),
+    "drule.plain.right": ("amendments", "(d) removes, no special rows: right"),
+    "drule.plain.wrong": ("amendments", "(d) removes, no special rows: wrong"),
+    "label.shu": ("amendments", "label: dev shu_am257_notes:08", lambda v: _tex(v)),
+    "label.vfour.spiteri": ("amendments", "label: set 4 r2 spiteri_ruuth_2002_ssp:05", lambda v: _tex(v)),
+    "label.vfour.chandra": ("amendments", "label: set 4 r1 chandrashekar_2019_dg_notes:03", lambda v: _tex(v)),
+    "label.example": ("amendments", "label: set 2 barsukow_uzh_notes:13", lambda v: _tex(v)),
+    "v4.r1.special.verified": ("amendments", "set 4 r1: special VERIFIED"),
+    "v4.r1.special.refuted": ("amendments", "set 4 r1: special REFUTED"),
+    "v4.r2.special.verified": ("amendments", "set 4 r2: special VERIFIED"),
+    "v4.r2.special.refuted": ("amendments", "set 4 r2: special REFUTED"),
+    "su.held.verified": ("amendments", "held-out all: special VERIFIED"),
+    "su.held.refuted": ("amendments", "held-out all: special REFUTED"),
+    "su.vtwo.verified": ("amendments", "set 2: special VERIFIED"),
+    "su.vthree.verified": ("amendments", "set 3: special VERIFIED"),
+    "su.dev.verified": ("amendments", "development half: special VERIFIED"),
+    "su.dev.refuted": ("amendments", "development half: special REFUTED"),
     "emptyset.pin": ("empty_set_fault", "pin"),
     "emptyset.inputs": ("empty_set_fault", "inputs"),
     "emptyset.pairs": ("empty_set_fault", "pairs"),
@@ -4152,8 +4326,8 @@ CODE = ("physverify", "schemes", "data", "lean", "pyproject.toml", "uv.lock",
         *(str(p.relative_to(ROOT)) for p in [Path(__file__).resolve(), HERE / "measure_lean.py",
                                              *sorted(HERE.glob("lean_measured_*.json"))]))
 _OUTSIDE = ("benchmark/scheme-claims", "benchmark/outside", "benchmark/outside_v2", "benchmark/outside_v3",
-            "benchmark/reconstruction", "benchmark/tally.py")
-READS = {"bench_counts": ("benchmark/scheme-claims",), "bench_lean_labels": ("benchmark/scheme-claims",),
+            "benchmark/reconstruction", "benchmark/tally.py", "benchmark/outside_special_unscored.py")
+READS = {"amendments": _OUTSIDE + ("benchmark/later_readings", "benchmark/outside_v4/items.jsonl"),"bench_counts": ("benchmark/scheme-claims",), "bench_lean_labels": ("benchmark/scheme-claims",),
          "lean_current": ("benchmark/later_readings/V4_PIN.md", "benchmark/later_readings/RESULTS_v4.md"),
          **{fn: _OUTSIDE for fn in ("outside_dev", "outside_dev_first_run", "outside_naive_readings",
                                      "outside_lean_labels", "outside_heldout", "outside_v2", "outside_v2_posthoc",
