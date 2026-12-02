@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = [ROOT / "README.md", *sorted((ROOT / "docs").glob("*.md"))]
 EXPECTED_DOCS = {"FAULTS.md", "benchmarks.md", "claim-kinds.md", "class-theorems.md", "derivations.md",
                  "lean-certificates.md", "limiters.md", "reconstruction.md", "reconstruction-spec-format.md", "schemes.md", "spec-format.md", "systems.md", "theories.md",
-                 "variational.md", "TRUST.md", "ALL_N_LAYER.md"}
+                 "variational.md", "TRUST.md", "ALL_N_LAYER.md", "dev-rerun-wrong-fields.md"}
 
 
 def _slug(heading: str) -> str:
@@ -59,7 +59,7 @@ def test_the_index_lists_every_docs_file():
 
 
 def test_the_front_page_stays_short():
-    assert len((ROOT / "README.md").read_text().splitlines()) <= 265  # was 260; +1 all-n docs row, +4 generated all-n kind rows
+    assert len((ROOT / "README.md").read_text().splitlines()) <= 266  # was 260; +1 all-n docs row, +4 generated all-n kind rows, +1 dev-rerun docs row
 
 
 def test_short_claim_kinds_table_is_generated():
