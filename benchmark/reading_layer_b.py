@@ -57,6 +57,13 @@ Rows B35 and B36 (line of 2026-12-02) give a class of `incremental_form_scheme` 
 the two incremental-form kinds. B36 takes `property_params.bounds` `stencil` or `global`, as the line
 declares; the kind checks the local (stencil) principle, which gives the global bound, so for a claim
 read as `global` a VERIFIED carries over and a REFUTED (a value outside its stencil's range) need not.
+`global_bound_verdict` enforces that: on a claim read as `global` through B36, a REFUTED counts only if
+the witness's output, recomputed here in Fractions from the witness's own fields, has a value outside
+[min u0, max u0]; otherwise the verdict is UNKNOWN (`LOCAL_WITNESS_INSIDE`). A `stencil` claim and any
+other row are left as they are. The runner (benchmark/run_later.py, pin_run) applies it to the kind's
+verdict before the polarity exchange. (The kind's own search uses two-valued data, a step and unit
+spikes, so a stencil it breaks spans the whole data range and its witnesses leave [min u0, max u0] too;
+the rule does not rely on that.)
 """
 
 from __future__ import annotations
@@ -65,6 +72,7 @@ import hashlib
 import json
 import sys
 from collections import Counter
+from fractions import Fraction
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -264,6 +272,49 @@ def lookup(claim: dict) -> dict:
                 "params": {k: v for k, v in filled.items() if v is not _MISSING and v is not None},
                 "claimkinds_sha256": CLAIMKINDS_SHA256, "rule": rid}
     return _missing(claim, "existential_scheme" if existential else "no_row")
+
+
+# Row B36 on a claim read as `global` (line of 2026-12-02): the kind decides the local (stencil) principle.
+GLOBAL_ROW = "B36"
+MAX_CHECK = "incremental_form_max_principle"       # the check of max_principle_incremental_form
+LOCAL_WITNESS_INSIDE = "the local witness stays inside the global range"
+
+
+def leaves_global_range(ce) -> bool:
+    """True only if the witness of the incremental-form maximum principle (its member: the coefficients C, D at
+    its points and the point at each interface; its periodic data u) gives, recomputed in Fractions, the output
+    the witness records, and some value of it lies outside [min u, max u]. Anything unreadable gives False."""
+    try:
+        u = [Fraction(q) for q in ce["u"]]
+        at = ce["point at interface i+1/2"]
+        C = {k: Fraction(q) for k, q in ce["C at the points"].items()}
+        D = {k: Fraction(q) for k, q in ce["D at the points"].items()}
+        n = len(u)
+        if n < 3 or len(at) != n:
+            return False
+        # v_i = u_i + C_{i+1/2} (u_{i+1} - u_i) - D_{i-1/2} (u_i - u_{i-1}); interface i+1/2 takes point at[i]
+        v = [u[i] + C[at[i]] * (u[(i + 1) % n] - u[i]) - D[at[i - 1]] * (u[i] - u[i - 1]) for i in range(n)]
+        if [str(q) for q in v] != list(ce["v"]):
+            return False
+        lo, hi = min(u), max(u)
+        return any(not lo <= q <= hi for q in v)
+    except (KeyError, TypeError, ValueError, ZeroDivisionError, AttributeError):
+        return False
+
+
+def global_bound_verdict(entry: dict, claim: dict, verdict: str, checks: list) -> tuple[str, str | None]:
+    """The kind's verdict on a claim, after the rule of row B36 for `global` bounds: (verdict, None) unchanged,
+    except a REFUTED of a claim that B36 maps with property_params.bounds `global`, which stands only if a REFUTED
+    row of the deciding check (`checks`: the runner's deciding_checks) has a witness that `leaves_global_range`;
+    else ("UNKNOWN", LOCAL_WITNESS_INSIDE). A VERIFIED of the local principle carries to the global claim."""
+    if entry.get("rule") != GLOBAL_ROW or _get(claim, "property_params.bounds") != "global" or verdict != "REFUTED":
+        return verdict, None
+    for ch in checks or []:
+        if isinstance(ch, dict) and ch.get("check") == MAX_CHECK and ch.get("status") == "REFUTED":
+            w = ch.get("witness")
+            if isinstance(w, dict) and leaves_global_range(w.get("counterexample")):
+                return verdict, None
+    return "UNKNOWN", LOCAL_WITNESS_INSIDE
 
 
 def apply(readings: dict) -> dict:

@@ -1866,7 +1866,7 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   `de139c757be5b0ece28bb2d71c7ecddc973e8fbb281e1fa7585c31fb01d0291b` to
   `522f63873b29b9c9613a5ef66497ca3454e926e8d3ae613f8501ae10313d673a` and `benchmark/reading_layer_b.py` from
   `52ebb6cfff259f2d20139ff9bea90b59c428263413bd6f09a6864f9f2a53cdcf` to
-  `ce2b09cf4a0c94ee90d5fbd2adf50cfa5ae764bd32d24de2af4eb2fc9c54fc1a`; the v4 pin keeps the old checker. The registry
+  `3ea8eed8e1c0e0dc6999b8252884accddb2a0bd4d0c7be35916ab8464fa999b8`; the v4 pin keeps the old checker. The registry
   gains these kinds and changes no other row:
   - `tvd_incremental_form`: a class of schemes written in incremental form, v_j = u_j + C_{j+1/2} Δ+u_j −
     D_{j−1/2} Δ−u_j, with coefficients ranging over a class K, is total-variation diminishing on the periodic grid
@@ -1880,6 +1880,8 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   - `max_principle_incremental_form`: the same form read as a convex combination: the local maximum principle holds
     if C, D ≥ 0 and C_{j+1/2} + D_{j−1/2} ≤ 1 on K (a different sum from the TVD one; Harten's TVD bounds do not
     give it). Same verdict rules and the same things given up.
+  Row B36 reads `global` bounds too: a VERIFIED of the local principle carries to the global claim; a REFUTED counts
+  only if its witness leaves [min u0, max u0], checked exactly, else UNKNOWN.
   It also gains a layer `all_n` (`physverify/all_n.py`, sha256
   `7a2d3831694b1c6fd8dcd6b50dab9e3093d696f56c8280a76672867112a223ae`) over four one-step kinds
   (`positive_under_cfl`, `local_max_principle_under_cfl` read as the global box [min u0, max u0], `tvd_under_cfl` by
@@ -1921,7 +1923,7 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   `physverify/claimkinds.py` (sha256 `72b9f2f56425078f36fb4e91e3f349dc70bb8903dd3a23d56f2c7664a23ae21a`),
   `docs/claim-kinds.md` (sha256 `fdef6b43d00a7236a79ca25cd9852fb5f9998138e5f5990c204432d71d0b4afe`),
   `docs/spec-format.md` (sha256 `522f63873b29b9c9613a5ef66497ca3454e926e8d3ae613f8501ae10313d673a`),
-  `benchmark/reading_layer_b.py` (sha256 `ce2b09cf4a0c94ee90d5fbd2adf50cfa5ae764bd32d24de2af4eb2fc9c54fc1a`) and
+  `benchmark/reading_layer_b.py` (sha256 `3ea8eed8e1c0e0dc6999b8252884accddb2a0bd4d0c7be35916ab8464fa999b8`) and
   the key file, generated again (`benchmark/run_later.py --spec-keys --write`; it gains the twelve keys of the two
   incremental-form kinds, no `LIST_TYPES` entry, since their list keys say "non-empty list"),
   `benchmark/later_readings/spec_keys.json` (sha256
@@ -1930,9 +1932,10 @@ commit subjects on the main branch name no result, no item, no topic of an item,
 - 2026-12-02, after the Lean run of the line above, a change of bookkeeping only. **The runner's table of list
   types, and the key file of the v4 pin.** `LIST_TYPES` in `benchmark/run_later.py` gains the four list keys of the
   two incremental-form kinds (`conditions`, `global` of each), all `nonempty_list`, as their Type cell says (main
-  refuses an empty list there; no pin has these keys); nothing else in the runner changes, and the key file it
-  generates does not change. The file in force for the runner: `benchmark/run_later.py` (sha256
-  `93fd3c98a5d78a28eaa53624fa8eada567827ac9ec05f137df8dcf26bf9bf2de`), from
+  refuses an empty list there; no pin has these keys); besides, the runner applies the rule of row B36 for `global`
+  bounds (line above; `global_bound_verdict` in `benchmark/reading_layer_b.py`) to the kind's verdict; nothing else
+  in the runner changes, and the key file it generates does not change. The file in force for the runner: `benchmark/run_later.py` (sha256
+  `68a660bd1a82579c09b7836c5405d49dbfac4c09ed71816ec7fd49bb9ac48523`), from
   `f7ffc27beeb6f5dc5a5b3de709d78ab3e5848fd3f4f670240daa6f8641742b3a`. The v4 pin's checker (49ecde2) does not
   have the two kinds, so its key file is kept as a byte copy, as the sweep at dbcf669 keeps its own:
   `benchmark/later_readings/spec_keys_49ecde2.json` (sha256

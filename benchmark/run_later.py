@@ -1418,7 +1418,11 @@ def pin_run(P: dict, pin: dict, job: dict) -> dict:
                 row.update(named=NOT_STATED, reason=e.get("reason", "spec-invalid"), spec=e.get("spec"))
             else:
                 g = V[e["spec"]].get(b["kind"]) or {"verdict": SPEC_ERROR, "detail": "the check gave no verdict for the kind"}
-                v = g["verdict"]
+                # row B36 on `global` bounds: the kind decides the local principle; its REFUTED counts only if the
+                # witness leaves [min u0, max u0] (reading_layer_b.global_bound_verdict), else UNKNOWN
+                v, why = layer_b.global_bound_verdict(b, c, g["verdict"], g.get("checks", []))
+                if why:
+                    row["global_bound"] = why
                 # `named`: the checker's verdict on the kind. `special`: the claim's verdict on the special case
                 # (the two decisive words exchanged for a claim that denies the property). `printed` and
                 # `sensitivity`: per field, the claim's verdict as printed, by the lookup; `rows` is what was used
