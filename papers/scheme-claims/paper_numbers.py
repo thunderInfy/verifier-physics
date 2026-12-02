@@ -25,9 +25,9 @@ B = ROOT / "benchmark" / "scheme-claims"
 HERE = Path(__file__).resolve().parent
 # the measured Lean runs the paper reads, each named: a newer store next to them must not move the paper
 PAPER_STORE = HERE / "lean_measured_b2cafbe.json"   # the paper's pin (the held-out commit): every Lean number
-MAIN_STORE = HERE / "lean_measured_key_08664a3c968a.json"   # the "on main" sentences only: carried from the run at 41167ab
+MAIN_STORE = HERE / "lean_measured_key_ef0b8276dd4a.json"   # the "on main" sentences only: carried from the run at d8689dd
 FIXED_STORE = HERE / "lean_measured_fee9d14.json"   # the run at which the pin's two failures were first accepted
-MAIN_MEASURED_STORE = HERE / "lean_measured_41167ab.json"   # the run whose records MAIN_STORE holds (its `measured_store`)
+MAIN_MEASURED_STORE = HERE / "lean_measured_d8689dd.json"   # the run whose records MAIN_STORE holds (its `measured_store`)
 # No number may be the id of a commit made on the branch that changes it. The merge gate rebases a branch onto
 # main, after which the ids of its commits do not exist; a rebase keeps contents, so what must follow the code is
 # tied to it by git tree ids. Hence: a carried MAIN_STORE is named after its Lean key (measure_lean.carried_path),
@@ -2255,9 +2255,11 @@ def _lw_tv_tex(t: dict | None = None) -> str:
     return "\n".join(out) + "\n"
 
 
-# the commit of main with the measured run's key: the run at 41167ab was made at a commit of main, so it is its own
+# the commit of main with the measured run's key: the run at d8689dd (2026-12-02) was made at the head of a work branch
+# whose merge fast-forwards main if main has not moved; if the merge rebases, set this to the rebased commit
+# (measure_lean.commit_with_key on the store's key) and regenerate numbers.tex. Earlier: 41167ab was its own
 # twin (the run before it, at 991f974, was made on a work branch; its twin is 0830584: docs/lean-certificates.md)
-MAIN_MEASURED_TWIN = "41167ab4b6ac618089fb71981b1c7163c79ff32f"
+MAIN_MEASURED_TWIN = "d8689ddfa1ae36f0e23ddf01d61a0420633dbbf6"
 
 
 def _measured_twin(ml) -> str:
