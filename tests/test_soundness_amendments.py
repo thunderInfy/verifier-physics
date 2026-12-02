@@ -142,3 +142,31 @@ def test_a_refuted_claim_still_refutes_a_field_with_a_rounding_row():
     assert L.amended_field_verdict([L.PRINTED_ROUNDING, "REFUTED"], 2) == "REFUTED"
     assert L.amended_field_verdict([L.PRINTED_ROUNDING, "VERIFIED"], 2) == L.PRINTED_ROUNDING
     assert L.amended_field_verdict(["VERIFIED", "VERIFIED"], 2) == "VERIFIED"
+
+
+# ---------------------------------------------------------------- (c) B01 and a second operator
+
+def test_the_pattern_is_the_lines_verbatim():
+    m = re.search(r"Python regex, case-insensitive, verbatim:\s*`([^`]+)`", prereg_line())
+    assert m and m[1] == B.SECOND_OPERATOR_PATTERN
+    assert B.SECOND_OPERATOR_RE.flags & re.IGNORECASE
+
+
+def test_b01_routes_every_set_3_and_4_item_as_before_but_one():
+    """Every claim of the dev readings, with and without its item's sentence: the only change is row B01 on
+    spiteri_ruuth_2002_ssp:05 (both readers), now not routed."""
+    changed, b01 = [], set()
+    for part in ("v3", "v4"):
+        sent = {i: it["sentence"] for i, it in items(part).items()}
+        for r in ("r1", "r2"):
+            for it in readings(part, r)["items"]:
+                for i, c in enumerate(it.get("claims", [])):
+                    before, now = B.lookup(c), B.lookup(c, sent[it["id"]])
+                    b01 |= {it["id"]} if before.get("rule") == "B01" else set()
+                    if before != now:
+                        changed.append((part, r, it["id"], i, before.get("rule"), now.get("why")))
+    print("items whose routing changes:", sorted({x[2] for x in changed}))
+    print("items B01 routed before:", sorted(b01))
+    assert sorted({x[2] for x in changed}) == ["spiteri_ruuth_2002_ssp:05"]
+    assert all(x[4] == "B01" and x[5] == B.SECOND_OPERATOR for x in changed)
+    assert len(b01) > 1                                   # the others are still routed

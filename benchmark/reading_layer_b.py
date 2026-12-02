@@ -70,6 +70,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sys
 from collections import Counter
 from fractions import Fraction
@@ -218,6 +219,24 @@ EXISTENTIAL = {
 
 _MISSING = object()
 
+# Amendment (c) of 2026-12-02 (benchmark/READING_POLICY_PREREG.md, section 11): row B01 no longer routes a
+# Runge-Kutta SSP class claim whose item's SOURCE SENTENCE states a second (backward or downwind) operator for
+# negative coefficients. The trigger is this text match, verbatim from that line (Python regex, case-insensitive);
+# the reading schema has no tag for it. It was written after seeing one such sentence and is fragile by
+# construction: a sentence that states the second operator in other words is routed as before (amendment (d) is the
+# backstop). A matched claim gets no kind, why SECOND_OPERATOR ("not routed"). `lookup` without a sentence (every
+# caller before the amendment, and `apply` without `sentences`) is unchanged.
+SECOND_OPERATOR_ROW = "B01"
+SECOND_OPERATOR = "second_operator_not_routed"
+SECOND_OPERATOR_PATTERN = (r"L̃|\\tilde\s*\{?\s*L|downwind|backward\s+in\s+time|(β|beta)\S*\s+(is|are)\s+negative|"
+                           r"(β|beta)\S*\s*<\s*0")
+SECOND_OPERATOR_RE = re.compile(SECOND_OPERATOR_PATTERN, re.IGNORECASE)
+
+
+def states_second_operator(sentence: str | None) -> bool:
+    """True if the item's source sentence matches the pattern of amendment (c)."""
+    return isinstance(sentence, str) and SECOND_OPERATOR_RE.search(sentence) is not None
+
 
 def claimkinds_sha256() -> str:
     """sha256 of physverify/claimkinds.py as it is now."""
@@ -245,8 +264,9 @@ def _missing(claim: dict, why: str) -> dict:
     return {"kind": kind, "why": why, "claimkinds_sha256": CLAIMKINDS_SHA256}
 
 
-def lookup(claim: dict) -> dict:
-    """The layer-B entry of one layer-A claim (a valid one: run benchmark/reading_schema.py first)."""
+def lookup(claim: dict, sentence: str | None = None) -> dict:
+    """The layer-B entry of one layer-A claim (a valid one: run benchmark/reading_schema.py first). `sentence`: the
+    item's source sentence, for amendment (c) on row B01 (None: the table as before the amendment)."""
     existential = claim["quantifier"]["scheme"] == "existential"
     if claim["direction"] in ("necessary", "equivalent"):
         return _missing(claim, "existential_scheme" if existential else "direction")
@@ -260,6 +280,8 @@ def lookup(claim: dict) -> dict:
             continue
         if not all(_in(_get(claim, path), allowed) for path, allowed in where.items()):
             continue
+        if rid == SECOND_OPERATOR_ROW and states_second_operator(sentence):
+            return _missing(claim, SECOND_OPERATOR)
         if existential:
             form = EXISTENTIAL.get(rid, (None, None))[negative]
             if form is None:
@@ -317,12 +339,13 @@ def global_bound_verdict(entry: dict, claim: dict, verdict: str, checks: list) -
     return "UNKNOWN", LOCAL_WITNESS_INSIDE
 
 
-def apply(readings: dict) -> dict:
-    """A copy of a readings file with `layer_b` set on every claim. Layer A is left as it is."""
+def apply(readings: dict, sentences: dict | None = None) -> dict:
+    """A copy of a readings file with `layer_b` set on every claim. Layer A is left as it is. `sentences`: {item id:
+    source sentence}, for amendment (c); without it, the table as before the amendment."""
     out = json.loads(json.dumps(readings))
     for item in out["items"]:
         for claim in item.get("claims", []):
-            claim["layer_b"] = lookup(claim)
+            claim["layer_b"] = lookup(claim, (sentences or {}).get(item["id"]))
     return out
 
 
