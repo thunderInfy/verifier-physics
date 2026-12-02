@@ -50,6 +50,9 @@ CLASS_ONLY.update(class_exists.CHECKS)
 from . import class_theorems  # noqa: E402  (class claims a theorem decides for the whole class)
 CLASS_ONLY["godunov_order_barrier"] = class_theorems.godunov_barrier
 CLASS_ONLY["conservation_class"] = class_theorems.conservation
+from . import incremental_form  # noqa: E402  (Harten's lemma from the coefficients of the incremental form)
+CLASS_ONLY["tvd_incremental_form"] = incremental_form.tvd_check
+CLASS_ONLY["max_principle_incremental_form"] = incremental_form.max_check
 
 
 def load(path) -> dict:
@@ -176,6 +179,10 @@ QUANTIFIES = {
     "godunov_barrier": (FOR_ALL, "every scheme of the class, every non-integer nu of the range"),
     "conservation_class": (FOR_ALL, "every flux of the class, every periodic state"),
     "limiter_class": (FOR_ALL, "every limiter of the class, every state (PROVES_ITS_DENOMINATORS: no rule needed)"),
+    "incremental_form_tvd": (FOR_ALL, "every scheme of the class (a point of the conditions at each interface), "
+                             "every periodic state"),
+    "incremental_form_max_principle": (FOR_ALL, "every scheme of the class (a point of the conditions at each "
+                                       "interface), every periodic state"),
 }
 # A refuting witness at dt/dx = 0. The witness dict of every check that refutes at a value of nu or lam carries
 # that value under one of these keys (positivity: violating_nu; truncation_order: nu_value, lam_value; the

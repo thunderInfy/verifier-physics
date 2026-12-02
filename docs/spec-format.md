@@ -147,7 +147,8 @@ Entries are numbers or strings (`"1/2"`, `"0.25"`).
 
 When every named claim is one of `ssp_class_preserves`, `ssp_coefficient`, `tvd_monotone_class`,
 `tvd_limiter_class` or one of the seven class kinds added after dbcf669 (`local_max_principle_monotone_class`,
-the four `_exists` kinds, `godunov_order_barrier`, `conservation_class`; their rows in 3.3), the spec is
+the four `_exists` kinds, `godunov_order_barrier`, `conservation_class`; their rows in 3.3) or
+`tvd_incremental_form`, `max_principle_incremental_form` (added 2026-12-02), the spec is
 about a class of methods or schemes: `pde` and `scheme` are not read and may be left out. A class claim may also
 stand in a spec that has a scheme.
 
@@ -398,6 +399,11 @@ conditions. `stable_for_small_cfl` has no key: it is about dt > 0 and 0 < abs(nu
 | `claims.tvd_limiter_class.zero_for_nonpositive_r` | boolean | `true` adds phi(r) = 0 for r <= 0; default false |
 | `claims.local_max_principle_monotone_class.conditions` | list of strings | as `claims.tvd_monotone_class.conditions`; the property is the local maximum principle |
 | `claims.tvd_monotone_class_exists.conditions`, `claims.local_max_principle_monotone_class_exists.conditions` | list of strings | as `claims.tvd_monotone_class.conditions`; the claim is that SOME flux of the class has the property |
+| `claims.tvd_incremental_form.C`, `claims.tvd_incremental_form.D` | strings | polynomials in named per-interface quantities (and global ones): the coefficients C_{j+1/2}, D_{j+1/2} of v_j = u_j + C_{j+1/2} (u_j+1 - u_j) - D_{j-1/2} (u_j - u_j-1); give these or Q and nu |
+| `claims.tvd_incremental_form.Q`, `claims.tvd_incremental_form.nu` | strings | the viscosity form instead: Q_{j+1/2} and nu_{j+1/2} = lam (f_j+1 - f_j)/(u_j+1 - u_j), polynomials as above; read as C = (Q - nu)/2, D = (Q + nu)/2 |
+| `claims.tvd_incremental_form.conditions` | list of strings | `"lhs REL rhs"`, polynomial in the quantities: the class is every choice of a point of these conditions at each interface |
+| `claims.tvd_incremental_form.global` | list of strings | names that take one value at every interface (lam, a fixed CFL number); default none |
+| `claims.max_principle_incremental_form.C`, `claims.max_principle_incremental_form.D`, `claims.max_principle_incremental_form.Q`, `claims.max_principle_incremental_form.nu`, `claims.max_principle_incremental_form.conditions`, `claims.max_principle_incremental_form.global` | as for `tvd_incremental_form` | the property is the local maximum principle; `global` matters here: the two coefficients acting on cell j come from two interfaces, which share only the global names |
 | `claims.tvd_limiter_class_exists.nu_max` | number > 0 | as `claims.tvd_limiter_class.nu_max` |
 | `claims.tvd_limiter_class_exists.pieces` | list of objects | as `claims.tvd_limiter_class.pieces`; the claim is that SOME limiter within the pieces is TVD for 0 <= nu <= nu_max |
 | `claims.tvd_limiter_class_exists.zero_for_nonpositive_r` | boolean | as `claims.tvd_limiter_class.zero_for_nonpositive_r` |
@@ -455,6 +461,8 @@ sufficient rows that can verify the claim.
 | `ssp_class_preserves_exists` | `ssp_class_preserves_exists.stages`, `.c`, `.families`, `.conditions` | `{"ssp_class_preserves_exists": {"stages": 1, "c": "1", "conditions": ["alpha_10 = 1", "beta_10 >= 0"]}}` |
 | `godunov_order_barrier` | `godunov_order_barrier.stencil`, `.nu_range`, both optional | `{"godunov_order_barrier": {"stencil": [-1, 1], "nu_range": ["0", "1"]}}` |
 | `conservation_class` | `conservation_class.stencil`, optional | `{"conservation_class": {}}` |
+| `tvd_incremental_form` | `tvd_incremental_form.C`, `.D` (or `.Q`, `.nu`), `.conditions`, `.global` | `{"tvd_incremental_form": {"C": "0", "D": "nu", "conditions": ["0 <= nu", "nu <= 1"]}}` |
+| `max_principle_incremental_form` | `max_principle_incremental_form.C`, `.D` (or `.Q`, `.nu`), `.conditions`, `.global` | `{"max_principle_incremental_form": {"Q": "Q", "nu": "nu", "conditions": ["nu <= Q", "-nu <= Q", "Q <= 1/2"]}}` |
 <!-- claim-kinds:end -->
 
 A study block (`shock_speed`, `entropy_rarefaction`, `riemann`) runs whenever it is present, named claim or

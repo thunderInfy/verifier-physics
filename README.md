@@ -5,9 +5,8 @@ certificate: a Lean proof, an exact rational computation, or a validated interva
 the assumptions it rests on. Otherwise it answers `UNKNOWN` or `NOT_REFUTED`. It covers physical theories
 against published measurements (units, laws, orbits, trajectories), derivations (Euler–Lagrange equations,
 conserved quantities), variational integrators and update maps, finite-difference and finite-volume schemes
-for 1D conservation laws (consistency, conservation, stability, TVD, entropy, order), and WENO/ENO
-reconstructions. Much of it is not machine-proved; "What is trusted" and "What is not verified" say which
-parts.
+for 1D conservation laws (consistency, conservation, stability, TVD, entropy, order), and WENO/ENO reconstructions.
+Much of it is not machine-proved; "What is trusted" and "What is not verified" say which parts.
 
 ## Install and run
 
@@ -104,6 +103,8 @@ quantifier, parameters) is [docs/claim-kinds.md](docs/claim-kinds.md); this one 
 | `tvd_monotone_class` | schemes | exact Python | `tvd_monotone_class_meaning` |
 | `local_max_principle_monotone_class` | schemes | exact Python | `local_max_principle_monotone_class_meaning` |
 | `tvd_limiter_class` | schemes | exact Python | `tvd_limiter_class_meaning` |
+| `tvd_incremental_form` | schemes | exact Python | `tvd_incremental_form_meaning` |
+| `max_principle_incremental_form` | schemes | exact Python | `max_principle_incremental_form_meaning` |
 | `tvd_monotone_class_exists` | schemes | exact Python | none (gloss only) |
 | `local_max_principle_monotone_class_exists` | schemes | exact Python | none (gloss only) |
 | `tvd_limiter_class_exists` | schemes | exact Python | none (gloss only) |
@@ -173,7 +174,7 @@ claim verdict (sufficient, necessary, equivalent) is in [docs/schemes.md](docs/s
 | Planners and tools that search for proofs and witnesses | Planners that search for proofs and certificates are not trusted where their output is replayed (linear-programming certificates, Lean proofs, trajectory boxes); the witness of a scheme refutation is replayed on the spec's own expressions before `REFUTED` is printed, except the cases [docs/TRUST.md](docs/TRUST.md#trusted-today-need-not-be) lists (truncation order, the "at every dt/dx" and "for every small nu" parts, the reconstruction files). | `physverify/tools/`, `planner.py`, `schemes/lean_planner.py` |
 | Float64 studies | evidence only | `physverify/schemes/` |
 
-The function-level account is [docs/TRUST.md](docs/TRUST.md): 11,030 of 15,492 code lines (71%) are trusted today.
+The function-level account is [docs/TRUST.md](docs/TRUST.md): 11,171 of 15,725 code lines (71%) are trusted today.
 
 ## What is not verified
 
@@ -244,7 +245,6 @@ The function-level account is [docs/TRUST.md](docs/TRUST.md): 11,030 of 15,492 c
 | [docs/systems.md](docs/systems.md) | shallow water: hyperbolicity, depth positivity, Riemann studies |
 | [docs/reconstruction.md](docs/reconstruction.md) | WENO order at critical points, cell-average maximum principle, ENO sign and jump ratio, the scaling limiter |
 | [docs/reconstruction-spec-format.md](docs/reconstruction-spec-format.md) | the fields of a reconstruction spec, its formulas, the keys of each claim kind, what raises and what is undecided |
-| [docs/ALL_N_LAYER.md](docs/ALL_N_LAYER.md) | claims "for every time step n" from a one-step kind by induction: the kinds that qualify, the refusal rule |
 | [docs/class-theorems.md](docs/class-theorems.md) | Harten's lemma and SSP time stepping in Lean, and which verdicts use them |
 | [docs/lean-certificates.md](docs/lean-certificates.md) | what `--lean` replays, what stays trusted after a replay, the stored measurement and `carry`, costs |
 | [docs/claim-kinds.md](docs/claim-kinds.md) | every claim kind in full (generated) |

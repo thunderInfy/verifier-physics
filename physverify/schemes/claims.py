@@ -305,6 +305,24 @@ CLAIMS["tvd_limiter_class"] = (
     "every flux-limited (Sweby) scheme for linear advection whose limiter meets the stated bounds is TVD for "
     "0 <= nu <= nu_max",
     (("limiter_class", EQUIVALENT, _TVD_LIM),))
+_INC = ("decided both ways for the class: VERIFIED when the conditions imply every hypothesis of {lean} (each "
+        "target certified exactly: a Farkas certificate over the conditions and products of up to three affine "
+        "ones, replayed, or Sturm sequences in one variable) and a point of the class is found; REFUTED only with a "
+        "member of the class (constant coefficients at a violating point, or two points alternating) and periodic "
+        "rational data {bad} in one step (Fractions, replayed); anything else is UNKNOWN. The lemma is sufficient: "
+        "a scheme outside the class may still have the property, and 'only if' readings are not this kind")
+CLAIMS["tvd_incremental_form"] = (   # incremental_form.py
+    "every scheme in incremental form whose coefficients C, D (or viscosity Q, nu) meet the stated conditions at "
+    "each interface is TVD (Harten's lemma)",
+    (("incremental_form_tvd", EQUIVALENT,
+      _INC.format(lean="PhysVerify.Harten.tvd_incremental_form_meaning", bad="whose TV rises")),))
+CLAIMS["max_principle_incremental_form"] = (
+    "every scheme in incremental form whose coefficients C, D (or viscosity Q, nu) meet the stated conditions at "
+    "each interface keeps the local maximum principle",
+    (("incremental_form_max_principle", EQUIVALENT,
+      _INC.format(lean="PhysVerify.Harten.max_principle_incremental_form_meaning",
+                  bad="with one new value outside the range of its stencil")),))
+GUARANTEE.update({"incremental_form_tvd": EXACT, "incremental_form_max_principle": EXACT})
 _EXISTS = ("VERIFIED only with one member of the class, found by the check and shown to be in the class exactly, "
            "whose instance check (the universal check on the class with that member alone) is VERIFIED; never "
            "REFUTED (that needs every member to fail: the universal claim of the negated property); anything else is "

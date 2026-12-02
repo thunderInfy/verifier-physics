@@ -55,6 +55,10 @@ def claims_keys(text: str, absent: frozenset[str] = frozenset()) -> set[str]:
     return {k for k in keys if k.split(".")[1] not in absent}
 
 
+# the claim kinds added after the checker of the v4 pin: absent there too
+AFTER_V4 = ("tvd_incremental_form", "max_principle_incremental_form")
+
+
 def absent_kinds(text: str) -> frozenset[str]:
     """The claim kinds the document's table names that the importable physverify does not have."""
     from physverify.schemes import claims as C
@@ -241,7 +245,7 @@ def unread_keys(text: str, source_dir: Path, absent: frozenset[str] = frozenset(
 
 if __name__ == "__main__":                               # the subprocess of test_true_of_the_pin
     doc, source, old = Path(sys.argv[1]).read_text(), Path(sys.argv[2]), sys.argv[3] == "old"
-    absent = absent_kinds(doc) if old else frozenset()
+    absent = absent_kinds(doc)
     print(json.dumps({**examine(doc, at_pin=old), "unread": unread_keys(doc, source, absent), "absent": sorted(absent)}))
     sys.exit(0)
 
@@ -377,5 +381,7 @@ def test_true_of_the_pin(tmp_path, which):
     assert got["failures"] == []
     assert got["unread"] == []
     assert all(got["counts"][k] >= n for k, n in MINIMUM.items()), got["counts"]
-    # at dbcf669 exactly the seven class kinds are skipped; at the checker of the v4 pin none
-    assert len(got["absent"]) == (7 if which == "old" else 0), got["absent"]
+    # at dbcf669 the seven class kinds and the two added after the v4 pin are skipped; at the checker of the v4 pin
+    # those two (2026-12-02: Harten's lemma from the incremental form) and no other
+    assert set(AFTER_V4) <= set(got["absent"]), got["absent"]
+    assert len(got["absent"]) == (7 + len(AFTER_V4) if which == "old" else len(AFTER_V4)), got["absent"]

@@ -214,6 +214,33 @@ KINDS: dict[str, dict] = {
         "params": {"pieces": {"schemes": "claims.tvd_limiter_class.pieces"},
                    "nu_max": {"schemes": "claims.tvd_limiter_class.nu_max"},
                    "zero_left": {"schemes":"claims.tvd_limiter_class.zero_for_nonpositive_r?"}}},
+    # Harten's lemma and its maximum-principle companion, from the coefficients of the incremental form
+    # (physverify/schemes/incremental_form.py)
+    "tvd_incremental_form": {
+        "gloss": "every scheme v_j = u_j + C_{j+1/2} (u_j+1 - u_j) - D_{j-1/2} (u_j - u_j-1) whose coefficients are the "
+                 "stated polynomials C, D (or the viscosity form Q, nu: C = (Q - nu)/2, D = (Q + nu)/2) at quantities "
+                 "meeting the stated conditions at each interface is TVD (Harten's lemma: C, D >= 0, C + D <= 1)",
+        "quantifier": "for every choice, at each interface, of a point of the conditions (global names shared) and every "
+                      "periodic state: TV(u^{n+1}) <= TV(u^n). Sufficient direction only: 'TVD only if' is not this kind",
+        "layers": ["schemes"], "meaning": "tvd_incremental_form_meaning",
+        "params": {"C": {"schemes": "claims.tvd_incremental_form.C?"}, "D": {"schemes": "claims.tvd_incremental_form.D?"},
+                   "Q": {"schemes": "claims.tvd_incremental_form.Q?"}, "nu": {"schemes": "claims.tvd_incremental_form.nu?"},
+                   "conditions": {"schemes": "claims.tvd_incremental_form.conditions?"},
+                   "global": {"schemes": "claims.tvd_incremental_form.global?"}}},
+    "max_principle_incremental_form": {
+        "gloss": "every scheme v_j = u_j + C_{j+1/2} (u_j+1 - u_j) - D_{j-1/2} (u_j - u_j-1) whose coefficients are the "
+                 "stated polynomials C, D (or the viscosity form Q, nu) at quantities meeting the stated conditions at "
+                 "each interface keeps the local maximum principle (C, D >= 0, C_{j+1/2} + D_{j-1/2} <= 1)",
+        "quantifier": "for every choice, at each interface, of a point of the conditions (global names shared), every "
+                      "periodic state and every j: min(u_j-1, u_j, u_j+1) <= u_j^{n+1} <= max(u_j-1, u_j, u_j+1). "
+                      "Sufficient direction only",
+        "layers": ["schemes"], "meaning": "max_principle_incremental_form_meaning",
+        "params": {"C": {"schemes": "claims.max_principle_incremental_form.C?"},
+                   "D": {"schemes": "claims.max_principle_incremental_form.D?"},
+                   "Q": {"schemes": "claims.max_principle_incremental_form.Q?"},
+                   "nu": {"schemes": "claims.max_principle_incremental_form.nu?"},
+                   "conditions": {"schemes": "claims.max_principle_incremental_form.conditions?"},
+                   "global": {"schemes": "claims.max_principle_incremental_form.global?"}}},
     # existential forms of the class kinds (physverify/schemes/class_exists.py). The positive form is "some member
     # of the class has the property". "Some member of the class fails the property" is NOT one of these kinds: it
     # is the universal class kind above, NEGATED.
