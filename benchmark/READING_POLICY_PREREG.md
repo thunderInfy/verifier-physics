@@ -1857,4 +1857,74 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   confirmatory set (set 5) will be read under its own frozen protocol, fixed before any of its sentences is read;
   its size will be set by a rule written down before it is drawn (fields >= 30 / p, with p estimated on the
   development data), not by a guessed number.
+- 2026-12-02, after the line on development data above and before any rerun of the checker on set 3 or set 4 with
+  the kinds below. **New claim kinds and a layer for "every time step n", chosen from development data.**
+  `physverify/claimkinds.py` changes from sha256 `1fa4b8ce89d5923326f7d277f426f80cde979fa4140917ce647e3bb68bcc1c9e`
+  to `72b9f2f56425078f36fb4e91e3f349dc70bb8903dd3a23d56f2c7664a23ae21a`, `docs/claim-kinds.md` (generated, `python -m
+  physverify.claimkinds --write`) from `b42247d4f65d9f77f1d38b23bff2807e3f513a0d4ddbabfb2a801347bd89f006` to
+  `fdef6b43d00a7236a79ca25cd9852fb5f9998138e5f5990c204432d71d0b4afe`, `docs/spec-format.md` from
+  `de139c757be5b0ece28bb2d71c7ecddc973e8fbb281e1fa7585c31fb01d0291b` to
+  `522f63873b29b9c9613a5ef66497ca3454e926e8d3ae613f8501ae10313d673a` and `benchmark/reading_layer_b.py` from
+  `52ebb6cfff259f2d20139ff9bea90b59c428263413bd6f09a6864f9f2a53cdcf` to
+  `ce2b09cf4a0c94ee90d5fbd2adf50cfa5ae764bd32d24de2af4eb2fc9c54fc1a`; the v4 pin keeps the old checker. The registry
+  gains these kinds and changes no other row:
+  - `tvd_incremental_form`: a class of schemes written in incremental form, v_j = u_j + C_{j+1/2} Δ+u_j −
+    D_{j−1/2} Δ−u_j, with coefficients ranging over a class K, is total-variation diminishing on the periodic grid
+    if C, D ≥ 0 and C_{j+1/2} + D_{j+1/2} ≤ 1 on K. Harten's lemma (Harten 1983, Lemma 2.2; LeVeque, Numerical
+    Methods for Conservation Laws, Thm 16.1). VERIFIED by exact certificates of the hypotheses over K plus one
+    checked point of K; REFUTED by a member of the class and periodic data, recomputed exactly. Gives up: a TVD
+    scheme whose written coefficients do not meet the bounds is not VERIFIED; a REFUTED refutes the class (the
+    refuting member has constant coefficients), not necessarily one nonlinear scheme in it; solution-dependent
+    coefficients count only through quantities the spec names and bounds; staggered schemes are not covered; only
+    the sufficient direction.
+  - `max_principle_incremental_form`: the same form read as a convex combination: the local maximum principle holds
+    if C, D ≥ 0 and C_{j+1/2} + D_{j−1/2} ≤ 1 on K (a different sum from the TVD one; Harten's TVD bounds do not
+    give it). Same verdict rules and the same things given up.
+  It also gains a layer `all_n` (`physverify/all_n.py`, sha256
+  `7a2d3831694b1c6fd8dcd6b50dab9e3093d696f56c8280a76672867112a223ae`) over four one-step kinds
+  (`positive_under_cfl`, `local_max_principle_under_cfl` read as the global box [min u0, max u0], `tvd_under_cfl` by
+  transitivity, `ssp_preserves`): a claim "P holds for every n >= 0" is decided by the one-step kind and induction.
+  A one-step REFUTED is REFUTED for the claim, with the n = 1 witness. The layer refuses (REFUSED, with the reasons;
+  not a verdict, and nothing is run) unless the spec marks the step as fixed (`all_n.step: fixed`), every parameter
+  and every claim parameter is a number, no expression in `pde` or `scheme` uses a name other than the stencil
+  names, lam, nu, pi and the params (so no t, n or x), there is no field the layer does not know (a source, a
+  boundary condition), and the unknown is scalar; the refusal is read from the spec, never from the sentence. Lean:
+  two lemmas (`iterate_mem`, `iterate_le`) in `lean/PhysVerify/AllN.lean` in core Lean, no axioms; core Lean has no
+  `Nat.iterate`, so the file defines its own iteration with the same defining equations, not checked equal to
+  Mathlib's (a stated gap). The incremental-form theorems are in `lean/PhysVerify/Harten.lean`. Lean measured at
+  the commit that adds this line, whose Lean key (`measure_lean.lean_key`, kept by a rebase) has digest
+  `ef0b8276dd4a` (`papers/scheme-claims/lean_measured_key_ef0b8276dd4a.json`, carried with no rerun from the store
+  `collect` writes for that commit; both are committed after this line).
+  **How the kinds were chosen, and what that does to any number.** The kinds were picked by how often their shape
+  occurs among the set-4 claims without a kind (`benchmark/later_readings/shapes_v3_v4.json`, sha256
+  `a7275c5d7507ab54e70ea89e75cb60e5da147f72e788b18015f96ed136f009c6`; one reader, not blind, development
+  data). Each kind is built to the general statement in the literature, and the wording of the development items is
+  used only to check that the spec format can express it. The choice is still fitted to sets 3 and 4, so the
+  decided fraction measured on them with these kinds (p_dev) is optimistic, and is reported only as
+  "development, not a result". REFUSED by the all-n layer counts as not decided.
+  **Size rule for set 5, fixed now.** p_size = min(p_dev / 2, the Wilson 95% lower bound of p_dev); set 5 has at
+  least 30 / p_size fields. The halving is for the selection above, the Wilson bound for sampling noise; both are
+  judgements. If 30 / p_size is more than we can read, set 5 is not run smaller and called confirmatory: either more
+  kinds come first, or set 5 is declared in advance as underpowered for an error-rate bound and only its decided
+  count is reported. No recorded result of sets 1-4 is rescored. **Tests that pin this:** `tests/test_claimkinds.py`
+  (the registry before and after, the six kinds, both hashes in this line), `tests/test_reading_layer_b.py` (the
+  registry hash, rows B35 and B36, no all-n row), `tests/test_spec_writer_brief.py` (the files in force, next line),
+  `tests/test_all_n.py`, `tests/test_incremental_form.py`.
+- 2026-12-02, with the line above. **The names of the layer in the registry**, one per one-step kind, all of the
+  registry layer `all_n` (not names `named_claims` accepts): `positive_under_cfl_all_n` (Lean `iterate_mem`),
+  `local_max_principle_under_cfl_all_n` (`iterate_mem`), `tvd_under_cfl_all_n` (`iterate_le`) and
+  `ssp_preserves_all_n` (no single theorem: `iterate_mem` or `iterate_le` by the property). No layer-B row gives a
+  reading one of them: layer A has no field that says a property is claimed for every time step n, and none is
+  invented. **The files in force for the runner** (the format the runner reads; the v4 pin
+  keeps its checker `49ecde2ca192d7496d1b46e32b5c3015eda6ca0b` and its store, and `CLAIMKINDS_SHA256_AT_PIN` in
+  `benchmark/reading_layer_b.py` records 49ecde2 -> the registry of the line of 2026-12-01):
+  `physverify/claimkinds.py` (sha256 `72b9f2f56425078f36fb4e91e3f349dc70bb8903dd3a23d56f2c7664a23ae21a`),
+  `docs/claim-kinds.md` (sha256 `fdef6b43d00a7236a79ca25cd9852fb5f9998138e5f5990c204432d71d0b4afe`),
+  `docs/spec-format.md` (sha256 `522f63873b29b9c9613a5ef66497ca3454e926e8d3ae613f8501ae10313d673a`),
+  `benchmark/reading_layer_b.py` (sha256 `ce2b09cf4a0c94ee90d5fbd2adf50cfa5ae764bd32d24de2af4eb2fc9c54fc1a`) and
+  the key file, generated again (`benchmark/run_later.py --spec-keys --write`; it gains the twelve keys of the two
+  incremental-form kinds, no `LIST_TYPES` entry, since their list keys say "non-empty list"),
+  `benchmark/later_readings/spec_keys.json` (sha256
+  `58bce1e0c2b4969ff05ca3c02d35a464d21d95b0fb92923c19745c2cc103b17a`), from
+  `65fe01eab5be0e3cd4a1549d177ab85647090b39cb9d4f1ef7daef127851f9d1`.
 <!-- later-readings-followup:end -->
