@@ -1950,4 +1950,37 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   of the registry accepted (`iterate_mem`, `iterate_le` with no axiom); store
   `papers/scheme-claims/lean_measured_key_ef0b8276dd4a.json`, carried with no rerun and no verdict change from the
   store of the run.
+- 2026-12-02, after the line on the new kinds and the layer for every n, and before any spec writer of this rerun is
+  started. **A development rerun of sets 3 and 4, and how its number sets the size of set 5.** The checker is pinned
+  for development at `2649aa8c0077e721274cbd07eb64d68a19335147` with the Lean store
+  `papers/scheme-claims/lean_measured_key_ef0b8276dd4a.json` (`benchmark/later_readings/DEV_PIN.md`, sha256
+  `00265b1252c47896ff3c5c3351c14d7c3caf8d7d41db494aa97dc323874a981c`; named a development pin; set 5 is pinned again, separately). The frozen readings (layer A) of sets 3
+  and 4 are re-used as they are; layer B is recomputed from them with the table at the dev pin
+  (`layer_b_dev_v3_r1.json` `7488112cfce6fbb2748fe9f2de418458abfdaf7c8cd724a0022e644be0219069`,
+  `layer_b_dev_v3_r2.json` `f2bc86d264219363ea6d958196b250d631e841681b3b58f789d7e4a460d99978`,
+  `layer_b_dev_v4_r1.json` `36ec09894f8c373f9da15b249862e963bf276fd0d8fba00359f91e7c9982d209`,
+  `layer_b_dev_v4_r2.json` `9c07db80011abcca1ee2a4b7b71d8c3857043221683ea576ecf83a7cc5af0ea4`; the old layer-B files
+  stay as recorded). Claims given a kind, old -> dev layer B (of which B35 / B36): set 3 r1 0 -> 3 (1 / 1), set 3 r2
+  0 -> 3 (1 / 1), set 4 r1 7 -> 10 (2 / 1), set 4 r2 3 -> 6 (2 / 1). Fresh spec writers (clean room, one per reader
+  per set) get only the writer brief, `docs/claim-kinds.md` and `docs/spec-format.md` at the hashes of the pin, and
+  those readings and layer-B files; not the earlier specs of either set. A reader whose dev layer B gives no claim a
+  kind gets no writer and p = 0. Each bundle gets spec_answer twice before scoring, as for set 4. **Measure.** p =
+  fields decided as printed (VERIFIED or REFUTED) / all fields of the set, fields without a kind included; REFUSED,
+  UNKNOWN, MALFORMED and no answer are not decided. r1 is primary, r2 reported beside it. Sets 3 and 4 are reported
+  separately; the kinds were chosen from set-4 shapes, so set 3 is the less fitted of the two. **Size of set 5.** The
+  rule of the line above (p_size = min(p/2, Wilson 95% lower bound of p), at least 30 / p_size fields) is applied to
+  each set's r1 p separately, and set 5 takes the larger of the two sizes. If either p is 0, set 5 is not run as
+  confirmatory (stop rule above). **The layer for every n.** No reading field can route to it without a change of
+  reading format; the rerun does not exercise it, and set 5 does not use it (it is not part of set 5's checker
+  scope); a later set may. Set 5 uses only machinery this rerun exercised. Every number of this rerun is
+  "development, not a result".
+- 2026-12-02, with the line above, a change of bookkeeping only. **The runner reads the development pin.**
+  `benchmark/run_later.py` takes `--set benchmark/later_readings/DEV_PIN.md --part v3` (or `v4`): a pin file of
+  several sets, the shared fields and `sets`; a development pin (`dev: true`) names per reader the layer-B file its
+  writer is given (`layer_b`) and only outputs named with `_dev_`, re-uses readings committed before it, refuses a
+  layer-B file that is not the readings file with the entries of `benchmark/reading_layer_b.py` as it is, and a bundle
+  committed before the pin. Nothing else in the runner changes; the pins of sets 3 and 4 read as before
+  (`benchmark/LATER_RUNNER.md`, The development pin; `tests/test_dev_pin.py`). The file in force for the runner:
+  `benchmark/run_later.py` (sha256 `6d375afecbd92de8949d5b16a1b3fb64c7257c230f8189252ec0f0e422028da0`), from
+  `68a660bd1a82579c09b7836c5405d49dbfac4c09ed71816ec7fd49bb9ac48523`.
 <!-- later-readings-followup:end -->
