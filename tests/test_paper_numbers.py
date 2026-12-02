@@ -1074,7 +1074,7 @@ def test_lean_status_vocabulary():
             "\\rn{lean.fixed.accepted} of \\rn{lean.fixed.theorems}") in lean
     assert out["b2cafbe: not accepted"] == "s0_consistency_0, s0_tvd_harten"
     assert out["main: not accepted"] == out["fixed: not accepted"] == "none"
-    assert out["main: registry meanings accepted"] == "19/19"
+    assert out["main: registry meanings accepted"] == "24/24"   # 19/19 until the kinds of 2026-12-02
     # the reconstruction replay: every theorem accepted; one decided order claim is not stated (too large for `ring`)
     assert (out["main: reconstruction specs"], out["main: reconstruction theorems"]) == ("8", "84")
     assert out["main: reconstruction accepted"] == out["main: reconstruction theorems"]
@@ -2642,7 +2642,10 @@ def test_the_measured_lean_run_has_a_twin_on_main():
     (a shallow checkout)."""
     pn = _paper_numbers()
     out = _out("lean_current")
-    assert out["main: twin on main"] == pn.MAIN_MEASURED_TWIN[:7] == "41167ab" == out["main: measured commit"]
+    # since 2026-12-02 the run is that at d8689dd, the head of the branch that added the incremental-form kinds and
+    # the all-n layer: on main as the same commit if the merge fast-forwards; if it rebases, MAIN_MEASURED_TWIN and
+    # this line move to the rebased commit (the store's key is content, so the twin is found by lean_key)
+    assert out["main: twin on main"] == pn.MAIN_MEASURED_TWIN[:7] == "d8689dd" == out["main: measured commit"]
     assert out["main: twin on main"] not in OFF_HISTORY
     tex = " ".join(_tex_sources()["main.tex"].split())
     assert "\\code{\\rn{lean.main.twin}} & \\rn{lean.main.date} & measured at this commit of main;" in tex
@@ -2652,7 +2655,7 @@ def test_the_measured_lean_run_has_a_twin_on_main():
     docs = (ROOT / "docs" / "lean-certificates.md").read_text()
     assert "Its twin on main is `0830584`" in docs and "at commit `41167ab` of main" in docs
     if _git("cat-file", "-e", pn.MAIN_MEASURED_TWIN + "^{commit}").returncode != 0:
-        pytest.skip("commit 41167ab is not in this checkout (shallow, or no git): its key cannot be computed")
+        pytest.skip(f"commit {pn.MAIN_MEASURED_TWIN[:7]} is not in this checkout (shallow, or no git): its key cannot be computed")
     ml = _measure_lean()
     store = json.loads(pn.MAIN_MEASURED_STORE.read_text())
     assert store["commit"].startswith(out["main: measured commit"])
@@ -2949,7 +2952,7 @@ def test_pass6_the_third_outside_read():
     assert "(the generator is the script that computes this paper's numbers from stored files)" in appendix
     assert "statement generator" not in tex and "code that writes the Lean statements" in appendix
     from physverify.claimkinds import KINDS
-    assert {"schemes", "reconstruction"} <= {l for k in KINDS.values() for l in k["layers"]} and pn.CHECKER_LAYERS == ("schemes", "reconstruction")
+    assert {"schemes", "reconstruction"} <= {l for k in KINDS.values() for l in k["layers"]} and pn.CHECKER_LAYERS == ("schemes", "reconstruction", "all_n")   # all_n since 2026-12-02: kinds over schemes kinds
     # the failed sufficient check: the moral in the body, the example whole in the appendix
     judge = " ".join(_section("sec:judge").split())
     assert ("A check can fail while the claim holds, if the check is only a sufficient condition for it, so a failed "
