@@ -32,8 +32,11 @@ reasons, and the instance is at most a sub-check.
 ## 2. Layer-B table
 
 The table in force is `ROWS` in `benchmark/reading_layer_b.py`, checked against `physverify/claimkinds.py` at sha256
-`72b9f2f56425078f36fb4e91e3f349dc70bb8903dd3a23d56f2c7664a23ae21a`. This copy is for reading;
-`tests/test_reading_layer_b.py` checks that it lists the same rows. First match wins. Before the rows: a claim with
+`6bac843bbb1f9e56005cdd13d6567e37df347c78cd4e92d66938dea1f21e93d7`. This copy is for reading;
+`tests/test_reading_layer_b.py` checks that it lists the same rows. First match wins. Since amendment (c) of
+2026-12-02 (section 11 of `benchmark/READING_POLICY_PREREG.md`), B01 does not route a claim whose item's source
+sentence matches the pattern of that line (a second, backward or downwind, operator for negative coefficients:
+`states_second_operator`); such a claim gets no kind. Before the rows: a claim with
 `direction` `necessary` or `equivalent` gets no kind. A claim no row matches gets `class_kind_missing` (scope class)
 or `claim-kind-missing` (scope instance). `polarity: negative` returns the kind with `negated: true`; for B34 (a
 statement that the barrier fails) the negation is flipped. Since 2026-12-01 a claim with `quantifier.scheme:

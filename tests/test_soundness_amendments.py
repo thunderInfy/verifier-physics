@@ -255,3 +255,16 @@ def test_results_dev_amended_page_is_what_the_script_writes():
     assert text.startswith("# DEVELOPMENT, NOT A RESULT")
     commit = re.search(r"Tree when generated: `([0-9a-f]+)`", text)[1]
     assert D.amended_page(commit=commit) == text
+
+
+# ---------------------------------------------------------------- the pins read their own files
+
+def test_apply_without_sentences_is_the_table_before_the_amendment():
+    for part in ("v3", "v4"):
+        for r in ("r1", "r2"):
+            mine = B.apply(readings(part, r))
+            theirs = L.layer_b_at(ROOT, L.load_pin(DEV, part)["checker_commit"])
+            if theirs is None:
+                pytest.skip("the dev pin's checker commit is not in this clone")
+            strip = lambda x: json.loads(json.dumps(x).replace(B.CLAIMKINDS_SHA256, theirs.CLAIMKINDS_SHA256))
+            assert strip(mine) == theirs.apply(readings(part, r)), (part, r)

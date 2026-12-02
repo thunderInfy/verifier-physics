@@ -139,18 +139,29 @@ def test_a_pin_of_several_sets_needs_the_part_and_a_pin_of_one_set_refuses_it():
 
 def test_the_hashes_of_the_pin_are_those_of_the_files():
     """The files the writers and the scorer are held to. All but the scorer are those of the checker commit; the
-    scorer is the one that supports this set (main, after the checker commit), as the pin says."""
+    scorer is the one that supports this set (main, after the checker commit, as committed with the pin file), as
+    the pin says. Each is read at its commit, not from the tree: the line of 2026-12-02 on the files of the
+    amendments (a)-(d) moved the registry, the table and the runner on main after the rerun. Section 11 records
+    every one of these hashes in the line that names the pin's files (a later line may record a newer file)."""
     recorded = block()["sha256"]
     assert set(recorded) == {"physverify/claimkinds.py", "docs/claim-kinds.md", "docs/spec-format.md",
                              "benchmark/reading_layer_b.py", f"{LATER}/spec_writer_brief.md", f"{LATER}/spec_keys.json",
                              "benchmark/run_later.py"}
+    rel_pin = str(DEV.relative_to(ROOT))
+    pin_commit = L.touching(ROOT, rel_pin)[0] if L.at_head(ROOT, rel_pin) else None
     for rel, h in recorded.items():
-        assert sha(rel) == h, rel
-        if have(CHECKER) and rel != "benchmark/run_later.py":
-            at = subprocess.run(["git", "show", f"{CHECKER}:{rel}"], cwd=ROOT, capture_output=True, check=True).stdout
-            assert hashlib.sha256(at).hexdigest() == h, rel
-    rec = L.recorded_hashes(ROOT, {"hashes_in": "benchmark/READING_POLICY_PREREG.md"})
-    assert all(rec[rel] == h for rel, h in recorded.items()), "section 11 records the same hashes"
+        at = pin_commit if rel == "benchmark/run_later.py" else (CHECKER if have(CHECKER) else None)
+        if at is None:
+            assert sha(rel) == h, rel
+            continue
+        got = subprocess.run(["git", "show", f"{at}:{rel}"], cwd=ROOT, capture_output=True, check=True).stdout
+        assert hashlib.sha256(got).hexdigest() == h, rel
+    prereg = " ".join((BENCH / "READING_POLICY_PREREG.md").read_text().split())
+    assert all(f"`{rel}` (sha256 `{h}`)" in prereg or f"`{h}`" in prereg for rel, h in recorded.items()), \
+        "section 11 records the same hashes"
+    # the files that did not move since the pin are still the tree's
+    for rel in ("docs/claim-kinds.md", "docs/spec-format.md", f"{LATER}/spec_writer_brief.md", f"{LATER}/spec_keys.json"):
+        assert sha(rel) == recorded[rel], rel
 
 
 def test_the_counts_of_the_pin_are_those_of_the_layer_b_files():

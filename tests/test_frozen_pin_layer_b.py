@@ -109,8 +109,9 @@ def test_the_frozen_layer_b_files_are_the_table_of_the_pin(tmp_path):
 @needs_history
 def test_a_row_added_later_does_not_change_what_a_frozen_pin_expects(monkeypatch):
     """Extra rows before all others, one per property the readings of sets 3 and 4 use, each giving a kind to every
-    non-existential claim of that property: the frozen pins' checks and pages do not move; the dev pin, whose table
-    is the current one, sees them (its layer-B files no longer match), so the rows did reach the lookup."""
+    non-existential claim of that property: the frozen pins' checks and pages do not move; the dev pin, whose bundle
+    check uses the current table, sees them (its bundles no longer have the candidate kinds), so the rows did reach
+    the lookup."""
     props = set()
     for p in (V3, V4):
         pin = L.load_pin(p)
@@ -130,8 +131,10 @@ def test_a_row_added_later_does_not_change_what_a_frozen_pin_expects(monkeypatch
     check(V3, None)
     assert L.no_kind(ROOT, L.load_pin(V3)) is not None
     test_the_frozen_pins_render_their_committed_pages_byte_for_byte()
+    # the dev pin checks its layer-B files against the table at its own checker commit (line of 2026-12-02 on the
+    # files of the amendments), and its bundles against the table as it is now: the rows reach that lookup
     for part in ("v3", "v4"):
-        with pytest.raises(L.Refusal, match="is not the readings file with the layer-B entries"):
+        with pytest.raises(L.Refusal, match="is not the candidate kind|has no entry"):
             check(DEV, part)
 
 

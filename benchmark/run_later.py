@@ -2177,11 +2177,33 @@ def pick_part(path: Path, pin: dict, part: str | None) -> dict:
     return pin
 
 
+LAYER_B_FILE = "benchmark/reading_layer_b.py"
+_LAYER_B_AT: dict = {}
+
+
+def layer_b_at(root: Path, commit: str):
+    """benchmark/reading_layer_b.py as it is at `commit` (loaded from the history; its sha256 as `SHA256`), or None
+    when the commit or the file is not there. A pin reads its own table, not the tree's (section 11, the line of
+    2026-12-02 on the files of the amendments)."""
+    if commit not in _LAYER_B_AT:
+        got = subprocess.run(["git", "show", f"{commit}:{LAYER_B_FILE}"], cwd=root, capture_output=True)
+        mod = None
+        if got.returncode == 0:
+            d = Path(tempfile.mkdtemp(prefix="layer-b-at-"))
+            (d / "reading_layer_b.py").write_bytes(got.stdout)
+            mod = _load(f"reading_layer_b_at_{commit[:12]}", d / "reading_layer_b.py")
+            mod.SHA256 = sha256(got.stdout)
+            shutil.rmtree(d, ignore_errors=True)
+        _LAYER_B_AT[commit] = mod
+    return _LAYER_B_AT[commit]
+
+
 def dev_reader_errors(root: Path, pin: dict, r: str, radd: str | None, pin_commit: str) -> list[str]:
     """A reader of a development pin: its frozen readings file was committed before the pin, and its layer-B file
     (`layer_b`) was committed no later than the pin, unchanged since, and is exactly the readings file with the
-    layer-B entry of the table in force on every claim (`reading_layer_b.apply`). An older layer-B file, made with
-    other rows or another registry, is refused by name and by content."""
+    layer-B entry of the pin's table on every claim (`reading_layer_b.apply` of the file at the pin's checker
+    commit, at the sha256 the pin file records for it; until 2026-12-02 the tree's file, which was that file). An
+    older layer-B file, made with other rows or another registry, is refused by name and by content."""
     errs = []
     if radd and not before(root, radd, pin_commit):
         errs.append(f"reader {r}: a development pin re-uses the frozen readings file {pin['readers'][r]}, which must "
@@ -2190,13 +2212,19 @@ def dev_reader_errors(root: Path, pin: dict, r: str, radd: str | None, pin_commi
     ladd = delivered(root, rel, f"reader {r}: the layer-B file", errs)
     if ladd and ladd != pin_commit and not before(root, ladd, pin_commit):
         errs.append(f"reader {r}: the layer-B file {rel} was not committed before the development pin or with it")
+    table = layer_b_at(root, pin["checker_commit"])
+    want = (pin.get("sha256") or {}).get(LAYER_B_FILE)
+    if table is None or (want and table.SHA256 != want):
+        errs.append(f"reader {r}: {LAYER_B_FILE} at the pin's checker commit {pin['checker_commit'][:12]} is not in "
+                    "the history, or is not the file the pin file records")
+        return errs
     try:
-        same = read_json(root, rel) == layer_b.apply(read_json(root, pin["readers"][r]))
+        same = read_json(root, rel) == table.apply(read_json(root, pin["readers"][r]))
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         same = False
     if not same:
         errs.append(f"reader {r}: the layer-B file {rel} is not the readings file with the layer-B entries of "
-                    "benchmark/reading_layer_b.py as it is now")
+                    f"{LAYER_B_FILE} at the pin's checker commit")
     return errs
 
 

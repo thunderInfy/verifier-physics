@@ -2058,4 +2058,32 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   These amendments were chosen after seeing the development data. Every development rerun after them remains
   development, never a result. They lower coverage; we expect p_dev to fall, and set 5 stays on hold until p_dev is
   recomputed under (a)-(d) and the stop rule of the set-5 protocol is applied again.
+- 2026-12-02, with the line above, a change of bookkeeping only. **The files of amendments (a)-(d).** (a)
+  `physverify/claimkinds.py` changes from sha256 `72b9f2f56425078f36fb4e91e3f349dc70bb8903dd3a23d56f2c7664a23ae21a`
+  to `physverify/claimkinds.py` (sha256 `6bac843bbb1f9e56005cdd13d6567e37df347c78cd4e92d66938dea1f21e93d7`): the
+  entry of `godunov_order_barrier` gains `excludes` (every integer nu), the docstring gains the field and the module
+  the function `excludes`; no other entry, name or line changes, and the generated table `docs/claim-kinds.md` does
+  not change (sha256 `fdef6b43d00a7236a79ca25cd9852fb5f9998138e5f5990c204432d71d0b4afe`, no column for it), so
+  neither do `docs/spec-format.md` nor the key file. The audit of every other kind is `docs/kind-exclusions.md`: no
+  other kind excludes part of its class (`positive_depth_under_cfl` answers NOT_APPLICABLE on wet/dry data, never
+  VERIFIED; `stated_identity` writes its definedness condition into its quantifier). (c) `benchmark/reading_layer_b.py`
+  changes from sha256 `3ea8eed8e1c0e0dc6999b8252884accddb2a0bd4d0c7be35916ab8464fa999b8` to
+  `benchmark/reading_layer_b.py` (sha256 `221fc12182bac72eb74c977c6924528e17caffc2f6015e148c6c16be65cb1562`): the
+  pattern of (c) verbatim (`SECOND_OPERATOR_PATTERN`), `lookup(claim, sentence)` and `apply(readings, sentences)`
+  (without a sentence the table is as before), `CLAIMKINDS_SHA256` moves to the registry above and
+  `CLAIMKINDS_SHA256_AT_PIN` records the development pin's checker `2649aa8c0077e721274cbd07eb64d68a19335147` ->
+  `72b9f2f5...`; no row changes. (a), (b), (d) `benchmark/run_later.py` changes from sha256
+  `5605fd99819d6380a49cab2994c791213e91311a95ffcefdfd915d931af37b69` to `benchmark/run_later.py` (sha256
+  `a3e6933a6609417d9464f809c8713d9f3981bdaf4737a6320006ca0ba5d92a3d`): `exclusion_errors`, applied by
+  `--validate-specs` at the validate stage and alone as `--validate-specs BUNDLE.json`; the scoring under (a)-(d),
+  `amended` (`printed_rounding`, `amended_reader`), which runs no check and changes nothing a run writes, so every
+  verdict file, results page and `--rerun` stays as recorded; and the development pin's layer-B files are checked
+  against `benchmark/reading_layer_b.py` at the pin's checker commit (`layer_b_at`, the sha256 the pin file records),
+  no longer against the tree's file, which was the same file until this line. `DEV_PIN.md`, `V4_PIN.md`,
+  `REREAD_PIN.md`, the verdict files, bundles, layer-B files and the pages `RESULTS_dev.md`, `RESULTS_dev_v3.md`,
+  `RESULTS_dev_v4.md` are not edited; `tests/test_dev_pin.py` reads the pin's files at their commits.
+  `benchmark/later_readings/dev_p.py --amended` writes `benchmark/later_readings/RESULTS_dev_amended.md`
+  (development, not a result). **Tests that pin this:** `tests/test_soundness_amendments.py`,
+  `tests/test_claimkinds.py` (the registry before and after, both hashes in this line), `tests/test_dev_pin.py`,
+  `tests/test_dev_p.py`.
 <!-- later-readings-followup:end -->
