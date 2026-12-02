@@ -24,7 +24,7 @@ def run(kind, cfg):
 
 
 def box(*conds, glob=("nu",)):
-    return {"conditions": list(conds), "global": list(glob)}
+    return {"conditions": list(conds), **({"global": list(glob)} if glob else {})}
 
 
 UPWIND = {"C": "0", "D": "nu"}

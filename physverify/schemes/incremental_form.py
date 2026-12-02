@@ -112,10 +112,11 @@ def read(cfg: dict) -> dict:
         C, D, form = P.scale(P.add(Q, nu, -1), half), P.scale(P.add(Q, nu), half), "viscosity"
     else:
         raise ValueError("give both C and D (incremental form) or both Q and nu (viscosity form)")
+    for k in ("conditions", "global"):
+        if k in cfg and (not isinstance(cfg[k], list) or not cfg[k] or not all(isinstance(g, str) for g in cfg[k])):
+            raise ValueError(f"{k}, when given, is a non-empty list of strings (leave it out for none)")
     conds = [parse_condition(t) for t in cfg.get("conditions", [])]
     glob = cfg.get("global", [])
-    if not isinstance(glob, list) or not all(isinstance(g, str) for g in glob):
-        raise ValueError("global is a list of names")
     return {"C": C, "D": D, "form": form, "conds": conds, "global": set(glob)}
 
 

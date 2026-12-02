@@ -49,19 +49,19 @@ Three kinds of U appear in the last column:
 
 Counting rule: lines that are not blank, not a comment and not part of a docstring, attributed to the top-level
 function or class they sit in; module-level statements (imports, constants, tables) are the file's "(module level)"
-row. 67 files, 1,118 top-level functions and classes, 15,725 lines.
+row. 67 files, 1,118 top-level functions and classes, 15,726 lines.
 
 | target | functions | lines T | lines U |
 |---|---|---|---|
-| kernel | 581 | 8,437 | 12 (one replay function that no verdict path calls yet) |
+| kernel | 581 | 8,438 | 12 (one replay function that no verdict path calls yet) |
 | domain | 41 | 944 | 9 |
 | io | 70 | 856 | 73 |
 | utils | 119 | 909 | 283 |
 | services | 276 | 0 | 3,718 |
 | cli | 31 | 25 (bench plumbing, bench tables only) | 459 |
-| total | 1,118 | 11,171 | 4,554 |
+| total | 1,118 | 11,172 | 4,554 |
 
-So 71% of the package is trusted today, and kernel/ would hold 8,449 lines (54%). Most of the kernel is the exact
+So 71% of the package is trusted today, and kernel/ would hold 8,450 lines (54%). Most of the kernel is the exact
 Python checkers: a verdict labelled `exact` that Lean has not replayed rests on them, and a verdict Lean has
 replayed keeps its Python status when a proof is rejected (only the label depends on Lean). The untrusted 29% is
 the Lean planners (about 2,000 lines), the floating-point studies (about 620), the witness searches of the scheme
@@ -79,7 +79,7 @@ the quantifier rule, whose ten new functions were not in the table. With the rep
 With its second step: 9,893 of 14,015 (71%). That count also takes in `claimkinds_readme.py` (42 lines, cli, U),
 a file added after the count before it and missing from the table until now, so the sentence "every function is
 in the table" was false in between. With the two lines of `cellaverage.parse_spec` that refuse an empty list of
-hypotheses ([FAULTS.md](FAULTS.md)): 9,895 of 14,017 (71%). With the key-path batch (Tadmor's check on Q and its exact box decision, ill-posed input as MALFORMED, witnesses off vanishing denominators, and `physverify/limits.py`, the checker's size bounds, whose guards are io U): 10,187 of 14,417 (71%). With the partial-domain rule of 2026-12-01 (a for-all row on a spec whose denominator is 0 at a rational state is MALFORMED with that state; `defined.vanishes_at`, `defined.zero_state` utils T, `schemes._not_states`, `undefined_state`, `partial_domain_row` kernel T): 10,247 of 14,477 (71%). With the walks that share repeated subtrees (nested abs/min/max/minmod: the helpers split out of `expr`, `units.dim_of`, `schemes/poly` and `tools/eulerlagrange` functions take their rows, the sort key `poly._repr_cmp` utils T, the Lean-term bound `limits.lean_term_ok` io U): 10,384 of 14,644 (71%). With the class kinds for v4 (2026-12-01: the local maximum principle of the monotone-flux class, the existential forms, the order barrier and conservation of a class; `schemes/class_exists.py` and `schemes/class_theorems.py` are kernel T except their candidate searches and the LP cross-check, services U; the registry's seven entries are domain T; the empty class is MALFORMED): 10,808 of 15,262 (71%). With the normal form kept across calls (`poly._DefaultMemo` and `poly._atom_power`, utils T like `from_expr` and `_mono_mul` they serve) and `MAX_SIGN_CELLS` moved from `schemes/checks.py` (module level, domain T) to `limits.py` (module level, io U; past it a claim is UNKNOWN, which fails safe): 10,837 of 15,292 (71%). With Harten's lemma from the coefficients of the incremental form (2026-12-02: `schemes/incremental_form.py`, kernel T except its candidate searches and member generator, services U; the registry's two entries are domain T): 11,171 of 15,725 (71%).
+hypotheses ([FAULTS.md](FAULTS.md)): 9,895 of 14,017 (71%). With the key-path batch (Tadmor's check on Q and its exact box decision, ill-posed input as MALFORMED, witnesses off vanishing denominators, and `physverify/limits.py`, the checker's size bounds, whose guards are io U): 10,187 of 14,417 (71%). With the partial-domain rule of 2026-12-01 (a for-all row on a spec whose denominator is 0 at a rational state is MALFORMED with that state; `defined.vanishes_at`, `defined.zero_state` utils T, `schemes._not_states`, `undefined_state`, `partial_domain_row` kernel T): 10,247 of 14,477 (71%). With the walks that share repeated subtrees (nested abs/min/max/minmod: the helpers split out of `expr`, `units.dim_of`, `schemes/poly` and `tools/eulerlagrange` functions take their rows, the sort key `poly._repr_cmp` utils T, the Lean-term bound `limits.lean_term_ok` io U): 10,384 of 14,644 (71%). With the class kinds for v4 (2026-12-01: the local maximum principle of the monotone-flux class, the existential forms, the order barrier and conservation of a class; `schemes/class_exists.py` and `schemes/class_theorems.py` are kernel T except their candidate searches and the LP cross-check, services U; the registry's seven entries are domain T; the empty class is MALFORMED): 10,808 of 15,262 (71%). With the normal form kept across calls (`poly._DefaultMemo` and `poly._atom_power`, utils T like `from_expr` and `_mono_mul` they serve) and `MAX_SIGN_CELLS` moved from `schemes/checks.py` (module level, domain T) to `limits.py` (module level, io U; past it a claim is UNKNOWN, which fails safe): 10,837 of 15,292 (71%). With Harten's lemma from the coefficients of the incremental form (2026-12-02: `schemes/incremental_form.py`, kernel T except its candidate searches and member generator, services U; the registry's two entries are domain T): 11,172 of 15,726 (71%).
 
 What the replay changed in this count, and what it did not. The untrusted lines rose by 337: the searches that
 are U now, as functions that moved from T or as loops split out of their checks. The trusted total did not
