@@ -1,0 +1,13 @@
+{
+ "about": "Validation of the first-draft specs at the pin (run_later.py --validate-specs): per spec `ok` or the list of its errors (the parse at the pin; a key the pin does not read for the kinds the spec is used for; an unknown top-level field; a range with lo > hi; an undeclared symbol; the key rules of a reconstruction spec). No check was run. This file is what a repair session is given.",
+ "set": "dev_v3",
+ "reader": "r1",
+ "checker_commit": "2649aa8c0077e721274cbd07eb64d68a19335147",
+ "specs_sha256": "97945e9b13da37e0785adf7cce5e9a6eb1bcc06eb14a6969f8a21eb8a65ab47f",
+ "spec_keys_sha256": "58bce1e0c2b4969ff05ca3c02d35a464d21d95b0fb92923c19745c2cc103b17a",
+ "specs": {
+  "godunov-barrier-any-stencil": "ok",
+  "harten-lemma-incremental-form": "ok",
+  "incremental-semidiscrete-euler-step-max-principle": "ok"
+ }
+}
