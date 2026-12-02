@@ -59,7 +59,7 @@ def test_the_index_lists_every_docs_file():
 
 
 def test_the_front_page_stays_short():
-    assert len((ROOT / "README.md").read_text().splitlines()) <= 260
+    assert len((ROOT / "README.md").read_text().splitlines()) <= 261  # was 260; +1 for the all-n row
 
 
 def test_short_claim_kinds_table_is_generated():
