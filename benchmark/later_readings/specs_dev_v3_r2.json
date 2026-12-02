@@ -1,0 +1,54 @@
+{
+ "reader": "r2",
+ "readings_sha256": "e8c913cfe893ce3ba6ca2a67ec724a8afef6e86babe042cec81c474b39c6ef74",
+ "entries": [
+  {"id": "osher_chakravarthy_1983_entropy:05", "claim": 0, "kind": "max_principle_incremental_form",
+   "spec": "incremental-form-forward-euler-max-principle",
+   "cfl_with_hypotheses": "not_applicable",
+   "notes": ["cfl_chosen_by_writer"],
+   "relations": {
+    "alone": {"scheme": "incomparable", "cfl": "incomparable", "params": "same", "data": "narrowed", "spec_cfl": "range",
+      "text": "The sentence is about the semi-discrete form (2.8) with C, D >= 0. The spec states the local maximum principle for one forward-Euler step of that form, with coefficients dt*c, dt*d, c, d >= 0 and a step bound dt*c, dt*d <= 1/2 that I chose. That is another set of schemes, with a step bound the sentence does not have, and it covers periodic states only."},
+    "with_hypotheses": {"scheme": "incomparable", "cfl": "incomparable", "params": "same", "data": "narrowed", "spec_cfl": "range",
+      "text": "The hypotheses field repeats type (2.8) with C, D >= 0 and Lipschitz, and adds no time-step condition. So the relations are those of the sentence alone: a forward-Euler step under a step bound I chose, against a semi-discrete statement, on periodic data."}}},
+  {"id": "shu_am257_notes:08", "claim": 0, "kind": "godunov_order_barrier",
+   "spec": "godunov-barrier-any-stencil",
+   "cfl_with_hypotheses": "not_applicable",
+   "relations": {
+    "alone": {"scheme": "same", "cfl": "same", "params": "same", "data": "same", "spec_cfl": "none",
+      "text": "Every monotone (c_j >= 0) consistent linear scheme on any finite stencil for linear advection is at most first order. That is the sentence's class and its order bound, with no stencil and no CFL restriction. Integer CFL numbers, where the exact shift is a member, are excluded by the kind."},
+    "with_hypotheses": {"scheme": "same", "cfl": "same", "params": "same", "data": "same", "spec_cfl": "none",
+      "text": "The hypotheses field, a linear scheme with c_l >= 0, is the premise the spec already states. So the relations are the same as for the sentence alone."}}},
+  {"id": "shu_am257_notes:09", "claim": 0, "kind": "tvd_incremental_form",
+   "spec": "harten-lemma-incremental-form",
+   "cfl_with_hypotheses": "universal_range",
+   "relations": {
+    "alone": {"scheme": "same", "cfl": "same", "params": "same", "data": "narrowed", "spec_cfl": "range",
+      "text": "The spec has the sentence's form, C = lam*c and D = lam*d, with c, d >= 0 and 1 - lam*(c + d) >= 0 at each interface and one lam = dt/dx > 0 shared by all interfaces. That is the same class and the same time-step bound. TVD is stated on periodic states only, a part of the sentence's data."},
+    "with_hypotheses": {"scheme": "same", "cfl": "same", "params": "same", "data": "narrowed", "spec_cfl": "range",
+      "text": "The hypotheses field states the same conditions for all j, which the spec already imposes at every interface. So the relations are the same as for the sentence alone."}}}
+ ],
+ "specs": {
+  "incremental-form-forward-euler-max-principle": {
+   "name": "forward-Euler step of the incremental form du_j/dt = C Delta_+ u_j - D Delta_- u_j, C, D >= 0: local maximum principle",
+   "claims": {"max_principle_incremental_form": {
+     "C": "dt*c", "D": "dt*d",
+     "conditions": ["dt > 0", "c >= 0", "d >= 0", "dt*c <= 1/2", "dt*d <= 1/2"],
+     "global": ["dt"]}}},
+  "godunov-barrier-any-stencil": {
+   "name": "Godunov: a linear monotone scheme for linear advection is at most first order (any stencil, every non-integer nu)",
+   "claims": {"godunov_order_barrier": {}}},
+  "harten-lemma-incremental-form": {
+   "name": "Harten's lemma: u_j + lam*(C_{j+1/2} Delta_+ u_j - D_{j-1/2} Delta_- u_j) with C, D >= 0, 1 - lam*(C + D) >= 0 is TVD",
+   "claims": {"tvd_incremental_form": {
+     "C": "lam*c", "D": "lam*d",
+     "conditions": ["lam > 0", "c >= 0", "d >= 0", "1 - lam*(c + d) >= 0"],
+     "global": ["lam"]}}}
+ },
+ "document_gaps": [
+  "spec-format.md 3.2: the conditions of tvd_incremental_form and max_principle_incremental_form are given as \"lhs REL rhs\", but these rows never list which relations REL may be. The list (<=, >=, <, >, =) appears only under ssp_class.conditions.",
+  "spec-format.md 2.3 lists the variables with a fixed meaning but does not say which names the per-interface and global quantities of the incremental-form kinds may take. In particular it does not say whether lam keeps its fixed meaning there or is a free name, which 3.2 suggests ('lam, a fixed CFL number').",
+  "spec-format.md 3.5 (scope of each check) has no row for tvd_incremental_form, max_principle_incremental_form, godunov_order_barrier, conservation_class or the _exists kinds, though 1.4 and 3.3 list them.",
+  "spec-format.md 5 / claim-kinds.md: max_principle_incremental_form and tvd_incremental_form state one fully discrete step, and no kind or key spells the semi-discrete form of the incremental scheme (du/dt = C Delta_+ u - D Delta_- u). The documents are silent on how a semi-discrete sentence is to be written for these kinds."
+ ]
+}
