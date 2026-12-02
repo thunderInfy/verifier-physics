@@ -61,7 +61,10 @@ def test_check_passes_for_every_pin_on_the_tree(path, part):
     if path == V3:
         assert L.no_kind(ROOT, pin) is not None                     # set 3's record: no claim has a kind at its pin
     if path == DEV:
-        assert L.no_kind(ROOT, pin) is None and not got["bundles"]  # the dev rerun: kinds today, no writer yet
+        assert L.no_kind(ROOT, pin) is None                         # the dev rerun: claims have kinds today
+        # every dev bundle in the tree (none before the writers, all four after) passes the bundle check against
+        # the table as it is now, the dev pin's own
+        assert set(got["bundles"]) == {r for r in READERS if (ROOT / pin["specs"][r]).exists()}
 
 
 @needs_history

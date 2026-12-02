@@ -79,8 +79,13 @@ def test_the_dev_set_reads_the_dev_pin_and_the_dev_layer_b_files(part):
     ours = {p for k in L.DEV_OUTPUTS for p in pin[k].values()} | {pin["results"]}
     theirs = {p for k in ("specs", "specs_repaired", "validation", "verdicts") for p in old[k].values()} | {old["results"]}
     theirs |= {f"{LATER}/layer_b_{part}_{r}.json" for r in READERS}
-    assert not ours & theirs and all(not (ROOT / p).exists() for k in L.DEV_OUTPUTS if k != "layer_b"
-                                     for p in pin[k].values())
+    assert not ours & theirs
+    # whatever of the rerun's outputs is in the tree (none before the writers, then bundles, validation, verdict
+    # files, page) is at a `_dev_` path of this pin and nowhere else; no file of the record is touched by it
+    for p in ours:
+        assert "_dev_" in Path(p).name, p
+    for p in theirs:
+        assert "_dev_" not in Path(p).name, p
     # the layer-B files are the readings with the table in force; the old ones are not
     rel_pin = str(DEV.relative_to(ROOT))
     if not L.at_head(ROOT, rel_pin):
@@ -90,7 +95,12 @@ def test_the_dev_set_reads_the_dev_pin_and_the_dev_layer_b_files(part):
         assert L.dev_reader_errors(ROOT, pin, r, L.added(ROOT, pin["readers"][r]), pin_commit) == []
     if have(CHECKER):
         got = L.checks(ROOT, DEV, pin, "check")                   # every check that needs no checker passes
-        assert set(got["readings"]) == set(READERS) and not got["bundles"]
+        assert set(got["readings"]) == set(READERS)
+        # the bundles checked are exactly the dev bundles in the tree (none before the writers), each written for
+        # the dev readings of its own reader; no bundle of the record of the set is read
+        assert set(got["bundles"]) == {r for r in READERS if (ROOT / pin["specs"][r]).exists()}
+        for r, b in got["bundles"].items():
+            assert b["readings_sha256"] == sha(pin["readers"][r])
 
 
 @pytest.mark.parametrize("part", ["v3", "v4"])
