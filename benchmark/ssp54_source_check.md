@@ -8,9 +8,9 @@ prints the two tables in sections 2 and 3. `--json` gives the same rows plus the
 Is that caused by how we transcribed the table (OURS), by the table as published (SOURCE), by both, or can we not
 tell (UNDETERMINED)?
 
-**Answer: SOURCE.** As printed, the 15-digit table gets UNKNOWN at the printed precision; the linearized shift
-needs ~1.35 half-widths, consistent with no exact order-4 tableau inside the printed box (not proven). Our 1e-15
-edit changes nothing here. Our stored copy and the printed digits give the same verdict, and the same shift to
+**Answer: SOURCE.** As printed, the 15-digit table gets UNKNOWN at the printed precision: the kernel cannot
+certify order 4 on the printed box (its linearized conditions need a shift of ~1.35 half-widths). Whether an exact
+order-4 tableau lies in that box is left open. Our 1e-15 edit changes nothing here. Our stored copy and the printed digits give the same verdict, and the same shift to
 three decimals (1.351). Rounding the optimal method correctly to the same 15 places gives VERIFIED at order 4
 (rk_box, with a re-checked Krawczyk certificate). So the printed digits are not a correct 15-place rounding of
 the method. Some entries are off by up to 20 half-units of the last place.
@@ -60,6 +60,9 @@ exactly 1. Every other entry, and every exact 0 and 1, is identical. S3 prints .
 Against the optimal method (S4 rewritten exactly into the same Shu-Osher layout; derivation in the docstring of
 `nodepy_exact`; the script asserts that both forms give the same Butcher tableau), in half-units of the 15th place:
 
+The script's column headers say "2002 printed" and "NodePy"; here they are S1/S2 and S4 (section 1). The
+certificate column in section 3 shortens the script's text.
+
 | entry | ssp.py stored | S1/S2 printed | S4-derived (22 places) | correct 15-place rounding | stored - S4 (half-ulps) | printed - S4 (half-ulps) |
 |---|---|---|---|---|---|---|
 | alpha[2][0] | 0.444370493651235 | 0.444370493651235 | 0.4443704936512325645531 | 0.444370493651233 | +4.87 | +4.87 |
@@ -80,7 +83,8 @@ Against the optimal method (S4 rewritten exactly into the same Shu-Osher layout;
 
 Only alpha[3][*] in the printed table is within half a unit of the 15th place of the optimal method. The printed
 table could still be within its box of SOME other order-4 method, since the order-4 five-stage methods form a
-family. But rk_box's linearization finds no such method nearer than 1.35 half-widths (section 3). The SSP
+family. rk_box cannot certify order 4 on the printed box: its linearization needs a shift of 1.35 half-widths
+(section 3), and that settles neither way whether such a method is in the box. The SSP
 coefficient of our stored rationals is 1.50818004918982995..., which differs from S4's r at the 14th digit.
 
 ## 3. Verdicts (rk_box and the second method, orders 3 and 4)
@@ -142,14 +146,14 @@ Readings:
 
 ## 4. Classification
 
-**SOURCE.** UNKNOWN at the printed precision; linearized shift needs ~1.35 half-widths, consistent with no exact
-order-4 tableau inside the printed box (not proven).
+**SOURCE.** UNKNOWN at the printed precision: the kernel cannot certify order 4 on the printed box (linearized
+shift ~1.35 half-widths). The question of an exact order-4 tableau in that box is open.
 
 * Not OURS. Our only difference from S1/S2 is the 1e-15 edit to alpha54, and it does not change the verdict. The
   printed digits (b) are UNKNOWN for the same reason and with the same shift as our copy (a). S3 prints our value.
 * Not BOTH. Only the source's digits matter to the verdict. Our edit changes the box but not the answer.
 * No checker gives REFUTED for (a) or (b) at order 4. The interval enclosures exclude no condition over the box,
-  so "no exact order-4 tableau in the printed box" stays unproven.
+  and no certificate is found either: the kernel cannot certify order 4 on the printed box, in either direction.
 * Limit of this classification: the primary 2002 SIAM text was not seen. "SOURCE" here means the 15-digit
   Shu-Osher table as printed in S1 and S2 (author PDFs). If the 2002 paper prints only a Butcher tableau, as one
   secondary remark says, our table is not from it, and the `ssp.py` attribution should say S1/S2 (or Ruuth's Math.
