@@ -1,0 +1,4400 @@
+{
+ "about": "Checker output for one reader's readings at the pin (run_later.py --run); scores are computed from this file by run_later.py --render.",
+ "set": "dev_v4",
+ "reader": "r1",
+ "checker_commit": "2649aa8c0077e721274cbd07eb64d68a19335147",
+ "checker_root": "/tmp/later-pin-m64cez6w/checker",
+ "physverify_file": "/tmp/later-pin-m64cez6w/checker/physverify/__init__.py",
+ "lean_store": "papers/scheme-claims/lean_measured_key_ef0b8276dd4a.json",
+ "lean_store_key": "ef0b8276dd4a",
+ "lean_store_carried": "it records no Lean run of its own: it is the copy, carried at the same Lean key with no theorem re-run, of the run measured on lean-build (lean_measured_d8689dd.json), in which all 686 theorems were run and accepted (the store's `carried` field)",
+ "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+ "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
+ "pin_sha256": "495043db65ea1075e315c7f9fc56a7728f17fa17ff0abc1aab413dfb76caba71",
+ "inputs": {
+  "readings": "446763a54ff4b910b497d6173d933a468b03276307e7a51b525d396f93bfe494",
+  "specs": "edd06803cb1604668322672110ae03ce132c533ddd94e2ac6960685132b1e3d6",
+  "validation": "098e4ebb57fb67ab6c6c162b00c3b2e8c48b00eca95fe07188f8ed1f48b47a18",
+  "specs_repaired": null,
+  "view": "cf46be48b4776f97ce960b01cb6f7dda990634fb566e01de946fb73001b61dcd",
+  "carry_rule": "6a15cfb34d54fbbe68c62f358d6e63bf5c211819b6f9d4956c6fc4e29be992be",
+  "spec_keys": "58bce1e0c2b4969ff05ca3c02d35a464d21d95b0fb92923c19745c2cc103b17a",
+  "layer_b": "36ec09894f8c373f9da15b249862e963bf276fd0d8fba00359f91e7c9982d209"
+ },
+ "reader_files_commit": "75a37a873c95",
+ "timeout": null,
+ "seed": {
+  "PYTHONHASHSEED": "0",
+  "random.seed": 0,
+  "checker": "internal fixed seeds (random.Random(<constant>) in the scheme and reconstruction layers)"
+ },
+ "theorems": {
+  "from_store": 0,
+  "not_measured": 0
+ },
+ "specs": {
+  "first_draft": 9,
+  "validation_errors": 0,
+  "repaired": [],
+  "invalid": [],
+  "failed_at_run": []
+ },
+ "groups": {
+  "harten-incremental-form-tvd": {
+   "tvd_incremental_form": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact",
+    "detail": "",
+    "lean": "Python-only",
+    "lean_detail": "no Lean statement for the deciding checks",
+    "lean_guarantee": "exact",
+    "checks": [
+     {
+      "check": "incremental_form_tvd",
+      "status": "VERIFIED",
+      "detail": "the conditions imply every hypothesis of PhysVerify.Harten.tvd_incremental_form_meaning (3 targets: C >= 0, D >= 0, C + D <= 1; each certified exactly: C >= 0 by Farkas, D >= 0 by Farkas, C + D <= 1 by Farkas), so Harten's lemma: TV(v) <= TV(u); a point of the class: C = 1, D = 0",
+      "witness": {
+       "certificates": {
+        "C >= 0": {
+         "method": "Farkas",
+         "remainder": "0",
+         "multipliers": {
+          "C >= 0": "1"
+         }
+        },
+        "D >= 0": {
+         "method": "Farkas",
+         "remainder": "0",
+         "multipliers": {
+          "D >= 0": "1"
+         }
+        },
+        "C + D <= 1": {
+         "method": "Farkas",
+         "remainder": "0",
+         "multipliers": {
+          "-C - D + 1 >= 0": "1"
+         }
+        }
+       },
+       "member": {
+        "C": "1",
+        "D": "0"
+       }
+      }
+     }
+    ]
+   },
+   "_theorems": {
+    "from_store": 0,
+    "not_measured": 0
+   }
+  },
+  "ssp-class-shu-osher-3stage-abs-beta": {
+   "ssp_class_preserves": {
+    "verdict": "REFUTED",
+    "guarantee": "exact",
+    "detail": "",
+    "lean": "Python-only",
+    "lean_detail": "no Lean statement for the deciding checks",
+    "lean_guarantee": "exact",
+    "checks": [
+     {
+      "check": "ssp_class",
+      "status": "REFUTED",
+      "detail": "a method in the class violates beta_10 >= 0, and one step at dt = 1 dt_FE leaves a convex set forward Euler keeps: u_3 = -4 < 0",
+      "witness": {
+       "counterexample": {
+        "alpha": [
+         [
+          "1"
+         ],
+         [
+          "1",
+          "0"
+         ],
+         [
+          "1",
+          "0",
+          "0"
+         ]
+        ],
+        "beta": [
+         [
+          "-1"
+         ],
+         [
+          "-1",
+          "0"
+         ],
+         [
+          "-1",
+          "0",
+          "0"
+         ]
+        ],
+        "S": "[0, inf)",
+        "F": {
+         "1": "5",
+         "-4": "4",
+         "elsewhere": "F(x) = -x"
+        },
+        "forward Euler": "x + tF(x) >= 0 for every x >= 0 and t in [0, 1] (checked at the stage points; elsewhere it is (1 - t) x)",
+        "u0": "1",
+        "dt/dt_FE": "1",
+        "stages": [
+         "1",
+         "-4",
+         "-4",
+         "-4"
+        ],
+        "leaves S": "u_3 = -4 < 0",
+        "entry": "P_30"
+       }
+      }
+     }
+    ]
+   },
+   "_theorems": {
+    "from_store": 0,
+    "not_measured": 0
+   }
+  },
+  "ssp-class-shu-osher-3stage-beta-nonneg": {
+   "ssp_class_preserves": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact",
+    "detail": "",
+    "lean": "Python-only",
+    "lean_detail": "no Lean statement for the deciding checks",
+    "lean_guarantee": "exact",
+    "checks": [
+     {
+      "check": "ssp_class",
+      "status": "VERIFIED",
+      "detail": "the conditions imply every hypothesis of the class theorem for s = 3, c = 1 (24 targets, each with a Farkas certificate); with c > 0, beta_ik >= 0 and c beta_ik <= alpha_ik force beta_ik = 0 where alpha_ik = 0 (ssp_preserves_meaning; the class form PhysVerify.SSP.ssp_class_preserves_meaning is not yet Lean-checked)",
+      "witness": {
+       "farkas": {
+        "sum_k alpha_1k >= 1": {
+         "remainder": "0",
+         "multipliers": {
+          "1*alpha_10 + -1 = 0": "1"
+         }
+        },
+        "sum_k alpha_1k <= 1": {
+         "remainder": "0",
+         "multipliers": {
+          "1*alpha_10 + -1 = 0": "-1"
+         }
+        },
+        "sum_k alpha_2k >= 1": {
+         "remainder": "0",
+         "multipliers": {
+          "1*alpha_20 + 1*alpha_21 + -1 = 0": "1"
+         }
+        },
+        "sum_k alpha_2k <= 1": {
+         "remainder": "0",
+         "multipliers": {
+          "1*alpha_20 + 1*alpha_21 + -1 = 0": "-1"
+         }
+        },
+        "sum_k alpha_3k >= 1": {
+         "remainder": "0",
+         "multipliers": {
+          "1*alpha_30 + 1*alpha_31 + 1*alpha_32 + -1 = 0": "1"
+         }
+        },
+        "sum_k alpha_3k <= 1": {
+         "remainder": "0",
+         "multipliers": {
+          "1*alpha_30 + 1*alpha_31 + 1*alpha_32 + -1 = 0": "-1"
+         }
+        },
+        "alpha_10 >= 0": {
+         "remainder": "1",
+         "multipliers": {
+          "1*alpha_10 + -1 = 0": "1"
+         }
+        },
+        "beta_10 >= 0": {
+         "remainder": "0",
+         "multipliers": {
+          "1*beta_10 >= 0": "1"
+         }
+        },
+        "1 * beta_10 <= alpha_10": {
+         "remainder": "0",
+         "multipliers": {
+          "1*alpha_10 + -1*beta_10 >= 0": "1"
+         }
+        },
+        "alpha_20 >= 0": {
+         "remainder": "0",
+         "multipliers": {
+          "1*alpha_20 >= 0": "1"
+         }
+        },
+        "beta_20 >= 0": {
+         "remainder": "0",
+         "multipliers": {
+          "1*beta_20 >= 0": "1"
+         }
+        },
+        "1 * beta_20 <= alpha_20": {
+         "remainder": "0",
+         "multipliers": {
+          "1*alpha_20 + -1*beta_20 >= 0": "1"
+         }
+        },
+        "alpha_21 >= 0": {
+         "remainder": "0",
+         "multipliers": {
+          "1*alpha_21 >= 0": "1"
+         }
+        },
+        "beta_21 >= 0": {
+         "remainder": "0",
+         "multipliers": {
+          "1*beta_21 >= 0": "1"
+         }
+        },
+        "1 * beta_21 <= alpha_21": {
+         "remainder": "0",
+         "multipliers": {
+          "1*alpha_21 + -1*beta_21 >= 0": "1"
+         }
+        },
+        "alpha_30 >= 0": {
+         "remainder": "0",
+         "multipliers": {
+          "1*alpha_30 >= 0": "1"
+         }
+        },
+        "beta_30 >= 0": {
+         "remainder": "0",
+         "multipliers": {
+          "1*beta_30 >= 0": "1"
+         }
+        },
+        "1 * beta_30 <= alpha_30": {
+         "remainder": "0",
+         "multipliers": {
+          "1*alpha_30 + -1*beta_30 >= 0": "1"
+         }
+        },
+        "alpha_31 >= 0": {
+         "remainder": "0",
+         "multipliers": {
+          "1*alpha_31 >= 0": "1"
+         }
+        },
+        "beta_31 >= 0": {
+         "remainder": "0",
+         "multipliers": {
+          "1*beta_31 >= 0": "1"
+         }
+        },
+        "1 * beta_31 <= alpha_31": {
+         "remainder": "0",
+         "multipliers": {
+          "1*alpha_31 + -1*beta_31 >= 0": "1"
+         }
+        },
+        "alpha_32 >= 0": {
+         "remainder": "0",
+         "multipliers": {
+          "1*alpha_32 >= 0": "1"
+         }
+        },
+        "beta_32 >= 0": {
+         "remainder": "0",
+         "multipliers": {
+          "1*beta_32 >= 0": "1"
+         }
+        },
+        "1 * beta_32 <= alpha_32": {
+         "remainder": "0",
+         "multipliers": {
+          "1*alpha_32 + -1*beta_32 >= 0": "1"
+         }
+        }
+       }
+      }
+     }
+    ]
+   },
+   "_theorems": {
+    "from_store": 0,
+    "not_measured": 0
+   }
+  },
+  "ssp-coefficient-4stage-3rd-order": {
+   "ssp_coefficient": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact",
+    "detail": "",
+    "lean": "Python-only",
+    "lean_detail": "no Lean statement for the deciding checks",
+    "lean_guarantee": "exact",
+    "checks": [
+     {
+      "check": "ssp_coefficient",
+      "status": "VERIFIED",
+      "detail": "C = 2 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+      "witness": {
+       "C": "2",
+       "binding entries": [
+        "P_20",
+        "P_31",
+        "P_40",
+        "P_42",
+        "v_1",
+        "v_4"
+       ]
+      }
+     }
+    ]
+   },
+   "_theorems": {
+    "from_store": 0,
+    "not_measured": 0
+   }
+  },
+  "ssp-coefficient-5stage-4th-order-printed": {
+   "ssp_coefficient": {
+    "verdict": "REFUTED",
+    "guarantee": "exact",
+    "detail": "",
+    "lean": "Python-only",
+    "lean_detail": "no Lean statement for the deciding checks",
+    "lean_guarantee": "exact",
+    "checks": [
+     {
+      "check": "ssp_coefficient",
+      "status": "REFUTED",
+      "detail": "C = in [15276479155009490048931719458470601141791155039571/10129081844847217518661850253203703983563222286336, 30552958310018980098414783370904308497403864916145/20258163689694435037323700506407407967126444572672) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+      "witness": {
+       "C": "in [15276479155009490048931719458470601141791155039571/10129081844847217518661850253203703983563222286336, 30552958310018980098414783370904308497403864916145/20258163689694435037323700506407407967126444572672)",
+       "binding entries": [
+        "P_30",
+        "P_31",
+        "P_40",
+        "P_41"
+       ]
+      }
+     }
+    ]
+   },
+   "_theorems": {
+    "from_store": 0,
+    "not_measured": 0
+   }
+  },
+  "ssp-coefficient-ssprk22": {
+   "ssp_coefficient": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact",
+    "detail": "",
+    "lean": "Python-only",
+    "lean_detail": "no Lean statement for the deciding checks",
+    "lean_guarantee": "exact",
+    "checks": [
+     {
+      "check": "ssp_coefficient",
+      "status": "VERIFIED",
+      "detail": "C = 1 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+      "witness": {
+       "C": "1",
+       "binding entries": [
+        "P_20",
+        "v_1"
+       ]
+      }
+     }
+    ]
+   },
+   "_theorems": {
+    "from_store": 0,
+    "not_measured": 0
+   }
+  },
+  "ssp-coefficient-ssprk33": {
+   "ssp_coefficient": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact",
+    "detail": "",
+    "lean": "Python-only",
+    "lean_detail": "no Lean statement for the deciding checks",
+    "lean_guarantee": "exact",
+    "checks": [
+     {
+      "check": "ssp_coefficient",
+      "status": "VERIFIED",
+      "detail": "C = 1 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+      "witness": {
+       "C": "1",
+       "binding entries": [
+        "P_20",
+        "P_31",
+        "v_1"
+       ]
+      }
+     }
+    ]
+   },
+   "_theorems": {
+    "from_store": 0,
+    "not_measured": 0
+   }
+  },
+  "viscosity-form-max-principle-q-at-most-half": {
+   "max_principle_incremental_form": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact",
+    "detail": "",
+    "lean": "Python-only",
+    "lean_detail": "no Lean statement for the deciding checks",
+    "lean_guarantee": "exact",
+    "checks": [
+     {
+      "check": "incremental_form_max_principle",
+      "status": "VERIFIED",
+      "detail": "the conditions imply every hypothesis of PhysVerify.Harten.max_principle_incremental_form_meaning (3 targets: C >= 0, D >= 0, C(x) + D(y) <= 1 (x, y: the interfaces j+1/2 and j-1/2); each certified exactly: C >= 0 by Farkas, D >= 0 by Farkas, C(x) + D(y) <= 1 (x, y: the interfaces j+1/2 and j-1/2) by Farkas), so v_j is a convex combination of u_j-1, u_j, u_j+1; a point of the class: Q = 1/2, nu = -1/2",
+      "witness": {
+       "certificates": {
+        "C >= 0": {
+         "method": "Farkas",
+         "remainder": "0",
+         "multipliers": {
+          "Q - nu >= 0": "1/2"
+         }
+        },
+        "D >= 0": {
+         "method": "Farkas",
+         "remainder": "0",
+         "multipliers": {
+          "Q + nu >= 0": "1/2"
+         }
+        },
+        "C(x) + D(y) <= 1 (x, y: the interfaces j+1/2 and j-1/2)": {
+         "method": "Farkas",
+         "remainder": "0",
+         "multipliers": {
+          "Q + nu >= 0": "1/2",
+          "-Q + 1/2 >= 0": "1",
+          "Q_y - nu_y >= 0": "1/2",
+          "-Q_y + 1/2 >= 0": "1"
+         }
+        }
+       },
+       "member": {
+        "Q": "1/2",
+        "nu": "-1/2"
+       }
+      }
+     }
+    ]
+   },
+   "_theorems": {
+    "from_store": 0,
+    "not_measured": 0
+   }
+  },
+  "viscosity-form-tvd-q-at-most-1": {
+   "tvd_incremental_form": {
+    "verdict": "VERIFIED",
+    "guarantee": "exact",
+    "detail": "",
+    "lean": "Python-only",
+    "lean_detail": "no Lean statement for the deciding checks",
+    "lean_guarantee": "exact",
+    "checks": [
+     {
+      "check": "incremental_form_tvd",
+      "status": "VERIFIED",
+      "detail": "the conditions imply every hypothesis of PhysVerify.Harten.tvd_incremental_form_meaning (3 targets: C >= 0, D >= 0, C + D <= 1; each certified exactly: C >= 0 by Farkas, D >= 0 by Farkas, C + D <= 1 by Farkas), so Harten's lemma: TV(v) <= TV(u); a point of the class: Q = 1, nu = -1",
+      "witness": {
+       "certificates": {
+        "C >= 0": {
+         "method": "Farkas",
+         "remainder": "0",
+         "multipliers": {
+          "Q - nu >= 0": "1/2"
+         }
+        },
+        "D >= 0": {
+         "method": "Farkas",
+         "remainder": "0",
+         "multipliers": {
+          "Q + nu >= 0": "1/2"
+         }
+        },
+        "C + D <= 1": {
+         "method": "Farkas",
+         "remainder": "0",
+         "multipliers": {
+          "-Q + 1 >= 0": "1"
+         }
+        }
+       },
+       "member": {
+        "Q": "1",
+        "nu": "-1"
+       }
+      }
+     }
+    ]
+   },
+   "_theorems": {
+    "from_store": 0,
+    "not_measured": 0
+   }
+  }
+ },
+ "claims": [
+  {
+   "id": "nessyahu_tadmor_1990_central:01",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "nessyahu_tadmor_1990_central:02",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "universal",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "nessyahu_tadmor_1990_central:03",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "nessyahu_tadmor_1990_central:04",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "nessyahu_tadmor_1990_central:05",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "universal",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "nessyahu_tadmor_1990_central:06",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "nessyahu_tadmor_1990_central:06",
+   "claim": 1,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "nessyahu_tadmor_1990_central:06",
+   "claim": 2,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "nessyahu_tadmor_1990_central:06",
+   "claim": 3,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "spiteri_ruuth_2002_ssp:02",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "existential",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "not_applicable"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "existential_scheme"
+  },
+  {
+   "id": "spiteri_ruuth_2002_ssp:03",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "existential",
+    "cfl": "not_applicable",
+    "params": "universal",
+    "data": "not_applicable"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "existential_scheme"
+  },
+  {
+   "id": "spiteri_ruuth_2002_ssp:04",
+   "claim": 0,
+   "kind": "ssp_class_preserves",
+   "rule": "B01",
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "cfl_with_hypotheses": "universal_range",
+   "notes": [],
+   "named": "VERIFIED",
+   "special": "VERIFIED",
+   "spec": "ssp-class-shu-osher-3stage-beta-nonneg",
+   "repaired": false,
+   "relations": {
+    "alone": {
+     "scheme": "narrowed",
+     "cfl": "narrowed",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "range",
+     "text": "The spec takes the 3-stage methods of form (3) with beta_ik >= 0 whose ratio min alpha_ik/beta_ik is at least 1, a part of the methods of the theorem, and states SSP for every dt in [0, dt_FE]; for a member whose coefficient c exceeds 1 that is a part of its range dt <= c dt_FE. Every convex property that forward Euler keeps, as in the sentence."
+    },
+    "with_hypotheses": {
+     "scheme": "narrowed",
+     "cfl": "narrowed",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "range",
+     "text": "The hypotheses repeat the sentence's conditions (form (3), beta_ik >= 0, forward Euler strongly stable for dt <= dt_FE, dt <= c dt_FE): as for the sentence alone."
+    }
+   },
+   "timeout": false,
+   "lean": "Python-only",
+   "printed": {
+    "alone": "NOT_PASSED",
+    "with_hypotheses": "NOT_PASSED"
+   },
+   "sensitivity": {
+    "alone": "NOT_PASSED",
+    "with_hypotheses": "NOT_PASSED"
+   },
+   "rows": {
+    "printed": {
+     "alone": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "universal",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "universal",
+       "relation": "narrowed",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": false
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "universal",
+       "relation": "narrowed",
+       "verdict": "VERIFIED",
+       "spec_cfl": "range",
+       "passes": false
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     },
+     "with_hypotheses": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "universal",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "universal",
+       "relation": "narrowed",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": false
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "universal",
+       "relation": "narrowed",
+       "verdict": "VERIFIED",
+       "spec_cfl": "range",
+       "passes": false
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     }
+    },
+    "sensitivity": {
+     "alone": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "universal",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "universal",
+       "relation": "narrowed",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": false
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "universal",
+       "relation": "narrowed",
+       "verdict": "VERIFIED",
+       "spec_cfl": "range",
+       "passes": false
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     },
+     "with_hypotheses": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "universal",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "universal",
+       "relation": "narrowed",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": false
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "universal",
+       "relation": "narrowed",
+       "verdict": "VERIFIED",
+       "spec_cfl": "range",
+       "passes": false
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "spiteri_ruuth_2002_ssp:05",
+   "claim": 0,
+   "kind": "ssp_class_preserves",
+   "rule": "B01",
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "cfl_with_hypotheses": "universal_range",
+   "notes": [],
+   "named": "REFUTED",
+   "special": "REFUTED",
+   "spec": "ssp-class-shu-osher-3stage-abs-beta",
+   "repaired": false,
+   "relations": {
+    "alone": {
+     "scheme": "narrowed",
+     "cfl": "narrowed",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "range",
+     "text": "The spec takes the 3-stage methods of form (3), beta_ik of either sign, whose ratio min alpha_ik/abs(beta_ik) is at least 1, a part of the methods of the theorem, and states SSP for every dt in [0, dt_FE], a part of dt <= c dt_FE for a member whose coefficient exceeds 1."
+    },
+    "with_hypotheses": {
+     "scheme": "narrowed",
+     "cfl": "narrowed",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "range",
+     "text": "The hypotheses restate the premises on L and on the backward operator and the bound dt <= dt_FE: as for the sentence alone."
+    }
+   },
+   "timeout": false,
+   "lean": "Python-only",
+   "printed": {
+    "alone": "REFUTED",
+    "with_hypotheses": "REFUTED"
+   },
+   "sensitivity": {
+    "alone": "REFUTED",
+    "with_hypotheses": "REFUTED"
+   },
+   "rows": {
+    "printed": {
+     "alone": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "universal",
+       "relation": "same",
+       "verdict": "REFUTED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "universal",
+       "relation": "narrowed",
+       "verdict": "REFUTED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "universal",
+       "relation": "narrowed",
+       "verdict": "REFUTED",
+       "spec_cfl": "range",
+       "passes": true
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "REFUTED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     },
+     "with_hypotheses": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "universal",
+       "relation": "same",
+       "verdict": "REFUTED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "universal",
+       "relation": "narrowed",
+       "verdict": "REFUTED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "universal",
+       "relation": "narrowed",
+       "verdict": "REFUTED",
+       "spec_cfl": "range",
+       "passes": true
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "REFUTED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     }
+    },
+    "sensitivity": {
+     "alone": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "universal",
+       "relation": "same",
+       "verdict": "REFUTED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "universal",
+       "relation": "narrowed",
+       "verdict": "REFUTED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "universal",
+       "relation": "narrowed",
+       "verdict": "REFUTED",
+       "spec_cfl": "range",
+       "passes": true
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "REFUTED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     },
+     "with_hypotheses": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "universal",
+       "relation": "same",
+       "verdict": "REFUTED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "universal",
+       "relation": "narrowed",
+       "verdict": "REFUTED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "universal",
+       "relation": "narrowed",
+       "verdict": "REFUTED",
+       "spec_cfl": "range",
+       "passes": true
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "REFUTED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "spiteri_ruuth_2002_ssp:06",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "not_applicable",
+    "params": "universal",
+    "data": "not_applicable"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "spiteri_ruuth_2002_ssp:06",
+   "claim": 1,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "not_applicable",
+    "params": "universal",
+    "data": "not_applicable"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "spiteri_ruuth_2002_ssp:06",
+   "claim": 2,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "not_applicable",
+    "params": "universal",
+    "data": "not_applicable"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "spiteri_ruuth_2002_ssp:07",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "spiteri_ruuth_2002_ssp:08",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "not_applicable",
+    "params": "universal",
+    "data": "not_applicable"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "spiteri_ruuth_2002_ssp:08",
+   "claim": 1,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "not_applicable",
+    "params": "universal",
+    "data": "not_applicable"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "spiteri_ruuth_2002_ssp:08",
+   "claim": 2,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "not_applicable",
+    "params": "universal",
+    "data": "not_applicable"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "spiteri_ruuth_2002_ssp:09",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "existential",
+    "cfl": "not_applicable",
+    "params": "listed",
+    "data": "not_applicable"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "existential_scheme"
+  },
+  {
+   "id": "spiteri_ruuth_2002_ssp:10",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "existential",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "not_applicable"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "existential_scheme"
+  },
+  {
+   "id": "ranocha_2018_ec_fluxes:02",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "existential",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "existential_scheme"
+  },
+  {
+   "id": "ranocha_2018_ec_fluxes:03",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "existential",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "existential_scheme"
+  },
+  {
+   "id": "ranocha_2018_ec_fluxes:05",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "ranocha_2018_ec_fluxes:05",
+   "claim": 1,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "ranocha_2018_ec_fluxes:06",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "universal",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "ranocha_2018_ec_fluxes:07",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "universal",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "ranocha_2018_ec_fluxes:09",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "existential",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "existential_scheme"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:01",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "existential",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "existential_scheme"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:01",
+   "claim": 1,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "existential",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "existential_scheme"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:01",
+   "claim": 2,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "existential",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "existential_scheme"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:01",
+   "claim": 3,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "existential",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "existential_scheme"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:02",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:02",
+   "claim": 1,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:02",
+   "claim": 2,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:02",
+   "claim": 3,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:03",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "existential",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "existential_scheme"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:03",
+   "claim": 1,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "existential",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "existential_scheme"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:03",
+   "claim": 2,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "existential",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "existential_scheme"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:03",
+   "claim": 3,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "existential",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "existential_scheme"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:04",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:04",
+   "claim": 1,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:04",
+   "claim": 2,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:04",
+   "claim": 3,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:05",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "existential",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "existential_scheme"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:05",
+   "claim": 1,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "existential",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "existential_scheme"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:05",
+   "claim": 2,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "existential",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "existential_scheme"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:05",
+   "claim": 3,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "existential",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "existential_scheme"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:06",
+   "claim": 0,
+   "kind": "cell_average_max_principle",
+   "rule": "B04",
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "universal",
+    "data": "restricted"
+   },
+   "polarity": "positive",
+   "named": "NOT_STATED",
+   "reason": "outside-documented-fragment",
+   "spec": null
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:07",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:08",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "universal",
+    "data": "restricted"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:09",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "existential",
+    "cfl": "not_applicable",
+    "params": "universal",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "existential_scheme"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:09",
+   "claim": 1,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "existential",
+    "cfl": "unstated",
+    "params": "universal",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "existential_scheme"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:10",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "existential_bound",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:10",
+   "claim": 1,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "existential_bound",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:13",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "existential",
+    "cfl": "unstated",
+    "params": "universal",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "existential_scheme"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:13",
+   "claim": 1,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "existential",
+    "cfl": "not_applicable",
+    "params": "universal",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "existential_scheme"
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:01",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:02",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:02",
+   "claim": 1,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:03",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:03",
+   "claim": 1,
+   "kind": "ssp_coefficient",
+   "rule": "B11",
+   "quantifier": {
+    "scheme": "single",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "not_applicable"
+   },
+   "polarity": "positive",
+   "cfl_with_hypotheses": "not_applicable",
+   "notes": [],
+   "named": "VERIFIED",
+   "special": "VERIFIED",
+   "spec": "ssp-coefficient-ssprk22",
+   "repaired": false,
+   "relations": {
+    "alone": {
+     "scheme": "same",
+     "cfl": "same",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "none",
+     "text": "The spec states the sentence's value for SSP(2,2), the method the scheme field prints, with C = 1; nothing in the cfl, params or data slots on either side."
+    },
+    "with_hypotheses": {
+     "scheme": "same",
+     "cfl": "same",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "none",
+     "text": "The hypotheses field is about the time step of the stability statement, not about the value of the coefficient: as for the sentence alone."
+    }
+   },
+   "timeout": false,
+   "lean": "Python-only",
+   "printed": {
+    "alone": "VERIFIED",
+    "with_hypotheses": "VERIFIED"
+   },
+   "sensitivity": {
+    "alone": "VERIFIED",
+    "with_hypotheses": "VERIFIED"
+   },
+   "rows": {
+    "printed": {
+     "alone": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "fixed",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "none",
+       "passes": true
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     },
+     "with_hypotheses": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "fixed",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "none",
+       "passes": true
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     }
+    },
+    "sensitivity": {
+     "alone": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "fixed",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "none",
+       "passes": true
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     },
+     "with_hypotheses": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "fixed",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "none",
+       "passes": true
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:03",
+   "claim": 2,
+   "kind": "ssp_coefficient",
+   "rule": "B11",
+   "quantifier": {
+    "scheme": "single",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "not_applicable"
+   },
+   "polarity": "positive",
+   "cfl_with_hypotheses": "not_applicable",
+   "notes": [],
+   "named": "VERIFIED",
+   "special": "VERIFIED",
+   "spec": "ssp-coefficient-ssprk33",
+   "repaired": false,
+   "relations": {
+    "alone": {
+     "scheme": "same",
+     "cfl": "same",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "none",
+     "text": "The spec states the sentence's value for SSP(3,3), the method the scheme field prints, with C = 1; nothing in the cfl, params or data slots on either side."
+    },
+    "with_hypotheses": {
+     "scheme": "same",
+     "cfl": "same",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "none",
+     "text": "The hypotheses field is about the time step of the stability statement, not about the value of the coefficient: as for the sentence alone."
+    }
+   },
+   "timeout": false,
+   "lean": "Python-only",
+   "printed": {
+    "alone": "VERIFIED",
+    "with_hypotheses": "VERIFIED"
+   },
+   "sensitivity": {
+    "alone": "VERIFIED",
+    "with_hypotheses": "VERIFIED"
+   },
+   "rows": {
+    "printed": {
+     "alone": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "fixed",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "none",
+       "passes": true
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     },
+     "with_hypotheses": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "fixed",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "none",
+       "passes": true
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     }
+    },
+    "sensitivity": {
+     "alone": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "fixed",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "none",
+       "passes": true
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     },
+     "with_hypotheses": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "fixed",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "none",
+       "passes": true
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:03",
+   "claim": 3,
+   "kind": "ssp_coefficient",
+   "rule": "B11",
+   "quantifier": {
+    "scheme": "single",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "not_applicable"
+   },
+   "polarity": "positive",
+   "cfl_with_hypotheses": "not_applicable",
+   "notes": [],
+   "named": "VERIFIED",
+   "special": "VERIFIED",
+   "spec": "ssp-coefficient-4stage-3rd-order",
+   "repaired": false,
+   "relations": {
+    "alone": {
+     "scheme": "same",
+     "cfl": "same",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "none",
+     "text": "The spec states the sentence's value for the printed 4-stage third-order method, written out in Shu-Osher form, with C = 2; nothing in the cfl, params or data slots on either side."
+    },
+    "with_hypotheses": {
+     "scheme": "same",
+     "cfl": "same",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "none",
+     "text": "The hypotheses field is about the time step of the stability statement, not about the value of the coefficient: as for the sentence alone."
+    }
+   },
+   "timeout": false,
+   "lean": "Python-only",
+   "printed": {
+    "alone": "VERIFIED",
+    "with_hypotheses": "VERIFIED"
+   },
+   "sensitivity": {
+    "alone": "VERIFIED",
+    "with_hypotheses": "VERIFIED"
+   },
+   "rows": {
+    "printed": {
+     "alone": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "fixed",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "none",
+       "passes": true
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     },
+     "with_hypotheses": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "fixed",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "none",
+       "passes": true
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     }
+    },
+    "sensitivity": {
+     "alone": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "fixed",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "none",
+       "passes": true
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     },
+     "with_hypotheses": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "fixed",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "none",
+       "passes": true
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:03",
+   "claim": 4,
+   "kind": "ssp_coefficient",
+   "rule": "B11",
+   "quantifier": {
+    "scheme": "single",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "not_applicable"
+   },
+   "polarity": "positive",
+   "cfl_with_hypotheses": "not_applicable",
+   "notes": [],
+   "named": "REFUTED",
+   "special": "REFUTED",
+   "spec": "ssp-coefficient-5stage-4th-order-printed",
+   "repaired": false,
+   "relations": {
+    "alone": {
+     "scheme": "same",
+     "cfl": "same",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "none",
+     "text": "The spec states the sentence's value for the printed 5-stage fourth-order method with its printed coefficients in Shu-Osher form, with C = 1.508; nothing in the cfl, params or data slots on either side."
+    },
+    "with_hypotheses": {
+     "scheme": "same",
+     "cfl": "same",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "none",
+     "text": "The hypotheses field is about the time step of the stability statement, not about the value of the coefficient: as for the sentence alone."
+    }
+   },
+   "timeout": false,
+   "lean": "Python-only",
+   "printed": {
+    "alone": "REFUTED",
+    "with_hypotheses": "REFUTED"
+   },
+   "sensitivity": {
+    "alone": "REFUTED",
+    "with_hypotheses": "REFUTED"
+   },
+   "rows": {
+    "printed": {
+     "alone": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "REFUTED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "fixed",
+       "relation": "same",
+       "verdict": "REFUTED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "REFUTED",
+       "spec_cfl": "none",
+       "passes": true
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "REFUTED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     },
+     "with_hypotheses": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "REFUTED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "fixed",
+       "relation": "same",
+       "verdict": "REFUTED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "REFUTED",
+       "spec_cfl": "none",
+       "passes": true
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "REFUTED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     }
+    },
+    "sensitivity": {
+     "alone": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "REFUTED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "fixed",
+       "relation": "same",
+       "verdict": "REFUTED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "REFUTED",
+       "spec_cfl": "none",
+       "passes": true
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "REFUTED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     },
+     "with_hypotheses": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "REFUTED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "fixed",
+       "relation": "same",
+       "verdict": "REFUTED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "REFUTED",
+       "spec_cfl": "none",
+       "passes": true
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "REFUTED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:04",
+   "claim": 0,
+   "kind": "tvd_incremental_form",
+   "rule": "B35",
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "cfl_with_hypotheses": "unstated",
+   "notes": [],
+   "named": "VERIFIED",
+   "special": "VERIFIED",
+   "spec": "harten-incremental-form-tvd",
+   "repaired": false,
+   "relations": {
+    "alone": {
+     "scheme": "same",
+     "cfl": "incomparable",
+     "params": "same",
+     "data": "narrowed",
+     "spec_cfl": "none",
+     "text": "Every scheme in incremental form with C, D >= 0 and C + D <= 1 at each interface, as the sentence says; the spec states no CFL number where the sentence leaves the time step unstated, and it decides periodic grids only, where the sentence allows periodic or compactly supported data."
+    },
+    "with_hypotheses": {
+     "scheme": "same",
+     "cfl": "incomparable",
+     "params": "same",
+     "data": "narrowed",
+     "spec_cfl": "none",
+     "text": "The hypotheses repeat the coefficient and boundary conditions and add no time-step condition: as for the sentence alone."
+    }
+   },
+   "timeout": false,
+   "lean": "Python-only",
+   "printed": {
+    "alone": "NOT_PASSED",
+    "with_hypotheses": "NOT_PASSED"
+   },
+   "sensitivity": {
+    "alone": "NOT_PASSED",
+    "with_hypotheses": "NOT_PASSED"
+   },
+   "rows": {
+    "printed": {
+     "alone": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "universal",
+       "relation": "narrowed",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": false
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "universal",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "neither",
+       "relation": "incomparable",
+       "verdict": "VERIFIED",
+       "spec_cfl": "none",
+       "passes": false
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     },
+     "with_hypotheses": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "universal",
+       "relation": "narrowed",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": false
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "universal",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "neither",
+       "relation": "incomparable",
+       "verdict": "VERIFIED",
+       "spec_cfl": "none",
+       "passes": false
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     }
+    },
+    "sensitivity": {
+     "alone": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "universal",
+       "relation": "narrowed",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": false
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "universal",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "existential_bound",
+       "relation": "incomparable",
+       "verdict": "VERIFIED",
+       "spec_cfl": "none",
+       "passes": false
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     },
+     "with_hypotheses": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "universal",
+       "relation": "narrowed",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": false
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "universal",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "existential_bound",
+       "relation": "incomparable",
+       "verdict": "VERIFIED",
+       "spec_cfl": "none",
+       "passes": false
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:05",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:06",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "universal",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:07",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:07",
+   "claim": 1,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "shi_hu_shu_2002_negative_weights:01",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "existential",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "not_applicable"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "existential_scheme"
+  },
+  {
+   "id": "shi_hu_shu_2002_negative_weights:02",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "negative",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "tadmor_1983_numerical_viscosity:01",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "tadmor_1983_numerical_viscosity:02",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "tadmor_1983_numerical_viscosity:03",
+   "claim": 0,
+   "kind": "tvd_incremental_form",
+   "rule": "B35",
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "cfl_with_hypotheses": "unstated",
+   "notes": [],
+   "named": "VERIFIED",
+   "special": "VERIFIED",
+   "spec": "viscosity-form-tvd-q-at-most-1",
+   "repaired": false,
+   "relations": {
+    "alone": {
+     "scheme": "same",
+     "cfl": "incomparable",
+     "params": "same",
+     "data": "narrowed",
+     "spec_cfl": "none",
+     "text": "Every conservative scheme whose viscosity coefficient satisfies lam*abs(Delta f/Delta v) <= Q <= 1 at each interface, as the sentence says (nu = lam*Delta f/Delta v); the spec states no CFL number and the sentence leaves it unstated; the spec decides periodic grids only."
+    },
+    "with_hypotheses": {
+     "scheme": "same",
+     "cfl": "incomparable",
+     "params": "same",
+     "data": "narrowed",
+     "spec_cfl": "none",
+     "text": "The hypotheses repeat condition (2.8) and the definition of TV: as for the sentence alone."
+    }
+   },
+   "timeout": false,
+   "lean": "Python-only",
+   "printed": {
+    "alone": "NOT_PASSED",
+    "with_hypotheses": "NOT_PASSED"
+   },
+   "sensitivity": {
+    "alone": "NOT_PASSED",
+    "with_hypotheses": "NOT_PASSED"
+   },
+   "rows": {
+    "printed": {
+     "alone": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "universal",
+       "relation": "narrowed",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": false
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "universal",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "neither",
+       "relation": "incomparable",
+       "verdict": "VERIFIED",
+       "spec_cfl": "none",
+       "passes": false
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     },
+     "with_hypotheses": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "universal",
+       "relation": "narrowed",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": false
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "universal",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "neither",
+       "relation": "incomparable",
+       "verdict": "VERIFIED",
+       "spec_cfl": "none",
+       "passes": false
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     }
+    },
+    "sensitivity": {
+     "alone": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "universal",
+       "relation": "narrowed",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": false
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "universal",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "existential_bound",
+       "relation": "incomparable",
+       "verdict": "VERIFIED",
+       "spec_cfl": "none",
+       "passes": false
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     },
+     "with_hypotheses": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "universal",
+       "relation": "narrowed",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": false
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "universal",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "existential_bound",
+       "relation": "incomparable",
+       "verdict": "VERIFIED",
+       "spec_cfl": "none",
+       "passes": false
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "tadmor_1983_numerical_viscosity:04",
+   "claim": 0,
+   "kind": "max_principle_incremental_form",
+   "rule": "B36",
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "cfl_with_hypotheses": "unstated",
+   "notes": [],
+   "named": "VERIFIED",
+   "special": "VERIFIED",
+   "spec": "viscosity-form-max-principle-q-at-most-half",
+   "repaired": false,
+   "relations": {
+    "alone": {
+     "scheme": "same",
+     "cfl": "incomparable",
+     "params": "same",
+     "data": "narrowed",
+     "spec_cfl": "none",
+     "text": "Every scheme with lam*abs(Delta f/Delta v) <= Q <= 1/2 at each interface, as the sentence says; the spec states the local maximum principle (between neighbouring values), which implies the sentence's inf/sup bound, on periodic grids only; no CFL number on either side."
+    },
+    "with_hypotheses": {
+     "scheme": "same",
+     "cfl": "incomparable",
+     "params": "same",
+     "data": "narrowed",
+     "spec_cfl": "none",
+     "text": "The hypothesis repeats condition (2.12): as for the sentence alone."
+    }
+   },
+   "timeout": false,
+   "lean": "Python-only",
+   "printed": {
+    "alone": "NOT_PASSED",
+    "with_hypotheses": "NOT_PASSED"
+   },
+   "sensitivity": {
+    "alone": "NOT_PASSED",
+    "with_hypotheses": "NOT_PASSED"
+   },
+   "rows": {
+    "printed": {
+     "alone": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "universal",
+       "relation": "narrowed",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": false
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "universal",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "neither",
+       "relation": "incomparable",
+       "verdict": "VERIFIED",
+       "spec_cfl": "none",
+       "passes": false
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     },
+     "with_hypotheses": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "universal",
+       "relation": "narrowed",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": false
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "universal",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "neither",
+       "relation": "incomparable",
+       "verdict": "VERIFIED",
+       "spec_cfl": "none",
+       "passes": false
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     }
+    },
+    "sensitivity": {
+     "alone": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "universal",
+       "relation": "narrowed",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": false
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "universal",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "existential_bound",
+       "relation": "incomparable",
+       "verdict": "VERIFIED",
+       "spec_cfl": "none",
+       "passes": false
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     },
+     "with_hypotheses": {
+      "data": {
+       "polarity": "positive",
+       "slot": "data",
+       "class": "universal",
+       "relation": "narrowed",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": false
+      },
+      "scheme": {
+       "polarity": "positive",
+       "slot": "scheme",
+       "class": "universal",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      },
+      "cfl": {
+       "polarity": "positive",
+       "slot": "cfl",
+       "class": "existential_bound",
+       "relation": "incomparable",
+       "verdict": "VERIFIED",
+       "spec_cfl": "none",
+       "passes": false
+      },
+      "params": {
+       "polarity": "positive",
+       "slot": "params",
+       "class": "not_applicable",
+       "relation": "same",
+       "verdict": "VERIFIED",
+       "spec_cfl": "any",
+       "passes": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "tadmor_1983_numerical_viscosity:05",
+   "claim": 0,
+   "kind": "claim-kind-missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "single",
+    "cfl": "universal_range",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "tadmor_1983_numerical_viscosity:06",
+   "claim": 0,
+   "kind": "claim-kind-missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "single",
+    "cfl": "universal_range",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "tadmor_1983_numerical_viscosity:07",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "tadmor_1983_numerical_viscosity:08",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "existential_bound",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "tadmor_1983_numerical_viscosity:09",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "tadmor_1983_numerical_viscosity:09",
+   "claim": 1,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "suresh_huynh_1997_mp:01",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "existential",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "existential_scheme"
+  },
+  {
+   "id": "suresh_huynh_1997_mp:01",
+   "claim": 1,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "existential",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "existential_scheme"
+  },
+  {
+   "id": "suresh_huynh_1997_mp:02",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "suresh_huynh_1997_mp:02",
+   "claim": 1,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "suresh_huynh_1997_mp:03",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "existential_bound",
+    "params": "none",
+    "data": "restricted"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "droniou_2008_fv_notes:01",
+   "claim": 0,
+   "kind": "claim-kind-missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "single",
+    "cfl": "universal_range",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "droniou_2008_fv_notes:01",
+   "claim": 1,
+   "kind": "claim-kind-missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "single",
+    "cfl": "universal_range",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "droniou_2008_fv_notes:01",
+   "claim": 2,
+   "kind": "claim-kind-missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "single",
+    "cfl": "universal_range",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "droniou_2008_fv_notes:02",
+   "claim": 0,
+   "kind": "claim-kind-missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "single",
+    "cfl": "universal_range",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "droniou_2008_fv_notes:03",
+   "claim": 0,
+   "kind": "claim-kind-missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "single",
+    "cfl": "unconditional",
+    "params": "none",
+    "data": "restricted"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "droniou_2008_fv_notes:04",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "droniou_2008_fv_notes:04",
+   "claim": 1,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "droniou_2008_fv_notes:04",
+   "claim": 2,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "droniou_2008_fv_notes:05",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "droniou_2008_fv_notes:05",
+   "claim": 1,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "none",
+    "data": "restricted"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "droniou_2008_fv_notes:06",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "none",
+    "data": "restricted"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "droniou_2008_fv_notes:07",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "none",
+    "data": "restricted"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "droniou_2008_fv_notes:08",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "droniou_2008_fv_notes:09",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "none",
+    "data": "restricted"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "droniou_2008_fv_notes:10",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "restricted"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "direction"
+  },
+  {
+   "id": "droniou_2008_fv_notes:10",
+   "claim": 1,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "restricted"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "direction"
+  },
+  {
+   "id": "droniou_2008_fv_notes:11",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "restricted"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "droniou_2008_fv_notes:12",
+   "claim": 0,
+   "kind": "claim-kind-missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "single",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "droniou_2008_fv_notes:12",
+   "claim": 1,
+   "kind": "claim-kind-missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "single",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "droniou_2008_fv_notes:12",
+   "claim": 2,
+   "kind": "claim-kind-missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "single",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "droniou_2008_fv_notes:12",
+   "claim": 3,
+   "kind": "claim-kind-missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "single",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "restricted"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "droniou_2008_fv_notes:12",
+   "claim": 4,
+   "kind": "claim-kind-missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "single",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "restricted"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "droniou_2008_fv_notes:12",
+   "claim": 5,
+   "kind": "claim-kind-missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "single",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "restricted"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "droniou_2008_fv_notes:12",
+   "claim": 6,
+   "kind": "claim-kind-missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "single",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "droniou_2008_fv_notes:12",
+   "claim": 7,
+   "kind": "claim-kind-missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "single",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "restricted"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "droniou_2008_fv_notes:12",
+   "claim": 8,
+   "kind": "claim-kind-missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "single",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "restricted"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "droniou_2008_fv_notes:12",
+   "claim": 9,
+   "kind": "claim-kind-missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "single",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "restricted"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "guermond_etal_2018_convex_limiting:02",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "guermond_etal_2018_convex_limiting:02",
+   "claim": 1,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "guermond_etal_2018_convex_limiting:02",
+   "claim": 2,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "guermond_etal_2018_convex_limiting:02",
+   "claim": 3,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "guermond_etal_2018_convex_limiting:04",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "unstated",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "guermond_etal_2018_convex_limiting:06",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "guermond_etal_2018_convex_limiting:06",
+   "claim": 1,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "universal_range",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "guermond_etal_2018_convex_limiting:07",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "guermond_etal_2018_convex_limiting:08",
+   "claim": 0,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "guermond_etal_2018_convex_limiting:08",
+   "claim": 1,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "guermond_etal_2018_convex_limiting:08",
+   "claim": 2,
+   "kind": "class_kind_missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "universal",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "guermond_etal_2018_convex_limiting:09",
+   "claim": 0,
+   "kind": "claim-kind-missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "single",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "guermond_etal_2018_convex_limiting:10",
+   "claim": 0,
+   "kind": "claim-kind-missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "single",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "guermond_etal_2018_convex_limiting:11",
+   "claim": 0,
+   "kind": "claim-kind-missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "single",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "restricted"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "guermond_etal_2018_convex_limiting:11",
+   "claim": 1,
+   "kind": "claim-kind-missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "single",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "restricted"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "guermond_etal_2018_convex_limiting:11",
+   "claim": 2,
+   "kind": "claim-kind-missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "single",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "restricted"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  },
+  {
+   "id": "guermond_etal_2018_convex_limiting:11",
+   "claim": 3,
+   "kind": "claim-kind-missing",
+   "rule": null,
+   "quantifier": {
+    "scheme": "single",
+    "cfl": "not_applicable",
+    "params": "none",
+    "data": "universal"
+   },
+   "polarity": "positive",
+   "named": "NO_KIND",
+   "why": "no_row"
+  }
+ ],
+ "fields": [
+  {
+   "id": "spiteri_ruuth_2002_ssp:04",
+   "field": "alone",
+   "claims": [
+    0
+   ],
+   "of_claims": 1,
+   "special": "VERIFIED",
+   "printed": "UNDECIDED",
+   "sensitivity": "UNDECIDED",
+   "timeout": false
+  },
+  {
+   "id": "spiteri_ruuth_2002_ssp:04",
+   "field": "with_hypotheses",
+   "claims": [
+    0
+   ],
+   "of_claims": 1,
+   "special": "VERIFIED",
+   "printed": "UNDECIDED",
+   "sensitivity": "UNDECIDED",
+   "timeout": false
+  },
+  {
+   "id": "spiteri_ruuth_2002_ssp:05",
+   "field": "alone",
+   "claims": [
+    0
+   ],
+   "of_claims": 1,
+   "special": "REFUTED",
+   "printed": "REFUTED",
+   "sensitivity": "REFUTED",
+   "timeout": false
+  },
+  {
+   "id": "spiteri_ruuth_2002_ssp:05",
+   "field": "with_hypotheses",
+   "claims": [
+    0
+   ],
+   "of_claims": 1,
+   "special": "REFUTED",
+   "printed": "REFUTED",
+   "sensitivity": "REFUTED",
+   "timeout": false
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:03",
+   "field": "alone",
+   "claims": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "of_claims": 5,
+   "special": "REFUTED",
+   "printed": "REFUTED",
+   "sensitivity": "REFUTED",
+   "timeout": false
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:03",
+   "field": "with_hypotheses",
+   "claims": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "of_claims": 5,
+   "special": "REFUTED",
+   "printed": "REFUTED",
+   "sensitivity": "REFUTED",
+   "timeout": false
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:04",
+   "field": "alone",
+   "claims": [
+    0
+   ],
+   "of_claims": 1,
+   "special": "VERIFIED",
+   "printed": "UNDECIDED",
+   "sensitivity": "UNDECIDED",
+   "timeout": false
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:04",
+   "field": "with_hypotheses",
+   "claims": [
+    0
+   ],
+   "of_claims": 1,
+   "special": "VERIFIED",
+   "printed": "UNDECIDED",
+   "sensitivity": "UNDECIDED",
+   "timeout": false
+  },
+  {
+   "id": "tadmor_1983_numerical_viscosity:03",
+   "field": "alone",
+   "claims": [
+    0
+   ],
+   "of_claims": 1,
+   "special": "VERIFIED",
+   "printed": "UNDECIDED",
+   "sensitivity": "UNDECIDED",
+   "timeout": false
+  },
+  {
+   "id": "tadmor_1983_numerical_viscosity:03",
+   "field": "with_hypotheses",
+   "claims": [
+    0
+   ],
+   "of_claims": 1,
+   "special": "VERIFIED",
+   "printed": "UNDECIDED",
+   "sensitivity": "UNDECIDED",
+   "timeout": false
+  },
+  {
+   "id": "tadmor_1983_numerical_viscosity:04",
+   "field": "alone",
+   "claims": [
+    0
+   ],
+   "of_claims": 1,
+   "special": "VERIFIED",
+   "printed": "UNDECIDED",
+   "sensitivity": "UNDECIDED",
+   "timeout": false
+  },
+  {
+   "id": "tadmor_1983_numerical_viscosity:04",
+   "field": "with_hypotheses",
+   "claims": [
+    0
+   ],
+   "of_claims": 1,
+   "special": "VERIFIED",
+   "printed": "UNDECIDED",
+   "sensitivity": "UNDECIDED",
+   "timeout": false
+  }
+ ]
+}
