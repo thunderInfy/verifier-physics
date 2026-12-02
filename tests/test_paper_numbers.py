@@ -1652,7 +1652,9 @@ def test_trust_section_says_which_searches_are_replayed_today():
             "point on the formula as written)") in tex
 
 
-OFF_HISTORY = {"0a6f383": "v3.translation.recorded, a commit id as a record of outside set 3 wrote it down"}
+OFF_HISTORY = {"0a6f383": "v3.translation.recorded, a commit id as a record of outside set 3 wrote it down",
+               "d8689dd": "the commit of the Lean run that the store on main is carried from: a work branch rebased "
+                          "before its merge (its twin on main: paper_numbers.MAIN_MEASURED_TWIN)"}
 
 
 def test_every_commit_the_paper_names_is_an_ancestor_of_head():
@@ -2399,7 +2401,10 @@ def test_pass5_overclaims_definitions_and_one_unit_per_count():
     # the Lean runs: since 2026-12-01 the third row's run was made at a commit of main (before, at a work-branch
     # commit off the public history), so the commit it was measured at is the commit the row names
     lc = _out("lean_current")
-    assert lc["main: measured commit"] == lc["main: twin on main"] and lc["main: measured commit"] not in OFF_HISTORY
+    # (2026-12-02: the run at d8689dd was made on a work branch rebased before its merge, so the measured commit is
+    # off the history again and the twin is another commit, as for 991f974 and 0830584)
+    assert (lc["main: measured commit"], lc["main: twin on main"]) == ("d8689dd", "d5d1494")
+    assert lc["main: measured commit"] in OFF_HISTORY and lc["main: twin on main"] not in OFF_HISTORY
     # (pass 6: the row names the commit of main with the same key; test_the_measured_lean_run_has_a_twin_on_main)
     assert "is on main and has the key the run's store file records" in appendix
     # who wrote and who checked this text
@@ -2643,9 +2648,11 @@ def test_the_measured_lean_run_has_a_twin_on_main():
     pn = _paper_numbers()
     out = _out("lean_current")
     # since 2026-12-02 the run is that at d8689dd, the head of the branch that added the incremental-form kinds and
-    # the all-n layer: on main as the same commit if the merge fast-forwards; if it rebases, MAIN_MEASURED_TWIN and
-    # this line move to the rebased commit (the store's key is content, so the twin is found by lean_key)
-    assert out["main: twin on main"] == pn.MAIN_MEASURED_TWIN[:7] == "d8689dd" == out["main: measured commit"]
+    # the all-n layer. The branch was rebased onto main before its merge, so d8689dd is in no public ref; the twin is
+    # the commit where the run's key begins on the rebased history (measure_lean.commit_with_key; the store's key is
+    # content, so the rebase keeps it)
+    assert out["main: twin on main"] == pn.MAIN_MEASURED_TWIN[:7] == "d5d1494"
+    assert out["main: measured commit"] == "d8689dd" and out["main: measured commit"] in OFF_HISTORY
     assert out["main: twin on main"] not in OFF_HISTORY
     tex = " ".join(_tex_sources()["main.tex"].split())
     assert "\\code{\\rn{lean.main.twin}} & \\rn{lean.main.date} & measured at this commit of main;" in tex
@@ -2660,6 +2667,7 @@ def test_the_measured_lean_run_has_a_twin_on_main():
     store = json.loads(pn.MAIN_MEASURED_STORE.read_text())
     assert store["commit"].startswith(out["main: measured commit"])
     assert ml.lean_key(pn.MAIN_MEASURED_TWIN) == store["key"]
+    assert ml.commit_with_key(store["key"], pn.MAIN_MEASURED_TWIN) == pn.MAIN_MEASURED_TWIN    # where the key begins
     assert _git("merge-base", "--is-ancestor", pn.MAIN_MEASURED_TWIN, "HEAD").returncode == 0
 
 
