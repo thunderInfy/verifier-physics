@@ -1,0 +1,108 @@
+{
+ "copies_match": {
+  "euler": {
+   "copies": 7,
+   "non_matching_pairs": [],
+   "pairs": 21
+  },
+  "gill": {
+   "copies": 6,
+   "non_matching_pairs": [],
+   "pairs": 15
+  },
+  "heun": {
+   "copies": 8,
+   "non_matching_pairs": [],
+   "pairs": 28
+  },
+  "kutta3": {
+   "copies": 7,
+   "non_matching_pairs": [],
+   "pairs": 21
+  },
+  "kutta_merson": {
+   "copies": 1,
+   "non_matching_pairs": [],
+   "pairs": 0
+  },
+  "midpoint": {
+   "copies": 7,
+   "non_matching_pairs": [],
+   "pairs": 21
+  },
+  "ralston2": {
+   "copies": 7,
+   "non_matching_pairs": [],
+   "pairs": 21
+  },
+  "ralston3": {
+   "copies": 7,
+   "non_matching_pairs": [],
+   "pairs": 21
+  },
+  "rk38": {
+   "copies": 7,
+   "non_matching_pairs": [],
+   "pairs": 21
+  },
+  "rk4": {
+   "copies": 7,
+   "non_matching_pairs": [],
+   "pairs": 21
+  },
+  "sqrt2rk2": {
+   "copies": 6,
+   "non_matching_pairs": [],
+   "pairs": 15
+  },
+  "ssprk33": {
+   "copies": 10,
+   "non_matching_pairs": [],
+   "pairs": 45
+  },
+  "ssprk54": {
+   "copies": 4,
+   "non_matching_pairs": [
+    [
+     "so/ssprk54_stored",
+     "ssprk54/nodepy"
+    ],
+    [
+     "so/ssprk54_stored",
+     "ssprk54/nodepy15"
+    ],
+    [
+     "so/ssprk54_printed",
+     "ssprk54/nodepy"
+    ],
+    [
+     "so/ssprk54_printed",
+     "ssprk54/nodepy15"
+    ]
+   ],
+   "pairs": 6
+  }
+ },
+ "false_matches": {
+  "10": {
+   "copies": 22,
+   "false_matches": [],
+   "pairs_of_different_methods": 220
+  },
+  "15": {
+   "copies": 23,
+   "false_matches": [],
+   "pairs_of_different_methods": 242
+  },
+  "6": {
+   "copies": 22,
+   "false_matches": [],
+   "pairs_of_different_methods": 220
+  },
+  "all": {
+   "copies": 84,
+   "false_matches": []
+  }
+ },
+ "n_tableaux": 84
+}

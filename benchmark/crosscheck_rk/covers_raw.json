@@ -1,0 +1,11 @@
+{
+ "so/ssprk33_d12_typo/p3": {
+  "excluded_on_pieces": 25,
+  "inside_B": true,
+  "interiors_disjoint": true,
+  "ok": true,
+  "our_bisections": 0,
+  "pieces": 25,
+  "tile_B": true
+ }
+}

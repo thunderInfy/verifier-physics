@@ -1,0 +1,581 @@
+{
+ "cover_rechecks": {},
+ "cover_rechecks_raw": {
+  "so/ssprk33_d12_typo/p3": {
+   "excluded_on_pieces": 25,
+   "inside_B": true,
+   "interiors_disjoint": true,
+   "ok": true,
+   "our_bisections": 0,
+   "pieces": 25,
+   "tile_B": true
+  }
+ },
+ "disagreements": [],
+ "front_door_accepts_decimals": [
+  "so/ssprk33_d12/p2",
+  "so/ssprk33_d12/p3",
+  "so/ssprk33_d12/p4",
+  "so/ssprk33_d12/ssp",
+  "so/ssprk33_d12_typo/p2",
+  "so/ssprk33_d12_typo/p3",
+  "so/ssprk33_d12_typo/p4",
+  "so/ssprk33_d12_typo/ssp",
+  "so/ssprk33_d12w/p2",
+  "so/ssprk33_d12w/p3",
+  "so/ssprk33_d12w/p4",
+  "so/ssprk33_d12w/ssp",
+  "so/ssprk33_d12w_typo/p2",
+  "so/ssprk33_d12w_typo/p3",
+  "so/ssprk33_d12w_typo/p4",
+  "so/ssprk33_d12w_typo/ssp",
+  "so/ssprk54_stored/p3",
+  "so/ssprk54_stored/p4",
+  "so/ssprk54_stored/p5",
+  "so/ssprk54_stored/ssp"
+ ],
+ "front_door_refusals": [
+  "so/ssprk54_printed/p3",
+  "so/ssprk54_printed/p4",
+  "so/ssprk54_printed/p5",
+  "so/ssprk54_printed/ssp"
+ ],
+ "kernel_reach": [
+  "so/ssprk33_d12/ssp",
+  "so/ssprk33_d12_typo/ssp",
+  "so/ssprk33_d12w/ssp",
+  "so/ssprk33_d12w_typo/ssp",
+  "so/ssprk54_printed/ssp",
+  "so/ssprk54_stored/ssp"
+ ],
+ "keyed": {
+  "exact_both_match": 32,
+  "exact_items": 32,
+  "items": 220,
+  "ours": {
+   "UNKNOWN": 11,
+   "match": 209
+  },
+  "ours_unknown_on_key": [
+   "gill/r10/ii/p4",
+   "gill/r15/ii/p4",
+   "rk38/r10/ii/p4",
+   "rk38/r15/ii/p4",
+   "rk38/r6/ii/p4",
+   "rk4/r10/i/p4",
+   "rk4/r10/ii/p4",
+   "rk4/r15/i/p4",
+   "rk4/r15/ii/p4",
+   "rk4/r6/i/p4",
+   "rk4/r6/ii/p4"
+  ],
+  "second": {
+   "UNKNOWN": 2,
+   "match": 218
+  },
+  "second_unknown_on_key": [
+   "gill/r10/ii/p4",
+   "gill/r15/ii/p4"
+  ]
+ },
+ "labels": {
+  "KERNEL-REACH": 6,
+  "REFUTED (exact as written)": 20,
+  "REFUTED for every method within +-h of the written entries": 832,
+  "UNKNOWN": 18,
+  "VERIFIED (exact as written)": 38,
+  "VERIFIED for some method within +-h of the written entries": 130
+ },
+ "n_items": 1044,
+ "n_run": 1044,
+ "n_shu_osher": 32,
+ "not_applicable": 66,
+ "ours_decides_second_unknown": {
+  "REFUTED": [],
+  "VERIFIED": [
+   "so/ssprk54_printed/p3",
+   "so/ssprk54_stored/p3"
+  ]
+ },
+ "outside_3x3": [
+  "KERNEL-REACH / UNKNOWN",
+  "KERNEL-REACH / UNKNOWN",
+  "KERNEL-REACH / UNKNOWN",
+  "KERNEL-REACH / UNKNOWN",
+  "KERNEL-REACH / UNKNOWN",
+  "KERNEL-REACH / UNKNOWN",
+  "UNKNOWN / TIMEOUT"
+ ],
+ "outside_3x3_counts": {
+  "KERNEL-REACH / UNKNOWN": 6,
+  "UNKNOWN / TIMEOUT": 1
+ },
+ "second_decides_ours_unknown": {
+  "REFUTED": [],
+  "VERIFIED": [
+   "rk38/r10/ii/p4",
+   "rk38/r15/ii/p4",
+   "rk38/r6/ii/p4",
+   "rk4/r10/i/p4",
+   "rk4/r10/ii/p4",
+   "rk4/r15/i/p4",
+   "rk4/r15/ii/p4",
+   "rk4/r6/i/p4",
+   "rk4/r6/ii/p4",
+   "so/ssprk33_d12/p2",
+   "so/ssprk33_d12/p3",
+   "so/ssprk33_d12w/p2",
+   "so/ssprk33_d12w/p3"
+  ]
+ },
+ "seconds": {
+  "ours": {
+   "max": 4.3,
+   "median": 0.007,
+   "total": 36.3
+  },
+  "second": {
+   "max": 900.1,
+   "median": 0.225,
+   "total": 3149.2
+  }
+ },
+ "seen": {
+  "copies_match": {
+   "euler": {
+    "copies": 7,
+    "non_matching_pairs": [],
+    "pairs": 21
+   },
+   "gill": {
+    "copies": 6,
+    "non_matching_pairs": [],
+    "pairs": 15
+   },
+   "heun": {
+    "copies": 8,
+    "non_matching_pairs": [],
+    "pairs": 28
+   },
+   "kutta3": {
+    "copies": 7,
+    "non_matching_pairs": [],
+    "pairs": 21
+   },
+   "kutta_merson": {
+    "copies": 1,
+    "non_matching_pairs": [],
+    "pairs": 0
+   },
+   "midpoint": {
+    "copies": 7,
+    "non_matching_pairs": [],
+    "pairs": 21
+   },
+   "ralston2": {
+    "copies": 7,
+    "non_matching_pairs": [],
+    "pairs": 21
+   },
+   "ralston3": {
+    "copies": 7,
+    "non_matching_pairs": [],
+    "pairs": 21
+   },
+   "rk38": {
+    "copies": 7,
+    "non_matching_pairs": [],
+    "pairs": 21
+   },
+   "rk4": {
+    "copies": 7,
+    "non_matching_pairs": [],
+    "pairs": 21
+   },
+   "sqrt2rk2": {
+    "copies": 6,
+    "non_matching_pairs": [],
+    "pairs": 15
+   },
+   "ssprk33": {
+    "copies": 10,
+    "non_matching_pairs": [],
+    "pairs": 45
+   },
+   "ssprk54": {
+    "copies": 4,
+    "non_matching_pairs": [
+     [
+      "so/ssprk54_stored",
+      "ssprk54/nodepy"
+     ],
+     [
+      "so/ssprk54_stored",
+      "ssprk54/nodepy15"
+     ],
+     [
+      "so/ssprk54_printed",
+      "ssprk54/nodepy"
+     ],
+     [
+      "so/ssprk54_printed",
+      "ssprk54/nodepy15"
+     ]
+    ],
+    "pairs": 6
+   }
+  },
+  "false_matches": {
+   "10": {
+    "copies": 22,
+    "false_matches": [],
+    "pairs_of_different_methods": 220
+   },
+   "15": {
+    "copies": 23,
+    "false_matches": [],
+    "pairs_of_different_methods": 242
+   },
+   "6": {
+    "copies": 22,
+    "false_matches": [],
+    "pairs_of_different_methods": 220
+   },
+   "all": {
+    "copies": 84,
+    "false_matches": []
+   }
+  },
+  "n_tableaux": 84
+ },
+ "semantics": {
+  "ours": {
+   "flips": [
+    "rk4/r10/i/p4: typed UNKNOWN, raw VERIFIED",
+    "rk4/r15/i/p4: typed UNKNOWN, raw VERIFIED",
+    "rk4/r6/i/p4: typed UNKNOWN, raw VERIFIED",
+    "so/ssprk33_d12/p2: typed UNKNOWN, raw VERIFIED",
+    "so/ssprk33_d12/p3: typed UNKNOWN, raw VERIFIED",
+    "so/ssprk33_d12_typo/p2: typed REFUTED, raw VERIFIED",
+    "so/ssprk33_d12_typo/p3: typed REFUTED, raw UNKNOWN",
+    "so/ssprk33_d12w/p2: typed UNKNOWN, raw VERIFIED",
+    "so/ssprk33_d12w/p3: typed UNKNOWN, raw VERIFIED",
+    "so/ssprk33_d12w_typo/p2: typed REFUTED, raw VERIFIED",
+    "so/ssprk33_d12w_typo/p3: typed REFUTED, raw VERIFIED"
+   ],
+   "items_reading_differs": 217,
+   "verdict_differs": 11
+  },
+  "second": {
+   "flips": [
+    "so/ssprk33_d12_typo/p2: typed REFUTED, raw UNKNOWN",
+    "so/ssprk33_d12w_typo/p2: typed REFUTED, raw VERIFIED",
+    "so/ssprk33_d12w_typo/p3: typed REFUTED, raw VERIFIED"
+   ],
+   "items_reading_differs": 217,
+   "verdict_differs": 3
+  }
+ },
+ "sensitivity": {
+  "10": {
+   "disagreements": [],
+   "flip_kinds": {
+    "ours UNKNOWN->REFUTED": 4,
+    "ours VERIFIED->REFUTED": 24,
+    "ours VERIFIED->UNKNOWN": 1,
+    "second UNKNOWN->REFUTED": 1,
+    "second VERIFIED->REFUTED": 27,
+    "second VERIFIED->UNKNOWN": 1
+   },
+   "items": 1044,
+   "ours_flips": 29,
+   "second_flips": 29,
+   "typed_input_changed": 65
+  },
+  "4": {
+   "disagreements": [],
+   "flip_kinds": {},
+   "items": 1044,
+   "ours_flips": 0,
+   "second_flips": 0,
+   "typed_input_changed": 12
+  }
+ },
+ "stops": [],
+ "table_by_operator": {
+  "none": {
+   "REFUTED": {
+    "REFUTED": 21,
+    "UNKNOWN": 0,
+    "VERIFIED": 0
+   },
+   "UNKNOWN": {
+    "REFUTED": 0,
+    "UNKNOWN": 1,
+    "VERIFIED": 4
+   },
+   "VERIFIED": {
+    "REFUTED": 0,
+    "UNKNOWN": 2,
+    "VERIFIED": 23
+   }
+  },
+  "round": {
+   "REFUTED": {
+    "REFUTED": 66,
+    "UNKNOWN": 0,
+    "VERIFIED": 0
+   },
+   "UNKNOWN": {
+    "REFUTED": 0,
+    "UNKNOWN": 3,
+    "VERIFIED": 9
+   },
+   "VERIFIED": {
+    "REFUTED": 0,
+    "UNKNOWN": 0,
+    "VERIFIED": 114
+   }
+  },
+  "scale": {
+   "REFUTED": {
+    "REFUTED": 155,
+    "UNKNOWN": 0,
+    "VERIFIED": 0
+   },
+   "UNKNOWN": {
+    "REFUTED": 0,
+    "UNKNOWN": 0,
+    "VERIFIED": 0
+   },
+   "VERIFIED": {
+    "REFUTED": 0,
+    "UNKNOWN": 0,
+    "VERIFIED": 6
+   }
+  },
+  "transpose": {
+   "REFUTED": {
+    "REFUTED": 136,
+    "UNKNOWN": 0,
+    "VERIFIED": 0
+   },
+   "UNKNOWN": {
+    "REFUTED": 0,
+    "UNKNOWN": 0,
+    "VERIFIED": 0
+   },
+   "VERIFIED": {
+    "REFUTED": 0,
+    "UNKNOWN": 0,
+    "VERIFIED": 5
+   }
+  },
+  "typo12": {
+   "REFUTED": {
+    "REFUTED": 158,
+    "UNKNOWN": 0,
+    "VERIFIED": 0
+   },
+   "UNKNOWN": {
+    "REFUTED": 0,
+    "UNKNOWN": 0,
+    "VERIFIED": 0
+   },
+   "VERIFIED": {
+    "REFUTED": 0,
+    "UNKNOWN": 0,
+    "VERIFIED": 6
+   }
+  },
+  "typo3": {
+   "REFUTED": {
+    "REFUTED": 158,
+    "UNKNOWN": 0,
+    "VERIFIED": 0
+   },
+   "UNKNOWN": {
+    "REFUTED": 0,
+    "UNKNOWN": 0,
+    "VERIFIED": 0
+   },
+   "VERIFIED": {
+    "REFUTED": 0,
+    "UNKNOWN": 0,
+    "VERIFIED": 6
+   }
+  },
+  "typo8": {
+   "REFUTED": {
+    "REFUTED": 158,
+    "UNKNOWN": 0,
+    "VERIFIED": 0
+   },
+   "UNKNOWN": {
+    "REFUTED": 0,
+    "UNKNOWN": 0,
+    "VERIFIED": 0
+   },
+   "VERIFIED": {
+    "REFUTED": 0,
+    "UNKNOWN": 0,
+    "VERIFIED": 6
+   }
+  }
+ },
+ "table_by_variant": {
+  "(i) every entry decimal": {
+   "REFUTED": {
+    "REFUTED": 457,
+    "UNKNOWN": 0,
+    "VERIFIED": 0
+   },
+   "UNKNOWN": {
+    "REFUTED": 0,
+    "UNKNOWN": 0,
+    "VERIFIED": 3
+   },
+   "VERIFIED": {
+    "REFUTED": 0,
+    "UNKNOWN": 0,
+    "VERIFIED": 79
+   }
+  },
+  "(ii) structural entries exact": {
+   "REFUTED": {
+    "REFUTED": 374,
+    "UNKNOWN": 0,
+    "VERIFIED": 0
+   },
+   "UNKNOWN": {
+    "REFUTED": 0,
+    "UNKNOWN": 3,
+    "VERIFIED": 6
+   },
+   "VERIFIED": {
+    "REFUTED": 0,
+    "UNKNOWN": 0,
+    "VERIFIED": 64
+   }
+  },
+  "exact": {
+   "REFUTED": {
+    "REFUTED": 9,
+    "UNKNOWN": 0,
+    "VERIFIED": 0
+   },
+   "UNKNOWN": {
+    "REFUTED": 0,
+    "UNKNOWN": 0,
+    "VERIFIED": 0
+   },
+   "VERIFIED": {
+    "REFUTED": 0,
+    "UNKNOWN": 0,
+    "VERIFIED": 17
+   }
+  },
+  "shu_osher (exact)": {
+   "REFUTED": {
+    "REFUTED": 2,
+    "UNKNOWN": 0,
+    "VERIFIED": 0
+   },
+   "UNKNOWN": {
+    "REFUTED": 0,
+    "UNKNOWN": 0,
+    "VERIFIED": 0
+   },
+   "VERIFIED": {
+    "REFUTED": 0,
+    "UNKNOWN": 0,
+    "VERIFIED": 6
+   }
+  },
+  "shu_osher (so)": {
+   "REFUTED": {
+    "REFUTED": 6,
+    "UNKNOWN": 0,
+    "VERIFIED": 0
+   },
+   "UNKNOWN": {
+    "REFUTED": 0,
+    "UNKNOWN": 1,
+    "VERIFIED": 2
+   },
+   "VERIFIED": {
+    "REFUTED": 0,
+    "UNKNOWN": 2,
+    "VERIFIED": 0
+   }
+  },
+  "shu_osher (sow)": {
+   "REFUTED": {
+    "REFUTED": 4,
+    "UNKNOWN": 0,
+    "VERIFIED": 0
+   },
+   "UNKNOWN": {
+    "REFUTED": 0,
+    "UNKNOWN": 0,
+    "VERIFIED": 2
+   },
+   "VERIFIED": {
+    "REFUTED": 0,
+    "UNKNOWN": 0,
+    "VERIFIED": 0
+   }
+  }
+ },
+ "table_overall": {
+  "REFUTED": {
+   "REFUTED": 852,
+   "UNKNOWN": 0,
+   "VERIFIED": 0
+  },
+  "UNKNOWN": {
+   "REFUTED": 0,
+   "UNKNOWN": 4,
+   "VERIFIED": 13
+  },
+  "VERIFIED": {
+   "REFUTED": 0,
+   "UNKNOWN": 2,
+   "VERIFIED": 166
+  }
+ },
+ "typed_entry_sha256": "a85e908ca222befb097e6db1ffdd832978f3e2ae8ad64b704b472ac35a3b1497",
+ "unkeyed_by_variant": {
+  "(i) every entry decimal": {
+   "order_items": 539,
+   "ours_decided_second_unknown": 0,
+   "second_unknown": 0
+  },
+  "(ii) structural entries exact": {
+   "order_items": 447,
+   "ours_decided_second_unknown": 0,
+   "second_unknown": 3
+  },
+  "exact": {
+   "order_items": 26,
+   "ours_decided_second_unknown": 0,
+   "second_unknown": 0
+  },
+  "shu_osher (exact)": {
+   "order_items": 6,
+   "ours_decided_second_unknown": 0,
+   "second_unknown": 0
+  },
+  "shu_osher (so)": {
+   "order_items": 12,
+   "ours_decided_second_unknown": 2,
+   "second_unknown": 3
+  },
+  "shu_osher (sow)": {
+   "order_items": 6,
+   "ours_decided_second_unknown": 0,
+   "second_unknown": 0
+  }
+ },
+ "zero_rule_items": 539
+}
