@@ -17,6 +17,8 @@ from pathlib import Path
 
 import pytest
 
+from conftest import show_on_history
+
 ROOT = Path(__file__).resolve().parent.parent
 BENCH = ROOT / "benchmark"
 LATER = "benchmark/later_readings"
@@ -154,8 +156,7 @@ def test_the_hashes_of_the_pin_are_those_of_the_files():
         if at is None:
             assert sha(rel) == h, rel
             continue
-        got = subprocess.run(["git", "show", f"{at}:{rel}"], cwd=ROOT, capture_output=True, check=True).stdout
-        assert hashlib.sha256(got).hexdigest() == h, rel
+        assert hashlib.sha256(show_on_history(at, rel)).hexdigest() == h, rel
     prereg = " ".join((BENCH / "READING_POLICY_PREREG.md").read_text().split())
     assert all(f"`{rel}` (sha256 `{h}`)" in prereg or f"`{h}`" in prereg for rel, h in recorded.items()), \
         "section 11 records the same hashes"

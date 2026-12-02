@@ -117,6 +117,8 @@ def _sha(root: Path, rel: str, at: str | None = None) -> str:
     commit it records, not against a tree that has moved since)."""
     if at is None:
         return hashlib.sha256((root / rel).read_bytes()).hexdigest()
+    if subprocess.run(["git", "merge-base", "--is-ancestor", at, "HEAD"], cwd=root, capture_output=True).returncode:
+        raise ValueError(f"commit {at} is not an ancestor of HEAD: a page may record only a commit of main's history")
     data = subprocess.run(["git", "show", f"{at}:{rel}"], cwd=root, capture_output=True, check=True).stdout
     return hashlib.sha256(data).hexdigest()
 
@@ -235,13 +237,12 @@ def _was(y: dict) -> str:
     return f"{y['was']['alone']} / {y['was']['with_hypotheses']}"
 
 
-def amended_page(root: Path = ROOT, commit: str | None = None) -> str:
-    """RESULTS_dev_amended.md; `commit` as in `page`."""
+def amended_page(root: Path = ROOT) -> str:
+    """RESULTS_dev_amended.md, from the tree. The page records no commit of its own: a branch is rebased before it
+    is merged, so the commit a page was generated at is in no clone but the one it was made in. Its inputs are
+    named by the sha256 of each file (the table at the end); a test recomputes the page from the tree."""
     nums = amended_numbers(root)
     pin = L.load_pin(DEV, "v3")
-    at = commit
-    if commit is None:
-        commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True).stdout.strip()
     lines = [
         "# DEVELOPMENT, NOT A RESULT: p of the development rerun under the soundness amendments (a)-(d)", "",
         "Development data, scored again after the amendments of 2026-12-02 (section 11 of "
@@ -250,7 +251,8 @@ def amended_page(root: Path = ROOT, commit: str | None = None) -> str:
         "files (`run_later.amended`); no checker, reader or spec writer was run again, and `RESULTS_dev.md`, "
         "`RESULTS_dev_v3.md`, `RESULTS_dev_v4.md` and the verdict files are not changed. An entry that amendment (a) "
         "refuses is counted as not stated: no writer or repair round was run for it.", "",
-        f"Checker (development pin): `{pin['checker_commit']}`. Tree when generated: `{commit}`.", "",
+        f"Checker (development pin): `{pin['checker_commit']}`. The inputs are named by their sha256 (the table at "
+        "the end), not by a commit.", "",
         "## p per set (amendment (d): both pipelines decide the field, with the same verdict)", "",
         "p = fields decided / all fields of the set (two per item, fields with no kind included). Endpoint = decided / "
         "fields with an expected value TRUE or FALSE. Wilson 95%, z = 1.959964. Beside it, not p: the fields each "
@@ -302,7 +304,7 @@ def amended_page(root: Path = ROOT, commit: str | None = None) -> str:
     lines.append("- Stop rule applies: set 5 is not run as confirmatory." if None in sizes.values() else
                  f"- Set 5 takes the larger: at least {max(sizes.values())} fields.")
     lines += ["", "## Inputs", "", "| file | sha256 |", "|---|---|"]
-    lines += [f"| `{rel}` | `{_sha(root, rel, at)}` |" for rel in amended_inputs(root)]
+    lines += [f"| `{rel}` | `{_sha(root, rel)}` |" for rel in amended_inputs(root)]
     return "\n".join(lines) + "\n"
 
 

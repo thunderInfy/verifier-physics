@@ -18,6 +18,34 @@ SCORED_COMMIT = "693daff646066e1f9e8b208f79104b32bbd37dd9"
 SCORE_COMMIT = "369ed42c494468b629f8e319c7f9ba71dfd9feab"
 
 
+def _git(*args) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True)
+
+
+def assert_on_history(rev: str) -> str:
+    """`rev` (a commit a test reads with git) is an ancestor of HEAD; returns its full id. A commit of a work branch
+    that was rebased before its merge is in no clone but the one it was made in (CI clones main), so a test that
+    reads it fails there and nowhere else. Fails if the commit is here and not an ancestor of HEAD, or if it is
+    missing from a full clone; skips only in a shallow clone, where it cannot be told."""
+    full = _git("rev-parse", "--verify", "--quiet", rev + "^{commit}")
+    if full.returncode:
+        if _git("rev-parse", "--is-shallow-repository").stdout.decode().strip() == "true":
+            pytest.skip(f"commit {rev} is not in this shallow clone")
+        pytest.fail(f"commit {rev} is not in this clone: a test may read only a commit of main's history")
+    full = full.stdout.decode().strip()
+    assert _git("merge-base", "--is-ancestor", full, "HEAD").returncode == 0, \
+        f"commit {rev} is not an ancestor of HEAD: a test may read only a commit of main's history"
+    return full
+
+
+def show_on_history(rev: str, rel: str) -> bytes:
+    """`git show <rev>:<rel>`, after `assert_on_history(rev)`; `rev` may end in `^`, `~n` (checked as written)."""
+    assert_on_history(rev)
+    got = _git("show", f"{rev}:{rel}")
+    assert got.returncode == 0, got.stderr.decode()
+    return got.stdout
+
+
 @pytest.fixture(scope="session")
 def scored_tree(tmp_path_factory):
     """The repository as it was at SCORED_COMMIT, exported with `git archive` into a temporary directory: the

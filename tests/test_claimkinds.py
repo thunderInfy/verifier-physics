@@ -253,7 +253,7 @@ CHANGED_LINES = ('                   "nu_range": {"schemes": "claims.godunov_ord
 
 def test_the_amended_registry_adds_the_exclusion_and_changes_nothing_else(tmp_path):
     """What the follow-up lines of section 11 dated 2026-12-02 on amendment (a) state about its edit of
-    physverify/claimkinds.py, checked against the file before it (read from the git history; skips without it):
+    physverify/claimkinds.py, checked against the file before it (read from main's history, conftest.show_on_history):
     the same kinds in the same order; every entry the same except that `godunov_order_barrier` gains `excludes`;
     the docstring gains the field and the module the function `excludes`; every line of the old file except
     CHANGED_LINES is kept; the generated table (docs/claim-kinds.md) does not change; the lines give both hashes.
@@ -261,13 +261,9 @@ def test_the_amended_registry_adds_the_exclusion_and_changes_nothing_else(tmp_pa
     This test describes ONE amendment. The next declared edit of the registry replaces it by a test of that one."""
     import hashlib
     import importlib.util
-    import subprocess
-    got = subprocess.run(["git", "-C", str(ROOT), "show", f"{BEFORE_COMMIT}:physverify/claimkinds.py"],
-                         capture_output=True)
-    if got.returncode:
-        pytest.skip(f"commit {BEFORE_COMMIT} is not in this clone: the registry before the edit cannot be read")
+    from conftest import show_on_history
     old_path, new_path = tmp_path / "claimkinds_before.py", ROOT / "physverify" / "claimkinds.py"
-    old_path.write_bytes(got.stdout)
+    old_path.write_bytes(show_on_history(BEFORE_COMMIT, "physverify/claimkinds.py"))
     assert hashlib.sha256(old_path.read_bytes()).hexdigest() == SHA256_BEFORE
     assert hashlib.sha256(new_path.read_bytes()).hexdigest() == SHA256_AMENDED
     spec = importlib.util.spec_from_file_location("claimkinds_before", old_path)

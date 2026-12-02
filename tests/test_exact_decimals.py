@@ -147,6 +147,7 @@ def test_the_section_11_line_records_the_files_before_the_fix():
     line = " ".join(text.split("**A checker fault, a binary float for a printed")[1].split("\n- ")[0].split())
     git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, check=True).stdout
     fix = git("log", "--format=%H", "-S", "def exact_numbers", "--", "physverify/schemes/__init__.py").split()[-1].decode()
+    from conftest import show_on_history
     for f in ("physverify/schemes/__init__.py", "physverify/schemes/lean_cert.py", "physverify/all_n.py"):
-        old = git("show", f"{fix}^:{f}")
+        old = show_on_history(f"{fix}^", f)
         assert hashlib.sha256(old).hexdigest() in line, f

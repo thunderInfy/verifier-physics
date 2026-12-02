@@ -253,8 +253,13 @@ def test_results_dev_amended_page_is_what_the_script_writes():
         pytest.skip("RESULTS_dev_amended.md is not written yet")
     text = path.read_text()
     assert text.startswith("# DEVELOPMENT, NOT A RESULT")
-    commit = re.search(r"Tree when generated: `([0-9a-f]+)`", text)[1]
-    assert D.amended_page(commit=commit) == text
+    # the page names its inputs by sha256, never by a commit of the branch it was made on (a rebase destroys it)
+    assert "Tree when generated" not in text
+    recorded = dict(re.findall(r"^\| `([^`]+)` \| `([0-9a-f]{64})` \|$", text, flags=re.M))
+    assert list(recorded) == D.amended_inputs(ROOT)
+    moved = [rel for rel, h in recorded.items() if D._sha(ROOT, rel) != h]
+    assert not moved, f"inputs moved since the page was written (dev_p.py --amended --write): {moved}"
+    assert D.amended_page() == text
 
 
 # ---------------------------------------------------------------- the pins read their own files

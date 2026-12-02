@@ -2183,12 +2183,15 @@ _LAYER_B_AT: dict = {}
 
 def layer_b_at(root: Path, commit: str):
     """benchmark/reading_layer_b.py as it is at `commit` (loaded from the history; its sha256 as `SHA256`), or None
-    when the commit or the file is not there. A pin reads its own table, not the tree's (section 11, the line of
-    2026-12-02 on the files of the amendments)."""
+    when the commit or the file is not there, or the commit is not an ancestor of HEAD (a commit of a branch that
+    was rebased away is in no clone but the one it was made in). A pin reads its own table, not the tree's (section
+    11, the line of 2026-12-02 on the files of the amendments)."""
     if commit not in _LAYER_B_AT:
         got = subprocess.run(["git", "show", f"{commit}:{LAYER_B_FILE}"], cwd=root, capture_output=True)
         mod = None
-        if got.returncode == 0:
+        on_history = subprocess.run(["git", "merge-base", "--is-ancestor", commit, "HEAD"], cwd=root,
+                                    capture_output=True).returncode == 0
+        if got.returncode == 0 and on_history:
             d = Path(tempfile.mkdtemp(prefix="layer-b-at-"))
             (d / "reading_layer_b.py").write_bytes(got.stdout)
             mod = _load(f"reading_layer_b_at_{commit[:12]}", d / "reading_layer_b.py")
