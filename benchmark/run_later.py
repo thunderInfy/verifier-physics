@@ -8,7 +8,8 @@
 
 The scorer of the later readings (benchmark/READING_POLICY_PREREG.md, section 11): one runner for the re-read of
 outside set 3 (`--set benchmark/later_readings/REREAD_PIN.md`) and for outside set 4 (`--set
-benchmark/later_readings/V4_PIN.md`). PIN is the set's pin file (or a directory that holds exactly one). Everything
+benchmark/later_readings/V4_PIN.md`); the development rerun of both takes `--set benchmark/later_readings/DEV_PIN.md
+--part v3` (or `v4`). PIN is the set's pin file (or a directory that holds exactly one). Everything
 that belongs to a set is read from it (the first ```json block of a .md file); benchmark/LATER_RUNNER.md describes
 the inputs, the outputs and every refusal.
 
@@ -58,7 +59,7 @@ RV3 = _load("run_v3_for_later", BENCH / "outside_v3" / "run_v3.py")     # scorin
 schema = _load("reading_schema_for_later", BENCH / "reading_schema.py")
 layer_b = _load("reading_layer_b_for_later", BENCH / "reading_layer_b.py")
 
-PIN_NAMES = ("REREAD_PIN.md", "V4_PIN.md", "LATER_PIN.json")
+PIN_NAMES = ("REREAD_PIN.md", "V4_PIN.md", "DEV_PIN.md", "LATER_PIN.json")
 PIN_KEYS = ("set", "label", "checker_commit", "lean_toolchain", "mathlib_rev", "lean_store", "lean_store_key",
             "lean_store_carried", "items", "view", "policy", "known_false", "readers", "primary", "reader_files",
             "reader_brief", "frozen_files", "accept", "carry_rule", "spec_keys", "hashes_in", "void", "specs", "specs_repaired",
@@ -263,14 +264,14 @@ def pin_file(set_dir: Path) -> Path:
     return found[0]
 
 
-def load_pin(set_dir: Path) -> dict:
+def load_pin(set_dir: Path, part: str | None = None) -> dict:
     text = pin_file(set_dir).read_text()
     if pin_file(set_dir).suffix == ".md":
         m = re.search(r"^```json\n(.*?)^```", text, re.M | re.S)
         if not m:
             raise Refusal(f"{pin_file(set_dir)}: no ```json block")
         text = m[1]
-    pin = json.loads(text)
+    pin = pick_part(pin_file(set_dir), json.loads(text), part)       # one set of a pin for several (DEV_PIN.md)
     missing = [k for k in PIN_KEYS if k not in pin]
     if missing:
         raise Refusal(f"{pin_file(set_dir)}: missing {missing}")
@@ -724,7 +725,9 @@ def checks(root: Path, set_dir: Path, pin: dict, stage: str, reader: str | None 
             errs.append(f"reader {r}: the readings file {rel} is VOID; it is never scored")
             continue
         radd[r] = delivered(root, rel, f"reader {r}: the readings file", errs)
-        if radd[r] and not before(root, pin_commit, radd[r]):
+        if pin.get("dev"):                           # a development pin re-uses frozen readings: they come BEFORE it
+            errs += dev_reader_errors(root, pin, r, radd[r], pin_commit)
+        elif radd[r] and not before(root, pin_commit, radd[r]):
             errs.append(f"reader {r}: the pin file was not committed before the readings file {rel} (the pin is "
                         "fixed before a reader exists)")
         if radd[r] and pin.get("after_record") and not (record and before(root, record, radd[r])):
@@ -775,6 +778,8 @@ def checks(root: Path, set_dir: Path, pin: dict, stage: str, reader: str | None 
         st = stage if stage != "validate" or r == reader else "check"
         errs += [f"{what} {rel} was not committed after the readings file of reader {x}"
                  for x in READERS if not before(root, radd[x], sadd)]
+        if pin.get("dev") and not before(root, pin_commit, sadd):
+            errs.append(f"{what} {rel} was not committed after the development pin (its writer starts after the pin)")
         errs += [f"{what} {rel} was not committed before the verdict files of the set" for c in vadd if not before(root, sadd, c)][:1]
         errs += manifest_errors(root, rel, what)
         try:
@@ -840,7 +845,7 @@ def input_hashes(root: Path, pin: dict, reader: str) -> dict:
     those)."""
     rels = {"readings": pin["readers"][reader], "specs": pin["specs"][reader], "validation": pin["validation"][reader],
             "specs_repaired": pin["specs_repaired"][reader], "view": pin["view"], "carry_rule": pin["carry_rule"],
-            "spec_keys": pin["spec_keys"]}
+            "spec_keys": pin["spec_keys"], **({"layer_b": pin["layer_b"][reader]} if "layer_b" in pin else {})}
     return {k: (sha_of(root, v) if (root / v).is_file() else None) for k, v in rels.items()}
 
 
@@ -1489,8 +1494,8 @@ def at_the_pin(root: Path, pin: dict, pin_sha: str, jobs: list[tuple[str, str, P
     return t
 
 
-def validate_specs(root: Path, set_dir: Path, reader: str) -> str:
-    pin = load_pin(set_dir)
+def validate_specs(root: Path, set_dir: Path, reader: str, part: str | None = None) -> str:
+    pin = load_pin(set_dir, part)
     got = checks(root, set_dir, pin, "validate", reader)
     if reader not in got["bundles"]:
         raise Refusal(f"no specs bundle for reader {reader}")
@@ -1498,8 +1503,8 @@ def validate_specs(root: Path, set_dir: Path, reader: str) -> str:
     return pin["validation"][reader]
 
 
-def run(root: Path, set_dir: Path, rerun: bool = False) -> float:
-    pin = load_pin(set_dir)
+def run(root: Path, set_dir: Path, rerun: bool = False, part: str | None = None) -> float:
+    pin = load_pin(set_dir, part)
     got = checks(root, set_dir, pin, "run")
     readers = [r for r in READERS if r in got["bundles"]]
     exists = [pin["verdicts"][r] for r in readers if (root / pin["verdicts"][r]).exists()]
@@ -1515,7 +1520,7 @@ def run(root: Path, set_dir: Path, rerun: bool = False) -> float:
     if exists:
         raise Refusal(f"{exists[0]} exists: the set is run once (--rerun runs it again and compares)")
     t = at_the_pin(root, pin, got["pin_sha256"], [("run", r, root / pin["verdicts"][r]) for r in readers])
-    (root / pin["results"]).write_text(render(root, set_dir))
+    (root / pin["results"]).write_text(render(root, set_dir, part=part))
     return t
 
 
@@ -1587,8 +1592,8 @@ def writers(root: Path, pin: dict, rows: dict) -> dict:
     return out
 
 
-def compute(root: Path, set_dir: Path) -> dict:
-    pin = load_pin(set_dir)
+def compute(root: Path, set_dir: Path, part: str | None = None) -> dict:
+    pin = load_pin(set_dir, part)
     its = {json.loads(r)["id"]: json.loads(r) for r in (root / pin["items"]).read_text().splitlines() if r.strip()}
     exp = RV3.expected_P(its)
     out = {"pin": pin, "readers": {}, "n": len(its),
@@ -1631,14 +1636,14 @@ def _by_writer(field: str) -> str:
     return " (cfl class: the spec writer's)" if field == WITH else ""
 
 
-def render(root: Path, set_dir: Path, c: dict | None = None) -> str:
+def render(root: Path, set_dir: Path, c: dict | None = None, part: str | None = None) -> str:
     """The results page: every number is read from the verdict files, the items file (expected values), the two
     readings files (agreement), their manifests, the known-false file and the `void` directory."""
-    c = c or compute(root, set_dir)
+    c = c or compute(root, set_dir, part)
     pin, R1 = c["pin"], c["readers"]["r1"]
     v1 = R1["v"]
     L = [f"# Later readings, set `{pin['set']}`: results", "", f"**{pin['label']}**", "",
-         f"Generated by `benchmark/run_later.py --set {set_dir.relative_to(root)} --run` (or `--render`) from the "
+         f"Generated by `benchmark/run_later.py --set {set_dir.relative_to(root)}{_part(part)} --run` (or `--render`) from the "
          "verdict files; do not edit by hand. The protocol is section 11 of `benchmark/READING_POLICY_PREREG.md`; "
          "the inputs, outputs and refusals of the runner are in `benchmark/LATER_RUNNER.md`. A checker verdict "
          f"passes to a claim as printed by a lookup in `{pin['carry_rule']}` (sha256 `{v1['inputs']['carry_rule']}`) "
@@ -1771,32 +1776,33 @@ def main(argv: list[str]) -> int:
         return 2
     set_dir = Path(argv[argv.index("--set") + 1]).resolve()
     root = Path(git(set_dir if set_dir.is_dir() else set_dir.parent, "rev-parse", "--show-toplevel"))
+    part = argv[argv.index("--part") + 1] if "--part" in argv else None     # one set of DEV_PIN.md: v3 or v4
     try:
         if "--check" in argv:
-            got = checks(root, set_dir, load_pin(set_dir), "check")
+            got = checks(root, set_dir, load_pin(set_dir, part), "check")
             print("the order and manifest checks pass")
             for note in got["notes"]:
                 print(f"NOT SCORABLE YET: {note}")
-            if nothing := no_kind(root, load_pin(set_dir)):
+            if nothing := no_kind(root, load_pin(set_dir, part)):
                 print(nothing)
         elif any(a in argv for a in ("--validate-specs", "--run", "--rerun", "--render")) and \
-                (nothing := no_kind(root, load_pin(set_dir))):
+                (nothing := no_kind(root, load_pin(set_dir, part))):
             if any(a in argv for a in ("--validate-specs", "--run", "--rerun")):
                 raise Refusal(nothing)
-            pin = load_pin(set_dir)
+            pin = load_pin(set_dir, part)
             checks(root, set_dir, pin, "check")
             (root / pin["results"]).write_text(no_kind_page(root, set_dir, pin, nothing))
             print(f"{nothing}\nwrote {pin['results']}")
         elif "--validate-specs" in argv:
             reader = argv[argv.index("--reader") + 1] if "--reader" in argv else "r1"
-            print(f"wrote {validate_specs(root, set_dir, reader)}; commit it before a repair or a run")
+            print(f"wrote {validate_specs(root, set_dir, reader, part)}; commit it before a repair or a run")
         elif "--run" in argv or "--rerun" in argv:
-            t = run(root, set_dir, rerun="--rerun" in argv)
+            t = run(root, set_dir, rerun="--rerun" in argv, part=part)
             print(f"ran at the pin in {t:.1f} s" + ("; the second run gives the same verdict files" if "--rerun" in argv else ""))
         elif "--render" in argv:
-            pin = load_pin(set_dir)
+            pin = load_pin(set_dir, part)
             checks(root, set_dir, pin, "render")
-            (root / pin["results"]).write_text(render(root, set_dir))
+            (root / pin["results"]).write_text(render(root, set_dir, part=part))
         else:
             print(__doc__)
             return 2
@@ -1856,6 +1862,65 @@ def no_kind_page(root: Path, set_dir: Path, pin: dict, nothing: str) -> str:
           f"{a['kappa'](cmp_['decision']['kappa'])}.",
           f"- same layer-B entry (the secondary endpoint of round 2): {a['sec'](a['secondary'])}."]
     return "\n".join(L) + "\n"
+
+
+# ---------------------------------------------------------------- the development pin (DEV_PIN.md)
+# A pin for the development rerun of sets 3 and 4 (section 11, the line of 2026-12-02 on it): one file for both sets.
+# Its block holds the fields both sets share and `sets`, {"v3": {...}, "v4": {...}}, the fields of each; `--part`
+# names the set. `dev: true` marks it. The readings (layer A) are the frozen ones of each set, so they come BEFORE
+# the pin, and the fresh writers' bundles after it. The writers are given `layer_b`, per reader the layer-B file
+# recomputed at the pin; every file the rerun writes, and that file, has DEV_MARK in its name, so nothing of the
+# records of sets 3 and 4 is read as an output, overwritten or re-used.
+DEV_MARK = "_dev_"
+DEV_OUTPUTS = ("layer_b", "specs", "specs_repaired", "validation", "verdicts")
+
+
+def _part(part: str | None) -> str:
+    return f" --part {part}" if part else ""
+
+
+def pick_part(path: Path, pin: dict, part: str | None) -> dict:
+    """The pin of one set: the file's block itself, or, for a pin of several sets (a key `sets`), the shared fields
+    with those of the set `part`. A development pin must name only `_dev_` outputs and a layer-B file per reader."""
+    if "sets" not in pin:
+        if part is not None:
+            raise Refusal(f"{path}: --part is for a pin file of several sets (a key `sets`); this one has one set")
+        return pin
+    if part not in pin["sets"]:
+        raise Refusal(f"{path}: name the set with --part, one of {sorted(pin['sets'])}")
+    pin = {**{k: v for k, v in pin.items() if k != "sets"}, **pin["sets"][part]}
+    if pin.get("dev"):
+        bad = [f"{k} {r}: {p}" for k in DEV_OUTPUTS for r, p in sorted(pin.get(k, {}).items())
+               if DEV_MARK not in Path(p).name]
+        bad += [f"results: {pin.get('results')}"] if DEV_MARK not in Path(pin.get("results", "")).name else []
+        bad += [f"layer_b: no file for {r}" for r in READERS if r not in pin.get("layer_b", {})]
+        if bad:
+            raise Refusal(f"{path} ({part}): a development pin reads and writes only files of its own, named with "
+                          f"`{DEV_MARK}`: " + "; ".join(bad))
+    return pin
+
+
+def dev_reader_errors(root: Path, pin: dict, r: str, radd: str | None, pin_commit: str) -> list[str]:
+    """A reader of a development pin: its frozen readings file was committed before the pin, and its layer-B file
+    (`layer_b`) was committed no later than the pin, unchanged since, and is exactly the readings file with the
+    layer-B entry of the table in force on every claim (`reading_layer_b.apply`). An older layer-B file, made with
+    other rows or another registry, is refused by name and by content."""
+    errs = []
+    if radd and not before(root, radd, pin_commit):
+        errs.append(f"reader {r}: a development pin re-uses the frozen readings file {pin['readers'][r]}, which must "
+                    "be committed before the pin")
+    rel = pin["layer_b"][r]
+    ladd = delivered(root, rel, f"reader {r}: the layer-B file", errs)
+    if ladd and ladd != pin_commit and not before(root, ladd, pin_commit):
+        errs.append(f"reader {r}: the layer-B file {rel} was not committed before the development pin or with it")
+    try:
+        same = read_json(root, rel) == layer_b.apply(read_json(root, pin["readers"][r]))
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        same = False
+    if not same:
+        errs.append(f"reader {r}: the layer-B file {rel} is not the readings file with the layer-B entries of "
+                    "benchmark/reading_layer_b.py as it is now")
+    return errs
 
 
 if __name__ == "__main__":

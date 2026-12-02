@@ -33,7 +33,9 @@ the two format documents, `docs/spec-format.md` (scheme and class specs) and
     uv run python benchmark/run_later.py --set benchmark/later_readings/V4_PIN.md --render
     uv run python benchmark/run_later.py --spec-keys [--write]
 
-For the re-read of set 3 the pin file is `benchmark/later_readings/REREAD_PIN.md`. `--set` takes the pin file (or
+For the re-read of set 3 the pin file is `benchmark/later_readings/REREAD_PIN.md`. For the development rerun of
+sets 3 and 4 it is `benchmark/later_readings/DEV_PIN.md` with `--part v3` or `--part v4` (below, The development
+pin). `--set` takes the pin file (or
 a directory that holds exactly one pin file). `--check` runs every check below that needs no checker and writes
 nothing; when the rule file or the key file is not usable it says `NOT SCORABLE YET` with the reason and still
 passes.
@@ -72,6 +74,27 @@ the repository root.
 
 The pin file may be corrected until the first reader is started. The runner takes the LAST commit that touches it
 as "the pin commit" and refuses a readings file that was not committed after it.
+
+## The development pin
+
+`benchmark/later_readings/DEV_PIN.md` pins the development rerun of sets 3 and 4 (section 11, the line of
+2026-12-02 on it): fresh spec writers on the frozen readings, with layer B recomputed at the pin. Nothing scored
+under it is a result. Its block holds the fields both sets share and `sets`, with the fields of `v3` and of `v4`;
+`--part` names the set (a pin file without `sets` refuses `--part`, and this one refuses a run without it). Where it
+differs from the pins of the readings:
+
+- `dev: true`, and `layer_b`: per reader the layer-B file the writer is given
+  (`layer_b_dev_<set>_<r>.json`). The runner refuses that file unless it was committed before the pin or with it,
+  is unchanged since, and is exactly the readings file with the entries of `benchmark/reading_layer_b.py` as it is
+  now on every claim (`reading_layer_b.apply`): an older layer-B file of the set fails by its rows or registry.
+  Its sha256 is written among the inputs of the verdict file.
+- Every file the rerun reads as its own or writes is named with `_dev_`: `layer_b`, `specs`
+  (`specs_dev_<set>_<r>.json`), `specs_repaired`, `validation`, `verdicts` and `results`. A pin of several sets
+  naming one without it is refused, so no bundle, validation file, verdict file or page of sets 3 and 4 is re-used
+  or overwritten.
+- The readings are those of the set, committed long before the pin: they must be committed BEFORE the pin (not
+  after it), `after_record` is empty, and every other check of a readings file and its manifest stays. A specs
+  bundle must be committed after the pin (its writer starts after it) as well as after both readings.
 
 ## A readings file
 
