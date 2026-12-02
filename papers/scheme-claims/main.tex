@@ -972,7 +972,9 @@ verdict rests on is in Table~\ref{tab:trust}, with the \rn{faults.told} faults w
 forms we tried, one padded and not proven, one not fixed.
 
 Both results ask for statements in which the scheme is a variable and a reading step that states the
-sentence itself.
+sentence itself. After set 4 we added, from development data (sets 3 and 4), claim kinds and a layer for
+claims about every time step $n$; the reading format cannot reach the layer yet, and it is not in the next set's
+scope. The next set's size follows a rule fixed in advance, from a rerun on development data.
 
 A checker whose \V{} could be trusted could grade a model that writes schemes and claims about them, provided
 that \U{} and \NR{} earn nothing; this one decides no clean sentence as printed, so
@@ -1340,9 +1342,10 @@ commit & date & what was run & result \\ \midrule
   \rn{lean.fixed.pin.theorems} accepted; over all \rn{lean.fixed.specs}: \rn{lean.fixed.accepted} of
   \rn{lean.fixed.theorems} (the \rn{lean.fixed.more.theorems} further theorems are of specs the pin did not
   have) \\ \addlinespace
-\code{\rn{lean.main.twin}} & \rn{lean.main.date} & measured at this commit of main; after the SSP and
-  Harten class kinds, the reconstruction replay and the class kinds of the fourth set's pin were added:
-  \rn{lean.main.specs} specs & \rn{lean.main.accepted} of
+\code{\rn{lean.main.measured.commit}} & \rn{lean.main.date} & measured at this commit, of a work branch, not
+  on main; carried to main at \code{\rn{lean.main.twin}}; theorem texts identical; not re-run. After the SSP and
+  Harten class kinds, the reconstruction replay, the class kinds of the fourth set's pin, and then the two
+  incremental-form kinds and the all-$n$ layer were added: \rn{lean.main.specs} specs & \rn{lean.main.accepted} of
   \rn{lean.main.theorems} accepted; \rn{lean.main.registry} meaning theorems accepted \\ \addlinespace
 current main (no commit) & not run & carried from the row above
   (file \code{lean\_\allowbreak measured\_\allowbreak\rn{lean.main.carried.from}.json}): theorem texts identical to that run; not re-run &
@@ -1463,16 +1466,21 @@ introduction gives.
 which the held-out verdicts were scored, and the Lean labels in our tables hold there. On main both failures were
 fixed in the planner (a tactic chain that survives an early-closed goal; superbee's TVD case splits run without
 the earlier hypotheses in context), which is the second row. The third row is the re-measurement after the SSP
-(strong-stability-preserving time stepping) and Harten class kinds of Section~\ref{sec:posthoc} and the class
-kinds of the fourth set's pin were added; it
+(strong-stability-preserving time stepping) and Harten class kinds of Section~\ref{sec:posthoc}, the class
+kinds of the fourth set's pin, and, after that pin, the claim kinds \code{tvd\_incremental\_form} and
+\code{max\_principle\_incremental\_form} and the layer \code{all\_n} (\code{docs/claim-kinds.md}) were added; it
 includes the \rn{lean.main.registry} meaning theorems of the claim-kind registry
 (Appendix~\ref{app:glossary}), each on the standard axioms
 only.\repro{tests/test_paper_numbers.py::test_lean_measurement_covers_every_meaning_theorem_of_the_registry}
 Two of those are new to the reconstruction layer: the weak sign property of ENO interpolation of orders 1--3
 (either tie rule, all data), and the convex-combination step behind \code{cell\_average\_max\_principle}.
-The run of the third row was made at commit \code{\rn{lean.main.measured.commit}}, the commit the row names, which
-is on main and has the key the run's store file records (the git tree ids of the paths the theorem files
-depend on, the Lean toolchain and the Mathlib revision).\repro{tests/test_paper_numbers.py::test_the_measured_lean_run_has_a_twin_on_main} All four rows are of one machine (\rn{lean.main.machine}). The store for current main is the fourth row. It is
+Five are of the kinds added last: the two incremental-form meanings and the three names of the layer that have a
+Lean lemma.
+The run of the third row was made at commit \code{\rn{lean.main.measured.commit}}, the commit the row names, the
+head of a work branch that was rebased onto main before its merge, so that commit is not on main. It is carried to
+main at \code{\rn{lean.main.twin}}, the commit where the key the run's store file records begins (the git tree ids
+of the paths the theorem files depend on, the Lean toolchain and the Mathlib revision); theorem texts identical;
+not re-run.\repro{tests/test_paper_numbers.py::test_the_measured_lean_run_has_a_twin_on_main} All four rows are of one machine (\rn{lean.main.machine}). The store for current main is the fourth row. It is
 carried to the code at hand and named after no commit: its key is the git tree ids of the paths the theorem files
 depend on, as they are at the commit being
 read.\repro{tests/test_paper_numbers.py::test_the_store_on_main_is_carried_to_the_code_at_hand} Where a later section speaks of ``the run measured on main'', it
@@ -1805,11 +1813,13 @@ printed sentence, and by the narrowing rule a \V{} on a special case of ``every'
 \NR.\repro{tests/test_paper_numbers.py::test_the_set_three_example_is_the_frozen_record}
 
 We have the lemma itself in Lean, proved by hand, with coefficients that may depend on the data
-(Section~\ref{sec:trust}). But a verdict answers a named claim, a claim kind applied to a spec, and no claim kind
-states the lemma's own class: both TVD class kinds are narrower (Appendix~\ref{app:v3}). A kind whose statement
+(Section~\ref{sec:trust}). But a verdict answers a named claim, a claim kind applied to a spec, and up to the
+fourth set's pin no claim kind stated the lemma's own class: both TVD class kinds are narrower
+(Appendix~\ref{app:v3}). A kind added after that pin from development data (the third and fourth outside sets),
+\code{tvd\_incremental\_form}, now states it; the fourth set is not rescored with it. A kind whose statement
 is the lemma and whose check points at our proof would be a kind written for this sentence after seeing it, and
 its \V{} would report that we proved a theorem, not that the checker decided anything. So \NR{} here measures
-what the checker's language can state, not whether the lemma is true.\repro{tests/test_paper_numbers.py::test_a_lemma_proved_in_lean_is_not_a_verdict}
+what the checker's language could state, not whether the lemma is true.\repro{tests/test_paper_numbers.py::test_a_lemma_proved_in_lean_is_not_a_verdict}
 
 The other reading narrows
 in the same way, to three-point schemes. \rn{v3.stated.sentence} of the two states the sentence itself, not
@@ -2363,11 +2373,12 @@ Why the lemma in our Lean files gives no verdict on the second sentence (Section
 is a theorem of our hand-written Lean library, \code{harten\_tvd\_of\_form}, with coefficients that may depend
 on the data; we proved it once, and it is not an output of the checker. Verdicts use it in the replay of a single
 scheme: when the checker has certified one scheme's Harten form, Lean states TVD for that scheme and proves it
-through this theorem with the certificate's coefficients. The class kinds go through their own theorems. No claim
-kind states the lemma's own class, coefficients that are any functions of the whole row of data: of the TVD class
-kinds, \code{tvd\_monotone\_class} is about three-point conservative schemes whose flux has difference quotients
-within constant bounds, and \code{tvd\_limiter\_class} about flux-limited schemes for linear advection whose
-limiter lies between stated bounds.\repro{tests/test_paper_numbers.py::test_a_lemma_proved_in_lean_is_not_a_verdict}
+through this theorem with the certificate's coefficients. The class kinds go through their own theorems. Up to
+the fourth set's pin no claim kind stated the lemma's own class, coefficients that are any functions of the whole
+row of data: of the TVD class kinds, \code{tvd\_monotone\_class} is about three-point conservative schemes whose
+flux has difference quotients within constant bounds, and \code{tvd\_limiter\_class} about flux-limited schemes
+for linear advection whose limiter lies between stated bounds. \code{tvd\_incremental\_form}, added after that pin
+from development data, states it, through its own meaning theorem; no recorded result is rescored with it.\repro{tests/test_paper_numbers.py::test_a_lemma_proved_in_lean_is_not_a_verdict}
 
 \paragraph{One confound in the scoring.} The narrowing rule needs to know whether the parameter a reading
 narrowed is the one the collector's quantifier describes. That judgement was ours: the scorer made it, one

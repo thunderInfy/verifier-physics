@@ -2405,8 +2405,10 @@ def test_pass5_overclaims_definitions_and_one_unit_per_count():
     # off the history again and the twin is another commit, as for 991f974 and 0830584)
     assert (lc["main: measured commit"], lc["main: twin on main"]) == ("d8689dd", "d5d1494")
     assert lc["main: measured commit"] in OFF_HISTORY and lc["main: twin on main"] not in OFF_HISTORY
-    # (pass 6: the row names the commit of main with the same key; test_the_measured_lean_run_has_a_twin_on_main)
-    assert "is on main and has the key the run's store file records" in appendix
+    # (pass 6: the row names the commit of main with the same key; test_the_measured_lean_run_has_a_twin_on_main.
+    # Since 2026-12-02 the row names the measured commit, off main, and the twin it is carried to)
+    assert "It is carried to main at \\code{\\rn{lean.main.twin}}, the commit where the key the run's store file records begins" in appendix
+    assert "is on main and has the key the run's store file records" not in appendix
     # who wrote and who checked this text
     assert "Automated sessions also wrote and revised this text, and its outside readers were automated sessions" in body
     assert ("automated sessions wrote and revised it, to our briefs, and the outside readers whose notes several "
@@ -2641,7 +2643,8 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
 
 
 def test_the_measured_lean_run_has_a_twin_on_main():
-    """The third row of the table of Lean runs names a commit of main (key lean.main.twin): the key that the run's
+    """The third row of the table of Lean runs names the measured commit (lean.main.measured.commit) and the commit
+    of main it is carried to (key lean.main.twin), as for the other carried stores: the key that the run's
     store records (the git tree id of every key path, the toolchain, the Mathlib revision) is the key of that commit,
     computed here with measure_lean.lean_key. Since 2026-12-01 the run of that row (41167ab) was made at a commit of
     main, so the twin is the measured commit itself; the run before it (991f974) was made on a work branch and its
@@ -2657,9 +2660,27 @@ def test_the_measured_lean_run_has_a_twin_on_main():
     assert out["main: measured commit"] == "d8689dd" and out["main: measured commit"] in OFF_HISTORY
     assert out["main: twin on main"] not in OFF_HISTORY
     tex = " ".join(_tex_sources()["main.tex"].split())
-    assert "\\code{\\rn{lean.main.twin}} & \\rn{lean.main.date} & measured at this commit of main;" in tex
+    # (2026-12-02) the row follows the rule of the carried stores: measured at the run's commit, carried to its twin,
+    # theorem texts identical, not re-run; it says what the run added (the incremental-form kinds, the all-n layer)
+    assert "measured at this commit of main" not in tex and "which is on main and has the key" not in tex
+    assert ("\\code{\\rn{lean.main.measured.commit}} & \\rn{lean.main.date} & measured at this commit, of a work "
+            "branch, not on main; carried to main at \\code{\\rn{lean.main.twin}}; theorem texts identical; not "
+            "re-run.") in tex
+    assert ("the class kinds of the fourth set's pin, and then the two incremental-form kinds and the all-$n$ layer "
+            "were added: \\rn{lean.main.specs} specs & \\rn{lean.main.accepted} of \\rn{lean.main.theorems} accepted") in tex
     assert ("The run of the third row was made at commit \\code{\\rn{lean.main.measured.commit}}, the commit the row "
-            "names, which is on main and has the key the run's store file records") in tex
+            "names, the head of a work branch that was rebased onto main before its merge, so that commit is not on "
+            "main. It is carried to main at \\code{\\rn{lean.main.twin}}") in tex
+    # the ids printed are the store file's: the measured commit is the run's own, and all of its theorems accepted
+    nums = (PAPER / "numbers.tex").read_text()
+    st = json.loads(pn.MAIN_MEASURED_STORE.read_text())
+    used = {h for s in st["specs"].values() for _, h in s["theorems"]}
+    acc = sum(st["theorems"][h]["status"] == "accepted" for h in used)
+    assert "\\pnset{lean.main.measured.commit}{%s}" % st["commit"][:7] in nums
+    assert "\\pnset{lean.main.twin}{%s}" % pn.MAIN_MEASURED_TWIN[:7] in nums
+    assert (acc, len(used)) == (686, 686) and "\\pnset{lean.main.accepted}{686}" in nums
+    assert {"tvd_incremental_form", "max_principle_incremental_form", "tvd_under_cfl_all_n"} <= set(
+        st["registry"]["theorems"])
     assert "not in the public history" not in tex and "a work-branch commit that is not in the public history; after" not in tex
     docs = (ROOT / "docs" / "lean-certificates.md").read_text()
     assert "Its twin on main is `0830584`" in docs and "at commit `41167ab` of main" in docs
@@ -3492,7 +3513,7 @@ def test_a_lemma_proved_in_lean_is_not_a_verdict():
     # Since 2026-12-02 (READING_POLICY_PREREG.md section 11, after the record of set 3) `tvd_incremental_form` states
     # the lemma's class, with its own meaning theorem (not `harten_tvd*`), and `tvd_under_cfl_all_n` lifts the
     # one-step kind to every n. The scored run of set 3 had neither; the paper's paragraph on this example speaks
-    # of the checker of that run and still needs a sentence on the kind added after it (owed by the paper's editor)
+    # of the checker of that run, and says (since 2026-12-02) that a kind added after the v4 pin states the class
     assert sorted(k for k in KINDS if "tvd" in k) == ["tvd_incremental_form", "tvd_limiter_class",
                                                      "tvd_limiter_class_exists", "tvd_monotone_class",
                                                      "tvd_monotone_class_exists", "tvd_under_cfl", "tvd_under_cfl_all_n"]
@@ -3524,13 +3545,19 @@ def test_a_lemma_proved_in_lean_is_not_a_verdict():
         "Python only).",
         "We have the lemma itself in Lean, proved by hand, with coefficients that may depend on the data "
         "(Section~\\ref{sec:trust}).",
-        "But a verdict answers a named claim, a claim kind applied to a spec, and no claim kind states the lemma's own "
-        "class: both TVD class kinds are narrower (Appendix~\\ref{app:v3}).",
+        "But a verdict answers a named claim, a claim kind applied to a spec, and up to the fourth set's pin no claim "
+        "kind stated the lemma's own class: both TVD class kinds are narrower (Appendix~\\ref{app:v3}).",
+        "A kind added after that pin from development data (the third and fourth outside sets), "
+        "\\code{tvd\\_incremental\\_form}, now states it; the fourth set is not rescored with it.",
         "A kind whose statement is the lemma and whose check points at our proof would be a kind written for this "
         "sentence after seeing it, and its \\V{} would report that we proved a theorem, not that the checker decided "
         "anything.",
-        "So \\NR{} here measures what the checker's language can state, not whether the lemma is true.")]
+        "So \\NR{} here measures what the checker's language could state, not whether the lemma is true.")]
     assert at == sorted(at)
+    # (2026-12-02) the stale present-tense sentence is gone, in the section and in the appendix
+    tex = " ".join(_tex_sources()["main.tex"].split())
+    assert "and no claim kind states the lemma's own class" not in tex
+    assert "No claim kind states the lemma's own class" not in tex
     assert "premise of the class check" not in _tex_sources()["main.tex"]
     app = " ".join(_v3_appendix().split())
     for said in ("Harten's lemma is a theorem of our hand-written Lean library, \\code{harten\\_tvd\\_of\\_form}, with "
@@ -3538,8 +3565,27 @@ def test_a_lemma_proved_in_lean_is_not_a_verdict():
                  "Verdicts use it in the replay of a single scheme: when the checker has certified one scheme's Harten "
                  "form, Lean states TVD for that scheme and proves it through this theorem with the certificate's "
                  "coefficients.", "The class kinds go through their own theorems.",
-                 "No claim kind states the lemma's own class, coefficients that are any functions of the whole row of data"):
+                 "Up to the fourth set's pin no claim kind stated the lemma's own class, coefficients that are any "
+                 "functions of the whole row of data",
+                 "\\code{tvd\\_incremental\\_form}, added after that pin from development data, states it, through its "
+                 "own meaning theorem; no recorded result is rescored with it."):
         assert said in app, said
+
+
+def test_the_conclusion_says_what_was_added_after_set_four():
+    """2026-12-02 (READING_POLICY_PREREG.md, the lines of 2026-12-01 and 2026-12-02): claim kinds and an all-n layer
+    were added after set 4 from development data; layer A has no field for "every time step n", so no reading reaches
+    the layer; the size of the next set follows a rule fixed in advance. No number of the development rerun is
+    printed (none exists yet)."""
+    prereg = " ".join((ROOT / "benchmark" / "READING_POLICY_PREREG.md").read_text().split())
+    assert "**Sets 3 and 4 become development data for coverage work.**" in prereg
+    assert "**Size rule for set 5, fixed now.**" in prereg
+    assert "layer A has no field that says a property is claimed for every time step n" in prereg
+    out = " ".join(_section("sec:outlook").split())
+    assert ("After set 4 we added, from development data (sets 3 and 4), claim kinds and a layer for claims about "
+            "every time step $n$; the reading format cannot reach the layer yet, and it is not in the next set's "
+            "scope. The next set's size follows a rule fixed in advance, from a rerun on development data.") in out
+    assert "p_dev" not in out and "p\\_dev" not in out
 
 
 def test_pass8_the_fifth_outside_read():
