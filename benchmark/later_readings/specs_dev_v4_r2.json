@@ -1,0 +1,219 @@
+{
+ "reader": "r2",
+ "readings_sha256": "b529a67287430816891dd5903a4c884b61a2bfdce334efb02eb7401c4d40af22",
+ "entries": [
+  {
+   "id": "spiteri_ruuth_2002_ssp:04",
+   "claim": 0,
+   "kind": "ssp_class_preserves",
+   "spec": "shu-osher-2stage-beta-nonneg-c1",
+   "cfl_with_hypotheses": "universal_range",
+   "relations": {
+    "alone": {
+     "scheme": "narrowed",
+     "cfl": "narrowed",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "range",
+     "text": "The spec takes the two-stage Shu-Osher methods with alpha, beta >= 0, row sums 1 and c beta <= alpha for c = 1 (a part of all methods (3) with beta >= 0) and states the property for every dt in [0, dt_FE], which for these members lies within the sentence's [0, c dt_FE]; every convex property kept by forward Euler, as in the sentence."
+    },
+    "with_hypotheses": {
+     "scheme": "narrowed",
+     "cfl": "narrowed",
+     "params": "same",
+     "data": "same",
+     "spec_cfl": "range",
+     "text": "The hypotheses repeat the printed bound dt <= c dt_FE and the conditions on the coefficients; the relation is as for the sentence alone."
+    }
+   }
+  },
+  {
+   "id": "spiteri_ruuth_2002_ssp:05",
+   "claim": 0,
+   "kind": "ssp_class_preserves",
+   "spec": "shu-osher-2stage-abs-beta-c1",
+   "cfl_with_hypotheses": "universal_range",
+   "relations": {
+    "alone": {
+     "scheme": "narrowed",
+     "cfl": "narrowed",
+     "params": "same",
+     "data": "incomparable",
+     "spec_cfl": "range",
+     "text": "The spec takes two-stage Shu-Osher methods with alpha >= 0, row sums 1 and c abs(beta) <= alpha for c = 1 (beta of either sign), a part of the methods (3), for every dt in [0, dt_FE]. The documented statement quantifies over one operator F kept by forward Euler, while the sentence uses L and, where beta < 0, a backward-stable L-tilde, so the data sets differ."
+    },
+    "with_hypotheses": {
+     "scheme": "narrowed",
+     "cfl": "narrowed",
+     "params": "same",
+     "data": "incomparable",
+     "spec_cfl": "range",
+     "text": "The hypotheses restate the forward and backward Euler premises and the bound dt <= c dt_FE; the relation is as for the sentence alone."
+    }
+   }
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:06",
+   "claim": 0,
+   "kind": "cell_average_max_principle",
+   "reason": "outside-documented-fragment"
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:04",
+   "claim": 0,
+   "kind": "tvd_incremental_form",
+   "spec": "harten-incremental-cd",
+   "cfl_with_hypotheses": "unstated",
+   "relations": {
+    "alone": {
+     "scheme": "same",
+     "cfl": "incomparable",
+     "params": "same",
+     "data": "narrowed",
+     "spec_cfl": "none",
+     "text": "Every scheme in incremental form with C, D >= 0 and C + D <= 1 at each interface, as in the sentence; the spec has no CFL number while the cfl slot is unstated (read as a hidden bound), and it is decided on periodic states, a part of the sentence's periodic or compactly supported data."
+    },
+    "with_hypotheses": {
+     "scheme": "same",
+     "cfl": "incomparable",
+     "params": "same",
+     "data": "narrowed",
+     "spec_cfl": "none",
+     "text": "The hypotheses repeat the coefficient conditions and the boundary conditions and state no time-step bound; as for the sentence alone."
+    }
+   }
+  },
+  {
+   "id": "tadmor_1983_numerical_viscosity:03",
+   "claim": 0,
+   "kind": "tvd_incremental_form",
+   "spec": "viscosity-form-tvd-q-le-1",
+   "cfl_with_hypotheses": "unstated",
+   "relations": {
+    "alone": {
+     "scheme": "same",
+     "cfl": "incomparable",
+     "params": "same",
+     "data": "narrowed",
+     "spec_cfl": "none",
+     "text": "Every scheme in viscosity form whose Q and nu = lam Df/Dv satisfy abs(nu) <= Q <= 1 at each interface, for any flux, as in the sentence; no CFL number in the spec against an unstated cfl slot; the property is decided on periodic states, a part of the sentence's data."
+    },
+    "with_hypotheses": {
+     "scheme": "same",
+     "cfl": "incomparable",
+     "params": "same",
+     "data": "narrowed",
+     "spec_cfl": "none",
+     "text": "The hypothesis (2.8) is the same coefficient condition and states no separate time-step bound; as for the sentence alone."
+    }
+   }
+  },
+  {
+   "id": "tadmor_1983_numerical_viscosity:04",
+   "claim": 0,
+   "kind": "max_principle_incremental_form",
+   "spec": "viscosity-form-maxp-q-le-half",
+   "cfl_with_hypotheses": "unstated",
+   "relations": {
+    "alone": {
+     "scheme": "same",
+     "cfl": "incomparable",
+     "params": "same",
+     "data": "narrowed",
+     "spec_cfl": "none",
+     "text": "Every scheme in viscosity form with abs(nu) <= Q <= 1/2 at each interface, as in the sentence; the kind states the local maximum principle over the stencil, which bounds the new value by the inf and sup of the old ones; no CFL number in the spec against an unstated cfl slot; periodic states only, a part of the sentence's data."
+    },
+    "with_hypotheses": {
+     "scheme": "same",
+     "cfl": "incomparable",
+     "params": "same",
+     "data": "narrowed",
+     "spec_cfl": "none",
+     "text": "The hypothesis (2.12) is the same coefficient condition and states no time-step bound; as for the sentence alone."
+    }
+   }
+  }
+ ],
+ "specs": {
+  "shu-osher-2stage-beta-nonneg-c1": {
+   "name": "Shu-Osher form (3), two stages, beta_ik >= 0, CFL coefficient at least 1: SSP under dt <= dt_FE",
+   "claims": {
+    "ssp_class": {
+     "stages": 2,
+     "c": "1",
+     "families": [
+      "alpha_nonneg",
+      "beta_nonneg",
+      "alpha_row_sums_1",
+      "ratio_c"
+     ]
+    }
+   }
+  },
+  "shu-osher-2stage-abs-beta-c1": {
+   "name": "Shu-Osher form (3), two stages, beta_ik of either sign, c abs(beta_ik) <= alpha_ik with c = 1: SSP under dt <= dt_FE",
+   "claims": {
+    "ssp_class": {
+     "stages": 2,
+     "c": "1",
+     "families": [
+      "alpha_nonneg",
+      "alpha_row_sums_1",
+      "abs_ratio_c"
+     ]
+    }
+   }
+  },
+  "harten-incremental-cd": {
+   "name": "Harten's lemma: incremental form with C, D >= 0, C + D <= 1",
+   "claims": {
+    "tvd_incremental_form": {
+     "C": "C",
+     "D": "D",
+     "conditions": [
+      "C >= 0",
+      "D >= 0",
+      "C + D <= 1"
+     ]
+    }
+   }
+  },
+  "viscosity-form-tvd-q-le-1": {
+   "name": "viscosity form, abs(nu) <= Q <= 1: TVD",
+   "claims": {
+    "tvd_incremental_form": {
+     "Q": "Q",
+     "nu": "nu",
+     "conditions": [
+      "nu <= Q",
+      "-nu <= Q",
+      "Q <= 1"
+     ]
+    }
+   }
+  },
+  "viscosity-form-maxp-q-le-half": {
+   "name": "viscosity form, abs(nu) <= Q <= 1/2: maximum principle",
+   "claims": {
+    "max_principle_incremental_form": {
+     "Q": "Q",
+     "nu": "nu",
+     "conditions": [
+      "nu <= Q",
+      "-nu <= Q",
+      "Q <= 1/2"
+     ]
+    }
+   }
+  }
+ },
+ "document_gaps": [
+  "spec-format.md 3.2 / claim-kinds.md: the family 'abs_ratio_c' (c abs(beta_ik) <= alpha_ik) admits negative beta_ik, but the statement of ssp_class_preserves quantifies over one operator F kept by forward Euler; the documents do not say whether a negative beta_ik is read with a downwind operator (F-tilde kept by backward Euler), so the class with negative coefficients has no documented meaning.",
+  "spec-format.md 1.4 / 3.2: ssp_class.c is one number for the whole class (dt <= c dt_FE with c beta <= alpha); a CFL coefficient defined per method as min alpha_ik/beta_ik, with dt <= c(method) dt_FE, has no spelling, and nothing says how a fixed stage count relates to a statement about every s.",
+  "spec-format.md 2.3: the table of variables with a fixed meaning does not list the names of tvd_incremental_form / max_principle_incremental_form (per-interface quantities); 2.3 says 'nu' in a flux or update is undeclared and lists it for stated identities only, while the minimal specs of 3.3 use 'nu' and 'Q' as quantity names. Whether a quantity may carry the name of a key ('C', 'D') or of a reserved variable is not stated.",
+  "spec-format.md 3.5: the scope table has no rows for the checks of tvd_incremental_form, max_principle_incremental_form and the seven class kinds added after dbcf669 (only ssp_class, ssp_coefficient, monotone_class, limiter_class are listed), so the grid (periodic or not) and the data these kinds are about are not documented.",
+  "spec-format.md 3.2: tvd_incremental_form describes the three-point incremental form only; whether a (2p+1)-point scheme written in viscosity form (Q, nu at each interface) is covered is not said.",
+  "reconstruction-spec-format.md 5.1 and 1.1 show 'expect' and a second claim of p + 1 for 'exactly p', which the writer brief forbids; the document does not mark them as unsuitable for writers.",
+  "reconstruction-spec-format.md: cell_average_max_principle has a one-dimensional cell and an update linear in the values; a two-dimensional (triangular) cell has no spelling, and section 5 states the one-dimensional restriction for the order claims (the grid) but not for the cell-average step."
+ ]
+}
