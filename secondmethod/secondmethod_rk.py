@@ -39,6 +39,29 @@ Conventions / documented choices
   * SSP coefficient: exact tableaux only; see `ssp_analysis`.  The monotonicity of the feasible set
     in r (if r is feasible then every r' in [0, r] is feasible; Kraaijevanger 1991) is relied upon and
     additionally sanity-checked on one sample point in every sign-constant interval.
+
+Shu-Osher input (extension)
+    {"shu_osher": {"alpha": [[a10], [a20, a21], ...], "beta": [[b10], [b20, b21], ...]},
+     "property": {"order": p} | {"ssp_coefficient": "<value>"}}
+    Row i (i = 1..s) has i entries alpha_{i,0..i-1}, beta_{i,0..i-1};
+        u^(0) = u^n,  u^(i) = sum_{k<i} (alpha_{i,k} u^(k) + dt beta_{i,k} F(u^(k))),  u^{n+1} = u^(s).
+    Entries as above (exact points or half-ulp decimal intervals); a decimal printed as zero keeps its
+    interval (no structural-zero rule here); only exact rationals such as "0" are points.
+  * Semantics: P holds iff SOME exact (alpha, beta) in the box B satisfies the consistency conditions
+    sum_k alpha_{i,k} = 1 (i = 1..s) AND the derived Butcher tableau has P.
+  * Butcher coefficients are derived exactly by recursive substitution (see `so_derive`):
+        G[i][j] = beta_{i,j} + sum_{k=j+1}^{i-1} alpha_{i,k} G[k][j],   a_{i,j} = G[i-1][j-1],
+        b_j = G[s][j-1];  evaluated with numbers, intervals or polynomials as needed.
+  * Order: conditions = consistency rows (first) + tree conditions on the derived (A, b).  Same
+    REFUTED / VERIFIED ladder as above (variables = all alpha/beta entries; Miranda free entries
+    are chosen among the decimal entries).  If that ends in UNKNOWN, a second refutation is tried:
+    an adaptive cover of B in which every piece has SOME condition whose enclosure excludes its
+    target (`try_refute_cover`; budget COVER_MAX_BOXES boxes).
+  * SSP: all entries exact -> consistency checked exactly (violated -> REFUTED), Butcher tableau
+    derived, existing exact method.  Any decimal entry -> UNKNOWN('ssp on box not implemented').
+  * Note on the self-test decimal cases: integers 0, 1 are kept exact ("0", "1").  If they are
+    printed "0.0"/"1.0" (intervals of half-width 0.05) the 4th-digit-typo box provably contains an
+    exact order-3 scheme (Miranda certificate) and REFUTED would be false; a self-test case shows this.
 """
 
 from __future__ import annotations
@@ -506,6 +529,11 @@ class Ctx:
     bid: list
     cid: Optional[list]
     conds: list = field(default_factory=list)
+    # Shu-Osher form only: so_alpha[i-1][k] / so_beta[i-1][k] = var index of alpha_{i,k} / beta_{i,k}
+    # (i = 1..s, k = 0..i-1).  When set, aid/bid are unused: A and b are DERIVED from the leaves by
+    # `so_derive` inside `lhs_values`.
+    so_alpha: Optional[list] = None
+    so_beta: Optional[list] = None
 
 
 def _is_zero(x) -> bool:
@@ -540,10 +568,18 @@ def lhs_values(ctx: Ctx, leaf: list, which=None) -> list:
         W_i(u)  = sum_{j<i} a_ij Phi_j(u)
         Phi_i(t) = prod_{u child of t} W_i(u)          (Phi_i(tau) = 1)
         tree condition lhs:  sum_i b_i Phi_i(t)
-        c condition lhs:     c_i - sum_{j<i} a_ij."""
+        c condition lhs:     c_i - sum_{j<i} a_ij.
+    Shu-Osher contexts (ctx.so_alpha set): a_ij and b_i are first derived from the alpha/beta leaves
+    by the recurrence of `so_derive` (same ring operations), and
+        consistency condition lhs (kind 'cons', row i):  sum_{k<i} alpha_{i,k}   (target 1)."""
     s = ctx.s
-    A = [[leaf[ctx.aid[i][j]] for j in range(i)] for i in range(s)]
-    b = [leaf[k] for k in ctx.bid]
+    if ctx.so_alpha is not None:
+        al = [[leaf[v] for v in row] for row in ctx.so_alpha]
+        be = [[leaf[v] for v in row] for row in ctx.so_beta]
+        A, b = so_derive(al, be)
+    else:
+        A = [[leaf[ctx.aid[i][j]] for j in range(i)] for i in range(s)]
+        b = [leaf[k] for k in ctx.bid]
     memo_phi, memo_w = {}, {}
 
     def w(u):
@@ -576,6 +612,11 @@ def lhs_values(ctx: Ctx, leaf: list, which=None) -> list:
             acc = F(0)
             for i in range(s):
                 acc = sadd(acc, smul(b[i], ph[i]))
+        elif cd.kind == "cons":
+            # sum_{k=0}^{i-1} alpha_{i,k}   (row i = cd.i + 1)
+            acc = F(0)
+            for k2 in range(cd.i + 1):
+                acc = sadd(acc, leaf[ctx.so_alpha[cd.i][k2]])
         else:
             i = cd.i
             acc = leaf[ctx.cid[i]]
@@ -1281,6 +1322,294 @@ def check_ssp(A_e, b_e, c_e, vtext) -> dict:
 
 
 # ----------------------------------------------------------------------------------------------
+# Shu-Osher form
+# ----------------------------------------------------------------------------------------------
+# Input  {"shu_osher": {"alpha": [[..],..], "beta": [[..],..]}, "property": ...}
+#   row i (i = 1..s) holds alpha_{i,0..i-1} and beta_{i,0..i-1};
+#   u^(0) = u^n,  u^(i) = sum_{k<i} ( alpha_{i,k} u^(k) + dt beta_{i,k} F(u^(k)) ),  u^{n+1} = u^(s).
+# Every entry (exact or printed decimal, including a decimal printed as zero) is a variable of the
+# box B; only the exact string "0" (or any exact rational) is a point.  There is no structural-zero
+# rule in this form.
+#
+# Semantics: P holds iff SOME exact (alpha, beta) in B satisfies
+#     (consistency)  sum_{k<i} alpha_{i,k} = 1   for i = 1..s, and
+#     the Butcher tableau derived below has P.
+# Condition system for order p = [consistency rows 1..s] + [tree conditions on the derived A, b].
+
+
+def so_derive(alpha, beta):
+    """Butcher coefficients of a Shu-Osher scheme, exactly, for entries of any ring-like type
+    (Fraction -> numbers, Interval -> enclosures, Poly -> polynomials in the entries).
+
+    Derivation (recursive substitution of earlier stages).  Claim: for i = 0..s
+        u^(i) = d_i u^n + dt sum_{j<i} G[i][j] F(u^(j)),
+    with  d_0 = 1, G[0][.] = 0 (empty sum), and for i >= 1
+        d_i     = sum_{k<i} alpha_{i,k} d_k,
+        G[i][j] = beta_{i,j} + sum_{k=j+1}^{i-1} alpha_{i,k} G[k][j]        (j < i).
+    Proof by induction: substitute u^(k) = d_k u^n + dt sum_{j<k} G[k][j] F(u^(j)) into
+        u^(i) = sum_{k<i} alpha_{i,k} u^(k) + dt sum_{k<i} beta_{i,k} F(u^(k)):
+      the u^n coefficient is sum_k alpha_{i,k} d_k = d_i; the coefficient of dt F(u^(j)) is beta_{i,j}
+      (from the k = j term) plus alpha_{i,k} G[k][j] from every k with j < k < i (G[k][j] = 0 for k <= j).
+    Under the consistency conditions sum_k alpha_{i,k} = 1 we get d_i = 1 for all i (induction:
+    d_i = sum_k alpha_{i,k} * 1 = 1), so u^(i) = u^n + dt sum_j G[i][j] F(u^(j)): stage u^(i-1) is
+    Butcher stage Y_i (F is evaluated at u^(0..s-1)), hence (Butcher indices 1-based)
+        a_{i,j} = G[i-1][j-1]   (1 <= j < i <= s),      b_j = G[s][j-1]   (j = 1..s),
+    i.e. b = the coefficients of the last stage u^(s) = u^{n+1}.  (c_i = sum_j a_{i,j} is implied and
+    not needed: the elementary weights use A only.)
+    The G[i][j] are polynomials in alpha, beta (linear in beta).
+    alpha, beta: lists of rows, alpha[i-1][k] = alpha_{i,k}.  Returns (A, b) with A[i][j] for j < i
+    (0-based rows of length i, as `lhs_values` expects) and b of length s."""
+    s = len(alpha)
+    G = [[]]                                  # G[0] = [] : u^(0) = u^n has no F terms
+    for i in range(1, s + 1):
+        row = []
+        for j in range(i):
+            # G[i][j] = beta_{i,j} + sum_{k=j+1}^{i-1} alpha_{i,k} G[k][j]
+            acc = beta[i - 1][j]
+            for k in range(j + 1, i):
+                acc = sadd(acc, smul(alpha[i - 1][k], G[k][j]))
+            row.append(acc)
+        G.append(row)
+    # a_{i,j} = G[i-1][j-1]  ->  0-based A[i][j] = G[i][j] for j < i, i = 0..s-1
+    A = [list(G[i]) for i in range(s)]
+    # b_j = G[s][j-1]  ->  0-based b[j] = G[s][j]
+    b = list(G[s])
+    return A, b
+
+
+def poly_str(p, names) -> str:
+    """Readable form of a Poly / number with variable names (certificates only)."""
+    if not isinstance(p, Poly):
+        return fmt(p)
+    if not p.terms:
+        return "0"
+    parts = []
+    for m in sorted(p.terms, key=lambda m: (mono_deg(m), m)):
+        c = p.terms[m]
+        mono = "*".join(names[v] + (f"^{e}" if e > 1 else "") for v, e in m)
+        if not mono:
+            parts.append(fmt(c))
+        elif c == 1:
+            parts.append(mono)
+        else:
+            parts.append(f"({fmt(c)})*{mono}")
+    return " + ".join(parts)
+
+
+def so_symbolic(ctx: Ctx) -> dict:
+    """Derived Butcher coefficients as polynomials in the named Shu-Osher entries (all entries
+    treated as symbols, regardless of their values)."""
+    names = [v.name for v in ctx.vars]
+    leaf = [Poly({((v, 1),): F(1)}) for v in range(len(ctx.vars))]
+    al = [[leaf[v] for v in row] for row in ctx.so_alpha]
+    be = [[leaf[v] for v in row] for row in ctx.so_beta]
+    A, b = so_derive(al, be)
+    out = {}
+    for i in range(ctx.s):
+        for j in range(i):
+            out[f"a[{i+1},{j+1}]"] = poly_str(A[i][j], names)
+    for j in range(ctx.s):
+        out[f"b[{j+1}]"] = poly_str(b[j], names)
+    return out
+
+
+def parse_shu_osher(so):
+    """-> (alpha entries, beta entries) as lists of rows of Entry.  MALFORMED on bad shape."""
+    if not isinstance(so, dict) or "alpha" not in so or "beta" not in so:
+        raise Malformed("shu_osher must be an object with keys 'alpha' and 'beta'")
+    al_raw, be_raw = so["alpha"], so["beta"]
+    if not isinstance(al_raw, list) or not isinstance(be_raw, list) or len(al_raw) == 0:
+        raise Malformed("shu_osher.alpha and shu_osher.beta must be non-empty lists of rows")
+    s = len(al_raw)
+    if len(be_raw) != s:
+        raise Malformed(f"shu_osher: alpha has {s} rows, beta has {len(be_raw)}")
+    al_e, be_e = [], []
+    for i in range(1, s + 1):
+        for nm, raw in (("alpha", al_raw), ("beta", be_raw)):
+            row = raw[i - 1]
+            if not isinstance(row, list) or len(row) != i:
+                raise Malformed(f"shu_osher.{nm} row {i} must have exactly {i} entries "
+                                f"({nm}_{{{i},0..{i-1}}})")
+        al_e.append([parse_entry(al_raw[i - 1][k], f"alpha[{i},{k}]") for k in range(i)])
+        be_e.append([parse_entry(be_raw[i - 1][k], f"beta[{i},{k}]") for k in range(i)])
+    return al_e, be_e
+
+
+def build_so_ctx(al_e, be_e, p: Optional[int]) -> Ctx:
+    """Variables: alpha[i,k] (rows i = 1..s), then beta[i,k]; names use the input indexing
+    (i = 1..s, k = 0..i-1).  Conditions: consistency rows first, then the tree conditions."""
+    s = len(al_e)
+    vars_ = []
+    so_a, so_b = [], []
+    for nm, ents, ids in (("alpha", al_e, so_a), ("beta", be_e, so_b)):
+        for i in range(1, s + 1):
+            row = []
+            for k in range(i):
+                e = ents[i - 1][k]
+                row.append(len(vars_))
+                vars_.append(Var(f"{nm}[{i},{k}]", e.lo, e.hi, e.value))
+            ids.append(row)
+    ctx = Ctx(s, vars_, None, None, None, so_alpha=so_a, so_beta=so_b)
+    for i in range(s):
+        ctx.conds.append(Cond("cons", f"consistency row {i+1}: sum_k alpha[{i+1},k] = 1", F(1), i=i))
+    if p is not None:
+        for t in trees_up_to(p):
+            ctx.conds.append(Cond("tree", f"sum_i b_i Phi_i({tree_str(t)}) = 1/{tree_gamma(t)} "
+                                          f"(A, b derived from alpha, beta)",
+                                  F(1, tree_gamma(t)), tree=t))
+    return ctx
+
+
+# --- refutation by a cover of B on which every piece violates SOME condition -----------------
+# The per-condition refuter (`try_refute`) needs ONE condition whose range over B misses its target.
+# A Shu-Osher box often has wide entries (e.g. "0.75" = [0.745, 0.755]) that let every single
+# condition be met while the system as a whole is infeasible.  `try_refute_cover` therefore
+# subdivides B adaptively into pieces (each split halves one entry: union of halves = parent) and
+# closes a piece as soon as the natural interval extension of ANY condition over that piece excludes
+# the condition's target.  If all pieces close, every point of B violates some condition: REFUTED.
+# Budget: COVER_MAX_BOXES evaluated boxes (deterministic; no timing in decisions).
+
+COVER_MAX_BOXES = 60000
+
+
+def _cover_split_var(ctx: Ctx, box: list, encs: list):
+    """Heuristic choice of the entry to bisect (soundness does not depend on it):
+    score_v = sum_k |df_k/dx_v (midpoint)| * width_v / width(enclosure_k), i.e. the first-order share
+    of entry v in the width of each condition's enclosure; ties / all-zero -> widest entry."""
+    D = [v for v, (lo, hi) in enumerate(box) if lo != hi]
+    if not D:
+        return None
+    x = [(lo + hi) / 2 for (lo, hi) in box]
+    _, J = lin_part(jets(ctx, x, D, 1), len(D))
+    best, best_key = None, None
+    for q, v in enumerate(D):
+        w = box[v][1] - box[v][0]
+        sc = F(0)
+        for k, e in enumerate(encs):
+            ew = e.hi - e.lo
+            if ew > 0 and J[k][q] != 0:
+                sc += abs(J[k][q]) * w / ew
+        key = (sc, w, -v)
+        if best_key is None or key > best_key:
+            best, best_key = v, key
+    return best
+
+
+def try_refute_cover(ctx: Ctx):
+    """-> (pieces, n_boxes, None) with pieces = [(box, k, enclosure_k)] covering B, or
+    (None, n_boxes, reason)."""
+    full = [(x.lo, x.hi) for x in ctx.vars]
+    stack = [full]
+    pieces = []
+    n = 0
+    while stack:
+        box = stack.pop()
+        n += 1
+        if n > COVER_MAX_BOXES:
+            return None, n - 1, f"cover budget of {COVER_MAX_BOXES} boxes exhausted"
+        encs = [to_iv(e) for e in lhs_values(ctx, box_leaves(box))]
+        k = next((k for k, (e, cd) in enumerate(zip(encs, ctx.conds))
+                  if e.hi < cd.target or e.lo > cd.target), None)
+        if k is not None:
+            pieces.append((box, k, encs[k]))
+            continue
+        v = _cover_split_var(ctx, box, encs)
+        if v is None:
+            return None, n, "an exact point of B satisfies every condition"
+        lo, hi = box[v]
+        mid = (lo + hi) / 2
+        stack.append(box[:v] + [(mid, hi)] + box[v + 1:])
+        stack.append(box[:v] + [(lo, mid)] + box[v + 1:])
+    return pieces, n, None
+
+
+def check_so_order(ctx: Ctx, p: int) -> dict:
+    """1. per-condition refutation and the verification ladder of `check_order` (unchanged code,
+          applied to the Shu-Osher condition system);
+       2. if that gives UNKNOWN: refutation by a cover with a per-piece violated condition."""
+    out = check_order(ctx, p)
+    if out["verdict"] != "UNKNOWN":
+        return out
+    pieces, n, why = try_refute_cover(ctx)
+    if pieces is not None:
+        used = sorted({k for _, k, _ in pieces})
+        cert = {"method": "cover of B by sub-boxes, each with one condition whose interval "
+                          "enclosure excludes its required value",
+                "boxes_evaluated": n, "n_pieces": len(pieces),
+                "conditions_used": [ctx.conds[k].name for k in used],
+                "pieces": [{"box": box_json(ctx, bx), "condition": ctx.conds[k].name,
+                            "required": fmt(ctx.conds[k].target), "enclosure": fmt_iv(e.lo, e.hi)}
+                           for bx, k, e in pieces]}
+        return {"verdict": "REFUTED", "property": {"order": p},
+                "reason": f"B covered by {len(pieces)} pieces; on each piece the enclosure of some "
+                          f"condition excludes its required value (conditions used: "
+                          f"{'; '.join(cert['conditions_used'])})",
+                "certificate": cert}
+    out["reason"] += f"; cover refutation failed: {why}"
+    return out
+
+
+def check_so_ssp(al_e, be_e, vtext) -> dict:
+    """All entries exact: check consistency exactly, derive the Butcher tableau, use `check_ssp`.
+    Any decimal entry: UNKNOWN('ssp on box not implemented')."""
+    prop = {"ssp_coefficient": vtext}
+    if not all(e.exact for row in al_e + be_e for e in row):
+        return {"verdict": "UNKNOWN", "property": prop, "reason": "ssp on box not implemented",
+                "certificate": {}}
+    s = len(al_e)
+    al = [[e.lo for e in row] for row in al_e]
+    be = [[e.lo for e in row] for row in be_e]
+    for i in range(s):
+        tot = sum(al[i], F(0))                     # sum_k alpha_{i,k}
+        if tot != 1:
+            return {"verdict": "REFUTED", "property": prop,
+                    "reason": f"consistency condition violated: consistency row {i+1}: "
+                              f"sum_k alpha[{i+1},k] = {fmt(tot)} != 1",
+                    "certificate": {"condition": f"consistency row {i+1}: sum_k alpha[{i+1},k] = 1",
+                                    "value": fmt(tot)}}
+    Ad, bd = so_derive(al, be)
+    A = [[F(Ad[i][j]) if j < i else F(0) for j in range(s)] for i in range(s)]
+    b = [F(x) for x in bd]
+    A_e = [[Entry(fmt(x), x, x, x, True) for x in row] for row in A]
+    b_e = [Entry(fmt(x), x, x, x, True) for x in b]
+    out = check_ssp(A_e, b_e, None, vtext)
+    out["certificate"]["derived_butcher"] = {"A": [[fmt(x) for x in row] for row in A],
+                                             "b": [fmt(x) for x in b]}
+    return out
+
+
+def check_shu_osher(obj, prop) -> dict:
+    """Shu-Osher input (raises Malformed on bad input)."""
+    if "A" in obj or "b" in obj:
+        raise Malformed("give either a Butcher tableau (A, b) or 'shu_osher', not both")
+    al_e, be_e = parse_shu_osher(obj["shu_osher"])
+    if not isinstance(prop, dict) or len(prop) != 1:
+        raise Malformed("property must be {'order': p} or {'ssp_coefficient': v}")
+    if "order" in prop:
+        p = prop["order"]
+        if isinstance(p, str) and re.fullmatch(r"\d+", p):
+            p = int(p)
+        if not isinstance(p, int) or isinstance(p, bool) or not 1 <= p <= 5:
+            raise Malformed("order must be an integer 1..5")
+        ctx = build_so_ctx(al_e, be_e, p)
+        out = check_so_order(ctx, p)
+        out["certificate"]["derived_butcher_symbolic"] = so_symbolic(ctx)
+        if all(v.point for v in ctx.vars):
+            A, b = so_derive([[e.lo for e in r] for r in al_e], [[e.lo for e in r] for r in be_e])
+            out["certificate"]["derived_butcher"] = {
+                "A": [[fmt(A[i][j]) if j < i else "0/1" for j in range(len(b))] for i in range(len(b))],
+                "b": [fmt(x) for x in b]}
+        out["property"] = prop
+        return out
+    if "ssp_coefficient" in prop:
+        parse_entry(prop["ssp_coefficient"], "property.ssp_coefficient")
+        out = check_so_ssp(al_e, be_e, prop["ssp_coefficient"])
+        out["property"] = prop
+        return out
+    raise Malformed("unknown property")
+
+
+# ----------------------------------------------------------------------------------------------
 # Top level
 # ----------------------------------------------------------------------------------------------
 
@@ -1294,6 +1623,8 @@ def check(obj) -> dict:
     try:
         if not isinstance(obj, dict):
             raise Malformed("input must be a JSON object")
+        if "shu_osher" in obj:
+            return check_shu_osher(obj, prop)
         A_raw, b_raw, c_raw = obj.get("A"), obj.get("b"), obj.get("c")
         if not isinstance(b_raw, list) or len(b_raw) == 0:
             raise Malformed("b must be a non-empty list")
@@ -1380,6 +1711,57 @@ def _two_stage_sqrt():
             "b": [dec_string(1 - a, 15), dec_string(a, 15)], "c": None}
 
 
+SO_SSP33 = {"alpha": [["1"], ["3/4", "1/4"], ["1/3", "0", "2/3"]],
+            "beta": [["1"], ["0", "1/4"], ["0", "0", "2/3"]]}
+
+
+def _so_decimal(so, ints_exact: bool):
+    """Shu-Osher entries printed as decimals: non-terminating ones correctly rounded to 12 digits
+    (1/3 -> 0.333333333333, 2/3 -> 0.666666666667), terminating ones with their own digits
+    (3/4 -> 0.75).  Integers: kept as exact "0"/"1" if ints_exact, else "0.0"/"1.0"."""
+    def enc(text):
+        x = F(text)
+        if x.denominator == 1 and ints_exact:
+            return str(x.numerator)
+        d = x.denominator
+        for pr in (2, 5):
+            while d % pr == 0:
+                d //= pr
+        if d != 1:                                   # non-terminating decimal expansion
+            return dec_string(x, 12)
+        k = 1
+        while (x * 10 ** k).denominator != 1:        # fewest digits that represent x exactly
+            k += 1
+        return dec_string(x, k)
+    return ([[enc(t) for t in r] for r in so["alpha"]], [[enc(t) for t in r] for r in so["beta"]])
+
+
+def _typo4(text: str) -> str:
+    """Change the 4th digit after the decimal point (d -> d+1 mod 10)."""
+    i = text.index(".") + 4
+    return text[:i] + str((int(text[i]) + 1) % 10) + text[i + 1:]
+
+
+def _ode_f(u: F) -> F:
+    return u * u + 1        # nonlinear right-hand side for the exact one-step cross-check
+
+
+def _so_step(alpha, beta, u0: F, dt: F) -> F:
+    """One exact step in Shu-Osher form:  u^(i) = sum_k alpha_ik u^(k) + dt beta_ik F(u^(k))."""
+    u = [u0]
+    for i in range(1, len(alpha) + 1):
+        u.append(sum((alpha[i - 1][k] * u[k] + dt * beta[i - 1][k] * _ode_f(u[k]) for k in range(i)), F(0)))
+    return u[-1]
+
+
+def _butcher_step(A, b, u0: F, dt: F) -> F:
+    """One exact explicit RK step:  Y_i = u0 + dt sum_j a_ij F(Y_j),  u1 = u0 + dt sum_i b_i F(Y_i)."""
+    Y = []
+    for i in range(len(b)):
+        Y.append(u0 + dt * sum((A[i][j] * _ode_f(Y[j]) for j in range(i)), F(0)))
+    return u0 + dt * sum((b[i] * _ode_f(Y[i]) for i in range(len(b))), F(0))
+
+
 def selftest() -> int:
     import time
     rows = []
@@ -1434,6 +1816,69 @@ def selftest() -> int:
          lambda o: V(o) and o["certificate"]["method"] == "Poincare-Miranda", "VERIFIED (Miranda)")
     case("RK4 a32=0.5000001, order 4", _with(RK4, {"order": 4}, a32="0.5000001"), R, "REFUTED")
     case("order 6 requested", _with(RK4, {"order": 6}), lambda o: o["verdict"] == "MALFORMED", "MALFORMED")
+
+    # ---------------- Shu-Osher form ----------------
+    # derivation check on SSPRK(3,3): exact numbers, symbolic polynomials, and an independent
+    # exact one-step comparison of both forms on a nonlinear ODE
+    t0 = time.perf_counter()
+    so = SO_SSP33
+    al = [[F(x) for x in r] for r in so["alpha"]]
+    be = [[F(x) for x in r] for r in so["beta"]]
+    Ad, bd = so_derive(al, be)
+    A_full = [[F(Ad[i][j]) if j < i else F(0) for j in range(3)] for i in range(3)]
+    ok_num = (A_full == [[0, 0, 0], [1, 0, 0], [F(1, 4), F(1, 4), 0]] and
+              [F(x) for x in bd] == [F(1, 6), F(1, 6), F(2, 3)])
+    sym = so_symbolic(build_so_ctx(*parse_shu_osher(so), None))
+    ok_sym = (sym["b[1]"] == "beta[3,0] + alpha[3,1]*beta[1,0] + alpha[3,2]*beta[2,0] + "
+                            "alpha[2,1]*alpha[3,2]*beta[1,0]"
+              and sym["b[2]"] == "beta[3,1] + alpha[3,2]*beta[2,1]" and sym["b[3]"] == "beta[3,2]"
+              and sym["a[2,1]"] == "beta[1,0]" and sym["a[3,1]"] == "beta[2,0] + alpha[2,1]*beta[1,0]"
+              and sym["a[3,2]"] == "beta[2,1]")
+    ok_step = _so_step(al, be, F(1, 2), F(1, 3)) == _butcher_step(A_full, bd, F(1, 2), F(1, 3))
+    good = ok_num and ok_sym and ok_step
+    failures += 0 if good else 1
+    rows.append(("SO SSPRK33 -> Butcher derivation", "A,b of SSPRK33", "match" if good else "MISMATCH",
+                 f"{time.perf_counter()-t0:.2f}s", "PASS" if good else "FAIL",
+                 f"numeric {ok_num}, symbolic {ok_sym}, exact step u'=u^2+1 {ok_step}"))
+
+    def so_in(alpha, beta, prop):
+        return {"shu_osher": {"alpha": alpha, "beta": beta}, "property": prop}
+
+    a33, b33 = SO_SSP33["alpha"], SO_SSP33["beta"]
+    case("SO SSPRK33 exact, order 3", so_in(a33, b33, {"order": 3}),
+         lambda o: V(o) and o["certificate"]["derived_butcher"] == {
+             "A": [["0/1", "0/1", "0/1"], ["1/1", "0/1", "0/1"], ["1/4", "1/4", "0/1"]],
+             "b": ["1/6", "1/6", "2/3"]}, "VERIFIED")
+    case("SO SSPRK33 exact, order 4", so_in(a33, b33, {"order": 4}), R, "REFUTED")
+    case("SO SSPRK33 exact, SSP = 1", so_in(a33, b33, {"ssp_coefficient": "1"}),
+         lambda o: V(o) and o["certificate"].get("C_exact") == "1/1", "VERIFIED, C=1/1")
+    case("SO SSPRK22 exact, order 2", so_in([["1"], ["1/2", "1/2"]], [["1"], ["0", "1/2"]], {"order": 2}),
+         V, "VERIFIED")
+    bad_a = [["1"], ["3/4", "1/3"], ["1/3", "0", "2/3"]]
+    case("SO SSPRK33 alpha row 2 = [3/4,1/3], order 3", so_in(bad_a, b33, {"order": 3}),
+         lambda o: R(o) and "consistency row 2" in o["reason"], "REFUTED (consistency row 2)")
+    case("SO SSPRK33 alpha row 2 = [3/4,1/3], SSP", so_in(bad_a, b33, {"ssp_coefficient": "1"}),
+         lambda o: R(o) and "consistency row 2" in o["reason"], "REFUTED (consistency row 2)")
+    da, db = _so_decimal(SO_SSP33, ints_exact=True)
+    case("SO SSPRK33 12-digit decimals, order 3", so_in(da, db, {"order": 3}),
+         lambda o: V(o) and (o["certificate"]["method"] == "Poincare-Miranda"
+                             or "exact rational witness" in o["certificate"]["method"]),
+         "VERIFIED (Miranda/exact pt)")
+    tb = json.loads(json.dumps(db))
+    tb[2][2] = _typo4(tb[2][2])          # beta[3,2]: 0.666666666667 -> 0.666766666667
+    case(f"SO SSPRK33 decimals, beta[3,2]={tb[2][2]}, ord 3", so_in(da, tb, {"order": 3}), R, "REFUTED")
+    case("SO SSPRK33 decimals, SSP", so_in(da, db, {"ssp_coefficient": "1"}),
+         lambda o: o["verdict"] == "UNKNOWN" and o["reason"] == "ssp on box not implemented", "UNKNOWN")
+    # integers also printed as decimals ("1.0" = [0.95, 1.05], "0.0" = [-0.05, 0.05]): the typo box
+    # then provably CONTAINS an exact order-3 scheme (the wide entries absorb the typo) -> VERIFIED.
+    # This is why the typo case above keeps the integer entries exact ("1", "0").
+    wa, wb = _so_decimal(SO_SSP33, ints_exact=False)
+    wtb = json.loads(json.dumps(wb))
+    wtb[2][2] = _typo4(wtb[2][2])
+    case("SO typo box with '1.0'/'0.0' entries, ord 3", so_in(wa, wtb, {"order": 3}),
+         lambda o: V(o) and o["certificate"]["method"] == "Poincare-Miranda", "VERIFIED (Miranda)")
+    case("SO malformed row length", so_in([["1"], ["1"]], [["1"], ["0", "1/2"]], {"order": 2}),
+         lambda o: o["verdict"] == "MALFORMED", "MALFORMED")
 
     w = [max(len(str(r[k])) for r in rows + [("case", "expected", "got", "time", "result", "reason")])
          for k in range(6)]
