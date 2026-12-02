@@ -47,8 +47,16 @@ What the table does not do, on purpose:
   - kinds no row reaches: `converges_to_riemann_solution` and `hyperbolic` (not statements a
     layer-A form distinguishes), `eno_jump_ratio_at_most` (a `stated_formula` inequality; the
     form does not say which), `exact_order_p` and every kind of the variational, conserved,
-    derivation and theory layers (not about schemes for conservation laws), and `conservation_class`
-    (no tag for periodic data, see the gaps).
+    derivation and theory layers (not about schemes for conservation laws), `conservation_class`
+    (no tag for periodic data, see the gaps), and the four kinds of the all-n layer
+    (`positive_under_cfl_all_n`, `local_max_principle_under_cfl_all_n`, `tvd_under_cfl_all_n`,
+    `ssp_preserves_all_n`): no field of layer A says that a property is claimed for every time step n
+    rather than for one step, and no such field is invented here (line of 2026-12-02).
+
+Rows B35 and B36 (line of 2026-12-02) give a class of `incremental_form_scheme` or `viscosity_form_scheme`
+the two incremental-form kinds. B36 takes `property_params.bounds` `stencil` or `global`, as the line
+declares; the kind checks the local (stencil) principle, which gives the global bound, so for a claim
+read as `global` a VERIFIED carries over and a REFUTED (a value outside its stencil's range) need not.
 """
 
 from __future__ import annotations
@@ -62,15 +70,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CLAIMKINDS = ROOT / "physverify" / "claimkinds.py"
 # sha256 of physverify/claimkinds.py when ROWS was last checked against it
-CLAIMKINDS_SHA256 = "1fa4b8ce89d5923326f7d277f426f80cde979fa4140917ce647e3bb68bcc1c9e"
+CLAIMKINDS_SHA256 = "72b9f2f56425078f36fb4e91e3f349dc70bb8903dd3a23d56f2c7664a23ae21a"
 # A pin written before the registry last moved keeps the registry its checker commit carries, recorded here per
 # pin (checker commit -> sha256 of physverify/claimkinds.py there); the runner checks a pin against this record
 # (benchmark/run_later.py, at_pin), and every other pin against CLAIMKINDS_SHA256. Recorded on 2026-12-01 when the
 # hash moved with the rows for v4: dbcf669 is the checker of the pins of the re-read of set 3 and (until a dated
 # pin amendment moves it) of set 4. A row added after a pin names a kind its checker may not have; such a claim
-# gets no verdict there (the runner's "the check gave no verdict for the kind").
+# gets no verdict there (the runner's "the check gave no verdict for the kind"). Recorded on 2026-12-02 when the
+# hash moved with the incremental-form kinds and the all-n layer: 49ecde2 is the checker of the pin of set 4
+# (benchmark/later_readings/V4_PIN.md), which keeps the registry of the line of 2026-12-01.
 CLAIMKINDS_SHA256_AT_PIN = {
     "dbcf669ff824acfeb90a216455cb9177e3748dd7": "4061f09215e06ad36f1b464b83c6c017b879323290c76e41bf5cbc8b26934090",
+    "49ecde2ca192d7496d1b46e32b5c3015eda6ca0b": "1fa4b8ce89d5923326f7d277f426f80cde979fa4140917ce647e3bb68bcc1c9e",
 }
 
 
@@ -132,6 +143,10 @@ ROWS = [
      "godunov_order_barrier", {}),
     ("B34", "class", ("linear_scheme",), "order_of_accuracy",
      {**MONOTONE_LINEAR, "property_params.order": OrderAtLeast(2), **AT_LEAST}, "godunov_order_barrier", {}),
+    # Harten's lemma from the coefficients of the incremental form (line of 2026-12-02); no existential form
+    ("B35", "class", ("incremental_form_scheme", "viscosity_form_scheme"), "tvd", {}, "tvd_incremental_form", {}),
+    ("B36", "class", ("incremental_form_scheme", "viscosity_form_scheme"), "maximum_principle",
+     {"property_params.bounds": ("stencil", "global")}, "max_principle_incremental_form", {}),
     # statements about a cell-average step, a limiter or a reconstruction (class or instance)
     ("B04", "any", ("cell_average_scheme",), "maximum_principle", {}, "cell_average_max_principle", {}),
     ("B05", "any", ("polynomial_limiter",), "order_of_accuracy", AT_LEAST, "limiter_accuracy", {}),

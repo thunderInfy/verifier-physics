@@ -275,3 +275,27 @@ def test_the_printed_table_lists_the_rows_in_force():
                 for rid, scope, fams, prop, _, kind, _ in B.ROWS]
     assert [tuple(x.strip() for x in row) for row in printed] == in_force
     assert B.CLAIMKINDS_SHA256 in text
+
+
+def test_the_incremental_form_rows():
+    """B35 and B36 (line of 2026-12-02): a class of incremental-form or viscosity-form schemes, TVD or with the
+    maximum principle of bounds stencil or global, gets the incremental-form kind; unspecified bounds or an
+    existential claim get none. No row gives an all-n kind (no layer-A field says "every n")."""
+    import copy
+    base = _examples()["mfa_oslo_notes:14"]["claims"][0]
+    for fam in ("incremental_form_scheme", "viscosity_form_scheme"):
+        c = copy.deepcopy(base)
+        c["class_family"] = fam
+        assert B.lookup(c) == {"kind": "tvd_incremental_form", "negated": False, "params": {},
+                               "claimkinds_sha256": B.CLAIMKINDS_SHA256, "rule": "B35"}
+        c["property"] = "maximum_principle"
+        for bounds, want in (("stencil", "max_principle_incremental_form"),
+                             ("global", "max_principle_incremental_form"), ("unspecified", B.CLASS_MISSING)):
+            c["property_params"] = {"bounds": bounds}
+            assert B.lookup(c)["kind"] == want, (fam, bounds)
+        c["quantifier"]["scheme"] = "existential"
+        c["property_params"] = {"bounds": "stencil"}
+        assert B.lookup(c) == {"kind": B.CLASS_MISSING, "why": "existential_scheme",
+                               "claimkinds_sha256": B.CLAIMKINDS_SHA256}
+    all_n_kinds = {k for k, v in KINDS.items() if v["layers"] == ["all_n"]}
+    assert len(all_n_kinds) == 4 and not {row[5] for row in B.ROWS} & all_n_kinds

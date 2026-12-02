@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from physverify import claimkinds, conserved, derivation, obligations, reconstruction, variational
+from physverify import all_n, claimkinds, conserved, derivation, obligations, reconstruction, variational
 from physverify.claimkinds import KINDS, LAYERS
 from physverify.schemes import bench as scheme_bench, claims as scheme_claims
 
@@ -51,7 +51,8 @@ def code_usage() -> dict[str, set[str]]:
     return {"schemes": set(scheme_claims.CLAIMS),
             "variational": set(variational.KINDS) | set(variational.UPDATE_KINDS),
             "conserved": {conserved.KIND}, "derivation": {derivation.KIND},
-            "theory": set(obligations.KINDS), "reconstruction": set(reconstruction.CLAIMS)}
+            "theory": set(obligations.KINDS), "reconstruction": set(reconstruction.CLAIMS),
+            "all_n": set(all_n.ALL_N)}
 
 
 def usage() -> dict[str, set[str]]:
@@ -97,12 +98,14 @@ def test_order_kinds_have_order_params():
 
 
 # how each layer's param keys start (claimkinds docstring, `params`), and the code that reads them
-ROOTS = {"schemes": "claims.", "variational": "claims[].", "theory": "args.", "reconstruction": "claims[]."}
+ROOTS = {"schemes": "claims.", "variational": "claims[].", "theory": "args.", "reconstruction": "claims[].",
+         "all_n": "claims."}
 SOURCES = {"schemes": sorted((ROOT / "physverify/schemes").glob("*.py")),
            "variational": [ROOT / "physverify/variational.py"],
            "theory": [ROOT / "physverify/obligations.py", *sorted((ROOT / "physverify/tools").glob("*.py"))],
            "reconstruction": [ROOT / "physverify/reconstruction.py", ROOT / "physverify/cellaverage.py",
-                              ROOT / "physverify/eno.py", ROOT / "physverify/limiter.py"]}
+                              ROOT / "physverify/eno.py", ROOT / "physverify/limiter.py"],
+           "all_n": [ROOT / "physverify/all_n.py"]}
 
 
 def _params(layer: str):
@@ -233,52 +236,73 @@ def test_write_is_clean_and_idempotent(tmp_path, monkeypatch):
 
 
 # physverify/claimkinds.py at the commit round 2 of the reading-policy measurement was scored at, after the one
-# edit declared in section 10 of benchmark/READING_POLICY_PREREG.md (2026-11-30), and after the seven class kinds
-# declared in the follow-up line of section 11 dated 2026-12-01
+# edit declared in section 10 of benchmark/READING_POLICY_PREREG.md (2026-11-30), after the seven class kinds
+# declared in the follow-up line of section 11 dated 2026-12-01, and after the kinds and the all-n layer declared in
+# the follow-up line dated 2026-12-02
 SHA256_AS_SCORED = "51fc7fd6fe2b332b7f38e18332495628615b912ce3d8faee6c5a3e96ee0a2cf4"
 SHA256_SECTION_10 = "4061f09215e06ad36f1b464b83c6c017b879323290c76e41bf5cbc8b26934090"
-SHA256_AMENDED = "1fa4b8ce89d5923326f7d277f426f80cde979fa4140917ce647e3bb68bcc1c9e"
-SECTION_10_COMMIT = "e88fe9c"          # the commit on main that made the edit of section 10
-ADDED = ("local_max_principle_monotone_class", "tvd_monotone_class_exists", "local_max_principle_monotone_class_exists",
-         "tvd_limiter_class_exists", "ssp_class_preserves_exists", "godunov_order_barrier", "conservation_class")
+SHA256_BEFORE = "1fa4b8ce89d5923326f7d277f426f80cde979fa4140917ce647e3bb68bcc1c9e"     # the line of 2026-12-01
+SHA256_AMENDED = "72b9f2f56425078f36fb4e91e3f349dc70bb8903dd3a23d56f2c7664a23ae21a"
+BEFORE_COMMIT = "e801c0c"          # the last commit on main that edited the registry before the line of 2026-12-02
+ADDED = ("tvd_incremental_form", "max_principle_incremental_form", "positive_under_cfl_all_n",
+         "local_max_principle_under_cfl_all_n", "tvd_under_cfl_all_n", "ssp_preserves_all_n")
+ALL_N_ADDED = ADDED[2:]
+# the lines of the old file the edit changes rather than keeps: the layers tuple gains "all_n", and the docstring's
+# line on `layers` names it
+CHANGED_LINES = ('LAYERS = ("schemes", "variational", "conserved", "derivation", "theory", "reconstruction")',
+                 "  layers      where the name is used: schemes, variational, conserved, derivation, theory, reconstruction")
 
 
 def test_the_amended_registry_adds_the_declared_kinds_and_changes_nothing_else(tmp_path):
-    """What the follow-up line of section 11 dated 2026-12-01 states about its edit of physverify/claimkinds.py,
-    checked against the file as section 10 left it (read from the git history; skips without it): the seven kinds
-    are added; every other kind is the same entry, in the same order; every line of the file outside the added
-    entries is kept; the generated table gains the seven rows and changes no other; the line gives both hashes and
-    every added kind.
+    """What the follow-up line of section 11 dated 2026-12-02 states about its edit of physverify/claimkinds.py,
+    checked against the file the line of 2026-12-01 left (read from the git history; skips without it): the six
+    kinds are added; every other kind is the same entry, in the same order; LAYERS gains `all_n` at its end and
+    nothing else; every line of the old file except CHANGED_LINES is kept; the generated table gains the six rows
+    and changes no other; the line gives both hashes and every added kind.
 
     This test describes ONE amendment. The next declared edit of the registry replaces it by a test of that one."""
     import hashlib
     import importlib.util
     import subprocess
-    got = subprocess.run(["git", "-C", str(ROOT), "show", f"{SECTION_10_COMMIT}:physverify/claimkinds.py"],
+    got = subprocess.run(["git", "-C", str(ROOT), "show", f"{BEFORE_COMMIT}:physverify/claimkinds.py"],
                          capture_output=True)
     if got.returncode:
-        pytest.skip(f"commit {SECTION_10_COMMIT} is not in this clone: the registry before the edit cannot be read")
-    old_path, new_path = tmp_path / "claimkinds_section10.py", ROOT / "physverify" / "claimkinds.py"
+        pytest.skip(f"commit {BEFORE_COMMIT} is not in this clone: the registry before the edit cannot be read")
+    old_path, new_path = tmp_path / "claimkinds_before.py", ROOT / "physverify" / "claimkinds.py"
     old_path.write_bytes(got.stdout)
-    assert hashlib.sha256(old_path.read_bytes()).hexdigest() == SHA256_SECTION_10
+    assert hashlib.sha256(old_path.read_bytes()).hexdigest() == SHA256_BEFORE
     assert hashlib.sha256(new_path.read_bytes()).hexdigest() == SHA256_AMENDED
-    spec = importlib.util.spec_from_file_location("claimkinds_section10", old_path)
+    spec = importlib.util.spec_from_file_location("claimkinds_before", old_path)
     old = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(old)
     assert set(KINDS) - set(old.KINDS) == set(ADDED) and set(old.KINDS) <= set(KINDS)
     assert [k for k in KINDS if k not in ADDED] == list(old.KINDS)
-    assert all(KINDS[k] == old.KINDS[k] for k in old.KINDS) and old.LAYERS == LAYERS
-    # only lines are added: the old file is the new one with the added lines taken out, in order
+    assert all(KINDS[k] == old.KINDS[k] for k in old.KINDS) and LAYERS == (*old.LAYERS, "all_n")
+    assert [k for k in ADDED if KINDS[k]["layers"] == ["all_n"]] == list(ALL_N_ADDED)
+    # only lines are added, except CHANGED_LINES: the old file without them is the new one with lines taken out
     a, b = old_path.read_text().split("\n"), new_path.read_text().split("\n")
+    assert all(x in a for x in CHANGED_LINES) and not any(x in b for x in CHANGED_LINES)
     it = iter(b)
-    assert all(any(x == y for y in it) for x in a)
+    assert all(any(x == y for y in it) for x in a if x not in CHANGED_LINES)
     was, now = old.table().split("\n"), claimkinds.table().split("\n")
     assert [r for r in now if not any(f"| `{k}` |" in r for k in ADDED)] == was and len(now) == len(was) + len(ADDED)
     prereg = (ROOT / "benchmark" / "READING_POLICY_PREREG.md").read_text()
     line = prereg.split("<!-- later-readings-followup:begin -->", 1)[1].split("<!-- later-readings-followup:end -->")[0]
-    line = line.split("\n- 2026-12-01, before any reader of v4 was started", 1)[1]
-    for phrase in (f"`{SHA256_SECTION_10}`", f"`{SHA256_AMENDED}`", *[f"`{k}`" for k in ADDED]):
+    line = line.split("\n- 2026-12-02, after the line on development data above", 1)[1]
+    for phrase in (f"`{SHA256_BEFORE}`", f"`{SHA256_AMENDED}`", *[f"`{k}`" for k in ADDED]):
         assert phrase in line, phrase
+
+
+def test_the_all_n_kinds_are_the_layers_and_lift_registered_scheme_kinds():
+    """Each all-n kind of the registry is one of physverify/all_n.py, over a one-step kind of the schemes layer,
+    and reads that kind's parameters; REFUSED is no verdict word of any layer."""
+    assert set(all_n.ALL_N) == {k for k, v in KINDS.items() if v["layers"] == ["all_n"]}
+    for name, (one, key, _) in all_n.ALL_N.items():
+        assert "schemes" in KINDS[one]["layers"], name
+        assert {lab: keys["all_n"] for lab, keys in KINDS[name]["params"].items()} == \
+            {lab: keys["schemes"] for lab, keys in KINDS[one]["params"].items()}, name
+        assert all(v.startswith(f"claims.{key}") for v in (k["all_n"] for k in KINDS[name]["params"].values()))
+    assert all_n.REFUSED not in ("VERIFIED", "REFUTED")
 
 
 def test_the_registry_as_scored_still_has_its_recorded_hash(scored_tree):

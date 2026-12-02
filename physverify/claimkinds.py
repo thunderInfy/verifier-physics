@@ -10,11 +10,15 @@ reading live here, and every layer checks its names against `KINDS` at import (`
 Fields of an entry:
   gloss       one plain-English line
   quantifier  the quantifier structure in one line
-  layers      where the name is used: schemes, variational, conserved, derivation, theory, reconstruction
+  layers      where the name is used: schemes, variational, conserved, derivation, theory, reconstruction,
+              all_n (physverify/all_n.py: a claim for every time step n, from a one-step kind of the schemes
+              layer by induction; not a name `named_claims` of a scheme spec accepts)
   meaning     the Lean theorem that gives the claim its proven semantics, or None (gloss only)
   params      {label: {layer: key}}: for each parameter of the claim, where each layer reads it.
               schemes: a dotted path from the spec root (`claims.consistent_order`), with a final `?`
                 when the key is optional (the check then uses a default);
+              all_n: the one-step kind's own key under `claims` of the scheme spec (the layer also needs
+                `all_n.step: fixed`, which is no parameter: without it the answer is REFUSED);
               variational, reconstruction: `claims[].p`, a key of the claim's own entry in the spec's
                 `claims` list (a final `?` again marks an optional key);
               theory: `args.law`, `args.evidence`, an argument of the obligation, which the planning
@@ -31,7 +35,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-LAYERS = ("schemes", "variational", "conserved", "derivation", "theory", "reconstruction")
+LAYERS = ("schemes", "variational", "conserved", "derivation", "theory", "reconstruction", "all_n")
 
 KINDS: dict[str, dict] = {
     # discrete schemes (physverify/schemes/claims.py, CLAIMS)
@@ -241,6 +245,49 @@ KINDS: dict[str, dict] = {
                    "nu": {"schemes": "claims.max_principle_incremental_form.nu?"},
                    "conditions": {"schemes": "claims.max_principle_incremental_form.conditions?"},
                    "global": {"schemes": "claims.max_principle_incremental_form.global?"}}},
+    # the all-n layer (physverify/all_n.py, docs/ALL_N_LAYER.md): "P holds for every time step n" from a one-step kind
+    # of the schemes layer and induction. The verdict is the one-step kind's, mapped: VERIFIED -> VERIFIED (citing the
+    # Lean lemma below), REFUTED -> REFUTED (the one-step witness at n = 1), anything else passed through. REFUSED,
+    # when the spec does not make the step map the same at every step, is no verdict and counts as not decided
+    "positive_under_cfl_all_n": {
+        "gloss": "with one nu = a*dt/dx from the claimed range used at every step, non-negative data stay non-negative "
+                 "at every time step (positive_under_cfl, then induction)",
+        "quantifier": "for every nu in the claimed range, fixed for all steps, and every u^0 >= 0: u^n >= 0 for every "
+                      "n >= 0. REFUSED (not decided) unless the spec fixes the step (all_n.step: fixed) and the "
+                      "step map. The Lean lemma is the induction only; the one step is positive_under_cfl's",
+        "layers": ["all_n"], "meaning": "iterate_mem",
+        "params": {"nu_range": {"all_n": "claims.positive_cfl"}}},
+    "local_max_principle_under_cfl_all_n": {
+        "gloss": "with one nu = a*dt/dx from the claimed range used at every step, every value stays between the "
+                 "smallest and largest initial value at every time step (local_max_principle_under_cfl, then induction)",
+        "quantifier": "for every nu in the claimed range, fixed for all steps, every u^0, every n >= 0 and every i: "
+                      "min_j u^0_j <= u^n_i <= max_j u^0_j. REFUTED only by a one-step witness that leaves "
+                      "[min u^0, max u^0]. REFUSED (not decided) unless the spec fixes the step (all_n.step: fixed) "
+                      "and the step map. The Lean lemma is the induction only; the one step is "
+                      "local_max_principle_under_cfl's",
+        "layers": ["all_n"], "meaning": "iterate_mem",
+        "params": {"nu_range": {"all_n": "claims.tvd_cfl"}}},
+    "tvd_under_cfl_all_n": {
+        "gloss": "with one nu = a*dt/dx from the claimed range used at every step, the total variation never exceeds "
+                 "that of the initial data (tvd_under_cfl, then induction)",
+        "quantifier": "for every nu in the claimed range, fixed for all steps, and every periodic u^0: TV(u^n) <= "
+                      "TV(u^0) for every n >= 0. REFUSED (not decided) unless the spec fixes the step "
+                      "(all_n.step: fixed) and the step map. The Lean lemma is the induction only; the one step is "
+                      "tvd_under_cfl's",
+        "layers": ["all_n"], "meaning": "iterate_le",
+        "params": {"nu_range": {"all_n": "claims.tvd_cfl"}}},
+    "ssp_preserves_all_n": {
+        "gloss": "with one nu = a*dt/dx in [0, cfl] used at every step, the Runge-Kutta method keeps the claimed "
+                 "property (positivity, TVD, the global maximum principle) at every time step (ssp_preserves, then "
+                 "induction)",
+        "quantifier": "for every nu in [0, cfl], fixed for all steps, and every u^0: u^n >= 0 (positivity), TV(u^n) "
+                      "<= TV(u^0) (tvd) or min_j u^0_j <= u^n_i <= max_j u^0_j (max_principle) for every n >= 0. "
+                      "REFUSED (not decided) unless the spec fixes the step (all_n.step: fixed) and the step map. "
+                      "Lean: the induction is iterate_mem (positivity, max_principle) or iterate_le (tvd), by the "
+                      "property, so no single theorem is named here; the one step is ssp_preserves's",
+        "layers": ["all_n"], "meaning": None,
+        "params": {"method": {"all_n": "claims.ssp.method"}, "property": {"all_n": "claims.ssp.property"},
+                   "cfl": {"all_n": "claims.ssp.cfl"}}},
     # existential forms of the class kinds (physverify/schemes/class_exists.py). The positive form is "some member
     # of the class has the property". "Some member of the class fails the property" is NOT one of these kinds: it
     # is the universal class kind above, NEGATED.

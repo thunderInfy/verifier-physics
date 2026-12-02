@@ -105,6 +105,10 @@ quantifier, parameters) is [docs/claim-kinds.md](docs/claim-kinds.md); this one 
 | `tvd_limiter_class` | schemes | exact Python | `tvd_limiter_class_meaning` |
 | `tvd_incremental_form` | schemes | exact Python | `tvd_incremental_form_meaning` |
 | `max_principle_incremental_form` | schemes | exact Python | `max_principle_incremental_form_meaning` |
+| `positive_under_cfl_all_n` | all_n | as `positive_under_cfl` (exact Python), then induction (Lean, proved once; not replayed per run) | `iterate_mem` |
+| `local_max_principle_under_cfl_all_n` | all_n | as `local_max_principle_under_cfl` (exact Python), then induction (Lean, proved once; not replayed per run) | `iterate_mem` |
+| `tvd_under_cfl_all_n` | all_n | as `tvd_under_cfl` (exact Python), then induction (Lean, proved once; not replayed per run) | `iterate_le` |
+| `ssp_preserves_all_n` | all_n | as `ssp_preserves` (exact Python), then induction (Lean, proved once; not replayed per run) | none (gloss only) |
 | `tvd_monotone_class_exists` | schemes | exact Python | none (gloss only) |
 | `local_max_principle_monotone_class_exists` | schemes | exact Python | none (gloss only) |
 | `tvd_limiter_class_exists` | schemes | exact Python | none (gloss only) |
@@ -174,7 +178,7 @@ claim verdict (sufficient, necessary, equivalent) is in [docs/schemes.md](docs/s
 | Planners and tools that search for proofs and witnesses | Planners that search for proofs and certificates are not trusted where their output is replayed (linear-programming certificates, Lean proofs, trajectory boxes); the witness of a scheme refutation is replayed on the spec's own expressions before `REFUTED` is printed, except the cases [docs/TRUST.md](docs/TRUST.md#trusted-today-need-not-be) lists (truncation order, the "at every dt/dx" and "for every small nu" parts, the reconstruction files). | `physverify/tools/`, `planner.py`, `schemes/lean_planner.py` |
 | Float64 studies | evidence only | `physverify/schemes/` |
 
-The function-level account is [docs/TRUST.md](docs/TRUST.md): 11,365 of 15,926 code lines (71%) are trusted today.
+The function-level account is [docs/TRUST.md](docs/TRUST.md): 11,404 of 15,969 code lines (71%) are trusted today.
 
 ## What is not verified
 

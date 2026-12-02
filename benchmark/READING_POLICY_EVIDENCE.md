@@ -32,7 +32,7 @@ reasons, and the instance is at most a sub-check.
 ## 2. Layer-B table
 
 The table in force is `ROWS` in `benchmark/reading_layer_b.py`, checked against `physverify/claimkinds.py` at sha256
-`1fa4b8ce89d5923326f7d277f426f80cde979fa4140917ce647e3bb68bcc1c9e`. This copy is for reading;
+`72b9f2f56425078f36fb4e91e3f349dc70bb8903dd3a23d56f2c7664a23ae21a`. This copy is for reading;
 `tests/test_reading_layer_b.py` checks that it lists the same rows. First match wins. Before the rows: a claim with
 `direction` `necessary` or `equivalent` gets no kind. A claim no row matches gets `class_kind_missing` (scope class)
 or `claim-kind-missing` (scope instance). `polarity: negative` returns the kind with `negated: true`; for B34 (a
@@ -49,6 +49,8 @@ with why `existential_scheme`, as before.
 | B32 | class | conservative_scheme | `maximum_principle` | `class_params.points` in {3}; `property_params.bounds` in {stencil} | `local_max_principle_monotone_class` | - |
 | B33 | class | linear_scheme | `order_of_accuracy` | `class_params.problem` in {linear_advection}; `hypotheses` has premise:monotone; `property_params.order` in {1}; `property_params.bound` in {at_most} | `godunov_order_barrier` | - |
 | B34 | class | linear_scheme | `order_of_accuracy` | `class_params.problem` in {linear_advection}; `hypotheses` has premise:monotone; `property_params.order` an integer >= 2, high or arbitrary; `property_params.bound` in {at_least} | `godunov_order_barrier` | - (negation flipped) |
+| B35 | class | incremental_form_scheme, viscosity_form_scheme | `tvd` | - | `tvd_incremental_form` | - |
+| B36 | class | incremental_form_scheme, viscosity_form_scheme | `maximum_principle` | `property_params.bounds` in {stencil, global} | `max_principle_incremental_form` | - |
 | B04 | any | cell_average_scheme | `maximum_principle` | - | `cell_average_max_principle` | - |
 | B05 | any | polynomial_limiter | `order_of_accuracy` | `property_params.bound` in {at_least} | `limiter_accuracy` | - |
 | B06 | any | polynomial_limiter | `maximum_principle` | - | `limiter_bounds` | - |

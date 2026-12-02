@@ -297,6 +297,30 @@
    ],
    "ranges": []
   },
+  "tvd_incremental_form": {
+   "layer": "schemes",
+   "keys": [
+    "claims.tvd_incremental_form.C",
+    "claims.tvd_incremental_form.D",
+    "claims.tvd_incremental_form.Q",
+    "claims.tvd_incremental_form.nu",
+    "claims.tvd_incremental_form.conditions",
+    "claims.tvd_incremental_form.global"
+   ],
+   "ranges": []
+  },
+  "max_principle_incremental_form": {
+   "layer": "schemes",
+   "keys": [
+    "claims.max_principle_incremental_form.C",
+    "claims.max_principle_incremental_form.D",
+    "claims.max_principle_incremental_form.Q",
+    "claims.max_principle_incremental_form.nu",
+    "claims.max_principle_incremental_form.conditions",
+    "claims.max_principle_incremental_form.global"
+   ],
+   "ranges": []
+  },
   "reconstruction_order_p": {
    "layer": "reconstruction",
    "keys": [
@@ -459,6 +483,18 @@
   "claims.local_max_principle_monotone_class.conditions": "list",
   "claims.tvd_monotone_class_exists.conditions": "list",
   "claims.local_max_principle_monotone_class_exists.conditions": "list",
+  "claims.tvd_incremental_form.C": "other",
+  "claims.tvd_incremental_form.D": "other",
+  "claims.tvd_incremental_form.Q": "other",
+  "claims.tvd_incremental_form.nu": "other",
+  "claims.tvd_incremental_form.conditions": "nonempty_list",
+  "claims.tvd_incremental_form.global": "nonempty_list",
+  "claims.max_principle_incremental_form.C": "other",
+  "claims.max_principle_incremental_form.D": "other",
+  "claims.max_principle_incremental_form.Q": "other",
+  "claims.max_principle_incremental_form.nu": "other",
+  "claims.max_principle_incremental_form.conditions": "nonempty_list",
+  "claims.max_principle_incremental_form.global": "nonempty_list",
   "claims.tvd_limiter_class_exists.nu_max": "positive_number",
   "claims.tvd_limiter_class_exists.pieces": "list",
   "claims.tvd_limiter_class_exists.zero_for_nonpositive_r": "other",

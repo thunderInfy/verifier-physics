@@ -3,7 +3,7 @@ table is the registry's, and two sentences whose earlier wording did not match w
 import re
 from pathlib import Path
 
-from physverify import claimkinds, claimkinds_readme as rk
+from physverify import all_n, claimkinds, claimkinds_readme as rk
 from physverify.schemes import claims
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -59,15 +59,18 @@ def test_the_index_lists_every_docs_file():
 
 
 def test_the_front_page_stays_short():
-    assert len((ROOT / "README.md").read_text().splitlines()) <= 261  # was 260; +1 for the all-n row
+    assert len((ROOT / "README.md").read_text().splitlines()) <= 265  # was 260; +1 all-n docs row, +4 generated all-n kind rows
 
 
 def test_short_claim_kinds_table_is_generated():
     assert rk.README == ROOT / "README.md"
     assert rk.readme_block(rk.README.read_text()) == rk.table(), \
         "README claim-kinds table drifted: run uv run python -m physverify.claimkinds_readme --write"
-    outside_schemes = [name for name in claimkinds.KINDS if name not in claims.CLAIMS]
+    outside_schemes = [name for name in claimkinds.KINDS if name not in claims.CLAIMS and name not in all_n.ALL_N]
     assert sorted(rk.DECIDED_BY) == sorted(outside_schemes)
+    # an all-n kind is decided as its one-step kind, then by the induction (physverify/all_n.py)
+    for name, (one, *_) in all_n.ALL_N.items():
+        assert rk.decided_by(name).startswith(f"as `{one}` ({rk.decided_by(one)}), then induction"), name
     rows = rk.table().splitlines()[2:]
     assert len(rows) == len(claimkinds.KINDS)
     assert sum("none (gloss only)" in r for r in rows) == sum(not k["meaning"] for k in claimkinds.KINDS.values())

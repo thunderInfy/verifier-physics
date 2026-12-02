@@ -82,9 +82,11 @@ else, or anything the spec leaves unsaid, is refused with the reason."
      "claims": {"positive_cfl": ["0", "1"]},
      "all_n": {"claims": ["positive_under_cfl_all_n"], "step": "fixed"}}
 
-`python -m physverify.all_n spec.json` prints the verdicts. The layer is not a claim kind of the registry
-(`physverify/claimkinds.py`): adding kinds there needs a dated amendment of the reading-policy prereg, which is
-a separate step. `named_claims` and `schemes.check` are unchanged.
+`python -m physverify.all_n spec.json` prints the verdicts. Since the dated line of 2026-12-02 in
+`benchmark/READING_POLICY_PREREG.md` the registry (`physverify/claimkinds.py`) has the four names of `ALL_N`, in
+their own layer `all_n` (they are not names `named_claims` accepts). No layer-B row maps a reading to them: layer A
+has no field that says a property is claimed for every n. REFUSED is no verdict and counts as not decided.
+`named_claims` and `schemes.check` are unchanged.
 
 ## What it gives up
 

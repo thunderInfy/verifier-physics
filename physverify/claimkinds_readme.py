@@ -26,6 +26,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+from .all_n import ALL_N
 from .claimkinds import KINDS
 from .schemes import claims
 
@@ -55,6 +56,9 @@ def decided_by(name: str) -> str:
         kinds = {claims.GUARANTEE[check] for check, *_ in claims.CLAIMS[name][1]}
         words = [w for g, w in ((claims.EXACT, EXACT), (claims.EMPIRICAL, STUDY)) if g in kinds]
         return " or ".join(words) + (" only" if words == [STUDY] else "")
+    if name in ALL_N:    # the all-n layer: the one-step kind's verdict, lifted by an induction proved once in Lean
+        one = ALL_N[name][0]
+        return f"as `{one}` ({decided_by(one)}), then induction ({LEAN}, proved once; not replayed per run)"
     return DECIDED_BY[name]
 
 
