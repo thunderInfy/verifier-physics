@@ -848,8 +848,12 @@ def test_funnel_agrees_with_the_text():
     # (the restructure moved the definition and this subsection to app:pilot)
     assert "For these \\rn{nd.heldout} fields the result as printed is not determined (Appendix~\\ref{app:pilot})." in _pilot()
     fig = (PAPER / "funnel_figure.tex").read_text()
-    for head in ("sentences", "stated", "with a", "reading", "decided on a", "special case", "of these,", "matching", "decided", "as printed", "wrong"):
+    for head in ("sentences", "stated", "with a", "reading", "decided on a", "special case", "of these,", "\\V", "decided", "as printed", "{\\R}"):
         assert head in fig, head
+    # amendment (e) of 2026-12-02: the column on a special case is split by verdict, never into matching and wrong
+    assert "matching" not in fig and "{wrong}" not in fig
+    for row in (held_clean, held_all, v2, v3, dev):
+        assert row[8]["VERIFIED fields"] + row[8]["REFUTED fields"] == row[4], row
     assert "fields decided}" not in fig                       # the old column that counted two things
 
 
@@ -1513,9 +1517,11 @@ def test_related_fault_is_described_as_the_checker_answers_now():
 
     # the three clauses elsewhere agree with the paragraph: fixed by a rule that is tested, not proven; nothing open
     # of faults 1 to 3 (pass 8b: fault 6 is not fixed, and the clause and the conclusions say so in those words)
-    assert "Known: faults 1 to 3 below, each now \\U{} (tested, not proven), and fault 6, not fixed." in body
+    assert ("Known: faults 1 to 3 below, each now \\U{} (tested, not proven), fault 6, not fixed, and fault 7, latent "
+            "and fixed.") in body
     assert "the verdict now prints the assumption" not in tex and "now prints the line" not in tex
-    assert "three fixed, one closed by a deny-list for the forms we tried, one padded and not proven, one not fixed." in body
+    assert ("four fixed (one of them latent), one closed by a deny-list for the forms we tried, one padded and not "
+            "proven, one not fixed.") in body
     assert "a related fault is open" not in tex and "(open)" not in tex and "Still open" not in tex
 
 
@@ -1974,16 +1980,17 @@ def test_units_table_is_the_frozen_record():
                                     "the named claims", "the verdicts on the named claims", "the verdict of each reading",
                                     "the score of each field", "the sentence as printed", "in Figure~\\ref{fig:funnel}"]
     count = lambda k: rows[k][2].split(" \\\\")[0]
-    assert [count(k) for k in range(9)] == ["1", "3", "2", "2", "4", "4", "2", "1 decided, 1 match", "not determined"]
+    assert [count(k) for k in range(9)] == ["1", "3", "2", "2", "4", "4", "2", "1 \\R{}, unscored", "not determined"]
     assert "expected FALSE" in rows[2][1] and "expected UNSURE, which is not scored" in rows[2][1]
     assert "contaminated" in rows[0][1] and "$r = 3$" in rows[3][1] and "special case" in rows[3][1]
     assert rows[5][1] == "reading 1: \\V{}, \\V{}. Reading 2: \\V{} at critical order 1, \\R{} at critical order 2"
-    assert "reading 1 \\V{}, reading 2 \\R{}" in rows[6][1] and "\\R{} against FALSE, a match" in rows[7][1]
+    assert "reading 1 \\V{}, reading 2 \\R{}" in rows[6][1]
+    assert "\\R{} on a special case, not scored against FALSE since amendment (e) (scored before it as a match)" in rows[7][1]
     # pass 6: the rule's default (UNKNOWN for both readings, so no field) is not printed as a count of zero
     assert rows[8][1].startswith("not determined. Neither reading records whether the sentence says ``every $r$''.")
     assert "If it does, the \\R{} of reading 2 refutes it alone, which would match FALSE" in rows[8][1]
     assert "the narrowing rule returns \\U{} by default, and we have not marked it" in rows[8][1]
-    assert ("2 fields with a reading, 1 field decided on a special case, 1 of them matching, and as printed not "
+    assert ("2 fields with a reading, 1 field decided on a special case (\\R{}), and as printed not "
             "determined (n.d.)") in rows[9][1]
     # the held-out row of the funnel with all sources counts this sentence; the clean row does not
     held_clean, held_all, *_ = pn._funnel_rows()
@@ -2394,10 +2401,11 @@ def test_pass5_overclaims_definitions_and_one_unit_per_count():
     assert certs[:certs.index("\\paragraph{The Lean replay.}")].count("\\paragraph{") == 4
     # one unit per count
     for said in ("Of the \\rn{dev.readings} readings, \\rn{dev.decided} get a decisive verdict",
-                 "decided on a special case, of which \\rn{dev.fields.match} match the expected value and \\rn{dev.wrong} "
-                 "are wrong",
-                 "\\rn{heldout.all.match} of these fields match and \\rn{heldout.all.wrong} are wrong",
-                 "\\rn{v2.clean.match} of the decided fields match the value expected for the sentence",
+                 # amendment (e): by verdict, not scored; the frozen score kept as history
+                 "decided on a special case: \\rn{su.dev.verified} \\V{} and \\rn{su.dev.refuted} \\R, not scored since "
+                 "amendment (e) (scored before it as \\rn{dev.fields.match} matches and \\rn{dev.wrong} wrong)",
+                 "\\rn{heldout.all.match} matches and \\rn{heldout.all.wrong} wrong",
+                 "\\rn{v2.clean.match} matches and \\rn{v2.clean.wrong} wrong",
                  "\\rn{v3.instance.decidedreadings} reading, not two, is decided on a special case"):
         assert said in _pilot(), said
     # (pass 6: with the two stated readings, in the appendix)
@@ -2530,7 +2538,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     assert len(table) == len(pn.FAULT_ROWS) == int(t["rows"]) == 35
     assert all(l.split("|")[2].strip().startswith(start) and l.split("|")[1].strip() == date
                for l, (date, start, _) in zip(table, pn.FAULT_ROWS))
-    assert (t["told: scheme checks"], t["told: Lean path"], t["told: another tool"]) == ("3", "1", "1")
+    assert (t["told: scheme checks"], t["told: Lean path"], t["told: another tool"]) == ("4", "1", "1")
     # three rows of 2026-11-30 (positive_cfl with lo > hi, not fixed; an empty list of hypotheses, fixed; the family
     # of claims over an empty set that the two belong to, not fixed) are wrong VERIFIEDs of the checking itself
     # with one cause: one fault of the paper's list, the sixth, in three rows
@@ -2538,7 +2546,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
         "The scheme checker does not refuse `claims.positive_cfl`",
         "The cell-average checker took `reconstruction.hypotheses`",
         "The empty-set family"] and t["told: empty set"] == "3" and pn.ONE_FAULT == ("told: empty set",)
-    assert (t["told"], t["told rows"]) == ("6", "8") and 3 + 1 + 1 + 1 == 6 and 3 + 1 + 1 + 3 == 8
+    assert (t["told"], t["told rows"]) == ("7", "9") and 4 + 1 + 1 + 1 == 7 and 4 + 1 + 1 + 3 == 9
     assert "not told yet" not in t and not [c for *_, c in pn.FAULT_ROWS if c == "not told yet"]
     # the row of 2026-11-30 on the convexity that `selects_entropy_solution_semidiscrete` assumes and does not
     # check is a fault of an assumption line (the verdict lists the assumption; no verdict of the paper has a
@@ -2562,18 +2570,19 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     assert [start for _, start, c in pn.FAULT_ROWS if c == "test harness"] == [
         "Our test harness, not the checker", "Our scorer, not the checker", "Our scorer, not the checker",
         "Soundness end to end, not of one check"] and t["test harness"] == "4"
-    # the row of 2026-12-02 on a binary float for a printed decimal is a fault of the exact scheme checks that the
-    # trust section does not number (yet): its own class, so neither faults.told nor its prose moves. Whether the
-    # paper tells it as a fault of the checking itself is the paper owner's decision
-    assert [start for _, start, c in pn.FAULT_ROWS if c == "not yet told: scheme checks"] == [
-        "A checker fault, a binary float for a printed decimal"] and t["not yet told: scheme checks"] == "1"
+    # the row of 2026-12-02 on a binary float for a printed decimal is a fault of the exact scheme checks, latent (no
+    # recorded verdict went through it): fault 7 of the trust section, the fourth row of class "told: scheme checks"
+    assert [start for _, start, c in pn.FAULT_ROWS if c == "told: scheme checks"][-1] == (
+        "A checker fault, a binary float for a printed decimal") and "not yet told: scheme checks" not in t
+    assert (t["pinned specs read"], t["pinned specs with a JSON float"]) == ("27", "0")
+    assert "\\emph{Fault 7, latent (2026-12-02): a binary float for a printed decimal.}" in _body()
     harness = next(l for l in table if "Our test harness, not the checker" in l)
     for said in ("9 of those 20", "Example `g465`", "PREREG_FULL.md` (line 114)", "recorded, not fixed"):
         assert said in harness, said
     assert [start for _, start, c in pn.FAULT_ROWS if c == "lost refutation"] == [
         "A lost refutation: `checks.positivity`", "A lost refutation, of the same cause as the row above",
         "A lost refutation, of the same cause: `linear.negative_coefficient`"] and t["lost refutation"] == "3"
-    assert 8 + 3 + 14 + 2 + 3 + 4 + 1 == 35                                          # the classes sum to the rows
+    assert 9 + 3 + 14 + 2 + 3 + 4 == 35                                              # the classes sum to the rows
     assert "And \\rn{faults.harness} rows are faults of our own test and scoring code, not of the checker" in " ".join(
         _tex_sources()["main.tex"].split())
     family = next(l for l in table if "The empty-set family" in l)
@@ -2597,8 +2606,8 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     body = _body()
     appendix = tex[tex.index("\\appendix"):]
     for said in ("we know of \\rn{faults.told} faults in the checking itself",                       # abstract, introduction
-                 "with the \\rn{faults.told} faults we know of in the checking itself: three fixed, one closed by a "
-                 "deny-list for the forms we tried, one padded and not proven, one not fixed.",
+                 "with the \\rn{faults.told} faults we know of in the checking itself: four fixed (one of them "
+                 "latent), one closed by a deny-list for the forms we tried, one padded and not proven, one not fixed.",
                  "\\paragraph{The faults we know of in the checking itself.} There are \\rn{faults.told}, "
                  "among the \\rn{faults.rows} rows of \\code{docs/FAULTS.md}",
                  "We know of no verdict reported in this paper that any of them changes; the verdicts of the blind "
@@ -2635,7 +2644,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     for said in ("\\paragraph{The rows of \\code{docs/FAULTS.md}.}", "By our reading of the other rows, \\rn{faults.otherpart} "
                  "are wrong verdicts or a wrong headline of other parts of the verifier",
                  "The \\rn{faults.told} faults numbered in Section~\\ref{sec:trust} are \\rn{faults.told.rows} rows: "
-                 "\\rn{faults.told.scheme} on the exact scheme checks (faults 1 to 3), one on the Lean path, one on the "
+                 "\\rn{faults.told.scheme} on the exact scheme checks (faults 1 to 3 and 7), one on the Lean path, one on the "
                  "trajectory tool, and \\rn{faults.told.emptyset} that we count as one fault, fault 6, because they "
                  "have one cause",
                  "\\rn{faults.noverdict} are rows on which the checker gives no verdict at all (no answer within the "
@@ -2995,9 +3004,10 @@ def test_pass6_the_third_outside_read():
     # outside set 3: primary and secondary scoring, and which number is which
     v3 = " ".join(_section("sec:v3").split())
     for said in ("The \\emph{primary scoring} is of the sentence as printed, under the narrowing rule "
-                 "(Table~\\ref{tab:vthree}); the \\emph{secondary scoring} takes each reading's verdict on its own "
-                 "special case, as the first score of outside set 2 did (Figure~\\ref{fig:funnel}).",
-                 "Hence, in the secondary scoring, \\rn{v3.instance.decidedreadings} reading, not two, is decided on a "
+                 "(Table~\\ref{tab:vthree}); the \\emph{secondary scoring} took each reading's verdict on its own "
+                 "special case, as the first score of outside set 2 did (Figure~\\ref{fig:funnel}). Since amendment (e) "
+                 "that secondary row is not scored",
+                 "Hence, in the secondary row, \\rn{v3.instance.decidedreadings} reading, not two, is decided on a "
                  "special case", "These are the \\rn{blind.special.vthree} fields of the figure's row; in the primary "
                  "scoring that reading is \\NR, which is why Table~\\ref{tab:vthree} has \\rn{v3.row.new.decided} fields "
                  "decided."):
@@ -3188,7 +3198,7 @@ def test_the_fault_of_the_empty_set_is_counted_from_the_sweep():
     tex = " ".join(_tex_sources()["main.tex"].split())
     appendix = tex[tex.index("\\appendix"):]
     a = body.index("\\emph{Fault 6, not fixed (2026-11-30): a claim about an empty set was verified.}")
-    entry = body[a:body.index("\\paragraph{Scope.}")]
+    entry = body[a:body.index("\\emph{Fault 7, latent (2026-12-02)")]          # fault 7 follows it
     assert body.index("\\emph{Fault 5}") < a
     for said in ("A spec can leave empty the set a claim speaks of (a CFL range $[1, 0]$, a negative bound, no "
                  "hypotheses); the claim is then vacuously true, and the checker asked for no member: upwind with "
@@ -3247,7 +3257,7 @@ def test_the_fault_of_the_empty_set_is_counted_from_the_sweep():
     for said in ("faults we know of in the checking itself, one not fixed (Section~\\ref{sec:trust})",
                  "one padded and not proven, one not fixed.",
                  "and a claim verified over an empty set (fixed: the \\rn{emptyset.wrong.main} such verdicts",
-                 "(tested, not proven), and fault 6, not fixed."):
+                 "(tested, not proven), fault 6, not fixed, and fault 7, latent and fixed."):
         assert said in body, said
 
 
@@ -3303,9 +3313,9 @@ def test_the_funnel_can_be_followed_from_column_to_column():
                              "funnel.held.undecided", "funnel.held.undecided.clean", "funnel.held.undecided.dirty")] == \
         ["14", "13", "39", "6", "2", "7", "6", "1"]
     design, devsec, heldsec = (" ".join(_section(s).split()) for s in ("sec:outside", "sec:dev", "sec:heldout"))
-    for said in ("The column ``decided on a special case'' of Figure~\\ref{fig:funnel} counts, as the scorers do, the scored "
-                 "fields (expected TRUE or FALSE) that have a reading with a decisive verdict; a field expected UNSURE "
-                 "never counts.",
+    for said in ("The column ``decided on a special case'' of Figure~\\ref{fig:funnel} counts, as the scorers do, the fields "
+                 "expected TRUE or FALSE that have a reading with a decisive verdict; a field expected UNSURE never "
+                 "counts. Since amendment (e) (Section~\\ref{sec:devrerun}) that column is not scored",
                  "In the clean held-out row and in outside set 3 every reading covers both fields, so the fields with a "
                  "reading are twice the stated sentences."):
         assert said in design, said
@@ -3682,7 +3692,9 @@ def test_the_conclusion_says_what_was_added_after_set_four():
     out = " ".join(_section("sec:outlook").split())
     assert ("After set 4 we added, from development data (sets 3 and 4), claim kinds and a layer for claims about "
             "every time step $n$; the reading format cannot reach the layer yet, and it is not in the next set's "
-            "scope. The next set's size follows a rule fixed in advance, from a rerun on development data.") in out
+            "scope. By the rule fixed in advance, the rerun on development data stops the next set as a confirmatory "
+            "run (Section~\\ref{sec:devrerun}).") in out
+    assert "What the rerun means for our direction is a plan, not a result." in out
     assert "p_dev" not in out and "p\\_dev" not in out
 
 

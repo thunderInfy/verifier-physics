@@ -713,8 +713,8 @@ L).}\label{tab:vfour}
 \toprule
  & primary reader & second reader \\ \midrule
 fields decided as printed, of \rv{v4.fields} & \rn{v4.r1.printed} & \rn{v4.r2.printed} \\
-fields decided on a special case (match, wrong) & \rn{v4.r1.special} (\rn{v4.r1.special.match}, \rn{v4.r1.special.wrong})
-  & \rn{v4.r2.special} (\rn{v4.r2.special.match}, \rn{v4.r2.special.wrong}) \\
+fields decided on a special case, not scored (\V, \R) & \rn{v4.r1.special} (\rn{v4.r1.special.verified}, \rn{v4.r1.special.refuted})
+  & \rn{v4.r2.special} (\rn{v4.r2.special.verified}, \rn{v4.r2.special.refuted}) \\
 claims; with a kind; without & \rn{v4.r1.claims}; \rn{v4.r1.kinded}; \rn{v4.r1.untyped}
   & \rn{v4.r2.claims}; \rn{v4.r2.kinded}; \rn{v4.r2.untyped} \\
 K (count) & \rn{v4.r1.K} (\rn{v4.r1.K.n}) & \rn{v4.r2.K} (\rn{v4.r2.K.n}) \\
@@ -725,12 +725,19 @@ L & \rn{v4.r1.L} & \rn{v4.r2.L} \\
 \end{tabularx}
 \end{table}
 
-\paragraph{On a special case.} All Python-only, no Lean label. The primary reader's wrong field: the spec states
+\paragraph{On a special case.} All Python-only, no Lean label. Each of these verdicts is about a statement narrower
+than its sentence, so since amendment (e) (Section~\ref{sec:devrerun}) it is not scored against the sentence's
+expected value: the table counts the fields by verdict, and each verdict is printed with its narrowing
+(\code{RESULTS\_special\_unscored.md}). The recorded page scored the column before (e): the primary reader
+\rn{v4.r1.special.match} matches and \rn{v4.r1.special.wrong} wrong field, the second \rn{v4.r2.special.match} and
+\rn{v4.r2.special.wrong}; it keeps those numbers. The primary reader's field that was counted wrong is the
+verdict ``\rn{label.vfour.chandra}'': the spec states
 that an SSP coefficient equals \rn{v4.round.printed}, as the source prints; the checker encloses it exactly ($C$ is
 about \rn{v4.round.C}) and refutes the equality. The difference, about \rn{v4.round.diff}, is within half a unit
 of the last printed digit, so the preregistered rule labels the row printed rounding; the \R{}
 is kept as recorded. An exact checker refuted a true statement read too literally: a misformalization of precision, not a
-checker fault or an error of the source. The second reader's two wrong fields are one claim: its class spec admits
+checker fault or an error of the source. The second reader's two fields counted wrong are one claim, printed now as
+``\rn{label.vfour.spiteri}'': its class spec admits
 negative coefficients but drops the sentence's second operator $\tilde L$; the writer marked the data slot
 incomparable, so nothing passes to the sentence. The relation slots stopped a misformalization. The class claim's
 verdict is \R, with an exhibited counterexample checked independently; the counterexample uses a negative coefficient on
@@ -746,6 +753,62 @@ soundness.\repro{tests/test_paper_numbers.py::test_v4_special_cases_and_printed_
 \paragraph{Outside set 3, re-read.} Two fresh readers re-read it under the frozen policy, which is secondary since
 its sentences had been seen: our lookup gave none of their \rn{v3b.claims} claims a kind, so nothing was
 scored (Appendix~\ref{app:v4}).
+
+\subsection{The development rerun: every check right, the answer wrong}\label{sec:devrerun}
+
+\paragraph{What was run.} After set 4 we added claim kinds and a layer, chosen from development data, and ran the
+later readings of sets 3 and 4 again at a development pin, through two pipelines: each reader's readings with
+its own blind spec writer. That is \rn{devrerun.fields} fields, \rn{devrerun.fields.three} in set 3 and
+\rn{devrerun.fields.four} in set 4. All of it is development, not a result: the new kinds were chosen with set
+4's sentences in view.
+
+\paragraph{What came out (measured).} \rn{devrerun.decided} fields were decided as printed, each by one pipeline
+only: both fields of three sentences. In \rn{devrerun.wrong} the verdict contradicts the expected value. The
+remaining \rn{devrerun.unsure} has expected value UNSURE, and the preregistered printed-rounding rule makes it
+wrong too. \rn{devrerun.vonfalse} are \V{} on a sentence whose
+expected value is FALSE (\code{RESULTS\_dev.md}).\repro{paper_numbers.py::amendments}
+
+\paragraph{Every check was right (measured); the causes (a judgement).} Each verdict is correct for the statement
+its check states. We reran all six in exact arithmetic (\code{docs/dev-rerun-wrong-fields.md}), so the error sits
+upstream of the check. One automated session sorted the six by cause after testing rival explanations (a checker
+fault, a wrong expected value, a misreading). Its three causes are a judgement, not arithmetic. \emph{Spec}: a
+spec writer marked a statement as the sentence's own when it was narrower. Godunov's barrier is checked for
+non-integer CFL numbers only, and the sentence's counterexample is at $\nu = 1$. \emph{Routing}: a row of our
+lookup sent a theorem with a second, downwind operator to a kind that has one operator. \emph{Labelling gap}: a
+coefficient printed to three digits was stated as an exact equality, and nothing labelled it a printed rounding.
+
+\paragraph{Five amendments (the team's rules, written after the data).} Each makes the system answer less
+(\code{benchmark/READING\_POLICY\_PREREG.md}, section 11):
+(a) a kind whose statement leaves out part of its class records what it leaves out, and a spec that does not
+state the narrower range is refused;
+(b) an equality with a printed decimal is compared with the interval of half a unit in its last digit, and a
+value inside is labelled printed rounding and is not decided;
+(c) the row for SSP class claims no longer routes a sentence that names a second operator;
+(d) a field is decided only if both pipelines decide it with the same verdict;
+(e) a verdict on a narrowed statement is never scored against the expected value of the whole sentence.
+
+\paragraph{The result (measured, the frozen verdicts scored again).} Under (a)--(d) \rn{devrerun.amended.decided}
+of the \rn{devrerun.fields} fields are decided, and each pipeline on its own decides none: \rn{devrerun.amended.readings} of the
+\rn{devrerun.readings} field verdicts of the two pipelines (\code{RESULTS\_dev\_amended.md}). Rule (d) did
+not bind: (a)--(c) had already removed the six.
+
+\paragraph{The price.} After these fixes the pipeline decides nothing on these sentences: zero wrong because zero
+answered. The amendments were chosen after seeing these data, so the zero is no evidence that they work on new
+sentences; it shows only that these six errors no longer get through.
+
+\paragraph{What (d) costs (measured on recorded verdicts).} We applied (d) to the verdicts that earlier runs
+recorded, before the other fixes, wherever both pipelines existed. It removes \rn{drule.right} right fields and
+\rn{drule.wrong} wrong ones (\code{d-rule-cost.md}). Leave out the rows on a special case, which (e) no longer
+scores, and it removes \rn{drule.plain.right} right and \rn{drule.plain.wrong} wrong. All of those come from one
+run, the subset of outside set 2, where the two pipelines shared a translation step.
+
+\paragraph{What (d) cannot see.} It compares two pipelines, so it misses any error they share: a kind's statement,
+the routing table, the carry rule, the checker, the brief both writers follow. Set 3 has the case. Both pipelines
+narrowed Godunov's sentence in the same way and both verified the narrowed statement, which is now printed as
+``\rn{label.shu}''; the sentence's expected value is FALSE. On the special case the two agree, so (d) would keep
+the field. Amendment (e) removes it by rule, since a verdict on the narrowed statement says nothing about the
+sentence (\code{RESULTS\_special\_unscored.md}).
+
 \subsection{Where we were wrong}\label{sec:corrected}
 
 Appendix~\ref{app:corrected} lists the places where the checker, or a rule we adopted because of it, showed
@@ -814,7 +877,7 @@ Exact scheme checks (``exact'' means exact arithmetic, not checked code) & yes (
   \code{physverify/\allowbreak schemes/}: \code{checks.py}, \code{linear.py}, \code{systems.py}, \code{limiters.py} and the other
   exact checks & \rn{trust.size.percent}\% of the package (\rn{trust.size.trusted} of \rn{trust.size.lines} lines)
   is trusted by the count in \code{docs/TRUST.md}. Mutation run: of \rn{mutation.run} sampled faults the tests
-  caught \rn{mutation.killed} and missed \rn{mutation.survived}. Known: faults 1 to 3 below, each now \U{} (tested, not proven), and fault 6, not fixed. \\ \addlinespace
+  caught \rn{mutation.killed} and missed \rn{mutation.survived}. Known: faults 1 to 3 below, each now \U{} (tested, not proven), fault 6, not fixed, and fault 7, latent and fixed. \\ \addlinespace
 Relation table (which check bears on which claim) and the judge of scheme claims & yes (tested, not proven) & \code{physverify/\allowbreak schemes/\allowbreak claims.py} &
   The mutation run put \rn{judge.mutants.table} of its faults into the table and \rn{judge.mutants} into the judge;
   the tests caught \rn{judge.mutants.table.caught} and \rn{judge.mutants.caught}. In the sabotage experiment an
@@ -898,6 +961,29 @@ and the scorer of the later readings refuses all \rn{emptyset.refused.wrong}. No
 \rn{emptyset.scan.files} committed JSON files we scanned has such an input; outside set 3 and the fourth set
 were not. The sweep covers our key file's keys only: tested, not proven (Appendix~\ref{app:trust}).
 
+\emph{Fault 7, latent (2026-12-02): a binary float for a printed decimal.} The scheme checks read a spec's
+numbers exactly when they were written as a string or an integer, but a JSON number with a fraction part (the
+printed value \rn{v4.round.printed} of set 4, written without quotes) became the binary float next to it. So an equality against such a number was \R{}
+even when the exact value equals the printed decimal. The fault was latent: every value the recorded runs passed
+was a JSON string and was read exactly. A test asserts this over the \rn{faults.float.specs} specs of the pinned
+runs, of which \rn{faults.float.found} has such a number, so no recorded verdict went through
+it.\repro{tests/test_exact_decimals.py::test_no_pinned_spec_has_a_json_float} Our own automated session found it
+while it implemented amendment (b). It is fixed: every JSON number of a spec is now read through its
+decimal text.\repro{tests/test_exact_decimals.py::test_the_fault_a_json_decimal_was_a_binary_float}
+
+\paragraph{Our copy of SSPRK(5,4).} Our stored table of this method differs from the printed one in one entry, by
+$10^{-15}$, so that a row of its coefficients sums to exactly $1$: our exact consistency check refuses a row that
+sums to $1 + 10^{-15}$. No recorded verdict or printed number depends on that edit
+(\code{benchmark/ssp54\_dependents.md}). Read with the box semantics of the order kernel
+(\code{physverify/rk\_box.py}), where each printed entry means the interval of half a unit in its last digit
+and each row sum is one more condition on that box, the edit is not needed. A development finding of that
+kernel, not a result (\code{benchmark/ssp54\_source\_check.md}): the 15-digit table printed in two secondary
+sources (2005, 2009; we did not see the 2002 original) differs from the optimal method by up to about 20
+half-ulps (measured), and our kernel cannot certify any exact order-4 method inside its printed box (\U; the
+linearized shift is 1.35 half-widths; not proven). A correct 15-digit rounding of the same method is \V{} by both
+of our independent checkers. At about $10^{-14}$ this has no effect on any double-precision computation; it is a
+statement about what the printed digits certify, not about the method.
+
 \paragraph{Scope.} One space dimension. Scalar conservation laws, plus $2\times2$ systems for hyperbolicity,
 conservation, consistency and depth positivity. Three-point stencils, and five-point stencils for limited schemes
 of linear advection. Polynomials, $|\cdot|$, $\min$, $\max$, $\mathrm{minmod}$ and square roots of even powers;
@@ -968,13 +1054,20 @@ published sentences, each only in part or as a special case. Of the \rn{blind.sp
 on a special case with the sentence's quantifier on record, \rn{blind.special.printed} are decided as printed; for
 \rn{nd.fields} more, outside the clean sets, no quantifier was recorded and the result is not determined. The
 confirmatory set decides \rn{v4.r1.printed} of \rn{v4.fields} fields as printed: accuracy is untested. What a
-verdict rests on is in Table~\ref{tab:trust}, with the \rn{faults.told} faults we know of in the checking itself: three fixed, one closed by a deny-list for the
-forms we tried, one padded and not proven, one not fixed.
+verdict rests on is in Table~\ref{tab:trust}, with the \rn{faults.told} faults we know of in the checking itself: four fixed (one of them latent), one closed by a deny-list
+for the forms we tried, one padded and not proven, one not fixed.
 
 Both results ask for statements in which the scheme is a variable and a reading step that states the
 sentence itself. After set 4 we added, from development data (sets 3 and 4), claim kinds and a layer for
 claims about every time step $n$; the reading format cannot reach the layer yet, and it is not in the next set's
-scope. The next set's size follows a rule fixed in advance, from a rerun on development data.
+scope. By the rule fixed in advance, the rerun on development data stops the next set as a confirmatory run
+(Section~\ref{sec:devrerun}).
+
+What the rerun means for our direction is a plan, not a result. Every check in it was right and every answer it
+decided was wrong, so the bottleneck is turning a sentence of prose into a precise question, and an automated
+reader on its own cannot be trusted to do it. The next round therefore checks formal artifacts, where the question
+is already written down: Runge--Kutta tableaux, limiters and stencils taken from open-source solvers. The prose
+reader stays on as an assistant. A person signs off each question it proposes, and it never issues a \V{} on its own.
 
 A checker whose \V{} could be trusted could grade a model that writes schemes and claims about them, provided
 that \U{} and \NR{} earn nothing; this one decides no clean sentence as printed, so
@@ -1689,8 +1782,12 @@ sentences; \rn{units.held.both} cover both fields and \rn{units.held.one} cover 
 $2 \cdot{}$\rn{units.held.both}${} + {}$\rn{units.held.one}${} = {}$\rn{units.held.fields} of the
 $2 \cdot{}$\rn{heldout.all.items}${} = {}$\rn{units.held.allfields} fields have a reading, and every other field
 is a gap or is not scored. How several readings of one field are scored is in Appendix~\ref{app:design}. The
-column ``decided on a special case'' of Figure~\ref{fig:funnel} counts, as the scorers do, the scored fields
-(expected TRUE or FALSE) that have a reading with a decisive verdict; a field expected UNSURE never counts. In the
+column ``decided on a special case'' of Figure~\ref{fig:funnel} counts, as the scorers do, the fields expected
+TRUE or FALSE that have a reading with a decisive verdict; a field expected UNSURE never counts. Since amendment
+(e) (Section~\ref{sec:devrerun}) that column is not scored: a verdict there is about the reader's narrower
+statement, so the figure splits it by verdict, and \code{benchmark/OUTSIDE\_SPECIAL\_UNSCORED.md} prints each
+verdict with its narrowing, generated from the named claims and specs that were run. The scorers split the
+column into matches and wrong fields before (e); that page keeps both counts for every row. In the
 clean held-out row and in outside set 3 every reading covers both fields, so the fields with a reading are twice
 the stated sentences.\repro{tests/test_paper_numbers.py::test_the_funnel_can_be_followed_from_column_to_column} The verdict on the sentence as printed is formed
 reading by reading, by the narrowing rule, and scored field by field in the same way.\repro{tests/test_paper_numbers.py::test_readings_roll_up_to_fields_by_the_scorers_rule}\repro{paper_numbers.py::funnel}
@@ -1699,9 +1796,9 @@ reading by reading, by the narrowing rule, and scored field by field in the same
 \input{funnel_figure.tex}
 \caption{From sentences to fields, one row per outside set. A count can grow from the second column to the third
 because the unit changes from sentences to fields, two per sentence. Decided on a
-special case: the verdict on what the
-reader wrote, against the value expected for the whole sentence (for outside set 3 its
-secondary scoring). Decided as printed: under the narrowing rule (Table~\ref{tab:timeline}). n.d.: not determined, since no quantifier is on record for the fields decided on a special
+special case: a decisive verdict on what the
+reader wrote (for outside set 3 its secondary row), on a field expected TRUE or FALSE; counted by verdict and
+not scored (amendment (e)). Decided as printed: under the narrowing rule (Table~\ref{tab:timeline}). n.d.: not determined, since no quantifier is on record for the fields decided on a special
 case.}\label{fig:funnel}
 \end{figure}
 
@@ -1715,8 +1812,9 @@ the \rn{dev.items} sentences. Of the \rn{dev.readings} readings, \rn{dev.decided
 two readings, so $2 \cdot{}$\rn{funnel.dev.both}${} + {}$\rn{funnel.dev.one}${} - {}$\rn{units.dev.multi}${} = {}$\rn{funnel.dev.fields}
 fields have a reading; \rn{funnel.dev.unscored} of them are expected UNSURE and not scored (among them both
 fields of the reading that is not decided), and the other
-\rn{nd.dev} are decided on a special case, of which
-\rn{dev.fields.match} match the expected value and \rn{dev.wrong} are wrong. Every reading narrows its sentence, and
+\rn{nd.dev} are decided on a special case: \rn{su.dev.verified} \V{} and \rn{su.dev.refuted} \R, not scored
+since amendment (e) (scored before it as \rn{dev.fields.match} matches and \rn{dev.wrong} wrong). Every reading
+narrows its sentence, and
 \rn{dev.tuned} use claim kinds added because they cover these sentences.\repro{paper_numbers.py::outside_dev}
 
 We rejected two natural readings because each gets an exact
@@ -1740,8 +1838,9 @@ sentences A1 stated \rn{heldout.all.stated}. Of the \rn{units.held.fields} field
 \rn{funnel.held.unscored} are expected UNSURE and not scored, \rn{funnel.held.undecided} have no decisive reading
 (the \rn{funnel.held.undecided.clean} clean ones and \rn{funnel.held.undecided.dirty} more) and
 \rn{heldout.all.decided} were decided, each on a special
-case (every decided reading narrows its sentence): \rn{heldout.all.match} of these fields match and
-\rn{heldout.all.wrong} are wrong, with every match on a contaminated source.\repro{paper_numbers.py::outside_heldout}
+case (every decided reading narrows its sentence), all on the contaminated sources: \rn{su.held.verified} \V{}
+and \rn{su.held.refuted} \R, not scored since amendment (e). The frozen score set them against the sentences'
+values: \rn{heldout.all.match} matches and \rn{heldout.all.wrong} wrong.\repro{paper_numbers.py::outside_heldout}
 For these \rn{nd.heldout} fields the result as printed is not determined
 (Appendix~\ref{app:pilot}).\repro{tests/test_paper_numbers.py::test_funnel_agrees_with_the_text} The three clean sentences that were
 stated (two on SSP time stepping and one on TVD Runge--Kutta methods) each
@@ -1775,18 +1874,20 @@ pins.\repro{tests/test_paper_numbers.py::test_outside_set_two_was_scored_at_a_pi
 As a row of Figure~\ref{fig:funnel}: of the \rn{v2.clean.items} clean sentences A1 stated
 \rn{v2.clean.stated}, each in one reading that covers both fields and narrows to a special case, so
 \rn{funnel.vtwo.fields} fields have a reading. In the first score (step 4) the checker decided
-\rn{v2.clean.decided} of them; \rn{v2.clean.specerror} belong to two specs it could not
+\rn{v2.clean.decided} of them on a special case, \rn{su.vtwo.verified} \V; \rn{v2.clean.specerror} belong to two specs it could not
 run (\emph{spec errors}) and \rn{funnel.vtwo.undecided} to a reading that is \U.
-\rn{v2.clean.match} of the decided fields match the value expected for the sentence and \rn{v2.clean.wrong} do not:
-\rn{v2.clean.wrongchecker} fields are wrong through a verdict of the checker, and \rn{v2.clean.wrongreading}
-through a \emph{reading error}. As printed (step 6), none is decided
+That score set each verdict against the value expected for the whole sentence: \rn{v2.clean.match} matches and
+\rn{v2.clean.wrong} wrong, \rn{v2.clean.wrongchecker} of them through a verdict of the checker and
+\rn{v2.clean.wrongreading} through a \emph{reading error}. Since amendment (e) these fields are not scored, because
+each verdict is about the reader's special case. As printed (step 6), none is decided
 (Section~\ref{sec:posthoc}).\repro{tests/test_outside_v2_scores.py::test_headline_numbers_come_from_the_verdict_files}
 
 \paragraph{The reading error.} Item \code{\rn{example.id}} is a theorem of a set of lecture notes
 \cite{barsukownotes} that asserts stability and second-order accuracy of a family of schemes, one for each slope rule within a
 stated condition; both fields are expected FALSE. The reader could not write ``for every slope'', fixed the
 central slope, and stated \rn{example.claims} named claims of that one scheme. The checker answered \V{} for
-both: \rn{example.wrong} wrong fields in the first score. The verdict is right about the central slope and silent
+both, which the first score counted as \rn{example.wrong} wrong fields; under amendment (e) the verdict is not
+scored and is printed as ``\rn{label.example}''. The verdict is right about the central slope and silent
 about the others: by the narrowing rule the sentence as printed gets \NR, a gap in both fields
 (Appendix~\ref{app:v2} follows this sentence step by step).\repro{tests/test_paper_numbers.py::test_followed_sentence_is_the_frozen_record}
 
@@ -1803,8 +1904,9 @@ the scheme, the hypotheses, their locations and the collector's \emph{quantifier
 ``every'' or ``some''). A1's readings count, and A2 read
 \rn{v3.a2.items} sentences for agreement. The readings were scored once, at two pins: the freeze, and a later commit that has the class kinds.
 The \emph{primary scoring} is of the sentence as printed, under the narrowing rule (Table~\ref{tab:vthree}); the
-\emph{secondary scoring} takes each reading's verdict on its own special case, as the first score of
-outside set 2 did (Figure~\ref{fig:funnel}).
+\emph{secondary scoring} took each reading's verdict on its own special case, as the first score of
+outside set 2 did (Figure~\ref{fig:funnel}). Since amendment (e) that secondary row is not scored: it only
+counts its fields by verdict.
 
 Of the \rn{v3.items} sentences, \rn{v3.row.new.stated} were stated and none was decided as printed
 (\rn{v3.new.decided} fields; Table~\ref{tab:vthree}).\repro{paper_numbers.py::outside_v3} Three \emph{sensitivity rows}, the same count on a changed set of sentences or expected
@@ -1836,8 +1938,9 @@ what the checker's language could state, not whether the lemma is true.\repro{te
 The other reading narrows
 in the same way, to three-point schemes. \rn{v3.stated.sentence} of the two states the sentence itself, not
 narrowed (Appendix~\ref{app:v3}). The other also leaves further conclusions unformalised, so its
-verdict is \U{} whatever the class claim gets. Hence, in the secondary scoring, \rn{v3.instance.decidedreadings} reading, not two, is decided on a special case; the
-\rn{v3.instance.match} fields of its sentence match and \rn{v3.instance.wrong} are wrong. These are the
+verdict is \U{} whatever the class claim gets. Hence, in the secondary row, \rn{v3.instance.decidedreadings} reading, not two, is decided on a special case:
+\rn{su.vthree.verified} fields \V, not scored since amendment (e) (scored before it as \rn{v3.instance.match}
+matches and \rn{v3.instance.wrong} wrong). These are the
 \rn{blind.special.vthree} fields of the figure's row; in the primary scoring that reading is \NR, which is why
 Table~\ref{tab:vthree} has \rn{v3.row.new.decided} fields decided.
 The sessions recorded six breaches of blindness (Appendix~\ref{app:v3}); none showed a session an expected value
@@ -1969,6 +2072,9 @@ property & stated / items & property & stated / items \\ \midrule
 All \rn{dev.readings} readings narrow their sentence.
 
 \paragraph{How much is decided.} Three units are counted here: readings, fields, and matches among the fields.
+Every field here is decided on a special case, so the matches are the score before amendment (e), kept as its
+record; under (e) the same fields are not scored and are counted by verdict, \rn{su.dev.verified} \V{} and
+\rn{su.dev.refuted} \R{} (Section~\ref{sec:dev}).
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{6.2cm} r >{\raggedright\arraybackslash}X@{}}
 \toprule
@@ -1992,7 +2098,7 @@ as well; those are other fields of another set. In the first run of this half, t
 of Harten's report \cite{harten1983} were \U{} because of two limits of the checker, not because the case is
 hard; Appendix~\ref{app:devhistory} says what was fixed.
 
-\paragraph{Wrong verdicts.} \rn{dev.wrong}
+\paragraph{Wrong verdicts (the score before amendment (e)).} \rn{dev.wrong}
 in both fields, and no \IC. This zero says little. The readings that reached the checker are the
 easy kind: linear schemes, a CFL range, one smooth extremum, one rational identity, a convex
 combination, finitely many polyhedral branches, a scaling of one polynomial.
@@ -2093,12 +2199,14 @@ were read, so we treat it as read). Their \rn{heldout.contaminated} sentences ar
 reported apart.
 
 \paragraph{The funnel.} Each sentence has two fields (alone, with hypotheses), so decisions are
-counted in fields; every decided field of this half is decided on a special case:\repro{paper_numbers.py::outside_heldout}
+counted in fields; every decided field of this half is decided on a special case. The last two columns are the
+frozen score, before amendment (e); under (e) these fields are not scored and are counted by verdict
+(\code{benchmark/OUTSIDE\_SPECIAL\_UNSCORED.md}):\repro{paper_numbers.py::outside_heldout}
 \begin{center}\small
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
 held-out sentences & sentences & stated & decided & matched & wrong \\
- & & & fields & & \\ \midrule
+ & & & fields & \multicolumn{2}{c}{before (e)} \\ \midrule
 all &\rn{heldout.all.items} & \rn{heldout.all.stated}
   & \rn{heldout.all.decided} & \rn{heldout.all.match}
   & \rn{heldout.all.wrong} \\
@@ -2204,7 +2312,9 @@ write ``for every slope'', since no claim kind takes a class of slopes. A1 fixed
 $(q_{i+1} - q_{i-1})/(2\Delta x)$, wrote that one scheme as a spec, and stated \rn{example.claims} named claims of
 it, each with the relation \code{same}: stable for every small enough CFL number, and consistent to order two or more.
 The checker answered \V{} for both, with the label ``exact'': the sentence is decided on a special case, in both
-fields. The first score set that \V{} against FALSE and counted \rn{example.wrong} wrong fields. But the verdict
+fields. The first score set that \V{} against FALSE and counted \rn{example.wrong} wrong fields. Since amendment
+(e) a verdict on a special case is not scored against the sentence's value; it is printed with its narrowing,
+here ``\rn{label.example}''. The verdict
 is right about the central slope and silent about the others. The sentence is universal over the slope, so the
 special case is \NEC{} for it, and by the narrowing rule (Section~\ref{sec:posthoc}) the verdict on the sentence as
 printed is \NR, a gap in both fields
@@ -2212,7 +2322,8 @@ printed is \NR, a gap in both fields
 
 \begin{table}[ht]\small
 \caption{The two fields of the sentence followed in the text, in the frozen first score and under the narrowing
-rule.}\label{tab:example}
+rule. The first score set a verdict on a special case against the sentence's value; since amendment (e) that
+column is not scored, and it is kept here as the record.}\label{tab:example}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.3cm} l >{\raggedright\arraybackslash}X l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{1.9cm}@{}}
 \toprule
 field & expected & verdict on the special case & first score & verdict on the sentence as printed & score under
@@ -2347,10 +2458,12 @@ sensitivity: lecture-note sentences re-read & \rn{v3.row.nontrivial.items} & \rn
 \end{tabularx}
 \end{table}
 
-A secondary row, not a score of the sentences, scores each reading's verdict on its own special case, as the
-first score of outside set 2 did: at the newer pin \rn{v3.instance.decidedreadings} reading is decided on a special case and
-\rn{v3.instance.match} fields match, with \rn{v3.instance.wrong} wrong; without the source cited from memory it
-is \rn{v3.instance.nooc.stated} of \rn{v3.instance.nooc.items} stated and \rn{v3.instance.nooc.match} matched
+A secondary row, not a score of the sentences, scored each reading's verdict on its own special case, as the
+first score of outside set 2 did. Since amendment (e) that row is not scored and counts its fields by verdict: at
+the newer pin \rn{v3.instance.decidedreadings} reading is decided on a special case, with \rn{su.vthree.verified}
+fields \V. The results file keeps the score before (e): \rn{v3.instance.match} fields matched, with
+\rn{v3.instance.wrong} wrong; without the source cited from memory, \rn{v3.instance.nooc.stated} of
+\rn{v3.instance.nooc.items} sentences stated and \rn{v3.instance.nooc.match} matched
 fields (this last row was added to the results file after scoring, from the same verdict
 files).\repro{tests/test_outside_v3_scores.py::test_added_instance_row_without_oc_is_last_labelled_and_from_the_same_verdicts}
 
@@ -2927,7 +3040,7 @@ Tools and planner that search for proofs & no & \code{physverify/tools/}, \code{
 \paragraph{The rows of \code{docs/FAULTS.md}.} That file has one row per fault of the checker, its labels or
 its documentation that we know of, and rows of our own code that is not the checker: \rn{faults.rows} rows. The \rn{faults.told} faults numbered in
 Section~\ref{sec:trust} are \rn{faults.told.rows} rows: \rn{faults.told.scheme} on the exact scheme checks (faults 1
-to 3), one on the Lean path, one on the trajectory tool, and \rn{faults.told.emptyset} that we count as one fault,
+to 3 and 7), one on the Lean path, one on the trajectory tool, and \rn{faults.told.emptyset} that we count as one fault,
 fault 6, because they have one cause (the row of the family and two rows of inputs of it, written before the
 family was seen). By our reading of the other rows, \rn{faults.otherpart} are wrong verdicts or a wrong
 headline of other parts of the verifier, fixed before 2026-11-29 and not told in this paper (a Lean statement over
