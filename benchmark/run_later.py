@@ -1936,6 +1936,88 @@ def _raw_specs(root: Path, rel: str) -> dict:
     return json.loads(p.read_text(), parse_float=str, parse_int=str).get("specs", {}) if p.is_file() else {}
 
 
+def sentences_of(root: Path, pin: dict) -> dict:
+    """{item id: the item's source sentence} from the set's items file."""
+    rows = [json.loads(r) for r in (root / pin["items"]).read_text().splitlines() if r.strip()]
+    return {it["id"]: it.get("sentence") for it in rows}
+
+
+def amended_reader(root: Path, pin: dict, r: str, v: dict, kinds: dict | None = None) -> dict:
+    """One pipeline (reader r with its writer) under (a)-(c), from its verdict file `v`: the claim rows changed, the
+    field rows recomputed. Returns {"claims", "fields": {(id, field): verdict}, "routing", "excluded", "rounding",
+    "not_decidable"}. A field of an item with no claim run has no verdict (not decided)."""
+    kinds = registry_kinds() if kinds is None else kinds
+    sent, readings = sentences_of(root, pin), read_json(root, pin["readers"][r])
+    claim_of = {(it["id"], i): c for it in readings["items"] for i, c in enumerate(it.get("claims", []))}
+    bodies = _raw_specs(root, pin["specs"][r])
+    repaired = _raw_specs(root, pin["specs_repaired"][r])
+    out: dict = {"claims": [], "fields": {}, "routing": [], "excluded": [], "rounding": [], "not_decidable": []}
+    for c in v["claims"]:
+        k, row = (c["id"], c["claim"]), dict(c)
+        before, now = c["kind"], layer_b.lookup(claim_of[k], sent.get(c["id"]))
+        if now["kind"] != before:                                      # (c): the only change of the table
+            if not (now.get("why") == layer_b.SECOND_OPERATOR and c.get("rule") == layer_b.SECOND_OPERATOR_ROW):
+                raise Refusal(f"{c['id']} claim {c['claim']}: layer B now gives {now['kind']}, not {before}, for a "
+                              "reason other than amendment (c)")
+            out["routing"].append({"id": c["id"], "claim": c["claim"], "from": f"{before} ({c.get('rule')})",
+                                   "why": layer_b.SECOND_OPERATOR})
+            row = {x: c[x] for x in ("id", "claim", "quantifier", "polarity")}
+            row.update(kind=now["kind"], rule=None, named=NO_KIND, why=layer_b.SECOND_OPERATOR)
+        elif "printed" in c and (kinds.get(c["kind"]) or {}).get("excludes") and any(
+                c["relations"][f].get("spec_cfl") == EXCLUDED_SPEC_CFL or c["relations"][f].get("cfl") == EXCLUDED_CFL
+                for f in FIELDS):                                      # (a): the validator refuses the entry
+            out["excluded"].append({"id": c["id"], "claim": c["claim"], "kind": c["kind"], "spec": c["spec"],
+                                    "was": dict(c["printed"])})
+            row = {x: c[x] for x in ("id", "claim", "kind", "rule", "quantifier", "polarity", "spec")}
+            row.update(named=NOT_STATED, reason=EXCLUDED_RANGE)
+        elif "printed" in c:                                           # (b)
+            body = (repaired if c.get("repaired") else bodies).get(c["spec"])
+            checks_ = ((v["groups"].get(c["spec"]) or {}).get(c["kind"]) or {}).get("checks", [])
+            label = printed_rounding(c["kind"], body, c["named"], checks_)
+            if label == PRINTED_ROUNDING:
+                lo, hi = computed_value(checks_)
+                out["rounding"].append({"id": c["id"], "claim": c["claim"], "spec": c["spec"],
+                                        "value": body["claims"][c["kind"]]["value"], "lo": lo, "hi": hi,
+                                        "was": dict(c["printed"])})
+                row["printed"] = {f: PRINTED_ROUNDING for f in FIELDS}
+            elif label == ROUNDING_NOT_DECIDABLE:
+                out["not_decidable"].append({"id": c["id"], "claim": c["claim"], "spec": c["spec"],
+                                             "verdict": c["named"]})
+        out["claims"].append(row)
+    by_item: dict = {}
+    for row in out["claims"]:
+        by_item.setdefault(row["id"], []).append(row)
+    for i, rows in by_item.items():
+        ran = [x for x in rows if "printed" in x]
+        for f in FIELDS if ran else ():
+            out["fields"][i, f] = amended_field_verdict([x["printed"][f] for x in ran], len(rows))
+    return out
+
+
+def amended(root: Path, set_dir: Path, part: str | None = None) -> dict:
+    """A set scored under (a)-(d): each pipeline under (a)-(c) (`amended_reader`), then (d): a field is decided only
+    if both pipelines decide it (VERIFIED or REFUTED) with the same verdict; else NOT_DECIDED, listed with both
+    verdicts when either pipeline printed one. p = decided / all fields of the set; the endpoint = decided / fields
+    whose expected value is TRUE or FALSE, as match and wrong."""
+    c = compute(root, set_dir, part)
+    if set(c["readers"]) != set(READERS):
+        raise Refusal("amendment (d) needs the verdict files of both pipelines")
+    pin, exp, kinds = c["pin"], c["expected"], registry_kinds()
+    per = {r: amended_reader(root, pin, r, c["readers"][r]["v"], kinds) for r in READERS}
+    fields, listed = {}, []
+    for i in exp:
+        for f in FIELDS:
+            a, b = (per[r]["fields"].get((i, f)) for r in READERS)
+            fields[i, f] = a if a == b and a in (VERIFIED, REFUTED) else NOT_DECIDED
+            if fields[i, f] == NOT_DECIDED and (a in (VERIFIED, REFUTED) or b in (VERIFIED, REFUTED)):
+                listed.append({"id": i, "field": f, "r1": a, "r2": b})
+    decided = [k for k, x in fields.items() if x != NOT_DECIDED]
+    sc = Counter(score(exp[i][f], fields[i, f]) for i, f in decided)
+    return {"pin": pin, "per": per, "fields": fields, "not_decided_listed": listed, "decided": len(decided),
+            "all": len(exp) * len(FIELDS), "scorable": c["scorable"], "match": sc["MATCH"], "wrong": sc["WRONG"],
+            "endpoint_decided": sc["MATCH"] + sc["WRONG"], "expected": exp}
+
+
 def main(argv: list[str]) -> int:
     if "--pin-run" in argv:
         subprocess_main(Path(argv[argv.index("--pin-run") + 1]), Path(argv[argv.index("--job") + 1]))

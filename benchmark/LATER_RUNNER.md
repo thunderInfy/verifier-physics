@@ -82,7 +82,8 @@ of 2026-12-02 on it). For the pins of sets 3 and 4 (`LAYER_B_AT_PIN`, keyed by s
 claim's layer-B entry, in the bundle check, the run, the agreement and the no-kind record, is read from the layer-B
 copies section 11 recorded at the pin (at their recorded sha256, layer A equal to the readings); a row added later
 changes nothing there. The v4 pin reads the key file of its pin, `spec_keys_49ecde2.json` (`SPEC_KEYS_AT_PIN`).
-Any other pin, the development pin among them, uses `benchmark/reading_layer_b.py` as it is now.
+Any other pin, the development pin among them, uses `benchmark/reading_layer_b.py` as it is now, except that the
+development pin checks its layer-B files against the file at its checker commit (next section).
 
 ## The development pin
 
@@ -94,8 +95,10 @@ differs from the pins of the readings:
 
 - `dev: true`, and `layer_b`: per reader the layer-B file the writer is given
   (`layer_b_dev_<set>_<r>.json`). The runner refuses that file unless it was committed before the pin or with it,
-  is unchanged since, and is exactly the readings file with the entries of `benchmark/reading_layer_b.py` as it is
-  now on every claim (`reading_layer_b.apply`): an older layer-B file of the set fails by its rows or registry.
+  is unchanged since, and is exactly the readings file with the entries of `benchmark/reading_layer_b.py` at the
+  pin's checker commit, at the sha256 the pin file records, on every claim (`reading_layer_b.apply`, `layer_b_at`;
+  the tree's file until the amendments of 2026-12-02 moved it): an older layer-B file of the set fails by its rows
+  or registry.
   Its sha256 is written among the inputs of the verdict file.
 - Every file the rerun reads as its own or writes is named with `_dev_`: `layer_b`, `specs`
   (`specs_dev_<set>_<r>.json`), `specs_repaired`, `validation`, `verdicts` and `results`. A pin of several sets
@@ -274,6 +277,27 @@ in the example are examples; the rule file in force lists the ones to use and sa
 
 A bundle that breaks one of these rules is refused whole, like a void reading: the runner does not repair it,
 and a fresh spec-writer session replaces it. The bundle's manifest is `<bundle>.clean.json` with `output_sha256`.
+
+## The soundness amendments (a)-(d) of 2026-12-02
+
+Section 11, the line of 2026-12-02 after the development rerun. They change what is scored, not what a run writes:
+
+- (a) `exclusion_errors`: an entry with a spec, for a kind with `excludes` in `physverify/claimkinds.py` (today
+  only `godunov_order_barrier`, every integer nu; audit in `docs/kind-exclusions.md`), may not record `spec_cfl`
+  `none` or the cfl relation `same` in either field. `--validate-specs` refuses such a bundle at the validate stage;
+  `run_later.py --validate-specs BUNDLE.json` runs this check alone.
+- (b) `printed_rounding`: a row whose spec states `=` against a value written as a finite decimal with d digits, not
+  VERIFIED, is labelled `printed_rounding` when the computed value a deciding check returns (`C` in its witness,
+  exact or an enclosure [lo, hi)) is within 0.5 x 10^-d at both ends; it is not decided. Outside the bound it
+  stays as it was; with no computed value it stays and is listed as `printed_rounding not decidable`.
+- (c) row B01 is not applied to a claim whose item's sentence matches the pattern of the line
+  (`reading_layer_b.states_second_operator`); the claim is not routed.
+- (d) `amended`: a field is decided only if both pipelines (r1 with its writer, r2 with its writer) decide it with
+  the same verdict; otherwise NOT_DECIDED, listed with both verdicts.
+
+`amended` scores a set from its committed verdict files, bundles, readings and items file; `compute` and `render`
+(the pages of the runs before the amendments) do not apply them, so those pages and `--rerun` stay as recorded.
+`benchmark/later_readings/dev_p.py --amended` writes `RESULTS_dev_amended.md` for the development pin.
 
 ## Validation, the one repair round, and what gets no repair
 

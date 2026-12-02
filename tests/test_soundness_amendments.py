@@ -170,3 +170,88 @@ def test_b01_routes_every_set_3_and_4_item_as_before_but_one():
     assert sorted({x[2] for x in changed}) == ["spiteri_ruuth_2002_ssp:05"]
     assert all(x[4] == "B01" and x[5] == B.SECOND_OPERATOR for x in changed)
     assert len(b01) > 1                                   # the others are still routed
+
+
+# ---------------------------------------------------------------- (d) two pipelines
+
+def test_a_field_is_decided_only_if_both_pipelines_decide_it_alike(monkeypatch):
+    real = L.amended_reader
+    pick = {"r1": {}, "r2": {}}
+
+    def fake(root, pin, r, v, kinds=None):
+        out = real(root, pin, r, v, kinds)
+        out["fields"] = dict(pick[r])
+        return out
+    monkeypatch.setattr(L, "amended_reader", fake)
+    ids = list(items("v4"))
+    a, b, c, d = ids[:4]
+    pick["r1"] = {(a, "alone"): "VERIFIED", (b, "alone"): "REFUTED", (c, "alone"): "VERIFIED", (d, "alone"): "VERIFIED"}
+    pick["r2"] = {(a, "alone"): "VERIFIED", (b, "alone"): "VERIFIED", (c, "alone"): "UNDECIDED"}
+    got = L.amended(ROOT, DEV, "v4")
+    assert got["fields"][a, "alone"] == "VERIFIED" and got["decided"] == 1
+    assert all(got["fields"][x, "alone"] == L.NOT_DECIDED for x in (b, c, d))
+    assert {(y["id"], y["r1"], y["r2"]) for y in got["not_decided_listed"]} == \
+        {(b, "REFUTED", "VERIFIED"), (c, "VERIFIED", "UNDECIDED"), (d, "VERIFIED", None)}
+
+
+def test_the_ssp54_row_is_printed_rounding_and_not_decided():
+    body, g = _ssp54()
+    assert g["verdict"] == "REFUTED" and body["claims"]["ssp_coefficient"]["value"] == "1.508"
+    assert L.printed_rounding("ssp_coefficient", body, g["verdict"], g["checks"]) == L.PRINTED_ROUNDING
+    per = L.amended_reader(ROOT, L.load_pin(DEV, "v4"), "r1",
+                           json.loads((LATER / "verdicts_dev_v4_r1.json").read_text()))
+    assert [(x["id"], x["claim"]) for x in per["rounding"]] == [("chandrashekar_2019_dg_notes:03", 4)]
+    for f in L.FIELDS:
+        assert per["fields"]["chandrashekar_2019_dg_notes:03", f] == L.PRINTED_ROUNDING
+    nums = D.amended_numbers()
+    assert all(nums["v4"]["fields"]["chandrashekar_2019_dg_notes:03", f] == L.NOT_DECIDED for f in L.FIELDS)
+
+
+def test_the_scorer_lists_a_rounding_row_with_no_computed_value_and_keeps_it_refuted():
+    v = json.loads((LATER / "verdicts_dev_v4_r1.json").read_text())
+    for ch in v["groups"]["ssp-coefficient-5stage-4th-order-printed"]["ssp_coefficient"]["checks"]:
+        ch["witness"] = {}
+    per = L.amended_reader(ROOT, L.load_pin(DEV, "v4"), "r1", v)
+    assert per["rounding"] == [] and [(x["id"], x["claim"]) for x in per["not_decidable"]] == \
+        [("chandrashekar_2019_dg_notes:03", 4)]
+    assert all(per["fields"]["chandrashekar_2019_dg_notes:03", f] == "REFUTED" for f in L.FIELDS)
+
+
+def test_the_scorer_refuses_the_excluded_entry_and_does_not_route_the_downwind_claim():
+    v3 = L.amended_reader(ROOT, L.load_pin(DEV, "v3"), "r2", json.loads((LATER / "verdicts_dev_v3_r2.json").read_text()))
+    assert [(x["id"], x["claim"]) for x in v3["excluded"]] == [("shu_am257_notes:08", 0)]
+    assert all(("shu_am257_notes:08", f) not in v3["fields"] for f in L.FIELDS)        # no claim of the item runs
+    for r in ("r1", "r2"):
+        v4 = L.amended_reader(ROOT, L.load_pin(DEV, "v4"), r,
+                              json.loads((LATER / f"verdicts_dev_v4_{r}.json").read_text()))
+        assert [(x["id"], x["claim"]) for x in v4["routing"]] == [("spiteri_ruuth_2002_ssp:05", 0)]
+        assert all(("spiteri_ruuth_2002_ssp:05", f) not in v4["fields"] for f in L.FIELDS)
+
+
+def test_the_dev_p_under_the_amendments():
+    nums = D.amended_numbers()
+    for part, n in (("v3", 138), ("v4", 168)):
+        x = nums[part]
+        assert x["all"] == n and x["decided"] == 0 and x["p"] == 0 and x["endpoint_decided"] == 0
+    for part, r, i, f in D.SIX:                            # the six wrong fields are no longer decided
+        assert nums[part]["fields"][i, f] == L.NOT_DECIDED
+        assert nums[part]["per"][r]["fields"].get((i, f)) not in ("VERIFIED", "REFUTED")
+    # without the amendments the recomputation gives the verdict files' fields
+    for part in ("v3", "v4"):
+        for r in ("r1", "r2"):
+            v = json.loads((ROOT / L.load_pin(DEV, part)["verdicts"][r]).read_text())
+            per = nums[part]["per"][r]
+            changed = {(y["id"]) for k in ("routing", "excluded", "rounding") for y in per[k]}
+            for row in v["fields"]:
+                if row["id"] not in changed:
+                    assert per["fields"][row["id"], row["field"]] == row["printed"], (part, r, row["id"])
+
+
+def test_results_dev_amended_page_is_what_the_script_writes():
+    path = LATER / "RESULTS_dev_amended.md"
+    if not path.is_file():
+        pytest.skip("RESULTS_dev_amended.md is not written yet")
+    text = path.read_text()
+    assert text.startswith("# DEVELOPMENT, NOT A RESULT")
+    commit = re.search(r"Tree when generated: `([0-9a-f]+)`", text)[1]
+    assert D.amended_page(commit=commit) == text
