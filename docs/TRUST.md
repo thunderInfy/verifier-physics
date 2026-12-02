@@ -49,19 +49,19 @@ Three kinds of U appear in the last column:
 
 Counting rule: lines that are not blank, not a comment and not part of a docstring, attributed to the top-level
 function or class they sit in; module-level statements (imports, constants, tables) are the file's "(module level)"
-row. 66 files, 1,090 top-level functions and classes, 15,292 lines.
+row. 67 files, 1,101 top-level functions and classes, 15,492 lines.
 
 | target | functions | lines T | lines U |
 |---|---|---|---|
-| kernel | 561 | 8,128 | 12 (one replay function that no verdict path calls yet) |
+| kernel | 571 | 8,321 | 12 (one replay function that no verdict path calls yet) |
 | domain | 41 | 919 | 9 |
 | io | 70 | 856 | 73 |
 | utils | 119 | 909 | 283 |
 | services | 268 | 0 | 3,619 |
-| cli | 31 | 25 (bench plumbing, bench tables only) | 459 |
-| total | 1,090 | 10,837 | 4,455 |
+| cli | 32 | 25 (bench plumbing, bench tables only) | 466 |
+| total | 1,101 | 11,030 | 4,462 |
 
-So 71% of the package is trusted today, and kernel/ would hold 8,140 lines (53%). Most of the kernel is the exact
+So 71% of the package is trusted today, and kernel/ would hold 8,333 lines (54%). Most of the kernel is the exact
 Python checkers: a verdict labelled `exact` that Lean has not replayed rests on them, and a verdict Lean has
 replayed keeps its Python status when a proof is rejected (only the label depends on Lean). The untrusted 29% is
 the Lean planners (about 2,000 lines), the floating-point studies (about 620), the witness searches of the scheme
@@ -131,6 +131,8 @@ domain, io, utils, kernel, services, cli.
 |---|---|---|---|---|
 | `__main__.py` | `main`, (module level) | cli | U | entry point: loads, calls planner.plan then judge.judge, prints judge.render; exit code from report.verdict (a wrong exit-code map would misreport to a shell caller, not in the printed text) |
 | `__init__.py` | (module level) | services | U | empty package file |
+| `all_n.py` | `invariant`, `_number`, `_strings`, `refusals`, `_fixed_method`, `_leaves`, `_row`, `_global_violation`, `judge`, `check`, (module level) | kernel | T | the all-n layer (docs/ALL_N_LAYER.md): the refusal rule read from the spec and the map from the one-step verdict to the all-n verdict; a wrong refusal rule or map gives a wrong all-n verdict. The induction it cites is lean/PhysVerify/AllN.lean (core Lean, no axioms); the one-step verdict is schemes.check's |
+| `all_n.py` | `main` | cli | U | prints the verdicts as JSON |
 | `cellaverage.py` | `_fadd`, `_fscale`, `linear_form`, `functional`, `_combine`, `parse_spec` | io | T | spec reading: the update and the hypotheses as vectors on the polynomial coefficients (incl. the cell-average functional). No read-back; the REFUTED replay (cellaverage.py:_evaluate) uses the same parsed object, so a misreading gives a consistent verdict about another claim |
 | `cellaverage.py` | `solve`, `_dot` | utils | T | exact linear solve with polynomial right side; cellaverage.py:decide takes the weights mu_i and the 'inside the span' answer from it for VERIFIED (also limiter.py:positive_weights) |
 | `cellaverage.py` | `rank_independent` | utils | U | no caller in physverify/ or tests/ |

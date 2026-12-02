@@ -173,7 +173,7 @@ claim verdict (sufficient, necessary, equivalent) is in [docs/schemes.md](docs/s
 | Planners and tools that search for proofs and witnesses | Planners that search for proofs and certificates are not trusted where their output is replayed (linear-programming certificates, Lean proofs, trajectory boxes); the witness of a scheme refutation is replayed on the spec's own expressions before `REFUTED` is printed, except the cases [docs/TRUST.md](docs/TRUST.md#trusted-today-need-not-be) lists (truncation order, the "at every dt/dx" and "for every small nu" parts, the reconstruction files). | `physverify/tools/`, `planner.py`, `schemes/lean_planner.py` |
 | Float64 studies | evidence only | `physverify/schemes/` |
 
-The function-level account is [docs/TRUST.md](docs/TRUST.md): 10,837 of 15,292 code lines (71%) are trusted today.
+The function-level account is [docs/TRUST.md](docs/TRUST.md): 11,030 of 15,492 code lines (71%) are trusted today.
 
 ## What is not verified
 
@@ -244,6 +244,7 @@ The function-level account is [docs/TRUST.md](docs/TRUST.md): 10,837 of 15,292 c
 | [docs/systems.md](docs/systems.md) | shallow water: hyperbolicity, depth positivity, Riemann studies |
 | [docs/reconstruction.md](docs/reconstruction.md) | WENO order at critical points, cell-average maximum principle, ENO sign and jump ratio, the scaling limiter |
 | [docs/reconstruction-spec-format.md](docs/reconstruction-spec-format.md) | the fields of a reconstruction spec, its formulas, the keys of each claim kind, what raises and what is undecided |
+| [docs/ALL_N_LAYER.md](docs/ALL_N_LAYER.md) | claims "for every time step n" from a one-step kind by induction: the kinds that qualify, the refusal rule |
 | [docs/class-theorems.md](docs/class-theorems.md) | Harten's lemma and SSP time stepping in Lean, and which verdicts use them |
 | [docs/lean-certificates.md](docs/lean-certificates.md) | what `--lean` replays, what stays trusted after a replay, the stored measurement and `carry`, costs |
 | [docs/claim-kinds.md](docs/claim-kinds.md) | every claim kind in full (generated) |
