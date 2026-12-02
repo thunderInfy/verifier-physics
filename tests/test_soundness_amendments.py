@@ -102,3 +102,43 @@ def test_the_validator_refuses_r2s_barrier_entry_and_passes_r1s():
 def test_no_other_dev_or_v4_bundle_states_an_excluded_case():
     for name in ("specs_dev_v4_r1.json", "specs_dev_v4_r2.json", "specs_v4_r1.json", "specs_v4_r2.json"):
         assert L.exclusion_errors(json.loads((LATER / name).read_text())) == [], name
+
+
+# ---------------------------------------------------------------- (b) printed decimals
+
+def _ssp54() -> tuple[dict, dict]:
+    v = json.loads((LATER / "verdicts_dev_v4_r1.json").read_text())
+    raw = L._raw_specs(ROOT, "benchmark/later_readings/specs_dev_v4_r1.json")
+    name = "ssp-coefficient-5stage-4th-order-printed"
+    return raw[name], v["groups"][name]["ssp_coefficient"]
+
+
+def test_the_check_returns_its_computed_value():
+    """The ssp_coefficient check returns C in its detail and witness: an exact rational, or an enclosure [lo, hi)."""
+    bundle = json.loads((LATER / "specs_dev_v4_r1.json").read_text())
+    got = ssp_class.ssp_coefficient(bundle["specs"]["ssp-coefficient-5stage-4th-order-printed"])
+    assert got["status"] == "REFUTED" and got["detail"].startswith("C = in [")
+    lo, hi = L.computed_value([{"witness": got["witness"]}])
+    assert lo < hi and abs(lo - Fraction(1508, 1000)) <= Fraction(1, 2000) and abs(hi - Fraction(1508, 1000)) <= Fraction(1, 2000)
+    exact = ssp_class.ssp_coefficient(bundle["specs"]["ssp-coefficient-ssprk33"])
+    assert exact["status"] == "VERIFIED" and L.computed_value([{"witness": exact["witness"]}]) == (1, 1)
+
+
+def test_outside_the_bound_stays_refuted_and_no_value_is_not_decidable():
+    body, g = _ssp54()
+    for value, want in (("1.507", "outside"), ("1.509", "outside"), ("1.5082", L.PRINTED_ROUNDING),
+                        ("1.5083", "outside"), ("1.51", L.PRINTED_ROUNDING), ("2", None), ("377/250", None)):
+        b = copy.deepcopy(body)
+        b["claims"]["ssp_coefficient"]["value"] = value
+        assert L.printed_rounding("ssp_coefficient", b, "REFUTED", g["checks"]) == want, value
+    assert L.printed_rounding("ssp_coefficient", body, "VERIFIED", g["checks"]) is None
+    b = copy.deepcopy(body)
+    b["claims"]["ssp_coefficient"]["relation"] = ">="
+    assert L.printed_rounding("ssp_coefficient", b, "REFUTED", g["checks"]) is None
+    assert L.printed_rounding("ssp_coefficient", body, "REFUTED", []) == L.ROUNDING_NOT_DECIDABLE
+
+
+def test_a_refuted_claim_still_refutes_a_field_with_a_rounding_row():
+    assert L.amended_field_verdict([L.PRINTED_ROUNDING, "REFUTED"], 2) == "REFUTED"
+    assert L.amended_field_verdict([L.PRINTED_ROUNDING, "VERIFIED"], 2) == L.PRINTED_ROUNDING
+    assert L.amended_field_verdict(["VERIFIED", "VERIFIED"], 2) == "VERIFIED"

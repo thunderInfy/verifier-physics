@@ -43,6 +43,7 @@ import subprocess
 import sys
 import tempfile
 from collections import Counter
+from fractions import Fraction
 from pathlib import Path
 
 BENCH = Path(__file__).resolve().parent
@@ -1863,6 +1864,76 @@ def render(root: Path, set_dir: Path, c: dict | None = None, part: str | None = 
           "validation, repair, verdicts), the manifests and the acceptance of each reading were checked before the "
           "run (`run_later.py --check` repeats it)."]
     return "\n".join(L) + "\n"
+
+
+# ---------------------------------------------------------------- amendments (a)-(d) of 2026-12-02 (scoring only)
+# Section 11, the line of 2026-12-02 on the soundness amendments. Applied when a set is SCORED, from its verdict
+# files, its bundles, its readings and its items file; nothing here runs a check, and nothing changes what a pin's
+# run writes, so a recorded verdict file, page or --rerun stays as it is. `compute` and `render` (the pages of the
+# runs before the amendment) do not apply them; `amended` does, and benchmark/later_readings/dev_p.py --amended
+# reports it.
+PRINTED_ROUNDING = "printed_rounding"
+ROUNDING_NOT_DECIDABLE = "printed_rounding not decidable"
+NOT_DECIDED = "NOT_DECIDED"
+EXCLUDED_RANGE = "excluded-range-not-stated"      # the reason of an entry amendment (a) refuses (no repair here)
+DECIMAL = re.compile(r"^[+-]?\d+\.(\d+)$")
+ENCLOSURE = re.compile(r"^in \[([^,\s]+), ([^)\s]+)\)$")
+
+
+def printed_places(value) -> int | None:
+    """d, the digits after the point of a value written as a finite decimal (its text as the spec file has it);
+    None for anything else (an integer, a fraction "a/b", a word): the rule of (b) does not apply to it."""
+    m = DECIMAL.match(value.strip()) if isinstance(value, str) else None
+    return len(m[1]) if m else None
+
+
+def computed_value(checks: list) -> tuple[Fraction, Fraction] | None:
+    """(lo, hi) of the value C a deciding check returns in its witness: an exact rational "a/b" (lo = hi) or an
+    enclosure "in [lo, hi)". None when no deciding check returns one."""
+    for ch in checks or []:
+        c = (ch.get("witness") or {}).get("C") if isinstance(ch, dict) and isinstance(ch.get("witness"), dict) else None
+        if not isinstance(c, (str, int)) or isinstance(c, bool):
+            continue
+        m = ENCLOSURE.match(c) if isinstance(c, str) else None
+        try:
+            return (Fraction(m[1]), Fraction(m[2])) if m else (Fraction(c), Fraction(c))
+        except (ValueError, ZeroDivisionError):
+            continue
+    return None
+
+
+def printed_rounding(kind: str, body, verdict: str, checks: list) -> str | None:
+    """Amendment (b): the label of one claim row whose spec states `=` between the kind's computed value and a value
+    written as a finite decimal with d digits (`body`: the spec as its file has it, numbers kept as their text).
+    None: the rule does not apply (VERIFIED; no such `=`). PRINTED_ROUNDING: the computed value lies in the closed
+    interval of half a unit in the last printed digit, at both ends of an enclosure. ROUNDING_NOT_DECIDABLE: no
+    deciding check returns a computed value (the row stays as it is and is listed). "outside": as before."""
+    cfg = (body.get("claims") or {}).get(kind) if isinstance(body, dict) else None
+    if verdict == VERIFIED or not isinstance(cfg, dict) or "value" not in cfg or "other" in cfg \
+            or cfg.get("relation", "=") != "=":
+        return None
+    d = printed_places(cfg["value"])
+    if d is None:
+        return None
+    got = computed_value(checks)
+    if got is None:
+        return ROUNDING_NOT_DECIDABLE
+    v, half = Fraction(cfg["value"].strip()), Fraction(1, 2 * 10 ** d)
+    return PRINTED_ROUNDING if all(abs(x - v) <= half for x in got) else "outside"
+
+
+def amended_field_verdict(verdicts: list[str], n_claims: int) -> str:
+    """`field_verdict` with the label of (b): a REFUTED of another claim still refutes the field; otherwise a claim
+    labelled printed_rounding labels the field (sentence-level), and it is not decided."""
+    if LOOKUP_ERROR not in verdicts and REFUTED not in verdicts and PRINTED_ROUNDING in verdicts:
+        return PRINTED_ROUNDING
+    return field_verdict(verdicts, n_claims)
+
+
+def _raw_specs(root: Path, rel: str) -> dict:
+    """A bundle's (or a repair's) specs with every JSON number kept as its text, so a printed decimal keeps its d."""
+    p = root / rel
+    return json.loads(p.read_text(), parse_float=str, parse_int=str).get("specs", {}) if p.is_file() else {}
 
 
 def main(argv: list[str]) -> int:
