@@ -1,6 +1,7 @@
 """Usage:
     uv run python benchmark/run_later.py --set PIN --check                    # the order and manifest checks only
     uv run python benchmark/run_later.py --set PIN --validate-specs [--reader r1]   # at the pin; no check runs
+    uv run python benchmark/run_later.py --validate-specs BUNDLE.json         # amendment (a) only: the exclusions
     uv run python benchmark/run_later.py --set PIN --run                      # checker at the pin, verdict files, page
     uv run python benchmark/run_later.py --set PIN --rerun                    # run again, compare bytes, write nothing
     uv run python benchmark/run_later.py --set PIN --render                   # the results page from the verdict files
@@ -659,6 +660,40 @@ def bundle_errors(bundle, readings: dict, reader: str, readings_sha: str, lookup
     return errs
 
 
+REGISTRY = ROOT / "physverify" / "claimkinds.py"
+EXCLUDED_SPEC_CFL, EXCLUDED_CFL = "none", "same"
+
+
+def registry_kinds(path: Path = REGISTRY) -> dict:
+    """KINDS of the registry as it is now, loaded from its file (the parent imports no physverify package)."""
+    return _load("claimkinds_for_later", path).KINDS
+
+
+def exclusion_errors(bundle, kinds: dict | None = None) -> list[str]:
+    """Amendment (a) of 2026-12-02 (section 11): for a kind whose statement excludes part of its class (`excludes`
+    in physverify/claimkinds.py), an entry with a spec may not record `spec_cfl` `none` or the cfl relation `same`
+    in either field: the writer must state the range, so that the carry rule gives `incomparable` (NOT_PASSED)
+    whenever the reading does not exclude the same cases. One error per entry and field, with what to do."""
+    kinds = registry_kinds() if kinds is None else kinds
+    errs = []
+    entries = bundle.get("entries") if isinstance(bundle, dict) else None
+    for e in entries if isinstance(entries, list) else []:
+        if not isinstance(e, dict) or "spec" not in e:
+            continue
+        ex = (kinds.get(e.get("kind")) or {}).get("excludes")
+        rels = e.get("relations") if isinstance(e.get("relations"), dict) else {}
+        for f in FIELDS if ex else ():
+            r = rels.get(f) if isinstance(rels.get(f), dict) else {}
+            bad = [w for w, hit in ((f"spec_cfl `{EXCLUDED_SPEC_CFL}`", r.get("spec_cfl") == EXCLUDED_SPEC_CFL),
+                                    (f"cfl relation `{EXCLUDED_CFL}`", r.get("cfl") == EXCLUDED_CFL)) if hit]
+            if bad:
+                errs.append(f"{e.get('id')} claim {e.get('claim')}, field {f}: {' and '.join(bad)} on kind "
+                            f"`{e.get('kind')}`, whose statement excludes {ex}. State the range: `spec_cfl` `range`, "
+                            "and the cfl relation the range has to the reading's (`incomparable` when the reading does "
+                            "not exclude the same cases)")
+    return errs
+
+
 def repair_errors(repaired, bundle: dict, bundle_sha: str, validation: dict, validation_sha: str) -> list[str]:
     """The one repair round: a repaired spec may replace only a spec whose first draft has an error in the
     validation file."""
@@ -871,6 +906,7 @@ def checks(root: Path, set_dir: Path, pin: dict, stage: str, reader: str | None 
         vrel, rrel = pin["validation"][r], pin["specs_repaired"][r]
         has_val, has_rep = at_head(root, vrel) is not None, (root / rrel).is_file() or at_head(root, rrel) is not None
         if st == "validate":
+            errs += [f"{what}: {m}" for m in exclusion_errors(bundle)]
             if has_val:
                 errs.append(f"the validation file {vrel} is committed; the specs are validated once")
             continue
@@ -1846,6 +1882,18 @@ def main(argv: list[str]) -> int:
         print(f"{path.relative_to(ROOT)}: " + (f"sha256 {sha256(text.encode())}" if same else
                                               "NOT what the two documents give (run with --write)"))
         return 0 if same else 1
+    if "--validate-specs" in argv and "--set" not in argv:
+        i = argv.index("--validate-specs") + 1
+        if i >= len(argv) or not Path(argv[i]).is_file():
+            print(__doc__)
+            return 2
+        try:
+            errs = exclusion_errors(json.loads(Path(argv[i]).read_text()))
+        except ValueError as ex:
+            print(f"REFUSED:\n{argv[i]} is not JSON ({ex})")
+            return 2
+        print("REFUSED:\n" + "\n".join(errs) if errs else f"{argv[i]}: no entry states a kind's excluded cases")
+        return 2 if errs else 0
     if "--set" not in argv:
         print(__doc__)
         return 2

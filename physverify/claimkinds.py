@@ -25,6 +25,11 @@ Fields of an entry:
                 tool fills from the theory file (a law's name) or an evidence file (its id), not a
                 spec key.
               `tests/test_claimkinds.py` checks each key against the code and every spec using it.
+  excludes    optional, one line: the part of the kind's class its statement does not cover (amendment (a) of
+              2026-12-02 in benchmark/READING_POLICY_PREREG.md, section 11). Present only on a kind whose statement
+              excludes members of its class; the audit of every kind is docs/kind-exclusions.md. A spec of such a
+              kind must state the range: benchmark/run_later.py refuses an entry with `spec_cfl` `none` or cfl
+              relation `same` for it (`exclusion_errors`).
 
 `--write` rewrites the table in docs/claim-kinds.md between the two marker comments;
 without it the table is printed. `tests/test_claimkinds.py` fails if that file drifts.
@@ -344,7 +349,9 @@ KINDS: dict[str, dict] = {
                       "sum_j j^2 c_j != nu^2. 'Such schemes are second order' is this kind negated",
         "layers": ["schemes"], "meaning": "godunov_order_barrier_meaning",
         "params": {"stencil": {"schemes": "claims.godunov_order_barrier.stencil?"},
-                   "nu_range": {"schemes": "claims.godunov_order_barrier.nu_range?"}}},
+                   "nu_range": {"schemes": "claims.godunov_order_barrier.nu_range?"}},
+        "excludes": "every integer nu (the exact shift v_i = u_{i-nu} is a monotone consistent linear scheme there, "
+                    "exact, so not at most first order)"},
     "conservation_class": {
         "gloss": "every scheme in conservation form v_i = u_i - lam (F_{i+1/2} - F_{i-1/2}), one flux value per "
                  "interface computed by any formula from the stated stencil, conserves sum_i u_i on periodic grids",
@@ -480,6 +487,11 @@ def require(layer: str, names) -> None:
     bad = [n for n in names if n not in KINDS or layer not in KINDS[n]["layers"]]
     if bad:
         raise ValueError(f"claim names {bad} of layer {layer!r} are not registered for it in physverify/claimkinds.py")
+
+
+def excludes(name: str) -> str | None:
+    """The kind's recorded exclusion (`excludes`), or None for a kind whose statement covers its whole class."""
+    return KINDS[name].get("excludes")
 
 
 BEGIN, END = "<!-- claim-kinds:begin -->", "<!-- claim-kinds:end -->"

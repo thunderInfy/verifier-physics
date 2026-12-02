@@ -78,7 +78,9 @@ def test_layers_match_usage():
 
 def test_entries_are_well_formed():
     for name, k in KINDS.items():
-        assert set(k) == {"gloss", "quantifier", "layers", "meaning", "params"}, name
+        assert set(k) - {"excludes"} == {"gloss", "quantifier", "layers", "meaning", "params"}, name
+        assert "excludes" not in k or (isinstance(k["excludes"], str) and k["excludes"].strip()
+                                       and "\n" not in k["excludes"]), name
         assert k["gloss"] and k["quantifier"] and "\n" not in k["gloss"] + k["quantifier"], name
         assert k["layers"] and set(k["layers"]) <= set(LAYERS), name
         assert isinstance(k["params"], dict), name
@@ -237,28 +239,24 @@ def test_write_is_clean_and_idempotent(tmp_path, monkeypatch):
 
 # physverify/claimkinds.py at the commit round 2 of the reading-policy measurement was scored at, after the one
 # edit declared in section 10 of benchmark/READING_POLICY_PREREG.md (2026-11-30), after the seven class kinds
-# declared in the follow-up line of section 11 dated 2026-12-01, and after the kinds and the all-n layer declared in
-# the follow-up line dated 2026-12-02
+# declared in the follow-up line of section 11 dated 2026-12-01, after the kinds and the all-n layer declared in
+# the follow-up line dated 2026-12-02, and after amendment (a) of the line of 2026-12-02 on soundness (`excludes`)
 SHA256_AS_SCORED = "51fc7fd6fe2b332b7f38e18332495628615b912ce3d8faee6c5a3e96ee0a2cf4"
 SHA256_SECTION_10 = "4061f09215e06ad36f1b464b83c6c017b879323290c76e41bf5cbc8b26934090"
-SHA256_BEFORE = "1fa4b8ce89d5923326f7d277f426f80cde979fa4140917ce647e3bb68bcc1c9e"     # the line of 2026-12-01
-SHA256_AMENDED = "72b9f2f56425078f36fb4e91e3f349dc70bb8903dd3a23d56f2c7664a23ae21a"
-BEFORE_COMMIT = "e801c0c"          # the last commit on main that edited the registry before the line of 2026-12-02
-ADDED = ("tvd_incremental_form", "max_principle_incremental_form", "positive_under_cfl_all_n",
-         "local_max_principle_under_cfl_all_n", "tvd_under_cfl_all_n", "ssp_preserves_all_n")
-ALL_N_ADDED = ADDED[2:]
-# the lines of the old file the edit changes rather than keeps: the layers tuple gains "all_n", and the docstring's
-# line on `layers` names it
-CHANGED_LINES = ('LAYERS = ("schemes", "variational", "conserved", "derivation", "theory", "reconstruction")',
-                 "  layers      where the name is used: schemes, variational, conserved, derivation, theory, reconstruction")
+SHA256_BEFORE = "72b9f2f56425078f36fb4e91e3f349dc70bb8903dd3a23d56f2c7664a23ae21a"     # the kinds of 2026-12-02
+SHA256_AMENDED = "6bac843bbb1f9e56005cdd13d6567e37df347c78cd4e92d66938dea1f21e93d7"
+BEFORE_COMMIT = "29a2888"          # the last commit on main that edited the registry before amendment (a)
+EXCLUDING = {"godunov_order_barrier"}
+# the one line of the old file the edit changes rather than keeps: the barrier's params line closes the entry there
+CHANGED_LINES = ('                   "nu_range": {"schemes": "claims.godunov_order_barrier.nu_range?"}}},',)
 
 
-def test_the_amended_registry_adds_the_declared_kinds_and_changes_nothing_else(tmp_path):
-    """What the follow-up line of section 11 dated 2026-12-02 states about its edit of physverify/claimkinds.py,
-    checked against the file the line of 2026-12-01 left (read from the git history; skips without it): the six
-    kinds are added; every other kind is the same entry, in the same order; LAYERS gains `all_n` at its end and
-    nothing else; every line of the old file except CHANGED_LINES is kept; the generated table gains the six rows
-    and changes no other; the line gives both hashes and every added kind.
+def test_the_amended_registry_adds_the_exclusion_and_changes_nothing_else(tmp_path):
+    """What the follow-up lines of section 11 dated 2026-12-02 on amendment (a) state about its edit of
+    physverify/claimkinds.py, checked against the file before it (read from the git history; skips without it):
+    the same kinds in the same order; every entry the same except that `godunov_order_barrier` gains `excludes`;
+    the docstring gains the field and the module the function `excludes`; every line of the old file except
+    CHANGED_LINES is kept; the generated table (docs/claim-kinds.md) does not change; the lines give both hashes.
 
     This test describes ONE amendment. The next declared edit of the registry replaces it by a test of that one."""
     import hashlib
@@ -275,21 +273,21 @@ def test_the_amended_registry_adds_the_declared_kinds_and_changes_nothing_else(t
     spec = importlib.util.spec_from_file_location("claimkinds_before", old_path)
     old = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(old)
-    assert set(KINDS) - set(old.KINDS) == set(ADDED) and set(old.KINDS) <= set(KINDS)
-    assert [k for k in KINDS if k not in ADDED] == list(old.KINDS)
-    assert all(KINDS[k] == old.KINDS[k] for k in old.KINDS) and LAYERS == (*old.LAYERS, "all_n")
-    assert [k for k in ADDED if KINDS[k]["layers"] == ["all_n"]] == list(ALL_N_ADDED)
-    # only lines are added, except CHANGED_LINES: the old file without them is the new one with lines taken out
+    assert list(KINDS) == list(old.KINDS) and LAYERS == old.LAYERS
+    assert {k for k in KINDS if "excludes" in KINDS[k]} == EXCLUDING
+    assert all({x: y for x, y in KINDS[k].items() if x != "excludes"} == old.KINDS[k] for k in KINDS)
+    assert all(claimkinds.excludes(k) == KINDS[k].get("excludes") for k in KINDS)
+    assert "integer nu" in claimkinds.excludes("godunov_order_barrier")
     a, b = old_path.read_text().split("\n"), new_path.read_text().split("\n")
     assert all(x in a for x in CHANGED_LINES) and not any(x in b for x in CHANGED_LINES)
     it = iter(b)
     assert all(any(x == y for y in it) for x in a if x not in CHANGED_LINES)
-    was, now = old.table().split("\n"), claimkinds.table().split("\n")
-    assert [r for r in now if not any(f"| `{k}` |" in r for k in ADDED)] == was and len(now) == len(was) + len(ADDED)
-    prereg = (ROOT / "benchmark" / "READING_POLICY_PREREG.md").read_text()
+    assert old.table() == claimkinds.table()
+    prereg = " ".join((ROOT / "benchmark" / "READING_POLICY_PREREG.md").read_text().split())
     line = prereg.split("<!-- later-readings-followup:begin -->", 1)[1].split("<!-- later-readings-followup:end -->")[0]
-    line = line.split("\n- 2026-12-02, after the line on development data above", 1)[1]
-    for phrase in (f"`{SHA256_BEFORE}`", f"`{SHA256_AMENDED}`", *[f"`{k}`" for k in ADDED]):
+    line = line.split("(d) Two pipelines must agree.", 1)[1]
+    for phrase in (f"`{SHA256_BEFORE}`", f"`physverify/claimkinds.py` (sha256 `{SHA256_AMENDED}`)",
+                   "`godunov_order_barrier`", "docs/kind-exclusions.md"):
         assert phrase in line, phrase
 
 

@@ -49,17 +49,17 @@ Three kinds of U appear in the last column:
 
 Counting rule: lines that are not blank, not a comment and not part of a docstring, attributed to the top-level
 function or class they sit in; module-level statements (imports, constants, tables) are the file's "(module level)"
-row. 68 files, 1,129 top-level functions and classes, 15,969 lines.
+row. 68 files, 1,130 top-level functions and classes, 15,973 lines.
 
 | target | functions | lines T | lines U |
 |---|---|---|---|
 | kernel | 591 | 8,631 | 12 (one replay function that no verdict path calls yet) |
-| domain | 41 | 983 | 9 |
+| domain | 42 | 985 | 11 |
 | io | 70 | 856 | 73 |
 | utils | 119 | 909 | 283 |
 | services | 276 | 0 | 3,718 |
 | cli | 32 | 25 (bench plumbing, bench tables only) | 470 |
-| total | 1,129 | 11,404 | 4,565 |
+| total | 1,130 | 11,406 | 4,567 |
 
 So 71% of the package is trusted today, and kernel/ would hold 8,643 lines (54%). Most of the kernel is the exact
 Python checkers: a verdict labelled `exact` that Lean has not replayed rests on them, and a verdict Lean has
@@ -79,7 +79,7 @@ the quantifier rule, whose ten new functions were not in the table. With the rep
 With its second step: 9,893 of 14,015 (71%). That count also takes in `claimkinds_readme.py` (42 lines, cli, U),
 a file added after the count before it and missing from the table until now, so the sentence "every function is
 in the table" was false in between. With the two lines of `cellaverage.parse_spec` that refuse an empty list of
-hypotheses ([FAULTS.md](FAULTS.md)): 9,895 of 14,017 (71%). With the key-path batch (Tadmor's check on Q and its exact box decision, ill-posed input as MALFORMED, witnesses off vanishing denominators, and `physverify/limits.py`, the checker's size bounds, whose guards are io U): 10,187 of 14,417 (71%). With the partial-domain rule of 2026-12-01 (a for-all row on a spec whose denominator is 0 at a rational state is MALFORMED with that state; `defined.vanishes_at`, `defined.zero_state` utils T, `schemes._not_states`, `undefined_state`, `partial_domain_row` kernel T): 10,247 of 14,477 (71%). With the walks that share repeated subtrees (nested abs/min/max/minmod: the helpers split out of `expr`, `units.dim_of`, `schemes/poly` and `tools/eulerlagrange` functions take their rows, the sort key `poly._repr_cmp` utils T, the Lean-term bound `limits.lean_term_ok` io U): 10,384 of 14,644 (71%). With the class kinds for v4 (2026-12-01: the local maximum principle of the monotone-flux class, the existential forms, the order barrier and conservation of a class; `schemes/class_exists.py` and `schemes/class_theorems.py` are kernel T except their candidate searches and the LP cross-check, services U; the registry's seven entries are domain T; the empty class is MALFORMED): 10,808 of 15,262 (71%). With the normal form kept across calls (`poly._DefaultMemo` and `poly._atom_power`, utils T like `from_expr` and `_mono_mul` they serve) and `MAX_SIGN_CELLS` moved from `schemes/checks.py` (module level, domain T) to `limits.py` (module level, io U; past it a claim is UNKNOWN, which fails safe): 10,837 of 15,292 (71%). With Harten's lemma from the coefficients of the incremental form (2026-12-02: `schemes/incremental_form.py`, kernel T except its candidate searches and member generator, services U; the registry's two entries are domain T): 11,172 of 15,726 (71%). With the all-n layer (2026-12-02: `all_n.py`, kernel T except `main`, cli U; its four registry entries are domain T, the README's column for them cli U): 11,404 of 15,969 (71%).
+hypotheses ([FAULTS.md](FAULTS.md)): 9,895 of 14,017 (71%). With the key-path batch (Tadmor's check on Q and its exact box decision, ill-posed input as MALFORMED, witnesses off vanishing denominators, and `physverify/limits.py`, the checker's size bounds, whose guards are io U): 10,187 of 14,417 (71%). With the partial-domain rule of 2026-12-01 (a for-all row on a spec whose denominator is 0 at a rational state is MALFORMED with that state; `defined.vanishes_at`, `defined.zero_state` utils T, `schemes._not_states`, `undefined_state`, `partial_domain_row` kernel T): 10,247 of 14,477 (71%). With the walks that share repeated subtrees (nested abs/min/max/minmod: the helpers split out of `expr`, `units.dim_of`, `schemes/poly` and `tools/eulerlagrange` functions take their rows, the sort key `poly._repr_cmp` utils T, the Lean-term bound `limits.lean_term_ok` io U): 10,384 of 14,644 (71%). With the class kinds for v4 (2026-12-01: the local maximum principle of the monotone-flux class, the existential forms, the order barrier and conservation of a class; `schemes/class_exists.py` and `schemes/class_theorems.py` are kernel T except their candidate searches and the LP cross-check, services U; the registry's seven entries are domain T; the empty class is MALFORMED): 10,808 of 15,262 (71%). With the normal form kept across calls (`poly._DefaultMemo` and `poly._atom_power`, utils T like `from_expr` and `_mono_mul` they serve) and `MAX_SIGN_CELLS` moved from `schemes/checks.py` (module level, domain T) to `limits.py` (module level, io U; past it a claim is UNKNOWN, which fails safe): 10,837 of 15,292 (71%). With Harten's lemma from the coefficients of the incremental form (2026-12-02: `schemes/incremental_form.py`, kernel T except its candidate searches and member generator, services U; the registry's two entries are domain T): 11,172 of 15,726 (71%). With the all-n layer (2026-12-02: `all_n.py`, kernel T except `main`, cli U; its four registry entries are domain T, the README's column for them cli U): 11,404 of 15,969 (71%). With the `excludes` field of amendment (a) (2026-12-02: one registry entry, domain T, and `claimkinds.excludes`, domain U): 11,406 of 15,973 (71%).
 
 What the replay changed in this count, and what it did not. The untrusted lines rose by 337: the searches that
 are U now, as functions that moved from T or as loops split out of their checks. The trusted total did not
@@ -147,6 +147,7 @@ domain, io, utils, kernel, services, cli.
 | `cellaverage.py` | `main` | cli | U | bench table printer |
 | `claimkinds.py` | (module level) | domain | T | KINDS: the one reading (gloss, quantifier, Lean meaning theorem, params) of every claim name, printed in the README table and counted by the paper; the quantifier TEXT is parsed by schemes/narrowing.py:cfl_quantifier to choose NECESSARY/SUFFICIENT in bench scoring |
 | `claimkinds.py` | `require` | domain | U | import-time guard that a layer's names are registered; failing to raise changes no computed value |
+| `claimkinds.py` | `excludes` | domain | U | reads a kind's `excludes` (amendment (a) of 2026-12-02); no check reads it, only the scorer's spec validator (benchmark/run_later.py) |
 | `claimkinds.py` | `_cell`, `table`, `readme_block`, `main` | cli | U | prints/rewrites the README claim-kinds table; tests/test_claimkinds.py compares README with table() |
 | `claimkinds_readme.py` | `decided_by`, `table`, `readme_block`, `main`, `shapes`, (module level) | cli | U | prints/rewrites the short claim-kinds table of README.md (the column 'Decided by' from schemes/claims.py and a hand-written table); tests/test_docs.py compares README with it; no verdict reads it |
 | `claims.py` | `check_claim`, `wrong`, `main`, (module level) | cli | U | entry point and bench scoring: loads a file, hands the planner's candidates to derivation.py:judge or conserved.py:judge and prints their Result; `wrong` compares with the file's truth label and decides the exit code only |

@@ -178,7 +178,7 @@ claim verdict (sufficient, necessary, equivalent) is in [docs/schemes.md](docs/s
 | Planners and tools that search for proofs and witnesses | Planners that search for proofs and certificates are not trusted where their output is replayed (linear-programming certificates, Lean proofs, trajectory boxes); the witness of a scheme refutation is replayed on the spec's own expressions before `REFUTED` is printed, except the cases [docs/TRUST.md](docs/TRUST.md#trusted-today-need-not-be) lists (truncation order, the "at every dt/dx" and "for every small nu" parts, the reconstruction files). | `physverify/tools/`, `planner.py`, `schemes/lean_planner.py` |
 | Float64 studies | evidence only | `physverify/schemes/` |
 
-The function-level account is [docs/TRUST.md](docs/TRUST.md): 11,404 of 15,969 code lines (71%) are trusted today.
+The function-level account is [docs/TRUST.md](docs/TRUST.md): 11,406 of 15,973 code lines (71%) are trusted today.
 
 ## What is not verified
 
@@ -253,6 +253,7 @@ The function-level account is [docs/TRUST.md](docs/TRUST.md): 11,404 of 15,969 c
 | [docs/class-theorems.md](docs/class-theorems.md) | Harten's lemma and SSP time stepping in Lean, and which verdicts use them |
 | [docs/lean-certificates.md](docs/lean-certificates.md) | what `--lean` replays, what stays trusted after a replay, the stored measurement and `carry`, costs |
 | [docs/claim-kinds.md](docs/claim-kinds.md) | every claim kind in full (generated) |
+| [docs/kind-exclusions.md](docs/kind-exclusions.md) | which kinds exclude part of their class (the audit of amendment (a)); only the order barrier does |
 | [docs/benchmarks.md](docs/benchmarks.md) | the benchmark sets, who read what, the canonical tally, the mutation run |
 | [docs/FAULTS.md](docs/FAULTS.md) | faults found, one row each with its status (not all are fixed) |
 | [docs/TRUST.md](docs/TRUST.md) | which function is trusted, which is re-checked and by what |
