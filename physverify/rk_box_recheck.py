@@ -12,6 +12,9 @@ VERIFIED: the free and fixed entries partition the decimal entries; fixed values
 the listed conditions are, as a set, all conditions up to p that are not exactly satisfied for every point of the
 box (those must evaluate to the point 0); then the Krawczyk image x~ - Y g(x~) + (I - Y J(X))(X - x~) is
 recomputed with the certificate's Y (any Y is valid) and must lie strictly inside the sub-box X.
+VERIFIED by an exact witness (method "exact witness"): the witness names exactly the box entries, each value lies
+in its box (the exact entries keep their written values), and every condition we generate evaluates exactly to 0
+there (point evaluation with Fractions; nothing taken from the certificate but the witness).
 """
 
 from __future__ import annotations
@@ -285,6 +288,8 @@ def _recheck(cert):
         return False, "the condition is not excluded over the box"
     if cert["kind"] != "verified":
         return False, f"kind {cert['kind']!r}"
+    if cert.get("method") == "exact witness":
+        return _recheck_witness(cert, point, box)
     free, fixed = list(cert["free"]), {n: Fraction(v) for n, v in cert["fixed"].items()}
     if len(set(free)) != len(free) or set(free) & set(fixed) or set(free) | set(fixed) != set(box):
         return False, "free and fixed entries do not partition the decimal entries"
@@ -337,4 +342,22 @@ def _recheck(cert):
             lo, hi = lo + w[0], hi + w[1]
         if not (X[free[a]][0] < lo and hi < X[free[a]][1]):
             return False, f"the Krawczyk image is not strictly inside the sub-box in {free[a]}"
+    return True, ""
+
+
+def _recheck_witness(cert, point, box):
+    """An exact witness: it names every box entry once, each value lies in that entry's box, and at the witness
+    (with the exact entries at their written values) EVERY condition up to p, and every Shu-Osher row sum or c
+    condition, evaluates exactly to 0. The certificate's list of conditions is not trusted: ours are recomputed."""
+    w = {n: Fraction(v) for n, v in cert["witness"].items()}
+    if set(w) != set(box):
+        return False, "the witness does not name exactly the box entries"
+    for n, v in w.items():
+        if not box[n][0] <= v <= box[n][1]:
+            return False, f"witness value of {n} outside its box"
+    at = dict(point)
+    at.update({n: D.c(v) for n, v in w.items()})
+    for lab, g in _conditions(cert, at).items():
+        if not (g.lo == 0 == g.hi):
+            return False, f"condition {lab} does not hold exactly at the witness"
     return True, ""
