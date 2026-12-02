@@ -28,6 +28,10 @@ so `C i` plays `C_{i+1/2}` and `D (i-1)` plays `D_{i-1/2}`. Then, with `Δu_i = 
 
 * `harten_tvd`: `0 ≤ C j`, `0 ≤ D j`, `C j + D j ≤ 1` for all `j` give `TV v ≤ TV u`.
 * `harten_tvd_of_form`: the same for a scheme `H` whose coefficients may depend on the data.
+* `tvd_incremental_form_meaning`: the same for every scheme of a class whose coefficients at each
+  interface are given functions of a point of the class.
+* `harten_max_principle`, `max_principle_incremental_form_meaning`: `0 ≤ C i`, `0 ≤ D (i-1)`,
+  `C i + D (i-1) ≤ 1` keep `v i` between the smallest and the largest value of its stencil.
 * `linear_tvd`: `v i = a u(i-1) + b u i + c u(i+1)` with `a + b + c = 1`, `a, b, c ≥ 0`.
 * `upwind_tvd`: first-order upwind, `0 ≤ ν ≤ 1`.
 * `monotone_tvd`: a three-point conservative scheme whose update is nondecreasing in each
@@ -110,6 +114,64 @@ theorem harten_tvd_of_form (H : (ZMod N → α) → (ZMod N → α)) (C D : (ZMo
   have : H u = hartenStep u (C u) (D u) := funext (hform u)
   rw [this]
   exact harten_tvd u (C u) (D u) hC hD hCD
+
+/-- **Harten's lemma for a class of schemes in incremental form** (claim kind
+`tvd_incremental_form`, physverify/schemes/incremental_form.py). At each interface `j` the
+coefficients are `Cf g (x j)` and `Df g (x j)`, where `x j` is a point of the class (`K g (x j)`)
+and `g` holds the quantities every interface shares; `x` may be chosen from the data in any way.
+If `K` implies the three bounds of the lemma, one step does not raise TV. -/
+theorem tvd_incremental_form_meaning {γ ι : Type*} {K : γ → ι → Prop} {Cf Df : γ → ι → α}
+    (hK : ∀ g x, K g x → 0 ≤ Cf g x ∧ 0 ≤ Df g x ∧ Cf g x + Df g x ≤ 1)
+    (g : γ) (x : ZMod N → ι) (hx : ∀ j, K g (x j)) (u : ZMod N → α) :
+    TV (hartenStep u (fun j => Cf g (x j)) (fun j => Df g (x j))) ≤ TV u :=
+  harten_tvd u _ _ (fun j => (hK g (x j) (hx j)).1) (fun j => (hK g (x j) (hx j)).2.1)
+    (fun j => (hK g (x j) (hx j)).2.2)
+
+omit [NeZero N] in
+/-- **The local maximum principle in incremental form.** With `C i ≥ 0`, `D (i-1) ≥ 0` and
+`C i + D (i-1) ≤ 1` (the two coefficients acting on cell `i`), `v i` is the convex combination
+`D (i-1) u (i-1) + (1 - C i - D (i-1)) u i + C i u (i+1)`. -/
+theorem harten_max_principle (u C D : ZMod N → α) (i : ZMod N) (hC : 0 ≤ C i)
+    (hD : 0 ≤ D (i - 1)) (hCD : C i + D (i - 1) ≤ 1) :
+    min (u (i - 1)) (min (u i) (u (i + 1))) ≤ hartenStep u C D i ∧
+      hartenStep u C D i ≤ max (u (i - 1)) (max (u i) (u (i + 1))) := by
+  have hm1 : min (u (i - 1)) (min (u i) (u (i + 1))) ≤ u (i - 1) := min_le_left _ _
+  have hm2 : min (u (i - 1)) (min (u i) (u (i + 1))) ≤ u i :=
+    le_trans (min_le_right _ _) (min_le_left _ _)
+  have hm3 : min (u (i - 1)) (min (u i) (u (i + 1))) ≤ u (i + 1) :=
+    le_trans (min_le_right _ _) (min_le_right _ _)
+  have hM1 : u (i - 1) ≤ max (u (i - 1)) (max (u i) (u (i + 1))) := le_max_left _ _
+  have hM2 : u i ≤ max (u (i - 1)) (max (u i) (u (i + 1))) :=
+    le_trans (le_max_left _ _) (le_max_right _ _)
+  have hM3 : u (i + 1) ≤ max (u (i - 1)) (max (u i) (u (i + 1))) :=
+    le_trans (le_max_right _ _) (le_max_right _ _)
+  have hB : 0 ≤ 1 - C i - D (i - 1) := by linarith
+  have e : hartenStep u C D i =
+      (1 - C i - D (i - 1)) * u i + C i * u (i + 1) + D (i - 1) * u (i - 1) := by
+    simp only [hartenStep]
+    ring
+  rw [e]
+  constructor
+  · nlinarith [mul_le_mul_of_nonneg_left hm2 hB, mul_le_mul_of_nonneg_left hm3 hC,
+      mul_le_mul_of_nonneg_left hm1 hD]
+  · nlinarith [mul_le_mul_of_nonneg_left hM2 hB, mul_le_mul_of_nonneg_left hM3 hC,
+      mul_le_mul_of_nonneg_left hM1 hD]
+
+omit [NeZero N] in
+/-- **Every scheme of a class in incremental form keeps the local maximum principle** (claim kind
+`max_principle_incremental_form`). The class as in `tvd_incremental_form_meaning`; the two
+coefficients acting on a cell come from two interfaces, so `K` must bound `C` at one point of the
+class and `D` at any other point that shares `g`. -/
+theorem max_principle_incremental_form_meaning {γ ι : Type*} {K : γ → ι → Prop}
+    {Cf Df : γ → ι → α}
+    (hK : ∀ g x y, K g x → K g y → 0 ≤ Cf g x ∧ 0 ≤ Df g y ∧ Cf g x + Df g y ≤ 1)
+    (g : γ) (x : ZMod N → ι) (hx : ∀ j, K g (x j)) (u : ZMod N → α) (i : ZMod N) :
+    min (u (i - 1)) (min (u i) (u (i + 1))) ≤
+        hartenStep u (fun j => Cf g (x j)) (fun j => Df g (x j)) i ∧
+      hartenStep u (fun j => Cf g (x j)) (fun j => Df g (x j)) i ≤
+        max (u (i - 1)) (max (u i) (u (i + 1))) := by
+  obtain ⟨h1, h2, h3⟩ := hK g (x i) (x (i - 1)) (hx i) (hx (i - 1))
+  exact harten_max_principle u _ _ i h1 h2 h3
 
 /-- A linear three-point scheme `v i = a u(i-1) + b u i + c u(i+1)`. -/
 def linStep (a b c : α) (u : ZMod N → α) (i : ZMod N) : α :=
