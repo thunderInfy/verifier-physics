@@ -10,6 +10,7 @@ import importlib.util
 import json
 import math
 import re
+from fractions import Fraction
 from pathlib import Path
 
 import pytest
@@ -55,7 +56,7 @@ def test_p_recomputed_from_the_verdict_files():
             x = nums[part][r]
             decided = sum(f["printed"] in ("VERIFIED", "REFUTED") for f in v["fields"])
             assert x["all"] == 2 * n_items and x["decided"] == decided
-            assert x["p"] == decided / (2 * n_items)
+            assert x["p"] == Fraction(decided, 2 * n_items)
             assert x["new_kinds"] + x["older_kinds"] == decided
             assert x["match"] + x["wrong"] == x["endpoint_decided"] <= decided
             assert x["chosen_decided"] == 0, "a writer-chosen dt reached a decided field: a finding"
