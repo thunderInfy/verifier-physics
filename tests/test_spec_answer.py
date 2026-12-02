@@ -188,7 +188,8 @@ def test_fact_a_at_the_run_a_spec_with_a_validation_error_and_no_repair_is_never
 def test_fact_b_the_empty_object_passes_validate_for_a_scheme_kind(tmp_path):
     """(b): `validate(P, K, name, {}, [kind])` at the pin is `ok` for a kind of the scheme layer, so an empty spec
     is no invalid spec (it gets no repair; at the run it is checked like any other). Run in the runner's own
-    isolation: the pin checked out, `python -S`, RV3.clean_env, L.at_pin."""
+    isolation: the pin checked out, `python -S`, RV3.clean_env, L.at_pin, with the pin's own key file
+    (spec_keys_49ecde2.json; spec_keys.json also has kinds added after the pin, line of 2026-12-02)."""
     pin = L.load_pin(L.BENCH / "later_readings" / "V4_PIN.md")
     wt = tmp_path / "checker"
     subprocess.run(["git", "worktree", "add", "--detach", str(wt), pin["checker_commit"]], cwd=L.ROOT, check=True,
@@ -201,7 +202,7 @@ s = importlib.util.spec_from_file_location("rl", {str(L.BENCH / "run_later.py")!
 L = importlib.util.module_from_spec(s); s.loader.exec_module(L)
 pin = L.load_pin(L.BENCH / "later_readings" / "V4_PIN.md")
 P = L.at_pin(Path({str(wt)!r}), pin)
-K = json.loads((L.BENCH / "later_readings" / "spec_keys.json").read_text())
+K = json.loads((L.BENCH / "later_readings" / "spec_keys_49ecde2.json").read_text())
 kinds = [k for k, v in K["kinds"].items() if v["layer"] == "schemes"]
 print(json.dumps({{k: L.validate(P, K, "empty", {{}}, [k]) for k in kinds}}))
 """)

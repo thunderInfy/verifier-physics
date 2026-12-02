@@ -36,7 +36,7 @@ SET = "benchmark/setx"
 RULE = f"{SET}/carry_rule.json"
 KEYS = f"{SET}/spec_keys.json"
 REAL_KEYS = BENCH / "later_readings" / "spec_keys.json"
-K = json.loads(REAL_KEYS.read_text())
+K = REAL_K = json.loads(REAL_KEYS.read_text())
 # set-3 items (scored long ago): ids and expected values only; the synthetic readings below do not read them
 IDS = ["ranocha_etal_2020_rrk_entropy:03", "ranocha_etal_2020_rrk_entropy:04", "ranocha_etal_2020_rrk_entropy:13",
        "osher_chakravarthy_1983_entropy:01", "yee_1989_tvd_tm:01", "yee_1989_tvd_tm:02",
@@ -1421,8 +1421,9 @@ def test_the_key_file_is_what_the_generator_gives_from_the_two_documents():
     assert REAL_KEYS.read_text() == L.spec_keys_text(ROOT)
     assert list(K) == list(L.SPEC_KEYS_ENTRIES) and isinstance(K["about"], str)
     layers = {layer: [k for k, v in K["kinds"].items() if v["layer"] == layer] for layer in ("schemes", "reconstruction")}
-    # 27 scheme kinds at dbcf669, and the seven class kinds since the pin amendment of v4 (2026-12-01)
-    assert (len(layers["schemes"]), len(layers["reconstruction"]), len(K["kinds"])) == (34, 7, 41)
+    # 27 scheme kinds at dbcf669, the seven class kinds since the pin amendment of v4 (2026-12-01), and the two
+    # incremental-form kinds since the line of 2026-12-02 (the all-n kinds are no scheme spec's kinds)
+    assert (len(layers["schemes"]), len(layers["reconstruction"]), len(K["kinds"])) == (36, 7, 43)
     for kind, v in K["kinds"].items():
         assert set(v) == {"layer", "keys", "ranges"} and set(v["ranges"]) <= set(v["keys"]) and len(set(v["keys"])) == len(v["keys"])
         assert all(k.startswith("claims." if v["layer"] == "schemes" else ("claims[].", "reconstruction.")) for k in v["keys"])
@@ -1473,9 +1474,10 @@ LISTS_THAT_MAY_BE_EMPTY = ("claims.stated_identity.domain", "claims.ssp_class.fa
 
 def test_every_list_key_has_a_type_and_the_generators_table_is_its_source():
     """A list key is a key whose Type cell says `list` and that is no range. Each is `nonempty_list` or `list`;
-    no Type cell says `non-empty list` today, so every one comes from LIST_TYPES, with a reason."""
+    every one is in LIST_TYPES, with a reason, also the four keys of the incremental-form kinds (line of 2026-12-02)
+    whose Type cell says `non-empty list` (the generator checks that the cell and the table agree)."""
     lists = {k: t for k, t in K["types"].items() if t in (L.LIST, L.NONEMPTY_LIST)}
-    assert lists == {k: v[0] for k, v in L.LIST_TYPES.items()} and len(lists) == 27
+    assert lists == {k: v[0] for k, v in L.LIST_TYPES.items()} and len(lists) == 31
     assert tuple(k for k, t in lists.items() if t == L.LIST) == LISTS_THAT_MAY_BE_EMPTY
     assert all(isinstance(why, str) and why for _, why in L.LIST_TYPES.values())
     assert K["types"]["claims[].lam"] == L.RANGE_FROM_0 and "claims[].lam" not in L.LIST_TYPES      # a range wins
@@ -1548,8 +1550,17 @@ def test_the_kinds_of_the_key_file_are_the_pins_and_every_key_is_a_string_of_the
                                 "print(json.dumps({'file': physverify.__file__, 'schemes': list(claims.CLAIMS), "
                                 "'reconstruction': list(reconstruction.CLAIMS)}))\n")
     assert Path(got["file"]).resolve().is_relative_to(tmp_path.resolve())
+    # the pin's own key file: spec_keys.json as the pin amendment of v4 left it, before the line of 2026-12-02 added
+    # the incremental-form kinds, which the pin does not have. spec_keys.json holds the kinds of the working tree
+    K = json.loads((BENCH / "later_readings" / "spec_keys_49ecde2.json").read_text())
+    assert sha((BENCH / "later_readings" / "spec_keys_49ecde2.json").read_bytes()) == \
+        "65fe01eab5be0e3cd4a1549d177ab85647090b39cb9d4f1ef7daef127851f9d1"
+    from physverify import reconstruction as head_reconstruction
+    from physverify.schemes import claims as head_claims
+    head = {"schemes": list(head_claims.CLAIMS), "reconstruction": list(head_reconstruction.CLAIMS)}
     for layer in ("schemes", "reconstruction"):
         assert sorted(got[layer]) == sorted(k for k, v in K["kinds"].items() if v["layer"] == layer), layer
+        assert sorted(head[layer]) == sorted(k for k, v in REAL_K["kinds"].items() if v["layer"] == layer), layer
     code = {"schemes": "".join(p.read_text() for p in sorted((tree / "physverify/schemes").glob("*.py"))),
             "reconstruction": "".join((tree / "physverify" / f"{m}.py").read_text()
                                       for m in ("reconstruction", "cellaverage", "eno", "limiter"))}

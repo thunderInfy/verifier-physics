@@ -155,6 +155,16 @@ LIST_TYPES = {
                                                    "without the key [VERIFIED for stages 1, c 1]"),
     "claims.ssp_class_preserves_exists.conditions": (LIST, "no extra condition: the class the families give, or every "
                                                      "method; a larger class [VERIFIED for stages 1, c 1]"),
+    # the list keys of the two incremental-form kinds (line of 2026-12-02); no pin has them, so run empty on main
+    # (not at a pin): the spec is refused, ValueError, as the Type cell's "non-empty list" says
+    "claims.tvd_incremental_form.conditions": (NONEMPTY_LIST, "the conditions that define K: leave the key out for "
+                                               "none [main refuses an empty list, ValueError]"),
+    "claims.tvd_incremental_form.global": (NONEMPTY_LIST, "the names shared by every interface: leave the key out for "
+                                           "none [main refuses an empty list, ValueError]"),
+    "claims.max_principle_incremental_form.conditions": (NONEMPTY_LIST, "the conditions that define K: leave the key "
+                                                         "out for none [main refuses an empty list, ValueError]"),
+    "claims.max_principle_incremental_form.global": (NONEMPTY_LIST, "the names shared by every interface: leave the "
+                                                     "key out for none [main refuses an empty list, ValueError]"),
     "claims[].on": (NONEMPTY_LIST, "the points where the bounds are claimed: with none the claim is about no point " + _BAD_SPEC),
     "reconstruction.candidates": (NONEMPTY_LIST, "a reconstruction has a candidate [the pin's parse rejects an empty "
                                   "list only by its length against `weights.d`, and accepts both empty]"),

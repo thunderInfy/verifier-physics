@@ -497,9 +497,12 @@ def test_command_lines_do_not_overwrite_the_round1_record(capsys):
 
 # ------------------------------------------------------------------ numbers quoted in REVISION_NOTES.md
 
-def test_round1_numbers_quoted_in_the_revision_notes():
+def test_round1_numbers_quoted_in_the_revision_notes(monkeypatch):
     """POST HOC numbers of the notes: the secondary endpoint on the round-1 readings, claims matched as
-    multisets; and the value of the first draft, which paired them by position in the total order."""
+    multisets; and the value of the first draft, which paired them by position in the total order. The notes
+    were written with the layer-B rows before the line of 2026-12-02 (READING_POLICY_PREREG.md, section 11); its
+    rows B35 and B36 give kinds to some round-1 claims, so they are left out here: the notes are not rescored."""
+    monkeypatch.setattr(sc.layer_b, "ROWS", [r for r in sc.layer_b.ROWS if r[0] not in ("B35", "B36")])
     ids = cmp.item_ids()
     r1, r2 = (json.loads((D / f"readings_{k}.json").read_text()) for k in ("a1", "a2"))
     forms = dict(zip(ids, ((S.item_form(a), S.item_form(b)) for a, b in zip(r1["items"], r2["items"]))))

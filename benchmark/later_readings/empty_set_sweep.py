@@ -54,6 +54,8 @@ PIN = "dbcf669"
 # dbcf669 does not have; they are not swept here (a sweep of them would run at the checker of the v4 pin)
 KEY_FILE = HERE / "spec_keys_dbcf669.json"
 DEFAULT_PIN, DEFAULT_KEY_FILE = PIN, KEY_FILE
+# the v4 pin and its key file: a byte copy of spec_keys.json as the pin amendment of v4 left it (sha256 65fe01eab5be...)
+V4_PIN, V4_KEY_FILE = "49ecde2ca192d7496d1b46e32b5c3015eda6ca0b", HERE / "spec_keys_49ecde2.json"
 TABLE = HERE / "empty_set_sweep.json"
 AFTER = ROOT / "benchmark" / "differential" / "fix1" / "empty_set_sweep_after.json"
 RUNNER = ROOT / "benchmark" / "run_later.py"
@@ -324,11 +326,14 @@ def run_tree(tree: Path, js: list[dict], validate: bool = False) -> list[dict]:
 
 
 def use_pin(commit: str) -> None:
-    """Sweep at `commit` instead of dbcf669. Any other pin reads the key file of the working tree
-    (benchmark/later_readings/spec_keys.json, the key file of the v4 pin and its seven class kinds); dbcf669 keeps
-    its byte copy, so the committed record is what the default gives."""
+    """Sweep at `commit` instead of dbcf669. dbcf669 keeps its byte copy, so the committed record is what the
+    default gives; the v4 pin (49ecde2) keeps its own (spec_keys_49ecde2.json: spec_keys.json before the line of
+    2026-12-02 added the incremental-form kinds, which 49ecde2 does not have); any other pin reads the key file of
+    the working tree (benchmark/later_readings/spec_keys.json)."""
     global PIN, KEY_FILE
-    PIN, KEY_FILE = commit, DEFAULT_KEY_FILE if commit == DEFAULT_PIN else HERE / "spec_keys.json"
+    PIN = commit
+    KEY_FILE = (DEFAULT_KEY_FILE if commit == DEFAULT_PIN else V4_KEY_FILE if V4_PIN.startswith(commit[:7])
+                else HERE / "spec_keys.json")
 
 
 def has_pin(root: Path = ROOT) -> bool:

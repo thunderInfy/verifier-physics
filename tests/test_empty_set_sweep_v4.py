@@ -2,7 +2,7 @@
 
 benchmark/later_readings/empty_set_sweep.py --pin <that commit> --table benchmark/later_readings/empty_set_sweep_v4.json
 runs the inputs that empty the set of every range, bound and list key of the key file of the v4 pin
-(spec_keys.json, with the seven class kinds of the pin amendment) at that checker and on the working tree. A
+(spec_keys_49ecde2.json, the key file of the pin amendment, with its seven class kinds) at that checker and on the working tree. A
 measurement only: the pin is frozen, and nothing here changes the checker. The tests: the table is what the sweep
 gives; every one of the seven kinds is there with its swept keys (or has none); what each of their inputs reads at
 the pin and whether the runner's validation refuses it; which inputs anywhere read VERIFIED or raise without being
@@ -95,7 +95,7 @@ def test_the_v4_table_is_what_the_sweep_gives_at_the_v4_pin(now):
 
 
 def test_the_table_is_of_the_v4_pin_and_its_key_file():
-    assert T["pin"] == V4_PIN and W.KEY_FILE.name == "spec_keys.json"
+    assert T["pin"] == V4_PIN and W.KEY_FILE.name == "spec_keys_49ecde2.json"
     assert T["spec_keys_sha256"] == L.sha256(W.KEY_FILE.read_bytes())
     assert [tuple(p) for p in T["pairs"]] == W.pairs(K, W.list_keys(L))
     assert (len(T["pairs"]), len(T["inputs"]), len(T["carriers"]), len(T["list_keys"])) == (56, 267, 116, 28)

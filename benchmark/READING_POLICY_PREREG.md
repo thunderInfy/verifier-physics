@@ -1927,4 +1927,24 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   `benchmark/later_readings/spec_keys.json` (sha256
   `58bce1e0c2b4969ff05ca3c02d35a464d21d95b0fb92923c19745c2cc103b17a`), from
   `65fe01eab5be0e3cd4a1549d177ab85647090b39cb9d4f1ef7daef127851f9d1`.
+- 2026-12-02, after the Lean run of the line above, a change of bookkeeping only. **The runner's table of list
+  types, and the key file of the v4 pin.** `LIST_TYPES` in `benchmark/run_later.py` gains the four list keys of the
+  two incremental-form kinds (`conditions`, `global` of each), all `nonempty_list`, as their Type cell says (main
+  refuses an empty list there; no pin has these keys); nothing else in the runner changes, and the key file it
+  generates does not change. The file in force for the runner: `benchmark/run_later.py` (sha256
+  `93fd3c98a5d78a28eaa53624fa8eada567827ac9ec05f137df8dcf26bf9bf2de`), from
+  `f7ffc27beeb6f5dc5a5b3de709d78ab3e5848fd3f4f670240daa6f8641742b3a`. The v4 pin's checker (49ecde2) does not
+  have the two kinds, so its key file is kept as a byte copy, as the sweep at dbcf669 keeps its own:
+  `benchmark/later_readings/spec_keys_49ecde2.json` (sha256
+  `65fe01eab5be0e3cd4a1549d177ab85647090b39cb9d4f1ef7daef127851f9d1`, the key file of the pin amendment of v4).
+  `benchmark/later_readings/empty_set_sweep.py` reads it for `--pin 49ecde2` (sha256
+  `b07224c174cd726c803aea8334dc88527e4a8bb018ff1628550592d87e4d825a` ->
+  `31f1006e5e48a4b292e97b26f27c14026ee70f8e22728c354d7a964837db5b92`); `empty_set_sweep_v4.json` does not change.
+  The tests that compare the v4 pin's kinds with a key file (`tests/test_run_later.py`, `tests/test_spec_answer.py`,
+  `tests/test_empty_set_sweep_v4.py`) read that copy. V4_PIN.md, its `checker_commit`, `lean_store` and
+  `spec_keys` entry are not edited; the recorded results of set 4 are not rescored. The Lean run: 686 theorems
+  measured on lean-build (GCP e2-standard-8), 686 accepted, 0 rejected, error or timeout; the 24 meaning theorems
+  of the registry accepted (`iterate_mem`, `iterate_le` with no axiom); store
+  `papers/scheme-claims/lean_measured_key_ef0b8276dd4a.json`, carried with no rerun and no verdict change from the
+  store of the run.
 <!-- later-readings-followup:end -->
