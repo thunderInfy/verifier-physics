@@ -290,11 +290,8 @@ more symbol. `nu` in a flux or an update is an undeclared symbol (write `a*lam`)
 ### 2.4 Params
 
 `params` maps a name to a number. Write every value as a string (`"1"`, `"1/3"`, `"0.25"`): it is then the
-exact rational. A JSON integer is the same number, and so is a JSON `0.1`: since 2026-12-02 a JSON number in
-`params` or `claims` is read through its decimal text (`schemes.exact_numbers`; before, it was the binary float next
-to 1/10, a checker fault in [FAULTS.md](FAULTS.md)). A decimal with more than 15 significant digits is rounded by
-the JSON parser first: write it as a string. The order p of the float studies (`claims.order`, `order_l1`,
-`order_linf`) and the `test` block stay floats. Each param replaces its name, as an exact rational, in
+exact rational. A JSON integer is the same number; a JSON `0.1` is taken as the binary float next to 1/10, so a
+verdict can differ from that of `"0.1"`. Each param replaces its name, as an exact rational, in
 `pde.flux`, `scheme.*`, and the expressions of `claims.entropy_stability` and `claims.stated_identity`. It is
 not substituted in `claims.smooth_truncation.data`, in class conditions or in limiter bounds.
 

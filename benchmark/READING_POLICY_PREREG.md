@@ -2100,5 +2100,7 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   `physverify/claimkinds.py`, `benchmark/reading_layer_b.py` and `benchmark/run_later.py` do not change. No pinned
   bundle or repair has a JSON float (every number is a string), and every run of a pin uses the pin's checker
   commit, so no verdict file, results page or `--rerun` changes; the next pin's checker reads decimals exactly.
+  The format documents (`docs/spec-format.md`, `docs/reconstruction-spec-format.md`) are not edited: 2.4 of the first
+  still says a JSON `0.1` in `params` is the binary float, which no longer holds after this line.
   **Tests that pin this:** `tests/test_exact_decimals.py`.
 <!-- later-readings-followup:end -->
