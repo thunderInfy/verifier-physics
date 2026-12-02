@@ -3369,6 +3369,8 @@ FAULT_ROWS = (
     ("2026-12-01", "Our scorer, not the checker", "test harness"),
     # the same scorer checked a frozen pin against the layer-B table of main, not of its pin: our code again
     ("2026-12-02", "Our scorer, not the checker", "test harness"),
+    # soundness end to end: the pipeline of the later readings (routing, spec relations, scorer), not one check
+    ("2026-12-02", "Soundness end to end, not of one check", "test harness"),
 )
 
 
