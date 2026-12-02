@@ -161,7 +161,8 @@ def test_numbers_check_recomputes_when_an_input_changes(tmp_path):
                  "judge_size", "replay_module", "empty_set_fault",      # the sweep's table and docs/FAULTS.md
                  "differential", "differential_fix1",                    # benchmark/differential only
                  "set3_layer_b",             # the two layer-B copies of set 3, reading_layer_b.py and the policy
-                 "outside_v4_result"}        # the generated pages, verdicts, bins and view of set 4 (later_readings)
+                 "outside_v4_result",        # the generated pages, verdicts, bins and view of set 4 (later_readings)
+                 "lean_current"}             # V4_PIN.md and RESULTS_v4.md, for the row of the pin's Lean run
     assert set(stale) == set(copy.READS) - elsewhere | copy.ALWAYS == set(ran)
     assert differ == {"heldout.pin": (_out("outside_heldout")["pin"], "0000000")}
     edited = text.replace("\\pnset{bench.wrong}{0}", "\\pnset{bench.wrong}{1}")
@@ -715,7 +716,7 @@ def test_the_store_on_main_is_carried_to_the_code_at_hand():
     printed = (PAPER / "numbers.tex").read_text() + _tex_sources()["main.tex"]
     assert store["commit"][:7] not in printed and store["file_commit"][:7] not in printed
     tex = " ".join(_tex_sources()["main.tex"].split())
-    assert ("The store for current main is the fourth row. It is carried to the code at hand and named after no "
+    assert ("The store for current main is the fifth row. It is carried to the code at hand and named after no "
             "commit: its key is the git tree ids of the paths the theorem files depend on, as they are at the commit "
             "being read.") in tex
     assert "current main (no commit) & not run & carried from the row above" in tex
@@ -2643,7 +2644,9 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
 
 
 def test_the_measured_lean_run_has_a_twin_on_main():
-    """The third row of the table of Lean runs names the measured commit (lean.main.measured.commit) and the commit
+    """The fourth row of the table of Lean runs (the third until 2026-12-02, when the row of the run at 41167ab that
+    the fourth set's pin rests on was restored: test_the_v4_pin_lean_run_keeps_its_row) names the measured commit
+    (lean.main.measured.commit) and the commit
     of main it is carried to (key lean.main.twin), as for the other carried stores: the key that the run's
     store records (the git tree id of every key path, the toolchain, the Mathlib revision) is the key of that commit,
     computed here with measure_lean.lean_key. Since 2026-12-01 the run of that row (41167ab) was made at a commit of
@@ -2662,13 +2665,13 @@ def test_the_measured_lean_run_has_a_twin_on_main():
     tex = " ".join(_tex_sources()["main.tex"].split())
     # (2026-12-02) the row follows the rule of the carried stores: measured at the run's commit, carried to its twin,
     # theorem texts identical, not re-run; it says what the run added (the incremental-form kinds, the all-n layer)
-    assert "measured at this commit of main" not in tex and "which is on main and has the key" not in tex
+    assert ("\\code{\\rn{lean.main.measured.commit}} & \\rn{lean.main.date} & measured at this commit of main"
+            not in tex) and "which is on main and has the key" not in tex
     assert ("\\code{\\rn{lean.main.measured.commit}} & \\rn{lean.main.date} & measured at this commit, of a work "
             "branch, not on main; carried to main at \\code{\\rn{lean.main.twin}}; theorem texts identical; not "
             "re-run.") in tex
-    assert ("the class kinds of the fourth set's pin, and then the two incremental-form kinds and the all-$n$ layer "
-            "were added: \\rn{lean.main.specs} specs & \\rn{lean.main.accepted} of \\rn{lean.main.theorems} accepted") in tex
-    assert ("The run of the third row was made at commit \\code{\\rn{lean.main.measured.commit}}, the commit the row "
+    assert ("After the row above, the two incremental-form kinds and the all-$n$ layer were added: \\rn{lean.main.specs} specs & \\rn{lean.main.accepted} of \\rn{lean.main.theorems} accepted") in tex
+    assert ("The run of the fourth row was made at commit \\code{\\rn{lean.main.measured.commit}}, the commit the row "
             "names, the head of a work branch that was rebased onto main before its merge, so that commit is not on "
             "main. It is carried to main at \\code{\\rn{lean.main.twin}}") in tex
     # the ids printed are the store file's: the measured commit is the run's own, and all of its theorems accepted
@@ -2692,6 +2695,88 @@ def test_the_measured_lean_run_has_a_twin_on_main():
     assert ml.lean_key(pn.MAIN_MEASURED_TWIN) == store["key"]
     assert ml.commit_with_key(store["key"], pn.MAIN_MEASURED_TWIN) == pn.MAIN_MEASURED_TWIN    # where the key begins
     assert _git("merge-base", "--is-ancestor", pn.MAIN_MEASURED_TWIN, "HEAD").returncode == 0
+
+
+def test_the_v4_pin_lean_run_keeps_its_row():
+    """2026-12-02: the table of Lean runs keeps the run measured at 41167ab (third row) beside the later run at
+    d8689dd (fourth row). The fourth set's pin (benchmark/later_readings/V4_PIN.md) answers the checker's Lean calls
+    from a carried copy of the 41167ab store, so that run is the one any Lean label of a set-4 verdict rests on. Its
+    ids and counts are read from the store files (lean.v4pin.*), the measured commit is the one V4_PIN.md names, and
+    the rows that the extra row shifted are named by their new numbers."""
+    pn, ml = _paper_numbers(), _measure_lean()
+    pin_md = (ROOT / "benchmark" / "later_readings" / "V4_PIN.md").read_text()
+    pin = json.loads(re.search(r"```json\n(.*?)\n```", pin_md, re.S).group(1))
+    carried = json.loads((ROOT / pin["lean_store"]).read_text())
+    assert ml.key_digest(carried["key"]) == pin["lean_store_key"] == "0770f12f172c"
+    measured_path = PAPER / carried["carried"]["measured_store"]
+    assert measured_path.name == "lean_measured_41167ab.json" and "measured at `41167ab`" in pin_md
+    st = json.loads(measured_path.read_text())
+    assert st["commit"] == st["file_commit"] == carried["carried"]["measured_commit"] and "carried" not in st
+    used = {h for s in st["specs"].values() for _, h in s["theorems"]}
+    acc = sum(st["theorems"][h]["status"] == "accepted" for h in used)
+    reg = st["registry"]["theorems"].values()
+    nums = (PAPER / "numbers.tex").read_text()
+    for key, value in (("commit", st["commit"][:7]), ("date", st["measured"]), ("specs", len(st["specs"])),
+                       ("theorems", len(used)), ("accepted", acc),
+                       ("registry", f"{sum(t['status'] == 'accepted' for t in reg)}/{len(reg)}"),
+                       ("checker", pin["checker_commit"][:7]), ("answered", 0)):
+        assert "\\pnset{lean.v4pin.%s}{%s}" % (key, value) in nums, key
+    assert (st["commit"][:7], acc, len(used), len(reg)) == ("41167ab", 686, 686, 19)
+    # the scored run of set 4 answered no theorem from the store (RESULTS_v4.md, one line per reader)
+    res = (ROOT / "benchmark" / "later_readings" / "RESULTS_v4.md").read_text()
+    assert res.count("- Lean (not run): theorems answered from the store 0; not measured") == 2
+    # both rows are printed, the pin's run first, and each names the commit of its own store
+    tex = " ".join(_tex_sources()["main.tex"].split())
+    row3 = ("\\code{\\rn{lean.v4pin.commit}} & \\rn{lean.v4pin.date} & measured at this commit of main, after the SSP "
+            "and Harten class kinds, the reconstruction replay and the class kinds of the fourth set's pin were "
+            "added: \\rn{lean.v4pin.specs} specs. The fourth set's pin (checker \\code{\\rn{lean.v4pin.checker}}) "
+            "reads this run's records, carried at the same Lean key (the file \\code{V4\\_PIN.md} names); not "
+            "re-run & "
+            "\\rn{lean.v4pin.accepted} of \\rn{lean.v4pin.theorems} accepted; \\rn{lean.v4pin.registry} meaning "
+            "theorems accepted")
+    row4 = "\\code{\\rn{lean.main.measured.commit}} & \\rn{lean.main.date} & measured at this commit, of a work branch"
+    assert row3 in tex and row4 in tex and tex.index(row3) < tex.index(row4)
+    assert "\\pnset{lean.main.measured.commit}{%s}" % json.loads(pn.MAIN_MEASURED_STORE.read_text())["commit"][:7] in nums
+    assert st["commit"][:7] != json.loads(pn.MAIN_MEASURED_STORE.read_text())["commit"][:7]
+    # where set 4's Lean labels come from, and the references the extra row shifted
+    for said in ("the fourth set's pin reads the third. The last row is not a run: its file holds the records of the "
+                 "fourth row for the code at hand",
+                 "The third row is the run the fourth set's pin rests on: the pin "
+                 "(\\code{benchmark/later\\_readings/V4\\_PIN.md}) answers the checker's Lean calls from a copy of that "
+                 "run's records carried at the same Lean key, so a Lean label of a verdict of the fourth set comes from "
+                 "this run. In the scored run of the fourth set that store answered \\rn{lean.v4pin.answered} theorems "
+                 "for each reader",
+                 "The fourth row is the re-measurement after, following that pin,",
+                 "The run of the fourth row was made at commit",
+                 "All five rows are of one machine", "The store for current main is the fifth row.",
+                 "means the fourth row, whose records the fifth row holds unchanged.",
+                 "and the fourth row of Table~\\ref{tab:leanruns}) as of commit",
+                 "the second and third rows of that table and the last (the fourth row's records, carried)"):
+        assert said in tex, said
+    for gone in ("The run of the third row was made", "All four rows", "is the fourth row. It is carried",
+                 "and the third row of Table~\\ref{tab:leanruns}) as of commit", "records of the third row for the code"):
+        assert gone not in tex, gone
+    if _git("cat-file", "-e", st["commit"] + "^{commit}").returncode == 0:
+        assert _git("merge-base", "--is-ancestor", st["commit"], "HEAD").returncode == 0    # "of main"
+
+
+def test_one_of_the_four_all_n_names_has_no_lean_lemma():
+    """The five meaning theorems the run at d8689dd adds to the one at 41167ab are the two incremental-form kinds
+    and three of the four names of the all-n layer; ssp_preserves_all_n is gloss only. The paper says so."""
+    from physverify.claimkinds import KINDS
+    pn = _paper_numbers()
+    layer = sorted(k for k in KINDS if k.endswith("_all_n"))
+    assert layer == ["local_max_principle_under_cfl_all_n", "positive_under_cfl_all_n", "ssp_preserves_all_n",
+                     "tvd_under_cfl_all_n"]
+    assert [k for k in layer if not KINDS[k]["meaning"]] == ["ssp_preserves_all_n"]
+    old = set(json.loads((PAPER / "lean_measured_41167ab.json").read_text())["registry"]["theorems"])
+    new = set(json.loads(pn.MAIN_MEASURED_STORE.read_text())["registry"]["theorems"])
+    assert old <= new and new - old == {"tvd_incremental_form", "max_principle_incremental_form",
+                                        *(k for k in layer if KINDS[k]["meaning"])}
+    tex = " ".join(_tex_sources()["main.tex"].split())
+    assert ("Five are of the kinds added last: the two incremental-form meanings and three of the layer's four names; "
+            "the fourth, \\code{ssp\\_preserves\\_all\\_n}, has a gloss and no Lean lemma.") in tex
+    assert "the three names of the layer that have a Lean lemma" not in tex
 
 
 def test_the_zero_as_printed_is_a_result_only_where_a_quantifier_is_on_record():

@@ -2353,7 +2353,41 @@ def lean_current() -> dict:
             out[f"{name}: reconstruction order claims decided"] = str(len(decided))
             out[f"{name}: reconstruction order claims labelled"] = str(
                 sum(c.get("guarantee") == "coefficient identities Lean-checked" for c in decided))
+    out.update(_lean_v4pin(ml))
     return out
+
+
+V4_PIN = ROOT / "benchmark" / "later_readings" / "V4_PIN.md"
+
+
+def _lean_v4pin(ml) -> dict:
+    """The Lean run the fourth set's pin rests on (keys "v4pin: ..."): V4_PIN.md names a carried store
+    (`lean_store`); its `carried` field names the measured run it copies (lean_measured_41167ab.json). The row of
+    that run is printed from the measured store; the pin's store, its key digest and checker commit from V4_PIN.md,
+    and how many Lean theorems the scored run answered from the store from RESULTS_v4.md (each reader)."""
+    pin = json.loads(re.search(r"```json\n(.*?)\n```", V4_PIN.read_text(), re.S).group(1))
+    carried_store = ml.load_store(ROOT / pin["lean_store"])
+    assert ml.key_digest(carried_store["key"]) == pin["lean_store_key"]
+    c = carried_store["carried"]
+    store = ml.load_store(HERE / c["measured_store"])
+    assert store["commit"] == store["file_commit"] == c["measured_commit"]      # measured there, not carried
+    assert "carried" not in store
+    used = {h for s in store["specs"].values() for _, h in s["theorems"]}
+    reg = store["registry"]["theorems"].values()
+    res = (LATER / "RESULTS_v4.md").read_text()
+    answered = re.findall(r"- Lean \(not run\): theorems answered from the store (\d+); not measured \(in no store, "
+                          r"so no verdict is upgraded on them\): (\d+)\.", res)
+    assert len(answered) == 2, answered                                            # one line per reader
+    return {"v4pin: measured commit": store["commit"][:7], "v4pin: measured": store["measured"],
+            "v4pin: machine": store["host"]["machine"], "v4pin: specs": str(len(store["specs"])),
+            "v4pin: theorems": str(len(used)),
+            "v4pin: accepted": str(sum(store["theorems"][h]["status"] == "accepted" for h in used)),
+            "v4pin: registry meanings accepted": f"{sum(t['status'] == 'accepted' for t in reg)}/{len(reg)}",
+            "v4pin: store": Path(pin["lean_store"]).name, "v4pin: key digest": pin["lean_store_key"],
+            "v4pin: theorems carried": str(c["theorems_carried"]), "v4pin: theorems re-run": str(c["theorems_rerun"]),
+            "v4pin: checker commit": pin["checker_commit"][:7],
+            "v4pin: answered from the store": "/".join(a for a, _ in answered),
+            "v4pin: not measured": "/".join(n for _, n in answered)}
 
 
 def product_rule() -> dict:
@@ -3754,6 +3788,16 @@ NUMBERS = {
     "lean.main.recon.accepted": ("lean_current", "main: reconstruction accepted"),
     "lean.main.recon.decided": ("lean_current", "main: reconstruction order claims decided"),
     "lean.main.recon.labelled": ("lean_current", "main: reconstruction order claims labelled"),
+    # the run the fourth set's pin rests on (V4_PIN.md: a carried copy of the store measured at 41167ab)
+    "lean.v4pin.commit": ("lean_current", "v4pin: measured commit"),
+    "lean.v4pin.date": ("lean_current", "v4pin: measured"),
+    "lean.v4pin.specs": ("lean_current", "v4pin: specs"),
+    "lean.v4pin.theorems": ("lean_current", "v4pin: theorems"),
+    "lean.v4pin.accepted": ("lean_current", "v4pin: accepted"),
+    "lean.v4pin.registry": ("lean_current", "v4pin: registry meanings accepted"),
+    "lean.v4pin.checker": ("lean_current", "v4pin: checker commit"),
+    "lean.v4pin.answered": ("lean_current", "v4pin: answered from the store",
+                            lambda v: " and ".join(v.split("/")) if len(set(v.split("/"))) > 1 else v.split("/")[0]),
     "lean.fixed.commit": ("lean_current", "fixed: file commit"),
     "lean.fixed.measured": ("lean_current", "fixed: measured"),
     "lean.main.date": ("lean_current", "main: measured"),
@@ -4105,6 +4149,7 @@ CODE = ("physverify", "schemes", "data", "lean", "pyproject.toml", "uv.lock",
 _OUTSIDE = ("benchmark/scheme-claims", "benchmark/outside", "benchmark/outside_v2", "benchmark/outside_v3",
             "benchmark/reconstruction", "benchmark/tally.py")
 READS = {"bench_counts": ("benchmark/scheme-claims",), "bench_lean_labels": ("benchmark/scheme-claims",),
+         "lean_current": ("benchmark/later_readings/V4_PIN.md", "benchmark/later_readings/RESULTS_v4.md"),
          **{fn: _OUTSIDE for fn in ("outside_dev", "outside_dev_first_run", "outside_naive_readings",
                                      "outside_lean_labels", "outside_heldout", "outside_v2", "outside_v2_posthoc",
                                      "outside_v3", "outside_example", "fault_exposure", "printed_statements",
