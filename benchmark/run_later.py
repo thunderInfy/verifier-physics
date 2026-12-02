@@ -342,9 +342,82 @@ def quantifier_errors(readings: dict) -> list[str]:
     return errs
 
 
-def candidates(readings: dict) -> dict:
-    """{(item id, claim index): layer-B entry} for every claim of the file."""
-    return {(it["id"], i): layer_b.lookup(c) for it in readings["items"] for i, c in enumerate(it.get("claims", []))}
+def candidates(readings: dict, lookup=None) -> dict:
+    """{(item id, claim index): layer-B entry} for every claim of the file; `lookup` is the table of the set's pin
+    (`table_at_pin`), by default the table as it is now."""
+    lookup = lookup or layer_b.lookup
+    return {(it["id"], i): lookup(c) for it in readings["items"] for i, c in enumerate(it.get("claims", []))}
+
+
+# The layer-B table of a frozen pin (line of 2026-12-02 in section 11): per (set, checker commit), per reader, the
+# layer-B copy section 11 made at the pin (a copy of the readings file, then reading_layer_b.py <copy> --write) and
+# recorded with its sha256. For these sets every step of the runner that needs a claim's layer-B entry (the bundle
+# check, the run, the agreement, the no-kind record) reads it from these files, not from the rows as they are now:
+# a row added after the pin must not change what the pin expects. Each copy equals reading_layer_b.apply of its
+# readings file under reading_layer_b.py at the pin (sha256 dee73bdd... for set 3, 52ebb6cf... for set 4; checked
+# on 2026-12-02). Any other pin (the development pin, whose table is the current one and whose layer-B files
+# `dev_reader_errors` checks against it; a synthetic pin of the tests) uses the table as it is now.
+LAYER_B_AT_PIN = {
+    ("v3", "dbcf669ff824acfeb90a216455cb9177e3748dd7"): {
+        "r1": "benchmark/later_readings/layer_b_v3_r1.json", "r2": "benchmark/later_readings/layer_b_v3_r2.json"},
+    ("v4", "49ecde2ca192d7496d1b46e32b5c3015eda6ca0b"): {
+        "r1": "benchmark/later_readings/layer_b_v4_r1.json", "r2": "benchmark/later_readings/layer_b_v4_r2.json"},
+}
+
+
+# The key file of a frozen pin whose `spec_keys` path was regenerated after it (same line): the byte copy kept for
+# the pin (section 11, the line on the key file of the v4 pin), which is the file its validation and its run read
+# (the `spec_keys` sha256 in its verdict files). Any other pin reads the path its pin file names.
+SPEC_KEYS_AT_PIN = {
+    ("v4", "49ecde2ca192d7496d1b46e32b5c3015eda6ca0b"): "benchmark/later_readings/spec_keys_49ecde2.json",
+}
+
+
+def spec_keys_file(pin: dict) -> str:
+    """The key file a set's pin reads: SPEC_KEYS_AT_PIN for a frozen pin there, else the pin file's `spec_keys`."""
+    return SPEC_KEYS_AT_PIN.get((pin.get("set"), pin.get("checker_commit")), pin["spec_keys"])
+
+def _form_key(claim: dict) -> str:
+    """A claim's layer-B lookup reads only its form (the secondary endpoint applies it to `schema.form`)."""
+    return json.dumps(schema.form(claim), sort_keys=True)
+
+
+def table_at_pin(root: Path, pin: dict):
+    """The layer-B lookup of a set's pin: for a pin of LAYER_B_AT_PIN, a lookup into its frozen layer-B copies
+    (each at the sha256 the protocol section records, its layer A equal to the reader's readings file); a claim
+    whose form is in neither copy is refused. For any other pin, reading_layer_b.lookup as it is now."""
+    files = LAYER_B_AT_PIN.get((pin.get("set"), pin.get("checker_commit")))
+    if files is None:
+        return layer_b.lookup
+    rec, table, errs = recorded_hashes(root, pin), {}, []
+    for r, rel in files.items():
+        if not (root / rel).is_file() or sha_of(root, rel) != rec.get(rel):
+            errs.append(f"reader {r}: the layer-B file of the pin {rel} does not have the sha256 recorded in "
+                        f"{pin['hashes_in']}")
+            continue
+        copy = read_json(root, rel)
+        bare = json.loads(json.dumps(copy))
+        for it in bare["items"]:
+            for c in it.get("claims", []):
+                c.pop(schema.LAYER_B_FIELD, None)
+        if bare != read_json(root, pin["readers"][r]):
+            errs.append(f"reader {r}: layer A of the layer-B file of the pin {rel} is not the readings file "
+                        f"{pin['readers'][r]}")
+            continue
+        for it in copy["items"]:
+            for c in it.get("claims", []):
+                k = _form_key(c)
+                if table.setdefault(k, c[schema.LAYER_B_FIELD]) != c[schema.LAYER_B_FIELD]:
+                    errs.append(f"reader {r}: {it['id']}: two claims of one form have different layer-B entries")
+    if errs:
+        raise Refusal("\n".join(errs))
+
+    def lookup(claim: dict) -> dict:
+        try:
+            return table[_form_key(claim)]
+        except KeyError:
+            raise Refusal(f"a claim whose form is in no layer-B file of the pin of set {pin['set']}") from None
+    return lookup
 
 
 # ---------------------------------------------------------------- the rule file (data; no rule is written here)
@@ -519,9 +592,10 @@ def field_verdict(verdicts: list[str], n_claims: int) -> str:
 
 # ---------------------------------------------------------------- the specs bundle (no physverify)
 
-def bundle_errors(bundle, readings: dict, reader: str, readings_sha: str) -> list[str]:
+def bundle_errors(bundle, readings: dict, reader: str, readings_sha: str, lookup=None) -> list[str]:
     """Structural errors of a specs bundle against the readings it was written for: every claim with a candidate
-    kind has exactly one entry (a spec or a reason code), and nothing else has one."""
+    kind (by `lookup`, the table of the set's pin: `table_at_pin`) has exactly one entry (a spec or a reason
+    code), and nothing else has one."""
     if not isinstance(bundle, dict) or not isinstance(bundle.get("entries"), list) or not isinstance(bundle.get("specs"), dict):
         return ["the bundle must be an object with `entries` (a list) and `specs` (an object)"]
     errs = []
@@ -532,7 +606,7 @@ def bundle_errors(bundle, readings: dict, reader: str, readings_sha: str) -> lis
     for name, body in bundle["specs"].items():
         if not SPEC_NAME.match(name) or not isinstance(body, dict):
             errs.append(f"spec {name!r}: the name must match {SPEC_NAME.pattern} and the spec must be an object")
-    cand = {k: b for k, b in candidates(readings).items() if b["kind"] not in MISSING}
+    cand = {k: b for k, b in candidates(readings, lookup).items() if b["kind"] not in MISSING}
     claims = {(it["id"], i): c for it in readings["items"] for i, c in enumerate(it.get("claims", []))}
     # layer B's `negated` and the reading's negative polarity are one fact; the verdict is exchanged once, for it
     errs += [f"{i} claim {c}: layer B's `negated` and the reading's polarity `{claims[i, c]['polarity']}` disagree"
@@ -787,7 +861,7 @@ def checks(root: Path, set_dir: Path, pin: dict, stage: str, reader: str | None 
         except ValueError as ex:
             errs.append(f"{what} {rel} is not JSON ({ex})")
             continue
-        b = bundle_errors(bundle, out["readings"][r], r, sha_of(root, pin["readers"][r]))
+        b = bundle_errors(bundle, out["readings"][r], r, sha_of(root, pin["readers"][r]), table_at_pin(root, pin))
         if not b and out["rule"]:
             b = rule_input_errors(out["rule"], bundle, out["readings"][r])
         errs += [f"{what}: {m}" for m in b]
@@ -845,7 +919,7 @@ def input_hashes(root: Path, pin: dict, reader: str) -> dict:
     those)."""
     rels = {"readings": pin["readers"][reader], "specs": pin["specs"][reader], "validation": pin["validation"][reader],
             "specs_repaired": pin["specs_repaired"][reader], "view": pin["view"], "carry_rule": pin["carry_rule"],
-            "spec_keys": pin["spec_keys"], **({"layer_b": pin["layer_b"][reader]} if "layer_b" in pin else {})}
+            "spec_keys": spec_keys_file(pin), **({"layer_b": pin["layer_b"][reader]} if "layer_b" in pin else {})}
     return {k: (sha_of(root, v) if (root / v).is_file() else None) for k, v in rels.items()}
 
 
@@ -1014,7 +1088,7 @@ def spec_keys_text(root: Path = ROOT) -> str:
 
 def load_spec_keys(root: Path, pin: dict, rec: dict) -> dict:
     """The key file, or a Refusal that says why no spec can be validated and nothing can be run."""
-    rel = pin["spec_keys"]
+    rel = spec_keys_file(pin)
     if not (root / rel).is_file():
         raise Refusal(f"the key file {rel} is absent: no spec is validated and nothing is run without it")
     if rel not in rec:
@@ -1285,9 +1359,10 @@ def pin_validate(P: dict, pin: dict, job: dict) -> dict:
 def pin_spec_keys(pin: dict, job: dict) -> dict:
     """The key file, in the subprocess: the bytes the checks passed."""
     root = Path(job["root"])
-    if not (root / pin["spec_keys"]).is_file() or sha_of(root, pin["spec_keys"]) != job["inputs"]["spec_keys"]:
+    rel = spec_keys_file(pin)
+    if not (root / rel).is_file() or sha_of(root, rel) != job["inputs"]["spec_keys"]:
         raise Stop("the key file is not the one the checks passed")
-    return read_json(root, pin["spec_keys"])
+    return read_json(root, rel)
 
 
 def plain(x):
@@ -1395,7 +1470,7 @@ def pin_run(P: dict, pin: dict, job: dict) -> dict:
     validation = read_json(root, pin["validation"][reader])
     rep_path = root / pin["specs_repaired"][reader]
     repaired = json.loads(rep_path.read_text())["specs"] if rep_path.is_file() else {}
-    kinds = kinds_of(bundle)
+    kinds, lookup = kinds_of(bundle), table_at_pin(root, pin)
     first = {n: validate(P, K, n, bundle["specs"][n], ks) for n, ks in kinds.items()}
     if first != validation["specs"]:
         raise Stop("the validation file is not what the pin gives for the first-draft specs")
@@ -1411,7 +1486,7 @@ def pin_run(P: dict, pin: dict, job: dict) -> dict:
     for it in readings["items"]:
         mine = []
         for i, c in enumerate(it.get("claims", [])):
-            b = layer_b.lookup(c)
+            b = lookup(c)
             row = {"id": it["id"], "claim": i, "kind": b["kind"], "rule": b.get("rule"), "quantifier": c["quantifier"],
                    "polarity": c["polarity"]}
             e = index.get((it["id"], i))
@@ -1565,7 +1640,7 @@ def agreement(root: Path, pin: dict) -> dict:
     out = s2.cmp.compare(r1, r2, items_path=root / pin["view"], excluded=(), pinned=policy)
     a, b = (json.loads(p.read_text()) for p in (r1, r2))
     pairs = [(schema.item_form(x), schema.item_form(y)) for x, y in zip(a["items"], b["items"])]
-    return {"compare": out, "secondary": s2.secondary(pairs), "frac": s2.cmp._frac, "kappa": s2.cmp._kappa,
+    return {"compare": out, "secondary": s2.secondary(pairs, table_at_pin(root, pin)), "frac": s2.cmp._frac, "kappa": s2.cmp._kappa,
             "sec": s2._sec}
 
 
@@ -1812,7 +1887,8 @@ def main(argv: list[str]) -> int:
     return 0
 
 
-# Below `main` so that no line above moves: tools/spec_answer.py and tests/test_spec_answer.py cite lines of this file.
+# Below `main` (placed so on 2026-12-01, when tools/spec_answer.py cited lines of this file; since 2026-12-02 it
+# cites functions by name).
 def no_kind(root: Path, pin: dict) -> str | None:
     """The record of a set in which layer B gives no claim of either reading a candidate kind (set 3, the re-read:
     section 11, the line of 2026-12-01 on it), or None. Such a set has no spec to write and no specs bundle, and
@@ -1823,7 +1899,7 @@ def no_kind(root: Path, pin: dict) -> str | None:
     n = {}
     for r in READERS:
         try:
-            got = candidates(read_json(root, pin["readers"][r]))
+            got = candidates(read_json(root, pin["readers"][r]), table_at_pin(root, pin))
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
             return None
         if any(entry["kind"] not in MISSING for entry in got.values()):
@@ -1839,7 +1915,7 @@ def no_kind_page(root: Path, set_dir: Path, pin: dict, nothing: str) -> str:
     reading, and the agreement of the two readers (as `render` gives it). No endpoint, no verdict, no score."""
     rows = []
     for r in READERS:
-        got = candidates(read_json(root, pin["readers"][r]))
+        got = candidates(read_json(root, pin["readers"][r]), table_at_pin(root, pin))
         why = Counter(e["why"] for e in got.values())
         rows.append([r, f"`{sha_of(root, pin['readers'][r])}`", len(got), sum(e["kind"] == layer_b.CLASS_MISSING
                                                                              for e in got.values()),

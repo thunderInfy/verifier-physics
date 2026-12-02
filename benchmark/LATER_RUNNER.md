@@ -75,6 +75,15 @@ the repository root.
 The pin file may be corrected until the first reader is started. The runner takes the LAST commit that touches it
 as "the pin commit" and refuses a readings file that was not committed after it.
 
+## The table of a pin
+
+A frozen pin is checked against the layer-B table and key file of its pin, not those of main (section 11, the line
+of 2026-12-02 on it). For the pins of sets 3 and 4 (`LAYER_B_AT_PIN`, keyed by set and checker commit) every
+claim's layer-B entry, in the bundle check, the run, the agreement and the no-kind record, is read from the layer-B
+copies section 11 recorded at the pin (at their recorded sha256, layer A equal to the readings); a row added later
+changes nothing there. The v4 pin reads the key file of its pin, `spec_keys_49ecde2.json` (`SPEC_KEYS_AT_PIN`).
+Any other pin, the development pin among them, uses `benchmark/reading_layer_b.py` as it is now.
+
 ## The development pin
 
 `benchmark/later_readings/DEV_PIN.md` pins the development rerun of sets 3 and 4 (section 11, the line of

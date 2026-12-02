@@ -1954,7 +1954,7 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   started. **A development rerun of sets 3 and 4, and how its number sets the size of set 5.** The checker is pinned
   for development at `2649aa8c0077e721274cbd07eb64d68a19335147` with the Lean store
   `papers/scheme-claims/lean_measured_key_ef0b8276dd4a.json` (`benchmark/later_readings/DEV_PIN.md`, sha256
-  `00265b1252c47896ff3c5c3351c14d7c3caf8d7d41db494aa97dc323874a981c`; named a development pin; set 5 is pinned again, separately). The frozen readings (layer A) of sets 3
+  `495043db65ea1075e315c7f9fc56a7728f17fa17ff0abc1aab413dfb76caba71`; named a development pin; set 5 is pinned again, separately). The frozen readings (layer A) of sets 3
   and 4 are re-used as they are; layer B is recomputed from them with the table at the dev pin
   (`layer_b_dev_v3_r1.json` `7488112cfce6fbb2748fe9f2de418458abfdaf7c8cd724a0022e644be0219069`,
   `layer_b_dev_v3_r2.json` `f2bc86d264219363ea6d958196b250d631e841681b3b58f789d7e4a460d99978`,
@@ -1981,6 +1981,35 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   layer-B file that is not the readings file with the entries of `benchmark/reading_layer_b.py` as it is, and a bundle
   committed before the pin. Nothing else in the runner changes; the pins of sets 3 and 4 read as before
   (`benchmark/LATER_RUNNER.md`, The development pin; `tests/test_dev_pin.py`). The file in force for the runner:
-  `benchmark/run_later.py` (sha256 `6d375afecbd92de8949d5b16a1b3fb64c7257c230f8189252ec0f0e422028da0`), from
+  `benchmark/run_later.py` (sha256 `5605fd99819d6380a49cab2994c791213e91311a95ffcefdfd915d931af37b69`), from
   `68a660bd1a82579c09b7836c5405d49dbfac4c09ed71816ec7fd49bb9ac48523`.
+- 2026-12-02, after the two lines above, a change of bookkeeping only. **Each pinned record is checked against
+  its own pin.** From 2026-12-02 the runner checks each pinned record of a set against the layer-B table and
+  registry of that set's pin; before this, `--check` of the v4 pin failed on main after rows B35/B36 were added (no
+  recorded verdict, label or result was changed by it or is changed by this fix). How: for the pins of set 3
+  (`REREAD_PIN.md`, checker dbcf669) and set 4 (`V4_PIN.md`, checker 49ecde2), every step that needs a claim's
+  layer-B entry (the bundle check of `--check`, `--validate-specs`, `--run` and `--rerun`; the claim rows of the
+  run; the secondary endpoint of `--render`; the no-kind record of set 3) reads it from the layer-B copies this
+  section recorded at the pin (`layer_b_v3_r1.json`, `layer_b_v3_r2.json`, `layer_b_v4_r1.json`,
+  `layer_b_v4_r2.json`, at their recorded sha256 and with layer A equal to the readings), not from the rows as they
+  are now (`LAYER_B_AT_PIN`, `table_at_pin` in `benchmark/run_later.py`); each copy equals `apply` of its readings
+  under `benchmark/reading_layer_b.py` at the pin (sha256 `dee73bdd...` for set 3, `52ebb6cf...` for set 4,
+  recomputed from the history). The v4 pin reads the key file of its pin, the byte copy of the line on the key file
+  of the v4 pin, `benchmark/later_readings/spec_keys_49ecde2.json` (sha256
+  `65fe01eab5be0e3cd4a1549d177ab85647090b39cb9d4f1ef7daef127851f9d1`), recorded here in the form the runner reads
+  (`SPEC_KEYS_AT_PIN`); its verdict files record that sha256 as their `spec_keys` input. The development pin keeps
+  the table as it is now and its own check of its layer-B files; the registry at a pin is checked as before
+  (`CLAIMKINDS_SHA256_AT_PIN`). Checked on the tree: `--check` passes for `REREAD_PIN.md` (with its line "NO KIND
+  FOR ANY CLAIM", which main had stopped printing since the rows for v4 gave set 3 a kind), for `V4_PIN.md`, and
+  for `DEV_PIN.md` `--part v3` and `--part v4`; `--render` of both pins writes `RESULTS_v3.md` and `RESULTS_v4.md`
+  byte for byte as committed; every claim row of `verdicts_v4_r1.json` and `verdicts_v4_r2.json` names the kind and
+  the row of the copy. A run of set 4 at its pin with this runner (written to a scratch directory; `--rerun` itself
+  refuses) gives the 132 and 133 claim rows and the field rows of the two verdict files exactly; the only
+  difference is the per-check field `checks` in 5 and 2 group entries, which the runner gained after the v4 run
+  (`docs/FAULTS.md`, row of 2026-12-01 on the lost witness) and which no score reads. V4_PIN.md, REREAD_PIN.md, the readings, layer-B copies, specs, validation and verdict files
+  and results pages are not edited. `tools/spec_answer.py` reads the key file the same way and cites the runner's
+  functions by name instead of line numbers: `tools/spec_answer.py` (sha256
+  `261565a0504f3e275e45adba9ccc014047a8ff9ef2d924ed8fdf2d60eb2d4bac`), from
+  `f59fd463454958cbfa320a1c283df26c61fd73051ec6aded963a35bafd789106`. The runner is the file of the line above;
+  `docs/FAULTS.md` has the row; `tests/test_frozen_pin_layer_b.py`.
 <!-- later-readings-followup:end -->

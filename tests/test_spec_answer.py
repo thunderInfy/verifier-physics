@@ -168,8 +168,8 @@ def test_fact_a_a_first_draft_without_a_repair_bundle_is_accepted_at_check_and_r
 
 @needs_pin
 def test_fact_a_at_the_run_a_spec_with_a_validation_error_and_no_repair_is_never_run(tmp_path):
-    """run_later.py l.1273-1275 (the spec that runs: the first draft if valid, else a valid repair, else none) and
-    l.1357-1358 (an entry whose spec is not run: NOT_STATED, reason `spec-invalid`), with no repair bundle at all."""
+    """run_later.py `pin_run` (the spec that runs: the first draft if valid, else a valid repair, else none; and an
+    entry whose spec is not run: NOT_STATED, reason `spec-invalid`), with no repair bundle at all."""
     root = T.with_specs(tmp_path / "r")
     for r in ("r1", "r2"):
         L.validate_specs(root, root / SET, r)

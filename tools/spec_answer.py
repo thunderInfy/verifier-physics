@@ -10,12 +10,13 @@ does and does not do.
 PIN is a pin file of the later readings (benchmark/later_readings/REREAD_PIN.md, V4_PIN.md), read by the frozen
 runner's `load_pin`. PATH is any path: the bundle need not be committed and need not be at the pin's path. With
 --first, PATH is a repair bundle (only `specs`), and each of its specs is validated for the kinds the FIRST
-bundle's entries give that name, as the runner does at the run (`pin_run`, l.1268 and l.1275).
+bundle's entries give that name, as the runner does at the run (`pin_run`: `kinds = kinds_of(bundle)`, then
+`validate(P, K, n, repaired[n], kinds[n])` for each repaired spec).
 
 What it runs. For each spec of the bundle, in its own subprocess, the runner's own
 `validate(P, K, name, body, kinds)` at the pin, on that one spec, with `kinds` from the runner's `kinds_of`. Every
-spec of `specs` is tried, also one no entry names: the runner's `pin_validate` (l.1244) and `pin_run` (l.1269)
-call `validate` on every name `kinds_of` gives, and `kinds_of` gives every spec of the bundle (with no kind if no
+spec of `specs` is tried, also one no entry names: the runner's `pin_validate` and `pin_run` (their `first = ...`
+lines) call `validate` on every name `kinds_of` gives, and `kinds_of` gives every spec of the bundle (with no kind if no
 entry names it), so a spec no entry names reaches the pin's parser too. A spec whose call has not returned when
 the limit is reached is killed (with its process group) and tried ONCE more, alone; it is `no answer` only if
 both tries reach the limit. The limit is wall time, counted from the moment the subprocess has imported the pin's
@@ -25,18 +26,19 @@ spec without an answer.
 
 What it takes from the frozen runner (benchmark/run_later.py, imported as a module, nothing copied): `load_pin`,
 `recorded_hashes`, `load_spec_keys` (the key file at its recorded sha256, as the runner requires for
---validate-specs), `kinds_of`, `sha256`, `git`; in the subprocess `at_pin` (the pin's physverify, HEAD at the
+--validate-specs), `spec_keys_file` (which key file the pin reads), `kinds_of`, `sha256`, `git`; in the subprocess `at_pin` (the pin's physverify, HEAD at the
 pin, a clean tree, the Lean store's key, claimkinds.py), `pin_spec_keys` (the key file the parent passed) and
 `validate`; `RV3.clean_env` for the subprocess's environment. It does NOT call `checks`: the bundle is not
 delivered, so the order, manifest and bundle rules are not this tool's (the runner applies them later).
 
-What it mirrors from the runner where the step is inline (the minimum, named here):
-  - run_later.py l.1708-1709 (`main`): the repository root of the set is the git top level of the pin file's
+What it mirrors from the runner where the step is inline (the minimum, named here by function, not by line, so
+that the citations do not go stale when the runner's lines move):
+  - run_later.py `main`, where it reads `--set`: the repository root of the set is the git top level of the pin file's
     directory (the key file is read from there);
-  - l.1404-1407 and l.1422-1424 (`at_the_pin`): a scratch directory from `tempfile.mkdtemp`, the pin checked out
+  - `at_the_pin`, its first and its `finally` lines: a scratch directory from `tempfile.mkdtemp`, the pin checked out
     with `git worktree add --detach <scratch>/checker <checker_commit>` from the runner's ROOT, and in `finally`
     `git worktree remove --force` and `shutil.rmtree` of the scratch directory;
-  - l.1410-1416 (`at_the_pin`): a job file in the scratch directory, and the subprocess `sys.executable -S <this
+  - `at_the_pin`, the loop over the jobs: a job file in the scratch directory, and the subprocess `sys.executable -S <this
     file> --pin-one <checkout> --job <job>` with `env=RV3.clean_env(checkout)` and `cwd="/tmp"`. Our job holds the
     pin, the root, `inputs.spec_keys` (what `pin_spec_keys` compares) and the one spec with its kinds. What is
     ours: the subprocess gets its own process group (`start_new_session=True`), so that at the limit the group is
@@ -240,7 +242,7 @@ def answer(set_path: Path, bundle_path: Path, first_path: Path | None, limit: fl
             "pin_file": str(RL.pin_file(set_path)), "pin_file_sha256": RL.sha256(RL.pin_file(set_path).read_bytes()),
             "checker_commit": pin["checker_commit"], "limit_seconds": limit, "setup_limit_seconds": setup_limit,
             "spec_sha256_of": 'json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False), utf-8'}
-    keys_sha = RL.sha256((root / pin["spec_keys"]).read_bytes())
+    keys_sha = RL.sha256((root / RL.spec_keys_file(pin)).read_bytes())
     rows: dict = {}
     scratch = Path(tempfile.mkdtemp(prefix="spec-answer-"))
     wt = scratch / "checker"
