@@ -2012,4 +2012,8 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   `261565a0504f3e275e45adba9ccc014047a8ff9ef2d924ed8fdf2d60eb2d4bac`), from
   `f59fd463454958cbfa320a1c283df26c61fd73051ec6aded963a35bafd789106`. The runner is the file of the line above;
   `docs/FAULTS.md` has the row; `tests/test_frozen_pin_layer_b.py`.
+- 2026-12-02, after the line above. `tools/spec_answer.py` changes from sha256
+  `261565a0504f3e275e45adba9ccc014047a8ff9ef2d924ed8fdf2d60eb2d4bac` to
+  `477707e54b34e0ded9d04f9aeb21c2aade8d35f7551d65839f2dd08371fa99eb`: it takes `--part` for the development pin of
+  sets 3 and 4; nothing else in it changes; no writer bundle of the rerun had been tried before this.
 <!-- later-readings-followup:end -->

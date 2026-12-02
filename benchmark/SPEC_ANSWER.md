@@ -37,7 +37,9 @@ line that settles it), not this page's.
     uv run python tools/spec_answer.py --set benchmark/later_readings/V4_PIN.md --bundle /path/to/bundle.json \
         [--first /path/to/first-bundle.json] [--limit 60] [--out report.json]
 
-`--first` is required with a repair bundle. The pin file's key file must have the sha256 the protocol records for
+`--part v3|v4` names the set of the development pin `benchmark/later_readings/DEV_PIN.md` (a pin of two sets),
+passed to the runner's `load_pin` as `run_later.py --part` passes it, and recorded in the report as `part`; a
+single-set pin refuses it. `--first` is required with a repair bundle. The pin file's key file must have the sha256 the protocol records for
 it (the runner's own `load_spec_keys`; without it the runner validates nothing either).
 
 ## The report (`--out`)

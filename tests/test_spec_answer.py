@@ -89,7 +89,7 @@ def test_a_spec_with_a_huge_exponent_has_no_answer_twice_and_nothing_is_left(tmp
     assert row["status"] == "no answer" and len(row["seconds"]) == 2 and all(5 <= s < 8 for s in row["seconds"])
     assert wall < 2 * 5 + 60                                      # two limits and the start-up, not an open end
     assert left_behind(tmp_path) == [] and worktrees(tmp_path) == []
-    assert rep["limit_seconds"] == 5 and rep["checker_commit"] == T.PIN
+    assert rep["limit_seconds"] == 5 and rep["checker_commit"] == T.PIN and rep["part"] is None
     assert rep["bundle_sha256"] == T.sha((tmp_path / "b.json").read_bytes())
     assert rep["tool_sha256"] == T.sha(TOOL.read_bytes()) and rep["run_later_sha256"] == T.sha(
         (ROOT / "benchmark" / "run_later.py").read_bytes())
@@ -214,3 +214,61 @@ print(json.dumps({{k: L.validate(P, K, "empty", {{}}, [k]) for k in kinds}}))
         assert T.STABLE in got and T.TVD_CLASS in got
     finally:
         subprocess.run(["git", "worktree", "remove", "--force", str(wt)], cwd=L.ROOT, capture_output=True, timeout=120)
+
+
+# ---------------------------------------------------------------- --part: the development pin of sets 3 and 4
+
+LATER = L.BENCH / "later_readings"
+SA = _load("spec_answer_under_test", TOOL)
+
+
+@pytest.mark.parametrize("part", ["v3", "v4"])
+def test_the_dev_pin_with_part_resolves_that_set_as_the_runner_does(part):
+    """DEV_PIN.md --part v3|v4: the pin the tool runs is the runner's `load_pin(DEV_PIN.md, part)`, the set of that
+    part (its readings, its layer-B files, its key file), and the key file passes at its recorded sha256. Only the
+    pin file, the protocol and the key file are read (no set contents, no checkout)."""
+    RL = SA._load_runner()
+    pin, root = SA.resolve_pin(RL, LATER / "DEV_PIN.md", part)
+    assert root == ROOT and pin == RL.load_pin(LATER / "DEV_PIN.md", part)
+    other = {"v3": "v4", "v4": "v3"}[part]
+    assert pin["set"] == f"dev_{part}" and pin["dev"] is True
+    assert pin["readers"] == {r: f"benchmark/later_readings/readings_{part}_{r}.json" for r in ("r1", "r2")}
+    assert pin["layer_b"] == {r: f"benchmark/later_readings/layer_b_dev_{part}_{r}.json" for r in ("r1", "r2")}
+    assert all(other not in v for k in ("readers", "layer_b", "specs") for v in pin[k].values())
+    assert RL.spec_keys_file(pin) == "benchmark/later_readings/spec_keys.json"          # the pin's own, both parts
+
+
+def cli(*args: str) -> subprocess.CompletedProcess:
+    """The tool as a user runs it, on a pin it refuses before any bundle is read or any checkout made."""
+    return subprocess.run([sys.executable, str(TOOL), *args, "--bundle", "/nonexistent/b.json"],
+                          capture_output=True, text=True, timeout=120)
+
+
+def test_the_dev_pin_without_part_refuses_as_the_runner_does():
+    p = cli("--set", str(LATER / "DEV_PIN.md"))
+    assert p.returncode == 2 and p.stdout.startswith("ERROR: ")
+    assert "name the set with --part, one of ['v3', 'v4']" in p.stdout
+    p = cli("--set", str(LATER / "DEV_PIN.md"), "--part", "v5")
+    assert p.returncode == 2 and "name the set with --part" in p.stdout
+
+
+def test_a_single_set_pin_is_unchanged_and_refuses_part():
+    RL = SA._load_runner()
+    pin, root = SA.resolve_pin(RL, LATER / "V4_PIN.md")
+    assert root == ROOT and pin == RL.load_pin(LATER / "V4_PIN.md") and "sets" not in pin
+    assert RL.spec_keys_file(pin) == "benchmark/later_readings/spec_keys_49ecde2.json"
+    p = cli("--set", str(LATER / "V4_PIN.md"), "--part", "v4")
+    assert p.returncode == 2 and p.stdout.startswith("ERROR: ") and "--part is for a pin file of several sets" in p.stdout
+    # without --part it gets past the pin and fails only on the (missing) bundle
+    p = cli("--set", str(LATER / "V4_PIN.md"))
+    assert p.returncode == 2 and "/nonexistent/b.json: cannot be read" in p.stdout
+
+
+def test_the_tool_is_the_file_the_protocol_last_records():
+    """Section 11 of the protocol records each change of this tool, the latest last ("`tools/spec_answer.py`
+    changes from sha256 `old` to `new`"); the tool is the file of that last record."""
+    import re
+    text = " ".join((L.BENCH / "READING_POLICY_PREREG.md").read_text().split())
+    got = re.findall(r"`tools/spec_answer\.py` changes from sha256 `([0-9a-f]{64})` to `([0-9a-f]{64})`", text)
+    assert got and got[-1][1] == T.sha(TOOL.read_bytes())
+    assert got[0][0] == "261565a0504f3e275e45adba9ccc014047a8ff9ef2d924ed8fdf2d60eb2d4bac"   # the 2026-12-02 frozen-pin line

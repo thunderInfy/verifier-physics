@@ -1,5 +1,5 @@
 """Usage:
-    uv run python tools/spec_answer.py --set PIN --bundle PATH [--first FIRST] [--limit 60] [--out report.json]
+    uv run python tools/spec_answer.py --set PIN [--part v3|v4] --bundle PATH [--first FIRST] [--limit 60] [--out report.json]
 
 Does the pin's parser answer on each spec of a specs bundle within a time limit? A detect-only tool, run on a
 spec writer's (or a repair session's) output BEFORE it is committed at the pin's path. It never edits the
@@ -8,8 +8,10 @@ nothing about the answer itself: per spec only `answered` or `no answer`. benchm
 does and does not do.
 
 PIN is a pin file of the later readings (benchmark/later_readings/REREAD_PIN.md, V4_PIN.md), read by the frozen
-runner's `load_pin`. PATH is any path: the bundle need not be committed and need not be at the pin's path. With
---first, PATH is a repair bundle (only `specs`), and each of its specs is validated for the kinds the FIRST
+runner's `load_pin`; for the development pin of sets 3 and 4 (DEV_PIN.md, a pin of several sets) `--part v3` or
+`--part v4` names the set, passed to `load_pin` (its `pick_part`) as run_later.py's `main` passes it, and a
+single-set pin refuses `--part` as the runner does. PATH is any path: the bundle need not be committed and need
+not be at the pin's path. With --first, PATH is a repair bundle (only `specs`), and each of its specs is validated for the kinds the FIRST
 bundle's entries give that name, as the runner does at the run (`pin_run`: `kinds = kinds_of(bundle)`, then
 `validate(P, K, n, repaired[n], kinds[n])` for each repaired spec).
 
@@ -45,8 +47,8 @@ that the citations do not go stale when the runner's lines move):
     killed and checked gone (`os.killpg(..., 0)` raises ProcessLookupError).
 
 The report (--out, else only the summary on stdout): a header with the sha256 of the bundle file (and of the
-first bundle), of this tool, of run_later.py and of the pin file, the checker commit, the limit; per spec its
-name, `answered` or `no answer`, the seconds of each try, and the sha256 of the spec body as canonical JSON:
+first bundle), of this tool, of run_later.py and of the pin file, the part (`--part`, else null), the checker
+commit, the limit; per spec its name, `answered` or `no answer`, the seconds of each try, and the sha256 of the spec body as canonical JSON:
 `json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")`.
 
 Exit status: 0 every spec answered; 3 a spec has no answer; 2 an error (one line beginning `ERROR:`): the
@@ -212,18 +214,25 @@ def _kinds(RL, bundle: dict, path: Path) -> dict:
                         f"{type(ex).__name__} {ex}); an entry with a spec needs `kind` and a `spec` the bundle holds")
 
 
-def answer(set_path: Path, bundle_path: Path, first_path: Path | None, limit: float,
-           setup_limit: float = SETUP_LIMIT, log=print) -> dict:
-    RL = _load_runner()
-    set_path = set_path.resolve()
+def resolve_pin(RL, set_path: Path, part: str | None = None) -> tuple[dict, Path]:
+    """The pin of the set (`load_pin`, with `part` for a pin of several sets, as run_later.py's `main` passes
+    `--part`), the repository root of the set, and the key file checked at its recorded sha256."""
     try:
-        pin = RL.load_pin(set_path)
+        pin = RL.load_pin(set_path, part)
         root = Path(RL.git(set_path if set_path.is_dir() else set_path.parent, "rev-parse", "--show-toplevel"))
         RL.load_spec_keys(root, pin, RL.recorded_hashes(root, pin))
     except RL.Refusal as ex:
         raise ToolError(" ".join(str(ex).split()))
     except subprocess.CalledProcessError as ex:
         raise ToolError(f"{set_path} is not in a git repository ({ex})")
+    return pin, root
+
+
+def answer(set_path: Path, bundle_path: Path, first_path: Path | None, limit: float,
+           setup_limit: float = SETUP_LIMIT, log=print, part: str | None = None) -> dict:
+    RL = _load_runner()
+    set_path = set_path.resolve()
+    pin, root = resolve_pin(RL, set_path, part)
     bundle = _read_bundle(bundle_path, repair=first_path is not None)
     if first_path is None:
         kinds = _kinds(RL, bundle, bundle_path)
@@ -240,6 +249,7 @@ def answer(set_path: Path, bundle_path: Path, first_path: Path | None, limit: fl
             "first_sha256": RL.sha256(first_path.read_bytes()) if first_path else None,
             "tool_sha256": RL.sha256(TOOL.read_bytes()), "run_later_sha256": RL.sha256(RUNNER.read_bytes()),
             "pin_file": str(RL.pin_file(set_path)), "pin_file_sha256": RL.sha256(RL.pin_file(set_path).read_bytes()),
+            "part": part,
             "checker_commit": pin["checker_commit"], "limit_seconds": limit, "setup_limit_seconds": setup_limit,
             "spec_sha256_of": 'json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False), utf-8'}
     keys_sha = RL.sha256((root / RL.spec_keys_file(pin)).read_bytes())
@@ -278,6 +288,7 @@ def main(argv: list[str]) -> int:
         return pin_one(Path(argv[argv.index("--pin-one") + 1]), Path(argv[argv.index("--job") + 1]))
     ap = argparse.ArgumentParser(prog="tools/spec_answer.py", description=__doc__.split("\n\n")[1])
     ap.add_argument("--set", required=True, type=Path, help="the pin file of the set")
+    ap.add_argument("--part", help="the set of a pin of several sets (DEV_PIN.md): v3 or v4")
     ap.add_argument("--bundle", required=True, type=Path, help="the bundle (or repair bundle) to try; any path")
     ap.add_argument("--first", type=Path, help="the first bundle, when --bundle is a repair bundle")
     ap.add_argument("--limit", type=float, default=60.0, help="seconds per try of one spec (default 60)")
@@ -288,7 +299,7 @@ def main(argv: list[str]) -> int:
         print("ERROR: --limit must be positive")
         return 2
     try:
-        rep = answer(a.set, a.bundle, a.first, a.limit, a.setup_limit)
+        rep = answer(a.set, a.bundle, a.first, a.limit, a.setup_limit, part=a.part)
     except ToolError as ex:
         print(f"ERROR: {ex}")
         return 2
