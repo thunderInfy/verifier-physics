@@ -1,0 +1,15 @@
+{
+ "about": "Validation of the first-draft specs at the pin (run_later.py --validate-specs): per spec `ok` or the list of its errors (the parse at the pin; a key the pin does not read for the kinds the spec is used for; an unknown top-level field; a range with lo > hi; an undeclared symbol; the key rules of a reconstruction spec). No check was run. This file is what a repair session is given.",
+ "set": "dev_v4",
+ "reader": "r2",
+ "checker_commit": "2649aa8c0077e721274cbd07eb64d68a19335147",
+ "specs_sha256": "11ddda3c612c2020a17cccbd99d4cf25147160a097cd1951553170636028dd11",
+ "spec_keys_sha256": "58bce1e0c2b4969ff05ca3c02d35a464d21d95b0fb92923c19745c2cc103b17a",
+ "specs": {
+  "harten-incremental-cd": "ok",
+  "shu-osher-2stage-abs-beta-c1": "ok",
+  "shu-osher-2stage-beta-nonneg-c1": "ok",
+  "viscosity-form-maxp-q-le-half": "ok",
+  "viscosity-form-tvd-q-le-1": "ok"
+ }
+}
