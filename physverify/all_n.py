@@ -25,7 +25,7 @@ from fractions import Fraction
 
 from . import limits
 from .expr import parse, variables
-from .schemes import check as one_step_check, load
+from .schemes import check as one_step_check, exact_numbers, load
 from .schemes.checks import STENCIL5
 
 REFUSED = "REFUSED"
@@ -210,6 +210,7 @@ def judge(name: str, spec: dict, report: dict | None = None) -> dict:
     if name not in ALL_N:
         raise ValueError(f"unknown all-n claim {name!r}; known: {sorted(ALL_N)}")
     kind, _, statement = ALL_N[name]
+    spec = exact_numbers(spec)                    # its numbers as check reads them
     out = {"claim": name, "of": kind, "statement": statement, "verdict": None, "one_step": None, "cites": [],
            "refusal": [], "assumes": [], "witness": {}, "detail": ""}
     why = refusals(spec, name)
@@ -250,6 +251,7 @@ def judge(name: str, spec: dict, report: dict | None = None) -> dict:
 
 def check(spec: dict) -> dict:
     """{"all_n": one verdict per name of spec["all_n"]["claims"], "one_step": the one-step report or None}."""
+    spec = exact_numbers(spec)
     block = spec.get("all_n")
     names = block.get("claims", []) if isinstance(block, dict) else []
     bad = [n for n in names if n not in ALL_N]

@@ -3371,6 +3371,9 @@ FAULT_ROWS = (
     ("2026-12-02", "Our scorer, not the checker", "test harness"),
     # soundness end to end: the pipeline of the later readings (routing, spec relations, scorer), not one check
     ("2026-12-02", "Soundness end to end, not of one check", "test harness"),
+    # a wrong verdict of the scheme checks (REFUTED on an '=' a JSON decimal states) that the trust section does not
+    # number yet: its own class until the paper's owner decides how the text tells it
+    ("2026-12-02", "A checker fault, a binary float for a printed decimal", "not yet told: scheme checks"),
 )
 
 

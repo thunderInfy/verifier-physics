@@ -500,8 +500,11 @@ def refutation_obligations(spec: dict, r: dict, tag: str, planner=None) -> list[
 
 def certify(pairs: list[tuple[dict, dict]], timeout: int | None = None, planner=None) -> dict:
     """Kernel-check the exact verdicts in scope of every (spec, report) pair with one Lean run and
-    upgrade the guarantee of those whose theorems are all accepted. Returns {theorem: LeanResult}."""
+    upgrade the guarantee of those whose theorems are all accepted. Returns {theorem: LeanResult}. Each spec's
+    numbers are read as `check` reads them (schemes.exact_numbers)."""
+    from . import exact_numbers
     items, owner = [], []
+    pairs = [(exact_numbers(spec), report) for spec, report in pairs]
     for i, (spec, report) in enumerate(pairs):
         for r in report["checks"]:
             cell = r["check"] in CELL_SCOPE and r["status"] == checks.VERIFIED

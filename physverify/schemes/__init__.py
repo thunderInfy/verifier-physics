@@ -56,7 +56,66 @@ CLASS_ONLY["max_principle_incremental_form"] = incremental_form.max_check
 
 
 def load(path) -> dict:
-    return json.loads(Path(path).read_text())
+    return exact_numbers(json.loads(Path(path).read_text()))
+
+
+# Keys under `claims` whose number is a float on purpose: the order p of a float study, compared within a
+# tolerance (convergence.verdict), never exactly. Their JSON numbers stay floats.
+FLOAT_STUDY_KEYS = ("order", "order_l1", "order_linf")
+_EXACT_INT = 2 ** 53
+
+
+def _exact_number(x: float):
+    """A JSON number with a fraction part or an exponent (a Python float) as the exact number its decimal text
+    names: the text itself, which every check reads as an exact rational (Fraction("1.508") = 377/250), or an
+    int for an integer value below 2^53. `str` of a float is the shortest decimal that reads back as that
+    float, which is the JSON text whenever that text has at most 15 significant digits; a longer text was
+    already rounded to a binary float by the JSON parser and is read as that float's shortest decimal."""
+    if x.is_integer() and abs(x) < _EXACT_INT:
+        return int(x)
+    return str(x)
+
+
+def exact_numbers(spec: dict) -> dict:
+    """The spec with every JSON number in `params` and `claims` read as the decimal it prints, not as the binary
+    float next to it (docs/FAULTS.md, 2026-12-02: a JSON `claims.ssp_coefficient.value` 1.508 was the
+    float next to 377/250, so '=' against an exact C = 377/250 was REFUTED). The scheme checks read their numbers with
+    Fraction(x), which is exact for the string the spec format asks for and for an int, and the binary value
+    for a float; this puts the string there at the one place every scheme spec enters (`load`, `check`, and
+    `lean_cert.certify`). `test` (the float studies' data) and FLOAT_STUDY_KEYS are left as they are. A spec
+    with no float is returned as it is (the same object)."""
+    def has_float(x) -> bool:
+        if isinstance(x, float):
+            return True
+        if isinstance(x, dict):
+            return any(has_float(v) for v in x.values())
+        if isinstance(x, list):
+            return any(has_float(v) for v in x)
+        return False
+
+    def conv(x):
+        if isinstance(x, float):
+            return _exact_number(x)
+        if isinstance(x, dict):
+            return {k: conv(v) for k, v in x.items()}
+        if isinstance(x, list):
+            return [conv(v) for v in x]
+        return x
+
+    if not isinstance(spec, dict):
+        return spec
+    cl = spec.get("claims")
+    touch = {"params": has_float(spec.get("params"))}
+    if isinstance(cl, dict):
+        touch["claims"] = any(has_float(v) for k, v in cl.items() if k not in FLOAT_STUDY_KEYS)
+    if not any(touch.values()):
+        return spec
+    out = dict(spec)
+    if touch["params"]:
+        out["params"] = conv(spec["params"])
+    if touch.get("claims"):
+        out["claims"] = {k: v if k in FLOAT_STUDY_KEYS else conv(v) for k, v in cl.items()}
+    return out
 
 
 _RELATION = re.compile(r"<=|>=|!=|<|>|=")
@@ -368,9 +427,10 @@ def _run(f, *args) -> list[dict]:
 def check(spec: dict, shock_grids=shock.GRIDS, rarefaction_grids=entropy.GRIDS, riemann_grids=None) -> dict:
     """The report of the spec. An input past the checker's bounds (physverify/limits.py) is refused: the
     refusal (`limits.OutsideBounds`, a ValueError) is raised, as the parser's refusals are; so is the language's
-    ValueError on printing a number too long to print, turned into such a refusal here."""
+    ValueError on printing a number too long to print, turned into such a refusal here. A JSON number in
+    `params` or `claims` is read as the decimal it prints (`exact_numbers`)."""
     try:
-        return _check(spec, shock_grids, rarefaction_grids, riemann_grids)
+        return _check(exact_numbers(spec), shock_grids, rarefaction_grids, riemann_grids)
     except ValueError as ex:
         limits.refuse_unprintable(ex)
         raise

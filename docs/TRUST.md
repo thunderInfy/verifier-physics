@@ -49,17 +49,17 @@ Three kinds of U appear in the last column:
 
 Counting rule: lines that are not blank, not a comment and not part of a docstring, attributed to the top-level
 function or class they sit in; module-level statements (imports, constants, tables) are the file's "(module level)"
-row. 68 files, 1,130 top-level functions and classes, 15,973 lines.
+row. 68 files, 1,132 top-level functions and classes, 16,014 lines.
 
 | target | functions | lines T | lines U |
 |---|---|---|---|
-| kernel | 591 | 8,631 | 12 (one replay function that no verdict path calls yet) |
+| kernel | 591 | 8,637 | 12 (one replay function that no verdict path calls yet) |
 | domain | 42 | 985 | 11 |
-| io | 70 | 856 | 73 |
+| io | 72 | 891 | 73 |
 | utils | 119 | 909 | 283 |
 | services | 276 | 0 | 3,718 |
 | cli | 32 | 25 (bench plumbing, bench tables only) | 470 |
-| total | 1,130 | 11,406 | 4,567 |
+| total | 1,132 | 11,447 | 4,567 |
 
 So 71% of the package is trusted today, and kernel/ would hold 8,643 lines (54%). Most of the kernel is the exact
 Python checkers: a verdict labelled `exact` that Lean has not replayed rests on them, and a verdict Lean has
@@ -258,6 +258,7 @@ domain, io, utils, kernel, services, cli.
 | `variational.py` | `update_dims_ok`, `dims_ok` | services | U | fill Result.dims only (variational.py:main does not print it); the statements carry `Expr.dimOf`, `UpdDims`, `ProgDims` conjuncts proved by `decide`. The [L_d] = [L]·T comparison exists only here and gates nothing |
 | `variational.py` | `main` | cli | U | entry point: prints the table from judge_file and guarantee |
 | `schemes/__init__.py` | `load` | io | T | reads the spec file (json); a misread spec is judged as read, no read-back |
+| `schemes/__init__.py` | `_exact_number`, `exact_numbers` | io | T | every JSON number of `params` and `claims` (not the float studies' order keys, not `test`) as its decimal text, at load, check, lean_cert.certify and all_n (FAULTS.md, 2026-12-02); a wrong conversion is a wrong number in every exact check, no read-back |
 | `schemes/__init__.py` | `undefined`, `expressions`, `partial_domain`, `_denominators`, `_declared_positive`, `reached`, `witness_cfl`, `_at_zero_cfl`, `_on_the_domain`, `_not_states`, `undefined_state`, `partial_domain_row` | kernel | T | partial-domain policy: decides which exact rows keep REFUTED, which for-all rows are UNKNOWN because a written denominator is 0 at a state the claim reaches, and which assumption line (DENOMINATORS) every exact row and verdict carries; nothing downstream re-checks it |
 | `schemes/__init__.py` | `_run`, `rows_of`, `check`, `_check`, `_rows` | kernel | T | chooses which checkers run on which (possibly modified) spec and hands the rows to schemes/claims.py:judge; a wrong routing (e.g. the entropy_stability defaults put into the spec) gives a row about another spec |
 | `schemes/__init__.py` | `failed`, `malformed`, `render` | kernel | T | prints verdict, guarantee, statement, evidence and assumptions of every claim and row, and the FAILS / MALFORMED headline / exit code |

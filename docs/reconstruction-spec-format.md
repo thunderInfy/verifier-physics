@@ -330,7 +330,7 @@ Differences from the scheme format ([spec-format.md](spec-format.md)):
 
 | | Here | Scheme format |
 |---|---|---|
-| a JSON `0.1` | exactly 1/10 | a binary float, in `params` |
+| a JSON `0.1` | exactly 1/10 | exactly 1/10 too, in `params` and `claims` (since 2026-12-02; a binary float before) |
 | `claims` | a list of entries, one per claim, the kind under `"claim"` | an object of keys; the kinds are listed in `named_claims` |
 | the order claimed | `p` in the entry | `claims.consistent_order` |
 | constants | literal numbers only | `params` |
