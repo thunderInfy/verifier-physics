@@ -20,13 +20,13 @@ Disagreements where both checkers decide: **0** (the run was not stopped). Key m
 
 ## Agreement (S = 6)
 
-Items with both verdicts in VERIFIED/REFUTED/UNKNOWN: 1037; same verdict: 1022.
+Items with both verdicts in VERIFIED/REFUTED/UNKNOWN: 1037; same verdict: 1035.
 
 | ours \ second | VERIFIED | REFUTED | UNKNOWN |
 |---|---|---|---|
-| VERIFIED | 166 | 0 | 2 |
+| VERIFIED | 179 | 0 | 2 |
 | REFUTED | 0 | 852 | 0 |
-| UNKNOWN | 13 | 0 | 4 |
+| UNKNOWN | 0 | 0 | 4 |
 
 Rows outside the 3x3 (never folded into UNKNOWN):
 
@@ -39,21 +39,21 @@ Rows outside the 3x3 (never folded into UNKNOWN):
 
 ### Per variant
 
-**(i) every entry decimal** (539 items, 536 same)
+**(i) every entry decimal** (539 items, 539 same)
 
 | ours \ second | VERIFIED | REFUTED | UNKNOWN |
 |---|---|---|---|
-| VERIFIED | 79 | 0 | 0 |
+| VERIFIED | 82 | 0 | 0 |
 | REFUTED | 0 | 457 | 0 |
-| UNKNOWN | 3 | 0 | 0 |
+| UNKNOWN | 0 | 0 | 0 |
 
-**(ii) structural entries exact** (447 items, 441 same)
+**(ii) structural entries exact** (447 items, 447 same)
 
 | ours \ second | VERIFIED | REFUTED | UNKNOWN |
 |---|---|---|---|
-| VERIFIED | 64 | 0 | 0 |
+| VERIFIED | 70 | 0 | 0 |
 | REFUTED | 0 | 374 | 0 |
-| UNKNOWN | 6 | 0 | 3 |
+| UNKNOWN | 0 | 0 | 3 |
 
 **exact** (26 items, 26 same)
 
@@ -71,39 +71,39 @@ Rows outside the 3x3 (never folded into UNKNOWN):
 | REFUTED | 0 | 2 | 0 |
 | UNKNOWN | 0 | 0 | 0 |
 
-**shu_osher (so)** (11 items, 7 same)
+**shu_osher (so)** (11 items, 9 same)
 
 | ours \ second | VERIFIED | REFUTED | UNKNOWN |
 |---|---|---|---|
-| VERIFIED | 0 | 0 | 2 |
+| VERIFIED | 2 | 0 | 2 |
 | REFUTED | 0 | 6 | 0 |
-| UNKNOWN | 2 | 0 | 1 |
+| UNKNOWN | 0 | 0 | 1 |
 
-**shu_osher (sow)** (6 items, 4 same)
+**shu_osher (sow)** (6 items, 6 same)
 
 | ours \ second | VERIFIED | REFUTED | UNKNOWN |
 |---|---|---|---|
-| VERIFIED | 0 | 0 | 0 |
+| VERIFIED | 2 | 0 | 0 |
 | REFUTED | 0 | 4 | 0 |
-| UNKNOWN | 2 | 0 | 0 |
+| UNKNOWN | 0 | 0 | 0 |
 
 ### Per operator
 
-**none** (51 items, 45 same)
+**none** (51 items, 49 same)
 
 | ours \ second | VERIFIED | REFUTED | UNKNOWN |
 |---|---|---|---|
-| VERIFIED | 23 | 0 | 2 |
+| VERIFIED | 27 | 0 | 2 |
 | REFUTED | 0 | 21 | 0 |
-| UNKNOWN | 4 | 0 | 1 |
+| UNKNOWN | 0 | 0 | 1 |
 
-**round** (192 items, 183 same)
+**round** (192 items, 192 same)
 
 | ours \ second | VERIFIED | REFUTED | UNKNOWN |
 |---|---|---|---|
-| VERIFIED | 114 | 0 | 0 |
+| VERIFIED | 123 | 0 | 0 |
 | REFUTED | 0 | 66 | 0 |
-| UNKNOWN | 9 | 0 | 3 |
+| UNKNOWN | 0 | 0 | 3 |
 
 **scale** (161 items, 161 same)
 
@@ -152,10 +152,9 @@ These are not agreement. A VERIFIED of ours where the second method says UNKNOWN
 | | VERIFIED | REFUTED |
 |---|---|---|
 | ours decides, second UNKNOWN | 2 | 0 |
-| second decides, ours UNKNOWN | 13 | 0 |
+| second decides, ours UNKNOWN | 0 | 0 |
 
 * ours decides, second UNKNOWN, VERIFIED: `so/ssprk54_printed/p3`, `so/ssprk54_stored/p3`
-* second decides, ours UNKNOWN, VERIFIED: `rk38/r10/ii/p4`, `rk38/r15/ii/p4`, `rk38/r6/ii/p4`, `rk4/r10/i/p4`, `rk4/r10/ii/p4`, `rk4/r15/i/p4`, `rk4/r15/ii/p4`, `rk4/r6/i/p4`, `rk4/r6/ii/p4`, `so/ssprk33_d12/p2`, `so/ssprk33_d12/p3`, `so/ssprk33_d12w/p2`, `so/ssprk33_d12w/p3`
 
 ## Unkeyed share (order items where the second method says UNKNOWN)
 
@@ -168,7 +167,7 @@ These are not agreement. A VERIFIED of ours where the second method says UNKNOWN
 | shu_osher (so) | 12 | 3 | 2 |
 | shu_osher (sow) | 6 | 0 | 0 |
 
-Keyed items over-represent fully decimal tableaux: when short or structural entries are exact, the box has fewer free entries than conditions and the second method's Miranda step (and our Krawczyk step) cannot start, so those items fall to UNKNOWN unless an exact rational witness happens to exist (here: variant (i) 0 unkeyed, variant (ii) 3 unkeyed).
+Keyed items over-represent fully decimal tableaux: when short or structural entries are exact, the box has fewer free entries than conditions and the second method's Miranda step (and our Krawczyk step) cannot start, so those items fall to UNKNOWN unless an exact rational witness is found (both checkers now try the simplest rationals of the box first; here: variant (i) 0 unkeyed, variant (ii) 3 unkeyed).
 
 Items whose raw text uses the second method's structural rule ('0.000 on/above the diagonal = exact zero'): 539 (all of variant (i)). The typed input writes those zeros as "0/1", so the rule is not exercised in the counted runs; our kernel applies the same rule to the raw text.
 
@@ -177,28 +176,21 @@ Items whose raw text uses the second method's structural rule ('0.000 on/above t
 Items with a key: 220 (exact tableaux: key = the known order; rounded copies: VERIFIED when p <= the known order and the exact method lies in the typed box, REFUTED when p exceeds the stage-count barrier; mutants and SSPRK(5,4): no key).
 
 * exact items: 32, both checkers match the key on 32.
-* ours on keyed items: {'match': 209, 'UNKNOWN': 11}; second: {'match': 218, 'UNKNOWN': 2}.
-* UNKNOWN on a keyed item (not a miss, but reach): ours 11, second 2.
+* ours on keyed items: {'match': 218, 'UNKNOWN': 2}; second: {'match': 218, 'UNKNOWN': 2}.
+* UNKNOWN on a keyed item (not a miss, but reach): ours 2, second 2.
 
-  ours UNKNOWN on: `gill/r10/ii/p4`, `gill/r15/ii/p4`, `rk38/r10/ii/p4`, `rk38/r15/ii/p4`, `rk38/r6/ii/p4`, `rk4/r10/i/p4`, `rk4/r10/ii/p4`, `rk4/r15/i/p4`, `rk4/r15/ii/p4`, `rk4/r6/i/p4`, `rk4/r6/ii/p4`
+  ours UNKNOWN on: `gill/r10/ii/p4`, `gill/r15/ii/p4`
   second UNKNOWN on: `gill/r10/ii/p4`, `gill/r15/ii/p4`
 
 ## SEMANTICS rows (each kernel's own reading of the raw text vs typed_entry)
 
 | kernel | items where its raw reading differs from typed_entry | of those, verdict on raw text differs |
 |---|---|---|
-| ours | 217 | 11 |
+| ours | 217 | 4 |
 | second | 217 | 3 |
 
-* ours: rk4/r10/i/p4: typed UNKNOWN, raw VERIFIED
-* ours: rk4/r15/i/p4: typed UNKNOWN, raw VERIFIED
-* ours: rk4/r6/i/p4: typed UNKNOWN, raw VERIFIED
-* ours: so/ssprk33_d12/p2: typed UNKNOWN, raw VERIFIED
-* ours: so/ssprk33_d12/p3: typed UNKNOWN, raw VERIFIED
 * ours: so/ssprk33_d12_typo/p2: typed REFUTED, raw VERIFIED
 * ours: so/ssprk33_d12_typo/p3: typed REFUTED, raw UNKNOWN
-* ours: so/ssprk33_d12w/p2: typed UNKNOWN, raw VERIFIED
-* ours: so/ssprk33_d12w/p3: typed UNKNOWN, raw VERIFIED
 * ours: so/ssprk33_d12w_typo/p2: typed REFUTED, raw VERIFIED
 * ours: so/ssprk33_d12w_typo/p3: typed REFUTED, raw VERIFIED
 * second: so/ssprk33_d12_typo/p2: typed REFUTED, raw UNKNOWN
@@ -211,54 +203,50 @@ The difference is always the same kind: both kernels read every decimal literal 
 
 | item | ours (typed) | s | second (typed) | s | shu_osher_K on raw text | ours raw | second raw | label |
 |---|---|---|---|---|---|---|---|---|
-| `so/ssprk33_exact/p2` | VERIFIED | 0.002 | VERIFIED | 0.373 | accepts | - | - | VERIFIED (exact as written) |
-| `so/ssprk33_exact/p3` | VERIFIED | 0.002 | VERIFIED | 0.225 | accepts | - | - | VERIFIED (exact as written) |
-| `so/ssprk33_exact/p4` | REFUTED | 0.009 | REFUTED | 0.308 | accepts | - | - | REFUTED (exact as written) |
-| `so/ssprk33_exact/ssp` | VERIFIED | 0.087 | VERIFIED | 0.45 | accepts | - | - | VERIFIED (exact as written) |
-| `so/ssprk22_exact/p1` | VERIFIED | 0.002 | VERIFIED | 0.363 | accepts | - | - | VERIFIED (exact as written) |
-| `so/ssprk22_exact/p2` | VERIFIED | 0.004 | VERIFIED | 0.409 | accepts | - | - | VERIFIED (exact as written) |
-| `so/ssprk22_exact/p3` | REFUTED | 0.002 | REFUTED | 0.252 | accepts | - | - | REFUTED (exact as written) |
-| `so/ssprk22_exact/ssp` | VERIFIED | 0.016 | VERIFIED | 0.302 | accepts | - | - | VERIFIED (exact as written) |
-| `so/ssprk33_d12/p2` | UNKNOWN | 0.03 | VERIFIED | 0.4 | accepts (reads the decimals as points) | VERIFIED | VERIFIED | UNKNOWN |
-| `so/ssprk33_d12/p3` | UNKNOWN | 0.004 | VERIFIED | 0.235 | accepts (reads the decimals as points) | VERIFIED | VERIFIED | UNKNOWN |
-| `so/ssprk33_d12/p4` | REFUTED | 0.01 | REFUTED | 0.523 | accepts (reads the decimals as points) | REFUTED | REFUTED | REFUTED for every method within +-0.0000000000005 of the written entries |
-| `so/ssprk33_d12/ssp` | KERNEL-REACH | 0.0 | UNKNOWN | 0.542 | accepts (reads the decimals as points) | KERNEL-REACH | UNKNOWN | KERNEL-REACH |
-| `so/ssprk33_d12w/p2` | UNKNOWN | 0.023 | VERIFIED | 0.498 | accepts (reads the decimals as points) | VERIFIED | VERIFIED | UNKNOWN |
-| `so/ssprk33_d12w/p3` | UNKNOWN | 0.006 | VERIFIED | 0.221 | accepts (reads the decimals as points) | VERIFIED | VERIFIED | UNKNOWN |
-| `so/ssprk33_d12w/p4` | REFUTED | 0.012 | REFUTED | 0.414 | accepts (reads the decimals as points) | REFUTED | REFUTED | REFUTED for every method within +-0.0000000000005 of the written entries |
-| `so/ssprk33_d12w/ssp` | KERNEL-REACH | 0.0 | UNKNOWN | 0.389 | accepts (reads the decimals as points) | KERNEL-REACH | UNKNOWN | KERNEL-REACH |
-| `so/ssprk33_d12_typo/p2` | REFUTED | 0.003 | REFUTED | 0.301 | accepts (reads the decimals as points) | VERIFIED | UNKNOWN | REFUTED for every method within +-0.0000000000005 of the written entries |
-| `so/ssprk33_d12_typo/p3` | REFUTED | 0.006 | REFUTED | 0.417 | accepts (reads the decimals as points) | UNKNOWN | REFUTED | REFUTED for every method within +-0.0000000000005 of the written entries |
-| `so/ssprk33_d12_typo/p4` | REFUTED | 0.013 | REFUTED | 0.254 | accepts (reads the decimals as points) | REFUTED | REFUTED | REFUTED for every method within +-0.0000000000005 of the written entries |
-| `so/ssprk33_d12_typo/ssp` | KERNEL-REACH | 0.0 | UNKNOWN | 0.248 | accepts (reads the decimals as points) | KERNEL-REACH | UNKNOWN | KERNEL-REACH |
-| `so/ssprk33_d12w_typo/p2` | REFUTED | 0.004 | REFUTED | 0.226 | accepts (reads the decimals as points) | VERIFIED | VERIFIED | REFUTED for every method within +-0.0000000000005 of the written entries |
-| `so/ssprk33_d12w_typo/p3` | REFUTED | 0.006 | REFUTED | 0.361 | accepts (reads the decimals as points) | VERIFIED | VERIFIED | REFUTED for every method within +-0.0000000000005 of the written entries |
-| `so/ssprk33_d12w_typo/p4` | REFUTED | 0.009 | REFUTED | 0.224 | accepts (reads the decimals as points) | REFUTED | REFUTED | REFUTED for every method within +-0.0000000000005 of the written entries |
-| `so/ssprk33_d12w_typo/ssp` | KERNEL-REACH | 0.0 | UNKNOWN | 0.442 | accepts (reads the decimals as points) | KERNEL-REACH | UNKNOWN | KERNEL-REACH |
-| `so/ssprk54_stored/p3` | VERIFIED | 2.554 | UNKNOWN | 572.442 | accepts (reads the decimals as points) | - | - | VERIFIED for some method within +-0.0000000000000005 of the written entries |
-| `so/ssprk54_stored/p4` | UNKNOWN | 4.102 | TIMEOUT | 900.111 | accepts (reads the decimals as points) | - | - | UNKNOWN |
-| `so/ssprk54_stored/p5` | REFUTED | 0.527 | REFUTED | 0.527 | accepts (reads the decimals as points) | - | - | REFUTED for every method within +-0.0000000000000005 of the written entries |
-| `so/ssprk54_stored/ssp` | KERNEL-REACH | 0.0 | UNKNOWN | 0.243 | accepts (reads the decimals as points) | - | - | KERNEL-REACH |
-| `so/ssprk54_printed/p3` | VERIFIED | 2.024 | UNKNOWN | 603.407 | REFUSES: row 5 of alpha sums to 1000000000000001/1000000000000000, not | - | - | VERIFIED for some method within +-0.0000000000000005 of the written entries |
-| `so/ssprk54_printed/p4` | UNKNOWN | 4.335 | UNKNOWN | 811.711 | REFUSES: row 5 of alpha sums to 1000000000000001/1000000000000000, not | - | - | UNKNOWN |
-| `so/ssprk54_printed/p5` | REFUTED | 0.364 | REFUTED | 0.463 | REFUSES: row 5 of alpha sums to 1000000000000001/1000000000000000, not | - | - | REFUTED for every method within +-0.0000000000000005 of the written entries |
-| `so/ssprk54_printed/ssp` | KERNEL-REACH | 0.0 | UNKNOWN | 0.256 | REFUSES: row 5 of alpha sums to 1000000000000001/1000000000000000, not | - | - | KERNEL-REACH |
+| `so/ssprk33_exact/p2` | VERIFIED | 0.004 | VERIFIED | 0.228 | accepts | - | - | VERIFIED (exact as written) |
+| `so/ssprk33_exact/p3` | VERIFIED | 0.004 | VERIFIED | 0.347 | accepts | - | - | VERIFIED (exact as written) |
+| `so/ssprk33_exact/p4` | REFUTED | 0.012 | REFUTED | 0.413 | accepts | - | - | REFUTED (exact as written) |
+| `so/ssprk33_exact/ssp` | VERIFIED | 0.08 | VERIFIED | 0.242 | accepts | - | - | VERIFIED (exact as written) |
+| `so/ssprk22_exact/p1` | VERIFIED | 0.001 | VERIFIED | 0.376 | accepts | - | - | VERIFIED (exact as written) |
+| `so/ssprk22_exact/p2` | VERIFIED | 0.003 | VERIFIED | 0.239 | accepts | - | - | VERIFIED (exact as written) |
+| `so/ssprk22_exact/p3` | REFUTED | 0.003 | REFUTED | 0.305 | accepts | - | - | REFUTED (exact as written) |
+| `so/ssprk22_exact/ssp` | VERIFIED | 0.014 | VERIFIED | 0.229 | accepts | - | - | VERIFIED (exact as written) |
+| `so/ssprk33_d12/p2` | VERIFIED | 0.008 | VERIFIED | 0.366 | accepts (reads the decimals as points) | VERIFIED | VERIFIED | VERIFIED: a method in the box has order 2 (witness: alpha[3][0] = 1/3, alpha[3][2] = 2/3, beta[3][2] = 2/3) |
+| `so/ssprk33_d12/p3` | VERIFIED | 0.012 | VERIFIED | 0.36 | accepts (reads the decimals as points) | VERIFIED | VERIFIED | VERIFIED: a method in the box has order 3 (witness: alpha[3][0] = 1/3, alpha[3][2] = 2/3, beta[3][2] = 2/3) |
+| `so/ssprk33_d12/p4` | REFUTED | 0.011 | REFUTED | 0.442 | accepts (reads the decimals as points) | REFUTED | REFUTED | REFUTED for every method in the box (box per entry: +-5e-13 on alpha[3][0], alpha[3][2], beta[3][2]; every other entry exact) |
+| `so/ssprk33_d12/ssp` | KERNEL-REACH | 0.0 | UNKNOWN | 0.19 | accepts (reads the decimals as points) | KERNEL-REACH | UNKNOWN | KERNEL-REACH |
+| `so/ssprk33_d12w/p2` | VERIFIED | 0.008 | VERIFIED | 0.318 | accepts (reads the decimals as points) | VERIFIED | VERIFIED | VERIFIED: a method in the box has order 2 (witness: alpha[3][0] = 1/3, alpha[3][2] = 2/3, beta[3][2] = 2/3) |
+| `so/ssprk33_d12w/p3` | VERIFIED | 0.01 | VERIFIED | 0.345 | accepts (reads the decimals as points) | VERIFIED | VERIFIED | VERIFIED: a method in the box has order 3 (witness: alpha[3][0] = 1/3, alpha[3][2] = 2/3, beta[3][2] = 2/3) |
+| `so/ssprk33_d12w/p4` | REFUTED | 0.01 | REFUTED | 0.228 | accepts (reads the decimals as points) | REFUTED | REFUTED | REFUTED for every method in the box (box per entry: +-5e-13 on alpha[3][0], alpha[3][2], beta[3][2]; every other entry exact) |
+| `so/ssprk33_d12w/ssp` | KERNEL-REACH | 0.0 | UNKNOWN | 0.267 | accepts (reads the decimals as points) | KERNEL-REACH | UNKNOWN | KERNEL-REACH |
+| `so/ssprk33_d12_typo/p2` | REFUTED | 0.006 | REFUTED | 0.401 | accepts (reads the decimals as points) | VERIFIED | UNKNOWN | REFUTED for every method in the box (box per entry: +-5e-13 on alpha[3][0], alpha[3][2], beta[3][2]; every other entry exact) |
+| `so/ssprk33_d12_typo/p3` | REFUTED | 0.006 | REFUTED | 0.282 | accepts (reads the decimals as points) | UNKNOWN | REFUTED | REFUTED for every method in the box (box per entry: +-5e-13 on alpha[3][0], alpha[3][2], beta[3][2]; every other entry exact) |
+| `so/ssprk33_d12_typo/p4` | REFUTED | 0.012 | REFUTED | 0.583 | accepts (reads the decimals as points) | REFUTED | REFUTED | REFUTED for every method in the box (box per entry: +-5e-13 on alpha[3][0], alpha[3][2], beta[3][2]; every other entry exact) |
+| `so/ssprk33_d12_typo/ssp` | KERNEL-REACH | 0.0 | UNKNOWN | 0.398 | accepts (reads the decimals as points) | KERNEL-REACH | UNKNOWN | KERNEL-REACH |
+| `so/ssprk33_d12w_typo/p2` | REFUTED | 0.002 | REFUTED | 0.278 | accepts (reads the decimals as points) | VERIFIED | VERIFIED | REFUTED for every method in the box (box per entry: +-5e-13 on alpha[3][0], alpha[3][2], beta[3][2]; every other entry exact) |
+| `so/ssprk33_d12w_typo/p3` | REFUTED | 0.008 | REFUTED | 0.352 | accepts (reads the decimals as points) | VERIFIED | VERIFIED | REFUTED for every method in the box (box per entry: +-5e-13 on alpha[3][0], alpha[3][2], beta[3][2]; every other entry exact) |
+| `so/ssprk33_d12w_typo/p4` | REFUTED | 0.017 | REFUTED | 0.702 | accepts (reads the decimals as points) | REFUTED | REFUTED | REFUTED for every method in the box (box per entry: +-5e-13 on alpha[3][0], alpha[3][2], beta[3][2]; every other entry exact) |
+| `so/ssprk33_d12w_typo/ssp` | KERNEL-REACH | 0.0 | UNKNOWN | 0.373 | accepts (reads the decimals as points) | KERNEL-REACH | UNKNOWN | KERNEL-REACH |
+| `so/ssprk54_stored/p3` | VERIFIED | 2.693 | UNKNOWN | 598.391 | accepts (reads the decimals as points) | - | - | VERIFIED: a method in the box has order 3 (witness: a unique exact root in the certificate's Krawczyk sub-box of alpha[2][0], alpha[2][1], alpha[3][0], alpha[4][0], alpha[5][2], beta[3][2], beta[5][3], beta[5][4], the other box entries at the certificate's 'fixed' values) |
+| `so/ssprk54_stored/p4` | UNKNOWN | 4.485 | TIMEOUT | 900.115 | accepts (reads the decimals as points) | - | - | UNKNOWN |
+| `so/ssprk54_stored/p5` | REFUTED | 0.521 | REFUTED | 0.64 | accepts (reads the decimals as points) | - | - | REFUTED for every method in the box (box per entry: +-5e-16 on alpha[2][0], alpha[2][1], alpha[3][0], alpha[3][2], alpha[4][0], alpha[4][3], alpha[5][2], alpha[5][3], alpha[5][4], beta[1][0], beta[2][1], beta[3][2], beta[4][3], beta[5][3], beta[5][4]; every other entry exact) |
+| `so/ssprk54_stored/ssp` | KERNEL-REACH | 0.0 | UNKNOWN | 0.219 | accepts (reads the decimals as points) | - | - | KERNEL-REACH |
+| `so/ssprk54_printed/p3` | VERIFIED | 2.406 | UNKNOWN | 674.517 | REFUSES: row 5 of alpha sums to 1000000000000001/1000000000000000, not | - | - | VERIFIED: a method in the box has order 3 (witness: a unique exact root in the certificate's Krawczyk sub-box of alpha[2][0], alpha[2][1], alpha[3][0], alpha[4][0], alpha[5][2], beta[3][2], beta[5][3], beta[5][4], the other box entries at the certificate's 'fixed' values) |
+| `so/ssprk54_printed/p4` | UNKNOWN | 5.977 | UNKNOWN | 899.393 | REFUSES: row 5 of alpha sums to 1000000000000001/1000000000000000, not | - | - | UNKNOWN |
+| `so/ssprk54_printed/p5` | REFUTED | 0.982 | REFUTED | 1.01 | REFUSES: row 5 of alpha sums to 1000000000000001/1000000000000000, not | - | - | REFUTED for every method in the box (box per entry: +-5e-16 on alpha[2][0], alpha[2][1], alpha[3][0], alpha[3][2], alpha[4][0], alpha[4][3], alpha[5][2], alpha[5][3], alpha[5][4], beta[1][0], beta[2][1], beta[3][2], beta[4][3], beta[5][3], beta[5][4]; every other entry exact) |
+| `so/ssprk54_printed/ssp` | KERNEL-REACH | 0.0 | UNKNOWN | 0.615 | REFUSES: row 5 of alpha sums to 1000000000000001/1000000000000000, not | - | - | KERNEL-REACH |
 
 Notes (read from the rows above and their reasons):
 
 * The printed SSPRK(5,4) row sum (alpha row 5 sums to 1 + 1e-15): only `ssp.shu_osher_K` refuses it. rk_box treats sum_k alpha[5][k] = 1 as a box condition (the box contains row sums equal to 1), and so does the second method (its consistency rows); neither refuses the printed table. Order 4 stays UNKNOWN in ours (the linearized shift of 1.351 half-widths, as in benchmark/ssp54_source_check.md); the second method gives UNKNOWN or TIMEOUT there.
 * The second method's Newton step on SSPRK(5,4) reports 'J W J^T singular': its system keeps the consistency row 1 (alpha[1][0] = 1 exactly, a condition with no box variable and a zero Jacobian row), which makes J W J^T singular whatever the point. This is our reading of its code, not a fix; rk_box drops conditions without a box variable after checking them exactly.
 * The required item `so/ssprk33_d12w_typo/p3` (beta typo, integers written '1.0'/'0.0') is REFUTED by both checkers on the typed input: '1.0', '0.0', '0.75', '0.25' are short and exact, so the order-1 condition sum b = 1 already fails over the box. On the raw text (wide '1.0' boxes) both kernels say VERIFIED, as the second method's self-test documents.
-* Under the typed rule our kernel loses reach where short entries become exact: with fewer box entries than conditions it has no square system for Krawczyk and no exact-witness step (the second method tries the simplest rationals in the box first). That is where all of 'second decides, ours UNKNOWN' come from.
+* Under the typed rule short entries become exact, which can leave fewer box entries than conditions: no square system for Krawczyk. Our exact-witness step (rk_box, run before Krawczyk: the simplest rationals of each entry's box, then its written decimal, every condition evaluated exactly) covers those items when a simple rational point of the box has the order; see 'The exact-witness step' below.
 
 Reasons of the UNKNOWNs and refusals on these items:
 
-* `so/ssprk33_d12/p2` ours: no condition excluded over the box; the Jacobian of the conditions is rank-deficient at the printed tableau
-* `so/ssprk33_d12/p3` ours: no condition excluded over the box; fewer decimal entries (3) than conditions that involve them (5): no square system to certify
 * `so/ssprk33_d12/ssp` ours: SSP coefficient on a box: not decided (rk_box decides orders only; ssp.coefficient reads points; LP-dual certificate planned after the freeze)
 * `so/ssprk33_d12/ssp` second: ssp on box not implemented
-* `so/ssprk33_d12w/p2` ours: no condition excluded over the box; the Jacobian of the conditions is rank-deficient at the printed tableau
-* `so/ssprk33_d12w/p3` ours: no condition excluded over the box; fewer decimal entries (3) than conditions that involve them (5): no square system to certify
 * `so/ssprk33_d12w/ssp` ours: SSP coefficient on a box: not decided (rk_box decides orders only; ssp.coefficient reads points; LP-dual certificate planned after the freeze)
 * `so/ssprk33_d12w/ssp` second: ssp on box not implemented
 * `so/ssprk33_d12_typo/ssp` ours: SSP coefficient on a box: not decided (rk_box decides orders only; ssp.coefficient reads points; LP-dual certificate planned after the freeze)
@@ -266,13 +254,13 @@ Reasons of the UNKNOWNs and refusals on these items:
 * `so/ssprk33_d12w_typo/ssp` ours: SSP coefficient on a box: not decided (rk_box decides orders only; ssp.coefficient reads points; LP-dual certificate planned after the freeze)
 * `so/ssprk33_d12w_typo/ssp` second: ssp on box not implemented
 * `so/ssprk54_stored/p3` second: not refuted (no enclosure excludes a target); not verified: J W J^T singular at Newton iterate (Jacobian rank < number of conditions); cover refutation failed: cover budget of 60000 boxes exhausted
-* `so/ssprk54_stored/p4` ours: no condition excluded over the box; the conditions linearized at the printed values need max |u| = 1.351 > 1 (u = shift / half-width): no point of the box is found near them (a linearization, not a proof of absence)
+* `so/ssprk54_stored/p4` ours: no condition excluded over the box; no exact witness among 512 candidate points (bound MAX_WITNESS_POINTS = 512 reached); the conditions linearized at the printed values need max |u| = 1.351 > 1 (u = shift / half-width):
 * `so/ssprk54_stored/p4` second: no answer within 900 s (our wall limit on the subprocess; the second method has no time limit of its own)
 * `so/ssprk54_stored/ssp` ours: SSP coefficient on a box: not decided (rk_box decides orders only; ssp.coefficient reads points; LP-dual certificate planned after the freeze)
 * `so/ssprk54_stored/ssp` second: ssp on box not implemented
 * `so/ssprk54_printed/p3` second: not refuted (no enclosure excludes a target); not verified: J W J^T singular at Newton iterate (Jacobian rank < number of conditions); cover refutation failed: cover budget of 60000 boxes exhausted
 * `so/ssprk54_printed/p3` shu_osher_K: REFUSES: row 5 of alpha sums to 1000000000000001/1000000000000000, not 1 (the form needs consistency)
-* `so/ssprk54_printed/p4` ours: no condition excluded over the box; the conditions linearized at the printed values need max |u| = 1.351 > 1 (u = shift / half-width): no point of the box is found near them (a linearization, not a proof of absence)
+* `so/ssprk54_printed/p4` ours: no condition excluded over the box; no exact witness among 512 candidate points (bound MAX_WITNESS_POINTS = 512 reached); the conditions linearized at the printed values need max |u| = 1.351 > 1 (u = shift / half-width):
 * `so/ssprk54_printed/p4` second: not refuted (no enclosure excludes a target); not verified: J W J^T singular at Newton iterate (Jacobian rank < number of conditions); cover refutation failed: cover budget of 60000 boxes exhausted
 * `so/ssprk54_printed/p4` shu_osher_K: REFUSES: row 5 of alpha sums to 1000000000000001/1000000000000000, not 1 (the form needs consistency)
 * `so/ssprk54_printed/p5` shu_osher_K: REFUSES: row 5 of alpha sums to 1000000000000001/1000000000000000, not 1 (the form needs consistency)
@@ -294,18 +282,70 @@ On the RAW text (SEMANTICS runs; `run.py --covers`, covers_raw.json):
 |---|---|---|---|---|---|
 | `so/ssprk33_d12_typo/p3` (raw) | 25 | True | 25 | 0 | True |
 
+## The exact-witness step (rk_box)
+
+Before Krawczyk, rk_box tries candidate points of the box: per box entry the MAX_WITNESS_CANDIDATES = 3 rationals of its box with the smallest denominators, then its written decimal; points in order of increasing rank sum, at most MAX_WITNESS_POINTS = 512; every condition is evaluated exactly at each point, and a witness is re-checked by `rk_box_recheck.py` (in its box, every condition exactly 0) before the verdict.
+
+| | items |
+|---|---|
+| the step ran (a box, no condition excluded) | 148 |
+| a witness found | 130 |
+| the bound of 512 points reached without a witness | 16 |
+| ... of which Krawczyk then VERIFIED | 11 |
+| ... of which UNKNOWN | 5 |
+
+Our box VERIFIEDs by certificate kind: Krawczyk: 13, exact witness: 130. Points tried when a witness was found: 1 point(s): 126 items, 4 point(s): 4 items.
+UNKNOWN after the bound: `gill/r10/ii/p4`, `gill/r15/ii/p4`, `gill/r6/ii/p4`, `so/ssprk54_printed/p4`, `so/ssprk54_stored/p4`.
+
+### Verdicts moved from the run before this step
+
+Compared with the earlier results_S6.jsonl (sha256 `ac2abc95096b883aab6f8d59508375927d752c14b6bbde0f845a0b1f08f5b2c8`), 1044 items: ours UNKNOWN->VERIFIED: 13. VERIFIED <-> REFUTED moves: 0.
+
+| item (second decided, ours UNKNOWN before) | ours before | ours now |
+|---|---|---|
+| `rk38/r10/ii/p4` | UNKNOWN | VERIFIED |
+| `rk38/r15/ii/p4` | UNKNOWN | VERIFIED |
+| `rk38/r6/ii/p4` | UNKNOWN | VERIFIED |
+| `rk4/r10/i/p4` | UNKNOWN | VERIFIED |
+| `rk4/r10/ii/p4` | UNKNOWN | VERIFIED |
+| `rk4/r15/i/p4` | UNKNOWN | VERIFIED |
+| `rk4/r15/ii/p4` | UNKNOWN | VERIFIED |
+| `rk4/r6/i/p4` | UNKNOWN | VERIFIED |
+| `rk4/r6/ii/p4` | UNKNOWN | VERIFIED |
+| `so/ssprk33_d12/p2` | UNKNOWN | VERIFIED |
+| `so/ssprk33_d12/p3` | UNKNOWN | VERIFIED |
+| `so/ssprk33_d12w/p2` | UNKNOWN | VERIFIED |
+| `so/ssprk33_d12w/p3` | UNKNOWN | VERIFIED |
+
+## All-zero decimals with S or more places
+
+typed_entry reads a decimal whose digits are all zero (e.g. '0.000000000000000') as an exact 0 at any length (0 significant digits). At S = 6:
+
+| all-zero entries with >= S places | on/above the diagonal (structural, exact in both kernels) | elsewhere (re-run as half-ulp boxes) | items containing any | items re-run | verdicts that change |
+|---|---|---|---|---|---|
+| 3497 | 3200 | 297 | 539 | 192 | 0 |
+
+Re-run (`run.py --zero-boxes`, zero_boxes.json): each such entry off the structural zeros given as its written text, i.e. the box [-h, h], the rest typed as before; both kernels. Verdict pairs, typed -> zeros boxed: ours REFUTED->REFUTED, second REFUTED->REFUTED: 163; ours VERIFIED->VERIFIED, second VERIFIED->VERIFIED: 29.
+
+No verdict depends on reading these zeros exactly.
+
+Items re-run: `gill/r10/i/p3`, `gill/r10/i/p4`, `gill/r10/i/p5`, `gill/r15/i/p3`, `gill/r15/i/p4`, `gill/r15/i/p5`, `gill/r15/i/scale#0/p3`, `gill/r15/i/scale#0/p4`, `gill/r15/i/scale#0/p5`, `gill/r15/i/scale#1/p3`, `gill/r15/i/scale#1/p4`, `gill/r15/i/scale#1/p5`, `gill/r15/i/scale#2/p3`, `gill/r15/i/scale#2/p4`, `gill/r15/i/scale#2/p5`, `gill/r15/i/transpose#0/p3`, `gill/r15/i/transpose#0/p4`, `gill/r15/i/transpose#0/p5`, `gill/r15/i/transpose#1/p3`, `gill/r15/i/transpose#1/p4`, `gill/r15/i/transpose#1/p5`, `gill/r15/i/transpose#2/p3`, `gill/r15/i/transpose#2/p4`, `gill/r15/i/transpose#2/p5`, `gill/r15/i/typo12#0/p3`, `gill/r15/i/typo12#0/p4`, `gill/r15/i/typo12#0/p5`, `gill/r15/i/typo12#1/p3`, `gill/r15/i/typo12#1/p4`, `gill/r15/i/typo12#1/p5` ... (192 in all, listed in zero_boxes.json)
+
 ## Labels of the agreed rule (from our verdict on the typed input)
 
-Agreed labels: 'VERIFIED (exact as written)'; 'VERIFIED for some method within +-h of the written entries' (h = widest half-width, printed per item in results_S6.jsonl); 'REFUTED as written; box at k digits: VERDICT' (every entry short and the exact check refutes; k = the fewest written places, VERDICT = our kernel on the raw half-ulp boxes). Ours, not in the agreed list: 'REFUTED (exact as written)' (an all-integer/fraction input) and 'REFUTED for every method within +-h of the written entries' (a box refuted).
+Agreed labels (2026-12-02): 'VERIFIED (exact as written)'; for a box, rk_box's own sentence 'VERIFIED: a method in the box has order p (witness: ...)', which names the witness (an exact rational point, printed when it has at most 8 box entries, else a pointer to the certificate; or the Krawczyk sub-box) and never speaks of the printed method; 'REFUTED as written; box at k digits: VERDICT' (every entry short and the exact check refutes; k = the fewest written places, VERDICT = our kernel on the raw half-ulp boxes); 'REFUTED for every method in the box (box per entry: +-5e-16 on A[2][1], b[1]; ...; every other entry exact)', the half-width of every box entry by width class, never one +-h for all. Ours, not in the agreed list: 'REFUTED (exact as written)' (an all-integer/fraction input). Full labels per item in results_S6.jsonl; below, the per-item part is folded.
+
+Labels that speak of the printed method having the order: 0.
 
 | label | items |
 |---|---|
 | KERNEL-REACH | 6 |
 | REFUTED (exact as written) | 20 |
-| REFUTED for every method within +-h of the written entries | 832 |
-| UNKNOWN | 18 |
+| REFUTED for every method in the box (box per entry: width classes, per item) | 832 |
+| UNKNOWN | 5 |
 | VERIFIED (exact as written) | 38 |
-| VERIFIED for some method within +-h of the written entries | 130 |
+| VERIFIED: a method in the box has order p (witness: a Krawczyk sub-box, per item) | 13 |
+| VERIFIED: a method in the box has order p (witness: an exact rational point, per item) | 130 |
 
 ## Sensitivity: S = 4 and S = 10 (reported, not used)
 
@@ -315,14 +355,14 @@ Items whose typed input is the same as at S = 6 are not re-run (same input, same
 |---|---|---|---|---|---|
 | 4 | 1044 | 12 | 0 | 0 | 0 |
 | 10 | 1044 | 65 | 29 | 29 | 0 |
-* S = 10: ours UNKNOWN->REFUTED: 4, ours VERIFIED->REFUTED: 24, ours VERIFIED->UNKNOWN: 1, second UNKNOWN->REFUTED: 1, second VERIFIED->REFUTED: 27, second VERIFIED->UNKNOWN: 1
+* S = 10: ours UNKNOWN->REFUTED: 1, ours VERIFIED->REFUTED: 27, ours VERIFIED->UNKNOWN: 1, second UNKNOWN->REFUTED: 1, second VERIFIED->REFUTED: 27, second VERIFIED->UNKNOWN: 1
 
 ## Wall time (seconds per item, S = 6, typed input)
 
 | checker | median | max | total |
 |---|---|---|---|
-| ours | 0.007 | 4.3 | 36.3 |
-| second | 0.225 | 900.1 | 3149.2 |
+| ours | 0.007 | 6.0 | 39.7 |
+| second | 0.263 | 900.1 | 3383.8 |
 
 Not-applicable mutants and items (counted, not skipped): 66 (details in tableaux.json: tableaux with fewer than 3 eligible decimal entries for an operator; Gill and the sqrt(2) method have no exact item). SSPRK(5,4) has no exact Butcher definition here and is in the set only as its two Shu-Osher printings.
 

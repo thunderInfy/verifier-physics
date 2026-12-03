@@ -1,0 +1,142 @@
+{
+ "changes": [
+  {
+   "after": "VERIFIED",
+   "before": "UNKNOWN",
+   "id": "rk38/r10/ii/p4",
+   "who": "ours"
+  },
+  {
+   "after": "VERIFIED",
+   "before": "UNKNOWN",
+   "id": "rk38/r15/ii/p4",
+   "who": "ours"
+  },
+  {
+   "after": "VERIFIED",
+   "before": "UNKNOWN",
+   "id": "rk38/r6/ii/p4",
+   "who": "ours"
+  },
+  {
+   "after": "VERIFIED",
+   "before": "UNKNOWN",
+   "id": "rk4/r10/i/p4",
+   "who": "ours"
+  },
+  {
+   "after": "VERIFIED",
+   "before": "UNKNOWN",
+   "id": "rk4/r10/ii/p4",
+   "who": "ours"
+  },
+  {
+   "after": "VERIFIED",
+   "before": "UNKNOWN",
+   "id": "rk4/r15/i/p4",
+   "who": "ours"
+  },
+  {
+   "after": "VERIFIED",
+   "before": "UNKNOWN",
+   "id": "rk4/r15/ii/p4",
+   "who": "ours"
+  },
+  {
+   "after": "VERIFIED",
+   "before": "UNKNOWN",
+   "id": "rk4/r6/i/p4",
+   "who": "ours"
+  },
+  {
+   "after": "VERIFIED",
+   "before": "UNKNOWN",
+   "id": "rk4/r6/ii/p4",
+   "who": "ours"
+  },
+  {
+   "after": "VERIFIED",
+   "before": "UNKNOWN",
+   "id": "so/ssprk33_d12/p2",
+   "who": "ours"
+  },
+  {
+   "after": "VERIFIED",
+   "before": "UNKNOWN",
+   "id": "so/ssprk33_d12/p3",
+   "who": "ours"
+  },
+  {
+   "after": "VERIFIED",
+   "before": "UNKNOWN",
+   "id": "so/ssprk33_d12w/p2",
+   "who": "ours"
+  },
+  {
+   "after": "VERIFIED",
+   "before": "UNKNOWN",
+   "id": "so/ssprk33_d12w/p3",
+   "who": "ours"
+  }
+ ],
+ "decided_flips": [],
+ "items_compared": 1044,
+ "kinds": {
+  "ours UNKNOWN->VERIFIED": 13
+ },
+ "previous_second_decides_ours_unknown": {
+  "rk38/r10/ii/p4": {
+   "after": "VERIFIED",
+   "before": "UNKNOWN"
+  },
+  "rk38/r15/ii/p4": {
+   "after": "VERIFIED",
+   "before": "UNKNOWN"
+  },
+  "rk38/r6/ii/p4": {
+   "after": "VERIFIED",
+   "before": "UNKNOWN"
+  },
+  "rk4/r10/i/p4": {
+   "after": "VERIFIED",
+   "before": "UNKNOWN"
+  },
+  "rk4/r10/ii/p4": {
+   "after": "VERIFIED",
+   "before": "UNKNOWN"
+  },
+  "rk4/r15/i/p4": {
+   "after": "VERIFIED",
+   "before": "UNKNOWN"
+  },
+  "rk4/r15/ii/p4": {
+   "after": "VERIFIED",
+   "before": "UNKNOWN"
+  },
+  "rk4/r6/i/p4": {
+   "after": "VERIFIED",
+   "before": "UNKNOWN"
+  },
+  "rk4/r6/ii/p4": {
+   "after": "VERIFIED",
+   "before": "UNKNOWN"
+  },
+  "so/ssprk33_d12/p2": {
+   "after": "VERIFIED",
+   "before": "UNKNOWN"
+  },
+  "so/ssprk33_d12/p3": {
+   "after": "VERIFIED",
+   "before": "UNKNOWN"
+  },
+  "so/ssprk33_d12w/p2": {
+   "after": "VERIFIED",
+   "before": "UNKNOWN"
+  },
+  "so/ssprk33_d12w/p3": {
+   "after": "VERIFIED",
+   "before": "UNKNOWN"
+  }
+ },
+ "previous_sha256": "ac2abc95096b883aab6f8d59508375927d752c14b6bbde0f845a0b1f08f5b2c8"
+}

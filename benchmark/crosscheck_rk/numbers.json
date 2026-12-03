@@ -53,21 +53,12 @@
   "exact_items": 32,
   "items": 220,
   "ours": {
-   "UNKNOWN": 11,
-   "match": 209
+   "UNKNOWN": 2,
+   "match": 218
   },
   "ours_unknown_on_key": [
    "gill/r10/ii/p4",
-   "gill/r15/ii/p4",
-   "rk38/r10/ii/p4",
-   "rk38/r15/ii/p4",
-   "rk38/r6/ii/p4",
-   "rk4/r10/i/p4",
-   "rk4/r10/ii/p4",
-   "rk4/r15/i/p4",
-   "rk4/r15/ii/p4",
-   "rk4/r6/i/p4",
-   "rk4/r6/ii/p4"
+   "gill/r15/ii/p4"
   ],
   "second": {
    "UNKNOWN": 2,
@@ -81,11 +72,13 @@
  "labels": {
   "KERNEL-REACH": 6,
   "REFUTED (exact as written)": 20,
-  "REFUTED for every method within +-h of the written entries": 832,
-  "UNKNOWN": 18,
+  "REFUTED for every method in the box (box per entry: width classes, per item)": 832,
+  "UNKNOWN": 5,
   "VERIFIED (exact as written)": 38,
-  "VERIFIED for some method within +-h of the written entries": 130
+  "VERIFIED: a method in the box has order p (witness: a Krawczyk sub-box, per item)": 13,
+  "VERIFIED: a method in the box has order p (witness: an exact rational point, per item)": 130
  },
+ "labels_printed_method": [],
  "n_items": 1044,
  "n_run": 1044,
  "n_shu_osher": 32,
@@ -110,34 +103,162 @@
   "KERNEL-REACH / UNKNOWN": 6,
   "UNKNOWN / TIMEOUT": 1
  },
+ "previous_run": {
+  "changes": [
+   {
+    "after": "VERIFIED",
+    "before": "UNKNOWN",
+    "id": "rk38/r10/ii/p4",
+    "who": "ours"
+   },
+   {
+    "after": "VERIFIED",
+    "before": "UNKNOWN",
+    "id": "rk38/r15/ii/p4",
+    "who": "ours"
+   },
+   {
+    "after": "VERIFIED",
+    "before": "UNKNOWN",
+    "id": "rk38/r6/ii/p4",
+    "who": "ours"
+   },
+   {
+    "after": "VERIFIED",
+    "before": "UNKNOWN",
+    "id": "rk4/r10/i/p4",
+    "who": "ours"
+   },
+   {
+    "after": "VERIFIED",
+    "before": "UNKNOWN",
+    "id": "rk4/r10/ii/p4",
+    "who": "ours"
+   },
+   {
+    "after": "VERIFIED",
+    "before": "UNKNOWN",
+    "id": "rk4/r15/i/p4",
+    "who": "ours"
+   },
+   {
+    "after": "VERIFIED",
+    "before": "UNKNOWN",
+    "id": "rk4/r15/ii/p4",
+    "who": "ours"
+   },
+   {
+    "after": "VERIFIED",
+    "before": "UNKNOWN",
+    "id": "rk4/r6/i/p4",
+    "who": "ours"
+   },
+   {
+    "after": "VERIFIED",
+    "before": "UNKNOWN",
+    "id": "rk4/r6/ii/p4",
+    "who": "ours"
+   },
+   {
+    "after": "VERIFIED",
+    "before": "UNKNOWN",
+    "id": "so/ssprk33_d12/p2",
+    "who": "ours"
+   },
+   {
+    "after": "VERIFIED",
+    "before": "UNKNOWN",
+    "id": "so/ssprk33_d12/p3",
+    "who": "ours"
+   },
+   {
+    "after": "VERIFIED",
+    "before": "UNKNOWN",
+    "id": "so/ssprk33_d12w/p2",
+    "who": "ours"
+   },
+   {
+    "after": "VERIFIED",
+    "before": "UNKNOWN",
+    "id": "so/ssprk33_d12w/p3",
+    "who": "ours"
+   }
+  ],
+  "decided_flips": [],
+  "items_compared": 1044,
+  "kinds": {
+   "ours UNKNOWN->VERIFIED": 13
+  },
+  "previous_second_decides_ours_unknown": {
+   "rk38/r10/ii/p4": {
+    "after": "VERIFIED",
+    "before": "UNKNOWN"
+   },
+   "rk38/r15/ii/p4": {
+    "after": "VERIFIED",
+    "before": "UNKNOWN"
+   },
+   "rk38/r6/ii/p4": {
+    "after": "VERIFIED",
+    "before": "UNKNOWN"
+   },
+   "rk4/r10/i/p4": {
+    "after": "VERIFIED",
+    "before": "UNKNOWN"
+   },
+   "rk4/r10/ii/p4": {
+    "after": "VERIFIED",
+    "before": "UNKNOWN"
+   },
+   "rk4/r15/i/p4": {
+    "after": "VERIFIED",
+    "before": "UNKNOWN"
+   },
+   "rk4/r15/ii/p4": {
+    "after": "VERIFIED",
+    "before": "UNKNOWN"
+   },
+   "rk4/r6/i/p4": {
+    "after": "VERIFIED",
+    "before": "UNKNOWN"
+   },
+   "rk4/r6/ii/p4": {
+    "after": "VERIFIED",
+    "before": "UNKNOWN"
+   },
+   "so/ssprk33_d12/p2": {
+    "after": "VERIFIED",
+    "before": "UNKNOWN"
+   },
+   "so/ssprk33_d12/p3": {
+    "after": "VERIFIED",
+    "before": "UNKNOWN"
+   },
+   "so/ssprk33_d12w/p2": {
+    "after": "VERIFIED",
+    "before": "UNKNOWN"
+   },
+   "so/ssprk33_d12w/p3": {
+    "after": "VERIFIED",
+    "before": "UNKNOWN"
+   }
+  },
+  "previous_sha256": "ac2abc95096b883aab6f8d59508375927d752c14b6bbde0f845a0b1f08f5b2c8"
+ },
  "second_decides_ours_unknown": {
   "REFUTED": [],
-  "VERIFIED": [
-   "rk38/r10/ii/p4",
-   "rk38/r15/ii/p4",
-   "rk38/r6/ii/p4",
-   "rk4/r10/i/p4",
-   "rk4/r10/ii/p4",
-   "rk4/r15/i/p4",
-   "rk4/r15/ii/p4",
-   "rk4/r6/i/p4",
-   "rk4/r6/ii/p4",
-   "so/ssprk33_d12/p2",
-   "so/ssprk33_d12/p3",
-   "so/ssprk33_d12w/p2",
-   "so/ssprk33_d12w/p3"
-  ]
+  "VERIFIED": []
  },
  "seconds": {
   "ours": {
-   "max": 4.3,
+   "max": 6.0,
    "median": 0.007,
-   "total": 36.3
+   "total": 39.7
   },
   "second": {
    "max": 900.1,
-   "median": 0.225,
-   "total": 3149.2
+   "median": 0.263,
+   "total": 3383.8
   }
  },
  "seen": {
@@ -251,20 +372,13 @@
  "semantics": {
   "ours": {
    "flips": [
-    "rk4/r10/i/p4: typed UNKNOWN, raw VERIFIED",
-    "rk4/r15/i/p4: typed UNKNOWN, raw VERIFIED",
-    "rk4/r6/i/p4: typed UNKNOWN, raw VERIFIED",
-    "so/ssprk33_d12/p2: typed UNKNOWN, raw VERIFIED",
-    "so/ssprk33_d12/p3: typed UNKNOWN, raw VERIFIED",
     "so/ssprk33_d12_typo/p2: typed REFUTED, raw VERIFIED",
     "so/ssprk33_d12_typo/p3: typed REFUTED, raw UNKNOWN",
-    "so/ssprk33_d12w/p2: typed UNKNOWN, raw VERIFIED",
-    "so/ssprk33_d12w/p3: typed UNKNOWN, raw VERIFIED",
     "so/ssprk33_d12w_typo/p2: typed REFUTED, raw VERIFIED",
     "so/ssprk33_d12w_typo/p3: typed REFUTED, raw VERIFIED"
    ],
    "items_reading_differs": 217,
-   "verdict_differs": 11
+   "verdict_differs": 4
   },
   "second": {
    "flips": [
@@ -280,8 +394,8 @@
   "10": {
    "disagreements": [],
    "flip_kinds": {
-    "ours UNKNOWN->REFUTED": 4,
-    "ours VERIFIED->REFUTED": 24,
+    "ours UNKNOWN->REFUTED": 1,
+    "ours VERIFIED->REFUTED": 27,
     "ours VERIFIED->UNKNOWN": 1,
     "second UNKNOWN->REFUTED": 1,
     "second VERIFIED->REFUTED": 27,
@@ -312,12 +426,12 @@
    "UNKNOWN": {
     "REFUTED": 0,
     "UNKNOWN": 1,
-    "VERIFIED": 4
+    "VERIFIED": 0
    },
    "VERIFIED": {
     "REFUTED": 0,
     "UNKNOWN": 2,
-    "VERIFIED": 23
+    "VERIFIED": 27
    }
   },
   "round": {
@@ -329,12 +443,12 @@
    "UNKNOWN": {
     "REFUTED": 0,
     "UNKNOWN": 3,
-    "VERIFIED": 9
+    "VERIFIED": 0
    },
    "VERIFIED": {
     "REFUTED": 0,
     "UNKNOWN": 0,
-    "VERIFIED": 114
+    "VERIFIED": 123
    }
   },
   "scale": {
@@ -433,12 +547,12 @@
    "UNKNOWN": {
     "REFUTED": 0,
     "UNKNOWN": 0,
-    "VERIFIED": 3
+    "VERIFIED": 0
    },
    "VERIFIED": {
     "REFUTED": 0,
     "UNKNOWN": 0,
-    "VERIFIED": 79
+    "VERIFIED": 82
    }
   },
   "(ii) structural entries exact": {
@@ -450,12 +564,12 @@
    "UNKNOWN": {
     "REFUTED": 0,
     "UNKNOWN": 3,
-    "VERIFIED": 6
+    "VERIFIED": 0
    },
    "VERIFIED": {
     "REFUTED": 0,
     "UNKNOWN": 0,
-    "VERIFIED": 64
+    "VERIFIED": 70
    }
   },
   "exact": {
@@ -501,12 +615,12 @@
    "UNKNOWN": {
     "REFUTED": 0,
     "UNKNOWN": 1,
-    "VERIFIED": 2
+    "VERIFIED": 0
    },
    "VERIFIED": {
     "REFUTED": 0,
     "UNKNOWN": 2,
-    "VERIFIED": 0
+    "VERIFIED": 2
    }
   },
   "shu_osher (sow)": {
@@ -518,12 +632,12 @@
    "UNKNOWN": {
     "REFUTED": 0,
     "UNKNOWN": 0,
-    "VERIFIED": 2
+    "VERIFIED": 0
    },
    "VERIFIED": {
     "REFUTED": 0,
     "UNKNOWN": 0,
-    "VERIFIED": 0
+    "VERIFIED": 2
    }
   }
  },
@@ -536,12 +650,12 @@
   "UNKNOWN": {
    "REFUTED": 0,
    "UNKNOWN": 4,
-   "VERIFIED": 13
+   "VERIFIED": 0
   },
   "VERIFIED": {
    "REFUTED": 0,
    "UNKNOWN": 2,
-   "VERIFIED": 166
+   "VERIFIED": 179
   }
  },
  "typed_entry_sha256": "a85e908ca222befb097e6db1ffdd832978f3e2ae8ad64b704b472ac35a3b1497",
@@ -575,6 +689,234 @@
    "order_items": 6,
    "ours_decided_second_unknown": 0,
    "second_unknown": 0
+  }
+ },
+ "witness": {
+  "bound": 512,
+  "bound_hit": 16,
+  "bound_hit_then_krawczyk_verified": 11,
+  "bound_hit_then_unknown": [
+   "gill/r10/ii/p4",
+   "gill/r15/ii/p4",
+   "gill/r6/ii/p4",
+   "so/ssprk54_printed/p4",
+   "so/ssprk54_stored/p4"
+  ],
+  "box_verified_by": {
+   "Krawczyk": 13,
+   "exact witness": 130
+  },
+  "found": 130,
+  "points_when_found": {
+   "1": 126,
+   "4": 4
+  },
+  "search_ran": 148
+ },
+ "zero_boxes": {
+  "S": 6,
+  "changed": [],
+  "entries": 3497,
+  "entries_boxed": 297,
+  "entries_structural": 3200,
+  "items_rerun": [
+   "gill/r10/i/p3",
+   "gill/r10/i/p4",
+   "gill/r10/i/p5",
+   "gill/r15/i/p3",
+   "gill/r15/i/p4",
+   "gill/r15/i/p5",
+   "gill/r15/i/scale#0/p3",
+   "gill/r15/i/scale#0/p4",
+   "gill/r15/i/scale#0/p5",
+   "gill/r15/i/scale#1/p3",
+   "gill/r15/i/scale#1/p4",
+   "gill/r15/i/scale#1/p5",
+   "gill/r15/i/scale#2/p3",
+   "gill/r15/i/scale#2/p4",
+   "gill/r15/i/scale#2/p5",
+   "gill/r15/i/transpose#0/p3",
+   "gill/r15/i/transpose#0/p4",
+   "gill/r15/i/transpose#0/p5",
+   "gill/r15/i/transpose#1/p3",
+   "gill/r15/i/transpose#1/p4",
+   "gill/r15/i/transpose#1/p5",
+   "gill/r15/i/transpose#2/p3",
+   "gill/r15/i/transpose#2/p4",
+   "gill/r15/i/transpose#2/p5",
+   "gill/r15/i/typo12#0/p3",
+   "gill/r15/i/typo12#0/p4",
+   "gill/r15/i/typo12#0/p5",
+   "gill/r15/i/typo12#1/p3",
+   "gill/r15/i/typo12#1/p4",
+   "gill/r15/i/typo12#1/p5",
+   "gill/r15/i/typo12#2/p3",
+   "gill/r15/i/typo12#2/p4",
+   "gill/r15/i/typo12#2/p5",
+   "gill/r15/i/typo3#0/p3",
+   "gill/r15/i/typo3#0/p4",
+   "gill/r15/i/typo3#0/p5",
+   "gill/r15/i/typo3#1/p3",
+   "gill/r15/i/typo3#1/p4",
+   "gill/r15/i/typo3#1/p5",
+   "gill/r15/i/typo3#2/p3",
+   "gill/r15/i/typo3#2/p4",
+   "gill/r15/i/typo3#2/p5",
+   "gill/r15/i/typo8#0/p3",
+   "gill/r15/i/typo8#0/p4",
+   "gill/r15/i/typo8#0/p5",
+   "gill/r15/i/typo8#1/p3",
+   "gill/r15/i/typo8#1/p4",
+   "gill/r15/i/typo8#1/p5",
+   "gill/r15/i/typo8#2/p3",
+   "gill/r15/i/typo8#2/p4",
+   "gill/r15/i/typo8#2/p5",
+   "gill/r6/i/p3",
+   "gill/r6/i/p4",
+   "gill/r6/i/p5",
+   "midpoint/r10/i/p1",
+   "midpoint/r10/i/p2",
+   "midpoint/r10/i/p3",
+   "midpoint/r15/i/p1",
+   "midpoint/r15/i/p2",
+   "midpoint/r15/i/p3",
+   "midpoint/r15/i/scale#0/p1",
+   "midpoint/r15/i/scale#0/p2",
+   "midpoint/r15/i/scale#0/p3",
+   "midpoint/r15/i/scale#1/p1",
+   "midpoint/r15/i/scale#1/p2",
+   "midpoint/r15/i/scale#1/p3",
+   "midpoint/r15/i/transpose#0/p1",
+   "midpoint/r15/i/transpose#0/p2",
+   "midpoint/r15/i/transpose#0/p3",
+   "midpoint/r15/i/typo12#0/p1",
+   "midpoint/r15/i/typo12#0/p2",
+   "midpoint/r15/i/typo12#0/p3",
+   "midpoint/r15/i/typo12#2/p1",
+   "midpoint/r15/i/typo12#2/p2",
+   "midpoint/r15/i/typo12#2/p3",
+   "midpoint/r15/i/typo3#1/p1",
+   "midpoint/r15/i/typo3#1/p2",
+   "midpoint/r15/i/typo3#1/p3",
+   "midpoint/r15/i/typo3#2/p1",
+   "midpoint/r15/i/typo3#2/p2",
+   "midpoint/r15/i/typo3#2/p3",
+   "midpoint/r15/i/typo8#0/p1",
+   "midpoint/r15/i/typo8#0/p2",
+   "midpoint/r15/i/typo8#0/p3",
+   "midpoint/r15/i/typo8#2/p1",
+   "midpoint/r15/i/typo8#2/p2",
+   "midpoint/r15/i/typo8#2/p3",
+   "midpoint/r6/i/p1",
+   "midpoint/r6/i/p2",
+   "midpoint/r6/i/p3",
+   "ralston3/r10/i/p2",
+   "ralston3/r10/i/p3",
+   "ralston3/r10/i/p4",
+   "ralston3/r15/i/p2",
+   "ralston3/r15/i/p3",
+   "ralston3/r15/i/p4",
+   "ralston3/r15/i/scale#0/p2",
+   "ralston3/r15/i/scale#0/p3",
+   "ralston3/r15/i/scale#0/p4",
+   "ralston3/r15/i/scale#1/p2",
+   "ralston3/r15/i/scale#1/p3",
+   "ralston3/r15/i/scale#1/p4",
+   "ralston3/r15/i/scale#2/p2",
+   "ralston3/r15/i/scale#2/p3",
+   "ralston3/r15/i/scale#2/p4",
+   "ralston3/r15/i/transpose#0/p2",
+   "ralston3/r15/i/transpose#0/p3",
+   "ralston3/r15/i/transpose#0/p4",
+   "ralston3/r15/i/transpose#1/p2",
+   "ralston3/r15/i/transpose#1/p3",
+   "ralston3/r15/i/transpose#1/p4",
+   "ralston3/r15/i/typo12#1/p2",
+   "ralston3/r15/i/typo12#1/p3",
+   "ralston3/r15/i/typo12#1/p4",
+   "ralston3/r15/i/typo12#2/p2",
+   "ralston3/r15/i/typo12#2/p3",
+   "ralston3/r15/i/typo12#2/p4",
+   "ralston3/r15/i/typo3#0/p2",
+   "ralston3/r15/i/typo3#0/p3",
+   "ralston3/r15/i/typo3#0/p4",
+   "ralston3/r15/i/typo3#1/p2",
+   "ralston3/r15/i/typo3#1/p3",
+   "ralston3/r15/i/typo3#1/p4",
+   "ralston3/r15/i/typo3#2/p2",
+   "ralston3/r15/i/typo3#2/p3",
+   "ralston3/r15/i/typo3#2/p4",
+   "ralston3/r15/i/typo8#0/p2",
+   "ralston3/r15/i/typo8#0/p3",
+   "ralston3/r15/i/typo8#0/p4",
+   "ralston3/r15/i/typo8#1/p2",
+   "ralston3/r15/i/typo8#1/p3",
+   "ralston3/r15/i/typo8#1/p4",
+   "ralston3/r15/i/typo8#2/p2",
+   "ralston3/r15/i/typo8#2/p3",
+   "ralston3/r15/i/typo8#2/p4",
+   "ralston3/r6/i/p2",
+   "ralston3/r6/i/p3",
+   "ralston3/r6/i/p4",
+   "rk4/r10/i/p3",
+   "rk4/r10/i/p4",
+   "rk4/r10/i/p5",
+   "rk4/r15/i/p3",
+   "rk4/r15/i/p4",
+   "rk4/r15/i/p5",
+   "rk4/r15/i/scale#0/p3",
+   "rk4/r15/i/scale#0/p4",
+   "rk4/r15/i/scale#0/p5",
+   "rk4/r15/i/scale#1/p3",
+   "rk4/r15/i/scale#1/p4",
+   "rk4/r15/i/scale#1/p5",
+   "rk4/r15/i/scale#2/p3",
+   "rk4/r15/i/scale#2/p4",
+   "rk4/r15/i/scale#2/p5",
+   "rk4/r15/i/transpose#0/p3",
+   "rk4/r15/i/transpose#0/p4",
+   "rk4/r15/i/transpose#0/p5",
+   "rk4/r15/i/transpose#1/p3",
+   "rk4/r15/i/transpose#1/p4",
+   "rk4/r15/i/transpose#1/p5",
+   "rk4/r15/i/transpose#2/p3",
+   "rk4/r15/i/transpose#2/p4",
+   "rk4/r15/i/transpose#2/p5",
+   "rk4/r15/i/typo12#0/p3",
+   "rk4/r15/i/typo12#0/p4",
+   "rk4/r15/i/typo12#0/p5",
+   "rk4/r15/i/typo12#1/p3",
+   "rk4/r15/i/typo12#1/p4",
+   "rk4/r15/i/typo12#1/p5",
+   "rk4/r15/i/typo12#2/p3",
+   "rk4/r15/i/typo12#2/p4",
+   "rk4/r15/i/typo12#2/p5",
+   "rk4/r15/i/typo3#0/p3",
+   "rk4/r15/i/typo3#0/p4",
+   "rk4/r15/i/typo3#0/p5",
+   "rk4/r15/i/typo3#1/p3",
+   "rk4/r15/i/typo3#1/p4",
+   "rk4/r15/i/typo3#1/p5",
+   "rk4/r15/i/typo3#2/p3",
+   "rk4/r15/i/typo3#2/p4",
+   "rk4/r15/i/typo3#2/p5",
+   "rk4/r15/i/typo8#0/p3",
+   "rk4/r15/i/typo8#0/p4",
+   "rk4/r15/i/typo8#0/p5",
+   "rk4/r15/i/typo8#1/p3",
+   "rk4/r15/i/typo8#1/p4",
+   "rk4/r15/i/typo8#1/p5",
+   "rk4/r15/i/typo8#2/p3",
+   "rk4/r15/i/typo8#2/p4",
+   "rk4/r15/i/typo8#2/p5",
+   "rk4/r6/i/p3",
+   "rk4/r6/i/p4",
+   "rk4/r6/i/p5"
+  ],
+  "items_with_any": 539,
+  "rerun_verdicts": {
+   "ours REFUTED->REFUTED, second REFUTED->REFUTED": 163,
+   "ours VERIFIED->VERIFIED, second VERIFIED->VERIFIED": 29
   }
  },
  "zero_rule_items": 539
