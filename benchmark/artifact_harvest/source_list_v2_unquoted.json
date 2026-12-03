@@ -1,0 +1,373 @@
+{
+  "what": "population of round 1 of the artifact benchmark (benchmark/ARTIFACT_PREREG.md, section 1.1)",
+  "query_version": 2,
+  "query_template": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:{L} fork:false",
+  "script": "benchmark/artifact_harvest/source_list.py",
+  "script_sha256": "8c9de8b07386ce7b0315e3406c1eab8ca8617d9c5c57f75d11fd6348023ce674",
+  "api": "https://api.github.com",
+  "authenticated": false,
+  "started_at": "2026-12-03T02:31:32Z",
+  "finished_at": "2026-12-03T02:32:11Z",
+  "pools": [
+    {
+      "pool": "Python",
+      "queries": [
+        {
+          "language": "Python",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:Python fork:false",
+          "queried_at": "2026-12-03T02:31:32Z",
+          "total_count": 13053
+        }
+      ],
+      "hits_total": 13053,
+      "fewer_than_10": false,
+      "boundary_tie": false,
+      "repos": [
+        {
+          "full_name": "Doriandarko/deepseek-engineer",
+          "stars": 2232,
+          "language": "Python",
+          "archived": false,
+          "default_branch": "main",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:Python fork:false",
+          "queried_at": "2026-12-03T02:31:32Z",
+          "commit_sha": "9aa7a2d3611b1af42b4cde20a00a50df25001fbb"
+        },
+        {
+          "full_name": "GuDaStudio/GrokSearch",
+          "stars": 1845,
+          "language": "Python",
+          "archived": false,
+          "default_branch": "main",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:Python fork:false",
+          "queried_at": "2026-12-03T02:31:32Z",
+          "commit_sha": "afcdbcc6882213f41068d1d0c343b757e6a57688"
+        },
+        {
+          "full_name": "3dg1luk43/ha_washdata",
+          "stars": 1523,
+          "language": "Python",
+          "archived": false,
+          "default_branch": "main",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:Python fork:false",
+          "queried_at": "2026-12-03T02:31:32Z",
+          "commit_sha": "cfd95d2447601fbb4b02d4fe3becd1b3670a6e62"
+        },
+        {
+          "full_name": "GauravSingh9356/J.A.R.V.I.S",
+          "stars": 1512,
+          "language": "Python",
+          "archived": false,
+          "default_branch": "master",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:Python fork:false",
+          "queried_at": "2026-12-03T02:31:32Z",
+          "commit_sha": "a1227a79bc8d27bf9a8369830c977f493418b9b5"
+        },
+        {
+          "full_name": "HaxL0p4/L0p4Map",
+          "stars": 1029,
+          "language": "Python",
+          "archived": false,
+          "default_branch": "main",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:Python fork:false",
+          "queried_at": "2026-12-03T02:31:32Z",
+          "commit_sha": "81a079716c634cd459b14e480185f1b60c7a87c9"
+        },
+        {
+          "full_name": "simpeg/simpeg",
+          "stars": 699,
+          "language": "Python",
+          "archived": false,
+          "default_branch": "main",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:Python fork:false",
+          "queried_at": "2026-12-03T02:31:32Z",
+          "commit_sha": "fcfe6c4d207416d6cb58ffa03825129a04a008fc"
+        },
+        {
+          "full_name": "usnistgov/fipy",
+          "stars": 653,
+          "language": "Python",
+          "archived": false,
+          "default_branch": "master",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:Python fork:false",
+          "queried_at": "2026-12-03T02:31:32Z",
+          "commit_sha": "5a5ac4b187c06173235ab15ead3c9440d6f20ee2"
+        },
+        {
+          "full_name": "cheind/pytorch-blender",
+          "stars": 584,
+          "language": "Python",
+          "archived": false,
+          "default_branch": "develop",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:Python fork:false",
+          "queried_at": "2026-12-03T02:31:32Z",
+          "commit_sha": "a5b819f04ff5c7145b7164b48abd1a3fe69f0db4"
+        },
+        {
+          "full_name": "gimli-org/pyGIMLi",
+          "stars": 524,
+          "language": "Python",
+          "archived": false,
+          "default_branch": "main",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:Python fork:false",
+          "queried_at": "2026-12-03T02:31:32Z",
+          "commit_sha": "70fbea8fa9422657524123203b232416d6af2627"
+        },
+        {
+          "full_name": "iMicknl/ha-nest-protect",
+          "stars": 500,
+          "language": "Python",
+          "archived": false,
+          "default_branch": "main",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:Python fork:false",
+          "queried_at": "2026-12-03T02:31:32Z",
+          "commit_sha": "ac7162b3bcc4134b803560157c8971437af71c57"
+        }
+      ]
+    },
+    {
+      "pool": "Julia",
+      "queries": [
+        {
+          "language": "Julia",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:Julia fork:false",
+          "queried_at": "2026-12-03T02:31:40Z",
+          "total_count": 136
+        }
+      ],
+      "hits_total": 136,
+      "fewer_than_10": false,
+      "boundary_tie": false,
+      "repos": [
+        {
+          "full_name": "trixi-framework/Trixi.jl",
+          "stars": 741,
+          "language": "Julia",
+          "archived": false,
+          "default_branch": "main",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:Julia fork:false",
+          "queried_at": "2026-12-03T02:31:40Z",
+          "commit_sha": "bf8b8f74d37311527e0cd5a83a212543689bb077"
+        },
+        {
+          "full_name": "WIAS-PDELib/VoronoiFVM.jl",
+          "stars": 335,
+          "language": "Julia",
+          "archived": false,
+          "default_branch": "master",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:Julia fork:false",
+          "queried_at": "2026-12-03T02:31:40Z",
+          "commit_sha": "d70822b02c9a66b37a8cd6551d7a95e79db3f71f"
+        },
+        {
+          "full_name": "vavrines/Kinetic.jl",
+          "stars": 150,
+          "language": "Julia",
+          "archived": false,
+          "default_branch": "master",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:Julia fork:false",
+          "queried_at": "2026-12-03T02:31:40Z",
+          "commit_sha": "b60b2ee05333409d0ec62c9d26d12ddcaa6ef1aa"
+        },
+        {
+          "full_name": "sintefmath/Jutul.jl",
+          "stars": 80,
+          "language": "Julia",
+          "archived": false,
+          "default_branch": "main",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:Julia fork:false",
+          "queried_at": "2026-12-03T02:31:40Z",
+          "commit_sha": "4bb89d804d4f4cde0bcef24edc603de455e00c11"
+        },
+        {
+          "full_name": "mberto79/XCALibre.jl",
+          "stars": 61,
+          "language": "Julia",
+          "archived": false,
+          "default_branch": "main",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:Julia fork:false",
+          "queried_at": "2026-12-03T02:31:40Z",
+          "commit_sha": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45"
+        },
+        {
+          "full_name": "CliMA/ClimaTimeSteppers.jl",
+          "stars": 54,
+          "language": "Julia",
+          "archived": false,
+          "default_branch": "main",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:Julia fork:false",
+          "queried_at": "2026-12-03T02:31:40Z",
+          "commit_sha": "70702b2133e965d9c78f4d082e8b16a039b4efe1"
+        },
+        {
+          "full_name": "SciML/FiniteVolumeMethod.jl",
+          "stars": 53,
+          "language": "Julia",
+          "archived": false,
+          "default_branch": "main",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:Julia fork:false",
+          "queried_at": "2026-12-03T02:31:40Z",
+          "commit_sha": "c763fd3f7d1ada547265ed1484e128c2537cd6de"
+        },
+        {
+          "full_name": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+          "stars": 47,
+          "language": "Julia",
+          "archived": false,
+          "default_branch": "master",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:Julia fork:false",
+          "queried_at": "2026-12-03T02:31:40Z",
+          "commit_sha": "47232945e569a440c14bc6dd7d169c1eaf47d0fc"
+        },
+        {
+          "full_name": "INSIGNEO/openBF",
+          "stars": 47,
+          "language": "Julia",
+          "archived": false,
+          "default_branch": "master",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:Julia fork:false",
+          "queried_at": "2026-12-03T02:31:40Z",
+          "commit_sha": "fae58658e060640fb523141e47001e1522b88b0b"
+        },
+        {
+          "full_name": "SciML/RootedTrees.jl",
+          "stars": 36,
+          "language": "Julia",
+          "archived": false,
+          "default_branch": "main",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:Julia fork:false",
+          "queried_at": "2026-12-03T02:31:40Z",
+          "commit_sha": "0242c75c60cfa055015d81006060893b8a78bde9"
+        }
+      ]
+    },
+    {
+      "pool": "C/C++/Fortran",
+      "queries": [
+        {
+          "language": "C",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:C fork:false",
+          "queried_at": "2026-12-03T02:31:47Z",
+          "total_count": 828
+        },
+        {
+          "language": "C++",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:C++ fork:false",
+          "queried_at": "2026-12-03T02:31:55Z",
+          "total_count": 2803
+        },
+        {
+          "language": "Fortran",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:Fortran fork:false",
+          "queried_at": "2026-12-03T02:32:03Z",
+          "total_count": 261
+        }
+      ],
+      "hits_total": 3892,
+      "fewer_than_10": false,
+      "boundary_tie": false,
+      "repos": [
+        {
+          "full_name": "SonicloudTech/sonicloud_opensdk",
+          "stars": 2487,
+          "language": "C++",
+          "archived": false,
+          "default_branch": "main",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:C++ fork:false",
+          "queried_at": "2026-12-03T02:31:55Z",
+          "commit_sha": "81fed922287dc8da33792b448bb6cdfc05f6bb1d"
+        },
+        {
+          "full_name": "idaholab/moose",
+          "stars": 2425,
+          "language": "C++",
+          "archived": false,
+          "default_branch": "next",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:C++ fork:false",
+          "queried_at": "2026-12-03T02:31:55Z",
+          "commit_sha": "3ecc5d2d590b53bdb3087a2c599fed762e918e66"
+        },
+        {
+          "full_name": "GrapheneOS/hardened_malloc",
+          "stars": 2085,
+          "language": "C",
+          "archived": false,
+          "default_branch": "main",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:C fork:false",
+          "queried_at": "2026-12-03T02:31:47Z",
+          "commit_sha": "ff712962f35ae754caad5c2de0417600447079be"
+        },
+        {
+          "full_name": "niessner/BundleFusion",
+          "stars": 1593,
+          "language": "C++",
+          "archived": false,
+          "default_branch": "master",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:C++ fork:false",
+          "queried_at": "2026-12-03T02:31:55Z",
+          "commit_sha": "d1c0407784474f392b03b968ba516511632c2789"
+        },
+        {
+          "full_name": "llnl/sundials",
+          "stars": 714,
+          "language": "C",
+          "archived": false,
+          "default_branch": "main",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:C fork:false",
+          "queried_at": "2026-12-03T02:31:47Z",
+          "commit_sha": "312fc0f3684f27209ca9dc9249d194436eb41a7a"
+        },
+        {
+          "full_name": "marichardson137/VerletIntegration",
+          "stars": 579,
+          "language": "C++",
+          "archived": false,
+          "default_branch": "main",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:C++ fork:false",
+          "queried_at": "2026-12-03T02:31:55Z",
+          "commit_sha": "8c895396231852522e873163267555115c97e9b3"
+        },
+        {
+          "full_name": "cselab/aphros",
+          "stars": 466,
+          "language": "C++",
+          "archived": false,
+          "default_branch": "master",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:C++ fork:false",
+          "queried_at": "2026-12-03T02:31:55Z",
+          "commit_sha": "d8d3976e2f48805097cab223bdb022eafa8c6534"
+        },
+        {
+          "full_name": "mdolab/adflow",
+          "stars": 341,
+          "language": "Fortran",
+          "archived": false,
+          "default_branch": "main",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:Fortran fork:false",
+          "queried_at": "2026-12-03T02:32:03Z",
+          "commit_sha": "ecc311b5b698833c2fe5b2a8de4a98bad271f35c"
+        },
+        {
+          "full_name": "devsim/devsim",
+          "stars": 330,
+          "language": "C++",
+          "archived": false,
+          "default_branch": "main",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:C++ fork:false",
+          "queried_at": "2026-12-03T02:31:55Z",
+          "commit_sha": "438ccb280aec7308522cc0e4b01de3c3033bd78b"
+        },
+        {
+          "full_name": "omerfaruk-aran/esphome_samsung_hvac_bus",
+          "stars": 328,
+          "language": "C++",
+          "archived": false,
+          "default_branch": "main",
+          "query": "runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration in:name,description,topics language:C++ fork:false",
+          "queried_at": "2026-12-03T02:31:55Z",
+          "commit_sha": "53b0773ada2fa0d392003dd46d77a8d655deb4ad"
+        }
+      ]
+    }
+  ]
+}
