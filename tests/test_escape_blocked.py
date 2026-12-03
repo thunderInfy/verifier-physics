@@ -15,12 +15,14 @@ spec = importlib.util.spec_from_file_location("escape_blocked",
 eb = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(eb)
 
+# (Before the second 2026-12-03 AMEND line 1 read "# Zebra method" and line 5 "okapi(1)": identifiers equal to a
+# word of the list, which the tool now refuses everywhere; see test_identifier_equal_to_a_word_refuses.)
 SOURCE = (
-    "# Zebra method, our notes\n"     # 1
+    "# Zebras method, our notes\n"    # 1
     "const ZEBRA_TAB = [\n"           # 2
     "  0.5 zebra_c\n"                 # 3
     "]\n"                             # 4
-    "x = okapi(1)*2\n"                # 5
+    "x = okapi_f(1)*2\n"              # 5
 )
 
 
@@ -34,11 +36,11 @@ def record():
                 "file": "m.jl", "lines": [2, 4],
                 "entries": [
                     {"pos": "b[1]", "text": "0.5 zebra_c", "file": "m.jl", "line": 3, "computed": True},
-                    {"pos": "b[2]", "text": "okapi(1)*2", "file": "m.jl", "line": 5, "computed": True,
-                     "factors": ["okapi(1)", "2"]},
+                    {"pos": "b[2]", "text": "okapi_f(1)*2", "file": "m.jl", "line": 5, "computed": True,
+                     "factors": ["okapi_f(1)", "2"]},
                     {"pos": "c[1]", "text": "1", "file": "m.jl", "line": 3, "computed": False},
                 ],
-                "attached_text": [{"file": "m.jl", "lines": [1, 1], "text": "# Zebra method, our notes"}],
+                "attached_text": [{"file": "m.jl", "lines": [1, 1], "text": "# Zebras method, our notes"}],
                 "remarks": "rows are stages",
             }],
         }],
@@ -170,9 +172,9 @@ def _no_word(text: str) -> None:
 def _second_artifact(rec, remarks):
     """A second artifact on another source line (m.jl:5) whose verbatim fields hold okapi (m.jl:5), not ZEBRA_TAB."""
     rec["regions"][0]["artifacts"].append({
-        "artifact_id": "T0001.2", "form": "butcher", "type_T": True, "name_in_code": "okapi",
+        "artifact_id": "T0001.2", "form": "butcher", "type_T": True, "name_in_code": "okapi_f",
         "file": "m.jl", "lines": [5, 5],
-        "entries": [{"pos": "b[1]", "text": "okapi(1)*2", "file": "m.jl", "line": 5, "computed": True}],
+        "entries": [{"pos": "b[1]", "text": "okapi_f(1)*2", "file": "m.jl", "line": 5, "computed": True}],
         "remarks": remarks,
     })
     return rec
@@ -182,7 +184,7 @@ def test_prose_rides_on_a_verbatim_field_of_its_own_scope(tmp_path, words, capsy
     # (a) an artifact's remarks and the region's note quote identifiers escaped in that artifact's verbatim fields
     rec = record()
     rec["regions"][0]["note"] = "ZEBRA_TAB is the table"
-    rec["regions"][0]["artifacts"][0]["remarks"] = "rows of ZEBRA_TAB are stages; see the Zebra comment"
+    rec["regions"][0]["artifacts"][0]["remarks"] = "rows of ZEBRA_TAB are stages; see the Zebras comment"
     p = write(tmp_path, rec)
     assert eb.main(["--words", str(words), str(p)]) == 0
     stored = p.read_text()
@@ -203,14 +205,18 @@ def test_prose_rides_on_a_verbatim_field_of_its_own_scope(tmp_path, words, capsy
     assert "m.jl: 5" in out and "2 prose field(s)" in out
 
 
+@pytest.mark.parametrize("with_source", [False, True])
 @pytest.mark.parametrize("note", ["near the zebra", "an okapi_x array", "Zebra_TAB"])
-def test_prose_without_a_matching_verbatim_field_refuses(tmp_path, words, note):
-    # (b) the guardrail: a blocked substring in prose with no verbatim field holding that identifier
+def test_prose_without_a_matching_verbatim_field_refuses(tmp_path, words, note, with_source):
+    # (b) the guardrail: a blocked substring in prose with no verbatim field holding that identifier. With the
+    # source tree (second AMEND) it still refuses: "zebra" is a word of the list, okapi_x and Zebra_TAB are in no
+    # source line.
     rec = record()
     rec["regions"][0]["note"] = note
     p = write(tmp_path, rec)
     before = p.read_bytes()
-    assert eb.main(["--words", str(words), str(p)]) == 1
+    clone = ["--clone", str(_clone(tmp_path))] if with_source else []
+    assert eb.main(["--words", str(words), *clone, str(p)]) == 1
     assert p.read_bytes() == before
     assert not (tmp_path / "rec.json.escapes.json").exists()
 
@@ -218,11 +224,14 @@ def test_prose_without_a_matching_verbatim_field_refuses(tmp_path, words, note):
 def test_prose_without_any_verbatim_field_refuses(tmp_path, words):
     rec = {"repository": "o/r", "commit": "0" * 40,
            "regions": [{"id": "T0001", "outcome": "passover", "reason": "x", "note": "zebra here", "artifacts": []}]}
-    assert eb.main(["--words", str(words), str(write(tmp_path, rec))]) == 1
+    p = write(tmp_path, rec)
+    assert eb.main(["--words", str(words), str(p)]) == 1
+    assert eb.main(["--words", str(words), "--clone", str(_clone(tmp_path)), str(p)]) == 1
 
 
 def test_prose_tied_to_another_record_refuses(tmp_path, words):
-    # (c) record A escapes ZEBRA_TAB in name_in_code; record B quotes it only in prose
+    # (c) record A escapes ZEBRA_TAB in name_in_code; record B quotes it only in prose (no tie; escaped without the
+    # source tree, so no line can be cited either)
     a = tmp_path / "a"
     a.mkdir()
     assert eb.main(["--words", str(words), str(write(a, record()))]) == 0
@@ -238,11 +247,12 @@ def test_prose_tied_to_another_record_refuses(tmp_path, words):
 
 def test_prose_tied_to_another_source_line_refuses(tmp_path, words):
     # (d) ZEBRA_TAB is escaped in artifact 0 (m.jl:2-4). Artifact 1 (m.jl:5) quotes it in its remarks: its own
-    # verbatim fields do not hold it, so the remarks have no tie to the right line.
+    # verbatim fields do not hold it, so the remarks have no tie to the right line (and, escaped without the source
+    # tree, cite none).
     p = write(tmp_path, _second_artifact(record(), "same layout as ZEBRA_TAB"))
     assert eb.main(["--words", str(words), str(p)]) == 1
     # with a tie inside its own artifact it lands, riding only on its own fields (none of artifact 0's)
-    p = write(tmp_path, _second_artifact(record(), "okapi rows"))
+    p = write(tmp_path, _second_artifact(record(), "okapi_f rows"))
     assert eb.main(["--words", str(words), str(p)]) == 0
     m = json.loads((tmp_path / "rec.json.escapes.json").read_text())
     a1 = "$.regions[0].artifacts[1]"
@@ -251,7 +261,8 @@ def test_prose_tied_to_another_source_line_refuses(tmp_path, words):
 
 
 def test_region_note_without_verbatim_fields_of_its_own_refuses(tmp_path, words):
-    # (d) a passover region whose note quotes ZEBRA_TAB (e.g. its declaration on another line) has nothing to ride on
+    # (d) a passover region whose note quotes ZEBRA_TAB (e.g. its declaration on another line) has nothing to ride on;
+    # without the source tree no line can be cited, so it refuses (with it, see test_untied_prose_cites_a_source_line)
     rec = record()
     rec["regions"].append({"id": "T0002", "outcome": "passover", "reason": "x", "note": "declares ZEBRA_TAB",
                            "artifacts": []})
@@ -259,7 +270,7 @@ def test_region_note_without_verbatim_fields_of_its_own_refuses(tmp_path, words)
 
 
 def test_verify_rejects_a_prose_pointer_out_of_scope(tmp_path, words):
-    rec = _second_artifact(record(), "okapi rows")
+    rec = _second_artifact(record(), "okapi_f rows")
     p = write(tmp_path, rec)
     assert eb.main(["--words", str(words), str(p)]) == 0
     clone = str(_clone(tmp_path))
@@ -277,3 +288,142 @@ def test_verify_rejects_a_prose_pointer_out_of_scope(tmp_path, words):
     mp.write_text(json.dumps(m))
     assert eb.main(["--verify", "--clone", clone, str(p)]) == 0
     assert eb.main(["--verify", "--clone", clone, "--words", str(words), str(p)]) == 1
+
+
+# ------------------------------------------------------------ untied prose citing a source line (2026-12-03 AMEND,
+# second, section 12)
+
+def _passover(rec, note):
+    rec["regions"].append({"id": "T0002", "outcome": "passover", "reason": "x", "note": note, "artifacts": []})
+    return rec
+
+
+def test_untied_prose_cites_a_source_line(tmp_path, words, capsys):
+    # (a) a passover note quoting ZEBRA_TAB (declared at m.jl:2) cites that line; values unchanged; --verify passes
+    rec = _passover(record(), "declares ZEBRA_TAB")
+    p = write(tmp_path, rec)
+    clone = str(_clone(tmp_path))
+    assert eb.main(["--words", str(words), "--clone", clone, str(p)]) == 0
+    stored = p.read_text()
+    assert json.loads(stored) == rec
+    _no_word(stored)
+    mtext = (tmp_path / "rec.json.escapes.json").read_text()
+    _no_word(mtext)
+    m = json.loads(mtext)
+    assert m["escaped_fields"] == 5 and m["escaped_prose_fields"] == 1
+    assert m["prose_occurrences"] == [
+        {"json_path": "$.regions[1].note", "cited_source": [{"file": "m.jl", "line": 2, "start": 9, "end": 18}]}]
+    capsys.readouterr()
+    assert eb.main(["--verify", "--clone", clone, "--words", str(words), str(p)]) == 0
+    assert "0 prose field(s) tied to them, 1 citing a source line" in capsys.readouterr().out
+    assert eb.main(["--verify", "--clone", clone, str(p)]) == 0
+
+
+def test_prose_mixing_a_tie_and_a_citation(tmp_path, words):
+    # artifact 1's remarks: okapi_f rides on its own fields, ZEBRA_TAB (artifact 0's line) is cited at m.jl:2
+    rec = _second_artifact(record(), "okapi_f rows, like ZEBRA_TAB")
+    p = write(tmp_path, rec)
+    clone = str(_clone(tmp_path))
+    assert eb.main(["--words", str(words), "--clone", clone, str(p)]) == 0
+    m = json.loads((tmp_path / "rec.json.escapes.json").read_text())
+    a1 = "$.regions[0].artifacts[1]"
+    assert m["prose_occurrences"] == [{"json_path": f"{a1}.remarks",
+                                       "rides_on": [f"{a1}.name_in_code", f"{a1}.entries[0].text"],
+                                       "cited_source": [{"file": "m.jl", "line": 2, "start": 19, "end": 28}]}]
+    assert eb.main(["--verify", "--clone", clone, "--words", str(words), str(p)]) == 0
+
+
+def test_citation_is_the_lowest_line_over_the_named_files(tmp_path, words):
+    rec = _passover(record(), "declares ZEBRA_TAB")
+    rec["regions"][0]["artifacts"].append({"artifact_id": "T0001.2", "form": "other", "type_T": False,
+                                           "name_in_code": None, "file": "n.jl", "lines": [1, 1], "entries": []})
+    clone = _clone(tmp_path)
+    (clone / "n.jl").write_text("use ZEBRA_TAB\n")
+    (clone / "a.jl").write_text("ZEBRA_TAB\n")  # line 1 too, but no field of the record names a.jl
+    p = write(tmp_path, rec)
+    assert eb.main(["--words", str(words), "--clone", str(clone), str(p)]) == 0
+    m = json.loads((tmp_path / "rec.json.escapes.json").read_text())
+    assert m["prose_occurrences"][0]["cited_source"] == [{"file": "n.jl", "line": 1, "start": 9, "end": 18}]
+
+
+def _tamper(tmp_path, **change):
+    mp = tmp_path / "rec.json.escapes.json"
+    m = json.loads(mp.read_text())
+    m["prose_occurrences"][0]["cited_source"][0].update(change)
+    mp.write_text(json.dumps(m))
+
+
+@pytest.mark.parametrize("change", [{"line": 3}, {"line": 99}, {"file": "a.jl"}, {"start": 10}, {"end": 17}])
+def test_verify_fails_when_the_cited_line_does_not_hold_the_identifier(tmp_path, words, change):
+    # (b)
+    p = write(tmp_path, _passover(record(), "declares ZEBRA_TAB"))
+    clone = _clone(tmp_path)
+    (clone / "a.jl").write_text("ZEBRA_TAB\n")
+    assert eb.main(["--words", str(words), "--clone", str(clone), str(p)]) == 0
+    assert eb.main(["--verify", "--clone", str(clone), "--words", str(words), str(p)]) == 0
+    _tamper(tmp_path, **change)
+    assert eb.main(["--verify", "--clone", str(clone), str(p)]) == 1
+    assert eb.main(["--verify", "--clone", str(clone), "--words", str(words), str(p)]) == 1
+
+
+def test_verify_fails_when_the_cited_source_differs(tmp_path, words):
+    p = write(tmp_path, _passover(record(), "declares ZEBRA_TAB"))
+    assert eb.main(["--words", str(words), "--clone", str(_clone(tmp_path)), str(p)]) == 0
+    other = tmp_path / "other"
+    other.mkdir()
+    (other / "m.jl").write_text(SOURCE.replace("const ZEBRA_TAB = [", "const ZEBRA_TAB2 = ["))
+    assert eb.main(["--verify", "--clone", str(other), str(p)]) == 1
+
+
+def test_verify_with_words_requires_the_mechanical_citation(tmp_path, words):
+    # a line further down that also holds the identifier passes the plain source check but is not the first line
+    source = SOURCE + "y = ZEBRA_TAB\n"   # 6
+    rec = _passover(record(), "declares ZEBRA_TAB")
+    p = write(tmp_path, rec)
+    clone = str(_clone(tmp_path, source))
+    assert eb.main(["--words", str(words), "--clone", clone, str(p)]) == 0
+    _tamper(tmp_path, line=6)
+    assert eb.main(["--verify", "--clone", clone, str(p)]) == 0
+    assert eb.main(["--verify", "--clone", clone, "--words", str(words), str(p)]) == 1
+
+
+ZEBRA_SOURCE = SOURCE.replace("# Zebras method", "# Zebra method")
+
+
+@pytest.mark.parametrize("case", ["verbatim", "tied", "untied"])
+def test_identifier_equal_to_a_word_refuses(tmp_path, words, case):
+    # (c) an identifier that IS a word of the list (case-insensitive) is decided by hand: refused in a verbatim field,
+    # in prose tied to it, and in untied prose even when the source holds it
+    rec = record()
+    art = rec["regions"][0]["artifacts"][0]
+    if case in ("verbatim", "tied"):
+        art["attached_text"][0]["text"] = "# Zebra method, our notes"
+    if case == "tied":
+        art["remarks"] = "see the Zebra comment"
+    if case == "untied":
+        _passover(rec, "the Zebra method")
+    p = write(tmp_path, rec)
+    before = p.read_bytes()
+    clone = str(_clone(tmp_path, ZEBRA_SOURCE))
+    assert eb.main(["--words", str(words), str(p)]) == 1
+    assert eb.main(["--words", str(words), "--clone", clone, str(p)]) == 1
+    assert p.read_bytes() == before
+    assert not (tmp_path / "rec.json.escapes.json").exists()
+
+
+@pytest.mark.parametrize("note", ["declares ZEBRA_TABS", "declares OKAPI_G"])
+def test_untied_prose_found_in_no_named_file_refuses(tmp_path, words, note):
+    # (d) not in any line of the files the record names (OKAPI_G is only in a file the record does not name)
+    clone = _clone(tmp_path)
+    (clone / "a.jl").write_text("OKAPI_G = 1\n")
+    p = write(tmp_path, _passover(record(), note))
+    before = p.read_bytes()
+    assert eb.main(["--words", str(words), "--clone", str(clone), str(p)]) == 1
+    assert p.read_bytes() == before
+    assert not (tmp_path / "rec.json.escapes.json").exists()
+
+
+def test_citation_matches_whole_identifiers_only(tmp_path, words):
+    # ZEBRA_T occurs only inside ZEBRA_TAB: that is not an occurrence of the identifier ZEBRA_T
+    p = write(tmp_path, _passover(record(), "declares ZEBRA_T"))
+    assert eb.main(["--words", str(words), "--clone", str(_clone(tmp_path)), str(p)]) == 1
