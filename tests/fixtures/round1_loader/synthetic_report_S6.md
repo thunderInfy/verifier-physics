@@ -55,8 +55,34 @@ Artifacts: 3; typed items run: 3. No stop.
 | G10 | 0 | 0 |
 | G11 | 0 | 0 |
 | G8 | 0 | 0 |
+| G13 | 0 | 0 |
+| hidden_factor | 0 | 0 |
+| reuse | 0 | 0 |
+| shape | 0 | 0 |
 | mapping | 0 | 0 |
 | G3 (bare units; within G2) | 0 | 0 artifacts with bare units |
+
+### Refusal causes (each refusal row has one cause, the first of its row; per repository)
+
+| cause | syn/repo | all |
+|---|---|---|
+| total refusals | 0 | 0 |
+
+The 'typed_entry refused the literal form' causes come from OUR pinned parser (physverify/typed_entry.py and the s3.3 reading rule), not from the repository: the code is valid in its language. They stay refusals in round 1 (typed_entry is pinned); the rows show what each form costs.
+
+Every cause that applies to a refused artifact (an artifact counts once under each; guards of later rows included):
+
+| cause | artifacts |
+|---|---|
+| (none) | 0 |
+
+### Per repository: G13, hidden factors, occurrence reuse, padding, name resolution, off-schema fields
+
+| repository | via_name entries | G13 refused (artifacts) | factor hidden in name (artifacts) | occurrence reused (artifacts) | shared keyword default (artifacts) | group multipliers shared (occurrences) | padding zeros | out-of-shape nonzero (artifacts) | entries computed by per-file name resolution | invented off-schema fields | their names |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| syn/repo | 0 | 0 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | - |
+
+'Entries computed by per-file name resolution' (requirement 14) are entries with `computed: true` whose text is a bare name: name resolution stays per FILE, so a name bound in another file is recorded as computed.
 
 ### G11 literal coverage
 
@@ -75,8 +101,33 @@ Base used for RHS subscripts: None: 3 (None = no RHS subscript integer in the ar
 | suffixes stripped | 0 |
 | integer quotients | 0 |
 | structural zeros filled (Butcher A on/above the diagonal) | 0 |
+| padding zeros (recorded zeros at out-of-shape positions) | 6 |
 
-#### Integer quotients: the code computes 0 (integer division); the verdict is about the table the author wrote, read rationally, not about what the code computes
+#### Intended table, not what the code computes
+
+##### Integer quotients: the code computes 0 (integer division); the verdict is about the table the author wrote, read rationally, not about what the code computes
+
+(none)
+
+##### Precision-narrowing wrappers: the code computes the value rounded to a narrower float; the verdict is about the table the author wrote, not about what the code computes
+
+(none)
+
+### Entries that are the sole argument of a call (requirement 17; report only, no verdict changes)
+
+No entry is the sole argument of a call (no type-wrapper shape such as TF(0.5) or Float32(..)).
+
+### Documentation vs code (requirement 16): recomputed, the adjudicator's flag is not trusted
+
+| what | count |
+|---|---|
+| adjudicator's doc_code_mismatch flags (artifacts) | 0 |
+| pairs compared or tried | 0 |
+| pairs with a mechanical mismatch | 0 |
+
+Exact-equal and consistent-by-overlap-only (a box against a point or a box) are counted apart; overlap is never called agreement. Scheme: artifact ids and lines (the label field is not read).
+
+#### Findings about the repositories (decided values on both sides that differ)
 
 (none)
 

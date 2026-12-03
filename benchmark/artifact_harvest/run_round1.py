@@ -50,7 +50,30 @@ inactive; refusals by each guard and by each guard ALONE; G11 alone, its per-exc
 integer-quotient list under the fixed heading; (G12) how many loader refusals had the adjudicator's `ambiguous`
 flag absent; verdicts per p (ours x second) in separate tables for T in tables / T in step code and active /
 inactive, with SEEN labelled; TIMEOUT, KERNEL-REACH and UNKNOWN rows. Counts only: no rate is pooled over rows the
-prereg keeps separate.
+prereg keeps separate. Also (round-1 follow-up):
+  - refusal causes: every refusal row's cause tag (loader.py CAUSES) counted per repository, and every cause that
+    applies to a refused artifact; a fixed sentence says the literal-form refusals come from our pinned parser, not
+    from the repository;
+  - per repository: via_name entries, G13 refusals, factor hidden in name, occurrence reused, shared keyword
+    defaults, shared group multipliers, padding zeros, out-of-shape nonzero, entries computed by per-file name
+    resolution (requirement 14: computed entries whose text is a bare name), and invented off-schema fields
+    (distinct unknown fields of the adjudicated records from G1, with their names);
+  - requirement 17: every entry that is the sole argument of a call (loader WRAPPERS) with the wrapper, repository
+    and the adjudicator's computed flag, or one sentence if there is none; precision-narrowing wrappers are also
+    listed under the heading "Intended table, not what the code computes", beside the integer quotients;
+  - requirement 16, documentation vs code, recomputed (the adjudicator's flag is not trusted). Pairing: an artifact
+    with a non-null `doc_code_mismatch` is paired with the one other artifact of the same repository whose
+    artifact_id occurs as a string anywhere in that object (keys included), or failing that, whose file and lines
+    contain a "file:line" written there; a flag with no single partner, or a pair that is not one inactive (doc)
+    and one active (code) artifact, is counted and not compared. A pair of different forms is counted and not
+    compared. The doc side went through the same guards: doc failing G2 (or the schema) -> "doc not typable",
+    counted, not compared; per position, a value that did not map (LaTeX, prose, \\tfrac) -> "doc not typable" (or
+    "code not typable"), counted. Typed values after the s3.3 mapping are compared per position: exact-equal,
+    consistent by overlap only (a box against a point or a box; never called agreement) and mismatch are counted
+    apart; each mismatch is a FINDING about the repository, listed by repository, files, scheme (artifact ids and
+    lines; the label field is not read) and position. The adjudicator's flag count and the mechanical count (pairs
+    with a mismatch) are printed side by side.
+The exploratory agreement rows of requirement 14 are in agreement_exploratory.py (labelled, the headline unchanged).
 """
 
 from __future__ import annotations
@@ -60,6 +83,7 @@ import hashlib
 import importlib.util
 import json
 import random
+import re
 import sys
 import time
 from collections import Counter, defaultdict
@@ -311,15 +335,218 @@ def _rows_by(loaded, key, title):
     return f"### Loader rows by {title}\n\n" + _table(head, body)
 
 
-GUARDS = ("G1", "G2", "G10", "G11", "G8", "mapping")
+GUARDS = ("G1", "G2", "G10", "G11", "G8", "G13", "hidden_factor", "reuse", "shape", "mapping")
+INTENDED_TABLE_HEADING = "Intended table, not what the code computes"
+LITERAL_FORM_NOTE = ("The 'typed_entry refused the literal form' causes come from OUR pinned parser "
+                     "(physverify/typed_entry.py and the s3.3 reading rule), not from the repository: the code is "
+                     "valid in its language. They stay refusals in round 1 (typed_entry is pinned); the rows show "
+                     "what each form costs.")
+
+
+def _repos(loaded):
+    return sorted({str(a["repository"]) for a in loaded})
+
+
+def _cause_section(loaded):
+    ref = [a for a in loaded if a["row"] not in ("typed", "not_type_T")]
+    repos = _repos(loaded)
+    causes = sorted({a.get("cause") or "(none)" for a in ref})
+    body = [[c] + [sum(1 for a in ref if (a.get("cause") or "(none)") == c and str(a["repository"]) == r)
+                   for r in repos] + [sum(1 for a in ref if (a.get("cause") or "(none)") == c)] for c in causes]
+    body.append(["total refusals"] + [sum(1 for a in ref if str(a["repository"]) == r) for r in repos] + [len(ref)])
+    every = Counter(c for a in ref for c in dict.fromkeys(a.get("all_causes") or []))
+    lines = [f"| {c} | {n} |" for c, n in sorted(every.items())]
+    return ("### Refusal causes (each refusal row has one cause, the first of its row; per repository)\n\n"
+            + _table(["cause"] + repos + ["all"], body)
+            + "\n\n" + LITERAL_FORM_NOTE
+            + "\n\nEvery cause that applies to a refused artifact (an artifact counts once under each; guards of "
+              "later rows included):\n\n| cause | artifacts |\n|---|---|\n" + ("\n".join(lines) or "| (none) | 0 |"))
+
+
+def _unknown_fields(loaded):
+    """{repo: set of (key, field)}: distinct invented off-schema fields of the adjudicated records (G1)."""
+    out = defaultdict(set)
+    for a in loaded:
+        for p in (a.get("guards", {}).get("G1", {}).get("problems") or []):
+            m = re.search(r"unknown field '([^']*)'", p)
+            if not m:
+                continue
+            where = p.split(":")[0]
+            if where in ("record", "counts", "unmatched") or where.startswith("matching["):
+                key = (a.get("chunk"), where)
+            elif where.startswith("region"):
+                key = (a.get("chunk"), where)
+            else:
+                key = (a.get("chunk"), a.get("artifact_id"), where)
+            out[str(a["repository"])].add((key, m[1]))
+    return out
+
+
+def _per_repo_section(loaded):
+    t = [a for a in loaded if a["row"] != "not_type_T" and a.get("guards", {}).get("G1") is not None]
+    uf = _unknown_fields(loaded)
+    body = []
+    for r in _repos(loaded):
+        m = [a for a in t if str(a["repository"]) == r]
+        gd = lambda a, k: a["guards"].get(k, {})                                     # noqa: E731
+        body.append([r, sum(gd(a, "G13").get("via_name_entries", 0) for a in m),
+                     sum(not gd(a, "G13").get("pass", True) for a in m),
+                     sum(not gd(a, "hidden_factor").get("pass", True) for a in m),
+                     sum(bool(gd(a, "reuse").get("problems")) for a in m),
+                     sum(bool(gd(a, "reuse").get("shared_default")) for a in m),
+                     sum(gd(a, "reuse").get("shared_group_occurrences", 0) for a in m),
+                     sum(gd(a, "shape").get("padding_zeros", 0) for a in m),
+                     sum(not gd(a, "shape").get("pass", True) for a in m),
+                     sum(a.get("computed_by_name", 0) for a in m),
+                     len(uf.get(r, ())), ", ".join(sorted({f for _, f in uf.get(r, ())})) or "-"])
+    return ("### Per repository: G13, hidden factors, occurrence reuse, padding, name resolution, off-schema fields"
+            "\n\n" + _table(["repository", "via_name entries", "G13 refused (artifacts)",
+                             "factor hidden in name (artifacts)", "occurrence reused (artifacts)",
+                             "shared keyword default (artifacts)", "group multipliers shared (occurrences)",
+                             "padding zeros", "out-of-shape nonzero (artifacts)",
+                             "entries computed by per-file name resolution", "invented off-schema fields",
+                             "their names"], body)
+            + "\n\n'Entries computed by per-file name resolution' (requirement 14) are entries with `computed: true` "
+              "whose text is a bare name: name resolution stays per FILE, so a name bound in another file is "
+              "recorded as computed.")
+
+
+def _typed_value(reading, S):
+    try:
+        return LO.typed_of(reading, S)
+    except (ValueError, ZeroDivisionError):
+        return None
+
+
+def _compare(x, y):
+    if x[0] == "exact" and y[0] == "exact":
+        return "exact-equal" if x[1] == y[1] else "mismatch"
+    lo1, hi1 = (x[1], x[1]) if x[0] == "exact" else (x[1], x[2])
+    lo2, hi2 = (y[1], y[1]) if y[0] == "exact" else (y[1], y[2])
+    return "consistent by overlap only" if lo1 <= hi2 and lo2 <= hi1 else "mismatch"
+
+
+def _strings(obj):
+    if isinstance(obj, str):
+        yield obj
+    elif isinstance(obj, dict):
+        for k, v in obj.items():
+            yield str(k)
+            yield from _strings(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from _strings(v)
+
+
+def doc_code_pairs(loaded):
+    """Requirement 16 pairing (see the module docstring): (pairs [(doc, code)], counts of what could not pair)."""
+    by_repo = defaultdict(list)
+    for a in loaded:
+        by_repo[str(a["repository"])].append(a)
+    pairs, notes = {}, Counter()
+    for r, arts in by_repo.items():
+        ids = {a["artifact_id"]: a for a in arts}
+        for a in arts:
+            if a.get("doc_code_mismatch") is None:
+                continue
+            partners = set()
+            for s in _strings(a["doc_code_mismatch"]):
+                if s in ids and s != a["artifact_id"]:
+                    partners.add(s)
+            if not partners:
+                for s in _strings(a["doc_code_mismatch"]):
+                    for m in re.finditer(r"([\w./+-]+):(\d+)", s):
+                        for b in arts:
+                            if b is a or b.get("file") != m[1] or not b.get("lines"):
+                                continue
+                            if b["lines"][0] <= int(m[2]) <= b["lines"][1]:
+                                partners.add(b["artifact_id"])
+            if len(partners) != 1:
+                notes["flag with no single partner artifact"] += 1
+                continue
+            b = ids[partners.pop()]
+            key = (r,) + tuple(sorted((a["artifact_id"], b["artifact_id"])))
+            if key in pairs:
+                continue
+            doc = [x for x in (a, b) if x.get("inactive")]
+            code = [x for x in (a, b) if not x.get("inactive")]
+            if len(doc) != 1 or len(code) != 1:
+                notes["pair not (inactive doc, active code)"] += 1
+                pairs[key] = None
+                continue
+            pairs[key] = (doc[0], code[0])
+    return [p for p in pairs.values() if p], notes
+
+
+def _doc_code_section(loaded, S):
+    flags = sum(1 for a in loaded if a.get("doc_code_mismatch") is not None)
+    pairs, notes = doc_code_pairs(loaded)
+    tally, findings = Counter(), []
+    pairs_with_mismatch = 0
+    for doc, code in pairs:
+        if doc.get("form") != code.get("form"):
+            tally["pairs: forms differ (not compared)"] += 1
+            continue
+        if not doc["guards"].get("G2", {}).get("pass") or not doc.get("mapping"):
+            tally["pairs: doc not typable (G2 or schema; not compared)"] += 1
+            continue
+        if not code["guards"].get("G2", {}).get("pass") or not code.get("mapping"):
+            tally["pairs: code not typable (not compared)"] += 1
+            continue
+        dr, cr = doc["mapping"]["readings"], code["mapping"]["readings"]
+        hit = False
+        for pos in sorted(set(dr) | set(cr)):
+            if pos not in dr or pos not in cr:
+                tally["positions: doc not typable" if pos in cr else "positions: code not typable"] += 1
+                continue
+            x, y = _typed_value(dr[pos], S), _typed_value(cr[pos], S)
+            if x is None or y is None:
+                tally["positions: doc not typable" if x is None else "positions: code not typable"] += 1
+                continue
+            res = _compare(x, y)
+            tally[f"positions: {res}"] += 1
+            if res == "mismatch":
+                hit = True
+                findings.append([code["repository"], f"{doc['file']} / {code['file']}",
+                                 f"{doc['artifact_id']} (doc, lines {doc['lines']}) / {code['artifact_id']} "
+                                 f"(code, lines {code['lines']})", pos, f"`{dr[pos]}`", f"`{cr[pos]}`"])
+        pairs_with_mismatch += hit
+    tally.update(notes)
+    s = ("### Documentation vs code (requirement 16): recomputed, the adjudicator's flag is not trusted\n\n"
+         + _table(["what", "count"], [["adjudicator's doc_code_mismatch flags (artifacts)", flags],
+                                      ["pairs compared or tried", len(pairs)],
+                                      ["pairs with a mechanical mismatch", pairs_with_mismatch]]
+                  + [[k, v] for k, v in sorted(tally.items())])
+         + "\n\nExact-equal and consistent-by-overlap-only (a box against a point or a box) are counted apart; "
+           "overlap is never called agreement. Scheme: artifact ids and lines (the label field is not read).\n\n"
+           "#### Findings about the repositories (decided values on both sides that differ)\n\n")
+    s += _table(["repository", "files (doc / code)", "scheme", "pos", "doc", "code"], findings) if findings \
+        else "(none)"
+    return s
+
+
+def _wrappers(loaded):
+    return [(a, w) for a in loaded if a["row"] != "not_type_T" for w in (a.get("wrappers") or [])]
+
+
+def _wrapper_section(loaded):
+    ws = _wrappers(loaded)
+    s = ("### Entries that are the sole argument of a call (requirement 17; report only, no verdict changes)\n\n")
+    if not ws:
+        return s + "No entry is the sole argument of a call (no type-wrapper shape such as TF(0.5) or Float32(..))."
+    return s + _table(["repository", "artifact", "loader row", "pos", "text", "wrapper", "precision-narrowing",
+                       "adjudicator computed", "file:line"],
+                      [[a["repository"], a["artifact_id"], a["row"], w["pos"], f"`{w['text']}`", f"`{w['wrapper']}`",
+                        "yes" if w["narrowing"] else "no", w["computed"], f"{w['file']}:{w['line']}"]
+                       for a, w in ws])
 
 
 def _guard_section(loaded):
     t = [a for a in loaded if a["row"] != "not_type_T"]
     body = []
     for g in GUARDS:
-        fail = [a for a in t if not a["guards"][g]["pass"]]
-        alone = [a for a in fail if all(a["guards"][h]["pass"] for h in GUARDS if h != g)]
+        fail = [a for a in t if not a["guards"].get(g, {"pass": True})["pass"]]
+        alone = [a for a in fail if all(a["guards"].get(h, {"pass": True})["pass"] for h in GUARDS if h != g)]
         body.append([g, len(fail), len(alone)])
     g3 = [a for a in t if a["guards"].get("G3", {}).get("applies")]
     body.append(["G3 (bare units; within G2)", sum(not a["guards"]["G3"]["pass"] for a in g3),
@@ -340,7 +567,7 @@ def _g11_section(loaded):
         for a in m:
             h.update(a["guards"]["G11"]["hits"])
         alone = sum(1 for a in m if not a["guards"]["G11"]["pass"]
-                    and all(a["guards"][g]["pass"] for g in GUARDS if g != "G11"))
+                    and all(a["guards"].get(g, {"pass": True})["pass"] for g in GUARDS if g != "G11"))
         body.append([mode, len(m), sum(not a["guards"]["G11"]["pass"] for a in m), alone,
                      sum(a["guards"]["G11"]["no_code"] for a in m), h["i"], h["d"], h["ii"], h["iii"]])
     bases = Counter(str(a["guards"]["G11"]["base"]) for a in t)
@@ -361,12 +588,20 @@ def _mapping_section(loaded):
             if n["kind"] == "integer_quotient":
                 iq.append([a["artifact_id"], a["row"], n["pos"], f"`{n['text']}`", f"{n['file']}:{n['line']}"])
     zeros = sum(a["mapping"]["structural_zeros_filled"] for a in t)
+    pad = sum(a["guards"].get("shape", {}).get("padding_zeros", 0) for a in t)
     s = ("### Mapping (s3.3)\n\n"
          + _table(["what", "count"], [["exponent rewrites", kinds["rewrite"]], ["suffixes stripped", kinds["suffix"]],
                                       ["integer quotients", kinds["integer_quotient"]],
-                                      ["structural zeros filled (Butcher A on/above the diagonal)", zeros]])
-         + f"\n\n#### {INTEGER_QUOTIENT_HEADING}\n\n")
+                                      ["structural zeros filled (Butcher A on/above the diagonal)", zeros],
+                                      ["padding zeros (recorded zeros at out-of-shape positions)", pad]])
+         + f"\n\n#### {INTENDED_TABLE_HEADING}\n\n##### {INTEGER_QUOTIENT_HEADING}\n\n")
     s += _table(["artifact", "loader row", "pos", "text", "file:line"], iq) if iq else "(none)"
+    nw = [(a, w) for a, w in _wrappers(loaded) if w["narrowing"]]
+    s += ("\n\n##### Precision-narrowing wrappers: the code computes the value rounded to a narrower float; the "
+          "verdict is about the table the author wrote, not about what the code computes\n\n")
+    s += _table(["artifact", "loader row", "pos", "text", "wrapper", "adjudicator computed", "file:line"],
+                [[a["artifact_id"], a["row"], w["pos"], f"`{w['text']}`", f"`{w['wrapper']}`", w["computed"],
+                  f"{w['file']}:{w['line']}"] for a, w in nw]) if nw else "(none)"
     return s
 
 
@@ -429,7 +664,8 @@ def report(out_dir: Path, S: int) -> str:
              _rows_by(loaded, lambda a: a["repository"], "repository"),
              _rows_by(loaded, lambda a: "step_code" if a["step_code"] else "tables", "T in tables vs T in step code"),
              _rows_by(loaded, lambda a: "inactive" if a["inactive"] else "active", "active vs inactive"),
-             _guard_section(loaded), _g11_section(loaded), _mapping_section(loaded), _g12_section(loaded),
+             _guard_section(loaded), _cause_section(loaded), _per_repo_section(loaded), _g11_section(loaded),
+             _mapping_section(loaded), _wrapper_section(loaded), _doc_code_section(loaded, S), _g12_section(loaded),
              _verdict_section(results)]
     text = "\n\n".join(parts) + "\n"
     (out_dir / f"report_S{S}.md").write_text(text)
