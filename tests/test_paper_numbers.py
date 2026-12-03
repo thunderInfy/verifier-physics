@@ -162,7 +162,9 @@ def test_numbers_check_recomputes_when_an_input_changes(tmp_path):
                  "differential", "differential_fix1",                    # benchmark/differential only
                  "set3_layer_b",             # the two layer-B copies of set 3, reading_layer_b.py and the policy
                  "outside_v4_result",        # the generated pages, verdicts, bins and view of set 4 (later_readings)
-                 "lean_current"}             # V4_PIN.md and RESULTS_v4.md, for the row of the pin's Lean run
+                 "lean_current",             # V4_PIN.md and RESULTS_v4.md, for the row of the pin's Lean run
+                 "crosscheck_rk",            # benchmark/crosscheck_rk/RESULTS.md and numbers.json
+                 "ssp54_source"}             # benchmark/ssp54_source_check.md
     assert set(stale) == set(copy.READS) - elsewhere | copy.ALWAYS == set(ran)
     assert differ == {"heldout.pin": (_out("outside_heldout")["pin"], "0000000")}
     edited = text.replace("\\pnset{bench.wrong}{0}", "\\pnset{bench.wrong}{1}")
