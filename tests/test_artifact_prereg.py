@@ -25,8 +25,10 @@ VALUE_ROW = re.compile(r"^\| `([^`]+)` \| `([^`]+)` \| .* \|$")
 PIN_LINE = re.compile(r"^- (\d{4}-\d{2}-\d{2}) PIN `([^`]+)` sha256 `([0-9a-f]{64})`: \S")
 VALUE_LINE = re.compile(r"^- (\d{4}-\d{2}-\d{2}) VALUE `([^`]+)` = `([^`]+)`: \S")
 # An AMEND line re-pins one already pinned file, named by its file name: "... Re-pinned: <name> sha256 <hex>."
-# It supersedes the earlier pins of that file; the earlier PIN line stays in the document.
-AMEND_LINE = re.compile(r"^- (\d{4}-\d{2}-\d{2}) AMEND (\S+) \(.*\. Re-pinned: (\S+) sha256 ([0-9a-f]{64})\.$")
+# It supersedes the earlier pins of that file; the earlier PIN line stays in the document. A later AMEND of the same
+# file may follow the name with ", <ordinal>" ("AMEND f.py, second (...)"); the latest one in document order counts.
+AMEND_LINE = re.compile(r"^- (\d{4}-\d{2}-\d{2}) AMEND ([^\s,]+)(?:, [a-z]+)? \(.*\. Re-pinned: (\S+) sha256 "
+                        r"([0-9a-f]{64})\.$")
 
 
 def amended_path(name: str, pinned) -> str:
@@ -142,6 +144,9 @@ def test_repin_lines_override_the_table():
     c = "2" * 64
     amended = doc + "- 2026-12-13 AMEND f.py (why): what changed. Re-pinned: f.py sha256 " + c + ".\n"
     assert pins(amended)[1] == {"f.py": c}
+    d = "3" * 64
+    assert pins(amended + "- 2026-12-14 AMEND f.py, second (why): more. Re-pinned: f.py sha256 " + d + ".\n")[1] \
+        == {"f.py": d}
     with pytest.raises(AssertionError):
         pins(doc + "- 2026-12-13 AMEND g.py (why): what. Re-pinned: g.py sha256 " + c + ".\n")
 
