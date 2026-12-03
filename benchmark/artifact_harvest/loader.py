@@ -37,9 +37,10 @@ G1 SCHEMA WHITELIST. Exactly the fields of the two briefs, at every level:
   artifact of the record; at region level every artifact of the region. Also schema_refusal: a required field
   missing (artifact: artifact_id, form, type_T, file, lines, stages, entries; entry: pos, text, file, line), a field
   of the wrong JSON type, a type-T artifact whose form is not butcher or shu_osher, a `pos` not of the forms
-  A[i][j], b[i], b_hat[i], c[i] (Butcher) or alpha[i][k], beta[i][k] (Shu-Osher) or out of range (1 <= i, j <= s;
-  1 <= i <= s, 0 <= k <= i - 1), a repeated pos, b_hat without embedded_pair, `factors` on anything but a beta
-  entry of a step_code artifact.
+  A[i][j], b[i], b_hat[i], c[i] (Butcher) or alpha[i][k], beta[i][k] (Shu-Osher) or with an index below its
+  least value (i, j >= 1; k >= 0), a repeated pos, b_hat without embedded_pair, `factors` on anything but a beta
+  entry of a step_code artifact. A position past the shape of the method (beyond s, or on/above the diagonal) is
+  not a schema refusal: see SHAPE.
 
 G2 VERBATIM. Every entry `text` and every `factors` element occurs verbatim in the pinned source, starting on its
   cited file:line (a multi-line literal starts on that line). An occurrence must be token-aligned: no numeric
@@ -80,24 +81,113 @@ G10 MAXIMAL LITERAL. An entry's text (or a factor's) must be a maximal literal e
   (incl. continuation marks `&`, `\\`) are fine; so is a name or literal separated only by whitespace with no
   operator between (Julia matrix literals `[0 0; 1//2 0]`, `return 0.5`), but not one glued to the literal
   (Julia `2x`). Fortran `(/ ... /)` and the slashes of a DATA statement are brackets.
-  ONE exception, step code only: an alpha text or a beta factor may be joined by `*` to a single operand (a name, a
-  call or a bracketed group, with any trailing subscripts/arguments) whose own literals are consumed by other
-  entries/factors of the same artifact, provided the literal's other side is `+`, `-`, `=`, `(`, `,` or a line
-  end, and the operand's far side is not again `*`, `/`, `^`, `**` or `//` (a single operand, so `0.5*dt*L(u)`
-  is refused). A `/` adjacent on either side is always a refusal unless the whole quotient is the recorded text.
-  JUSTIFICATION: the exception is safe because every literal of the operand is itself consumed by another
-  entry/factor of the artifact (G11: by an entry or factor text other than this one, or as an RHS subscript that
-  equals a component of a recorded position on the line), so no scale can hide behind the `*`: a literal factor
-  inside the operand would have to be recorded, and a quotient or power next to it is refused outright.
+  ONE exception, step code only: an alpha text or a beta factor may be joined by `*` (Julia also `.*`) to a CHAIN:
+  one or more elements joined only by `*`, each a name (with `.`, `->`, `::`, `%` parts), a call, a subscripted
+  name, a bracketed group (with any trailing subscripts/arguments) or a numeric literal. The chain may stand on
+  either side of the literal or on both (`0.5*dt*L(u)`, `dt*0.5*f(u)`, `dt*L(u)*0.5`). On a side of the literal
+  with no chain, the neighbour must be `+`, `-`, `=`, `(`, `,`, `;` or a line end. The far end of each chain may
+  not be a `/`, `^`, `**` or `//` (refusal) nor glued to a name or literal. Every numeric literal inside the chain
+  must be consumed by another entry/factor of the same artifact (an entry or factor text other than this one; an
+  RHS subscript integer must equal a component of a recorded position on its line, as in G11 (ii)), else
+  refusal. A `/` adjacent to the literal, at the end of a chain, or anywhere inside the chain (inside groups and
+  call arguments too) is a refusal unless it lies inside the whole recorded text of an entry/factor (a recorded
+  quotient). JUSTIFICATION: nothing unconsumed rides along with the literal: every other literal of the product
+  is itself recorded and consumed, so no scale can hide behind the `*` as a literal, and no quotient can hide
+  anywhere in the product. A scale hidden in a NAME is B2's job. Every maximal occurrence of the claimant's text
+  on its line is examined (B2 reads the chain names of each).
   Fixtures: the w0551 record (`divisors`, G1), `0.5*x/3`, `0.5/denom`, `0.25*(u1 + dt*L(u1))` (accepted),
-  `u1/3.0` with "1" recorded or nothing recorded (refused).
+  `u1/3.0` with "1" recorded or nothing recorded (refused), `u = x*0.5;`, `0.5*dt*L(u)` and `dt*0.5*f(u)`
+  (accepted), `0.5*dt*2*L(u)` with the 2 unrecorded and `0.5*dt/L` (refused).
+  Cause tags: a G10 refusal whose reason is a `/` (next to the literal, ending a chain or inside one) is "G10 '/'",
+  any other "G10 other".
+
+B2 FACTOR HIDDEN IN A NAME (step code). A factor can hide inside a name bound on another line (`h2 = half*h`, then
+  `0.5*h2*L(u)`: the code computes 0.25*h, beta reads 0.5, and G11 never sees the half). Every bare name element
+  (no call, no subscript; the names inside a bracketed group or call arguments are not elements) of the chain of
+  the step-code exception, the single operand included, is looked up in the binding scan of G13 (same view, same
+  binding definition): if the file binds it to an expression holding a numeric literal or another name the file
+  binds -> outside_input_form, cause "factor hidden in name", counted per repository. Names with no binding in the
+  file (arguments such as dt, u) pass. Consequence, stated and not fixed: an alpha joined to a NAMED stage vector
+  that the file binds to an expression with a literal (`u2 = 0.5*u0 + 0.5*u1 + ...` after `u1 = 1.0*u0 + ...`)
+  is refused as well; the rule cannot tell a stage vector from a scale factor.
+
+G13 BOUND ONCE (requirement 15). For every entry with a via_name, the bindings of that exact identifier are counted
+  in the WHOLE file, in the code view after the G11 lexical pass (comments and strings stripped). A binding is the
+  identifier as the target of an assignment or declaration: a top-level `=` of a statement (not `==`, `<=`, `>=`,
+  `!=`, `=>`, Fortran `/=`; compound `+=` etc., Julia `.=` and Python `:=` count), with targets: Python/Julia the
+  comma-separated targets before the first `=` (tuple targets; `a = b = 0.5` binds both), a Python annotation
+  `a: float =`, after a compound-statement colon (`if x: a = 1`); Julia `const`/`local`/`global` prefixes and
+  `name::T`; C/C++ the declarator before each `=` of a declaration list (`const double a = 0.5, b = 0.25;`) or of
+  an assignment; Fortran `name =`, the names of a `::` declaration list (`real(dp), parameter :: a = 0.5_dp,
+  b = ..`), and `parameter (name = ..., name2 = ...)`. A target ending in a subscript or call is an element, not a
+  binding of the name. `=` inside brackets is a keyword argument/default, not a binding (it is recorded for R18
+  (b)). Fortran names compare case-insensitively. Statements: Python ends at a line end outside brackets without
+  a trailing `\\`, Julia at a line end outside brackets, C at `;` or a block brace (an initializer brace after
+  `=` or `(` is a bracket) or the end of a `#` line, Fortran at a line end without `&` continuation (free form) or
+  column-6 continuation (fixed form; columns 1-6 are blanked for the scan); `;` ends a statement everywhere.
+  More than one binding -> outside_input_form "name bound more than once", whatever the record says. No binding,
+  or a single binding whose statement does not span the entry's line -> outside_input_form "name not resolved in
+  the file". A single binding whose bound expression is not a literal (numeric literal tokens combined only by
+  + - * / and parentheses; `h2 = half*h` is not) -> outside_input_form "bound value not a literal". For an
+  INACTIVE artifact the view is the inactive-mode view of the block it sits in (its lines extended over adjacent
+  comment-only lines, and every comment or docstring touching them), so bindings inside the same inactive block
+  count too (a docstring tableau binding a21 twice is refused); a binding inside a commented-out block does not
+  count for an active artifact. G13 refusals are counted per repository.
+
+R18 OCCURRENCE REUSE (requirement 18). One source occurrence (file, line, column span, text) may be bound to at most
+  one claimant (entry text or non-bare factor) of an artifact. Claimants are grouped by (file, line, text) and
+  assigned to distinct token-aligned occurrences of their text in the code view (the occurrences G10 examines); if
+  no such assignment exists -> outside_input_form "occurrence reused", counted. ABSOLUTE for Butcher A/b/c. In
+  Shu-Osher form the ONLY allowed reuse: a literal that multiplies (by `*`, nothing else in the chain) exactly one
+  bracketed group may feed exactly the alpha/beta positions of the terms inside that group: as many claimants as
+  the group has top-level additive terms, all alpha texts or beta factors of the same stage i
+  (`0.25*(u1 + dt*L(u1))` feeds alpha[2][1] and beta[2][1]); counted ("group multipliers shared"). Equal values at
+  distinct occurrences are fine; the column span is part of the key, so `0.5, 0.5` on one line are two
+  occurrences. (a) Loader-filled structural zeros have no occurrence and are exempt. (b) A keyword default
+  feeding several positions: computed entries are not claimants here; a computed entry whose text names a
+  keyword-default name that another computed entry of the artifact also names is outside_input_form "computed
+  via shared default"; claimants whose reused occurrence is the value of a keyword argument/default are refused
+  under "computed via shared default", not "occurrence reused" (no double count). (c) is the column-span key.
+  Also refused here: one factor list recording one occurrence twice (two claimants of one position).
+
+SHAPE: out-of-shape positions (padding). A recorded position outside the shape of an explicit s-stage method (A[i][j]
+  with j >= i or i > s or j > s; b, b_hat, c with i > s; alpha/beta[i][k] with i > s or k >= i) goes through
+  every guard like any entry; after the mapping, a value exactly zero is a structural zero (dropped from the item,
+  counted per repository as "padding zeros"); any other value (nonzero, or a box) -> outside_input_form
+  "out-of-shape nonzero". The typed item's A holds "0" on and above the diagonal.
+
+WRAPPERS (requirement 17, report only). An entry (text or non-bare factor) that is the SOLE argument of a call
+  (`TF(0.5)`, `Number(1.0 / 2.0)`, `Float32(..)`, `T(..)`, Fortran also `real(.., 4)` with a kind argument) or
+  the operand of a C cast `(float)0.5`, either as its recorded text or around its occurrence in the code, is
+  listed with the wrapper name and the adjudicator's `computed` flag. Precision-narrowing: Float32, Float16, half,
+  bfloat16, sngl, C float casts and `float(..)`, Fortran real(..) with no kind or a single-precision kind (4, sp,
+  real32, c_float, r4, rsp, single). No guard reads this list.
+
+CAUSES (cause tags). Every refusal row carries `cause` (the first entry of `causes`, the causes of its own row) and
+  `all_causes` (the causes of every row whose guards fail): schema_refusal "G1 invented off-schema field" (any
+  unknown field) or "G1 schema other"; verbatim_refusal "G3 bare unit" or "G2 verbatim"; maximal_literal_refusal
+  "G10 '/'" or "G10 other"; coverage_refusal "G11 no_code", "G11 <form>" when every offending token (unconsumed,
+  or an RHS subscript that matches no position) is one of the forms the lexical pass does not exclude (Fortran
+  fixed-form label (cols 1-5), continuation (col 6), past col 72; C++ template argument; Cython declarator),
+  else "G11 RHS subscript" or "G11 other"; incomplete "G8 incomplete"; outside_input_form in the order G13 ("G13
+  name bound more than once", "G13 bound value not a literal", "G13 name not resolved in the file"), "factor
+  hidden in name", "occurrence reused", "computed via shared default", "out-of-shape nonzero", then the mapping's
+  causes ("computed", "outside the given files", "typed_entry refused the literal form: <form>" with form
+  "Fortran 1.d0-style", "trailing dot", "digit separators", "hex" or "other", "exponent rewrite loses the box",
+  "arithmetic or other form", "quotient (...)", "step-code product with a box factor", "other"). The literal-form
+  causes come from OUR pinned parser, not from the repository.
+
+THE LABEL FIELD. The collector's identifier label of an artifact is whitelisted by G1 and never read: rows, guards and
+  typed objects are byte-identical whatever it holds (tests/test_loader_followup.py, with a mutation check). The
+  loader also reports, per artifact, `computed_by_name` (computed entries whose text is a bare name: per-file name
+  resolution) and passes the adjudicator's `doc_code_mismatch` through for the report's requirement 16.
 
 G11 LITERAL COVERAGE (all type-T artifacts). Every numeric literal token inside the artifact's `lines` range, plus
   each entry's own line, must be consumed by an entry or factor text: token-level, by position on the line, not
   by value. Each entry text and each non-bare factor is one claimant that occupies one token-aligned occurrence
   of its text starting on its own line and consumes the value tokens inside it; one claimant cannot occupy two
-  places, so two `0.5` tokens need two `0.5` claimants (a step-code alpha and the beta factor distributed from the
-  same literal are two claimants and may share its token). Otherwise coverage_refusal, with the unconsumed tokens.
+  places, so two `0.5` tokens need two `0.5` claimants. Whether two claimants may share one token is R18's rule,
+  not G11's. Otherwise coverage_refusal, with the unconsumed tokens.
   LEXICAL PASS first, the same pass for all four exclusions below:
   (i) comments stripped per language: C/C++/CUDA `//`, `/* */`; Fortran `!` outside strings, and in fixed form
       (.f, .for, .f77, any case) a `c`, `C`, `*` or `!` in column 1; Python `#`; Julia `#` and nested `#= =#`.
@@ -155,7 +245,8 @@ MAPPING (prereg s3.3), after the guards pass. Each entry text (its resolved lite
     Python 2 is not detectable and not flagged) is counted and LISTED, and the rational reading is used (s3.3);
   - a step-code beta is the product of its factors: all exact -> the exact product; exactly one box factor and all
     others exactly 1 -> that box; anything else -> outside_input_form (counted);
-  - `computed: true`, `outside: true`, an unresolvable name, any other arithmetic -> outside_input_form.
+  - `computed: true`, `outside: true`, an unresolvable name (G13), any other arithmetic -> outside_input_form.
+  outside_input_form is the row of any failure of G13, B2, R18, SHAPE or the mapping.
   An embedded pair gives two typed objects (A, b) and (A, b_hat), ids `<artifact>.b` and `<artifact>.bhat`.
   The typed object is the item form of benchmark/crosscheck_rk (make_items.py / run.py): {"id", "form", "raw",
   "stages", "known_order": None, "variant": "original"}, raw = {"A", "b"} (s x s, structural zeros "0") or
@@ -310,11 +401,11 @@ def artifact_schema(a) -> list:
             out.append(f"{w}: {key} in a Shu-Osher artifact")
         if s is not None:
             if key in ("alpha", "beta"):
-                ok = 1 <= i <= s and 0 <= j <= i - 1
+                ok = 1 <= i
             elif key == "A":
-                ok = 1 <= i <= s and 1 <= j <= s
+                ok = 1 <= i and 1 <= j
             else:
-                ok = 1 <= i <= s
+                ok = 1 <= i
             if not ok:
                 out.append(f"{w}: position out of range for {s} stages")
         if p in seen:
@@ -861,7 +952,29 @@ def occurrences(view, toks_sorted, starts_list, text, s0, e0):
 # ---------------------------------------------------------------- mapping (s3.3)
 
 class Outside(Exception):
-    pass
+    """A refusal to outside_input_form; `kind` is its cause bucket, `form` the literal-form sub-bucket."""
+
+    def __init__(self, msg, kind="other", form=None):
+        super().__init__(msg)
+        self.kind, self.form = kind, form
+
+
+_NUMERIC_LOOKING = re.compile(r"[+-]?(?:\d|\.\d)[\w.']*(?:[eEdDqQpP][+-]\d+[\w]*)?")
+
+
+def literal_form(text, lang):
+    """Sub-bucket of a literal our pinned parser (typed_entry / the reading rule) refuses: 'Fortran 1.d0-style',
+    'trailing dot', 'digit separators', 'hex', 'other'."""
+    t = text.strip().lstrip("+-")
+    if re.fullmatch(r"0[xX][\w.+-]*", t):
+        return "hex"
+    if re.fullmatch(r"\d+\.[dDqQ][+-]?0+(?:_\w+)?", t):
+        return "Fortran 1.d0-style"
+    if re.search(r"\d'\d", t) or (not lang.startswith("fortran") and re.search(r"\d_\d|_\.|\._", t)):
+        return "digit separators"
+    if re.fullmatch(r"\d+\.(?:[fFlL]|_\w+)?", t):
+        return "trailing dot"
+    return "other"
 
 
 _LIT = {
@@ -883,7 +996,7 @@ def _move_point(sign, ip, fp, exp, S):
     if places <= 0:
         if sig >= S:
             raise Outside("exponent rewrite: the last written digit lies left of the point and the literal has "
-                          f">= {S} significant digits (no decimal text keeps its box)")
+                          f">= {S} significant digits (no decimal text keeps its box)", "exponent")
         return sign + str(int(core) * 10 ** (-places))
     core = core.rjust(places + 1, "0")
     return f"{sign}{core[:-places]}.{core[-places:]}"
@@ -898,7 +1011,9 @@ def map_literal(text, lang, S, notes):
             return f"{m[1]}/{m[2]}"
     m = _LIT[lang].fullmatch(t)
     if not m:
-        raise Outside(f"not a literal of the reading rule: {text!r}")
+        if _NUMERIC_LOOKING.fullmatch(t):
+            raise Outside(f"not a literal of the reading rule: {text!r}", "literal_form", literal_form(t, lang))
+        raise Outside(f"arithmetic or other form outside the input form: {text!r}", "arithmetic")
     sign, ip, fp, fp2, elet, ex, suf = m.groups()
     if fp2 is not None:
         ip, fp = "", fp2
@@ -924,7 +1039,8 @@ def map_literal(text, lang, S, notes):
     try:
         typed_entry(reading, S)
     except ValueError as e:
-        raise Outside(f"typed_entry refuses {reading!r} (from {text!r}): {e}") from None
+        raise Outside(f"typed_entry refuses {reading!r} (from {text!r}): {e}", "literal_form",
+                      literal_form(t, lang)) from None
     return reading
 
 
@@ -947,18 +1063,18 @@ def map_text(text, lang, S, notes):
                 raise
     m = _QUOT.fullmatch(t)
     if not m or "//" in t:
-        raise Outside(f"arithmetic or other form outside the input form: {text!r}")
+        raise Outside(f"arithmetic or other form outside the input form: {text!r}", "arithmetic")
     a = (m["a1"] or m["a2"]).strip()
     b = (m["b1"] or m["b2"]).strip()
     sub = []
     ra, rb = map_literal(a, lang, S, sub), map_literal(b, lang, S, sub)
     ta, tb = typed_entry(ra, S), typed_entry(rb, S)
     if ta[0] != "exact" or tb[0] != "exact":
-        raise Outside(f"quotient with a box operand: {text!r}")
+        raise Outside(f"quotient with a box operand: {text!r}", "quotient")
     if tb[1] == 0:
-        raise Outside(f"quotient by zero: {text!r}")
+        raise Outside(f"quotient by zero: {text!r}", "quotient")
     if rb.startswith(("-", "+")):
-        raise Outside(f"signed denominator: {text!r}")
+        raise Outside(f"signed denominator: {text!r}", "quotient")
     notes.extend(sub)
     def bare_int(x):
         x = re.sub(r"_\w+$", "", x) if lang.startswith("fortran") else x.rstrip("uUlL")
@@ -987,6 +1103,47 @@ def g3_line(code_line: str, lang: str) -> dict:
     if r1.search(code_line) or r2.search(code_line):
         return {"ok": False, "op": op, "calls": calls, "reason": f"a numeric literal multiplies the call {op}(...)"}
     return {"ok": True, "op": op, "calls": calls, "reason": None}
+
+
+def g11_token_form(f, t, view):
+    """Cause bucket of a literal token G11 found consumed by no entry/factor: one of the forms the lexical pass does
+    not exclude (Fortran fixed-form columns, C++ template arguments, Cython declarators), else 'other'."""
+    ls = view.rfind("\n", 0, t.start) + 1
+    le = view.find("\n", t.start)
+    line = view[ls:le if le >= 0 else len(view)]
+    col = t.start - ls
+    if f.lang == "fortran_fixed":
+        if col < 5:
+            return "Fortran fixed-form label (cols 1-5)"
+        if col == 5:
+            return "Fortran fixed-form continuation (col 6)"
+        if col >= 72:
+            return "Fortran fixed-form past col 72"
+    if f.lang == "c":
+        d, k = 0, col - 1
+        while k >= 0 and line[k] not in ";{}=()":
+            if line[k] == ">":
+                d += 1
+            elif line[k] == "<":
+                if d == 0:
+                    break
+                d -= 1
+            k -= 1
+        if k >= 0 and line[k] == "<" and re.search(r"[\w:]\s*$", line[:k]):
+            j, d = col, 0
+            while j < len(line) and line[j] not in ";{}=()":
+                if line[j] == "<":
+                    d += 1
+                elif line[j] == ">":
+                    if d == 0:
+                        return "C++ template argument"
+                    d -= 1
+                j += 1
+    if Path(f.path).suffix.lower() == ".pyx" and re.match(r"\s*(?:cdef|cpdef|ctypedef)\b", line):
+        eq = _assign_pos(line, "python")
+        if eq is None or col < eq:
+            return "Cython declarator"
+    return "other"
 
 
 _MULS = ("**", "//", ".*", "./", ".^", "*", "/", "^")
@@ -1153,6 +1310,420 @@ def _operand(view, pos, direction, lang, file):
             return None
         s = ls + m.start()
         return (s, e, _neighbor(view, s, -1, lang, file))
+    return None
+
+
+# ---------------------------------------------------------------- G13: the binding scan (also used by B2)
+
+@dataclass
+class Binding:
+    """One binding of a name: the target's line, the statement's lines and the bound expression (code view text)."""
+    name: str
+    line: int
+    first_line: int
+    last_line: int
+    rhs: str
+    rhs_start: int
+
+
+def _clean_for_bindings(view, lang):
+    """The code view with Fortran continuation marks and fixed-form columns 1-6 blanked (offsets kept)."""
+    if not lang.startswith("fortran"):
+        return view
+    out = view.replace("&", " ")
+    if lang == "fortran_fixed":
+        out = "\n".join(" " * min(6, len(x)) + x[6:] for x in out.split("\n"))
+    return out
+
+
+def _statements(view, raw_view, lang):
+    """[(start, end)] statement ranges of a code view (see G13 in the module docstring)."""
+    out, n, start, depth, k = [], len(view), 0, 0, 0
+    init_stack = []
+
+    def push(e):
+        if view[start:e].strip():
+            out.append((start, e))
+
+    while k < n:
+        c = view[k]
+        if lang == "c":
+            if c == "{":
+                j = k - 1
+                while j >= 0 and view[j] in " \t\r\n":
+                    j -= 1
+                prev = view[j] if j >= 0 else ""
+                init = prev in ("=", "(") or (prev in (",", "{") and bool(init_stack) and init_stack[-1])
+                init_stack.append(init)
+                if init:
+                    depth += 1
+                else:
+                    push(k)
+                    start = k + 1
+            elif c == "}":
+                init = init_stack.pop() if init_stack else False
+                if init:
+                    depth = max(0, depth - 1)
+                else:
+                    push(k)
+                    start = k + 1
+            elif c in "([":
+                depth += 1
+            elif c in ")]":
+                depth = max(0, depth - 1)
+            elif c == ";" and depth == 0:
+                push(k)
+                start = k + 1
+            elif c == "\n" and view[start:k].lstrip().startswith("#"):
+                push(k)
+                start = k + 1
+            k += 1
+            continue
+        if c in "([{":
+            depth += 1
+        elif c in ")]}":
+            depth = max(0, depth - 1)
+        elif c == ";" and depth == 0:
+            push(k)
+            start = k + 1
+        elif c == "\n":
+            if lang == "python":
+                cont = depth > 0 or view[start:k].rstrip(" \t\r").endswith("\\")
+            elif lang == "julia":
+                cont = depth > 0
+            else:
+                nl = raw_view.find("\n", k + 1)
+                nxt = raw_view[k + 1:nl if nl >= 0 else n]
+                if lang == "fortran":
+                    cont = raw_view[start:k].rstrip().endswith("&") or nxt.lstrip().startswith("&")
+                else:
+                    cont = len(nxt) > 5 and nxt[5] not in " 0\t"
+            if not cont:
+                push(k)
+                start = k + 1
+                if lang.startswith("fortran"):
+                    depth = 0
+        k += 1
+    push(n)
+    return out
+
+
+def _split_top(text):
+    """[(start, end)] of the top-level comma-separated parts of text."""
+    parts, depth, last = [], 0, 0
+    for k, c in enumerate(text):
+        if c in "([{":
+            depth += 1
+        elif c in ")]}":
+            depth -= 1
+        elif c == "," and depth == 0:
+            parts.append((last, k))
+            last = k + 1
+    parts.append((last, len(text)))
+    return parts
+
+
+def _assign_ops(st, lang):
+    """[(offset, depth)] of the assignment operators '=' in a statement (not ==, <=, >=, !=, =>, Fortran /=)."""
+    out, depth = [], 0
+    for k, c in enumerate(st):
+        if c in "([{":
+            depth += 1
+        elif c in ")]}":
+            depth -= 1
+        elif c == "=":
+            nxt = st[k + 1] if k + 1 < len(st) else ""
+            prv = st[k - 1] if k else ""
+            if nxt in ("=", ">") or prv in ("=", "<", ">", "!"):
+                continue
+            if prv == "/" and lang.startswith("fortran"):
+                continue
+            out.append((k, depth))
+    return out
+
+
+_TARGET = re.compile(r"(?<![\w.%>])((?:[A-Za-z_]\w*\s*(?:\.|->|%)\s*)*[A-Za-z_]\w*)\s*$")
+_PY_BLOCK_KW = {"if", "elif", "else", "while", "for", "with", "try", "finally", "except", "def", "class", "lambda"}
+
+
+def norm_name(name, lang):
+    n = re.sub(r"\s+", "", name)
+    return n.lower() if lang and lang.startswith("fortran") else n
+
+
+def _target_names(seg, off, lang, many):
+    """[(offset, normalised name)] of the assignment targets in seg (seg starts at offset off of the statement)."""
+    m = re.search(r"[+\-*/%&|^.:<>~]+\s*$", seg)
+    if m:
+        seg = seg[:m.start()]
+    parts = _split_top(seg)
+    if not many:
+        parts = parts[-1:]
+    out = []
+    for a, b in parts:
+        p, po = seg[a:b], off + a
+        if lang.startswith("fortran") and "::" in p:
+            k = p.rfind("::") + 2
+            p, po = p[k:], po + k
+        if lang == "julia" and "::" in p:
+            p = p[:p.find("::")]
+        if lang == "python" and ":" in p:
+            k = p.find(":")
+            head = p[:k].strip()
+            if re.fullmatch(r"[A-Za-z_][\w.]*", head) and head not in _PY_BLOCK_KW:
+                p = p[:k]
+            else:
+                k = p.rfind(":") + 1
+                p, po = p[k:], po + k
+        q = p.rstrip()
+        while q.endswith((")", "]")) and q.count(q[-1]) > q.count("(" if q[-1] == ")" else "["):
+            q = q[:-1].rstrip()
+        if q.endswith((")", "]")):
+            continue                                     # an element or a call result, not a name
+        mm = _TARGET.search(q)
+        if mm:
+            out.append((po + mm.start(1), norm_name(mm[1], lang)))
+    return out
+
+
+@dataclass
+class BindingScan:
+    bindings: dict            # normalised name -> [Binding]
+    kw_values: list           # [(name, start, end)] keyword arguments / defaults `name=value` in brackets (value span)
+
+
+def binding_scan(f, view: str) -> BindingScan:
+    """Every binding in one code view of a file (see G13)."""
+    lang = f.lang
+    clean = _clean_for_bindings(view, lang)
+    binds, kws = {}, []
+    for s0, e0 in _statements(clean, view, lang):
+        st = clean[s0:e0]
+        ops = _assign_ops(st, lang)
+        top = [k for k, d in ops if d == 0]
+        found = []                                       # (offset in st, name, rhs start, rhs end)
+        pm = re.match(r"(?i)\s*parameter\s*\(", st) if lang.startswith("fortran") else None
+        if pm:
+            o = pm.end() - 1
+            d, j = 0, o
+            while j < len(st):
+                d += st[j] == "("
+                d -= st[j] == ")"
+                if d == 0:
+                    break
+                j += 1
+            inner = st[o + 1:j]
+            for a, b in _split_top(inner):
+                part = inner[a:b]
+                eq = part.find("=")
+                if eq < 0:
+                    continue
+                for to, nm in _target_names(part[:eq], o + 1 + a, lang, False):
+                    found.append((to, nm, o + 1 + a + eq + 1, o + 1 + b))
+        for n_, k in enumerate(top):
+            prev = top[n_ - 1] + 1 if n_ else 0
+            many = n_ == 0 and lang in ("python", "julia")
+            names = _target_names(st[prev:k], prev, lang, many)
+            if lang in ("python", "julia"):
+                rs, rend = top[-1] + 1, len(st)
+                rparts = _split_top(st[rs:rend])
+                if len(names) > 1 and len(rparts) == len(names):
+                    for (to, nm), (a, b) in zip(names, rparts):
+                        found.append((to, nm, rs + a, rs + b))
+                    continue
+                for to, nm in names:
+                    found.append((to, nm, rs, rend))
+            else:
+                if n_ + 1 < len(top):
+                    nxt = top[n_ + 1]
+                    rend = max(k + 1, k + 1 + _split_top(st[k + 1:nxt])[-1][0] - 1)
+                else:
+                    rend = len(st)
+                for to, nm in names:
+                    found.append((to, nm, k + 1, rend))
+        last_line = f.line_of(s0 + max(0, len(st.rstrip()) - 1))
+        for to, nm, rs, rend in found:
+            rhs = st[rs:rend].strip().rstrip(";,").strip()
+            binds.setdefault(nm, []).append(Binding(nm, f.line_of(s0 + to), f.line_of(s0), last_line, rhs, s0 + rs))
+        for k, d in ops:
+            if d == 0 or pm:
+                continue
+            j = k - 1
+            while j >= 0 and st[j] in " \t\n":
+                j -= 1
+            mm = re.search(r"[A-Za-z_]\w*$", st[:j + 1])
+            if not mm:
+                continue
+            i0 = mm.start() - 1
+            while i0 >= 0 and st[i0] in " \t\n":
+                i0 -= 1
+            if i0 < 0 or st[i0] not in "(,":
+                continue
+            depth, e = 0, k + 1
+            while e < len(st):
+                if st[e] in "([{":
+                    depth += 1
+                elif st[e] in ")]}":
+                    if depth == 0:
+                        break
+                    depth -= 1
+                elif st[e] == "," and depth == 0:
+                    break
+                e += 1
+            kws.append((norm_name(mm[0], lang), s0 + k + 1, s0 + e))
+    return BindingScan(binds, kws)
+
+
+def literal_expression(text, lang):
+    """The bound expression is a literal: numeric literal tokens combined only by + - * / and parentheses."""
+    toks = tokens(text, lang)
+    if not toks:
+        return False
+    rest = _blank(text, [(t.start, t.end) for t in toks])
+    return re.fullmatch(r"[\s+\-*/()]*", rest) is not None
+
+
+_IDENT = re.compile(r"(?<![\w.%>])(?:[A-Za-z_]\w*\s*(?:\.|->|%)\s*)*[A-Za-z_]\w*")
+
+
+def hides_factor(name, scan: BindingScan, lang):
+    """B2: the file binds `name` to an expression holding a numeric literal or another bound name; the reason or None."""
+    me = norm_name(name, lang)
+    for b in scan.bindings.get(me, []):
+        rt = tokens(b.rhs, lang)
+        if rt:
+            return f"{name} is bound at line {b.line} to {b.rhs!r}, which holds a numeric literal"
+        for m in _IDENT.finditer(_blank(b.rhs, [(t.start, t.end) for t in rt])):
+            other = norm_name(m[0], lang)
+            if other != me and other in scan.bindings:
+                return f"{name} is bound at line {b.line} to {b.rhs!r}, which holds the bound name {m[0]}"
+    return None
+
+
+def inactive_block_lines(f, lines: set) -> set:
+    """The artifact's lines extended over the adjacent comment-only lines (the inactive block it sits in)."""
+    if not lines:
+        return set()
+    av = f.active_view()
+
+    def comment_only(L):
+        s0, e0 = f.line_range(L)
+        return not av[s0:e0].strip() and bool(f.text[s0:e0].strip())
+    out = set(lines)
+    L = min(lines) - 1
+    while L >= 1 and comment_only(L):
+        out.add(L)
+        L -= 1
+    L = max(lines) + 1
+    while L <= f.nlines and comment_only(L):
+        out.add(L)
+        L += 1
+    return out
+
+
+# ---------------------------------------------------------------- G10 chains, groups, wrappers
+
+def _chain(v, start, direction, lang, f, toks):
+    """The '*'-chain next to `start` (after/before a '*' joined to a literal): ([(s, e, kind)], beyond neighbour) with
+    kind num | name | call | sub | group, or (None, None) if there is no operand there."""
+    elems, pos, beyond = [], start, None
+    while True:
+        if direction > 0:
+            k = pos
+            while k < len(v) and v[k] in " \t":
+                k += 1
+            t = next((t for t in toks if t.start == k), None)
+        else:
+            k = pos - 1
+            while k >= 0 and v[k] in " \t":
+                k -= 1
+            t = next((t for t in toks if t.end == k + 1), None)
+        if t is not None:
+            s, e, kind = t.start, t.end, "num"
+            beyond = _neighbor(v, e if direction > 0 else s, direction, lang, f)
+        else:
+            o = _operand(v, pos, direction, lang, f)
+            if o is None:
+                return (elems or None), (beyond if elems else None)
+            s, e, beyond = o
+            txt = v[s:e].strip()
+            if txt[:1] in "([":
+                kind = "group"
+            elif re.fullmatch(r"(?:[A-Za-z_]\w*\s*(?:\.|->|::|%)\s*)*[A-Za-z_]\w*", txt):
+                kind = "name"
+            elif txt.endswith("]"):
+                kind = "sub"
+            else:
+                kind = "call"
+        elems.append((s, e, kind))
+        if beyond[0] == "mul":
+            pos = beyond[2] + len(beyond[1]) if direction > 0 else beyond[2] - len(beyond[1]) + 1
+            continue
+        return elems, beyond
+
+
+def _group_terms(v, s, e, lang):
+    """Number of top-level additive terms inside the bracketed group v[s:e]."""
+    inner = v[s + 1:e - 1]
+    inner = _blank(inner, [(t.start, t.end) for t in tokens(inner, lang)])
+    depth, terms, prev = 0, 1, "("
+    for c in inner:
+        if c in "([{":
+            depth += 1
+        elif c in ")]}":
+            depth -= 1
+        elif c in "+-" and depth == 0 and prev not in "(*/^=,+-":
+            terms += 1
+        if not c.isspace():
+            prev = c
+    return terms
+
+
+def group_multiplier(v, s0, e0, lang, f, toks):
+    """If the literal occurrence v[s0:e0] multiplies (by '*') exactly one bracketed group: the group's term count."""
+    for direction, edge in ((+1, e0), (-1, s0)):
+        nb = _neighbor(v, edge, direction, lang, f)
+        if nb[0] != "mul":
+            continue
+        start = nb[2] + len(nb[1]) if direction > 0 else nb[2] - len(nb[1]) + 1
+        elems, beyond = _chain(v, start, direction, lang, f, toks)
+        if elems and len(elems) == 1 and elems[0][2] == "group" and beyond[0] not in ("mul", "div"):
+            return _group_terms(v, elems[0][0], elems[0][1], lang)
+    return None
+
+
+_NARROW = {"float32", "float16", "half", "sngl", "bfloat16"}
+_SINGLE_KINDS = {"4", "sp", "real32", "c_float", "r4", "rsp", "single"}
+
+
+def wrapper_of(v, s0, e0, lang, f):
+    """Req 17: (wrapper text, precision-narrowing?) if the occurrence v[s0:e0] is the sole argument of a call (Fortran:
+    also with a kind argument, real(x, 4)) or, in C, the operand of a cast; else None."""
+    L = _neighbor(v, s0, -1, lang, f)
+    R = _neighbor(v, e0, +1, lang, f)
+    ls = v.rfind("\n", 0, s0) + 1
+    if L[0] == "sep" and L[1] == "(":
+        m = re.search(r"(?<![\w.>:])((?:[A-Za-z_]\w*\s*(?:\.|->|::)\s*)*[A-Za-z_]\w*)\s*$", v[ls:L[2]])
+        if m and m[1] not in _CALL_EXCLUDED and m[1] not in ("and", "or", "not", "in"):
+            name = re.sub(r"\s+", "", m[1])
+            last = re.split(r"\.|->|::", name)[-1].lower()
+            kind = None
+            if R[0] == "sep" and R[1] == ")":
+                pass
+            elif R[0] == "sep" and R[1] == "," and lang.startswith("fortran"):
+                km = re.match(r"\s*(?:kind\s*=\s*)?(\w+)\s*\)", v[R[2] + 1:], re.I)
+                if not km:
+                    return None
+                kind = km[1].lower()
+            else:
+                return None
+            narrow = last in _NARROW or (lang == "c" and last == "float") or \
+                (lang.startswith("fortran") and last == "real" and (kind is None or kind in _SINGLE_KINDS))
+            return (name + ("" if kind is None else f"(..,{kind})"), narrow)
+    if lang == "c" and L[0] == "sep" and L[1] == ")":
+        m = re.search(r"\(\s*((?:const\s+)?[A-Za-z_][\w:]*(?:\s+[A-Za-z_]\w*)*)\s*\)\s*$", v[ls:s0])
+        if m and m[1].split()[-1] not in _CALL_EXCLUDED:
+            return (f"({m[1]})", m[1].split()[-1] in ("float", "half"))
     return None
 
 
@@ -1357,7 +1928,8 @@ def evaluate_artifact(art, read_source, S=6, record_problems=(), region_problems
 
     # ---------------- G11
     g11 = {"pass": True, "problems": [], "hits": {"i": 0, "d": 0, "ii": 0, "iii": 0}, "mode": mode, "base": None,
-           "no_code": False, "uncovered": []}
+           "no_code": False, "uncovered": [], "uncovered_forms": [], "subscript_forms": []}
+    comps = {}
     lang_ok = all(files.get(p) is not None and files[p].lang for p in targets)
     if not lang_ok:
         g11["pass"] = False
@@ -1409,6 +1981,7 @@ def evaluate_artifact(art, read_source, S=6, record_problems=(), region_problems
             if not m(p, t, base):
                 other = m(p, t, 1 - base)
                 g11["pass"] = False
+                g11["subscript_forms"].append(g11_token_form(files[p], t, _view(ctx, p, mode, targets[p])))
                 g11["problems"].append(
                     f"{'base_conflict' if other else 'rhs_subscript_mismatch'}: {p}:{files[p].line_of(t.start)} "
                     f"subscript {t.text} (base {base})")
@@ -1467,13 +2040,15 @@ def evaluate_artifact(art, read_source, S=6, record_problems=(), region_problems
             none = [(p, k) for p, k in values if not cands[(p, k)]]
             show = none or values
             g11["uncovered"] = [f"{p}:{files[p].line_of(tok[p][k].start)} {tok[p][k].text!r}" for p, k in show][:50]
+            g11["uncovered_forms"] = sorted({g11_token_form(files[p], tok[p][k], _view(ctx, p, mode, targets[p]))
+                                             for p, k in none}) if none else ["other"]
             g11["problems"].append(
                 f"{len(none)} literal token(s) consumed by no entry or factor" if none else
                 "the literal tokens cannot all be consumed with one occurrence per entry/factor")
     g["G11"] = g11
 
     # ---------------- G10
-    g10_fail = []
+    g10_fail, g10_kinds, chain_names = [], [], {}
     for ci, (c, oc) in enumerate(zip(claimants, occ)):
         if c.bare:
             continue
@@ -1482,20 +2057,135 @@ def evaluate_artifact(art, read_source, S=6, record_problems=(), region_problems
             continue
         v = _view(ctx, c.file, mode, targets.get(c.file, set()))
         good = False
-        why = "no occurrence in the code of its line" if not oc else None
+        why, wkind = ("no occurrence in the code of its line" if not oc else None), "other"
         for s0, e0, idx in oc:
             if idx and not any(tok[c.file][k].cls == "value" for k in idx):
                 continue
             L = _neighbor(v, s0, -1, f.lang, f)
             R = _neighbor(v, e0, +1, f.lang, f)
-            r = _maximal(c, L, R, v, s0, e0, f, step, claimants, occ, ci, tok, comps)
-            if r is None:
+            kind, r = _maximal(c, L, R, v, s0, e0, f, step, claimants, occ, ci, tok, comps)
+            if kind is None:
                 good = True
-                break
-            why = r
+                for nm in r:                             # B2 reads the chains of EVERY maximal occurrence
+                    if nm not in chain_names.setdefault(ci, []):
+                        chain_names[ci].append(nm)
+                continue
+            why, wkind = r, kind
         if not good:
             g10_fail.append(f"{entries[c.entry].get('pos')}: {c.role} {c.text!r} at {c.file}:{c.line}: {why}")
-    g["G10"] = {"pass": not g10_fail, "problems": g10_fail}
+            g10_kinds.append(wkind)
+    g["G10"] = {"pass": not g10_fail, "problems": g10_fail, "kinds": g10_kinds}
+
+    # ---------------- G13 (bound once) and B2 (factor hidden in a name): the binding scan
+    scans = {}
+
+    def scan_of(path):
+        if path not in scans:
+            f = files.get(path)
+            if f is None or f.lang is None:
+                scans[path] = None
+            elif inactive:
+                scans[path] = binding_scan(f, f.inactive_view(inactive_block_lines(f, targets.get(path, set()))))
+            else:
+                scans[path] = binding_scan(f, f.active_view())
+        return scans[path]
+
+    g13 = {"pass": True, "problems": [], "kinds": [], "via_name_entries": 0}
+    for e in entries:
+        vn = e.get("via_name")
+        if not (isinstance(vn, dict) and isinstance(vn.get("name"), str) and isinstance(e.get("file"), str)
+                and isinstance(e.get("line"), int)):
+            continue
+        sc = scan_of(e["file"])
+        if sc is None:
+            continue
+        g13["via_name_entries"] += 1
+        f = files[e["file"]]
+        bs = sc.bindings.get(norm_name(vn["name"], f.lang), [])
+        if len(bs) > 1:
+            k, msg = "twice", f"name bound more than once: {vn['name']} at lines {[b.line for b in bs]}"
+        elif not bs:
+            k, msg = "unbound", f"name {vn['name']} has no binding in the file (unresolvable)"
+        elif not bs[0].first_line <= e["line"] <= bs[0].last_line:
+            k, msg = "unbound", f"the binding of {vn['name']} (line {bs[0].line}) is not at the entry's line {e['line']}"
+        elif not literal_expression(bs[0].rhs, f.lang):
+            k, msg = "not_literal", f"{vn['name']} is bound to {bs[0].rhs!r}, not a literal"
+        else:
+            continue
+        g13["pass"] = False
+        g13["kinds"].append(k)
+        g13["problems"].append(f"{e.get('pos')}: {msg}")
+    g["G13"] = g13
+
+    hid = {"pass": True, "problems": [], "names_checked": 0}
+    for ci, names in sorted(chain_names.items()):
+        c = claimants[ci]
+        sc = scan_of(c.file)
+        if sc is None:
+            continue
+        for nm in names:
+            hid["names_checked"] += 1
+            why = hides_factor(nm, sc, files[c.file].lang)
+            if why:
+                hid["pass"] = False
+                hid["problems"].append(f"{entries[c.entry].get('pos')}: factor hidden in name: {why}")
+    g["hidden_factor"] = hid
+
+    # ---------------- requirement 18: one source occurrence, one matrix position
+    reuse = {"pass": True, "problems": [], "shared_default": [], "shared_group_occurrences": 0}
+    rgroups = {}
+    for ci, c in enumerate(claimants):
+        e = entries[c.entry]
+        f = files.get(c.file)
+        if c.bare or e.get("computed") or e.get("outside") or f is None or f.lang is None:
+            continue
+        os_ = [(s0, e0) for s0, e0, idx in occ[ci]
+               if not idx or any(tok[c.file][k].cls == "value" for k in idx)]
+        if os_:
+            rgroups.setdefault((c.file, c.line, c.text), []).append((ci, os_))
+    for (path, line, text), members in sorted(rgroups.items(), key=lambda x: (x[0][0], x[0][1], x[0][2])):
+        if len(members) < 2:
+            continue
+        f = files[path]
+        v = _view(ctx, path, mode, targets.get(path, set()))
+        cap = {o: (group_multiplier(v, o[0], o[1], f.lang, f, tok.get(path, [])) if form == "shu_osher" else None)
+               for _, os_ in members for o in os_}
+
+        def valid_share(o, cs):
+            if cap[o] is None or len(cs) != cap[o]:
+                return False
+            if len({parse_pos(entries[claimants[x].entry].get("pos"))[1] for x in cs}) != 1:
+                return False
+            return all(claimants[x].is_alpha or (claimants[x].role == "factor" and claimants[x].is_beta) for x in cs)
+
+        load = {}
+
+        def place(i):
+            if i == len(members):
+                return all(len(cs) <= 1 or valid_share(o, cs) for o, cs in load.items())
+            ci, os_ = members[i]
+            for o in os_:
+                cs = load.setdefault(o, [])
+                if len(cs) < (1 if cap[o] is None else max(1, cap[o])):
+                    cs.append(ci)
+                    if place(i + 1):
+                        return True
+                    cs.pop()
+            return False
+        if place(0):
+            reuse["shared_group_occurrences"] += sum(1 for cs in load.values() if len(cs) > 1)
+            continue
+        poss = sorted({str(entries[claimants[ci].entry].get("pos")) for ci, _ in members})
+        sc = scan_of(path)
+        occs = {o for _, os_ in members for o in os_}
+        if sc is not None and all(any(a <= o[0] and o[1] <= b for _, a, b in sc.kw_values) for o in occs):
+            reuse["pass"] = False                        # refused, but counted as a shared default, not as reuse
+            reuse["shared_default"].append(f"{path}:{line} {text!r} feeds {poss} as a keyword default")
+            continue
+        reuse["pass"] = False
+        reuse["problems"].append(f"occurrence reused: {path}:{line} {text!r} ({len(occs)} occurrence(s)) feeds "
+                                 f"{len(members)} claimants {poss}")
+    g["reuse"] = reuse
 
     # ---------------- G8
     have = {}
@@ -1529,10 +2219,21 @@ def evaluate_artifact(art, read_source, S=6, record_problems=(), region_problems
     g["G8"] = {"pass": not missing, "missing": missing, "structural_zeros_filled": filled}
 
     # ---------------- mapping
-    mp = {"pass": True, "problems": [], "notes": [], "structural_zeros_filled": filled}
+    mp = {"pass": True, "problems": [], "kinds": [], "notes": [], "structural_zeros_filled": filled}
     readings = {}
     lang = out["language"]
-    for e in entries:
+    kw_refs = {}                       # keyword-default name -> entries whose computed text names it
+    for n, e in enumerate(entries):
+        if e.get("computed") and isinstance(e.get("text"), str) and isinstance(e.get("file"), str):
+            sc = scan_of(e["file"])
+            if sc is not None:
+                el = files[e["file"]].lang
+                kwn = {k for k, _, _ in sc.kw_values}
+                for m in _IDENT.finditer(e["text"]):
+                    if norm_name(m[0], el) in kwn:
+                        kw_refs.setdefault((e["file"], norm_name(m[0], el)), set()).add(n)
+    shared_kw = {n for refs in kw_refs.values() if len(refs) > 1 for n in refs}
+    for n, e in enumerate(entries):
         p = parse_pos(e.get("pos"))
         if not p or not isinstance(e.get("text"), str):
             continue
@@ -1540,9 +2241,11 @@ def evaluate_artifact(art, read_source, S=6, record_problems=(), region_problems
         el = lang_of(ef) if ef else lang
         try:
             if e.get("computed"):
-                raise Outside(f"{e['pos']}: computed")
+                if n in shared_kw:
+                    raise Outside(f"{e['pos']}: computed via shared default", "computed_shared_default")
+                raise Outside(f"{e['pos']}: computed", "computed")
             if e.get("outside"):
-                raise Outside(f"{e['pos']}: outside the given files")
+                raise Outside(f"{e['pos']}: outside the given files", "outside")
             if el is None:
                 raise Outside(f"{e['pos']}: no known language for {ef}")
             notes = []
@@ -1566,35 +2269,167 @@ def evaluate_artifact(art, read_source, S=6, record_problems=(), region_problems
                 elif len(boxes) == 1 and len(non1) == 1:
                     readings[p] = boxes[0][0]
                 else:
-                    raise Outside(f"{e['pos']}: product of factors with a box factor and another factor not 1")
+                    raise Outside(f"{e['pos']}: product of factors with a box factor and another factor not 1",
+                                  "product")
             else:
                 readings[p] = map_text(e["text"], el, S, notes)[0]
             for kind, txt in notes:
                 mp["notes"].append({"kind": kind, "pos": e["pos"], "text": txt, "file": ef, "line": e.get("line")})
-            if p[0] == "A" and p[2] >= p[1]:
-                t = typed_entry(readings[p], S)
-                if t[0] != "exact" or t[1] != 0:
-                    raise Outside(f"{e['pos']}: nonzero entry on or above the diagonal (not explicit)")
         except Outside as x:
             mp["pass"] = False
+            mp["kinds"].append(x.kind if x.form is None else f"{x.kind}:{x.form}")
             mp["problems"].append(str(x) if str(x).startswith(e["pos"]) else f"{e['pos']}: {x}")
     g["mapping"] = mp
     out["mapping"] = {**{k: mp[k] for k in ("notes", "structural_zeros_filled")},
                       "readings": {e.get("pos"): readings[p] for e in entries
                                    for p in [parse_pos(e.get("pos"))] if p in readings}}
 
-    # ---------------- row
-    order = [("schema_refusal", "G1"), ("verbatim_refusal", "G2"), ("maximal_literal_refusal", "G10"),
-             ("coverage_refusal", "G11"), ("incomplete", "G8"), ("outside_input_form", "mapping")]
-    out["row"] = next((row for row, k in order if not g[k]["pass"]), "typed")
+    # ---------------- out-of-shape positions (padding)
+    shp = {"pass": True, "problems": [], "padding_zeros": 0}
+    for e in entries:
+        p = parse_pos(e.get("pos"))
+        if p is None or s is None or not out_of_shape(p, s) or p not in readings:
+            continue
+        t = typed_of(readings[p], S)
+        if t[0] == "exact" and t[1] == 0:
+            shp["padding_zeros"] += 1
+        else:
+            shp["pass"] = False
+            shp["problems"].append(f"{e['pos']}: out-of-shape nonzero ({readings[p]}) for {s} stages")
+    g["shape"] = shp
+
+    # ---------------- requirement 17 (report only): sole argument of a call
+    out["wrappers"] = []
+    for ci, c in enumerate(claimants):
+        e = entries[c.entry]
+        f = files.get(c.file)
+        if c.bare or f is None or f.lang is None:
+            continue
+        w = wrapper_text(c.text, f.lang)
+        if w is None:
+            v = _view(ctx, c.file, mode, targets.get(c.file, set()))
+            for s0, e0, idx in occ[ci]:
+                if idx and not any(tok[c.file][k].cls == "value" for k in idx):
+                    continue
+                w = wrapper_of(v, s0, e0, f.lang, f)
+                if w:
+                    break
+        if w:
+            out["wrappers"].append({"pos": e.get("pos"), "text": c.text, "file": c.file, "line": c.line,
+                                    "wrapper": w[0], "narrowing": w[1], "computed": bool(e.get("computed"))})
+    out["computed_by_name"] = sum(1 for e in entries if e.get("computed") and isinstance(e.get("text"), str)
+                                  and _IDENT.fullmatch(e["text"].strip()))
+    out["doc_code_mismatch"] = art.get("doc_code_mismatch")
+
+    # ---------------- row and cause
+    order = [("schema_refusal", ("G1",)), ("verbatim_refusal", ("G2",)), ("maximal_literal_refusal", ("G10",)),
+             ("coverage_refusal", ("G11",)), ("incomplete", ("G8",)),
+             ("outside_input_form", OUTSIDE_GUARDS)]
+    out["row"] = next((row for row, ks in order if any(not g[k]["pass"] for k in ks)), "typed")
+    out["causes"] = causes_of(out["row"], g)
+    out["cause"] = out["causes"][0] if out["causes"] else None
+    out["all_causes"] = [c for row, ks in order if any(not g[k]["pass"] for k in ks) for c in causes_of(row, g)]
     if out["row"] == "typed":
         out["items"] = build_items(art, readings)
         out["seen"] = any(is_seen({it["form"]: it["raw"]}) for it in out["items"])
     return out
 
 
+OUTSIDE_GUARDS = ("G13", "hidden_factor", "reuse", "shape", "mapping")
+G13_CAUSE = {"twice": "G13 name bound more than once", "not_literal": "G13 bound value not a literal",
+             "unbound": "G13 name not resolved in the file"}
+MAPPING_CAUSE = {"computed": "computed", "computed_shared_default": "computed via shared default",
+                 "outside": "outside the given files", "exponent": "exponent rewrite loses the box",
+                 "arithmetic": "arithmetic or other form", "quotient": "quotient (box operand, zero or signed "
+                 "denominator)", "product": "step-code product with a box factor", "other": "other"}
+G11_FORMS = ("Fortran fixed-form label (cols 1-5)", "Fortran fixed-form continuation (col 6)",
+             "Fortran fixed-form past col 72", "C++ template argument", "Cython declarator")
+
+
+def causes_of(row, g):
+    """Cause tags of a refusal row, the first one being THE cause (see CAUSES in the module docstring)."""
+    if row in ("typed", "not_type_T", None):
+        return []
+    if row == "schema_refusal":
+        return ["G1 invented off-schema field" if any("unknown field" in p for p in g["G1"]["problems"])
+                else "G1 schema other"]
+    if row == "verbatim_refusal":
+        return ["G3 bare unit" if not g["G3"]["pass"] else "G2 verbatim"]
+    if row == "maximal_literal_refusal":
+        return ["G10 '/'" if "slash" in g["G10"]["kinds"] else "G10 other"]
+    if row == "coverage_refusal":
+        g11 = g["G11"]
+        if g11["no_code"]:
+            return ["G11 no_code"]
+        forms = list(g11.get("subscript_forms") or []) + list(g11.get("uncovered_forms") or [])
+        if forms and all(x in G11_FORMS for x in forms):
+            return [f"G11 {x}" for x in G11_FORMS if x in forms]
+        if g11.get("subscript_forms"):
+            return ["G11 RHS subscript"]
+        return ["G11 other"]
+    if row == "incomplete":
+        return ["G8 incomplete"]
+    out = []
+    out += [G13_CAUSE[k] for k in dict.fromkeys(g["G13"]["kinds"])]
+    if not g["hidden_factor"]["pass"]:
+        out.append("factor hidden in name")
+    if g["reuse"]["problems"]:
+        out.append("occurrence reused")
+    if g["reuse"]["shared_default"]:
+        out.append("computed via shared default")
+    if not g["shape"]["pass"]:
+        out.append("out-of-shape nonzero")
+    for k in g["mapping"]["kinds"]:
+        kind, _, form = k.partition(":")
+        c = f"typed_entry refused the literal form: {form}" if kind == "literal_form" else MAPPING_CAUSE[kind]
+        if c not in out:
+            out.append(c)
+    return out
+
+
+def out_of_shape(p, s):
+    """A position outside the shape of an explicit s-stage method: A on/above the diagonal or beyond s, b/b_hat/c
+    beyond s, alpha/beta[i][k] with i > s or k >= i."""
+    key, i, j = p
+    if key == "A":
+        return i > s or j > s or j >= i
+    if key in ("alpha", "beta"):
+        return i > s or j >= i
+    return i > s
+
+
+def typed_of(reading, S):
+    if "/" in reading:
+        return ("exact", Fraction(reading))
+    return typed_entry(reading, S)
+
+
+_WRAP_TEXT = re.compile(r"\s*(?P<name>(?:[A-Za-z_]\w*\s*(?:\.|->|::)\s*)*[A-Za-z_]\w*)\s*\(\s*(?P<arg>[^,()]+|\([^()]*\)"
+                        r"(?:\s*/\s*\([^()]*\))?)\s*(?:,\s*(?:kind\s*=\s*)?(?P<kind>\w+)\s*)?\)\s*")
+_CAST_TEXT = re.compile(r"\s*\(\s*(?P<name>(?:const\s+)?[A-Za-z_]\w*)\s*\)\s*(?P<arg>[^,()]+)\s*")
+
+
+def wrapper_text(text, lang):
+    """Req 17 when the recorded text itself is the wrapper call (TF(0.5), real(0.5, 4), C (float)0.5)."""
+    m = _WRAP_TEXT.fullmatch(text)
+    if m and literal_expression(m["arg"], lang) and m["name"] not in _CALL_EXCLUDED:
+        if m["kind"] is not None and not lang.startswith("fortran"):
+            return None
+        name = re.sub(r"\s+", "", m["name"])
+        last = re.split(r"\.|->|::", name)[-1].lower()
+        kind = m["kind"].lower() if m["kind"] else None
+        narrow = last in _NARROW or (lang == "c" and last == "float") or \
+            (lang.startswith("fortran") and last == "real" and (kind is None or kind in _SINGLE_KINDS))
+        return (name + ("" if kind is None else f"(..,{kind})"), narrow)
+    m = _CAST_TEXT.fullmatch(text)
+    if m and lang == "c" and literal_expression(m["arg"], lang):
+        return (f"({m['name']})", m["name"].split()[-1] in ("float", "half"))
+    return None
+
+
 def _maximal(c, L, R, v, s0, e0, f, step, claimants, occ, ci, tok, comps):
-    """None if the occurrence [s0, e0) of claimant c is maximal (G10), else the reason."""
+    """G10 on the occurrence [s0, e0) of claimant c: (None, names) if maximal (names: the bare names of the '*'-chain
+    when the step-code exception applied, for B2), else (kind, reason) with kind 'slash' or 'other'."""
     lang = f.lang
 
     def bad(nb):
@@ -1609,47 +2444,63 @@ def _maximal(c, L, R, v, s0, e0, f, step, claimants, occ, ci, tok, comps):
         kind, txt, _, gap = L
         if kind in ("name",) or (kind == "num" and not (lang == "julia" and gap)) or \
                 (kind == "sep" and txt in (")", "]", "}")):
-            return "its leading sign is a binary operator here"
+            return "other", "its leading sign is a binary operator here"
     if not bad(L) and not bad(R):
-        return None
+        return None, []
     if "div" in (L[0], R[0]):
-        return f"'{L[1] if L[0] == 'div' else R[1]}' next to it (a quotient or power not recorded whole)"
+        d = L[1] if L[0] == "div" else R[1]
+        return ("slash" if "/" in d else "other"), f"'{d}' next to it (a quotient or power not recorded whole)"
     if not step or not (c.is_alpha or (c.role == "factor" and c.is_beta)):
         side = L if bad(L) else R
-        return f"'{side[1]}' next to it: not a maximal literal"
+        return "other", f"'{side[1]}' next to it: not a maximal literal"
     # the step-code exception
-    for mul, other, direction in ((R, L, +1), (L, R, -1)):
+    toks = tok.get(c.file, [])
+    others = [(s, e) for cj in range(len(claimants)) if cj != ci and not claimants[cj].bare
+              and claimants[cj].file == c.file for s, e, _ in occ[cj]]
+    def okside(nb):
+        return nb[0] in ("end", "addsub") or (nb[0] == "sep" and nb[1] in ("=", "(", ",", ";"))
+    elems = []
+    for mul, direction in ((L, -1), (R, +1)):
         if mul[0] != "mul":
+            if not okside(mul):
+                return "other", f"'{mul[1]}' next to it, and the step-code '*' exception does not apply"
             continue
-        okside = other[0] == "end" or (other[0] == "addsub") or (other[0] == "sep" and other[1] in ("=", "(", ","))
-        if not okside:
-            continue
-        # right: the operand starts after the operator; left: it ends before the operator's first character
+        # right: the chain starts after the operator; left: it ends before the operator's first character
         start = mul[2] + len(mul[1]) if direction > 0 else mul[2] - len(mul[1]) + 1
-        opnd = _operand(v, start, direction, lang, f)
-        if opnd is None:
-            continue
-        os_, oe, beyond = opnd
-        if beyond[0] in ("mul", "div"):
-            return "joined by '*' to more than a single operand"
-        # every literal of the operand consumed by another entry/factor (or an RHS subscript matching a position)
-        line = f.line_of(os_)
-        for k, t in enumerate(tok.get(c.file, [])):
-            if not (os_ <= t.start < oe):
+        ch, beyond = _chain(v, start, direction, lang, f, toks)
+        if not ch:
+            return "other", f"'{mul[1]}' next to it with no operand"
+        if beyond[0] == "div":
+            return ("slash" if "/" in beyond[1] else "other"), \
+                f"'{beyond[1]}' at the end of the '*'-chain (a quotient or power not recorded whole)"
+        if beyond[0] in ("name", "num") and not beyond[3]:
+            return "other", f"'{beyond[1]}' glued to the '*'-chain"
+        elems += ch
+    for cs_, ce_, _kind in elems:
+        inside = _blank(v[cs_:ce_], [(max(s, cs_) - cs_, min(e, ce_) - cs_) for s, e in others
+                                     if s < ce_ and e > cs_ and "/" in v[s:e]])
+        inside = _blank(inside, [(t.start - cs_, t.end - cs_) for t in toks if cs_ <= t.start and t.end <= ce_])
+        if "/" in inside:
+            return "slash", "a '/' inside the '*'-chain that is not a whole recorded quotient"
+        # every literal of the chain consumed by another entry/factor (or an RHS subscript matching a position)
+        line = f.line_of(cs_)
+        for k, t in enumerate(toks):
+            if not (cs_ <= t.start < ce_):
                 continue
             if t.cls == "rhs_sub":
                 n = int(t.text.replace("_", ""))
                 cs = comps.get((c.file, f.line_of(t.start)), set())
                 if n in cs or n - 1 in cs:
                     continue
-                return f"operand literal {t.text} (a subscript) matches no recorded position"
+                return "other", f"chain literal {t.text} (a subscript) matches no recorded position"
             if t.cls != "value":
                 continue
             if not any(cj != ci and not claimants[cj].bare and any(k in idx for _, _, idx in occ[cj])
                        for cj in range(len(claimants)) if claimants[cj].file == c.file):
-                return f"operand literal {t.text} at line {line} is consumed by no other entry/factor"
-        return None
-    return "next to an operator, and the step-code '*' exception does not apply"
+                return "other", f"chain literal {t.text} at line {line} is consumed by no other entry/factor"
+    if not elems:
+        return "other", "next to an operator, and the step-code '*' exception does not apply"
+    return None, [v[s:e].strip() for s, e, kind in elems if kind == "name"]
 
 
 def build_items(art, readings):
@@ -1660,7 +2511,7 @@ def build_items(art, readings):
         raw = {"alpha": [[readings[("alpha", i, k)] for k in range(i)] for i in range(1, s + 1)],
                "beta": [[readings[("beta", i, k)] for k in range(i)] for i in range(1, s + 1)]}
         return [{**base, "id": aid, "form": "shu_osher", "raw": raw}]
-    A = [[readings.get(("A", i, j), "0") for j in range(1, s + 1)] for i in range(1, s + 1)]
+    A = [[readings[("A", i, j)] if j < i else "0" for j in range(1, s + 1)] for i in range(1, s + 1)]
     b = [readings[("b", i, None)] for i in range(1, s + 1)]
     if art.get("embedded_pair"):
         bh = [readings[("b_hat", i, None)] for i in range(1, s + 1)]

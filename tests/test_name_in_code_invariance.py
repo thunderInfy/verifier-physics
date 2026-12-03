@@ -141,6 +141,13 @@ def test_committed_collected_record_output_ignores_name_in_code(tmp_path, capsys
 
 
 def test_no_other_harvest_script_reads_name_in_code():
+    # loader.py (round 1) NAMES the key only to accept it in the G1 schema whitelist (its docstring's field list and
+    # ARTIFACT_FIELDS); it never reads the value: tests/test_loader_followup.py::test_h_* checks that its output is
+    # byte-identical under any perturbation of the field, with a mutation check, and that those two lines are the
+    # only mentions. Any other mention, or any other script, fails here.
     readers = sorted(str(p.relative_to(HARVEST)) for p in HARVEST.rglob("*.py")
                      if "name_in_code" in p.read_text() and p.name != "escape_blocked.py")
-    assert readers == []
+    assert readers in ([], ["loader.py"])
+    if readers:
+        lines = [ln for ln in (HARVEST / "loader.py").read_text().splitlines() if "name_in_code" in ln]
+        assert len(lines) == 2 and lines[1].startswith("ARTIFACT_FIELDS = {"), lines

@@ -116,7 +116,7 @@ def test_unknown_field_at_every_level(where):
 
 @pytest.mark.parametrize("mut,msg", [
     (lambda a: a["entries"][2].update(pos="A[2][x]"), "not of the schema's forms"),
-    (lambda a: a["entries"][2].update(pos="A[3][1]"), "out of range"),
+    (lambda a: a["entries"][2].update(pos="A[0][1]"), "out of range"),     # beyond s: out of shape (item I)
     (lambda a: a["entries"][3].update(pos="A[2][1]"), "recorded twice"),
     (lambda a: a["entries"][4].update(factors=["0", "1"]), "outside a step-code beta"),
     (lambda a: a["entries"][4].update(pos="b_hat[1]"), "b_hat without embedded_pair"),
@@ -340,9 +340,10 @@ def test_g10_literal_over_name_refused():
     assert not r["guards"]["G10"]["pass"]
 
 
-def test_g10_operand_chain_refused():
+def test_g10_operand_chain_accepted():
+    # follow-up item B: the operand may be a '*'-chain of names, calls and groups (refused before)
     r = _one_line_step("u1 = u0 + 0.5*dt*L(u0)", [E("beta[1][0]", "0.5", 1, factors=["0.5", "1"])])
-    assert not r["guards"]["G10"]["pass"]
+    assert r["guards"]["G10"]["pass"], r["guards"]["G10"]
 
 
 @pytest.mark.parametrize("recorded", ["1", None])
