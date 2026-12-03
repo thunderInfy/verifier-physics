@@ -1,0 +1,647 @@
+{
+ "repository": "mdolab/adflow",
+ "commit": "ecc311b5b698833c2fe5b2a8de4a98bad271f35c",
+ "regions": [
+  {
+   "id": "T0001",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "options dictionary entry naming the smoother; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0002",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "string-to-constant mapping for smoother; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0003",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment about rFil/sFil in flux routine (dissipation/viscous flux code); no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0004",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment about rFil/sFil in flux routine (dissipation/viscous flux code); no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0005",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment about rFil/sFil in flux routine (dissipation/viscous flux code); no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0006",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment about rFil/sFil in flux routine (dissipation/viscous flux code); no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0007",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment about rFil/sFil in flux routine (dissipation/viscous flux code); no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0008",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment about rFil/sFil in flux routine (dissipation/viscous flux code); no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0009",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "AD-generated residual routine checking smoother == rungekutta; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0010",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment about rFil/sFil in flux routine (dissipation/viscous flux code); no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0011",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment about rFil/sFil in flux routine (dissipation/viscous flux code); no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0012",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment about rFil/sFil in flux routine (dissipation/viscous flux code); no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0013",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment about rFil/sFil in flux routine (dissipation/viscous flux code); no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0014",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "AD-generated residual routine checking smoother == rungekutta; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0015",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment about rFil/sFil in flux routine (dissipation/viscous flux code); no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0016",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment about rFil/sFil in flux routine (dissipation/viscous flux code); no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0017",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment about rFil/sFil in flux routine (dissipation/viscous flux code); no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0018",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "AD-generated residual routine checking smoother == rungekutta; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0019",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comments on memory allocation for zeroth RK stage; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0020",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment in multigrid info extraction; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0021",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "header comments, stage-count selection and allocation of setStageCoeffExplicitRK; coefficient assignments start at line 2259, recorded under T0022",
+   "artifacts": []
+  },
+  {
+   "id": "T0022",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "setStageCoeffExplicitRK select case blocks",
+   "artifacts": [
+    {
+     "artifact_id": "T0022.1",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "betaRKUnsteady",
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "lines": [
+      2259,
+      2260
+     ],
+     "stages": 1,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/inputParam/inputParamRoutines.F90",
+       "lines": [
+        2257,
+        2257
+       ],
+       "text": "            ! Just the forward Euler time integration scheme."
+      },
+      {
+       "file": "src/inputParam/inputParamRoutines.F90",
+       "lines": [
+        2210,
+        2213
+       ],
+       "text": "        !\n        !       setStageCoeffExplicitRK determines the coefficients of the\n        !       stages for the explicit Runge Kutta time integration schemes\n        !       for unsteady problems."
+      }
+     ],
+     "remarks": "case (firstOrder) of select. betaRKUnsteady(stage,m) (m<=stage) are the weights of stage residuals in an incremental update w = w - sum_m betaRKUnsteady(stage,m)*dt*R_m applied on top of the previous stage value (src/solver/solvers.F90 lines 636-662); gam\u006daRKUnsteady holds stage times; whole matrix zeroed at line 2252. Not a Butcher or Shu-Osher layout; entries not copied."
+    },
+    {
+     "artifact_id": "T0022.2",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "betaRKUnsteady",
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "lines": [
+      2269,
+      2274
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/inputParam/inputParamRoutines.F90",
+       "lines": [
+        2262,
+        2262
+       ],
+       "text": "            !=============================================================="
+      },
+      {
+       "file": "src/inputParam/inputParamRoutines.F90",
+       "lines": [
+        2266,
+        2267
+       ],
+       "text": "            ! The TVD Runge Kutta scheme which allows for the maximum\n            ! CFL number (1.0)."
+      },
+      {
+       "file": "src/inputParam/inputParamRoutines.F90",
+       "lines": [
+        2210,
+        2213
+       ],
+       "text": "        !\n        !       setStageCoeffExplicitRK determines the coefficients of the\n        !       stages for the explicit Runge Kutta time integration schemes\n        !       for unsteady problems."
+      }
+     ],
+     "remarks": "case (secondOrder) of select. betaRKUnsteady(stage,m) (m<=stage) are the weights of stage residuals in an incremental update w = w - sum_m betaRKUnsteady(stage,m)*dt*R_m applied on top of the previous stage value (src/solver/solvers.F90 lines 636-662); gam\u006daRKUnsteady holds stage times; whole matrix zeroed at line 2252. Not a Butcher or Shu-Osher layout; entries not copied."
+    },
+    {
+     "artifact_id": "T0022.3",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "betaRKUnsteady",
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "lines": [
+      2283,
+      2291
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/inputParam/inputParamRoutines.F90",
+       "lines": [
+        2276,
+        2276
+       ],
+       "text": "            !=============================================================="
+      },
+      {
+       "file": "src/inputParam/inputParamRoutines.F90",
+       "lines": [
+        2280,
+        2281
+       ],
+       "text": "            ! Low storage (although not exploited in this implemetation)\n            ! 3 stage scheme of Le and Moin."
+      },
+      {
+       "file": "src/inputParam/inputParamRoutines.F90",
+       "lines": [
+        2210,
+        2213
+       ],
+       "text": "        !\n        !       setStageCoeffExplicitRK determines the coefficients of the\n        !       stages for the explicit Runge Kutta time integration schemes\n        !       for unsteady problems."
+      }
+     ],
+     "remarks": "case (thirdOrder) of select, active branch. betaRKUnsteady(stage,m) (m<=stage) are the weights of stage residuals in an incremental update w = w - sum_m betaRKUnsteady(stage,m)*dt*R_m applied on top of the previous stage value (src/solver/solvers.F90 lines 636-662); gam\u006daRKUnsteady holds stage times; whole matrix zeroed at line 2252. Not a Butcher or Shu-Osher layout; entries not copied."
+    },
+    {
+     "artifact_id": "T0022.4",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": true,
+     "name_in_code": "betaRKUnsteady",
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "lines": [
+      2296,
+      2305
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/inputParam/inputParamRoutines.F90",
+       "lines": [
+        2293,
+        2294
+       ],
+       "text": "            ! The TVD Runge Kutta scheme which allows for the maximum\n            ! CFL number (1.0)."
+      },
+      {
+       "file": "src/inputParam/inputParamRoutines.F90",
+       "lines": [
+        2296,
+        2301
+       ],
+       "text": "            ! betaRKUnsteady(1,1) =  1.0_realType\n            ! betaRKUnsteady(2,1) = -3.0_realType/ 4.0_realType\n            ! betaRKUnsteady(2,2) =  1.0_realType/ 4.0_realType\n            ! betaRKUnsteady(3,1) = -1.0_realType/12.0_realType\n            ! betaRKUnsteady(3,2) = -1.0_realType/12.0_realType\n            ! betaRKUnsteady(3,3) =  2.0_realType/ 3.0_realType"
+      },
+      {
+       "file": "src/inputParam/inputParamRoutines.F90",
+       "lines": [
+        2303,
+        2305
+       ],
+       "text": "            ! gam\u006daRKUnsteady(1)  = 0.0_realType\n            ! gam\u006daRKUnsteady(2)  = 1.0_realType\n            ! gam\u006daRKUnsteady(3)  = 0.5_realType"
+      },
+      {
+       "file": "src/inputParam/inputParamRoutines.F90",
+       "lines": [
+        2210,
+        2213
+       ],
+       "text": "        !\n        !       setStageCoeffExplicitRK determines the coefficients of the\n        !       stages for the explicit Runge Kutta time integration schemes\n        !       for unsteady problems."
+      }
+     ],
+     "remarks": "commented-out alternative inside case (thirdOrder). betaRKUnsteady(stage,m) (m<=stage) are the weights of stage residuals in an incremental update w = w - sum_m betaRKUnsteady(stage,m)*dt*R_m applied on top of the previous stage value (src/solver/solvers.F90 lines 636-662); gam\u006daRKUnsteady holds stage times; whole matrix zeroed at line 2252. Not a Butcher or Shu-Osher layout; entries not copied."
+    }
+   ]
+  },
+  {
+   "id": "T0023",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comments and case selection calling setStageCoeffExplicitRK; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0024",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "etaRK/cdisRK select case blocks for nRKStages 1 and 2 lie in the region; cases 3-6 (lines 3589-3634) lie after the region end",
+   "artifacts": [
+    {
+     "artifact_id": "T0024.1",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "etaRK",
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "lines": [
+      3578,
+      3580
+     ],
+     "stages": 1,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/inputParam/inputParamRoutines.F90",
+       "lines": [
+        3574,
+        3574
+       ],
+       "text": "        ! Determine the case we are having here."
+      },
+      {
+       "file": "src/inputParam/inputParamRoutines.F90",
+       "lines": [
+        2762,
+        2774
+       ],
+       "text": "        !\n        !       checkInputParam checks if all necessary data has been\n        !       specified. If some key data is missing an error message will\n        !       be printed and the program will exit. Key data depends on the\n        !       case to be solved. E.g. for the Navier Stokes equations it is\n        !       necessary to specify the Reynolds number, but for Euler this\n        !       can be omitted.\n        !       Furthermore warnings are printed in case parameters have been\n        !       specified that are ignored, e.g. Mach number for internal flow\n        !       computations.\n        !       Note that only processor 0 prints warning and error messages,\n        !       such that the output does not become messy.\n        !"
+      }
+     ],
+     "remarks": "case (1_intType) of select (nRKStages); etaRK(1) is the named constant one. etaRK(k) multiplies the cfl/time step for stage k of the multistage smoother (src/solver/smoothers.F90 executeRkStage, line 183); each stage restarts from the stored zeroth-stage solution; cdisRK(k) sets a per-stage blending of the dissipative residual (src/solver/residuals.F90 line 62). Per-stage coefficients only, no separate b; entries not copied."
+    },
+    {
+     "artifact_id": "T0024.2",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "etaRK",
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "lines": [
+      3583,
+      3587
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/inputParam/inputParamRoutines.F90",
+       "lines": [
+        3574,
+        3574
+       ],
+       "text": "        ! Determine the case we are having here."
+      },
+      {
+       "file": "src/inputParam/inputParamRoutines.F90",
+       "lines": [
+        2762,
+        2774
+       ],
+       "text": "        !\n        !       checkInputParam checks if all necessary data has been\n        !       specified. If some key data is missing an error message will\n        !       be printed and the program will exit. Key data depends on the\n        !       case to be solved. E.g. for the Navier Stokes equations it is\n        !       necessary to specify the Reynolds number, but for Euler this\n        !       can be omitted.\n        !       Furthermore warnings are printed in case parameters have been\n        !       specified that are ignored, e.g. Mach number for internal flow\n        !       computations.\n        !       Note that only processor 0 prints warning and error messages,\n        !       such that the output does not become messy.\n        !"
+      }
+     ],
+     "remarks": "case (2_intType) of select (nRKStages). etaRK(k) multiplies the cfl/time step for stage k of the multistage smoother (src/solver/smoothers.F90 executeRkStage, line 183); each stage restarts from the stored zeroth-stage solution; cdisRK(k) sets a per-stage blending of the dissipative residual (src/solver/residuals.F90 line 62). Per-stage coefficients only, no separate b; entries not copied."
+    }
+   ]
+  },
+  {
+   "id": "T0025",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comments in block module type definitions; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0026",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comments in block module; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0027",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "named integer constant RungeKutta; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0028",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "declaration comment for nRKStages; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0029",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "declaration comments for etaRK/cdisRK; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0030",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "declaration comments for betaRKUnsteady/gam\u006daRKUnsteady; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0031",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "rkStage declaration comments; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0032",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "smoother check; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0033",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment about rFil/sFil in flux routine (dissipation/viscous flux code); no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0034",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment about rFil/sFil in flux routine (dissipation/viscous flux code); no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0035",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "use statement for smoother routines; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0036",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "select case calling RungeKuttaSmoother; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0037",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "smoother check selecting rFil from cdisRK; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0038",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "rkStage check in source term; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0039",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment of computedwDADI and local variable names rk1..rk3; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0040",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "hits are metric variable names rk1, rk2, rk3 (k-direction face normals); no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0041",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "hits are metric variable names rk1, rk2, rk3 (k-direction face normals); no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0042",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "hits are metric variable names rk1, rk2, rk3 (k-direction face normals); no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0043",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "hits are metric variable names rk1, rk2, rk3 (k-direction face normals); no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0044",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "RungeKuttaSmoother driver loop calling executeRkStage; coefficients are in etaRK set in inputParamRoutines.F90; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0045",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "RungeKuttaSmoother driver and executeRkStage header; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0046",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "copied docstring in DADISmoother; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0047",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comments in solver; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0048",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "rkStage initialisation; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0049",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "print string; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0050",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comments; uses gam\u006daRKUnsteady set elsewhere; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0051",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "allocation of zeroth-stage memory; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0052",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "deallocation of zeroth-stage memory; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0053",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "deallocation checks; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0054",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "default options dict in test; no coefficient data",
+   "artifacts": []
+  }
+ ],
+ "counts": {
+  "regions": 54,
+  "with_artifacts": 2,
+  "passover_by_reason": {
+   "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 52
+  },
+  "artifacts": 6,
+  "artifacts_type_T": 0,
+  "step_code": 0,
+  "inactive": 1,
+  "entries": 0,
+  "computed_entries": 0
+ }
+}

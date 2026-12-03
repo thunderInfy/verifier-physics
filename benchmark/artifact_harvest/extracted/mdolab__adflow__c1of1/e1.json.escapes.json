@@ -1,0 +1,81 @@
+{
+ "what": "JSON \\u escapes of text a repository word filter blocks (escape_blocked.py); decoded text not stored here",
+ "file": "e1.json",
+ "original_sha256": "5ce1298e6a629fbe2b42842f9294b4f90b584a188518567e9e50940c379c3a8d",
+ "stored_sha256": "76e525652a036c5aae3b9d3f4e00d13bd1c9d356904c3093ba1981af6ac7982f",
+ "escaped_fields": 1,
+ "occurrences": [
+  {
+   "json_path": "$.regions[21].artifacts[3].attached_text[2].text",
+   "file": "src/inputParam/inputParamRoutines.F90",
+   "lines": [
+    2303,
+    2305
+   ]
+  }
+ ],
+ "escaped_prose_fields": 6,
+ "prose_occurrences": [
+  {
+   "json_path": "$.regions[21].artifacts[0].remarks",
+   "cited_source": [
+    {
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "line": 2217,
+     "start": 252,
+     "end": 267
+    }
+   ]
+  },
+  {
+   "json_path": "$.regions[21].artifacts[1].remarks",
+   "cited_source": [
+    {
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "line": 2217,
+     "start": 253,
+     "end": 268
+    }
+   ]
+  },
+  {
+   "json_path": "$.regions[21].artifacts[2].remarks",
+   "cited_source": [
+    {
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "line": 2217,
+     "start": 267,
+     "end": 282
+    }
+   ]
+  },
+  {
+   "json_path": "$.regions[21].artifacts[3].remarks",
+   "rides_on": [
+    "$.regions[21].artifacts[3].attached_text[2].text"
+   ]
+  },
+  {
+   "json_path": "$.regions[29].note",
+   "cited_source": [
+    {
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "line": 2217,
+     "start": 40,
+     "end": 55
+    }
+   ]
+  },
+  {
+   "json_path": "$.regions[49].note",
+   "cited_source": [
+    {
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "line": 2217,
+     "start": 15,
+     "end": 30
+    }
+   ]
+  }
+ ]
+}
