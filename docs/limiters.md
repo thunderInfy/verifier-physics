@@ -164,15 +164,37 @@ the specs above, L(Delta_{i+1/2}, Delta_{i-1/2}), has the denominator first; the
 For the symmetric textbook limiters this makes no difference.
 
 **Stencils (`physverify/stencil_box.py`).** Input `{"weights": {k: [coefficients of nu^0, nu^1, ...]},
-"nu_range": [lo, hi], "property": {"order": p} | "positive" | "von_neumann" | "tvd"}`, offsets k in -2..2, the
-range exact. At an exact point the stencil becomes a scheme spec (flux u, so nu = lam) and goes to the kernel checks
-`truncation_order`, `positivity`, `von_neumann` and `tvd_linear` of [schemes.md](schemes.md#order-and-stability-of-linear-schemes).
-Box refutations are enclosures: an order-condition coefficient excluding 0, a weight c_k(nu0) < 0, 1 - |g|^2 < 0 at
-(nu0, cos theta), or the total variation of explicit periodic box data growing in one step. For TVD, `VERIFIED`
-uses only the sufficient direction (sum c_k = 1 and every c_k >= 0: a convex combination of shifts), and
-`REFUTED` only explicit data whose TV grows (computed, or enclosed over the box); the converse is never used.
-Upwind and Lax-Friedrichs are positive, stable and TVD on [0, 1]; Lax-Wendroff is stable on [0, 1] but not on
-[0, 11/10], and neither positive nor TVD; FTCS is unstable; Beam-Warming is stable on [0, 2] but not TVD.
+"nu_range": [lo, hi], "property": {"order": p} | "positive" | "von_neumann" | "tvd"}`, offsets k in -3..3 (any
+other offset: `UNKNOWN`, KERNEL-REACH), the range exact. At an exact point a stencil with offsets in -2..2 becomes a
+scheme spec (flux u, so nu = lam) and goes to the kernel checks `truncation_order`, `positivity` and `von_neumann`
+of [schemes.md](schemes.md#order-and-stability-of-linear-schemes). A stencil with an offset at -3 or 3 cannot be
+written in the kernel's five names (`STENCIL5`), so it goes to the same mathematics called on the coefficients:
+the identities (-nu)^j = sum_k c_k(nu) k^j for j <= p, `univariate.nonneg_on` on each c_k, and `linear.py`'s own
+amplification factor, factor stripping and Bernstein boxes. Box refutations are enclosures: an order-condition
+coefficient excluding 0, a weight c_k(nu0) < 0, 1 - |g|^2 < 0 at (nu0, cos theta), or the total variation of the
+bump state growing in one step. Upwind and Lax-Friedrichs are positive, stable and TVD on [0, 1]; Lax-Wendroff is
+stable on [0, 1] but not on [0, 11/10], and neither positive nor TVD; FTCS is unstable; Beam-Warming is stable on
+[0, 2] but not TVD.
+
+*TVD for a linear stencil, exactly (2026-12-03).* For H u_i = sum_k c_k u_{i+k} on a periodic grid,
+TV(Hu) <= (sum_k |c_k|) TV(u): with Du_i = u_{i+1} - u_i, D(Hu) = sum_k c_k S_k Du, and the triangle inequality.
+The bound is attained: on N = 2W + 2 cells (W the stencil width) the bump u = 1 on cells 1..W+1, 0 elsewhere, has
+Du = delta_0 - delta_{W+1}, the two shifted copies of c in D(Hu) do not overlap, and TV(Hu) = 2 sum_k |c_k| against
+TV(u) = 2. So the stencil is TVD (on every grid of at least 2W + 2 cells) iff sum_k |c_k(nu)| <= 1, whether or not
+its weights sum to 1; for sum_k c_k = 1 this is the familiar "every c_k >= 0". The door decides
+sum_k |c_k(nu)| <= 1 on [lo, hi] exactly: it splits the range into rational pieces with at most one root of
+prod_k c_k each (Sturm), records the signs each c_k can take on a piece, and checks 1 - sum_k s_k c_k >= 0 there
+for every allowed sign pattern s (`univariate.nonneg_on`); since s . c <= sum |c_k| with equality at the true
+signs, that is the criterion itself. `VERIFIED` carries the pieces; `REFUTED` an exact rational nu0 with
+sum_k |c_k(nu0)| > 1 and the bump state stepped there (a strict excess holds on an open set, so a rational point
+always exists; touching 1 is not a violation). Every TVD verdict carries `"consistent": true|false` (sum_k c_k = 1
+identically in nu), and a `VERIFIED` on an inconsistent stencil reads "... is TVD (total variation does not
+grow), but the scheme is not consistent (weights do not sum to 1) ...": a damped upwind scheme, 0.99 times upwind,
+is TVD and of order 0. Before this date the door verified TVD only through the convex-combination direction (sum
+c_k = 1 and every c_k >= 0) and accepted offsets -2..2. **We designed the change after seeing data:** the
+development cross-check (`benchmark/crosscheck_ls/`) had 18 items that the second method decided and the door left
+`UNKNOWN`, 12 with an offset at -3 and 6 TVD items whose weights do not sum to 1. Their ids are in
+`benchmark/crosscheck_ls/designed_after.json`; they count as seen for round 2, not as evidence for the door.
 
 *Kinds.* The names the team chose are `limiter_phi_one` (L2), `limiter_symmetric` (L3) and `limiter_sweby_region`
 (L4), with `limiter_tvd_region` for L1 and the stencil properties the scheme kinds `consistent_order_p`,
