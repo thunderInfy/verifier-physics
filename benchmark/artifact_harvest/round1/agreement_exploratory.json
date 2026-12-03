@@ -1,0 +1,229 @@
+{
+ "chunks": [
+  "CliMA__ClimaTimeSteppers.jl__c1of1",
+  "GeoscienceAustralia__anuga_core__c1of2",
+  "GeoscienceAustralia__anuga_core__c2of2",
+  "SciML__RootedTrees.jl__c1of1",
+  "code-saturne__code_saturne__c1of3",
+  "code-saturne__code_saturne__c2of3",
+  "code-saturne__code_saturne__c3of3",
+  "conservation-laws__ryujin__c1of1",
+  "cselab__aphros__c1of1",
+  "flexi-framework__flexi__c1of1",
+  "gimli-org__pyGIMLi__c1of1",
+  "idaholab__moose__c1of1",
+  "jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1",
+  "mberto79__XCALibre.jl__c1of1",
+  "mdolab__adflow__c1of1",
+  "stfc__PSyclone__c1of1",
+  "trixi-framework__Trixi.jl__c10of14",
+  "trixi-framework__Trixi.jl__c11of14",
+  "trixi-framework__Trixi.jl__c12of14",
+  "trixi-framework__Trixi.jl__c13of14",
+  "trixi-framework__Trixi.jl__c14of14",
+  "trixi-framework__Trixi.jl__c1of14",
+  "trixi-framework__Trixi.jl__c2of14",
+  "trixi-framework__Trixi.jl__c3of14",
+  "trixi-framework__Trixi.jl__c4of14",
+  "trixi-framework__Trixi.jl__c5of14",
+  "trixi-framework__Trixi.jl__c6of14",
+  "trixi-framework__Trixi.jl__c7of14",
+  "trixi-framework__Trixi.jl__c8of14",
+  "trixi-framework__Trixi.jl__c9of14",
+  "usnistgov__fipy__c1of1"
+ ],
+ "disagreement_buckets": {
+  "CliMA__ClimaTimeSteppers.jl": {
+   "extractor deviated from a clear brief rule | P vs Q: disagree": 19,
+   "extractor deviated from a clear brief rule | Q vs adjudicated: wrong": 19
+  },
+  "GeoscienceAustralia__anuga_core": {
+   "brief ambiguity (our wording) | P vs Q: disagree": 13,
+   "brief ambiguity (our wording) | P vs adjudicated: wrong": 13
+  },
+  "conservation-laws__ryujin": {
+   "extractor deviated from a clear brief rule | P vs Q: disagree": 4,
+   "extractor deviated from a clear brief rule | Q vs adjudicated: wrong": 4
+  },
+  "gimli-org__pyGIMLi": {
+   "extractor deviated from a clear brief rule | P vs Q: disagree": 12,
+   "extractor deviated from a clear brief rule | P vs adjudicated: wrong": 10,
+   "extractor deviated from a clear brief rule | Q vs adjudicated: wrong": 2
+  },
+  "idaholab__moose": {
+   "brief ambiguity (our wording) | P vs Q: disagree": 8,
+   "brief ambiguity (our wording) | P vs adjudicated: wrong": 8,
+   "extractor deviated from a clear brief rule | P vs Q: disagree": 3,
+   "extractor deviated from a clear brief rule | Q vs adjudicated: wrong": 3
+  },
+  "jacobwilliams__Fortran-Astrodynamics-Toolkit": {
+   "brief ambiguity (our wording) | P vs Q: disagree": 8,
+   "brief ambiguity (our wording) | P vs adjudicated: wrong": 6,
+   "brief ambiguity (our wording) | Q vs adjudicated: wrong": 8,
+   "extractor deviated from a clear brief rule | P vs Q: disagree": 12,
+   "extractor deviated from a clear brief rule | P vs adjudicated: wrong": 11,
+   "extractor deviated from a clear brief rule | Q vs adjudicated: wrong": 11
+  },
+  "mberto79__XCALibre.jl": {
+   "brief ambiguity (our wording) | P vs Q: disagree": 9,
+   "brief ambiguity (our wording) | P vs adjudicated: wrong": 3,
+   "brief ambiguity (our wording) | Q vs adjudicated: wrong": 9,
+   "extractor deviated from a clear brief rule | P vs Q: disagree": 24,
+   "extractor deviated from a clear brief rule | P vs adjudicated: wrong": 24
+  }
+ },
+ "driver_excluded": {
+  "pooled_without_it": 0.8217054263565892,
+  "repository": "jacobwilliams__Fortran-Astrodynamics-Toolkit",
+  "share_of_positions": 0.7399193548387096
+ },
+ "invented_off_schema_fields": {
+  "CliMA__ClimaTimeSteppers.jl": {
+   "P": 0,
+   "Q": 0,
+   "adjudicated": 1
+  },
+  "GeoscienceAustralia__anuga_core": {
+   "P": 26,
+   "Q": 12,
+   "adjudicated": 12
+  },
+  "SciML__RootedTrees.jl": {
+   "P": 0,
+   "Q": 0,
+   "adjudicated": 0
+  },
+  "code-saturne__code_saturne": {
+   "P": 0,
+   "Q": 0,
+   "adjudicated": 0
+  },
+  "conservation-laws__ryujin": {
+   "P": 4,
+   "Q": 4,
+   "adjudicated": 4
+  },
+  "cselab__aphros": {
+   "P": 0,
+   "Q": 0,
+   "adjudicated": 0
+  },
+  "flexi-framework__flexi": {
+   "P": 0,
+   "Q": 0,
+   "adjudicated": 0
+  },
+  "gimli-org__pyGIMLi": {
+   "P": 14,
+   "Q": 0,
+   "adjudicated": 0
+  },
+  "idaholab__moose": {
+   "P": 0,
+   "Q": 0,
+   "adjudicated": 98
+  },
+  "jacobwilliams__Fortran-Astrodynamics-Toolkit": {
+   "P": 53,
+   "Q": 69,
+   "adjudicated": 82
+  },
+  "mberto79__XCALibre.jl": {
+   "P": 0,
+   "Q": 0,
+   "adjudicated": 0
+  },
+  "mdolab__adflow": {
+   "P": 0,
+   "Q": 0,
+   "adjudicated": 0
+  },
+  "stfc__PSyclone": {
+   "P": 0,
+   "Q": 0,
+   "adjudicated": 0
+  },
+  "trixi-framework__Trixi.jl": {
+   "P": 0,
+   "Q": 0,
+   "adjudicated": 0
+  },
+  "usnistgov__fipy": {
+   "P": 0,
+   "Q": 0,
+   "adjudicated": 0
+  }
+ },
+ "label": "EXPLORATORY",
+ "per_repository": {
+  "CliMA__ClimaTimeSteppers.jl": {
+   "positions": 38,
+   "pq_agree": 19
+  },
+  "GeoscienceAustralia__anuga_core": {
+   "positions": 43,
+   "pq_agree": 30
+  },
+  "SciML__RootedTrees.jl": {
+   "positions": 142,
+   "pq_agree": 142
+  },
+  "code-saturne__code_saturne": {
+   "positions": 26,
+   "pq_agree": 26
+  },
+  "conservation-laws__ryujin": {
+   "positions": 119,
+   "pq_agree": 115
+  },
+  "cselab__aphros": {
+   "positions": 0,
+   "pq_agree": 0
+  },
+  "flexi-framework__flexi": {
+   "positions": 0,
+   "pq_agree": 0
+  },
+  "gimli-org__pyGIMLi": {
+   "positions": 21,
+   "pq_agree": 9
+  },
+  "idaholab__moose": {
+   "positions": 85,
+   "pq_agree": 74
+  },
+  "jacobwilliams__Fortran-Astrodynamics-Toolkit": {
+   "positions": 1468,
+   "pq_agree": 1448
+  },
+  "mberto79__XCALibre.jl": {
+   "positions": 33,
+   "pq_agree": 0
+  },
+  "mdolab__adflow": {
+   "positions": 0,
+   "pq_agree": 0
+  },
+  "stfc__PSyclone": {
+   "positions": 0,
+   "pq_agree": 0
+  },
+  "trixi-framework__Trixi.jl": {
+   "positions": 9,
+   "pq_agree": 9
+  },
+  "usnistgov__fipy": {
+   "positions": 0,
+   "pq_agree": 0
+  }
+ },
+ "pooled_entry_pq_agreement": 0.9435483870967742,
+ "repositories_without_positions": [
+  "cselab__aphros",
+  "flexi-framework__flexi",
+  "mdolab__adflow",
+  "stfc__PSyclone",
+  "usnistgov__fipy"
+ ],
+ "repository_weighted_entry_pq_agreement": 0.7449596658890412
+}
