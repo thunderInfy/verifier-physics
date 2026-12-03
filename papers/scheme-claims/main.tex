@@ -1023,7 +1023,7 @@ We then added an exact-witness step to our kernel (try the simplest rationals in
 condition exactly at that point, and re-check the witness in the independent re-checker) and re-ran the whole set.
 An example from the set: the classical RK4 method rounded to \rn{xc.ex.places} places, with the entries of $A$
 written exactly, prints $b = (\rn{xc.ex.b})$. Each of these has $S$ or more significant digits, so each is a box;
-\rn{xc.ex.entry} stands for $[\rn{xc.ex.lo}, \rn{xc.ex.hi}]$, which contains \rn{xc.ex.entry.witness}. The first
+\rn{xc.ex.entry} is the box $[\rn{xc.ex.lo}, \rn{xc.ex.hi}]$, which contains \rn{xc.ex.entry.witness}. The first
 point the step tries, $b = (\rn{xc.ex.witness})$, lies in the box, and all \rn{xc.ex.conditions} order conditions up
 to order \rn{xc.ex.order} hold exactly there, so the box contains a method of order \rn{xc.ex.order}. A \V{} on a
 box reads `a method in the box has order $p$', with its witness; it never says that the printed method has order

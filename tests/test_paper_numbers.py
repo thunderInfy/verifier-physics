@@ -4340,7 +4340,7 @@ def test_the_cross_check_paragraph_after_the_outsider_read():
     i_box = p.index("A \\V{} on a box reads `a method in the box has order $p$'")
     i_counts = p.index("\\rn{xc.witness.verified} rest on an exact witness")
     assert i_step < i_ex < i_box < i_counts
-    for said in ("\\rn{xc.ex.entry} stands for $[\\rn{xc.ex.lo}, \\rn{xc.ex.hi}]$, which contains \\rn{xc.ex.entry.witness}",
+    for said in ("\\rn{xc.ex.entry} is the box $[\\rn{xc.ex.lo}, \\rn{xc.ex.hi}]$, which contains \\rn{xc.ex.entry.witness}",
                  "all \\rn{xc.ex.conditions} order conditions up to order \\rn{xc.ex.order} hold exactly there",
                  "Both checkers now say \\V{} on these items, but our step was built while looking at them, so this is "
                  "not independent agreement (judgement).",
