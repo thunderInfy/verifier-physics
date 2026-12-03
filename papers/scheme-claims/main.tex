@@ -762,11 +762,24 @@ its own blind spec writer. That is \rn{devrerun.fields} fields, \rn{devrerun.fie
 \rn{devrerun.fields.four} in set 4. All of it is development, not a result: the new kinds were chosen with set
 4's sentences in view.
 
-\paragraph{What came out (measured).} \rn{devrerun.decided} fields were decided as printed, each by one pipeline
-only: both fields of three sentences. In \rn{devrerun.wrong} the verdict contradicts the expected value. The
-remaining \rn{devrerun.unsure} has expected value UNSURE, and the preregistered printed-rounding rule makes it
-wrong too. \rn{devrerun.vonfalse} are \V{} on a sentence whose
-expected value is FALSE (\code{RESULTS\_dev.md}).\repro{paper_numbers.py::amendments}
+\paragraph{What came out (measured).} \rn{devrerun.decided} fields were decided as printed (a \V{} or \R{} for
+the sentence's own statement, not for a special case of it; Section~\ref{sec:intro}), each by one pipeline only:
+both fields of three sentences. Counted in field verdicts, one per pipeline per field, that is
+\rn{devrerun.decided} of \rn{devrerun.readings}. In \rn{devrerun.wrong} the verdict contradicts the expected value.
+The remaining \rn{devrerun.unsure} has expected value UNSURE, and the preregistered printed-rounding rule makes it
+wrong too. \rn{devrerun.vonfalse} are \V{} on a sentence whose expected value is FALSE (\code{RESULTS\_dev.md};
+Table~\ref{tab:devsix}).\repro{paper_numbers.py::amendments}
+
+\begin{table}[ht]
+\centering\footnotesize
+\input{devrerun_six_table.tex}
+\caption[The six fields the development rerun decided]{The \rn{devrerun.decided} fields the development rerun
+decided as printed (development, not a result). Pipeline: the reader whose readings, with that reader's own spec
+writer, gave the verdict. Expected: the expected value of the field. Cause: the class one automated session gave
+the field after testing rival explanations (\protect\code{docs/dev-rerun-wrong-fields.md}), a judgement. Removed
+by: the amendment that takes the field out (\protect\code{RESULTS\_dev\_amended.md}); rule (d) takes out each as
+well.}\label{tab:devsix}
+\end{table}
 
 \paragraph{Every check was right (measured); the causes (a judgement).} Each verdict is correct for the statement
 its check states. We reran all six in exact arithmetic (\code{docs/dev-rerun-wrong-fields.md}), so the error sits
@@ -789,23 +802,27 @@ value inside is labelled printed rounding and is not decided;
 
 \paragraph{The result (measured, the frozen verdicts scored again).} Under (a)--(d) \rn{devrerun.amended.decided}
 of the \rn{devrerun.fields} fields are decided, and each pipeline on its own decides none: \rn{devrerun.amended.readings} of the
-\rn{devrerun.readings} field verdicts of the two pipelines (\code{RESULTS\_dev\_amended.md}). Rule (d) did
-not bind: (a)--(c) had already removed the six.
+\rn{devrerun.readings} field verdicts (\code{RESULTS\_dev\_amended.md}). Rule (d) removed nothing here: (a)--(c)
+had already removed the six.
 
 \paragraph{The price.} After these fixes the pipeline decides nothing on these sentences: zero wrong because zero
-answered. The amendments were chosen after seeing these data, so the zero is no evidence that they work on new
+answered. Before the amendments it had no right answer to lose either: of the \rn{devrerun.decided} fields it
+decided, \rn{devrerun.match} were right. So the fixes threw away no right answer, and the zero costs coverage the
+pipeline never had on these sentences. The amendments were chosen after seeing these data, so the zero is no evidence that they work on new
 sentences; it shows only that these six errors no longer get through.
 
 \paragraph{What (d) costs (measured on recorded verdicts).} We applied (d) to the verdicts that earlier runs
 recorded, before the other fixes, wherever both pipelines existed. It removes \rn{drule.right} right fields and
 \rn{drule.wrong} wrong ones (\code{d-rule-cost.md}). Leave out the rows on a special case, which (e) no longer
 scores, and it removes \rn{drule.plain.right} right and \rn{drule.plain.wrong} wrong. All of those come from one
-run, the subset of outside set 2, where the two pipelines shared a translation step.
+run, the subset of outside set 2, where the two pipelines shared a translation step. These counts are too few to
+estimate a rate.
 
 \paragraph{What (d) cannot see.} It compares two pipelines, so it misses any error they share: a kind's statement,
 the routing table, the carry rule, the checker, the brief both writers follow. Set 3 has the case. Both pipelines
 narrowed Godunov's sentence in the same way and both verified the narrowed statement, which is now printed as
-``\rn{label.shu}''; the sentence's expected value is FALSE. On the special case the two agree, so (d) would keep
+``\rn{label.shu}'': the verdict holds only for the narrower statement the spec checked. The sentence's expected
+value is FALSE. On the special case the two agree, so (d) would keep
 the field. Amendment (e) removes it by rule, since a verdict on the narrowed statement says nothing about the
 sentence (\code{RESULTS\_special\_unscored.md}).
 
@@ -962,27 +979,51 @@ and the scorer of the later readings refuses all \rn{emptyset.refused.wrong}. No
 were not. The sweep covers our key file's keys only: tested, not proven (Appendix~\ref{app:trust}).
 
 \emph{Fault 7, latent (2026-12-02): a binary float for a printed decimal.} The scheme checks read a spec's
-numbers exactly when they were written as a string or an integer, but a JSON number with a fraction part (the
-printed value \rn{v4.round.printed} of set 4, written without quotes) became the binary float next to it. So an equality against such a number was \R{}
+numbers exactly when they were written as a string or an integer, but a JSON number with a fraction part became
+the binary float next to it (the printed value \rn{v4.round.printed} of set 4, had it been written without quotes).
+So an equality against such a number was \R{}
 even when the exact value equals the printed decimal. The fault was latent: every value the recorded runs passed
 was a JSON string and was read exactly. A test asserts this over the \rn{faults.float.specs} specs of the pinned
-runs, of which \rn{faults.float.found} has such a number, so no recorded verdict went through
+runs, none of which has such a number, so no recorded verdict went through
 it.\repro{tests/test_exact_decimals.py::test_no_pinned_spec_has_a_json_float} Our own automated session found it
 while it implemented amendment (b). It is fixed: every JSON number of a spec is now read through its
 decimal text.\repro{tests/test_exact_decimals.py::test_the_fault_a_json_decimal_was_a_binary_float}
 
-\paragraph{Our copy of SSPRK(5,4).} Our stored table of this method differs from the printed one in one entry, by
-$10^{-15}$, so that a row of its coefficients sums to exactly $1$: our exact consistency check refuses a row that
-sums to $1 + 10^{-15}$. No recorded verdict or printed number depends on that edit
-(\code{benchmark/ssp54\_dependents.md}). Read with the box semantics of the order kernel
-(\code{physverify/rk\_box.py}), where each printed entry means the interval of half a unit in its last digit
-and each row sum is one more condition on that box, the edit is not needed. A development finding of that
-kernel, not a result (\code{benchmark/ssp54\_source\_check.md}): the 15-digit table printed in two secondary
-sources (2005, 2009; we did not see the 2002 original) differs from the optimal method by up to about 20
-half-ulps (measured), and our kernel cannot certify any exact order-4 method inside its printed box (\U; the
-linearized shift is 1.35 half-widths; not proven). A correct 15-digit rounding of the same method is \V{} by both
-of our independent checkers. At about $10^{-14}$ this has no effect on any double-precision computation; it is a
-statement about what the printed digits certify, not about the method.
+\paragraph{Our copy of SSPRK(5,4).} The 15-digit table of this method printed in our sources (two secondary
+sources, 2005 and 2009; we did not see the 2002 original) is off from the optimal method by about $10^{-14}$
+(measured). No double-precision computation can feel that; it matters only for what the printed digits certify.
+The details are a development finding, not a result (\code{benchmark/ssp54\_source\_check.md}). Read with the box
+semantics of the order kernel (\code{physverify/rk\_box.py}), each printed entry means the interval of half a unit
+in its last digit (a half-ulp), and each row sum is one more condition on that box. The printed entries differ
+from the optimal method by up to about \rn{ssp54.halfulps.about} half-ulps (measured: \rn{ssp54.halfulps}), and our
+kernel cannot certify any exact order-4 method inside the printed box (\U; the linearized shift is
+\rn{ssp54.shift} half-widths; not proven). A correct 15-digit rounding of the same method is \V{} by both of our
+independent checkers.\repro{paper_numbers.py::ssp54_source} Our stored table differs from the printed one in one
+entry, by $10^{-15}$, so that a row of its coefficients sums to exactly $1$: our exact consistency check refuses a
+row that sums to $1 + 10^{-15}$. No recorded verdict or printed number depends on that edit
+(\code{benchmark/ssp54\_dependents.md}), and under the box semantics the edit is not needed.
+
+\paragraph{A cross-check of the order kernel (DEVELOPMENT, NOT A RESULT).} We ran the box order kernel and a
+second checker, written by a separate clean-room model session (\code{secondmethod/}), on one shared set of
+\rn{xc.items} Butcher and Shu--Osher tables fixed before the run: exact tables, rounded copies, and seeded mutants
+of the rounded copies (\code{benchmark/crosscheck\_rk/RESULTS.md}). Both read the same typed input
+(\code{physverify/typed\_entry.py}): a decimal with fewer than $S = 6$ significant digits is the exact number
+written, a longer one its half-ulp box. Measured: where both decide they disagree on \rn{xc.disagree} items, and on
+the \rn{xc.keyed} items with a known answer neither contradicts the key (\rn{xc.keymiss} misses). The case we
+required, SSPRK(3,3) with a typo in one coefficient and its integers written as `1.0' and `0.0', is \R{} by both:
+under the typed rule those entries are exact, and the order-1 condition $\sum_i b_i = 1$ already fails. Some
+decisions are one-sided, and they are not agreement. On \rn{xc.oursonly.verified} items (the two printings of
+SSPRK(5,4) at order 3) our kernel says \V{} and the second checker \U, so those \V{} have no independent key. On
+\rn{xc.secondonly.verified} items the second checker says \V{} and ours \U{} (ours is \U{} on \rn{xc.unknown}
+items in all); on the keyed items ours is \U{} on
+\rn{xc.unknown.keyed}, the second checker on \rn{xc.second.unknown.keyed}. The page gives one reason for all
+\rn{xc.secondonly.verified}: a loss of reach in our kernel. Where short entries are exact, the box has fewer free
+entries than conditions, and our kernel has no exact-witness step for that case (the second checker tries the
+simplest rationals in the box first). Adding that step is the team's plan. The threshold $S$ was varied
+(measured): at $S = 4$, \rn{xc.sfour.ours} of our verdicts and \rn{xc.sfour.second} of the second checker's
+change; at $S = 10$, which changes the typed input of \rn{xc.sten.changed} items, \rn{xc.sten.ours} and
+\rn{xc.sten.second}, with \rn{xc.sten.disagree}
+disagreements.\repro{paper_numbers.py::crosscheck_rk}
 
 \paragraph{Scope.} One space dimension. Scalar conservation laws, plus $2\times2$ systems for hyperbolicity,
 conservation, consistency and depth positivity. Three-point stencils, and five-point stencils for limited schemes
@@ -1066,8 +1107,9 @@ scope. By the rule fixed in advance, the rerun on development data stops the nex
 What the rerun means for our direction is a plan, not a result. Every check in it was right and every answer it
 decided was wrong, so the bottleneck is turning a sentence of prose into a precise question, and an automated
 reader on its own cannot be trusted to do it. The next round therefore checks formal artifacts, where the question
-is already written down: Runge--Kutta tableaux, limiters and stencils taken from open-source solvers. The prose
-reader stays on as an assistant. A person signs off each question it proposes, and it never issues a \V{} on its own.
+is already written down: Runge--Kutta tableaux, limiters and stencils taken from open-source solvers. For such an
+artifact no reading step is needed, because the artifact is itself the question. The prose reader stays on only as
+a proposer: what it proposes is never scored and never becomes a verdict.
 
 A checker whose \V{} could be trusted could grade a model that writes schemes and claims about them, provided
 that \U{} and \NR{} earn nothing; this one decides no clean sentence as printed, so

@@ -2576,7 +2576,13 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
         "A checker fault, a binary float for a printed decimal") and "not yet told: scheme checks" not in t
     assert (t["pinned specs read"], t["pinned specs with a JSON float"]) == ("27", "0")
     assert "\\emph{Fault 7, latent (2026-12-02): a binary float for a printed decimal.}" in _body()
-    harness = next(l for l in table if "Our test harness, not the checker" in l)
+    # the prose says "none" of the pinned specs has such a number, and "had it been written without quotes" (the
+    # printed value of set 4 was a string): both stand only while the count is 0
+    body = " ".join(_body().split())
+    assert ("runs, none of which has such a number, so no recorded verdict went through it." in body
+            and t["pinned specs with a JSON float"] == "0")
+    assert "(the printed value \\rn{v4.round.printed} of set 4, had it been written without quotes)" in body
+    harness =next(l for l in table if "Our test harness, not the checker" in l)
     for said in ("9 of those 20", "Example `g465`", "PREREG_FULL.md` (line 114)", "recorded, not fixed"):
         assert said in harness, said
     assert [start for _, start, c in pn.FAULT_ROWS if c == "lost refutation"] == [
@@ -4211,3 +4217,94 @@ def test_the_pilot_table_is_the_stored_record():
     assert "report in progress" not in _tex_sources()["main.tex"]
     assert "\\title{An exact checker for claims about numerical schemes, tested against two SMT solvers}" in \
         _tex_sources()["main.tex"]
+
+
+# ---------------------------------------------------------------- follow-up A: cross-check, SSPRK(5,4), the rerun's six
+
+def test_the_cross_check_paragraph_reads_its_page():
+    """The trust section's paragraph on the cross-check of the box order kernel against a second checker
+    (benchmark/crosscheck_rk/RESULTS.md, development, not a result): every count is a key read from the page (and
+    checked there against numbers.json); the words that a count cannot carry (the typo case refuted by both, the
+    reason of the one-sided UNKNOWNs, no disagreement) are guarded here against the page."""
+    pn = _paper_numbers()
+    x = _out("crosscheck_rk")
+    val = lambda k: pn._value(k, x)
+    assert (val("xc.items"), val("xc.disagree"), val("xc.keymiss"), val("xc.keyed")) == ("1044", "0", "0", "220")
+    assert (val("xc.oursonly.verified"), val("xc.secondonly.verified")) == ("2", "13")
+    assert (x["ours only: REFUTED"], x["second only: REFUTED"]) == ("0", "0")
+    assert x["ours only: items"] == "so/ssprk54_printed/p3, so/ssprk54_stored/p3"
+    assert (val("xc.unknown.keyed"), val("xc.second.unknown.keyed")) == ("11", "2")
+    assert (val("xc.sfour.ours"), val("xc.sfour.second")) == ("0", "0")
+    assert (val("xc.unknown"), val("xc.sten.changed")) == ("18", "65")
+    assert (val("xc.sten.ours"), val("xc.sten.second"), val("xc.sten.disagree")) == ("29", "29", "0")
+    assert (x["typo: ours"], x["typo: second"], x["typo note on the page"]) == ("REFUTED", "REFUTED", "True")
+    assert x["reach note on the page"] == "True"
+    trust = _section("sec:trust")
+    for said in ("\\paragraph{A cross-check of the order kernel (DEVELOPMENT, NOT A RESULT).}",
+                 "written by a separate clean-room model session (\\code{secondmethod/})",
+                 "where both decide they disagree on \\rn{xc.disagree} items",
+                 "neither contradicts the key (\\rn{xc.keymiss} misses)",
+                 "is \\R{} by both: under the typed rule those entries are exact",
+                 "On \\rn{xc.oursonly.verified} items (the two printings of SSPRK(5,4) at order 3) our kernel says \\V{} "
+                 "and the second checker \\U, so those \\V{} have no independent key.",
+                 "our kernel has no exact-witness step for that case", "Adding that step is the team's plan.",
+                 "at $S = 4$, \\rn{xc.sfour.ours} of our verdicts and \\rn{xc.sfour.second} of the second checker's "
+                 "change; at $S = 10$, which changes the typed input of \\rn{xc.sten.changed} items, \\rn{xc.sten.ours} and "
+                 "\\rn{xc.sten.second}", "(ours is \\U{} on \\rn{xc.unknown} items in all)"):
+        assert said in trust, said
+    # the second checker came from a clean-room session (its manifest)
+    clean = json.loads((ROOT / "secondmethod" / "secondmethod_rk.py.clean.json").read_text())
+    assert clean["save_as"] == "secondmethod/secondmethod_rk.py"
+
+
+def test_the_ssprk54_paragraph_leads_with_the_plain_point():
+    """The SSPRK(5,4) paragraph: the plain point first (off by about 1e-14, felt by no double-precision computation,
+    it matters for what the digits certify), then the details; the half-ulps and the shift are keys read from
+    benchmark/ssp54_source_check.md (printed column: 17.72 at alpha[5][4]; the stored copy's 19.72 is not the
+    printed table's)."""
+    pn = _paper_numbers()
+    s = _out("ssp54_source")
+    assert (pn._value("ssp54.halfulps", s), pn._value("ssp54.halfulps.about", s), pn._value("ssp54.shift", s)) == (
+        "17.7", "18", "1.35")
+    trust = _section("sec:trust")
+    p = trust[trust.index("\\paragraph{Our copy of SSPRK(5,4).}"):trust.index("\\paragraph{A cross-check")]
+    assert p.index("by about $10^{-14}$") < p.index("No double-precision computation can feel that") < p.index(
+        "box semantics") < p.index("half-ulps (measured: \\rn{ssp54.halfulps})")
+    assert "up to about \\rn{ssp54.halfulps.about} half-ulps" in p and "about 20" not in p
+    # 1e-14 is the size: 17.72 half-units of the 15th place is 8.9e-15
+    assert 5e-15 < float(s["printed: max half-ulps"]) * 5e-16 < 2e-14
+
+
+def test_the_rerun_section_after_the_outsider_read():
+    """sec:devrerun: the table of the six decided fields is generated from RESULTS_dev_amended.md and
+    docs/dev-rerun-wrong-fields.md; 'The price' says the rerun had no right answer before the amendments (match 0
+    of 6 decided, read from RESULTS_dev.md); the unit of 'The result' is named in 'What came out'; 'as printed'
+    points to its definition; rule (d) removed nothing; the counts of (d) are too few for a rate; the label of
+    Godunov's field is said in plain words; the next round's key is not described, and no person signs off."""
+    pn = _paper_numbers()
+    rows = pn._devrerun_six()
+    assert (PAPER / "devrerun_six_table.tex").read_text() == pn._devrerun_six_tex(rows)
+    assert [(r["item"], r["field"], r["removed by"]) for r in rows] == [
+        ("shu_am257_notes:08", "alone", "a"), ("shu_am257_notes:08", "with_hypotheses", "a"),
+        ("spiteri_ruuth_2002_ssp:05", "alone", "c"), ("spiteri_ruuth_2002_ssp:05", "with_hypotheses", "c"),
+        ("chandrashekar_2019_dg_notes:03", "with_hypotheses", "b"), ("chandrashekar_2019_dg_notes:03", "alone", "b")]
+    a = _out("amendments")
+    assert (a["match"], a["decided"]) == ("0", "6")
+    sec = _section("sec:devrerun")
+    for said in ("\\input{devrerun_six_table.tex}",
+                 "(a \\V{} or \\R{} for the sentence's own statement, not for a special case of it; "
+                 "Section~\\ref{sec:intro})",
+                 "Counted in field verdicts, one per pipeline per field, that is \\rn{devrerun.decided} of "
+                 "\\rn{devrerun.readings}.",
+                 "\\rn{devrerun.amended.readings} of the \\rn{devrerun.readings} field verdicts",
+                 "Rule (d) removed nothing here: (a)--(c) had already removed the six.",
+                 "of the \\rn{devrerun.decided} fields it decided, \\rn{devrerun.match} were right. So the fixes threw "
+                 "away no right answer",
+                 "These counts are too few to estimate a rate.",
+                 "``\\rn{label.shu}'': the verdict holds only for the narrower statement the spec checked."):
+        assert said in sec, said
+    assert "did not bind" not in sec
+    out = _section("sec:outlook")
+    assert "signs off" not in out and "A person" not in out
+    assert ("For such an artifact no reading step is needed, because the artifact is itself the question. The prose "
+            "reader stays on only as a proposer: what it proposes is never scored and never becomes a verdict.") in out
