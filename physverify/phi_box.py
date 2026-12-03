@@ -90,6 +90,9 @@ from .typed_entry import typed_entry
 
 S_DIGITS = 6               # typed_entry's S: decimals with at least this many significant digits are boxes
 PROPERTIES = ("L1", "L2", "L3", "L4")
+# the claim-kind name of each property (the registry entries wait for the prereg step: docs/limiters.md)
+KINDS = {"L1": "limiter_tvd_region", "L2": "limiter_phi_one", "L3": "limiter_symmetric",
+         "L4": "limiter_sweby_region"}
 FORMS = ("phi", "slope")
 MAX_ROUNDS = 40            # rounds of the critical-polynomial fixpoint
 MAX_DEGREE = 400           # total degree of the square-free critical polynomial

@@ -120,3 +120,63 @@ interface fluxes for the method of lines. Minmod slopes vanish next to a step, s
 steady steps of its two-point flux: with the Roe flux and no entropy fix
 (`broken-burgers-muscl-minmod-roe-no-entropy-fix`) both entropy claims are `REFUTED`; with the Rusanov flux
 (`burgers-muscl-minmod-rusanov`) no steady step is found and both stay `UNKNOWN`.
+
+## Artifact doors: a limiter phi(r) or a stencil, read with box semantics
+
+Two front doors take an object harvested from code plus one property and return `VERIFIED`, `REFUTED` or `UNKNOWN`
+with a certificate, under the printed-decimal box semantics of the Runge-Kutta door (`physverify/rk_box.py`):
+every decimal literal goes through `physverify/typed_entry.py` with S = 6, and the printed object has the property
+iff some exact object in its box has it. `REFUTED` needs an interval enclosure over the whole box that violates the
+property at one exact point; `VERIFIED` needs an exact witness (the simplest rationals of each box, at most
+`rk_box.MAX_WITNESS_POINTS` points) and an exact proof for it. Every certificate is re-checked by a separate module
+that shares no code with its door (`phi_box_recheck.py`, `stencil_box_recheck.py`) before a verdict is printed. A
+box `VERIFIED` says "a limiter (stencil) in the box", never "the printed" one, and names its witness. Neither door
+is wired into a claim kind yet (see the last paragraph).
+
+**Limiters (`physverify/phi_box.py`).** Input `{"phi", "form": "phi" | "slope", "property": "L1".."L4"}`, phi
+written with the expression language above (abs, min, max, minmod, + - * /, integer powers):
+
+| property | statement (all real r) |
+|---|---|
+| L1 | phi(r) = 0 for r <= 0, and 0 <= phi(r) <= min(2r, 2) for r > 0 (Sweby's TVD region) |
+| L2 | phi(1) = 1 |
+| L3 | phi(1/r) = phi(r)/r for every r > 0 |
+| L4 | phi = 0 for r <= 0; r <= phi(r) <= min(2r, 1) on (0, 1]; 1 <= phi(r) <= min(r, 2) on [1, inf) |
+
+The exact decision splits the real line at the roots of every |x| argument, denominator and condition (to a
+fixpoint), isolates them exactly (rational points, or Sturm intervals for irrational ones) and decides each piece
+by the one sign a rational function without roots has there, unbounded pieces included; rational switch points
+are evaluated exactly, irrational ones are covered by continuity (every denominator non-zero at the root).
+Textbook results (tests/test_phi_box.py): minmod, superbee, MC, van Leer and the clipped van Albada satisfy all
+four; van Albada as usually printed, (r^2 + r)/(r^2 + 1), fails L1 and L4 (it is 2/5 at r = -2; clipping with
+max(0, .) outside does not help, since r^2 + r > 0 for r < -1); Koren's limiter fails L3 (at r = 1/3 the two sides
+differ by 1/3).
+
+*Slope limiters, a common-mode rule.* `"form": "slope"` gives L(a, b), a the numerator and b the denominator of
+r = a/b. It is turned into phi(r) := L(r, 1) only when L is positively homogeneous of degree 1, decided from the
+expression by degree propagation (a, b degree 1; constants 0; the literal 0 every degree; sums, min, max need
+equal degrees; |x| keeps it; products add, quotients subtract); then L(a, b) = b phi(a/b) for b > 0. Otherwise the
+verdict is `UNKNOWN('normalisation refused: ...')`; a normalised verdict carries `"normalised": true`. **This rule
+is shared with the second method**, so an error in it would hit both checkers alike: agreement between the two
+says nothing about it. tests/test_phi_normalise.py checks it on minmod, MC, superbee and van Leer against their
+printed phi forms, at 75 rational points and symbolically per piece. Note the argument order: the slope form of
+the specs above, L(Delta_{i+1/2}, Delta_{i-1/2}), has the denominator first; the door reads the numerator first.
+For the symmetric textbook limiters this makes no difference.
+
+**Stencils (`physverify/stencil_box.py`).** Input `{"weights": {k: [coefficients of nu^0, nu^1, ...]},
+"nu_range": [lo, hi], "property": {"order": p} | "positive" | "von_neumann" | "tvd"}`, offsets k in -2..2, the
+range exact. At an exact point the stencil becomes a scheme spec (flux u, so nu = lam) and goes to the kernel checks
+`truncation_order`, `positivity`, `von_neumann` and `tvd_linear` of [schemes.md](schemes.md#order-and-stability-of-linear-schemes).
+Box refutations are enclosures: an order-condition coefficient excluding 0, a weight c_k(nu0) < 0, 1 - |g|^2 < 0 at
+(nu0, cos theta), or the total variation of explicit periodic box data growing in one step. For TVD, `VERIFIED`
+uses only the sufficient direction (sum c_k = 1 and every c_k >= 0: a convex combination of shifts), and
+`REFUTED` only explicit data whose TV grows (computed, or enclosed over the box); the converse is never used.
+Upwind and Lax-Friedrichs are positive, stable and TVD on [0, 1]; Lax-Wendroff is stable on [0, 1] but not on
+[0, 11/10], and neither positive nor TVD; FTCS is unstable; Beam-Warming is stable on [0, 2] but not TVD.
+
+*Kinds.* The names the team chose are `limiter_phi_one` (L2), `limiter_symmetric` (L3) and `limiter_sweby_region`
+(L4), with `limiter_tvd_region` for L1 and the stencil properties the scheme kinds `consistent_order_p`,
+`positive_under_cfl`, `von_neumann_stable_under_cfl` and `tvd_under_cfl` (`phi_box.KINDS`, `stencil_box.KINDS`).
+They are not in `physverify/claimkinds.py` yet: that file and `docs/claim-kinds.md` are pinned by the reading-policy
+preregistration (an edit needs a dated amendment there first, and moves the hash the pinned runs check), so the
+registry entries wait for that step.

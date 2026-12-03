@@ -65,6 +65,9 @@ from .typed_entry import typed_entry
 S_DIGITS = 6
 NAMES = {-2: "um2", -1: "um1", 0: "u0", 1: "up1", 2: "up2"}
 MAX_ORDER = 8
+# the scheme kind each property is (physverify/claimkinds.py; the door itself is not registered yet)
+KINDS = {"order": "consistent_order_p", "positive": "positive_under_cfl",
+         "von_neumann": "von_neumann_stable_under_cfl", "tvd": "tvd_under_cfl"}
 MAX_SECONDS = 120.0
 GRID = 8                     # nu candidates lo + (hi - lo) j / GRID
 Z_GRID = tuple(Fraction(x) for x in ("-1", "-1/2", "0", "1/2", "1"))
