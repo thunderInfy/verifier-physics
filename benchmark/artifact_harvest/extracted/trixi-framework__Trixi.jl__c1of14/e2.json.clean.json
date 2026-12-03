@@ -1,0 +1,320 @@
+{
+  "team": "founders",
+  "worker": "w0610",
+  "staged_at": "2026-12-03T09:34:14Z",
+  "repo_main": "85d77c44f1decd2f73da4ad27751b7a1c350f6cd",
+  "files": [
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/dgmulti_1d/elixir_navierstokes_convergence_periodic.jl",
+      "sha256": "2f3c54e3d2e95819ad651cc74261aeaeca2cc7855ddb4670ebcb884ecdd39686"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/dgmulti_1d/elixir_advection_gauss_sbp.jl",
+      "sha256": "7e45f9a2340d4c1e2a68e76b3e7325e98463499493252e50fb366de1660f5577"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/dgmulti_1d/elixir_euler_flux_diff.jl",
+      "sha256": "ac4e4f5c27acfe0b32e57683402a5c2533812962f6822430c4d020a46e1b0f48"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/dgmulti_1d/elixir_advection_diffusion_gradient_source_terms.jl",
+      "sha256": "d3317200483f04838d6386836994929fe29aa0028191a0b4f98f72c699033a45"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/dgmulti_1d/elixir_euler_quasi_1d.jl",
+      "sha256": "57ac93682fb2657d4957d23b788af2809db3c349f2aee1b7e957ec0eff94439e"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/dgmulti_1d/elixir_euler_shu_osher_gauss_shock_capturing.jl",
+      "sha256": "4dbbc53e2943b6f379821ef196e1a7c9cc5733df5936e3831023466d48588b50"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/dgmulti_1d/elixir_euler_fdsbp_periodic.jl",
+      "sha256": "a0d826128d0854a4fab4b978b3e4a7c6a0fbb628ffb7bc4432c78393ec070ce8"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/dgmulti_1d/elixir_euler_cgsbp_periodic.jl",
+      "sha256": "00814c31dc151c5e7c26eaa184fd3c8a6c05ed13418aaaf20316f8718687e363"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/dgmulti_1d/elixir_euler_modified_sod.jl",
+      "sha256": "70fab79bbf75fd6c77b9a07388bb1b199c1f39af8d542cc3a557f40b86ef6c94"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/dgmulti_1d/elixir_burgers_gauss_shock_capturing.jl",
+      "sha256": "3e3a49fe74c93c4c572a64622691ef77942747c3e81eec44ba29a588f98d417a"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/dgmulti_1d/elixir_advection_diffusion_sbp.jl",
+      "sha256": "73b85fe053ab03538dc545c0b04f8e31d40971d74ea032c2ccf6961b8e1ab6c8"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/dgmulti_1d/elixir_advection_cgsbp_nonperiodic.jl",
+      "sha256": "8e1732fefab85b3b058fca6db10e9cba30981a9bbe80b00f33293aa6f78a9dc9"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/dgmulti_2d/elixir_advection_diffusion_periodic.jl",
+      "sha256": "033ef78c224485eae363ae449aa408c5c9b610b92a2e725d555a040af1bb2e4c"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/dgmulti_2d/elixir_advection_diffusion_nonperiodic.jl",
+      "sha256": "36b3f382f1533cbae42be0e76eab99a45464c1eeee7ead0cefb8e51ffbd63c66"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/dgmulti_2d/elixir_advection_diffusion.jl",
+      "sha256": "d06ea8ac619c363a4ca1b82782e0fe6c88d38f10bc8fc451221d46272fa5ef80"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/docs/literate/src/files/DGMulti_1.jl",
+      "sha256": "08d031f4136f2bc09721c4b111c7b4c9ba7e7b6cf057039f47915664a0e0e50c"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/docs/literate/src/files/non_periodic_boundaries.jl",
+      "sha256": "e6cfd11fcdc7dd0631594d0de68573fb75f50e8606bed9588656ece95db318d9"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/docs/literate/src/files/parabolic_terms.jl",
+      "sha256": "4363b6d20c07d669fa38bd0d3c29b9a997a2330f603210e035629ae3a62460c3"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/docs/literate/src/files/scalar_linear_advection_1d.jl",
+      "sha256": "4a7b752dde7df26e17bdf1e781e1a680bd415a491818ad1428f91d9aea8545bb"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/docs/literate/src/files/adding_new_scalar_equations.jl",
+      "sha256": "ed10faf8eec5ee20a9948d2e0599995bfc66ba3bdda525f7a2e3ac575cd71c3b"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/docs/literate/src/files/time_stepping.jl",
+      "sha256": "7136fe472bfe718a2e088e82e563ebf9667f0f83c66cc78ada3a92328fcd403e"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/docs/literate/src/files/behind_the_scenes_simulation_setup.jl",
+      "sha256": "7049720a4a5407975a555682daa9a7984ac0f0f5786955177bb2cde86a130dd1"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/docs/literate/src/files/DGSEM_FluxDiff.jl",
+      "sha256": "bf6691e39fe37074e101b730e67597c94f4d3ae263a5a23173d0c6e017e57d0a"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/docs/literate/src/files/structured_mesh_mapping.jl",
+      "sha256": "e87b1f89d62864e753f1c3d4c537086b7c8391a540532ba7a59e8e6983a39e9b"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/docs/literate/src/files/subcell_shock_capturing.jl",
+      "sha256": "32dbdfe785b7f560c6f77c787d38f52acce5d8c2387e922358b98f20868d143a"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/docs/literate/src/files/parabolic_source_terms.jl",
+      "sha256": "8d858cb25351029d45bd57396a99026674c542bce93b18bd44a21bc1b42fd049"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/docs/literate/src/files/hohqmesh_tutorial.jl",
+      "sha256": "a7ba791c5704fbd0748e7631a022076f2d3eda2a5228aa4cdef56cd1e942addf"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/docs/literate/src/files/custom_semidiscretization.jl",
+      "sha256": "87001216579c205e24736aa0eeab2c05d38da7d07a97970afaf82249ee538b34"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/docs/literate/src/files/shock_capturing.jl",
+      "sha256": "0a4412979638d456e5c2b64c7a8e7d3b6434364c3d8c70802161da6475f13ba0"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/docs/literate/src/files/adaptive_mesh_refinement.jl",
+      "sha256": "e465872507066c1ae03c64cbfb8e6f9869c09c8624b6faac059021ce412f57b0"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/docs/literate/src/files/adding_new_parabolic_terms.jl",
+      "sha256": "c1da7a23650f389093919454da389bdabfa2efbb8dcdd6d1c55a024457bf712f"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/docs/literate/src/files/first_steps/create_first_setup.jl",
+      "sha256": "0995cdaca98c438cffcd9cd03bc73ec4447e8630bfcda37d55d49ac08014e9cf"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/docs/literate/src/files/first_steps/changing_trixi.jl",
+      "sha256": "71b928994572d40e9b2e87d12b1b01725e873a3ece542ba6a6ded309fcac87ab"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/docs/literate/src/files/first_steps/getting_started.jl",
+      "sha256": "894061ed7cd52e35a42b65ee42fffc629f43b6bd34a9454cdd6a535eb14c9dd3"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/benchmark/CUDA/elixir_euler_taylor_green_vortex.jl",
+      "sha256": "7111247396ef1e7b310510068916fe377c8fa602798bab42d81d7bb6d4617e4a"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/benchmark/Metal/elixir_euler_taylor_green_vortex.jl",
+      "sha256": "ae555c0d347b25db9c3e776a3154d6c68f5d7d76882548ef741a513f07509224"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/benchmark/AMDGPU/elixir_euler_taylor_green_vortex.jl",
+      "sha256": "6a96b4fe1574492f5296e39c7f6a7789c55bef0be0f87f8098e7c7c11973af55"
+    },
+    {
+      "from": "local:grep_rule.json",
+      "path": "/work/grep_rule.json",
+      "sha256": "076b8365b0dbf0c1ca7e9eda14e96fe5807e48b85a9f0450afca418fbc825836"
+    },
+    {
+      "from": "local:regions.json",
+      "path": "/work/regions.json",
+      "sha256": "bef810c28f3fb563100fd2897a59976d8aba461b39746f0ffaf847302e824c6a"
+    },
+    {
+      "from": "local:scope_rules.md",
+      "path": "/work/scope_rules.md",
+      "sha256": "8df02097492dd6f6f0fd106238ff349ac5d8fe8db72e0ac272169cc963c5188c"
+    }
+  ],
+  "output": "extracted.json",
+  "save_as": "benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c1of14/e2.json",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "session_id": "61445066-0eb1-4d6d-a0c9-596b8f24ae82",
+  "started": "2026-12-03T09:37:25Z",
+  "allowed_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "Bash(python3:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(sort:*)",
+    "Bash(diff:*)",
+    "Bash(mkdir:*)",
+    "Bash(sha256sum:*)"
+  ],
+  "denied_tools": [
+    "WebSearch",
+    "WebFetch",
+    "Agent",
+    "Skill",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(pip:*)",
+    "Bash(pip3:*)",
+    "Bash(git:*)",
+    "Bash(ssh:*)",
+    "Bash(nc:*)"
+  ],
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "~/.local/share/claude/versions/2.1.332",
+    "/opt/claude",
+    "--bind",
+    "<clean-room>/w0610/cfg",
+    "/cfg",
+    "--bind",
+    "<clean-room>/w0610/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "/opt/claude",
+    "<claude args: see session log>"
+  ],
+  "env_names": [
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CONFIG_DIR",
+    "HOME",
+    "LANG",
+    "PATH"
+  ],
+  "brief_sha256": "b4bafe69e0d0f6e1c0db4cb7bbee15d7baba75b4b8220d094e62435c95a127f3",
+  "prompt_sha256": "3debd80a45ed775fcfd27bdebade16dbd89a673ae694657b4b09d39c51bcbd7b",
+  "ended": "2026-12-03T09:38:02Z",
+  "session_ok": true,
+  "tool_calls": 8,
+  "tool_calls_naming_outside_paths": 0,
+  "session_log": "w0610.jsonl",
+  "output_sha256": "cfeabedd2416e5729892ddc4cc34b66089e603999b31ccea82c2b04961919c97"
+}

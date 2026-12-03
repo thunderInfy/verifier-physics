@@ -1,0 +1,190 @@
+{
+  "team": "founders",
+  "worker": "w0552",
+  "staged_at": "2026-12-03T08:38:38Z",
+  "repo_main": "74e279e455a0da15a01b313b99766ac848e7624d",
+  "files": [
+    {
+      "from": "local:src",
+      "path": "/work/src/preprocessor/pre-post/ecs_maillage_ncs.c",
+      "sha256": "e0a3d5000f3e7e2865f28f9a0c60cd42fec5793ab44dc1df0b163a0070d9f07b"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/preprocessor/base/ecs_table_def.h",
+      "sha256": "e8b92119d1889bfad11176cd97a7c8e8b9406eec66c2b8e69d782f84baba74a3"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/preprocessor/base/ecs_table_att.c",
+      "sha256": "8b9afda1b0e70fbda921f69ea471dd1e49cf0a2302f2cc511183bc4839a6deca"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/preprocessor/base/ecs_famille_chaine.c",
+      "sha256": "9a5c75f12ad522f0a2326da434d92845f0a34b4678c30894fb857594adb825fa"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/preprocessor/base/ecs_table_def.c",
+      "sha256": "f56085af27ebb6efc5018066b25a847effe431f00653dda8eb79d7c7caaf7d8b"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/preprocessor/base/ecs_famille_chaine.h",
+      "sha256": "c0bc5b1878511e6ce522d55c03a497e4a7ae168851767efc6d3ed57827fced00"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/preprocessor/base/ecs_table.h",
+      "sha256": "63017384e5889545d98620699fc1ecd97553bbc48aca7762bd976f08b46f21b4"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/preprocessor/base/ecs_famille_priv.h",
+      "sha256": "01ec1bff4ae1e4b28c82f407f9c3aaec80cb19384836eff45e14fdb523808761"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/preprocessor/base/ecs_maillage.c",
+      "sha256": "1ddc195f9a3106da2ea2f087a6b1dc1de200f838b968d783c0729886df425718"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/preprocessor/base/ecs_table.c",
+      "sha256": "913c8b0dd7795f62154b7b4a544ab2fc3f6ee66f13efe2bfe205b5268fada77c"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/preprocessor/base/ecs_maillage_priv.h",
+      "sha256": "e1e084940a1d3459e10a641106a9a02000ea0fc5f96c1852400b86c257d19f34"
+    },
+    {
+      "from": "local:grep_rule.json",
+      "path": "/work/grep_rule.json",
+      "sha256": "076b8365b0dbf0c1ca7e9eda14e96fe5807e48b85a9f0450afca418fbc825836"
+    },
+    {
+      "from": "local:regions.json",
+      "path": "/work/regions.json",
+      "sha256": "7aa3d9dc0bf6026430c3c5b5816f5033b141d73cafac20fffd3acb624a287092"
+    },
+    {
+      "from": "local:scope_rules.md",
+      "path": "/work/scope_rules.md",
+      "sha256": "8df02097492dd6f6f0fd106238ff349ac5d8fe8db72e0ac272169cc963c5188c"
+    }
+  ],
+  "output": "extracted.json",
+  "save_as": "benchmark/artifact_harvest/extracted/code-saturne__code_saturne__c1of3/e1.json",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "session_id": "1139149b-0fc6-44bc-a972-c642373cfd78",
+  "started": "2026-12-03T08:38:40Z",
+  "allowed_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "Bash(python3:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(sort:*)",
+    "Bash(diff:*)",
+    "Bash(mkdir:*)",
+    "Bash(sha256sum:*)"
+  ],
+  "denied_tools": [
+    "WebSearch",
+    "WebFetch",
+    "Agent",
+    "Skill",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(pip:*)",
+    "Bash(pip3:*)",
+    "Bash(git:*)",
+    "Bash(ssh:*)",
+    "Bash(nc:*)"
+  ],
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "~/.local/share/claude/versions/2.1.332",
+    "/opt/claude",
+    "--bind",
+    "<clean-room>/w0552/cfg",
+    "/cfg",
+    "--bind",
+    "<clean-room>/w0552/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "/opt/claude",
+    "<claude args: see session log>"
+  ],
+  "env_names": [
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CONFIG_DIR",
+    "HOME",
+    "LANG",
+    "PATH"
+  ],
+  "brief_sha256": "b4bafe69e0d0f6e1c0db4cb7bbee15d7baba75b4b8220d094e62435c95a127f3",
+  "prompt_sha256": "487e65f64c1191cd46b82e1aaa72f2d57a33fd7604e78d408bf80e054e75fc55",
+  "ended": "2026-12-03T08:39:00Z",
+  "session_ok": true,
+  "tool_calls": 4,
+  "tool_calls_naming_outside_paths": 0,
+  "session_log": "w0552.jsonl",
+  "output_sha256": "71d1a193348320a7a37d9ec2e6fd7986f6b6550369636bb34f322919e2232ccb"
+}

@@ -1,0 +1,26 @@
+{
+ "repository": "stfc/PSyclone",
+ "commit": "6fc6b04ab4cf0a369b549797c406b2debf94efa9",
+ "regions": [
+  {
+   "id": "T0001",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the comment at line 901 ('control flow storage', matching low[_- ]?storage) in basic-block/control-flow analysis code of definition-use chains; no RK coefficient data in the region.",
+   "artifacts": []
+  }
+ ],
+ "counts": {
+  "regions": 1,
+  "with_artifacts": 0,
+  "passover_by_reason": {
+   "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 1
+  },
+  "artifacts": 0,
+  "artifacts_type_T": 0,
+  "step_code": 0,
+  "inactive": 0,
+  "entries": 0,
+  "computed_entries": 0
+ }
+}

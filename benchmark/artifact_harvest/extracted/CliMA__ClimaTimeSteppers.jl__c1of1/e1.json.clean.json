@@ -1,0 +1,305 @@
+{
+  "team": "founders",
+  "worker": "w0540",
+  "staged_at": "2026-12-03T08:26:34Z",
+  "repo_main": "74e279e455a0da15a01b313b99766ac848e7624d",
+  "files": [
+    {
+      "from": "local:src",
+      "path": "/work/src/test/runtests.jl",
+      "sha256": "54eace03f6c1f59dbabdc0b9c8a5c7027e6ce3c72246ce9483d7446f36c4cd41"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/test/unit/tableaus.jl",
+      "sha256": "df1fe75528eb03f905c23e2dee7a4073200b8406d628b17fc1e6b57c751382df"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/test/unit/post_imp.jl",
+      "sha256": "0deba8f53e419664466f3cc6a2d5edb8c560bb024ef9d1d63d16502bbb15bd9d"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/test/unit/edge_cases.jl",
+      "sha256": "4bc4290b18937b447e391077cc92f50cb6d82137e5e4ad518d825b220d2128b1"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/test/unit/cache_sizes.jl",
+      "sha256": "71b2bc03089c36e9ee2df3de4b37d2dcac430dcaedef9ae82815f62c971468b2"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/test/unit/forward_diff.jl",
+      "sha256": "ce3e20a3357703f61e4154242a817b25f91f018b8090ec4ab15fbb7cf62709ec"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/test/unit/initialize_imp.jl",
+      "sha256": "bfcac06c77e9b83c22906e1251ad955a054cd592dae17e2baa3d53e2529e1e42"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/test/utils/test_case_utils.jl",
+      "sha256": "e2e41b5317e3affe80725fded16fdb94064de6cad7a7a7436d481d2cd55bc44a"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/test/utils/convergence_utils.jl",
+      "sha256": "3d5a43f61212a1bf0c481da14feef4954c501d11559226ef559d2ac680916e89"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/test/integration/dense_output.jl",
+      "sha256": "9a1530fdcdfd3b75ffde98895cb0a84a17a925a037336360ef69831b59d4bbe5"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/test/integration/integrator.jl",
+      "sha256": "fb37d96a05efc25290de5b57bd41825790302f6c9cc6f83634c3356017d0bb7b"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/test/integration/limiter.jl",
+      "sha256": "8381a0f88b7007faa2baedd9b6388774907f4bd8f5ae52f192c28aa1bb3ec207"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/test/integration/ssp_monotonicity.jl",
+      "sha256": "382fe0ef0c1c5c77149aa954ef4778cf6ef89d55cd656f625706115920a07ce4"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/test/integration/long_time_stability.jl",
+      "sha256": "f6c169cf5592ced7c9e07f011fc5ab7466c2419d62fa1893769c31eec2f4445e"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/test/performance/type_stability.jl",
+      "sha256": "fae81c28e858a9bca3a960ad5a95c1b74c3f343812c91b9a3bc8aef3266b9005"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/test/performance/allocations.jl",
+      "sha256": "69f76c1eb78b397c6a9fb3bd22dd5d04cd47147913fc5a0c7aa98b6636fdf09d"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/test/solvers/explicit_rk.jl",
+      "sha256": "5b86fa2995c6aea4a2d31cc258ffdddb3a61b5ba14acf1fcc01589944694dcd3"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/test/solvers/imex_ark.jl",
+      "sha256": "af9cb61cbd0d448bcd05554c1babba721deb3558f0933e45cef0c9a80f3b3a5e"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/docs/make.jl",
+      "sha256": "2e2f34fa8b329bd44d2bacdc4eaf02c3ab307dbb056454cd2ebf472ed54e307c"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/docs/src/dev/report_gen_alg.jl",
+      "sha256": "fb2dbfd980e0857d19901a72ed97064b39b23b718f2263ce7cab6c139e3f3670"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/docs/src/dev/limiter_summary.jl",
+      "sha256": "c4773e28f61a9a77d8e76762e69eb66437af0a7d406f7f915a3a8af6e7079c43"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/problems.jl",
+      "sha256": "873ab522bf3502ef700afc6abf8f517bad4371beaaae5ff8703789a5adc3d839"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/ClimaTimeSteppers.jl",
+      "sha256": "739e97a4d38c2f192bb1cbc1be3b7e77d372ad768443091a42a14ea8a1e52f24"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/solvers/explicit_tableaus.jl",
+      "sha256": "28013e4c1ca52e2be40b61522079b8b88e0a63d073e88ad7aba9f588f239fc3b"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/solvers/wickerskamarock.jl",
+      "sha256": "b0273adc5e74a3d9c5721cf22daa85d8ffa366a3f405607dd2bb20d403aad96a"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/solvers/imex_ssprk.jl",
+      "sha256": "39c59cf89070bb31e0a2371ad21f4abebcf63f4840964dd616e7aab57ae80b8b"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/solvers/multirate.jl",
+      "sha256": "27f75559e51352525e3ab668d67da024adb833750592148a35769f4c84f16360"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/solvers/imex_ark.jl",
+      "sha256": "c1116c892b2a997388e98c163d66b274d35e4d8868f03ddc927690ab089fa52b"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/solvers/lsrk.jl",
+      "sha256": "00c9b120756bd5afcc1809343968d20a7951f4e0e752161bb7a410e673c24aff"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/solvers/mis.jl",
+      "sha256": "8a0c91f240a4b02655bb7e503729ad2b2ceca8a20e177b15f7aa761599f4c0b6"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/solvers/imex_tableaus.jl",
+      "sha256": "ee9833343fb8129bc9d93c318e78379cbd51dadf6d07c22b13c537965806c9ad"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/solvers/rosenbrock.jl",
+      "sha256": "5d5a8dca16a2c26b6e95354f53d469cb3b5f814558c195500921b1a1689e3b39"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/utilities/async_utils.jl",
+      "sha256": "46ff8c6fc6f7fd19f14e3398c5aa45264655f066c7f30de84f27dc41e261eab2"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/utilities/update_signal_handler.jl",
+      "sha256": "93117881aff62e3ae41db15017b1777a3c6636e0a49b17d2f3f1c72e9164f9fe"
+    },
+    {
+      "from": "local:grep_rule.json",
+      "path": "/work/grep_rule.json",
+      "sha256": "076b8365b0dbf0c1ca7e9eda14e96fe5807e48b85a9f0450afca418fbc825836"
+    },
+    {
+      "from": "local:regions.json",
+      "path": "/work/regions.json",
+      "sha256": "9b0c0a7e8f1d173e8fa163f8b4ed5cda62e2c939defa329f500e56884cbfc793"
+    },
+    {
+      "from": "local:scope_rules.md",
+      "path": "/work/scope_rules.md",
+      "sha256": "8df02097492dd6f6f0fd106238ff349ac5d8fe8db72e0ac272169cc963c5188c"
+    }
+  ],
+  "output": "extracted.json",
+  "save_as": "benchmark/artifact_harvest/extracted/CliMA__ClimaTimeSteppers.jl__c1of1/e1.json",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "session_id": "3364179c-da97-4118-b087-e9ad20126f7b",
+  "started": "2026-12-03T08:26:39Z",
+  "allowed_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "Bash(python3:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(sort:*)",
+    "Bash(diff:*)",
+    "Bash(mkdir:*)",
+    "Bash(sha256sum:*)"
+  ],
+  "denied_tools": [
+    "WebSearch",
+    "WebFetch",
+    "Agent",
+    "Skill",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(pip:*)",
+    "Bash(pip3:*)",
+    "Bash(git:*)",
+    "Bash(ssh:*)",
+    "Bash(nc:*)"
+  ],
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "~/.local/share/claude/versions/2.1.332",
+    "/opt/claude",
+    "--bind",
+    "<clean-room>/w0540/cfg",
+    "/cfg",
+    "--bind",
+    "<clean-room>/w0540/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "/opt/claude",
+    "<claude args: see session log>"
+  ],
+  "env_names": [
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CONFIG_DIR",
+    "HOME",
+    "LANG",
+    "PATH"
+  ],
+  "brief_sha256": "b4bafe69e0d0f6e1c0db4cb7bbee15d7baba75b4b8220d094e62435c95a127f3",
+  "prompt_sha256": "e73e04b6bcc5f3c4e3a903ea0cfae4e4291d744a1c3c2707e48d6a7e9f7f1b54",
+  "ended": "2026-12-03T08:28:57Z",
+  "session_ok": true,
+  "tool_calls": 20,
+  "tool_calls_naming_outside_paths": 2,
+  "session_log": "w0540.jsonl",
+  "output_sha256": "d940caa795a1de30e90d9c497a27b83938dccb6c5a366cb2961545c357e7ab44"
+}

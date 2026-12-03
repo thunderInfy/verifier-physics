@@ -1,0 +1,1644 @@
+{
+ "repository": "trixi-framework/Trixi.jl",
+ "commit": "bf8b8f74d37311527e0cd5a83a212543689bb077",
+ "regions": [
+  {
+   "id": "T0978",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "import of OrdinaryDiffEqLowStorageRK",
+   "artifacts": []
+  },
+  {
+   "id": "T0979",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "call CarpenterKennedy2N54(...) from OrdinaryDiffEq",
+   "artifacts": []
+  },
+  {
+   "id": "T0980",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "import",
+   "artifacts": []
+  },
+  {
+   "id": "T0981",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "call CarpenterKennedy2N54(...)",
+   "artifacts": []
+  },
+  {
+   "id": "T0982",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "import",
+   "artifacts": []
+  },
+  {
+   "id": "T0983",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "call CarpenterKennedy2N54(...)",
+   "artifacts": []
+  },
+  {
+   "id": "T0984",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "import",
+   "artifacts": []
+  },
+  {
+   "id": "T0985",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "call CarpenterKennedy2N54(...)",
+   "artifacts": []
+  },
+  {
+   "id": "T0986",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "call SSPRK43(...)",
+   "artifacts": []
+  },
+  {
+   "id": "T0987",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "call SSPRK43(...)",
+   "artifacts": []
+  },
+  {
+   "id": "T0988",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "call SSPRK43(...)",
+   "artifacts": []
+  },
+  {
+   "id": "T0989",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "call SSPRK43(...)",
+   "artifacts": []
+  },
+  {
+   "id": "T0990",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "call SSPRK43(...)",
+   "artifacts": []
+  },
+  {
+   "id": "T0991",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "stability polynomial optimisation (ECOS); literal constants k1, k2 at lines 56-57 are stability-polynomial terms, not tableau entries",
+   "artifacts": []
+  },
+  {
+   "id": "T0992",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "docstring and optimisation code for stability polynomials",
+   "artifacts": []
+  },
+  {
+   "id": "T0993",
+   "outcome": "passover",
+   "reason": "generated or computed: the coefficients are computed at run time and no literal holds them",
+   "note": "NLsolve objective function for PERK3 A-matrix entries; A solved at run time",
+   "artifacts": []
+  },
+  {
+   "id": "T0994",
+   "outcome": "passover",
+   "reason": "generated or computed: the coefficients are computed at run time and no literal holds them",
+   "note": "solve_a_butcher_coeffs_unknown! solves PERK3 A entries at run time",
+   "artifacts": []
+  },
+  {
+   "id": "T0995",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "docstring of entropy bounded limiter",
+   "artifacts": []
+  },
+  {
+   "id": "T0996",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "docstring of BoundsCheckCallback",
+   "artifacts": []
+  },
+  {
+   "id": "T0997",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment and coupled Euler-gravity rhs code",
+   "artifacts": []
+  },
+  {
+   "id": "T0998",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "generic 2N step routine timestep_gravity_2N!; coefficients are function arguments",
+   "artifacts": []
+  },
+  {
+   "id": "T0999",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0999.1",
+     "form": "low_storage",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "timestep_gravity_carpenter_kennedy_erk54_2N!",
+     "file": "src/semidiscretization/semidiscretization_euler_gravity.jl",
+     "lines": [
+      394,
+      415
+     ],
+     "stages": 5,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/semidiscretization/semidiscretization_euler_gravity.jl",
+       "lines": [
+        396,
+        396
+       ],
+       "text": "    # Coefficients for Carpenter's 5-stage 4th-order low-storage Runge-Kutta method"
+      }
+     ],
+     "remarks": "2N low-storage coefficient vectors a, b, c (SVector literals, lines 397-411) passed to timestep_gravity_2N!; not copied."
+    }
+   ]
+  },
+  {
+   "id": "T1000",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T1000.1",
+     "form": "low_storage",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "timestep_gravity_erk51_3Sstar!",
+     "file": "src/semidiscretization/semidiscretization_euler_gravity.jl",
+     "lines": [
+      471,
+      497
+     ],
+     "stages": 5,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/semidiscretization/semidiscretization_euler_gravity.jl",
+       "lines": [
+        470,
+        470
+       ],
+       "text": "# First-order, 5-stage, 3S*-storage optimized method"
+      },
+      {
+       "file": "src/semidiscretization/semidiscretization_euler_gravity.jl",
+       "lines": [
+        473,
+        475
+       ],
+       "text": "    # New 3Sstar coefficients optimized for polynomials of degree polydeg=3\n    # and examples/parameters_hypdiff_lax_friedrichs.toml\n    # 5 stages, order 1"
+      }
+     ],
+     "remarks": "3S* low-storage coefficient vectors gamma1, gamma2, gamma3, beta, delta, c (SVector literals, lines 476-492) passed to timestep_gravity_3Sstar!; not copied."
+    }
+   ]
+  },
+  {
+   "id": "T1001",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "docstring text in dg.jl",
+   "artifacts": []
+  },
+  {
+   "id": "T1002",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T1002.1",
+     "form": "low_storage",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "CarpenterKennedy2N54",
+     "file": "src/time_integration/methods_2N.jl",
+     "lines": [
+      24,
+      48
+     ],
+     "stages": 5,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/time_integration/methods_2N.jl",
+       "lines": [
+        11,
+        23
+       ],
+       "text": "\"\"\"\n    CarpenterKennedy2N54()\n\nThe following structures and methods provide a minimal implementation of\nthe low-storage explicit Runge-Kutta method of\n\n- Carpenter, Kennedy (1994)\n  Fourth-order 2N-storage Runge-Kutta schemes (Solution 3)\n  URL: https://ntrs.nasa.gov/citations/19940028444\n  File: https://ntrs.nasa.gov/api/citations/19940028444/downloads/19940028444.pdf\n\nusing the same interface as OrdinaryDiffEq.jl.\n\"\"\""
+      }
+     ],
+     "remarks": "2N low-storage coefficient vectors a, b, c (SVector literals, lines 30-44); not copied."
+    }
+   ]
+  },
+  {
+   "id": "T1003",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T1003.1",
+     "form": "low_storage",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "CarpenterKennedy2N43",
+     "file": "src/time_integration/methods_2N.jl",
+     "lines": [
+      63,
+      75
+     ],
+     "stages": 4,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/time_integration/methods_2N.jl",
+       "lines": [
+        50,
+        62
+       ],
+       "text": "\"\"\"\n    CarpenterKennedy2N43()\n\nThe following structures and methods provide a minimal implementation of\nthe low-storage explicit Runge-Kutta method of\n\n- Carpenter, Kennedy (1994)\n  Third-order 2N-storage Runge-Kutta schemes with error control\n  URL: https://ntrs.nasa.gov/citations/19940028444\n  File: https://ntrs.nasa.gov/api/citations/19940028444/downloads/19940028444.pdf\n\nusing the same interface as OrdinaryDiffEq.jl.\n\"\"\""
+      }
+     ],
+     "remarks": "2N low-storage coefficient vectors a, b, c (SVector literals, lines 69-71); not copied. Region also overlaps CarpenterKennedy2N54 (recorded as T1002.1)."
+    }
+   ]
+  },
+  {
+   "id": "T1004",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "2N step! loop; coefficients read from alg struct",
+   "artifacts": []
+  },
+  {
+   "id": "T1005",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T1005.1",
+     "form": "low_storage",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "HypDiffN3Erk3Sstar52",
+     "file": "src/time_integration/methods_3Sstar.jl",
+     "lines": [
+      17,
+      47
+     ],
+     "stages": 5,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/time_integration/methods_3Sstar.jl",
+       "lines": [
+        11,
+        16
+       ],
+       "text": "\"\"\"\n    HypDiffN3Erk3Sstar52()\n\nFive stage, second-order accurate explicit Runge-Kutta scheme with stability region optimized for\nthe hyperbolic diffusion equation with LLF flux and polynomials of degree polydeg=3.\n\"\"\""
+      }
+     ],
+     "remarks": "3S* low-storage coefficient vectors gamma1, gamma2, gamma3, beta, delta, c (SVector literals, lines 26-43); not copied."
+    }
+   ]
+  },
+  {
+   "id": "T1006",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "3S* step! loop; coefficients read from alg struct",
+   "artifacts": []
+  },
+  {
+   "id": "T1007",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T1007.1",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "SimpleSSPRK33",
+     "file": "src/time_integration/methods_SSP.jl",
+     "lines": [
+      23,
+      52
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/time_integration/methods_SSP.jl",
+       "lines": [
+        12,
+        22
+       ],
+       "text": "\"\"\"\n    SimpleSSPRK33(; stage_callbacks=())\n\nThe third-order SSP Runge-Kutta method of Shu and Osher.\n\n## References\n\n- Shu, Osher (1988)\n  \"Efficient Implementation of Essentially Non-oscillatory Shock-Capturing Schemes\" (Eq. 2.18)\n  [DOI: 10.1016/0021-9991(88)90177-5](https://doi.org/10.1016/0021-9991(88)90177-5)\n\"\"\""
+      },
+      {
+       "file": "src/time_integration/methods_SSP.jl",
+       "lines": [
+        31,
+        35
+       ],
+       "text": "        # Mathematically speaking, it is not necessary for the algorithm to split the factors\n        # into numerator and denominator. Otherwise, however, rounding errors of the order of\n        # the machine accuracy will occur, which will add up over time and thus endanger the\n        # conservation of the simulation.\n        # See also https://github.com/trixi-framework/Trixi.jl/pull/1640."
+      },
+      {
+       "file": "src/time_integration/methods_SSP.jl",
+       "lines": [
+        36,
+        37
+       ],
+       "text": "        numerator_a = SVector(0.0, 3.0, 1.0) # a = numerator_a / denominator\n        numerator_b = SVector(1.0, 1.0, 2.0) # b = numerator_b / denominator"
+      },
+      {
+       "file": "src/time_integration/methods_SSP.jl",
+       "lines": [
+        41,
+        47
+       ],
+       "text": "        # Butcher tableau\n        #   c |       A\n        #   0 |\n        #   1 |   1\n        # 1/2 | 1/4  1/4\n        # --------------------\n        #   b | 1/6  1/6  2/3"
+      }
+     ],
+     "remarks": "Code layout: per-stage vectors numerator_a, numerator_b, denominator, c (SVector literals, lines 36-39); step! (lines 191-214) forms u = (numerator_a[stage]*u_tmp + numerator_b[stage]*(u + dt*du))/denominator[stage]; each weight is a ratio of two literals stored in separate vectors, not a single literal entry; not copied."
+    },
+    {
+     "artifact_id": "T1007.2",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": true,
+     "name_in_code": null,
+     "file": "src/time_integration/methods_SSP.jl",
+     "lines": [
+      41,
+      47
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "c[1]",
+       "text": "0",
+       "file": "src/time_integration/methods_SSP.jl",
+       "line": 43,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[2]",
+       "text": "1",
+       "file": "src/time_integration/methods_SSP.jl",
+       "line": 44,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1",
+       "file": "src/time_integration/methods_SSP.jl",
+       "line": 44,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[3]",
+       "text": "1/2",
+       "file": "src/time_integration/methods_SSP.jl",
+       "line": 45,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][1]",
+       "text": "1/4",
+       "file": "src/time_integration/methods_SSP.jl",
+       "line": 45,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "1/4",
+       "file": "src/time_integration/methods_SSP.jl",
+       "line": 45,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[1]",
+       "text": "1/6",
+       "file": "src/time_integration/methods_SSP.jl",
+       "line": 47,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[2]",
+       "text": "1/6",
+       "file": "src/time_integration/methods_SSP.jl",
+       "line": 47,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[3]",
+       "text": "2/3",
+       "file": "src/time_integration/methods_SSP.jl",
+       "line": 47,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": "A row 1 (line 43) blank; upper triangle (A[i][j], j>=i) not written",
+     "attached_text": [
+      {
+       "file": "src/time_integration/methods_SSP.jl",
+       "lines": [
+        12,
+        22
+       ],
+       "text": "\"\"\"\n    SimpleSSPRK33(; stage_callbacks=())\n\nThe third-order SSP Runge-Kutta method of Shu and Osher.\n\n## References\n\n- Shu, Osher (1988)\n  \"Efficient Implementation of Essentially Non-oscillatory Shock-Capturing Schemes\" (Eq. 2.18)\n  [DOI: 10.1016/0021-9991(88)90177-5](https://doi.org/10.1016/0021-9991(88)90177-5)\n\"\"\""
+      },
+      {
+       "file": "src/time_integration/methods_SSP.jl",
+       "lines": [
+        31,
+        35
+       ],
+       "text": "        # Mathematically speaking, it is not necessary for the algorithm to split the factors\n        # into numerator and denominator. Otherwise, however, rounding errors of the order of\n        # the machine accuracy will occur, which will add up over time and thus endanger the\n        # conservation of the simulation.\n        # See also https://github.com/trixi-framework/Trixi.jl/pull/1640."
+      },
+      {
+       "file": "src/time_integration/methods_SSP.jl",
+       "lines": [
+        36,
+        39
+       ],
+       "text": "        numerator_a = SVector(0.0, 3.0, 1.0) # a = numerator_a / denominator\n        numerator_b = SVector(1.0, 1.0, 2.0) # b = numerator_b / denominator\n        denominator = SVector(1.0, 4.0, 3.0)\n        c = SVector(0.0, 1.0, 1 / 2)"
+      },
+      {
+       "file": "src/time_integration/methods_SSP.jl",
+       "lines": [
+        41,
+        47
+       ],
+       "text": "        # Butcher tableau\n        #   c |       A\n        #   0 |\n        #   1 |   1\n        # 1/2 | 1/4  1/4\n        # --------------------\n        #   b | 1/6  1/6  2/3"
+      }
+     ],
+     "remarks": "Butcher tableau written in a comment block inside the SimpleSSPRK33 constructor (lines 41-47): column c left of '|', A rows to the right, b in the last row."
+    }
+   ]
+  },
+  {
+   "id": "T1008",
+   "outcome": "passover",
+   "reason": "generated or computed: the coefficients are computed at run time and no literal holds them",
+   "note": "PERK2 c and A computed by functions",
+   "artifacts": []
+  },
+  {
+   "id": "T1009",
+   "outcome": "passover",
+   "reason": "generated or computed: the coefficients are computed at run time and no literal holds them",
+   "note": "PERK2 A read from file / computed",
+   "artifacts": []
+  },
+  {
+   "id": "T1010",
+   "outcome": "passover",
+   "reason": "generated or computed: the coefficients are computed at run time and no literal holds them",
+   "note": "PERK2 docstring and constructors; A computed",
+   "artifacts": []
+  },
+  {
+   "id": "T1011",
+   "outcome": "passover",
+   "reason": "generated or computed: the coefficients are computed at run time and no literal holds them",
+   "note": "PERK2 step code; weights from alg.b1, alg.bS, A computed",
+   "artifacts": []
+  },
+  {
+   "id": "T1012",
+   "outcome": "passover",
+   "reason": "generated or computed: the coefficients are computed at run time and no literal holds them",
+   "note": "PERK3 c and A computed/solved at run time",
+   "artifacts": []
+  },
+  {
+   "id": "T1013",
+   "outcome": "passover",
+   "reason": "generated or computed: the coefficients are computed at run time and no literal holds them",
+   "note": "PERK3 docstring and constructors; A computed",
+   "artifacts": []
+  },
+  {
+   "id": "T1014",
+   "outcome": "passover",
+   "reason": "generated or computed: the coefficients are computed at run time and no literal holds them",
+   "note": "PERK3 step code; A computed at run time, final weights in step code at lines 276-278",
+   "artifacts": []
+  },
+  {
+   "id": "T1015",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T1015.1",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "PERK4_a_matrix_constant",
+     "file": "src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl",
+     "lines": [
+      8,
+      24
+     ],
+     "stages": null,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl",
+       "lines": [
+        20,
+        20
+       ],
+       "text": "# Constant/non-optimized part of the Butcher matrix"
+      }
+     ],
+     "remarks": "PERK4 family: c set by PERK4_compute_c_coeffs (lines 8-18, partly literal, partly sqrt/parameter cS3) and a constant 2x3 block of A in PERK4_a_matrix_constant (lines 21-24, literals and cS3); remaining A entries computed at run time; final weights appear only in step code (line 275). Not a literal (A, b) table; not copied."
+    }
+   ]
+  },
+  {
+   "id": "T1016",
+   "outcome": "passover",
+   "reason": "generated or computed: the coefficients are computed at run time and no literal holds them",
+   "note": "PERK4 tableau construction from file or optimisation",
+   "artifacts": []
+  },
+  {
+   "id": "T1017",
+   "outcome": "passover",
+   "reason": "generated or computed: the coefficients are computed at run time and no literal holds them",
+   "note": "PERK4 docstring and constructors; A computed",
+   "artifacts": []
+  },
+  {
+   "id": "T1018",
+   "outcome": "passover",
+   "reason": "generated or computed: the coefficients are computed at run time and no literal holds them",
+   "note": "PERK4 step code; A computed at run time",
+   "artifacts": []
+  },
+  {
+   "id": "T1019",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment / includes in paired_explicit_runge_kutta.jl",
+   "artifacts": []
+  },
+  {
+   "id": "T1020",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "function stub solve_a_butcher_coeffs_unknown! and comments",
+   "artifacts": []
+  },
+  {
+   "id": "T1021",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "docstring of relaxation solver",
+   "artifacts": []
+  },
+  {
+   "id": "T1022",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "docstring of relaxation solver",
+   "artifacts": []
+  },
+  {
+   "id": "T1023",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T1023.1",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "Ralston3",
+     "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+     "lines": [
+      71,
+      80
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "b[1]",
+       "text": "2 / 9",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 76,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[2]",
+       "text": "1 / 3",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 76,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[3]",
+       "text": "4 / 9",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 76,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[1]",
+       "text": "0.0",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 77,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[2]",
+       "text": "0.5",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 77,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[3]",
+       "text": "0.75",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 77,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "0.5",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 77,
+       "via_name": {
+        "name": "alg.c[stage]",
+        "line": 230
+       },
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "0.75",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 77,
+       "via_name": {
+        "name": "alg.c[stage]",
+        "line": 230
+       },
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": "all A entries except the sub-diagonal A[i][i-1] (zero by the SubDiagonalAlgorithm layout); A row 1",
+     "attached_text": [
+      {
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "lines": [
+        59,
+        70
+       ],
+       "text": "\"\"\"\n    Ralston3()\n\nRelaxation version of Ralston's third-order Runge-Kutta method, implemented as a [`SubDiagonalAlgorithm`](@ref).\nThe weight vector is given by ``\\\\boldsymbol b = [2/9, 1/3, 4/9]`` and the\nabscissae/timesteps by ``\\\\boldsymbol c = [0.0, 0.5, 0.75]``.\n\nThis method has minimum local error bound among the ``S=p=3`` methods.\n- Ralston (1962)\n  Runge-Kutta Methods with Minimum Error Bounds\n  [DOI: 10.1090/S0025-5718-1962-0150954-0](https://doi.org/10.1090/S0025-5718-1962-0150954-0)\n\"\"\""
+      },
+      {
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "lines": [
+        8,
+        31
+       ],
+       "text": "@doc raw\"\"\"\n    SubDiagonalAlgorithm\n\nAbstract type for sub-diagonal Runge-Kutta methods, i.e.,\nmethods with a Butcher tableau of the form\n```math\n\\begin{array}\n    {c|c|c c c c c}\n    i & \\boldsymbol c & & & A & & \\\\\n    \\hline\n    1 & 0 & & & & &\\\\\n    2 & c_2 & c_2 & & & &  \\\\\n    3 & c_3 & 0 & c_3 & & &  \\\\\n    4 & c_4 & 0 & 0 & c_4 & \\\\\n    \\vdots & & \\vdots & \\vdots & \\ddots & \\ddots &  \\\\\n    S & c_S & 0 & & \\dots & 0 & c_S \\\\\n    \\hline\n    & & b_1 & b_2 & \\dots & & b_S\n\\end{array}\n```\n\nCurrently implemented are the third-order, three-stage method by Ralston [`Ralston3`](@ref)\nand the canonical fourth-order, four-stage method by Kutta [`RK44`](@ref).\n\"\"\""
+      }
+     ],
+     "remarks": "Sub-diagonal layout (SubDiagonalAlgorithm, documented lines 8-31): only b and c are stored; the step code (line 230, u_tmp = u + c[stage]*dt*du) uses c[i] as the single nonzero A entry of row i, so A[i][i-1] is recorded with the same literal text as c[i] (position translation only)."
+    },
+    {
+     "artifact_id": "T1023.2",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": true,
+     "name_in_code": "Ralston3",
+     "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+     "lines": [
+      63,
+      64
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "b[1]",
+       "text": "2/9",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 63,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[2]",
+       "text": "1/3",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 63,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[3]",
+       "text": "4/9",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 63,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[1]",
+       "text": "0.0",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 64,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[2]",
+       "text": "0.5",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 64,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[3]",
+       "text": "0.75",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 64,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "0.5",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 64,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "0.75",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 64,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": "all A entries except the sub-diagonal A[i][i-1] (zero by the SubDiagonalAlgorithm layout); A row 1",
+     "attached_text": [
+      {
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "lines": [
+        59,
+        70
+       ],
+       "text": "\"\"\"\n    Ralston3()\n\nRelaxation version of Ralston's third-order Runge-Kutta method, implemented as a [`SubDiagonalAlgorithm`](@ref).\nThe weight vector is given by ``\\\\boldsymbol b = [2/9, 1/3, 4/9]`` and the\nabscissae/timesteps by ``\\\\boldsymbol c = [0.0, 0.5, 0.75]``.\n\nThis method has minimum local error bound among the ``S=p=3`` methods.\n- Ralston (1962)\n  Runge-Kutta Methods with Minimum Error Bounds\n  [DOI: 10.1090/S0025-5718-1962-0150954-0](https://doi.org/10.1090/S0025-5718-1962-0150954-0)\n\"\"\""
+      },
+      {
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "lines": [
+        8,
+        31
+       ],
+       "text": "@doc raw\"\"\"\n    SubDiagonalAlgorithm\n\nAbstract type for sub-diagonal Runge-Kutta methods, i.e.,\nmethods with a Butcher tableau of the form\n```math\n\\begin{array}\n    {c|c|c c c c c}\n    i & \\boldsymbol c & & & A & & \\\\\n    \\hline\n    1 & 0 & & & & &\\\\\n    2 & c_2 & c_2 & & & &  \\\\\n    3 & c_3 & 0 & c_3 & & &  \\\\\n    4 & c_4 & 0 & 0 & c_4 & \\\\\n    \\vdots & & \\vdots & \\vdots & \\ddots & \\ddots &  \\\\\n    S & c_S & 0 & & \\dots & 0 & c_S \\\\\n    \\hline\n    & & b_1 & b_2 & \\dots & & b_S\n\\end{array}\n```\n\nCurrently implemented are the third-order, three-stage method by Ralston [`Ralston3`](@ref)\nand the canonical fourth-order, four-stage method by Kutta [`RK44`](@ref).\n\"\"\""
+      }
+     ],
+     "remarks": "Docstring of Ralston3 (lines 59-70) states b and c; A follows from the referenced SubDiagonalAlgorithm layout, A[i][i-1] recorded with the literal text of c[i] (position translation only)."
+    },
+    {
+     "artifact_id": "T1023.3",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "RK44",
+     "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+     "lines": [
+      104,
+      113
+     ],
+     "stages": 4,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "b[1]",
+       "text": "1 / 6",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 109,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[2]",
+       "text": "1 / 3",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 109,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[3]",
+       "text": "1 / 3",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 109,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[4]",
+       "text": "1 / 6",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 109,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[1]",
+       "text": "0.0",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 110,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[2]",
+       "text": "0.5",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 110,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[3]",
+       "text": "0.5",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 110,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[4]",
+       "text": "1.0",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 110,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "0.5",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 110,
+       "via_name": {
+        "name": "alg.c[stage]",
+        "line": 230
+       },
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "0.5",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 110,
+       "via_name": {
+        "name": "alg.c[stage]",
+        "line": 230
+       },
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[4][3]",
+       "text": "1.0",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 110,
+       "via_name": {
+        "name": "alg.c[stage]",
+        "line": 230
+       },
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": "all A entries except the sub-diagonal A[i][i-1] (zero by the SubDiagonalAlgorithm layout); A row 1",
+     "attached_text": [
+      {
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "lines": [
+        97,
+        103
+       ],
+       "text": "\"\"\"\n    RK44()\n\nThe canonical fourth-order Runge-Kutta method, implemented as a [`SubDiagonalAlgorithm`](@ref).\nThe weight vector is given by ``\\\\boldsymbol b = [1/6, 1/3, 1/3, 1/6]`` and the\nabscissae/timesteps by ``\\\\boldsymbol c = [0.0, 0.5, 0.5, 1.0]``.\n\"\"\""
+      },
+      {
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "lines": [
+        8,
+        31
+       ],
+       "text": "@doc raw\"\"\"\n    SubDiagonalAlgorithm\n\nAbstract type for sub-diagonal Runge-Kutta methods, i.e.,\nmethods with a Butcher tableau of the form\n```math\n\\begin{array}\n    {c|c|c c c c c}\n    i & \\boldsymbol c & & & A & & \\\\\n    \\hline\n    1 & 0 & & & & &\\\\\n    2 & c_2 & c_2 & & & &  \\\\\n    3 & c_3 & 0 & c_3 & & &  \\\\\n    4 & c_4 & 0 & 0 & c_4 & \\\\\n    \\vdots & & \\vdots & \\vdots & \\ddots & \\ddots &  \\\\\n    S & c_S & 0 & & \\dots & 0 & c_S \\\\\n    \\hline\n    & & b_1 & b_2 & \\dots & & b_S\n\\end{array}\n```\n\nCurrently implemented are the third-order, three-stage method by Ralston [`Ralston3`](@ref)\nand the canonical fourth-order, four-stage method by Kutta [`RK44`](@ref).\n\"\"\""
+      }
+     ],
+     "remarks": "Sub-diagonal layout (SubDiagonalAlgorithm, documented lines 8-31): only b and c are stored; the step code (line 230, u_tmp = u + c[stage]*dt*du) uses c[i] as the single nonzero A entry of row i, so A[i][i-1] is recorded with the same literal text as c[i] (position translation only)."
+    },
+    {
+     "artifact_id": "T1023.4",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": true,
+     "name_in_code": "RK44",
+     "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+     "lines": [
+      101,
+      102
+     ],
+     "stages": 4,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "b[1]",
+       "text": "1/6",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 101,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[2]",
+       "text": "1/3",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 101,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[3]",
+       "text": "1/3",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 101,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[4]",
+       "text": "1/6",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 101,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[1]",
+       "text": "0.0",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 102,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[2]",
+       "text": "0.5",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 102,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[3]",
+       "text": "0.5",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 102,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[4]",
+       "text": "1.0",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 102,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "0.5",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 102,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "0.5",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 102,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[4][3]",
+       "text": "1.0",
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "line": 102,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": "all A entries except the sub-diagonal A[i][i-1] (zero by the SubDiagonalAlgorithm layout); A row 1",
+     "attached_text": [
+      {
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "lines": [
+        97,
+        103
+       ],
+       "text": "\"\"\"\n    RK44()\n\nThe canonical fourth-order Runge-Kutta method, implemented as a [`SubDiagonalAlgorithm`](@ref).\nThe weight vector is given by ``\\\\boldsymbol b = [1/6, 1/3, 1/3, 1/6]`` and the\nabscissae/timesteps by ``\\\\boldsymbol c = [0.0, 0.5, 0.5, 1.0]``.\n\"\"\""
+      },
+      {
+       "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+       "lines": [
+        8,
+        31
+       ],
+       "text": "@doc raw\"\"\"\n    SubDiagonalAlgorithm\n\nAbstract type for sub-diagonal Runge-Kutta methods, i.e.,\nmethods with a Butcher tableau of the form\n```math\n\\begin{array}\n    {c|c|c c c c c}\n    i & \\boldsymbol c & & & A & & \\\\\n    \\hline\n    1 & 0 & & & & &\\\\\n    2 & c_2 & c_2 & & & &  \\\\\n    3 & c_3 & 0 & c_3 & & &  \\\\\n    4 & c_4 & 0 & 0 & c_4 & \\\\\n    \\vdots & & \\vdots & \\vdots & \\ddots & \\ddots &  \\\\\n    S & c_S & 0 & & \\dots & 0 & c_S \\\\\n    \\hline\n    & & b_1 & b_2 & \\dots & & b_S\n\\end{array}\n```\n\nCurrently implemented are the third-order, three-stage method by Ralston [`Ralston3`](@ref)\nand the canonical fourth-order, four-stage method by Kutta [`RK44`](@ref).\n\"\"\""
+      }
+     ],
+     "remarks": "Docstring of RK44 (lines 97-103) states b and c; A follows from the referenced SubDiagonalAlgorithm layout, A[i][i-1] recorded with the literal text of c[i] (position translation only)."
+    }
+   ]
+  },
+  {
+   "id": "T1024",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T1024.1",
+     "form": "low_storage",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "CKL43",
+     "file": "src/time_integration/relaxation_methods/methods_vanderHouwen.jl",
+     "lines": [
+      73,
+      94
+     ],
+     "stages": 4,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/time_integration/relaxation_methods/methods_vanderHouwen.jl",
+       "lines": [
+        61,
+        72
+       ],
+       "text": "\"\"\"\n    CKL43()\n\nCarpenter-Kennedy-Lewis 4-stage, 3rd-order low-storage Runge-Kutta method,\noptimized for the compressible Navier-Stokes equations.\nImplemented as a [`vanderHouwenAlgorithm`](@ref).\nFor the exact coefficients consult the original paper:\n\n- Kennedy, Carpenter, Lewis (2000)\n  Low-storage, explicit Runge-Kutta schemes for the compressible Navier-Stokes equations\n  [DOI: 10.1016/S0168-9274(99)00141-5](https://doi.org/10.1016/S0168-9274(99)00141-5)\n\"\"\""
+      },
+      {
+       "file": "src/time_integration/relaxation_methods/methods_vanderHouwen.jl",
+       "lines": [
+        8,
+        32
+       ],
+       "text": "@doc raw\"\"\"\n    vanderHouwenAlgorithm\n\nAbstract type for sub-diagonal Runge-Kutta methods, i.e.,\nmethods with a Butcher tableau of the form\n```math\n\\begin{array}\n    {c|c|c c c c c c}\n    i & \\boldsymbol c & & & A & & & \\\\\n    \\hline\n    1 & 0 & & & & & & \\\\\n    2 & c_2 & a_{21} & & & & & \\\\\n    3 & c_3 & b_1 & a_{32} & & & & \\\\\n    4 & c_4 & b_1 & b_2 & a_{43} & & & \\\\\n    \\vdots & \\vdots & \\vdots & \\vdots & \\ddots & \\ddots & & \\\\\n    S & c_S & b_1 & b_2 & \\dots & b_{S-2} & a_{S, S-1} & \\\\\n    \\hline\n    & & b_1 & b_2 & \\dots & b_{S-2} & b_{S-1} & b_S\n\\end{array}\n```\n\nCurrently implemented methods are the Carpenter-Kennedy-Lewis 4-stage, 3rd-order method [`CKL43`](@ref)\nand the Carpenter-Kennedy-Lewis 5-stage, 4th-order method [`CKL54`](@ref) which are optimized for the\ncompressible Navier-Stokes equations.\n\"\"\""
+      }
+     ],
+     "remarks": "van der Houwen (2R) layout: sub-diagonal a and weights b as SVector literals (lines 79-87), c computed from a and b (lines 88-91); not copied."
+    },
+    {
+     "artifact_id": "T1024.2",
+     "form": "low_storage",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "CKL54",
+     "file": "src/time_integration/relaxation_methods/methods_vanderHouwen.jl",
+     "lines": [
+      123,
+      147
+     ],
+     "stages": 5,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/time_integration/relaxation_methods/methods_vanderHouwen.jl",
+       "lines": [
+        111,
+        122
+       ],
+       "text": "\"\"\"\n    CKL54()\n\nCarpenter-Kennedy-Lewis 5-stage, 4th-order low-storage Runge-Kutta method,\noptimized for the compressible Navier-Stokes equations.\nImplemented as a [`vanderHouwenAlgorithm`](@ref).\nFor the exact coefficients consult the original paper:\n\n- Kennedy, Carpenter, Lewis (2000)\n  Low-storage, explicit Runge-Kutta schemes for the compressible Navier-Stokes equations\n  [DOI: 10.1016/S0168-9274(99)00141-5](https://doi.org/10.1016/S0168-9274(99)00141-5)\n\"\"\""
+      },
+      {
+       "file": "src/time_integration/relaxation_methods/methods_vanderHouwen.jl",
+       "lines": [
+        8,
+        32
+       ],
+       "text": "@doc raw\"\"\"\n    vanderHouwenAlgorithm\n\nAbstract type for sub-diagonal Runge-Kutta methods, i.e.,\nmethods with a Butcher tableau of the form\n```math\n\\begin{array}\n    {c|c|c c c c c c}\n    i & \\boldsymbol c & & & A & & & \\\\\n    \\hline\n    1 & 0 & & & & & & \\\\\n    2 & c_2 & a_{21} & & & & & \\\\\n    3 & c_3 & b_1 & a_{32} & & & & \\\\\n    4 & c_4 & b_1 & b_2 & a_{43} & & & \\\\\n    \\vdots & \\vdots & \\vdots & \\vdots & \\ddots & \\ddots & & \\\\\n    S & c_S & b_1 & b_2 & \\dots & b_{S-2} & a_{S, S-1} & \\\\\n    \\hline\n    & & b_1 & b_2 & \\dots & b_{S-2} & b_{S-1} & b_S\n\\end{array}\n```\n\nCurrently implemented methods are the Carpenter-Kennedy-Lewis 4-stage, 3rd-order method [`CKL43`](@ref)\nand the Carpenter-Kennedy-Lewis 5-stage, 4th-order method [`CKL54`](@ref) which are optimized for the\ncompressible Navier-Stokes equations.\n\"\"\""
+      }
+     ],
+     "remarks": "van der Houwen (2R) layout: sub-diagonal a and weights b as SVector literals (lines 129-139), c computed from a and b (lines 140-144); not copied."
+    }
+   ]
+  },
+  {
+   "id": "T1025",
+   "outcome": "passover",
+   "reason": "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+   "note": "CKL54 recorded as T1024.2",
+   "artifacts": []
+  },
+  {
+   "id": "T1026",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "include statement",
+   "artifacts": []
+  },
+  {
+   "id": "T1027",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test file: algorithm names, elixir names (shu_osher), imports or comments",
+   "artifacts": []
+  },
+  {
+   "id": "T1028",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test file: algorithm names, elixir names (shu_osher), imports or comments",
+   "artifacts": []
+  },
+  {
+   "id": "T1029",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test file: algorithm names, elixir names (shu_osher), imports or comments",
+   "artifacts": []
+  },
+  {
+   "id": "T1030",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test file: algorithm names, elixir names (shu_osher), imports or comments",
+   "artifacts": []
+  },
+  {
+   "id": "T1031",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test file: algorithm names, elixir names (shu_osher), imports or comments",
+   "artifacts": []
+  },
+  {
+   "id": "T1032",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test file: algorithm names, elixir names (shu_osher), imports or comments",
+   "artifacts": []
+  },
+  {
+   "id": "T1033",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test file: algorithm names, elixir names (shu_osher), imports or comments",
+   "artifacts": []
+  },
+  {
+   "id": "T1034",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test file: algorithm names, elixir names (shu_osher), imports or comments",
+   "artifacts": []
+  },
+  {
+   "id": "T1035",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test file: algorithm names, elixir names (shu_osher), imports or comments",
+   "artifacts": []
+  },
+  {
+   "id": "T1036",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test file: algorithm names, elixir names (shu_osher), imports or comments",
+   "artifacts": []
+  },
+  {
+   "id": "T1037",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test file: algorithm names, elixir names (shu_osher), imports or comments",
+   "artifacts": []
+  },
+  {
+   "id": "T1038",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test file: algorithm names, elixir names (shu_osher), imports or comments",
+   "artifacts": []
+  },
+  {
+   "id": "T1039",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test file: algorithm names, elixir names (shu_osher), imports or comments",
+   "artifacts": []
+  },
+  {
+   "id": "T1040",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test file: algorithm names, elixir names (shu_osher), imports or comments",
+   "artifacts": []
+  },
+  {
+   "id": "T1041",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test file: algorithm names, elixir names (shu_osher), imports or comments",
+   "artifacts": []
+  },
+  {
+   "id": "T1042",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test file: algorithm names, elixir names (shu_osher), imports or comments",
+   "artifacts": []
+  },
+  {
+   "id": "T1043",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test file: algorithm names, elixir names (shu_osher), imports or comments",
+   "artifacts": []
+  },
+  {
+   "id": "T1044",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test file: algorithm names, elixir names (shu_osher), imports or comments",
+   "artifacts": []
+  },
+  {
+   "id": "T1045",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test file: algorithm names, elixir names (shu_osher), imports or comments",
+   "artifacts": []
+  },
+  {
+   "id": "T1046",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test file: algorithm names, elixir names (shu_osher), imports or comments",
+   "artifacts": []
+  },
+  {
+   "id": "T1047",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test file: algorithm names, elixir names (shu_osher), imports or comments",
+   "artifacts": []
+  },
+  {
+   "id": "T1048",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T1048.1",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": null,
+     "file": "test/test_unit.jl",
+     "lines": [
+      4321,
+      4329
+     ],
+     "stages": 6,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "test/test_unit.jl",
+       "lines": [
+        4321,
+        4321
+       ],
+       "text": "    # Deterministic parts of the Butcher tableau (default `bS = 1` and `cS = 0.5`)"
+      }
+     ],
+     "remarks": "Test reference values: transposed PERK a_matrix (two columns per remaining stage) given as a literal matrix in an isapprox check; b not given as literal data; not copied. Also c checked against range(...) and b1/bS against literals (lines 4322-4324)."
+    },
+    {
+     "artifact_id": "T1048.2",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": null,
+     "file": "test/test_unit.jl",
+     "lines": [
+      4342,
+      4359
+     ],
+     "stages": 12,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "test/test_unit.jl",
+       "lines": [
+        4338,
+        4341
+       ],
+       "text": "    # The coefficients are computed by a bisection combined with an optimization of the\n    # stability polynomial. Thus, the results depend on round-off, e.g., on the CPU\n    # architecture. Thus, we use tolerances of 1e-7 for these quantities. We also check\n    # properties of the Butcher tableau that hold up to machine precision by construction."
+      }
+     ],
+     "remarks": "Test reference values: transposed PERK a_matrix (two columns per remaining stage) given as a literal matrix in an isapprox check; b not given as literal data; not copied."
+    },
+    {
+     "artifact_id": "T1048.3",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": null,
+     "file": "test/test_unit.jl",
+     "lines": [
+      4369,
+      4378
+     ],
+     "stages": 8,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "test/test_unit.jl",
+       "lines": [
+        4369,
+        4369
+       ],
+       "text": "    # Deterministic parts of the Butcher tableau (default `cS2 = 1`)"
+      }
+     ],
+     "remarks": "Test reference values: transposed PERK a_matrix (two columns per remaining stage) given as a literal matrix in an isapprox check; b not given as literal data; not copied. c_expected literal vector at line 4370."
+    },
+    {
+     "artifact_id": "T1048.4",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": null,
+     "file": "test/test_unit.jl",
+     "lines": [
+      4389,
+      4402
+     ],
+     "stages": 8,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "test/test_unit.jl",
+       "lines": [
+        4387,
+        4388
+       ],
+       "text": "    # The coefficients depend on round-off, see the comment in the test of the\n    # second-order method above. We also check the third-order condition."
+      }
+     ],
+     "remarks": "Test reference values: transposed PERK a_matrix (two columns per remaining stage) given as a literal matrix in an isapprox check; b not given as literal data; not copied."
+    }
+   ]
+  },
+  {
+   "id": "T1049",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T1049.1",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": null,
+     "file": "test/test_unit.jl",
+     "lines": [
+      4416,
+      4434
+     ],
+     "stages": 8,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "test/test_unit.jl",
+       "lines": [
+        4414,
+        4415
+       ],
+       "text": "    # Deterministic parts of the Butcher tableau (default `cS3 = 1`). The columns of\n    # `a_matrix_constant` must sum to the last three entries of `c`."
+      },
+      {
+       "file": "test/test_unit.jl",
+       "lines": [
+        4425,
+        4426
+       ],
+       "text": "    # The coefficients depend on round-off, see the comment in the test of the\n    # second-order method above."
+      }
+     ],
+     "remarks": "Test reference values: c vector (line 4417, literals and sqrt), a_matrix_constant 2x3 literal block (lines 4420-4421) and transposed a_matrix (lines 4432-4434) in isapprox checks; b not given as literal data; not copied. Region also overlaps T1048.4 (lines 4389-4402)."
+    }
+   ]
+  },
+  {
+   "id": "T1050",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test file: algorithm names, elixir names (shu_osher), imports or comments",
+   "artifacts": []
+  },
+  {
+   "id": "T1051",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test file: algorithm names, elixir names (shu_osher), imports or comments",
+   "artifacts": []
+  },
+  {
+   "id": "T1052",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test file: algorithm names, elixir names (shu_osher), imports or comments",
+   "artifacts": []
+  }
+ ],
+ "counts": {
+  "regions": 75,
+  "with_artifacts": 11,
+  "passover_by_reason": {
+   "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 51,
+   "generated or computed: the coefficients are computed at run time and no literal holds them": 12,
+   "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 1
+  },
+  "artifacts": 19,
+  "artifacts_type_T": 5,
+  "step_code": 0,
+  "inactive": 3,
+  "entries": 47,
+  "computed_entries": 0
+ }
+}

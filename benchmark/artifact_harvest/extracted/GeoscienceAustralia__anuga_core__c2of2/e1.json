@@ -1,0 +1,1793 @@
+{
+ "repository": "GeoscienceAustralia/anuga_core",
+ "commit": "2eb1c9b8731cb3a9999128c81de49762d22be3e0",
+ "regions": [
+  {
+   "id": "T0048",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "docstring/imports of _evolve_one_rk2_step_gpu; its step code (lines 7170-7315) begins after this region, recorded as T0049.1",
+   "artifacts": []
+  },
+  {
+   "id": "T0049",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0049.1",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": false,
+     "name_in_code": "_evolve_one_rk2_step_gpu",
+     "file": "anuga/shallow_water/shallow_water_domain.py",
+     "lines": [
+      7170,
+      7315
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[2][0]",
+       "text": "0.5",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7315,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[2][1]",
+       "text": "0.5",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7315,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "0.5",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7315,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "0.5",
+        "1"
+       ]
+      }
+     ],
+     "implicit_zeros": "alpha[1][0], beta[1][0] (bare Euler update, no literal written); beta[2][0] (no dt*L(Q^n) term in the stage-2 combination)",
+     "attached_text": [
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7131,
+        7135
+       ],
+       "text": "        \"\"\"Python-orchestrated GPU implementation of RK2 step.\n\n        This is a fallback for when the C RK2 loop cannot be used (e.g., unsupported\n        boundary types). Prefer _evolve_one_rk2_step_c() for better performance.\n        \"\"\""
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7166,
+        7166
+       ],
+       "text": "        # Supported GPU boundary types"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7169,
+        7169
+       ],
+       "text": "        # Backup for RK2"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7172,
+        7174
+       ],
+       "text": "        # ==========================================\n        # First Euler step\n        # =========================================="
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7179,
+        7179
+       ],
+       "text": "        # Evaluate boundaries"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7229,
+        7229
+       ],
+       "text": "        # Compute fluxes"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7232,
+        7232
+       ],
+       "text": "        # Forcing terms"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7235,
+        7235
+       ],
+       "text": "        # Update timestep"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7238,
+        7238
+       ],
+       "text": "        # Update conserved quantities"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7241,
+        7241
+       ],
+       "text": "        # End of first Euler step"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7244,
+        7244
+       ],
+       "text": "        # Ghost exchange (MPI)"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7248,
+        7250
+       ],
+       "text": "        # =========================================\n        # Second Euler step\n        # ========================================="
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7255,
+        7255
+       ],
+       "text": "        # Evaluate boundaries"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7305,
+        7305
+       ],
+       "text": "        # Compute fluxes (ignore timestep from second step)"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7308,
+        7308
+       ],
+       "text": "        # Forcing terms"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7311,
+        7311
+       ],
+       "text": "        # Update conserved quantities"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7314,
+        7314
+       ],
+       "text": "        # RK2 averaging"
+      }
+     ],
+     "remarks": "Step code: stage 1 is a backup of Q^n followed by a bare Euler update (update call at line 7239), so alpha[1][0] and beta[1][0] carry no written literal (bare dt*L, factor 1 by rule f); not recorded as entries. Stage 2 is a second bare Euler update (line 7312) followed by a saxpy call at line 7315 of the form Q = a*Q_current + b*Q_backup; a (1st weight argument) is mapped to alpha[2][1] and to beta[2][1] (factor a times bare 1), b (2nd weight argument) to alpha[2][0]."
+    }
+   ]
+  },
+  {
+   "id": "T0050",
+   "outcome": "passover",
+   "reason": "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+   "note": "T0049.1",
+   "artifacts": []
+  },
+  {
+   "id": "T0051",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comments in Python-side boundary/ghost handling",
+   "artifacts": []
+  },
+  {
+   "id": "T0052",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "docstring of _evolve_one_rk2_step_c; the step runs in C (evolve_one_rk2_step_gpu), source not in the given files",
+   "artifacts": []
+  },
+  {
+   "id": "T0053",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "call to C RK2 loop and docstring/imports of _evolve_one_rk3_step_gpu; its step code (lines 7733-7791) is after this region, recorded as T0054.1",
+   "artifacts": []
+  },
+  {
+   "id": "T0054",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0054.1",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": false,
+     "name_in_code": "_evolve_one_rk3_step_gpu",
+     "file": "anuga/shallow_water/shallow_water_domain.py",
+     "lines": [
+      7733,
+      7791
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[2][0]",
+       "text": "0.75",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7771,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[2][1]",
+       "text": "0.25",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7771,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "0.25",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7771,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "0.25",
+        "1"
+       ]
+      },
+      {
+       "pos": "alpha[3][0]",
+       "text": "1.0",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7791,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisors": [
+        "3.0"
+       ]
+      },
+      {
+       "pos": "alpha[3][2]",
+       "text": "2.0",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7791,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisors": [
+        "3.0"
+       ]
+      },
+      {
+       "pos": "beta[3][2]",
+       "text": "2.0",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7791,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "2.0",
+        "1"
+       ],
+       "divisors": [
+        "3.0"
+       ]
+      }
+     ],
+     "implicit_zeros": "alpha[1][0], beta[1][0] (bare Euler update, no literal); beta[2][0], beta[3][0], alpha[3][1], beta[3][1] (no such terms in the combinations)",
+     "attached_text": [
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7640,
+        7644
+       ],
+       "text": "        \"\"\"Python-orchestrated GPU implementation of SSP-RK3 step.\n\n        This is a fallback for when the C RK3 loop cannot be used (e.g., unsupported\n        boundary types). Prefer _evolve_one_rk3_step_c() for better performance.\n        \"\"\""
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7732,
+        7732
+       ],
+       "text": "        # Backup Q^n"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7735,
+        7737
+       ],
+       "text": "        # ==========================================\n        # Stage 1: Q^(1) = Q^n + h*L(Q^n)\n        # =========================================="
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7745,
+        7745
+       ],
+       "text": "        # Forcing terms"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7748,
+        7748
+       ],
+       "text": "        # Update timestep"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7758,
+        7760
+       ],
+       "text": "        # ==========================================\n        # Stage 2: Q^(2) = Q^(1) + h*L(Q^(1))\n        # =========================================="
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7770,
+        7770
+       ],
+       "text": "        # Intermediate: Q = 0.25*Q^(2) + 0.75*Q^n"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7778,
+        7780
+       ],
+       "text": "        # ==========================================\n        # Stage 3: Q^(3) = Q^(1)_mid + h*L(Q^(1)_mid)\n        # =========================================="
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7790,
+        7790
+       ],
+       "text": "        # Final: Q^{n+1} = (2*Q^(3) + Q^n) / 3"
+      }
+     ],
+     "remarks": "Step code: stage 1 is a backup of Q^n then a bare Euler update (line 7751): alpha[1][0], beta[1][0] carry no written literal (factor 1 by rule f), not recorded as entries. Stage 2: bare Euler update (line 7768) then saxpy at line 7771, Q = a*Q_current + b*Q_backup: a -> alpha[2][1] and beta[2][1], b -> alpha[2][0]. Stage 3: bare Euler update (line 7788) then 3-argument saxpy at line 7791, Q = (a*Q_current + b*Q_backup)/c: a -> alpha[3][2] and beta[3][2], b -> alpha[3][0], c recorded in 'divisors'."
+    }
+   ]
+  },
+  {
+   "id": "T0055",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0055.1",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": true,
+     "name_in_code": "evolve_one_rk3_step (docstring)",
+     "file": "anuga/shallow_water/shallow_water_domain.py",
+     "lines": [
+      7904,
+      7905
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[2][0]",
+       "text": "3/4",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7904,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[2][1]",
+       "text": "1/4",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7904,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "1/4",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7904,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1/4",
+        "1"
+       ]
+      },
+      {
+       "pos": "alpha[3][0]",
+       "text": "1/3",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7905,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[3][2]",
+       "text": "2/3",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7905,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "beta[3][2]",
+       "text": "2/3",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7905,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "2/3",
+        "1"
+       ]
+      }
+     ],
+     "implicit_zeros": "alpha[1][0], beta[1][0] (inner E(h) of E(h)^2 Q^n, no literal written); beta[2][0], beta[3][0], alpha[3][1], beta[3][1] (no such terms)",
+     "attached_text": [
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7903,
+        7909
+       ],
+       "text": "        \"\"\"One 3rd order RK timestep\n        Q^(1) = 3/4 Q^n + 1/4 E(h)^2 Q^n  (at time t^n + h/2)\n        Q^{n+1} = 1/3 Q^n + 2/3 E(h) Q^(1) (at time t^{n+1})\n\n        Does not assume that centroid values have been extrapolated to\n        vertices and edges\n        \"\"\""
+      }
+     ],
+     "remarks": "Docstring formula in operator notation E(h) (one Euler step). Line 7904: Q^(1) = <w0> Q^n + <w1> E(h)^2 Q^n; E(h)^2 Q^n is read as E(h) applied to stage 1 = E(h)Q^n, so w0 -> alpha[2][0], w1 -> alpha[2][1] and beta[2][1] (bare E(h), factor 1). Line 7905: Q^{n+1} = <w0> Q^n + <w1> E(h) Q^(1): w0 -> alpha[3][0], w1 -> alpha[3][2] and beta[3][2]. Stage 1 (alpha[1][0], beta[1][0]) is the inner E(h), no literal written."
+    }
+   ]
+  },
+  {
+   "id": "T0056",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0056.1",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": false,
+     "name_in_code": "evolve_one_rk3_step",
+     "file": "anuga/shallow_water/shallow_water_domain.py",
+     "lines": [
+      7923,
+      8030
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[2][0]",
+       "text": "0.75",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7993,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[2][1]",
+       "text": "0.25",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7993,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "0.25",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7993,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "0.25",
+        "1"
+       ]
+      },
+      {
+       "pos": "alpha[3][0]",
+       "text": "1.0",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 8030,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisors": [
+        "3.0"
+       ]
+      },
+      {
+       "pos": "alpha[3][2]",
+       "text": "2.0",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 8030,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisors": [
+        "3.0"
+       ]
+      },
+      {
+       "pos": "beta[3][2]",
+       "text": "2.0",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 8030,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "2.0",
+        "1"
+       ],
+       "divisors": [
+        "3.0"
+       ]
+      }
+     ],
+     "implicit_zeros": "alpha[1][0], beta[1][0] (bare Euler update, no literal); beta[2][0], beta[3][0], alpha[3][1], beta[3][1] (no such terms in the combinations)",
+     "attached_text": [
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7903,
+        7909
+       ],
+       "text": "        \"\"\"One 3rd order RK timestep\n        Q^(1) = 3/4 Q^n + 1/4 E(h)^2 Q^n  (at time t^n + h/2)\n        Q^{n+1} = 1/3 Q^n + 2/3 E(h) Q^(1) (at time t^{n+1})\n\n        Does not assume that centroid values have been extrapolated to\n        vertices and edges\n        \"\"\""
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7913,
+        7914
+       ],
+       "text": "        # (possibly time-varying) boundary is present, so it is refreshed every\n        # substep and matches mode-1 (the C RK loop only sets it once per step)."
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7922,
+        7922
+       ],
+       "text": "        # Save initial initial conserved quantities values"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7927,
+        7929
+       ],
+       "text": "        ######\n        # First euler step\n        ######"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7931,
+        7931
+       ],
+       "text": "        # From centroid values calculate edge values"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7934,
+        7934
+       ],
+       "text": "        # Apply boundary conditions"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7937,
+        7938
+       ],
+       "text": "        # Compute fluxes across each element edge\n        # In MPI parallel mode this involves an allreduce to find global minimal timestep"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7941,
+        7941
+       ],
+       "text": "        # Compute forcing terms (friction)"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7944,
+        7944
+       ],
+       "text": "        # Update timestep to fit yieldstep and finaltime"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7947,
+        7947
+       ],
+       "text": "        # Update conserved quantities"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7950,
+        7952
+       ],
+       "text": "        #====================================\n        # End of first euler step\n        #===================================="
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7954,
+        7954
+       ],
+       "text": "        # Update time"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7957,
+        7957
+       ],
+       "text": "        # Update ghosts"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7960,
+        7965
+       ],
+       "text": "        #============================================\n        # Second Euler step using the same timestep\n        # calculated in the first step. Might lead to\n        # stability problems but we have not seen any\n        # example.\n        #============================================"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7967,
+        7967
+       ],
+       "text": "        # Update edge values"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7970,
+        7970
+       ],
+       "text": "        # Update boundary values"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7973,
+        7974
+       ],
+       "text": "        # Compute fluxes across each element edge\n        # In MPI parallel mode this involves an allreduce to find global minimal timestep"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7977,
+        7977
+       ],
+       "text": "        # Compute forcing terms (friction)"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7980,
+        7980
+       ],
+       "text": "        # Update conserved quantities using timestep from first step"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7983,
+        7985
+       ],
+       "text": "        #============================================\n        # End of second euler step\n        #============================================"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7987,
+        7990
+       ],
+       "text": "        #============================================\n        # Combine steps to obtain intermediate\n        # solution at time t^n + 0.5 h\n        #============================================"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7992,
+        7992
+       ],
+       "text": "        # Combine steps"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7995,
+        7995
+       ],
+       "text": "        # Set substep time"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7998,
+        7998
+       ],
+       "text": "        # Update ghosts"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        8001,
+        8003
+       ],
+       "text": "        ######\n        # Third Euler step\n        ######"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        8005,
+        8005
+       ],
+       "text": "        # Update edge values"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        8008,
+        8008
+       ],
+       "text": "        # Update boundary values"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        8011,
+        8012
+       ],
+       "text": "        # Compute fluxes across each element edge\n        # In MPI parallel mode this involves an allreduce to find global minimal timestep"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        8015,
+        8015
+       ],
+       "text": "        # Compute forcing terms (friction)"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        8018,
+        8018
+       ],
+       "text": "        # Update conserved quantities using timestep from first step"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        8021,
+        8024
+       ],
+       "text": "        #=======================================\n        # Combine final and initial values\n        # and cleanup\n        #======================================="
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        8026,
+        8027
+       ],
+       "text": "        # self.saxpy_conserved_quantities(2.0/3.0, 1.0/3.0)\n        # This caused a roundoff error that created negative water heights"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        8029,
+        8029
+       ],
+       "text": "        # So do this instead!"
+      }
+     ],
+     "remarks": "Step code: stage 1 is a backup of Q^n then a bare Euler update (line 7948): alpha[1][0], beta[1][0] carry no written literal (factor 1 by rule f), not recorded as entries. Stage 2: bare Euler update (line 7981) then saxpy at line 7993, Q = a*Q_current + b*Q_backup: a -> alpha[2][1] and beta[2][1], b -> alpha[2][0]. Stage 3: bare Euler update (line 8019) then 3-argument saxpy at line 8030, Q = (a*Q_current + b*Q_backup)/c: a -> alpha[3][2] and beta[3][2], b -> alpha[3][0], c recorded in 'divisors'."
+    },
+    {
+     "artifact_id": "T0056.2",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": true,
+     "name_in_code": "evolve_one_rk3_step (commented-out saxpy)",
+     "file": "anuga/shallow_water/shallow_water_domain.py",
+     "lines": [
+      8026,
+      8026
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[3][2]",
+       "text": "2.0/3.0",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 8026,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "beta[3][2]",
+       "text": "2.0/3.0",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 8026,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "2.0/3.0",
+        "1"
+       ]
+      },
+      {
+       "pos": "alpha[3][0]",
+       "text": "1.0/3.0",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 8026,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": "only the final combination is written in the commented-out line; stages 1 and 2 are not part of it",
+     "attached_text": [
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        8018,
+        8018
+       ],
+       "text": "        # Update conserved quantities using timestep from first step"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        8021,
+        8024
+       ],
+       "text": "        #=======================================\n        # Combine final and initial values\n        # and cleanup\n        #======================================="
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        8026,
+        8027
+       ],
+       "text": "        # self.saxpy_conserved_quantities(2.0/3.0, 1.0/3.0)\n        # This caused a roundoff error that created negative water heights"
+      },
+      {
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "lines": [
+        7903,
+        7909
+       ],
+       "text": "        \"\"\"One 3rd order RK timestep\n        Q^(1) = 3/4 Q^n + 1/4 E(h)^2 Q^n  (at time t^n + h/2)\n        Q^{n+1} = 1/3 Q^n + 2/3 E(h) Q^(1) (at time t^{n+1})\n\n        Does not assume that centroid values have been extrapolated to\n        vertices and edges\n        \"\"\""
+      }
+     ],
+     "remarks": "Commented-out alternative to the active final saxpy at line 8030 of evolve_one_rk3_step (T0056.1). saxpy form Q = a*Q_current + b*Q_backup: a -> alpha[3][2] and beta[3][2] (factor a times bare 1), b -> alpha[3][0]. Stages 1 and 2 are not in this line; in the surrounding active code they are the T0056.1 entries (lines 7948-7993)."
+    }
+   ]
+  },
+  {
+   "id": "T0057",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "warning message string",
+   "artifacts": []
+  },
+  {
+   "id": "T0058",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment about GPU RK2 loop ghost exchange",
+   "artifacts": []
+  },
+  {
+   "id": "T0059",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment on backup arrays in Cython struct setup",
+   "artifacts": []
+  },
+  {
+   "id": "T0060",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "extern C declarations of gpu_evolve_one_rk2_step/rk3_step and saxpy kernels; C bodies not in the given files",
+   "artifacts": []
+  },
+  {
+   "id": "T0061",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment on copying CFL to GPU struct",
+   "artifacts": []
+  },
+  {
+   "id": "T0062",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment on backup arrays",
+   "artifacts": []
+  },
+  {
+   "id": "T0063",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Cython wrappers evolve_one_rk2_step_gpu / evolve_one_rk3_step_gpu calling C functions; docstrings only",
+   "artifacts": []
+  },
+  {
+   "id": "T0064",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "docstrings of compute_fluxes_gpu and backup/saxpy/saxpy3 kernel wrappers (generic a,b,c arguments; docstring example arguments for a single combination, no full step)",
+   "artifacts": []
+  },
+  {
+   "id": "T0065",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "docstrings of backup/saxpy/saxpy3 kernel wrappers with generic arguments",
+   "artifacts": []
+  },
+  {
+   "id": "T0066",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test docstrings (steps run via evolve())",
+   "artifacts": []
+  },
+  {
+   "id": "T0067",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test docstring",
+   "artifacts": []
+  },
+  {
+   "id": "T0068",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test class docstring",
+   "artifacts": []
+  },
+  {
+   "id": "T0069",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test docstring",
+   "artifacts": []
+  },
+  {
+   "id": "T0070",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test docstring",
+   "artifacts": []
+  },
+  {
+   "id": "T0071",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test docstrings and assert messages (steps run via evolve())",
+   "artifacts": []
+  },
+  {
+   "id": "T0072",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "unit test of saxpy3 kernel on a single combination (no RK step) and assert message",
+   "artifacts": []
+  },
+  {
+   "id": "T0073",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test docstrings",
+   "artifacts": []
+  },
+  {
+   "id": "T0074",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test docstring",
+   "artifacts": []
+  },
+  {
+   "id": "T0075",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test docstring",
+   "artifacts": []
+  },
+  {
+   "id": "T0076",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "ADER-2 vs RK2 tests using method-name strings",
+   "artifacts": []
+  },
+  {
+   "id": "T0077",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test using method-name strings",
+   "artifacts": []
+  },
+  {
+   "id": "T0078",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "asserts on timestepping_method strings",
+   "artifacts": []
+  },
+  {
+   "id": "T0079",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "assert on timestepping_method string",
+   "artifacts": []
+  },
+  {
+   "id": "T0080",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "module docstring",
+   "artifacts": []
+  },
+  {
+   "id": "T0081",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test docstrings",
+   "artifacts": []
+  },
+  {
+   "id": "T0082",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment",
+   "artifacts": []
+  },
+  {
+   "id": "T0083",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment",
+   "artifacts": []
+  },
+  {
+   "id": "T0084",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "module comment",
+   "artifacts": []
+  },
+  {
+   "id": "T0085",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test docstring",
+   "artifacts": []
+  },
+  {
+   "id": "T0086",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "module docstring",
+   "artifacts": []
+  },
+  {
+   "id": "T0087",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "docstring and imports",
+   "artifacts": []
+  },
+  {
+   "id": "T0088",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "kernel unit test of a single saxpy combination (no RK step) and print strings; full step code begins at line 352, recorded as T0089.1/T0089.2",
+   "artifacts": []
+  },
+  {
+   "id": "T0089",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0089.1",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": false,
+     "name_in_code": "test_full_rk2_step (OMP path, domain1)",
+     "file": "cdac_script/test_DE_gpu.py",
+     "lines": [
+      352,
+      427
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[2][0]",
+       "text": "0.5",
+       "file": "cdac_script/test_DE_gpu.py",
+       "line": 427,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisors": [
+        "1.0"
+       ]
+      },
+      {
+       "pos": "alpha[2][1]",
+       "text": "0.5",
+       "file": "cdac_script/test_DE_gpu.py",
+       "line": 427,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisors": [
+        "1.0"
+       ]
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "0.5",
+       "file": "cdac_script/test_DE_gpu.py",
+       "line": 427,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "0.5",
+        "1"
+       ],
+       "divisors": [
+        "1.0"
+       ]
+      }
+     ],
+     "implicit_zeros": "alpha[1][0], beta[1][0] (bare Euler update, no literal written); beta[2][0] (no dt*L(Q^n) term in the stage-2 combination)",
+     "attached_text": [
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        243,
+        243
+       ],
+       "text": "        \"\"\"Compare full RK2 step between OMP and GPU implementations.\"\"\""
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        351,
+        351
+       ],
+       "text": "        # === BACKUP ==="
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        356,
+        357
+       ],
+       "text": "        # === FIRST EULER STEP ===\n        # Protect"
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        362,
+        362
+       ],
+       "text": "        # Extrapolate"
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        367,
+        367
+       ],
+       "text": "        # Boundaries"
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        373,
+        373
+       ],
+       "text": "        # Compute fluxes"
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        379,
+        379
+       ],
+       "text": "        # Update conserved quantities"
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        385,
+        385
+       ],
+       "text": "        # Debug: check semi_implicit_update values"
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        395,
+        395
+       ],
+       "text": "        # === SECOND EULER STEP ==="
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        413,
+        413
+       ],
+       "text": "        # Debug: check semi_implicit_update and explicit_update before E2 update"
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        426,
+        426
+       ],
+       "text": "        # === SAXPY ==="
+      }
+     ],
+     "remarks": "Step code: stage 1 is a backup of Q^n followed by a bare Euler update (update call at line 381), so alpha[1][0] and beta[1][0] carry no written literal (bare dt*L, factor 1 by rule f); not recorded as entries. Stage 2 is a second bare Euler update (line 422) followed by a saxpy call at line 427 of the form Q = a*Q_current + b*Q_backup, divided by c (3rd weight argument); a (1st weight argument) is mapped to alpha[2][1] and to beta[2][1] (factor a times bare 1), b (2nd weight argument) to alpha[2][0]. The 3rd weight argument c is a divisor of the whole combination, recorded in 'divisors' of each stage-2 entry. The OMP and GPU step sequences are interleaved line by line in the same test function; this artifact is one of the two."
+    },
+    {
+     "artifact_id": "T0089.2",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": false,
+     "name_in_code": "test_full_rk2_step (GPU path, gpu_dom)",
+     "file": "cdac_script/test_DE_gpu.py",
+     "lines": [
+      353,
+      428
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[2][0]",
+       "text": "0.5",
+       "file": "cdac_script/test_DE_gpu.py",
+       "line": 428,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[2][1]",
+       "text": "0.5",
+       "file": "cdac_script/test_DE_gpu.py",
+       "line": 428,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "0.5",
+       "file": "cdac_script/test_DE_gpu.py",
+       "line": 428,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "0.5",
+        "1"
+       ]
+      }
+     ],
+     "implicit_zeros": "alpha[1][0], beta[1][0] (bare Euler update, no literal written); beta[2][0] (no dt*L(Q^n) term in the stage-2 combination)",
+     "attached_text": [
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        243,
+        243
+       ],
+       "text": "        \"\"\"Compare full RK2 step between OMP and GPU implementations.\"\"\""
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        351,
+        351
+       ],
+       "text": "        # === BACKUP ==="
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        356,
+        357
+       ],
+       "text": "        # === FIRST EULER STEP ===\n        # Protect"
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        362,
+        362
+       ],
+       "text": "        # Extrapolate"
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        367,
+        367
+       ],
+       "text": "        # Boundaries"
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        373,
+        373
+       ],
+       "text": "        # Compute fluxes"
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        379,
+        379
+       ],
+       "text": "        # Update conserved quantities"
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        385,
+        385
+       ],
+       "text": "        # Debug: check semi_implicit_update values"
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        395,
+        395
+       ],
+       "text": "        # === SECOND EULER STEP ==="
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        413,
+        413
+       ],
+       "text": "        # Debug: check semi_implicit_update and explicit_update before E2 update"
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        426,
+        426
+       ],
+       "text": "        # === SAXPY ==="
+      }
+     ],
+     "remarks": "Step code: stage 1 is a backup of Q^n followed by a bare Euler update (update call at line 382), so alpha[1][0] and beta[1][0] carry no written literal (bare dt*L, factor 1 by rule f); not recorded as entries. Stage 2 is a second bare Euler update (line 423) followed by a saxpy call at line 428 of the form Q = a*Q_current + b*Q_backup; a (1st weight argument) is mapped to alpha[2][1] and to beta[2][1] (factor a times bare 1), b (2nd weight argument) to alpha[2][0]. The OMP and GPU step sequences are interleaved line by line in the same test function; this artifact is one of the two."
+    }
+   ]
+  },
+  {
+   "id": "T0090",
+   "outcome": "passover",
+   "reason": "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+   "note": "T0089.1, T0089.2",
+   "artifacts": []
+  },
+  {
+   "id": "T0091",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "docstring/imports of test_transmissive_n_zero_t_rk2_step; its step code begins at line 673, recorded as T0092.1/T0092.2",
+   "artifacts": []
+  },
+  {
+   "id": "T0092",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0092.1",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": false,
+     "name_in_code": "test_transmissive_n_zero_t_rk2_step (OMP path, domain1)",
+     "file": "cdac_script/test_DE_gpu.py",
+     "lines": [
+      673,
+      747
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[2][0]",
+       "text": "0.5",
+       "file": "cdac_script/test_DE_gpu.py",
+       "line": 747,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisors": [
+        "1.0"
+       ]
+      },
+      {
+       "pos": "alpha[2][1]",
+       "text": "0.5",
+       "file": "cdac_script/test_DE_gpu.py",
+       "line": 747,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisors": [
+        "1.0"
+       ]
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "0.5",
+       "file": "cdac_script/test_DE_gpu.py",
+       "line": 747,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "0.5",
+        "1"
+       ],
+       "divisors": [
+        "1.0"
+       ]
+      }
+     ],
+     "implicit_zeros": "alpha[1][0], beta[1][0] (bare Euler update, no literal written); beta[2][0] (no dt*L(Q^n) term in the stage-2 combination)",
+     "attached_text": [
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        581,
+        585
+       ],
+       "text": "        \"\"\"Test single RK2 step with Transmissive_n_zero_t boundary.\n\n        This does a step-by-step comparison like test_full_rk2_step but with\n        the transmissive_n_zero_t boundary type.\n        \"\"\""
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        672,
+        672
+       ],
+       "text": "        # === BACKUP ==="
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        677,
+        677
+       ],
+       "text": "        # === FIRST EULER STEP ==="
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        686,
+        686
+       ],
+       "text": "        # Boundaries - CPU uses update_boundary, GPU uses explicit calls"
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        692,
+        692
+       ],
+       "text": "        # Compare boundary values"
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        701,
+        701
+       ],
+       "text": "        # Compute fluxes"
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        706,
+        706
+       ],
+       "text": "        # Compare explicit_update"
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        715,
+        715
+       ],
+       "text": "        # Update conserved quantities"
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        724,
+        724
+       ],
+       "text": "        # === SECOND EULER STEP ==="
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        746,
+        746
+       ],
+       "text": "        # === SAXPY ==="
+      }
+     ],
+     "remarks": "Step code: stage 1 is a backup of Q^n followed by a bare Euler update (update call at line 717), so alpha[1][0] and beta[1][0] carry no written literal (bare dt*L, factor 1 by rule f); not recorded as entries. Stage 2 is a second bare Euler update (line 742) followed by a saxpy call at line 747 of the form Q = a*Q_current + b*Q_backup, divided by c (3rd weight argument); a (1st weight argument) is mapped to alpha[2][1] and to beta[2][1] (factor a times bare 1), b (2nd weight argument) to alpha[2][0]. The 3rd weight argument c is a divisor of the whole combination, recorded in 'divisors' of each stage-2 entry. The OMP and GPU step sequences are interleaved line by line in the same test function; this artifact is one of the two."
+    },
+    {
+     "artifact_id": "T0092.2",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": false,
+     "name_in_code": "test_transmissive_n_zero_t_rk2_step (GPU path, gpu_dom)",
+     "file": "cdac_script/test_DE_gpu.py",
+     "lines": [
+      674,
+      748
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[2][0]",
+       "text": "0.5",
+       "file": "cdac_script/test_DE_gpu.py",
+       "line": 748,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[2][1]",
+       "text": "0.5",
+       "file": "cdac_script/test_DE_gpu.py",
+       "line": 748,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "0.5",
+       "file": "cdac_script/test_DE_gpu.py",
+       "line": 748,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "0.5",
+        "1"
+       ]
+      }
+     ],
+     "implicit_zeros": "alpha[1][0], beta[1][0] (bare Euler update, no literal written); beta[2][0] (no dt*L(Q^n) term in the stage-2 combination)",
+     "attached_text": [
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        581,
+        585
+       ],
+       "text": "        \"\"\"Test single RK2 step with Transmissive_n_zero_t boundary.\n\n        This does a step-by-step comparison like test_full_rk2_step but with\n        the transmissive_n_zero_t boundary type.\n        \"\"\""
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        672,
+        672
+       ],
+       "text": "        # === BACKUP ==="
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        677,
+        677
+       ],
+       "text": "        # === FIRST EULER STEP ==="
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        686,
+        686
+       ],
+       "text": "        # Boundaries - CPU uses update_boundary, GPU uses explicit calls"
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        692,
+        692
+       ],
+       "text": "        # Compare boundary values"
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        701,
+        701
+       ],
+       "text": "        # Compute fluxes"
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        706,
+        706
+       ],
+       "text": "        # Compare explicit_update"
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        715,
+        715
+       ],
+       "text": "        # Update conserved quantities"
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        724,
+        724
+       ],
+       "text": "        # === SECOND EULER STEP ==="
+      },
+      {
+       "file": "cdac_script/test_DE_gpu.py",
+       "lines": [
+        746,
+        746
+       ],
+       "text": "        # === SAXPY ==="
+      }
+     ],
+     "remarks": "Step code: stage 1 is a backup of Q^n followed by a bare Euler update (update call at line 718), so alpha[1][0] and beta[1][0] carry no written literal (bare dt*L, factor 1 by rule f); not recorded as entries. Stage 2 is a second bare Euler update (line 743) followed by a saxpy call at line 748 of the form Q = a*Q_current + b*Q_backup; a (1st weight argument) is mapped to alpha[2][1] and to beta[2][1] (factor a times bare 1), b (2nd weight argument) to alpha[2][0]. The OMP and GPU step sequences are interleaved line by line in the same test function; this artifact is one of the two."
+    }
+   ]
+  },
+  {
+   "id": "T0093",
+   "outcome": "passover",
+   "reason": "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+   "note": "T0092.1, T0092.2",
+   "artifacts": []
+  }
+ ],
+ "counts": {
+  "regions": 46,
+  "with_artifacts": 6,
+  "passover_by_reason": {
+   "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 37,
+   "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 3
+  },
+  "artifacts": 9,
+  "artifacts_type_T": 9,
+  "step_code": 9,
+  "inactive": 2,
+  "entries": 36,
+  "computed_entries": 0
+ }
+}

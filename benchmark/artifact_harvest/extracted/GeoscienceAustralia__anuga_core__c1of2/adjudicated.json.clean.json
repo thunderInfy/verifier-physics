@@ -1,0 +1,225 @@
+{
+  "team": "founders",
+  "worker": "w0548",
+  "staged_at": "2026-12-03T08:35:36Z",
+  "repo_main": "74e279e455a0da15a01b313b99766ac848e7624d",
+  "files": [
+    {
+      "from": "local:src",
+      "path": "/work/src/anuga/config.py",
+      "sha256": "50d4f8d1d9ce9ab03b72deaee654df3faf580cef66173b378100184d7dacc489"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/anuga/operators/tracer_flux_integral_operator.py",
+      "sha256": "8a636c1bfe3f3c38c360f7e6ccc0fcb48a3fe79561752d1007f8d2347859adc7"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/anuga/operators/rate_operators.py",
+      "sha256": "4749676ca3af3dbab8c657215f72631a199527b714633daa0dfb2f97417a5be5"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/anuga/operators/boundary_flux_integral_operator.py",
+      "sha256": "ab96aa202acdf098cf3f73b423fa48f87e7d56a2c7fa03bcbf8f89c7d5ed41fc"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/anuga/operators/tests/test_boundary_flux_integral_operator.py",
+      "sha256": "20156c412d169f3363995c459fbab808054864d102045d9accd6ab8cdf09a1ad"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/anuga/parallel/tests/test_parallel_sw_flow_gpu_de2.py",
+      "sha256": "4fb2f77952926c3a8507a83cc939253d277715cb718483bd7b468917577546a6"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/anuga/parallel/tests/test_parallel_sw_flow_gpu_de1.py",
+      "sha256": "e336e27ee25cdecbb9f136d49cfa511e84d3fc0a28459232eec7f79db6e160ab"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/anuga/abstract_2d_finite_volumes/generic_domain.py",
+      "sha256": "c4bacd4b4bee167e2af25de3e0600d0554578fc0de0a2b26b63825213a1b8c7a"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/anuga/abstract_2d_finite_volumes/tests/test_generic_domain.py",
+      "sha256": "ffb43d956b54038ee53705bf8811edd2655afd6fe2c2a2710417e2c9b03278dc"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/anuga/shallow_water/shallow_water_domain.py",
+      "sha256": "a80705a7799727cd2405136ecc4ffe74e788f36e8d386ef15f83ce33acf5fb33"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/anuga/shallow_water/gpu/gpu_kernels.c",
+      "sha256": "4beea2644117c5a44c449e37438bf6633d6ea31ee3d0333dcd2e3c63e2504fc2"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/anuga/shallow_water/gpu/core_kernels.c",
+      "sha256": "2a7a731123fc3224573a13ac0b5310d3abfc5c3b64037374fad5e97c6a35fe9f"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/anuga/shallow_water/gpu/gpu_domain.h",
+      "sha256": "9b81f704838e677c81f71dea471071c7d4e8764a33f06ae79ae8ab947528ae50"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/anuga/shallow_water/gpu/core_kernels.h",
+      "sha256": "225f4581824b19df4dfeada85003f39bd658a17702c03996ee8ba82b191dbae0"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/anuga/shallow_water/gpu/gpu_domain_core.c",
+      "sha256": "e5f8af923df11b4c58750161f4d1731d48e3a88b18d519b03bd7dfd324883021"
+    },
+    {
+      "from": "local:grep_rule.json",
+      "path": "/work/grep_rule.json",
+      "sha256": "076b8365b0dbf0c1ca7e9eda14e96fe5807e48b85a9f0450afca418fbc825836"
+    },
+    {
+      "from": "local:regions.json",
+      "path": "/work/regions.json",
+      "sha256": "629a0f690fc2a564b7e1796dc6e10009b79b62707adebdc80bb77261fd563f1e"
+    },
+    {
+      "from": "local:scope_rules.md",
+      "path": "/work/scope_rules.md",
+      "sha256": "8df02097492dd6f6f0fd106238ff349ac5d8fe8db72e0ac272169cc963c5188c"
+    },
+    {
+      "from": "local:record_P.json",
+      "path": "/work/record_P.json",
+      "sha256": "53252c64867cff0a847626e308cdf9eed6f718698218765c2d55f204979d9331"
+    },
+    {
+      "from": "local:record_Q.json",
+      "path": "/work/record_Q.json",
+      "sha256": "bc2c081a66524852d059cdd71bf08811ed5a27edd618ce973038ca97f19f5d2e"
+    },
+    {
+      "from": "local:record_L.json",
+      "path": "/work/record_L.json",
+      "sha256": "b9b5462e7449093ef6c912609fe020facc721de1d922bf821e93531cc22e886f"
+    }
+  ],
+  "output": "adjudicated.json",
+  "save_as": "benchmark/artifact_harvest/extracted/GeoscienceAustralia__anuga_core__c1of2/adjudicated.json",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "session_id": "74a3d135-ccb4-44ed-a371-89b796c5e3d7",
+  "started": "2026-12-03T08:35:38Z",
+  "allowed_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "Bash(python3:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(sort:*)",
+    "Bash(diff:*)",
+    "Bash(mkdir:*)",
+    "Bash(sha256sum:*)"
+  ],
+  "denied_tools": [
+    "WebSearch",
+    "WebFetch",
+    "Agent",
+    "Skill",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(pip:*)",
+    "Bash(pip3:*)",
+    "Bash(git:*)",
+    "Bash(ssh:*)",
+    "Bash(nc:*)"
+  ],
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "~/.local/share/claude/versions/2.1.332",
+    "/opt/claude",
+    "--bind",
+    "<clean-room>/w0548/cfg",
+    "/cfg",
+    "--bind",
+    "<clean-room>/w0548/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "/opt/claude",
+    "<claude args: see session log>"
+  ],
+  "env_names": [
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CONFIG_DIR",
+    "HOME",
+    "LANG",
+    "PATH"
+  ],
+  "brief_sha256": "e781e2363f676cebf863bf11938a1600aefd05c88d8d7401a66985e483775168",
+  "prompt_sha256": "9f60da471d03fa9f4f4a6c84fd91ee142b92a5cd05264ba37a2af8045661033f",
+  "ended": "2026-12-03T08:37:52Z",
+  "session_ok": true,
+  "tool_calls": 14,
+  "tool_calls_naming_outside_paths": 3,
+  "session_log": "w0548.jsonl",
+  "output_sha256": "60e106911628b22eb97c804f8abe4a51061f9d6133015e86fde10177237158ac"
+}

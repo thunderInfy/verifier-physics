@@ -1,0 +1,902 @@
+{
+ "repository": "mberto79/XCALibre.jl",
+ "commit": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45",
+ "regions": [
+  {
+   "id": "T0001",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "names of time-stepping types (RK2/RK3/RK5) in configuration, comments or test labels",
+   "artifacts": []
+  },
+  {
+   "id": "T0002",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "names of time-stepping types (RK2/RK3/RK5) in configuration, comments or test labels",
+   "artifacts": []
+  },
+  {
+   "id": "T0003",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "names of time-stepping types (RK2/RK3/RK5) in configuration, comments or test labels",
+   "artifacts": []
+  },
+  {
+   "id": "T0004",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "names of time-stepping types (RK2/RK3/RK5) in configuration, comments or test labels",
+   "artifacts": []
+  },
+  {
+   "id": "T0005",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "LocalTimeStepping docstring naming RK2/RK3/RK4/RK5",
+   "artifacts": []
+  },
+  {
+   "id": "T0006",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "export line naming RK2..RK5; no coefficient data within lines 1-31",
+   "artifacts": []
+  },
+  {
+   "id": "T0007",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "RK2 docstring, RKJST docstring tuples, _rk_alpha tuples",
+   "artifacts": [
+    {
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": true,
+     "name_in_code": "RK2",
+     "lines": [
+      44,
+      47
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "beta[1][0]",
+       "text": "(dt/V)*R(W^n)",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 45,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1"
+       ]
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "(dt/V)*R(W^(1))",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 46,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1"
+       ]
+      },
+      {
+       "pos": "alpha[3][0]",
+       "text": "0.5",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 47,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[3][2]",
+       "text": "0.5",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 47,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": "alpha[1][0], alpha[2][1] (coefficient of previous stage, no literal written); alpha[2][0], alpha[3][1], beta[2][0], beta[3][*] absent",
+     "attached_text": [
+      {
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "lines": [
+        43,
+        48
+       ],
+       "text": "\"\"\"\nSSP-RK2 / Heun's method (2nd order) explicit time stepping.\n  W^(1)   = W^n   - (dt/V)*R(W^n)\n  W^(2)   = W^(1) - (dt/V)*R(W^(1))\n  W^{n+1} = 0.5*(W^n + W^(2))\n\"\"\""
+      }
+     ],
+     "remarks": "Docstring of struct RK2, step written as three statements W^(1), W^(2), W^{n+1}; stages i=1,2,3 with i=3 the update (convex average, no R term). beta entries are bare (dt/V)*R(.) terms (factor 1, written with minus sign, R is a residual); text of beta entries is the term as written.",
+     "artifact_id": "T0007.1",
+     "file": "src/Solvers/Solvers_4_Godunov.jl"
+    },
+    {
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": true,
+     "name_in_code": "RK3",
+     "lines": [
+      54,
+      54
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "beta[1][0]",
+       "text": "0.1481",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 54,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "0.1481"
+       ]
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "0.4",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 54,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "0.4"
+       ]
+      },
+      {
+       "pos": "beta[3][2]",
+       "text": "1",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 54,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1"
+       ]
+      }
+     ],
+     "implicit_zeros": "alpha[k][0] for all k (W^n coefficient, no literal written); all other alpha[i][k], beta[i][k] with k != i-1 absent",
+     "attached_text": [
+      {
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "lines": [
+        51,
+        58
+       ],
+       "text": "\"\"\"\nMultistage Runge-Kutta schemes of Jameson (low storage, optimised for steady-state convergence):\n  W^(0) = W^n,  W^(k) = W^n - α_k*(dt/V)*R(W^(k-1)),  W^{n+1} = W^(N)\nwith `RK3()` α = (0.1481, 0.4, 1), `RK4()` α = (1/4, 1/3, 1/2, 1) and `RK5()`\nα = (1/4, 1/6, 3/8, 1/2, 1). They extend the stability limit (CFL up to ≈ N-1) and are meant for\nsteady problems together with `LocalTimeStepping`; they are not time accurate. Viscous fluxes and\nturbulence are evaluated with the fields at the start of the step in every stage.\n\"\"\""
+      }
+     ],
+     "remarks": "Docstring of struct RKJST: W^(k) = W^n - α_k*(dt/V)*R(W^(k-1)); α tuple position k mapped to beta[k][k-1]. RK3 and RK4 tuples share line 54.",
+     "artifact_id": "T0007.2",
+     "file": "src/Solvers/Solvers_4_Godunov.jl"
+    },
+    {
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": true,
+     "name_in_code": "RK4",
+     "lines": [
+      54,
+      54
+     ],
+     "stages": 4,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "beta[1][0]",
+       "text": "1/4",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 54,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1/4"
+       ]
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "1/3",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 54,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1/3"
+       ]
+      },
+      {
+       "pos": "beta[3][2]",
+       "text": "1/2",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 54,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1/2"
+       ]
+      },
+      {
+       "pos": "beta[4][3]",
+       "text": "1",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 54,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1"
+       ]
+      }
+     ],
+     "implicit_zeros": "alpha[k][0] for all k (W^n coefficient, no literal written); all other alpha[i][k], beta[i][k] with k != i-1 absent",
+     "attached_text": [
+      {
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "lines": [
+        51,
+        58
+       ],
+       "text": "\"\"\"\nMultistage Runge-Kutta schemes of Jameson (low storage, optimised for steady-state convergence):\n  W^(0) = W^n,  W^(k) = W^n - α_k*(dt/V)*R(W^(k-1)),  W^{n+1} = W^(N)\nwith `RK3()` α = (0.1481, 0.4, 1), `RK4()` α = (1/4, 1/3, 1/2, 1) and `RK5()`\nα = (1/4, 1/6, 3/8, 1/2, 1). They extend the stability limit (CFL up to ≈ N-1) and are meant for\nsteady problems together with `LocalTimeStepping`; they are not time accurate. Viscous fluxes and\nturbulence are evaluated with the fields at the start of the step in every stage.\n\"\"\""
+      }
+     ],
+     "remarks": "Docstring of struct RKJST: W^(k) = W^n - α_k*(dt/V)*R(W^(k-1)); α tuple position k mapped to beta[k][k-1]. RK3 and RK4 tuples share line 54.",
+     "artifact_id": "T0007.3",
+     "file": "src/Solvers/Solvers_4_Godunov.jl"
+    },
+    {
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": true,
+     "name_in_code": "RK5",
+     "lines": [
+      55,
+      55
+     ],
+     "stages": 5,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "beta[1][0]",
+       "text": "1/4",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 55,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1/4"
+       ]
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "1/6",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 55,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1/6"
+       ]
+      },
+      {
+       "pos": "beta[3][2]",
+       "text": "3/8",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 55,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "3/8"
+       ]
+      },
+      {
+       "pos": "beta[4][3]",
+       "text": "1/2",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 55,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1/2"
+       ]
+      },
+      {
+       "pos": "beta[5][4]",
+       "text": "1",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 55,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1"
+       ]
+      }
+     ],
+     "implicit_zeros": "alpha[k][0] for all k (W^n coefficient, no literal written); all other alpha[i][k], beta[i][k] with k != i-1 absent",
+     "attached_text": [
+      {
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "lines": [
+        51,
+        58
+       ],
+       "text": "\"\"\"\nMultistage Runge-Kutta schemes of Jameson (low storage, optimised for steady-state convergence):\n  W^(0) = W^n,  W^(k) = W^n - α_k*(dt/V)*R(W^(k-1)),  W^{n+1} = W^(N)\nwith `RK3()` α = (0.1481, 0.4, 1), `RK4()` α = (1/4, 1/3, 1/2, 1) and `RK5()`\nα = (1/4, 1/6, 3/8, 1/2, 1). They extend the stability limit (CFL up to ≈ N-1) and are meant for\nsteady problems together with `LocalTimeStepping`; they are not time accurate. Viscous fluxes and\nturbulence are evaluated with the fields at the start of the step in every stage.\n\"\"\""
+      }
+     ],
+     "remarks": "Docstring of struct RKJST: W^(k) = W^n - α_k*(dt/V)*R(W^(k-1)); α tuple position k mapped to beta[k][k-1]. ",
+     "artifact_id": "T0007.4",
+     "file": "src/Solvers/Solvers_4_Godunov.jl"
+    },
+    {
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": false,
+     "name_in_code": "_rk_alpha(::RKJST{3})",
+     "lines": [
+      63,
+      63
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "beta[1][0]",
+       "text": "0.1481",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 63,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "0.1481"
+       ]
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "0.4",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 63,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "0.4"
+       ]
+      },
+      {
+       "pos": "beta[3][2]",
+       "text": "1.0",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 63,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1.0"
+       ]
+      }
+     ],
+     "implicit_zeros": "alpha[k][0] for all k (kernel _rk_stage! writes rho_0[i] - factor*res, no literal); all other alpha[i][k], beta[i][k] with k != i-1 absent",
+     "attached_text": [
+      {
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "lines": [
+        51,
+        58
+       ],
+       "text": "\"\"\"\nMultistage Runge-Kutta schemes of Jameson (low storage, optimised for steady-state convergence):\n  W^(0) = W^n,  W^(k) = W^n - α_k*(dt/V)*R(W^(k-1)),  W^{n+1} = W^(N)\nwith `RK3()` α = (0.1481, 0.4, 1), `RK4()` α = (1/4, 1/3, 1/2, 1) and `RK5()`\nα = (1/4, 1/6, 3/8, 1/2, 1). They extend the stability limit (CFL up to ≈ N-1) and are meant for\nsteady problems together with `LocalTimeStepping`; they are not time accurate. Viscous fluxes and\nturbulence are evaluated with the fields at the start of the step in every stage.\n\"\"\""
+      },
+      {
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "lines": [
+        873,
+        873
+       ],
+       "text": "# Jameson stage: W = W^n - α*(dt/V)*R"
+      },
+      {
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "lines": [
+        1453,
+        1454
+       ],
+       "text": "# Jameson multistage step: W^(k) = W^n - α_k*(dt/V)*R(W^(k-1)); R(W^n) is pre-computed.\n# `dt` is a scalar or the per-cell array of local time stepping. Call recover_primitives! after."
+      }
+     ],
+     "remarks": "Tuple of α_k used by step!(::RKJST{N}) (lines 1455-1481) via alphas[k] and kernel _rk_stage! (lines 874-888: factor = TF(alpha)*dt/V, W = W^n - factor*R). Tuple position k (1-based) mapped to beta[k][k-1]; stage k residual evaluated at W^(k-1). Factor list is the tuple literal (TF(alpha) conversion and dt/V not counted).",
+     "artifact_id": "T0007.5",
+     "file": "src/Solvers/Solvers_4_Godunov.jl"
+    },
+    {
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": false,
+     "name_in_code": "_rk_alpha(::RKJST{4})",
+     "lines": [
+      64,
+      64
+     ],
+     "stages": 4,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "beta[1][0]",
+       "text": "1/4",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 64,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1/4"
+       ]
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "1/3",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 64,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1/3"
+       ]
+      },
+      {
+       "pos": "beta[3][2]",
+       "text": "1/2",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 64,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1/2"
+       ]
+      },
+      {
+       "pos": "beta[4][3]",
+       "text": "1.0",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 64,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1.0"
+       ]
+      }
+     ],
+     "implicit_zeros": "alpha[k][0] for all k (kernel _rk_stage! writes rho_0[i] - factor*res, no literal); all other alpha[i][k], beta[i][k] with k != i-1 absent",
+     "attached_text": [
+      {
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "lines": [
+        51,
+        58
+       ],
+       "text": "\"\"\"\nMultistage Runge-Kutta schemes of Jameson (low storage, optimised for steady-state convergence):\n  W^(0) = W^n,  W^(k) = W^n - α_k*(dt/V)*R(W^(k-1)),  W^{n+1} = W^(N)\nwith `RK3()` α = (0.1481, 0.4, 1), `RK4()` α = (1/4, 1/3, 1/2, 1) and `RK5()`\nα = (1/4, 1/6, 3/8, 1/2, 1). They extend the stability limit (CFL up to ≈ N-1) and are meant for\nsteady problems together with `LocalTimeStepping`; they are not time accurate. Viscous fluxes and\nturbulence are evaluated with the fields at the start of the step in every stage.\n\"\"\""
+      },
+      {
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "lines": [
+        873,
+        873
+       ],
+       "text": "# Jameson stage: W = W^n - α*(dt/V)*R"
+      },
+      {
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "lines": [
+        1453,
+        1454
+       ],
+       "text": "# Jameson multistage step: W^(k) = W^n - α_k*(dt/V)*R(W^(k-1)); R(W^n) is pre-computed.\n# `dt` is a scalar or the per-cell array of local time stepping. Call recover_primitives! after."
+      }
+     ],
+     "remarks": "Tuple of α_k used by step!(::RKJST{N}) (lines 1455-1481) via alphas[k] and kernel _rk_stage! (lines 874-888: factor = TF(alpha)*dt/V, W = W^n - factor*R). Tuple position k (1-based) mapped to beta[k][k-1]; stage k residual evaluated at W^(k-1). Factor list is the tuple literal (TF(alpha) conversion and dt/V not counted).",
+     "artifact_id": "T0007.6",
+     "file": "src/Solvers/Solvers_4_Godunov.jl"
+    },
+    {
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": false,
+     "name_in_code": "_rk_alpha(::RKJST{5})",
+     "lines": [
+      65,
+      65
+     ],
+     "stages": 5,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "beta[1][0]",
+       "text": "1/4",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 65,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1/4"
+       ]
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "1/6",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 65,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1/6"
+       ]
+      },
+      {
+       "pos": "beta[3][2]",
+       "text": "3/8",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 65,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "3/8"
+       ]
+      },
+      {
+       "pos": "beta[4][3]",
+       "text": "1/2",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 65,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1/2"
+       ]
+      },
+      {
+       "pos": "beta[5][4]",
+       "text": "1.0",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 65,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1.0"
+       ]
+      }
+     ],
+     "implicit_zeros": "alpha[k][0] for all k (kernel _rk_stage! writes rho_0[i] - factor*res, no literal); all other alpha[i][k], beta[i][k] with k != i-1 absent",
+     "attached_text": [
+      {
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "lines": [
+        51,
+        58
+       ],
+       "text": "\"\"\"\nMultistage Runge-Kutta schemes of Jameson (low storage, optimised for steady-state convergence):\n  W^(0) = W^n,  W^(k) = W^n - α_k*(dt/V)*R(W^(k-1)),  W^{n+1} = W^(N)\nwith `RK3()` α = (0.1481, 0.4, 1), `RK4()` α = (1/4, 1/3, 1/2, 1) and `RK5()`\nα = (1/4, 1/6, 3/8, 1/2, 1). They extend the stability limit (CFL up to ≈ N-1) and are meant for\nsteady problems together with `LocalTimeStepping`; they are not time accurate. Viscous fluxes and\nturbulence are evaluated with the fields at the start of the step in every stage.\n\"\"\""
+      },
+      {
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "lines": [
+        873,
+        873
+       ],
+       "text": "# Jameson stage: W = W^n - α*(dt/V)*R"
+      },
+      {
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "lines": [
+        1453,
+        1454
+       ],
+       "text": "# Jameson multistage step: W^(k) = W^n - α_k*(dt/V)*R(W^(k-1)); R(W^n) is pre-computed.\n# `dt` is a scalar or the per-cell array of local time stepping. Call recover_primitives! after."
+      }
+     ],
+     "remarks": "Tuple of α_k used by step!(::RKJST{N}) (lines 1455-1481) via alphas[k] and kernel _rk_stage! (lines 874-888: factor = TF(alpha)*dt/V, W = W^n - factor*R). Tuple position k (1-based) mapped to beta[k][k-1]; stage k residual evaluated at W^(k-1). Factor list is the tuple literal (TF(alpha) conversion and dt/V not counted).",
+     "artifact_id": "T0007.7",
+     "file": "src/Solvers/Solvers_4_Godunov.jl"
+    }
+   ]
+  },
+  {
+   "id": "T0008",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment 'RK2 stage storage' in workspace struct",
+   "artifacts": []
+  },
+  {
+   "id": "T0009",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "godunov! docstring naming time_stepping options",
+   "artifacts": []
+  },
+  {
+   "id": "T0010",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "step!(::RKJST) uses _rk_alpha tuples already recorded as T0007.7-T0007.9; RK2 docstring and RK2 step code recorded here",
+   "artifacts": [
+    {
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": true,
+     "name_in_code": "step!(::RK2) docstring",
+     "lines": [
+      1485,
+      1485
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "beta[1][0]",
+       "text": "(dt/V)*R(W^n)",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 1485,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1"
+       ]
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "(dt/V)*R(W^(1))",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 1485,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1"
+       ]
+      },
+      {
+       "pos": "alpha[3][0]",
+       "text": "0.5",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 1485,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[3][2]",
+       "text": "0.5",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 1485,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": "alpha[1][0], alpha[2][1] (coefficient of previous stage, no literal written); alpha[2][0], alpha[3][1], beta[2][0], beta[3][*] absent",
+     "attached_text": [
+      {
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "lines": [
+        1484,
+        1487
+       ],
+       "text": "\"\"\"\nSSP-RK2 step: W^(1)=W^n-(dt/V)*R(W^n), W^(2)=W^(1)-(dt/V)*R(W^(1)), W^{n+1}=0.5*(W^n+W^(2)).\nR(W^n) must be pre-computed. Call recover_primitives! after.\n\"\"\""
+      }
+     ],
+     "remarks": "Docstring of step!(::RK2); same three-statement layout as the RK2 struct docstring; i=3 is the convex-average update.",
+     "artifact_id": "T0010.1",
+     "file": "src/Solvers/Solvers_4_Godunov.jl"
+    },
+    {
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": false,
+     "name_in_code": "step!(::RK2, ...)",
+     "lines": [
+      1488,
+      1526
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "beta[1][0]",
+       "text": "factor * res_rho.values[i]",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 851,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1"
+       ]
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "factor * res_rho.values[i]",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 851,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1"
+       ]
+      },
+      {
+       "pos": "alpha[3][0]",
+       "text": "0.5",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 895,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[3][2]",
+       "text": "0.5",
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "line": 895,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": "alpha[1][0], alpha[2][1] (in-place update rho.values[i] -= factor*res in _forward_euler!, no literal); alpha[2][0], beta[2][0], alpha[3][1], beta[3][*] absent",
+     "attached_text": [
+      {
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "lines": [
+        1484,
+        1487
+       ],
+       "text": "\"\"\"\nSSP-RK2 step: W^(1)=W^n-(dt/V)*R(W^n), W^(2)=W^(1)-(dt/V)*R(W^(1)), W^{n+1}=0.5*(W^n+W^(2)).\nR(W^n) must be pre-computed. Call recover_primitives! after.\n\"\"\""
+      },
+      {
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "lines": [
+        1505,
+        1505
+       ],
+       "text": "    # Stage 1: save W^n, Euler update using R(W^n)"
+      },
+      {
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "lines": [
+        1512,
+        1512
+       ],
+       "text": "    # Update primitives and face fields at W^(1) for stage-2 residual"
+      },
+      {
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "lines": [
+        1516,
+        1516
+       ],
+       "text": "    # Stage 2: R(W^(1)), Euler update → W^(2)"
+      },
+      {
+       "file": "src/Solvers/Solvers_4_Godunov.jl",
+       "lines": [
+        1523,
+        1523
+       ],
+       "text": "    # Convex average: W^{n+1} = 0.5*(W^n + W^(2))"
+      }
+     ],
+     "remarks": "Step code: stages 1 and 2 are calls of kernel _forward_euler! (lines 843-859, factor = dt/V, bare factor 1; both stages use this kernel so both beta entries point to line 851). R(W^n) comes from compute_residuals! in the main loop before step!, R(W^(1)) from compute_residuals! after refresh_stage! in step!. Update i=3 is kernel _rk2_average! (lines 890-901): TF(0.5)*(W^n + W^(2)), literal distributed to alpha[3][0] and alpha[3][2]; the same literal repeats on lines 897-900 for other components; line 895 recorded.",
+     "artifact_id": "T0010.2",
+     "file": "src/Solvers/Solvers_4_Godunov.jl"
+    }
+   ]
+  },
+  {
+   "id": "T0011",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment in main loop naming RK2 and call of step!",
+   "artifacts": []
+  },
+  {
+   "id": "T0012",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "names of time-stepping types (RK2/RK3/RK5) in configuration, comments or test labels",
+   "artifacts": []
+  },
+  {
+   "id": "T0013",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "names of time-stepping types (RK2/RK3/RK5) in configuration, comments or test labels",
+   "artifacts": []
+  },
+  {
+   "id": "T0014",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "names of time-stepping types (RK2/RK3/RK5) in configuration, comments or test labels",
+   "artifacts": []
+  },
+  {
+   "id": "T0015",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "names of time-stepping types (RK2/RK3/RK5) in configuration, comments or test labels",
+   "artifacts": []
+  },
+  {
+   "id": "T0016",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "names of time-stepping types (RK2/RK3/RK5) in configuration, comments or test labels",
+   "artifacts": []
+  },
+  {
+   "id": "T0017",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "names of time-stepping types (RK2/RK3/RK5) in configuration, comments or test labels",
+   "artifacts": []
+  },
+  {
+   "id": "T0018",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "names of time-stepping types (RK2/RK3/RK5) in configuration, comments or test labels",
+   "artifacts": []
+  }
+ ],
+ "counts": {
+  "regions": 18,
+  "with_artifacts": 2,
+  "passover_by_reason": {
+   "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 16
+  },
+  "artifacts": 9,
+  "artifacts_type_T": 9,
+  "step_code": 9,
+  "inactive": 5,
+  "entries": 36,
+  "computed_entries": 0
+ }
+}

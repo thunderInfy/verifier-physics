@@ -1,0 +1,1772 @@
+{
+ "repository": "SciML/RootedTrees.jl",
+ "commit": "0242c75c60cfa055015d81006060893b8a78bde9",
+ "regions": [
+  {
+   "id": "T0001",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0001.1",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "A_rk4 / b_rk4 (rk4)",
+     "file": "benchmark/benchmarks.jl",
+     "lines": [
+      6,
+      12
+     ],
+     "stages": 4,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "benchmark/benchmarks.jl",
+       "line": 7,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[1][2]",
+       "text": "0",
+       "file": "benchmark/benchmarks.jl",
+       "line": 7,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[1][3]",
+       "text": "0",
+       "file": "benchmark/benchmarks.jl",
+       "line": 7,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[1][4]",
+       "text": "0",
+       "file": "benchmark/benchmarks.jl",
+       "line": 7,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1 // 2",
+       "file": "benchmark/benchmarks.jl",
+       "line": 8,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "benchmark/benchmarks.jl",
+       "line": 8,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][3]",
+       "text": "0",
+       "file": "benchmark/benchmarks.jl",
+       "line": 8,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][4]",
+       "text": "0",
+       "file": "benchmark/benchmarks.jl",
+       "line": 8,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][1]",
+       "text": "0",
+       "file": "benchmark/benchmarks.jl",
+       "line": 9,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "1 // 2",
+       "file": "benchmark/benchmarks.jl",
+       "line": 9,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][3]",
+       "text": "0",
+       "file": "benchmark/benchmarks.jl",
+       "line": 9,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][4]",
+       "text": "0",
+       "file": "benchmark/benchmarks.jl",
+       "line": 9,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[4][1]",
+       "text": "0",
+       "file": "benchmark/benchmarks.jl",
+       "line": 10,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[4][2]",
+       "text": "0",
+       "file": "benchmark/benchmarks.jl",
+       "line": 10,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[4][3]",
+       "text": "1",
+       "file": "benchmark/benchmarks.jl",
+       "line": 10,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[4][4]",
+       "text": "0",
+       "file": "benchmark/benchmarks.jl",
+       "line": 10,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[1]",
+       "text": "1 // 6",
+       "file": "benchmark/benchmarks.jl",
+       "line": 12,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[2]",
+       "text": "1 // 3",
+       "file": "benchmark/benchmarks.jl",
+       "line": 12,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[3]",
+       "text": "1 // 3",
+       "file": "benchmark/benchmarks.jl",
+       "line": 12,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[4]",
+       "text": "1 // 6",
+       "file": "benchmark/benchmarks.jl",
+       "line": 12,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "benchmark/benchmarks.jl",
+       "lines": [
+        5,
+        5
+       ],
+       "text": "# Classical explicit RK4 tableau"
+      }
+     ],
+     "remarks": "Julia matrix literal, one row per line (lines 7-10), all 16 entries written; b vector on line 12; passed to RungeKuttaMethod(A_rk4, b_rk4) on line 13; c not given."
+    }
+   ]
+  },
+  {
+   "id": "T0002",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "module docstring, exports and imports; names only",
+   "artifacts": []
+  },
+  {
+   "id": "T0003",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "RootedTree struct / rootedtree docstrings; names only",
+   "artifacts": []
+  },
+  {
+   "id": "T0004",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "commented-out RootedTree constructor and printing-style code with 'butcher' strings; no coefficients",
+   "artifacts": []
+  },
+  {
+   "id": "T0005",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "RootedTreeIterator docstring with butcher_representation calls; no coefficients",
+   "artifacts": []
+  },
+  {
+   "id": "T0006",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "symmetry docstring references to Butcher's book; no coefficients",
+   "artifacts": []
+  },
+  {
+   "id": "T0007",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "density and alias docstrings referencing Butcher's book; no coefficients",
+   "artifacts": []
+  },
+  {
+   "id": "T0008",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "alpha/beta, Butcher product and butcher_representation functions; no coefficients",
+   "artifacts": []
+  },
+  {
+   "id": "T0009",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "precompile workload builds a standalone RungeKuttaMethod",
+   "artifacts": [
+    {
+     "artifact_id": "T0009.1",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "A / b (rk) in @compile_workload",
+     "file": "src/RootedTrees.jl",
+     "lines": [
+      2105,
+      2106
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "src/RootedTrees.jl",
+       "line": 2105,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[1][2]",
+       "text": "0",
+       "file": "src/RootedTrees.jl",
+       "line": 2105,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1 // 2",
+       "file": "src/RootedTrees.jl",
+       "line": 2105,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "src/RootedTrees.jl",
+       "line": 2105,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[1]",
+       "text": "1 // 2",
+       "file": "src/RootedTrees.jl",
+       "line": 2106,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[2]",
+       "text": "1 // 2",
+       "file": "src/RootedTrees.jl",
+       "line": 2106,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": null,
+     "attached_text": [],
+     "remarks": "Julia matrix literal [0 0; 1 // 2 0] on one line (rows separated by ';'); b on line 2106; passed to RungeKuttaMethod(A, b) on line 2107 (also reused in AdditiveRungeKuttaMethod([A, A], [b, b]) on line 2116); c not given."
+    }
+   ]
+  },
+  {
+   "id": "T0010",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "colored-tree butcher_product! / butcher_representation functions; no coefficients",
+   "artifacts": []
+  },
+  {
+   "id": "T0011",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "colored-tree butcher_representation; no coefficients",
+   "artifacts": []
+  },
+  {
+   "id": "T0012",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "latexify docstrings/functions with 'butcher' style strings; no coefficients",
+   "artifacts": []
+  },
+  {
+   "id": "T0013",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "commented-out code; also contains commented additive pairs (lines 29-36, 77-84; only inside AdditiveRungeKuttaMethod, not standalone) and Rosenbrock data (lines 42-50, 90-98): not recorded, out of type",
+   "artifacts": [
+    {
+     "artifact_id": "T0013.1",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": true,
+     "name_in_code": "A / b (rk), commented-out",
+     "file": "src/precompile.jl",
+     "lines": [
+      22,
+      23
+     ],
+     "stages": 4,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[1][2]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[1][3]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[1][4]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1//2",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][3]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][4]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][1]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "1//2",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][3]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][4]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[4][1]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[4][2]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[4][3]",
+       "text": "1",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[4][4]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[1]",
+       "text": "1 // 6",
+       "file": "src/precompile.jl",
+       "line": 23,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[2]",
+       "text": "1 // 3",
+       "file": "src/precompile.jl",
+       "line": 23,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[3]",
+       "text": "1 // 3",
+       "file": "src/precompile.jl",
+       "line": 23,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[4]",
+       "text": "1 // 6",
+       "file": "src/precompile.jl",
+       "line": 23,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/precompile.jl",
+       "lines": [
+        12,
+        23
+       ],
+       "text": "#\n# @precompile_all_calls begin\n#     t = rootedtree([1, 2, 3, 2])\n#     butcher_representation(t)\n#     order(t)\n#     for (forest, subtree) in SplittingIterator(t)\n#     end\n#     for (forest, skeleton) in PartitionIterator(t)\n#     end\n#\n#     A = [0 0 0 0; 1//2 0 0 0; 0 1//2 0 0; 0 0 1 0]\n#     b = [1 // 6, 1 // 3, 1 // 3, 1 // 6]"
+      }
+     ],
+     "remarks": "Commented-out Julia code: matrix literal on one line (rows separated by ';'), all entries written; b on line 23; passed to RungeKuttaMethod(A, b) on line 24."
+    },
+    {
+     "artifact_id": "T0013.2",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": true,
+     "name_in_code": "A / b (rk), commented-out",
+     "file": "src/precompile.jl",
+     "lines": [
+      70,
+      71
+     ],
+     "stages": 4,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[1][2]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[1][3]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[1][4]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1//2",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][3]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][4]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][1]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "1//2",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][3]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][4]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[4][1]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[4][2]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[4][3]",
+       "text": "1",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[4][4]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[1]",
+       "text": "1//6",
+       "file": "src/precompile.jl",
+       "line": 71,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[2]",
+       "text": "1//3",
+       "file": "src/precompile.jl",
+       "line": 71,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[3]",
+       "text": "1//3",
+       "file": "src/precompile.jl",
+       "line": 71,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[4]",
+       "text": "1//6",
+       "file": "src/precompile.jl",
+       "line": 71,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/precompile.jl",
+       "lines": [
+        60,
+        71
+       ],
+       "text": "# julia> using SnoopCompile, ProfileView; tinf = @snoopi_deep begin\n#\n#     using RootedTrees\n#\n#     t = rootedtree([1, 2, 3, 2])\n#     butcher_representation(t)\n#     order(t)\n#     for (forest, subtree) in SplittingIterator(t) end\n#     for (forest, skeleton) in PartitionIterator(t) end\n#\n#     A = [0 0 0 0; 1//2 0 0 0; 0 1//2 0 0; 0 0 1 0]\n#     b = [1//6, 1//3, 1//3, 1//6]"
+      }
+     ],
+     "remarks": "Commented-out Julia code inside a commented code block: matrix literal on one line (rows separated by ';'); b on line 71; passed to RungeKuttaMethod(A, b) on line 72."
+    }
+   ]
+  },
+  {
+   "id": "T0014",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "commented-out Rosenbrock (gamma, A, b) data at lines 96-98 and precompile statements; no explicit RK artifact",
+   "artifacts": []
+  },
+  {
+   "id": "T0015",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "rest of region: struct/constructor and order-condition functions; additive doctest at lines 244-245 (additive only, not standalone) not recorded",
+   "artifacts": [
+    {
+     "artifact_id": "T0015.1",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": true,
+     "name_in_code": "RungeKuttaMethod docstring example (rk)",
+     "file": "src/time_integration_methods.jl",
+     "lines": [
+      26,
+      26
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[1][1]",
+       "text": "0.0",
+       "file": "src/time_integration_methods.jl",
+       "line": 26,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[1][2]",
+       "text": "0.0",
+       "file": "src/time_integration_methods.jl",
+       "line": 26,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1.0",
+       "file": "src/time_integration_methods.jl",
+       "line": 26,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0.0",
+       "file": "src/time_integration_methods.jl",
+       "line": 26,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[1]",
+       "text": "0.5",
+       "file": "src/time_integration_methods.jl",
+       "line": 26,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[2]",
+       "text": "0.5",
+       "file": "src/time_integration_methods.jl",
+       "line": 26,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/time_integration_methods.jl",
+       "lines": [
+        16,
+        16
+       ],
+       "text": "# Arguments"
+      },
+      {
+       "file": "src/time_integration_methods.jl",
+       "lines": [
+        23,
+        23
+       ],
+       "text": "# Examples"
+      },
+      {
+       "file": "src/time_integration_methods.jl",
+       "lines": [
+        3,
+        33
+       ],
+       "text": "\"\"\"\n    RungeKuttaMethod(A, b, c=vec(sum(A, dims=2)))\n\nRepresent a Runge-Kutta method with Butcher coefficients `A`, `b`, and `c`.\nIf `c` is not provided, the usual \"row sum\" requirement of consistency with\nautonomous problems is applied.\n\n# Fields\n\n- `A`: Stage-coefficient matrix.\n- `b`: Final-update weights.\n- `c`: Stage abscissae.\n\n# Arguments\n\n- `A`: Square matrix of stage coefficients.\n- `b`: Final-update weights, one per stage.\n- `c=vec(sum(A, dims=2))`: Stage abscissae, one per stage. The default uses row\n  sums of `A`.\n\n# Examples\n\n```jldoctest\njulia> rk = RungeKuttaMethod([0.0 0.0; 1.0 0.0], [0.5, 0.5]);\n\njulia> rk.c\n2-element Vector{Float64}:\n 0.0\n 1.0\n```\n\"\"\""
+      }
+     ],
+     "remarks": "jldoctest in the RungeKuttaMethod docstring (lines 3-33): matrix literal [0.0 0.0; 1.0 0.0] and b vector both on line 26."
+    }
+   ]
+  },
+  {
+   "id": "T0016",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "colored tree tests (functions on trees, Butcher product, latexify); no coefficients",
+   "artifacts": []
+  },
+  {
+   "id": "T0017",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "latexify butcher-style tests; no coefficients",
+   "artifacts": []
+  },
+  {
+   "id": "T0018",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "latexify tests and tree counts; no coefficients",
+   "artifacts": []
+  },
+  {
+   "id": "T0019",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "also holds additive pairs built only inside AdditiveRungeKuttaMethod (lines 84-91, 113-120), implicit halves (lines 58, 146-149, 185-197) and Rosenbrock data (lines 233-241): not recorded, out of type",
+   "artifacts": [
+    {
+     "artifact_id": "T0019.1",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "A / b (rk)",
+     "file": "test/order_conditions_tests.jl",
+     "lines": [
+      7,
+      8
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 7,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[1][2]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 7,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[1][3]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 7,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1",
+       "file": "test/order_conditions_tests.jl",
+       "line": 7,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 7,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][3]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 7,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][1]",
+       "text": "1 / 4",
+       "file": "test/order_conditions_tests.jl",
+       "line": 7,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "1 / 4",
+       "file": "test/order_conditions_tests.jl",
+       "line": 7,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][3]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 7,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[1]",
+       "text": "1 / 6",
+       "file": "test/order_conditions_tests.jl",
+       "line": 8,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[2]",
+       "text": "1 / 6",
+       "file": "test/order_conditions_tests.jl",
+       "line": 8,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[3]",
+       "text": "2 / 3",
+       "file": "test/order_conditions_tests.jl",
+       "line": 8,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "test/order_conditions_tests.jl",
+       "lines": [
+        5,
+        5
+       ],
+       "text": "# Runge-Kutta method SSPRK33 of order 3"
+      }
+     ],
+     "remarks": "Matrix literal on one line (rows separated by ';'), all entries written; b on line 8."
+    },
+    {
+     "artifact_id": "T0019.2",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "A / b (rk), @SArray",
+     "file": "test/order_conditions_tests.jl",
+     "lines": [
+      26,
+      27
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 26,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[1][2]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 26,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[1][3]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 26,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1",
+       "file": "test/order_conditions_tests.jl",
+       "line": 26,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 26,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][3]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 26,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][1]",
+       "text": "1 / 4",
+       "file": "test/order_conditions_tests.jl",
+       "line": 26,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "1 / 4",
+       "file": "test/order_conditions_tests.jl",
+       "line": 26,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][3]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 26,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[1]",
+       "text": "1 / 6",
+       "file": "test/order_conditions_tests.jl",
+       "line": 27,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[2]",
+       "text": "1 / 6",
+       "file": "test/order_conditions_tests.jl",
+       "line": 27,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[3]",
+       "text": "2 / 3",
+       "file": "test/order_conditions_tests.jl",
+       "line": 27,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": null,
+     "attached_text": [],
+     "remarks": "@SArray matrix literal on one line (rows separated by ';'); b on line 27."
+    },
+    {
+     "artifact_id": "T0019.3",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "ex_euler",
+     "file": "test/order_conditions_tests.jl",
+     "lines": [
+      57,
+      57
+     ],
+     "stages": 1,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[1][1]",
+       "text": "0 // 1",
+       "file": "test/order_conditions_tests.jl",
+       "line": 57,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[1]",
+       "text": "1",
+       "file": "test/order_conditions_tests.jl",
+       "line": 57,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": null,
+     "attached_text": [],
+     "remarks": "RungeKuttaMethod(@SMatrix([0 // 1]), @SVector [1]) on one line; 1x1 A and 1-entry b; built as a standalone RungeKuttaMethod before being combined in AdditiveRungeKuttaMethod on line 59."
+    },
+    {
+     "artifact_id": "T0019.4",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "A_explicit / b_explicit (rk_explicit)",
+     "file": "test/order_conditions_tests.jl",
+     "lines": [
+      143,
+      144
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 143,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[1][2]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 143,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[1][3]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 143,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1 // 2",
+       "file": "test/order_conditions_tests.jl",
+       "line": 143,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 143,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][3]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 143,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][1]",
+       "text": "-1",
+       "file": "test/order_conditions_tests.jl",
+       "line": 143,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "2",
+       "file": "test/order_conditions_tests.jl",
+       "line": 143,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][3]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 143,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[1]",
+       "text": "1 // 6",
+       "file": "test/order_conditions_tests.jl",
+       "line": 144,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[2]",
+       "text": "2 // 3",
+       "file": "test/order_conditions_tests.jl",
+       "line": 144,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[3]",
+       "text": "1 // 6",
+       "file": "test/order_conditions_tests.jl",
+       "line": 144,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "test/order_conditions_tests.jl",
+       "lines": [
+        139,
+        142
+       ],
+       "text": "    # Oswald Knoth and J. Wensch (2014)\n    # \"Generalized Split-Explicit Runge-Kutta Methods for the\n    # Compressible Euler Equations\".\n    # Monthly Weather Review, 142, 2067-2081"
+      }
+     ],
+     "remarks": "@SArray matrix literal on one line (rows separated by ';'); b on line 144; built as standalone RungeKuttaMethod on line 145 (explicit half of an additive pair; implicit half lines 146-149 not recorded)."
+    },
+    {
+     "artifact_id": "T0019.5",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "A_explicit / b_explicit (rk_explicit)",
+     "file": "test/order_conditions_tests.jl",
+     "lines": [
+      172,
+      183
+     ],
+     "stages": 4,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 173,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[1][2]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 173,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[1][3]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 173,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[1][4]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 173,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1767732205903 / 2027836641118",
+       "file": "test/order_conditions_tests.jl",
+       "line": 174,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 174,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][3]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 174,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][4]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 174,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][1]",
+       "text": "5535828885825 / 10492691773637",
+       "file": "test/order_conditions_tests.jl",
+       "line": 175,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "788022342437 / 10882634858940",
+       "file": "test/order_conditions_tests.jl",
+       "line": 175,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][3]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 175,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][4]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 175,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[4][1]",
+       "text": "6485989280629 / 16251701735622",
+       "file": "test/order_conditions_tests.jl",
+       "line": 176,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[4][2]",
+       "text": "-4246266847089 / 9704473918619",
+       "file": "test/order_conditions_tests.jl",
+       "line": 176,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[4][3]",
+       "text": "10755448449292 / 10357097424841",
+       "file": "test/order_conditions_tests.jl",
+       "line": 176,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[4][4]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 176,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[1]",
+       "text": "1471266399579 / 7840856788654",
+       "file": "test/order_conditions_tests.jl",
+       "line": 179,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[2]",
+       "text": "-4482444167858 / 7529755066697",
+       "file": "test/order_conditions_tests.jl",
+       "line": 180,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[3]",
+       "text": "11266239266428 / 11593286722821",
+       "file": "test/order_conditions_tests.jl",
+       "line": 181,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[4]",
+       "text": "1767732205903 / 4055673282236",
+       "file": "test/order_conditions_tests.jl",
+       "line": 182,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "test/order_conditions_tests.jl",
+       "lines": [
+        168,
+        171
+       ],
+       "text": "    # Kennedy, Christopher A., and Mark H. Carpenter.\n    # \"Additive Runge-Kutta schemes for convection-diffusion-reaction equations.\"\n    # Applied Numerical Mathematics 44, no. 1-2 (2003): 139-181.\n    # https://doi.org/10.1016/S0168-9274(02)00138-1"
+      }
+     ],
+     "remarks": "@SArray matrix literal, one row per line (lines 173-176), all entries written; b one entry per line (179-182); built as standalone RungeKuttaMethod on line 184 (explicit half of an additive pair; implicit half lines 185-197 not recorded)."
+    },
+    {
+     "artifact_id": "T0019.6",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "A / b (rk), @SArray",
+     "file": "test/order_conditions_tests.jl",
+     "lines": [
+      218,
+      219
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 218,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[1][2]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 218,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[1][3]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 218,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1",
+       "file": "test/order_conditions_tests.jl",
+       "line": 218,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 218,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][3]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 218,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][1]",
+       "text": "1 / 4",
+       "file": "test/order_conditions_tests.jl",
+       "line": 218,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "1 / 4",
+       "file": "test/order_conditions_tests.jl",
+       "line": 218,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[3][3]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 218,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[1]",
+       "text": "1 / 6",
+       "file": "test/order_conditions_tests.jl",
+       "line": 219,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[2]",
+       "text": "1 / 6",
+       "file": "test/order_conditions_tests.jl",
+       "line": 219,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[3]",
+       "text": "2 / 3",
+       "file": "test/order_conditions_tests.jl",
+       "line": 219,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "test/order_conditions_tests.jl",
+       "lines": [
+        216,
+        217
+       ],
+       "text": "    # Using the same method multiple times is equivalent to using a plain RK\n    # method without any splitting/partitioning/decomposition"
+      }
+     ],
+     "remarks": "@SArray matrix literal on one line (rows separated by ';'); b on line 219; standalone RungeKuttaMethod on line 220, reused in AdditiveRungeKuttaMethod on line 221."
+    }
+   ]
+  },
+  {
+   "id": "T0020",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "Rosenbrock (gamma, A, b) test data at lines 233-241 and 262-274; no explicit RK artifact with literal lines in the region",
+   "artifacts": []
+  },
+  {
+   "id": "T0021",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "rooted tree tests: printing/latexify with butcher-style strings; no coefficients",
+   "artifacts": []
+  },
+  {
+   "id": "T0022",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "latexify butcher-style tests; no coefficients",
+   "artifacts": []
+  },
+  {
+   "id": "T0023",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "rooted tree tests (functions on trees, Butcher product, partitions); no coefficients",
+   "artifacts": []
+  }
+ ],
+ "counts": {
+  "regions": 23,
+  "with_artifacts": 5,
+  "passover_by_reason": {
+   "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 16,
+   "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 2
+  },
+  "artifacts": 11,
+  "artifacts_type_T": 11,
+  "step_code": 0,
+  "inactive": 3,
+  "entries": 142,
+  "computed_entries": 0
+ }
+}

@@ -1,0 +1,335 @@
+{
+  "team": "founders",
+  "worker": "w0597",
+  "staged_at": "2026-12-03T09:21:59Z",
+  "repo_main": "85d77c44f1decd2f73da4ad27751b7a1c350f6cd",
+  "files": [
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_eulermulti_shock_bubble.jl",
+      "sha256": "59d0d185541e6c770163f73a49e529d022e076146fc88c92bb9cf0d2ebe6fc11"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_lbm_constant.jl",
+      "sha256": "744c085efe1582172a61d2f188376fe8bec7dfc7deff1a8aebfb3a15dc4a4c37"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_lbm_couette.jl",
+      "sha256": "f16b1c0cd80425b8566bbf95fec41af3d4220cf8f90a8f49997c23bb452b4b38"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_euler_kelvin_helmholtz_instability_amr.jl",
+      "sha256": "1e9d57e5aba98aa8504df3540c26c85e24c8abc2cdbc2693e8631847c43bbf18"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_euler_nonideal_density_wave.jl",
+      "sha256": "34a0d81efe7a895396d25f0d878c25a728be505e86349efb846f04975c9f99af"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_euler_riemannproblem_quadrants_amr.jl",
+      "sha256": "52cd66473f3912e0658871e957477b8382339c7d0f939c04e1469358800aaecc"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_euler_density_wave_tracers_es.jl",
+      "sha256": "0f080c9d90734d3dcbfeefb171b5ae0616acde3a573f48187075f9a335bd7706"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_euler_subsonic_constant.jl",
+      "sha256": "885c170e9445d2314636aea8ab8a8638a3c406e71a182f078275b4d8e99f74b2"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_hypdiff_godunov.jl",
+      "sha256": "015a779cf01ef0431c555dc3ab24a56106647e59a3fc8c7e448a0c5a5b419320"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_euler_shockcapturing.jl",
+      "sha256": "0dad2df19f080b40c280dc84f5f1b714998d4acf4a51672186ed16d468c50322"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_eulermulti_convergence_ec.jl",
+      "sha256": "06ec957a13bfc78dc38bd934623187445b70d468c34bc656d41eadfb61c5caac"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_euler_sedov_limiter_liu_zhang.jl",
+      "sha256": "3b02c4de5feb454ebc6afe1ff00030fb9072335b600f780f70db32cf755c4734"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_euler_source_terms.jl",
+      "sha256": "7d0fcf9bd2c29d4cd047f8e13c3d50176a5b8eaaeba2b323464a3b381fe2eefa"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_hypdiff_harmonic_nonperiodic.jl",
+      "sha256": "e38f85ce20b55819688b15e9905b31a69cc0b439bf6ae420804e13d1672ba5ad"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_euler_vortex_shockcapturing.jl",
+      "sha256": "4ccc60baaa13a6a4e45e6c83e03d3443481250848d33a1e45102fa6c4ffad218"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_euler_kelvin_helmholtz_instability_adaptive_vol_int.jl",
+      "sha256": "280e34303898396c6cfaa58ac5bcc668c85425d8f30471db8039448fd5308df5"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_euler_vortex_mortar_split.jl",
+      "sha256": "af513a480626df0d251558da20af167fc9c367a30e6b1af428f673db868f0a0c"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_hypdiff_nonperiodic.jl",
+      "sha256": "c79529edd85d64cf4b185b0717f44e304cde2fb48888e7e0707c70bf272eeb5f"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_euler_vortex_amr.jl",
+      "sha256": "14beffa47698903ddc8fd2a78b8977c9596921944222104b1e40717b3849265d"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_euler_density_wave_tracers.jl",
+      "sha256": "a4f03cd4c621aef563d532ddeffed8720f8aa7d772ab00274163e888f234049f"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_euler_warm_bubble.jl",
+      "sha256": "7425a3f9140bacbdd795a95280466c4a7f0ccfa99ad1e94f24ba57e4f84d81f2"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_euler_vortex_er.jl",
+      "sha256": "bdbd3b57abf1599eb5c1e7c5d30d3105fcff2b8e64c13374434640f72a56fb51"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_euler_medium_blast_wave_amr.jl",
+      "sha256": "c8f8c0c04de96a9b590f69b88493073e3488cc99b5e0dd48d4796c414e359911"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_eulerpolytropic_convergence.jl",
+      "sha256": "dc16bbac184e4498dea925cf57dbd0426d777b118b9b1122ecde3034e0898e9d"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_euler_source_terms_amr_refine_coarsen.jl",
+      "sha256": "f1abbe3459e10f6ee546796b996c08a4dd662316b2e150c614a12bbddca33d85"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_euler_kelvin_helmholtz_instability.jl",
+      "sha256": "9a21a20900c2d3bb1ef2420b6093a4206bdc50dfb8f04b1f0637da5625d0c2d8"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_euler_vortex_mortar.jl",
+      "sha256": "8809381c31375619b77c7ef79c49adf2f15aa02184445f0b9451ac83f575bb9a"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_euler_positivity.jl",
+      "sha256": "0b7b97de6d873463ab7211041627796e6b3b11590bf75d94567400562c99ac2d"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_euler_vortex.jl",
+      "sha256": "0fdaf68deaeee276f5a7121705e7f350067f8edafdac0fbb902b09fd31d6d570"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_euler_ec.jl",
+      "sha256": "57c28fb976550a57b687893ffe0cafafe9d067564d77bd4754d68a0b6250538e"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_lbm_lid_driven_cavity.jl",
+      "sha256": "d0a31346ce46ca05ab4305c9ed8816404c08907005c4ee1491585d20905adff8"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_euler_source_terms_nonperiodic.jl",
+      "sha256": "d2231fc7a9bebde3c579b9ebbfea4b717ed2f19c40ca6323f5218ab72851dc12"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_euler_kelvin_helmholtz_instability_fjordholm_etal.jl",
+      "sha256": "884771b4b29a370da2eb47bf97b5346451a59578587a3495f818ba164562bf3a"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_eulermulti_ec.jl",
+      "sha256": "193eb568ee62db10d4f5cd2c1d47412c2fb7d1b330099656be51eb47acd382f3"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_euler_vortex_mortar_shockcapturing.jl",
+      "sha256": "2fb62f16f312be4f40b3e20debb94ff8332001374ee9f83f06daa8d8a3e1270a"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_euleracoustics_co-rotating_vortex_pair.jl",
+      "sha256": "8cfda6884d0aee154a65065a9b602e71288ad411f700059830dc6d72c22e5676"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_eulermulti_es.jl",
+      "sha256": "beb872db1c2fb23212ee92eb948f169612921bb9c9d690e3752629a5855d3e9a"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_eulermulti_convergence_es.jl",
+      "sha256": "2bb36e5d2eaf00a5c8b8ed3d5918af3d969fb8af38a9c0c8e4e6bfa9415a47bb"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_euler_sedov_blast_wave.jl",
+      "sha256": "966ed11dca2b6767c4d5102c0b52bc80bb8703f80c45dadc6caf459b818301a7"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/examples/tree_2d_dgsem/elixir_kpp.jl",
+      "sha256": "5bc6bddd5ceb80f83469393305954dbdb4953012d7a0d70677d448396bc908c2"
+    },
+    {
+      "from": "local:grep_rule.json",
+      "path": "/work/grep_rule.json",
+      "sha256": "076b8365b0dbf0c1ca7e9eda14e96fe5807e48b85a9f0450afca418fbc825836"
+    },
+    {
+      "from": "local:regions.json",
+      "path": "/work/regions.json",
+      "sha256": "ded42e2532d198eb521f9bf00772ce56d5fd62df3bf1445e3b6701f3f027b668"
+    },
+    {
+      "from": "local:scope_rules.md",
+      "path": "/work/scope_rules.md",
+      "sha256": "8df02097492dd6f6f0fd106238ff349ac5d8fe8db72e0ac272169cc963c5188c"
+    }
+  ],
+  "output": "extracted.json",
+  "save_as": "benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c11of14/e2.json",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "session_id": "ecd42fb5-345b-456e-b0f4-db022d04d7d3",
+  "started": "2026-12-03T09:22:39Z",
+  "allowed_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "Bash(python3:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(sort:*)",
+    "Bash(diff:*)",
+    "Bash(mkdir:*)",
+    "Bash(sha256sum:*)"
+  ],
+  "denied_tools": [
+    "WebSearch",
+    "WebFetch",
+    "Agent",
+    "Skill",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(pip:*)",
+    "Bash(pip3:*)",
+    "Bash(git:*)",
+    "Bash(ssh:*)",
+    "Bash(nc:*)"
+  ],
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "~/.local/share/claude/versions/2.1.332",
+    "/opt/claude",
+    "--bind",
+    "<clean-room>/w0597/cfg",
+    "/cfg",
+    "--bind",
+    "<clean-room>/w0597/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "/opt/claude",
+    "<claude args: see session log>"
+  ],
+  "env_names": [
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CONFIG_DIR",
+    "HOME",
+    "LANG",
+    "PATH"
+  ],
+  "brief_sha256": "b4bafe69e0d0f6e1c0db4cb7bbee15d7baba75b4b8220d094e62435c95a127f3",
+  "prompt_sha256": "4d25ef6f44a9692cb5558474cf78244484537a91f3db2740c532c8f30cd5ab45",
+  "ended": "2026-12-03T09:23:18Z",
+  "session_ok": true,
+  "tool_calls": 7,
+  "tool_calls_naming_outside_paths": 1,
+  "session_log": "w0597.jsonl",
+  "output_sha256": "913f67a302838939030eb4f0a8dcc51dd167c87f6da91204a1eea4bc6d6e4632"
+}

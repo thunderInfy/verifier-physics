@@ -1,0 +1,250 @@
+{
+  "team": "founders",
+  "worker": "w0562",
+  "staged_at": "2026-12-03T08:44:41Z",
+  "repo_main": "b475dff0e53bdf88a03dbd76f8cd80f116d2c871",
+  "files": [
+    {
+      "from": "local:src",
+      "path": "/work/src/preprocessor/util/ecs_elt_typ_liste.h",
+      "sha256": "31a5c8253d4d1a9bf6436de51171f772728a0e679cf6e81e35eeeee43f2d216c"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/preprocessor/util/ecs_fic.c",
+      "sha256": "cd06269a922bd1543280335a9f53df43ed7f445d0dcdbfba68289e3660d1869d"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/preprocessor/util/ecs_tab.c",
+      "sha256": "1f634e5dee2b5086512eabf7bc8d24d22a34b6d595b607d8ed1c11538ce09775"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/preprocessor/util/ecs_tab.h",
+      "sha256": "6b16a1315eb40dc21767d4dc155bf34ab9f941532a1cfab2e2384177153e22db"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/preprocessor/pre-post/ecs_table_post_med.c",
+      "sha256": "13f9197f074442ac73d54da0e47a3e56f90734f0375e7b8cef14af6918eb9c83"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/preprocessor/pre-post/ecs_table_post_ens.c",
+      "sha256": "b42145e7468a1acc242a27aac0c1b06eee4708571fbe2f9fdcb50f127ae04e52"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/preprocessor/pre-post/ecs_table_post_cgns.c",
+      "sha256": "6bb6dc403bcc0edd3c9e310306972f61092b521d730e854c3381bd5dfb2cd671"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/preprocessor/pre-post/ecs_table_post.c",
+      "sha256": "b61f99e7158bc44986a659627577cf2e2f080c2357b81aaaf7b19c590ff86a7d"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/preprocessor/pre-post/ecs_pre_nopo.c",
+      "sha256": "98e6ed22762d57434bf1f8dd12004063b3d5e08d9ae2d2aa034858cc44a0a39e"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/preprocessor/pre-post/ecs_table_comm.h",
+      "sha256": "1296e351a813d8e91bb87d54dd68060dbdb1492c2ce6bd04cc1469788cc4512c"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/preprocessor/pre-post/ecs_table_comm.c",
+      "sha256": "6e09af7487bd8d100505fec8d36029ccd73cffc1aa97edb43a9d7502d4b53a75"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/cdo/cs_equation_param.h",
+      "sha256": "c011de1d0a979fe6e237aed04974b326bbb32b225138f831b66cdfccfad44483"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/alge/cs_saddle_solver.cpp",
+      "sha256": "97946e6de7c7c5833cbe9e76f87087c9532a0771a4dbec7d430b4995b6d53222"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/base/cs_runge_kutta_integrator_param.h",
+      "sha256": "ad6500761deb7624fecd7258b2ebbb09d1ebad108c816aa85198c8fef86cf09e"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/base/cs_runge_kutta_integrator.cpp",
+      "sha256": "b7ad3443015b5a1b66ce75df96051b16e03293964aee60ec3c86950cce10bd64"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/base/cs_solve_equation.cpp",
+      "sha256": "b2d4857e861c0a2dbbd2602770a803e5ab19f3c4ed620b0e62fdc11de08e3bc3"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/base/cs_pressure_correction.cpp",
+      "sha256": "2e449b97a88420952144a7afca0a6a376cda1190e975823b07447e19f8e7de33"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/base/cs_runge_kutta_integrator.h",
+      "sha256": "90505fcd334e0391e144c5717cc5a2f50293299f240a5634f256f4e945bb4d64"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/base/cs_solve_navier_stokes.cpp",
+      "sha256": "da44d3f803a2bb0c66e4dedc7ffcab3c3c7eb6f569a026a880586e17c8d30589"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/base/cs_time_stepping.cpp",
+      "sha256": "cd1236986dcb859b33eccc05a9c32924efc92762431b576bdecd99858a45b911"
+    },
+    {
+      "from": "local:grep_rule.json",
+      "path": "/work/grep_rule.json",
+      "sha256": "076b8365b0dbf0c1ca7e9eda14e96fe5807e48b85a9f0450afca418fbc825836"
+    },
+    {
+      "from": "local:regions.json",
+      "path": "/work/regions.json",
+      "sha256": "28006f2f16074257363966c0121aa09665444ea5c6d4c5065f02e4fc59889dcb"
+    },
+    {
+      "from": "local:scope_rules.md",
+      "path": "/work/scope_rules.md",
+      "sha256": "8df02097492dd6f6f0fd106238ff349ac5d8fe8db72e0ac272169cc963c5188c"
+    },
+    {
+      "from": "local:record_P.json",
+      "path": "/work/record_P.json",
+      "sha256": "33a8091e193dd33499ee90a592f475b286fde9b63716e5f265c1226b9f8ddfc4"
+    },
+    {
+      "from": "local:record_Q.json",
+      "path": "/work/record_Q.json",
+      "sha256": "4b530dfe010eb5354bf0bf5623e96a3f0b91767dfb3886243d8fc71d4fd8ac47"
+    },
+    {
+      "from": "local:record_L.json",
+      "path": "/work/record_L.json",
+      "sha256": "16f5eb86403b1b3e90faad736dd3943a527bd4bec86e5bb665bb2dfbc90fc1ae"
+    }
+  ],
+  "output": "adjudicated.json",
+  "save_as": "benchmark/artifact_harvest/extracted/code-saturne__code_saturne__c3of3/adjudicated.json",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "session_id": "4639b69e-673e-4208-823f-6d26f75854e3",
+  "started": "2026-12-03T08:44:42Z",
+  "allowed_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "Bash(python3:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(sort:*)",
+    "Bash(diff:*)",
+    "Bash(mkdir:*)",
+    "Bash(sha256sum:*)"
+  ],
+  "denied_tools": [
+    "WebSearch",
+    "WebFetch",
+    "Agent",
+    "Skill",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(pip:*)",
+    "Bash(pip3:*)",
+    "Bash(git:*)",
+    "Bash(ssh:*)",
+    "Bash(nc:*)"
+  ],
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "~/.local/share/claude/versions/2.1.332",
+    "/opt/claude",
+    "--bind",
+    "<clean-room>/w0562/cfg",
+    "/cfg",
+    "--bind",
+    "<clean-room>/w0562/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "/opt/claude",
+    "<claude args: see session log>"
+  ],
+  "env_names": [
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CONFIG_DIR",
+    "HOME",
+    "LANG",
+    "PATH"
+  ],
+  "brief_sha256": "e781e2363f676cebf863bf11938a1600aefd05c88d8d7401a66985e483775168",
+  "prompt_sha256": "aa4dd0c147ed98aaba004ad1823f148f6c8a95d48bb197ea47f5f89e48d7c93b",
+  "ended": "2026-12-03T08:45:39Z",
+  "session_ok": true,
+  "tool_calls": 10,
+  "tool_calls_naming_outside_paths": 2,
+  "session_log": "w0562.jsonl",
+  "output_sha256": "aa72d0edc06557ed7719f701aaf35b6280b660c50017240bbe7f31cbeca12b57"
+}

@@ -1,0 +1,496 @@
+{
+ "repository": "gimli-org/pyGIMLi",
+ "commit": "70fbea8fa9422657524123203b232416d6af2627",
+ "regions": [
+  {
+   "id": "T0001",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Class RungeKutta low-storage coefficient lists rk4a/rk4b/rk4c.",
+   "artifacts": [
+    {
+     "artifact_id": "T0001.1",
+     "form": "low_storage",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "RungeKutta.rk4a / rk4b / rk4c",
+     "file": "pygimli/solver/solver.py",
+     "lines": [
+      2711,
+      2725
+     ],
+     "stages": 5,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "pygimli/solver/solver.py",
+       "lines": [
+        2700,
+        2705
+       ],
+       "text": "        # if verbose and (n % verbose == 0):\n        #     # print(min(u[n]), max(u[n]))\n        #     print(\"timesteps:\", n, \"/\", len(times),\n        #           'runtime:', sw.duration(), \"s\",\n        #           'assemble:', np.mean(timeAssemble),\n        #           'solve:', np.mean(timeSolve))"
+      },
+      {
+       "file": "pygimli/solver/solver.py",
+       "lines": [
+        2710,
+        2710
+       ],
+       "text": "    \"\"\"TODO DOCUMENT ME\"\"\""
+      },
+      {
+       "file": "pygimli/solver/solver.py",
+       "lines": [
+        2798,
+        2798
+       ],
+       "text": "            # low storage Version of rk4"
+      }
+     ],
+     "remarks": "Class attribute lists rk4a (lines 2711-2715), rk4b (2716-2720), rk4c (2721-2725), 5 entries each, used in a 2N low-storage loop in step() lines 2797-2812 (resU = rk4a[j]*resU + dt*rhs; u += rk4b[j]*resU). Entries not copied (not a round-1 form)."
+    }
+   ]
+  },
+  {
+   "id": "T0002",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "RungeKutta.step() step code for order 1, 3, 4; the order-5 branch (2797-2812) uses rk4a/rk4b/rk4c already recorded as T0001.1.",
+   "artifacts": [
+    {
+     "artifact_id": "T0002.1",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": false,
+     "name_in_code": "RungeKutta.step (order == 1)",
+     "file": "pygimli/solver/solver.py",
+     "lines": [
+      2768,
+      2772
+     ],
+     "stages": 1,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[1][0]",
+       "text": "self.u",
+       "file": "pygimli/solver/solver.py",
+       "line": 2772,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1"
+       ],
+       "implicit_unit": true
+      },
+      {
+       "pos": "beta[1][0]",
+       "text": "self.dt * k1",
+       "file": "pygimli/solver/solver.py",
+       "line": 2772,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1"
+       ],
+       "implicit_unit": true
+      }
+     ],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "pygimli/solver/solver.py",
+       "lines": [
+        2769,
+        2769
+       ],
+       "text": "            # explicit Euler"
+      },
+      {
+       "file": "pygimli/solver/solver.py",
+       "lines": [
+        2764,
+        2764
+       ],
+       "text": "        \"\"\"TODO DOCUMENT ME\"\"\""
+      },
+      {
+       "file": "pygimli/solver/solver.py",
+       "lines": [
+        2710,
+        2710
+       ],
+       "text": "    \"\"\"TODO DOCUMENT ME\"\"\""
+      }
+     ],
+     "remarks": "Step code in RungeKutta.step(); u_0 = self.u, L(x) = self.solver.explicitRHS(x, <time>). Entry 'text' is the verbatim source term (substring of the line) holding the coefficient; 'factors' lists the literal factors after syntactic distribution, where '/N' denotes division of the term by literal N and '1' marks an implicit unit factor (no literal written; such entries carry implicit_unit: true). Update written in place as self.u += self.dt * k1 (alpha term is the += target self.u)."
+    },
+    {
+     "artifact_id": "T0002.2",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": false,
+     "name_in_code": "RungeKutta.step (order == 3)",
+     "file": "pygimli/solver/solver.py",
+     "lines": [
+      2774,
+      2783
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[1][0]",
+       "text": "self.u",
+       "file": "pygimli/solver/solver.py",
+       "line": 2776,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1"
+       ],
+       "implicit_unit": true
+      },
+      {
+       "pos": "beta[1][0]",
+       "text": "self.dt * k1",
+       "file": "pygimli/solver/solver.py",
+       "line": 2776,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1"
+       ],
+       "implicit_unit": true
+      },
+      {
+       "pos": "alpha[2][0]",
+       "text": "(3*self.u + k1 + self.dt*k2)/4",
+       "file": "pygimli/solver/solver.py",
+       "line": 2779,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "3",
+        "/4"
+       ]
+      },
+      {
+       "pos": "alpha[2][1]",
+       "text": "(3*self.u + k1 + self.dt*k2)/4",
+       "file": "pygimli/solver/solver.py",
+       "line": 2779,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1",
+        "/4"
+       ],
+       "implicit_unit": true
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "(3*self.u + k1 + self.dt*k2)/4",
+       "file": "pygimli/solver/solver.py",
+       "line": 2779,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1",
+        "/4"
+       ],
+       "implicit_unit": true
+      },
+      {
+       "pos": "alpha[3][0]",
+       "text": "(self.u + 2*k2 + 2*self.dt*k3)/3",
+       "file": "pygimli/solver/solver.py",
+       "line": 2783,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1",
+        "/3"
+       ],
+       "implicit_unit": true
+      },
+      {
+       "pos": "alpha[3][2]",
+       "text": "(self.u + 2*k2 + 2*self.dt*k3)/3",
+       "file": "pygimli/solver/solver.py",
+       "line": 2783,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "2",
+        "/3"
+       ]
+      },
+      {
+       "pos": "beta[3][2]",
+       "text": "(self.u + 2*k2 + 2*self.dt*k3)/3",
+       "file": "pygimli/solver/solver.py",
+       "line": 2783,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "2",
+        "/3"
+       ]
+      }
+     ],
+     "implicit_zeros": "beta[2][0], alpha[3][1], beta[3][0], beta[3][1] have no term in the code",
+     "attached_text": [
+      {
+       "file": "pygimli/solver/solver.py",
+       "lines": [
+        2769,
+        2769
+       ],
+       "text": "            # explicit Euler"
+      },
+      {
+       "file": "pygimli/solver/solver.py",
+       "lines": [
+        2764,
+        2764
+       ],
+       "text": "        \"\"\"TODO DOCUMENT ME\"\"\""
+      },
+      {
+       "file": "pygimli/solver/solver.py",
+       "lines": [
+        2710,
+        2710
+       ],
+       "text": "    \"\"\"TODO DOCUMENT ME\"\"\""
+      }
+     ],
+     "remarks": "Step code in RungeKutta.step(); u_0 = self.u, L(x) = self.solver.explicitRHS(x, <time>). Entry 'text' is the verbatim source term (substring of the line) holding the coefficient; 'factors' lists the literal factors after syntactic distribution, where '/N' denotes division of the term by literal N and '1' marks an implicit unit factor (no literal written; such entries carry implicit_unit: true). Variable k1 holds u_1 after line 2776, k2 holds u_2 after line 2779; the stage RHS values are assigned to the same names first (k1 = L(u_0) on 2775, k2 = L(k1) on 2778, k3 = L(k2) on 2781)."
+    },
+    {
+     "artifact_id": "T0002.3",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": false,
+     "name_in_code": "RungeKutta.step (order == 4)",
+     "file": "pygimli/solver/solver.py",
+     "lines": [
+      2785,
+      2795
+     ],
+     "stages": 4,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[1][0]",
+       "text": "self.u",
+       "file": "pygimli/solver/solver.py",
+       "line": 2789,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1"
+       ],
+       "implicit_unit": true
+      },
+      {
+       "pos": "beta[1][0]",
+       "text": "self.dt/2 * k1",
+       "file": "pygimli/solver/solver.py",
+       "line": 2789,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "/2"
+       ]
+      },
+      {
+       "pos": "alpha[2][0]",
+       "text": "self.u",
+       "file": "pygimli/solver/solver.py",
+       "line": 2791,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1"
+       ],
+       "implicit_unit": true
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "self.dt/2 * k2",
+       "file": "pygimli/solver/solver.py",
+       "line": 2791,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "/2"
+       ]
+      },
+      {
+       "pos": "alpha[3][0]",
+       "text": "self.u",
+       "file": "pygimli/solver/solver.py",
+       "line": 2793,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1"
+       ],
+       "implicit_unit": true
+      },
+      {
+       "pos": "beta[3][2]",
+       "text": "self.dt * k3",
+       "file": "pygimli/solver/solver.py",
+       "line": 2793,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1"
+       ],
+       "implicit_unit": true
+      },
+      {
+       "pos": "alpha[4][0]",
+       "text": "self.u",
+       "file": "pygimli/solver/solver.py",
+       "line": 2795,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1"
+       ],
+       "implicit_unit": true
+      },
+      {
+       "pos": "beta[4][0]",
+       "text": "1./6. * self.dt * (k1 + 2.0 * k2 + 2.0 * k3 + k4)",
+       "file": "pygimli/solver/solver.py",
+       "line": 2795,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1./6.",
+        "1"
+       ],
+       "implicit_unit": true
+      },
+      {
+       "pos": "beta[4][1]",
+       "text": "1./6. * self.dt * (k1 + 2.0 * k2 + 2.0 * k3 + k4)",
+       "file": "pygimli/solver/solver.py",
+       "line": 2795,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1./6.",
+        "2.0"
+       ]
+      },
+      {
+       "pos": "beta[4][2]",
+       "text": "1./6. * self.dt * (k1 + 2.0 * k2 + 2.0 * k3 + k4)",
+       "file": "pygimli/solver/solver.py",
+       "line": 2795,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1./6.",
+        "2.0"
+       ]
+      },
+      {
+       "pos": "beta[4][3]",
+       "text": "1./6. * self.dt * (k1 + 2.0 * k2 + 2.0 * k3 + k4)",
+       "file": "pygimli/solver/solver.py",
+       "line": 2795,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1./6.",
+        "1"
+       ],
+       "implicit_unit": true
+      }
+     ],
+     "implicit_zeros": "in stages 2-4 no alpha[i][k] with k>=1 is written, and in stages 2-3 no beta[i][k] with k<i-1 is written (every stage is formed from self.u)",
+     "attached_text": [
+      {
+       "file": "pygimli/solver/solver.py",
+       "lines": [
+        2786,
+        2786
+       ],
+       "text": "            # classical 4 step Runge-Kutta rk4"
+      },
+      {
+       "file": "pygimli/solver/solver.py",
+       "lines": [
+        2769,
+        2769
+       ],
+       "text": "            # explicit Euler"
+      },
+      {
+       "file": "pygimli/solver/solver.py",
+       "lines": [
+        2764,
+        2764
+       ],
+       "text": "        \"\"\"TODO DOCUMENT ME\"\"\""
+      },
+      {
+       "file": "pygimli/solver/solver.py",
+       "lines": [
+        2710,
+        2710
+       ],
+       "text": "    \"\"\"TODO DOCUMENT ME\"\"\""
+      }
+     ],
+     "remarks": "Step code in RungeKutta.step(); u_0 = self.u, L(x) = self.solver.explicitRHS(x, <time>). Entry 'text' is the verbatim source term (substring of the line) holding the coefficient; 'factors' lists the literal factors after syntactic distribution, where '/N' denotes division of the term by literal N and '1' marks an implicit unit factor (no literal written; such entries carry implicit_unit: true). Stages are written inline as the first argument of explicitRHS (k_{i+1} = L(self.u + ...)); Shu-Osher stage u_i is that argument, k_{i+1} = L(u_i), k1 = L(u_0). The time argument also varies per stage (lines 2790, 2792, 2794), not recorded as entries. Update is in place: self.u += ... (alpha[4][0] is the += target). beta[4][0] and beta[4][3] have an implicit unit inner factor (k1, k4)."
+    }
+   ]
+  }
+ ],
+ "counts": {
+  "regions": 2,
+  "with_artifacts": 2,
+  "passover_by_reason": {},
+  "artifacts": 4,
+  "artifacts_type_T": 3,
+  "step_code": 3,
+  "inactive": 0,
+  "entries": 21,
+  "computed_entries": 0
+ }
+}

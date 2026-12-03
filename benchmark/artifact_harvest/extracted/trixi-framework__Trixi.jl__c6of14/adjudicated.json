@@ -1,0 +1,553 @@
+{
+ "repository": "trixi-framework/Trixi.jl",
+ "commit": "bf8b8f74d37311527e0cd5a83a212543689bb077",
+ "regions": [
+  {
+   "id": "T0378",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0379",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0380",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0381",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0382",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0383",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0384",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0385",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0386",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0387",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0388",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0389",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0390",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0391",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0392",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0393",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0394",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0395",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0396",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0397",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0398",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0399",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0400",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0401",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0402",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0403",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0404",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0405",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0406",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0407",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0408",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0409",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0410",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0411",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0412",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0413",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0414",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0415",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0416",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0417",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0418",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0419",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0420",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0421",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0422",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0423",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0424",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0425",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0426",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0427",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0428",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0429",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0430",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0431",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0432",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0433",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0434",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0435",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0436",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0437",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0438",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0439",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0440",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0441",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0442",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0443",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0444",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0445",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0446",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0447",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0448",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0449",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0450",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0451",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0452",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Adjudicated from source: hit lines are package imports, calls of library integrators by name (e.g. CarpenterKennedy2N54, SSPRK83) or literature citations; no coefficient literals in the region.",
+   "artifacts": []
+  }
+ ],
+ "matching": [],
+ "unmatched": {
+  "P": [],
+  "Q": [],
+  "L": []
+ },
+ "counts": {
+  "regions": 75,
+  "with_artifacts": 0,
+  "passover_by_reason": {
+   "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 75
+  },
+  "artifacts": 0,
+  "artifacts_type_T": 0,
+  "step_code": 0,
+  "inactive": 0,
+  "entries": 0,
+  "computed_entries": 0,
+  "found_by_adjudicator": 0,
+  "ambiguous": 0,
+  "doc_code_mismatch": 0
+ }
+}

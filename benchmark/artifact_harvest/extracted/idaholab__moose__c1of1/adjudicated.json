@@ -1,0 +1,1660 @@
+{
+ "repository": "idaholab/moose",
+ "commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+ "adjudicator_notes": "doc_code_mismatch is set on the documentation artifact of each doc/code pair (counted once per pair) and lists every position where the doc tableau text differs from the code literal text.",
+ "regions": [
+  {
+   "id": "T0001",
+   "path": "framework/include/timeintegrators/AStableDirk4.h",
+   "start_line": 1,
+   "end_line": 69,
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "AStableDirk4.h: diagonally implicit RK tableau in doc comment and value comments; implicit.",
+   "artifacts": []
+  },
+  {
+   "id": "T0002",
+   "path": "framework/include/timeintegrators/AStableDirk4.h",
+   "start_line": 54,
+   "end_line": 114,
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "AStableDirk4.h: comment values and declarations of implicit DIRK _c, _a, _b.",
+   "artifacts": []
+  },
+  {
+   "id": "T0003",
+   "path": "framework/include/timeintegrators/ExplicitMidpoint.h",
+   "start_line": 1,
+   "end_line": 38,
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0003.1",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": true,
+     "name_in_code": "ExplicitMidpoint (class doc comment)",
+     "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+     "lines": [
+      18,
+      21
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "c[1]",
+       "text": "0",
+       "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+       "line": 18,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+       "line": 18,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[2]",
+       "text": "1/2",
+       "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+       "line": 19,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1/2",
+       "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+       "line": 19,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+       "line": 19,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[1]",
+       "text": "0",
+       "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+       "line": 21,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[2]",
+       "text": "1",
+       "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+       "line": 21,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": null,
+     "remarks": "Butcher tableau in the class Doxygen comment, documentation under rule (b): rows 'c | A row' on lines 18-19, separator line 20, b on line 21; the written diagonal zeros are recorded.",
+     "found_by_adjudicator": false,
+     "ambiguous": false,
+     "note": null,
+     "doc_code_mismatch": {
+      "doc_artifact": "T0003.1",
+      "code_artifact": "T0003.2",
+      "positions": [
+       {
+        "pos": "A[2][1]",
+        "doc_text": "1/2",
+        "doc_file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+        "doc_line": 19,
+        "code_text": ".5",
+        "code_file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+        "code_line": 35
+       },
+       {
+        "pos": "c[2]",
+        "doc_text": "1/2",
+        "doc_file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+        "doc_line": 19,
+        "code_text": ".5",
+        "code_file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+        "code_line": 35
+       },
+       {
+        "pos": "b[1]",
+        "doc_text": "0",
+        "doc_file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+        "doc_line": 21,
+        "code_text": "0.",
+        "code_file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+        "code_line": 36
+       },
+       {
+        "pos": "b[2]",
+        "doc_text": "1",
+        "doc_file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+        "doc_line": 21,
+        "code_text": "1.",
+        "code_file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+        "code_line": 37
+       }
+      ]
+     }
+    },
+    {
+     "artifact_id": "T0003.2",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "ExplicitMidpoint",
+     "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+     "lines": [
+      35,
+      37
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[2][1]",
+       "text": ".5",
+       "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+       "line": 35,
+       "via_name": {
+        "name": "a()",
+        "line": 147
+       },
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[2]",
+       "text": ".5",
+       "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+       "line": 35,
+       "via_name": {
+        "name": "a()",
+        "line": 72
+       },
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[1]",
+       "text": "0.",
+       "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+       "line": 36,
+       "via_name": {
+        "name": "b1()",
+        "line": 164
+       },
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[2]",
+       "text": "1.",
+       "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+       "line": 37,
+       "via_name": {
+        "name": "b2()",
+        "line": 165
+       },
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": null,
+     "remarks": "Literals returned by the overrides a(), b1(), b2() of the pure virtuals of ExplicitRK2 (generic tableau ExplicitRK2.h lines 23-26); via_name lines are uses in framework/src/timeintegrators/ExplicitRK2.C: a() as stage-2 time (line 72, c[2]) and weight of f(Y_1) in stage 2 (line 147, A[2][1]); b1(), b2() as weights in the update stage (lines 164-165). c[1] and the first A row are not written in code and are not recorded. doc_code_mismatch for this pair is recorded on the doc artifact T0003.1.",
+     "found_by_adjudicator": false,
+     "ambiguous": false,
+     "note": null,
+     "doc_code_mismatch": null
+    }
+   ]
+  },
+  {
+   "id": "T0004",
+   "path": "framework/include/timeintegrators/ExplicitRK2.h",
+   "start_line": 1,
+   "end_line": 70,
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "ExplicitRK2.h: generic tableau with symbols a, b1, b2 only and pure virtual declarations; literal values are in the subclass headers (T0003, T0007, T0014).",
+   "artifacts": []
+  },
+  {
+   "id": "T0005",
+   "path": "framework/include/timeintegrators/ExplicitSSPRungeKutta.h",
+   "start_line": 1,
+   "end_line": 65,
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "ExplicitSSPRungeKutta.h: member declarations of _a, _b, _c; values in ExplicitSSPRungeKutta.C (T0017).",
+   "artifacts": []
+  },
+  {
+   "id": "T0006",
+   "path": "framework/include/timeintegrators/ExplicitTVDRK2.h",
+   "start_line": 1,
+   "end_line": 59,
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Region holds the class doc comment and declarations; the TVD-RK2 step code (header helper from line 84, postResidual in the .C file) lies outside every region.",
+   "artifacts": [
+    {
+     "artifact_id": "T0006.1",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": true,
+     "name_in_code": "ExplicitTVDRK2 (class doc comment)",
+     "file": "framework/include/timeintegrators/ExplicitTVDRK2.h",
+     "lines": [
+      19,
+      25
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "remarks": "Class Doxygen comment gives the two stages as mass-matrix residual equations, neither a coefficient table nor stage-combination code; location recorded, entries not copied.",
+     "found_by_adjudicator": false,
+     "ambiguous": true,
+     "note": "The comment states the stages as residual equations with literal factors, readable either as an explicit RK description outside the round-1 forms or as no artifact.",
+     "doc_code_mismatch": null
+    }
+   ]
+  },
+  {
+   "id": "T0007",
+   "path": "framework/include/timeintegrators/Heun.h",
+   "start_line": 1,
+   "end_line": 37,
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0007.1",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": true,
+     "name_in_code": "Heun (class doc comment)",
+     "file": "framework/include/timeintegrators/Heun.h",
+     "lines": [
+      18,
+      21
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "c[1]",
+       "text": "0",
+       "file": "framework/include/timeintegrators/Heun.h",
+       "line": 18,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "framework/include/timeintegrators/Heun.h",
+       "line": 18,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[2]",
+       "text": "1",
+       "file": "framework/include/timeintegrators/Heun.h",
+       "line": 19,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1",
+       "file": "framework/include/timeintegrators/Heun.h",
+       "line": 19,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "framework/include/timeintegrators/Heun.h",
+       "line": 19,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[1]",
+       "text": "1/2",
+       "file": "framework/include/timeintegrators/Heun.h",
+       "line": 21,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[2]",
+       "text": "1/2",
+       "file": "framework/include/timeintegrators/Heun.h",
+       "line": 21,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": null,
+     "remarks": "Butcher tableau in the class Doxygen comment, documentation under rule (b): rows 'c | A row' on lines 18-19, separator line 20, b on line 21; the written diagonal zeros are recorded.",
+     "found_by_adjudicator": false,
+     "ambiguous": false,
+     "note": null,
+     "doc_code_mismatch": {
+      "doc_artifact": "T0007.1",
+      "code_artifact": "T0007.2",
+      "positions": [
+       {
+        "pos": "A[2][1]",
+        "doc_text": "1",
+        "doc_file": "framework/include/timeintegrators/Heun.h",
+        "doc_line": 19,
+        "code_text": "1.",
+        "code_file": "framework/include/timeintegrators/Heun.h",
+        "code_line": 34
+       },
+       {
+        "pos": "c[2]",
+        "doc_text": "1",
+        "doc_file": "framework/include/timeintegrators/Heun.h",
+        "doc_line": 19,
+        "code_text": "1.",
+        "code_file": "framework/include/timeintegrators/Heun.h",
+        "code_line": 34
+       },
+       {
+        "pos": "b[1]",
+        "doc_text": "1/2",
+        "doc_file": "framework/include/timeintegrators/Heun.h",
+        "doc_line": 21,
+        "code_text": ".5",
+        "code_file": "framework/include/timeintegrators/Heun.h",
+        "code_line": 35
+       },
+       {
+        "pos": "b[2]",
+        "doc_text": "1/2",
+        "doc_file": "framework/include/timeintegrators/Heun.h",
+        "doc_line": 21,
+        "code_text": ".5",
+        "code_file": "framework/include/timeintegrators/Heun.h",
+        "code_line": 36
+       }
+      ]
+     }
+    },
+    {
+     "artifact_id": "T0007.2",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "Heun",
+     "file": "framework/include/timeintegrators/Heun.h",
+     "lines": [
+      34,
+      36
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[2][1]",
+       "text": "1.",
+       "file": "framework/include/timeintegrators/Heun.h",
+       "line": 34,
+       "via_name": {
+        "name": "a()",
+        "line": 147
+       },
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[2]",
+       "text": "1.",
+       "file": "framework/include/timeintegrators/Heun.h",
+       "line": 34,
+       "via_name": {
+        "name": "a()",
+        "line": 72
+       },
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[1]",
+       "text": ".5",
+       "file": "framework/include/timeintegrators/Heun.h",
+       "line": 35,
+       "via_name": {
+        "name": "b1()",
+        "line": 164
+       },
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[2]",
+       "text": ".5",
+       "file": "framework/include/timeintegrators/Heun.h",
+       "line": 36,
+       "via_name": {
+        "name": "b2()",
+        "line": 165
+       },
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": null,
+     "remarks": "Literals returned by the overrides a(), b1(), b2() of the pure virtuals of ExplicitRK2 (generic tableau ExplicitRK2.h lines 23-26); via_name lines are uses in framework/src/timeintegrators/ExplicitRK2.C: a() as stage-2 time (line 72, c[2]) and weight of f(Y_1) in stage 2 (line 147, A[2][1]); b1(), b2() as weights in the update stage (lines 164-165). c[1] and the first A row are not written in code and are not recorded. doc_code_mismatch for this pair is recorded on the doc artifact T0007.1.",
+     "found_by_adjudicator": false,
+     "ambiguous": false,
+     "note": null,
+     "doc_code_mismatch": null
+    }
+   ]
+  },
+  {
+   "id": "T0008",
+   "path": "framework/include/timeintegrators/ImplicitMidpoint.h",
+   "start_line": 1,
+   "end_line": 47,
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "ImplicitMidpoint.h: implicit RK tableau in doc comment.",
+   "artifacts": []
+  },
+  {
+   "id": "T0009",
+   "path": "framework/include/timeintegrators/LStableDirk2.h",
+   "start_line": 1,
+   "end_line": 62,
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "LStableDirk2.h: DIRK tableau in doc comment; implicit.",
+   "artifacts": []
+  },
+  {
+   "id": "T0010",
+   "path": "framework/include/timeintegrators/LStableDirk3.h",
+   "start_line": 1,
+   "end_line": 65,
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "LStableDirk3.h: DIRK tableau in doc comment; implicit.",
+   "artifacts": []
+  },
+  {
+   "id": "T0011",
+   "path": "framework/include/timeintegrators/LStableDirk3.h",
+   "start_line": 43,
+   "end_line": 91,
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "LStableDirk3.h: DIRK member declarations and value comments; implicit.",
+   "artifacts": []
+  },
+  {
+   "id": "T0012",
+   "path": "framework/include/timeintegrators/LStableDirk4.h",
+   "start_line": 1,
+   "end_line": 67,
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "LStableDirk4.h: DIRK tableau in doc comment; implicit.",
+   "artifacts": []
+  },
+  {
+   "id": "T0013",
+   "path": "framework/include/timeintegrators/LStableDirk4.h",
+   "start_line": 57,
+   "end_line": 101,
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "LStableDirk4.h: DIRK member declarations and comments; implicit.",
+   "artifacts": []
+  },
+  {
+   "id": "T0014",
+   "path": "framework/include/timeintegrators/Ralston.h",
+   "start_line": 1,
+   "end_line": 37,
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0014.1",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": true,
+     "name_in_code": "Ralston (class doc comment)",
+     "file": "framework/include/timeintegrators/Ralston.h",
+     "lines": [
+      18,
+      21
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "c[1]",
+       "text": "0",
+       "file": "framework/include/timeintegrators/Ralston.h",
+       "line": 18,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "framework/include/timeintegrators/Ralston.h",
+       "line": 18,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[2]",
+       "text": "2/3",
+       "file": "framework/include/timeintegrators/Ralston.h",
+       "line": 19,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "2/3",
+       "file": "framework/include/timeintegrators/Ralston.h",
+       "line": 19,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "framework/include/timeintegrators/Ralston.h",
+       "line": 19,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[1]",
+       "text": "1/4",
+       "file": "framework/include/timeintegrators/Ralston.h",
+       "line": 21,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[2]",
+       "text": "3/4",
+       "file": "framework/include/timeintegrators/Ralston.h",
+       "line": 21,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": null,
+     "remarks": "Butcher tableau in the class Doxygen comment, documentation under rule (b): rows 'c | A row' on lines 18-19, separator line 20, b on line 21; the written diagonal zeros are recorded.",
+     "found_by_adjudicator": false,
+     "ambiguous": false,
+     "note": null,
+     "doc_code_mismatch": {
+      "doc_artifact": "T0014.1",
+      "code_artifact": "T0014.2",
+      "positions": [
+       {
+        "pos": "A[2][1]",
+        "doc_text": "2/3",
+        "doc_file": "framework/include/timeintegrators/Ralston.h",
+        "doc_line": 19,
+        "code_text": "2. / 3.",
+        "code_file": "framework/include/timeintegrators/Ralston.h",
+        "code_line": 34
+       },
+       {
+        "pos": "c[2]",
+        "doc_text": "2/3",
+        "doc_file": "framework/include/timeintegrators/Ralston.h",
+        "doc_line": 19,
+        "code_text": "2. / 3.",
+        "code_file": "framework/include/timeintegrators/Ralston.h",
+        "code_line": 34
+       },
+       {
+        "pos": "b[1]",
+        "doc_text": "1/4",
+        "doc_file": "framework/include/timeintegrators/Ralston.h",
+        "doc_line": 21,
+        "code_text": ".25",
+        "code_file": "framework/include/timeintegrators/Ralston.h",
+        "code_line": 35
+       },
+       {
+        "pos": "b[2]",
+        "doc_text": "3/4",
+        "doc_file": "framework/include/timeintegrators/Ralston.h",
+        "doc_line": 21,
+        "code_text": ".75",
+        "code_file": "framework/include/timeintegrators/Ralston.h",
+        "code_line": 36
+       }
+      ]
+     }
+    },
+    {
+     "artifact_id": "T0014.2",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "Ralston",
+     "file": "framework/include/timeintegrators/Ralston.h",
+     "lines": [
+      34,
+      36
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[2][1]",
+       "text": "2. / 3.",
+       "file": "framework/include/timeintegrators/Ralston.h",
+       "line": 34,
+       "via_name": {
+        "name": "a()",
+        "line": 147
+       },
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[2]",
+       "text": "2. / 3.",
+       "file": "framework/include/timeintegrators/Ralston.h",
+       "line": 34,
+       "via_name": {
+        "name": "a()",
+        "line": 72
+       },
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[1]",
+       "text": ".25",
+       "file": "framework/include/timeintegrators/Ralston.h",
+       "line": 35,
+       "via_name": {
+        "name": "b1()",
+        "line": 164
+       },
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "b[2]",
+       "text": ".75",
+       "file": "framework/include/timeintegrators/Ralston.h",
+       "line": 36,
+       "via_name": {
+        "name": "b2()",
+        "line": 165
+       },
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": null,
+     "remarks": "Literals returned by the overrides a(), b1(), b2() of the pure virtuals of ExplicitRK2 (generic tableau ExplicitRK2.h lines 23-26); via_name lines are uses in framework/src/timeintegrators/ExplicitRK2.C: a() as stage-2 time (line 72, c[2]) and weight of f(Y_1) in stage 2 (line 147, A[2][1]); b1(), b2() as weights in the update stage (lines 164-165). c[1] and the first A row are not written in code and are not recorded. doc_code_mismatch for this pair is recorded on the doc artifact T0014.1.",
+     "found_by_adjudicator": false,
+     "ambiguous": false,
+     "note": null,
+     "doc_code_mismatch": null
+    }
+   ]
+  },
+  {
+   "id": "T0015",
+   "path": "framework/src/timeintegrators/AStableDirk4.C",
+   "start_line": 1,
+   "end_line": 54,
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "AStableDirk4.C: DIRK integrator, coefficients from gamma; implicit.",
+   "artifacts": []
+  },
+  {
+   "id": "T0016",
+   "path": "framework/src/timeintegrators/ExplicitRK2.C",
+   "start_line": 1,
+   "end_line": 59,
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "ExplicitRK2.C lines 1-59: registration, constructor, time-derivative code; coefficient uses by name lie outside the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0017",
+   "path": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+   "start_line": 1,
+   "end_line": 128,
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Header comments call the members Runge-Kutta 'a', 'b', 'c', but their use (lines 82-84, 130, 191-193, 212) is Shu-Osher.",
+   "artifacts": [
+    {
+     "artifact_id": "T0017.1",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "_a / _b / _c (_order == 1 branch)",
+     "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+     "lines": [
+      44,
+      46
+     ],
+     "stages": 1,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[1][0]",
+       "text": "1.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 44,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "beta[1][0]",
+       "text": "1.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 45,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[1]",
+       "text": "0.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 46,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": null,
+     "remarks": "Shu-Osher layout read from the code: row r (0-based) of a holds the weights of u^(0..r) forming u^(r+1), b[r] multiplies dt*L(u^(r)), c[r] is the stage-time fraction; mapped to alpha[r+1][k], beta[r+1][r], c[r+1]. Written padding entries of a with k > r are recorded at alpha[r+1][k] (never read: loops run k <= stage).",
+     "found_by_adjudicator": false,
+     "ambiguous": false,
+     "note": null,
+     "doc_code_mismatch": null
+    },
+    {
+     "artifact_id": "T0017.2",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "_a / _b / _c (_order == 2 branch)",
+     "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+     "lines": [
+      50,
+      52
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[1][0]",
+       "text": "1.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 50,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[1][1]",
+       "text": "0.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 50,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[2][0]",
+       "text": "0.5",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 50,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[2][1]",
+       "text": "0.5",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 50,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "beta[1][0]",
+       "text": "1.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 51,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "0.5",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 51,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[1]",
+       "text": "0.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 52,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[2]",
+       "text": "1.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 52,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": null,
+     "remarks": "Shu-Osher layout read from the code: row r (0-based) of a holds the weights of u^(0..r) forming u^(r+1), b[r] multiplies dt*L(u^(r)), c[r] is the stage-time fraction; mapped to alpha[r+1][k], beta[r+1][r], c[r+1]. Written padding entries of a with k > r are recorded at alpha[r+1][k] (never read: loops run k <= stage).",
+     "found_by_adjudicator": false,
+     "ambiguous": true,
+     "note": "Rows of a are padded with written literals the code never reads, so they can be read either as entries at their written positions or as non-entries; recorded as entries.",
+     "doc_code_mismatch": null
+    },
+    {
+     "artifact_id": "T0017.3",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "_a / _b / _c (_order == 3 branch)",
+     "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+     "lines": [
+      56,
+      58
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[1][0]",
+       "text": "1.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 56,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[1][1]",
+       "text": "0.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 56,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[1][2]",
+       "text": "0.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 56,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[2][0]",
+       "text": "0.75",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 56,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[2][1]",
+       "text": "0.25",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 56,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[2][2]",
+       "text": "0.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 56,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[3][0]",
+       "text": "1.0 / 3.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 56,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[3][1]",
+       "text": "0.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 56,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[3][2]",
+       "text": "2.0 / 3.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 56,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "beta[1][0]",
+       "text": "1.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 57,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "0.25",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 57,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "beta[3][2]",
+       "text": "2.0 / 3.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 57,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[1]",
+       "text": "0.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 58,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[2]",
+       "text": "1.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 58,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[3]",
+       "text": "0.5",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 58,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": null,
+     "remarks": "Shu-Osher layout read from the code: row r (0-based) of a holds the weights of u^(0..r) forming u^(r+1), b[r] multiplies dt*L(u^(r)), c[r] is the stage-time fraction; mapped to alpha[r+1][k], beta[r+1][r], c[r+1]. Written padding entries of a with k > r are recorded at alpha[r+1][k] (never read: loops run k <= stage).",
+     "found_by_adjudicator": false,
+     "ambiguous": true,
+     "note": "Rows of a are padded with written literals the code never reads, so they can be read either as entries at their written positions or as non-entries; recorded as entries.",
+     "doc_code_mismatch": null
+    }
+   ]
+  },
+  {
+   "id": "T0018",
+   "path": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+   "start_line": 116,
+   "end_line": 176,
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "ExplicitSSPRungeKutta.C: solve loop using _c by name; literal tables recorded under T0017.",
+   "artifacts": []
+  },
+  {
+   "id": "T0019",
+   "path": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+   "start_line": 154,
+   "end_line": 213,
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "ExplicitSSPRungeKutta.C: postResidual and duDotDuCoeff using _a, _b by name.",
+   "artifacts": []
+  },
+  {
+   "id": "T0020",
+   "path": "framework/src/timeintegrators/ExplicitTVDRK2.C",
+   "start_line": 1,
+   "end_line": 51,
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "ExplicitTVDRK2.C lines 1-51: registration, description string, constructor; step code outside the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0021",
+   "path": "framework/src/timeintegrators/Heun.C",
+   "start_line": 1,
+   "end_line": 22,
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Heun.C: registration and description string; coefficients in Heun.h (T0007).",
+   "artifacts": []
+  },
+  {
+   "id": "T0022",
+   "path": "framework/src/timeintegrators/ImplicitMidpoint.C",
+   "start_line": 1,
+   "end_line": 52,
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "ImplicitMidpoint.C: implicit RK integrator.",
+   "artifacts": []
+  },
+  {
+   "id": "T0023",
+   "path": "framework/src/timeintegrators/LStableDirk2.C",
+   "start_line": 1,
+   "end_line": 53,
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "LStableDirk2.C: DIRK integrator; implicit.",
+   "artifacts": []
+  },
+  {
+   "id": "T0024",
+   "path": "framework/src/timeintegrators/LStableDirk3.C",
+   "start_line": 1,
+   "end_line": 52,
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "LStableDirk3.C: DIRK integrator; implicit.",
+   "artifacts": []
+  },
+  {
+   "id": "T0025",
+   "path": "framework/src/timeintegrators/LStableDirk4.C",
+   "start_line": 1,
+   "end_line": 53,
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "LStableDirk4.C: DIRK coefficient arrays; implicit.",
+   "artifacts": []
+  },
+  {
+   "id": "T0026",
+   "path": "framework/src/timeintegrators/Ralston.C",
+   "start_line": 1,
+   "end_line": 22,
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Ralston.C: registration and description string; coefficients in Ralston.h (T0014).",
+   "artifacts": []
+  },
+  {
+   "id": "T0027",
+   "path": "test/tests/time_integrators/convergence/explicit_convergence.py",
+   "start_line": 1,
+   "end_line": 64,
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "explicit_convergence.py: integrator names in command strings and plot labels.",
+   "artifacts": []
+  },
+  {
+   "id": "T0028",
+   "path": "test/tests/time_integrators/convergence/explicit_ssprk_convergence.py",
+   "start_line": 12,
+   "end_line": 100,
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "explicit_ssprk_convergence.py: integrator names and orders in command strings and plot labels.",
+   "artifacts": []
+  },
+  {
+   "id": "T0029",
+   "path": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+   "start_line": 1,
+   "end_line": 47,
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "compute_gold_values.py lines 1-47: SSPRK class taking a, b, c as arguments; literal tables at lines 61-67 recorded under T0030.",
+   "artifacts": []
+  },
+  {
+   "id": "T0030",
+   "path": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+   "start_line": 31,
+   "end_line": 77,
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0030.1",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "ssprk11",
+     "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+     "lines": [
+      61,
+      61
+     ],
+     "stages": 1,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[1][0]",
+       "text": "1.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 61,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "beta[1][0]",
+       "text": "1.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 61,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[1]",
+       "text": "0.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 61,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": null,
+     "remarks": "Shu-Osher layout read from the code: row r (0-based) of a holds the weights of u^(0..r) forming u^(r+1), b[r] multiplies dt*L(u^(r)), c[r] is the stage-time fraction; mapped to alpha[r+1][k], beta[r+1][r], c[r+1]. Written padding entries of a with k > r are recorded at alpha[r+1][k] (never read: loops run k <= stage). Arguments of SSPRK(name, a, b, c); semantics from solveStep lines 35-45.",
+     "found_by_adjudicator": false,
+     "ambiguous": false,
+     "note": null,
+     "doc_code_mismatch": null
+    },
+    {
+     "artifact_id": "T0030.2",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "ssprk22",
+     "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+     "lines": [
+      62,
+      62
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[1][0]",
+       "text": "1.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 62,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[1][1]",
+       "text": "0.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 62,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[2][0]",
+       "text": "0.5",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 62,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[2][1]",
+       "text": "0.5",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 62,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "beta[1][0]",
+       "text": "1.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 62,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "0.5",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 62,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[1]",
+       "text": "0.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 62,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[2]",
+       "text": "1.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 62,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": null,
+     "remarks": "Shu-Osher layout read from the code: row r (0-based) of a holds the weights of u^(0..r) forming u^(r+1), b[r] multiplies dt*L(u^(r)), c[r] is the stage-time fraction; mapped to alpha[r+1][k], beta[r+1][r], c[r+1]. Written padding entries of a with k > r are recorded at alpha[r+1][k] (never read: loops run k <= stage). Arguments of SSPRK(name, a, b, c); semantics from solveStep lines 35-45.",
+     "found_by_adjudicator": false,
+     "ambiguous": true,
+     "note": "Rows of a are padded with written literals the code never reads, so they can be read either as entries at their written positions or as non-entries; recorded as entries.",
+     "doc_code_mismatch": null
+    },
+    {
+     "artifact_id": "T0030.3",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "ssprk33",
+     "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+     "lines": [
+      63,
+      68
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[1][0]",
+       "text": "1.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 65,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[1][1]",
+       "text": "0.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 65,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[1][2]",
+       "text": "0.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 65,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[2][0]",
+       "text": "0.75",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 65,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[2][1]",
+       "text": "0.25",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 65,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[2][2]",
+       "text": "0.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 65,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[3][0]",
+       "text": "1.0 / 3.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 65,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[3][1]",
+       "text": "0.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 65,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[3][2]",
+       "text": "2.0 / 3.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 65,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "beta[1][0]",
+       "text": "1.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 66,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "0.25",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 66,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "beta[3][2]",
+       "text": "2.0 / 3.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 66,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[1]",
+       "text": "0.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 67,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[2]",
+       "text": "1.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 67,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "c[3]",
+       "text": "0.5",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 67,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      }
+     ],
+     "implicit_zeros": null,
+     "remarks": "Shu-Osher layout read from the code: row r (0-based) of a holds the weights of u^(0..r) forming u^(r+1), b[r] multiplies dt*L(u^(r)), c[r] is the stage-time fraction; mapped to alpha[r+1][k], beta[r+1][r], c[r+1]. Written padding entries of a with k > r are recorded at alpha[r+1][k] (never read: loops run k <= stage). Arguments of SSPRK(name, a, b, c); semantics from solveStep lines 35-45.",
+     "found_by_adjudicator": false,
+     "ambiguous": true,
+     "note": "Rows of a are padded with written literals the code never reads, so they can be read either as entries at their written positions or as non-entries; recorded as entries.",
+     "doc_code_mismatch": null
+    }
+   ]
+  },
+  {
+   "id": "T0031",
+   "path": "test/tests/time_integrators/scalar/run.py",
+   "start_line": 22,
+   "end_line": 82,
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "scalar/run.py: list of integrator names.",
+   "artifacts": []
+  },
+  {
+   "id": "T0032",
+   "path": "test/tests/time_integrators/scalar/run.py",
+   "start_line": 75,
+   "end_line": 136,
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "scalar/run.py: list of integrator names, dt list and plot styles.",
+   "artifacts": []
+  }
+ ],
+ "matching": [
+  {
+   "artifact_id": "T0003.1",
+   "P_id": "T0003.1",
+   "Q_id": "T0003.1",
+   "L_id": null
+  },
+  {
+   "artifact_id": "T0003.2",
+   "P_id": "T0003.2",
+   "Q_id": "T0003.2",
+   "L_id": "T0003.1"
+  },
+  {
+   "artifact_id": "T0006.1",
+   "P_id": "T0006.1",
+   "Q_id": "T0006.1",
+   "L_id": null
+  },
+  {
+   "artifact_id": "T0007.1",
+   "P_id": "T0007.1",
+   "Q_id": "T0007.1",
+   "L_id": null
+  },
+  {
+   "artifact_id": "T0007.2",
+   "P_id": "T0007.2",
+   "Q_id": "T0007.2",
+   "L_id": "T0007.1"
+  },
+  {
+   "artifact_id": "T0014.1",
+   "P_id": "T0014.1",
+   "Q_id": "T0014.1",
+   "L_id": null
+  },
+  {
+   "artifact_id": "T0014.2",
+   "P_id": "T0014.2",
+   "Q_id": "T0014.2",
+   "L_id": "T0014.1"
+  },
+  {
+   "artifact_id": "T0017.1",
+   "P_id": "T0017.1",
+   "Q_id": "T0017.1",
+   "L_id": "T0017.1"
+  },
+  {
+   "artifact_id": "T0017.2",
+   "P_id": "T0017.2",
+   "Q_id": "T0017.2",
+   "L_id": "T0017.2"
+  },
+  {
+   "artifact_id": "T0017.3",
+   "P_id": "T0017.3",
+   "Q_id": "T0017.3",
+   "L_id": "T0017.3"
+  },
+  {
+   "artifact_id": "T0030.1",
+   "P_id": "T0030.1",
+   "Q_id": "T0030.1",
+   "L_id": "T0030.1"
+  },
+  {
+   "artifact_id": "T0030.2",
+   "P_id": "T0030.2",
+   "Q_id": "T0030.2",
+   "L_id": "T0030.2"
+  },
+  {
+   "artifact_id": "T0030.3",
+   "P_id": "T0030.3",
+   "Q_id": "T0030.3",
+   "L_id": "T0030.3"
+  }
+ ],
+ "unmatched": {
+  "P": [
+   "T0004.1"
+  ],
+  "Q": [],
+  "L": []
+ },
+ "counts": {
+  "regions": 32,
+  "with_artifacts": 6,
+  "passover_by_reason": {
+   "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 13,
+   "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 13
+  },
+  "artifacts": 13,
+  "artifacts_type_T": 12,
+  "explicit_rk_other_layouts": 1,
+  "step_code": 0,
+  "inactive": 4,
+  "entries": 85,
+  "computed_entries": 0,
+  "found_by_adjudicator": 0,
+  "ambiguous": 5,
+  "doc_code_mismatch": 3
+ }
+}

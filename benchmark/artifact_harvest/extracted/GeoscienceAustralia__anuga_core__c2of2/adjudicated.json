@@ -1,0 +1,1226 @@
+{
+ "repository": "GeoscienceAustralia/anuga_core",
+ "commit": "2eb1c9b8731cb3a9999128c81de49762d22be3e0",
+ "regions": [
+  {
+   "id": "T0048",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Imports/header of _evolve_one_rk2_step_gpu; its literal weights are at line 7315 (T0050).",
+   "artifacts": []
+  },
+  {
+   "id": "T0049",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Backup and first stage of _evolve_one_rk2_step_gpu with no literal weight; the combination literal at 7315 is in T0050.",
+   "artifacts": []
+  },
+  {
+   "id": "T0050",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0050.1",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": false,
+     "name_in_code": "_evolve_one_rk2_step_gpu",
+     "file": "anuga/shallow_water/shallow_water_domain.py",
+     "lines": [
+      7170,
+      7315
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "implicit_zeros": "alpha[1][0], beta[1][0] (bare Euler update, no literal); beta[2][0] (no such term)",
+     "remarks": "Step code under rule (f): backup of Q^n, then per stage protect/extrapolate, boundaries, compute fluxes, forcing and a bare Euler update (dt*L with factor 1, no literal written, so alpha[i][i-1], beta[i][i-1] of a stage without a combination call are not recorded as entries); a combination call saxpy(a, b[, c]) means Q = (a*Q_current + b*Q_backup)[/c] (docstrings sw_domain_gpu_ext.pyx:2443-2459), so a -> alpha[i][i-1] and beta[i][i-1] (factors a, 1), b -> alpha[i][0], c recorded in 'divisors'. The flux call differs between stages only in its substep-index arguments (bookkeeping), taken as the same operator.",
+     "entries": [
+      {
+       "pos": "alpha[2][0]",
+       "text": "0.5",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7315,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[2][1]",
+       "text": "0.5",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7315,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "0.5",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7315,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "0.5",
+        "1"
+       ]
+      }
+     ],
+     "found_by_adjudicator": false,
+     "ambiguous": false,
+     "note": "",
+     "doc_code_mismatch": null
+    }
+   ]
+  },
+  {
+   "id": "T0051",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0052",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0053",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "_evolve_one_rk2_step_c calls a compiled RK2 loop; no coefficient literal in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0054",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0054.1",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": false,
+     "name_in_code": "_evolve_one_rk3_step_gpu",
+     "file": "anuga/shallow_water/shallow_water_domain.py",
+     "lines": [
+      7733,
+      7791
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "implicit_zeros": "alpha[1][0], beta[1][0] (bare Euler update, no literal); beta[2][0], beta[3][0], alpha[3][1], beta[3][1] (no such terms)",
+     "remarks": "Step code under rule (f): backup of Q^n, then per stage protect/extrapolate, boundaries, compute fluxes, forcing and a bare Euler update (dt*L with factor 1, no literal written, so alpha[i][i-1], beta[i][i-1] of a stage without a combination call are not recorded as entries); a combination call saxpy(a, b[, c]) means Q = (a*Q_current + b*Q_backup)[/c] (docstrings sw_domain_gpu_ext.pyx:2443-2459), so a -> alpha[i][i-1] and beta[i][i-1] (factors a, 1), b -> alpha[i][0], c recorded in 'divisors'. The flux call differs between stages only in its substep-index arguments (bookkeeping), taken as the same operator. Line 7771 lies before this region; 7791 is inside.",
+     "entries": [
+      {
+       "pos": "alpha[2][0]",
+       "text": "0.75",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7771,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[2][1]",
+       "text": "0.25",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7771,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "0.25",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7771,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "0.25",
+        "1"
+       ]
+      },
+      {
+       "pos": "alpha[3][0]",
+       "text": "1.0",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7791,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisors": [
+        "3.0"
+       ]
+      },
+      {
+       "pos": "alpha[3][2]",
+       "text": "2.0",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7791,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisors": [
+        "3.0"
+       ]
+      },
+      {
+       "pos": "beta[3][2]",
+       "text": "2.0",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7791,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "2.0",
+        "1"
+       ],
+       "divisors": [
+        "3.0"
+       ]
+      }
+     ],
+     "found_by_adjudicator": false,
+     "ambiguous": false,
+     "note": "",
+     "doc_code_mismatch": null
+    }
+   ]
+  },
+  {
+   "id": "T0055",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0055.1",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": true,
+     "name_in_code": "evolve_one_rk3_step (docstring)",
+     "file": "anuga/shallow_water/shallow_water_domain.py",
+     "lines": [
+      7904,
+      7905
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "implicit_zeros": "alpha[1][0], beta[1][0] (bare Euler update, no literal); beta[2][0], beta[3][0], alpha[3][1], beta[3][1] (no such terms)",
+     "remarks": "Docstring formula in Euler-operator notation E(h): Q^(1) = w0 Q^n + w1 E(h)^2 Q^n read as stage 2 = w0*u0 + w1*E(h)(u1) with u1 = E(h)Q^n (bare, factor 1); Q^{n+1} = w0 Q^n + w1 E(h) Q^(1) -> alpha[3][0], alpha[3][2], beta[3][2]. Documentation under (b), inactive.",
+     "entries": [
+      {
+       "pos": "alpha[2][0]",
+       "text": "3/4",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7904,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[2][1]",
+       "text": "1/4",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7904,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "1/4",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7904,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "1/4",
+        "1"
+       ]
+      },
+      {
+       "pos": "alpha[3][0]",
+       "text": "1/3",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7905,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[3][2]",
+       "text": "2/3",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7905,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "beta[3][2]",
+       "text": "2/3",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7905,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "2/3",
+        "1"
+       ]
+      }
+     ],
+     "found_by_adjudicator": false,
+     "ambiguous": true,
+     "note": "The docstring gives the weights in Euler-operator notation E(h) rather than a written dt*L term, so it can be read either as a Shu-Osher documentation tableau or as a formula outside the round-1 forms.",
+     "doc_code_mismatch": {
+      "doc_artifact": "T0055.1",
+      "code_artifacts": [
+       "T0056.1",
+       "T0054.1"
+      ],
+      "positions": [
+       {
+        "pos": "alpha[2][0]",
+        "doc": {
+         "text": "3/4",
+         "file": "anuga/shallow_water/shallow_water_domain.py",
+         "line": 7904
+        },
+        "code": {
+         "artifact_id": "T0056.1",
+         "text": "0.75",
+         "file": "anuga/shallow_water/shallow_water_domain.py",
+         "line": 7993,
+         "divisors": null
+        }
+       },
+       {
+        "pos": "alpha[2][1]",
+        "doc": {
+         "text": "1/4",
+         "file": "anuga/shallow_water/shallow_water_domain.py",
+         "line": 7904
+        },
+        "code": {
+         "artifact_id": "T0056.1",
+         "text": "0.25",
+         "file": "anuga/shallow_water/shallow_water_domain.py",
+         "line": 7993,
+         "divisors": null
+        }
+       },
+       {
+        "pos": "beta[2][1]",
+        "doc": {
+         "text": "1/4",
+         "file": "anuga/shallow_water/shallow_water_domain.py",
+         "line": 7904
+        },
+        "code": {
+         "artifact_id": "T0056.1",
+         "text": "0.25",
+         "file": "anuga/shallow_water/shallow_water_domain.py",
+         "line": 7993,
+         "divisors": null
+        }
+       },
+       {
+        "pos": "alpha[3][0]",
+        "doc": {
+         "text": "1/3",
+         "file": "anuga/shallow_water/shallow_water_domain.py",
+         "line": 7905
+        },
+        "code": {
+         "artifact_id": "T0056.1",
+         "text": "1.0",
+         "file": "anuga/shallow_water/shallow_water_domain.py",
+         "line": 8030,
+         "divisors": [
+          "3.0"
+         ]
+        }
+       },
+       {
+        "pos": "alpha[3][2]",
+        "doc": {
+         "text": "2/3",
+         "file": "anuga/shallow_water/shallow_water_domain.py",
+         "line": 7905
+        },
+        "code": {
+         "artifact_id": "T0056.1",
+         "text": "2.0",
+         "file": "anuga/shallow_water/shallow_water_domain.py",
+         "line": 8030,
+         "divisors": [
+          "3.0"
+         ]
+        }
+       },
+       {
+        "pos": "beta[3][2]",
+        "doc": {
+         "text": "2/3",
+         "file": "anuga/shallow_water/shallow_water_domain.py",
+         "line": 7905
+        },
+        "code": {
+         "artifact_id": "T0056.1",
+         "text": "2.0",
+         "file": "anuga/shallow_water/shallow_water_domain.py",
+         "line": 8030,
+         "divisors": [
+          "3.0"
+         ]
+        }
+       },
+       {
+        "pos": "alpha[2][0]",
+        "doc": {
+         "text": "3/4",
+         "file": "anuga/shallow_water/shallow_water_domain.py",
+         "line": 7904
+        },
+        "code": {
+         "artifact_id": "T0054.1",
+         "text": "0.75",
+         "file": "anuga/shallow_water/shallow_water_domain.py",
+         "line": 7771,
+         "divisors": null
+        }
+       },
+       {
+        "pos": "alpha[2][1]",
+        "doc": {
+         "text": "1/4",
+         "file": "anuga/shallow_water/shallow_water_domain.py",
+         "line": 7904
+        },
+        "code": {
+         "artifact_id": "T0054.1",
+         "text": "0.25",
+         "file": "anuga/shallow_water/shallow_water_domain.py",
+         "line": 7771,
+         "divisors": null
+        }
+       },
+       {
+        "pos": "beta[2][1]",
+        "doc": {
+         "text": "1/4",
+         "file": "anuga/shallow_water/shallow_water_domain.py",
+         "line": 7904
+        },
+        "code": {
+         "artifact_id": "T0054.1",
+         "text": "0.25",
+         "file": "anuga/shallow_water/shallow_water_domain.py",
+         "line": 7771,
+         "divisors": null
+        }
+       },
+       {
+        "pos": "alpha[3][0]",
+        "doc": {
+         "text": "1/3",
+         "file": "anuga/shallow_water/shallow_water_domain.py",
+         "line": 7905
+        },
+        "code": {
+         "artifact_id": "T0054.1",
+         "text": "1.0",
+         "file": "anuga/shallow_water/shallow_water_domain.py",
+         "line": 7791,
+         "divisors": [
+          "3.0"
+         ]
+        }
+       },
+       {
+        "pos": "alpha[3][2]",
+        "doc": {
+         "text": "2/3",
+         "file": "anuga/shallow_water/shallow_water_domain.py",
+         "line": 7905
+        },
+        "code": {
+         "artifact_id": "T0054.1",
+         "text": "2.0",
+         "file": "anuga/shallow_water/shallow_water_domain.py",
+         "line": 7791,
+         "divisors": [
+          "3.0"
+         ]
+        }
+       },
+       {
+        "pos": "beta[3][2]",
+        "doc": {
+         "text": "2/3",
+         "file": "anuga/shallow_water/shallow_water_domain.py",
+         "line": 7905
+        },
+        "code": {
+         "artifact_id": "T0054.1",
+         "text": "2.0",
+         "file": "anuga/shallow_water/shallow_water_domain.py",
+         "line": 7791,
+         "divisors": [
+          "3.0"
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "T0056",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0056.1",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": false,
+     "name_in_code": "evolve_one_rk3_step",
+     "file": "anuga/shallow_water/shallow_water_domain.py",
+     "lines": [
+      7923,
+      8030
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "implicit_zeros": "alpha[1][0], beta[1][0] (bare Euler update, no literal); beta[2][0], beta[3][0], alpha[3][1], beta[3][1] (no such terms)",
+     "remarks": "Step code under rule (f): backup of Q^n, then per stage protect/extrapolate, boundaries, compute fluxes, forcing and a bare Euler update (dt*L with factor 1, no literal written, so alpha[i][i-1], beta[i][i-1] of a stage without a combination call are not recorded as entries); a combination call saxpy(a, b[, c]) means Q = (a*Q_current + b*Q_backup)[/c] (docstrings sw_domain_gpu_ext.pyx:2443-2459), so a -> alpha[i][i-1] and beta[i][i-1] (factors a, 1), b -> alpha[i][0], c recorded in 'divisors'. The flux call differs between stages only in its substep-index arguments (bookkeeping), taken as the same operator. CPU path via self.saxpy_conserved_quantities (shallow_water_domain.py:8054-8073). Line 7993 lies before this region; 8030 is inside.",
+     "entries": [
+      {
+       "pos": "alpha[2][0]",
+       "text": "0.75",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7993,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[2][1]",
+       "text": "0.25",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7993,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "0.25",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 7993,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "0.25",
+        "1"
+       ]
+      },
+      {
+       "pos": "alpha[3][0]",
+       "text": "1.0",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 8030,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisors": [
+        "3.0"
+       ]
+      },
+      {
+       "pos": "alpha[3][2]",
+       "text": "2.0",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 8030,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisors": [
+        "3.0"
+       ]
+      },
+      {
+       "pos": "beta[3][2]",
+       "text": "2.0",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 8030,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "2.0",
+        "1"
+       ],
+       "divisors": [
+        "3.0"
+       ]
+      }
+     ],
+     "found_by_adjudicator": false,
+     "ambiguous": false,
+     "note": "",
+     "doc_code_mismatch": null
+    },
+    {
+     "artifact_id": "T0056.2",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": true,
+     "name_in_code": "evolve_one_rk3_step (commented-out saxpy)",
+     "file": "anuga/shallow_water/shallow_water_domain.py",
+     "lines": [
+      8026,
+      8026
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "implicit_zeros": "only the final combination is written in the commented-out line",
+     "remarks": "Commented-out alternative final combination self.saxpy_conserved_quantities(a, b) of evolve_one_rk3_step (rule (a), inactive); stages 1-2 are the active code of T0056.1, not repeated here.",
+     "entries": [
+      {
+       "pos": "alpha[3][0]",
+       "text": "1.0/3.0",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 8026,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[3][2]",
+       "text": "2.0/3.0",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 8026,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "beta[3][2]",
+       "text": "2.0/3.0",
+       "file": "anuga/shallow_water/shallow_water_domain.py",
+       "line": 8026,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "2.0/3.0",
+        "1"
+       ]
+      }
+     ],
+     "found_by_adjudicator": false,
+     "ambiguous": true,
+     "note": "The commented-out line holds only the final-stage combination of a scheme whose other stages are active code, so it can be read either as a partial inactive artifact or as no separate artifact.",
+     "doc_code_mismatch": null
+    }
+   ]
+  },
+  {
+   "id": "T0057",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0058",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0059",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0060",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0061",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0062",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0063",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0064",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Kernel wrapper docstrings describe the saxpy semantics and one example call; no tableau.",
+   "artifacts": []
+  },
+  {
+   "id": "T0065",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0066",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0067",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0068",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0069",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0070",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0071",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "saxpy3 kernel unit test (single combination, no stages); no RK step.",
+   "artifacts": []
+  },
+  {
+   "id": "T0072",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "saxpy3 kernel unit test (single combination, no stages); no RK step.",
+   "artifacts": []
+  },
+  {
+   "id": "T0073",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0074",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0075",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0076",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0077",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0078",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0079",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0080",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0081",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0082",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0083",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0084",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0085",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0086",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0087",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0088",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Kernel-by-kernel saxpy test (single combination, no stages); the RK2 step literals are at 427-428 (T0090).",
+   "artifacts": []
+  },
+  {
+   "id": "T0089",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Backup and first-stage update of test_full_rk2_step; the literal weights are at 427-428, in T0090.",
+   "artifacts": []
+  },
+  {
+   "id": "T0090",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0090.1",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": false,
+     "name_in_code": "test_full_rk2_step (GPU stream, gpu_dom)",
+     "file": "cdac_script/test_DE_gpu.py",
+     "lines": [
+      353,
+      428
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "implicit_zeros": "alpha[1][0], beta[1][0] (bare Euler update, no literal); beta[2][0] (no such term)",
+     "remarks": "Step code under rule (f): backup of Q^n, then per stage protect/extrapolate, boundaries, compute fluxes, forcing and a bare Euler update (dt*L with factor 1, no literal written, so alpha[i][i-1], beta[i][i-1] of a stage without a combination call are not recorded as entries); a combination call saxpy(a, b[, c]) means Q = (a*Q_current + b*Q_backup)[/c] (docstrings sw_domain_gpu_ext.pyx:2443-2459), so a -> alpha[i][i-1] and beta[i][i-1] (factors a, 1), b -> alpha[i][0], c recorded in 'divisors'. The flux call differs between stages only in its substep-index arguments (bookkeeping), taken as the same operator. GPU stream of two interleaved RK2 step sequences.",
+     "entries": [
+      {
+       "pos": "alpha[2][0]",
+       "text": "0.5",
+       "file": "cdac_script/test_DE_gpu.py",
+       "line": 428,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[2][1]",
+       "text": "0.5",
+       "file": "cdac_script/test_DE_gpu.py",
+       "line": 428,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "0.5",
+       "file": "cdac_script/test_DE_gpu.py",
+       "line": 428,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "0.5",
+        "1"
+       ]
+      }
+     ],
+     "found_by_adjudicator": false,
+     "ambiguous": false,
+     "note": "",
+     "doc_code_mismatch": null
+    },
+    {
+     "artifact_id": "T0090.2",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": false,
+     "name_in_code": "test_full_rk2_step (OMP stream, domain1)",
+     "file": "cdac_script/test_DE_gpu.py",
+     "lines": [
+      352,
+      427
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "implicit_zeros": "alpha[1][0], beta[1][0] (bare Euler update, no literal); beta[2][0] (no such term)",
+     "remarks": "Step code under rule (f): backup of Q^n, then per stage protect/extrapolate, boundaries, compute fluxes, forcing and a bare Euler update (dt*L with factor 1, no literal written, so alpha[i][i-1], beta[i][i-1] of a stage without a combination call are not recorded as entries); a combination call saxpy(a, b[, c]) means Q = (a*Q_current + b*Q_backup)[/c] (docstrings sw_domain_gpu_ext.pyx:2443-2459), so a -> alpha[i][i-1] and beta[i][i-1] (factors a, 1), b -> alpha[i][0], c recorded in 'divisors'. The flux call differs between stages only in its substep-index arguments (bookkeeping), taken as the same operator. OMP stream; saxpy_conserved_quantities(domain, a, b, c) argument order as passed at shallow_water_domain.py:8061.",
+     "entries": [
+      {
+       "pos": "alpha[2][0]",
+       "text": "0.5",
+       "file": "cdac_script/test_DE_gpu.py",
+       "line": 427,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisors": [
+        "1.0"
+       ]
+      },
+      {
+       "pos": "alpha[2][1]",
+       "text": "0.5",
+       "file": "cdac_script/test_DE_gpu.py",
+       "line": 427,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisors": [
+        "1.0"
+       ]
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "0.5",
+       "file": "cdac_script/test_DE_gpu.py",
+       "line": 427,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "0.5",
+        "1"
+       ],
+       "divisors": [
+        "1.0"
+       ]
+      }
+     ],
+     "found_by_adjudicator": false,
+     "ambiguous": false,
+     "note": "",
+     "doc_code_mismatch": null
+    }
+   ]
+  },
+  {
+   "id": "T0091",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Names/comments/strings only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0092",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "First stage of test_transmissive_n_zero_t_rk2_step; the literal weights are at 747-748, in T0093.",
+   "artifacts": []
+  },
+  {
+   "id": "T0093",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0093.1",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": false,
+     "name_in_code": "test_transmissive_n_zero_t_rk2_step (GPU stream, gpu_dom)",
+     "file": "cdac_script/test_DE_gpu.py",
+     "lines": [
+      674,
+      748
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "implicit_zeros": "alpha[1][0], beta[1][0] (bare Euler update, no literal); beta[2][0] (no such term)",
+     "remarks": "Step code under rule (f): backup of Q^n, then per stage protect/extrapolate, boundaries, compute fluxes, forcing and a bare Euler update (dt*L with factor 1, no literal written, so alpha[i][i-1], beta[i][i-1] of a stage without a combination call are not recorded as entries); a combination call saxpy(a, b[, c]) means Q = (a*Q_current + b*Q_backup)[/c] (docstrings sw_domain_gpu_ext.pyx:2443-2459), so a -> alpha[i][i-1] and beta[i][i-1] (factors a, 1), b -> alpha[i][0], c recorded in 'divisors'. The flux call differs between stages only in its substep-index arguments (bookkeeping), taken as the same operator. GPU stream of two interleaved RK2 step sequences.",
+     "entries": [
+      {
+       "pos": "alpha[2][0]",
+       "text": "0.5",
+       "file": "cdac_script/test_DE_gpu.py",
+       "line": 748,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "alpha[2][1]",
+       "text": "0.5",
+       "file": "cdac_script/test_DE_gpu.py",
+       "line": 748,
+       "via_name": null,
+       "computed": false,
+       "outside": false
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "0.5",
+       "file": "cdac_script/test_DE_gpu.py",
+       "line": 748,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "0.5",
+        "1"
+       ]
+      }
+     ],
+     "found_by_adjudicator": false,
+     "ambiguous": false,
+     "note": "",
+     "doc_code_mismatch": null
+    },
+    {
+     "artifact_id": "T0093.2",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": false,
+     "name_in_code": "test_transmissive_n_zero_t_rk2_step (OMP stream, domain1)",
+     "file": "cdac_script/test_DE_gpu.py",
+     "lines": [
+      673,
+      747
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "implicit_zeros": "alpha[1][0], beta[1][0] (bare Euler update, no literal); beta[2][0] (no such term)",
+     "remarks": "Step code under rule (f): backup of Q^n, then per stage protect/extrapolate, boundaries, compute fluxes, forcing and a bare Euler update (dt*L with factor 1, no literal written, so alpha[i][i-1], beta[i][i-1] of a stage without a combination call are not recorded as entries); a combination call saxpy(a, b[, c]) means Q = (a*Q_current + b*Q_backup)[/c] (docstrings sw_domain_gpu_ext.pyx:2443-2459), so a -> alpha[i][i-1] and beta[i][i-1] (factors a, 1), b -> alpha[i][0], c recorded in 'divisors'. The flux call differs between stages only in its substep-index arguments (bookkeeping), taken as the same operator. OMP stream; argument order as at shallow_water_domain.py:8061.",
+     "entries": [
+      {
+       "pos": "alpha[2][0]",
+       "text": "0.5",
+       "file": "cdac_script/test_DE_gpu.py",
+       "line": 747,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisors": [
+        "1.0"
+       ]
+      },
+      {
+       "pos": "alpha[2][1]",
+       "text": "0.5",
+       "file": "cdac_script/test_DE_gpu.py",
+       "line": 747,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisors": [
+        "1.0"
+       ]
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "0.5",
+       "file": "cdac_script/test_DE_gpu.py",
+       "line": 747,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "factors": [
+        "0.5",
+        "1"
+       ],
+       "divisors": [
+        "1.0"
+       ]
+      }
+     ],
+     "found_by_adjudicator": false,
+     "ambiguous": false,
+     "note": "",
+     "doc_code_mismatch": null
+    }
+   ]
+  }
+ ],
+ "matching": [
+  {
+   "artifact_id": "T0050.1",
+   "P_id": "T0050.1",
+   "Q_id": "T0049.1",
+   "L_id": "T0050.1"
+  },
+  {
+   "artifact_id": "T0054.1",
+   "P_id": "T0054.1",
+   "Q_id": "T0054.1",
+   "L_id": "T0054.1"
+  },
+  {
+   "artifact_id": "T0055.1",
+   "P_id": "T0055.1",
+   "Q_id": "T0055.1",
+   "L_id": null
+  },
+  {
+   "artifact_id": "T0056.1",
+   "P_id": "T0056.1",
+   "Q_id": "T0056.1",
+   "L_id": "T0056.1"
+  },
+  {
+   "artifact_id": "T0056.2",
+   "P_id": null,
+   "Q_id": "T0056.2",
+   "L_id": null
+  },
+  {
+   "artifact_id": "T0090.1",
+   "P_id": "T0090.1",
+   "Q_id": "T0089.2",
+   "L_id": null
+  },
+  {
+   "artifact_id": "T0090.2",
+   "P_id": "T0090.2",
+   "Q_id": "T0089.1",
+   "L_id": null
+  },
+  {
+   "artifact_id": "T0093.1",
+   "P_id": "T0093.1",
+   "Q_id": "T0092.2",
+   "L_id": null
+  },
+  {
+   "artifact_id": "T0093.2",
+   "P_id": "T0093.2",
+   "Q_id": "T0092.1",
+   "L_id": null
+  }
+ ],
+ "unmatched": {
+  "P": [],
+  "Q": [],
+  "L": []
+ },
+ "counts": {
+  "regions": 46,
+  "with_artifacts": 6,
+  "passover_by_reason": {
+   "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 40
+  },
+  "artifacts": 9,
+  "artifacts_type_T": 9,
+  "step_code": 8,
+  "inactive": 2,
+  "entries": 36,
+  "computed_entries": 0,
+  "found_by_adjudicator": 0,
+  "ambiguous": 2,
+  "doc_code_mismatch": 1
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "repository": "usnistgov/fipy",
+  "commit": "5a5ac4b187c06173235ab15ead3c9440d6f20ee2",
+  "regions": [
+    {"id": "T0001", "outcome": "passover",
+     "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+     "note": "Hits are in the class docstring (lines 10, 14) of an adaptive step-size controller class; region holds step-size control parameters only, no RK coefficient data.",
+     "artifacts": []}
+  ],
+  "counts": {"regions": 1, "with_artifacts": 0,
+    "passover_by_reason": {"no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 1},
+    "artifacts": 0, "artifacts_type_T": 0, "step_code": 0, "inactive": 0, "entries": 0, "computed_entries": 0}
+}
