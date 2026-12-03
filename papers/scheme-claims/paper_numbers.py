@@ -3507,6 +3507,120 @@ def amendments() -> dict:
     return out
 
 
+DEVRERUN_SIX_FILE = HERE / "devrerun_six_table.tex"
+_CAUSE = {"SPEC": "spec", "SPEC + ROUTING": "spec, routing", "SPEC + LABELLING GAP": "spec, labelling gap"}
+
+
+def _devrerun_six() -> list:
+    """The six fields the development rerun decided as printed, one row each: set, item, field, pipeline, verdict as
+    printed, expected value (RESULTS_dev_amended.md, its table of the six), the cause class one automated session
+    gave it (docs/dev-rerun-wrong-fields.md, a judgement) and the amendment that removes it (the mechanism lines of
+    RESULTS_dev_amended.md: the first of (a)-(c) named; (d) removes each as well). Development, not a result."""
+    amended = (LATER / "RESULTS_dev_amended.md").read_text()
+    six = re.findall(r"^\| set (\d) \| (r\d) \| `([^`]+)` \| (alone|with_hypotheses) \| (TRUE|FALSE|UNSURE) \| "
+                     r"(VERIFIED|REFUTED) \|", amended, re.M)
+    mech = {(s, r, i, f): (a, "(d) as well" in rest) for s, r, i, f, a, rest in re.findall(
+        r"^- set (\d) (r\d) `([^`]+)` (alone|with_hypotheses) \(expected [A-Z]+\): removed by \(([abc])\)(.*)$",
+        amended, re.M)}
+    doc = (ROOT / "docs" / "dev-rerun-wrong-fields.md").read_text()
+    cls = {(i, f, s): c for i, f, s, c in re.findall(
+        r"^\| \d \| `([^`]+)` (alone|with_hypotheses) \(set (\d), r\d\) \| [A-Z]+ / [A-Z]+ \| ([A-Z +]+?) \|", doc, re.M)}
+    assert len(six) == 6 and len(mech) == 6 and len(cls) == 6, (six, mech, cls)
+    rows = []
+    for s, r, i, f, e, v in six:
+        a, also = mech[s, r, i, f]
+        assert also, (s, r, i, f)                 # (d) removes each of the six as well
+        rows.append({"set": s, "pipeline": r, "item": i, "field": f, "expected": e, "verdict": v,
+                     "cause": cls[i, f, s], "removed by": a})
+    return rows
+
+
+def _devrerun_six_tex(rows: list | None = None) -> str:
+    rows = _devrerun_six() if rows is None else rows
+    VT = {"VERIFIED": "\\V", "REFUTED": "\\R"}
+    FT = {"alone": "alone", "with_hypotheses": "with hyp."}
+    out = ["% generated from benchmark/later_readings/RESULTS_dev_amended.md and docs/dev-rerun-wrong-fields.md by "
+           "`paper_numbers.py --write-table`; do not edit",
+           "\\setlength{\\tabcolsep}{4pt}",
+           "\\begin{tabular}{@{}llllll>{\\raggedright\\arraybackslash}p{1.7cm}>{\\raggedright\\arraybackslash}p{1.3cm}@{}}",
+           "\\toprule",
+           "Set & Sentence & Field & Pipeline & Verdict & Expected & Cause & Removed by \\\\", "\\midrule"]
+    out += [f"{x['set']} & \\code{{{_tex(x['item'])}}} & {FT[x['field']]} & {x['pipeline']} & {VT[x['verdict']]}{{}} & "
+            f"{x['expected']} & {_CAUSE[x['cause']]} & ({x['removed by']}) \\\\" for x in rows]
+    return "\n".join(out + ["\\bottomrule", "\\end{tabular}"]) + "\n"
+
+
+CROSSCHECK = ROOT / "benchmark" / "crosscheck_rk"
+TYPO_ITEM = "so/ssprk33_d12w_typo/p3"     # the required typo case: SSPRK33 with integers written '1.0' / '0.0'
+
+
+def crosscheck_rk() -> dict:
+    """The cross-check of the box order kernel against a second method (DEVELOPMENT, NOT A RESULT), read from its
+    generated page benchmark/crosscheck_rk/RESULTS.md and checked against the numbers.json the page is generated
+    from. Nothing here runs a checker."""
+    page = (CROSSCHECK / "RESULTS.md").read_text()
+    nj = json.loads((CROSSCHECK / "numbers.json").read_text())
+    one = lambda pat: re.search(pat, page, re.M).groups()
+    out = {}
+    out["items"], = one(r"Items: `items\.jsonl` \((\d+) items")
+    out["disagreements"], = one(r"Disagreements where both checkers decide: \*\*(\d+)\*\*")
+    out["key misses"], = one(r"Key misses \([^)]*\): (\d+)\.")
+    out["keyed items"], = one(r"^Items with a key: (\d+)")
+    out["ours UNKNOWN on keyed"], out["second UNKNOWN on keyed"] = one(
+        r"UNKNOWN on a keyed item \(not a miss, but reach\): ours (\d+), second (\d+)")
+    out["ours only: VERIFIED"], out["ours only: REFUTED"] = one(r"^\| ours decides, second UNKNOWN \| (\d+) \| (\d+) \|$")
+    out["second only: VERIFIED"], out["second only: REFUTED"] = one(r"^\| second decides, ours UNKNOWN \| (\d+) \| (\d+) \|$")
+    out["ours UNKNOWN"], = one(r"^\| UNKNOWN \| (\d+) \|$")            # the labels table
+    sens = {s: (ch, o, sc, d) for s, _, ch, o, sc, d in re.findall(
+        r"^\| (4|10) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \|$", page, re.M)}
+    for s in ("4", "10"):
+        (out[f"S={s}: typed input changed"], out[f"S={s}: ours flips"], out[f"S={s}: second flips"],
+         out[f"S={s}: disagreements"]) = sens[s]
+    typo = re.search(rf"^\| `{re.escape(TYPO_ITEM)}` \| (\w+) \| [\d.]+ \| (\w+) \|", page, re.M).groups()
+    out["typo: ours"], out["typo: second"] = typo
+    out["typo note on the page"] = str(f"The required item `{TYPO_ITEM}`" in page and "is REFUTED by both checkers on "
+                                       "the typed input" in page)
+    # the reason the page gives for every 'second decides, ours UNKNOWN': reach lost under the typed rule, no
+    # exact-witness step in our kernel
+    out["reach note on the page"] = str("no exact-witness step" in page and
+                                        "That is where all of 'second decides, ours UNKNOWN' come from." in page)
+    out["ours only: items"] = ", ".join(nj["ours_decides_second_unknown"]["VERIFIED"] + nj["ours_decides_second_unknown"]["REFUTED"])
+    # the page and the numbers it was generated from agree
+    k = nj["keyed"]
+    assert (int(out["items"]), int(out["disagreements"]), int(out["keyed items"])) == (
+        nj["n_items"], len(nj["disagreements"]), k["items"]), out
+    assert int(out["key misses"]) == k["items"] - k["ours"].get("match", 0) - k["ours"].get("UNKNOWN", 0) == \
+        k["items"] - k["second"].get("match", 0) - k["second"].get("UNKNOWN", 0), out
+    assert (int(out["ours UNKNOWN on keyed"]), int(out["second UNKNOWN on keyed"])) == (
+        k["ours"].get("UNKNOWN", 0), k["second"].get("UNKNOWN", 0))
+    for side, key in (("ours only", "ours_decides_second_unknown"), ("second only", "second_decides_ours_unknown")):
+        assert all(int(out[f"{side}: {v}"]) == len(nj[key][v]) for v in ("VERIFIED", "REFUTED")), side
+    for s in ("4", "10"):
+        n = nj["sensitivity"][s]
+        assert (int(out[f"S={s}: typed input changed"]), int(out[f"S={s}: ours flips"]), int(out[f"S={s}: second flips"]),
+                int(out[f"S={s}: disagreements"])) == (n["typed_input_changed"], n["ours_flips"], n["second_flips"],
+                                                        len(n["disagreements"])), s
+    assert int(out["ours UNKNOWN"]) == nj["labels"]["UNKNOWN"]
+    # the labels the cross-check prints that the agreed list does not have (from our verdict on the typed input)
+    out["label: refuted exact"] = "REFUTED (exact as written)"
+    out["label: refuted box"] = "REFUTED for every method within +-h of the written entries"
+    assert all(out[f"label: {x}"] in nj["labels"] for x in ("refuted exact", "refuted box"))
+    return out
+
+
+def ssp54_source() -> dict:
+    """The largest distance, in half-units of the 15th place, between an entry of the printed SSPRK(5,4) table and the
+    optimal method, read from the table of benchmark/ssp54_source_check.md (column 'printed - S4 (half-ulps)')."""
+    page = (ROOT / "benchmark" / "ssp54_source_check.md").read_text()
+    rows = re.findall(r"^\| (alpha|beta)\[\d\]\[\d\] \| [\d.]+ \| [\d.]+ \| [\d.]+ \| [\d.]+ \| ([+-][\d.]+) \| ([+-][\d.]+) \|$",
+                      page, re.M)
+    assert len(rows) == 15, rows
+    m = max(abs(Fraction(p)) for *_, p in rows)
+    shift, = re.search(r"^\| \*\*\(b\) printed\*\* \| rk_box \| 4 \| \*\*UNKNOWN\*\* \| \*\*([\d.]+)\*\* \|", page, re.M).groups()
+    return {"entries": str(len(rows)), "printed: max half-ulps": f"{float(m):.1f}",
+            "printed: max half-ulps, rounded": str(round(m)), "printed: shift, half-widths": f"{float(shift):.2f}"}
+
+
 FIELDS_ = ("alone", "with_hypotheses")
 
 
@@ -4144,7 +4258,6 @@ NUMBERS = {
     "faults.amp.sqrt": ("known_faults", "of these, a stated g with a square-root node"),
     "faults.amp.bench": ("known_faults", "of these, under benchmark/"),
     "faults.float.specs": ("known_faults", "pinned specs read"),
-    "faults.float.found": ("known_faults", "pinned specs with a JSON float"),
     # the development rerun and the amendments (a)-(e) of 2026-12-02: development, not a result
     "devrerun.fields": ("amendments", "fields"),
     "devrerun.fields.three": ("amendments", "set 3 fields"),
@@ -4154,6 +4267,7 @@ NUMBERS = {
     "devrerun.wrong": ("amendments", "wrong"),
     "devrerun.unsure": ("amendments", "decided, expected UNSURE"),
     "devrerun.vonfalse": ("amendments", "six: VERIFIED on FALSE"),
+    "devrerun.match": ("amendments", "match"),
     "devrerun.amended.decided": ("amendments", "amended: decided"),
     "devrerun.amended.readings": ("amendments", "amended: readings decided"),
     "drule.right": ("amendments", "(d) removes: right"),
@@ -4290,6 +4404,19 @@ NUMBERS = {
     "stated.verified": ("outside_stated", "verified"),
     "stated.witness": ("outside_stated", "witness stored"),
     "stated.printed": ("outside_stated", "decided as printed"),
+    # the cross-check of the box order kernel against a second method (benchmark/crosscheck_rk/RESULTS.md):
+    # development, not a result
+    **{f"xc.{k}": ("crosscheck_rk", v) for k, v in (
+        ("items", "items"), ("disagree", "disagreements"), ("keymiss", "key misses"), ("keyed", "keyed items"),
+        ("unknown", "ours UNKNOWN"), ("unknown.keyed", "ours UNKNOWN on keyed"),
+        ("second.unknown.keyed", "second UNKNOWN on keyed"), ("oursonly.verified", "ours only: VERIFIED"),
+        ("secondonly.verified", "second only: VERIFIED"), ("sfour.ours", "S=4: ours flips"),
+        ("sfour.second", "S=4: second flips"), ("sten.changed", "S=10: typed input changed"),
+        ("sten.ours", "S=10: ours flips"), ("sten.second", "S=10: second flips"),
+        ("sten.disagree", "S=10: disagreements"))},
+    "ssp54.halfulps": ("ssp54_source", "printed: max half-ulps"),
+    "ssp54.halfulps.about": ("ssp54_source", "printed: max half-ulps, rounded"),
+    "ssp54.shift": ("ssp54_source", "printed: shift, half-widths"),
     # where they come from
     "data.commit": ("data_commit", "commit"),
 }
@@ -4346,6 +4473,8 @@ READS = {"amendments": _OUTSIDE + ("benchmark/later_readings", "benchmark/outsid
          "quantifier_rule": ("papers/scheme-claims/quantifier_rule_measured.json",
                              "papers/scheme-claims/measure_quantifier_rule.py"),
          "trust_size": ("docs/TRUST.md",), "differential": ("benchmark/differential",),
+         "crosscheck_rk": ("benchmark/crosscheck_rk/RESULTS.md", "benchmark/crosscheck_rk/numbers.json"),
+         "ssp54_source": ("benchmark/ssp54_source_check.md",),
          "differential_fix1": ("benchmark/differential",),
          "outside_v4_result": tuple(f"benchmark/later_readings/{n}" for n in (
              "RESULTS_v4.md", "COVERAGE_V4.md", "PRINTED_ROUNDING_v4.md", "RESULTS_v4_LABELS.md", "verdicts_v4_r1.json",
@@ -4445,6 +4574,7 @@ if __name__ == "__main__":
         RUSANOV_C1_TEX.write_text(_rusanov_c1_tex())
         RUSANOV_SHARP_TEX.write_text(_rusanov_sharp_tex())
         IV_FAULT_TEX.write_text(_iv_fault_tex())
+        DEVRERUN_SIX_FILE.write_text(_devrerun_six_tex())
         NUMBERS_TEX.write_text(_numbers_tex({"outside_dev": outside}))
         sys.exit(0)
     for name in sys.argv[1:] or ALL:
