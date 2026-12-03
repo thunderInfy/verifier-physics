@@ -17,6 +17,9 @@ COLLECTED = HARVEST / "collected"
 # Chunks whose record is not landed yet. mdolab__adflow__c1of1: escape_blocked.py refused the record (a blocked
 # substring in collector prose fields). After the 2026-12-03 AMEND (prose tied to a verbatim field of its own scope)
 # it still refuses on one field, $.regions[29].note: a passover region with no artifacts, so nothing to tie to.
+# After the second AMEND that note cites a source line and the record escapes, but --verify refuses its four
+# escaped verbatim fields, $.regions[21].artifacts[0..3].name_in_code: each joins two source names with " / ", a
+# string that does not occur verbatim in the source.
 PENDING = {"mdolab__adflow__c1of1"}
 
 
@@ -95,8 +98,15 @@ def test_escaped_record_loads_to_the_mapped_values(name):
         assert kind is not None
         assert eb.location(rec, path, kind) == {k: v for k, v in o.items() if k != "json_path"}
         assert isinstance(eb.get(rec, path), str)
-    for o in prose:  # 2026-12-03 AMEND: prose rides on listed verbatim fields of its own scope
-        path = eb._parse_path(o["json_path"])
-        assert eb.prose_field(path) and isinstance(eb.get(rec, path), str)
+    files = eb.named_files(rec)
+    for o in prose:  # 2026-12-03 AMEND: prose rides on listed verbatim fields of its own scope, or (second AMEND)
+        path = eb._parse_path(o["json_path"])  # cites a source line of a file the record names
+        v = eb.get(rec, path)
+        assert eb.prose_field(path) and isinstance(v, str)
         sc = eb.scope(path)
-        assert o["rides_on"] and all(r in listed and eb._parse_path(r)[:len(sc)] == sc for r in o["rides_on"])
+        riders, cited = o.get("rides_on", []), o.get("cited_source", [])
+        assert riders or cited
+        assert all(r in listed and eb._parse_path(r)[:len(sc)] == sc for r in riders)
+        for c in cited:
+            assert c["file"] in files and 0 <= c["start"] < c["end"] <= len(v)
+            assert all(ch in eb.IDENT_CHARS for ch in v[c["start"]:c["end"]])
