@@ -93,8 +93,11 @@ G10 MAXIMAL LITERAL. An entry's text (or a factor's) must be a maximal literal e
   call arguments too) is a refusal unless it lies inside the whole recorded text of an entry/factor (a recorded
   quotient). JUSTIFICATION: nothing unconsumed rides along with the literal: every other literal of the product
   is itself recorded and consumed, so no scale can hide behind the `*` as a literal, and no quotient can hide
-  anywhere in the product. A scale hidden in a NAME is B2's job. Every maximal occurrence of the claimant's text
-  on its line is examined (B2 reads the chain names of each).
+  anywhere in the product. A scale hidden in a NAME is B2's job. EVERY occurrence of the claimant's text on its
+  line that holds a value token must be maximal (one lying inside an occurrence of a longer recorded text of
+  another claimant, e.g. "6.0" inside "1.0/6.0", is skipped): with `b = [0.5, 0.5*x]` and two claimants "0.5"
+  the occurrence in `0.5*x` refuses both, since nothing says which claimant sits where. B2 reads the chain names
+  of every occurrence.
   Fixtures: the w0551 record (`divisors`, G1), `0.5*x/3`, `0.5/denom`, `0.25*(u1 + dt*L(u1))` (accepted),
   `u1/3.0` with "1" recorded or nothing recorded (refused), `u = x*0.5;`, `0.5*dt*L(u)` and `dt*0.5*f(u)`
   (accepted), `0.5*dt*2*L(u)` with the 2 unrecorded and `0.5*dt/L` (refused).
@@ -2056,11 +2059,15 @@ def evaluate_artifact(art, read_source, S=6, record_problems=(), region_problems
         if f is None or f.lang is None:
             continue
         v = _view(ctx, c.file, mode, targets.get(c.file, set()))
-        good = False
+        inside_other = [(s, e) for cj, cc in enumerate(claimants) if cj != ci and not cc.bare
+                        and cc.file == c.file and len(cc.text) > len(c.text) for s, e, _ in occ[cj]]
+        good, bad = False, False
         why, wkind = ("no occurrence in the code of its line" if not oc else None), "other"
         for s0, e0, idx in oc:
             if idx and not any(tok[c.file][k].cls == "value" for k in idx):
                 continue
+            if any(s <= s0 and e0 <= e for s, e in inside_other):
+                continue                                 # part of a longer recorded text (e.g. "6.0" in "1.0/6.0")
             L = _neighbor(v, s0, -1, f.lang, f)
             R = _neighbor(v, e0, +1, f.lang, f)
             kind, r = _maximal(c, L, R, v, s0, e0, f, step, claimants, occ, ci, tok, comps)
@@ -2070,8 +2077,11 @@ def evaluate_artifact(art, read_source, S=6, record_problems=(), region_problems
                     if nm not in chain_names.setdefault(ci, []):
                         chain_names[ci].append(nm)
                 continue
+            bad = True
             why, wkind = r, kind
-        if not good:
+        if bad:
+            why = f"an occurrence of its text on the line is not maximal: {why}"
+        if not good or bad:
             g10_fail.append(f"{entries[c.entry].get('pos')}: {c.role} {c.text!r} at {c.file}:{c.line}: {why}")
             g10_kinds.append(wkind)
     g["G10"] = {"pass": not g10_fail, "problems": g10_fail, "kinds": g10_kinds}

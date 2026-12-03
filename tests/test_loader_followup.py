@@ -96,6 +96,21 @@ def test_b_slash_in_or_after_the_chain_refused(line):
     assert LO.causes_of("maximal_literal_refusal", r["guards"]) == ["G10 '/'"], r["guards"]["G10"]
 
 
+def test_g10_every_occurrence_of_the_text_on_its_line_must_be_maximal():
+    # two claimants "0.5" and the line `b = [0.5, 0.5*x]`: G11 and R18 are satisfied (two tokens, two occurrences),
+    # but the second occurrence is not maximal; before this rule b[2] was typed as 0.5
+    src = "b = [0.5, 0.5*x]\nA21 = 1\n"
+    a = ART([E("A[2][1]", "1", 2), E("b[1]", "0.5", 1), E("b[2]", "0.5", 1)], [1, 2])
+    r = ev({"m.py": src}, a)
+    assert r["row"] == "maximal_literal_refusal", r["guards"]
+    assert any("not maximal" in p for p in r["guards"]["G10"]["problems"])
+    # an occurrence inside a longer recorded text of another claimant is skipped
+    src = "b = [1.0/6.0, 6.0]\nA21 = 1\n"
+    a = ART([E("A[2][1]", "1", 2), E("b[1]", "1.0/6.0", 1), E("b[2]", "6.0", 1)], [1, 2])
+    r = ev({"m.py": src}, a)
+    assert r["guards"]["G10"]["pass"], r["guards"]["G10"]
+
+
 # ---------------------------------------------------------------- B2: a factor hidden in a name
 
 def test_b2_factor_hidden_in_name_refused():
