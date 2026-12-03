@@ -2,6 +2,7 @@
 result). Reads files only: no checker is run here.
 
     uv run python benchmark/crosscheck_ls/report.py
+    uv run python benchmark/crosscheck_ls/report.py --diff-from OLD_results.jsonl   # writes previous_run.json first
 
 `compute()` is the single source of every number; tests/test_crosscheck_ls.py recomputes it from the results files
 and compares with numbers.json.
@@ -25,21 +26,12 @@ COLS = ("both VERIFIED", "both REFUTED", "ours only decided", "second only decid
 # Hand classification of every DISAGREE (item id -> (who is wrong, the hand re-check)). Filled in after reading the
 # certificates; an unclassified disagreement makes report.py fail.
 CLASSIFICATION: dict[str, tuple[str, str]] = {}
-REACH_CLASSES = {"S": ("offsets beyond -2..2", "tvd with weights not summing to 1", "box nu_range",
+REACH_CLASSES = {"S": ("offsets beyond -3..3", "tvd with weights not summing to 1", "box nu_range",
                        "witness bound (MAX_WITNESS_POINTS)"),
                  "L": ("witness bound (MAX_WITNESS_POINTS)",)}
 # Read by hand from the reasons of every one-sided row (numbers.json "one_sided"), 2026-12-03.
 ONE_SIDED_NOTES = [
-    "Stencils, offset -3 (12 items: `bw/r15/shift#1`, `fromm/r15/shift#0`, every property): the shift moved the "
-    "c_-2 row to -3; our door refuses offsets outside -2..2 (the kernel's STENCIL5), the second method decides "
-    "them (REFUTED on every property). Kernel reach, not an error.",
-    "Stencils, TVD with sum_k c_k != 1 (6 items: `lf/r15/{transpose#0,sign#0,sign#2,swap#0,swap#1}`, "
-    "`fromm/r15/swap#1`): the second method VERIFIES TVD by sum_j |c_j(nu)| <= 1 on the range (TV(u') <= "
-    "sum_j |c_j| TV(u) holds for any linear stencil, consistent or not); our door only uses the convex-combination "
-    "direction (sum c_k = 1 identically and c_k >= 0), so the kernel says UNKNOWN at every candidate. Both "
-    "readings are sound; the second method's sufficient condition is wider. Whether an inconsistent stencil should "
-    "be called TVD at all is a definition the team has to fix before round 2 (stencil_box.py's docstring: VERIFIED "
-    "uses only the convex-combination direction). `fromm/r15/swap#1` also hit MAX_WITNESS_POINTS.",
+    "Stencils: none since the stencil door was widened (2026-12-03, section Before / after). In the first run, 18 items were second-only: 12 with an offset at -3 (`bw/r15/shift#1`, `fromm/r15/shift#0`, every property), which the door refused, and 6 TVD items whose weights do not sum to 1 (`lf/r15/{transpose#0,sign#0,sign#2,swap#0,swap#1}`, `fromm/r15/swap#1`), which the second method VERIFIED by sum_j |c_j(nu)| <= 1 and the door could not (it used only sum c_k = 1 and c_k >= 0). The door now takes offsets -3..3 and decides TVD by sum_k |c_k(nu)| <= 1 exactly, labelling the 6 as TVD but not consistent; the change was designed after seeing these items (`designed_after.json`).",
     "Limiters, `koren/r15/transpose#0` (L1, L3, L4): one 15-place constant with two adjacent digits swapped; our "
     "door found an exact witness for L1 (c2 = 22598870056499/33898305084748) and whole-box exclusions for L3 and "
     "L4 (at long rational r0, both re-checked); the second method's witness candidates "
@@ -89,8 +81,8 @@ def reach_reason(it, r):
     """The KERNEL-REACH class of one of our UNKNOWNs."""
     why = r["ours"].get("reason") or ""
     if it["type"] == "S":
-        if "offset" in why and "-2..2" in why:
-            return "offsets beyond -2..2"
+        if "offset" in why and ("-3..3" in why or "-2..2" in why):
+            return "offsets beyond -3..3"
         if prop_group(it) == "tvd" and ("sum" in why and ("1" in why)):
             return "tvd with weights not summing to 1"
         if "nu_range" in why:
@@ -228,7 +220,37 @@ def compute(items=None, results=None):
     n["timeouts"]["second_raw"] = sorted(iid for iid, r in res.items() if r["second_raw"]["verdict"] == "TIMEOUT")
     n["errors"] = {who: sorted(iid for iid, r in res.items() if r[who]["verdict"] in ("ERROR", "MALFORMED"))
                    for who in ("ours", "second", "second_raw")}
+    pr = HERE / "previous_run.json"
+    n["previous_run"] = json.loads(pr.read_text()) if pr.exists() else None
+    da = HERE / "designed_after.json"
+    if da.exists():
+        ids = json.loads(da.read_text())["ids"]
+        n["designed_after"] = {iid: {"ours": res[iid]["ours"]["verdict"], "second": res[iid]["second"]["verdict"]}
+                               for iid in ids if iid in res}
     return n
+
+
+def diff_from(old_path):
+    """previous_run.json: every verdict (ours, second) that moved between an earlier results.jsonl and this one."""
+    old_bytes = Path(old_path).read_bytes()
+    old = {r["id"]: r for r in (json.loads(x) for x in old_bytes.decode().splitlines() if x.strip())}
+    new = {r["id"]: r for r in load("results.jsonl")}
+    both = set(old) & set(new)
+    changes = sorted(({"id": iid, "who": who, "before": old[iid][who]["verdict"], "after": new[iid][who]["verdict"]}
+                      for iid in both for who in ("ours", "second", "second_raw")
+                      if old[iid][who]["verdict"] != new[iid][who]["verdict"]), key=lambda x: (x["who"], x["id"]))
+    moves = Counter(f"{x['who']}: {x['before']} -> {x['after']}" for x in changes)
+
+    def c(r):
+        return cell(r["ours"]["verdict"], r["second"]["verdict"])
+    cells = Counter(f"{c(old[i])} -> {c(new[i])}" for i in both if c(old[i]) != c(new[i]))
+    out = {"previous_sha256": hashlib.sha256(old_bytes).hexdigest(), "items_compared": len(both),
+           "changes": changes, "moves": dict(sorted(moves.items())), "cell_moves": dict(sorted(cells.items())),
+           "why": "physverify/stencil_box.py widened on 2026-12-03 (offsets -3..3; TVD by the exact criterion "
+                  "sum_k |c_k(nu)| <= 1, with a consistency label), designed after the 18 second-only items of the "
+                  "previous run (designed_after.json); only the stencil items were run again (run.py --redo-type S)"}
+    (HERE / "previous_run.json").write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+    print(f"previous_run.json: {len(changes)} verdict changes")
 
 
 def table_md(rows: dict) -> list[str]:
@@ -250,7 +272,8 @@ def main():
     files = ["benchmark/crosscheck_ls/items.jsonl", "benchmark/crosscheck_ls/make_items.py",
              "benchmark/crosscheck_ls/run.py", "benchmark/crosscheck_ls/results.jsonl", "physverify/typed_entry.py",
              "physverify/phi_box.py", "physverify/phi_box_recheck.py", "physverify/stencil_box.py",
-             "physverify/stencil_box_recheck.py", "secondmethod/secondmethod_limiter.py",
+             "physverify/stencil_box_recheck.py", "benchmark/crosscheck_ls/designed_after.json",
+             "secondmethod/secondmethod_limiter.py",
              "secondmethod/secondmethod_stencil.py"]
     n["sha256"] = {f: sha(ROOT / f) for f in files}
     n["run_meta"] = meta
@@ -292,6 +315,31 @@ def main():
                   "", f"second {d.get('second', {}).get('verdict')}: {d.get('second', {}).get('reason')}", "",
                   f"Classification: **{who}**. {why}", "",
                   "Certificates (both, in full): `DISAGREE.jsonl`.", ""]
+    pr = n.get("previous_run")
+    if pr:
+        L += ["## Before / after: the stencil door widened (2026-12-03)", "",
+              "This run follows a change to `physverify/stencil_box.py` that was designed AFTER the previous run "
+              "of this same item set had shown us 18 items the second method decided and our door left UNKNOWN "
+              "(12 with an offset at -3, which the door refused; 6 TVD items whose weights do not sum to 1, which "
+              "the door's convex-combination test could not verify). Those 18 items were the reason for the "
+              "change: offsets -3..3 in every property, TVD decided by the exact criterion sum_k |c_k(nu)| <= 1 "
+              "(sufficient and necessary for a linear stencil; proof in stencil_box.py and docs/limiters.md), and "
+              "a `consistent` label on every TVD verdict. Their ids are in `designed_after.json`; they are not "
+              "fresh evidence for the door. Only the stencil items were run again (`run.py --redo-type S`), on the "
+              "same committed `items.jsonl` (sha256 checked against `items.sha256`).", "",
+              f"Compared with the previous results.jsonl (sha256 `{pr['previous_sha256']}`), "
+              f"{pr['items_compared']} items: {len(pr['changes'])} verdict(s) moved.", "",
+              "| checker: before -> after | items |", "|---|---|"]
+        L += [f"| {k} | {v} |" for k, v in pr["moves"].items()]
+        L += ["", "| agreement cell: before -> after | items |", "|---|---|"]
+        L += [f"| {k} | {v} |" for k, v in pr["cell_moves"].items()]
+        L += ["", "Every verdict that moved:", "", "| item | checker | before | after |", "|---|---|---|---|"]
+        L += [f"| `{x['id']}` | {x['who']} | {x['before']} | {x['after']} |" for x in pr["changes"]]
+        da = n.get("designed_after") or {}
+        L += ["", f"The {len(da)} designed-after items now (ours / second):", "", "| item | ours | second |",
+              "|---|---|---|"]
+        L += [f"| `{iid}` | {v['ours']} | {v['second']} |" for iid, v in da.items()]
+        L += [""]
     L += ["## Item counts (type | variant | operator)", "", "| type | variant | operator | items |", "|---|---|---|---|"]
     for k, v in n["item_counts"].items():
         t, var, op = k.split("|")
@@ -372,4 +420,7 @@ def main():
 
 
 if __name__ == "__main__":
+    import sys
+    if len(sys.argv) == 3 and sys.argv[1] == "--diff-from":
+        diff_from(sys.argv[2])
     main()

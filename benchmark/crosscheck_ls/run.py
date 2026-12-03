@@ -3,9 +3,12 @@ clean-room second methods (secondmethod/secondmethod_limiter.py, secondmethod_st
 every item of items.jsonl. DEVELOPMENT, NOT A RESULT.
 
     uv run python benchmark/crosscheck_ls/run.py [--jobs 2] [--only ID_PREFIX ...]    # results.jsonl, run_meta.json
+    uv run python benchmark/crosscheck_ls/run.py --redo-type S    # drop the stencil rows, run them again
     uv run python benchmark/crosscheck_ls/report.py                                  # RESULTS.md, numbers.json
 
-Resumable: items already in results.jsonl are skipped. Nothing in either checker is changed here. A disagreement
+Resumable: items already in results.jsonl are skipped. `--redo-type S` (or L) first removes that type's rows from
+results.jsonl (the other rows are kept byte for byte), so after a change to one door only its items run again; keep
+a copy of the old results.jsonl for `report.py --diff-from`. Nothing in either checker is changed here. A disagreement
 (one checker VERIFIED, the other REFUTED) is written to DISAGREE.jsonl with both certificates; the run goes on so the
 whole table is measured (no checker is fixed in this worker; RESULTS.md lists every disagreement first).
 
@@ -255,8 +258,13 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--jobs", type=int, default=2)
     ap.add_argument("--only", nargs="*")
+    ap.add_argument("--redo-type", choices=("L", "S"))
     a = ap.parse_args(argv)
     out = HERE / "results.jsonl"
+    if a.redo_type and out.exists():
+        keep = [line for line in out.read_text().splitlines() if line.strip()
+                and json.loads(line)["type"] != a.redo_type]
+        out.write_text("".join(line + "\n" for line in keep))
     done = set()
     if out.exists():
         done = {json.loads(line)["id"] for line in out.read_text().splitlines() if line.strip()}
@@ -280,7 +288,7 @@ def main(argv=None):
     meta_path = HERE / "run_meta.json"
     meta = json.loads(meta_path.read_text()) if meta_path.exists() else {"sessions": []}
     meta["sessions"].append({"items_run": len(items), "wall_seconds": round(time.monotonic() - t0, 1),
-                             "jobs": a.jobs, "only": a.only})
+                             "jobs": a.jobs, "only": a.only, "redo_type": a.redo_type})
     meta.update(python=platform.python_version(), machine=f"{platform.system()} {platform.machine()}",
                 cpus=os.cpu_count(), time_limit_seconds=TIME_LIMIT, S=S)
     meta_path.write_text(json.dumps(meta, indent=1, sort_keys=True) + "\n")

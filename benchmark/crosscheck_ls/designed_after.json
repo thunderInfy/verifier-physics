@@ -1,0 +1,25 @@
+{
+ "date": "2026-12-03",
+ "note": "Items of the development cross-check that a change to physverify/stencil_box.py was designed AFTER seeing: the 18 items the second method decided and our door left UNKNOWN in the first run (12 with an offset at -3, 6 TVD items whose weights do not sum to 1). The change: offsets -3..3 and the exact TVD criterion sum_k |c_k(nu)| <= 1 (docs/limiters.md). For round 2's SEEN (section 0 of the future round-2 prereg): these items, and the objects they were made from, are not fresh test material for the stencil door.",
+ "items_sha256": "2262977819fb590afc38e7dc426be0334e1823328596c0b9f1f67a870b1b427a",
+ "ids": [
+  "S/bw/r15/shift#1/order1",
+  "S/bw/r15/shift#1/order2",
+  "S/bw/r15/shift#1/order3",
+  "S/bw/r15/shift#1/positive",
+  "S/bw/r15/shift#1/tvd",
+  "S/bw/r15/shift#1/von_neumann",
+  "S/fromm/r15/shift#0/order1",
+  "S/fromm/r15/shift#0/order2",
+  "S/fromm/r15/shift#0/order3",
+  "S/fromm/r15/shift#0/positive",
+  "S/fromm/r15/shift#0/tvd",
+  "S/fromm/r15/shift#0/von_neumann",
+  "S/fromm/r15/swap#1/tvd",
+  "S/lf/r15/sign#0/tvd",
+  "S/lf/r15/sign#2/tvd",
+  "S/lf/r15/swap#0/tvd",
+  "S/lf/r15/swap#1/tvd",
+  "S/lf/r15/transpose#0/tvd"
+ ]
+}

@@ -167,3 +167,17 @@ def test_seen_rows():
     assert rep["n_objects"] == len({it["id"].rsplit("/", 1)[0] for it in ITEMS})
     for d in ("6", "10", "15", "all"):
         assert rep["false_matches"][d]["false_matches"] == []
+
+
+def test_designed_after_ids_and_the_before_after_run():
+    """designed_after.json names the 18 items the 2026-12-03 stencil-door change was designed after; every verdict
+    that moved in the re-run is one of them (ours, from UNKNOWN), and there is no DISAGREE."""
+    da = json.loads((HERE / "designed_after.json").read_text())
+    ids = {it["id"] for it in ITEMS}
+    assert len(da["ids"]) == len(set(da["ids"])) == 18 and set(da["ids"]) <= ids
+    assert da["items_sha256"] == (HERE / "items.sha256").read_text().split()[0]
+    stored = json.loads((HERE / "numbers.json").read_text())
+    pr = stored["previous_run"]
+    assert pr and {x["id"] for x in pr["changes"]} <= set(da["ids"])
+    assert all(x["before"] == "UNKNOWN" and x["who"] == "ours" for x in pr["changes"])
+    assert not stored["disagreements"]

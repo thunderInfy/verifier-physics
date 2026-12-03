@@ -1,0 +1,123 @@
+{
+ "cell_moves": {
+  "second only decided -> both REFUTED": 12,
+  "second only decided -> both VERIFIED": 6
+ },
+ "changes": [
+  {
+   "after": "REFUTED",
+   "before": "UNKNOWN",
+   "id": "S/bw/r15/shift#1/order1",
+   "who": "ours"
+  },
+  {
+   "after": "REFUTED",
+   "before": "UNKNOWN",
+   "id": "S/bw/r15/shift#1/order2",
+   "who": "ours"
+  },
+  {
+   "after": "REFUTED",
+   "before": "UNKNOWN",
+   "id": "S/bw/r15/shift#1/order3",
+   "who": "ours"
+  },
+  {
+   "after": "REFUTED",
+   "before": "UNKNOWN",
+   "id": "S/bw/r15/shift#1/positive",
+   "who": "ours"
+  },
+  {
+   "after": "REFUTED",
+   "before": "UNKNOWN",
+   "id": "S/bw/r15/shift#1/tvd",
+   "who": "ours"
+  },
+  {
+   "after": "REFUTED",
+   "before": "UNKNOWN",
+   "id": "S/bw/r15/shift#1/von_neumann",
+   "who": "ours"
+  },
+  {
+   "after": "REFUTED",
+   "before": "UNKNOWN",
+   "id": "S/fromm/r15/shift#0/order1",
+   "who": "ours"
+  },
+  {
+   "after": "REFUTED",
+   "before": "UNKNOWN",
+   "id": "S/fromm/r15/shift#0/order2",
+   "who": "ours"
+  },
+  {
+   "after": "REFUTED",
+   "before": "UNKNOWN",
+   "id": "S/fromm/r15/shift#0/order3",
+   "who": "ours"
+  },
+  {
+   "after": "REFUTED",
+   "before": "UNKNOWN",
+   "id": "S/fromm/r15/shift#0/positive",
+   "who": "ours"
+  },
+  {
+   "after": "REFUTED",
+   "before": "UNKNOWN",
+   "id": "S/fromm/r15/shift#0/tvd",
+   "who": "ours"
+  },
+  {
+   "after": "REFUTED",
+   "before": "UNKNOWN",
+   "id": "S/fromm/r15/shift#0/von_neumann",
+   "who": "ours"
+  },
+  {
+   "after": "VERIFIED",
+   "before": "UNKNOWN",
+   "id": "S/fromm/r15/swap#1/tvd",
+   "who": "ours"
+  },
+  {
+   "after": "VERIFIED",
+   "before": "UNKNOWN",
+   "id": "S/lf/r15/sign#0/tvd",
+   "who": "ours"
+  },
+  {
+   "after": "VERIFIED",
+   "before": "UNKNOWN",
+   "id": "S/lf/r15/sign#2/tvd",
+   "who": "ours"
+  },
+  {
+   "after": "VERIFIED",
+   "before": "UNKNOWN",
+   "id": "S/lf/r15/swap#0/tvd",
+   "who": "ours"
+  },
+  {
+   "after": "VERIFIED",
+   "before": "UNKNOWN",
+   "id": "S/lf/r15/swap#1/tvd",
+   "who": "ours"
+  },
+  {
+   "after": "VERIFIED",
+   "before": "UNKNOWN",
+   "id": "S/lf/r15/transpose#0/tvd",
+   "who": "ours"
+  }
+ ],
+ "items_compared": 1437,
+ "moves": {
+  "ours: UNKNOWN -> REFUTED": 12,
+  "ours: UNKNOWN -> VERIFIED": 6
+ },
+ "previous_sha256": "81b93111c4d6c0c7cd87b7f60186818595e3d1fd065de2e54bea7226e7d14706",
+ "why": "physverify/stencil_box.py widened on 2026-12-03 (offsets -3..3; TVD by the exact criterion sum_k |c_k(nu)| <= 1, with a consistency label), designed after the 18 second-only items of the previous run (designed_after.json); only the stencil items were run again (run.py --redo-type S)"
+}

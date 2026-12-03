@@ -9,6 +9,13 @@
    "jobs": 2,
    "only": null,
    "wall_seconds": 1610.8
+  },
+  {
+   "items_run": 925,
+   "jobs": 2,
+   "only": null,
+   "redo_type": "S",
+   "wall_seconds": 177.0
   }
  ],
  "time_limit_seconds": 120

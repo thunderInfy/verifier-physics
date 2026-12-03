@@ -47,48 +47,48 @@
   },
   "S|all": {
    "DISAGREE": 0,
-   "both REFUTED": 781,
+   "both REFUTED": 793,
    "both UNKNOWN": 0,
-   "both VERIFIED": 126,
+   "both VERIFIED": 132,
    "other": 0,
    "ours only decided": 0,
-   "second only decided": 18
+   "second only decided": 0
   },
   "S|order": {
    "DISAGREE": 0,
-   "both REFUTED": 378,
+   "both REFUTED": 384,
    "both UNKNOWN": 0,
    "both VERIFIED": 52,
    "other": 0,
    "ours only decided": 0,
-   "second only decided": 6
+   "second only decided": 0
   },
   "S|positive": {
    "DISAGREE": 0,
-   "both REFUTED": 136,
+   "both REFUTED": 138,
    "both UNKNOWN": 0,
    "both VERIFIED": 25,
    "other": 0,
    "ours only decided": 0,
-   "second only decided": 2
+   "second only decided": 0
   },
   "S|tvd": {
    "DISAGREE": 0,
-   "both REFUTED": 144,
+   "both REFUTED": 146,
    "both UNKNOWN": 0,
-   "both VERIFIED": 11,
+   "both VERIFIED": 17,
    "other": 0,
    "ours only decided": 0,
-   "second only decided": 8
+   "second only decided": 0
   },
   "S|von_neumann": {
    "DISAGREE": 0,
-   "both REFUTED": 123,
+   "both REFUTED": 125,
    "both UNKNOWN": 0,
    "both VERIFIED": 38,
    "other": 0,
    "ours only decided": 0,
-   "second only decided": 2
+   "second only decided": 0
   }
  },
  "agreement_by_operator": {
@@ -238,12 +238,12 @@
   },
   "S|shift": {
    "DISAGREE": 0,
-   "both REFUTED": 66,
+   "both REFUTED": 78,
    "both UNKNOWN": 0,
    "both VERIFIED": 15,
    "other": 0,
    "ours only decided": 0,
-   "second only decided": 12
+   "second only decided": 0
   },
   "S|short": {
    "DISAGREE": 0,
@@ -258,28 +258,28 @@
    "DISAGREE": 0,
    "both REFUTED": 89,
    "both UNKNOWN": 0,
-   "both VERIFIED": 6,
+   "both VERIFIED": 8,
    "other": 0,
    "ours only decided": 0,
-   "second only decided": 2
+   "second only decided": 0
   },
   "S|swap": {
    "DISAGREE": 0,
    "both REFUTED": 62,
    "both UNKNOWN": 0,
-   "both VERIFIED": 5,
+   "both VERIFIED": 8,
    "other": 0,
    "ours only decided": 0,
-   "second only decided": 3
+   "second only decided": 0
   },
   "S|transpose": {
    "DISAGREE": 0,
    "both REFUTED": 91,
    "both UNKNOWN": 0,
-   "both VERIFIED": 5,
+   "both VERIFIED": 6,
    "other": 0,
    "ours only decided": 0,
-   "second only decided": 1
+   "second only decided": 0
   },
   "S|typo12": {
    "DISAGREE": 0,
@@ -310,6 +310,80 @@
   }
  },
  "classification": {},
+ "designed_after": {
+  "S/bw/r15/shift#1/order1": {
+   "ours": "REFUTED",
+   "second": "REFUTED"
+  },
+  "S/bw/r15/shift#1/order2": {
+   "ours": "REFUTED",
+   "second": "REFUTED"
+  },
+  "S/bw/r15/shift#1/order3": {
+   "ours": "REFUTED",
+   "second": "REFUTED"
+  },
+  "S/bw/r15/shift#1/positive": {
+   "ours": "REFUTED",
+   "second": "REFUTED"
+  },
+  "S/bw/r15/shift#1/tvd": {
+   "ours": "REFUTED",
+   "second": "REFUTED"
+  },
+  "S/bw/r15/shift#1/von_neumann": {
+   "ours": "REFUTED",
+   "second": "REFUTED"
+  },
+  "S/fromm/r15/shift#0/order1": {
+   "ours": "REFUTED",
+   "second": "REFUTED"
+  },
+  "S/fromm/r15/shift#0/order2": {
+   "ours": "REFUTED",
+   "second": "REFUTED"
+  },
+  "S/fromm/r15/shift#0/order3": {
+   "ours": "REFUTED",
+   "second": "REFUTED"
+  },
+  "S/fromm/r15/shift#0/positive": {
+   "ours": "REFUTED",
+   "second": "REFUTED"
+  },
+  "S/fromm/r15/shift#0/tvd": {
+   "ours": "REFUTED",
+   "second": "REFUTED"
+  },
+  "S/fromm/r15/shift#0/von_neumann": {
+   "ours": "REFUTED",
+   "second": "REFUTED"
+  },
+  "S/fromm/r15/swap#1/tvd": {
+   "ours": "VERIFIED",
+   "second": "VERIFIED"
+  },
+  "S/lf/r15/sign#0/tvd": {
+   "ours": "VERIFIED",
+   "second": "VERIFIED"
+  },
+  "S/lf/r15/sign#2/tvd": {
+   "ours": "VERIFIED",
+   "second": "VERIFIED"
+  },
+  "S/lf/r15/swap#0/tvd": {
+   "ours": "VERIFIED",
+   "second": "VERIFIED"
+  },
+  "S/lf/r15/swap#1/tvd": {
+   "ours": "VERIFIED",
+   "second": "VERIFIED"
+  },
+  "S/lf/r15/transpose#0/tvd": {
+   "ours": "VERIFIED",
+   "second": "VERIFIED"
+  }
+ },
  "disagreements": [],
  "errors": {
   "ours": [],
@@ -349,27 +423,12 @@
   },
   "S": {
    "box nu_range": 0,
-   "offsets beyond -2..2": 12,
-   "tvd with weights not summing to 1": 6,
+   "offsets beyond -3..3": 0,
+   "tvd with weights not summing to 1": 0,
    "witness bound (MAX_WITNESS_POINTS)": 0
   }
  },
- "kernel_reach_examples": {
-  "offsets beyond -2..2": [
-   "S/bw/r15/shift#1/order1",
-   "S/bw/r15/shift#1/order2",
-   "S/bw/r15/shift#1/order3",
-   "S/bw/r15/shift#1/positive",
-   "S/bw/r15/shift#1/tvd"
-  ],
-  "tvd with weights not summing to 1": [
-   "S/fromm/r15/swap#1/tvd",
-   "S/lf/r15/sign#0/tvd",
-   "S/lf/r15/sign#2/tvd",
-   "S/lf/r15/swap#0/tvd",
-   "S/lf/r15/swap#1/tvd"
-  ]
- },
+ "kernel_reach_examples": {},
  "key_misses": [],
  "keys": {
   "items": 256,
@@ -849,138 +908,135 @@
    "ours_reason": "no answer within 120 s (hard stop)",
    "second": "TIMEOUT",
    "second_reason": "no answer within 120 s (subprocess limit)"
-  },
-  {
-   "id": "S/bw/r15/shift#1/order1",
-   "ours": "UNKNOWN",
-   "ours_reason": "offset -3: this door decides offsets -2..2 (the kernel's STENCIL5)",
-   "second": "REFUTED",
-   "second_reason": "order 1 identities are infeasible over the whole box (Farkas certificate)"
-  },
-  {
-   "id": "S/bw/r15/shift#1/order2",
-   "ours": "UNKNOWN",
-   "ours_reason": "offset -3: this door decides offsets -2..2 (the kernel's STENCIL5)",
-   "second": "REFUTED",
-   "second_reason": "order 2 identities are infeasible over the whole box (Farkas certificate)"
-  },
-  {
-   "id": "S/bw/r15/shift#1/order3",
-   "ours": "UNKNOWN",
-   "ours_reason": "offset -3: this door decides offsets -2..2 (the kernel's STENCIL5)",
-   "second": "REFUTED",
-   "second_reason": "order identity m=3 fails at nu^3 for every choice in the box"
-  },
-  {
-   "id": "S/bw/r15/shift#1/positive",
-   "ours": "UNKNOWN",
-   "ours_reason": "offset -3: this door decides offsets -2..2 (the kernel's STENCIL5)",
-   "second": "REFUTED",
-   "second_reason": "c_-3(nu) < 0 at nu = 1/2 for every choice in the box"
-  },
-  {
-   "id": "S/bw/r15/shift#1/tvd",
-   "ours": "UNKNOWN",
-   "ours_reason": "offset -3: this door decides offsets -2..2 (the kernel's STENCIL5)",
-   "second": "REFUTED",
-   "second_reason": "TV grows for the step state at nu = 3/2 for every choice in the box"
-  },
-  {
-   "id": "S/bw/r15/shift#1/von_neumann",
-   "ours": "UNKNOWN",
-   "ours_reason": "offset -3: this door decides offsets -2..2 (the kernel's STENCIL5)",
-   "second": "REFUTED",
-   "second_reason": "1-|g|^2 < 0 at x=cos(theta)=4/7, nu=3/7 for every choice in the box"
-  },
-  {
-   "id": "S/fromm/r15/shift#0/order1",
-   "ours": "UNKNOWN",
-   "ours_reason": "offset -3: this door decides offsets -2..2 (the kernel's STENCIL5)",
-   "second": "REFUTED",
-   "second_reason": "order 1 identities are infeasible over the whole box (Farkas certificate)"
-  },
-  {
-   "id": "S/fromm/r15/shift#0/order2",
-   "ours": "UNKNOWN",
-   "ours_reason": "offset -3: this door decides offsets -2..2 (the kernel's STENCIL5)",
-   "second": "REFUTED",
-   "second_reason": "order 2 identities are infeasible over the whole box (Farkas certificate)"
-  },
-  {
-   "id": "S/fromm/r15/shift#0/order3",
-   "ours": "UNKNOWN",
-   "ours_reason": "offset -3: this door decides offsets -2..2 (the kernel's STENCIL5)",
-   "second": "REFUTED",
-   "second_reason": "order identity m=3 fails at nu^3 for every choice in the box"
-  },
-  {
-   "id": "S/fromm/r15/shift#0/positive",
-   "ours": "UNKNOWN",
-   "ours_reason": "offset -3: this door decides offsets -2..2 (the kernel's STENCIL5)",
-   "second": "REFUTED",
-   "second_reason": "c_-3(nu) < 0 at nu = 1/2 for every choice in the box"
-  },
-  {
-   "id": "S/fromm/r15/shift#0/tvd",
-   "ours": "UNKNOWN",
-   "ours_reason": "offset -3: this door decides offsets -2..2 (the kernel's STENCIL5)",
-   "second": "REFUTED",
-   "second_reason": "TV grows for the step state at nu = 1/2 for every choice in the box"
-  },
-  {
-   "id": "S/fromm/r15/shift#0/von_neumann",
-   "ours": "UNKNOWN",
-   "ours_reason": "offset -3: this door decides offsets -2..2 (the kernel's STENCIL5)",
-   "second": "REFUTED",
-   "second_reason": "1-|g|^2 < 0 at x=cos(theta)=4/7, nu=3/14 for every choice in the box"
-  },
-  {
-   "id": "S/fromm/r15/swap#1/tvd",
-   "ours": "UNKNOWN",
-   "ours_reason": "no condition excluded over the box; no exact witness among 512 candidate points (bound MAX_WITNESS_POINTS = 512 reached); the kernel at the candidates: UNKNOWN:",
-   "second": "VERIFIED",
-   "second_reason": "sum_j |c_j(nu)| <= 1 on nu_range (all sign patterns, Sturm)"
-  },
-  {
-   "id": "S/lf/r15/sign#0/tvd",
-   "ours": "UNKNOWN",
-   "ours_reason": "no condition excluded over the box; no exact witness among 81 candidate points (all candidate points tried); the kernel at the candidates: UNKNOWN: sum_k c_k = ",
-   "second": "VERIFIED",
-   "second_reason": "sum_j |c_j(nu)| <= 1 on nu_range (all sign patterns, Sturm)"
-  },
-  {
-   "id": "S/lf/r15/sign#2/tvd",
-   "ours": "UNKNOWN",
-   "ours_reason": "no condition excluded over the box; no exact witness among 81 candidate points (all candidate points tried); the kernel at the candidates: UNKNOWN: sum_k c_k = ",
-   "second": "VERIFIED",
-   "second_reason": "sum_j |c_j(nu)| <= 1 on nu_range (all sign patterns, Sturm)"
-  },
-  {
-   "id": "S/lf/r15/swap#0/tvd",
-   "ours": "UNKNOWN",
-   "ours_reason": "no condition excluded over the box; no exact witness among 81 candidate points (all candidate points tried); the kernel at the candidates: UNKNOWN: sum_k c_k = ",
-   "second": "VERIFIED",
-   "second_reason": "sum_j |c_j(nu)| <= 1 on nu_range (all sign patterns, Sturm)"
-  },
-  {
-   "id": "S/lf/r15/swap#1/tvd",
-   "ours": "UNKNOWN",
-   "ours_reason": "no condition excluded over the box; no exact witness among 81 candidate points (all candidate points tried); the kernel at the candidates: UNKNOWN: sum_k c_k = ",
-   "second": "VERIFIED",
-   "second_reason": "sum_j |c_j(nu)| <= 1 on nu_range (all sign patterns, Sturm)"
-  },
-  {
-   "id": "S/lf/r15/transpose#0/tvd",
-   "ours": "UNKNOWN",
-   "ours_reason": "no condition excluded over the box; no exact witness among 81 candidate points (all candidate points tried); the kernel at the candidates: UNKNOWN: sum_k c_k = ",
-   "second": "VERIFIED",
-   "second_reason": "sum_j |c_j(nu)| <= 1 on nu_range (all sign patterns, Sturm)"
   }
  ],
  "other_rows": {
   "REFUTED / TIMEOUT": 1,
   "TIMEOUT / REFUTED": 1,
   "TIMEOUT / TIMEOUT": 2
+ },
+ "previous_run": {
+  "cell_moves": {
+   "second only decided -> both REFUTED": 12,
+   "second only decided -> both VERIFIED": 6
+  },
+  "changes": [
+   {
+    "after": "REFUTED",
+    "before": "UNKNOWN",
+    "id": "S/bw/r15/shift#1/order1",
+    "who": "ours"
+   },
+   {
+    "after": "REFUTED",
+    "before": "UNKNOWN",
+    "id": "S/bw/r15/shift#1/order2",
+    "who": "ours"
+   },
+   {
+    "after": "REFUTED",
+    "before": "UNKNOWN",
+    "id": "S/bw/r15/shift#1/order3",
+    "who": "ours"
+   },
+   {
+    "after": "REFUTED",
+    "before": "UNKNOWN",
+    "id": "S/bw/r15/shift#1/positive",
+    "who": "ours"
+   },
+   {
+    "after": "REFUTED",
+    "before": "UNKNOWN",
+    "id": "S/bw/r15/shift#1/tvd",
+    "who": "ours"
+   },
+   {
+    "after": "REFUTED",
+    "before": "UNKNOWN",
+    "id": "S/bw/r15/shift#1/von_neumann",
+    "who": "ours"
+   },
+   {
+    "after": "REFUTED",
+    "before": "UNKNOWN",
+    "id": "S/fromm/r15/shift#0/order1",
+    "who": "ours"
+   },
+   {
+    "after": "REFUTED",
+    "before": "UNKNOWN",
+    "id": "S/fromm/r15/shift#0/order2",
+    "who": "ours"
+   },
+   {
+    "after": "REFUTED",
+    "before": "UNKNOWN",
+    "id": "S/fromm/r15/shift#0/order3",
+    "who": "ours"
+   },
+   {
+    "after": "REFUTED",
+    "before": "UNKNOWN",
+    "id": "S/fromm/r15/shift#0/positive",
+    "who": "ours"
+   },
+   {
+    "after": "REFUTED",
+    "before": "UNKNOWN",
+    "id": "S/fromm/r15/shift#0/tvd",
+    "who": "ours"
+   },
+   {
+    "after": "REFUTED",
+    "before": "UNKNOWN",
+    "id": "S/fromm/r15/shift#0/von_neumann",
+    "who": "ours"
+   },
+   {
+    "after": "VERIFIED",
+    "before": "UNKNOWN",
+    "id": "S/fromm/r15/swap#1/tvd",
+    "who": "ours"
+   },
+   {
+    "after": "VERIFIED",
+    "before": "UNKNOWN",
+    "id": "S/lf/r15/sign#0/tvd",
+    "who": "ours"
+   },
+   {
+    "after": "VERIFIED",
+    "before": "UNKNOWN",
+    "id": "S/lf/r15/sign#2/tvd",
+    "who": "ours"
+   },
+   {
+    "after": "VERIFIED",
+    "before": "UNKNOWN",
+    "id": "S/lf/r15/swap#0/tvd",
+    "who": "ours"
+   },
+   {
+    "after": "VERIFIED",
+    "before": "UNKNOWN",
+    "id": "S/lf/r15/swap#1/tvd",
+    "who": "ours"
+   },
+   {
+    "after": "VERIFIED",
+    "before": "UNKNOWN",
+    "id": "S/lf/r15/transpose#0/tvd",
+    "who": "ours"
+   }
+  ],
+  "items_compared": 1437,
+  "moves": {
+   "ours: UNKNOWN -> REFUTED": 12,
+   "ours: UNKNOWN -> VERIFIED": 6
+  },
+  "previous_sha256": "81b93111c4d6c0c7cd87b7f60186818595e3d1fd065de2e54bea7226e7d14706",
+  "why": "physverify/stencil_box.py widened on 2026-12-03 (offsets -3..3; TVD by the exact criterion sum_k |c_k(nu)| <= 1, with a consistency label), designed after the 18 second-only items of the previous run (designed_after.json); only the stencil items were run again (run.py --redo-type S)"
  },
  "raw_vs_typed": {
   "changes": [],
@@ -989,10 +1045,10 @@
   "verdict_changes": 0
  },
  "rechecks": {
-  "REFUTED recheck ok": 1050,
-  "REFUTED rechecked": 1050,
-  "VERIFIED recheck ok": 366,
-  "VERIFIED rechecked": 366
+  "REFUTED recheck ok": 1062,
+  "REFUTED rechecked": 1062,
+  "VERIFIED recheck ok": 372,
+  "VERIFIED rechecked": 372
  },
  "results": 1437,
  "run_meta": {
@@ -1006,19 +1062,27 @@
     "jobs": 2,
     "only": null,
     "wall_seconds": 1610.8
+   },
+   {
+    "items_run": 925,
+    "jobs": 2,
+    "only": null,
+    "redo_type": "S",
+    "wall_seconds": 177.0
    }
   ],
   "time_limit_seconds": 120
  },
  "sha256": {
+  "benchmark/crosscheck_ls/designed_after.json": "8d1d32161aa9b294ef016d2a9c99c2d5a2390b8249e82d3a3a8a0bfeecaea793",
   "benchmark/crosscheck_ls/items.jsonl": "2262977819fb590afc38e7dc426be0334e1823328596c0b9f1f67a870b1b427a",
   "benchmark/crosscheck_ls/make_items.py": "25b1cfb640ac39bd67c49a373bbd21727867c6aa93fa2fee1515826da638dc72",
-  "benchmark/crosscheck_ls/results.jsonl": "81b93111c4d6c0c7cd87b7f60186818595e3d1fd065de2e54bea7226e7d14706",
-  "benchmark/crosscheck_ls/run.py": "61b561b60ce875acfb647d7095a62b6f4bd12edb6ab2a3f9d60d3c63e46e5b75",
+  "benchmark/crosscheck_ls/results.jsonl": "fdc1f5f9ac7f4d69ca61767ef032fad8b6d58ba4f9efd0f880f8157ddcc12179",
+  "benchmark/crosscheck_ls/run.py": "dd804ab8333fbfaa501851abadd0168a81c8e72d1240d26ee8941a5f381ccbde",
   "physverify/phi_box.py": "67b5879b6167e809445c9e40c73fc2434e7f1e4d219b01ff7f735488dd47d613",
   "physverify/phi_box_recheck.py": "dc5c4134dc86917f014eda027afc15f2e99a3527a93d166ddd4704a461e4dfc6",
-  "physverify/stencil_box.py": "0a33bea04aa347150379513d961ac3ee214b0990012462cfa51cc86955983ee0",
-  "physverify/stencil_box_recheck.py": "282edfc7199655dba147fdd3671dc06530b71daa2131e9845f43cb3c84a75056",
+  "physverify/stencil_box.py": "e75064227bab2b93d8aad4d6ef8efe9bf93e13f61269473da2e58a964e4f1f36",
+  "physverify/stencil_box_recheck.py": "aaa4b9407eccde4fdc06a3debb5fda897ea95a2b988bf4ea86bee69bad826bb4",
   "physverify/typed_entry.py": "a85e908ca222befb097e6db1ffdd832978f3e2ae8ad64b704b472ac35a3b1497",
   "secondmethod/secondmethod_limiter.py": "7e28f8c3ad6ffd3eb19700c30b7c92fbd0c103405a684cd4126a1676a25f6d29",
   "secondmethod/secondmethod_stencil.py": "17ed2892e70bdfe1199391a3b21dd9a6817d5231f8a6df3dfb1b075654dd70cf"
@@ -1048,10 +1112,10 @@
    "total": 1390.6
   },
   "ours|S": {
-   "max": 2.364,
-   "median": 0.014,
+   "max": 1.876,
+   "median": 0.016,
    "n": 925,
-   "total": 89.7
+   "total": 92.5
   },
   "second|L": {
    "max": 120.113,
@@ -1060,13 +1124,11 @@
    "total": 1346.5
   },
   "second|S": {
-   "max": 1.433,
-   "median": 0.221,
+   "max": 0.92,
+   "median": 0.264,
    "n": 925,
-   "total": 231.8
+   "total": 248.0
   }
  },
- "witness_bound_hit_among_unknown": [
-  "S/fromm/r15/swap#1/tvd"
- ]
+ "witness_bound_hit_among_unknown": []
 }

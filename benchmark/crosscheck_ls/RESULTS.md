@@ -10,17 +10,18 @@ File hashes (sha256) at this report:
 
     2262977819fb590afc38e7dc426be0334e1823328596c0b9f1f67a870b1b427a  benchmark/crosscheck_ls/items.jsonl
     25b1cfb640ac39bd67c49a373bbd21727867c6aa93fa2fee1515826da638dc72  benchmark/crosscheck_ls/make_items.py
-    61b561b60ce875acfb647d7095a62b6f4bd12edb6ab2a3f9d60d3c63e46e5b75  benchmark/crosscheck_ls/run.py
-    81b93111c4d6c0c7cd87b7f60186818595e3d1fd065de2e54bea7226e7d14706  benchmark/crosscheck_ls/results.jsonl
+    dd804ab8333fbfaa501851abadd0168a81c8e72d1240d26ee8941a5f381ccbde  benchmark/crosscheck_ls/run.py
+    fdc1f5f9ac7f4d69ca61767ef032fad8b6d58ba4f9efd0f880f8157ddcc12179  benchmark/crosscheck_ls/results.jsonl
     a85e908ca222befb097e6db1ffdd832978f3e2ae8ad64b704b472ac35a3b1497  physverify/typed_entry.py
     67b5879b6167e809445c9e40c73fc2434e7f1e4d219b01ff7f735488dd47d613  physverify/phi_box.py
     dc5c4134dc86917f014eda027afc15f2e99a3527a93d166ddd4704a461e4dfc6  physverify/phi_box_recheck.py
-    0a33bea04aa347150379513d961ac3ee214b0990012462cfa51cc86955983ee0  physverify/stencil_box.py
-    282edfc7199655dba147fdd3671dc06530b71daa2131e9845f43cb3c84a75056  physverify/stencil_box_recheck.py
+    e75064227bab2b93d8aad4d6ef8efe9bf93e13f61269473da2e58a964e4f1f36  physverify/stencil_box.py
+    aaa4b9407eccde4fdc06a3debb5fda897ea95a2b988bf4ea86bee69bad826bb4  physverify/stencil_box_recheck.py
+    8d1d32161aa9b294ef016d2a9c99c2d5a2390b8249e82d3a3a8a0bfeecaea793  benchmark/crosscheck_ls/designed_after.json
     7e28f8c3ad6ffd3eb19700c30b7c92fbd0c103405a684cd4126a1676a25f6d29  secondmethod/secondmethod_limiter.py
     17ed2892e70bdfe1199391a3b21dd9a6817d5231f8a6df3dfb1b075654dd70cf  secondmethod/secondmethod_stencil.py
 
-Machine: Linux x86_64, 2 CPUs, Python 3.12.3; jobs 2; wall time of the run(s): 1611 s; time limit per item per checker 120 s.
+Machine: Linux x86_64, 2 CPUs, Python 3.12.3; jobs 2; wall time of the run(s): 1788 s; time limit per item per checker 120 s.
 
 ## Common mode (said up front)
 
@@ -30,6 +31,68 @@ Machine: Linux x86_64, 2 CPUs, Python 3.12.3; jobs 2; wall time of the run(s): 1
 ## Disagreements (one VERIFIED, the other REFUTED)
 
 **None.** No item had one checker VERIFIED and the other REFUTED.
+
+## Before / after: the stencil door widened (2026-12-03)
+
+This run follows a change to `physverify/stencil_box.py` that was designed AFTER the previous run of this same item set had shown us 18 items the second method decided and our door left UNKNOWN (12 with an offset at -3, which the door refused; 6 TVD items whose weights do not sum to 1, which the door's convex-combination test could not verify). Those 18 items were the reason for the change: offsets -3..3 in every property, TVD decided by the exact criterion sum_k |c_k(nu)| <= 1 (sufficient and necessary for a linear stencil; proof in stencil_box.py and docs/limiters.md), and a `consistent` label on every TVD verdict. Their ids are in `designed_after.json`; they are not fresh evidence for the door. Only the stencil items were run again (`run.py --redo-type S`), on the same committed `items.jsonl` (sha256 checked against `items.sha256`).
+
+Compared with the previous results.jsonl (sha256 `81b93111c4d6c0c7cd87b7f60186818595e3d1fd065de2e54bea7226e7d14706`), 1437 items: 18 verdict(s) moved.
+
+| checker: before -> after | items |
+|---|---|
+| ours: UNKNOWN -> REFUTED | 12 |
+| ours: UNKNOWN -> VERIFIED | 6 |
+
+| agreement cell: before -> after | items |
+|---|---|
+| second only decided -> both REFUTED | 12 |
+| second only decided -> both VERIFIED | 6 |
+
+Every verdict that moved:
+
+| item | checker | before | after |
+|---|---|---|---|
+| `S/bw/r15/shift#1/order1` | ours | UNKNOWN | REFUTED |
+| `S/bw/r15/shift#1/order2` | ours | UNKNOWN | REFUTED |
+| `S/bw/r15/shift#1/order3` | ours | UNKNOWN | REFUTED |
+| `S/bw/r15/shift#1/positive` | ours | UNKNOWN | REFUTED |
+| `S/bw/r15/shift#1/tvd` | ours | UNKNOWN | REFUTED |
+| `S/bw/r15/shift#1/von_neumann` | ours | UNKNOWN | REFUTED |
+| `S/fromm/r15/shift#0/order1` | ours | UNKNOWN | REFUTED |
+| `S/fromm/r15/shift#0/order2` | ours | UNKNOWN | REFUTED |
+| `S/fromm/r15/shift#0/order3` | ours | UNKNOWN | REFUTED |
+| `S/fromm/r15/shift#0/positive` | ours | UNKNOWN | REFUTED |
+| `S/fromm/r15/shift#0/tvd` | ours | UNKNOWN | REFUTED |
+| `S/fromm/r15/shift#0/von_neumann` | ours | UNKNOWN | REFUTED |
+| `S/fromm/r15/swap#1/tvd` | ours | UNKNOWN | VERIFIED |
+| `S/lf/r15/sign#0/tvd` | ours | UNKNOWN | VERIFIED |
+| `S/lf/r15/sign#2/tvd` | ours | UNKNOWN | VERIFIED |
+| `S/lf/r15/swap#0/tvd` | ours | UNKNOWN | VERIFIED |
+| `S/lf/r15/swap#1/tvd` | ours | UNKNOWN | VERIFIED |
+| `S/lf/r15/transpose#0/tvd` | ours | UNKNOWN | VERIFIED |
+
+The 18 designed-after items now (ours / second):
+
+| item | ours | second |
+|---|---|---|
+| `S/bw/r15/shift#1/order1` | REFUTED | REFUTED |
+| `S/bw/r15/shift#1/order2` | REFUTED | REFUTED |
+| `S/bw/r15/shift#1/order3` | REFUTED | REFUTED |
+| `S/bw/r15/shift#1/positive` | REFUTED | REFUTED |
+| `S/bw/r15/shift#1/tvd` | REFUTED | REFUTED |
+| `S/bw/r15/shift#1/von_neumann` | REFUTED | REFUTED |
+| `S/fromm/r15/shift#0/order1` | REFUTED | REFUTED |
+| `S/fromm/r15/shift#0/order2` | REFUTED | REFUTED |
+| `S/fromm/r15/shift#0/order3` | REFUTED | REFUTED |
+| `S/fromm/r15/shift#0/positive` | REFUTED | REFUTED |
+| `S/fromm/r15/shift#0/tvd` | REFUTED | REFUTED |
+| `S/fromm/r15/shift#0/von_neumann` | REFUTED | REFUTED |
+| `S/fromm/r15/swap#1/tvd` | VERIFIED | VERIFIED |
+| `S/lf/r15/sign#0/tvd` | VERIFIED | VERIFIED |
+| `S/lf/r15/sign#2/tvd` | VERIFIED | VERIFIED |
+| `S/lf/r15/swap#0/tvd` | VERIFIED | VERIFIED |
+| `S/lf/r15/swap#1/tvd` | VERIFIED | VERIFIED |
+| `S/lf/r15/transpose#0/tvd` | VERIFIED | VERIFIED |
 
 ## Item counts (type | variant | operator)
 
@@ -73,11 +136,11 @@ Per object type x property (rows 'all' sum the type):
 | limiter L3 | 48 | 75 | 1 | 0 | 0 | 0 | 4 |
 | limiter L4 | 42 | 85 | 1 | 0 | 0 | 0 | 0 |
 | limiter all | 239 | 266 | 3 | 0 | 0 | 0 | 4 |
-| stencil all | 126 | 781 | 0 | 18 | 0 | 0 | 0 |
-| stencil order | 52 | 378 | 0 | 6 | 0 | 0 | 0 |
-| stencil positive | 25 | 136 | 0 | 2 | 0 | 0 | 0 |
-| stencil tvd | 11 | 144 | 0 | 8 | 0 | 0 | 0 |
-| stencil von_neumann | 38 | 123 | 0 | 2 | 0 | 0 | 0 |
+| stencil all | 132 | 793 | 0 | 0 | 0 | 0 | 0 |
+| stencil order | 52 | 384 | 0 | 0 | 0 | 0 | 0 |
+| stencil positive | 25 | 138 | 0 | 0 | 0 | 0 | 0 |
+| stencil tvd | 17 | 146 | 0 | 0 | 0 | 0 | 0 |
+| stencil von_neumann | 38 | 125 | 0 | 0 | 0 | 0 | 0 |
 
 Per object type x operator (or variant for the unmutated items):
 
@@ -99,11 +162,11 @@ Per object type x operator (or variant for the unmutated items):
 | stencil exact | 21 | 23 | 0 | 0 | 0 | 0 | 0 |
 | stencil round | 48 | 54 | 0 | 0 | 0 | 0 | 0 |
 | stencil scale | 2 | 95 | 0 | 0 | 0 | 0 | 0 |
-| stencil shift | 15 | 66 | 0 | 12 | 0 | 0 | 0 |
+| stencil shift | 15 | 78 | 0 | 0 | 0 | 0 | 0 |
 | stencil short | 16 | 18 | 0 | 0 | 0 | 0 | 0 |
-| stencil sign | 6 | 89 | 0 | 2 | 0 | 0 | 0 |
-| stencil swap | 5 | 62 | 0 | 3 | 0 | 0 | 0 |
-| stencil transpose | 5 | 91 | 0 | 1 | 0 | 0 | 0 |
+| stencil sign | 8 | 89 | 0 | 0 | 0 | 0 | 0 |
+| stencil swap | 8 | 62 | 0 | 0 | 0 | 0 | 0 |
+| stencil transpose | 6 | 91 | 0 | 0 | 0 | 0 | 0 |
 | stencil typo12 | 2 | 95 | 0 | 0 | 0 | 0 | 0 |
 | stencil typo3 | 3 | 94 | 0 | 0 | 0 | 0 | 0 |
 | stencil typo8 | 3 | 94 | 0 | 0 | 0 | 0 | 0 |
@@ -112,12 +175,11 @@ Per object type x operator (or variant for the unmutated items):
 
 ### One-sided rows (one checker decided, the other UNKNOWN or TIMEOUT)
 
-* Stencils, offset -3 (12 items: `bw/r15/shift#1`, `fromm/r15/shift#0`, every property): the shift moved the c_-2 row to -3; our door refuses offsets outside -2..2 (the kernel's STENCIL5), the second method decides them (REFUTED on every property). Kernel reach, not an error.
-* Stencils, TVD with sum_k c_k != 1 (6 items: `lf/r15/{transpose#0,sign#0,sign#2,swap#0,swap#1}`, `fromm/r15/swap#1`): the second method VERIFIES TVD by sum_j |c_j(nu)| <= 1 on the range (TV(u') <= sum_j |c_j| TV(u) holds for any linear stencil, consistent or not); our door only uses the convex-combination direction (sum c_k = 1 identically and c_k >= 0), so the kernel says UNKNOWN at every candidate. Both readings are sound; the second method's sufficient condition is wider. Whether an inconsistent stencil should be called TVD at all is a definition the team has to fix before round 2 (stencil_box.py's docstring: VERIFIED uses only the convex-combination direction). `fromm/r15/swap#1` also hit MAX_WITNESS_POINTS.
+* Stencils: none since the stencil door was widened (2026-12-03, section Before / after). In the first run, 18 items were second-only: 12 with an offset at -3 (`bw/r15/shift#1`, `fromm/r15/shift#0`, every property), which the door refused, and 6 TVD items whose weights do not sum to 1 (`lf/r15/{transpose#0,sign#0,sign#2,swap#0,swap#1}`, `fromm/r15/swap#1`), which the second method VERIFIED by sum_j |c_j(nu)| <= 1 and the door could not (it used only sum c_k = 1 and c_k >= 0). The door now takes offsets -3..3 and decides TVD by sum_k |c_k(nu)| <= 1 exactly, labelling the 6 as TVD but not consistent; the change was designed after seeing these items (`designed_after.json`).
 * Limiters, `koren/r15/transpose#0` (L1, L3, L4): one 15-place constant with two adjacent digits swapped; our door found an exact witness for L1 (c2 = 22598870056499/33898305084748) and whole-box exclusions for L3 and L4 (at long rational r0, both re-checked); the second method's witness candidates (simplest rational, printed value, corners) and fixed r0 set found neither. Search reach of the second method, not a disagreement.
 * Timeouts (120 s, not retried): ours on `umist/r15/typo12#{0,1,2}/L3` (the exact decision on a 15-place symmetric-condition polynomial: our door took 61-85 s on the other UMIST L3 mutants); the second method on `smart/r15/typo12#0/L3` and `umist/r15/typo12#{1,2}/L3`. Where one side answered it was REFUTED.
 
-All 25 rows with both reasons: `numbers.json` `one_sided`.
+All 7 rows with both reasons: `numbers.json` `one_sided`.
 
 ### Keys (textbook verdicts of the exact objects)
 
@@ -137,7 +199,7 @@ Second-method verdicts that change: **0**; not explained by a short decimal: **0
 
 ## Re-checks of our certificates
 
-VERIFIED: 366 of 366 pass the re-checker again here; REFUTED: 1050 of 1050. UNKNOWN because a certificate failed the door's internal re-check: 0.
+VERIFIED: 372 of 372 pass the re-checker again here; REFUTED: 1062 of 1062. UNKNOWN because a certificate failed the door's internal re-check: 0.
 
 ## KERNEL-REACH (our UNKNOWNs by reason)
 
@@ -145,8 +207,8 @@ VERIFIED: 366 of 366 pass the re-checker again here; REFUTED: 1050 of 1050. UNKN
 |---|---|---|
 | limiter | witness bound (MAX_WITNESS_POINTS) | 0 |
 | stencil | box nu_range | 0 |
-| stencil | offsets beyond -2..2 | 12 |
-| stencil | tvd with weights not summing to 1 | 6 |
+| stencil | offsets beyond -3..3 | 0 |
+| stencil | tvd with weights not summing to 1 | 0 |
 | stencil | witness bound (MAX_WITNESS_POINTS) | 0 |
 
 Examples per reason: `numbers.json` `kernel_reach_examples`.
@@ -156,9 +218,9 @@ Examples per reason: `numbers.json` `kernel_reach_examples`.
 | checker | type | items | total s | median s | max s |
 |---|---|---|---|---|---|
 | ours | limiter | 512 | 1390.6 | 0.196 | 120.007 |
-| ours | stencil | 925 | 89.7 | 0.014 | 2.364 |
+| ours | stencil | 925 | 92.5 | 0.016 | 1.876 |
 | second | limiter | 512 | 1346.5 | 0.295 | 120.113 |
-| second | stencil | 925 | 231.8 | 0.221 | 1.433 |
+| second | stencil | 925 | 248.0 | 0.264 | 0.92 |
 
 Timeouts (120 s, not retried): ours 3, second 3, second on RAW text 3. Errors / MALFORMED: ours 0, second 0, second_raw 0.
 
