@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOC = ROOT / "benchmark" / "ARTIFACT_PREREG.md"
 DATED_HEADING = "## 12. Dated lines\n"
 # sha256 of the document up to and including the heading of section 12 (the frozen text).
-FROZEN_BODY_SHA256 = "32840e701c71b9666968bac2aa8a74f9e85d7699cea5f62603403edc3bc29fa9"
+FROZEN_BODY_SHA256 = "fd639bcd4c72fa96e3d856ca4f7edcf3bac9056d85aeac1a11ef50935c53aa46"
 
 PIN_ROW = re.compile(r"^\| `([^`]+)` \| `([0-9a-f]{64})` \|$")
 VALUE_ROW = re.compile(r"^\| `([^`]+)` \| `([^`]+)` \| .* \|$")

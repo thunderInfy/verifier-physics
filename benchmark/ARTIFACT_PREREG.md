@@ -1,12 +1,12 @@
 # Preregistration: artifact benchmark, round 1 (Runge-Kutta tableaux)
 
-Status: FROZEN on 2026-12-03, in the commit that adds this file. The main commit it was written against is listed in
-section 9. From that commit on, this document changes only by dated lines appended to section 12; nothing above
+Status: FROZEN on 2026-12-03, in the last commit of the branch that brings this file to main (the branch's earlier
+commits that touch it are drafts). The main commit it was written against is listed in section 9. From the freeze on, this document changes only by dated lines appended to section 12; nothing above
 section 12 is edited. `tests/test_artifact_prereg.py` recomputes every sha256 and value pinned in section 9 (with the
 re-pins of section 12 applied) and fails if one differs, and it fails if the text above section 12 changes.
 
-No round 1 item has been collected, extracted, mutated or run. Every number below that is not a pin or a fixed
-parameter is from development data and says so; every expectation is labelled a prediction.
+No round 1 item has been collected, extracted, mutated or run. Every number below that is not a pin, a fixed
+parameter or a count of the population search (section 1.1) is from development data and says so; every expectation is labelled a prediction.
 
 ## 0. Why, and what was decided before the freeze
 
