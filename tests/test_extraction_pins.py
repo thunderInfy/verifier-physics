@@ -74,11 +74,13 @@ def test_every_extraction_file_has_a_pin_line():
 
 ESCAPE_PIN_V1 = "edcee63921b738cf23943a1352e7fe64e50135428d3459bcfe0f48efc81a44b3"
 ESCAPE_PIN_V2 = "5494bfc87dcd43542434d8f042eb1d8a18bddff1d2484f7a9e27e77254ae5509"
+ESCAPE_PIN_V3 = "6e63d0f5864b48a3e5ba8ba63e3b60c04dd6561088d657f4baaef88c15607d25"
 
 
 def test_escape_tool_amend_supersedes_its_pin():
     # the original PIN line stays, unedited; the 2026-12-03 AMEND line after the FREEZE line re-pins the tool (v2),
-    # and stays too; the second AMEND line after it re-pins it again and is the current pin
+    # and stays too; the second AMEND line re-pins it (v3) and stays; the third AMEND line after it re-pins it again
+    # and is the current pin
     assert re.search(r"^- 2026-12-03 PIN `benchmark/artifact_harvest/escape_blocked\.py` sha256 `" + ESCAPE_PIN_V1
                      + "`: ", DATED, re.M)
     lines = DATED.rstrip("\n").splitlines()
@@ -88,9 +90,12 @@ def test_escape_tool_amend_supersedes_its_pin():
     assert lines[amends[0]].endswith(f"Re-pinned: escape_blocked.py sha256 {ESCAPE_PIN_V2}.")
     seconds = [i for i, ln in enumerate(lines) if ln.startswith("- 2026-12-03 AMEND escape_blocked.py, second (")]
     assert len(seconds) == 1 and seconds[0] > amends[0]
+    assert lines[seconds[0]].endswith(f"Re-pinned: escape_blocked.py sha256 {ESCAPE_PIN_V3}.")
+    thirds = [i for i, ln in enumerate(lines) if ln.startswith("- 2026-12-03 AMEND escape_blocked.py, third (")]
+    assert len(thirds) == 1 and thirds[0] > seconds[0]
     latest = _latest_pin("benchmark/artifact_harvest/escape_blocked.py")
-    assert latest not in (ESCAPE_PIN_V1, ESCAPE_PIN_V2)
-    assert lines[seconds[0]].endswith(f"Re-pinned: escape_blocked.py sha256 {latest}.")
+    assert latest not in (ESCAPE_PIN_V1, ESCAPE_PIN_V2, ESCAPE_PIN_V3)
+    assert lines[thirds[0]].endswith(f"Re-pinned: escape_blocked.py sha256 {latest}.")
 
 
 def test_design_line_present():

@@ -40,7 +40,9 @@ def record():
                      "factors": ["okapi_f(1)", "2"]},
                     {"pos": "c[1]", "text": "1", "file": "m.jl", "line": 3, "computed": False},
                 ],
-                "attached_text": [{"file": "m.jl", "lines": [1, 1], "text": "# Zebras method, our notes"}],
+                # (before the third 2026-12-03 AMEND this covered line 1 only; name_in_code, now prose, ties to it)
+                "attached_text": [{"file": "m.jl", "lines": [1, 2],
+                                   "text": "# Zebras method, our notes\nconst ZEBRA_TAB = ["}],
                 "remarks": "rows are stages",
             }],
         }],
@@ -79,12 +81,13 @@ def test_escapes_parse_equal_and_no_word_stored(tmp_path, words):
     got = {o["json_path"]: {k: v for k, v in o.items() if k != "json_path"} for o in m["occurrences"]}
     a = "$.regions[0].artifacts[0]"
     assert got == {
-        f"{a}.name_in_code": {"file": "m.jl", "lines": [2, 4]},
         f"{a}.entries[0].text": {"file": "m.jl", "line": 3},
         f"{a}.entries[1].text": {"file": "m.jl", "line": 5},
         f"{a}.entries[1].factors[0]": {"file": "m.jl", "line": 5},
-        f"{a}.attached_text[0].text": {"file": "m.jl", "lines": [1, 1]},
+        f"{a}.attached_text[0].text": {"file": "m.jl", "lines": [1, 2]},
     }
+    # name_in_code is prose (third AMEND): it rides on the attached text of its own artifact
+    assert m["prose_occurrences"] == [{"json_path": f"{a}.name_in_code", "rides_on": [f"{a}.attached_text[0].text"]}]
 
 
 def test_compact_json_and_out_option(tmp_path, words):
@@ -137,7 +140,7 @@ def test_verify_against_a_source_tree(tmp_path, words, capsys):
     clone = _clone(tmp_path)
     capsys.readouterr()
     assert eb.main(["--verify", "--clone", str(clone), "--words", str(words), str(p)]) == 0
-    assert "m.jl: 5" in capsys.readouterr().out
+    assert "m.jl: 4" in capsys.readouterr().out
 
 
 def test_verify_fails_when_the_line_is_wrong(tmp_path, words):
@@ -174,7 +177,8 @@ def _second_artifact(rec, remarks):
     rec["regions"][0]["artifacts"].append({
         "artifact_id": "T0001.2", "form": "butcher", "type_T": True, "name_in_code": "okapi_f",
         "file": "m.jl", "lines": [5, 5],
-        "entries": [{"pos": "b[1]", "text": "okapi_f(1)*2", "file": "m.jl", "line": 5, "computed": True}],
+        "entries": [{"pos": "b[1]", "text": "okapi_f(1)*2", "file": "m.jl", "line": 5, "computed": True,
+                     "factors": ["okapi_f(1)", "2"]}],
         "remarks": remarks,
     })
     return rec
@@ -194,15 +198,17 @@ def test_prose_rides_on_a_verbatim_field_of_its_own_scope(tmp_path, words, capsy
     _no_word(mtext)
     m = json.loads(mtext)
     a = "$.regions[0].artifacts[0]"
-    assert m["escaped_fields"] == 5 and m["escaped_prose_fields"] == 2
+    assert m["escaped_fields"] == 4 and m["escaped_prose_fields"] == 3
+    # (before the third AMEND the note and remarks also rode on name_in_code, then a verbatim field)
     assert m["prose_occurrences"] == [
-        {"json_path": "$.regions[0].note", "rides_on": [f"{a}.name_in_code"]},
-        {"json_path": f"{a}.remarks", "rides_on": [f"{a}.name_in_code", f"{a}.attached_text[0].text"]},
+        {"json_path": "$.regions[0].note", "rides_on": [f"{a}.attached_text[0].text"]},
+        {"json_path": f"{a}.name_in_code", "rides_on": [f"{a}.attached_text[0].text"]},
+        {"json_path": f"{a}.remarks", "rides_on": [f"{a}.attached_text[0].text"]},
     ]
     capsys.readouterr()
     assert eb.main(["--verify", "--clone", str(_clone(tmp_path)), "--words", str(words), str(p)]) == 0
     out = capsys.readouterr().out
-    assert "m.jl: 5" in out and "2 prose field(s)" in out
+    assert "m.jl: 4" in out and "3 prose field(s)" in out
 
 
 @pytest.mark.parametrize("with_source", [False, True])
@@ -256,8 +262,14 @@ def test_prose_tied_to_another_source_line_refuses(tmp_path, words):
     assert eb.main(["--words", str(words), str(p)]) == 0
     m = json.loads((tmp_path / "rec.json.escapes.json").read_text())
     a1 = "$.regions[0].artifacts[1]"
-    assert m["prose_occurrences"] == [{"json_path": f"{a1}.remarks",
-                                       "rides_on": [f"{a1}.name_in_code", f"{a1}.entries[0].text"]}]
+    assert _prose(m, f"{a1}.remarks") == {"json_path": f"{a1}.remarks",
+                                          "rides_on": [f"{a1}.entries[0].text", f"{a1}.entries[0].factors[0]"]}
+
+
+def _prose(m, jp):
+    """The escape-map entry of the prose field jp."""
+    (entry,) = [o for o in m["prose_occurrences"] if o["json_path"] == jp]
+    return entry
 
 
 def test_region_note_without_verbatim_fields_of_its_own_refuses(tmp_path, words):
@@ -278,13 +290,18 @@ def test_verify_rejects_a_prose_pointer_out_of_scope(tmp_path, words):
     mp = tmp_path / "rec.json.escapes.json"
     m = json.loads(mp.read_text())
     a1 = "$.regions[0].artifacts[1]"
-    assert m["prose_occurrences"][0]["rides_on"] == [f"{a1}.name_in_code", f"{a1}.entries[0].text"]
+    po = _prose(m, f"{a1}.remarks")
+    assert po["rides_on"] == [f"{a1}.entries[0].text", f"{a1}.entries[0].factors[0]"]
     # a pointer to a verbatim field of another artifact (another source line) is rejected
-    m["prose_occurrences"][0]["rides_on"] = ["$.regions[0].artifacts[0].name_in_code"]
+    po["rides_on"] = ["$.regions[0].artifacts[0].attached_text[0].text"]
+    mp.write_text(json.dumps(m))
+    assert eb.main(["--verify", "--clone", clone, str(p)]) == 1
+    # a pointer to name_in_code is rejected too: since the third AMEND it is prose, not a verbatim field
+    po["rides_on"] = [f"{a1}.name_in_code"]
     mp.write_text(json.dumps(m))
     assert eb.main(["--verify", "--clone", clone, str(p)]) == 1
     # in scope and listed, so the structural check passes without --words; with --words the exact tie is recomputed
-    m["prose_occurrences"][0]["rides_on"] = [f"{a1}.entries[0].text"]
+    po["rides_on"] = [f"{a1}.entries[0].text"]
     mp.write_text(json.dumps(m))
     assert eb.main(["--verify", "--clone", clone, str(p)]) == 0
     assert eb.main(["--verify", "--clone", clone, "--words", str(words), str(p)]) == 1
@@ -310,12 +327,14 @@ def test_untied_prose_cites_a_source_line(tmp_path, words, capsys):
     mtext = (tmp_path / "rec.json.escapes.json").read_text()
     _no_word(mtext)
     m = json.loads(mtext)
-    assert m["escaped_fields"] == 5 and m["escaped_prose_fields"] == 1
+    assert m["escaped_fields"] == 4 and m["escaped_prose_fields"] == 2
+    a = "$.regions[0].artifacts[0]"
     assert m["prose_occurrences"] == [
+        {"json_path": f"{a}.name_in_code", "rides_on": [f"{a}.attached_text[0].text"]},
         {"json_path": "$.regions[1].note", "cited_source": [{"file": "m.jl", "line": 2, "start": 9, "end": 18}]}]
     capsys.readouterr()
     assert eb.main(["--verify", "--clone", clone, "--words", str(words), str(p)]) == 0
-    assert "0 prose field(s) tied to them, 1 citing a source line" in capsys.readouterr().out
+    assert "1 prose field(s) tied to them, 1 citing a source line" in capsys.readouterr().out
     assert eb.main(["--verify", "--clone", clone, str(p)]) == 0
 
 
@@ -327,9 +346,9 @@ def test_prose_mixing_a_tie_and_a_citation(tmp_path, words):
     assert eb.main(["--words", str(words), "--clone", clone, str(p)]) == 0
     m = json.loads((tmp_path / "rec.json.escapes.json").read_text())
     a1 = "$.regions[0].artifacts[1]"
-    assert m["prose_occurrences"] == [{"json_path": f"{a1}.remarks",
-                                       "rides_on": [f"{a1}.name_in_code", f"{a1}.entries[0].text"],
-                                       "cited_source": [{"file": "m.jl", "line": 2, "start": 19, "end": 28}]}]
+    assert _prose(m, f"{a1}.remarks") == {
+        "json_path": f"{a1}.remarks", "rides_on": [f"{a1}.entries[0].text", f"{a1}.entries[0].factors[0]"],
+        "cited_source": [{"file": "m.jl", "line": 2, "start": 19, "end": 28}]}
     assert eb.main(["--verify", "--clone", clone, "--words", str(words), str(p)]) == 0
 
 
@@ -343,13 +362,14 @@ def test_citation_is_the_lowest_line_over_the_named_files(tmp_path, words):
     p = write(tmp_path, rec)
     assert eb.main(["--words", str(words), "--clone", str(clone), str(p)]) == 0
     m = json.loads((tmp_path / "rec.json.escapes.json").read_text())
-    assert m["prose_occurrences"][0]["cited_source"] == [{"file": "n.jl", "line": 1, "start": 9, "end": 18}]
+    assert _prose(m, "$.regions[1].note")["cited_source"] == [{"file": "n.jl", "line": 1, "start": 9, "end": 18}]
 
 
 def _tamper(tmp_path, **change):
     mp = tmp_path / "rec.json.escapes.json"
     m = json.loads(mp.read_text())
-    m["prose_occurrences"][0]["cited_source"][0].update(change)
+    (po,) = [o for o in m["prose_occurrences"] if "cited_source" in o]
+    po["cited_source"][0].update(change)
     mp.write_text(json.dumps(m))
 
 
@@ -397,7 +417,7 @@ def test_identifier_equal_to_a_word_refuses(tmp_path, words, case):
     rec = record()
     art = rec["regions"][0]["artifacts"][0]
     if case in ("verbatim", "tied"):
-        art["attached_text"][0]["text"] = "# Zebra method, our notes"
+        art["attached_text"][0]["text"] = "# Zebra method, our notes\nconst ZEBRA_TAB = ["
     if case == "tied":
         art["remarks"] = "see the Zebra comment"
     if case == "untied":
@@ -427,3 +447,55 @@ def test_citation_matches_whole_identifiers_only(tmp_path, words):
     # ZEBRA_T occurs only inside ZEBRA_TAB: that is not an occurrence of the identifier ZEBRA_T
     p = write(tmp_path, _passover(record(), "declares ZEBRA_T"))
     assert eb.main(["--words", str(words), "--clone", str(_clone(tmp_path)), str(p)]) == 1
+
+
+# ------------------------------------------------------------ name_in_code is prose (2026-12-03 AMEND, third,
+# section 12): tied to a verbatim field of its own artifact, or citing a source line; never checked verbatim
+
+def test_joined_name_in_code_rides_on_its_artifact(tmp_path, words, capsys):
+    # two source names joined with " / " (a string the source does not hold): each identifier ties to a verbatim
+    # field of the same artifact, so it escapes without the source tree and --verify passes
+    rec = record()
+    a = "$.regions[0].artifacts[0]"
+    rec["regions"][0]["artifacts"][0]["name_in_code"] = "ZEBRA_TAB / okapi_f"
+    p = write(tmp_path, rec)
+    assert eb.main(["--words", str(words), str(p)]) == 0
+    assert json.loads(p.read_text()) == rec
+    m = json.loads((tmp_path / "rec.json.escapes.json").read_text())
+    assert f"{a}.name_in_code" not in {o["json_path"] for o in m["occurrences"]}
+    assert _prose(m, f"{a}.name_in_code") == {
+        "json_path": f"{a}.name_in_code",
+        "rides_on": [f"{a}.entries[1].text", f"{a}.entries[1].factors[0]", f"{a}.attached_text[0].text"]}
+    capsys.readouterr()
+    assert eb.main(["--verify", "--clone", str(_clone(tmp_path)), "--words", str(words), str(p)]) == 0
+    assert "m.jl: 4" in capsys.readouterr().out
+
+
+def test_untied_name_in_code_cites_a_source_line(tmp_path, words):
+    # an artifact whose own verbatim fields do not hold its name: it cites the lowest source line holding it
+    rec = record()
+    rec["regions"][0]["artifacts"][0].update(attached_text=[], name_in_code="ZEBRA_TAB / okapi_f")
+    a = "$.regions[0].artifacts[0]"
+    p = write(tmp_path, rec)
+    before = p.read_bytes()
+    assert eb.main(["--words", str(words), str(p)]) == 1  # no tie for ZEBRA_TAB, and no source tree to cite
+    assert p.read_bytes() == before
+    clone = str(_clone(tmp_path))
+    assert eb.main(["--words", str(words), "--clone", clone, str(p)]) == 0
+    m = json.loads((tmp_path / "rec.json.escapes.json").read_text())
+    assert _prose(m, f"{a}.name_in_code") == {
+        "json_path": f"{a}.name_in_code", "rides_on": [f"{a}.entries[1].text", f"{a}.entries[1].factors[0]"],
+        "cited_source": [{"file": "m.jl", "line": 2, "start": 0, "end": 9}]}
+    assert eb.main(["--verify", "--clone", clone, "--words", str(words), str(p)]) == 0
+
+
+@pytest.mark.parametrize("name", ["ZEBRA_TABX / okapi_f", "Zebra", "okapi_f / ZEBRA"])
+def test_name_in_code_without_tie_or_source_line_refuses(tmp_path, words, name):
+    # ZEBRA_TABX is on no source line; Zebra and ZEBRA are words of the list (decided by hand)
+    rec = record()
+    rec["regions"][0]["artifacts"][0]["name_in_code"] = name
+    p = write(tmp_path, rec)
+    before = p.read_bytes()
+    assert eb.main(["--words", str(words), "--clone", str(_clone(tmp_path)), str(p)]) == 1
+    assert p.read_bytes() == before
+    assert not (tmp_path / "rec.json.escapes.json").exists()

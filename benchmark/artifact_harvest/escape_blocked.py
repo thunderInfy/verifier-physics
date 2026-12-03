@@ -11,20 +11,22 @@ starting with "#" ignored). No word of it is stored here, in the tests or in any
 
 Rules:
 - Only fields holding text copied verbatim from pinned third-party source may be escaped:
-    regions[i].artifacts[j].name_in_code
     regions[i].artifacts[j].entries[k].text
     regions[i].artifacts[j].entries[k].factors[m]
     regions[i].artifacts[j].attached_text[k].text
   (the same paths under any enclosing object). A blocked substring anywhere else (a file path, via_name.name, any
   key, or a prose field not covered by the next rule) makes the tool refuse with exit status 1, writing nothing.
+- name_in_code is a prose field (2026-12-03 AMEND, third): it is a label that no checker or agreement script reads,
+  and a collector may write two source names joined into one string that occurs nowhere in the source. It is escaped
+  and verified by the prose rules below, never as verbatim text.
 - Prose fields (2026-12-03 AMEND, section 12): any other string value (`note`, `remarks`, `why`, ...) may be escaped
   only where it quotes an identifier that is also escaped in a verbatim-source field of the same record, tied to the
   same source line(s). The tie:
     * identifier: around each blocked occurrence, the occurrence extended left and right over identifier characters
       [A-Za-z0-9_]; the prose identifier must equal, case and all, such an identifier in the verbatim field.
     * same source line: the verbatim field must lie inside the prose field's scope, the innermost of entries[k],
-      artifacts[j], regions[i] (or the whole record) that encloses the prose field. So an artifact's `remarks` rides
-      only on that artifact's own name_in_code / entries / attached_text (its file:lines), a region's `note` only on
+      artifacts[j], regions[i] (or the whole record) that encloses the prose field. So an artifact's `remarks` (or name_in_code) rides
+      only on that artifact's own entries / attached_text (its file:lines), a region's `note` only on
       verbatim fields of that region's artifacts. A prose field in a region or artifact with no such verbatim field
       refuses, even when the same identifier is escaped elsewhere in the record (another line).
   Fields named file, path, files or name (via_name.name) are never prose: they still refuse.
@@ -41,7 +43,7 @@ Rules:
   Afterwards the whole stored text is checked to hold no blocked substring, and its parse must equal the original's.
 - Everything else in the file is kept byte for byte: only the affected string tokens are rewritten.
 - The escape map <file>.escapes.json lists each escaped verbatim field under `occurrences` as {json_path, file, line}
-  (`lines` [a, b] for attached_text and name_in_code, which are verified within the line range), and each escaped
+  (`lines` [a, b] for attached_text, which is verified within the line range), and each escaped
   prose field under `prose_occurrences` as {json_path, rides_on: [json_path of each verbatim field it ties to],
   cited_source: [{file, line, start, end} for each untied identifier; start:end its span in the decoded value]}
   (either key omitted when empty), with the sha256 of the original file bytes and of the stored bytes. It never
@@ -49,7 +51,7 @@ Rules:
 
 --verify --clone DIR: reads <file> and <file>.escapes.json, checks the stored sha256, re-parses, and asserts that
 each escaped verbatim string, decoded, occurs verbatim in DIR/<file> starting on its recorded line (entry text and
-factors) or within its line range (attached_text, name_in_code). Each prose occurrence is re-checked against the tie
+factors) or within its line range (attached_text). Each prose occurrence is re-checked against the tie
 above (its rides_on fields must be listed verbatim occurrences inside its scope, holding the same identifiers), and
 each cited_source is checked against DIR: the span is a whole identifier of the decoded value, the file is one the
 record names, and the identifier occurs as a whole identifier on the cited line. With --words it also checks that
@@ -173,10 +175,8 @@ def get(obj, path: tuple):
 
 
 def allowed(path: tuple) -> str | None:
-    """The kind of verbatim-source field at path, or None if escaping is not allowed there."""
+    """The kind of verbatim-source field at path, or None if it is not one (name_in_code is prose: AMEND, third)."""
     n = len(path)
-    if n >= 3 and path[-1] == "name_in_code" and isinstance(path[-2], int) and path[-3] == "artifacts":
-        return "name_in_code"
     if n >= 3 and path[-1] == "text" and isinstance(path[-2], int) and path[-3] == "entries":
         return "entry_text"
     if (n >= 4 and isinstance(path[-1], int) and path[-2] == "factors" and isinstance(path[-3], int)

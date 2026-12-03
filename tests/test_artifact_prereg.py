@@ -145,8 +145,11 @@ def test_repin_lines_override_the_table():
     amended = doc + "- 2026-12-13 AMEND f.py (why): what changed. Re-pinned: f.py sha256 " + c + ".\n"
     assert pins(amended)[1] == {"f.py": c}
     d = "3" * 64
-    assert pins(amended + "- 2026-12-14 AMEND f.py, second (why): more. Re-pinned: f.py sha256 " + d + ".\n")[1] \
-        == {"f.py": d}
+    second = amended + "- 2026-12-14 AMEND f.py, second (why): more. Re-pinned: f.py sha256 " + d + ".\n"
+    assert pins(second)[1] == {"f.py": d}
+    e = "4" * 64
+    assert pins(second + "- 2026-12-15 AMEND f.py, third (why): again. Re-pinned: f.py sha256 " + e + ".\n")[1] \
+        == {"f.py": e}
     with pytest.raises(AssertionError):
         pins(doc + "- 2026-12-13 AMEND g.py (why): what. Re-pinned: g.py sha256 " + c + ".\n")
 
