@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOC = ROOT / "benchmark" / "ARTIFACT_PREREG.md"
 DATED_HEADING = "## 12. Dated lines\n"
 # sha256 of the document up to and including the heading of section 12 (the frozen text).
-FROZEN_BODY_SHA256 = "5ef260b10edece1f2756ce74d01ee01972e5aa4c0d75fafb5e3b4f22635fd955"
+FROZEN_BODY_SHA256 = "32840e701c71b9666968bac2aa8a74f9e85d7699cea5f62603403edc3bc29fa9"
 
 PIN_ROW = re.compile(r"^\| `([^`]+)` \| `([0-9a-f]{64})` \|$")
 VALUE_ROW = re.compile(r"^\| `([^`]+)` \| `([^`]+)` \| .* \|$")
@@ -99,7 +99,9 @@ def test_table_is_complete():
     must = {"physverify/rk_box.py", "physverify/rk_box_recheck.py", "physverify/typed_entry.py",
             "secondmethod/secondmethod_rk.py", "benchmark/artifacts/SEEN.jsonl",
             "benchmark/artifact_harvest/grep_rule.json", "benchmark/artifact_harvest/source_list.py",
-            "benchmark/artifact_harvest/source_list.json"}
+            "benchmark/artifact_harvest/source_list.json", "benchmark/artifact_harvest/source_list_v1.json",
+            "benchmark/artifact_harvest/excluded_by_v2.py", "benchmark/artifact_harvest/excluded_by_v2.json",
+            "benchmark/crosscheck_rk/items.jsonl"}
     assert must <= set(TABLE)
     assert set(VALUES) == set(GETTERS)
 
@@ -125,10 +127,18 @@ def test_repin_lines_override_the_table():
     assert table == {"f.py": a} and latest == {"f.py": b} and values == {"typed_entry.S": "7"}
 
 
-def test_source_list_shape():
-    d = json.loads((ROOT / "benchmark" / "artifact_harvest" / "source_list.json").read_text())
+HARVEST = ROOT / "benchmark" / "artifact_harvest"
+# sha256 of source_list.py version 1 (commit 87cf0a0), the script that wrote source_list_v1.json
+SOURCE_LIST_V1_SCRIPT_SHA256 = "c24db64c09cf8cbece5584219688eee72dde4c41891c3aa34839905160a73ad9"
+V2_PHRASES = ('"hyperbolic pde"', '"conservation law"', '"conservation laws"', '"time integration"')
+
+
+def _load(name):
+    return json.loads((HARVEST / name).read_text())
+
+
+def _shape(d):
     assert d["authenticated"] is False
-    assert d["script_sha256"] == TABLE["benchmark/artifact_harvest/source_list.py"]
     assert [p["pool"] for p in d["pools"]] == ["Python", "Julia", "C/C++/Fortran"]
     names = set()
     for p in d["pools"]:
@@ -138,6 +148,82 @@ def test_source_list_shape():
             assert r["query"] in [q["query"] for q in p["queries"]]
             names.add(r["full_name"])
     assert len(names) == sum(len(p["repos"]) for p in d["pools"])
+
+
+def test_source_list_shape():
+    d = _load("source_list.json")
+    _shape(d)
+    assert d["script_sha256"] == TABLE["benchmark/artifact_harvest/source_list.py"]
+    assert d["query_version"] == 2
+    for p in d["pools"]:
+        for q in p["queries"]:
+            assert all(ph in q["query"] for ph in V2_PHRASES)
+            assert "hyperbolic in:" not in q["query"] and "hyperbolic OR" not in q["query"]
+
+
+def test_source_list_v1_kept():
+    d = _load("source_list_v1.json")
+    _shape(d)
+    assert d["script_sha256"] == SOURCE_LIST_V1_SCRIPT_SHA256
+    for p in d["pools"]:
+        for q in p["queries"]:
+            assert q["query"].startswith("runge-kutta OR finite-volume OR hyperbolic in:")
+
+
+def test_excluded_by_v2_matches_the_two_lists():
+    v1, v2, ex = _load("source_list_v1.json"), _load("source_list.json"), _load("excluded_by_v2.json")
+    assert ex["grep_rule_sha256"] == LATEST["benchmark/artifact_harvest/grep_rule.json"]
+    assert ex["source_list_v1_sha256"] == LATEST["benchmark/artifact_harvest/source_list_v1.json"]
+    assert ex["source_list_v2_sha256"] == LATEST["benchmark/artifact_harvest/source_list.json"]
+    assert ex["script_sha256"] == LATEST["benchmark/artifact_harvest/excluded_by_v2.py"]
+    v1_repos = {r["full_name"]: r["commit_sha"] for p in v1["pools"] for r in p["repos"]}
+    v2_names = {r["full_name"] for p in v2["pools"] for r in p["repos"]}
+    assert {e["full_name"]: e["commit_sha"] for e in ex["excluded"]} == {
+        n: sha for n, sha in v1_repos.items() if n not in v2_names}
+    for a, b, p in zip(v1["pools"], v2["pools"], ex["pools"], strict=True):
+        n1, n2 = [r["full_name"] for r in a["repos"]], [r["full_name"] for r in b["repos"]]
+        assert p["dropped_by_v2"] == [x for x in n1 if x not in n2]
+        assert p["added_by_v2"] == [x for x in n2 if x not in n1]
+    for t in ("T", "L", "S"):
+        assert ex["total_hit_lines"][t] == sum(e["hit_lines"][t] for e in ex["excluded"])
+
+
+def test_the_document_states_the_v1_v2_difference():
+    ex = _load("excluded_by_v2.json")
+    s1 = section(split(TEXT)[0], 1)
+    for p in ex["pools"]:
+        for name in p["dropped_by_v2"] + p["added_by_v2"]:
+            assert name in s1, name
+    for e in ex["excluded"]:
+        h, r = e["hit_lines"], e["hit_regions"]
+        if any(h.values()):
+            assert f"{e['full_name']} has {h['T']} T hit lines in {r['T']} T regions" in s1
+
+
+# The operators of section 5.2 by family. A family is exercised iff the development cross-check ran one of its
+# operators (OPERATORS of benchmark/crosscheck_rk/make_items.py); the table of section 1.5 must say the same.
+FAMILIES = {"scale": ("scale_1", "scale_3", "scale_6"), "typo": ("typo_3", "typo_8", "typo_12"),
+            "transpose": ("transpose",), "sign": ("sign",), "swap": ("swap",), "drop_stage": ("drop_stage",)}
+CROSSCHECK_FAMILY = {"typo3": "typo", "typo8": "typo", "typo12": "typo", "transpose": "transpose", "scale": "scale"}
+FAMILY_ROW = re.compile(r"^\s*\| (\w+) \| ([\w, ]+) \| (yes|no) \|")
+
+
+def test_exercised_families_follow_the_crosscheck():
+    tree = ast.parse((ROOT / "benchmark" / "crosscheck_rk" / "make_items.py").read_text())
+    ops = next(ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign)
+               and any(getattr(t, "id", None) == "OPERATORS" for t in n.targets))
+    exercised = {CROSSCHECK_FAMILY[o] for o in ops}
+    body = split(TEXT)[0]
+    rows = {}
+    for line in section(body, 1).splitlines():
+        m = FAMILY_ROW.match(line)
+        if m and m[1] in FAMILIES:
+            rows[m[1]] = (tuple(x.strip() for x in m[2].split(",")), m[3] == "yes")
+    assert set(rows) == set(FAMILIES)
+    for fam, (members, yes) in rows.items():
+        assert members == FAMILIES[fam]
+        assert yes == (fam in exercised), fam
+    assert "operators sign, swap, drop_stage" in section(body, 7)
 
 
 def test_grep_rule_compiles():

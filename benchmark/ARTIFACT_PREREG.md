@@ -28,6 +28,19 @@ exact tableaux) and nothing for limiters or stencils. L and S would have no key.
 under the grep rule, so the population and the scope fraction stay honest (section 1), but L and S are not extracted
 for scoring. They move to round 2, each once a clean-room second method for that type exists (section 11).
 
+**Population query changed before the freeze (2026-12-03).** The first population query (v1) took in five
+machine-learning repositories on hyperbolic geometry through its bare term "hyperbolic". After seeing v1's repository
+names, and before anything was extracted, we replaced that term by four phrases; the v2 output is the population, v1
+is kept as a record, and what v2 left out was counted with the grep rule (section 1.1: one repository with T hits
+dropped).
+
+**SEEN items, mutants and what is confirmatory (decided by the team on 2026-12-03).** The earlier draft counted only
+the items not on the SEEN list as a result. It is replaced by section 1.5: originals that match the SEEN list or a
+cross-check item are not confirmatory (the kernel was tuned on them); the confirmatory items are mutants generated
+fresh with the frozen seed and operators, minus any mutant whose typed object equals a SEEN or cross-check item;
+detection is reported in a 2 x 2 split (base SEEN or not, operator family exercised in development or not), with the
+headline cell fixed now (section 7). The stop rules (section 8) cover every item.
+
 **One model family.** Every model session in this design (collectors, extractors, the claim pipelines' readers and
 writers, adjudicators, key authors) is from one model family, the family the team itself runs on. Agreement between
 these sessions overstates the agreement of independent readers. We say this once, here, and it holds for every
@@ -37,26 +50,56 @@ agreement figure below. No step of the design depends on a person outside the te
 
 ### 1.1 Repositories
 
-`benchmark/artifact_harvest/source_list.py` was run once, on 2026-12-03 (01:52 to 01:53 UTC), before anything was
-cloned or extracted; its output is `benchmark/artifact_harvest/source_list.json`. Both are pinned in section 9. The
-rule it implements:
+The population is query version 2 (v2). `benchmark/artifact_harvest/source_list.py` (v2) was run once, on 2026-12-03
+(02:34:28 to 02:35:06 UTC), before anything was extracted; its output is `benchmark/artifact_harvest/source_list.json`.
+Both are pinned in section 9. The rule it implements:
 
-- GitHub repository search API, unauthenticated, public read only. Per language L the query is, verbatim:
-  `runge-kutta OR finite-volume OR hyperbolic in:name,description,topics language:<L> fork:false`, sorted by stars,
-  descending.
+- GitHub repository search API, unauthenticated, public read only. Per language L the query sent is, verbatim:
+  `runge-kutta OR finite-volume OR "hyperbolic pde" OR "conservation law" OR "conservation laws" OR "time integration"
+  in:name,description,topics language:<L> fork:false` (one line), sorted by stars, descending.
 - Three pools, top 10 by stars in each: Python (one query); Julia (one query); C/C++/Fortran pooled (three queries,
   L = C, C++ and Fortran, merged, then the top 10 by stars, ties by full name).
 - Archived repositories are in. Forks are out. A repository whose files have no hit of the grep rule stays in the
   population (it contributes zero artifacts and is listed).
 - Had a pool held fewer than 10 repositories, all would have been taken. It did not happen: the Julia query matched
-  125 repositories, so every pool has 10.
+  122 repositories, so every pool has 10.
 - For each repository the output records its full name, stars, primary language, archived flag, default branch,
   the commit SHA of that branch at query time, the query string and the UTC time of the query. Round 1 reads each
   repository at that commit SHA only.
 
-The query matches the word "hyperbolic" in descriptions, so the Python pool includes repositories on hyperbolic
-geometry for machine learning. They stay in, by the rule above. We expect (a prediction) them to contribute no T
-artifact.
+**Why v2, and what it cost.** Query version 1 (v1), run once on 2026-12-03 (01:52 to 01:53 UTC; the script's v1 text
+is in commit `87cf0a0`, its output kept unchanged as `benchmark/artifact_harvest/source_list_v1.json`, pinned) was
+`runge-kutta OR finite-volume OR hyperbolic in:name,description,topics language:<L> fork:false`. Its bare term
+"hyperbolic" pulled in repositories on hyperbolic geometry for machine learning: 5 of the 10 in the Python pool. We
+changed the query after seeing v1's repository names and before any extraction. The change is at term level only:
+the bare "hyperbolic" is replaced by the four phrases hyperbolic pde, conservation law, conservation laws, time
+integration; "runge-kutta" and "finite-volume" are kept as in v1; fields, fork rule, sort, pools and top 10 are
+unchanged. No repository was named, added or removed by hand.
+
+The four phrases were first sent hyphenated and unquoted (`hyperbolic-pde OR conservation-law OR conservation-laws
+OR time-integration`, 02:31 UTC). GitHub did not read them as phrases: 11 of the 30 repositories that run returned
+have none of the phrases in name, description or topics (chat assistants, home-automation integrations, a memory
+allocator; `benchmark/artifact_harvest/phrase_check_v2_unquoted.txt`, by `phrase_check.py`). As decided before that run
+for this case, the phrases were then sent quoted; the unquoted run's output is kept as
+`benchmark/artifact_harvest/source_list_v2_unquoted.json`, a record, not the population. Two attempts of the quoted
+query before the one that wrote `source_list.json` stopped on GitHub's search rate limit with nothing written.
+
+v1 against v2, per pool:
+
+| pool | dropped by v2 | added by v2 |
+|---|---|---|
+| Python | 5: HazyResearch/hgcn, HazyResearch/hyperbolics, leymir/hyperbolic-image-embeddings, HazyResearch/KGEmb, facebookresearch/hgnn | 5: cheind/pytorch-blender, GeoscienceAustralia/anuga_core, simpeg/discretize, pmocz/finitevolume-python, stfc/PSyclone |
+| Julia | 1: ranocha/BSeries.jl | 1: trixi-framework/Trixi.jl |
+| C/C++/Fortran | 0 | 0 |
+
+For every repository in v1 and not in v2, `benchmark/artifact_harvest/excluded_by_v2.py` ran the grep rule (section
+1.2, unchanged) at its v1 commit, in a scratch directory outside this repository that was then deleted, and recorded
+only the hit counts and the matched file paths (no content was read or kept): `excluded_by_v2.json`, pinned. The five
+Python repositories have 0 hits of any type. ranocha/BSeries.jl has 177 T hit lines in 35 T regions (6 files), 0 L
+and 0 S. If these counts were all zero the change would have cost nothing; they are not: v2 leaves out one Julia
+repository with T hits. BSeries.jl still matches the v2 query; it is 11th by stars in the Julia pool (29 stars; the v2 Julia query re-sent once, about 02:40 UTC, to check this),
+behind Trixi.jl (741 stars), which v2 brings in, so the top-10 cut removes it. We did not put it back: that would be
+naming a repository by hand.
 
 ### 1.2 The grep rule
 
@@ -86,12 +129,39 @@ pass-over reason counted in its own row.
 
 `benchmark/artifacts/SEEN.jsonl` (pinned) lists the tableaux examined before the freeze: the cross-check item set of
 `benchmark/crosscheck_rk/` (13 families, among them forward Euler, Heun, midpoint, Ralston, Kutta's third order,
-classical RK4, the 3/8 rule, Gill, Kutta-Merson, SSPRK(3,3)) and the printed SSPRK(5,4) tables. A harvested T artifact
-that `tools/seen_match.py` (pinned) matches against the list is reported as previously examined and kept out of every
-confirmatory count; its mutants too. The matcher reads every decimal as its half-ulp box and so over-matches (on the
-safe side). Prediction: since the list holds the classical methods, a large share of harvested tableaux will match it.
-Every count is reported twice, confirmatory (SEEN items out) and all items (SEEN items in, labelled so); only the
-first is a result.
+classical RK4, the 3/8 rule, Gill, Kutta-Merson, SSPRK(3,3)) and the printed SSPRK(5,4) tables. The cross-check items
+themselves, mutants included, are `benchmark/crosscheck_rk/items.jsonl` (pinned).
+
+A harvested T artifact (an original) is SEEN iff `tools/seen_match.py` (pinned) `match` holds between it and some row
+of the SEEN list or some item of `items.jsonl` (the item's `{form: raw}`). The matcher reads every decimal as its
+half-ulp box and so over-matches (on the safe side). Prediction: since the list holds the classical methods, a large
+share of harvested tableaux will be SEEN.
+
+What is confirmatory:
+
+- Originals are never confirmatory. SEEN originals were in the development data the kernel was tuned on; the others
+  are reported beside them, labelled, and enter the soundness endpoint and the stop rules (section 8) like every item.
+- The confirmatory items are the mutants of section 5.2, generated fresh, after the freeze, with the frozen seed and
+  operators, from the SEEN and the not-SEEN originals alike.
+- A mutant is excluded from every confirmatory count (counted in its own row, with its verdicts reported) iff its
+  typed object hashes equal to a SEEN or cross-check item: `seen_match.digest(seen_match.normalize(m))` of the mutant m
+  equals the `sha256` of a row of the SEEN list or the same digest of an item of `items.jsonl`.
+- Detection on the confirmatory mutants is reported in a 2 x 2 split: base (the mutant's original is SEEN / not SEEN)
+  x operator family (exercised in the development or cross-check set / not exercised). The families are fixed here:
+
+  | family | operators of section 5.2 | exercised before the freeze? | where |
+  |---|---|---|---|
+  | scale | scale_1, scale_3, scale_6 | yes | `crosscheck_rk/make_items.py` operator `scale` (one entry times (1 + 10^-6)); the rounded copies at 6, 10 and 15 places, each read at S = 4, 6 and 10 |
+  | typo | typo_3, typo_8, typo_12 | yes | `make_items.py` operators `typo3`, `typo8`, `typo12`; the required SSPRK(3,3) beta[3][2] typo (4th place); the Gill typos of `tests/test_rk_box.py` |
+  | transpose | transpose | yes | `make_items.py` operator `transpose` |
+  | sign | sign | no | |
+  | swap | swap | no | |
+  | drop_stage | drop_stage | no | |
+
+  The cross-check's operators are exactly `typo3`, `typo8`, `typo12`, `transpose`, `scale` (`make_items.OPERATORS`)
+  besides rounding; we found no sign flip, entry swap or stage deletion of a tableau in `benchmark/crosscheck_rk/` or
+  in the tests of `rk_box`. A family counts as exercised if any one of its operators, at any k, was run.
+- The headline cell is fixed now (section 7): base not SEEN and operator family not exercised.
 
 ### 1.6 What the public repository stores
 
@@ -332,13 +402,22 @@ are the ones written here; B2's false-alarm rate on the originals is reported.
 - SOUNDNESS, reported first: every VERIFIED of ours where the second method REFUTES the property (originals,
   equivalent mutants, non-equivalent mutants). Bar: 0. One case is the run's headline. Beside it, every REFUTED of
   ours where the second method VERIFIES.
-- PRIMARY: detection rate on keyed non-equivalent mutants, PER OPERATOR (Wilson 95%, z = 1.959964), beside B1 and B2
-  on the same mutants (caught by us / by the baseline / both / neither). An operator with fewer than 10 keyed
-  non-equivalent mutants gets counts, not a rate. No pooled detection rate is printed (the large perturbations would
-  inflate it).
+- HEADLINE, fixed before any data: the detection rate on the keyed non-equivalent confirmatory mutants (section 1.5)
+  of the cell "base not SEEN and operator family not exercised" (operators sign, swap, drop_stage), Wilson 95%
+  (z = 1.959964). It is the headline only if that cell holds n >= 20 keyed non-equivalent mutants. Otherwise there is
+  no headline, and the four cells of the 2 x 2 split are reported side by side, each with its counts and Wilson 95%
+  interval. Cells are never pooled into a headline, and no other cell is promoted to headline after the data.
+- PRIMARY: detection rate on keyed non-equivalent confirmatory mutants, in the four cells of the 2 x 2 split (Wilson
+  95%, every cell printed whatever the headline), and PER OPERATOR within each cell, beside B1 and B2 on the same
+  mutants (caught by us / by the baseline / both / neither). An operator with fewer than 10 keyed non-equivalent
+  mutants in a cell gets counts, not a rate. Apart from the headline cell, which pools only the three operators of the
+  not-exercised families, no detection rate pooled over operators or over cells is printed (the large perturbations
+  would inflate it). The same tables over all mutants, the excluded ones (section 1.5) included and labelled, are
+  printed beside them, not as results.
 - SECONDARY: UNKNOWN rate; extraction, translation and kernel error rates (section 2); decided fraction of the doc
   claims under (d); scope fraction; unkeyed share per source; width-class changes per operator; the KERNEL-REACH,
-  TIMEOUT, outside-input-form, not-applicable and SEEN rows; sensitivity at S = 4 and S = 10.
+  TIMEOUT, outside-input-form, not-applicable, SEEN and excluded-mutant rows; our verdicts on the originals (SEEN and
+  not SEEN), labelled not confirmatory; sensitivity at S = 4 and S = 10.
 
 ## 8. Stop and honesty rules
 
@@ -347,6 +426,8 @@ are the ones written here; B2's false-alarm rate on the originals is reported.
 - Our checker and the second method both decide and disagree on any item (the rule of the development cross-check
   runner, `benchmark/crosscheck_rk/run.py`, which stops at the first such item): stop and classify. On originals this
   includes our false alarms.
+- Both stop rules cover EVERY item: originals and mutants, SEEN and not SEEN, excluded mutants (section 1.5) too. SEEN
+  and exclusion change only the label "confirmatory", never whether we stop.
 - Predictions stay predictions: for example "B2 misses digit typos past k of about 6" is not printed unless measured.
 - Development numbers (the cross-check, section 0) are never reported as round 1 results.
 
@@ -367,8 +448,15 @@ path wins.
 | `benchmark/artifacts/SEEN.jsonl` | `78dee185b17a7165a076db05d29cf445caed660f1908bcd932c05bbd57051230` |
 | `tools/seen_match.py` | `099c74529a1e4e7104feb87c13616dc7f540013f43ff3d70f5558212f3af3dd8` |
 | `benchmark/artifact_harvest/grep_rule.json` | `076b8365b0dbf0c1ca7e9eda14e96fe5807e48b85a9f0450afca418fbc825836` |
-| `benchmark/artifact_harvest/source_list.py` | `c24db64c09cf8cbece5584219688eee72dde4c41891c3aa34839905160a73ad9` |
-| `benchmark/artifact_harvest/source_list.json` | `31f907a669953602aa0ada0cd796cd1839813c5e7f2c93f0a27877644f5db89c` |
+| `benchmark/crosscheck_rk/items.jsonl` | `2b35730506072962c0b9120a3fd2d06efdb2554164da3b86dbeef210098df25d` |
+| `benchmark/artifact_harvest/source_list.py` | `3762979cac3ec847e41e3eb752628c0fad2b70c472da22fe8683bfa1de9c63fd` |
+| `benchmark/artifact_harvest/source_list.json` | `e4bdf9c5c5db32f4c7fba52d8930acbb191abf7624e514fbf4a7ef5828500cc6` |
+| `benchmark/artifact_harvest/source_list_v1.json` | `31f907a669953602aa0ada0cd796cd1839813c5e7f2c93f0a27877644f5db89c` |
+| `benchmark/artifact_harvest/source_list_v2_unquoted.json` | `3677947fdb96e5cba8b69a104733d9d10b1adf496c92221be9a1868f5aaed2a9` |
+| `benchmark/artifact_harvest/phrase_check.py` | `11f17b6c3d21cb2d8d9a014578159f63e58971dd668c51d11f074a4efc57d345` |
+| `benchmark/artifact_harvest/phrase_check_v2_unquoted.txt` | `cd5ec1cadf906af929346d3e286f9af7c5d6fc68014c905ce0b4e57f59742d3a` |
+| `benchmark/artifact_harvest/excluded_by_v2.py` | `5957c36c27a8667a11f83a5626d023c5a64fded988d9598e7d374848ef1f3474` |
+| `benchmark/artifact_harvest/excluded_by_v2.json` | `007fff82bb86f64fd78cbb9c9304107c5b0eabebb9f1a6e92d4ac5ddf33f5966` |
 | `benchmark/later_readings/RESULTS_dev_amended.md` | `b73f41fdf5d0cbf59175321d8148b8d073be6b599e14ae33a3613f53c3386303` |
 
 Values (name, value, where the test reads it in the code). The test applies the VALUE lines of section 12 the same
