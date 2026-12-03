@@ -1,0 +1,121 @@
+{
+ "what": "JSON \\u escapes of text a repository word filter blocks (escape_blocked.py); decoded text not stored here",
+ "file": "mdolab__adflow__c1of1.json",
+ "original_sha256": "e4dbfcfcf6d8c911199c89d018cc247ed8685290c4411800634c851c24d8fef4",
+ "stored_sha256": "11e6bd536afa4a4cb4ea0cace3064d942ee7ffe9ece40ac22c84e1b0ef78ec3a",
+ "escaped_fields": 0,
+ "occurrences": [],
+ "escaped_prose_fields": 10,
+ "prose_occurrences": [
+  {
+   "json_path": "$.regions[21].note",
+   "cited_source": [
+    {
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "line": 2217,
+     "start": 36,
+     "end": 51
+    }
+   ]
+  },
+  {
+   "json_path": "$.regions[21].artifacts[0].name_in_code",
+   "cited_source": [
+    {
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "line": 2217,
+     "start": 17,
+     "end": 32
+    }
+   ]
+  },
+  {
+   "json_path": "$.regions[21].artifacts[0].remarks",
+   "cited_source": [
+    {
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "line": 2217,
+     "start": 278,
+     "end": 293
+    }
+   ]
+  },
+  {
+   "json_path": "$.regions[21].artifacts[1].name_in_code",
+   "cited_source": [
+    {
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "line": 2217,
+     "start": 17,
+     "end": 32
+    }
+   ]
+  },
+  {
+   "json_path": "$.regions[21].artifacts[1].remarks",
+   "cited_source": [
+    {
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "line": 2217,
+     "start": 278,
+     "end": 293
+    }
+   ]
+  },
+  {
+   "json_path": "$.regions[21].artifacts[2].name_in_code",
+   "cited_source": [
+    {
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "line": 2217,
+     "start": 17,
+     "end": 32
+    }
+   ]
+  },
+  {
+   "json_path": "$.regions[21].artifacts[2].remarks",
+   "cited_source": [
+    {
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "line": 2217,
+     "start": 278,
+     "end": 293
+    }
+   ]
+  },
+  {
+   "json_path": "$.regions[21].artifacts[3].name_in_code",
+   "cited_source": [
+    {
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "line": 2217,
+     "start": 17,
+     "end": 32
+    }
+   ]
+  },
+  {
+   "json_path": "$.regions[21].artifacts[3].remarks",
+   "cited_source": [
+    {
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "line": 2217,
+     "start": 278,
+     "end": 293
+    }
+   ]
+  },
+  {
+   "json_path": "$.regions[29].note",
+   "cited_source": [
+    {
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "line": 2217,
+     "start": 57,
+     "end": 72
+    }
+   ]
+  }
+ ]
+}

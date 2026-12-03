@@ -14,13 +14,14 @@ import pytest
 HARVEST = Path(__file__).resolve().parent.parent / "benchmark" / "artifact_harvest"
 COLLECTED = HARVEST / "collected"
 
-# Chunks whose record is not landed yet. mdolab__adflow__c1of1: escape_blocked.py refused the record (a blocked
+# Chunks whose record is not landed yet (none). mdolab__adflow__c1of1, the last one: escape_blocked.py refused the record (a blocked
 # substring in collector prose fields). After the 2026-12-03 AMEND (prose tied to a verbatim field of its own scope)
 # it still refuses on one field, $.regions[29].note: a passover region with no artifacts, so nothing to tie to.
 # After the second AMEND that note cites a source line and the record escapes, but --verify refuses its four
 # escaped verbatim fields, $.regions[21].artifacts[0..3].name_in_code: each joins two source names with " / ", a
-# string that does not occur verbatim in the source.
-PENDING = {"mdolab__adflow__c1of1"}
+# string that does not occur verbatim in the source. After the third AMEND (name_in_code is prose) all ten of its
+# escaped fields are prose citing a source line, --verify passes, and the record landed.
+PENDING: set[str] = set()
 
 
 def chunk_names() -> dict[str, dict]:

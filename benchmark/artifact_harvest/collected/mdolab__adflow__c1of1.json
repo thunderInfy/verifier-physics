@@ -1,0 +1,468 @@
+{
+ "repository": "mdolab/adflow",
+ "commit": "ecc311b5b698833c2fe5b2a8de4a98bad271f35c",
+ "regions": [
+  {
+   "id": "T0001",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Options dict entry for the smoother type, the string 'Runge-Kutta'.",
+   "artifacts": []
+  },
+  {
+   "id": "T0002",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Maps an option string to the constant rungekutta.",
+   "artifacts": []
+  },
+  {
+   "id": "T0003",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0004",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0005",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0006",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0007",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0008",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0009",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0010",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0011",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0012",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0013",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0014",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0015",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0016",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0017",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0018",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0019",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0020",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0021",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Region ends at 'case (firstOrder)' (line 2255). It holds the subroutine header, comments, the allocate statement and the zero fill 'betaRKUnsteady = zero' (line 2252), but no per-stage literal. The coefficient branches are recorded from region T0022.",
+   "artifacts": []
+  },
+  {
+   "id": "T0022",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Four branches of the betaRKUnsteady/gam\u006daRKUnsteady assignments (one commented out). The layout is neither Butcher nor Shu-Osher, so they are recorded as other_explicit_rk.",
+   "artifacts": [
+    {
+     "artifact_id": "T0022.1",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "name_in_code": "betaRKUnsteady / gam\u006daRKUnsteady",
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "lines": [
+      2259,
+      2260
+     ],
+     "remarks": "Inside subroutine setStageCoeffExplicitRK, one branch of the 'select case (timeAccuracy)' block. Uses scalar assignments to the 2-D matrix betaRKUnsteady(stage, m) (1-based; diagonal entries are used, so the matrix weights stage residuals and is not a Butcher A) and the vector gam\u006daRKUnsteady(stage) (time portion per stage). Entries that are not assigned stay zero because of 'betaRKUnsteady = zero' at line 2252. solvers.F90 uses them (lines 639, 653). Branch: case (firstOrder), one stage."
+    },
+    {
+     "artifact_id": "T0022.2",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "name_in_code": "betaRKUnsteady / gam\u006daRKUnsteady",
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "lines": [
+      2269,
+      2274
+     ],
+     "remarks": "Inside subroutine setStageCoeffExplicitRK, one branch of the 'select case (timeAccuracy)' block. Uses scalar assignments to the 2-D matrix betaRKUnsteady(stage, m) (1-based; diagonal entries are used, so the matrix weights stage residuals and is not a Butcher A) and the vector gam\u006daRKUnsteady(stage) (time portion per stage). Entries that are not assigned stay zero because of 'betaRKUnsteady = zero' at line 2252. solvers.F90 uses them (lines 639, 653). Branch: case (secondOrder), two stages."
+    },
+    {
+     "artifact_id": "T0022.3",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "name_in_code": "betaRKUnsteady / gam\u006daRKUnsteady",
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "lines": [
+      2283,
+      2291
+     ],
+     "remarks": "Inside subroutine setStageCoeffExplicitRK, one branch of the 'select case (timeAccuracy)' block. Uses scalar assignments to the 2-D matrix betaRKUnsteady(stage, m) (1-based; diagonal entries are used, so the matrix weights stage residuals and is not a Butcher A) and the vector gam\u006daRKUnsteady(stage) (time portion per stage). Entries that are not assigned stay zero because of 'betaRKUnsteady = zero' at line 2252. solvers.F90 uses them (lines 639, 653). Branch: case (thirdOrder), active code, three stages; entries are quotients of real constants. A code comment says 'Low storage', but the layout is the same beta/gamma matrix layout."
+    },
+    {
+     "artifact_id": "T0022.4",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "name_in_code": "betaRKUnsteady / gam\u006daRKUnsteady",
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "lines": [
+      2296,
+      2305
+     ],
+     "remarks": "Inside subroutine setStageCoeffExplicitRK, one branch of the 'select case (timeAccuracy)' block. Uses scalar assignments to the 2-D matrix betaRKUnsteady(stage, m) (1-based; diagonal entries are used, so the matrix weights stage residuals and is not a Butcher A) and the vector gam\u006daRKUnsteady(stage) (time portion per stage). Entries that are not assigned stay zero because of 'betaRKUnsteady = zero' at line 2252. solvers.F90 uses them (lines 639, 653). COMMENTED-OUT alternative (every line starts with '!') in the same thirdOrder branch, after the active assignments; same layout, three stages."
+    }
+   ]
+  },
+  {
+   "id": "T0023",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments and calls only; the RK coefficient assignments start after this region (see T0024).",
+   "artifacts": []
+  },
+  {
+   "id": "T0024",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "The region covers nRKStages cases 1 and 2 of the etaRK/cdisRK assignments. Cases 3-6 (lines 3589-3635) lie after the region end (3587) and are not recorded here.",
+   "artifacts": [
+    {
+     "artifact_id": "T0024.1",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "name_in_code": "etaRK / cdisRK",
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "lines": [
+      3578,
+      3580
+     ],
+     "remarks": "In the input-checking routine, after the comment at line 3557, one branch of 'select case (nRKStages)'. Uses scalar assignments to the 1-D arrays etaRK(stage) (stage coefficients of the multistage smoother, 1-based) and cdisRK(stage) (dissipation coefficient per stage). Some entries are named constants from constants.F90 (one, half, fourth, zero). smoothers.F90 uses etaRk and residuals.F90 uses cdisRK. Branch: case (1_intType)."
+    },
+    {
+     "artifact_id": "T0024.2",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "name_in_code": "etaRK / cdisRK",
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "lines": [
+      3583,
+      3587
+     ],
+     "remarks": "In the input-checking routine, after the comment at line 3557, one branch of 'select case (nRKStages)'. Uses scalar assignments to the 1-D arrays etaRK(stage) (stage coefficients of the multistage smoother, 1-based) and cdisRK(stage) (dissipation coefficient per stage). Some entries are named constants from constants.F90 (one, half, fourth, zero). smoothers.F90 uses etaRk and residuals.F90 uses cdisRK. Branch: case (2_intType)."
+    }
+   ]
+  },
+  {
+   "id": "T0025",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0026",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0027",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Integer enum constant RungeKutta = 1.",
+   "artifacts": []
+  },
+  {
+   "id": "T0028",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Declaration comment for nRKStages.",
+   "artifacts": []
+  },
+  {
+   "id": "T0029",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Declaration comments and declarations of etaRK, cdisRK; no values.",
+   "artifacts": []
+  },
+  {
+   "id": "T0030",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Declaration comments and declarations of betaRKUnsteady, gam\u006daRKUnsteady; no values.",
+   "artifacts": []
+  },
+  {
+   "id": "T0031",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0032",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0033",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0034",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0035",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0036",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0037",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0038",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0039",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comment, plus geometric variables named rk1, rk2, rk3 (metric terms).",
+   "artifacts": []
+  },
+  {
+   "id": "T0040",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "The hits are metric variables rk1, rk2, rk3 (face normals), not RK coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0041",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "The hits are metric variables rk1, rk2, rk3 (face normals), not RK coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0042",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "The hits are metric variables rk1, rk2, rk3 (face normals), not RK coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0043",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "The hits are metric variables rk1, rk2, rk3 (face normals), not RK coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0044",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0045",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0046",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0047",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0048",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0049",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0050",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0051",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0052",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0053",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments, calls, or a comparison with the smoother constant RungeKutta (e.g. the rFil/sFil comment, rkStage use, allocation for the zeroth stage); no coefficient literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0054",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Test options dict, the string 'Runge-Kutta'.",
+   "artifacts": []
+  }
+ ],
+ "counts": {
+  "regions": 54,
+  "with_artifacts": 2,
+  "passover_by_reason": {
+   "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 52
+  },
+  "artifacts": 6,
+  "artifacts_type_T": 0,
+  "explicit_rk_other_layouts": 6
+ }
+}
