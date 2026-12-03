@@ -2,8 +2,9 @@
 semantics, routed to the kernel checks (truncation_order, positivity, von_neumann, tvd_linear).
 
 Every expected verdict is derived by hand in its comment. Notation: e_j = 0 identically for j <= p is order >= p,
-with e_j proportional to (-nu)^j - sum_k c_k k^j; |g|^2 = 1 - G with z = cos theta; TVD here (linear, sum c_k = 1)
-holds iff every c_k >= 0 (VERIFIED by the convex-combination argument, REFUTED by explicit box data)."""
+with e_j proportional to (-nu)^j - sum_k c_k k^j; |g|^2 = 1 - G with z = cos theta; TVD (linear) holds iff
+sum_k |c_k(nu)| <= 1 on the range (for sum c_k = 1 that is every c_k >= 0; REFUTED by the explicit bump state).
+The exact TVD criterion, offsets +-3 and the consistency label are tested in tests/test_stencil_box_tvd.py."""
 
 from __future__ import annotations
 
@@ -83,7 +84,7 @@ def test_tvd_refutation_is_explicit_data_whose_tv_grows():
     new = [sum(cs[k] * u[(i + k) % n] for k in cs) for i in range(n)]
     tv = lambda a: sum(abs(a[(i + 1) % n] - a[i]) for i in range(n))           # noqa: E731
     assert tv(u) == 2 and tv(new) > 2 and Fraction(c["TV(u^{n+1}) at least"]) == tv(new)
-    # the identity of the module docstring: on 2w cells TV(u') = 2 sum_k |c_k|
+    # the identity of the module docstring: on the bump state (N = 2W + 2) TV(u') = 2 sum_k |c_k|
     assert tv(new) == 2 * sum(abs(x) for x in cs.values())
 
 
@@ -176,7 +177,8 @@ def test_a_failed_recheck_makes_the_verdict_unknown(monkeypatch):
 
 
 @pytest.mark.parametrize("item, why", [
-    ({"weights": {3: [1]}, "nu_range": ["0", "1"], "property": "positive"}, "offsets -2..2"),
+    ({"weights": {4: [1]}, "nu_range": ["0", "1"], "property": "positive"}, "offsets -3..3 (KERNEL-REACH)"),
+    ({"weights": {-4: [1], 0: [0]}, "nu_range": ["0", "1"], "property": "tvd"}, "offsets -3..3 (KERNEL-REACH)"),
     ({"weights": {0: [1.0]}, "nu_range": ["0", "1"], "property": "positive"}, "float"),
     ({"weights": UPWIND, "nu_range": ["0", "1.0000000"], "property": "positive"}, "exact"),
     ({"weights": UPWIND, "nu_range": ["1", "0"], "property": "positive"}, "empty"),

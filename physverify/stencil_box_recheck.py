@@ -10,12 +10,20 @@ violation is recomputed over the whole box:
   order        the named coefficient of (-nu)^j - sum_k c_k(nu) k^j (j <= p) excludes 0;
   positive     c_k(nu0) < 0 over the box, nu0 in the range;
   von_neumann  1 - sum_k c_k^2 - 2 sum_{k<l} c_k c_l T_{l-k}(z0) < 0 over the box, nu0 in the range, |z0| <= 1;
-  tvd          the data are 1 on cells 1..w and 0 on the other w of 2w periodic cells; each difference of one
-               step is enclosed again, and sum_i min|difference_i| > 2 = TV(data).
+  tvd          the data are the bump state, 1 on cells 1..W+1 and 0 on the rest of N = 2W + 2 periodic cells (W the
+               stencil width); each difference of one step is enclosed again, and sum_i min|difference_i| > 2 =
+               TV(data). For an exact stencil the enclosures are points: the TV after one step is exact.
+TVD, both kinds: "consistent" must equal our own value: for VERIFIED, sum_k c_k = 1 identically at the witness; for
+REFUTED, some stencil of the box has sum_k c_k = 1 (per power of nu, the interval sum of the weights contains it).
 VERIFIED: the witness names exactly the box weights, each in its box; at the witness:
   order        every coefficient of (-nu)^j - sum_k c_k(nu) k^j, j <= p, is 0;
   positive     every c_k(nu) >= 0 on [lo, hi] (univariate.nonneg_on);
-  tvd          sum_k c_k(nu) = 1 identically and every c_k >= 0 on [lo, hi] (a convex combination of shifts);
+  tvd          sum_k |c_k(nu)| <= 1 on [lo, hi] (TV(Hu) <= sum_k |c_k| TV(u)), from the certificate's pieces:
+               they must tile [lo, hi] in order with rational ends; the signs must name exactly the non-zero c_k;
+               a sign '+' ('-') is checked as c_k >= 0 (-c_k >= 0) on the piece (univariate.nonneg_on), '+-' allows
+               either; then 1 - sum_k s_k c_k >= 0 on the piece for EVERY sign pattern s the signs allow (all
+               2^(number of '+-') of them, enumerated here). Since s . c <= sum |c_k| with equality at the true
+               signs, this is exactly sum |c_k| <= 1 on the piece.
   von_neumann  G = 1 - |g|^2 (our own Chebyshev expansion) is divided by (1 - z) and (1 + z) as long as it goes;
                the kernel's boxes must tile [lo, hi] x [-1, 1] (inside it, interiors disjoint, areas summing to
                its area) and on each box every tensor Bernstein coefficient of the quotient, computed here, is >= 0.
@@ -131,8 +139,8 @@ def _refuted(c, W, prop) -> str | None:
             ok = enc[1] < 0
         elif prop == "tvd":
             w = max(W) - min(W) + 1
-            n = 2 * w
-            u = [F1 if 1 <= i <= w else F0 for i in range(n)]
+            n = 2 * w + 2
+            u = [F1 if 1 <= i <= w + 1 else F0 for i in range(n)]
             if [str(x) for x in u] != c["data"]:
                 return "not the box data"
             low = F0
@@ -246,6 +254,54 @@ def _von_neumann(c: dict, cw: dict, lo, hi) -> str | None:
     return None
 
 
+def _tvd_pieces(pieces, cw: dict, lo, hi) -> str | None:
+    nz = {k: U.trim(row) for k, row in cw.items() if U.trim(row)}
+    at = lo
+    if not pieces:
+        return "no pieces"
+    for pc in pieces:
+        a, b = (Fraction(x) for x in pc["nu"])
+        if a != at or b < a:
+            return "the pieces do not tile the range in order"
+        at = b
+        signs = {int(k): v for k, v in pc["signs"].items()}
+        if set(signs) != set(nz):
+            return "the signs do not name exactly the non-zero c_k"
+        fixed, free = {}, []
+        for k, v in signs.items():
+            if v == "+-":
+                free.append(k)
+            elif v in ("+", "-"):
+                fixed[k] = 1 if v == "+" else -1
+                if not U.nonneg_on([fixed[k] * x for x in nz[k]], a, b)["nonneg"]:
+                    return f"c_{k} does not keep the sign {v} on [{a}, {b}]"
+            else:
+                return f"sign {v!r}"
+        for bits in range(2 ** len(free)):
+            s = dict(fixed)
+            s.update({k: (-1 if bits >> i & 1 else 1) for i, k in enumerate(free)})
+            d = [F1]
+            for k, row in nz.items():
+                d = U.add(d, [s[k] * x for x in row], -1)
+            if not U.nonneg_on(d, a, b)["nonneg"]:
+                return f"sum_k s_k c_k exceeds 1 on [{a}, {b}] for s = {s}"
+    if at != hi:
+        return "the pieces do not reach the end of the range"
+    return None
+
+
+def _box_consistent(W: dict) -> bool:
+    width = max((len(row) for row in W.values()), default=1)
+    for j in range(max(width, 1)):
+        lo_ = hi_ = F0
+        for row in W.values():
+            if j < len(row):
+                lo_, hi_ = lo_ + row[j][0], hi_ + row[j][1]
+        if not lo_ <= (F1 if j == 0 else F0) <= hi_:
+            return False
+    return True
+
+
 def _verified(c, W, prop) -> str | None:
     w = {k: Fraction(v) for k, v in c["witness"].items()}
     cw = {}
@@ -268,13 +324,14 @@ def _verified(c, W, prop) -> str | None:
             if U.trim(p):
                 return f"(-nu)^{j} - sum_k c_k k^{j} = {U.show(p)} is not 0"
         return None
-    if prop in ("positive", "tvd"):
-        if prop == "tvd":
-            total = []
-            for row in cw.values():
-                total = U.add(total, row)
-            if U.trim(total) != [F1]:
-                return "sum_k c_k is not 1"
+    if prop == "tvd":
+        total = []
+        for row in cw.values():
+            total = U.add(total, row)
+        if c.get("consistent") is not (U.trim(total) == [F1]):
+            return "the consistency label is wrong"
+        return _tvd_pieces(c["kernel"]["witness"]["pieces"], cw, lo, hi)
+    if prop == "positive":
         for k, row in cw.items():
             if not U.nonneg_on(row, lo, hi)["nonneg"]:
                 return f"c_{k} is negative somewhere in [{lo}, {hi}]"
@@ -292,6 +349,8 @@ def recheck(c: dict) -> tuple[bool, str | None]:
         prop = c["property"]
         if c["kind"] == "refuted":
             why = _refuted(c, W, prop)
+            if why is None and prop == "tvd" and c.get("consistent") is not _box_consistent(W):
+                why = "the consistency label is wrong"
         elif c["kind"] == "verified":
             if set(c["witness"]) != set(box):
                 return False, "the witness does not name exactly the box weights"

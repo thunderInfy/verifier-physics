@@ -3,29 +3,55 @@ Three verdicts, each certified and re-checked.
 
 INPUT. {"weights": {k: [w_k0, w_k1, ...]}, "nu_range": [lo, hi], "property": {"order": p} | "positive" |
 "von_neumann" | "tvd"}: the scheme u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n for u_t + a u_x = 0, nu = a dt/dx, with
-c_k(nu) = sum_j w_kj nu^j. Offsets k in -2..2 (the stencil of physverify/schemes, STENCIL5). Each weight is text
+c_k(nu) = sum_j w_kj nu^j. Offsets k in -3..3 (OFFSETS; anything else is UNKNOWN, KERNEL-REACH). Each weight is text
 (read by typed_entry with S = 6, as for Runge-Kutta tableaux: 6 or more significant digits make a box), an int
 or a Fraction; a float is refused. nu_range is exact (a box end is refused) and lo <= hi.
 
-THE PROPERTIES and the kernel check each one is routed to, at an exact point (the input, or a witness):
+THE PROPERTIES and the exact check each one is routed to, at an exact point (the input, or a witness). For offsets
+in -2..2 (the kernel's STENCIL5) the point is handed to the kernel as a scheme spec (flux "u", so a = 1 and nu = lam;
+the update is the weighted sum written out exactly); a stencil with an offset at -3 or 3 cannot be written in the
+kernel's five names, so it goes through the same kernel mathematics called on the coefficients directly:
   {"order": p}  consistent of order at least p: e_j(nu) = 0 identically for j <= p, where
-                e_j = a/(nu j!) ((-nu)^j - sum_k c_k(nu) k^j)   -> linear.truncation_order (claim consistent_order_p)
-  "positive"    every c_k(nu) >= 0 for nu in [lo, hi]           -> checks.positivity (positive_under_cfl)
-  "von_neumann" |g(theta)|^2 <= 1 for nu in [lo, hi], all theta  -> linear.von_neumann (von_neumann_stable_under_cfl)
+                e_j = a/(nu j!) ((-nu)^j - sum_k c_k(nu) k^j)   -> linear.truncation_order (claim consistent_order_p);
+                offset +-3: the polynomial identities (-nu)^j = sum_k c_k(nu) k^j, j <= p, decided here (exact)
+  "positive"    every c_k(nu) >= 0 for nu in [lo, hi]           -> checks.positivity (positive_under_cfl);
+                offset +-3: univariate.nonneg_on on each c_k (square-free decomposition + Sturm)
+  "von_neumann" |g(theta)|^2 <= 1 for nu in [lo, hi], all theta  -> linear.von_neumann (von_neumann_stable_under_cfl);
+                offset +-3: linear's own amplification_squared / _strip / _certify_box (Bernstein boxes) on the
+                coefficients, and a rational (nu, z) grid search for a point with |g|^2 > 1
   "tvd"         TV(u^{n+1}) <= TV(u^n) for every periodic u^n and nu in [lo, hi]
-                                                                -> linear.tvd_linear (tvd_under_cfl)
-The point is handed to the kernel as a scheme spec (flux "u", so a = 1 and nu = lam; the update is the weighted
-sum written out exactly). Nothing is implemented again here except the box enclosures below.
+                                                                -> tvd_exact below, every offset (tvd_under_cfl)
 
-TVD, which direction is used. VERIFIED uses only the sufficient direction: if sum_k c_k = 1 identically and every
-c_k(nu) >= 0 on [lo, hi], then u^{n+1} = sum_k c_k S_k u (S_k a shift) is a convex combination of shifts, so
-TV(u^{n+1}) <= sum_k c_k TV(S_k u) = TV(u) (the triangle inequality; Harten's lemma in its linear form).
-REFUTED never rests on the converse: it needs one explicit periodic state whose total variation grows, exactly at
-a point, or over the WHOLE box by enclosure (below). The data are tvd_linear's box data: u = 1 on cells 1..w, 0 on
-the other w of N = 2w periodic cells (w the stencil width), TV(u) = 2. (Why that is enough when some c_k(nu) < 0:
-the differences of u^{n+1} are c convolved with the two jumps +1, -1, which do not overlap on 2w cells, so
-TV(u^{n+1}) = 2 sum_k |c_k| > 2 sum_k c_k = 2. tests/test_stencil_box.py checks this identity on examples; the
-verdict itself only uses the computed TV.)
+TVD, THE EXACT CRITERION (since 2026-12-03; before, VERIFIED used only the convex-combination direction, sum c_k = 1
+and every c_k >= 0, through linear.tvd_linear). This change was designed AFTER the development cross-check
+benchmark/crosscheck_ls had shown us 18 items the second method decided and we left UNKNOWN (12 with an offset at
+-3, 6 TVD items with weights not summing to 1); their ids are in benchmark/crosscheck_ls/designed_after.json.
+  Theorem. For the linear stencil H u_i = sum_j c_j u_{i+j} (real constants c_j, offsets in [m, M], width
+  W = M - m + 1) on a periodic grid of N cells: TV(Hu) <= ||c||_1 TV(u) for every u and every N; and on every grid
+  with N >= 2W + 2 there is a u with TV(u) = 2 and TV(Hu) = 2 ||c||_1. So H is TVD (on all such grids) iff
+  ||c||_1 = sum_j |c_j| <= 1.
+  Proof. Let Du_i = u_{i+1} - u_i. H commutes with shifts, so D(Hu) = H(Du) = sum_j c_j S_j Du (S_j the shift by j),
+  and TV(Hu) = ||D(Hu)||_1 <= sum_j |c_j| ||S_j Du||_1 = ||c||_1 TV(u) (triangle inequality; a shift keeps the l1
+  norm). Sufficiency follows. Necessity: Du always sums to 0 on a periodic grid, so take Du = delta_0 - delta_K, i.e.
+  the single bump u = 1 on cells 1..K, 0 elsewhere, with K = W + 1 and N = 2W + 2 (TV(u) = 2). Then
+  D(Hu)_i = c_{-i} - c_{K-i}: the first term lives on i in [-M, -m], the second on [K - M, K - m], and these
+  supports are disjoint modulo N because K = W + 1 > W - 1 and N - K = W + 1 > W - 1. Hence
+  TV(Hu) = 2 ||c||_1, which exceeds TV(u) = 2 exactly when ||c||_1 > 1.
+  Consistency plays no part: an inconsistent stencil (sum_j c_j != 1, e.g. 0.99 times upwind) can be TVD. Every TVD
+  verdict therefore carries "consistent": true|false (sum_j c_j(nu) = 1 identically in nu, exact), and a VERIFIED
+  on an inconsistent stencil is labelled '... is TVD (total variation does not grow), but the scheme is not
+  consistent (weights do not sum to 1) ...'.
+  Deciding sum_j |c_j(nu)| <= 1 for all nu in [lo, hi] exactly (tvd_exact). For any sign pattern s in {+1, -1}^n,
+  s . c(nu) <= sum_j |c_j(nu)|, with equality when s_j = sign c_j(nu) (any sign where c_j(nu) = 0). So on a closed
+  interval J: sum |c_j| <= 1 on J iff 1 - s . c(nu) >= 0 on J for every pattern s in a set that contains, for every
+  nu in J, a sign pattern of c(nu). We split [lo, hi] into rational closed pieces with at most one distinct real
+  root of prod_j c_j inside each (Sturm isolation on the square-free part, split points never roots), record per
+  piece and per c_j the signs it takes ('+' or '-' when c_j has no root inside the open piece, read at an interior
+  point; '+-' otherwise) and decide each polynomial inequality 1 - s . c >= 0 on the piece with univariate.nonneg_on
+  (square-free decomposition + Sturm, exact). All hold: VERIFIED, the certificate being the pieces with their signs.
+  One fails: nonneg_on gives a rational nu0 inside the piece with s . c(nu0) > 1, hence sum |c_j(nu0)| > 1 (a strict
+  violation, so always at a rational point; equality, a touching point, is not a violation); REFUTED with the bump
+  state above at nu0, its TV after one step evaluated exactly.
 
 BOX SEMANTICS: the printed stencil has the property iff SOME exact stencil in its box (every weight in its own
 interval) has it.
@@ -34,18 +60,22 @@ interval) has it.
     positive: at an exact nu0 in [lo, hi] some c_k(nu0) is < 0 over the box;
     von_neumann: at exact nu0 in [lo, hi] and z0 = cos(theta) in [-1, 1], 1 - |g|^2 = 1 - sum_k c_k^2
       - 2 sum_{k<l} c_k c_l T_{l-k}(z0) is < 0 over the box;
-    tvd: at an exact nu0, the box data's TV after one step, bounded below by sum_i min |enclosure of the i-th
-      difference|, exceeds TV(u) = 2.
-  Candidate points: the counterexamples the kernel gives at the printed values and at the witness candidates, then
-  a grid (nu: lo + (hi - lo) j/8; z: -1, -1/2, 0, 1/2, 1).
+    tvd: at an exact nu0, the bump state's TV after one step (u = 1 on cells 1..W+1 of N = 2W + 2), bounded below
+      by sum_i min |enclosure of the i-th difference|, exceeds TV(u) = 2. For an exact stencil the enclosure is the
+      exact value 2 sum_k |c_k(nu0)|.
+  Candidate points: the counterexamples the exact checks give at the printed values and at the witness candidates,
+  then a grid (nu: lo + (hi - lo) j/8; z: -1, -1/2, 0, 1/2, 1).
 * VERIFIED: an exact witness, chosen as in rk_box (MAX_WITNESS_CANDIDATES simplest rationals per box weight, then
-  its written decimal; at most MAX_WITNESS_POINTS points, rk_box's constants), on which the kernel check says
+  its written decimal; at most MAX_WITNESS_POINTS points, rk_box's constants), on which the exact check says
   VERIFIED.
 * Otherwise UNKNOWN with the reason (the kernel's reason when there is no box).
+"consistent" for a box: the witness's for a VERIFIED; otherwise whether SOME stencil of the box has weights summing
+to 1 identically (each power of nu separately: the enclosure of sum_k w_kj contains 1 for j = 0, 0 for j > 0).
 
 THE RE-CHECK. Every VERIFIED and REFUTED certificate is re-checked by physverify/stencil_box_recheck.py (its own
 reading of the weights, its own e_j, its own |g|^2 and Bernstein coefficients on the kernel's boxes, its own interval
-arithmetic and TV step); only then is the verdict printed, else UNKNOWN('certificate failed re-check: ...').
+arithmetic and TV step on the bump state, its own validation of the TVD pieces and patterns); only then is the
+verdict printed, else UNKNOWN('certificate failed re-check: ...').
 
 LABELS: "VERIFIED: a stencil in the box has order 2 (witness: c_1[1] = 1/2)", "REFUTED: no stencil in the box is
 positive on [0, 1] (...; box per entry: ...)", "VERIFIED: this stencil is TVD on [0, 1]", "UNKNOWN: <reason>".
@@ -53,17 +83,21 @@ positive on [0, 1] (...; box per entry: ...)", "VERIFIED: this stencil is TVD on
 
 from __future__ import annotations
 
+import itertools
 import time
 from fractions import Fraction
 
 from .rk_box import MAX_WITNESS_CANDIDATES, MAX_WITNESS_POINTS, _candidates, _points, _widths
 from .schemes import checks, linear
-from .schemes.checks import NOT_APPLICABLE, REFUTED, UNKNOWN, VERIFIED
+from .schemes import poly as P
+from .schemes import univariate as U
+from .schemes.checks import NOT_APPLICABLE, REFUTED, UNKNOWN, VERIFIED, result
 from .schemes.univariate import jsonable
 from .typed_entry import typed_entry
 
 S_DIGITS = 6
-NAMES = {-2: "um2", -1: "um1", 0: "u0", 1: "up1", 2: "up2"}
+NAMES = {-2: "um2", -1: "um1", 0: "u0", 1: "up1", 2: "up2"}       # the kernel's STENCIL5
+OFFSETS = range(-3, 4)
 MAX_ORDER = 8
 # the scheme kind each property is (physverify/claimkinds.py; the door itself is not registered yet)
 KINDS = {"order": "consistent_order_p", "positive": "positive_under_cfl",
@@ -102,8 +136,8 @@ def read(item: dict, S: int = S_DIGITS) -> dict:
     c, boxes = {}, []
     for key in sorted(w, key=lambda s: int(s)):
         k = int(key)
-        if k not in NAMES:
-            raise Unsupported(f"offset {k}: this door decides offsets -2..2 (the kernel's STENCIL5)")
+        if k not in OFFSETS:
+            raise Unsupported(f"offset {k}: this door decides offsets -3..3 (KERNEL-REACH)")
         if not isinstance(w[key], list) or not w[key]:
             raise Unsupported(f"weights[{key}]: a non-empty list")
         row = []
@@ -157,10 +191,212 @@ def spec_of(cw: dict, lo: Fraction, hi: Fraction, prop) -> dict:
 
 
 def kernel(cw: dict, lo: Fraction, hi: Fraction, prop) -> dict:
+    """The exact check at an exact stencil (module docstring: which one, by property and offsets)."""
+    if prop == "tvd":
+        return tvd_exact(cw, lo, hi)
+    if any(k not in NAMES for k in cw):
+        if isinstance(prop, dict):
+            return order_wide(cw, prop["order"])
+        return {"positive": positive_wide, "von_neumann": von_neumann_wide}[prop](cw, lo, hi)
     spec = spec_of(cw, lo, hi, prop)
     if isinstance(prop, dict):
         return linear.truncation_order(spec)
-    return {"positive": checks.positivity, "von_neumann": linear.von_neumann, "tvd": linear.tvd_linear}[prop](spec)
+    return {"positive": checks.positivity, "von_neumann": linear.von_neumann}[prop](spec)
+
+
+# ---------------------------------------------------------------- offset +-3: the kernel's mathematics, called directly
+
+def _rows(cw: dict) -> dict:
+    return {k: U.trim([Fraction(x) for x in row]) for k, row in cw.items()}
+
+
+def order_wide(cw: dict, p: int) -> dict:
+    """Order >= p iff (-nu)^j - sum_k c_k(nu) k^j = 0 identically for j <= p (linear.py's e_j, times nu j!/a)."""
+    claim = f"consistent of order {p} (e_j(nu) = 0 for j <= {p})"
+    rows = _rows(cw)
+    for j in range(p + 1):
+        d = U.power([Fraction(0), Fraction(-1)], j)
+        for k, row in rows.items():
+            d = U.add(d, [x * Fraction(k) ** j for x in row], -1)
+        if U.trim(d):
+            return result("order_wide", REFUTED, claim, f"(-nu)^{j} - sum_k c_k k^{j} = {U.show(d)} is not 0",
+                          {"j": j, "polynomial": U.show(d)})
+    return result("order_wide", VERIFIED, claim, f"(-nu)^j - sum_k c_k k^j = 0 identically for j <= {p}")
+
+
+def positive_wide(cw: dict, lo: Fraction, hi: Fraction) -> dict:
+    claim = f"every c_k(nu) >= 0 for nu in [{lo}, {hi}]"
+    certs = {}
+    for k, row in sorted(_rows(cw).items()):
+        d = U.nonneg_on(row, lo, hi)
+        certs[f"c_{k}"] = jsonable(d["certificate"])
+        if not d["nonneg"]:
+            x = d["counterexample"]["x"]
+            return result("positive_wide", REFUTED, claim, f"c_{k}({x}) = {U.ev(row, x)} < 0",
+                          {"negative": {"k": k, "nu": str(x), "c_k(nu)": str(U.ev(row, x))}})
+    return result("positive_wide", VERIFIED, claim, "every c_k >= 0 on the range (square-free + Sturm)",
+                  {"nonnegativity": certs})
+
+
+def von_neumann_wide(cw: dict, lo: Fraction, hi: Fraction) -> dict:
+    """linear.von_neumann's certificate and point search on the coefficients themselves (no scheme spec)."""
+    claim = f"von Neumann stable: |g(theta)|^2 <= 1 for every theta and every nu in [{lo}, {hi}]"
+    c = {}
+    for k, row in _rows(cw).items():
+        pk: P.Poly = {}
+        for j, x in enumerate(row):
+            pk = P.add(pk, P.scale(P.power(linear.NU, j), x))
+        c[k] = pk
+    G = P.add(P.const(1), linear.amplification_squared(c), -1)
+    grid = linear._grid(G)
+    if grid is None:
+        return result("von_neumann_wide", UNKNOWN, claim, "1 - |g|^2 is not a polynomial in nu and z")
+    q, factored, _ = linear._strip(grid)
+    boxes, failing = linear._certify_box(q, (lo, hi), (Fraction(-1), Fraction(1)))
+    wit = {"1 - |g|^2": P.show(G), "factored": factored}
+    if boxes is not None:
+        wit["certificate"] = {"boxes": boxes, "rule": "every tensor Bernstein coefficient of Q on each box is >= 0, "
+                              "and the boxes cover [lo, hi] x [-1, 1]; the stripped factors are >= 0 for z in [-1, 1]"}
+        return result("von_neumann_wide", VERIFIED, claim, f"1 - |g|^2 = {factored} with Q >= 0 on "
+                      f"{len(boxes)} box(es)", wit)
+    nus = list(dict.fromkeys([hi, lo, (lo + hi) / 2] + [lo + (hi - lo) * Fraction(t, 32) for t in range(33)]))
+    zs = list(dict.fromkeys([Fraction(0), Fraction(1, 2), Fraction(-1, 2)] + [Fraction(t, 16) for t in range(-16, 17)]))
+    pts = [(n, z) for n in nus for z in zs] + [((bn[0] + bn[1]) / 2, (bz[0] + bz[1]) / 2) for bn, bz in failing]
+    for n, z in pts:
+        v = linear._value(grid, n, z)
+        if v < 0:
+            wit["counterexample"] = {"nu": str(n), "z = cos(theta)": str(z), "1 - |g|^2": str(v)}
+            return result("von_neumann_wide", REFUTED, claim, f"|g|^2 = {1 - v} > 1 at nu = {n}, cos(theta) = {z}",
+                          wit)
+    return result("von_neumann_wide", UNKNOWN, claim, f"no Bernstein certificate within {linear.MAX_BOXES} boxes "
+                  "and no rational point with |g|^2 > 1 found", wit)
+
+
+# ---------------------------------------------------------------- TVD, the exact criterion sum_k |c_k| <= 1
+
+def consistent(cw: dict) -> bool:
+    """sum_k c_k(nu) = 1 identically in nu (exact)."""
+    total: list = []
+    for row in _rows(cw).values():
+        total = U.add(total, row)
+    return U.trim(total) == [Fraction(1)]
+
+
+def consistent_box(c: dict, box: dict) -> bool:
+    """Some stencil of the box has sum_k c_k = 1 identically: per power j of nu, the enclosure of sum_k w_kj (each
+    weight is in exactly one sum, so the j are independent) contains 1 for j = 0 and 0 for j > 0."""
+    width = max((len(row) for row in c.values()), default=0)
+    for j in range(max(width, 1)):
+        acc = (ZERO, ZERO)
+        for row in c.values():
+            if j < len(row):
+                acc = _iadd(acc, _ival(row[j], box))
+        want = ONE if j == 0 else ZERO
+        if not acc[0] <= want <= acc[1]:
+            return False
+    return True
+
+
+def _squarefree_part(p: list) -> list:
+    out = [Fraction(1)]
+    for _, f in U.squarefree(p)[1]:
+        out = U.mul(out, f)
+    return out
+
+
+def signs_on(row: list, a: Fraction, b: Fraction) -> str:
+    """'+', '-' or '+-': the signs c (not the zero polynomial) can have on [a, b] ('+' or '-' when c has no root in
+    the open interval (a, b), read at an interior point; a zero at an end takes either sign)."""
+    if a == b:
+        return "+" if U.ev(row, a) >= 0 else "-"
+    if U.deg(row) <= 0:
+        return "+" if row[0] > 0 else "-"
+    if U.roots_open(U.sturm_sequence(_squarefree_part(row)), a, b):
+        return "+-"
+    x = U._interior_sample(row, a, b)
+    return "+" if U.ev(row, x) > 0 else "-"
+
+
+def pieces(rows: list, lo: Fraction, hi: Fraction) -> list:
+    """Rational closed pieces [a, b] covering [lo, hi], in order, each with at most one distinct real root of
+    prod rows in its open interior; split points are never roots."""
+    if lo == hi:
+        return [(lo, hi)]
+    s = [Fraction(1)]
+    for p in rows:
+        if U.deg(p) > 0:
+            s = U.mul(s, _squarefree_part(p))
+    if U.deg(s) <= 0:
+        return [(lo, hi)]
+    s = _squarefree_part(s)
+    seq = U.sturm_sequence(s)
+    out, todo = [], [(lo, hi)]
+    while todo:
+        a, b = todo.pop()
+        if U.roots_open(seq, a, b) <= 1:
+            out.append((a, b))
+            continue
+        m, t = (a + b) / 2, 3
+        while U.ev(s, m) == 0:
+            m, t = (a + b) / 2 + (b - a) / 2 ** t, t + 1
+        todo += [(m, b), (a, m)]
+    return sorted(out)
+
+
+def bump_state(width: int) -> list[Fraction]:
+    """u = 1 on cells 1..K, 0 on the rest of N = 2W + 2 periodic cells, K = W + 1 (module docstring); TV(u) = 2."""
+    K = width + 1
+    return [Fraction(1 if 1 <= i <= K else 0) for i in range(2 * width + 2)]
+
+
+def _tv(u: list) -> Fraction:
+    n = len(u)
+    return sum((abs(u[(i + 1) % n] - u[i]) for i in range(n)), Fraction(0))
+
+
+def tvd_exact(cw: dict, lo: Fraction, hi: Fraction) -> dict:
+    """Decide sum_k |c_k(nu)| <= 1 for every nu in [lo, hi] (module docstring), exactly."""
+    from .schemes.limiters import tvd_claim
+    claim = tvd_claim((lo, hi))
+    rows = _rows(cw)
+    nz = {k: p for k, p in sorted(rows.items()) if p}
+    cons = consistent(cw)
+    out = []
+    for a, b in pieces(list(nz.values()), lo, hi):
+        sg = {k: signs_on(p, a, b) for k, p in nz.items()}
+        free = [k for k in nz if sg[k] == "+-"]
+        for choice in itertools.product((1, -1), repeat=len(free)):
+            s = {k: 1 if sg[k] == "+" else -1 for k in nz}
+            s.update(zip(free, choice))
+            d = [Fraction(1)]
+            for k, p in nz.items():
+                d = U.add(d, p, -s[k])
+            r = U.nonneg_on(d, a, b)
+            if not r["nonneg"]:
+                nu0 = r["counterexample"]["x"]
+                cv = {k: U.ev(p, nu0) for k, p in nz.items()}
+                width = max(cw) - min(cw) + 1
+                u = bump_state(width)
+                n = len(u)
+                new = [sum((cv[k] * u[(i + k) % n] for k in cv), Fraction(0)) for i in range(n)]
+                l1 = sum((abs(x) for x in cv.values()), Fraction(0))
+                assert _tv(new) == 2 * l1 > 2, "the bump identity TV(Hu) = 2 sum |c_k| failed"
+                return result("tvd_exact", REFUTED, claim,
+                              f"sum_k |c_k(nu)| = {l1} > 1 at nu = {nu0}: the bump state on N = {n} periodic cells "
+                              f"has TV 2 before and {_tv(new)} after one step",
+                              {"violating_nu": str(nu0), "sum_k |c_k(nu)|": str(l1), "consistent": cons,
+                               "pattern": {str(k): s[k] for k in nz}, "piece": [str(a), str(b)],
+                               "bump": {"N": n, "K": width + 1, "u^n": [str(x) for x in u],
+                                        "u^{n+1}": [str(x) for x in new], "TV(u^n)": "2",
+                                        "TV(u^{n+1})": str(_tv(new))}})
+        out.append({"nu": [str(a), str(b)], "signs": {str(k): v for k, v in sg.items()},
+                    "patterns": 2 ** len(free)})
+    return result("tvd_exact", VERIFIED, claim,
+                  f"sum_k |c_k(nu)| <= 1 on [{lo}, {hi}] ({len(out)} piece(s), every sign pattern decided by Sturm)"
+                  + ("" if cons else "; the weights do not sum to 1 (not consistent)"),
+                  {"pieces": out, "consistent": cons,
+                   "rule": "on each piece, c_k has the listed sign ('+-': either); 1 - sum_k s_k c_k >= 0 for every "
+                           "sign pattern s allowed, so sum_k |c_k| <= 1; TV(Hu) <= sum_k |c_k| TV(u)"})
 
 
 def _kernel_points(res: dict) -> tuple[list, list]:
@@ -239,9 +475,8 @@ def growth_enclosure(c: dict, nu: Fraction, z: Fraction, box: dict) -> tuple:
 
 
 def box_data(c: dict) -> list[Fraction]:
-    """tvd_linear's data: 1 on cells 1..w, 0 on the rest of N = 2w periodic cells, w the stencil width."""
-    w = max(c) - min(c) + 1
-    return [Fraction(1 if 1 <= i <= w else 0) for i in range(2 * w)]
+    """The bump state: 1 on cells 1..W+1, 0 on the rest of N = 2W + 2 periodic cells, W the stencil width."""
+    return bump_state(max(c) - min(c) + 1)
 
 
 def tv_enclosure(c: dict, nu: Fraction, box: dict) -> tuple[list, Fraction]:
@@ -309,9 +544,12 @@ def text(verdict, prop, lo, hi, *, exact: bool, certificate=None, reason=None) -
         return f"UNKNOWN: {reason}"
     c, say = certificate or {}, _say(prop, lo, hi)
     if verdict == VERIFIED:
+        w = ", ".join(f"{k} = {v}" for k, v in c["witness"].items())
+        if prop == "tvd" and c.get("consistent") is False:
+            say = (f"is TVD (total variation does not grow), but the scheme is not consistent (weights do not sum "
+                   f"to 1), for nu in [{lo}, {hi}]")
         if exact:
             return f"VERIFIED: this stencil {say}"
-        w = ", ".join(f"{k} = {v}" for k, v in c["witness"].items())
         return f"VERIFIED: a stencil in the box {say} (witness: {w})"
     if verdict == REFUTED:
         where = ", ".join(f"{x} = {c[x]}" for x in ("nu", "z") if x in c)
@@ -333,6 +571,13 @@ def check(item: dict, *, S: int = S_DIGITS, seconds: float | None = None) -> dic
     st = None
 
     def done(verdict, cert=None, reason=None):
+        if st is not None and st["property"] == "tvd":
+            box = {b["name"]: (b["lo"], b["hi"]) for b in st["boxes"]}
+            lab = (consistent(at(st["c"], {k: Fraction(v) for k, v in cert["witness"].items()}))
+                   if cert and cert["kind"] == "verified" else consistent_box(st["c"], box))
+            out["consistent"] = lab
+            if cert:
+                cert["consistent"] = lab
         if verdict in (VERIFIED, REFUTED):
             ok, why = stencil_box_recheck.recheck(cert)
             if not ok:
