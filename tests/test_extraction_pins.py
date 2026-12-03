@@ -98,6 +98,24 @@ def test_escape_tool_amend_supersedes_its_pin():
     assert lines[thirds[0]].endswith(f"Re-pinned: escape_blocked.py sha256 {latest}.")
 
 
+ROUND1_PIN_PREFIX = "- 2026-12-03 PIN round-1 loader and runner ("
+ROUND1_PINNED = {
+    "benchmark/artifact_harvest/loader.py": "46367d2fd98144a0d14613d019958ae3e6256c3240dfdb9c977d0288b60b6fce",
+    "benchmark/artifact_harvest/run_round1.py": "14af52d1ea8b8d0aec1bb8f8537f1befc68677e94bc931d40fe97af72739df06",
+    "benchmark/artifact_harvest/agreement_exploratory.py":
+        "5b85f5f57eda9a70a2a4ae37754372ab169aedddde3876845cc26d13901033f5",
+}
+
+
+def test_round1_loader_pin_line():
+    # one PIN line pins the loader, the runner and the exploratory agreement script; each file matches its hash
+    lines = [ln for ln in DATED.splitlines() if ln.startswith(ROUND1_PIN_PREFIX)]
+    assert len(lines) == 1
+    for path, sha in ROUND1_PINNED.items():
+        assert f"{path} sha256 {sha}" in lines[0], path
+        assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == sha, path
+
+
 def test_design_line_present():
     assert re.search(r"^- 2026-12-03 PIN extraction \(written before any extraction; the design follows section "
                      r"2\.1\): .*random\.Random\(\"20261203:readj\"\) \(readj_chunks\.json\)", DATED, re.M)
