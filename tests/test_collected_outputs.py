@@ -15,7 +15,8 @@ HARVEST = Path(__file__).resolve().parent.parent / "benchmark" / "artifact_harve
 COLLECTED = HARVEST / "collected"
 
 # Chunks whose record is not landed yet. mdolab__adflow__c1of1: escape_blocked.py refused the record (a blocked
-# substring in collector prose fields, which are not verbatim-source fields); the team decides how it lands.
+# substring in collector prose fields). After the 2026-12-03 AMEND (prose tied to a verbatim field of its own scope)
+# it still refuses on one field, $.regions[29].note: a passover region with no artifacts, so nothing to tie to.
 PENDING = {"mdolab__adflow__c1of1"}
 
 
@@ -85,10 +86,17 @@ def test_escaped_record_loads_to_the_mapped_values(name):
     assert emap["escaped_fields"] == len(emap["occurrences"])
     escaped = {eb.path_str(p) for p, s, e, v in eb.scan(text)[0] if "\\u" in text[s:e]}
     listed = {o["json_path"] for o in emap["occurrences"]}
-    assert listed <= escaped
+    prose = emap.get("prose_occurrences", [])
+    assert emap.get("escaped_prose_fields", 0) == len(prose)
+    assert listed | {o["json_path"] for o in prose} <= escaped
     for o in emap["occurrences"]:
         path = eb._parse_path(o["json_path"])
         kind = eb.allowed(path)
         assert kind is not None
         assert eb.location(rec, path, kind) == {k: v for k, v in o.items() if k != "json_path"}
         assert isinstance(eb.get(rec, path), str)
+    for o in prose:  # 2026-12-03 AMEND: prose rides on listed verbatim fields of its own scope
+        path = eb._parse_path(o["json_path"])
+        assert eb.prose_field(path) and isinstance(eb.get(rec, path), str)
+        sc = eb.scope(path)
+        assert o["rides_on"] and all(r in listed and eb._parse_path(r)[:len(sc)] == sc for r in o["rides_on"])

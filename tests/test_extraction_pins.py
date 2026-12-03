@@ -55,11 +55,34 @@ def test_readj_draw_recomputed():
         (HARVEST / "readj_chunks.json").read_text()
 
 
+def _latest_pin(path: str) -> str:
+    """The sha256 of the last PIN line of path, or of a later AMEND line re-pinning it (by file name), in document
+    order. The PIN line itself must still be present."""
+    name = re.escape(Path(path).name)
+    pin = r"^- \d{4}-\d{2}-\d{2} PIN `" + re.escape(path) + r"` sha256 `([0-9a-f]{64})`: "
+    amend = r"^- \d{4}-\d{2}-\d{2} AMEND " + name + r" \(.*\. Re-pinned: " + name + r" sha256 ([0-9a-f]{64})\.$"
+    shas = [m[1] or m[2] for m in re.finditer(f"(?:{pin})|(?:{amend})", DATED, re.M)]
+    assert re.search(pin, DATED, re.M), f"no PIN line for {path}"
+    return shas[-1]
+
+
 def test_every_extraction_file_has_a_pin_line():
     for path in PINNED:
-        m = re.findall(r"^- 2026-12-03 PIN `" + re.escape(path) + r"` sha256 `([0-9a-f]{64})`: ", DATED, re.M)
-        assert m, f"no PIN line for {path}"
-        assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == m[-1], path
+        assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == _latest_pin(path), path
+
+
+ESCAPE_PIN_V1 = "edcee63921b738cf23943a1352e7fe64e50135428d3459bcfe0f48efc81a44b3"
+
+
+def test_escape_tool_amend_supersedes_its_pin():
+    # the original PIN line stays, unedited; the 2026-12-03 AMEND line after the FREEZE line re-pins the tool
+    assert re.search(r"^- 2026-12-03 PIN `benchmark/artifact_harvest/escape_blocked\.py` sha256 `" + ESCAPE_PIN_V1
+                     + "`: ", DATED, re.M)
+    lines = DATED.rstrip("\n").splitlines()
+    freeze = next(i for i, ln in enumerate(lines) if ln.startswith("- 2026-12-03 FREEZE scope"))
+    amends = [i for i, ln in enumerate(lines) if ln.startswith("- 2026-12-03 AMEND escape_blocked.py (")]
+    assert len(amends) == 1 and amends[0] > freeze
+    assert _latest_pin("benchmark/artifact_harvest/escape_blocked.py") != ESCAPE_PIN_V1
 
 
 def test_design_line_present():

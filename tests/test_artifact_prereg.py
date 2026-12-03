@@ -24,6 +24,16 @@ PIN_ROW = re.compile(r"^\| `([^`]+)` \| `([0-9a-f]{64})` \|$")
 VALUE_ROW = re.compile(r"^\| `([^`]+)` \| `([^`]+)` \| .* \|$")
 PIN_LINE = re.compile(r"^- (\d{4}-\d{2}-\d{2}) PIN `([^`]+)` sha256 `([0-9a-f]{64})`: \S")
 VALUE_LINE = re.compile(r"^- (\d{4}-\d{2}-\d{2}) VALUE `([^`]+)` = `([^`]+)`: \S")
+# An AMEND line re-pins one already pinned file, named by its file name: "... Re-pinned: <name> sha256 <hex>."
+# It supersedes the earlier pins of that file; the earlier PIN line stays in the document.
+AMEND_LINE = re.compile(r"^- (\d{4}-\d{2}-\d{2}) AMEND (\S+) \(.*\. Re-pinned: (\S+) sha256 ([0-9a-f]{64})\.$")
+
+
+def amended_path(name: str, pinned) -> str:
+    """The one pinned path whose file name is name (an AMEND line names a file already pinned)."""
+    hits = [p for p in pinned if Path(p).name == name]
+    assert len(hits) == 1, f"AMEND names {name!r}, which matches {len(hits)} pinned paths"
+    return hits[0]
 
 
 def split(text: str) -> tuple[str, str]:
@@ -51,6 +61,10 @@ def pins(text: str) -> tuple[dict, dict, dict]:
             dates.append(m[1])
         elif (m := VALUE_LINE.match(line)):
             values[m[2]] = m[3]
+            dates.append(m[1])
+        elif (m := AMEND_LINE.match(line)):
+            assert m[2] == m[3], f"AMEND line re-pins {m[3]} but amends {m[2]}"
+            latest[amended_path(m[3], latest)] = m[4]
             dates.append(m[1])
     assert dates == sorted(dates), "dated lines must be in date order"
     return table, latest, values
@@ -125,6 +139,11 @@ def test_repin_lines_override_the_table():
            "- 2026-12-12 PIN `f.py` sha256 nothing: malformed, ignored\n")
     table, latest, values = pins(doc)
     assert table == {"f.py": a} and latest == {"f.py": b} and values == {"typed_entry.S": "7"}
+    c = "2" * 64
+    amended = doc + "- 2026-12-13 AMEND f.py (why): what changed. Re-pinned: f.py sha256 " + c + ".\n"
+    assert pins(amended)[1] == {"f.py": c}
+    with pytest.raises(AssertionError):
+        pins(doc + "- 2026-12-13 AMEND g.py (why): what. Re-pinned: g.py sha256 " + c + ".\n")
 
 
 HARVEST = ROOT / "benchmark" / "artifact_harvest"
