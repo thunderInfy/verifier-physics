@@ -1,0 +1,15 @@
+{
+ "S": 6,
+ "cpus": 2,
+ "machine": "Linux x86_64",
+ "python": "3.12.3",
+ "sessions": [
+  {
+   "items_run": 1437,
+   "jobs": 2,
+   "only": null,
+   "wall_seconds": 1610.8
+  }
+ ],
+ "time_limit_seconds": 120
+}

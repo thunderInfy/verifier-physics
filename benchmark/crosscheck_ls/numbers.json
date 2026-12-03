@@ -1,0 +1,1072 @@
+{
+ "agreement": {
+  "L|L1": {
+   "DISAGREE": 0,
+   "both REFUTED": 55,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 72,
+   "other": 0,
+   "ours only decided": 1,
+   "second only decided": 0
+  },
+  "L|L2": {
+   "DISAGREE": 0,
+   "both REFUTED": 51,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 77,
+   "other": 0,
+   "ours only decided": 0,
+   "second only decided": 0
+  },
+  "L|L3": {
+   "DISAGREE": 0,
+   "both REFUTED": 75,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 48,
+   "other": 4,
+   "ours only decided": 1,
+   "second only decided": 0
+  },
+  "L|L4": {
+   "DISAGREE": 0,
+   "both REFUTED": 85,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 42,
+   "other": 0,
+   "ours only decided": 1,
+   "second only decided": 0
+  },
+  "L|all": {
+   "DISAGREE": 0,
+   "both REFUTED": 266,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 239,
+   "other": 4,
+   "ours only decided": 3,
+   "second only decided": 0
+  },
+  "S|all": {
+   "DISAGREE": 0,
+   "both REFUTED": 781,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 126,
+   "other": 0,
+   "ours only decided": 0,
+   "second only decided": 18
+  },
+  "S|order": {
+   "DISAGREE": 0,
+   "both REFUTED": 378,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 52,
+   "other": 0,
+   "ours only decided": 0,
+   "second only decided": 6
+  },
+  "S|positive": {
+   "DISAGREE": 0,
+   "both REFUTED": 136,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 25,
+   "other": 0,
+   "ours only decided": 0,
+   "second only decided": 2
+  },
+  "S|tvd": {
+   "DISAGREE": 0,
+   "both REFUTED": 144,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 11,
+   "other": 0,
+   "ours only decided": 0,
+   "second only decided": 8
+  },
+  "S|von_neumann": {
+   "DISAGREE": 0,
+   "both REFUTED": 123,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 38,
+   "other": 0,
+   "ours only decided": 0,
+   "second only decided": 2
+  }
+ },
+ "agreement_by_operator": {
+  "L|bp": {
+   "DISAGREE": 0,
+   "both REFUTED": 19,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 9,
+   "other": 0,
+   "ours only decided": 0,
+   "second only decided": 0
+  },
+  "L|clamp": {
+   "DISAGREE": 0,
+   "both REFUTED": 54,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 26,
+   "other": 0,
+   "ours only decided": 0,
+   "second only decided": 0
+  },
+  "L|exact": {
+   "DISAGREE": 0,
+   "both REFUTED": 8,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 48,
+   "other": 0,
+   "ours only decided": 0,
+   "second only decided": 0
+  },
+  "L|round": {
+   "DISAGREE": 0,
+   "both REFUTED": 18,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 54,
+   "other": 0,
+   "ours only decided": 0,
+   "second only decided": 0
+  },
+  "L|scale": {
+   "DISAGREE": 0,
+   "both REFUTED": 22,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 14,
+   "other": 0,
+   "ours only decided": 0,
+   "second only decided": 0
+  },
+  "L|short": {
+   "DISAGREE": 0,
+   "both REFUTED": 5,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 15,
+   "other": 0,
+   "ours only decided": 0,
+   "second only decided": 0
+  },
+  "L|sign": {
+   "DISAGREE": 0,
+   "both REFUTED": 27,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 9,
+   "other": 0,
+   "ours only decided": 0,
+   "second only decided": 0
+  },
+  "L|slope": {
+   "DISAGREE": 0,
+   "both REFUTED": 24,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 12,
+   "other": 0,
+   "ours only decided": 0,
+   "second only decided": 0
+  },
+  "L|swap": {
+   "DISAGREE": 0,
+   "both REFUTED": 4,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 4,
+   "other": 0,
+   "ours only decided": 0,
+   "second only decided": 0
+  },
+  "L|transpose": {
+   "DISAGREE": 0,
+   "both REFUTED": 23,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 6,
+   "other": 0,
+   "ours only decided": 3,
+   "second only decided": 0
+  },
+  "L|typo12": {
+   "DISAGREE": 0,
+   "both REFUTED": 18,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 14,
+   "other": 4,
+   "ours only decided": 0,
+   "second only decided": 0
+  },
+  "L|typo3": {
+   "DISAGREE": 0,
+   "both REFUTED": 22,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 14,
+   "other": 0,
+   "ours only decided": 0,
+   "second only decided": 0
+  },
+  "L|typo8": {
+   "DISAGREE": 0,
+   "both REFUTED": 22,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 14,
+   "other": 0,
+   "ours only decided": 0,
+   "second only decided": 0
+  },
+  "S|exact": {
+   "DISAGREE": 0,
+   "both REFUTED": 23,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 21,
+   "other": 0,
+   "ours only decided": 0,
+   "second only decided": 0
+  },
+  "S|round": {
+   "DISAGREE": 0,
+   "both REFUTED": 54,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 48,
+   "other": 0,
+   "ours only decided": 0,
+   "second only decided": 0
+  },
+  "S|scale": {
+   "DISAGREE": 0,
+   "both REFUTED": 95,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 2,
+   "other": 0,
+   "ours only decided": 0,
+   "second only decided": 0
+  },
+  "S|shift": {
+   "DISAGREE": 0,
+   "both REFUTED": 66,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 15,
+   "other": 0,
+   "ours only decided": 0,
+   "second only decided": 12
+  },
+  "S|short": {
+   "DISAGREE": 0,
+   "both REFUTED": 18,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 16,
+   "other": 0,
+   "ours only decided": 0,
+   "second only decided": 0
+  },
+  "S|sign": {
+   "DISAGREE": 0,
+   "both REFUTED": 89,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 6,
+   "other": 0,
+   "ours only decided": 0,
+   "second only decided": 2
+  },
+  "S|swap": {
+   "DISAGREE": 0,
+   "both REFUTED": 62,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 5,
+   "other": 0,
+   "ours only decided": 0,
+   "second only decided": 3
+  },
+  "S|transpose": {
+   "DISAGREE": 0,
+   "both REFUTED": 91,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 5,
+   "other": 0,
+   "ours only decided": 0,
+   "second only decided": 1
+  },
+  "S|typo12": {
+   "DISAGREE": 0,
+   "both REFUTED": 95,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 2,
+   "other": 0,
+   "ours only decided": 0,
+   "second only decided": 0
+  },
+  "S|typo3": {
+   "DISAGREE": 0,
+   "both REFUTED": 94,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 3,
+   "other": 0,
+   "ours only decided": 0,
+   "second only decided": 0
+  },
+  "S|typo8": {
+   "DISAGREE": 0,
+   "both REFUTED": 94,
+   "both UNKNOWN": 0,
+   "both VERIFIED": 3,
+   "other": 0,
+   "ours only decided": 0,
+   "second only decided": 0
+  }
+ },
+ "classification": {},
+ "disagreements": [],
+ "errors": {
+  "ours": [],
+  "second": [],
+  "second_raw": []
+ },
+ "item_counts": {
+  "L|exact|none": 56,
+  "L|mutant|bp": 28,
+  "L|mutant|clamp": 80,
+  "L|mutant|scale": 36,
+  "L|mutant|sign": 36,
+  "L|mutant|slope": 36,
+  "L|mutant|swap": 8,
+  "L|mutant|transpose": 32,
+  "L|mutant|typo12": 36,
+  "L|mutant|typo3": 36,
+  "L|mutant|typo8": 36,
+  "L|round|none": 72,
+  "L|short|none": 20,
+  "S|exact|none": 44,
+  "S|mutant|scale": 97,
+  "S|mutant|shift": 93,
+  "S|mutant|sign": 97,
+  "S|mutant|swap": 70,
+  "S|mutant|transpose": 97,
+  "S|mutant|typo12": 97,
+  "S|mutant|typo3": 97,
+  "S|mutant|typo8": 97,
+  "S|round|none": 102,
+  "S|short|none": 34
+ },
+ "items": 1437,
+ "kernel_reach": {
+  "L": {
+   "witness bound (MAX_WITNESS_POINTS)": 0
+  },
+  "S": {
+   "box nu_range": 0,
+   "offsets beyond -2..2": 12,
+   "tvd with weights not summing to 1": 6,
+   "witness bound (MAX_WITNESS_POINTS)": 0
+  }
+ },
+ "kernel_reach_examples": {
+  "offsets beyond -2..2": [
+   "S/bw/r15/shift#1/order1",
+   "S/bw/r15/shift#1/order2",
+   "S/bw/r15/shift#1/order3",
+   "S/bw/r15/shift#1/positive",
+   "S/bw/r15/shift#1/tvd"
+  ],
+  "tvd with weights not summing to 1": [
+   "S/fromm/r15/swap#1/tvd",
+   "S/lf/r15/sign#0/tvd",
+   "S/lf/r15/sign#2/tvd",
+   "S/lf/r15/swap#0/tvd",
+   "S/lf/r15/swap#1/tvd"
+  ]
+ },
+ "key_misses": [],
+ "keys": {
+  "items": 256,
+  "ours match": 256,
+  "second match": 256
+ },
+ "missing": [],
+ "normalisation": {
+  "all": [
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/mc_slope/exact/L1",
+    "twin": "L/mc/exact/L1"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/mc_slope/exact/L2",
+    "twin": "L/mc/exact/L2"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/mc_slope/exact/L3",
+    "twin": "L/mc/exact/L3"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/mc_slope/exact/L4",
+    "twin": "L/mc/exact/L4"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/mc_slope/r10/L1",
+    "twin": "L/mc/r10/L1"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/mc_slope/r10/L2",
+    "twin": "L/mc/r10/L2"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/mc_slope/r10/L3",
+    "twin": "L/mc/r10/L3"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/mc_slope/r10/L4",
+    "twin": "L/mc/r10/L4"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/mc_slope/r15/L1",
+    "twin": "L/mc/r15/L1"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/mc_slope/r15/L2",
+    "twin": "L/mc/r15/L2"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/mc_slope/r15/L3",
+    "twin": "L/mc/r15/L3"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/mc_slope/r15/L4",
+    "twin": "L/mc/r15/L4"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/mc_slope/r6/L1",
+    "twin": "L/mc/r6/L1"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/mc_slope/r6/L2",
+    "twin": "L/mc/r6/L2"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/mc_slope/r6/L3",
+    "twin": "L/mc/r6/L3"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/mc_slope/r6/L4",
+    "twin": "L/mc/r6/L4"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/mc_slope/short/L1",
+    "twin": "L/mc/short/L1"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/mc_slope/short/L2",
+    "twin": "L/mc/short/L2"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/mc_slope/short/L3",
+    "twin": "L/mc/short/L3"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/mc_slope/short/L4",
+    "twin": "L/mc/short/L4"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/minmod_slope/exact/L1",
+    "twin": "L/minmod/exact/L1"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/minmod_slope/exact/L2",
+    "twin": "L/minmod/exact/L2"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/minmod_slope/exact/L3",
+    "twin": "L/minmod/exact/L3"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/minmod_slope/exact/L4",
+    "twin": "L/minmod/exact/L4"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/superbee_slope/exact/L1",
+    "twin": "L/superbee/exact/L1"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/superbee_slope/exact/L2",
+    "twin": "L/superbee/exact/L2"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/superbee_slope/exact/L3",
+    "twin": "L/superbee/exact/L3"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/superbee_slope/exact/L4",
+    "twin": "L/superbee/exact/L4"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/vanleer_slope/exact/L1",
+    "twin": "L/vanleer/exact/L1"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/vanleer_slope/exact/L2",
+    "twin": "L/vanleer/exact/L2"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/vanleer_slope/exact/L3",
+    "twin": "L/vanleer/exact/L3"
+   },
+   {
+    "ours": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "same": true,
+    "second": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "slope": "L/vanleer_slope/exact/L4",
+    "twin": "L/vanleer/exact/L4"
+   }
+  ],
+  "differ": [],
+  "rows": 32,
+  "same_on_both_checkers": 32
+ },
+ "one_sided": [
+  {
+   "id": "L/koren/r15/transpose#0/L1",
+   "ours": "VERIFIED",
+   "ours_reason": "VERIFIED: a limiter in the box satisfies L1 (witness: c1 = 1/3, c2 = 22598870056499/33898305084748)",
+   "second": "UNKNOWN",
+   "second_reason": "no exact witness in the box satisfies the property, and no counterexample valid for the whole box was found"
+  },
+  {
+   "id": "L/koren/r15/transpose#0/L3",
+   "ours": "REFUTED",
+   "ours_reason": "REFUTED: no limiter in the box satisfies L3 (phi(1/r) = phi(r)/r for r > 0 excluded over the box at r = 52497479204584705193270582489828842507824088710318909748",
+   "second": "UNKNOWN",
+   "second_reason": "no exact witness in the box satisfies the property, and no counterexample valid for the whole box was found"
+  },
+  {
+   "id": "L/koren/r15/transpose#0/L4",
+   "ours": "REFUTED",
+   "ours_reason": "REFUTED: no limiter in the box satisfies L4 (phi(r) <= min(2r, 1) on (0, 1] excluded over the box at r = 147497858038260/147497858038261; box per entry: +-5e-16",
+   "second": "UNKNOWN",
+   "second_reason": "no exact witness in the box satisfies the property, and no counterexample valid for the whole box was found"
+  },
+  {
+   "id": "L/smart/r15/typo12#0/L3",
+   "ours": "REFUTED",
+   "ours_reason": "REFUTED: no limiter in the box satisfies L3 (phi(1/r) = phi(r)/r for r > 0 excluded over the box at r = 1/5; box per entry: +-5e-16 on c1, c2; every other entry",
+   "second": "TIMEOUT",
+   "second_reason": "no answer within 120 s (subprocess limit)"
+  },
+  {
+   "id": "L/umist/r15/typo12#0/L3",
+   "ours": "TIMEOUT",
+   "ours_reason": "no answer within 120 s (hard stop)",
+   "second": "REFUTED",
+   "second_reason": "for every choice in the box, r*phi(1/r) - phi(r) = 0 for r > 0  (<=> phi(1/r) = phi(r)/r) fails at r0 = 9999000101/49995000504"
+  },
+  {
+   "id": "L/umist/r15/typo12#1/L3",
+   "ours": "TIMEOUT",
+   "ours_reason": "no answer within 120 s (hard stop)",
+   "second": "TIMEOUT",
+   "second_reason": "no answer within 120 s (subprocess limit)"
+  },
+  {
+   "id": "L/umist/r15/typo12#2/L3",
+   "ours": "TIMEOUT",
+   "ours_reason": "no answer within 120 s (hard stop)",
+   "second": "TIMEOUT",
+   "second_reason": "no answer within 120 s (subprocess limit)"
+  },
+  {
+   "id": "S/bw/r15/shift#1/order1",
+   "ours": "UNKNOWN",
+   "ours_reason": "offset -3: this door decides offsets -2..2 (the kernel's STENCIL5)",
+   "second": "REFUTED",
+   "second_reason": "order 1 identities are infeasible over the whole box (Farkas certificate)"
+  },
+  {
+   "id": "S/bw/r15/shift#1/order2",
+   "ours": "UNKNOWN",
+   "ours_reason": "offset -3: this door decides offsets -2..2 (the kernel's STENCIL5)",
+   "second": "REFUTED",
+   "second_reason": "order 2 identities are infeasible over the whole box (Farkas certificate)"
+  },
+  {
+   "id": "S/bw/r15/shift#1/order3",
+   "ours": "UNKNOWN",
+   "ours_reason": "offset -3: this door decides offsets -2..2 (the kernel's STENCIL5)",
+   "second": "REFUTED",
+   "second_reason": "order identity m=3 fails at nu^3 for every choice in the box"
+  },
+  {
+   "id": "S/bw/r15/shift#1/positive",
+   "ours": "UNKNOWN",
+   "ours_reason": "offset -3: this door decides offsets -2..2 (the kernel's STENCIL5)",
+   "second": "REFUTED",
+   "second_reason": "c_-3(nu) < 0 at nu = 1/2 for every choice in the box"
+  },
+  {
+   "id": "S/bw/r15/shift#1/tvd",
+   "ours": "UNKNOWN",
+   "ours_reason": "offset -3: this door decides offsets -2..2 (the kernel's STENCIL5)",
+   "second": "REFUTED",
+   "second_reason": "TV grows for the step state at nu = 3/2 for every choice in the box"
+  },
+  {
+   "id": "S/bw/r15/shift#1/von_neumann",
+   "ours": "UNKNOWN",
+   "ours_reason": "offset -3: this door decides offsets -2..2 (the kernel's STENCIL5)",
+   "second": "REFUTED",
+   "second_reason": "1-|g|^2 < 0 at x=cos(theta)=4/7, nu=3/7 for every choice in the box"
+  },
+  {
+   "id": "S/fromm/r15/shift#0/order1",
+   "ours": "UNKNOWN",
+   "ours_reason": "offset -3: this door decides offsets -2..2 (the kernel's STENCIL5)",
+   "second": "REFUTED",
+   "second_reason": "order 1 identities are infeasible over the whole box (Farkas certificate)"
+  },
+  {
+   "id": "S/fromm/r15/shift#0/order2",
+   "ours": "UNKNOWN",
+   "ours_reason": "offset -3: this door decides offsets -2..2 (the kernel's STENCIL5)",
+   "second": "REFUTED",
+   "second_reason": "order 2 identities are infeasible over the whole box (Farkas certificate)"
+  },
+  {
+   "id": "S/fromm/r15/shift#0/order3",
+   "ours": "UNKNOWN",
+   "ours_reason": "offset -3: this door decides offsets -2..2 (the kernel's STENCIL5)",
+   "second": "REFUTED",
+   "second_reason": "order identity m=3 fails at nu^3 for every choice in the box"
+  },
+  {
+   "id": "S/fromm/r15/shift#0/positive",
+   "ours": "UNKNOWN",
+   "ours_reason": "offset -3: this door decides offsets -2..2 (the kernel's STENCIL5)",
+   "second": "REFUTED",
+   "second_reason": "c_-3(nu) < 0 at nu = 1/2 for every choice in the box"
+  },
+  {
+   "id": "S/fromm/r15/shift#0/tvd",
+   "ours": "UNKNOWN",
+   "ours_reason": "offset -3: this door decides offsets -2..2 (the kernel's STENCIL5)",
+   "second": "REFUTED",
+   "second_reason": "TV grows for the step state at nu = 1/2 for every choice in the box"
+  },
+  {
+   "id": "S/fromm/r15/shift#0/von_neumann",
+   "ours": "UNKNOWN",
+   "ours_reason": "offset -3: this door decides offsets -2..2 (the kernel's STENCIL5)",
+   "second": "REFUTED",
+   "second_reason": "1-|g|^2 < 0 at x=cos(theta)=4/7, nu=3/14 for every choice in the box"
+  },
+  {
+   "id": "S/fromm/r15/swap#1/tvd",
+   "ours": "UNKNOWN",
+   "ours_reason": "no condition excluded over the box; no exact witness among 512 candidate points (bound MAX_WITNESS_POINTS = 512 reached); the kernel at the candidates: UNKNOWN:",
+   "second": "VERIFIED",
+   "second_reason": "sum_j |c_j(nu)| <= 1 on nu_range (all sign patterns, Sturm)"
+  },
+  {
+   "id": "S/lf/r15/sign#0/tvd",
+   "ours": "UNKNOWN",
+   "ours_reason": "no condition excluded over the box; no exact witness among 81 candidate points (all candidate points tried); the kernel at the candidates: UNKNOWN: sum_k c_k = ",
+   "second": "VERIFIED",
+   "second_reason": "sum_j |c_j(nu)| <= 1 on nu_range (all sign patterns, Sturm)"
+  },
+  {
+   "id": "S/lf/r15/sign#2/tvd",
+   "ours": "UNKNOWN",
+   "ours_reason": "no condition excluded over the box; no exact witness among 81 candidate points (all candidate points tried); the kernel at the candidates: UNKNOWN: sum_k c_k = ",
+   "second": "VERIFIED",
+   "second_reason": "sum_j |c_j(nu)| <= 1 on nu_range (all sign patterns, Sturm)"
+  },
+  {
+   "id": "S/lf/r15/swap#0/tvd",
+   "ours": "UNKNOWN",
+   "ours_reason": "no condition excluded over the box; no exact witness among 81 candidate points (all candidate points tried); the kernel at the candidates: UNKNOWN: sum_k c_k = ",
+   "second": "VERIFIED",
+   "second_reason": "sum_j |c_j(nu)| <= 1 on nu_range (all sign patterns, Sturm)"
+  },
+  {
+   "id": "S/lf/r15/swap#1/tvd",
+   "ours": "UNKNOWN",
+   "ours_reason": "no condition excluded over the box; no exact witness among 81 candidate points (all candidate points tried); the kernel at the candidates: UNKNOWN: sum_k c_k = ",
+   "second": "VERIFIED",
+   "second_reason": "sum_j |c_j(nu)| <= 1 on nu_range (all sign patterns, Sturm)"
+  },
+  {
+   "id": "S/lf/r15/transpose#0/tvd",
+   "ours": "UNKNOWN",
+   "ours_reason": "no condition excluded over the box; no exact witness among 81 candidate points (all candidate points tried); the kernel at the candidates: UNKNOWN: sum_k c_k = ",
+   "second": "VERIFIED",
+   "second_reason": "sum_j |c_j(nu)| <= 1 on nu_range (all sign patterns, Sturm)"
+  }
+ ],
+ "other_rows": {
+  "REFUTED / TIMEOUT": 1,
+  "TIMEOUT / REFUTED": 1,
+  "TIMEOUT / TIMEOUT": 2
+ },
+ "raw_vs_typed": {
+  "changes": [],
+  "items_with_different_raw_input": 54,
+  "unexpected": [],
+  "verdict_changes": 0
+ },
+ "rechecks": {
+  "REFUTED recheck ok": 1050,
+  "REFUTED rechecked": 1050,
+  "VERIFIED recheck ok": 366,
+  "VERIFIED rechecked": 366
+ },
+ "results": 1437,
+ "run_meta": {
+  "S": 6,
+  "cpus": 2,
+  "machine": "Linux x86_64",
+  "python": "3.12.3",
+  "sessions": [
+   {
+    "items_run": 1437,
+    "jobs": 2,
+    "only": null,
+    "wall_seconds": 1610.8
+   }
+  ],
+  "time_limit_seconds": 120
+ },
+ "sha256": {
+  "benchmark/crosscheck_ls/items.jsonl": "2262977819fb590afc38e7dc426be0334e1823328596c0b9f1f67a870b1b427a",
+  "benchmark/crosscheck_ls/make_items.py": "25b1cfb640ac39bd67c49a373bbd21727867c6aa93fa2fee1515826da638dc72",
+  "benchmark/crosscheck_ls/results.jsonl": "81b93111c4d6c0c7cd87b7f60186818595e3d1fd065de2e54bea7226e7d14706",
+  "benchmark/crosscheck_ls/run.py": "61b561b60ce875acfb647d7095a62b6f4bd12edb6ab2a3f9d60d3c63e46e5b75",
+  "physverify/phi_box.py": "67b5879b6167e809445c9e40c73fc2434e7f1e4d219b01ff7f735488dd47d613",
+  "physverify/phi_box_recheck.py": "dc5c4134dc86917f014eda027afc15f2e99a3527a93d166ddd4704a461e4dfc6",
+  "physverify/stencil_box.py": "0a33bea04aa347150379513d961ac3ee214b0990012462cfa51cc86955983ee0",
+  "physverify/stencil_box_recheck.py": "282edfc7199655dba147fdd3671dc06530b71daa2131e9845f43cb3c84a75056",
+  "physverify/typed_entry.py": "a85e908ca222befb097e6db1ffdd832978f3e2ae8ad64b704b472ac35a3b1497",
+  "secondmethod/secondmethod_limiter.py": "7e28f8c3ad6ffd3eb19700c30b7c92fbd0c103405a684cd4126a1676a25f6d29",
+  "secondmethod/secondmethod_stencil.py": "17ed2892e70bdfe1199391a3b21dd9a6817d5231f8a6df3dfb1b075654dd70cf"
+ },
+ "timeouts": {
+  "ours": [
+   "L/umist/r15/typo12#0/L3",
+   "L/umist/r15/typo12#1/L3",
+   "L/umist/r15/typo12#2/L3"
+  ],
+  "second": [
+   "L/smart/r15/typo12#0/L3",
+   "L/umist/r15/typo12#1/L3",
+   "L/umist/r15/typo12#2/L3"
+  ],
+  "second_raw": [
+   "L/smart/r15/typo12#0/L3",
+   "L/umist/r15/typo12#1/L3",
+   "L/umist/r15/typo12#2/L3"
+  ]
+ },
+ "wall": {
+  "ours|L": {
+   "max": 120.007,
+   "median": 0.196,
+   "n": 512,
+   "total": 1390.6
+  },
+  "ours|S": {
+   "max": 2.364,
+   "median": 0.014,
+   "n": 925,
+   "total": 89.7
+  },
+  "second|L": {
+   "max": 120.113,
+   "median": 0.295,
+   "n": 512,
+   "total": 1346.5
+  },
+  "second|S": {
+   "max": 1.433,
+   "median": 0.221,
+   "n": 925,
+   "total": 231.8
+  }
+ },
+ "witness_bound_hit_among_unknown": [
+  "S/fromm/r15/swap#1/tvd"
+ ]
+}
