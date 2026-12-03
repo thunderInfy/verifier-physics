@@ -1,0 +1,14 @@
+{
+ "what": "chunks re-done by a blind re-adjudicator with the extractor brief (benchmark/ARTIFACT_PREREG.md, section 12, 2026-12-03): random.Random(seed).sample(sorted chunk names, n), sorted",
+ "script": "benchmark/artifact_harvest/readj_draw.py",
+ "collector_chunks_sha256": "42911b91787e9f8b5e3ccc089dfb2f9cc56e3827f4c2cde79fd0ff4153aac3bd",
+ "seed": "20261203:readj",
+ "n": 4,
+ "population": 31,
+ "chunks": [
+  "CliMA__ClimaTimeSteppers.jl__c1of1",
+  "code-saturne__code_saturne__c3of3",
+  "trixi-framework__Trixi.jl__c12of14",
+  "usnistgov__fipy__c1of1"
+ ]
+}
