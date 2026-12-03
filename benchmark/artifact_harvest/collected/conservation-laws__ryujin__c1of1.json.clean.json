@@ -1,0 +1,190 @@
+{
+  "team": "founders",
+  "worker": "w0509",
+  "staged_at": "2026-12-03T07:31:45Z",
+  "repo_main": "0f493b8104aaa8dd5782dcb772c74f73b31335fc",
+  "files": [
+    {
+      "from": "local:src",
+      "path": "/work/src/tests/discretization/butcher_tableau.cc",
+      "sha256": "4a46b62ba681457905b635b752a81cbe9d6d7c77990db5b030e4ee3f0b4a9baf"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/source/discretization/time_stepping.cc",
+      "sha256": "dcf92b9e43c1bdb19c25ddb0a0ae57a6ff47635afd859185e0d759419c83c36e"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/source/discretization/time_stepping.template.h",
+      "sha256": "97ac519d6291021496c4fcff221162d55fdb65d051874c0e8d61664b07de8015"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/source/discretization/time_integrator.template.h",
+      "sha256": "d23453ad0b2780fab38f71f7e98db6f30ea9d19a243c95199098f5e136e80601"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/include/ryujin/interface/module.h",
+      "sha256": "2398d0b4318cd942b50419316b4180bb0caa9f9d7feb97681e9e7eab2a89fef4"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/include/ryujin/interface/hyperbolic_module.h",
+      "sha256": "cdbb7c97ea08ab93c7a2b605f64f38196036bc643697a0336ca5eb55e2a05077"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/include/ryujin/interface/parabolic_module.h",
+      "sha256": "6b94fc18a23996e9fd3675bae952a94b2b461484aa4a848af8917425dcd1e017"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/include/ryujin/interface/time_integrator.h",
+      "sha256": "d36e0b626cb6ef87a361cfd42bd0ab8c8b93e97642a990cad8941bb3e50fab80"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/include/ryujin/discretization/time_stepping.h",
+      "sha256": "f11bcbda62eec456c25dab980d4042cdbdc0981376fe17ee83f4cbb96d7f479e"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/include/ryujin/discretization/butcher_tableau.h",
+      "sha256": "d6a625076eb4a36e4b234c414ce77847815be01cc95e3eec94bd49e81b0791d3"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/include/ryujin/discretization/time_integrator.h",
+      "sha256": "bb35472651d5373ae4da810dd3ffd2b66b028b2abc1a88e434d3d4548f95fb09"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/include/ryujin/euler_poisson/parabolic_module.template.h",
+      "sha256": "886cc7ef0c2d39b029bb5851b7b2a9fd1269b24d844bcacbe525def7d507821b"
+    },
+    {
+      "from": "local:grep_rule.json",
+      "path": "/work/grep_rule.json",
+      "sha256": "076b8365b0dbf0c1ca7e9eda14e96fe5807e48b85a9f0450afca418fbc825836"
+    },
+    {
+      "from": "local:regions.json",
+      "path": "/work/regions.json",
+      "sha256": "057ccfa096069f6c7649be133f627575424cb055f139650c03560518f76d6a0e"
+    }
+  ],
+  "output": "collected.json",
+  "save_as": "benchmark/artifact_harvest/collected/conservation-laws__ryujin__c1of1.json",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "session_id": "f2ef61e6-5600-4877-94ca-8ae3fe0a41b4",
+  "started": "2026-12-03T07:31:47Z",
+  "allowed_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "Bash(python3:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(sort:*)",
+    "Bash(diff:*)",
+    "Bash(mkdir:*)",
+    "Bash(sha256sum:*)"
+  ],
+  "denied_tools": [
+    "WebSearch",
+    "WebFetch",
+    "Agent",
+    "Skill",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(pip:*)",
+    "Bash(pip3:*)",
+    "Bash(git:*)",
+    "Bash(ssh:*)",
+    "Bash(nc:*)"
+  ],
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "~/.local/share/claude/versions/2.1.332",
+    "/opt/claude",
+    "--bind",
+    "<clean-room>/w0509/cfg",
+    "/cfg",
+    "--bind",
+    "<clean-room>/w0509/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "/opt/claude",
+    "<claude args: see session log>"
+  ],
+  "env_names": [
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CONFIG_DIR",
+    "HOME",
+    "LANG",
+    "PATH"
+  ],
+  "brief_sha256": "09cc6842376f6c03cb7ace26f22555dc4e59a1e92cb145aa2233b321adfbec57",
+  "prompt_sha256": "ed8050c6be014886dcd6453d764e90324d2fb8926d418fdd0e927db413ad778c",
+  "ended": "2026-12-03T07:33:04Z",
+  "session_ok": true,
+  "tool_calls": 13,
+  "tool_calls_naming_outside_paths": 2,
+  "session_log": "w0509.jsonl",
+  "output_sha256": "ff207c1354cdd50df43b633ef62f321907d75e0ea22a2d835d7d139530af5233"
+}

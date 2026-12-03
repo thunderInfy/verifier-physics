@@ -1,0 +1,255 @@
+{
+  "team": "founders",
+  "worker": "w0513",
+  "staged_at": "2026-12-03T07:47:26Z",
+  "repo_main": "dbb48d8dfa326da1a9a7df6d3a59f889cb9be471",
+  "files": [
+    {
+      "from": "local:src",
+      "path": "/work/src/test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+      "sha256": "f5e3c20785274d50bc329e2cbfdd04bcea8c09fad91350ef45db5cf30dd8fc7d"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/test/tests/time_integrators/scalar/run.py",
+      "sha256": "da4d01253e846bb127f14af1022ad1368e20e98f7b439a6124f38857fea1e7e7"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/test/tests/time_integrators/convergence/explicit_convergence.py",
+      "sha256": "b0385df06b17e2603330b4908bf6c248df66cab32589e0158641ed791ea4d7f6"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/test/tests/time_integrators/convergence/explicit_ssprk_convergence.py",
+      "sha256": "aa259abd7a18def41c6e744d7d03121f6c3d9e03faff222d7f350d21b1172185"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/framework/include/timeintegrators/ExplicitSSPRungeKutta.h",
+      "sha256": "f55b964334e373b83cb0befd84c3419ab447b033310a76583b7f1b5a4dc3ff51"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/framework/include/timeintegrators/ExplicitTVDRK2.h",
+      "sha256": "50668f31023509e0713e1dad48ca7282124911a4b616494b5b281235990e8bed"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/framework/include/timeintegrators/ExplicitRK2.h",
+      "sha256": "d20fac4e6dbbb9439eea6cb0fa9a670967e4d7665287fd9914b1a796c2835747"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/framework/include/timeintegrators/LStableDirk4.h",
+      "sha256": "9edfa63c57255be8cf4a6cb620adfb4a708e6643e8f3d11b9d28c2f692d72b35"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/framework/include/timeintegrators/Ralston.h",
+      "sha256": "5c8eedb50cc2237e2fbe1b66a285a396049c7c3eb0a575d11cc22f9a13126f88"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/framework/include/timeintegrators/ImplicitMidpoint.h",
+      "sha256": "fae971e6f017c7a7c872657fe7ef74e01c0414e37568b88daae767ff81896ab3"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/framework/include/timeintegrators/Heun.h",
+      "sha256": "f9a14e817c374d8193264e2bd5eff2729a6af7a75e615d76945959f2220ef9d7"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/framework/include/timeintegrators/ExplicitMidpoint.h",
+      "sha256": "0d825586abc0b03a91c3684f86911365cf730a4510f7af4580a5f44d5340fa4c"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/framework/include/timeintegrators/AStableDirk4.h",
+      "sha256": "8f93323a74c9a15ff9d7077c799d44806e71a5aafa6e3ab922d1f348301a8a63"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/framework/include/timeintegrators/LStableDirk3.h",
+      "sha256": "9d0528a56b99d31b8a2b137f763655ae44240bff357a551ad0f13301b73d0302"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/framework/include/timeintegrators/LStableDirk2.h",
+      "sha256": "6103a74a3759d98945814fc557d7a3ae3dea9e11fa7421e9538324e206c91ae7"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/framework/src/timeintegrators/LStableDirk2.C",
+      "sha256": "3c8fa23a5074067d841b63c49b9f33fd6a80ba0c394896739f93049560e45295"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/framework/src/timeintegrators/ImplicitMidpoint.C",
+      "sha256": "8e8befd46e082652c302f3da52680e9575629dabc0ffa323f2414c4163959903"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/framework/src/timeintegrators/Heun.C",
+      "sha256": "23f2da1b2a652f9bbeded74bb0fc15789c2654e03de5df1048115f76f5c7e740"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/framework/src/timeintegrators/LStableDirk3.C",
+      "sha256": "8c370ddccef57e99c28a24f3095b894ed3685df29d37acc80a9d73baff29d57a"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/framework/src/timeintegrators/ExplicitTVDRK2.C",
+      "sha256": "90482d334eca47bedfa969f7a5e024e589961049595dc746cb5159b3e33bfad3"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+      "sha256": "dd605283e6358b2ec1ad7381ab6e2eb1321e5f86d605f0e658f777ce69191cbc"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/framework/src/timeintegrators/LStableDirk4.C",
+      "sha256": "c5d44e036f5c6bf6cad26641b3bfad386cb0825df646b7d1d8aedb7123d23bd5"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/framework/src/timeintegrators/ExplicitRK2.C",
+      "sha256": "3158f79d92b3083ece6aa1e587db6ae112a4780100e3974db3c5cbdab8345e1d"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/framework/src/timeintegrators/Ralston.C",
+      "sha256": "580f02ac532581dad4c254ac022cc6a31fab903b7e8a04006a946b7fc39450be"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/framework/src/timeintegrators/AStableDirk4.C",
+      "sha256": "2e50c01c31aeb502ec0336ec16abec212bcc31b62ff9d22cf321808016814c33"
+    },
+    {
+      "from": "local:grep_rule.json",
+      "path": "/work/grep_rule.json",
+      "sha256": "076b8365b0dbf0c1ca7e9eda14e96fe5807e48b85a9f0450afca418fbc825836"
+    },
+    {
+      "from": "local:regions.json",
+      "path": "/work/regions.json",
+      "sha256": "e407768f69d6875e755944ecbc0974e5232713233d80fdb041ad5eb21f182e91"
+    }
+  ],
+  "output": "collected.json",
+  "save_as": "benchmark/artifact_harvest/collected/idaholab__moose__c1of1.json",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "session_id": "c38cf031-8020-4632-b736-6e1d77d6bb57",
+  "started": "2026-12-03T07:47:28Z",
+  "allowed_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "Bash(python3:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(sort:*)",
+    "Bash(diff:*)",
+    "Bash(mkdir:*)",
+    "Bash(sha256sum:*)"
+  ],
+  "denied_tools": [
+    "WebSearch",
+    "WebFetch",
+    "Agent",
+    "Skill",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(pip:*)",
+    "Bash(pip3:*)",
+    "Bash(git:*)",
+    "Bash(ssh:*)",
+    "Bash(nc:*)"
+  ],
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "~/.local/share/claude/versions/2.1.332",
+    "/opt/claude",
+    "--bind",
+    "<clean-room>/w0513/cfg",
+    "/cfg",
+    "--bind",
+    "<clean-room>/w0513/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "/opt/claude",
+    "<claude args: see session log>"
+  ],
+  "env_names": [
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CONFIG_DIR",
+    "HOME",
+    "LANG",
+    "PATH"
+  ],
+  "brief_sha256": "09cc6842376f6c03cb7ace26f22555dc4e59a1e92cb145aa2233b321adfbec57",
+  "prompt_sha256": "f32014d341c520c49d9dc25c0987590c05febe1e46e98cad91e39809c0949e3f",
+  "ended": "2026-12-03T07:49:13Z",
+  "session_ok": true,
+  "tool_calls": 17,
+  "tool_calls_naming_outside_paths": 3,
+  "session_log": "w0513.jsonl",
+  "output_sha256": "516854d7ac38be6782b8b9a687b216bb4f8a2edf8385e1f65f495a135d6d780c"
+}

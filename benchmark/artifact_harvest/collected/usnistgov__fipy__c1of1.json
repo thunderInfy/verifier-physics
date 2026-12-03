@@ -1,0 +1,13 @@
+{
+  "repository": "usnistgov/fipy",
+  "commit": "5a5ac4b187c06173235ab15ead3c9440d6f20ee2",
+  "regions": [
+    {"id": "T0001", "outcome": "passover",
+     "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+     "note": "Hits are in the class docstring; the region holds only adaptive step-size control parameters (safety, pgrow, pshrink, errcon), no Runge-Kutta coefficient table.",
+     "artifacts": []}
+  ],
+  "counts": {"regions": 1, "with_artifacts": 0,
+    "passover_by_reason": {"no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 1},
+    "artifacts": 0, "artifacts_type_T": 0, "explicit_rk_other_layouts": 0}
+}

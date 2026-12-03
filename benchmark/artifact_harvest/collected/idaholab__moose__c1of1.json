@@ -1,0 +1,354 @@
+{
+ "repository": "idaholab/moose",
+ "commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+ "regions": [
+  {
+   "id": "T0001",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "Doc comment holds a diagonally implicit (DIRK) Butcher tableau with diagonal entries; implicit, not explicit RK.",
+   "artifacts": []
+  },
+  {
+   "id": "T0002",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "Comments list numeric values of DIRK tableau members _c, _a, _b (implicit, diagonal entries); the arrays are filled at run time in AStableDirk4.C.",
+   "artifacts": []
+  },
+  {
+   "id": "T0003",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0003.1",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "ExplicitMidpoint",
+     "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+     "lines": [
+      35,
+      37
+     ],
+     "remarks": "Scalar coefficients returned by virtual member overrides a(), b1(), b2() (one per line) of class ExplicitMidpoint, specializing the generic 2-stage tableau of base class ExplicitRK2 (ExplicitRK2.h lines 23-26): A[2][1]=a, c2=a (used as stage time in ExplicitRK2.C line 72), b=(b1,b2); c1 and first A row are implicit zeros. A comment Butcher tableau for the same class appears in its doc comment, lines 18-21 of this file."
+    }
+   ]
+  },
+  {
+   "id": "T0004",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Generic tableau with symbolic placeholders a, b1, b2 in a comment and pure virtual accessor declarations; no literal coefficients in this file (they are in subclasses ExplicitMidpoint.h, Heun.h, Ralston.h).",
+   "artifacts": []
+  },
+  {
+   "id": "T0005",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Header only declares the coefficient containers _a, _b, _c; their literal values are in ExplicitSSPRungeKutta.C (recorded under T0017).",
+   "artifacts": []
+  },
+  {
+   "id": "T0006",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Doc comment describes stage residual equations in formula form; no coefficient table. Weights are hardcoded inside residual arithmetic, not as coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0007",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0007.1",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "Heun",
+     "file": "framework/include/timeintegrators/Heun.h",
+     "lines": [
+      34,
+      36
+     ],
+     "remarks": "Scalar coefficients returned by virtual member overrides a(), b1(), b2() (one per line) of class Heun, specializing the generic 2-stage tableau of base class ExplicitRK2 (ExplicitRK2.h lines 23-26): A[2][1]=a, c2=a (used as stage time in ExplicitRK2.C line 72), b=(b1,b2); c1 and first A row are implicit zeros. A comment Butcher tableau for the same class appears in its doc comment, lines 18-21 of this file."
+    }
+   ]
+  },
+  {
+   "id": "T0008",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "Doc comment holds the implicit midpoint Butcher tableau (entry on the diagonal); implicit method.",
+   "artifacts": []
+  },
+  {
+   "id": "T0009",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "Doc comment holds a 2-stage DIRK (implicit) tableau in terms of parameter alpha.",
+   "artifacts": []
+  },
+  {
+   "id": "T0010",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "Doc comment holds a 3-stage DIRK (implicit) tableau in terms of gamma.",
+   "artifacts": []
+  },
+  {
+   "id": "T0011",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "Comments list numeric values of DIRK (implicit) tableau members _c and _a; declarations only.",
+   "artifacts": []
+  },
+  {
+   "id": "T0012",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "Doc comment holds a 5-stage DIRK (implicit) Butcher tableau with diagonal entries.",
+   "artifacts": []
+  },
+  {
+   "id": "T0013",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Only declarations of static const _c and _a (of an implicit DIRK) and helper code; no coefficient values in this region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0014",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0014.1",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "Ralston",
+     "file": "framework/include/timeintegrators/Ralston.h",
+     "lines": [
+      34,
+      36
+     ],
+     "remarks": "Scalar coefficients returned by virtual member overrides a(), b1(), b2() (one per line) of class Ralston, specializing the generic 2-stage tableau of base class ExplicitRK2 (ExplicitRK2.h lines 23-26): A[2][1]=a, c2=a (used as stage time in ExplicitRK2.C line 72), b=(b1,b2); c1 and first A row are implicit zeros. A comment Butcher tableau for the same class appears in its doc comment, lines 18-21 of this file."
+    }
+   ]
+  },
+  {
+   "id": "T0015",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "Constructor computes gamma and fills DIRK (implicit) tableau _c/_a/_b from gamma; implicit method.",
+   "artifacts": []
+  },
+  {
+   "id": "T0016",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Constructor, preSolve and time-derivative code of the ExplicitRK2 base class; coefficients come from virtual accessors defined in subclasses.",
+   "artifacts": []
+  },
+  {
+   "id": "T0017",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Header comments call the members Runge-Kutta 'a' matrix, 'b' and 'c' vectors, but their usage (lines 83-84, 189-192) is Shu-Osher style.",
+   "artifacts": [
+    {
+     "artifact_id": "T0017.1",
+     "form": "shu_osher",
+     "type_T": true,
+     "name_in_code": "_a / _b / _c (order == 1 branch)",
+     "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+     "lines": [
+      44,
+      46
+     ],
+     "remarks": "Shu-Osher form in a constructor if/else branch; _a is a nested std::vector initializer list (row i = stage i, 0-based, coefficients multiplying u^(0..i)), _b has one coefficient per stage multiplying dt*f(u^(i)), _c stage-time fractions; one assignment line each for _a, _b, _c. Branch _order == 1 (1 stage)."
+    },
+    {
+     "artifact_id": "T0017.2",
+     "form": "shu_osher",
+     "type_T": true,
+     "name_in_code": "_a / _b / _c (order == 2 branch)",
+     "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+     "lines": [
+      50,
+      52
+     ],
+     "remarks": "Shu-Osher form in a constructor if/else branch; _a is a nested std::vector initializer list (row i = stage i, 0-based, coefficients multiplying u^(0..i)), _b has one coefficient per stage multiplying dt*f(u^(i)), _c stage-time fractions; one assignment line each for _a, _b, _c. Branch _order == 2 (2 stages)."
+    },
+    {
+     "artifact_id": "T0017.3",
+     "form": "shu_osher",
+     "type_T": true,
+     "name_in_code": "_a / _b / _c (order == 3 branch)",
+     "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+     "lines": [
+      56,
+      58
+     ],
+     "remarks": "Shu-Osher form in a constructor if/else branch; _a is a nested std::vector initializer list (row i = stage i, 0-based, coefficients multiplying u^(0..i)), _b has one coefficient per stage multiplying dt*f(u^(i)), _c stage-time fractions; one assignment line each for _a, _b, _c. Branch _order == 3 (3 stages)."
+    }
+   ]
+  },
+  {
+   "id": "T0018",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Stage solve and residual code using _a, _b, _c by index; literal coefficients are at lines 44-58, outside this region (recorded under T0017).",
+   "artifacts": []
+  },
+  {
+   "id": "T0019",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Residual/Jacobian-coefficient code using _a and _b by index; no literal coefficients in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0020",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Constructor and time-derivative code of ExplicitTVDRK2; no coefficient table in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0021",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Registration and validParams of Heun; coefficients are in Heun.h (recorded under T0007).",
+   "artifacts": []
+  },
+  {
+   "id": "T0022",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Constructor/registration code of the implicit midpoint integrator; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0023",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "Constructor sets implicit DIRK parameter _alpha from an expression; implicit method.",
+   "artifacts": []
+  },
+  {
+   "id": "T0024",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "Constructor computes gamma and fills implicit DIRK tableau _c/_a; implicit method.",
+   "artifacts": []
+  },
+  {
+   "id": "T0025",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "Static const _c and _a arrays of an implicit DIRK tableau (diagonal entries).",
+   "artifacts": []
+  },
+  {
+   "id": "T0026",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Registration and validParams of Ralston; coefficients are in Ralston.h (recorded under T0014).",
+   "artifacts": []
+  },
+  {
+   "id": "T0027",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Convergence script running MOOSE with integrator type names; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0028",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Convergence script running MOOSE with ExplicitSSPRungeKutta order options; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0029",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Class SSPRK definition and stepping loop; the literal coefficient instances are at lines 61-68, outside this region (recorded under T0030).",
+   "artifacts": []
+  },
+  {
+   "id": "T0030",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0030.1",
+     "form": "shu_osher",
+     "type_T": true,
+     "name_in_code": "ssprk11",
+     "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+     "lines": [
+      61,
+      61
+     ],
+     "remarks": "Shu-Osher form passed as constructor arguments SSPRK(name, a, b, c): a is a nested list wrapped in np.array (row i = stage i, 0-based, multiplying u[0..i]), b list multiplies dt*f(u[i]), c list of stage-time fractions (see solveStep lines 39-43). Single line."
+    },
+    {
+     "artifact_id": "T0030.2",
+     "form": "shu_osher",
+     "type_T": true,
+     "name_in_code": "ssprk22",
+     "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+     "lines": [
+      62,
+      62
+     ],
+     "remarks": "Shu-Osher form passed as constructor arguments SSPRK(name, a, b, c): a is a nested list wrapped in np.array (row i = stage i, 0-based, multiplying u[0..i]), b list multiplies dt*f(u[i]), c list of stage-time fractions (see solveStep lines 39-43). Single line."
+    },
+    {
+     "artifact_id": "T0030.3",
+     "form": "shu_osher",
+     "type_T": true,
+     "name_in_code": "ssprk33",
+     "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+     "lines": [
+      65,
+      67
+     ],
+     "remarks": "Shu-Osher form passed as constructor arguments SSPRK(name, a, b, c): a is a nested list wrapped in np.array (row i = stage i, 0-based, multiplying u[0..i]), b list multiplies dt*f(u[i]), c list of stage-time fractions (see solveStep lines 39-43). a on line 65, b on 66, c on 67."
+    }
+   ]
+  },
+  {
+   "id": "T0031",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Plot script; list of integrator names only.",
+   "artifacts": []
+  },
+  {
+   "id": "T0032",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Plot script; list of integrator names, timestep list and plot styles only.",
+   "artifacts": []
+  }
+ ],
+ "counts": {
+  "regions": 32,
+  "with_artifacts": 5,
+  "passover_by_reason": {
+   "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 11,
+   "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 16
+  },
+  "artifacts": 9,
+  "artifacts_type_T": 9,
+  "explicit_rk_other_layouts": 0
+ }
+}

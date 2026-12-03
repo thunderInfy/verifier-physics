@@ -1,0 +1,200 @@
+{
+  "team": "founders",
+  "worker": "w0507",
+  "staged_at": "2026-12-03T07:30:35Z",
+  "repo_main": "0f493b8104aaa8dd5782dcb772c74f73b31335fc",
+  "files": [
+    {
+      "from": "local:src",
+      "path": "/work/src/benchmarks/run_benchmarks.py",
+      "sha256": "36ee998b741e9bf6a307d37df1a495ccff904b31084dfa52156dfb4a064bbd7f"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/cdac_script/test_DE_gpu.py",
+      "sha256": "cf97141d77cb18c8d72f23ad157982347ae4a074adebb294c8dfef73ee2d1761"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/anuga/structures/inlet_operator.py",
+      "sha256": "0fb5c8fcf6d1f9fed433dd65140ea94558435a4a816d841dbd7121515e33ae10"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/anuga/structures/tests/test_inlet_operator.py",
+      "sha256": "477de53ba0e65e306dccfe5ab10835105f8aba62f91b1042b77bee133b9b5292"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/anuga/shallow_water/sw_domain_gpu_omp.py",
+      "sha256": "91c526663e2b1132661ec49799eb7ddda48fa810001178ef314b901ed2cada2d"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/anuga/shallow_water/shallow_water_domain.py",
+      "sha256": "a80705a7799727cd2405136ecc4ffe74e788f36e8d386ef15f83ce33acf5fb33"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/anuga/shallow_water/sw_domain_gpu_ext.pyx",
+      "sha256": "93a6b8cc7cb7c6ee442479966fbbda8d79543a5d1af5a157d1c7d36532d0fa30"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/anuga/shallow_water/tests/test_operator_timing.py",
+      "sha256": "dce90c005fe6b2244360b5e63abd38841908dbeec98b1b97541979215c2f61be"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/anuga/shallow_water/tests/test_flow_algorithms.py",
+      "sha256": "c752b08f801e325fb7a7853c56158d5089699ca749235cb22cf57c3f95ff3c05"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/anuga/shallow_water/tests/test_ader2.py",
+      "sha256": "c3896fef690ebaa047bdcb9f3b4df0925414de555335f6e5271259b8f0d4a9fb"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/anuga/shallow_water/tests/test_sediment_morfac.py",
+      "sha256": "9a79973b02fc8d3ffbdba97bce6cb7a5fa6ece55a8889aba3dad1669693a1d94"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/anuga/shallow_water/tests/test_sediment_bedload.py",
+      "sha256": "3ef7217e57e504cbb6656c661d8c2cb4d61d1ee660c2bac11db3eb49a8c8e687"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/anuga/shallow_water/tests/test_domain_c_struct.py",
+      "sha256": "2f32a072863b25c3bc5982b672fa18902aa2ba9708efb7ebe718a1572e5760b6"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/anuga/shallow_water/tests/test_DE_gpu_omp.py",
+      "sha256": "8e292a7d4f7f2a789f0d1b32c989decaccd45e8fc668bb99156ea56b0254c917"
+    },
+    {
+      "from": "local:grep_rule.json",
+      "path": "/work/grep_rule.json",
+      "sha256": "076b8365b0dbf0c1ca7e9eda14e96fe5807e48b85a9f0450afca418fbc825836"
+    },
+    {
+      "from": "local:regions.json",
+      "path": "/work/regions.json",
+      "sha256": "e8ea86940bd742812116678fa06d49c05cab0d60f754a3592f6df1760655b357"
+    }
+  ],
+  "output": "collected.json",
+  "save_as": "benchmark/artifact_harvest/collected/GeoscienceAustralia__anuga_core__c2of2.json",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "session_id": "04405e1a-9b62-42e3-98e6-5d0bc6f53750",
+  "started": "2026-12-03T07:30:39Z",
+  "allowed_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "Bash(python3:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(sort:*)",
+    "Bash(diff:*)",
+    "Bash(mkdir:*)",
+    "Bash(sha256sum:*)"
+  ],
+  "denied_tools": [
+    "WebSearch",
+    "WebFetch",
+    "Agent",
+    "Skill",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(pip:*)",
+    "Bash(pip3:*)",
+    "Bash(git:*)",
+    "Bash(ssh:*)",
+    "Bash(nc:*)"
+  ],
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "~/.local/share/claude/versions/2.1.332",
+    "/opt/claude",
+    "--bind",
+    "<clean-room>/w0507/cfg",
+    "/cfg",
+    "--bind",
+    "<clean-room>/w0507/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "/opt/claude",
+    "<claude args: see session log>"
+  ],
+  "env_names": [
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CONFIG_DIR",
+    "HOME",
+    "LANG",
+    "PATH"
+  ],
+  "brief_sha256": "09cc6842376f6c03cb7ace26f22555dc4e59a1e92cb145aa2233b321adfbec57",
+  "prompt_sha256": "46386e7e175daf6b04dfa594ad5f7017e7732cb596955a7d0beeb0f0e3b57fa3",
+  "ended": "2026-12-03T07:31:57Z",
+  "session_ok": true,
+  "tool_calls": 13,
+  "tool_calls_naming_outside_paths": 1,
+  "session_log": "w0507.jsonl",
+  "output_sha256": "12e3ce764bf38392c518eee7de5ac4d4c58f1c36cbdcff2bc46b0a51df089922"
+}

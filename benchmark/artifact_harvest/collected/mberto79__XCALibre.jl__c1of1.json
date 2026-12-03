@@ -1,0 +1,179 @@
+{
+ "repository": "mberto79/XCALibre.jl",
+ "commit": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45",
+ "regions": [
+  {
+   "id": "T0001",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "scheme names (RK2(), RK3(), ...) used in calls, labels, docstrings or comments only",
+   "artifacts": []
+  },
+  {
+   "id": "T0002",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "scheme names (RK2(), RK3(), ...) used in calls, labels, docstrings or comments only",
+   "artifacts": []
+  },
+  {
+   "id": "T0003",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "scheme names (RK2(), RK3(), ...) used in calls, labels, docstrings or comments only",
+   "artifacts": []
+  },
+  {
+   "id": "T0004",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "scheme names (RK2(), RK3(), ...) used in calls, labels, docstrings or comments only",
+   "artifacts": []
+  },
+  {
+   "id": "T0005",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "scheme names (RK2(), RK3(), ...) used in calls, labels, docstrings or comments only",
+   "artifacts": []
+  },
+  {
+   "id": "T0006",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "export line and type names only; RK2 docstring (lines 43-48) is a comment, no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0007",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "three per-scheme alpha tuples of the RKJST multistage schemes (other explicit RK layout)",
+   "artifacts": [
+    {
+     "artifact_id": "T0007.1",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "name_in_code": "_rk_alpha",
+     "file": "src/Solvers/Solvers_4_Godunov.jl",
+     "lines": [
+      63,
+      63
+     ],
+     "remarks": "Jameson-style multistage stage-coefficient tuple returned by a one-line method _rk_alpha(::RKJST{3}); single alpha vector, one entry per stage, used 1-based as alphas[k]; no Butcher A/b; scheme form described in docstring lines 52-55."
+    },
+    {
+     "artifact_id": "T0007.2",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "name_in_code": "_rk_alpha",
+     "file": "src/Solvers/Solvers_4_Godunov.jl",
+     "lines": [
+      64,
+      64
+     ],
+     "remarks": "Jameson-style multistage stage-coefficient tuple returned by a one-line method _rk_alpha(::RKJST{4}); single alpha vector, one entry per stage, used 1-based as alphas[k]; no Butcher A/b; scheme form described in docstring lines 52-55."
+    },
+    {
+     "artifact_id": "T0007.3",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "name_in_code": "_rk_alpha",
+     "file": "src/Solvers/Solvers_4_Godunov.jl",
+     "lines": [
+      65,
+      65
+     ],
+     "remarks": "Jameson-style multistage stage-coefficient tuple returned by a one-line method _rk_alpha(::RKJST{5}); single alpha vector, one entry per stage, used 1-based as alphas[k]; no Butcher A/b; scheme form described in docstring lines 52-55."
+    }
+   ]
+  },
+  {
+   "id": "T0008",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "scheme names (RK2(), RK3(), ...) used in calls, labels, docstrings or comments only",
+   "artifacts": []
+  },
+  {
+   "id": "T0009",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "scheme names (RK2(), RK3(), ...) used in calls, labels, docstrings or comments only",
+   "artifacts": []
+  },
+  {
+   "id": "T0010",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "step! methods for RKJST and RK2 call _rk_alpha(scheme) (defined lines 63-65, recorded in T0007) and give formulas only in docstring/comments; no literal coefficient data in region",
+   "artifacts": []
+  },
+  {
+   "id": "T0011",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comments/calls mentioning RK2 in the main solver loop",
+   "artifacts": []
+  },
+  {
+   "id": "T0012",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "scheme names (RK2(), RK3(), ...) used in calls, labels, docstrings or comments only",
+   "artifacts": []
+  },
+  {
+   "id": "T0013",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "scheme names (RK2(), RK3(), ...) used in calls, labels, docstrings or comments only",
+   "artifacts": []
+  },
+  {
+   "id": "T0014",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "scheme names (RK2(), RK3(), ...) used in calls, labels, docstrings or comments only",
+   "artifacts": []
+  },
+  {
+   "id": "T0015",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "scheme names (RK2(), RK3(), ...) used in calls, labels, docstrings or comments only",
+   "artifacts": []
+  },
+  {
+   "id": "T0016",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "scheme names (RK2(), RK3(), ...) used in calls, labels, docstrings or comments only",
+   "artifacts": []
+  },
+  {
+   "id": "T0017",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "scheme names (RK2(), RK3(), ...) used in calls, labels, docstrings or comments only",
+   "artifacts": []
+  },
+  {
+   "id": "T0018",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "scheme names (RK2(), RK3(), ...) used in calls, labels, docstrings or comments only",
+   "artifacts": []
+  }
+ ],
+ "counts": {
+  "regions": 18,
+  "with_artifacts": 1,
+  "passover_by_reason": {
+   "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 17
+  },
+  "artifacts": 3,
+  "artifacts_type_T": 0,
+  "explicit_rk_other_layouts": 3
+ }
+}

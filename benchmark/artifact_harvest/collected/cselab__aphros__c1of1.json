@@ -1,0 +1,13 @@
+{
+  "repository": "cselab/aphros",
+  "commit": "d8d3976e2f48805097cab223bdb022eafa8c6534",
+  "regions": [
+    {"id": "T0001", "outcome": "passover", "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+     "note": "Hit is the function name 'RunGeneric' (case-insensitive match of 'runge'); region holds mesh dumping and setup code, no RK coefficient data.", "artifacts": []},
+    {"id": "T0002", "outcome": "passover", "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+     "note": "Hits are calls to 'RunGeneric<2>'/'RunGeneric<3>' in main(); region holds argument parsing and a config string, no RK coefficient data.", "artifacts": []}
+  ],
+  "counts": {"regions": 2, "with_artifacts": 0,
+    "passover_by_reason": {"no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 2},
+    "artifacts": 0, "artifacts_type_T": 0, "explicit_rk_other_layouts": 0}
+}

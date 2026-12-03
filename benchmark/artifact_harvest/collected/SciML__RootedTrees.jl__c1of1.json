@@ -1,0 +1,315 @@
+{
+ "repository": "SciML/RootedTrees.jl",
+ "commit": "0242c75c60cfa055015d81006060893b8a78bde9",
+ "regions": [
+  {
+   "id": "T0001",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0001.1",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "A_rk4",
+     "file": "benchmark/benchmarks.jl",
+     "lines": [
+      6,
+      12
+     ],
+     "remarks": "A_rk4 is a 4x4 Julia matrix literal, one row per line (lines 7-10), Rational entries; b_rk4 vector on line 12; c not given (default row sums); passed to RungeKuttaMethod as rk4."
+    }
+   ]
+  },
+  {
+   "id": "T0002",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, comments or function names (e.g. butcher_product, Runge-Kutta in text); no coefficient literals in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0003",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, comments or function names (e.g. butcher_product, Runge-Kutta in text); no coefficient literals in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0004",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, comments or function names (e.g. butcher_product, Runge-Kutta in text); no coefficient literals in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0005",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, comments or function names (e.g. butcher_product, Runge-Kutta in text); no coefficient literals in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0006",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, comments or function names (e.g. butcher_product, Runge-Kutta in text); no coefficient literals in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0007",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, comments or function names (e.g. butcher_product, Runge-Kutta in text); no coefficient literals in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0008",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, comments or function names (e.g. butcher_product, Runge-Kutta in text); no coefficient literals in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0009",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0009.1",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "A",
+     "file": "src/RootedTrees.jl",
+     "lines": [
+      2105,
+      2106
+     ],
+     "remarks": "Inside @compile_workload block: A 2x2 matrix literal on line 2105, b vector on line 2106; no c. Same A, b reused in AdditiveRungeKuttaMethod([A, A], [b, b]) at line 2116 (no new literals)."
+    }
+   ]
+  },
+  {
+   "id": "T0010",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, comments or function names (e.g. butcher_product, Runge-Kutta in text); no coefficient literals in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0011",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, comments or function names (e.g. butcher_product, Runge-Kutta in text); no coefficient literals in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0012",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, comments or function names (e.g. butcher_product, Runge-Kutta in text); no coefficient literals in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0013",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Region also holds commented-out AdditiveRungeKuttaMethod data (implicit components) and RosenbrockMethod data; not recorded.",
+   "artifacts": [
+    {
+     "artifact_id": "T0013.1",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "A",
+     "file": "src/precompile.jl",
+     "lines": [
+      22,
+      23
+     ],
+     "remarks": "Inside a commented-out code block (lines start with '#'): A 4x4 matrix literal on line 22 (rows separated by ';'), b vector on line 23; no c."
+    },
+    {
+     "artifact_id": "T0013.2",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "A",
+     "file": "src/precompile.jl",
+     "lines": [
+      70,
+      71
+     ],
+     "remarks": "Inside a commented-out code block (second copy of the snoop script): A 4x4 matrix literal on line 70 (rows separated by ';'), b vector on line 71; no c."
+    }
+   ]
+  },
+  {
+   "id": "T0014",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "Region holds only commented-out RosenbrockMethod data (gamma, A, b at lines 90-98); commented explicit RK copy at lines 70-71 is outside this region (recorded as T0013.2).",
+   "artifacts": []
+  },
+  {
+   "id": "T0015",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Also a docstring AdditiveRungeKuttaMethod example (line 245) with an implicit component; not recorded.",
+   "artifacts": [
+    {
+     "artifact_id": "T0015.1",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": null,
+     "file": "src/time_integration_methods.jl",
+     "lines": [
+      26,
+      26
+     ],
+     "remarks": "Docstring jldoctest example: RungeKuttaMethod([0.0 0.0; 1.0 0.0], [0.5, 0.5]) inline on line 26, A 2x2 matrix literal then b vector; no c given."
+    }
+   ]
+  },
+  {
+   "id": "T0016",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, comments or function names (e.g. butcher_product, Runge-Kutta in text); no coefficient literals in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0017",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, comments or function names (e.g. butcher_product, Runge-Kutta in text); no coefficient literals in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0018",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, comments or function names (e.g. butcher_product, Runge-Kutta in text); no coefficient literals in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0019",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Also in region, not recorded as T: im_euler (line 58, implicit), Stoermer-Verlet As/bs (84-91, diagonal entries present), Lobatto IIIA-IIIB As/bs (113-120), A_implicit/b_implicit of Griep3 (147-148) and ARK3(2)4L[2]SA (185-196); Rosenbrock data from line 233 on.",
+   "artifacts": [
+    {
+     "artifact_id": "T0019.1",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "A",
+     "file": "test/order_conditions_tests.jl",
+     "lines": [
+      7,
+      8
+     ],
+     "remarks": "A 3x3 matrix literal on line 7 (rows separated by ';'), b vector on line 8; no c."
+    },
+    {
+     "artifact_id": "T0019.2",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "A",
+     "file": "test/order_conditions_tests.jl",
+     "lines": [
+      26,
+      27
+     ],
+     "remarks": "@SArray version: A 3x3 static matrix literal on line 26, b static vector on line 27; no c."
+    },
+    {
+     "artifact_id": "T0019.3",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "ex_euler",
+     "file": "test/order_conditions_tests.jl",
+     "lines": [
+      57,
+      57
+     ],
+     "remarks": "One-stage method inline: RungeKuttaMethod(@SMatrix([0 // 1]), @SVector [1]); explicit component of an AdditiveRungeKuttaMethod with im_euler (line 58, implicit, not recorded)."
+    },
+    {
+     "artifact_id": "T0019.4",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "A_explicit",
+     "file": "test/order_conditions_tests.jl",
+     "lines": [
+      143,
+      144
+     ],
+     "remarks": "A_explicit 3x3 @SArray on line 143, b_explicit on line 144; standalone RungeKuttaMethod rk_explicit, explicit component of an additive pair whose other component (A_implicit, lines 147-148) is implicit and not recorded."
+    },
+    {
+     "artifact_id": "T0019.5",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "A_explicit",
+     "file": "test/order_conditions_tests.jl",
+     "lines": [
+      172,
+      183
+     ],
+     "remarks": "A_explicit 4x4 @SArray, one row per line (173-176), entries as integer fractions; b_explicit vector lines 179-182; standalone RungeKuttaMethod rk_explicit, explicit component of an additive pair whose implicit component (A_implicit/b_implicit, lines 185-196) is not recorded."
+    },
+    {
+     "artifact_id": "T0019.6",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "A",
+     "file": "test/order_conditions_tests.jl",
+     "lines": [
+      218,
+      219
+     ],
+     "remarks": "A 3x3 @SArray on line 218, b on line 219; no c; reused three times in AdditiveRungeKuttaMethod([rk, rk, rk])."
+    }
+   ]
+  },
+  {
+   "id": "T0020",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "Region holds RosenbrockMethod coefficient data (gamma, A, b at lines 233-241 and 262-274); the earlier test literals (218-219) lie outside the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0021",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, comments or function names (e.g. butcher_product, Runge-Kutta in text); no coefficient literals in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0022",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, comments or function names (e.g. butcher_product, Runge-Kutta in text); no coefficient literals in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0023",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, comments or function names (e.g. butcher_product, Runge-Kutta in text); no coefficient literals in region.",
+   "artifacts": []
+  }
+ ],
+ "counts": {
+  "regions": 23,
+  "with_artifacts": 5,
+  "passover_by_reason": {
+   "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 16,
+   "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 2
+  },
+  "artifacts": 11,
+  "artifacts_type_T": 11,
+  "explicit_rk_other_layouts": 0
+ }
+}

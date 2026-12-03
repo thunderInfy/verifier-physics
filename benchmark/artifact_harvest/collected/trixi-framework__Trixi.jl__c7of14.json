@@ -1,0 +1,541 @@
+{
+ "repository": "trixi-framework/Trixi.jl",
+ "commit": "bf8b8f74d37311527e0cd5a83a212543689bb077",
+ "regions": [
+  {
+   "id": "T0453",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0454",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0455",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0456",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0457",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0458",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0459",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0460",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0461",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0462",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0463",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0464",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0465",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0466",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0467",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0468",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0469",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0470",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0471",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0472",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0473",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0474",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0475",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0476",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0477",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0478",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0479",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0480",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0481",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0482",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0483",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0484",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0485",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0486",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0487",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0488",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0489",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0490",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0491",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0492",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0493",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0494",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0495",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0496",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0497",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0498",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0499",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0500",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0501",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0502",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0503",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0504",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0505",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0506",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0507",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0508",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0509",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0510",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0511",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0512",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0513",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0514",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0515",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0516",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0517",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0518",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0519",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0520",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0521",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0522",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0523",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0524",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0525",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0526",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  },
+  {
+   "id": "T0527",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Trixi example elixir: only the import of OrdinaryDiffEqLowStorageRK, a call to the library integrator CarpenterKennedy2N54, or comments; no coefficient literals in this file.",
+   "artifacts": []
+  }
+ ],
+ "counts": {
+  "regions": 75,
+  "with_artifacts": 0,
+  "passover_by_reason": {
+   "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 75
+  },
+  "artifacts": 0,
+  "artifacts_type_T": 0,
+  "explicit_rk_other_layouts": 0
+ }
+}
