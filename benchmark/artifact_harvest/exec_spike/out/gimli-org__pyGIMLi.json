@@ -1,0 +1,278 @@
+{"note": "EXPLORATORY: execution-extraction spike output, not a round-2 result",
+ "repository": "gimli-org/pyGIMLi",
+ "commit": "70fbea8fa9422657524123203b232416d6af2627",
+ "adapter": "benchmark/artifact_harvest/exec_spike/adapters/gimli-org__pyGIMLi.py",
+ "adapter_sha256": "27c20e82338787bd89f2ab267ea1eabea0622142ed793b3b705ae934413ed1a8",
+ "python": "3.12.3",
+ "artifacts": [
+  {
+   "artifact_id": "T0002.1",
+   "executable": true,
+   "method": "tagging",
+   "calls": [
+    "pygimli/solver/solver.py:2709 RungeKutta",
+    "pygimli/solver/solver.py:2727 __init__",
+    "pygimli/solver/solver.py:2763 step",
+    "pygimli/solver/solver.py:2768-2772 order == 1"
+   ],
+   "replaced": "solver.explicitRHS (the RHS) on a bare solver object; attributes order, time, dt, tMax, u set on the instance",
+   "reading": {
+    "stages": 1,
+    "shu_osher": {
+     "alpha[1][0]": {
+      "value": "1/1",
+      "float": false
+     },
+     "beta[1][0]": {
+      "value": "1/1",
+      "float": false
+     },
+     "c[1]": {
+      "value": "0/1",
+      "float": false
+     }
+    },
+    "butcher": {
+     "b[1]": {
+      "value": "1/1",
+      "float": false
+     },
+     "c[1]": {
+      "value": "0/1",
+      "float": false
+     }
+    }
+   }
+  },
+  {
+   "artifact_id": "T0002.2",
+   "executable": true,
+   "method": "tagging",
+   "calls": [
+    "pygimli/solver/solver.py:2709 RungeKutta",
+    "pygimli/solver/solver.py:2727 __init__",
+    "pygimli/solver/solver.py:2763 step",
+    "pygimli/solver/solver.py:2774-2783 order == 3"
+   ],
+   "replaced": "solver.explicitRHS (the RHS) on a bare solver object; attributes order, time, dt, tMax, u set on the instance",
+   "reading": {
+    "stages": 3,
+    "shu_osher": {
+     "alpha[1][0]": {
+      "value": "1/1",
+      "float": false
+     },
+     "alpha[2][0]": {
+      "value": "3/4",
+      "float": false
+     },
+     "alpha[2][1]": {
+      "value": "1/4",
+      "float": false
+     },
+     "alpha[3][0]": {
+      "value": "1/3",
+      "float": false
+     },
+     "alpha[3][2]": {
+      "value": "2/3",
+      "float": false
+     },
+     "beta[1][0]": {
+      "value": "1/1",
+      "float": false
+     },
+     "beta[2][1]": {
+      "value": "1/4",
+      "float": false
+     },
+     "beta[3][2]": {
+      "value": "2/3",
+      "float": false
+     },
+     "c[1]": {
+      "value": "0/1",
+      "float": false
+     },
+     "c[2]": {
+      "value": "0/1",
+      "float": false
+     },
+     "c[3]": {
+      "value": "0/1",
+      "float": false
+     }
+    },
+    "butcher": {
+     "A[2][1]": {
+      "value": "1/1",
+      "float": false
+     },
+     "A[3][1]": {
+      "value": "1/4",
+      "float": false
+     },
+     "A[3][2]": {
+      "value": "1/4",
+      "float": false
+     },
+     "b[1]": {
+      "value": "1/6",
+      "float": false
+     },
+     "b[2]": {
+      "value": "1/6",
+      "float": false
+     },
+     "b[3]": {
+      "value": "2/3",
+      "float": false
+     },
+     "c[1]": {
+      "value": "0/1",
+      "float": false
+     },
+     "c[2]": {
+      "value": "0/1",
+      "float": false
+     },
+     "c[3]": {
+      "value": "0/1",
+      "float": false
+     }
+    }
+   }
+  },
+  {
+   "artifact_id": "T0002.3",
+   "executable": true,
+   "method": "tagging",
+   "calls": [
+    "pygimli/solver/solver.py:2709 RungeKutta",
+    "pygimli/solver/solver.py:2727 __init__",
+    "pygimli/solver/solver.py:2763 step",
+    "pygimli/solver/solver.py:2785-2795 order == 4"
+   ],
+   "replaced": "solver.explicitRHS (the RHS) on a bare solver object; attributes order, time, dt, tMax, u set on the instance",
+   "reading": {
+    "stages": 4,
+    "shu_osher": {
+     "alpha[1][0]": {
+      "value": "1/1",
+      "float": false
+     },
+     "alpha[2][0]": {
+      "value": "1/1",
+      "float": false
+     },
+     "alpha[3][0]": {
+      "value": "1/1",
+      "float": false
+     },
+     "alpha[4][0]": {
+      "value": "1/1",
+      "float": false
+     },
+     "beta[1][0]": {
+      "value": "1/2",
+      "float": false
+     },
+     "beta[2][1]": {
+      "value": "1/2",
+      "float": false
+     },
+     "beta[3][2]": {
+      "value": "1/1",
+      "float": false
+     },
+     "beta[4][0]": {
+      "value": "6004799503160661/36028797018963968",
+      "float": true,
+      "repr": "0.16666666666666666"
+     },
+     "beta[4][1]": {
+      "value": "6004799503160661/18014398509481984",
+      "float": true,
+      "repr": "0.3333333333333333"
+     },
+     "beta[4][2]": {
+      "value": "6004799503160661/18014398509481984",
+      "float": true,
+      "repr": "0.3333333333333333"
+     },
+     "beta[4][3]": {
+      "value": "6004799503160661/36028797018963968",
+      "float": true,
+      "repr": "0.16666666666666666"
+     },
+     "c[1]": {
+      "value": "0/1",
+      "float": false
+     },
+     "c[2]": {
+      "value": "1/2",
+      "float": false
+     },
+     "c[3]": {
+      "value": "1/2",
+      "float": false
+     },
+     "c[4]": {
+      "value": "1/1",
+      "float": false
+     }
+    },
+    "butcher": {
+     "A[2][1]": {
+      "value": "1/2",
+      "float": false
+     },
+     "A[3][2]": {
+      "value": "1/2",
+      "float": false
+     },
+     "A[4][3]": {
+      "value": "1/1",
+      "float": false
+     },
+     "b[1]": {
+      "value": "6004799503160661/36028797018963968",
+      "float": true,
+      "repr": "0.16666666666666666"
+     },
+     "b[2]": {
+      "value": "6004799503160661/18014398509481984",
+      "float": true,
+      "repr": "0.3333333333333333"
+     },
+     "b[3]": {
+      "value": "6004799503160661/18014398509481984",
+      "float": true,
+      "repr": "0.3333333333333333"
+     },
+     "b[4]": {
+      "value": "6004799503160661/36028797018963968",
+      "float": true,
+      "repr": "0.16666666666666666"
+     },
+     "c[1]": {
+      "value": "0/1",
+      "float": false
+     },
+     "c[2]": {
+      "value": "1/2",
+      "float": false
+     },
+     "c[3]": {
+      "value": "1/2",
+      "float": false
+     },
+     "c[4]": {
+      "value": "1/1",
+      "float": false
+     }
+    }
+   }
+  }
+ ]
+}

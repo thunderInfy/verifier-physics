@@ -1,0 +1,387 @@
+{"note": "EXPLORATORY: execution-extraction spike output, not a round-2 result",
+ "repository": "idaholab/moose",
+ "commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+ "adapter": "benchmark/artifact_harvest/exec_spike/adapters/idaholab__moose.py",
+ "adapter_sha256": "fa10f8f38c026d5b2cce8e02205b97bc9a7cf8eb7ac799db99e9d47a82189846",
+ "python": "3.12.3",
+ "artifacts": [
+  {
+   "artifact_id": "T0030.1",
+   "executable": true,
+   "method": "tagging",
+   "calls": [
+    "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:17 SSPRK",
+    "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:18-23 __init__",
+    "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:61 ssprk11",
+    "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35-45 solveStep"
+   ],
+   "replaced": "f, the right-hand side argument of solveStep",
+   "reading": {
+    "stages": 1,
+    "shu_osher": {
+     "alpha[1][0]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "beta[1][0]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "c[1]": {
+      "value": "0/1",
+      "float": true,
+      "repr": "0.0"
+     }
+    },
+    "butcher": {
+     "b[1]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "c[1]": {
+      "value": "0/1",
+      "float": true,
+      "repr": "0.0"
+     }
+    },
+    "table_as_stored": {
+     "a[0][0]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "b[0]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "c[0]": {
+      "value": "0/1",
+      "float": true,
+      "repr": "0.0"
+     }
+    }
+   }
+  },
+  {
+   "artifact_id": "T0030.2",
+   "executable": true,
+   "method": "tagging",
+   "calls": [
+    "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:17 SSPRK",
+    "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:18-23 __init__",
+    "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:62 ssprk22",
+    "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35-45 solveStep"
+   ],
+   "replaced": "f, the right-hand side argument of solveStep",
+   "reading": {
+    "stages": 2,
+    "shu_osher": {
+     "alpha[1][0]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "alpha[2][0]": {
+      "value": "1/2",
+      "float": true,
+      "repr": "0.5"
+     },
+     "alpha[2][1]": {
+      "value": "1/2",
+      "float": true,
+      "repr": "0.5"
+     },
+     "beta[1][0]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "beta[2][1]": {
+      "value": "1/2",
+      "float": true,
+      "repr": "0.5"
+     },
+     "c[1]": {
+      "value": "0/1",
+      "float": true,
+      "repr": "0.0"
+     },
+     "c[2]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     }
+    },
+    "butcher": {
+     "A[2][1]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "b[1]": {
+      "value": "1/2",
+      "float": true,
+      "repr": "0.5"
+     },
+     "b[2]": {
+      "value": "1/2",
+      "float": true,
+      "repr": "0.5"
+     },
+     "c[1]": {
+      "value": "0/1",
+      "float": true,
+      "repr": "0.0"
+     },
+     "c[2]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     }
+    },
+    "table_as_stored": {
+     "a[0][0]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "a[0][1]": {
+      "value": "0/1",
+      "float": true,
+      "repr": "0.0"
+     },
+     "a[1][0]": {
+      "value": "1/2",
+      "float": true,
+      "repr": "0.5"
+     },
+     "a[1][1]": {
+      "value": "1/2",
+      "float": true,
+      "repr": "0.5"
+     },
+     "b[0]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "b[1]": {
+      "value": "1/2",
+      "float": true,
+      "repr": "0.5"
+     },
+     "c[0]": {
+      "value": "0/1",
+      "float": true,
+      "repr": "0.0"
+     },
+     "c[1]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     }
+    }
+   }
+  },
+  {
+   "artifact_id": "T0030.3",
+   "executable": true,
+   "method": "tagging",
+   "calls": [
+    "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:17 SSPRK",
+    "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:18-23 __init__",
+    "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:63-68 ssprk33",
+    "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35-45 solveStep"
+   ],
+   "replaced": "f, the right-hand side argument of solveStep",
+   "reading": {
+    "stages": 3,
+    "shu_osher": {
+     "alpha[1][0]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "alpha[2][0]": {
+      "value": "3/4",
+      "float": true,
+      "repr": "0.75"
+     },
+     "alpha[2][1]": {
+      "value": "1/4",
+      "float": true,
+      "repr": "0.25"
+     },
+     "alpha[3][0]": {
+      "value": "6004799503160661/18014398509481984",
+      "float": true,
+      "repr": "0.3333333333333333"
+     },
+     "alpha[3][2]": {
+      "value": "6004799503160661/9007199254740992",
+      "float": true,
+      "repr": "0.6666666666666666"
+     },
+     "beta[1][0]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "beta[2][1]": {
+      "value": "1/4",
+      "float": true,
+      "repr": "0.25"
+     },
+     "beta[3][2]": {
+      "value": "6004799503160661/9007199254740992",
+      "float": true,
+      "repr": "0.6666666666666666"
+     },
+     "c[1]": {
+      "value": "0/1",
+      "float": true,
+      "repr": "0.0"
+     },
+     "c[2]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "c[3]": {
+      "value": "1/2",
+      "float": true,
+      "repr": "0.5"
+     }
+    },
+    "butcher": {
+     "A[2][1]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "A[3][1]": {
+      "value": "1/4",
+      "float": true,
+      "repr": "0.25"
+     },
+     "A[3][2]": {
+      "value": "1/4",
+      "float": true,
+      "repr": "0.25"
+     },
+     "b[1]": {
+      "value": "6004799503160661/36028797018963968",
+      "float": true,
+      "repr": "0.16666666666666666"
+     },
+     "b[2]": {
+      "value": "6004799503160661/36028797018963968",
+      "float": true,
+      "repr": "0.16666666666666666"
+     },
+     "b[3]": {
+      "value": "6004799503160661/9007199254740992",
+      "float": true,
+      "repr": "0.6666666666666666"
+     },
+     "c[1]": {
+      "value": "0/1",
+      "float": true,
+      "repr": "0.0"
+     },
+     "c[2]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "c[3]": {
+      "value": "1/2",
+      "float": true,
+      "repr": "0.5"
+     }
+    },
+    "table_as_stored": {
+     "a[0][0]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "a[0][1]": {
+      "value": "0/1",
+      "float": true,
+      "repr": "0.0"
+     },
+     "a[0][2]": {
+      "value": "0/1",
+      "float": true,
+      "repr": "0.0"
+     },
+     "a[1][0]": {
+      "value": "3/4",
+      "float": true,
+      "repr": "0.75"
+     },
+     "a[1][1]": {
+      "value": "1/4",
+      "float": true,
+      "repr": "0.25"
+     },
+     "a[1][2]": {
+      "value": "0/1",
+      "float": true,
+      "repr": "0.0"
+     },
+     "a[2][0]": {
+      "value": "6004799503160661/18014398509481984",
+      "float": true,
+      "repr": "0.3333333333333333"
+     },
+     "a[2][1]": {
+      "value": "0/1",
+      "float": true,
+      "repr": "0.0"
+     },
+     "a[2][2]": {
+      "value": "6004799503160661/9007199254740992",
+      "float": true,
+      "repr": "0.6666666666666666"
+     },
+     "b[0]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "b[1]": {
+      "value": "1/4",
+      "float": true,
+      "repr": "0.25"
+     },
+     "b[2]": {
+      "value": "6004799503160661/9007199254740992",
+      "float": true,
+      "repr": "0.6666666666666666"
+     },
+     "c[0]": {
+      "value": "0/1",
+      "float": true,
+      "repr": "0.0"
+     },
+     "c[1]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "c[2]": {
+      "value": "1/2",
+      "float": true,
+      "repr": "0.5"
+     }
+    }
+   }
+  }
+ ]
+}

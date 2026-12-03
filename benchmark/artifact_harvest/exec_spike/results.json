@@ -1,0 +1,6193 @@
+{"note": "EXPLORATORY: execution-extraction spike (not a round-2 result); per type-T artifact of the landed adjudicated records: executable or not, method, exact readings (\"p/q\"), rule-3 agreement. Rules: RULES.md",
+ "population": 74,
+ "artifacts": [
+  {
+   "repository": "CliMA/ClimaTimeSteppers.jl",
+   "artifact_id": "T0007.1",
+   "commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1",
+   "file": "src/solvers/explicit_tableaus.jl",
+   "lines": [
+    93,
+    95
+   ],
+   "language": "Julia",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 invented off-schema field",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Julia repository outside the brief list",
+   "reason": "the brief orders RootedTrees.jl, ClimaTimeSteppers.jl, XCALibre.jl only"
+  },
+  {
+   "repository": "CliMA/ClimaTimeSteppers.jl",
+   "artifact_id": "T0007.2",
+   "commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1",
+   "file": "src/solvers/explicit_tableaus.jl",
+   "lines": [
+    107,
+    111
+   ],
+   "language": "Julia",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 invented off-schema field",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Julia repository outside the brief list",
+   "reason": "the brief orders RootedTrees.jl, ClimaTimeSteppers.jl, XCALibre.jl only"
+  },
+  {
+   "repository": "CliMA/ClimaTimeSteppers.jl",
+   "artifact_id": "T0007.3",
+   "commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1",
+   "file": "src/solvers/explicit_tableaus.jl",
+   "lines": [
+    125,
+    130
+   ],
+   "language": "Julia",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 invented off-schema field",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Julia repository outside the brief list",
+   "reason": "the brief orders RootedTrees.jl, ClimaTimeSteppers.jl, XCALibre.jl only"
+  },
+  {
+   "repository": "GeoscienceAustralia/anuga_core",
+   "artifact_id": "T0037.1",
+   "commit": "2eb1c9b8731cb3a9999128c81de49762d22be3e0",
+   "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+   "lines": [
+    686,
+    817
+   ],
+   "language": "C/C++",
+   "form": "shu_osher",
+   "step_code": true,
+   "inactive": false,
+   "round1_row": "coverage_refusal",
+   "round1_cause": "G11 other",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "GeoscienceAustralia/anuga_core",
+   "artifact_id": "T0037.2",
+   "commit": "2eb1c9b8731cb3a9999128c81de49762d22be3e0",
+   "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+   "lines": [
+    835,
+    839
+   ],
+   "language": "C/C++",
+   "form": "shu_osher",
+   "step_code": true,
+   "inactive": true,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 schema other",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "GeoscienceAustralia/anuga_core",
+   "artifact_id": "T0050.1",
+   "commit": "2eb1c9b8731cb3a9999128c81de49762d22be3e0",
+   "file": "anuga/shallow_water/shallow_water_domain.py",
+   "lines": [
+    7170,
+    7315
+   ],
+   "language": "Python",
+   "form": "shu_osher",
+   "step_code": true,
+   "inactive": false,
+   "round1_row": "coverage_refusal",
+   "round1_cause": "G11 RHS subscript",
+   "attempted": true,
+   "executable": false,
+   "method": null,
+   "calls": [
+    "anuga/shallow_water/shallow_water_domain.py:7130 _evolve_one_rk2_step_gpu",
+    "anuga/shallow_water/shallow_water_domain.py:7315"
+   ],
+   "replaced": null,
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/GeoscienceAustralia__anuga_core.py",
+   "adapter_sha256": "5aee53d9fe6dec74e9ced961358f640a40f22db07bec27938e06b67ec1f6a481",
+   "bucket": "compiled extension holds the stage arithmetic",
+   "reason": "the stage combination is saxpy_conserved_quantities_gpu(gpu_dom, 0.5, 0.5) (anuga/shallow_water/shallow_water_domain.py:7315), a compiled GPU/OpenMP-target kernel from sw_domain_gpu_ext (imported at anuga/shallow_water/shallow_water_domain.py:7142) acting on the device copy of float64 arrays",
+   "build": "anuga build at the commit failed: no C++ compiler on the VM (meson.build:9)",
+   "import_attempt": "import failed: ModuleNotFoundError: anuga/_version.py is missing, so this copy of the anuga source tree has not been built."
+  },
+  {
+   "repository": "GeoscienceAustralia/anuga_core",
+   "artifact_id": "T0054.1",
+   "commit": "2eb1c9b8731cb3a9999128c81de49762d22be3e0",
+   "file": "anuga/shallow_water/shallow_water_domain.py",
+   "lines": [
+    7733,
+    7791
+   ],
+   "language": "Python",
+   "form": "shu_osher",
+   "step_code": true,
+   "inactive": false,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 invented off-schema field",
+   "attempted": true,
+   "executable": false,
+   "method": null,
+   "calls": [
+    "anuga/shallow_water/shallow_water_domain.py:7639 _evolve_one_rk3_step_gpu",
+    "anuga/shallow_water/shallow_water_domain.py:7771",
+    "anuga/shallow_water/shallow_water_domain.py:7791"
+   ],
+   "replaced": null,
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/GeoscienceAustralia__anuga_core.py",
+   "adapter_sha256": "5aee53d9fe6dec74e9ced961358f640a40f22db07bec27938e06b67ec1f6a481",
+   "bucket": "compiled extension holds the stage arithmetic",
+   "reason": "stage combinations saxpy_conserved_quantities_gpu(gpu_dom, 0.25, 0.75) (anuga/shallow_water/shallow_water_domain.py:7771) and saxpy3_conserved_quantities_gpu(gpu_dom, 2.0, 1.0, 3.0) (anuga/shallow_water/shallow_water_domain.py:7791) are compiled sw_domain_gpu_ext kernels (imported at anuga/shallow_water/shallow_water_domain.py:7651-7652) on float64 device arrays",
+   "build": "anuga build at the commit failed: no C++ compiler on the VM (meson.build:9)",
+   "import_attempt": "import failed: ModuleNotFoundError: anuga/_version.py is missing, so this copy of the anuga source tree has not been built."
+  },
+  {
+   "repository": "GeoscienceAustralia/anuga_core",
+   "artifact_id": "T0055.1",
+   "commit": "2eb1c9b8731cb3a9999128c81de49762d22be3e0",
+   "file": "anuga/shallow_water/shallow_water_domain.py",
+   "lines": [
+    7904,
+    7905
+   ],
+   "language": "Python",
+   "form": "shu_osher",
+   "step_code": false,
+   "inactive": true,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 schema other",
+   "attempted": true,
+   "executable": false,
+   "method": null,
+   "calls": [
+    "anuga/shallow_water/shallow_water_domain.py:7903-7905"
+   ],
+   "replaced": null,
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/GeoscienceAustralia__anuga_core.py",
+   "adapter_sha256": "5aee53d9fe6dec74e9ced961358f640a40f22db07bec27938e06b67ec1f6a481",
+   "bucket": "not code",
+   "reason": "docstring of evolve_one_rk3_step (anuga/shallow_water/shallow_water_domain.py:7903-7905), prose formulas, not a doctest",
+   "build": "anuga build at the commit failed: no C++ compiler on the VM (meson.build:9)",
+   "import_attempt": "import failed: ModuleNotFoundError: anuga/_version.py is missing, so this copy of the anuga source tree has not been built."
+  },
+  {
+   "repository": "GeoscienceAustralia/anuga_core",
+   "artifact_id": "T0056.1",
+   "commit": "2eb1c9b8731cb3a9999128c81de49762d22be3e0",
+   "file": "anuga/shallow_water/shallow_water_domain.py",
+   "lines": [
+    7923,
+    8030
+   ],
+   "language": "Python",
+   "form": "shu_osher",
+   "step_code": true,
+   "inactive": false,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 invented off-schema field",
+   "attempted": true,
+   "executable": false,
+   "method": null,
+   "calls": [
+    "anuga/shallow_water/shallow_water_domain.py:7902 evolve_one_rk3_step",
+    "anuga/shallow_water/shallow_water_domain.py:7993",
+    "anuga/shallow_water/shallow_water_domain.py:8030",
+    "anuga/shallow_water/shallow_water_domain.py:8054-8070"
+   ],
+   "replaced": null,
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/GeoscienceAustralia__anuga_core.py",
+   "adapter_sha256": "5aee53d9fe6dec74e9ced961358f640a40f22db07bec27938e06b67ec1f6a481",
+   "bucket": "compiled extension holds the stage arithmetic",
+   "reason": "stage combinations self.saxpy_conserved_quantities(0.25, 0.75) (anuga/shallow_water/shallow_water_domain.py:7993) and (2.0, 1.0, 3.0) (anuga/shallow_water/shallow_water_domain.py:8030) run saxpy_conserved_quantities (anuga/shallow_water/shallow_water_domain.py:8054): compiled sw_domain_openmp_ext (8060) or GPU kernels (8063-8067), else quantity_openmp_ext.saxpy_centroid_values (anuga/abstract_2d_finite_volumes/quantity.py:2549-2552, 2566); the Euler update update_conserved_quantities (anuga/shallow_water/shallow_water_domain.py:6204) is compiled too (6222-6224) and raises in any other mode (6226)",
+   "build": "anuga build at the commit failed: no C++ compiler on the VM (meson.build:9)",
+   "import_attempt": "import failed: ModuleNotFoundError: anuga/_version.py is missing, so this copy of the anuga source tree has not been built."
+  },
+  {
+   "repository": "GeoscienceAustralia/anuga_core",
+   "artifact_id": "T0056.2",
+   "commit": "2eb1c9b8731cb3a9999128c81de49762d22be3e0",
+   "file": "anuga/shallow_water/shallow_water_domain.py",
+   "lines": [
+    8026,
+    8026
+   ],
+   "language": "Python",
+   "form": "shu_osher",
+   "step_code": true,
+   "inactive": true,
+   "round1_row": "incomplete",
+   "round1_cause": "G8 incomplete",
+   "attempted": true,
+   "executable": false,
+   "method": null,
+   "calls": [
+    "anuga/shallow_water/shallow_water_domain.py:8026"
+   ],
+   "replaced": null,
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/GeoscienceAustralia__anuga_core.py",
+   "adapter_sha256": "5aee53d9fe6dec74e9ced961358f640a40f22db07bec27938e06b67ec1f6a481",
+   "bucket": "not code",
+   "reason": "commented-out call # self.saxpy_conserved_quantities(2.0/3.0, 1.0/3.0) (anuga/shallow_water/shallow_water_domain.py:8026); evaluating it needs an edit",
+   "build": "anuga build at the commit failed: no C++ compiler on the VM (meson.build:9)",
+   "import_attempt": "import failed: ModuleNotFoundError: anuga/_version.py is missing, so this copy of the anuga source tree has not been built."
+  },
+  {
+   "repository": "GeoscienceAustralia/anuga_core",
+   "artifact_id": "T0090.1",
+   "commit": "2eb1c9b8731cb3a9999128c81de49762d22be3e0",
+   "file": "cdac_script/test_DE_gpu.py",
+   "lines": [
+    353,
+    428
+   ],
+   "language": "Python",
+   "form": "shu_osher",
+   "step_code": true,
+   "inactive": false,
+   "round1_row": "coverage_refusal",
+   "round1_cause": "G11 other",
+   "attempted": true,
+   "executable": false,
+   "method": null,
+   "calls": [
+    "cdac_script/test_DE_gpu.py:353-428"
+   ],
+   "replaced": null,
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/GeoscienceAustralia__anuga_core.py",
+   "adapter_sha256": "5aee53d9fe6dec74e9ced961358f640a40f22db07bec27938e06b67ec1f6a481",
+   "bucket": "compiled extension holds the stage arithmetic",
+   "reason": "test script: the GPU stream calls compiled sw_domain_gpu_ext functions directly, ending with saxpy_conserved_quantities_gpu(gpu_dom, 0.5, 0.5) (cdac_script/test_DE_gpu.py:428); the class is skipped without the GPU extension (cdac_script/test_DE_gpu.py:19)",
+   "build": "anuga build at the commit failed: no C++ compiler on the VM (meson.build:9)",
+   "import_attempt": "import failed: ModuleNotFoundError: anuga/_version.py is missing, so this copy of the anuga source tree has not been built."
+  },
+  {
+   "repository": "GeoscienceAustralia/anuga_core",
+   "artifact_id": "T0090.2",
+   "commit": "2eb1c9b8731cb3a9999128c81de49762d22be3e0",
+   "file": "cdac_script/test_DE_gpu.py",
+   "lines": [
+    352,
+    427
+   ],
+   "language": "Python",
+   "form": "shu_osher",
+   "step_code": true,
+   "inactive": false,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 invented off-schema field",
+   "attempted": true,
+   "executable": false,
+   "method": null,
+   "calls": [
+    "cdac_script/test_DE_gpu.py:352-427"
+   ],
+   "replaced": null,
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/GeoscienceAustralia__anuga_core.py",
+   "adapter_sha256": "5aee53d9fe6dec74e9ced961358f640a40f22db07bec27938e06b67ec1f6a481",
+   "bucket": "compiled extension holds the stage arithmetic",
+   "reason": "test script: the OpenMP stream calls compiled sw_domain_openmp_ext functions directly (omp_update_conserved, omp_saxpy_conserved(domain1, 0.5, 0.5, 1.0) at cdac_script/test_DE_gpu.py:427; imports 205, 218-220); class skipped without the GPU extension (cdac_script/test_DE_gpu.py:19)",
+   "build": "anuga build at the commit failed: no C++ compiler on the VM (meson.build:9)",
+   "import_attempt": "import failed: ModuleNotFoundError: anuga/_version.py is missing, so this copy of the anuga source tree has not been built."
+  },
+  {
+   "repository": "GeoscienceAustralia/anuga_core",
+   "artifact_id": "T0093.1",
+   "commit": "2eb1c9b8731cb3a9999128c81de49762d22be3e0",
+   "file": "cdac_script/test_DE_gpu.py",
+   "lines": [
+    674,
+    748
+   ],
+   "language": "Python",
+   "form": "shu_osher",
+   "step_code": true,
+   "inactive": false,
+   "round1_row": "coverage_refusal",
+   "round1_cause": "G11 other",
+   "attempted": true,
+   "executable": false,
+   "method": null,
+   "calls": [
+    "cdac_script/test_DE_gpu.py:674-748"
+   ],
+   "replaced": null,
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/GeoscienceAustralia__anuga_core.py",
+   "adapter_sha256": "5aee53d9fe6dec74e9ced961358f640a40f22db07bec27938e06b67ec1f6a481",
+   "bucket": "compiled extension holds the stage arithmetic",
+   "reason": "test script: GPU stream of compiled sw_domain_gpu_ext calls (saxpy_conserved_quantities_gpu at cdac_script/test_DE_gpu.py:748; imports 596-599)",
+   "build": "anuga build at the commit failed: no C++ compiler on the VM (meson.build:9)",
+   "import_attempt": "import failed: ModuleNotFoundError: anuga/_version.py is missing, so this copy of the anuga source tree has not been built."
+  },
+  {
+   "repository": "GeoscienceAustralia/anuga_core",
+   "artifact_id": "T0093.2",
+   "commit": "2eb1c9b8731cb3a9999128c81de49762d22be3e0",
+   "file": "cdac_script/test_DE_gpu.py",
+   "lines": [
+    673,
+    747
+   ],
+   "language": "Python",
+   "form": "shu_osher",
+   "step_code": true,
+   "inactive": false,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 invented off-schema field",
+   "attempted": true,
+   "executable": false,
+   "method": null,
+   "calls": [
+    "cdac_script/test_DE_gpu.py:673-747"
+   ],
+   "replaced": null,
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/GeoscienceAustralia__anuga_core.py",
+   "adapter_sha256": "5aee53d9fe6dec74e9ced961358f640a40f22db07bec27938e06b67ec1f6a481",
+   "bucket": "compiled extension holds the stage arithmetic",
+   "reason": "test script: OpenMP stream of compiled sw_domain_openmp_ext calls (omp_saxpy_conserved at cdac_script/test_DE_gpu.py:747; imports 590-594)",
+   "build": "anuga build at the commit failed: no C++ compiler on the VM (meson.build:9)",
+   "import_attempt": "import failed: ModuleNotFoundError: anuga/_version.py is missing, so this copy of the anuga source tree has not been built."
+  },
+  {
+   "repository": "SciML/RootedTrees.jl",
+   "artifact_id": "T0001.1",
+   "commit": "0242c75c60cfa055015d81006060893b8a78bde9",
+   "file": "benchmark/benchmarks.jl",
+   "lines": [
+    6,
+    12
+   ],
+   "language": "Julia",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "outside_input_form",
+   "round1_cause": "arithmetic or other form",
+   "attempted": true,
+   "executable": true,
+   "method": "constructor (statements evaluated)",
+   "calls": [
+    "benchmark/benchmarks.jl:6",
+    "benchmark/benchmarks.jl:12",
+    "benchmark/benchmarks.jl:13",
+    "src/time_integration_methods.jl RungeKuttaMethod (fields A, b, c)"
+   ],
+   "replaced": "nothing",
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/SciML__RootedTrees.jl.jl",
+   "adapter_sha256": "15286a0f5f2a964a83d948f6e4bca4560e79226f8e3a05998edb1226bf05d785",
+   "reading": {
+    "butcher": {
+     "A[1][1]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "0/1"
+     },
+     "A[1][2]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "0/1"
+     },
+     "A[1][3]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "0/1"
+     },
+     "A[1][4]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "0/1"
+     },
+     "A[2][1]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "1/2"
+     },
+     "A[2][2]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "0/1"
+     },
+     "A[2][3]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "0/1"
+     },
+     "A[2][4]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "0/1"
+     },
+     "A[3][1]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "0/1"
+     },
+     "A[3][2]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "1/2"
+     },
+     "A[3][3]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "0/1"
+     },
+     "A[3][4]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "0/1"
+     },
+     "A[4][1]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "0/1"
+     },
+     "A[4][2]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "0/1"
+     },
+     "A[4][3]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "1/1"
+     },
+     "A[4][4]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "0/1"
+     },
+     "b[1]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "1/6"
+     },
+     "b[2]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "1/3"
+     },
+     "b[3]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "1/3"
+     },
+     "b[4]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "1/6"
+     },
+     "c[1]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "0/1"
+     },
+     "c[2]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "1/2"
+     },
+     "c[3]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "1/2"
+     },
+     "c[4]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "1/1"
+     }
+    },
+    "eltypes": [
+     "Rational{Int64}",
+     "Rational{Int64}",
+     "Rational{Int64}"
+    ]
+   },
+   "statements": [
+    "A_rk4 = [0 0 0 0; 1 // 2 0 0 0; 0 1 // 2 0 0; 0 0 1 0]",
+    "b_rk4 = [1 // 6, 1 // 3, 1 // 3, 1 // 6]",
+    "rk4 = RungeKuttaMethod(A_rk4, b_rk4)"
+   ],
+   "agreement": {
+    "form": "butcher",
+    "rows": [
+     {
+      "pos": "A[1][1]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 7,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[1][2]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 7,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[1][3]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 7,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[1][4]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 7,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[2][1]",
+      "status": "agree",
+      "text": "1 // 2",
+      "factors": null,
+      "line": 8,
+      "adjudicated": {
+       "value": "1/2",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "1/2"
+      }
+     },
+     {
+      "pos": "A[2][2]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 8,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[2][3]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 8,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[2][4]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 8,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[3][1]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 9,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[3][2]",
+      "status": "agree",
+      "text": "1 // 2",
+      "factors": null,
+      "line": 9,
+      "adjudicated": {
+       "value": "1/2",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "1/2"
+      }
+     },
+     {
+      "pos": "A[3][3]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 9,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[3][4]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 9,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[4][1]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 10,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[4][2]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 10,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[4][3]",
+      "status": "agree",
+      "text": "1",
+      "factors": null,
+      "line": 10,
+      "adjudicated": {
+       "value": "1/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "1/1"
+      }
+     },
+     {
+      "pos": "A[4][4]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 10,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "b[1]",
+      "status": "agree",
+      "text": "1 // 6",
+      "factors": null,
+      "line": 12,
+      "adjudicated": {
+       "value": "1/6",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "1/6"
+      }
+     },
+     {
+      "pos": "b[2]",
+      "status": "agree",
+      "text": "1 // 3",
+      "factors": null,
+      "line": 12,
+      "adjudicated": {
+       "value": "1/3",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "1/3"
+      }
+     },
+     {
+      "pos": "b[3]",
+      "status": "agree",
+      "text": "1 // 3",
+      "factors": null,
+      "line": 12,
+      "adjudicated": {
+       "value": "1/3",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "1/3"
+      }
+     },
+     {
+      "pos": "b[4]",
+      "status": "agree",
+      "text": "1 // 6",
+      "factors": null,
+      "line": 12,
+      "adjudicated": {
+       "value": "1/6",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "1/6"
+      }
+     },
+     {
+      "pos": "c[2]",
+      "status": "execution only",
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "1/2"
+      }
+     },
+     {
+      "pos": "c[3]",
+      "status": "execution only",
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "1/2"
+      }
+     },
+     {
+      "pos": "c[4]",
+      "status": "execution only",
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "1/1"
+      }
+     }
+    ],
+    "counts": {
+     "agree": 20,
+     "execution only": 3
+    }
+   }
+  },
+  {
+   "repository": "SciML/RootedTrees.jl",
+   "artifact_id": "T0009.1",
+   "commit": "0242c75c60cfa055015d81006060893b8a78bde9",
+   "file": "src/RootedTrees.jl",
+   "lines": [
+    2105,
+    2106
+   ],
+   "language": "Julia",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "outside_input_form",
+   "round1_cause": "arithmetic or other form",
+   "attempted": true,
+   "executable": true,
+   "method": "constructor (statements evaluated)",
+   "calls": [
+    "src/RootedTrees.jl:2105",
+    "src/RootedTrees.jl:2106",
+    "src/RootedTrees.jl:2107",
+    "src/time_integration_methods.jl RungeKuttaMethod (fields A, b, c)"
+   ],
+   "replaced": "nothing",
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/SciML__RootedTrees.jl.jl",
+   "adapter_sha256": "15286a0f5f2a964a83d948f6e4bca4560e79226f8e3a05998edb1226bf05d785",
+   "reading": {
+    "butcher": {
+     "A[1][1]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "0/1"
+     },
+     "A[1][2]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "0/1"
+     },
+     "A[2][1]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "1/2"
+     },
+     "A[2][2]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "0/1"
+     },
+     "b[1]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "1/2"
+     },
+     "b[2]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "1/2"
+     },
+     "c[1]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "0/1"
+     },
+     "c[2]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "1/2"
+     }
+    },
+    "eltypes": [
+     "Rational{Int64}",
+     "Rational{Int64}",
+     "Rational{Int64}"
+    ]
+   },
+   "statements": [
+    "A = [0 0; 1 // 2 0]",
+    "b = [1 // 2, 1 // 2]",
+    "rk = RungeKuttaMethod(A, b)"
+   ],
+   "agreement": {
+    "form": "butcher",
+    "rows": [
+     {
+      "pos": "A[1][1]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 2105,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[1][2]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 2105,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[2][1]",
+      "status": "agree",
+      "text": "1 // 2",
+      "factors": null,
+      "line": 2105,
+      "adjudicated": {
+       "value": "1/2",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "1/2"
+      }
+     },
+     {
+      "pos": "A[2][2]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 2105,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "b[1]",
+      "status": "agree",
+      "text": "1 // 2",
+      "factors": null,
+      "line": 2106,
+      "adjudicated": {
+       "value": "1/2",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "1/2"
+      }
+     },
+     {
+      "pos": "b[2]",
+      "status": "agree",
+      "text": "1 // 2",
+      "factors": null,
+      "line": 2106,
+      "adjudicated": {
+       "value": "1/2",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "1/2"
+      }
+     },
+     {
+      "pos": "c[2]",
+      "status": "execution only",
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "1/2"
+      }
+     }
+    ],
+    "counts": {
+     "agree": 6,
+     "execution only": 1
+    }
+   }
+  },
+  {
+   "repository": "SciML/RootedTrees.jl",
+   "artifact_id": "T0013.1",
+   "commit": "0242c75c60cfa055015d81006060893b8a78bde9",
+   "file": "src/precompile.jl",
+   "lines": [
+    22,
+    23
+   ],
+   "language": "Julia",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": true,
+   "round1_row": "outside_input_form",
+   "round1_cause": "arithmetic or other form",
+   "attempted": true,
+   "executable": false,
+   "method": null,
+   "calls": [
+    "src/precompile.jl:22",
+    "src/precompile.jl:23"
+   ],
+   "replaced": null,
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/SciML__RootedTrees.jl.jl",
+   "adapter_sha256": "15286a0f5f2a964a83d948f6e4bca4560e79226f8e3a05998edb1226bf05d785",
+   "bucket": "not code: commented out",
+   "reason": "src/precompile.jl:22-23 are inside a comment block (each line starts with '#'); no tool runs them; evaluating them needs an edit"
+  },
+  {
+   "repository": "SciML/RootedTrees.jl",
+   "artifact_id": "T0013.2",
+   "commit": "0242c75c60cfa055015d81006060893b8a78bde9",
+   "file": "src/precompile.jl",
+   "lines": [
+    70,
+    71
+   ],
+   "language": "Julia",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": true,
+   "round1_row": "typed",
+   "round1_cause": null,
+   "attempted": true,
+   "executable": false,
+   "method": null,
+   "calls": [
+    "src/precompile.jl:70",
+    "src/precompile.jl:71"
+   ],
+   "replaced": null,
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/SciML__RootedTrees.jl.jl",
+   "adapter_sha256": "15286a0f5f2a964a83d948f6e4bca4560e79226f8e3a05998edb1226bf05d785",
+   "bucket": "not code: commented out",
+   "reason": "src/precompile.jl:70-71 are inside a comment block (each line starts with '#'); no tool runs them; evaluating them needs an edit"
+  },
+  {
+   "repository": "SciML/RootedTrees.jl",
+   "artifact_id": "T0015.1",
+   "commit": "0242c75c60cfa055015d81006060893b8a78bde9",
+   "file": "src/time_integration_methods.jl",
+   "lines": [
+    26,
+    26
+   ],
+   "language": "Julia",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": true,
+   "round1_row": "typed",
+   "round1_cause": null,
+   "attempted": true,
+   "executable": true,
+   "method": "constructor (doctest input evaluated)",
+   "calls": [
+    "src/time_integration_methods.jl:26",
+    "src/time_integration_methods.jl RungeKuttaMethod (fields A, b, c)"
+   ],
+   "replaced": "nothing",
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/SciML__RootedTrees.jl.jl",
+   "adapter_sha256": "15286a0f5f2a964a83d948f6e4bca4560e79226f8e3a05998edb1226bf05d785",
+   "reading": {
+    "butcher": {
+     "A[1][1]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[1][2]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[2][1]": {
+      "float": true,
+      "repr": "1.0",
+      "type": "Float64",
+      "value": "1/1"
+     },
+     "A[2][2]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "b[1]": {
+      "float": true,
+      "repr": "0.5",
+      "type": "Float64",
+      "value": "1/2"
+     },
+     "b[2]": {
+      "float": true,
+      "repr": "0.5",
+      "type": "Float64",
+      "value": "1/2"
+     },
+     "c[1]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "c[2]": {
+      "float": true,
+      "repr": "1.0",
+      "type": "Float64",
+      "value": "1/1"
+     }
+    },
+    "eltypes": [
+     "Float64",
+     "Float64",
+     "Float64"
+    ]
+   },
+   "statements": [
+    "$(Expr(:toplevel, :(rk = RungeKuttaMethod([0.0 0.0; 1.0 0.0], [0.5, 0.5]))))"
+   ],
+   "agreement": {
+    "form": "butcher",
+    "rows": [
+     {
+      "pos": "A[1][1]",
+      "status": "agree",
+      "text": "0.0",
+      "factors": null,
+      "line": 26,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[1][2]",
+      "status": "agree",
+      "text": "0.0",
+      "factors": null,
+      "line": 26,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[2][1]",
+      "status": "agree",
+      "text": "1.0",
+      "factors": null,
+      "line": 26,
+      "adjudicated": {
+       "value": "1/1",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "float": true,
+       "repr": "1.0",
+       "type": "Float64",
+       "value": "1/1"
+      }
+     },
+     {
+      "pos": "A[2][2]",
+      "status": "agree",
+      "text": "0.0",
+      "factors": null,
+      "line": 26,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "b[1]",
+      "status": "agree",
+      "text": "0.5",
+      "factors": null,
+      "line": 26,
+      "adjudicated": {
+       "value": "1/2",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.5",
+       "type": "Float64",
+       "value": "1/2"
+      }
+     },
+     {
+      "pos": "b[2]",
+      "status": "agree",
+      "text": "0.5",
+      "factors": null,
+      "line": 26,
+      "adjudicated": {
+       "value": "1/2",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.5",
+       "type": "Float64",
+       "value": "1/2"
+      }
+     },
+     {
+      "pos": "c[2]",
+      "status": "execution only",
+      "exec": {
+       "float": true,
+       "repr": "1.0",
+       "type": "Float64",
+       "value": "1/1"
+      }
+     }
+    ],
+    "counts": {
+     "agree": 6,
+     "execution only": 1
+    }
+   }
+  },
+  {
+   "repository": "SciML/RootedTrees.jl",
+   "artifact_id": "T0019.1",
+   "commit": "0242c75c60cfa055015d81006060893b8a78bde9",
+   "file": "test/order_conditions_tests.jl",
+   "lines": [
+    7,
+    8
+   ],
+   "language": "Julia",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "typed",
+   "round1_cause": null,
+   "attempted": true,
+   "executable": true,
+   "method": "constructor (statements evaluated)",
+   "calls": [
+    "test/order_conditions_tests.jl:7",
+    "test/order_conditions_tests.jl:8",
+    "test/order_conditions_tests.jl:9",
+    "src/time_integration_methods.jl RungeKuttaMethod (fields A, b, c)"
+   ],
+   "replaced": "nothing",
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/SciML__RootedTrees.jl.jl",
+   "adapter_sha256": "15286a0f5f2a964a83d948f6e4bca4560e79226f8e3a05998edb1226bf05d785",
+   "reading": {
+    "butcher": {
+     "A[1][1]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[1][2]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[1][3]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[2][1]": {
+      "float": true,
+      "repr": "1.0",
+      "type": "Float64",
+      "value": "1/1"
+     },
+     "A[2][2]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[2][3]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[3][1]": {
+      "float": true,
+      "repr": "0.25",
+      "type": "Float64",
+      "value": "1/4"
+     },
+     "A[3][2]": {
+      "float": true,
+      "repr": "0.25",
+      "type": "Float64",
+      "value": "1/4"
+     },
+     "A[3][3]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "b[1]": {
+      "float": true,
+      "repr": "0.16666666666666666",
+      "type": "Float64",
+      "value": "6004799503160661/36028797018963968"
+     },
+     "b[2]": {
+      "float": true,
+      "repr": "0.16666666666666666",
+      "type": "Float64",
+      "value": "6004799503160661/36028797018963968"
+     },
+     "b[3]": {
+      "float": true,
+      "repr": "0.6666666666666666",
+      "type": "Float64",
+      "value": "6004799503160661/9007199254740992"
+     },
+     "c[1]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "c[2]": {
+      "float": true,
+      "repr": "1.0",
+      "type": "Float64",
+      "value": "1/1"
+     },
+     "c[3]": {
+      "float": true,
+      "repr": "0.5",
+      "type": "Float64",
+      "value": "1/2"
+     }
+    },
+    "eltypes": [
+     "Float64",
+     "Float64",
+     "Float64"
+    ]
+   },
+   "statements": [
+    "A = [0 0 0; 1 0 0; 1 / 4 1 / 4 0]",
+    "b = [1 / 6, 1 / 6, 2 / 3]",
+    "rk = RungeKuttaMethod(A, b)"
+   ],
+   "agreement": {
+    "form": "butcher",
+    "rows": [
+     {
+      "pos": "A[1][1]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 7,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[1][2]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 7,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[1][3]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 7,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[2][1]",
+      "status": "agree",
+      "text": "1",
+      "factors": null,
+      "line": 7,
+      "adjudicated": {
+       "value": "1/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "1.0",
+       "type": "Float64",
+       "value": "1/1"
+      }
+     },
+     {
+      "pos": "A[2][2]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 7,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[2][3]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 7,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[3][1]",
+      "status": "agree",
+      "text": "1 / 4",
+      "factors": null,
+      "line": 7,
+      "adjudicated": {
+       "value": "1/4",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.25",
+       "type": "Float64",
+       "value": "1/4"
+      }
+     },
+     {
+      "pos": "A[3][2]",
+      "status": "agree",
+      "text": "1 / 4",
+      "factors": null,
+      "line": 7,
+      "adjudicated": {
+       "value": "1/4",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.25",
+       "type": "Float64",
+       "value": "1/4"
+      }
+     },
+     {
+      "pos": "A[3][3]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 7,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "b[1]",
+      "status": "agree",
+      "text": "1 / 6",
+      "factors": null,
+      "line": 8,
+      "adjudicated": {
+       "value": "1/6",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.16666666666666666",
+       "type": "Float64",
+       "value": "6004799503160661/36028797018963968"
+      }
+     },
+     {
+      "pos": "b[2]",
+      "status": "agree",
+      "text": "1 / 6",
+      "factors": null,
+      "line": 8,
+      "adjudicated": {
+       "value": "1/6",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.16666666666666666",
+       "type": "Float64",
+       "value": "6004799503160661/36028797018963968"
+      }
+     },
+     {
+      "pos": "b[3]",
+      "status": "agree",
+      "text": "2 / 3",
+      "factors": null,
+      "line": 8,
+      "adjudicated": {
+       "value": "2/3",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.6666666666666666",
+       "type": "Float64",
+       "value": "6004799503160661/9007199254740992"
+      }
+     },
+     {
+      "pos": "c[2]",
+      "status": "execution only",
+      "exec": {
+       "float": true,
+       "repr": "1.0",
+       "type": "Float64",
+       "value": "1/1"
+      }
+     },
+     {
+      "pos": "c[3]",
+      "status": "execution only",
+      "exec": {
+       "float": true,
+       "repr": "0.5",
+       "type": "Float64",
+       "value": "1/2"
+      }
+     }
+    ],
+    "counts": {
+     "agree": 12,
+     "execution only": 2
+    }
+   }
+  },
+  {
+   "repository": "SciML/RootedTrees.jl",
+   "artifact_id": "T0019.2",
+   "commit": "0242c75c60cfa055015d81006060893b8a78bde9",
+   "file": "test/order_conditions_tests.jl",
+   "lines": [
+    26,
+    27
+   ],
+   "language": "Julia",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "maximal_literal_refusal",
+   "round1_cause": "G10 other",
+   "attempted": true,
+   "executable": true,
+   "method": "constructor (statements evaluated)",
+   "calls": [
+    "test/order_conditions_tests.jl:26",
+    "test/order_conditions_tests.jl:27",
+    "test/order_conditions_tests.jl:28",
+    "src/time_integration_methods.jl RungeKuttaMethod (fields A, b, c)"
+   ],
+   "replaced": "nothing",
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/SciML__RootedTrees.jl.jl",
+   "adapter_sha256": "15286a0f5f2a964a83d948f6e4bca4560e79226f8e3a05998edb1226bf05d785",
+   "reading": {
+    "butcher": {
+     "A[1][1]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[1][2]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[1][3]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[2][1]": {
+      "float": true,
+      "repr": "1.0",
+      "type": "Float64",
+      "value": "1/1"
+     },
+     "A[2][2]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[2][3]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[3][1]": {
+      "float": true,
+      "repr": "0.25",
+      "type": "Float64",
+      "value": "1/4"
+     },
+     "A[3][2]": {
+      "float": true,
+      "repr": "0.25",
+      "type": "Float64",
+      "value": "1/4"
+     },
+     "A[3][3]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "b[1]": {
+      "float": true,
+      "repr": "0.16666666666666666",
+      "type": "Float64",
+      "value": "6004799503160661/36028797018963968"
+     },
+     "b[2]": {
+      "float": true,
+      "repr": "0.16666666666666666",
+      "type": "Float64",
+      "value": "6004799503160661/36028797018963968"
+     },
+     "b[3]": {
+      "float": true,
+      "repr": "0.6666666666666666",
+      "type": "Float64",
+      "value": "6004799503160661/9007199254740992"
+     },
+     "c[1]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "c[2]": {
+      "float": true,
+      "repr": "1.0",
+      "type": "Float64",
+      "value": "1/1"
+     },
+     "c[3]": {
+      "float": true,
+      "repr": "0.5",
+      "type": "Float64",
+      "value": "1/2"
+     }
+    },
+    "eltypes": [
+     "Float64",
+     "Float64",
+     "Float64"
+    ]
+   },
+   "statements": [
+    "A = #= /tmp/w0644/src/SciML__RootedTrees.jl/test/order_conditions_tests.jl:26 =# @SArray([0 0 0; 1 0 0; 1 / 4 1 / 4 0])",
+    "b = #= /tmp/w0644/src/SciML__RootedTrees.jl/test/order_conditions_tests.jl:27 =# @SArray([1 / 6, 1 / 6, 2 / 3])",
+    "rk = RungeKuttaMethod(A, b)"
+   ],
+   "agreement": {
+    "form": "butcher",
+    "rows": [
+     {
+      "pos": "A[1][1]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 26,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[1][2]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 26,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[1][3]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 26,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[2][1]",
+      "status": "agree",
+      "text": "1",
+      "factors": null,
+      "line": 26,
+      "adjudicated": {
+       "value": "1/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "1.0",
+       "type": "Float64",
+       "value": "1/1"
+      }
+     },
+     {
+      "pos": "A[2][2]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 26,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[2][3]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 26,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[3][1]",
+      "status": "agree",
+      "text": "1 / 4",
+      "factors": null,
+      "line": 26,
+      "adjudicated": {
+       "value": "1/4",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.25",
+       "type": "Float64",
+       "value": "1/4"
+      }
+     },
+     {
+      "pos": "A[3][2]",
+      "status": "agree",
+      "text": "1 / 4",
+      "factors": null,
+      "line": 26,
+      "adjudicated": {
+       "value": "1/4",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.25",
+       "type": "Float64",
+       "value": "1/4"
+      }
+     },
+     {
+      "pos": "A[3][3]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 26,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "b[1]",
+      "status": "agree",
+      "text": "1 / 6",
+      "factors": null,
+      "line": 27,
+      "adjudicated": {
+       "value": "1/6",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.16666666666666666",
+       "type": "Float64",
+       "value": "6004799503160661/36028797018963968"
+      }
+     },
+     {
+      "pos": "b[2]",
+      "status": "agree",
+      "text": "1 / 6",
+      "factors": null,
+      "line": 27,
+      "adjudicated": {
+       "value": "1/6",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.16666666666666666",
+       "type": "Float64",
+       "value": "6004799503160661/36028797018963968"
+      }
+     },
+     {
+      "pos": "b[3]",
+      "status": "agree",
+      "text": "2 / 3",
+      "factors": null,
+      "line": 27,
+      "adjudicated": {
+       "value": "2/3",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.6666666666666666",
+       "type": "Float64",
+       "value": "6004799503160661/9007199254740992"
+      }
+     },
+     {
+      "pos": "c[2]",
+      "status": "execution only",
+      "exec": {
+       "float": true,
+       "repr": "1.0",
+       "type": "Float64",
+       "value": "1/1"
+      }
+     },
+     {
+      "pos": "c[3]",
+      "status": "execution only",
+      "exec": {
+       "float": true,
+       "repr": "0.5",
+       "type": "Float64",
+       "value": "1/2"
+      }
+     }
+    ],
+    "counts": {
+     "agree": 12,
+     "execution only": 2
+    }
+   }
+  },
+  {
+   "repository": "SciML/RootedTrees.jl",
+   "artifact_id": "T0019.3",
+   "commit": "0242c75c60cfa055015d81006060893b8a78bde9",
+   "file": "test/order_conditions_tests.jl",
+   "lines": [
+    57,
+    57
+   ],
+   "language": "Julia",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "maximal_literal_refusal",
+   "round1_cause": "G10 other",
+   "attempted": true,
+   "executable": true,
+   "method": "constructor (statements evaluated)",
+   "calls": [
+    "test/order_conditions_tests.jl:57",
+    "src/time_integration_methods.jl RungeKuttaMethod (fields A, b, c)"
+   ],
+   "replaced": "nothing",
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/SciML__RootedTrees.jl.jl",
+   "adapter_sha256": "15286a0f5f2a964a83d948f6e4bca4560e79226f8e3a05998edb1226bf05d785",
+   "reading": {
+    "butcher": {
+     "A[1][1]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "0/1"
+     },
+     "b[1]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "1/1"
+     },
+     "c[1]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "0/1"
+     }
+    },
+    "eltypes": [
+     "Rational{Int64}",
+     "Rational{Int64}",
+     "Rational{Int64}"
+    ]
+   },
+   "statements": [
+    "ex_euler = RungeKuttaMethod(#= /tmp/w0644/src/SciML__RootedTrees.jl/test/order_conditions_tests.jl:57 =# @SMatrix([0 // 1]), #= /tmp/w0644/src/SciML__RootedTrees.jl/test/order_conditions_tests.jl:57 =# @SVector([1]))"
+   ],
+   "agreement": {
+    "form": "butcher",
+    "rows": [
+     {
+      "pos": "A[1][1]",
+      "status": "agree",
+      "text": "0 // 1",
+      "factors": null,
+      "line": 57,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "b[1]",
+      "status": "agree",
+      "text": "1",
+      "factors": null,
+      "line": 57,
+      "adjudicated": {
+       "value": "1/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "1/1"
+      }
+     }
+    ],
+    "counts": {
+     "agree": 2
+    }
+   }
+  },
+  {
+   "repository": "SciML/RootedTrees.jl",
+   "artifact_id": "T0019.4",
+   "commit": "0242c75c60cfa055015d81006060893b8a78bde9",
+   "file": "test/order_conditions_tests.jl",
+   "lines": [
+    143,
+    144
+   ],
+   "language": "Julia",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "maximal_literal_refusal",
+   "round1_cause": "G10 other",
+   "attempted": true,
+   "executable": true,
+   "method": "constructor (statements evaluated)",
+   "calls": [
+    "test/order_conditions_tests.jl:143",
+    "test/order_conditions_tests.jl:144",
+    "test/order_conditions_tests.jl:145",
+    "src/time_integration_methods.jl RungeKuttaMethod (fields A, b, c)"
+   ],
+   "replaced": "nothing",
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/SciML__RootedTrees.jl.jl",
+   "adapter_sha256": "15286a0f5f2a964a83d948f6e4bca4560e79226f8e3a05998edb1226bf05d785",
+   "reading": {
+    "butcher": {
+     "A[1][1]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "0/1"
+     },
+     "A[1][2]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "0/1"
+     },
+     "A[1][3]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "0/1"
+     },
+     "A[2][1]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "1/2"
+     },
+     "A[2][2]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "0/1"
+     },
+     "A[2][3]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "0/1"
+     },
+     "A[3][1]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "-1/1"
+     },
+     "A[3][2]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "2/1"
+     },
+     "A[3][3]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "0/1"
+     },
+     "b[1]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "1/6"
+     },
+     "b[2]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "2/3"
+     },
+     "b[3]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "1/6"
+     },
+     "c[1]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "0/1"
+     },
+     "c[2]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "1/2"
+     },
+     "c[3]": {
+      "float": false,
+      "type": "Rational{Int64}",
+      "value": "1/1"
+     }
+    },
+    "eltypes": [
+     "Rational{Int64}",
+     "Rational{Int64}",
+     "Rational{Int64}"
+    ]
+   },
+   "statements": [
+    "A_explicit = #= /tmp/w0644/src/SciML__RootedTrees.jl/test/order_conditions_tests.jl:143 =# @SArray([0 0 0; 1 // 2 0 0; -1 2 0])",
+    "b_explicit = #= /tmp/w0644/src/SciML__RootedTrees.jl/test/order_conditions_tests.jl:144 =# @SArray([1 // 6, 2 // 3, 1 // 6])",
+    "rk_explicit = RungeKuttaMethod(A_explicit, b_explicit)"
+   ],
+   "agreement": {
+    "form": "butcher",
+    "rows": [
+     {
+      "pos": "A[1][1]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 143,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[1][2]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 143,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[1][3]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 143,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[2][1]",
+      "status": "agree",
+      "text": "1 // 2",
+      "factors": null,
+      "line": 143,
+      "adjudicated": {
+       "value": "1/2",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "1/2"
+      }
+     },
+     {
+      "pos": "A[2][2]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 143,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[2][3]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 143,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[3][1]",
+      "status": "agree",
+      "text": "-1",
+      "factors": null,
+      "line": 143,
+      "adjudicated": {
+       "value": "-1/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "-1/1"
+      }
+     },
+     {
+      "pos": "A[3][2]",
+      "status": "agree",
+      "text": "2",
+      "factors": null,
+      "line": 143,
+      "adjudicated": {
+       "value": "2/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "2/1"
+      }
+     },
+     {
+      "pos": "A[3][3]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 143,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "b[1]",
+      "status": "agree",
+      "text": "1 // 6",
+      "factors": null,
+      "line": 144,
+      "adjudicated": {
+       "value": "1/6",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "1/6"
+      }
+     },
+     {
+      "pos": "b[2]",
+      "status": "agree",
+      "text": "2 // 3",
+      "factors": null,
+      "line": 144,
+      "adjudicated": {
+       "value": "2/3",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "2/3"
+      }
+     },
+     {
+      "pos": "b[3]",
+      "status": "agree",
+      "text": "1 // 6",
+      "factors": null,
+      "line": 144,
+      "adjudicated": {
+       "value": "1/6",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "1/6"
+      }
+     },
+     {
+      "pos": "c[2]",
+      "status": "execution only",
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "1/2"
+      }
+     },
+     {
+      "pos": "c[3]",
+      "status": "execution only",
+      "exec": {
+       "float": false,
+       "type": "Rational{Int64}",
+       "value": "1/1"
+      }
+     }
+    ],
+    "counts": {
+     "agree": 12,
+     "execution only": 2
+    }
+   }
+  },
+  {
+   "repository": "SciML/RootedTrees.jl",
+   "artifact_id": "T0019.5",
+   "commit": "0242c75c60cfa055015d81006060893b8a78bde9",
+   "file": "test/order_conditions_tests.jl",
+   "lines": [
+    172,
+    183
+   ],
+   "language": "Julia",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "maximal_literal_refusal",
+   "round1_cause": "G10 other",
+   "attempted": true,
+   "executable": true,
+   "method": "constructor (statements evaluated)",
+   "calls": [
+    "test/order_conditions_tests.jl:172",
+    "test/order_conditions_tests.jl:178",
+    "test/order_conditions_tests.jl:184",
+    "src/time_integration_methods.jl RungeKuttaMethod (fields A, b, c)"
+   ],
+   "replaced": "nothing",
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/SciML__RootedTrees.jl.jl",
+   "adapter_sha256": "15286a0f5f2a964a83d948f6e4bca4560e79226f8e3a05998edb1226bf05d785",
+   "reading": {
+    "butcher": {
+     "A[1][1]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[1][2]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[1][3]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[1][4]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[2][1]": {
+      "float": true,
+      "repr": "0.871733043016918",
+      "type": "Float64",
+      "value": "7851873215395081/9007199254740992"
+     },
+     "A[2][2]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[2][3]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[2][4]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[3][1]": {
+      "float": true,
+      "repr": "0.5275890119763004",
+      "type": "Float64",
+      "value": "4752099355482469/9007199254740992"
+     },
+     "A[3][2]": {
+      "float": true,
+      "repr": "0.0724109880236996",
+      "type": "Float64",
+      "value": "5217761578897007/72057594037927936"
+     },
+     "A[3][3]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[3][4]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[4][1]": {
+      "float": true,
+      "repr": "0.3990960076760701",
+      "type": "Float64",
+      "value": "898684315727501/2251799813685248"
+     },
+     "A[4][2]": {
+      "float": true,
+      "repr": "-0.4375576546135194",
+      "type": "Float64",
+      "value": "-7882337961082217/18014398509481984"
+     },
+     "A[4][3]": {
+      "float": true,
+      "repr": "1.0384616469374492",
+      "type": "Float64",
+      "value": "73075241971657/70368744177664"
+     },
+     "A[4][4]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "b[1]": {
+      "float": true,
+      "repr": "0.18764102434672383",
+      "type": "Float64",
+      "value": "6760480378618589/36028797018963968"
+     },
+     "b[2]": {
+      "float": true,
+      "repr": "-0.595297473576955",
+      "type": "Float64",
+      "value": "-670245370043943/1125899906842624"
+     },
+     "b[3]": {
+      "float": true,
+      "repr": "0.9717899277217721",
+      "type": "Float64",
+      "value": "2188276378185087/2251799813685248"
+     },
+     "b[4]": {
+      "float": true,
+      "repr": "0.435866521508459",
+      "type": "Float64",
+      "value": "7851873215395081/18014398509481984"
+     },
+     "c[1]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "c[2]": {
+      "float": true,
+      "repr": "0.871733043016918",
+      "type": "Float64",
+      "value": "7851873215395081/9007199254740992"
+     },
+     "c[3]": {
+      "float": true,
+      "repr": "0.6",
+      "type": "Float64",
+      "value": "5404319552844595/9007199254740992"
+     },
+     "c[4]": {
+      "float": true,
+      "repr": "1.0",
+      "type": "Float64",
+      "value": "1/1"
+     }
+    },
+    "eltypes": [
+     "Float64",
+     "Float64",
+     "Float64"
+    ]
+   },
+   "statements": [
+    "A_explicit = #= /tmp/w0644/src/SciML__RootedTrees.jl/test/order_conditions_tests.jl:172 =# @SArray([0 0 0 0; 1767732205903 / 2027836641118 0 0 0; 5535828885825 / 10492691773637 788022342437 / 10882634858940 0 0; 6485989280629 / 16251701735622 -4246266847089 / 9704473918619 10755448449292 / 10357097424841 0])",
+    "b_explicit = #= /tmp/w0644/src/SciML__RootedTrees.jl/test/order_conditions_tests.jl:178 =# @SArray([1471266399579 / 7840856788654, -4482444167858 / 7529755066697, 11266239266428 / 11593286722821, 1767732205903 / 4055673282236])",
+    "rk_explicit = RungeKuttaMethod(A_explicit, b_explicit)"
+   ],
+   "agreement": {
+    "form": "butcher",
+    "rows": [
+     {
+      "pos": "A[1][1]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 173,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[1][2]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 173,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[1][3]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 173,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[1][4]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 173,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[2][1]",
+      "status": "agree",
+      "text": "1767732205903 / 2027836641118",
+      "factors": null,
+      "line": 174,
+      "adjudicated": {
+       "value": "1767732205903/2027836641118",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.871733043016918",
+       "type": "Float64",
+       "value": "7851873215395081/9007199254740992"
+      }
+     },
+     {
+      "pos": "A[2][2]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 174,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[2][3]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 174,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[2][4]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 174,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[3][1]",
+      "status": "agree",
+      "text": "5535828885825 / 10492691773637",
+      "factors": null,
+      "line": 175,
+      "adjudicated": {
+       "value": "5535828885825/10492691773637",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.5275890119763004",
+       "type": "Float64",
+       "value": "4752099355482469/9007199254740992"
+      }
+     },
+     {
+      "pos": "A[3][2]",
+      "status": "agree",
+      "text": "788022342437 / 10882634858940",
+      "factors": null,
+      "line": 175,
+      "adjudicated": {
+       "value": "788022342437/10882634858940",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0724109880236996",
+       "type": "Float64",
+       "value": "5217761578897007/72057594037927936"
+      }
+     },
+     {
+      "pos": "A[3][3]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 175,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[3][4]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 175,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[4][1]",
+      "status": "agree",
+      "text": "6485989280629 / 16251701735622",
+      "factors": null,
+      "line": 176,
+      "adjudicated": {
+       "value": "6485989280629/16251701735622",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.3990960076760701",
+       "type": "Float64",
+       "value": "898684315727501/2251799813685248"
+      }
+     },
+     {
+      "pos": "A[4][2]",
+      "status": "agree",
+      "text": "-4246266847089 / 9704473918619",
+      "factors": null,
+      "line": 176,
+      "adjudicated": {
+       "value": "-4246266847089/9704473918619",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "-0.4375576546135194",
+       "type": "Float64",
+       "value": "-7882337961082217/18014398509481984"
+      }
+     },
+     {
+      "pos": "A[4][3]",
+      "status": "agree",
+      "text": "10755448449292 / 10357097424841",
+      "factors": null,
+      "line": 176,
+      "adjudicated": {
+       "value": "10755448449292/10357097424841",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "1.0384616469374492",
+       "type": "Float64",
+       "value": "73075241971657/70368744177664"
+      }
+     },
+     {
+      "pos": "A[4][4]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 176,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "b[1]",
+      "status": "agree",
+      "text": "1471266399579 / 7840856788654",
+      "factors": null,
+      "line": 179,
+      "adjudicated": {
+       "value": "1471266399579/7840856788654",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.18764102434672383",
+       "type": "Float64",
+       "value": "6760480378618589/36028797018963968"
+      }
+     },
+     {
+      "pos": "b[2]",
+      "status": "agree",
+      "text": "-4482444167858 / 7529755066697",
+      "factors": null,
+      "line": 180,
+      "adjudicated": {
+       "value": "-4482444167858/7529755066697",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "-0.595297473576955",
+       "type": "Float64",
+       "value": "-670245370043943/1125899906842624"
+      }
+     },
+     {
+      "pos": "b[3]",
+      "status": "agree",
+      "text": "11266239266428 / 11593286722821",
+      "factors": null,
+      "line": 181,
+      "adjudicated": {
+       "value": "11266239266428/11593286722821",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.9717899277217721",
+       "type": "Float64",
+       "value": "2188276378185087/2251799813685248"
+      }
+     },
+     {
+      "pos": "b[4]",
+      "status": "agree",
+      "text": "1767732205903 / 4055673282236",
+      "factors": null,
+      "line": 182,
+      "adjudicated": {
+       "value": "1767732205903/4055673282236",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.435866521508459",
+       "type": "Float64",
+       "value": "7851873215395081/18014398509481984"
+      }
+     },
+     {
+      "pos": "c[2]",
+      "status": "execution only",
+      "exec": {
+       "float": true,
+       "repr": "0.871733043016918",
+       "type": "Float64",
+       "value": "7851873215395081/9007199254740992"
+      }
+     },
+     {
+      "pos": "c[3]",
+      "status": "execution only",
+      "exec": {
+       "float": true,
+       "repr": "0.6",
+       "type": "Float64",
+       "value": "5404319552844595/9007199254740992"
+      }
+     },
+     {
+      "pos": "c[4]",
+      "status": "execution only",
+      "exec": {
+       "float": true,
+       "repr": "1.0",
+       "type": "Float64",
+       "value": "1/1"
+      }
+     }
+    ],
+    "counts": {
+     "agree": 20,
+     "execution only": 3
+    }
+   }
+  },
+  {
+   "repository": "SciML/RootedTrees.jl",
+   "artifact_id": "T0019.6",
+   "commit": "0242c75c60cfa055015d81006060893b8a78bde9",
+   "file": "test/order_conditions_tests.jl",
+   "lines": [
+    218,
+    219
+   ],
+   "language": "Julia",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "maximal_literal_refusal",
+   "round1_cause": "G10 other",
+   "attempted": true,
+   "executable": true,
+   "method": "constructor (statements evaluated)",
+   "calls": [
+    "test/order_conditions_tests.jl:218",
+    "test/order_conditions_tests.jl:219",
+    "test/order_conditions_tests.jl:220",
+    "src/time_integration_methods.jl RungeKuttaMethod (fields A, b, c)"
+   ],
+   "replaced": "nothing",
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/SciML__RootedTrees.jl.jl",
+   "adapter_sha256": "15286a0f5f2a964a83d948f6e4bca4560e79226f8e3a05998edb1226bf05d785",
+   "reading": {
+    "butcher": {
+     "A[1][1]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[1][2]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[1][3]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[2][1]": {
+      "float": true,
+      "repr": "1.0",
+      "type": "Float64",
+      "value": "1/1"
+     },
+     "A[2][2]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[2][3]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[3][1]": {
+      "float": true,
+      "repr": "0.25",
+      "type": "Float64",
+      "value": "1/4"
+     },
+     "A[3][2]": {
+      "float": true,
+      "repr": "0.25",
+      "type": "Float64",
+      "value": "1/4"
+     },
+     "A[3][3]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "b[1]": {
+      "float": true,
+      "repr": "0.16666666666666666",
+      "type": "Float64",
+      "value": "6004799503160661/36028797018963968"
+     },
+     "b[2]": {
+      "float": true,
+      "repr": "0.16666666666666666",
+      "type": "Float64",
+      "value": "6004799503160661/36028797018963968"
+     },
+     "b[3]": {
+      "float": true,
+      "repr": "0.6666666666666666",
+      "type": "Float64",
+      "value": "6004799503160661/9007199254740992"
+     },
+     "c[1]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "c[2]": {
+      "float": true,
+      "repr": "1.0",
+      "type": "Float64",
+      "value": "1/1"
+     },
+     "c[3]": {
+      "float": true,
+      "repr": "0.5",
+      "type": "Float64",
+      "value": "1/2"
+     }
+    },
+    "eltypes": [
+     "Float64",
+     "Float64",
+     "Float64"
+    ]
+   },
+   "statements": [
+    "A = #= /tmp/w0644/src/SciML__RootedTrees.jl/test/order_conditions_tests.jl:218 =# @SArray([0 0 0; 1 0 0; 1 / 4 1 / 4 0])",
+    "b = #= /tmp/w0644/src/SciML__RootedTrees.jl/test/order_conditions_tests.jl:219 =# @SArray([1 / 6, 1 / 6, 2 / 3])",
+    "rk = RungeKuttaMethod(A, b)"
+   ],
+   "agreement": {
+    "form": "butcher",
+    "rows": [
+     {
+      "pos": "A[1][1]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 218,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[1][2]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 218,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[1][3]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 218,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[2][1]",
+      "status": "agree",
+      "text": "1",
+      "factors": null,
+      "line": 218,
+      "adjudicated": {
+       "value": "1/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "1.0",
+       "type": "Float64",
+       "value": "1/1"
+      }
+     },
+     {
+      "pos": "A[2][2]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 218,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[2][3]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 218,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[3][1]",
+      "status": "agree",
+      "text": "1 / 4",
+      "factors": null,
+      "line": 218,
+      "adjudicated": {
+       "value": "1/4",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.25",
+       "type": "Float64",
+       "value": "1/4"
+      }
+     },
+     {
+      "pos": "A[3][2]",
+      "status": "agree",
+      "text": "1 / 4",
+      "factors": null,
+      "line": 218,
+      "adjudicated": {
+       "value": "1/4",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.25",
+       "type": "Float64",
+       "value": "1/4"
+      }
+     },
+     {
+      "pos": "A[3][3]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 218,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "b[1]",
+      "status": "agree",
+      "text": "1 / 6",
+      "factors": null,
+      "line": 219,
+      "adjudicated": {
+       "value": "1/6",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.16666666666666666",
+       "type": "Float64",
+       "value": "6004799503160661/36028797018963968"
+      }
+     },
+     {
+      "pos": "b[2]",
+      "status": "agree",
+      "text": "1 / 6",
+      "factors": null,
+      "line": 219,
+      "adjudicated": {
+       "value": "1/6",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.16666666666666666",
+       "type": "Float64",
+       "value": "6004799503160661/36028797018963968"
+      }
+     },
+     {
+      "pos": "b[3]",
+      "status": "agree",
+      "text": "2 / 3",
+      "factors": null,
+      "line": 219,
+      "adjudicated": {
+       "value": "2/3",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.6666666666666666",
+       "type": "Float64",
+       "value": "6004799503160661/9007199254740992"
+      }
+     },
+     {
+      "pos": "c[2]",
+      "status": "execution only",
+      "exec": {
+       "float": true,
+       "repr": "1.0",
+       "type": "Float64",
+       "value": "1/1"
+      }
+     },
+     {
+      "pos": "c[3]",
+      "status": "execution only",
+      "exec": {
+       "float": true,
+       "repr": "0.5",
+       "type": "Float64",
+       "value": "1/2"
+      }
+     }
+    ],
+    "counts": {
+     "agree": 12,
+     "execution only": 2
+    }
+   }
+  },
+  {
+   "repository": "code-saturne/code_saturne",
+   "artifact_id": "T0138.1",
+   "commit": "70ed2f2418912c97fafdd633f78a7ee79e07c8f6",
+   "file": "src/base/cs_runge_kutta_integrator.h",
+   "lines": [
+    434,
+    435
+   ],
+   "language": "C/C++",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "coverage_refusal",
+   "round1_cause": "G11 other",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "code-saturne/code_saturne",
+   "artifact_id": "T0138.2",
+   "commit": "70ed2f2418912c97fafdd633f78a7ee79e07c8f6",
+   "file": "src/base/cs_runge_kutta_integrator.h",
+   "lines": [
+    443,
+    447
+   ],
+   "language": "C/C++",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "coverage_refusal",
+   "round1_cause": "G11 other",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "code-saturne/code_saturne",
+   "artifact_id": "T0139.1",
+   "commit": "70ed2f2418912c97fafdd633f78a7ee79e07c8f6",
+   "file": "src/base/cs_runge_kutta_integrator.h",
+   "lines": [
+    478,
+    484
+   ],
+   "language": "C/C++",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "coverage_refusal",
+   "round1_cause": "G11 other",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "code-saturne/code_saturne",
+   "artifact_id": "T0139.2",
+   "commit": "70ed2f2418912c97fafdd633f78a7ee79e07c8f6",
+   "file": "src/base/cs_runge_kutta_integrator.h",
+   "lines": [
+    490,
+    498
+   ],
+   "language": "C/C++",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "coverage_refusal",
+   "round1_cause": "G11 other",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "conservation-laws/ryujin",
+   "artifact_id": "T0002.1",
+   "commit": "56dcc48411bab4bf94d79dbec5307f090b4db9b8",
+   "file": "include/ryujin/discretization/butcher_tableau.h",
+   "lines": [
+    164,
+    172
+   ],
+   "language": "C/C++",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "coverage_refusal",
+   "round1_cause": "G11 other",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "conservation-laws/ryujin",
+   "artifact_id": "T0002.2",
+   "commit": "56dcc48411bab4bf94d79dbec5307f090b4db9b8",
+   "file": "include/ryujin/discretization/butcher_tableau.h",
+   "lines": [
+    174,
+    183
+   ],
+   "language": "C/C++",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "coverage_refusal",
+   "round1_cause": "G11 other",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "conservation-laws/ryujin",
+   "artifact_id": "T0002.3",
+   "commit": "56dcc48411bab4bf94d79dbec5307f090b4db9b8",
+   "file": "include/ryujin/discretization/butcher_tableau.h",
+   "lines": [
+    185,
+    195
+   ],
+   "language": "C/C++",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "coverage_refusal",
+   "round1_cause": "G11 other",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "conservation-laws/ryujin",
+   "artifact_id": "T0002.4",
+   "commit": "56dcc48411bab4bf94d79dbec5307f090b4db9b8",
+   "file": "include/ryujin/discretization/butcher_tableau.h",
+   "lines": [
+    197,
+    208
+   ],
+   "language": "C/C++",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "coverage_refusal",
+   "round1_cause": "G11 other",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "conservation-laws/ryujin",
+   "artifact_id": "T0002.5",
+   "commit": "56dcc48411bab4bf94d79dbec5307f090b4db9b8",
+   "file": "include/ryujin/discretization/butcher_tableau.h",
+   "lines": [
+    210,
+    222
+   ],
+   "language": "C/C++",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "coverage_refusal",
+   "round1_cause": "G11 other",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "conservation-laws/ryujin",
+   "artifact_id": "T0004.1",
+   "commit": "56dcc48411bab4bf94d79dbec5307f090b4db9b8",
+   "file": "include/ryujin/discretization/time_integrator.h",
+   "lines": [
+    71,
+    77
+   ],
+   "language": "C/C++",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": true,
+   "round1_row": "maximal_literal_refusal",
+   "round1_cause": "G10 other",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "conservation-laws/ryujin",
+   "artifact_id": "T0004.2",
+   "commit": "56dcc48411bab4bf94d79dbec5307f090b4db9b8",
+   "file": "include/ryujin/discretization/time_integrator.h",
+   "lines": [
+    84,
+    91
+   ],
+   "language": "C/C++",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": true,
+   "round1_row": "maximal_literal_refusal",
+   "round1_cause": "G10 other",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "conservation-laws/ryujin",
+   "artifact_id": "T0004.3",
+   "commit": "56dcc48411bab4bf94d79dbec5307f090b4db9b8",
+   "file": "include/ryujin/discretization/time_integrator.h",
+   "lines": [
+    104,
+    110
+   ],
+   "language": "C/C++",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": true,
+   "round1_row": "maximal_literal_refusal",
+   "round1_cause": "G10 other",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "conservation-laws/ryujin",
+   "artifact_id": "T0004.4",
+   "commit": "56dcc48411bab4bf94d79dbec5307f090b4db9b8",
+   "file": "include/ryujin/discretization/time_integrator.h",
+   "lines": [
+    117,
+    124
+   ],
+   "language": "C/C++",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": true,
+   "round1_row": "maximal_literal_refusal",
+   "round1_cause": "G10 other",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "conservation-laws/ryujin",
+   "artifact_id": "T0004.5",
+   "commit": "56dcc48411bab4bf94d79dbec5307f090b4db9b8",
+   "file": "include/ryujin/discretization/time_integrator.h",
+   "lines": [
+    131,
+    138
+   ],
+   "language": "C/C++",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": true,
+   "round1_row": "maximal_literal_refusal",
+   "round1_cause": "G10 other",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "conservation-laws/ryujin",
+   "artifact_id": "T0023.1",
+   "commit": "56dcc48411bab4bf94d79dbec5307f090b4db9b8",
+   "file": "source/discretization/time_stepping.template.h",
+   "lines": [
+    50,
+    62
+   ],
+   "language": "C/C++",
+   "form": "shu_osher",
+   "step_code": true,
+   "inactive": false,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 invented off-schema field",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "conservation-laws/ryujin",
+   "artifact_id": "T0024.1",
+   "commit": "56dcc48411bab4bf94d79dbec5307f090b4db9b8",
+   "file": "source/discretization/time_stepping.template.h",
+   "lines": [
+    82,
+    103
+   ],
+   "language": "C/C++",
+   "form": "shu_osher",
+   "step_code": true,
+   "inactive": false,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 invented off-schema field",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "gimli-org/pyGIMLi",
+   "artifact_id": "T0002.1",
+   "commit": "70fbea8fa9422657524123203b232416d6af2627",
+   "file": "pygimli/solver/solver.py",
+   "lines": [
+    2768,
+    2772
+   ],
+   "language": "Python",
+   "form": "shu_osher",
+   "step_code": true,
+   "inactive": false,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 schema other",
+   "attempted": true,
+   "executable": true,
+   "method": "tagging",
+   "calls": [
+    "pygimli/solver/solver.py:2709 RungeKutta",
+    "pygimli/solver/solver.py:2727 __init__",
+    "pygimli/solver/solver.py:2763 step",
+    "pygimli/solver/solver.py:2768-2772 order == 1"
+   ],
+   "replaced": "solver.explicitRHS (the RHS) on a bare solver object; attributes order, time, dt, tMax, u set on the instance",
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/gimli-org__pyGIMLi.py",
+   "adapter_sha256": "27c20e82338787bd89f2ab267ea1eabea0622142ed793b3b705ae934413ed1a8",
+   "reading": {
+    "stages": 1,
+    "shu_osher": {
+     "alpha[1][0]": {
+      "value": "1/1",
+      "float": false
+     },
+     "beta[1][0]": {
+      "value": "1/1",
+      "float": false
+     },
+     "c[1]": {
+      "value": "0/1",
+      "float": false
+     }
+    },
+    "butcher": {
+     "b[1]": {
+      "value": "1/1",
+      "float": false
+     },
+     "c[1]": {
+      "value": "0/1",
+      "float": false
+     }
+    }
+   },
+   "agreement": {
+    "form": "shu_osher",
+    "rows": [
+     {
+      "pos": "alpha[1][0]",
+      "status": "agree",
+      "text": "self.u",
+      "factors": [
+       "1"
+      ],
+      "line": 2772,
+      "adjudicated": {
+       "value": "1/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "value": "1/1",
+       "float": false
+      }
+     },
+     {
+      "pos": "beta[1][0]",
+      "status": "agree",
+      "text": "self.dt * k1",
+      "factors": [
+       "1"
+      ],
+      "line": 2772,
+      "adjudicated": {
+       "value": "1/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "value": "1/1",
+       "float": false
+      }
+     }
+    ],
+    "counts": {
+     "agree": 2
+    }
+   }
+  },
+  {
+   "repository": "gimli-org/pyGIMLi",
+   "artifact_id": "T0002.2",
+   "commit": "70fbea8fa9422657524123203b232416d6af2627",
+   "file": "pygimli/solver/solver.py",
+   "lines": [
+    2774,
+    2783
+   ],
+   "language": "Python",
+   "form": "shu_osher",
+   "step_code": true,
+   "inactive": false,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 schema other",
+   "attempted": true,
+   "executable": true,
+   "method": "tagging",
+   "calls": [
+    "pygimli/solver/solver.py:2709 RungeKutta",
+    "pygimli/solver/solver.py:2727 __init__",
+    "pygimli/solver/solver.py:2763 step",
+    "pygimli/solver/solver.py:2774-2783 order == 3"
+   ],
+   "replaced": "solver.explicitRHS (the RHS) on a bare solver object; attributes order, time, dt, tMax, u set on the instance",
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/gimli-org__pyGIMLi.py",
+   "adapter_sha256": "27c20e82338787bd89f2ab267ea1eabea0622142ed793b3b705ae934413ed1a8",
+   "reading": {
+    "stages": 3,
+    "shu_osher": {
+     "alpha[1][0]": {
+      "value": "1/1",
+      "float": false
+     },
+     "alpha[2][0]": {
+      "value": "3/4",
+      "float": false
+     },
+     "alpha[2][1]": {
+      "value": "1/4",
+      "float": false
+     },
+     "alpha[3][0]": {
+      "value": "1/3",
+      "float": false
+     },
+     "alpha[3][2]": {
+      "value": "2/3",
+      "float": false
+     },
+     "beta[1][0]": {
+      "value": "1/1",
+      "float": false
+     },
+     "beta[2][1]": {
+      "value": "1/4",
+      "float": false
+     },
+     "beta[3][2]": {
+      "value": "2/3",
+      "float": false
+     },
+     "c[1]": {
+      "value": "0/1",
+      "float": false
+     },
+     "c[2]": {
+      "value": "0/1",
+      "float": false
+     },
+     "c[3]": {
+      "value": "0/1",
+      "float": false
+     }
+    },
+    "butcher": {
+     "A[2][1]": {
+      "value": "1/1",
+      "float": false
+     },
+     "A[3][1]": {
+      "value": "1/4",
+      "float": false
+     },
+     "A[3][2]": {
+      "value": "1/4",
+      "float": false
+     },
+     "b[1]": {
+      "value": "1/6",
+      "float": false
+     },
+     "b[2]": {
+      "value": "1/6",
+      "float": false
+     },
+     "b[3]": {
+      "value": "2/3",
+      "float": false
+     },
+     "c[1]": {
+      "value": "0/1",
+      "float": false
+     },
+     "c[2]": {
+      "value": "0/1",
+      "float": false
+     },
+     "c[3]": {
+      "value": "0/1",
+      "float": false
+     }
+    }
+   },
+   "agreement": {
+    "form": "shu_osher",
+    "rows": [
+     {
+      "pos": "alpha[1][0]",
+      "status": "agree",
+      "text": "self.u",
+      "factors": [
+       "1"
+      ],
+      "line": 2776,
+      "adjudicated": {
+       "value": "1/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "value": "1/1",
+       "float": false
+      }
+     },
+     {
+      "pos": "beta[1][0]",
+      "status": "agree",
+      "text": "self.dt * k1",
+      "factors": [
+       "1"
+      ],
+      "line": 2776,
+      "adjudicated": {
+       "value": "1/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "value": "1/1",
+       "float": false
+      }
+     },
+     {
+      "pos": "alpha[2][0]",
+      "status": "agree",
+      "text": "3*self.u",
+      "factors": [
+       "3",
+       "/4"
+      ],
+      "line": 2779,
+      "adjudicated": {
+       "value": "3/4",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "value": "3/4",
+       "float": false
+      }
+     },
+     {
+      "pos": "alpha[2][1]",
+      "status": "agree",
+      "text": "k1",
+      "factors": [
+       "1",
+       "/4"
+      ],
+      "line": 2779,
+      "adjudicated": {
+       "value": "1/4",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "value": "1/4",
+       "float": false
+      }
+     },
+     {
+      "pos": "beta[2][1]",
+      "status": "agree",
+      "text": "self.dt*k2",
+      "factors": [
+       "1",
+       "/4"
+      ],
+      "line": 2779,
+      "adjudicated": {
+       "value": "1/4",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "value": "1/4",
+       "float": false
+      }
+     },
+     {
+      "pos": "alpha[3][0]",
+      "status": "agree",
+      "text": "self.u",
+      "factors": [
+       "1",
+       "/3"
+      ],
+      "line": 2783,
+      "adjudicated": {
+       "value": "1/3",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "value": "1/3",
+       "float": false
+      }
+     },
+     {
+      "pos": "alpha[3][2]",
+      "status": "agree",
+      "text": "2*k2",
+      "factors": [
+       "2",
+       "/3"
+      ],
+      "line": 2783,
+      "adjudicated": {
+       "value": "2/3",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "value": "2/3",
+       "float": false
+      }
+     },
+     {
+      "pos": "beta[3][2]",
+      "status": "agree",
+      "text": "2*self.dt*k3",
+      "factors": [
+       "2",
+       "/3"
+      ],
+      "line": 2783,
+      "adjudicated": {
+       "value": "2/3",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "value": "2/3",
+       "float": false
+      }
+     }
+    ],
+    "counts": {
+     "agree": 8
+    }
+   }
+  },
+  {
+   "repository": "gimli-org/pyGIMLi",
+   "artifact_id": "T0002.3",
+   "commit": "70fbea8fa9422657524123203b232416d6af2627",
+   "file": "pygimli/solver/solver.py",
+   "lines": [
+    2785,
+    2795
+   ],
+   "language": "Python",
+   "form": "shu_osher",
+   "step_code": true,
+   "inactive": false,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 schema other",
+   "attempted": true,
+   "executable": true,
+   "method": "tagging",
+   "calls": [
+    "pygimli/solver/solver.py:2709 RungeKutta",
+    "pygimli/solver/solver.py:2727 __init__",
+    "pygimli/solver/solver.py:2763 step",
+    "pygimli/solver/solver.py:2785-2795 order == 4"
+   ],
+   "replaced": "solver.explicitRHS (the RHS) on a bare solver object; attributes order, time, dt, tMax, u set on the instance",
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/gimli-org__pyGIMLi.py",
+   "adapter_sha256": "27c20e82338787bd89f2ab267ea1eabea0622142ed793b3b705ae934413ed1a8",
+   "reading": {
+    "stages": 4,
+    "shu_osher": {
+     "alpha[1][0]": {
+      "value": "1/1",
+      "float": false
+     },
+     "alpha[2][0]": {
+      "value": "1/1",
+      "float": false
+     },
+     "alpha[3][0]": {
+      "value": "1/1",
+      "float": false
+     },
+     "alpha[4][0]": {
+      "value": "1/1",
+      "float": false
+     },
+     "beta[1][0]": {
+      "value": "1/2",
+      "float": false
+     },
+     "beta[2][1]": {
+      "value": "1/2",
+      "float": false
+     },
+     "beta[3][2]": {
+      "value": "1/1",
+      "float": false
+     },
+     "beta[4][0]": {
+      "value": "6004799503160661/36028797018963968",
+      "float": true,
+      "repr": "0.16666666666666666"
+     },
+     "beta[4][1]": {
+      "value": "6004799503160661/18014398509481984",
+      "float": true,
+      "repr": "0.3333333333333333"
+     },
+     "beta[4][2]": {
+      "value": "6004799503160661/18014398509481984",
+      "float": true,
+      "repr": "0.3333333333333333"
+     },
+     "beta[4][3]": {
+      "value": "6004799503160661/36028797018963968",
+      "float": true,
+      "repr": "0.16666666666666666"
+     },
+     "c[1]": {
+      "value": "0/1",
+      "float": false
+     },
+     "c[2]": {
+      "value": "1/2",
+      "float": false
+     },
+     "c[3]": {
+      "value": "1/2",
+      "float": false
+     },
+     "c[4]": {
+      "value": "1/1",
+      "float": false
+     }
+    },
+    "butcher": {
+     "A[2][1]": {
+      "value": "1/2",
+      "float": false
+     },
+     "A[3][2]": {
+      "value": "1/2",
+      "float": false
+     },
+     "A[4][3]": {
+      "value": "1/1",
+      "float": false
+     },
+     "b[1]": {
+      "value": "6004799503160661/36028797018963968",
+      "float": true,
+      "repr": "0.16666666666666666"
+     },
+     "b[2]": {
+      "value": "6004799503160661/18014398509481984",
+      "float": true,
+      "repr": "0.3333333333333333"
+     },
+     "b[3]": {
+      "value": "6004799503160661/18014398509481984",
+      "float": true,
+      "repr": "0.3333333333333333"
+     },
+     "b[4]": {
+      "value": "6004799503160661/36028797018963968",
+      "float": true,
+      "repr": "0.16666666666666666"
+     },
+     "c[1]": {
+      "value": "0/1",
+      "float": false
+     },
+     "c[2]": {
+      "value": "1/2",
+      "float": false
+     },
+     "c[3]": {
+      "value": "1/2",
+      "float": false
+     },
+     "c[4]": {
+      "value": "1/1",
+      "float": false
+     }
+    }
+   },
+   "agreement": {
+    "form": "shu_osher",
+    "rows": [
+     {
+      "pos": "alpha[1][0]",
+      "status": "agree",
+      "text": "self.u",
+      "factors": [
+       "1"
+      ],
+      "line": 2789,
+      "adjudicated": {
+       "value": "1/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "value": "1/1",
+       "float": false
+      }
+     },
+     {
+      "pos": "beta[1][0]",
+      "status": "agree",
+      "text": "self.dt/2 * k1",
+      "factors": [
+       "/2"
+      ],
+      "line": 2789,
+      "adjudicated": {
+       "value": "1/2",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "value": "1/2",
+       "float": false
+      }
+     },
+     {
+      "pos": "alpha[2][0]",
+      "status": "agree",
+      "text": "self.u",
+      "factors": [
+       "1"
+      ],
+      "line": 2791,
+      "adjudicated": {
+       "value": "1/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "value": "1/1",
+       "float": false
+      }
+     },
+     {
+      "pos": "beta[2][1]",
+      "status": "agree",
+      "text": "self.dt/2 * k2",
+      "factors": [
+       "/2"
+      ],
+      "line": 2791,
+      "adjudicated": {
+       "value": "1/2",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "value": "1/2",
+       "float": false
+      }
+     },
+     {
+      "pos": "alpha[3][0]",
+      "status": "agree",
+      "text": "self.u",
+      "factors": [
+       "1"
+      ],
+      "line": 2793,
+      "adjudicated": {
+       "value": "1/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "value": "1/1",
+       "float": false
+      }
+     },
+     {
+      "pos": "beta[3][2]",
+      "status": "agree",
+      "text": "self.dt * k3",
+      "factors": [
+       "1"
+      ],
+      "line": 2793,
+      "adjudicated": {
+       "value": "1/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "value": "1/1",
+       "float": false
+      }
+     },
+     {
+      "pos": "alpha[4][0]",
+      "status": "agree",
+      "text": "self.u",
+      "factors": [
+       "1"
+      ],
+      "line": 2795,
+      "adjudicated": {
+       "value": "1/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "value": "1/1",
+       "float": false
+      }
+     },
+     {
+      "pos": "beta[4][0]",
+      "status": "agree",
+      "text": "1./6. * self.dt * (k1",
+      "factors": [
+       "1./6.",
+       "1"
+      ],
+      "line": 2795,
+      "adjudicated": {
+       "value": "6004799503160661/36028797018963968",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "value": "6004799503160661/36028797018963968",
+       "float": true,
+       "repr": "0.16666666666666666"
+      }
+     },
+     {
+      "pos": "beta[4][1]",
+      "status": "agree",
+      "text": "2.0 * k2",
+      "factors": [
+       "1./6.",
+       "2.0"
+      ],
+      "line": 2795,
+      "adjudicated": {
+       "value": "6004799503160661/18014398509481984",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "value": "6004799503160661/18014398509481984",
+       "float": true,
+       "repr": "0.3333333333333333"
+      }
+     },
+     {
+      "pos": "beta[4][2]",
+      "status": "agree",
+      "text": "2.0 * k3",
+      "factors": [
+       "1./6.",
+       "2.0"
+      ],
+      "line": 2795,
+      "adjudicated": {
+       "value": "6004799503160661/18014398509481984",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "value": "6004799503160661/18014398509481984",
+       "float": true,
+       "repr": "0.3333333333333333"
+      }
+     },
+     {
+      "pos": "beta[4][3]",
+      "status": "agree",
+      "text": "k4)",
+      "factors": [
+       "1./6.",
+       "1"
+      ],
+      "line": 2795,
+      "adjudicated": {
+       "value": "6004799503160661/36028797018963968",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "value": "6004799503160661/36028797018963968",
+       "float": true,
+       "repr": "0.16666666666666666"
+      }
+     },
+     {
+      "pos": "c[2]",
+      "status": "execution only",
+      "exec": {
+       "value": "1/2",
+       "float": false
+      }
+     },
+     {
+      "pos": "c[3]",
+      "status": "execution only",
+      "exec": {
+       "value": "1/2",
+       "float": false
+      }
+     },
+     {
+      "pos": "c[4]",
+      "status": "execution only",
+      "exec": {
+       "value": "1/1",
+       "float": false
+      }
+     }
+    ],
+    "counts": {
+     "agree": 11,
+     "execution only": 3
+    }
+   }
+  },
+  {
+   "repository": "idaholab/moose",
+   "artifact_id": "T0003.1",
+   "commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+   "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+   "lines": [
+    18,
+    21
+   ],
+   "language": "C/C++",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": true,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 invented off-schema field",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "idaholab/moose",
+   "artifact_id": "T0003.2",
+   "commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+   "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+   "lines": [
+    35,
+    37
+   ],
+   "language": "C/C++",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 invented off-schema field",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "idaholab/moose",
+   "artifact_id": "T0007.1",
+   "commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+   "file": "framework/include/timeintegrators/Heun.h",
+   "lines": [
+    18,
+    21
+   ],
+   "language": "C/C++",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": true,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 invented off-schema field",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "idaholab/moose",
+   "artifact_id": "T0007.2",
+   "commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+   "file": "framework/include/timeintegrators/Heun.h",
+   "lines": [
+    34,
+    36
+   ],
+   "language": "C/C++",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 invented off-schema field",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "idaholab/moose",
+   "artifact_id": "T0014.1",
+   "commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+   "file": "framework/include/timeintegrators/Ralston.h",
+   "lines": [
+    18,
+    21
+   ],
+   "language": "C/C++",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": true,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 invented off-schema field",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "idaholab/moose",
+   "artifact_id": "T0014.2",
+   "commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+   "file": "framework/include/timeintegrators/Ralston.h",
+   "lines": [
+    34,
+    36
+   ],
+   "language": "C/C++",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 invented off-schema field",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "idaholab/moose",
+   "artifact_id": "T0017.1",
+   "commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+   "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+   "lines": [
+    44,
+    46
+   ],
+   "language": "C/C++",
+   "form": "shu_osher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 invented off-schema field",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "idaholab/moose",
+   "artifact_id": "T0017.2",
+   "commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+   "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+   "lines": [
+    50,
+    52
+   ],
+   "language": "C/C++",
+   "form": "shu_osher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 invented off-schema field",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "idaholab/moose",
+   "artifact_id": "T0017.3",
+   "commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+   "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+   "lines": [
+    56,
+    58
+   ],
+   "language": "C/C++",
+   "form": "shu_osher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 invented off-schema field",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "idaholab/moose",
+   "artifact_id": "T0030.1",
+   "commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+   "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+   "lines": [
+    61,
+    61
+   ],
+   "language": "Python",
+   "form": "shu_osher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 invented off-schema field",
+   "attempted": true,
+   "executable": true,
+   "method": "tagging",
+   "calls": [
+    "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:17 SSPRK",
+    "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:18-23 __init__",
+    "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:61 ssprk11",
+    "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35-45 solveStep"
+   ],
+   "replaced": "f, the right-hand side argument of solveStep",
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/idaholab__moose.py",
+   "adapter_sha256": "fa10f8f38c026d5b2cce8e02205b97bc9a7cf8eb7ac799db99e9d47a82189846",
+   "reading": {
+    "stages": 1,
+    "shu_osher": {
+     "alpha[1][0]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "beta[1][0]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "c[1]": {
+      "value": "0/1",
+      "float": true,
+      "repr": "0.0"
+     }
+    },
+    "butcher": {
+     "b[1]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "c[1]": {
+      "value": "0/1",
+      "float": true,
+      "repr": "0.0"
+     }
+    },
+    "table_as_stored": {
+     "a[0][0]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "b[0]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "c[0]": {
+      "value": "0/1",
+      "float": true,
+      "repr": "0.0"
+     }
+    }
+   },
+   "agreement": {
+    "form": "shu_osher",
+    "rows": [
+     {
+      "pos": "alpha[1][0]",
+      "status": "agree",
+      "text": "1.0",
+      "factors": null,
+      "line": 61,
+      "adjudicated": {
+       "value": "1/1",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "value": "1/1",
+       "float": true,
+       "repr": "1.0"
+      }
+     },
+     {
+      "pos": "beta[1][0]",
+      "status": "agree",
+      "text": "1.0",
+      "factors": null,
+      "line": 61,
+      "adjudicated": {
+       "value": "1/1",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "value": "1/1",
+       "float": true,
+       "repr": "1.0"
+      }
+     },
+     {
+      "pos": "c[1]",
+      "status": "agree",
+      "text": "0.0",
+      "factors": null,
+      "line": 61,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "value": "0/1",
+       "float": true,
+       "repr": "0.0"
+      }
+     }
+    ],
+    "counts": {
+     "agree": 3
+    }
+   }
+  },
+  {
+   "repository": "idaholab/moose",
+   "artifact_id": "T0030.2",
+   "commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+   "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+   "lines": [
+    62,
+    62
+   ],
+   "language": "Python",
+   "form": "shu_osher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 invented off-schema field",
+   "attempted": true,
+   "executable": true,
+   "method": "tagging",
+   "calls": [
+    "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:17 SSPRK",
+    "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:18-23 __init__",
+    "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:62 ssprk22",
+    "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35-45 solveStep"
+   ],
+   "replaced": "f, the right-hand side argument of solveStep",
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/idaholab__moose.py",
+   "adapter_sha256": "fa10f8f38c026d5b2cce8e02205b97bc9a7cf8eb7ac799db99e9d47a82189846",
+   "reading": {
+    "stages": 2,
+    "shu_osher": {
+     "alpha[1][0]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "alpha[2][0]": {
+      "value": "1/2",
+      "float": true,
+      "repr": "0.5"
+     },
+     "alpha[2][1]": {
+      "value": "1/2",
+      "float": true,
+      "repr": "0.5"
+     },
+     "beta[1][0]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "beta[2][1]": {
+      "value": "1/2",
+      "float": true,
+      "repr": "0.5"
+     },
+     "c[1]": {
+      "value": "0/1",
+      "float": true,
+      "repr": "0.0"
+     },
+     "c[2]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     }
+    },
+    "butcher": {
+     "A[2][1]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "b[1]": {
+      "value": "1/2",
+      "float": true,
+      "repr": "0.5"
+     },
+     "b[2]": {
+      "value": "1/2",
+      "float": true,
+      "repr": "0.5"
+     },
+     "c[1]": {
+      "value": "0/1",
+      "float": true,
+      "repr": "0.0"
+     },
+     "c[2]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     }
+    },
+    "table_as_stored": {
+     "a[0][0]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "a[0][1]": {
+      "value": "0/1",
+      "float": true,
+      "repr": "0.0"
+     },
+     "a[1][0]": {
+      "value": "1/2",
+      "float": true,
+      "repr": "0.5"
+     },
+     "a[1][1]": {
+      "value": "1/2",
+      "float": true,
+      "repr": "0.5"
+     },
+     "b[0]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "b[1]": {
+      "value": "1/2",
+      "float": true,
+      "repr": "0.5"
+     },
+     "c[0]": {
+      "value": "0/1",
+      "float": true,
+      "repr": "0.0"
+     },
+     "c[1]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     }
+    }
+   },
+   "agreement": {
+    "form": "shu_osher",
+    "rows": [
+     {
+      "pos": "alpha[1][0]",
+      "status": "agree",
+      "text": "1.0",
+      "factors": null,
+      "line": 62,
+      "adjudicated": {
+       "value": "1/1",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "value": "1/1",
+       "float": true,
+       "repr": "1.0"
+      }
+     },
+     {
+      "pos": "alpha[1][1]",
+      "status": "agree",
+      "text": "0.0",
+      "factors": null,
+      "line": 62,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "value": "0/1",
+       "float": false,
+       "absent": true
+      }
+     },
+     {
+      "pos": "alpha[2][0]",
+      "status": "agree",
+      "text": "0.5",
+      "factors": null,
+      "line": 62,
+      "adjudicated": {
+       "value": "1/2",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "value": "1/2",
+       "float": true,
+       "repr": "0.5"
+      }
+     },
+     {
+      "pos": "alpha[2][1]",
+      "status": "agree",
+      "text": "0.5",
+      "factors": null,
+      "line": 62,
+      "adjudicated": {
+       "value": "1/2",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "value": "1/2",
+       "float": true,
+       "repr": "0.5"
+      }
+     },
+     {
+      "pos": "beta[1][0]",
+      "status": "agree",
+      "text": "1.0",
+      "factors": null,
+      "line": 62,
+      "adjudicated": {
+       "value": "1/1",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "value": "1/1",
+       "float": true,
+       "repr": "1.0"
+      }
+     },
+     {
+      "pos": "beta[2][1]",
+      "status": "agree",
+      "text": "0.5",
+      "factors": null,
+      "line": 62,
+      "adjudicated": {
+       "value": "1/2",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "value": "1/2",
+       "float": true,
+       "repr": "0.5"
+      }
+     },
+     {
+      "pos": "c[1]",
+      "status": "agree",
+      "text": "0.0",
+      "factors": null,
+      "line": 62,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "value": "0/1",
+       "float": true,
+       "repr": "0.0"
+      }
+     },
+     {
+      "pos": "c[2]",
+      "status": "agree",
+      "text": "1.0",
+      "factors": null,
+      "line": 62,
+      "adjudicated": {
+       "value": "1/1",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "value": "1/1",
+       "float": true,
+       "repr": "1.0"
+      }
+     }
+    ],
+    "counts": {
+     "agree": 8
+    }
+   }
+  },
+  {
+   "repository": "idaholab/moose",
+   "artifact_id": "T0030.3",
+   "commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+   "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+   "lines": [
+    63,
+    68
+   ],
+   "language": "Python",
+   "form": "shu_osher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 invented off-schema field",
+   "attempted": true,
+   "executable": true,
+   "method": "tagging",
+   "calls": [
+    "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:17 SSPRK",
+    "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:18-23 __init__",
+    "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:63-68 ssprk33",
+    "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35-45 solveStep"
+   ],
+   "replaced": "f, the right-hand side argument of solveStep",
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/idaholab__moose.py",
+   "adapter_sha256": "fa10f8f38c026d5b2cce8e02205b97bc9a7cf8eb7ac799db99e9d47a82189846",
+   "reading": {
+    "stages": 3,
+    "shu_osher": {
+     "alpha[1][0]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "alpha[2][0]": {
+      "value": "3/4",
+      "float": true,
+      "repr": "0.75"
+     },
+     "alpha[2][1]": {
+      "value": "1/4",
+      "float": true,
+      "repr": "0.25"
+     },
+     "alpha[3][0]": {
+      "value": "6004799503160661/18014398509481984",
+      "float": true,
+      "repr": "0.3333333333333333"
+     },
+     "alpha[3][2]": {
+      "value": "6004799503160661/9007199254740992",
+      "float": true,
+      "repr": "0.6666666666666666"
+     },
+     "beta[1][0]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "beta[2][1]": {
+      "value": "1/4",
+      "float": true,
+      "repr": "0.25"
+     },
+     "beta[3][2]": {
+      "value": "6004799503160661/9007199254740992",
+      "float": true,
+      "repr": "0.6666666666666666"
+     },
+     "c[1]": {
+      "value": "0/1",
+      "float": true,
+      "repr": "0.0"
+     },
+     "c[2]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "c[3]": {
+      "value": "1/2",
+      "float": true,
+      "repr": "0.5"
+     }
+    },
+    "butcher": {
+     "A[2][1]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "A[3][1]": {
+      "value": "1/4",
+      "float": true,
+      "repr": "0.25"
+     },
+     "A[3][2]": {
+      "value": "1/4",
+      "float": true,
+      "repr": "0.25"
+     },
+     "b[1]": {
+      "value": "6004799503160661/36028797018963968",
+      "float": true,
+      "repr": "0.16666666666666666"
+     },
+     "b[2]": {
+      "value": "6004799503160661/36028797018963968",
+      "float": true,
+      "repr": "0.16666666666666666"
+     },
+     "b[3]": {
+      "value": "6004799503160661/9007199254740992",
+      "float": true,
+      "repr": "0.6666666666666666"
+     },
+     "c[1]": {
+      "value": "0/1",
+      "float": true,
+      "repr": "0.0"
+     },
+     "c[2]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "c[3]": {
+      "value": "1/2",
+      "float": true,
+      "repr": "0.5"
+     }
+    },
+    "table_as_stored": {
+     "a[0][0]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "a[0][1]": {
+      "value": "0/1",
+      "float": true,
+      "repr": "0.0"
+     },
+     "a[0][2]": {
+      "value": "0/1",
+      "float": true,
+      "repr": "0.0"
+     },
+     "a[1][0]": {
+      "value": "3/4",
+      "float": true,
+      "repr": "0.75"
+     },
+     "a[1][1]": {
+      "value": "1/4",
+      "float": true,
+      "repr": "0.25"
+     },
+     "a[1][2]": {
+      "value": "0/1",
+      "float": true,
+      "repr": "0.0"
+     },
+     "a[2][0]": {
+      "value": "6004799503160661/18014398509481984",
+      "float": true,
+      "repr": "0.3333333333333333"
+     },
+     "a[2][1]": {
+      "value": "0/1",
+      "float": true,
+      "repr": "0.0"
+     },
+     "a[2][2]": {
+      "value": "6004799503160661/9007199254740992",
+      "float": true,
+      "repr": "0.6666666666666666"
+     },
+     "b[0]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "b[1]": {
+      "value": "1/4",
+      "float": true,
+      "repr": "0.25"
+     },
+     "b[2]": {
+      "value": "6004799503160661/9007199254740992",
+      "float": true,
+      "repr": "0.6666666666666666"
+     },
+     "c[0]": {
+      "value": "0/1",
+      "float": true,
+      "repr": "0.0"
+     },
+     "c[1]": {
+      "value": "1/1",
+      "float": true,
+      "repr": "1.0"
+     },
+     "c[2]": {
+      "value": "1/2",
+      "float": true,
+      "repr": "0.5"
+     }
+    }
+   },
+   "agreement": {
+    "form": "shu_osher",
+    "rows": [
+     {
+      "pos": "alpha[1][0]",
+      "status": "agree",
+      "text": "1.0",
+      "factors": null,
+      "line": 65,
+      "adjudicated": {
+       "value": "1/1",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "value": "1/1",
+       "float": true,
+       "repr": "1.0"
+      }
+     },
+     {
+      "pos": "alpha[1][1]",
+      "status": "agree",
+      "text": "0.0",
+      "factors": null,
+      "line": 65,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "value": "0/1",
+       "float": false,
+       "absent": true
+      }
+     },
+     {
+      "pos": "alpha[1][2]",
+      "status": "agree",
+      "text": "0.0",
+      "factors": null,
+      "line": 65,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "value": "0/1",
+       "float": false,
+       "absent": true
+      }
+     },
+     {
+      "pos": "alpha[2][0]",
+      "status": "agree",
+      "text": "0.75",
+      "factors": null,
+      "line": 65,
+      "adjudicated": {
+       "value": "3/4",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "value": "3/4",
+       "float": true,
+       "repr": "0.75"
+      }
+     },
+     {
+      "pos": "alpha[2][1]",
+      "status": "agree",
+      "text": "0.25",
+      "factors": null,
+      "line": 65,
+      "adjudicated": {
+       "value": "1/4",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "value": "1/4",
+       "float": true,
+       "repr": "0.25"
+      }
+     },
+     {
+      "pos": "alpha[2][2]",
+      "status": "agree",
+      "text": "0.0",
+      "factors": null,
+      "line": 65,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "value": "0/1",
+       "float": false,
+       "absent": true
+      }
+     },
+     {
+      "pos": "alpha[3][0]",
+      "status": "agree",
+      "text": "1.0 / 3.0",
+      "factors": null,
+      "line": 65,
+      "adjudicated": {
+       "value": "6004799503160661/18014398509481984",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "value": "6004799503160661/18014398509481984",
+       "float": true,
+       "repr": "0.3333333333333333"
+      }
+     },
+     {
+      "pos": "alpha[3][1]",
+      "status": "agree",
+      "text": "0.0",
+      "factors": null,
+      "line": 65,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "value": "0/1",
+       "float": false,
+       "absent": true
+      }
+     },
+     {
+      "pos": "alpha[3][2]",
+      "status": "agree",
+      "text": "2.0 / 3.0",
+      "factors": null,
+      "line": 65,
+      "adjudicated": {
+       "value": "6004799503160661/9007199254740992",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "value": "6004799503160661/9007199254740992",
+       "float": true,
+       "repr": "0.6666666666666666"
+      }
+     },
+     {
+      "pos": "beta[1][0]",
+      "status": "agree",
+      "text": "1.0",
+      "factors": null,
+      "line": 66,
+      "adjudicated": {
+       "value": "1/1",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "value": "1/1",
+       "float": true,
+       "repr": "1.0"
+      }
+     },
+     {
+      "pos": "beta[2][1]",
+      "status": "agree",
+      "text": "0.25",
+      "factors": null,
+      "line": 66,
+      "adjudicated": {
+       "value": "1/4",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "value": "1/4",
+       "float": true,
+       "repr": "0.25"
+      }
+     },
+     {
+      "pos": "beta[3][2]",
+      "status": "agree",
+      "text": "2.0 / 3.0",
+      "factors": null,
+      "line": 66,
+      "adjudicated": {
+       "value": "6004799503160661/9007199254740992",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "value": "6004799503160661/9007199254740992",
+       "float": true,
+       "repr": "0.6666666666666666"
+      }
+     },
+     {
+      "pos": "c[1]",
+      "status": "agree",
+      "text": "0.0",
+      "factors": null,
+      "line": 67,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "value": "0/1",
+       "float": true,
+       "repr": "0.0"
+      }
+     },
+     {
+      "pos": "c[2]",
+      "status": "agree",
+      "text": "1.0",
+      "factors": null,
+      "line": 67,
+      "adjudicated": {
+       "value": "1/1",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "value": "1/1",
+       "float": true,
+       "repr": "1.0"
+      }
+     },
+     {
+      "pos": "c[3]",
+      "status": "agree",
+      "text": "0.5",
+      "factors": null,
+      "line": 67,
+      "adjudicated": {
+       "value": "1/2",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "value": "1/2",
+       "float": true,
+       "repr": "0.5"
+      }
+     }
+    ],
+    "counts": {
+     "agree": 15
+    }
+   }
+  },
+  {
+   "repository": "jacobwilliams/Fortran-Astrodynamics-Toolkit",
+   "artifact_id": "T0002.1",
+   "commit": "a6da9b0d2f340fd17c45e3c2497152872c84f3a4",
+   "file": "src/rk_module.f90",
+   "lines": [
+    338,
+    348
+   ],
+   "language": "Fortran",
+   "form": "shu_osher",
+   "step_code": true,
+   "inactive": false,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 invented off-schema field",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "jacobwilliams/Fortran-Astrodynamics-Toolkit",
+   "artifact_id": "T0002.2",
+   "commit": "a6da9b0d2f340fd17c45e3c2497152872c84f3a4",
+   "file": "src/rk_module.f90",
+   "lines": [
+    376,
+    445
+   ],
+   "language": "Fortran",
+   "form": "shu_osher",
+   "step_code": true,
+   "inactive": false,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 invented off-schema field",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "jacobwilliams/Fortran-Astrodynamics-Toolkit",
+   "artifact_id": "T0007.1",
+   "commit": "a6da9b0d2f340fd17c45e3c2497152872c84f3a4",
+   "file": "src/rk_module_variable_step.f90",
+   "lines": [
+    837,
+    942
+   ],
+   "language": "Fortran",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 invented off-schema field",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "jacobwilliams/Fortran-Astrodynamics-Toolkit",
+   "artifact_id": "T0008.1",
+   "commit": "a6da9b0d2f340fd17c45e3c2497152872c84f3a4",
+   "file": "src/rk_module_variable_step.f90",
+   "lines": [
+    967,
+    1112
+   ],
+   "language": "Fortran",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "incomplete",
+   "round1_cause": "G8 incomplete",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "jacobwilliams/Fortran-Astrodynamics-Toolkit",
+   "artifact_id": "T0009.1",
+   "commit": "a6da9b0d2f340fd17c45e3c2497152872c84f3a4",
+   "file": "src/rk_module_variable_step.f90",
+   "lines": [
+    1137,
+    1275
+   ],
+   "language": "Fortran",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "coverage_refusal",
+   "round1_cause": "G11 other",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "jacobwilliams/Fortran-Astrodynamics-Toolkit",
+   "artifact_id": "T0010.1",
+   "commit": "a6da9b0d2f340fd17c45e3c2497152872c84f3a4",
+   "file": "src/rk_module_variable_step.f90",
+   "lines": [
+    1300,
+    1456
+   ],
+   "language": "Fortran",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "coverage_refusal",
+   "round1_cause": "G11 other",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "jacobwilliams/Fortran-Astrodynamics-Toolkit",
+   "artifact_id": "T0011.1",
+   "commit": "a6da9b0d2f340fd17c45e3c2497152872c84f3a4",
+   "file": "src/rk_module_variable_step.f90",
+   "lines": [
+    1479,
+    1953
+   ],
+   "language": "Fortran",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "coverage_refusal",
+   "round1_cause": "G11 other",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "jacobwilliams/Fortran-Astrodynamics-Toolkit",
+   "artifact_id": "T0012.1",
+   "commit": "a6da9b0d2f340fd17c45e3c2497152872c84f3a4",
+   "file": "src/rk_module_variable_step.f90",
+   "lines": [
+    1977,
+    2855
+   ],
+   "language": "Fortran",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": false,
+   "round1_row": "coverage_refusal",
+   "round1_cause": "G11 other",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Fortran/C/C++ (brief, C)",
+   "reason": "stays on the text route"
+  },
+  {
+   "repository": "mberto79/XCALibre.jl",
+   "artifact_id": "T0007.1",
+   "commit": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45",
+   "file": "src/Solvers/Solvers_4_Godunov.jl",
+   "lines": [
+    44,
+    47
+   ],
+   "language": "Julia",
+   "form": "shu_osher",
+   "step_code": false,
+   "inactive": true,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 schema other",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Julia repository outside the brief list",
+   "reason": "the brief orders RootedTrees.jl, ClimaTimeSteppers.jl, XCALibre.jl only"
+  },
+  {
+   "repository": "mberto79/XCALibre.jl",
+   "artifact_id": "T0007.2",
+   "commit": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45",
+   "file": "src/Solvers/Solvers_4_Godunov.jl",
+   "lines": [
+    54,
+    54
+   ],
+   "language": "Julia",
+   "form": "shu_osher",
+   "step_code": false,
+   "inactive": true,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 schema other",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Julia repository outside the brief list",
+   "reason": "the brief orders RootedTrees.jl, ClimaTimeSteppers.jl, XCALibre.jl only"
+  },
+  {
+   "repository": "mberto79/XCALibre.jl",
+   "artifact_id": "T0007.3",
+   "commit": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45",
+   "file": "src/Solvers/Solvers_4_Godunov.jl",
+   "lines": [
+    54,
+    54
+   ],
+   "language": "Julia",
+   "form": "shu_osher",
+   "step_code": false,
+   "inactive": true,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 schema other",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Julia repository outside the brief list",
+   "reason": "the brief orders RootedTrees.jl, ClimaTimeSteppers.jl, XCALibre.jl only"
+  },
+  {
+   "repository": "mberto79/XCALibre.jl",
+   "artifact_id": "T0007.4",
+   "commit": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45",
+   "file": "src/Solvers/Solvers_4_Godunov.jl",
+   "lines": [
+    55,
+    55
+   ],
+   "language": "Julia",
+   "form": "shu_osher",
+   "step_code": false,
+   "inactive": true,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 schema other",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Julia repository outside the brief list",
+   "reason": "the brief orders RootedTrees.jl, ClimaTimeSteppers.jl, XCALibre.jl only"
+  },
+  {
+   "repository": "mberto79/XCALibre.jl",
+   "artifact_id": "T0007.5",
+   "commit": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45",
+   "file": "src/Solvers/Solvers_4_Godunov.jl",
+   "lines": [
+    63,
+    63
+   ],
+   "language": "Julia",
+   "form": "shu_osher",
+   "step_code": true,
+   "inactive": false,
+   "round1_row": "incomplete",
+   "round1_cause": "G8 incomplete",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Julia repository outside the brief list",
+   "reason": "the brief orders RootedTrees.jl, ClimaTimeSteppers.jl, XCALibre.jl only"
+  },
+  {
+   "repository": "mberto79/XCALibre.jl",
+   "artifact_id": "T0007.6",
+   "commit": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45",
+   "file": "src/Solvers/Solvers_4_Godunov.jl",
+   "lines": [
+    64,
+    64
+   ],
+   "language": "Julia",
+   "form": "shu_osher",
+   "step_code": true,
+   "inactive": false,
+   "round1_row": "incomplete",
+   "round1_cause": "G8 incomplete",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Julia repository outside the brief list",
+   "reason": "the brief orders RootedTrees.jl, ClimaTimeSteppers.jl, XCALibre.jl only"
+  },
+  {
+   "repository": "mberto79/XCALibre.jl",
+   "artifact_id": "T0007.7",
+   "commit": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45",
+   "file": "src/Solvers/Solvers_4_Godunov.jl",
+   "lines": [
+    65,
+    65
+   ],
+   "language": "Julia",
+   "form": "shu_osher",
+   "step_code": true,
+   "inactive": false,
+   "round1_row": "incomplete",
+   "round1_cause": "G8 incomplete",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Julia repository outside the brief list",
+   "reason": "the brief orders RootedTrees.jl, ClimaTimeSteppers.jl, XCALibre.jl only"
+  },
+  {
+   "repository": "mberto79/XCALibre.jl",
+   "artifact_id": "T0010.1",
+   "commit": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45",
+   "file": "src/Solvers/Solvers_4_Godunov.jl",
+   "lines": [
+    1488,
+    1526
+   ],
+   "language": "Julia",
+   "form": "shu_osher",
+   "step_code": true,
+   "inactive": false,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 schema other",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Julia repository outside the brief list",
+   "reason": "the brief orders RootedTrees.jl, ClimaTimeSteppers.jl, XCALibre.jl only"
+  },
+  {
+   "repository": "mberto79/XCALibre.jl",
+   "artifact_id": "T0010.2",
+   "commit": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45",
+   "file": "src/Solvers/Solvers_4_Godunov.jl",
+   "lines": [
+    1485,
+    1485
+   ],
+   "language": "Julia",
+   "form": "shu_osher",
+   "step_code": false,
+   "inactive": true,
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 schema other",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Julia repository outside the brief list",
+   "reason": "the brief orders RootedTrees.jl, ClimaTimeSteppers.jl, XCALibre.jl only"
+  },
+  {
+   "repository": "trixi-framework/Trixi.jl",
+   "artifact_id": "T1007.2",
+   "commit": "bf8b8f74d37311527e0cd5a83a212543689bb077",
+   "file": "src/time_integration/methods_SSP.jl",
+   "lines": [
+    41,
+    47
+   ],
+   "language": "Julia",
+   "form": "butcher",
+   "step_code": false,
+   "inactive": true,
+   "round1_row": "maximal_literal_refusal",
+   "round1_cause": "G10 other",
+   "attempted": false,
+   "executable": null,
+   "bucket": "not attempted: Julia repository outside the brief list",
+   "reason": "the brief orders RootedTrees.jl, ClimaTimeSteppers.jl, XCALibre.jl only"
+  }
+ ],
+ "control": [
+  {
+   "repository": "SciML/RootedTrees.jl",
+   "artifact_id": "T0013.2",
+   "file": "src/precompile.jl",
+   "lines": [
+    70,
+    71
+   ],
+   "mode": "inactive",
+   "typed": {
+    "A": [
+     [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "1/2",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/2",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "1",
+      "0"
+     ]
+    ],
+    "b": [
+     "1/6",
+     "1/3",
+     "1/3",
+     "1/6"
+    ]
+   },
+   "result": "not executable",
+   "reason": "src/precompile.jl:70-71 are inside a comment block (each line starts with '#'); no tool runs them; evaluating them needs an edit"
+  },
+  {
+   "repository": "SciML/RootedTrees.jl",
+   "artifact_id": "T0015.1",
+   "file": "src/time_integration_methods.jl",
+   "lines": [
+    26,
+    26
+   ],
+   "mode": "inactive",
+   "typed": {
+    "A": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "1.0",
+      "0"
+     ]
+    ],
+    "b": [
+     "0.5",
+     "0.5"
+    ]
+   },
+   "positions": 6,
+   "equal_exact": 6,
+   "equal_as_double": 6,
+   "differences": [],
+   "result": "reproduced exactly"
+  },
+  {
+   "repository": "SciML/RootedTrees.jl",
+   "artifact_id": "T0019.1",
+   "file": "test/order_conditions_tests.jl",
+   "lines": [
+    7,
+    8
+   ],
+   "mode": "active",
+   "typed": {
+    "A": [
+     [
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "1",
+      "0",
+      "0"
+     ],
+     [
+      "1/4",
+      "1/4",
+      "0"
+     ]
+    ],
+    "b": [
+     "1/6",
+     "1/6",
+     "2/3"
+    ]
+   },
+   "positions": 12,
+   "equal_exact": 9,
+   "equal_as_double": 12,
+   "differences": [
+    {
+     "pos": "b[1]",
+     "typed": "1/6",
+     "exec": "6004799503160661/36028797018963968",
+     "exec_float": true,
+     "exec_repr": "0.16666666666666666",
+     "equal_as_double": true
+    },
+    {
+     "pos": "b[2]",
+     "typed": "1/6",
+     "exec": "6004799503160661/36028797018963968",
+     "exec_float": true,
+     "exec_repr": "0.16666666666666666",
+     "equal_as_double": true
+    },
+    {
+     "pos": "b[3]",
+     "typed": "2/3",
+     "exec": "6004799503160661/9007199254740992",
+     "exec_float": true,
+     "exec_repr": "0.6666666666666666",
+     "equal_as_double": true
+    }
+   ],
+   "result": "reproduced as doubles (rule 3), not as exact rationals"
+  }
+ ]
+}
