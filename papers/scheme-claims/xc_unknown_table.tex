@@ -1,0 +1,13 @@
+% generated from benchmark/crosscheck_rk/results_S6.jsonl by `paper_numbers.py --write-table`; do not edit
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllp{5.8cm}l@{}}
+\toprule
+Item & Places & Key & Why our kernel has no certificate & Second checker \\
+\midrule
+\code{gill/r6/ii/p4} & 6 & none & 7 box entries for 8 conditions: no square system to certify & \U{} (0.4\,s) \\
+\code{gill/r10/ii/p4} & 10 & \V{} & Krawczyk failed on every free set tried (the first: image not inside the sub-box) & \U{} (0.4\,s) \\
+\code{gill/r15/ii/p4} & 15 & \V{} & the linearized conditions need a shift of 12.29 half-widths ($> 1$) & \U{} (0.3\,s) \\
+\code{so/ssprk54\_printed/p4} & 15 & none & the linearized conditions need a shift of 1.35 half-widths ($> 1$) & \U{} (899.4\,s) \\
+\code{so/ssprk54\_stored/p4} & 15 & none & the linearized conditions need a shift of 1.35 half-widths ($> 1$) & TIMEOUT (900.1\,s) \\
+\bottomrule
+\end{tabular}

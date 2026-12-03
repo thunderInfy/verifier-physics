@@ -4261,14 +4261,12 @@ def test_the_cross_check_paragraph_reads_its_page():
                  "closes them; it is no evidence of reach on tables we have not seen.",
                  "Those \\rn{xc.firstrun.secondonly} items became \\V{} by a witness, no other verdict moved, and the second "
                  "checker now decides no item that ours leaves \\U.",
-                 "Of our \\V{} on boxes, \\rn{xc.witness.verified} rest on an exact witness and \\rn{xc.krawczyk.verified} on a "
+                 "Of our \\rn{xc.box.verified} \\V{} on the \\rn{xc.box.order} order claims read as boxes, "
+                 "\\rn{xc.witness.verified} rest on an exact witness and \\rn{xc.krawczyk.verified} on a "
                  "Krawczyk certificate",
                  "it never says that the printed method has order $p$.",
-                 "the witness search found none within its bound", "no Krawczyk certificate closed it: rounded to 6 digits the box has fewer free entries than conditions, so there "
-                 "is no square system to certify; at 10 digits the Krawczyk image did not fall inside the box; at 15 digits "
-                 "the conditions linearized at the printed values need a shift larger than the box",
-                 "no Krawczyk certificate closed them: the conditions linearized at the printed values need a shift of "
-                 "\\rn{ssp54.shift} half-widths",
+                 "the witness search found none within its bound",
+                 "Table~\\ref{tab:xc-unknown} gives, from the records, why no Krawczyk certificate closed it.",
                  "the second checker ran \\rn{xc.second.ssp54.seconds}\\,s against a limit of \\rn{xc.second.timeout}\\,s, so "
                  "whether it times out there depends on the machine",
                  "at $S = 4$, \\rn{xc.sfour.ours} of our verdicts and \\rn{xc.sfour.second} of the second checker's "
@@ -4281,6 +4279,83 @@ def test_the_cross_check_paragraph_reads_its_page():
     # the second checker came from a clean-room session (its manifest)
     clean = json.loads((ROOT / "secondmethod" / "secondmethod_rk.py.clean.json").read_text())
     assert clean["save_as"] == "secondmethod/secondmethod_rk.py"
+
+
+def test_the_cross_check_paragraph_after_the_outsider_read():
+    """Follow-up B of the cross-check paragraph (development, not a result): three parts (setup and shared result;
+    the one-sided items and the exact-witness step; what stays UNKNOWN and the S sweep); a witness example with >= S
+    significant digits right after the step, then the box-VERIFIED sentence, then the counts; the denominators add
+    up; the two 13s are disjoint; the step's agreement on the items it was built from is not independent; the
+    UNKNOWNs are a generated table; the keyed UNKNOWNs of both checkers are the same items; a timeout is TIMEOUT."""
+    pn = _paper_numbers()
+    x = _out("crosscheck_rk")
+    val = lambda k: pn._value(k, x)
+    n = lambda k: int(val(k))
+    # the denominators add up
+    assert (n("xc.exact"), n("xc.box"), n("xc.box.order"), n("xc.box.reach")) == (58, 986, 980, 6)
+    assert n("xc.exact") + n("xc.box") == n("xc.items") and n("xc.box.order") + n("xc.box.reach") == n("xc.box")
+    assert n("xc.box.verified") == n("xc.witness.verified") + n("xc.krawczyk.verified") == 143
+    assert n("xc.box.verified") + n("xc.box.refuted") + n("xc.unknown") == n("xc.box.order")
+    assert (n("xc.step.ran"), n("xc.step.exhausted"), n("xc.boundhit.krawczyk"), n("xc.boundhit.unknown")) == (148, 2, 11, 5)
+    assert n("xc.witness.verified") + n("xc.step.exhausted") + n("xc.witness.boundhit") == n("xc.step.ran")
+    assert n("xc.boundhit.krawczyk") + n("xc.boundhit.unknown") == n("xc.witness.boundhit")
+    assert n("xc.boundhit.krawczyk") + n("xc.step.exhausted") == n("xc.krawczyk.verified")
+    assert n("xc.boundhit.unknown") == n("xc.unknown")
+    # the two 13s: the same size, no item in common
+    assert n("xc.firstrun.secondonly") == n("xc.krawczyk.verified") and val("xc.overlap") == "0"
+    # the keyed UNKNOWNs: the same items for both checkers; Gill at 6 places has no key (its short entry is exact)
+    assert x["keyed UNKNOWN: same items"] == "True"
+    assert x["keyed UNKNOWN: items"] == "gill/r10/ii/p4, gill/r15/ii/p4"
+    assert val("xc.gill.short") == "0.097631"
+    # the example: classical RK4 at 6 places, b a box of >= S digits each, witness 1/6, 1/3, 1/3, 1/6
+    assert x["example: item"] == "rk4/r6/ii/p4"
+    assert (val("xc.ex.b"), val("xc.ex.witness")) == ("0.166667, 0.333333, 0.333333, 0.166667", "1/6, 1/3, 1/3, 1/6")
+    assert (val("xc.ex.entry"), val("xc.ex.lo"), val("xc.ex.hi"), val("xc.ex.entry.witness")) == (
+        "0.333333", "0.3333325", "0.3333335", "1/3")
+    assert (val("xc.ex.places"), val("xc.ex.order"), val("xc.ex.conditions")) == ("6", "4", "8")
+    # the table of UNKNOWNs is generated and matches the records
+    rows = pn._xc_unknown()
+    assert (PAPER / "xc_unknown_table.tex").read_text() == pn._xc_unknown_tex(rows)
+    assert [(r["item"], r["places"], r["key"], r["second"]) for r in rows] == [
+        ("gill/r6/ii/p4", 6, None, "UNKNOWN"), ("gill/r10/ii/p4", 10, "VERIFIED", "UNKNOWN"),
+        ("gill/r15/ii/p4", 15, "VERIFIED", "UNKNOWN"), ("so/ssprk54_printed/p4", 15, None, "UNKNOWN"),
+        ("so/ssprk54_stored/p4", 15, None, "TIMEOUT")]
+    assert len(rows) == n("xc.unknown")
+    assert rows[0]["why"] == "7 box entries for 8 conditions: no square system to certify"
+    assert all("shift of 1.35 half-widths" in r["why"] for r in rows[3:])
+    trust = _section("sec:trust")
+    a = trust.index("\\paragraph{A cross-check of the order kernel (DEVELOPMENT, NOT A RESULT).}")
+    p = trust[a:trust.index("\\paragraph{Scope.}")]
+    # three parts, in order
+    raw = _tex_sources()["main.tex"]
+    para = raw[raw.index("\\paragraph{A cross-check of the order kernel"):raw.index("\\paragraph{Scope.}")]
+    parts = [b for b in para.split("\n\n") if b.strip() and not b.lstrip().startswith("\\begin{table}")]
+    assert len(parts) == 3, len(parts)
+    assert "\\rn{xc.keymiss}" in parts[0] and "is \\R{} by both" in parts[0]
+    assert "exact-witness step" in parts[1] and "\\rn{xc.overlap}" in parts[1]
+    assert "Ours is \\U{} on \\rn{xc.unknown} items in all" in parts[2] and "$S = 10$" in parts[2]
+    # example after the step, then the box-VERIFIED sentence, then the counts
+    i_step = p.index("We then added an exact-witness step")
+    i_ex = p.index("prints $b = (\\rn{xc.ex.b})$")
+    i_box = p.index("A \\V{} on a box reads `a method in the box has order $p$'")
+    i_counts = p.index("\\rn{xc.witness.verified} rest on an exact witness")
+    assert i_step < i_ex < i_box < i_counts
+    for said in ("\\rn{xc.ex.entry} stands for $[\\rn{xc.ex.lo}, \\rn{xc.ex.hi}]$, which contains \\rn{xc.ex.entry.witness}",
+                 "all \\rn{xc.ex.conditions} order conditions up to order \\rn{xc.ex.order} hold exactly there",
+                 "Both checkers now say \\V{} on these items, but our step was built while looking at them, so this is "
+                 "not independent agreement (judgement).",
+                 "\\rn{xc.box.refuted} are \\R{} and \\rn{xc.unknown} \\U.",
+                 "disjoint (\\rn{xc.overlap} in common)",
+                 "Krawczyk gave \\V{} on \\rn{xc.boundhit.krawczyk} and \\rn{xc.boundhit.unknown} stayed \\U.",
+                 "and they are the same items",
+                 "A timeout is recorded as its own verdict, TIMEOUT, never folded into \\U, and SSPRK(5,4) has no key",
+                 "no disagreement or key count changes",
+                 "\\input{xc_unknown_table.tex}", "\\label{tab:xc-unknown}"):
+        assert said in p, said
+    # the nested parentheses of the old Gill / SSPRK(5,4) sentence are gone (the table carries the reasons)
+    for gone in ("rounded to 6 digits the box has fewer free entries", "at 10 digits the Krawczyk image",
+                 "no witness exists", "has no witness", "the printed tableau has order"):
+        assert gone not in p, gone
 
 
 def test_the_ssprk54_paragraph_leads_with_the_plain_point():

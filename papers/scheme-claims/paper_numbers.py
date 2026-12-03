@@ -3651,7 +3651,164 @@ def crosscheck_rk() -> dict:
     out["label: refuted exact"] = "REFUTED (exact as written)"
     out["label: refuted box"] = ("REFUTED for every method in the box (box per entry: width classes, per item)")
     assert all(out[f"label: {x}"] in nj["labels"] for x in ("refuted exact", "refuted box"))
+    out.update(_crosscheck_counts(page, rows, first_only, out))
+    out.update(_crosscheck_example(rows, first_only))
     return out
+
+
+XC_EXAMPLE = "rk4/r6/ii/p4"     # the witness example: classical RK4, 6 places, the entries of A written exactly
+
+
+def _crosscheck_counts(page: str, rows: dict, first_only: list, out: dict) -> dict:
+    """The denominators of the cross-check paragraph, counted from results_S6.jsonl and checked against the page:
+    items exact as written / with a box entry; of the box items, the order claims (VERIFIED by witness or Krawczyk,
+    REFUTED, UNKNOWN) and the SSP-coefficient claims our kernel does not decide on a box (KERNEL-REACH); where the
+    items of the exact-witness step ended; the first run's one-sided items against the Krawczyk VERIFIEDs; the keyed
+    UNKNOWNs of both checkers; what a timeout of the second checker is recorded as."""
+    from collections import Counter
+    one = lambda pat: re.search(pat, page, re.M).groups()
+    kind = lambda r: (r["ours"]["verdict"], r["ours"].get("method"))
+    box = {i: r for i, r in rows.items() if r["max_half_width"] != "0"}
+    exact = {i: r for i, r in rows.items() if r["max_half_width"] == "0"}
+    reach = [i for i, r in box.items() if r["ours"]["verdict"] == "KERNEL-REACH"]
+    assert all(r["ours"]["verdict"] != "KERNEL-REACH" for r in exact.values())
+    order_box = {i: r for i, r in box.items() if i not in reach}
+    c = Counter(kind(r) for r in order_box.values())
+    assert set(c) == {("VERIFIED", "exact witness"), ("VERIFIED", "Krawczyk"), ("REFUTED", None), ("UNKNOWN", None)}, c
+    assert (c["VERIFIED", "exact witness"], c["VERIFIED", "Krawczyk"], c["UNKNOWN", None]) == (
+        int(out["witness: verified"]), int(out["Krawczyk: verified"]), int(out["ours UNKNOWN"])), c
+    lab = lambda name: int(one(rf"^\| {re.escape(name)} \| (\d+) \|$")[0])
+    assert len(exact) == lab("VERIFIED (exact as written)") + lab("REFUTED (exact as written)")
+    assert len(reach) == lab("KERNEL-REACH") and c["REFUTED", None] == lab(out["label: refuted box"])
+    # the step: ran on a box with no condition excluded; found a witness, ran out of candidates below the bound, or
+    # reached the bound; each item that did not find a witness then went to Krawczyk (VERIFIED) or stayed UNKNOWN
+    ran = {i: r for i, r in rows.items() if r["ours"].get("witness_search")}
+    ws = lambda i: ran[i]["ours"]["witness_search"]
+    found = [i for i in ran if ws(i)["found"]]
+    hit = [i for i in ran if ws(i)["bound_hit"]]
+    exhausted = [i for i in ran if not ws(i)["found"] and not ws(i)["bound_hit"]]
+    assert set(ran) <= set(order_box) and len(found) + len(hit) + len(exhausted) == len(ran)
+    assert all(kind(ran[i]) == ("VERIFIED", "exact witness") for i in found)
+    assert all(kind(ran[i]) == ("VERIFIED", "Krawczyk") for i in exhausted)
+    hit_k = [i for i in hit if kind(ran[i]) == ("VERIFIED", "Krawczyk")]
+    hit_u = [i for i in hit if kind(ran[i]) == ("UNKNOWN", None)]
+    assert len(hit_k) + len(hit_u) == len(hit) and len(hit_k) + len(exhausted) == int(out["Krawczyk: verified"])
+    assert (len(ran), len(found), len(hit), len(hit_k), len(hit_u)) == tuple(int(one(rf"^\| {re.escape(t)} \| (\d+) \|$")[0])
+        for t in ("the step ran (a box, no condition excluded)", "a witness found",
+                  f"the bound of {out['witness: bound']} points reached without a witness",
+                  "... of which Krawczyk then VERIFIED", "... of which UNKNOWN"))
+    # the two counts of 13: the first run's one-sided items (all VERIFIED by a witness now) and the Krawczyk VERIFIEDs
+    krawczyk = [i for i, r in rows.items() if kind(r) == ("VERIFIED", "Krawczyk")]
+    overlap = set(first_only) & set(krawczyk)
+    # the keyed UNKNOWNs: ours and the second checker's, and whether they are the same items
+    keyed = {i: r for i, r in rows.items() if r.get("key")}
+    ku_ours = sorted(i for i, r in keyed.items() if r["ours"]["verdict"] == "UNKNOWN")
+    ku_second = sorted(i for i, r in keyed.items() if r["second"]["verdict"] == "UNKNOWN")
+    assert (len(ku_ours), len(ku_second)) == (int(out["ours UNKNOWN on keyed"]), int(out["second UNKNOWN on keyed"]))
+    # Gill at 6 places has no key: one entry has fewer than S = 6 significant digits, so it is exact (typed_entry),
+    # and Gill's exact value is not that decimal
+    from physverify.typed_entry import typed_entry
+    assert rows["gill/r6/ii/p4"]["key"] is None
+    raw = next(it for it in map(json.loads, (CROSSCHECK / "items.jsonl").read_text().splitlines())
+               if it["id"] == "gill/r6/ii/p4")["raw"]
+    short = [s for s in [x for row in raw["A"] for x in row] + raw["b"] if "." in s and typed_entry(s, 6)[0] == "exact"]
+    assert len(short) == 1, short
+    short_txt, = short
+    # a timeout of the second checker: run.py records TIMEOUT, its own row on the page (never folded into UNKNOWN);
+    # SSPRK(5,4) has no key, so a timeout there moves no disagreement and no key count
+    run_py = (CROSSCHECK / "run.py").read_text()
+    assert '"verdict": "TIMEOUT"' in run_py and "| UNKNOWN / TIMEOUT | 1 |" in page
+    assert "Rows outside the 3x3 (never folded into UNKNOWN)" in page
+    assert all(rows[i]["key"] is None for i in rows if i.startswith("so/ssprk54_"))
+    return {"exact items": str(len(exact)), "box items": str(len(box)), "box: order claims": str(len(order_box)),
+            "box: SSP claims (KERNEL-REACH)": str(len(reach)),
+            "box: VERIFIED": str(c["VERIFIED", "exact witness"] + c["VERIFIED", "Krawczyk"]),
+            "box: REFUTED": str(c["REFUTED", None]),
+            "step: ran": str(len(ran)), "step: candidates exhausted": str(len(exhausted)),
+            "step: bound hit, then Krawczyk": str(len(hit_k)), "step: bound hit, then UNKNOWN": str(len(hit_u)),
+            "first run one-sided and Krawczyk: overlap": str(len(overlap)),
+            "keyed UNKNOWN: same items": str(ku_ours == ku_second), "keyed UNKNOWN: items": ", ".join(ku_ours),
+            "Gill at 6 places: the exact short entry": short_txt}
+
+
+def _crosscheck_example(rows: dict, first_only: list) -> dict:
+    """The witness example of the paragraph, from XC_EXAMPLE's record: the printed b (each a half-ulp box under
+    S = 6), the witness the step found (its first candidate point), the box of one entry and the rational in it;
+    the witness's order conditions are re-evaluated exactly here (rk_box.order on the exact witness tableau)."""
+    from physverify import rk_box
+    from physverify.typed_entry import typed_entry
+    r = rows[XC_EXAMPLE]
+    p = r["ours"]["reason"]
+    order_p = int(re.search(r"has order (\d+)", p)[1])
+    assert XC_EXAMPLE in first_only and r["key"] == "VERIFIED" and r["ours"]["method"] == "exact witness"
+    assert r["ours"]["witness_search"]["points_tried"] == 1 and r["second"]["verdict"] == "VERIFIED"
+    wit = {k: Fraction(v) for k, v in re.findall(r"(b\[\d+\]) = (\d+/\d+)", p)}
+    b = r["typed"]["b"]
+    assert len(wit) == len(b) and all(rk_box.entry(x)[1] == 0 for row in r["typed"]["A"] for x in row)
+    places = set()
+    for k, s in enumerate(b, 1):
+        v, h = rk_box.entry(s)
+        w = wit[f"b[{k}]"]
+        assert h > 0 and v - h <= w <= v + h, (s, w)
+        assert typed_entry(s, 6) == ("box", v - h, v + h), s       # >= S = 6 significant digits: a box, not exact
+        places.add(len(s.split(".")[1]))
+    point = {"A": r["typed"]["A"], "b": [str(wit[f"b[{k}]"]) for k in range(1, len(b) + 1)]}
+    v = rk_box.order({"butcher": point}, order_p)
+    assert v["verdict"] == "VERIFIED" and v["exact"], v
+    k = max(range(len(b)), key=lambda i: wit[f"b[{i + 1}]"])     # the largest entry: 0.333333 -> 1/3
+    lo, hi = (rk_box.entry(b[k])[0] - rk_box.entry(b[k])[1], rk_box.entry(b[k])[0] + rk_box.entry(b[k])[1])
+    dec = lambda x: f"{x.numerator / x.denominator:.{len(b[k].split('.')[1]) + 1}f}"
+    assert Fraction(dec(lo)) == lo and Fraction(dec(hi)) == hi
+    places, = places
+    return {"example: item": XC_EXAMPLE, "example: places": str(places), "example: order": str(order_p),
+            "example: b": ", ".join(b), "example: witness": ", ".join(point["b"]),
+            "example: entry": b[k], "example: entry lo": dec(lo), "example: entry hi": dec(hi),
+            "example: entry witness": point["b"][k], "example: conditions": str(len(rk_box.trees(order_p)))}
+
+
+XC_UNKNOWN_FILE = HERE / "xc_unknown_table.tex"
+# why no Krawczyk certificate closed an item, read from the last clause of our kernel's reason (after the witness
+# search reached its bound); every UNKNOWN must match exactly one of these
+_XC_WHY = (
+    (r"fewer decimal entries \((\d+)\) than conditions that involve them \((\d+)\): no square system to certify",
+     lambda m: f"{m[1]} box entries for {m[2]} conditions: no square system to certify"),
+    (r"Krawczyk failed for all tried free sets \(set 1 [^:]*: the Krawczyk image is not strictly inside the sub-box",
+     lambda m: "Krawczyk failed on every free set tried (the first: image not inside the sub-box)"),
+    (r"the conditions linearized at the printed values need max \|u\| = ([\d.]+) > 1",
+     lambda m: f"the linearized conditions need a shift of {float(m[1]):.2f} half-widths ($> 1$)"),
+)
+
+
+def _xc_unknown() -> list:
+    """Ours UNKNOWN in the cross-check (results_S6.jsonl), one row each: item, decimal places of its box entries,
+    key, why no Krawczyk certificate (from our reason; every one also reached the witness bound), and the second
+    checker's verdict with its wall time. Development, not a result."""
+    from physverify import rk_box
+    rows = [json.loads(l) for l in (CROSSCHECK / "results_S6.jsonl").read_text().splitlines() if l.strip()]
+    out = []
+    for r in (r for r in rows if r["ours"]["verdict"] == "UNKNOWN"):
+        h = Fraction(r["max_half_width"])
+        places = next(d for d in range(1, 40) if h == Fraction(1, 2 * 10 ** d))
+        reason = r["ours"]["reason"]
+        assert f"(bound MAX_WITNESS_POINTS = {rk_box.MAX_WITNESS_POINTS} reached)" in reason, reason
+        why = [f(m) for pat, f in _XC_WHY for m in [re.search(pat, reason)] if m]
+        assert len(why) == 1, reason
+        out.append({"item": r["id"], "places": places, "key": r["key"], "why": why[0],
+                    "second": r["second"]["verdict"], "seconds": r["second"]["seconds"]})
+    return sorted(out, key=lambda x: (x["item"].split("/")[0], x["places"], x["item"]))
+
+
+def _xc_unknown_tex(rows: list | None = None) -> str:
+    rows = _xc_unknown() if rows is None else rows
+    VT = {"VERIFIED": "\\V{}", "REFUTED": "\\R{}", "UNKNOWN": "\\U{}", None: "none", "TIMEOUT": "TIMEOUT"}
+    out = ["% generated from benchmark/crosscheck_rk/results_S6.jsonl by `paper_numbers.py --write-table`; do not edit",
+           "\\setlength{\\tabcolsep}{4pt}",
+           "\\begin{tabular}{@{}lllp{5.8cm}l@{}}",
+           "\\toprule",
+           "Item & Places & Key & Why our kernel has no certificate & Second checker \\\\", "\\midrule"]
+    out += [f"\\code{{{_tex(x['item'])}}} & {x['places']} & {VT[x['key']]} & {x['why']} & "
+            f"{VT[x['second']]} ({x['seconds']:.1f}\\,s) \\\\" for x in rows]
+    return "\n".join(out + ["\\bottomrule", "\\end{tabular}"]) + "\n"
 
 
 def ssp54_source() -> dict:
@@ -4463,7 +4620,18 @@ NUMBERS = {
         ("witness.verified", "witness: verified"), ("krawczyk.verified", "Krawczyk: verified"),
         ("witness.bound", "witness: bound"), ("witness.boundhit", "witness: bound hit"),
         ("unknown.gill", "ours UNKNOWN: Gill"), ("second.ssp54.seconds", "second: printed SSPRK(5,4) p4 seconds"),
-        ("second.timeout", "second: timeout"))},
+        ("second.timeout", "second: timeout"),
+        # follow-up B: denominators, where the step's items ended, the two 13s, the keyed UNKNOWNs, the example
+        ("exact", "exact items"), ("box", "box items"), ("box.order", "box: order claims"),
+        ("box.reach", "box: SSP claims (KERNEL-REACH)"), ("box.verified", "box: VERIFIED"),
+        ("box.refuted", "box: REFUTED"), ("step.ran", "step: ran"), ("step.exhausted", "step: candidates exhausted"),
+        ("boundhit.krawczyk", "step: bound hit, then Krawczyk"), ("boundhit.unknown", "step: bound hit, then UNKNOWN"),
+        ("overlap", "first run one-sided and Krawczyk: overlap"),
+        ("gill.short", "Gill at 6 places: the exact short entry"),
+        ("ex.places", "example: places"), ("ex.order", "example: order"), ("ex.b", "example: b"),
+        ("ex.witness", "example: witness"), ("ex.entry", "example: entry"), ("ex.lo", "example: entry lo"),
+        ("ex.hi", "example: entry hi"), ("ex.entry.witness", "example: entry witness"),
+        ("ex.conditions", "example: conditions"))},
     "ssp54.halfulps": ("ssp54_source", "printed: max half-ulps"),
     "ssp54.halfulps.about": ("ssp54_source", "printed: max half-ulps, rounded"),
     "ssp54.shift": ("ssp54_source", "printed: shift, half-widths"),
@@ -4625,6 +4793,7 @@ if __name__ == "__main__":
         RUSANOV_SHARP_TEX.write_text(_rusanov_sharp_tex())
         IV_FAULT_TEX.write_text(_iv_fault_tex())
         DEVRERUN_SIX_FILE.write_text(_devrerun_six_tex())
+        XC_UNKNOWN_FILE.write_text(_xc_unknown_tex())
         NUMBERS_TEX.write_text(_numbers_tex({"outside_dev": outside}))
         sys.exit(0)
     for name in sys.argv[1:] or ALL:
