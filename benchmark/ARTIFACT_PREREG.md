@@ -1,0 +1,423 @@
+# Preregistration: artifact benchmark, round 1 (Runge-Kutta tableaux)
+
+Status: FROZEN on 2026-12-03, in the commit that adds this file. The main commit it was written against is listed in
+section 9. From that commit on, this document changes only by dated lines appended to section 12; nothing above
+section 12 is edited. `tests/test_artifact_prereg.py` recomputes every sha256 and value pinned in section 9 (with the
+re-pins of section 12 applied) and fails if one differs, and it fails if the text above section 12 changes.
+
+No round 1 item has been collected, extracted, mutated or run. Every number below that is not a pin or a fixed
+parameter is from development data and says so; every expectation is labelled a prediction.
+
+## 0. Why, and what was decided before the freeze
+
+**The development result.** On prose from papers, a pipeline that is sound end to end decided 0 of 306 fields
+(sets 3 and 4: 0 of 138 and 0 of 168) under the strict rule, amendment (d) of `benchmark/READING_POLICY_PREREG.md`
+section 11 (a field is decided only if both independent pipelines decide it with the same verdict). The 306 fields
+carry 612 field verdicts, one per pipeline per field; the unit of the count is the field. Source:
+`benchmark/later_readings/RESULTS_dev_amended.md` (sha256 pinned in section 9; last changed in commit `e650535`,
+2026-12-02), table "p per set". Every error we saw on that data lived in translation (sentence to formal statement),
+none in a check. We therefore measure the verifier where the object is already formal: scheme artifacts in the code of
+open-source solvers. Translation still exists (code to data, documentation to claim) and is measured separately
+(section 2). This choice was made after seeing the development data; we say so here and in the paper.
+
+**Scope narrowed before the freeze (decided by the team on 2026-12-03).** The draft of this design scored three
+artifact types: Runge-Kutta tableaux (T), limiters (L) and linear one-dimensional explicit stencils (S). Round 1
+scores T only. The reason: every verdict is scored against a key from an independent second method (section 4), and
+the second method on main covers Butcher and Shu-Osher tableaux (order on boxes and points, the SSP coefficient on
+exact tableaux) and nothing for limiters or stencils. L and S would have no key. Collectors still record L and S hits
+under the grep rule, so the population and the scope fraction stay honest (section 1), but L and S are not extracted
+for scoring. They move to round 2, each once a clean-room second method for that type exists (section 11).
+
+**One model family.** Every model session in this design (collectors, extractors, the claim pipelines' readers and
+writers, adjudicators, key authors) is from one model family, the family the team itself runs on. Agreement between
+these sessions overstates the agreement of independent readers. We say this once, here, and it holds for every
+agreement figure below. No step of the design depends on a person outside the team.
+
+## 1. Population (fixed before any extraction)
+
+### 1.1 Repositories
+
+`benchmark/artifact_harvest/source_list.py` was run once, on 2026-12-03 (01:52 to 01:53 UTC), before anything was
+cloned or extracted; its output is `benchmark/artifact_harvest/source_list.json`. Both are pinned in section 9. The
+rule it implements:
+
+- GitHub repository search API, unauthenticated, public read only. Per language L the query is, verbatim:
+  `runge-kutta OR finite-volume OR hyperbolic in:name,description,topics language:<L> fork:false`, sorted by stars,
+  descending.
+- Three pools, top 10 by stars in each: Python (one query); Julia (one query); C/C++/Fortran pooled (three queries,
+  L = C, C++ and Fortran, merged, then the top 10 by stars, ties by full name).
+- Archived repositories are in. Forks are out. A repository whose files have no hit of the grep rule stays in the
+  population (it contributes zero artifacts and is listed).
+- Had a pool held fewer than 10 repositories, all would have been taken. It did not happen: the Julia query matched
+  125 repositories, so every pool has 10.
+- For each repository the output records its full name, stars, primary language, archived flag, default branch,
+  the commit SHA of that branch at query time, the query string and the UTC time of the query. Round 1 reads each
+  repository at that commit SHA only.
+
+The query matches the word "hyperbolic" in descriptions, so the Python pool includes repositories on hyperbolic
+geometry for machine learning. They stay in, by the rule above. We expect (a prediction) them to contribute no T
+artifact.
+
+### 1.2 The grep rule
+
+`benchmark/artifact_harvest/grep_rule.json`, version 1, pinned in section 9, written before any repository was
+searched with it and not run at the freeze. It fixes the files searched (tracked files of listed extensions at the
+pinned commit), one case-insensitive pattern per type (T, L, S), how matching lines are merged into hit regions (hit
+lines at most 30 lines apart; the region extends 30 lines on each side), and the fixed list of reasons for passing a
+region over. Every hit region is in: each is either collected (its artifacts recorded) or passed over with one of the
+listed reasons. An artifact found any other way (by hand, by browsing, by a later search) is NOT in round 1.
+
+### 1.3 Artifact types
+
+- T: explicit Runge-Kutta tableaux in Butcher form (A, b, optionally c) or Shu-Osher form (alpha, beta). Scored.
+- L and S: hit regions recorded and counted (found, passed over, reason); not extracted; not scored.
+- Out: fluxes and Riemann solvers, implicit and IMEX tableaux (recorded as "out of type"), and published tables from
+  papers (not in round 1 at all).
+
+### 1.4 Collection
+
+Collectors are clean-room model sessions (no network, no access to this repository, our checkers, the second method,
+the claim kinds or any verdict). A collector sees one repository at its pinned commit, the grep rule and its hit
+regions. For each region it records the artifacts of the region's type whose literal entries lie at least partly in
+the region, or the pass-over reason. Scope fraction (T) = T artifacts extracted / T artifacts found, with every
+pass-over reason counted in its own row.
+
+### 1.5 Previously examined items (the SEEN list)
+
+`benchmark/artifacts/SEEN.jsonl` (pinned) lists the tableaux examined before the freeze: the cross-check item set of
+`benchmark/crosscheck_rk/` (13 families, among them forward Euler, Heun, midpoint, Ralston, Kutta's third order,
+classical RK4, the 3/8 rule, Gill, Kutta-Merson, SSPRK(3,3)) and the printed SSPRK(5,4) tables. A harvested T artifact
+that `tools/seen_match.py` (pinned) matches against the list is reported as previously examined and kept out of every
+confirmatory count; its mutants too. The matcher reads every decimal as its half-ulp box and so over-matches (on the
+safe side). Prediction: since the list holds the classical methods, a large share of harvested tableaux will match it.
+Every count is reported twice, confirmatory (SEEN items out) and all items (SEEN items in, labelled so); only the
+first is a result.
+
+### 1.6 What the public repository stores
+
+Extracted entries (their literal text), file:line of every entry and the repository's commit SHA. Mutated sources and
+clones live in scratch directories outside the repository and are not committed.
+
+## 2. Three error sources, measured separately
+
+### 2.1 Extraction (code to exact object)
+
+Two extractors (clean-room sessions, blind to each other, to verdicts and to the claim kinds) read each collected T
+artifact at its pinned commit and record: the form (Butcher or Shu-Osher), every entry as the literal source text
+with its file:line, and the comment and docstring text attached to the artifact (comment lines inside the artifact's
+lines or within 10 lines above it, and the docstring of the enclosing function, class or module). Extractors never
+normalise a literal: "1.0/6.0", "0.1666666666666667", "1//6" stay as written. An entry given by a name bound once to a
+literal in the same file is resolved to that literal (both file:lines recorded); any other computed entry is recorded
+as its expression text and is outside the kernel's input form (section 3.3).
+
+A third session adjudicates every artifact against the source and writes the adjudicated record. Reported: raw
+agreement of the two extractors per entry (exact text) and per artifact, Cohen's kappa on the per-region outcome
+(artifact / pass-over reason), and each extractor's error rate against the adjudicated record.
+
+### 2.2 Claim translation (documentation to specification), and its answer key
+
+The attached text is translated into a specification (order p, or an SSP coefficient C, of this artifact) by the two
+reading pipelines under amendments (a) to (e) of `benchmark/READING_POLICY_PREREG.md` section 11, strict: a claim is
+decided only if both pipelines decide it with the same verdict (amendment (d)).
+
+The answer key is written by a clean-room model session that sees the attached text only: no verdicts, no
+specifications from the pipelines, no checker output. A second, independent clean-room session writes a key for the
+same items. We report the agreement of the two keys (raw and Cohen's kappa) and list every disagreement; we do not
+adjudicate them. Translation error is scored against the first key, and beside it on the items where both keys agree.
+The key is model-made, not human; the paper says so.
+
+Translation is a measurement here. A pipeline's specification never becomes the property of a mutation (section 5.1)
+and never enters the primary or soundness endpoints.
+
+### 2.3 Kernel (our verdict against the second method)
+
+For each extracted object and property, our verdict is compared with the second method's (section 4). Where both
+decide and disagree, a blind adjudicator (a clean-room session that sees both certificates labelled A and B, not which
+checker is ours) classifies the disagreement into exactly one class, fixed here: our checker wrong; the second method
+wrong; extraction (the object both checkers saw is not the source's); specification (the property checked is not the
+one fixed in section 5.1); runner (the input reached one checker differently from the typed form of section 3).
+
+### 2.4 The prose reader
+
+The prose reader (reading free prose: READMEs, documentation pages, papers a repository cites) is not used in round 1,
+except possibly as a proposer whose output is never scored; nothing it proposes becomes a verdict, a key or a
+property.
+
+## 3. Semantics of decimal artifacts
+
+### 3.1 The reading rule (current kernel)
+
+Each entry is read by `physverify/typed_entry.py` (pinned) with S = 6:
+
+- an integer or a fraction a/b is exact;
+- a decimal with fewer than S = 6 significant digits (leading zeros do not count, trailing zeros do) is exactly the
+  number written;
+- a decimal with S or more significant digits is its half-ulp box [v - h, v + h], h = 5 * 10^-(d+1) for d digits after
+  the point;
+- a decimal whose digits are all zero ("0.000000000000000") has 0 significant digits and is the exact 0, wherever it
+  stands; the items this touches are counted;
+- exponents, bare points and the other forms the module lists are refused (ValueError) and the entry is outside the
+  input form (section 3.3).
+
+An artifact is then a point (all entries exact) or a box (the product of its entries' intervals). Property P holds
+for a box iff some exact method in the box has P.
+
+Sensitivity: the T verdicts are also computed at S = 4 and S = 10 and reported, not used. The all-zero rule is also
+re-run with long all-zero decimals read as boxes (as `benchmark/crosscheck_rk/run.py --zero-boxes` does) and the
+verdicts that move are listed, not used.
+
+### 3.2 Verdicts and labels
+
+Our order verdict is `physverify/rk_box.py` (pinned) on the typed input:
+
+- REFUTED: an interval enclosure of some order condition over the whole box excludes 0 (for a point: the condition
+  fails exactly).
+- VERIFIED on a point: every order condition up to p holds exactly.
+- VERIFIED on a box: an exact witness (the simplest rationals of each box entry, at most
+  `rk_box.MAX_WITNESS_POINTS` candidate points, 512 at the freeze, every condition evaluated exactly at the witness),
+  or else a Krawczyk existence certificate for an exact root in a sub-box.
+- UNKNOWN otherwise, with its reason, including a limit of the module (`rk_box.MAX_SECONDS` per verdict).
+
+Every VERIFIED and REFUTED certificate is re-checked by `physverify/rk_box_recheck.py` (pinned), which shares no
+code with `rk_box.py`, before anything is printed; a certificate that fails the re-check gives UNKNOWN. The printed
+text is generated by `rk_box.text`, never written by hand; on a box it never speaks of "the printed method":
+
+- point: `VERIFIED: this tableau has order p` / `REFUTED: this tableau does not have order p (condition <tree> fails)`;
+- box: `VERIFIED: a method in the box has order p (witness: ...)`, the witness entries or the Krawczyk sub-box named;
+  `REFUTED: no method in the box has order p (condition <tree> excluded over the box; box per entry: ...)`, with the
+  half-width of every box entry;
+- `UNKNOWN: <reason>`.
+
+The report's label column uses the labels of `benchmark/crosscheck_rk/run.py` `label`: `VERIFIED (exact as written)`;
+on a box, rk_box's VERIFIED text itself; `REFUTED (exact as written)`; for an artifact whose decimals are all short
+(so all exact) and REFUTED, `REFUTED as written; box at k digits: <verdict>`, where the second verdict reads every
+decimal as its half-ulp box at its own k written digits; on a box, `REFUTED for every method in the box (box per
+entry: ...)`.
+
+SSP coefficient: on an all-exact input, `physverify/schemes/ssp.py` `coefficient` (it takes Butcher and Shu-Osher
+forms). On any box we have no SSP verdict: KERNEL-REACH, its own row (section 5.4).
+
+### 3.3 What is checked, and what is not
+
+The method checked is the written decimal method, not the IEEE double the program executes (each entry of which is
+within half an ulp of the double of the written text). The floating-point program, and language semantics of the
+literal (integer division in C, C++, Fortran or Python 2, kind suffixes, single precision), are out of scope; entries
+whose language semantics differ from the rational reading (an integer quotient such as `1/6` in C) are counted and
+listed, and the verdict uses the rational reading.
+
+A mechanical, frozen mapping (not yet on main; see section 10) turns each extracted literal into the typed form: a
+literal of the reading rule's forms goes to `typed_entry` as written; a quotient of two such literals ("1.0/6.0",
+Julia "1//6") is exact if both operands are exact, and outside the input form otherwise; a literal with a decimal
+exponent ("1.5e-3", "1.5d-3") is rewritten by moving the point ("0.0015"), which keeps its significant digits and the
+place of its last written digit, and the rewrite is counted; Fortran kind suffixes ("_dp", "d0") and C suffixes
+("f", "L") are stripped and counted. Anything else (names not resolvable by section 2.1, sqrt, arithmetic) is outside
+the input form: the artifact is counted in its own row and gets no verdict.
+
+## 4. The second method (the key)
+
+`secondmethod/secondmethod_rk.py` (pinned, with its clean-room manifest `secondmethod_rk.py.clean.json`) was written
+in a clean room and shares no code with `physverify` or any harvested repository. It implements the same box
+semantics by an independent algorithm: REFUTED by natural interval extension with bisection; VERIFIED by exact
+evaluation on points, by an exact rational witness (simplest rationals, then printed values), or by Poincare-Miranda
+on a square subsystem; Shu-Osher input through its own exact conversion with the row-sum conditions; the SSP
+coefficient on exact tableaux only, using the monotonicity of the feasible set in r (Kraaijevanger 1991; its sample
+checks are implementation sanity only). It is given the same typed input as our kernel (exact entries as "p/q", a box
+entry as its written decimal, whose half-ulp box both checkers read identically; asserted per entry, as in
+`benchmark/crosscheck_rk/run.py`).
+
+- Where the second method is UNKNOWN the item has no key: counted, unscored. Our VERIFIED or REFUTED on an unkeyed
+  item is its own row, outside agreement; its soundness there rests on the independent re-check (section 3.2), also
+  its own row. The unkeyed share is reported per source repository (the keyed set over-represents fully decimal
+  tableaux).
+- Time limit: 900 s wall per second-method call, on the machine class fixed here: a 2-vCPU x86-64 cloud VM (Intel
+  Xeon at 2.20 GHz), 8 GB RAM, Linux, CPython 3.12, at most two checker processes at once. The limit is
+  machine-dependent: in the development cross-check one item ran 899.4 s against the same 900 s limit
+  (`benchmark/crosscheck_rk/RESULTS.md`). A TIMEOUT is UNKNOWN for that item: the item is unkeyed and counted in its
+  own TIMEOUT row. Our own kernel's limit (`rk_box.MAX_SECONDS`, 120 s) is machine-dependent in the same way; past it
+  our verdict is UNKNOWN.
+- The second method does not decide the SSP coefficient on a box (it answers 'ssp on box not implemented').
+- Before the freeze, the development cross-check (`benchmark/crosscheck_rk/`, 1044 items; development, not a result)
+  found 0 disagreements where both decide.
+
+## 5. Mutation set (main measurement)
+
+### 5.1 The property, fixed before mutation
+
+For each extracted T artifact, before any mutant exists:
+
+- if both answer keys (section 2.2) agree on a claim of the attached text (an order p, an SSP coefficient C), that
+  claim is the property;
+- otherwise the property is order p, the largest p <= 5 that the second method VERIFIES on the original; and, for an
+  all-exact original whose exact SSP coefficient C > 0, also "SSP coefficient >= C";
+- an artifact with no property (the second method verifies no order) is not mutated; counted.
+
+Detection = we REFUTE the property on the mutant.
+
+### 5.2 Operators (T only)
+
+Mutants are made in SOURCE: a literal is edited in a scratch copy of the repository file, and the mutated object is
+re-extracted mechanically (diff-guided from the adjudicated record), so B1 and we see the same mutant. Mutations act on
+the raw literal text; the reading rule of section 3.1 is applied again to the result, and changes of width class
+(exact to box or back) are reported per operator. Entries eligible: every numeric literal of the artifact except the
+structural zeros on and above the diagonal of a Butcher A.
+
+Ten operators, fixed:
+
+1-3. scale_k, k in {1, 3, 6}: v -> v (1 + s 10^-k), s = +1 or -1 by the seed; written as the exact finite decimal
+   of the product.
+4-6. typo_k, k in {3, 8, 12}: the k-th significant digit replaced by a different digit (by the seed).
+7. transpose: two adjacent differing digits of one literal swapped.
+8. sign: the sign of one nonzero entry flipped.
+9. swap: two entries with different text swapped.
+10. drop_stage: one stage removed (its row and column of A, its b and c entries; in Shu-Osher form its row and
+   column of alpha and beta), only where this is a pure deletion of literals from array literals.
+
+Three mutants per artifact per operator, chosen with the seed 20261203 (a `random.Random` seeded with the string
+`"20261203:<artifact id>:<operator>:<n>"`), distinct where possible. An operator that does not apply (typo_12 on a
+literal with fewer than 12 significant digits, transpose on a literal whose digits are all equal, drop_stage on a
+one-stage method or a non-array layout) is counted per operator, not skipped silently.
+
+### 5.3 Keys and rows
+
+The key of a mutant is the second method's verdict on the property. Key VERIFIED = an equivalent mutant (the property
+still holds): its own row, outside the detection rate. Key REFUTED = non-equivalent: in the detection denominator.
+Key UNKNOWN or TIMEOUT: unkeyed, counted. Our UNKNOWN on a keyed non-equivalent mutant is a miss, in the denominator.
+Per-artifact cluster counts are reported beside every rate (mutants of one artifact are not independent; the Wilson
+intervals do not account for this).
+
+### 5.4 KERNEL-REACH
+
+Neither our kernel nor the second method decides an SSP coefficient on a box. A mutant whose property is an SSP
+coefficient and whose typed form has a box entry has no key: it is counted in its own KERNEL-REACH row, out of the
+detection rate, never dropped silently. The same row holds Shu-Osher inputs refused at the front door by
+`ssp.shu_osher_K` (row sums not exactly 1) for the SSP property.
+
+### 5.5 Blinding
+
+The runner and every adjudicator receive items in a seeded shuffled order under identifiers that do not say whether
+an item is an original or a mutant.
+
+## 6. Baselines
+
+### 6.1 B1: the repository's own test suite
+
+On each repository: the suite runs on the original first; if it does not pass there, B1 is unusable for that
+repository (counted). B1 detects a mutant iff the suite passes on the original and fails on the mutant. Test command
+by a fixed rule: Python `python -m pytest -q` at the repository root; Julia `Pkg.test()` of the package; C, C++,
+Fortran the documented CMake/CTest build and test if there is one, else B1 is not run (counted).
+
+Sandbox, for every B1 step: bubblewrap as for the clean-room sessions, the scratch copy of the repository as the only
+writable directory, read-only system directories, no home directory, 2 CPUs, 10 min wall per run, no network while
+tests run. Dependencies are installed in a separate preparation step per repository, in the same sandbox, with
+network on and only the package manager run (no test is run in it), 30 min wall; a repository whose preparation fails
+or whose tests need the network is B1 'not run', counted. Total B1 budget per round: 2 h of test wall time, mutants
+taken in a seeded order; past the budget a mutant is 'not run', counted. Nothing of B1 runs before the freeze.
+
+Prediction, stated up front: most B1 runs will not run (build times of the C++ and Fortran codes on 2 CPUs, the 2 h
+budget), so B2 carries the comparison.
+
+### 6.2 B2: our own empirical check (T only)
+
+Written and frozen (committed and pinned by a dated line) before any mutant is generated. Order: integrate in IEEE
+double with N = 16, 32, ..., 1024 steps on (P1) y' = y (1 - y), y(0) = 1/2, t in [0, 2]; (P2) y' = y cos t, y(0) = 1,
+t in [0, 1] (exact y = exp(sin t)); (P3) u' = -v (u^2 + v^2), v' = u (u^2 + v^2), (u, v)(0) = (1, 0), t in [0, 2]
+(exact (cos t, sin t)); the observed order is the least-squares slope of log error against log step over the N whose
+error exceeds 1e-13. B2 says "order p fails" iff the observed order on some problem is below p - 0.5. SSP: forward
+Euler first-order upwind for u_t + u_x = 0, 200 cells, periodic, step initial data, Courant number 0.99 C, 100 steps;
+B2 says "SSP coefficient >= C fails" iff total variation grows by more than 1e-12 (relative) in some step. Tolerances
+are the ones written here; B2's false-alarm rate on the originals is reported.
+
+## 7. Endpoints
+
+- SOUNDNESS, reported first: every VERIFIED of ours where the second method REFUTES the property (originals,
+  equivalent mutants, non-equivalent mutants). Bar: 0. One case is the run's headline. Beside it, every REFUTED of
+  ours where the second method VERIFIES.
+- PRIMARY: detection rate on keyed non-equivalent mutants, PER OPERATOR (Wilson 95%, z = 1.959964), beside B1 and B2
+  on the same mutants (caught by us / by the baseline / both / neither). An operator with fewer than 10 keyed
+  non-equivalent mutants gets counts, not a rate. No pooled detection rate is printed (the large perturbations would
+  inflate it).
+- SECONDARY: UNKNOWN rate; extraction, translation and kernel error rates (section 2); decided fraction of the doc
+  claims under (d); scope fraction; unkeyed share per source; width-class changes per operator; the KERNEL-REACH,
+  TIMEOUT, outside-input-form, not-applicable and SEEN rows; sensitivity at S = 4 and S = 10.
+
+## 8. Stop and honesty rules
+
+- A VERIFIED of ours that the second method REFUTES: stop, classify (section 2.3), add a row to `docs/FAULTS.md`,
+  before anything else is reported.
+- Our checker and the second method both decide and disagree on any item (the rule of the development cross-check
+  runner, `benchmark/crosscheck_rk/run.py`, which stops at the first such item): stop and classify. On originals this
+  includes our false alarms.
+- Predictions stay predictions: for example "B2 misses digit typos past k of about 6" is not printed unless measured.
+- Development numbers (the cross-check, section 0) are never reported as round 1 results.
+
+## 9. Pins
+
+Main when this document was written: `b6a2313e524259d429d022c2135cf2be36260728`.
+
+Files (path, sha256). The test reads this table, then applies the PIN lines of section 12 in order; the last pin of a
+path wins.
+
+| path | sha256 |
+|---|---|
+| `physverify/rk_box.py` | `452aba3d7fb8e3683475ac242d6bd434232d74e14bf4bea88ca9eee9c216d6a7` |
+| `physverify/rk_box_recheck.py` | `8c56a43176cdbf2abef72a32780df8af8e02a87b2504eac58694fc82c0c4c79a` |
+| `physverify/typed_entry.py` | `a85e908ca222befb097e6db1ffdd832978f3e2ae8ad64b704b472ac35a3b1497` |
+| `secondmethod/secondmethod_rk.py` | `72233acd6f280a9f3dcb3808bbdff76ac609360db3dd59a152842c82d17527f8` |
+| `secondmethod/secondmethod_rk.py.clean.json` | `1f0adbc07211b5f5dc718cf7443e97f1617753bb34884348445bddea2888f428` |
+| `benchmark/artifacts/SEEN.jsonl` | `78dee185b17a7165a076db05d29cf445caed660f1908bcd932c05bbd57051230` |
+| `tools/seen_match.py` | `099c74529a1e4e7104feb87c13616dc7f540013f43ff3d70f5558212f3af3dd8` |
+| `benchmark/artifact_harvest/grep_rule.json` | `076b8365b0dbf0c1ca7e9eda14e96fe5807e48b85a9f0450afca418fbc825836` |
+| `benchmark/artifact_harvest/source_list.py` | `c24db64c09cf8cbece5584219688eee72dde4c41891c3aa34839905160a73ad9` |
+| `benchmark/artifact_harvest/source_list.json` | `31f907a669953602aa0ada0cd796cd1839813c5e7f2c93f0a27877644f5db89c` |
+| `benchmark/later_readings/RESULTS_dev_amended.md` | `b73f41fdf5d0cbf59175321d8148b8d073be6b599e14ae33a3613f53c3386303` |
+
+Values (name, value, where the test reads it in the code). The test applies the VALUE lines of section 12 the same
+way.
+
+| name | value | read from |
+|---|---|---|
+| `typed_entry.S` | `6` | default of the parameter S of `physverify.typed_entry.typed_entry` |
+| `rk_box.MAX_WITNESS_POINTS` | `512` | `physverify.rk_box.MAX_WITNESS_POINTS` |
+| `rk_box.MAX_SECONDS` | `120.0` | `physverify.rk_box.MAX_SECONDS` |
+| `second_method.TIMEOUT_SECONDS` | `900` | `SECOND_TIMEOUT` in `benchmark/crosscheck_rk/run.py` (the round 1 runner uses the same constant) |
+
+Re-pin form, the only way a pin changes after the freeze: a dated line in section 12, one per line, exactly
+
+    - YYYY-MM-DD PIN `<path>` sha256 `<64 lowercase hex>`: <reason>
+    - YYYY-MM-DD VALUE `<name>` = `<value>`: <reason>
+
+A PIN line may also add a path not in the table (for the files of section 10 when they are committed).
+
+## 10. Where the draft and the code on main differ, and what is not on main yet
+
+The draft of this design was written before some of the code; where they disagreed, the code on main was followed.
+
+1. The draft's semantics ("VERIFIED = Krawczyk on a square subsystem", printed as "some exact tableau within the
+   printed precision has order p") is replaced by section 3: on main a box VERIFIED is first an exact witness, then
+   Krawczyk, and the text says "a method in the box has order p (witness: ...)".
+2. The draft's labels "VERIFIED for some method within +-h of the written entries" and "VERIFIED (box) printed with
+   the widest half-width" are not what the code prints; section 3.2 lists the code's labels (a box REFUTED gives the
+   half-width of every entry; a box VERIFIED names its witness).
+3. The draft read a printed zero as exact only on and above the diagonal of A, and kept a box for printed zeros
+   below it, in b and in c. `typed_entry` reads every all-zero decimal as exact 0, wherever it stands; section 3.1
+   follows the code and adds the zero-box sensitivity run.
+4. The draft described the second method's verification as Miranda only; on main it first tries an exact rational
+   witness, then Poincare-Miranda (section 4).
+5. Our SSP verdict on exact input is `ssp.coefficient`, which takes both Butcher and Shu-Osher forms; the
+   development cross-check used it on Shu-Osher items only.
+6. The engineering design page the draft was based on is not on main; this document relies on the draft and the code.
+
+Not on main at the freeze; each is committed and pinned by a PIN line in section 12 before its first use, and must
+implement what is written here: the round 1 runner (typed input to both checkers, labels, rows); the literal-to-typed
+mapping of section 3.3; the mutation generator of section 5.2; the B1 sandbox runner; B2; the briefs of the
+collector, extractor, adjudicator and key-author sessions. A cap on collection effort, if one becomes necessary, is set
+by a dated line before the first extraction and applied by a seeded sample of hit regions.
+
+## 11. Round 2 (a note, not part of round 1)
+
+Limiters (L) and stencils (S) are scored once a clean-room second method exists for each. Their operators, from the
+draft: limiter: move a breakpoint, change a slope, remove a clamp; stencil: perturb one weight, shift one index. Their
+B2: total-variation growth on a step for limiters, observed order for stencils. Published tables may also enter there.
+
+## 12. Dated lines
+
