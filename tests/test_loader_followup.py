@@ -292,6 +292,14 @@ def test_d_group_multiplier_feeds_alpha_and_beta_of_its_group():
     assert r["guards"]["reuse"]["pass"] and r["guards"]["reuse"]["shared_group_occurrences"] == 1, r["guards"]
 
 
+def test_d_invalid_pos_sharing_a_group_literal_does_not_crash():
+    src = "def step(u0, u1, dt):\n    u2 = 0.75*u0 + 0.25*(u1 + dt*L(u1))\n"
+    a = SO([E("alpha[2][0]", "0.75", 2), E("alpha[2][x]", "0.25", 2),
+            E("beta[2][1]", "0.25", 2, factors=["0.25", "1"])], [2, 2], 2)
+    r = ev({"m.py": src}, a)
+    assert r["row"] == "schema_refusal" and not r["guards"]["reuse"]["pass"]
+
+
 def test_d_group_with_three_terms():
     src = "def step(u0, u2, dt):\n    u3 = 0.5*(u0 + u2 + dt*L(u2))\n"
     a = SO([E("alpha[3][0]", "0.5", 2), E("alpha[3][2]", "0.5", 2),

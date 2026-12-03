@@ -2164,7 +2164,8 @@ def evaluate_artifact(art, read_source, S=6, record_problems=(), region_problems
         def valid_share(o, cs):
             if cap[o] is None or len(cs) != cap[o]:
                 return False
-            if len({parse_pos(entries[claimants[x].entry].get("pos"))[1] for x in cs}) != 1:
+            ps = [parse_pos(entries[claimants[x].entry].get("pos")) for x in cs]
+            if None in ps or len({p[1] for p in ps}) != 1:
                 return False
             return all(claimants[x].is_alpha or (claimants[x].role == "factor" and claimants[x].is_beta) for x in cs)
 
