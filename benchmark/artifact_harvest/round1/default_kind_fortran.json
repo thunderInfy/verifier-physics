@@ -1,0 +1,7 @@
+{
+ "entries": [],
+ "heading": "intended table, not what the code computes",
+ "note": "the code computes the single-precision value; the relative difference (~1e-8 for 0.1) is inside the S=6 box, may fall outside at S=10",
+ "per_repository": {},
+ "total": 0
+}

@@ -1,0 +1,20 @@
+{
+ "3115ad3e1f23fac1": {
+  "artifact": "T0019.1",
+  "chunk": "SciML__RootedTrees.jl__c1of1",
+  "item": "T0019.1",
+  "repository": "SciML/RootedTrees.jl"
+ },
+ "63e012baaaca37fa": {
+  "artifact": "T0013.2",
+  "chunk": "SciML__RootedTrees.jl__c1of1",
+  "item": "T0013.2",
+  "repository": "SciML/RootedTrees.jl"
+ },
+ "9e869caba14c7ba7": {
+  "artifact": "T0015.1",
+  "chunk": "SciML__RootedTrees.jl__c1of1",
+  "item": "T0015.1",
+  "repository": "SciML/RootedTrees.jl"
+ }
+}
