@@ -1013,14 +1013,30 @@ the \rn{xc.keyed} items with a known answer neither contradicts the key (\rn{xc.
 required, SSPRK(3,3) with a typo in one coefficient and its integers written as `1.0' and `0.0', is \R{} by both:
 under the typed rule those entries are exact, and the order-1 condition $\sum_i b_i = 1$ already fails. Some
 decisions are one-sided, and they are not agreement. On \rn{xc.oursonly.verified} items (the two printings of
-SSPRK(5,4) at order 3) our kernel says \V{} and the second checker \U, so those \V{} have no independent key. On
-\rn{xc.secondonly.verified} items the second checker says \V{} and ours \U{} (ours is \U{} on \rn{xc.unknown}
-items in all); on the keyed items ours is \U{} on
-\rn{xc.unknown.keyed}, the second checker on \rn{xc.second.unknown.keyed}. The page gives one reason for all
-\rn{xc.secondonly.verified}: a loss of reach in our kernel. Where short entries are exact, the box has fewer free
-entries than conditions, and our kernel has no exact-witness step for that case (the second checker tries the
-simplest rationals in the box first). Adding that step is the team's plan. The threshold $S$ was varied
-(measured): at $S = 4$, \rn{xc.sfour.ours} of our verdicts and \rn{xc.sfour.second} of the second checker's
+SSPRK(5,4) at order 3) our kernel says \V{} and the second checker \U, so those \V{} have no independent key. The first
+run had \rn{xc.firstrun.secondonly} items on which the second checker said \V{} and ours \U: where
+short entries are exact, the box has fewer free entries than conditions, and our kernel had no way to certify such a
+box. We then added an exact-witness step to our kernel (try the simplest rationals in each box entry, check every
+order condition exactly at that point, and re-check the witness in the independent re-checker) and re-ran the whole
+set. The step was designed after seeing these \rn{xc.firstrun.secondonly} items, so this shows only that it
+closes them; it is no evidence of reach on tables we have not seen. Those \rn{xc.firstrun.secondonly} items
+became \V{} by a witness, no other verdict moved, and the second checker now decides no item that ours leaves \U.
+Of our \V{} on boxes, \rn{xc.witness.verified} rest on an exact witness and \rn{xc.krawczyk.verified} on a
+Krawczyk certificate; the witness search stopped at its bound of \rn{xc.witness.bound} points on
+\rn{xc.witness.boundhit} items. A \V{} on a box reads `a method in the box has order $p$', with its witness; it
+never says that the printed method has order $p$. Ours is \U{} on \rn{xc.unknown} items in all: Gill's table at
+order 4 in \rn{xc.unknown.gill} rounded copies with the structural entries exact (its exact entries involve
+$\sqrt 2$; the witness search found none within its bound, and no Krawczyk certificate closed it: rounded to 6
+digits the box has fewer free entries than conditions, so there is no square system to certify; at 10 digits the
+Krawczyk image did not fall inside the box; at 15 digits the conditions linearized at the printed values need a shift
+larger than the box), and the two printings of SSPRK(5,4) at order 4 (the witness
+search found none within the same bound, and no Krawczyk certificate closed them: the conditions linearized at the
+printed values need a shift of \rn{ssp54.shift} half-widths, more than the box allows); on the keyed items ours
+is \U{} on \rn{xc.unknown.keyed}, the second checker on \rn{xc.second.unknown.keyed}. On the printed SSPRK(5,4)
+at order 4 the second checker ran \rn{xc.second.ssp54.seconds}\,s against a limit of
+\rn{xc.second.timeout}\,s, so whether it times out there depends on the machine (on the other printing it reached
+the limit). The threshold $S$ was varied (measured):
+at $S = 4$, \rn{xc.sfour.ours} of our verdicts and \rn{xc.sfour.second} of the second checker's
 change; at $S = 10$, which changes the typed input of \rn{xc.sten.changed} items, \rn{xc.sten.ours} and
 \rn{xc.sten.second}, with \rn{xc.sten.disagree}
 disagreements.\repro{paper_numbers.py::crosscheck_rk}

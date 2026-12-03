@@ -3580,10 +3580,56 @@ def crosscheck_rk() -> dict:
     out["typo: ours"], out["typo: second"] = typo
     out["typo note on the page"] = str(f"The required item `{TYPO_ITEM}`" in page and "is REFUTED by both checkers on "
                                        "the typed input" in page)
-    # the reason the page gives for every 'second decides, ours UNKNOWN': reach lost under the typed rule, no
-    # exact-witness step in our kernel
-    out["reach note on the page"] = str("no exact-witness step" in page and
-                                        "That is where all of 'second decides, ours UNKNOWN' come from." in page)
+    # the run before the exact-witness step (previous_run.json, also on the page): its 'second decides, ours UNKNOWN'
+    # items all moved ours UNKNOWN -> VERIFIED by an exact witness, and no other verdict of either checker moved
+    prev = json.loads((CROSSCHECK / "previous_run.json").read_text())
+    assert prev == nj["previous_run"], "previous_run.json is not the one numbers.json was generated with"
+    first_only = sorted(prev["previous_second_decides_ours_unknown"])
+    moved, = one(r"ours UNKNOWN->VERIFIED: (\d+)\. VERIFIED <-> REFUTED moves: 0\.$")
+    page_moves = re.findall(r"^\| `([^`]+)` \| UNKNOWN \| VERIFIED \|$", page, re.M)
+    assert int(moved) == len(first_only) == len(page_moves) and sorted(page_moves) == first_only, (moved, page_moves)
+    assert prev["kinds"] == {"ours UNKNOWN->VERIFIED": len(first_only)} and not prev["decided_flips"], prev["kinds"]
+    assert sorted(c["id"] for c in prev["changes"]) == first_only, "a verdict moved outside the first run's one-sided items"
+    rows = {r["id"]: r for r in map(json.loads, (CROSSCHECK / "results_S6.jsonl").read_text().splitlines()) if r}
+    assert all(rows[i]["ours"]["verdict"] == "VERIFIED" and rows[i]["ours"]["method"] == "exact witness"
+               for i in first_only), "a first-run one-sided item is not VERIFIED by an exact witness"
+    out["first run: second only: VERIFIED"] = str(len(first_only))
+    # the step on the page: witness / Krawczyk VERIFIEDs on boxes, the bound and how often it was hit
+    w = nj["witness"]
+    out["witness: verified"], out["Krawczyk: verified"] = one(
+        r"^Our box VERIFIEDs by certificate kind: Krawczyk: (\d+), exact witness: (\d+)\.")[::-1]
+    out["witness: bound hit"], = one(r"^\| the bound of \d+ points reached without a witness \| (\d+) \|$")
+    out["witness: bound"], = one(r"at most MAX_WITNESS_POINTS = (\d+);")
+    from physverify import rk_box
+    assert (int(out["witness: verified"]), int(out["Krawczyk: verified"]), int(out["witness: bound hit"]),
+            int(out["witness: bound"])) == (w["box_verified_by"]["exact witness"], w["box_verified_by"]["Krawczyk"],
+                                            w["bound_hit"], w["bound"]) and w["bound"] == rk_box.MAX_WITNESS_POINTS, w
+    # ours UNKNOWN: every one is a bound hit; Gill (structural entries exact: no square system for Krawczyk) and the
+    # two printings of SSPRK(5,4) at order 4 (Krawczyk's linearization needs a shift outside the box)
+    unk = sorted(i for i, r in rows.items() if r["ours"]["verdict"] == "UNKNOWN")
+    assert len(unk) == int(out["ours UNKNOWN"]) and unk == sorted(w["bound_hit_then_unknown"]), unk
+    gill = [i for i in unk if i.startswith("gill/")]
+    ssp54 = [i for i in unk if i.startswith("so/ssprk54_")]
+    assert sorted(gill + ssp54) == unk and all(i.endswith("/ii/p4") for i in gill), unk
+    assert sorted(ssp54) == ["so/ssprk54_printed/p4", "so/ssprk54_stored/p4"], ssp54
+    bound_txt = f"no exact witness among {w['bound']} candidate points (bound MAX_WITNESS_POINTS = {w['bound']} reached)"
+    assert all(bound_txt in rows[i]["ours"]["reason"] and rows[i]["ours"]["witness_search"]["bound_hit"] for i in unk)
+    gill_why = {"gill/r6/ii/p4": "than conditions that involve them (8): no square system to certify",
+                "gill/r10/ii/p4": "Krawczyk failed for all tried free sets",
+                "gill/r15/ii/p4": "the conditions linearized at the printed values need max |u| = 12.288 > 1"}
+    assert sorted(gill) == sorted(gill_why) and all(gill_why[i] in rows[i]["ours"]["reason"] for i in gill), gill
+    assert all("the conditions linearized at the printed values need max |u| = 1.351 > 1" in rows[i]["ours"]["reason"]
+               for i in ssp54), ssp54
+    out["ours UNKNOWN: Gill"] = str(len(gill))
+    # the second checker on the printed SSPRK(5,4) at order 4: its wall time against run.py's limit
+    out["second: timeout"], = re.search(r"^SECOND_TIMEOUT = (\d+)\b", (CROSSCHECK / "run.py").read_text(), re.M).groups()
+    sp = rows["so/ssprk54_printed/p4"]["second"]
+    assert sp["verdict"] == "UNKNOWN" and sp["seconds"] < int(out["second: timeout"]), sp
+    assert rows["so/ssprk54_stored/p4"]["second"]["verdict"] == "TIMEOUT"
+    out["second: printed SSPRK(5,4) p4 seconds"] = f"{sp['seconds']:.1f}"
+    assert f"| `so/ssprk54_printed/p4` | UNKNOWN | 5.977 | UNKNOWN | {sp['seconds']} |" in page
+    # the paper says the second checker now decides no item that ours leaves UNKNOWN (no key: the count is 0)
+    assert out["second only: VERIFIED"] == out["second only: REFUTED"] == "0", out
     out["ours only: items"] = ", ".join(nj["ours_decides_second_unknown"]["VERIFIED"] + nj["ours_decides_second_unknown"]["REFUTED"])
     # the page and the numbers it was generated from agree
     k = nj["keyed"]
@@ -3603,7 +3649,7 @@ def crosscheck_rk() -> dict:
     assert int(out["ours UNKNOWN"]) == nj["labels"]["UNKNOWN"]
     # the labels the cross-check prints that the agreed list does not have (from our verdict on the typed input)
     out["label: refuted exact"] = "REFUTED (exact as written)"
-    out["label: refuted box"] = "REFUTED for every method within +-h of the written entries"
+    out["label: refuted box"] = ("REFUTED for every method in the box (box per entry: width classes, per item)")
     assert all(out[f"label: {x}"] in nj["labels"] for x in ("refuted exact", "refuted box"))
     return out
 
@@ -4410,10 +4456,14 @@ NUMBERS = {
         ("items", "items"), ("disagree", "disagreements"), ("keymiss", "key misses"), ("keyed", "keyed items"),
         ("unknown", "ours UNKNOWN"), ("unknown.keyed", "ours UNKNOWN on keyed"),
         ("second.unknown.keyed", "second UNKNOWN on keyed"), ("oursonly.verified", "ours only: VERIFIED"),
-        ("secondonly.verified", "second only: VERIFIED"), ("sfour.ours", "S=4: ours flips"),
+        ("sfour.ours", "S=4: ours flips"),
         ("sfour.second", "S=4: second flips"), ("sten.changed", "S=10: typed input changed"),
         ("sten.ours", "S=10: ours flips"), ("sten.second", "S=10: second flips"),
-        ("sten.disagree", "S=10: disagreements"))},
+        ("sten.disagree", "S=10: disagreements"), ("firstrun.secondonly", "first run: second only: VERIFIED"),
+        ("witness.verified", "witness: verified"), ("krawczyk.verified", "Krawczyk: verified"),
+        ("witness.bound", "witness: bound"), ("witness.boundhit", "witness: bound hit"),
+        ("unknown.gill", "ours UNKNOWN: Gill"), ("second.ssp54.seconds", "second: printed SSPRK(5,4) p4 seconds"),
+        ("second.timeout", "second: timeout"))},
     "ssp54.halfulps": ("ssp54_source", "printed: max half-ulps"),
     "ssp54.halfulps.about": ("ssp54_source", "printed: max half-ulps, rounded"),
     "ssp54.shift": ("ssp54_source", "printed: shift, half-widths"),

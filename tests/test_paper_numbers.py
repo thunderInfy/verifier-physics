@@ -4232,15 +4232,22 @@ def test_the_cross_check_paragraph_reads_its_page():
     x = _out("crosscheck_rk")
     val = lambda k: pn._value(k, x)
     assert (val("xc.items"), val("xc.disagree"), val("xc.keymiss"), val("xc.keyed")) == ("1044", "0", "0", "220")
-    assert (val("xc.oursonly.verified"), val("xc.secondonly.verified")) == ("2", "13")
+    assert (val("xc.oursonly.verified"), x["second only: VERIFIED"]) == ("2", "0")
     assert (x["ours only: REFUTED"], x["second only: REFUTED"]) == ("0", "0")
     assert x["ours only: items"] == "so/ssprk54_printed/p3, so/ssprk54_stored/p3"
-    assert (val("xc.unknown.keyed"), val("xc.second.unknown.keyed")) == ("11", "2")
+    assert (val("xc.unknown.keyed"), val("xc.second.unknown.keyed")) == ("2", "2")
     assert (val("xc.sfour.ours"), val("xc.sfour.second")) == ("0", "0")
-    assert (val("xc.unknown"), val("xc.sten.changed")) == ("18", "65")
+    assert (val("xc.unknown"), val("xc.sten.changed")) == ("5", "65")
     assert (val("xc.sten.ours"), val("xc.sten.second"), val("xc.sten.disagree")) == ("29", "29", "0")
     assert (x["typo: ours"], x["typo: second"], x["typo note on the page"]) == ("REFUTED", "REFUTED", "True")
-    assert x["reach note on the page"] == "True"
+    # the exact-witness step: the first run's one-sided items, what the step certified, the bound and how often it
+    # was hit, ours UNKNOWN by table, and the second checker's time on the printed SSPRK(5,4) at order 4
+    assert val("xc.firstrun.secondonly") == "13"
+    assert (val("xc.witness.verified"), val("xc.krawczyk.verified")) == ("130", "13")
+    assert (val("xc.witness.bound"), val("xc.witness.boundhit"), val("xc.unknown.gill")) == ("512", "16", "3")
+    from physverify import rk_box
+    assert val("xc.witness.bound") == str(rk_box.MAX_WITNESS_POINTS)
+    assert (val("xc.second.ssp54.seconds"), val("xc.second.timeout")) == ("899.4", "900")
     trust = _section("sec:trust")
     for said in ("\\paragraph{A cross-check of the order kernel (DEVELOPMENT, NOT A RESULT).}",
                  "written by a separate clean-room model session (\\code{secondmethod/})",
@@ -4249,11 +4256,28 @@ def test_the_cross_check_paragraph_reads_its_page():
                  "is \\R{} by both: under the typed rule those entries are exact",
                  "On \\rn{xc.oursonly.verified} items (the two printings of SSPRK(5,4) at order 3) our kernel says \\V{} "
                  "and the second checker \\U, so those \\V{} have no independent key.",
-                 "our kernel has no exact-witness step for that case", "Adding that step is the team's plan.",
+                 "The first run had \\rn{xc.firstrun.secondonly} items on which the second checker said \\V{} and ours \\U",
+                 "The step was designed after seeing these \\rn{xc.firstrun.secondonly} items, so this shows only that it "
+                 "closes them; it is no evidence of reach on tables we have not seen.",
+                 "Those \\rn{xc.firstrun.secondonly} items became \\V{} by a witness, no other verdict moved, and the second "
+                 "checker now decides no item that ours leaves \\U.",
+                 "Of our \\V{} on boxes, \\rn{xc.witness.verified} rest on an exact witness and \\rn{xc.krawczyk.verified} on a "
+                 "Krawczyk certificate",
+                 "it never says that the printed method has order $p$.",
+                 "the witness search found none within its bound", "no Krawczyk certificate closed it: rounded to 6 digits the box has fewer free entries than conditions, so there "
+                 "is no square system to certify; at 10 digits the Krawczyk image did not fall inside the box; at 15 digits "
+                 "the conditions linearized at the printed values need a shift larger than the box",
+                 "no Krawczyk certificate closed them: the conditions linearized at the printed values need a shift of "
+                 "\\rn{ssp54.shift} half-widths",
+                 "the second checker ran \\rn{xc.second.ssp54.seconds}\\,s against a limit of \\rn{xc.second.timeout}\\,s, so "
+                 "whether it times out there depends on the machine",
                  "at $S = 4$, \\rn{xc.sfour.ours} of our verdicts and \\rn{xc.sfour.second} of the second checker's "
                  "change; at $S = 10$, which changes the typed input of \\rn{xc.sten.changed} items, \\rn{xc.sten.ours} and "
-                 "\\rn{xc.sten.second}", "(ours is \\U{} on \\rn{xc.unknown} items in all)"):
+                 "\\rn{xc.sten.second}", "Ours is \\U{} on \\rn{xc.unknown} items in all"):
         assert said in trust, said
+    # never a claim that no witness exists, and the old plan sentence is gone
+    for gone in ("no exact-witness step", "team's plan", "no witness exists", "has no witness"):
+        assert gone not in trust, gone
     # the second checker came from a clean-room session (its manifest)
     clean = json.loads((ROOT / "secondmethod" / "secondmethod_rk.py.clean.json").read_text())
     assert clean["save_as"] == "secondmethod/secondmethod_rk.py"
