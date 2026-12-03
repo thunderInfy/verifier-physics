@@ -53,6 +53,8 @@ Artifacts: 3; typed items run: 3. No stop.
 | G1 | 0 | 0 |
 | G2 | 0 | 0 |
 | G10 | 0 | 0 |
+| sign | 0 | 0 |
+| call | 0 | 0 |
 | G11 | 0 | 0 |
 | G8 | 0 | 0 |
 | G13 | 0 | 0 |
@@ -76,13 +78,13 @@ Every cause that applies to a refused artifact (an artifact counts once under ea
 |---|---|
 | (none) | 0 |
 
-### Per repository: G13, hidden factors, occurrence reuse, padding, name resolution, off-schema fields
+### Per repository: G13, literal inside call, sign lost, hidden factors, occurrence reuse, padding, name resolution, off-schema fields
 
-| repository | via_name entries | G13 refused (artifacts) | factor hidden in name (artifacts) | occurrence reused (artifacts) | shared keyword default (artifacts) | group multipliers shared (occurrences) | padding zeros | out-of-shape nonzero (artifacts) | entries computed by per-file name resolution | invented off-schema fields | their names |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| syn/repo | 0 | 0 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | - |
+| repository | via_name entries | G13 refused (artifacts) | literal inside call (artifacts) | sign lost (artifacts) | B2 factor hidden in name (artifacts) | B2 stage vector (artifacts; none expected) | occurrence reused (artifacts) | shared keyword default (artifacts) | group multipliers shared (occurrences) | padding zeros | out-of-shape nonzero (artifacts) | entries computed by per-file name resolution | invented off-schema fields | their names |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| syn/repo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | - |
 
-'Entries computed by per-file name resolution' (requirement 14) are entries with `computed: true` whose text is a bare name: name resolution stays per FILE, so a name bound in another file is recorded as computed.
+'Entries computed by per-file name resolution' (requirement 14) are entries with `computed: true` whose text is a bare name: name resolution stays per FILE, so a name bound in another file is recorded as computed. B2 counts an artifact under 'factor hidden in name' if a non-stage chain name hides a factor, and under 'stage vector' if a stage vector's binding off the stage lines does (loader.py B2, stage-vector exemption).
 
 ### G11 literal coverage
 

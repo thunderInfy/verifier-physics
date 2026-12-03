@@ -54,7 +54,8 @@ prereg keeps separate. Also (round-1 follow-up):
   - refusal causes: every refusal row's cause tag (loader.py CAUSES) counted per repository, and every cause that
     applies to a refused artifact; a fixed sentence says the literal-form refusals come from our pinned parser, not
     from the repository;
-  - per repository: via_name entries, G13 refusals, factor hidden in name, occurrence reused, shared keyword
+  - per repository: via_name entries, G13 refusals, literal inside call (loader 4a), sign lost (4b), B2 refusals
+    split into factor hidden in name and stage vector (none expected), occurrence reused, shared keyword
     defaults, shared group multipliers, padding zeros, out-of-shape nonzero, entries computed by per-file name
     resolution (requirement 14: computed entries whose text is a bare name), and invented off-schema fields
     (distinct unknown fields of the adjudicated records from G1, with their names);
@@ -335,7 +336,7 @@ def _rows_by(loaded, key, title):
     return f"### Loader rows by {title}\n\n" + _table(head, body)
 
 
-GUARDS = ("G1", "G2", "G10", "G11", "G8", "G13", "hidden_factor", "reuse", "shape", "mapping")
+GUARDS = ("G1", "G2", "G10", "sign", "call", "G11", "G8", "G13", "hidden_factor", "reuse", "shape", "mapping")
 INTENDED_TABLE_HEADING = "Intended table, not what the code computes"
 LITERAL_FORM_NOTE = ("The 'typed_entry refused the literal form' causes come from OUR pinned parser "
                      "(physverify/typed_entry.py and the s3.3 reading rule), not from the repository: the code is "
@@ -382,6 +383,14 @@ def _unknown_fields(loaded):
     return out
 
 
+def _b2(hf, kind):
+    """The artifact's B2 refusals include one of this kind ('hidden' or 'stage'); results without kinds count as
+    'hidden'."""
+    if hf.get("pass", True):
+        return False
+    return kind in (hf.get("kinds") or ["hidden"])
+
+
 def _per_repo_section(loaded):
     t = [a for a in loaded if a["row"] != "not_type_T" and a.get("guards", {}).get("G1") is not None]
     uf = _unknown_fields(loaded)
@@ -391,7 +400,10 @@ def _per_repo_section(loaded):
         gd = lambda a, k: a["guards"].get(k, {})                                     # noqa: E731
         body.append([r, sum(gd(a, "G13").get("via_name_entries", 0) for a in m),
                      sum(not gd(a, "G13").get("pass", True) for a in m),
-                     sum(not gd(a, "hidden_factor").get("pass", True) for a in m),
+                     sum(not gd(a, "call").get("pass", True) for a in m),
+                     sum(not gd(a, "sign").get("pass", True) for a in m),
+                     sum(_b2(gd(a, "hidden_factor"), "hidden") for a in m),
+                     sum(_b2(gd(a, "hidden_factor"), "stage") for a in m),
                      sum(bool(gd(a, "reuse").get("problems")) for a in m),
                      sum(bool(gd(a, "reuse").get("shared_default")) for a in m),
                      sum(gd(a, "reuse").get("shared_group_occurrences", 0) for a in m),
@@ -399,16 +411,20 @@ def _per_repo_section(loaded):
                      sum(not gd(a, "shape").get("pass", True) for a in m),
                      sum(a.get("computed_by_name", 0) for a in m),
                      len(uf.get(r, ())), ", ".join(sorted({f for _, f in uf.get(r, ())})) or "-"])
-    return ("### Per repository: G13, hidden factors, occurrence reuse, padding, name resolution, off-schema fields"
-            "\n\n" + _table(["repository", "via_name entries", "G13 refused (artifacts)",
-                             "factor hidden in name (artifacts)", "occurrence reused (artifacts)",
-                             "shared keyword default (artifacts)", "group multipliers shared (occurrences)",
-                             "padding zeros", "out-of-shape nonzero (artifacts)",
-                             "entries computed by per-file name resolution", "invented off-schema fields",
-                             "their names"], body)
+    return ("### Per repository: G13, literal inside call, sign lost, hidden factors, occurrence reuse, padding, name "
+            "resolution, off-schema fields\n\n"
+            + _table(["repository", "via_name entries", "G13 refused (artifacts)",
+                      "literal inside call (artifacts)", "sign lost (artifacts)",
+                      "B2 factor hidden in name (artifacts)", "B2 stage vector (artifacts; none expected)",
+                      "occurrence reused (artifacts)", "shared keyword default (artifacts)",
+                      "group multipliers shared (occurrences)", "padding zeros", "out-of-shape nonzero (artifacts)",
+                      "entries computed by per-file name resolution", "invented off-schema fields", "their names"],
+                     body)
             + "\n\n'Entries computed by per-file name resolution' (requirement 14) are entries with `computed: true` "
               "whose text is a bare name: name resolution stays per FILE, so a name bound in another file is "
-              "recorded as computed.")
+              "recorded as computed. B2 counts an artifact under 'factor hidden in name' if a non-stage chain name "
+              "hides a factor, and under 'stage vector' if a stage vector's binding off the stage lines does "
+              "(loader.py B2, stage-vector exemption).")
 
 
 def _typed_value(reading, S):

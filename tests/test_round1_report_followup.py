@@ -103,7 +103,25 @@ def test_cause_buckets_per_repository(tmp_path):
     # per repository: G13 refusal, the invented field, padding zeros
     row_b = next(ln for ln in text.splitlines() if ln.startswith("| syn/b | ") and "divisors" in ln)
     cells = [c.strip() for c in row_b.strip("|").split("|")]
-    assert cells[2] == "1" and cells[10] == "1" and cells[11] == "divisors"
+    assert cells[2] == "1" and cells[13] == "1" and cells[14] == "divisors"
+
+
+def test_per_repository_call_sign_and_b2_split():
+    def art(repo, **guards):
+        g = {"G1": {"pass": True, "problems": []}, **guards}
+        return {"repository": repo, "row": "maximal_literal_refusal", "artifact_id": "x", "chunk": "c", "guards": g}
+    no = {"pass": False, "problems": ["p"]}
+    loaded = [art("r/a", call=no), art("r/a", sign=no), art("r/a", call=no, sign=no),
+              art("r/b", hidden_factor={"pass": False, "kinds": ["hidden", "hidden"]}),
+              art("r/b", hidden_factor={"pass": False, "kinds": ["stage"]}),
+              art("r/b", hidden_factor={"pass": False, "problems": ["old result, no kinds"]})]
+    text = RR._per_repo_section(loaded)
+    head = next(ln for ln in text.splitlines() if ln.startswith("| repository"))
+    assert "literal inside call (artifacts)" in head and "B2 stage vector (artifacts; none expected)" in head
+    rows = {ln.split("|")[1].strip(): [c.strip() for c in ln.strip("|").split("|")]
+            for ln in text.splitlines() if ln.startswith("| r/")}
+    assert rows["r/a"][3:7] == ["2", "2", "0", "0"]
+    assert rows["r/b"][3:7] == ["0", "0", "2", "1"]
 
 
 def test_doc_code_recomputed(tmp_path):
