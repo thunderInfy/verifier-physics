@@ -1,0 +1,218 @@
+{
+  "what": "repositories in the v1 population and not in v2, with the grep rule's hit counts and matched file paths at their v1 commit (benchmark/ARTIFACT_PREREG.md, section 1.1); no content was read or kept",
+  "script": "benchmark/artifact_harvest/excluded_by_v2.py",
+  "script_sha256": "5957c36c27a8667a11f83a5626d023c5a64fded988d9598e7d374848ef1f3474",
+  "grep_rule_sha256": "076b8365b0dbf0c1ca7e9eda14e96fe5807e48b85a9f0450afca418fbc825836",
+  "source_list_v1_sha256": "31f907a669953602aa0ada0cd796cd1839813c5e7f2c93f0a27877644f5db89c",
+  "source_list_v2_sha256": "e4bdf9c5c5db32f4c7fba52d8930acbb191abf7624e514fbf4a7ef5828500cc6",
+  "started_at": "2026-12-03T02:35:50Z",
+  "finished_at": "2026-12-03T02:36:00Z",
+  "pools": [
+    {
+      "pool": "Python",
+      "dropped_by_v2": [
+        "HazyResearch/hgcn",
+        "HazyResearch/hyperbolics",
+        "leymir/hyperbolic-image-embeddings",
+        "HazyResearch/KGEmb",
+        "facebookresearch/hgnn"
+      ],
+      "added_by_v2": [
+        "cheind/pytorch-blender",
+        "GeoscienceAustralia/anuga_core",
+        "simpeg/discretize",
+        "pmocz/finitevolume-python",
+        "stfc/PSyclone"
+      ],
+      "n_dropped": 5,
+      "n_added": 5
+    },
+    {
+      "pool": "Julia",
+      "dropped_by_v2": [
+        "ranocha/BSeries.jl"
+      ],
+      "added_by_v2": [
+        "trixi-framework/Trixi.jl"
+      ],
+      "n_dropped": 1,
+      "n_added": 1
+    },
+    {
+      "pool": "C/C++/Fortran",
+      "dropped_by_v2": [],
+      "added_by_v2": [],
+      "n_dropped": 0,
+      "n_added": 0
+    }
+  ],
+  "excluded": [
+    {
+      "full_name": "HazyResearch/hgcn",
+      "pool": "Python",
+      "commit_sha": "a526385744da25fc880f3da346e17d0fe33817f8",
+      "files_searched": 24,
+      "files_skipped": {
+        "symlink": 0,
+        "larger than 2000000 bytes": 0
+      },
+      "hit_lines": {
+        "T": 0,
+        "L": 0,
+        "S": 0
+      },
+      "hit_regions": {
+        "T": 0,
+        "L": 0,
+        "S": 0
+      },
+      "files_with_hits": {
+        "T": [],
+        "L": [],
+        "S": []
+      }
+    },
+    {
+      "full_name": "HazyResearch/hyperbolics",
+      "pool": "Python",
+      "commit_sha": "59f79b1225775e3deb5b1f7c4238bf539648a329",
+      "files_searched": 62,
+      "files_skipped": {
+        "symlink": 0,
+        "larger than 2000000 bytes": 0
+      },
+      "hit_lines": {
+        "T": 0,
+        "L": 0,
+        "S": 0
+      },
+      "hit_regions": {
+        "T": 0,
+        "L": 0,
+        "S": 0
+      },
+      "files_with_hits": {
+        "T": [],
+        "L": [],
+        "S": []
+      }
+    },
+    {
+      "full_name": "leymir/hyperbolic-image-embeddings",
+      "pool": "Python",
+      "commit_sha": "6633edbbeffd6d90271f0963852a046c64f407d6",
+      "files_searched": 20,
+      "files_skipped": {
+        "symlink": 0,
+        "larger than 2000000 bytes": 0
+      },
+      "hit_lines": {
+        "T": 0,
+        "L": 0,
+        "S": 0
+      },
+      "hit_regions": {
+        "T": 0,
+        "L": 0,
+        "S": 0
+      },
+      "files_with_hits": {
+        "T": [],
+        "L": [],
+        "S": []
+      }
+    },
+    {
+      "full_name": "HazyResearch/KGEmb",
+      "pool": "Python",
+      "commit_sha": "fd33c2a50def29f8df108faa8883c8f643a97700",
+      "files_searched": 17,
+      "files_skipped": {
+        "symlink": 0,
+        "larger than 2000000 bytes": 0
+      },
+      "hit_lines": {
+        "T": 0,
+        "L": 0,
+        "S": 0
+      },
+      "hit_regions": {
+        "T": 0,
+        "L": 0,
+        "S": 0
+      },
+      "files_with_hits": {
+        "T": [],
+        "L": [],
+        "S": []
+      }
+    },
+    {
+      "full_name": "facebookresearch/hgnn",
+      "pool": "Python",
+      "commit_sha": "2a22fdb479996c2318f85ad36d2750a383011773",
+      "files_searched": 61,
+      "files_skipped": {
+        "symlink": 0,
+        "larger than 2000000 bytes": 0
+      },
+      "hit_lines": {
+        "T": 0,
+        "L": 0,
+        "S": 0
+      },
+      "hit_regions": {
+        "T": 0,
+        "L": 0,
+        "S": 0
+      },
+      "files_with_hits": {
+        "T": [],
+        "L": [],
+        "S": []
+      }
+    },
+    {
+      "full_name": "ranocha/BSeries.jl",
+      "pool": "Julia",
+      "commit_sha": "aa880e7c67062f998447fbc579c112be1065cbaa",
+      "files_searched": 12,
+      "files_skipped": {
+        "symlink": 0,
+        "larger than 2000000 bytes": 0
+      },
+      "hit_lines": {
+        "T": 177,
+        "L": 0,
+        "S": 0
+      },
+      "hit_regions": {
+        "T": 35,
+        "L": 0,
+        "S": 0
+      },
+      "files_with_hits": {
+        "T": [
+          "docs/src/benchmark_python_bseries.py",
+          "docs/src/benchmark_python_orderconditions.py",
+          "docs/src/benchmark_python_pybs.py",
+          "src/BSeries.jl",
+          "src/precompile.jl",
+          "test/runtests.jl"
+        ],
+        "L": [],
+        "S": []
+      }
+    }
+  ],
+  "total_hit_lines": {
+    "T": 177,
+    "L": 0,
+    "S": 0
+  },
+  "total_hit_regions": {
+    "T": 35,
+    "L": 0,
+    "S": 0
+  }
+}
