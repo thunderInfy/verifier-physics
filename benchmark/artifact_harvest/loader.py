@@ -135,6 +135,12 @@ G11 LITERAL COVERAGE (all type-T artifacts). Every numeric literal token inside 
   `0x1p-3` (hex -> a token, consumed or refused); Python `1e-3`, `1_000.0`. Exponents in code (`x^2`, `dt**2`,
   `pow(x,2)`) are literals: consumed or refused, never excluded.
   Reported per run: artifacts refused by G11 alone; hit counts of (i), (d), (ii), (iii); inactive-mode count.
+  A hit of (i) or (d) is a literal token of the raw text on the artifact's lines that the pass removed, counted
+  under (i) if it stood in a comment and under (d) if in a string; a hit of (ii) or (iii) is an integer token so
+  classified. `no_code` applies to active artifacts (an inactive range is read as code by construction).
+  Not excluded, so consumed or refused (stated, not fixed here): Fortran fixed-form statement labels (columns
+  1-5), continuation marks in column 6 and sequence numbers past column 72; C++ template arguments
+  (std::array<double, 4>); Cython declarators in .pyx files (read as Python).
 
 MAPPING (prereg s3.3), after the guards pass. Each entry text (its resolved literal for a via_name entry) ->
   - a reading-rule literal -> typed_entry(text, S) as written (physverify/typed_entry.py; a bare point such as
@@ -1064,6 +1070,9 @@ def _in_data_statement(view, file, ln, lang):
     return False
 
 
+_NAME_CHAIN_END = re.compile(r"(?<![\w.>:])(?:[A-Za-z_]\w*\s*(?:\.|->|::)\s*)*[A-Za-z_]\w*$")
+
+
 def _operand(view, pos, direction, lang, file):
     """Span (s, e) of a single operand (name chain with trailing groups, call, or bracketed group) starting next to
     pos in direction, and the neighbor beyond it; None if there is no such operand."""
@@ -1138,12 +1147,11 @@ def _operand(view, pos, direction, lang, file):
             continue
         return (o, e, _neighbor(view, o, -1, lang, file))
     if k >= 0 and (view[k].isalnum() or view[k] == "_"):
-        j = k
-        while j >= 0 and (view[j].isalnum() or view[j] in "_.") or (j >= 1 and view[j - 1:j + 1] == "->"):
-            j -= 1
-        s = j + 1
-        if view[s].isdigit():
+        ls = view.rfind("\n", 0, k + 1) + 1
+        m = _NAME_CHAIN_END.search(view[ls:k + 1])
+        if m is None:
             return None
+        s = ls + m.start()
         return (s, e, _neighbor(view, s, -1, lang, file))
     return None
 

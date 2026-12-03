@@ -316,6 +316,19 @@ def test_g10_step_code_exception_accepts_bracketed_group():
     assert r["guards"]["G10"]["pass"], r["guards"]["G10"]
 
 
+@pytest.mark.parametrize("line,path", [
+    ("u2 = u0*0.75 + (u1 + dt*L(u1))*0.25", "m.py"),
+    ("u2 = self.q[0]*0.75 + 0.25*(u1 + dt*L(u1))", "m.py"),
+    ("q2 = GD->q0*0.75 + 0.25*(q1 + dt*L(q1));", "m.c"),
+])
+def test_g10_step_code_exception_left_operand(line, path):
+    ents = [E("alpha[2][0]", "0.75", 1, path), E("alpha[2][1]", "0.25", 1, path),
+            E("beta[2][1]", "0.25", 1, path, factors=["0.25", "1"])]
+    a = ART(ents, [1, 1], form="shu_osher", stages=2, step_code=True, file=path)
+    r = ev({path: line + "\n"}, a)
+    assert r["guards"]["G10"]["pass"], r["guards"]["G10"]
+
+
 def test_g10_quotient_after_operand_refused():
     r = _one_line_step("u2 = 0.5*x/3", [E("alpha[2][1]", "0.5", 1), E("alpha[2][0]", "3", 1)])
     assert not r["guards"]["G10"]["pass"]
