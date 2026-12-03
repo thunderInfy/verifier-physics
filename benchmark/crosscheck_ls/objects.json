@@ -1,0 +1,1800 @@
+{
+ "digits": [
+  6,
+  10,
+  15
+ ],
+ "items_sha256": "2262977819fb590afc38e7dc426be0334e1823328596c0b9f1f67a870b1b427a",
+ "keys_L": {
+  "koren": "VVRV",
+  "mc": "VVVV",
+  "minmod": "VVVV",
+  "ospre": "RVVR",
+  "smart": "RVRR",
+  "superbee": "VVVV",
+  "umist": "VVVV",
+  "vanalbada": "RVVR",
+  "vanalbada_clip": "VVVV",
+  "vanleer": "VVVV"
+ },
+ "keys_S": {
+  "bw": "RVR",
+  "downwind": "RRR",
+  "fromm": "RVR",
+  "ftcs": "RRR",
+  "lf": "VVV",
+  "lw": "RVR",
+  "lw_11": "RRR",
+  "upwind": "VVV"
+ },
+ "limiters": {
+  "koren": {
+   "form": "phi",
+   "ref": "Koren (1993), min(2r, 1/3 + 2r/3, 2)",
+   "tree": {
+    "max": [
+     {
+      "const": "0"
+     },
+     {
+      "min": [
+       {
+        "mul": [
+         {
+          "const": "2"
+         },
+         {
+          "var": "r"
+         }
+        ]
+       },
+       {
+        "add": [
+         {
+          "const": "1/3"
+         },
+         {
+          "mul": [
+           {
+            "const": "2/3"
+           },
+           {
+            "var": "r"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "const": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "mc": {
+   "form": "phi",
+   "ref": "monotonized central, van Leer (1977)",
+   "tree": {
+    "max": [
+     {
+      "const": "0"
+     },
+     {
+      "min": [
+       {
+        "mul": [
+         {
+          "const": "2"
+         },
+         {
+          "var": "r"
+         }
+        ]
+       },
+       {
+        "mul": [
+         {
+          "const": "1/2"
+         },
+         {
+          "add": [
+           {
+            "const": "1"
+           },
+           {
+            "var": "r"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "const": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "mc_slope": {
+   "form": "slope",
+   "ref": "MC slope limiter",
+   "tree": {
+    "add": [
+     {
+      "max": [
+       {
+        "const": "0"
+       },
+       {
+        "min": [
+         {
+          "mul": [
+           {
+            "const": "2"
+           },
+           {
+            "var": "a"
+           }
+          ]
+         },
+         {
+          "mul": [
+           {
+            "const": "1/2"
+           },
+           {
+            "add": [
+             {
+              "var": "a"
+             },
+             {
+              "var": "b"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "mul": [
+           {
+            "const": "2"
+           },
+           {
+            "var": "b"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "min": [
+       {
+        "const": "0"
+       },
+       {
+        "max": [
+         {
+          "mul": [
+           {
+            "const": "2"
+           },
+           {
+            "var": "a"
+           }
+          ]
+         },
+         {
+          "mul": [
+           {
+            "const": "1/2"
+           },
+           {
+            "add": [
+             {
+              "var": "a"
+             },
+             {
+              "var": "b"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "mul": [
+           {
+            "const": "2"
+           },
+           {
+            "var": "b"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "twin": "mc"
+  },
+  "minmod": {
+   "form": "phi",
+   "ref": "minmod, Roe (1986)",
+   "tree": {
+    "max": [
+     {
+      "const": "0"
+     },
+     {
+      "min": [
+       {
+        "const": "1"
+       },
+       {
+        "var": "r"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "minmod_slope": {
+   "form": "slope",
+   "ref": "minmod slope limiter",
+   "tree": {
+    "add": [
+     {
+      "max": [
+       {
+        "const": "0"
+       },
+       {
+        "min": [
+         {
+          "var": "a"
+         },
+         {
+          "var": "b"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "min": [
+       {
+        "const": "0"
+       },
+       {
+        "max": [
+         {
+          "var": "a"
+         },
+         {
+          "var": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "twin": "minmod"
+  },
+  "ospre": {
+   "form": "phi",
+   "ref": "ospre, Waterson and Deconinck (1995), 1.5 (r^2 + r)/(r^2 + r + 1)",
+   "tree": {
+    "div": [
+     {
+      "mul": [
+       {
+        "const": "3/2"
+       },
+       {
+        "add": [
+         {
+          "mul": [
+           {
+            "var": "r"
+           },
+           {
+            "var": "r"
+           }
+          ]
+         },
+         {
+          "var": "r"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "add": [
+       {
+        "add": [
+         {
+          "mul": [
+           {
+            "var": "r"
+           },
+           {
+            "var": "r"
+           }
+          ]
+         },
+         {
+          "var": "r"
+         }
+        ]
+       },
+       {
+        "const": "1"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "smart": {
+   "form": "phi",
+   "ref": "SMART, Gaskell and Lau (1988), min(2r, 1/4 + 3r/4, 4)",
+   "tree": {
+    "max": [
+     {
+      "const": "0"
+     },
+     {
+      "min": [
+       {
+        "mul": [
+         {
+          "const": "2"
+         },
+         {
+          "var": "r"
+         }
+        ]
+       },
+       {
+        "add": [
+         {
+          "const": "1/4"
+         },
+         {
+          "mul": [
+           {
+            "const": "3/4"
+           },
+           {
+            "var": "r"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "const": "4"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "superbee": {
+   "form": "phi",
+   "ref": "superbee, Roe (1985)",
+   "tree": {
+    "max": [
+     {
+      "const": "0"
+     },
+     {
+      "min": [
+       {
+        "mul": [
+         {
+          "const": "2"
+         },
+         {
+          "var": "r"
+         }
+        ]
+       },
+       {
+        "const": "1"
+       }
+      ]
+     },
+     {
+      "min": [
+       {
+        "var": "r"
+       },
+       {
+        "const": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "superbee_slope": {
+   "form": "slope",
+   "ref": "superbee slope limiter (maxmod of two minmods)",
+   "tree": {
+    "add": [
+     {
+      "max": [
+       {
+        "const": "0"
+       },
+       {
+        "min": [
+         {
+          "mul": [
+           {
+            "const": "2"
+           },
+           {
+            "var": "a"
+           }
+          ]
+         },
+         {
+          "var": "b"
+         }
+        ]
+       },
+       {
+        "min": [
+         {
+          "var": "a"
+         },
+         {
+          "mul": [
+           {
+            "const": "2"
+           },
+           {
+            "var": "b"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "min": [
+       {
+        "const": "0"
+       },
+       {
+        "max": [
+         {
+          "mul": [
+           {
+            "const": "2"
+           },
+           {
+            "var": "a"
+           }
+          ]
+         },
+         {
+          "var": "b"
+         }
+        ]
+       },
+       {
+        "max": [
+         {
+          "var": "a"
+         },
+         {
+          "mul": [
+           {
+            "const": "2"
+           },
+           {
+            "var": "b"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "twin": "superbee"
+  },
+  "umist": {
+   "form": "phi",
+   "ref": "UMIST, Lien and Leschziner (1994)",
+   "tree": {
+    "max": [
+     {
+      "const": "0"
+     },
+     {
+      "min": [
+       {
+        "mul": [
+         {
+          "const": "2"
+         },
+         {
+          "var": "r"
+         }
+        ]
+       },
+       {
+        "add": [
+         {
+          "const": "1/4"
+         },
+         {
+          "mul": [
+           {
+            "const": "3/4"
+           },
+           {
+            "var": "r"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "add": [
+         {
+          "const": "3/4"
+         },
+         {
+          "mul": [
+           {
+            "const": "1/4"
+           },
+           {
+            "var": "r"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "const": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "vanalbada": {
+   "form": "phi",
+   "ref": "van Albada et al. (1982), classic (r^2 + r)/(r^2 + 1)",
+   "tree": {
+    "div": [
+     {
+      "add": [
+       {
+        "mul": [
+         {
+          "var": "r"
+         },
+         {
+          "var": "r"
+         }
+        ]
+       },
+       {
+        "var": "r"
+       }
+      ]
+     },
+     {
+      "add": [
+       {
+        "mul": [
+         {
+          "var": "r"
+         },
+         {
+          "var": "r"
+         }
+        ]
+       },
+       {
+        "const": "1"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "vanalbada_clip": {
+   "form": "phi",
+   "ref": "van Albada et al. (1982), clipped max(0, r)(r + 1)/(r^2 + 1)",
+   "tree": {
+    "div": [
+     {
+      "mul": [
+       {
+        "max": [
+         {
+          "const": "0"
+         },
+         {
+          "var": "r"
+         }
+        ]
+       },
+       {
+        "add": [
+         {
+          "var": "r"
+         },
+         {
+          "const": "1"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "add": [
+       {
+        "mul": [
+         {
+          "var": "r"
+         },
+         {
+          "var": "r"
+         }
+        ]
+       },
+       {
+        "const": "1"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "vanleer": {
+   "form": "phi",
+   "ref": "van Leer (1974)",
+   "tree": {
+    "div": [
+     {
+      "add": [
+       {
+        "var": "r"
+       },
+       {
+        "abs": {
+         "var": "r"
+        }
+       }
+      ]
+     },
+     {
+      "add": [
+       {
+        "const": "1"
+       },
+       {
+        "abs": {
+         "var": "r"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "vanleer_slope": {
+   "form": "slope",
+   "ref": "van Leer slope limiter (a|b| + |a|b)/(|a| + |b|)",
+   "tree": {
+    "div": [
+     {
+      "add": [
+       {
+        "mul": [
+         {
+          "var": "a"
+         },
+         {
+          "abs": {
+           "var": "b"
+          }
+         }
+        ]
+       },
+       {
+        "mul": [
+         {
+          "abs": {
+           "var": "a"
+          }
+         },
+         {
+          "var": "b"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "add": [
+       {
+        "abs": {
+         "var": "a"
+        }
+       },
+       {
+        "abs": {
+         "var": "b"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "twin": "vanleer"
+  }
+ },
+ "n_items": 1437,
+ "n_objects": 291,
+ "not_applicable": [
+  {
+   "object": "L/minmod",
+   "what": "short",
+   "why": "no terminating non-integer constant"
+  },
+  {
+   "object": "L/minmod",
+   "what": "rounded copies (6, 10, 15)",
+   "why": "integer constants only: the rounded copy is the exact item"
+  },
+  {
+   "missing": 3,
+   "object": "L/minmod",
+   "what": "scale mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/minmod",
+   "what": "typo3 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/minmod",
+   "what": "typo8 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/minmod",
+   "what": "typo12 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/minmod",
+   "what": "transpose mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/minmod",
+   "what": "sign mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/minmod",
+   "what": "swap mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 2,
+   "object": "L/minmod",
+   "what": "bp mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/minmod",
+   "what": "slope mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "object": "L/superbee",
+   "what": "short",
+   "why": "no terminating non-integer constant"
+  },
+  {
+   "object": "L/superbee",
+   "what": "rounded copies (6, 10, 15)",
+   "why": "integer constants only: the rounded copy is the exact item"
+  },
+  {
+   "missing": 3,
+   "object": "L/superbee",
+   "what": "scale mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/superbee",
+   "what": "typo3 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/superbee",
+   "what": "typo8 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/superbee",
+   "what": "typo12 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/superbee",
+   "what": "transpose mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/superbee",
+   "what": "sign mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/superbee",
+   "what": "swap mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "L/superbee",
+   "what": "bp mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 2,
+   "object": "L/superbee",
+   "what": "slope mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 2,
+   "object": "L/mc",
+   "what": "scale mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 2,
+   "object": "L/mc",
+   "what": "typo3 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 2,
+   "object": "L/mc",
+   "what": "typo8 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 2,
+   "object": "L/mc",
+   "what": "typo12 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 2,
+   "object": "L/mc",
+   "what": "transpose mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 2,
+   "object": "L/mc",
+   "what": "sign mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/mc",
+   "what": "swap mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 2,
+   "object": "L/mc",
+   "what": "bp mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 2,
+   "object": "L/mc",
+   "what": "slope mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "object": "L/vanleer",
+   "what": "short",
+   "why": "no terminating non-integer constant"
+  },
+  {
+   "object": "L/vanleer",
+   "what": "rounded copies (6, 10, 15)",
+   "why": "integer constants only: the rounded copy is the exact item"
+  },
+  {
+   "missing": 3,
+   "object": "L/vanleer",
+   "what": "scale mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/vanleer",
+   "what": "typo3 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/vanleer",
+   "what": "typo8 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/vanleer",
+   "what": "typo12 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/vanleer",
+   "what": "transpose mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/vanleer",
+   "what": "sign mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/vanleer",
+   "what": "swap mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/vanleer",
+   "what": "bp mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/vanleer",
+   "what": "slope mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/vanleer",
+   "what": "clamp mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "object": "L/vanalbada",
+   "what": "short",
+   "why": "no terminating non-integer constant"
+  },
+  {
+   "object": "L/vanalbada",
+   "what": "rounded copies (6, 10, 15)",
+   "why": "integer constants only: the rounded copy is the exact item"
+  },
+  {
+   "missing": 3,
+   "object": "L/vanalbada",
+   "what": "scale mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/vanalbada",
+   "what": "typo3 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/vanalbada",
+   "what": "typo8 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/vanalbada",
+   "what": "typo12 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/vanalbada",
+   "what": "transpose mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/vanalbada",
+   "what": "sign mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/vanalbada",
+   "what": "swap mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/vanalbada",
+   "what": "bp mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/vanalbada",
+   "what": "slope mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/vanalbada",
+   "what": "clamp mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "object": "L/vanalbada_clip",
+   "what": "short",
+   "why": "no terminating non-integer constant"
+  },
+  {
+   "object": "L/vanalbada_clip",
+   "what": "rounded copies (6, 10, 15)",
+   "why": "integer constants only: the rounded copy is the exact item"
+  },
+  {
+   "missing": 3,
+   "object": "L/vanalbada_clip",
+   "what": "scale mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/vanalbada_clip",
+   "what": "typo3 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/vanalbada_clip",
+   "what": "typo8 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/vanalbada_clip",
+   "what": "typo12 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/vanalbada_clip",
+   "what": "transpose mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/vanalbada_clip",
+   "what": "sign mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/vanalbada_clip",
+   "what": "swap mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/vanalbada_clip",
+   "what": "bp mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/vanalbada_clip",
+   "what": "slope mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "L/vanalbada_clip",
+   "what": "clamp mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "object": "L/koren",
+   "what": "short",
+   "why": "no terminating non-integer constant"
+  },
+  {
+   "missing": 1,
+   "object": "L/koren",
+   "what": "scale mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "L/koren",
+   "what": "typo3 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "L/koren",
+   "what": "typo8 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "L/koren",
+   "what": "typo12 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 2,
+   "object": "L/koren",
+   "what": "transpose mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "L/koren",
+   "what": "sign mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/koren",
+   "what": "swap mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 2,
+   "object": "L/koren",
+   "what": "bp mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "L/koren",
+   "what": "slope mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 2,
+   "object": "L/ospre",
+   "what": "scale mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 2,
+   "object": "L/ospre",
+   "what": "typo3 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 2,
+   "object": "L/ospre",
+   "what": "typo8 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 2,
+   "object": "L/ospre",
+   "what": "typo12 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 2,
+   "object": "L/ospre",
+   "what": "transpose mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 2,
+   "object": "L/ospre",
+   "what": "sign mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/ospre",
+   "what": "swap mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/ospre",
+   "what": "bp mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/ospre",
+   "what": "slope mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/ospre",
+   "what": "clamp mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "L/umist",
+   "what": "swap mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 2,
+   "object": "L/umist",
+   "what": "bp mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "L/smart",
+   "what": "scale mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "L/smart",
+   "what": "typo3 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "L/smart",
+   "what": "typo8 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "L/smart",
+   "what": "typo12 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "L/smart",
+   "what": "transpose mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "L/smart",
+   "what": "sign mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "L/smart",
+   "what": "swap mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 2,
+   "object": "L/smart",
+   "what": "bp mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "L/smart",
+   "what": "slope mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "object": "L/minmod_slope",
+   "what": "short",
+   "why": "no terminating non-integer constant"
+  },
+  {
+   "object": "L/minmod_slope",
+   "what": "rounded copies (6, 10, 15)",
+   "why": "integer constants only: the rounded copy is the exact item"
+  },
+  {
+   "object": "L/minmod_slope",
+   "what": "mutants",
+   "why": "slope forms are normalisation rows only (exact, short, rounded)"
+  },
+  {
+   "object": "L/mc_slope",
+   "what": "mutants",
+   "why": "slope forms are normalisation rows only (exact, short, rounded)"
+  },
+  {
+   "object": "L/superbee_slope",
+   "what": "short",
+   "why": "no terminating non-integer constant"
+  },
+  {
+   "object": "L/superbee_slope",
+   "what": "rounded copies (6, 10, 15)",
+   "why": "integer constants only: the rounded copy is the exact item"
+  },
+  {
+   "object": "L/superbee_slope",
+   "what": "mutants",
+   "why": "slope forms are normalisation rows only (exact, short, rounded)"
+  },
+  {
+   "object": "L/vanleer_slope",
+   "what": "short",
+   "why": "no terminating non-integer constant"
+  },
+  {
+   "object": "L/vanleer_slope",
+   "what": "rounded copies (6, 10, 15)",
+   "why": "integer constants only: the rounded copy is the exact item"
+  },
+  {
+   "object": "L/vanleer_slope",
+   "what": "mutants",
+   "why": "slope forms are normalisation rows only (exact, short, rounded)"
+  },
+  {
+   "object": "S/upwind",
+   "what": "short",
+   "why": "no terminating non-integer weight"
+  },
+  {
+   "object": "S/upwind",
+   "what": "rounded copies (6, 10, 15)",
+   "why": "integer weights only: the rounded copy is the exact item"
+  },
+  {
+   "missing": 3,
+   "object": "S/upwind",
+   "what": "scale mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "S/upwind",
+   "what": "typo3 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "S/upwind",
+   "what": "typo8 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "S/upwind",
+   "what": "typo12 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "S/upwind",
+   "what": "transpose mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "S/upwind",
+   "what": "sign mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "S/upwind",
+   "what": "swap mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "S/upwind",
+   "what": "shift mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "S/lw",
+   "what": "swap mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "S/lw",
+   "what": "shift mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "S/lw_11",
+   "what": "swap mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "S/lw_11",
+   "what": "shift mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "S/ftcs",
+   "what": "scale mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "S/ftcs",
+   "what": "typo3 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "S/ftcs",
+   "what": "typo8 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "S/ftcs",
+   "what": "typo12 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "S/ftcs",
+   "what": "transpose mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "S/ftcs",
+   "what": "sign mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "S/ftcs",
+   "what": "swap mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "S/ftcs",
+   "what": "shift mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "S/lf",
+   "what": "swap mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "S/bw",
+   "what": "shift mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "S/fromm",
+   "what": "shift mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "object": "S/downwind",
+   "what": "short",
+   "why": "no terminating non-integer weight"
+  },
+  {
+   "object": "S/downwind",
+   "what": "rounded copies (6, 10, 15)",
+   "why": "integer weights only: the rounded copy is the exact item"
+  },
+  {
+   "missing": 3,
+   "object": "S/downwind",
+   "what": "scale mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "S/downwind",
+   "what": "typo3 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "S/downwind",
+   "what": "typo8 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "S/downwind",
+   "what": "typo12 mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "S/downwind",
+   "what": "transpose mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "S/downwind",
+   "what": "sign mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 3,
+   "object": "S/downwind",
+   "what": "swap mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  },
+  {
+   "missing": 1,
+   "object": "S/downwind",
+   "what": "shift mutants",
+   "why": "fewer eligible places than PER_OPERATOR"
+  }
+ ],
+ "operators_L": [
+  "scale",
+  "typo3",
+  "typo8",
+  "typo12",
+  "transpose",
+  "sign",
+  "swap",
+  "bp",
+  "slope",
+  "clamp"
+ ],
+ "operators_S": [
+  "scale",
+  "typo3",
+  "typo8",
+  "typo12",
+  "transpose",
+  "sign",
+  "swap",
+  "shift"
+ ],
+ "per_operator": 3,
+ "seed": 20261203,
+ "stencils": {
+  "bw": {
+   "known": 2,
+   "nu": [
+    0,
+    2
+   ],
+   "ref": "Beam-Warming on [0, 2]",
+   "w": {
+    "-1": [
+     "0",
+     "2",
+     "-1"
+    ],
+    "-2": [
+     "0",
+     "-1/2",
+     "1/2"
+    ],
+    "0": [
+     "1",
+     "-3/2",
+     "1/2"
+    ]
+   }
+  },
+  "downwind": {
+   "known": 1,
+   "nu": [
+    0,
+    1
+   ],
+   "ref": "downwind",
+   "w": {
+    "0": [
+     "1",
+     "1"
+    ],
+    "1": [
+     "0",
+     "-1"
+    ]
+   }
+  },
+  "fromm": {
+   "known": 2,
+   "nu": [
+    0,
+    1
+   ],
+   "ref": "Fromm on [0, 1]",
+   "w": {
+    "-1": [
+     "0",
+     "5/4",
+     "-1/4"
+    ],
+    "-2": [
+     "0",
+     "-1/4",
+     "1/4"
+    ],
+    "0": [
+     "1",
+     "-3/4",
+     "-1/4"
+    ],
+    "1": [
+     "0",
+     "-1/4",
+     "1/4"
+    ]
+   }
+  },
+  "ftcs": {
+   "known": 1,
+   "nu": [
+    0,
+    1
+   ],
+   "ref": "FTCS, LeVeque (2002) 4.6",
+   "w": {
+    "-1": [
+     "0",
+     "1/2"
+    ],
+    "0": [
+     "1"
+    ],
+    "1": [
+     "0",
+     "-1/2"
+    ]
+   }
+  },
+  "lf": {
+   "known": 1,
+   "nu": [
+    0,
+    1
+   ],
+   "ref": "Lax-Friedrichs, LeVeque (2002) 4.6",
+   "w": {
+    "-1": [
+     "1/2",
+     "1/2"
+    ],
+    "1": [
+     "1/2",
+     "-1/2"
+    ]
+   }
+  },
+  "lw": {
+   "known": 2,
+   "nu": [
+    0,
+    1
+   ],
+   "ref": "Lax-Wendroff on [0, 1]",
+   "w": {
+    "-1": [
+     "0",
+     "1/2",
+     "1/2"
+    ],
+    "0": [
+     "1",
+     "0",
+     "-1"
+    ],
+    "1": [
+     "0",
+     "-1/2",
+     "1/2"
+    ]
+   }
+  },
+  "lw_11": {
+   "known": 2,
+   "nu": [
+    0,
+    "11/10"
+   ],
+   "ref": "Lax-Wendroff on [0, 11/10] (beyond its CFL limit)",
+   "w": {
+    "-1": [
+     "0",
+     "1/2",
+     "1/2"
+    ],
+    "0": [
+     "1",
+     "0",
+     "-1"
+    ],
+    "1": [
+     "0",
+     "-1/2",
+     "1/2"
+    ]
+   }
+  },
+  "upwind": {
+   "known": 1,
+   "nu": [
+    0,
+    1
+   ],
+   "ref": "upwind, LeVeque (2002) 4.8",
+   "w": {
+    "-1": [
+     "0",
+     "1"
+    ],
+    "0": [
+     "1",
+     "-1"
+    ]
+   }
+  }
+ }
+}
