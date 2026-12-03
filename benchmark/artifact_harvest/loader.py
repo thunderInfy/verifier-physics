@@ -104,15 +104,69 @@ G10 MAXIMAL LITERAL. An entry's text (or a factor's) must be a maximal literal e
   Cause tags: a G10 refusal whose reason is a `/` (next to the literal, ending a chain or inside one) is "G10 '/'",
   any other "G10 other".
 
+4a LITERAL INSIDE A CALL (row maximal_literal_refusal, cause "literal inside call"). Checked on every occurrence G10
+  examines, for every entry text and non-bare factor except entries marked computed or outside (the mapping refuses
+  those). The enclosing call of an occurrence: walk out through the brackets around it in the code view; a '('
+  with no callee is a grouping parenthesis and is walked through (`sqrt((2.0))`), unless it holds a top-level
+  comma (a tuple); a `[`, `{`, a tuple or a Fortran `(/` stops the walk (the literal is an element of an array or
+  table literal: not inside a call; `np.array([0.5, 1.0])`, `f((0.5, 1.0))`). A '(' is a call if preceded by a
+  callee: a name (with `.`, `->`, `::`, `%` parts, a Julia `@` macro, a Julia `{...}` type parameter, a Julia
+  broadcast `.`) not in the keyword list (if, for, while, switch, return, elif, sizeof, and, or, not, in, is,
+  elseif, until, assert, del, yield, lambda, else, case, parameter, data, dimension, common, where, forall,
+  select, then, do, with, isa, print; Fortran case-insensitive), a `]`, `}` or `)` (a call of an expression; in C
+  a `)` closing a cast is a cast), or, in C/C++, `static_cast<T>`. Rules:
+  - SOLE ARGUMENT: the occurrence is the whole argument (grouping parentheses removed) of a one-argument call, or in
+    Fortran the first of two arguments whose second is a kind (`real(0.5, 4)`, `real(0.5, kind=dp)`). Refused
+    unless the callee, whitespace removed, is in the fixed identity-conversion list
+        IDENTITY_CONVERSIONS = (Float64, Float32, Float16, T, TF, Number, real, dble, float, double)
+    (exact name, Fortran case-insensitively; a qualified name such as `np.float64` or `Base.Float64` is not in the
+    list). C casts `(type)literal` and C++ `static_cast<type>(literal)` likewise: refused unless the type is in the
+    list (`(double)`, `(float)` accepted, `(int)` refused). Narrowing conversions in the list (Float32, Float16,
+    real(., 4) and single-precision kinds, `(float)`) are accepted and stay listed under requirement 17 (WRAPPERS),
+    whose report puts them under the heading "Intended table, not what the code computes".
+  - ANY OTHER PLACE INSIDE A CALL (one of several arguments, or part of an argument expression): refused for a
+    table artifact (not step_code), whatever the callee (constructor calls with literal arguments, keyword
+    arguments and Python/C++ parameter defaults included: `foo(0.5, x)`, `Tableau(a21=0.5)`, Julia
+    `SMatrix{2,2}(0.0, 0.5, ...)`). In a step_code artifact it is accepted only under the G3 step-operator rule:
+    the cited line's code has exactly one call by the G3 regex and the enclosing call's callee (last name part) is
+    that call's op; and all such ops of the artifact are one op. Else refused.
+  - The recorded text itself: a text that is a whole call `name(literal)` is accepted only for a name in the list;
+    a text that holds any other call (`sqrt(2.0)`) is refused.
+  Fixtures: `sqrt(2.0)` with '2.0', `exp(0.5)`, `sqrt((2.0))`, `foo(0.5, x)`, `foo(x, 0.5)`, `np.float64(0.5)`,
+  recorded 'sqrt(2.0)', `(int)0.5` (refused); `Float64(0.5)`, `Float32(0.5)` (listed, narrowing), `T(0.5)`,
+  `float(0.5)`, `(double)0.5`, `(float)0.5`, `real(0.5, 4)`, `REAL(0.5, kind=dp)` (accepted).
+
+4b SIGN LOST (row maximal_literal_refusal, cause "sign lost", counted). Checked on the same occurrences as 4a, for a
+  recorded text with no leading '-': if the nearest token left of the occurrence (whitespace skipped, same line)
+  is '-' (unary or binary; Julia `.-` too) -> refused. In step code, where the occurrence is an alpha or a beta
+  factor joined by '*' to a chain on its left, the token left of the chain's first element is checked instead
+  (`u0 - dt*0.5*L(u0)`), and a literal multiplying (directly, in its chain) a bracketed group with a top-level '-'
+  is refused too (`0.5*(u0 - dt*L(u0))`: the sign of a term inside the group is not the literal's). A recorded
+  '-0.5' at `[-0.5, 1.0]` is accepted (its occurrence includes the sign). `[- 0.5]` with '-0.5' recorded is a
+  verbatim_refusal (G2 checks the text as written; the existing rule, unchanged: no whitespace normalisation),
+  and with '0.5' recorded it is "sign lost" (G10 also refuses the '-' next to it: both causes are listed).
+  The cause of a maximal_literal_refusal row is the first of "sign lost", "literal inside call", then G10's tag.
+
 B2 FACTOR HIDDEN IN A NAME (step code). A factor can hide inside a name bound on another line (`h2 = half*h`, then
   `0.5*h2*L(u)`: the code computes 0.25*h, beta reads 0.5, and G11 never sees the half). Every bare name element
   (no call, no subscript; the names inside a bracketed group or call arguments are not elements) of the chain of
   the step-code exception, the single operand included, is looked up in the binding scan of G13 (same view, same
   binding definition): if the file binds it to an expression holding a numeric literal or another name the file
   binds -> outside_input_form, cause "factor hidden in name", counted per repository. Names with no binding in the
-  file (arguments such as dt, u) pass. Consequence, stated and not fixed: an alpha joined to a NAMED stage vector
-  that the file binds to an expression with a literal (`u2 = 0.5*u0 + 0.5*u1 + ...` after `u1 = 1.0*u0 + ...`)
-  is refused as well; the rule cannot tell a stage vector from a scale factor.
+  file (arguments such as dt, u) pass.
+  STAGE-VECTOR EXEMPTION. A chain name (alpha or beta side) is exempt ONLY if it is a STAGE VECTOR of the same
+  artifact, defined mechanically per file: (a) a name bound (G13 binding definition) by a statement that spans a
+  STAGE LINE, i.e. a line that an entry of this artifact cites (`u1` in `u1 = 1.0*u0 + dt*L(u0)`); or (b) the
+  STEP INPUT of the first stage (the line of alpha[1][0], else of beta[1][0]): the single bare name of the
+  '*'-chain of alpha[1][0] (`u0` in `1.0*u0`), else the bare name that is the whole first additive term of the
+  expression bound on that line (`un` in `u1 = un + dt*L(un)`). For a stage vector the bindings on stage lines are
+  not read; its other bindings ARE read with the rule above, except that naming another stage vector there is not
+  a bound name (`u1 = 0.5*u1` off the stage lines refuses u1: cause "factor hidden in name: stage vector", none
+  expected). Every other chain name goes through B2 unchanged: a helper `w = 0.5*u1` on a line the artifact does
+  not cite, then `u2 = 0.5*u0 + 0.5*w + ...`, is refused (cause "factor hidden in name"). A helper bound on a
+  stage line itself is exempt by (a); its literals lie on a cited line, so G11 makes an entry consume them.
+  Consequence, stated: a step input bound off the stage lines to a name the file also binds (`u0 = u` and later
+  `u = u3`, u not a stage vector) is refused.
 
 G13 BOUND ONCE (requirement 15). For every entry with a via_name, the bindings of that exact identifier are counted
   in the WHOLE file, in the code view after the G11 lexical pass (comments and strings stripped). A binding is the
@@ -169,13 +223,14 @@ WRAPPERS (requirement 17, report only). An entry (text or non-bare factor) that 
 CAUSES (cause tags). Every refusal row carries `cause` (the first entry of `causes`, the causes of its own row) and
   `all_causes` (the causes of every row whose guards fail): schema_refusal "G1 invented off-schema field" (any
   unknown field) or "G1 schema other"; verbatim_refusal "G3 bare unit" or "G2 verbatim"; maximal_literal_refusal
-  "G10 '/'" or "G10 other"; coverage_refusal "G11 no_code", "G11 <form>" when every offending token (unconsumed,
-  or an RHS subscript that matches no position) is one of the forms the lexical pass does not exclude (Fortran
-  fixed-form label (cols 1-5), continuation (col 6), past col 72; C++ template argument; Cython declarator),
-  else "G11 RHS subscript" or "G11 other"; incomplete "G8 incomplete"; outside_input_form in the order G13 ("G13
-  name bound more than once", "G13 bound value not a literal", "G13 name not resolved in the file"), "factor
-  hidden in name", "occurrence reused", "computed via shared default", "out-of-shape nonzero", then the mapping's
-  causes ("computed", "outside the given files", "typed_entry refused the literal form: <form>" with form
+  in the order "sign lost" (4b), "literal inside call" (4a), "G10 '/'" or "G10 other"; coverage_refusal "G11
+  no_code", "G11 <form>" when every offending token (unconsumed, or an RHS subscript that matches no position) is
+  one of the forms the lexical pass does not exclude (Fortran fixed-form label (cols 1-5), continuation (col 6),
+  past col 72; C++ template argument; Cython declarator), else "G11 RHS subscript" or "G11 other"; incomplete "G8
+  incomplete"; outside_input_form in the order G13 ("G13 name bound more than once", "G13 bound value not a
+  literal", "G13 name not resolved in the file"), "factor hidden in name", "factor hidden in name: stage vector"
+  (B2), "occurrence reused", "computed via shared default", "out-of-shape nonzero", then the mapping's causes
+  ("computed", "outside the given files", "typed_entry refused the literal form: <form>" with form
   "Fortran 1.d0-style", "trailing dot", "digit separators", "hex" or "other", "exponent rewrite loses the box",
   "arithmetic or other form", "quotient (...)", "step-code product with a box factor", "other"). The literal-form
   causes come from OUR pinned parser, not from the repository.
@@ -1589,18 +1644,47 @@ def literal_expression(text, lang):
 _IDENT = re.compile(r"(?<![\w.%>])(?:[A-Za-z_]\w*\s*(?:\.|->|%)\s*)*[A-Za-z_]\w*")
 
 
-def hides_factor(name, scan: BindingScan, lang):
-    """B2: the file binds `name` to an expression holding a numeric literal or another bound name; the reason or None."""
+def hides_factor(name, scan: BindingScan, lang, stage=frozenset(), stage_lines=frozenset()):
+    """B2: the file binds `name` to an expression holding a numeric literal or another bound name; the reason or None.
+    For a STAGE VECTOR (`name` normalised in `stage`) its bindings on the artifact's stage lines are not read, and in
+    its other bindings a reference to another stage vector is not a bound name."""
     me = norm_name(name, lang)
+    is_stage = me in stage
     for b in scan.bindings.get(me, []):
+        if is_stage and any(b.first_line <= L <= b.last_line for L in stage_lines):
+            continue
         rt = tokens(b.rhs, lang)
         if rt:
             return f"{name} is bound at line {b.line} to {b.rhs!r}, which holds a numeric literal"
         for m in _IDENT.finditer(_blank(b.rhs, [(t.start, t.end) for t in rt])):
             other = norm_name(m[0], lang)
-            if other != me and other in scan.bindings:
+            if other != me and other in scan.bindings and not (is_stage and other in stage):
                 return f"{name} is bound at line {b.line} to {b.rhs!r}, which holds the bound name {m[0]}"
     return None
+
+
+_FIRST_TERM = re.compile(r"\s*((?:[A-Za-z_]\w*\s*(?:\.|->|%)\s*)*[A-Za-z_]\w*)\s*(?:[+-]|$)")
+
+
+def stage_vectors(scan: BindingScan, lang, stage_lines, first_line, first_alpha_names):
+    """B2 stage vectors of one artifact in one file: every name bound by a statement spanning a stage line (a line
+    the artifact's entries cite), plus the step input of the first stage: the single bare name of the '*'-chain of
+    its alpha, else the bare name that is the whole first additive term of the first stage's bound expression."""
+    names = {k for k, bs in scan.bindings.items()
+             for b in bs if any(b.first_line <= L <= b.last_line for L in stage_lines)}
+    step_input = None
+    if len(first_alpha_names) == 1:
+        step_input = norm_name(first_alpha_names[0], lang)
+    elif first_line is not None:
+        for bs in scan.bindings.values():
+            for b in bs:
+                if b.first_line <= first_line <= b.last_line:
+                    m = _FIRST_TERM.match(b.rhs)
+                    if m and step_input is None:
+                        step_input = norm_name(m[1], lang)
+    if step_input:
+        names.add(step_input)
+    return names, step_input
 
 
 def inactive_block_lines(f, lines: set) -> set:
@@ -1728,6 +1812,159 @@ def wrapper_of(v, s0, e0, lang, f):
         if m and m[1].split()[-1] not in _CALL_EXCLUDED:
             return (f"({m[1]})", m[1].split()[-1] in ("float", "half"))
     return None
+
+
+# ---------------------------------------------------------------- 4a literal inside a call, 4b sign lost
+
+IDENTITY_CONVERSIONS = ("Float64", "Float32", "Float16", "T", "TF", "Number", "real", "dble", "float", "double")
+_NOT_A_CALLEE = _CALL_EXCLUDED | {"and", "or", "not", "in", "is", "elseif", "until", "assert", "del", "yield",
+                                  "lambda", "else", "case", "parameter", "data", "dimension", "common", "where",
+                                  "forall", "select", "then", "do", "with", "isa", "print"}
+_CALLEE_NAME = re.compile(r"(?<![\w.>:%@])(@?(?:[A-Za-z_]\w*\s*(?:\.|->|::|%)\s*)*[A-Za-z_]\w*)\s*(\{[^{}]*\})?\s*"
+                          r"(\.)?\s*$")
+_CALLEE_TCAST = re.compile(r"(?<![\w.>:])(?:std\s*::\s*)?static_cast\s*<\s*([^<>]*?)\s*>\s*$")
+_C_CAST_BEFORE = re.compile(r"\(\s*((?:const\s+)?[A-Za-z_]\w*(?:\s+[A-Za-z_]\w*)*)\s*\)\s*$")
+
+
+def is_identity_conversion(callee, lang):
+    """The callee (whitespace removed) is in IDENTITY_CONVERSIONS (Fortran case-insensitively)."""
+    callee = re.sub(r"\s+", "", callee)
+    if lang.startswith("fortran"):
+        return callee.lower() in {x.lower() for x in IDENTITY_CONVERSIONS}
+    return callee in IDENTITY_CONVERSIONS
+
+
+def bracket_spans(v):
+    """Every bracket pair of the code view: sorted [(open, close, char)] (close = len(v) if unmatched)."""
+    out, stack = [], []
+    for k, ch in enumerate(v):
+        if ch in "([{":
+            stack.append((k, ch))
+        elif ch in ")]}":
+            while stack:
+                o, oc = stack.pop()
+                out.append((o, k, oc))
+                if "([{".index(oc) == ")]}".index(ch):
+                    break
+    out += [(o, len(v), oc) for o, oc in stack]
+    out.sort()
+    return out
+
+
+def _top_args(v, o, c, lang):
+    """The top-level argument spans of the bracket pair (o, c): split at ',' (Julia also ';')."""
+    seps, depth = [], 0
+    for k in range(o + 1, c):
+        ch = v[k]
+        if ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth -= 1
+        elif depth == 0 and (ch == "," or (ch == ";" and lang == "julia")):
+            seps.append(k)
+    bounds = [o] + seps + [c]
+    return [(bounds[i] + 1, bounds[i + 1]) for i in range(len(bounds) - 1)]
+
+
+def _callee_before(v, o, lang):
+    """(callee, kind) of the '(' at o: kind 'call', 'tcast' (C++ static_cast<T>), or None for a bracket of another
+    role (grouping, tuple, Fortran (/ /), keyword parentheses)."""
+    if lang.startswith("fortran") and v[o + 1:].lstrip(" \t")[:1] == "/":
+        return None, None
+    ls = v.rfind("\n", 0, o) + 1
+    before = v[ls:o]
+    if lang == "c":
+        m = _CALLEE_TCAST.search(before)
+        if m:
+            return m[1], "tcast"
+    m = _CALLEE_NAME.search(before)
+    if m:
+        name = re.sub(r"\s+", "", m[1])
+        last = re.split(r"\.|->|::|%", name.lstrip("@"))[-1]
+        key = last.lower() if lang.startswith("fortran") else last
+        if key in _NOT_A_CALLEE and not m[2]:
+            return None, None
+        return name + (m[2] or ""), "call"
+    if before.rstrip()[-1:] in ("]", "}") or (before.rstrip()[-1:] == ")" and not
+                                              (lang == "c" and _C_CAST_BEFORE.search(before))):
+        return "<expression>", "call"
+    return None, None
+
+
+def _strip_group(text):
+    t = text.strip()
+    while t.startswith("(") and t.endswith(")"):
+        t = t[1:-1].strip()
+    return t
+
+
+def literal_in_call(v, s0, e0, lang, spans):
+    """4a: where the occurrence v[s0:e0] sits with respect to calls. None if no call encloses it (walking out through
+    grouping parentheses, stopping at an array bracket [ ] { }, a tuple ( , ) or a Fortran (/ /)); else
+    {'callee', 'sole': bool, 'kind'} for the nearest enclosing call (C casts and static_cast also give kind 'cast')."""
+    ls = v.rfind("\n", 0, s0) + 1
+    m = _C_CAST_BEFORE.search(v[ls:s0]) if lang == "c" else None
+    if m and m[1].split()[-1] not in _CALL_EXCLUDED:
+        return {"callee": f"({m[1]})", "type": m[1].split()[-1], "sole": True, "kind": "cast"}
+    k = bisect.bisect_left(spans, (s0,)) - 1
+    while k >= 0:
+        o, c, ch = spans[k]
+        if not (o < s0 and e0 <= c):
+            k -= 1
+            continue
+        if ch != "(" or (lang.startswith("fortran") and v[o + 1:].lstrip(" \t")[:1] == "/"):
+            return None                                  # an array bracket or a Fortran (/ /) constructor
+        callee, kind = _callee_before(v, o, lang)
+        args = _top_args(v, o, c, lang)
+        if callee is None:
+            if len(args) > 1:
+                return None                              # a tuple: a table bracket
+            k -= 1                                       # grouping parentheses are transparent
+            continue
+        mine = next((a for a in args if a[0] <= s0 and e0 <= a[1]), None)
+        sole_arg = mine is not None and _strip_group(v[mine[0]:mine[1]]) == v[s0:e0].strip()
+        kind_arg = (len(args) == 2 and mine == args[0] and lang.startswith("fortran")
+                    and re.fullmatch(r"\s*(?:kind\s*=\s*)?\w+\s*", v[args[1][0]:args[1][1]], re.I) is not None)
+        return {"callee": callee if kind != "tcast" else f"static_cast<{callee}>",
+                "type": callee if kind == "tcast" else None,
+                "sole": sole_arg and (len(args) == 1 or kind_arg), "kind": "tcast" if kind == "tcast" else "call"}
+    return None
+
+
+def call_verdict(where, lang):
+    """4a on the result of literal_in_call: None (accepted) or the reason of the refusal; 'step' if it is allowed only
+    under the step-code rule."""
+    if where is None:
+        return None
+    if where["kind"] in ("cast", "tcast"):
+        t = where["type"]
+        return None if is_identity_conversion(t, lang) else f"operand of the cast {where['callee']}"
+    if where["sole"]:
+        if is_identity_conversion(where["callee"], lang):
+            return None
+        return f"sole argument of {where['callee']}(...), not an identity conversion"
+    return "step"
+
+
+def _sign_left(v, s, lang, f):
+    """4b: the nearest token left of offset s (same line) is '-'."""
+    nb = _neighbor(v, s, -1, lang, f)
+    return nb[1] in ("-", ".-")
+
+
+def _group_has_minus(v, s, e, lang):
+    """A '-' at the top level of the bracketed group v[s:e] (binary or unary; inside exponents excluded)."""
+    inner = v[s + 1:e - 1]
+    inner = _blank(inner, [(t.start, t.end) for t in tokens(inner, lang)])
+    depth = 0
+    for ch in inner:
+        if ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth -= 1
+        elif ch == "-" and depth == 0:
+            return True
+    return False
 
 
 @dataclass
@@ -2086,6 +2323,77 @@ def evaluate_artifact(art, read_source, S=6, record_problems=(), region_problems
             g10_kinds.append(wkind)
     g["G10"] = {"pass": not g10_fail, "problems": g10_fail, "kinds": g10_kinds}
 
+    # ---------------- 4a (literal inside a call) and 4b (sign lost), on the occurrences G10 examines
+    call = {"pass": True, "problems": [], "step_ops": []}
+    sign = {"pass": True, "problems": []}
+    spans_of = {}
+    for ci, (c, oc) in enumerate(zip(claimants, occ)):
+        e = entries[c.entry]
+        f = files.get(c.file)
+        if c.bare or e.get("computed") or e.get("outside") or f is None or f.lang is None:
+            continue
+        lang = f.lang
+        pos = e.get("pos")
+        v = _view(ctx, c.file, mode, targets.get(c.file, set()))
+        if id(v) not in spans_of:
+            spans_of[id(v)] = bracket_spans(v)
+        spans = spans_of[id(v)]
+        toks = tok.get(c.file, [])
+        inside_other = [(s, e) for cj, cc in enumerate(claimants) if cj != ci and not cc.bare
+                        and cc.file == c.file and len(cc.text) > len(c.text) for s, e, _ in occ[cj]]
+        # the recorded text itself a call: only an identity conversion of a literal
+        wt = _WRAP_TEXT.fullmatch(c.text)
+        if wt and not is_identity_conversion(wt["name"], lang):
+            call["problems"].append(f"{pos}: {c.role} {c.text!r}: recorded text is a call of {wt['name']}, not an "
+                                    f"identity conversion")
+        elif not wt and any(m["op"] not in _NOT_A_CALLEE and not is_identity_conversion(m["op"], lang)
+                            for m in _CALL.finditer(c.text)):
+            call["problems"].append(f"{pos}: {c.role} {c.text!r}: recorded text holds a call")
+        for s0, e0, idx in oc:
+            if idx and not any(toks[k].cls == "value" for k in idx):
+                continue
+            if any(s <= s0 and e0 <= e for s, e in inside_other):
+                continue
+            where = literal_in_call(v, s0, e0, lang, spans)
+            why = call_verdict(where, lang)
+            if why == "step":
+                g3 = g3_line(v[slice(*f.line_range(f.line_of(s0)))], lang)
+                last = re.split(r"\.|->|::|%", where["callee"].lstrip("@"))[-1]
+                if step and g3["calls"] == [last]:
+                    if last not in call["step_ops"]:
+                        call["step_ops"].append(last)
+                    why = None
+                else:
+                    why = (f"inside the call {where['callee']}(...) "
+                           + ("(a table entry)" if not step else "(not the one step operator call of its line)"))
+            if why:
+                call["problems"].append(f"{pos}: {c.role} {c.text!r} at {c.file}:{c.line}: literal inside call: {why}")
+            # 4b: the sign
+            if c.text.strip()[:1] == "-":
+                continue
+            left, groups = s0, []
+            for direction, edge in ((-1, s0), (+1, e0)):
+                nb = _neighbor(v, edge, direction, lang, f)
+                if not (step and (c.is_alpha or (c.role == "factor" and c.is_beta)) and nb[0] == "mul"):
+                    continue
+                start = nb[2] + len(nb[1]) if direction > 0 else nb[2] - len(nb[1]) + 1
+                ch, _ = _chain(v, start, direction, lang, f, toks)
+                for gs, ge, kind in ch or []:
+                    left = min(left, gs)
+                    if kind == "group":
+                        groups.append((gs, ge))
+            if _sign_left(v, left, lang, f):
+                sign["problems"].append(f"{pos}: {c.role} {c.text!r} at {c.file}:{c.line}: sign lost: a '-' "
+                                        f"precedes {'it' if left == s0 else 'its *-chain'}, the text has none")
+            elif any(_group_has_minus(v, gs, ge, lang) for gs, ge in groups):
+                sign["problems"].append(f"{pos}: {c.role} {c.text!r} at {c.file}:{c.line}: sign lost: it multiplies "
+                                        f"a group with a top-level '-'")
+    if len(call["step_ops"]) > 1:
+        call["problems"].append(f"step-code literals inside calls of different operators: {call['step_ops']}")
+    call["pass"] = not call["problems"]
+    sign["pass"] = not sign["problems"]
+    g["call"], g["sign"] = call, sign
+
     # ---------------- G13 (bound once) and B2 (factor hidden in a name): the binding scan
     scans = {}
 
@@ -2127,18 +2435,40 @@ def evaluate_artifact(art, read_source, S=6, record_problems=(), region_problems
         g13["problems"].append(f"{e.get('pos')}: {msg}")
     g["G13"] = g13
 
-    hid = {"pass": True, "problems": [], "names_checked": 0}
+    hid = {"pass": True, "problems": [], "kinds": [], "names_checked": 0, "stage_vectors": {}, "exempt_checked": 0}
+    first = None                                 # the first stage: alpha[1][0] (else beta[1][0]) of a Shu-Osher form
+    for want in ("alpha", "beta"):
+        for ci, c in enumerate(claimants):
+            if first is None and parse_pos(entries[c.entry].get("pos")) == (want, 1, 0):
+                first = ci
+    stage_of = {}
+
+    def stages_in(path):
+        if path not in stage_of:
+            sc, f = scan_of(path), files.get(path)
+            lines = {e["line"] for e in entries if e.get("file") == path and isinstance(e.get("line"), int)}
+            fc = claimants[first] if first is not None and claimants[first].file == path else None
+            fa = chain_names.get(first, []) if fc is not None and fc.is_alpha else []
+            stage_of[path] = (stage_vectors(sc, f.lang, lines, fc.line if fc else None, fa)[0], lines)
+            hid["stage_vectors"][path] = sorted(stage_of[path][0])
+        return stage_of[path]
     for ci, names in sorted(chain_names.items()):
         c = claimants[ci]
         sc = scan_of(c.file)
         if sc is None:
             continue
+        stage, lines = stages_in(c.file)
+        side = "alpha" if c.is_alpha else "beta factor"
         for nm in names:
             hid["names_checked"] += 1
-            why = hides_factor(nm, sc, files[c.file].lang)
+            is_stage = norm_name(nm, files[c.file].lang) in stage
+            hid["exempt_checked"] += is_stage
+            why = hides_factor(nm, sc, files[c.file].lang, stage, lines)
             if why:
                 hid["pass"] = False
-                hid["problems"].append(f"{entries[c.entry].get('pos')}: factor hidden in name: {why}")
+                hid["kinds"].append("stage" if is_stage else "hidden")
+                hid["problems"].append(f"{entries[c.entry].get('pos')}: factor hidden in name ({side} side"
+                                       f"{', stage vector' if is_stage else ''}): {why}")
     g["hidden_factor"] = hid
 
     # ---------------- requirement 18: one source occurrence, one matrix position
@@ -2333,7 +2663,8 @@ def evaluate_artifact(art, read_source, S=6, record_problems=(), region_problems
     out["doc_code_mismatch"] = art.get("doc_code_mismatch")
 
     # ---------------- row and cause
-    order = [("schema_refusal", ("G1",)), ("verbatim_refusal", ("G2",)), ("maximal_literal_refusal", ("G10",)),
+    order = [("schema_refusal", ("G1",)), ("verbatim_refusal", ("G2",)),
+             ("maximal_literal_refusal", MAXIMAL_GUARDS),
              ("coverage_refusal", ("G11",)), ("incomplete", ("G8",)),
              ("outside_input_form", OUTSIDE_GUARDS)]
     out["row"] = next((row for row, ks in order if any(not g[k]["pass"] for k in ks)), "typed")
@@ -2347,6 +2678,7 @@ def evaluate_artifact(art, read_source, S=6, record_problems=(), region_problems
 
 
 OUTSIDE_GUARDS = ("G13", "hidden_factor", "reuse", "shape", "mapping")
+MAXIMAL_GUARDS = ("G10", "sign", "call")
 G13_CAUSE = {"twice": "G13 name bound more than once", "not_literal": "G13 bound value not a literal",
              "unbound": "G13 name not resolved in the file"}
 MAPPING_CAUSE = {"computed": "computed", "computed_shared_default": "computed via shared default",
@@ -2367,7 +2699,14 @@ def causes_of(row, g):
     if row == "verbatim_refusal":
         return ["G3 bare unit" if not g["G3"]["pass"] else "G2 verbatim"]
     if row == "maximal_literal_refusal":
-        return ["G10 '/'" if "slash" in g["G10"]["kinds"] else "G10 other"]
+        out = []
+        if not g.get("sign", {"pass": True})["pass"]:
+            out.append("sign lost")
+        if not g.get("call", {"pass": True})["pass"]:
+            out.append("literal inside call")
+        if not g["G10"]["pass"]:
+            out.append("G10 '/'" if "slash" in g["G10"]["kinds"] else "G10 other")
+        return out
     if row == "coverage_refusal":
         g11 = g["G11"]
         if g11["no_code"]:
@@ -2382,8 +2721,11 @@ def causes_of(row, g):
         return ["G8 incomplete"]
     out = []
     out += [G13_CAUSE[k] for k in dict.fromkeys(g["G13"]["kinds"])]
-    if not g["hidden_factor"]["pass"]:
+    hk = g["hidden_factor"].get("kinds") or (["hidden"] if not g["hidden_factor"]["pass"] else [])
+    if "hidden" in hk:
         out.append("factor hidden in name")
+    if "stage" in hk:
+        out.append("factor hidden in name: stage vector")
     if g["reuse"]["problems"]:
         out.append("occurrence reused")
     if g["reuse"]["shared_default"]:

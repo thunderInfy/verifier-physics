@@ -137,17 +137,193 @@ def test_b2_name_bound_to_another_bound_name_refused():
     assert r["cause"] == "factor hidden in name"
 
 
-def test_b2_as_written_refuses_named_stage_operands():
-    # stated consequence of B2 as written: an alpha joined to a named stage vector that the file binds to an
-    # expression with a literal is refused, although the stage vector is not a scale factor
+SSP2 = ("def step(u0, dt):\n"
+        "    u1 = 1.0*u0 + dt*L(u0)\n"
+        "    u2 = 0.75*u0 + 0.25*u1 + 0.25*dt*L(u1)\n")
+
+
+def _ssp2(src=SSP2, line2=3):
+    return SO([E("alpha[1][0]", "1.0", 2), E("beta[1][0]", "dt*L(u0)", 2, factors=["1"]),
+               E("alpha[2][0]", "0.75", line2), E("alpha[2][1]", "0.25", line2),
+               E("beta[2][1]", "0.25", line2, factors=["0.25", "1"])], [2, line2], 2)
+
+
+def test_b2_stage_vectors_exempt():
+    # u1 is bound on a stage line (to an expression with a literal), u0 is the step input: neither is a hidden factor
+    r = ev({"m.py": SSP2}, _ssp2())
+    hf = r["guards"]["hidden_factor"]
+    assert hf["pass"], hf
+    assert set(hf["stage_vectors"]["m.py"]) >= {"u0", "u1", "u2"} and hf["exempt_checked"] >= 3
+    assert r["guards"]["G10"]["pass"] and r["guards"]["call"]["pass"] and r["guards"]["sign"]["pass"]
+    assert r["row"] == "incomplete"                                   # beta[2][0] is written nowhere (G8)
+    # the same shape with every position written: typed
     src = ("def step(u0, dt):\n"
            "    u1 = 1.0*u0 + 1.0*dt*L(u0)\n"
-           "    u2 = 0.5*u0 + 0.5*u1 + 0.5*dt*L(u1)\n")
-    a = SO([E("alpha[1][0]", "1.0", 2), E("beta[1][0]", "1.0", 2, factors=["1.0", "1"]),
-            E("alpha[2][0]", "0.5", 3), E("alpha[2][1]", "0.5", 3), E("beta[2][0]", "0", 3),
-            E("beta[2][1]", "0.5", 3, factors=["0.5", "1"])], [2, 3], 2)
+           "    u2 = 0.5*u0 + 0.5*u1 + 0.0*dt*L(u0) + 0.5*dt*L(u1)\n")
+    a = SO([E("alpha[1][0]", "1.0", 2), E("beta[1][0]", "1.0", 2, factors=["1.0"]),
+            E("alpha[2][0]", "0.5", 3), E("alpha[2][1]", "0.5", 3), E("beta[2][0]", "0.0", 3, factors=["0.0"]),
+            E("beta[2][1]", "0.5", 3, factors=["0.5"])], [2, 3], 2)
     r = ev({"m.py": src}, a)
-    assert any("u1 is bound" in p for p in r["guards"]["hidden_factor"]["problems"]), r["guards"]["hidden_factor"]
+    assert r["row"] == "typed", (r["row"], r["all_causes"])
+
+
+def test_b2_step_input_from_the_first_term():
+    # no alpha recorded for stage 1: the step input is the bare first term of the first stage (un), bound off the
+    # stage lines to a name the file does not bind
+    src = ("def step(u, dt):\n"
+           "    un = u\n"
+           "    u1 = un + dt*L(un)\n"
+           "    u2 = 0.5*un + 0.5*u1 + 0.5*dt*L(u1)\n")
+    a = SO([E("beta[1][0]", "dt*L(un)", 3, factors=["1"]), E("alpha[2][0]", "0.5", 4), E("alpha[2][1]", "0.5", 4),
+            E("beta[2][1]", "0.5", 4, factors=["0.5", "1"])], [3, 4], 2)
+    r = ev({"m.py": src}, a)
+    assert "un" in r["guards"]["hidden_factor"]["stage_vectors"]["m.py"]
+    assert r["guards"]["hidden_factor"]["pass"], r["guards"]["hidden_factor"]
+
+
+def test_b2_third_stage_with_quotients_not_refused_by_b2():
+    src = SSP2 + "    u3 = u0/3 + 2/3*u2 + 2/3*dt*L(u2)\n"
+    a = _ssp2(src)
+    a["entries"] += [E("alpha[3][0]", "3", 4), E("alpha[3][2]", "2/3", 4),
+                     E("beta[3][2]", "2/3", 4, factors=["2/3", "1"])]
+    a["stages"], a["lines"] = 3, [2, 4]
+    r = ev({"m.py": src}, a)
+    assert r["guards"]["hidden_factor"]["pass"], r["guards"]["hidden_factor"]
+    assert r["row"] != "typed"
+    assert not any("factor hidden" in c for c in r["all_causes"]), r["all_causes"]
+
+
+def test_b2_helper_name_off_the_stage_lines_refused_on_the_alpha_side():
+    src = ("def step(u0, dt):\n"
+           "    u1 = 1.0*u0 + dt*L(u0)\n"
+           "    w = 0.5*u1\n"
+           "    u2 = 0.5*u0 + 0.5*w + 0.5*dt*L(w)\n")
+    a = SO([E("alpha[1][0]", "1.0", 2), E("beta[1][0]", "dt*L(u0)", 2, factors=["1"]),
+            E("alpha[2][0]", "0.5", 4), E("alpha[2][1]", "0.5", 4),
+            E("beta[2][1]", "0.5", 4, factors=["0.5", "1"])], [4, 4], 2)
+    r = ev({"m.py": src}, a)
+    hf = r["guards"]["hidden_factor"]
+    assert not hf["pass"] and "w" not in hf["stage_vectors"]["m.py"]
+    assert any(p.startswith("alpha[2][1]") and "alpha side" in p and "w is bound" in p for p in hf["problems"]), hf
+    assert set(hf["kinds"]) == {"hidden"}                  # every "0.5" claimant of the line reads w's chain
+    assert "factor hidden in name" in r["all_causes"]
+
+
+def test_b2_stage_vector_rescaled_off_its_stage_line_refused():
+    # a stage vector's own bindings off the stage lines are still read: the "stage" bucket (none expected)
+    src = ("def step(u0, dt):\n"
+           "    u1 = 1.0*u0 + dt*L(u0)\n"
+           "    u1 = 0.5*u1\n"
+           "    u2 = 0.5*u0 + 0.5*u1 + 0.5*dt*L(u1)\n")
+    a = SO([E("alpha[1][0]", "1.0", 2), E("beta[1][0]", "dt*L(u0)", 2, factors=["1"]),
+            E("alpha[2][0]", "0.5", 4), E("alpha[2][1]", "0.5", 4),
+            E("beta[2][1]", "0.5", 4, factors=["0.5", "1"])], [4, 4], 2)
+    r = ev({"m.py": src}, a)
+    hf = r["guards"]["hidden_factor"]
+    assert not hf["pass"] and set(hf["kinds"]) == {"stage"}, hf
+    assert "factor hidden in name: stage vector" in r["all_causes"]
+
+
+# ---------------------------------------------------------------- 4a: a literal inside a call
+
+def _table(a21_line, a21_text, path="m.py", b_line="b = [0.25, 0.75]"):
+    src = a21_line + "\n" + b_line + "\n"
+    ents = [E("A[2][1]", a21_text, 1, path), E("b[1]", "0.25", 2, path), E("b[2]", "0.75", 2, path)]
+    return ev({path: src}, ART(ents, [1, 2], file=path))
+
+
+@pytest.mark.parametrize("line,text", [("A21 = sqrt(2.0)", "2.0"), ("A21 = exp(0.5)", "0.5"),
+                                       ("A21 = sqrt((2.0))", "2.0"), ("A21 = foo(0.5, x)", "0.5"),
+                                       ("A21 = foo(x, 0.5)", "0.5"), ("A21 = np.float64(0.5)", "0.5"),
+                                       ("A21 = sqrt(2.0)", "sqrt(2.0)")])
+def test_4a_literal_inside_a_call_refused(line, text):
+    r = _table(line, text)
+    assert not r["guards"]["call"]["pass"], r["guards"]["call"]
+    assert r["row"] == "maximal_literal_refusal" and r["cause"] == "literal inside call", (r["row"], r["all_causes"])
+
+
+@pytest.mark.parametrize("path,line,narrow", [("m.jl", "A21 = Float64(0.5)", False),
+                                              ("m.jl", "A21 = Float32(0.5)", True),
+                                              ("m.jl", "A21 = T(0.5)", False),
+                                              ("m.py", "A21 = float(0.5)", False),
+                                              ("m.c", "A21 = (double)0.5;", False),
+                                              ("m.c", "A21 = (float)0.5;", True),
+                                              ("m.f90", "A21 = real(0.5, 4)", True),
+                                              ("m.f90", "A21 = REAL(0.5, kind=dp)", False)])
+def test_4a_identity_conversion_accepted_and_listed(path, line, narrow):
+    b = "b = [0.25, 0.75]" if path != "m.f90" else "b = (/ 0.25, 0.75 /)"
+    if path == "m.c":
+        b = "double b[] = {0.25, 0.75};"
+    r = _table(line, "0.5", path, b)
+    assert r["guards"]["call"]["pass"], r["guards"]["call"]
+    assert r["row"] == "typed", (r["row"], r["all_causes"])
+    assert [(w["pos"], w["narrowing"]) for w in r["wrappers"]] == [("A[2][1]", narrow)], r["wrappers"]
+
+
+def test_4a_cast_outside_the_list_refused():
+    r = _table("A21 = (int)0.5;", "0.5", "m.c", "double b[] = {0.25, 0.75};")
+    assert r["cause"] == "literal inside call" and "(int)" in r["guards"]["call"]["problems"][0]
+
+
+def test_4a_array_brackets_and_tuples_are_not_calls():
+    r = _table("A21 = 0.5", "0.5", b_line="b = np.array([0.25, 0.75])")
+    assert r["guards"]["call"]["pass"] and r["row"] == "typed", r["all_causes"]
+    r = _table("A21 = 0.5", "0.5", b_line="b = np.array((0.25, 0.75))")
+    assert r["guards"]["call"]["pass"] and r["row"] == "typed", r["all_causes"]
+
+
+def test_4a_step_code_literal_among_the_arguments_of_the_one_step_call():
+    src = "def step(u0, dt):\n    u1 = 1.0*u0 + axpy(0.5, dt, u0)\n"
+    a = SO([E("alpha[1][0]", "1.0", 2), E("beta[1][0]", "0.5", 2, factors=["0.5"])], [2, 2], 1)
+    r = ev({"m.py": src}, a)
+    assert r["guards"]["call"]["pass"] and r["guards"]["call"]["step_ops"] == ["axpy"], r["guards"]["call"]
+    # two calls on the line: not the step-operator rule any more
+    src = "def step(u0, dt):\n    u1 = 1.0*u0 + axpy(0.5, dt, g(u0))\n"
+    r = ev({"m.py": src}, a)
+    assert not r["guards"]["call"]["pass"] and r["cause"] == "literal inside call"
+
+
+# ---------------------------------------------------------------- 4b: sign lost
+
+def test_4b_binary_minus_before_the_factor_refused():
+    src = "def step(u0, dt):\n    u1 = 1.0*u0 - 0.5*dt*L(u0)\n"
+    a = SO([E("alpha[1][0]", "1.0", 2), E("beta[1][0]", "0.5", 2, factors=["0.5", "1"])], [2, 2], 1)
+    r = ev({"m.py": src}, a)
+    assert r["guards"]["G10"]["pass"] and not r["guards"]["sign"]["pass"]
+    assert r["row"] == "maximal_literal_refusal" and r["cause"] == "sign lost", r["all_causes"]
+
+
+def test_4b_minus_before_the_chain_or_inside_the_multiplied_group_refused():
+    src = "def step(u0, dt):\n    u1 = 1.0*u0 - dt*0.5*L(u0)\n"
+    a = SO([E("alpha[1][0]", "1.0", 2), E("beta[1][0]", "0.5", 2, factors=["0.5", "1"])], [2, 2], 1)
+    r = ev({"m.py": src}, a)
+    assert any("its *-chain" in p for p in r["guards"]["sign"]["problems"]), r["guards"]["sign"]
+    src = "def step(u0, dt):\n    u1 = 0.5*(u0 - dt*L(u0))\n"
+    a = SO([E("alpha[1][0]", "0.5", 2), E("beta[1][0]", "0.5", 2, factors=["0.5", "1"])], [2, 2], 1)
+    r = ev({"m.py": src}, a)
+    assert any("group with a top-level '-'" in p for p in r["guards"]["sign"]["problems"]), r["guards"]["sign"]
+    assert r["cause"] == "sign lost"
+
+
+def test_4b_recorded_negative_literal_accepted():
+    src = "A21 = 1.0\nb = [-0.5, 1.5]\n"
+    ents = [E("A[2][1]", "1.0", 1), E("b[1]", "-0.5", 2), E("b[2]", "1.5", 2)]
+    r = ev({"m.py": src}, ART(ents, [1, 2]))
+    assert r["guards"]["sign"]["pass"] and r["row"] == "typed", r["all_causes"]
+    assert r["mapping"]["readings"]["b[1]"] == "-0.5"
+
+
+def test_4b_spaced_unary_minus():
+    # '-0.5' recorded for `[- 0.5, 1.5]` is not verbatim (G2: the text is checked as written, the space included);
+    # '0.5' recorded there is a lost sign (and G10 refuses the '-' next to it as well)
+    src = "A21 = 1.0\nb = [- 0.5, 1.5]\n"
+    ents = [E("A[2][1]", "1.0", 1), E("b[1]", "-0.5", 2), E("b[2]", "1.5", 2)]
+    r = ev({"m.py": src}, ART(ents, [1, 2]))
+    assert r["row"] == "verbatim_refusal", r["all_causes"]
+    ents[1] = E("b[1]", "0.5", 2)
+    r = ev({"m.py": src}, ART(ents, [1, 2]))
+    assert r["row"] == "maximal_literal_refusal" and r["cause"] == "sign lost", r["all_causes"]
+    assert "G10 other" in r["causes"]
 
 
 # ---------------------------------------------------------------- C: G13 bound once (requirement 15)
