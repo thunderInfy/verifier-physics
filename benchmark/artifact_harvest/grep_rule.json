@@ -1,0 +1,32 @@
+{
+  "what": "grep rule of round 1 of the artifact benchmark (benchmark/ARTIFACT_PREREG.md, section 1.2). Written before any repository was cloned or searched with it; not run at the freeze.",
+  "version": 1,
+  "files": {
+    "set": "every file tracked by git in the repository at the commit_sha of benchmark/artifact_harvest/source_list.json (git ls-files at that commit; submodules not followed)",
+    "extensions_case_insensitive": [".py", ".pyx", ".jl", ".c", ".h", ".cc", ".cpp", ".cxx", ".c++", ".hh", ".hpp", ".hxx", ".cu", ".f", ".for", ".f77", ".f90", ".f95", ".f03", ".f08"],
+    "skip": "a file larger than 2000000 bytes or not decodable as UTF-8 or Latin-1 is not searched; it is listed with its reason and counted"
+  },
+  "match": {
+    "unit": "one line of a file",
+    "engine": "Python re, flags re.IGNORECASE, re.search on each line (line ending removed)",
+    "patterns": {
+      "T": "runge|kutta|butcher|tableau|shu[_\\- ]?osher|\\bssp_?rk|\\brk_?[0-9]{1,2}\\b|dormand|fehlberg|cash[_\\- ]?karp|tsitouras|verner|bogacki|shampine|ralston|\\bheun|low[_\\- ]?storage|williamson|kraaijevanger|strong[_\\- ]?stability|\\bssp\\b|\\bsspk?\\d",
+      "L": "limiter|minmod|superbee|van[_\\- ]?leer|van[_\\- ]?albada|\\bkoren\\b|\\bsweby\\b|\\bospre\\b|\\bumist\\b|\\bmuscl|\\btvd\\b|slope[_\\- ]?limit|flux[_\\- ]?limit|monotoni[sz]ed[_\\- ]?central",
+      "S": "stencil|finite[_\\- ]?difference|\\bupwind|lax[_\\- ]?wendroff|lax[_\\- ]?friedrichs|beam[_\\- ]?warming|\\bfromm\\b|central[_\\- ]?difference|centered[_\\- ]?difference|\\bftcs\\b"
+    },
+    "several_types": "a line may match several types; it is a hit of each"
+  },
+  "regions": {
+    "rule": "per file and per type, hit lines no more than 30 lines apart are merged into one hit region; the region is its first hit line minus 30 to its last hit line plus 30 (clipped to the file)",
+    "unit_of_collection": "a hit region: the collector records every artifact of that region's type whose literal entries lie at least partly inside the region, or passes the region over with one reason from 'passover_reasons'"
+  },
+  "passover_reasons": [
+    "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+    "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+    "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+    "generated or computed: the coefficients are computed at run time and no literal holds them",
+    "unreadable: the region cannot be read with confidence (state why)"
+  ],
+  "not_in": "an artifact found outside every hit region (by hand, by browsing, by a later search) is NOT in round 1",
+  "round_1_extraction": "T regions only are extracted for scoring; L and S regions are collected and counted (found, passed over, reason) and not extracted"
+}
