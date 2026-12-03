@@ -1,6 +1,9 @@
 """Generate benchmark/crosscheck_rk/RESULTS.md from items.jsonl, results_S{6,4,10}.jsonl and seen_report.json.
 
     uv run python benchmark/crosscheck_rk/report.py           # writes RESULTS.md and numbers.json
+    uv run python benchmark/crosscheck_rk/report.py --diff-from OLD_results_S6.jsonl   # writes previous_run.json
+The second form records, once, how the verdicts at S = 6 moved from an earlier results file (named by its sha256,
+never by a commit): previous_run.json, shown on the page.
 Every number on the page comes from `numbers()` (also written to numbers.json; tests/test_crosscheck_rk.py checks
 that the page and numbers.json agree with a recomputation).
 """
@@ -101,15 +104,35 @@ def numbers():
     # labels
     lab = Counter()
     for _, r in rows:
-        l = r["label"]
-        if l.startswith("VERIFIED for some method"):
-            l = "VERIFIED for some method within +-h of the written entries"
-        elif l.startswith("REFUTED for every method"):
-            l = "REFUTED for every method within +-h of the written entries"
-        elif l.startswith("REFUTED as written"):
-            l = l  # kept verbatim (few)
-        lab[l] += 1
+        lab[_label_class(r["label"])] += 1
     out["labels"] = dict(lab)
+    out["labels_printed_method"] = sorted(it["id"] for it, r in rows if "printed method" in r["label"]
+                                          or "the printed tableau has order" in r["label"])
+    # the exact-witness step
+    ver = [(it, r) for it, r in rows if vo(r) == "VERIFIED" and r["label"] != "VERIFIED (exact as written)"
+           and "order" in it["property"]]
+    ws = [r["ours"].get("witness_search") for _, r in rows if r["ours"].get("witness_search")]
+    out["witness"] = {
+        "box_verified_by": dict(Counter(r["ours"].get("method") or "?" for _, r in ver)),
+        "search_ran": len(ws), "found": sum(w["found"] for w in ws),
+        "bound": ws[0]["bound"] if ws else None, "bound_hit": sum(w["bound_hit"] for w in ws),
+        "bound_hit_then_krawczyk_verified": sum(bool(r["ours"].get("witness_search")) and
+                                                r["ours"]["witness_search"]["bound_hit"] and vo(r) == "VERIFIED"
+                                                for _, r in rows),
+        "bound_hit_then_unknown": sorted(it["id"] for it, r in rows if r["ours"].get("witness_search")
+                                         and r["ours"]["witness_search"]["bound_hit"] and vo(r) == "UNKNOWN"),
+        "points_when_found": dict(Counter(str(w["points_tried"]) for w in ws if w["found"]))}
+    pr = HERE / "previous_run.json"
+    out["previous_run"] = json.loads(pr.read_text()) if pr.exists() else None
+    zb = HERE / "zero_boxes.json"
+    if zb.exists():
+        z = json.loads(zb.read_text())
+        out["zero_boxes"] = {k: v for k, v in z.items() if k != "runs"}
+        out["zero_boxes"]["rerun_verdicts"] = dict(Counter(f"ours {x['ours_typed']}->{x['ours']}, second "
+                                                           f"{x['second_typed']}->{x['second']}"
+                                                           for x in z["runs"].values()))
+    else:
+        out["zero_boxes"] = None
     # covers
     out["cover_rechecks"] = {it["id"]: r["cover_recheck"] for it, r in rows if r.get("cover_recheck")}
     cr = HERE / "covers_raw.json"
@@ -141,6 +164,41 @@ def numbers():
     out["seen"] = json.loads((HERE / "seen_report.json").read_text()) if (HERE / "seen_report.json").exists() else None
     out["stops"] = sorted(p.name for p in HERE.glob("STOP_S*.json"))
     return out
+
+
+def _label_class(l):
+    """A label with its per-item part (witness, widths) folded, for the count table."""
+    if l.startswith("VERIFIED: a method in the box has order"):
+        if "(witness: a unique exact root" in l:
+            return "VERIFIED: a method in the box has order p (witness: a Krawczyk sub-box, per item)"
+        if "(witness: the certificate's 'fixed'" in l:
+            return "VERIFIED: a method in the box has order p (witness: fixed values, per item)"
+        return "VERIFIED: a method in the box has order p (witness: an exact rational point, per item)"
+    if l.startswith("REFUTED for every method in the box"):
+        return "REFUTED for every method in the box (box per entry: width classes, per item)"
+    return l
+
+
+def diff_from(old_path):
+    """previous_run.json: verdict moves at S = 6 between an earlier results file and the current one."""
+    old_bytes = Path(old_path).read_bytes()
+    old = {r["id"]: r for r in map(json.loads, old_bytes.decode().splitlines()) if r}
+    new = load("results_S6.jsonl")
+    ch = []
+    for iid in sorted(set(old) & set(new)):
+        for who in ("ours", "second"):
+            a, b = old[iid][who]["verdict"], new[iid][who]["verdict"]
+            if a != b:
+                ch.append({"id": iid, "who": who, "before": a, "after": b})
+    one_sided = sorted(iid for iid, r in old.items() if r["second"]["verdict"] in DECIDED
+                       and r["ours"]["verdict"] == "UNKNOWN")
+    out = {"previous_sha256": hashlib.sha256(old_bytes).hexdigest(), "items_compared": len(set(old) & set(new)),
+           "changes": ch, "kinds": dict(Counter(f"{c['who']} {c['before']}->{c['after']}" for c in ch)),
+           "decided_flips": [c for c in ch if c["before"] in DECIDED and c["after"] in DECIDED],
+           "previous_second_decides_ours_unknown": {iid: {"before": "UNKNOWN", "after": new[iid]["ours"]["verdict"]}
+                                                    for iid in one_sided}}
+    (HERE / "previous_run.json").write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+    print(json.dumps({k: v for k, v in out.items() if k != "changes"}, indent=1))
 
 
 def _md_table(t):
@@ -230,7 +288,8 @@ def render(n):
         L.append(f"| {g} | {u['order_items']} | {u['second_unknown']} | {u['ours_decided_second_unknown']} |")
     L += ["", "Keyed items over-represent fully decimal tableaux: when short or structural entries are exact, the "
           "box has fewer free entries than conditions and the second method's Miranda step (and our Krawczyk step) "
-          "cannot start, so those items fall to UNKNOWN unless an exact rational witness happens to exist (here: "
+          "cannot start, so those items fall to UNKNOWN unless an exact rational witness is found (both checkers "
+          "now try the simplest rationals of the box first; here: "
           "variant (i) " + str(n["unkeyed_by_variant"].get("(i) every entry decimal", {}).get("second_unknown"))
           + " unkeyed, variant (ii) " + str(n["unkeyed_by_variant"].get("(ii) structural entries exact", {})
                                             .get("second_unknown")) + " unkeyed).", "",
@@ -288,9 +347,10 @@ def render(n):
           "both checkers on the typed input: '1.0', '0.0', '0.75', '0.25' are short and exact, so the order-1 "
           "condition sum b = 1 already fails over the box. On the raw text (wide '1.0' boxes) both kernels say "
           "VERIFIED, as the second method's self-test documents.",
-          "* Under the typed rule our kernel loses reach where short entries become exact: with fewer box entries "
-          "than conditions it has no square system for Krawczyk and no exact-witness step (the second method tries "
-          "the simplest rationals in the box first). That is where all of 'second decides, ours UNKNOWN' come from.",
+          "* Under the typed rule short entries become exact, which can leave fewer box entries than conditions: "
+          "no square system for Krawczyk. Our exact-witness step (rk_box, run before Krawczyk: the simplest "
+          "rationals of each entry's box, then its written decimal, every condition evaluated exactly) covers "
+          "those items when a simple rational point of the box has the order; see 'The exact-witness step' below.",
           ""]
     L += ["Reasons of the UNKNOWNs and refusals on these items:", ""]
     for iid, it in its.items():
@@ -318,13 +378,67 @@ def render(n):
     for iid, c in n["cover_rechecks_raw"].items():
         L.append(f"| `{iid}` (raw) | {c['pieces']} | {c['tile_B']} | {c['excluded_on_pieces']} | "
                  f"{c['our_bisections']} | {c['ok']} |")
+    w = n["witness"]
+    L += ["", "## The exact-witness step (rk_box)", "",
+          f"Before Krawczyk, rk_box tries candidate points of the box: per box entry the "
+          f"MAX_WITNESS_CANDIDATES = 3 rationals of its box with the smallest denominators, then its written decimal; "
+          f"points in order of increasing rank sum, at most MAX_WITNESS_POINTS = {w['bound']}; every condition is "
+          "evaluated exactly at each point, and a witness is re-checked by `rk_box_recheck.py` (in its box, every "
+          "condition exactly 0) before the verdict.", "",
+          "| | items |", "|---|---|",
+          f"| the step ran (a box, no condition excluded) | {w['search_ran']} |",
+          f"| a witness found | {w['found']} |",
+          f"| the bound of {w['bound']} points reached without a witness | {w['bound_hit']} |",
+          f"| ... of which Krawczyk then VERIFIED | {w['bound_hit_then_krawczyk_verified']} |",
+          f"| ... of which UNKNOWN | {len(w['bound_hit_then_unknown'])} |", "",
+          "Our box VERIFIEDs by certificate kind: " + ", ".join(f"{k}: {v}" for k, v in
+                                                                sorted(w["box_verified_by"].items()))
+          + ". Points tried when a witness was found: " + ", ".join(f"{k} point(s): {v} items" for k, v in
+                                                                    sorted(w["points_when_found"].items())) + "."]
+    if w["bound_hit_then_unknown"]:
+        L.append("UNKNOWN after the bound: " + ", ".join(f"`{x}`" for x in w["bound_hit_then_unknown"]) + ".")
+    pr = n["previous_run"]
+    if pr:
+        L += ["", "### Verdicts moved from the run before this step", "",
+              f"Compared with the earlier results_S6.jsonl (sha256 `{pr['previous_sha256']}`), "
+              f"{pr['items_compared']} items: " + (", ".join(f"{k}: {v}" for k, v in sorted(pr["kinds"].items()))
+                                                    or "no verdict moved") + ". VERIFIED <-> REFUTED moves: "
+              + str(len(pr["decided_flips"])) + ".", "",
+              "| item (second decided, ours UNKNOWN before) | ours before | ours now |", "|---|---|---|"]
+        for iid, x in sorted(pr["previous_second_decides_ours_unknown"].items()):
+            L.append(f"| `{iid}` | {x['before']} | {x['after']} |")
+    z = n["zero_boxes"]
+    if z:
+        L += ["", "## All-zero decimals with S or more places", "",
+              f"typed_entry reads a decimal whose digits are all zero (e.g. '0.000000000000000') as an exact 0 at any "
+              f"length (0 significant digits). At S = {z['S']}:", "",
+              "| all-zero entries with >= S places | on/above the diagonal (structural, exact in both kernels) | "
+              "elsewhere (re-run as half-ulp boxes) | items containing any | items re-run | verdicts that change |",
+              "|---|---|---|---|---|---|",
+              f"| {z['entries']} | {z['entries_structural']} | {z['entries_boxed']} | {z['items_with_any']} | "
+              f"{len(z['items_rerun'])} | {len(z['changed'])} |", "",
+              "Re-run (`run.py --zero-boxes`, zero_boxes.json): each such entry off the structural zeros given as its "
+              "written text, i.e. the box [-h, h], the rest typed as before; both kernels. Verdict pairs, typed -> "
+              "zeros boxed: " + "; ".join(f"{k}: {v}" for k, v in sorted(z["rerun_verdicts"].items())) + "."]
+        if z["changed"]:
+            L += [""] + [f"* {c}" for c in z["changed"]]
+        else:
+            L += ["", "No verdict depends on reading these zeros exactly."]
+        L += ["", "Items re-run: " + ", ".join(f"`{x}`" for x in z["items_rerun"][:30])
+              + (f" ... ({len(z['items_rerun'])} in all, listed in zero_boxes.json)" if len(z["items_rerun"]) > 30
+                 else "")]
     L += ["", "## Labels of the agreed rule (from our verdict on the typed input)", "",
-          "Agreed labels: 'VERIFIED (exact as written)'; 'VERIFIED for some method within +-h of the written "
-          "entries' (h = widest half-width, printed per item in results_S6.jsonl); 'REFUTED as written; box at k "
-          "digits: VERDICT' (every entry short and the exact check refutes; k = the fewest written places, VERDICT = "
-          "our kernel on the raw half-ulp boxes). Ours, not in the agreed list: 'REFUTED (exact as written)' (an "
-          "all-integer/fraction input) and 'REFUTED for every method within +-h of the written entries' (a box "
-          "refuted).", "", "| label | items |", "|---|---|"]
+          "Agreed labels (2026-12-02): 'VERIFIED (exact as written)'; for a box, rk_box's own sentence 'VERIFIED: a "
+          "method in the box has order p (witness: ...)', which names the witness (an exact rational point, printed "
+          "when it has at most 8 box entries, else a pointer to the certificate; or the Krawczyk sub-box) and never "
+          "speaks of the printed method; 'REFUTED as written; box at k digits: VERDICT' (every entry short and the "
+          "exact check refutes; k = the fewest written places, VERDICT = our kernel on the raw half-ulp boxes); "
+          "'REFUTED for every method in the box (box per entry: +-5e-16 on A[2][1], b[1]; ...; every other entry "
+          "exact)', the half-width of every box entry by width class, never one +-h for all. Ours, not in the agreed "
+          "list: 'REFUTED (exact as written)' (an all-integer/fraction input). Full labels per item in "
+          "results_S6.jsonl; below, the per-item part is folded.", "",
+          f"Labels that speak of the printed method having the order: {len(n['labels_printed_method'])}.", "",
+          "| label | items |", "|---|---|"]
     for k, v in sorted(n["labels"].items()):
         L.append(f"| {k} | {v} |")
     L += ["", "## Sensitivity: S = 4 and S = 10 (reported, not used)", "",
@@ -374,6 +488,10 @@ def render(n):
 
 
 def main():
+    import sys
+    if len(sys.argv) == 3 and sys.argv[1] == "--diff-from":
+        diff_from(sys.argv[2])
+        return
     n = numbers()
     (HERE / "numbers.json").write_text(json.dumps(n, indent=1, sort_keys=True) + "\n")
     (HERE / "RESULTS.md").write_text(render(n))

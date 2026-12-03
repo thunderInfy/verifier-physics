@@ -71,6 +71,42 @@ def test_no_disagreement_and_no_key_miss():
     for s in n["sensitivity"].values():
         assert s["disagreements"] == []
     assert all(c["ok"] for c in n["cover_rechecks"].values())
+    # the exact-witness step only added VERIFIEDs: no VERIFIED <-> REFUTED move against the earlier run
+    assert n["previous_run"]["decided_flips"] == []
+    assert set(n["previous_run"]["kinds"]) <= {"ours UNKNOWN->VERIFIED"}
+
+
+def test_labels_name_a_method_in_the_box_and_every_entry_width():
+    n = json.loads((HERE / "numbers.json").read_text())
+    assert n["labels_printed_method"] == []
+    items = {it["id"]: it for it in RUN.load_items()}
+    for iid, r in _results().items():
+        lab = r["label"]
+        if lab.startswith("VERIFIED") and lab != "VERIFIED (exact as written)":
+            assert lab.startswith("VERIFIED: a method in the box has order ") and "(witness: " in lab, lab
+        if lab.startswith("REFUTED for every method"):
+            assert lab.endswith("; every other entry exact)") and "box per entry: +-" in lab, lab
+            # every box entry of the typed input is named exactly once, with its own half-width
+            it = items[iid]
+            prob = RUN.R.Problem({it["form"]: r["typed"]}, it["property"]["order"])
+            body = lab[lab.index("box per entry: ") + 15:-len("; every other entry exact)")]
+            named = {}
+            for cls in body.split("; "):
+                h, names = cls.split(" on ")
+                for nm in names.split(", "):
+                    assert nm not in named, (iid, nm)
+                    named[nm] = h
+            assert named == {nm: "+-" + RUN.R._halfwidth_text(hw) for nm, hw in zip(prob.names, prob.half)}, iid
+
+
+def test_zero_boxes_row():
+    z = json.loads((HERE / "zero_boxes.json").read_text())
+    assert z["S"] == 6 and z["entries"] == z["entries_structural"] + z["entries_boxed"]
+    assert len(z["items_rerun"]) == len(z["runs"])
+    for iid, run in z["runs"].items():
+        assert run["boxed"], iid
+        assert ((run["ours"] != run["ours_typed"]) + (run["second"] != run["second_typed"])
+                == sum(c.startswith(iid + " ") for c in z["changed"]))
 
 
 def test_required_item_typo_with_1_0_and_0_0_is_refuted():

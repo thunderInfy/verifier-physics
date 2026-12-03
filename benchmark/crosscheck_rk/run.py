@@ -20,6 +20,12 @@ for Shu-Osher items whether physverify/schemes/ssp.py shu_osher_K (a point check
 text; the key where one is known; the label of the agreed rule; for a second-method REFUTED by a cover of the box,
 our independent re-check of that certificate.
 
+ALL-ZERO DECIMALS (`--zero-boxes`, writes zero_boxes.json): typed_entry reads a decimal whose digits are all zero
+("0.000000000000000") as an exact 0 whatever its length (0 significant digits). For every item with such an entry
+of at least S written places, the item is run again by both kernels with those entries below the diagonal (or in
+alpha/beta) given as their written text, i.e. read as the half-ulp box [-h, h]; structural zeros (Butcher A on or
+above the diagonal) stay exact (both kernels decide explicit methods only). Verdicts that change are listed.
+
 OUR VERDICT. Order: rk_box.order on the typed input. SSP coefficient: on an all-exact Shu-Osher input,
 ssp.coefficient (exact); on any box, KERNEL-REACH (rk_box decides orders only; ssp.coefficient reads points through
 shu_osher_K and must not be used on printed decimals).
@@ -163,10 +169,13 @@ def zero_rule_touched(item):
 
 def run_ours(form, raw, prop):
     t0 = time.monotonic()
+    extra = {}
     try:
         if "order" in prop:
             out = R.order({form: raw}, prop["order"])
             v, why = out["verdict"], out.get("reason") or out["text"]
+            extra = {"text": out["text"], "witness_search": out.get("witness_search"),
+                     "method": (out.get("certificate") or {}).get("method") if v == "VERIFIED" else None}
         else:
             boxes = any("." in x for row in raw["alpha"] + raw["beta"] for x in row)
             if boxes:
@@ -184,7 +193,7 @@ def run_ours(form, raw, prop):
                     v, why = "REFUTED", f"C in [{c['lo']}, {c['hi']}]"
     except (R.Unsupported, ssp.Unsupported) as e:
         v, why = "MALFORMED", str(e)
-    return {"verdict": v, "reason": why[:CUT], "seconds": round(time.monotonic() - t0, 3)}, None
+    return {"verdict": v, "reason": why[:CUT], "seconds": round(time.monotonic() - t0, 3), **extra}, None
 
 
 def run_second(form, raw, prop):
@@ -334,26 +343,20 @@ def key_of(item, S):
     return None, None
 
 
-def _dec_text(x: Fraction) -> str:
-    """Exact decimal text of a half-width 5*10^-k."""
-    k = 0
-    while (x * 10 ** k).denominator != 1:
-        k += 1
-    n = x * 10 ** k
-    return f"0.{str(n.numerator).zfill(k)}" if k else str(n)
-
-
-def label(verdict, halfs, any_dec, all_short, raw_verdict, min_places):
+def label(verdict, halfs, any_dec, all_short, raw_verdict, min_places, ours=None, box_widths=None):
+    """The agreed labels (2026-12-02). A VERIFIED from a box is rk_box's own sentence: 'a method in the box has
+    order p (witness: ...)', never 'the printed method'; a REFUTED from a box gives the half-width of every box
+    entry (width classes, `box_widths` = rk_box._widths of the typed box), never one +-h for all."""
     if verdict == "VERIFIED":
         if not halfs:
             return "VERIFIED (exact as written)"
-        return f"VERIFIED for some method within +-{_dec_text(max(halfs))} of the written entries"
+        return ours["text"]
     if verdict == "REFUTED":
         if not halfs:
             if any_dec and all_short:
                 return f"REFUTED as written; box at {min_places} digits: {raw_verdict}"
             return "REFUTED (exact as written)"
-        return f"REFUTED for every method within +-{_dec_text(max(halfs))} of the written entries"
+        return f"REFUTED for every method in the box (box per entry: {box_widths})"
     return verdict
 
 
@@ -380,7 +383,12 @@ def run_item(item, S, raw_runs=True):
     rec["key"], rec["key_basis"] = key_of(item, S)
     places = [len(txt.split(".")[1]) for _, txt, _ in entries(item) if "." in txt]
     rv = (rec.get("ours_raw") or {}).get("verdict")
-    rec["label"] = label(ours["verdict"], halfs, any_dec, all_short, rv, min(places) if places else None)
+    widths = None
+    if ours["verdict"] == "REFUTED" and halfs:
+        prob = R.Problem({form: typed}, prop["order"])
+        widths = R._widths({n: iv for n, iv in zip(prob.names, prob.box())})
+    rec["label"] = label(ours["verdict"], halfs, any_dec, all_short, rv, min(places) if places else None,
+                         ours, widths)
     rec["max_half_width"] = str(max(halfs)) if halfs else "0"
     if sec_full and second["verdict"] == "REFUTED" and "pieces" in (sec_full.get("certificate") or {}) \
             and sec_full["certificate"].get("method", "").startswith("cover"):
@@ -436,6 +444,59 @@ def raw_covers():
     return 0 if all(c["ok"] for c in out.values()) else 3
 
 
+def long_zeros(item, S):
+    """[(name, raw text, structural)] of the entries whose digits are all zero with at least S written places."""
+    out = []
+    for (k, i, j), txt, structural in entries(item):
+        t = txt.strip()
+        if "." in t and set(t.lstrip("+-").replace(".", "")) == {"0"} and len(t.split(".")[1]) >= S:
+            name = f"{k}[{i + 1}][{j + (0 if k in ('alpha', 'beta') else 1)}]" if j is not None else f"{k}[{i + 1}]"
+            out.append((name, (k, i, j), txt, structural))
+    return out
+
+
+def zero_boxes(S=6):
+    """Re-run every item that has a long all-zero entry off the structural zeros, with that entry read as its
+    half-ulp box instead of exact 0 (see the module docstring); writes zero_boxes.json."""
+    res = {r["id"]: r for r in map(json.loads, (HERE / f"results_S{S}.jsonl").read_text().splitlines())}
+    out = {"S": S, "entries": 0, "entries_structural": 0, "entries_boxed": 0, "items_with_any": 0,
+           "items_rerun": [], "changed": [], "runs": {}}
+    for it in load_items():
+        z = long_zeros(it, S)
+        if not z:
+            continue
+        out["items_with_any"] += 1
+        out["entries"] += len(z)
+        out["entries_structural"] += sum(st for *_, st in z)
+        boxed = [(name, kij, txt) for name, kij, txt, st in z if not st]
+        if not boxed:
+            continue
+        out["entries_boxed"] += len(boxed)
+        typed = typed_input(it, S)[0]
+        for name, (k, i, j), txt in boxed:
+            if k == "A":
+                typed["A"][i][j] = txt.strip()
+            elif k == "b":
+                typed["b"][i] = txt.strip()
+            else:
+                typed[k][i][j] = txt.strip()
+        o = run_ours(it["form"], typed, it["property"])[0]
+        s2 = run_second(it["form"], typed, it["property"])[0]
+        r = res[it["id"]]
+        run = {"boxed": [n for n, _, _ in boxed], "ours": o["verdict"], "second": s2["verdict"],
+               "ours_typed": r["ours"]["verdict"], "second_typed": r["second"]["verdict"]}
+        out["items_rerun"].append(it["id"])
+        out["runs"][it["id"]] = run
+        for who in ("ours", "second"):
+            if run[who] != run[who + "_typed"]:
+                out["changed"].append(f"{it['id']} ({who}): typed {run[who + '_typed']} -> zeros boxed {run[who]}")
+        print(it["id"], run, flush=True)
+    out["items_rerun"].sort()
+    (HERE / "zero_boxes.json").write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+    print(json.dumps({k: v for k, v in out.items() if k != "runs"}, indent=1))
+    return 0
+
+
 def load_items():
     return [json.loads(line) for line in (HERE / "items.jsonl").read_text().splitlines()]
 
@@ -447,9 +508,12 @@ def main(argv=None):
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--out")
     ap.add_argument("--covers", action="store_true", help="re-check the second method's raw-text cover certificates")
+    ap.add_argument("--zero-boxes", action="store_true", help="re-run items with long all-zero entries read as boxes")
     a = ap.parse_args(argv)
     if a.covers:
         return raw_covers()
+    if a.zero_boxes:
+        return zero_boxes(a.S)
     out = Path(a.out) if a.out else HERE / f"results_S{a.S}.jsonl"
     stopf = out.with_name(f"STOP_S{a.S}.json")
     done = set()
