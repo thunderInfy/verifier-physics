@@ -6,15 +6,19 @@ section 1.1). Run ONCE, before any extraction; its output source_list.json is co
 The rule, fixed in the prereg:
 * GitHub repository search API, unauthenticated (no token is read or sent, whatever the environment holds), public
   read only. One query per language L (version 2, the population of round 1):
-      q = 'runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR time-integration
-           in:name,description,topics language:<L> fork:false'   (one line; QUERY below is the exact text)
+      q = 'runge-kutta OR finite-volume OR "hyperbolic pde" OR "conservation law" OR "conservation laws" OR
+           "time integration" in:name,description,topics language:<L> fork:false'   (one line; QUERY is the exact text)
       sort = stars, order = desc
   Version 1 (QUERY_V1, kept as the record; its output is source_list_v1.json, written by this script's previous
   version, sha256 c24db64c09cf8cbece5584219688eee72dde4c41891c3aa34839905160a73ad9, commit 87cf0a0) had the bare term
   'hyperbolic' in place of the four phrases 'hyperbolic-pde', 'conservation-law', 'conservation-laws',
   'time-integration'; it pulled in hyperbolic-geometry machine-learning repositories. The change was made at term
   level after seeing v1's repository names and before any extraction (benchmark/ARTIFACT_PREREG.md, section 1.1).
-  The hyphenated terms are sent unquoted, as v1 sent 'runge-kutta' and 'finite-volume'.
+  The four phrases were first sent hyphenated and unquoted (QUERY_V2_UNQUOTED; output source_list_v2_unquoted.json,
+  a record, not the population). GitHub did not read them as phrases: 11 of the 30 repositories it returned have none
+  of the phrases in name, description or topics (phrase_check.py, phrase_check_v2_unquoted.txt). As decided before
+  the run for that case, they are now sent as quoted phrases with a space. 'runge-kutta' and 'finite-volume' are
+  kept exactly as in v1.
   Archived repositories are IN (no archived: qualifier). Forks are out (fork:false).
 * Pools: Python (one query), Julia (one query), C/C++/Fortran pooled (three queries, L = C, C++, Fortran; their
   results merged and the top 10 by stars kept, ties by full name).
@@ -48,8 +52,10 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "source_list.json"
 API = "https://api.github.com"
 QUERY_V1 = "runge-kutta OR finite-volume OR hyperbolic in:name,description,topics language:{L} fork:false"
-QUERY = ("runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR "
-         "time-integration in:name,description,topics language:{L} fork:false")
+QUERY_V2_UNQUOTED = ("runge-kutta OR finite-volume OR hyperbolic-pde OR conservation-law OR conservation-laws OR "
+                     "time-integration in:name,description,topics language:{L} fork:false")
+QUERY = ('runge-kutta OR finite-volume OR "hyperbolic pde" OR "conservation law" OR "conservation laws" OR '
+         '"time integration" in:name,description,topics language:{L} fork:false')
 QUERY_VERSION = 2
 POOLS = {
     "Python": ["Python"],
