@@ -78,15 +78,23 @@ def test_record(name):
 
 @pytest.mark.parametrize("name", sorted(n for n in record_names() if (COLLECTED / f"{n}.json.escapes.json").exists()))
 def test_escaped_record_loads_to_the_mapped_values(name):
+    check_escaped_record(COLLECTED / f"{name}.json")
+
+
+def check_escaped_record(stored: Path) -> None:
+    """A record stored with \\u escapes parses to values whose escaped fields its escape map lists (also used by
+    tests/test_extracted_outputs.py)."""
     import sys
     sys.path.insert(0, str(HARVEST))
     try:
         import escape_blocked as eb
     finally:
         sys.path.remove(str(HARVEST))
-    text = (COLLECTED / f"{name}.json").read_text()
+    text = stored.read_text()
     rec = json.loads(text)
-    emap = json.loads((COLLECTED / f"{name}.json.escapes.json").read_text())
+    emap = json.loads(stored.with_name(stored.name + ".escapes.json").read_text())
+    assert emap["file"] == stored.name
+    assert emap["stored_sha256"] == hashlib.sha256(stored.read_bytes()).hexdigest()
     assert emap["escaped_fields"] == len(emap["occurrences"])
     escaped = {eb.path_str(p) for p, s, e, v in eb.scan(text)[0] if "\\u" in text[s:e]}
     listed = {o["json_path"] for o in emap["occurrences"]}
