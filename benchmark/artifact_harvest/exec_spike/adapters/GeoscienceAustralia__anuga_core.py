@@ -33,7 +33,7 @@ ARTIFACTS = [
      'stage combinations saxpy_conserved_quantities_gpu(gpu_dom, 0.25, 0.75) (%s:7771) and '
      'saxpy3_conserved_quantities_gpu(gpu_dom, 2.0, 1.0, 3.0) (%s:7791) are compiled sw_domain_gpu_ext kernels '
      '(imported at %s:7651-7652) on float64 device arrays' % (SWD, SWD, SWD)),
-    ('T0055.1', NOT_CODE, [SWD + ':7903-7905'],
+    ('T0055.1', NOT_CODE + ': docstring prose', [SWD + ':7903-7905'],
      'docstring of evolve_one_rk3_step (%s:7903-7905), prose formulas, not a doctest' % SWD),
     ('T0056.1', COMPILED, [SWD + ':7902 evolve_one_rk3_step', SWD + ':7993', SWD + ':8030', SWD + ':8054-8070'],
      'stage combinations self.saxpy_conserved_quantities(0.25, 0.75) (%s:7993) and (2.0, 1.0, 3.0) (%s:8030) run '
@@ -41,7 +41,7 @@ ARTIFACTS = [
      'quantity_openmp_ext.saxpy_centroid_values (anuga/abstract_2d_finite_volumes/quantity.py:2549-2552, 2566); the '
      'Euler update update_conserved_quantities (%s:6204) is compiled too (6222-6224) and raises in any other mode (6226)'
      % (SWD, SWD, SWD, SWD)),
-    ('T0056.2', NOT_CODE, [SWD + ':8026'],
+    ('T0056.2', NOT_CODE + ': commented out', [SWD + ':8026'],
      'commented-out call # self.saxpy_conserved_quantities(2.0/3.0, 1.0/3.0) (%s:8026); evaluating it needs an edit'
      % SWD),
     ('T0090.1', COMPILED, [TST + ':353-428'],

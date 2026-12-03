@@ -2,7 +2,7 @@
  "repository": "GeoscienceAustralia/anuga_core",
  "commit": "2eb1c9b8731cb3a9999128c81de49762d22be3e0",
  "adapter": "benchmark/artifact_harvest/exec_spike/adapters/GeoscienceAustralia__anuga_core.py",
- "adapter_sha256": "5aee53d9fe6dec74e9ced961358f640a40f22db07bec27938e06b67ec1f6a481",
+ "adapter_sha256": "f14db5ddabb25767ebc82b156e0345eead45852a51de121469602e2bba2e488e",
  "python": "3.12.3",
  "artifacts": [
   {
@@ -39,7 +39,7 @@
    "calls": [
     "anuga/shallow_water/shallow_water_domain.py:7903-7905"
    ],
-   "bucket": "not code",
+   "bucket": "not code: docstring prose",
    "reason": "docstring of evolve_one_rk3_step (anuga/shallow_water/shallow_water_domain.py:7903-7905), prose formulas, not a doctest",
    "build": "anuga build at the commit failed: no C++ compiler on the VM (meson.build:9)",
    "import_attempt": "import failed: ModuleNotFoundError: anuga/_version.py is missing, so this copy of the anuga source tree has not been built."
@@ -66,7 +66,7 @@
    "calls": [
     "anuga/shallow_water/shallow_water_domain.py:8026"
    ],
-   "bucket": "not code",
+   "bucket": "not code: commented out",
    "reason": "commented-out call # self.saxpy_conserved_quantities(2.0/3.0, 1.0/3.0) (anuga/shallow_water/shallow_water_domain.py:8026); evaluating it needs an edit",
    "build": "anuga build at the commit failed: no C++ compiler on the VM (meson.build:9)",
    "import_attempt": "import failed: ModuleNotFoundError: anuga/_version.py is missing, so this copy of the anuga source tree has not been built."

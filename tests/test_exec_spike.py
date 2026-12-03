@@ -62,3 +62,12 @@ def test_results_json_population():
     keys = [(a['repository'], a['artifact_id']) for a in data['artifacts']]
     assert len(keys) == len(set(keys)) == 74
     assert set(keys) == pop
+
+
+def test_adapter_hashes_match_committed_adapters():
+    import hashlib
+    repo_root = os.path.join(ROOT, '..', '..')
+    for f in glob.glob(os.path.join(ROOT, 'exec_spike', 'out', '*.json')):
+        d = json.load(open(f))
+        with open(os.path.join(repo_root, d['adapter']), 'rb') as fh:
+            assert hashlib.sha256(fh.read()).hexdigest() == d['adapter_sha256'], d['adapter']

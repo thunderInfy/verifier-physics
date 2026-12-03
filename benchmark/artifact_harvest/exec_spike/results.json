@@ -16,10 +16,193 @@
    "inactive": false,
    "round1_row": "schema_refusal",
    "round1_cause": "G1 invented off-schema field",
-   "attempted": false,
-   "executable": null,
-   "bucket": "not attempted: Julia repository outside the brief list",
-   "reason": "the brief orders RootedTrees.jl, ClimaTimeSteppers.jl, XCALibre.jl only"
+   "attempted": true,
+   "executable": true,
+   "method": "constructor",
+   "calls": [
+    "src/solvers/explicit_tableaus.jl:91-96",
+    "src/solvers/explicit_tableaus.jl:27-38 ExplicitTableau",
+    "src/utilities/sparse_coeffs.jl:9-15 SparseCoeffs.coeffs"
+   ],
+   "replaced": "nothing",
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/CliMA__ClimaTimeSteppers.jl.jl",
+   "adapter_sha256": "b36b2f2f790e83f62598a4db5fca37bc49ea402e4c85ef7116a9e03a9feb80e2",
+   "reading": {
+    "butcher": {
+     "A[1][1]": {
+      "float": false,
+      "type": "Int64",
+      "value": "0/1"
+     },
+     "A[1][2]": {
+      "float": false,
+      "type": "Int64",
+      "value": "0/1"
+     },
+     "A[2][1]": {
+      "float": false,
+      "type": "Int64",
+      "value": "1/1"
+     },
+     "A[2][2]": {
+      "float": false,
+      "type": "Int64",
+      "value": "0/1"
+     },
+     "b[1]": {
+      "float": true,
+      "repr": "0.5",
+      "type": "Float64",
+      "value": "1/2"
+     },
+     "b[2]": {
+      "float": true,
+      "repr": "0.5",
+      "type": "Float64",
+      "value": "1/2"
+     },
+     "c[1]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "c[2]": {
+      "float": true,
+      "repr": "1.0",
+      "type": "Float64",
+      "value": "1/1"
+     }
+    },
+    "eltypes": [
+     "Int64",
+     "Float64",
+     "Float64"
+    ]
+   },
+   "agreement": {
+    "form": "butcher",
+    "rows": [
+     {
+      "pos": "A[1][1]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 93,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Int64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[1][2]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 93,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Int64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[2][1]",
+      "status": "agree",
+      "text": "1",
+      "factors": null,
+      "line": 94,
+      "adjudicated": {
+       "value": "1/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Int64",
+       "value": "1/1"
+      }
+     },
+     {
+      "pos": "A[2][2]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 94,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": false,
+       "type": "Int64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "b[1]",
+      "status": "agree",
+      "text": "1 / 2",
+      "factors": null,
+      "line": 95,
+      "adjudicated": {
+       "value": "1/2",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.5",
+       "type": "Float64",
+       "value": "1/2"
+      }
+     },
+     {
+      "pos": "b[2]",
+      "status": "agree",
+      "text": "1 / 2",
+      "factors": null,
+      "line": 95,
+      "adjudicated": {
+       "value": "1/2",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.5",
+       "type": "Float64",
+       "value": "1/2"
+      }
+     },
+     {
+      "pos": "c[2]",
+      "status": "execution only",
+      "exec": {
+       "float": true,
+       "repr": "1.0",
+       "type": "Float64",
+       "value": "1/1"
+      }
+     }
+    ],
+    "counts": {
+     "agree": 6,
+     "execution only": 1
+    }
+   }
   },
   {
    "repository": "CliMA/ClimaTimeSteppers.jl",
@@ -36,10 +219,361 @@
    "inactive": false,
    "round1_row": "schema_refusal",
    "round1_cause": "G1 invented off-schema field",
-   "attempted": false,
-   "executable": null,
-   "bucket": "not attempted: Julia repository outside the brief list",
-   "reason": "the brief orders RootedTrees.jl, ClimaTimeSteppers.jl, XCALibre.jl only"
+   "attempted": true,
+   "executable": true,
+   "method": "constructor",
+   "calls": [
+    "src/solvers/explicit_tableaus.jl:104-113",
+    "src/solvers/explicit_tableaus.jl:27-38 ExplicitTableau",
+    "src/utilities/sparse_coeffs.jl:9-15 SparseCoeffs.coeffs"
+   ],
+   "replaced": "nothing",
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/CliMA__ClimaTimeSteppers.jl.jl",
+   "adapter_sha256": "b36b2f2f790e83f62598a4db5fca37bc49ea402e4c85ef7116a9e03a9feb80e2",
+   "reading": {
+    "butcher": {
+     "A[1][1]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[1][2]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[1][3]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[2][1]": {
+      "float": true,
+      "repr": "1.0",
+      "type": "Float64",
+      "value": "1/1"
+     },
+     "A[2][2]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[2][3]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[3][1]": {
+      "float": true,
+      "repr": "0.25",
+      "type": "Float64",
+      "value": "1/4"
+     },
+     "A[3][2]": {
+      "float": true,
+      "repr": "0.25",
+      "type": "Float64",
+      "value": "1/4"
+     },
+     "A[3][3]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "b[1]": {
+      "float": true,
+      "repr": "0.16666666666666666",
+      "type": "Float64",
+      "value": "6004799503160661/36028797018963968"
+     },
+     "b[2]": {
+      "float": true,
+      "repr": "0.16666666666666666",
+      "type": "Float64",
+      "value": "6004799503160661/36028797018963968"
+     },
+     "b[3]": {
+      "float": true,
+      "repr": "0.6666666666666666",
+      "type": "Float64",
+      "value": "6004799503160661/9007199254740992"
+     },
+     "c[1]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "c[2]": {
+      "float": true,
+      "repr": "1.0",
+      "type": "Float64",
+      "value": "1/1"
+     },
+     "c[3]": {
+      "float": true,
+      "repr": "0.5",
+      "type": "Float64",
+      "value": "1/2"
+     }
+    },
+    "eltypes": [
+     "Float64",
+     "Float64",
+     "Float64"
+    ]
+   },
+   "agreement": {
+    "form": "butcher",
+    "rows": [
+     {
+      "pos": "A[1][1]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 107,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[1][2]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 107,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[1][3]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 107,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[2][1]",
+      "status": "agree",
+      "text": "1",
+      "factors": null,
+      "line": 108,
+      "adjudicated": {
+       "value": "1/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "1.0",
+       "type": "Float64",
+       "value": "1/1"
+      }
+     },
+     {
+      "pos": "A[2][2]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 108,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[2][3]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 108,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[3][1]",
+      "status": "agree",
+      "text": "1/4",
+      "factors": null,
+      "line": 109,
+      "adjudicated": {
+       "value": "1/4",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.25",
+       "type": "Float64",
+       "value": "1/4"
+      }
+     },
+     {
+      "pos": "A[3][2]",
+      "status": "agree",
+      "text": "1/4",
+      "factors": null,
+      "line": 109,
+      "adjudicated": {
+       "value": "1/4",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.25",
+       "type": "Float64",
+       "value": "1/4"
+      }
+     },
+     {
+      "pos": "A[3][3]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 109,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "b[1]",
+      "status": "agree",
+      "text": "1 / 6",
+      "factors": null,
+      "line": 111,
+      "adjudicated": {
+       "value": "1/6",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.16666666666666666",
+       "type": "Float64",
+       "value": "6004799503160661/36028797018963968"
+      }
+     },
+     {
+      "pos": "b[2]",
+      "status": "agree",
+      "text": "1 / 6",
+      "factors": null,
+      "line": 111,
+      "adjudicated": {
+       "value": "1/6",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.16666666666666666",
+       "type": "Float64",
+       "value": "6004799503160661/36028797018963968"
+      }
+     },
+     {
+      "pos": "b[3]",
+      "status": "agree",
+      "text": "2 / 3",
+      "factors": null,
+      "line": 111,
+      "adjudicated": {
+       "value": "2/3",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.6666666666666666",
+       "type": "Float64",
+       "value": "6004799503160661/9007199254740992"
+      }
+     },
+     {
+      "pos": "c[2]",
+      "status": "execution only",
+      "exec": {
+       "float": true,
+       "repr": "1.0",
+       "type": "Float64",
+       "value": "1/1"
+      }
+     },
+     {
+      "pos": "c[3]",
+      "status": "execution only",
+      "exec": {
+       "float": true,
+       "repr": "0.5",
+       "type": "Float64",
+       "value": "1/2"
+      }
+     }
+    ],
+    "counts": {
+     "agree": 12,
+     "execution only": 2
+    }
+   }
   },
   {
    "repository": "CliMA/ClimaTimeSteppers.jl",
@@ -56,10 +590,569 @@
    "inactive": false,
    "round1_row": "schema_refusal",
    "round1_cause": "G1 invented off-schema field",
-   "attempted": false,
-   "executable": null,
-   "bucket": "not attempted: Julia repository outside the brief list",
-   "reason": "the brief orders RootedTrees.jl, ClimaTimeSteppers.jl, XCALibre.jl only"
+   "attempted": true,
+   "executable": true,
+   "method": "constructor",
+   "calls": [
+    "src/solvers/explicit_tableaus.jl:122-132",
+    "src/solvers/explicit_tableaus.jl:27-38 ExplicitTableau",
+    "src/utilities/sparse_coeffs.jl:9-15 SparseCoeffs.coeffs"
+   ],
+   "replaced": "nothing",
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/CliMA__ClimaTimeSteppers.jl.jl",
+   "adapter_sha256": "b36b2f2f790e83f62598a4db5fca37bc49ea402e4c85ef7116a9e03a9feb80e2",
+   "reading": {
+    "butcher": {
+     "A[1][1]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[1][2]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[1][3]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[1][4]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[2][1]": {
+      "float": true,
+      "repr": "0.5",
+      "type": "Float64",
+      "value": "1/2"
+     },
+     "A[2][2]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[2][3]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[2][4]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[3][1]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[3][2]": {
+      "float": true,
+      "repr": "0.5",
+      "type": "Float64",
+      "value": "1/2"
+     },
+     "A[3][3]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[3][4]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[4][1]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[4][2]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "A[4][3]": {
+      "float": true,
+      "repr": "1.0",
+      "type": "Float64",
+      "value": "1/1"
+     },
+     "A[4][4]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "b[1]": {
+      "float": true,
+      "repr": "0.16666666666666666",
+      "type": "Float64",
+      "value": "6004799503160661/36028797018963968"
+     },
+     "b[2]": {
+      "float": true,
+      "repr": "0.3333333333333333",
+      "type": "Float64",
+      "value": "6004799503160661/18014398509481984"
+     },
+     "b[3]": {
+      "float": true,
+      "repr": "0.3333333333333333",
+      "type": "Float64",
+      "value": "6004799503160661/18014398509481984"
+     },
+     "b[4]": {
+      "float": true,
+      "repr": "0.16666666666666666",
+      "type": "Float64",
+      "value": "6004799503160661/36028797018963968"
+     },
+     "c[1]": {
+      "float": true,
+      "repr": "0.0",
+      "type": "Float64",
+      "value": "0/1"
+     },
+     "c[2]": {
+      "float": true,
+      "repr": "0.5",
+      "type": "Float64",
+      "value": "1/2"
+     },
+     "c[3]": {
+      "float": true,
+      "repr": "0.5",
+      "type": "Float64",
+      "value": "1/2"
+     },
+     "c[4]": {
+      "float": true,
+      "repr": "1.0",
+      "type": "Float64",
+      "value": "1/1"
+     }
+    },
+    "eltypes": [
+     "Float64",
+     "Float64",
+     "Float64"
+    ]
+   },
+   "agreement": {
+    "form": "butcher",
+    "rows": [
+     {
+      "pos": "A[1][1]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 125,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[1][2]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 125,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[1][3]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 125,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[1][4]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 125,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[2][1]",
+      "status": "agree",
+      "text": "1/2",
+      "factors": null,
+      "line": 126,
+      "adjudicated": {
+       "value": "1/2",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.5",
+       "type": "Float64",
+       "value": "1/2"
+      }
+     },
+     {
+      "pos": "A[2][2]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 126,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[2][3]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 126,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[2][4]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 126,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[3][1]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 127,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[3][2]",
+      "status": "agree",
+      "text": "1/2",
+      "factors": null,
+      "line": 127,
+      "adjudicated": {
+       "value": "1/2",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.5",
+       "type": "Float64",
+       "value": "1/2"
+      }
+     },
+     {
+      "pos": "A[3][3]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 127,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[3][4]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 127,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[4][1]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 128,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[4][2]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 128,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "A[4][3]",
+      "status": "agree",
+      "text": "1",
+      "factors": null,
+      "line": 128,
+      "adjudicated": {
+       "value": "1/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "1.0",
+       "type": "Float64",
+       "value": "1/1"
+      }
+     },
+     {
+      "pos": "A[4][4]",
+      "status": "agree",
+      "text": "0",
+      "factors": null,
+      "line": 128,
+      "adjudicated": {
+       "value": "0/1",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.0",
+       "type": "Float64",
+       "value": "0/1"
+      }
+     },
+     {
+      "pos": "b[1]",
+      "status": "agree",
+      "text": "1 / 6",
+      "factors": null,
+      "line": 130,
+      "adjudicated": {
+       "value": "1/6",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.16666666666666666",
+       "type": "Float64",
+       "value": "6004799503160661/36028797018963968"
+      }
+     },
+     {
+      "pos": "b[2]",
+      "status": "agree",
+      "text": "1 / 3",
+      "factors": null,
+      "line": 130,
+      "adjudicated": {
+       "value": "1/3",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.3333333333333333",
+       "type": "Float64",
+       "value": "6004799503160661/18014398509481984"
+      }
+     },
+     {
+      "pos": "b[3]",
+      "status": "agree",
+      "text": "1 / 3",
+      "factors": null,
+      "line": 130,
+      "adjudicated": {
+       "value": "1/3",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.3333333333333333",
+       "type": "Float64",
+       "value": "6004799503160661/18014398509481984"
+      }
+     },
+     {
+      "pos": "b[4]",
+      "status": "agree",
+      "text": "1 / 6",
+      "factors": null,
+      "line": 130,
+      "adjudicated": {
+       "value": "1/6",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.16666666666666666",
+       "type": "Float64",
+       "value": "6004799503160661/36028797018963968"
+      }
+     },
+     {
+      "pos": "c[2]",
+      "status": "execution only",
+      "exec": {
+       "float": true,
+       "repr": "0.5",
+       "type": "Float64",
+       "value": "1/2"
+      }
+     },
+     {
+      "pos": "c[3]",
+      "status": "execution only",
+      "exec": {
+       "float": true,
+       "repr": "0.5",
+       "type": "Float64",
+       "value": "1/2"
+      }
+     },
+     {
+      "pos": "c[4]",
+      "status": "execution only",
+      "exec": {
+       "float": true,
+       "repr": "1.0",
+       "type": "Float64",
+       "value": "1/1"
+      }
+     }
+    ],
+    "counts": {
+     "agree": 20,
+     "execution only": 3
+    }
+   }
   },
   {
    "repository": "GeoscienceAustralia/anuga_core",
@@ -125,7 +1218,7 @@
    ],
    "replaced": null,
    "adapter": "benchmark/artifact_harvest/exec_spike/adapters/GeoscienceAustralia__anuga_core.py",
-   "adapter_sha256": "5aee53d9fe6dec74e9ced961358f640a40f22db07bec27938e06b67ec1f6a481",
+   "adapter_sha256": "f14db5ddabb25767ebc82b156e0345eead45852a51de121469602e2bba2e488e",
    "bucket": "compiled extension holds the stage arithmetic",
    "reason": "the stage combination is saxpy_conserved_quantities_gpu(gpu_dom, 0.5, 0.5) (anuga/shallow_water/shallow_water_domain.py:7315), a compiled GPU/OpenMP-target kernel from sw_domain_gpu_ext (imported at anuga/shallow_water/shallow_water_domain.py:7142) acting on the device copy of float64 arrays",
    "build": "anuga build at the commit failed: no C++ compiler on the VM (meson.build:9)",
@@ -156,7 +1249,7 @@
    ],
    "replaced": null,
    "adapter": "benchmark/artifact_harvest/exec_spike/adapters/GeoscienceAustralia__anuga_core.py",
-   "adapter_sha256": "5aee53d9fe6dec74e9ced961358f640a40f22db07bec27938e06b67ec1f6a481",
+   "adapter_sha256": "f14db5ddabb25767ebc82b156e0345eead45852a51de121469602e2bba2e488e",
    "bucket": "compiled extension holds the stage arithmetic",
    "reason": "stage combinations saxpy_conserved_quantities_gpu(gpu_dom, 0.25, 0.75) (anuga/shallow_water/shallow_water_domain.py:7771) and saxpy3_conserved_quantities_gpu(gpu_dom, 2.0, 1.0, 3.0) (anuga/shallow_water/shallow_water_domain.py:7791) are compiled sw_domain_gpu_ext kernels (imported at anuga/shallow_water/shallow_water_domain.py:7651-7652) on float64 device arrays",
    "build": "anuga build at the commit failed: no C++ compiler on the VM (meson.build:9)",
@@ -185,8 +1278,8 @@
    ],
    "replaced": null,
    "adapter": "benchmark/artifact_harvest/exec_spike/adapters/GeoscienceAustralia__anuga_core.py",
-   "adapter_sha256": "5aee53d9fe6dec74e9ced961358f640a40f22db07bec27938e06b67ec1f6a481",
-   "bucket": "not code",
+   "adapter_sha256": "f14db5ddabb25767ebc82b156e0345eead45852a51de121469602e2bba2e488e",
+   "bucket": "not code: docstring prose",
    "reason": "docstring of evolve_one_rk3_step (anuga/shallow_water/shallow_water_domain.py:7903-7905), prose formulas, not a doctest",
    "build": "anuga build at the commit failed: no C++ compiler on the VM (meson.build:9)",
    "import_attempt": "import failed: ModuleNotFoundError: anuga/_version.py is missing, so this copy of the anuga source tree has not been built."
@@ -217,7 +1310,7 @@
    ],
    "replaced": null,
    "adapter": "benchmark/artifact_harvest/exec_spike/adapters/GeoscienceAustralia__anuga_core.py",
-   "adapter_sha256": "5aee53d9fe6dec74e9ced961358f640a40f22db07bec27938e06b67ec1f6a481",
+   "adapter_sha256": "f14db5ddabb25767ebc82b156e0345eead45852a51de121469602e2bba2e488e",
    "bucket": "compiled extension holds the stage arithmetic",
    "reason": "stage combinations self.saxpy_conserved_quantities(0.25, 0.75) (anuga/shallow_water/shallow_water_domain.py:7993) and (2.0, 1.0, 3.0) (anuga/shallow_water/shallow_water_domain.py:8030) run saxpy_conserved_quantities (anuga/shallow_water/shallow_water_domain.py:8054): compiled sw_domain_openmp_ext (8060) or GPU kernels (8063-8067), else quantity_openmp_ext.saxpy_centroid_values (anuga/abstract_2d_finite_volumes/quantity.py:2549-2552, 2566); the Euler update update_conserved_quantities (anuga/shallow_water/shallow_water_domain.py:6204) is compiled too (6222-6224) and raises in any other mode (6226)",
    "build": "anuga build at the commit failed: no C++ compiler on the VM (meson.build:9)",
@@ -246,8 +1339,8 @@
    ],
    "replaced": null,
    "adapter": "benchmark/artifact_harvest/exec_spike/adapters/GeoscienceAustralia__anuga_core.py",
-   "adapter_sha256": "5aee53d9fe6dec74e9ced961358f640a40f22db07bec27938e06b67ec1f6a481",
-   "bucket": "not code",
+   "adapter_sha256": "f14db5ddabb25767ebc82b156e0345eead45852a51de121469602e2bba2e488e",
+   "bucket": "not code: commented out",
    "reason": "commented-out call # self.saxpy_conserved_quantities(2.0/3.0, 1.0/3.0) (anuga/shallow_water/shallow_water_domain.py:8026); evaluating it needs an edit",
    "build": "anuga build at the commit failed: no C++ compiler on the VM (meson.build:9)",
    "import_attempt": "import failed: ModuleNotFoundError: anuga/_version.py is missing, so this copy of the anuga source tree has not been built."
@@ -275,7 +1368,7 @@
    ],
    "replaced": null,
    "adapter": "benchmark/artifact_harvest/exec_spike/adapters/GeoscienceAustralia__anuga_core.py",
-   "adapter_sha256": "5aee53d9fe6dec74e9ced961358f640a40f22db07bec27938e06b67ec1f6a481",
+   "adapter_sha256": "f14db5ddabb25767ebc82b156e0345eead45852a51de121469602e2bba2e488e",
    "bucket": "compiled extension holds the stage arithmetic",
    "reason": "test script: the GPU stream calls compiled sw_domain_gpu_ext functions directly, ending with saxpy_conserved_quantities_gpu(gpu_dom, 0.5, 0.5) (cdac_script/test_DE_gpu.py:428); the class is skipped without the GPU extension (cdac_script/test_DE_gpu.py:19)",
    "build": "anuga build at the commit failed: no C++ compiler on the VM (meson.build:9)",
@@ -304,7 +1397,7 @@
    ],
    "replaced": null,
    "adapter": "benchmark/artifact_harvest/exec_spike/adapters/GeoscienceAustralia__anuga_core.py",
-   "adapter_sha256": "5aee53d9fe6dec74e9ced961358f640a40f22db07bec27938e06b67ec1f6a481",
+   "adapter_sha256": "f14db5ddabb25767ebc82b156e0345eead45852a51de121469602e2bba2e488e",
    "bucket": "compiled extension holds the stage arithmetic",
    "reason": "test script: the OpenMP stream calls compiled sw_domain_openmp_ext functions directly (omp_update_conserved, omp_saxpy_conserved(domain1, 0.5, 0.5, 1.0) at cdac_script/test_DE_gpu.py:427; imports 205, 218-220); class skipped without the GPU extension (cdac_script/test_DE_gpu.py:19)",
    "build": "anuga build at the commit failed: no C++ compiler on the VM (meson.build:9)",
@@ -333,7 +1426,7 @@
    ],
    "replaced": null,
    "adapter": "benchmark/artifact_harvest/exec_spike/adapters/GeoscienceAustralia__anuga_core.py",
-   "adapter_sha256": "5aee53d9fe6dec74e9ced961358f640a40f22db07bec27938e06b67ec1f6a481",
+   "adapter_sha256": "f14db5ddabb25767ebc82b156e0345eead45852a51de121469602e2bba2e488e",
    "bucket": "compiled extension holds the stage arithmetic",
    "reason": "test script: GPU stream of compiled sw_domain_gpu_ext calls (saxpy_conserved_quantities_gpu at cdac_script/test_DE_gpu.py:748; imports 596-599)",
    "build": "anuga build at the commit failed: no C++ compiler on the VM (meson.build:9)",
@@ -362,7 +1455,7 @@
    ],
    "replaced": null,
    "adapter": "benchmark/artifact_harvest/exec_spike/adapters/GeoscienceAustralia__anuga_core.py",
-   "adapter_sha256": "5aee53d9fe6dec74e9ced961358f640a40f22db07bec27938e06b67ec1f6a481",
+   "adapter_sha256": "f14db5ddabb25767ebc82b156e0345eead45852a51de121469602e2bba2e488e",
    "bucket": "compiled extension holds the stage arithmetic",
    "reason": "test script: OpenMP stream of compiled sw_domain_openmp_ext calls (omp_saxpy_conserved at cdac_script/test_DE_gpu.py:747; imports 590-594)",
    "build": "anuga build at the commit failed: no C++ compiler on the VM (meson.build:9)",
@@ -5861,10 +6954,17 @@
    "inactive": true,
    "round1_row": "schema_refusal",
    "round1_cause": "G1 schema other",
-   "attempted": false,
-   "executable": null,
-   "bucket": "not attempted: Julia repository outside the brief list",
-   "reason": "the brief orders RootedTrees.jl, ClimaTimeSteppers.jl, XCALibre.jl only"
+   "attempted": true,
+   "executable": false,
+   "method": null,
+   "calls": [
+    "src/Solvers/Solvers_4_Godunov.jl:44-47"
+   ],
+   "replaced": null,
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/mberto79__XCALibre.jl.jl",
+   "adapter_sha256": "a409eb6a07faf8172518c2d2c89143162bd9095c01cb09c399fe59bc87aff9c5",
+   "bucket": "not code: docstring prose",
+   "reason": "src/Solvers/Solvers_4_Godunov.jl:44-47 is prose inside the struct RK2 docstring (lines 43-48); not a doctest, nothing runs it"
   },
   {
    "repository": "mberto79/XCALibre.jl",
@@ -5881,10 +6981,17 @@
    "inactive": true,
    "round1_row": "schema_refusal",
    "round1_cause": "G1 schema other",
-   "attempted": false,
-   "executable": null,
-   "bucket": "not attempted: Julia repository outside the brief list",
-   "reason": "the brief orders RootedTrees.jl, ClimaTimeSteppers.jl, XCALibre.jl only"
+   "attempted": true,
+   "executable": false,
+   "method": null,
+   "calls": [
+    "src/Solvers/Solvers_4_Godunov.jl:54"
+   ],
+   "replaced": null,
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/mberto79__XCALibre.jl.jl",
+   "adapter_sha256": "a409eb6a07faf8172518c2d2c89143162bd9095c01cb09c399fe59bc87aff9c5",
+   "bucket": "not code: docstring prose",
+   "reason": "src/Solvers/Solvers_4_Godunov.jl:54 is prose inside the struct RKJST docstring (lines 50-57); not a doctest, nothing runs it"
   },
   {
    "repository": "mberto79/XCALibre.jl",
@@ -5901,10 +7008,17 @@
    "inactive": true,
    "round1_row": "schema_refusal",
    "round1_cause": "G1 schema other",
-   "attempted": false,
-   "executable": null,
-   "bucket": "not attempted: Julia repository outside the brief list",
-   "reason": "the brief orders RootedTrees.jl, ClimaTimeSteppers.jl, XCALibre.jl only"
+   "attempted": true,
+   "executable": false,
+   "method": null,
+   "calls": [
+    "src/Solvers/Solvers_4_Godunov.jl:54"
+   ],
+   "replaced": null,
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/mberto79__XCALibre.jl.jl",
+   "adapter_sha256": "a409eb6a07faf8172518c2d2c89143162bd9095c01cb09c399fe59bc87aff9c5",
+   "bucket": "not code: docstring prose",
+   "reason": "src/Solvers/Solvers_4_Godunov.jl:54 is prose inside the struct RKJST docstring (lines 50-57); not a doctest, nothing runs it"
   },
   {
    "repository": "mberto79/XCALibre.jl",
@@ -5921,10 +7035,17 @@
    "inactive": true,
    "round1_row": "schema_refusal",
    "round1_cause": "G1 schema other",
-   "attempted": false,
-   "executable": null,
-   "bucket": "not attempted: Julia repository outside the brief list",
-   "reason": "the brief orders RootedTrees.jl, ClimaTimeSteppers.jl, XCALibre.jl only"
+   "attempted": true,
+   "executable": false,
+   "method": null,
+   "calls": [
+    "src/Solvers/Solvers_4_Godunov.jl:55"
+   ],
+   "replaced": null,
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/mberto79__XCALibre.jl.jl",
+   "adapter_sha256": "a409eb6a07faf8172518c2d2c89143162bd9095c01cb09c399fe59bc87aff9c5",
+   "bucket": "not code: docstring prose",
+   "reason": "src/Solvers/Solvers_4_Godunov.jl:55 is prose inside the struct RKJST docstring (lines 50-57); not a doctest, nothing runs it"
   },
   {
    "repository": "mberto79/XCALibre.jl",
@@ -5941,10 +7062,127 @@
    "inactive": false,
    "round1_row": "incomplete",
    "round1_cause": "G8 incomplete",
-   "attempted": false,
-   "executable": null,
-   "bucket": "not attempted: Julia repository outside the brief list",
-   "reason": "the brief orders RootedTrees.jl, ClimaTimeSteppers.jl, XCALibre.jl only"
+   "attempted": true,
+   "executable": true,
+   "method": "function call",
+   "calls": [
+    "src/Solvers/Solvers_4_Godunov.jl:63 _rk_alpha(::RKJST{3})",
+    "src/Solvers/Solvers_4_Godunov.jl:59-62 RKJST, RK3/RK4/RK5"
+   ],
+   "replaced": "nothing",
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/mberto79__XCALibre.jl.jl",
+   "adapter_sha256": "a409eb6a07faf8172518c2d2c89143162bd9095c01cb09c399fe59bc87aff9c5",
+   "reading": {
+    "shu_osher": {
+     "beta[1][0]": {
+      "float": true,
+      "repr": "0.1481",
+      "type": "Float64",
+      "value": "1333966209627141/9007199254740992"
+     },
+     "beta[2][1]": {
+      "float": true,
+      "repr": "0.4",
+      "type": "Float64",
+      "value": "3602879701896397/9007199254740992"
+     },
+     "beta[3][2]": {
+      "float": true,
+      "repr": "1.0",
+      "type": "Float64",
+      "value": "1/1"
+     }
+    },
+    "tuple": [
+     {
+      "float": true,
+      "repr": "0.1481",
+      "type": "Float64",
+      "value": "1333966209627141/9007199254740992"
+     },
+     {
+      "float": true,
+      "repr": "0.4",
+      "type": "Float64",
+      "value": "3602879701896397/9007199254740992"
+     },
+     {
+      "float": true,
+      "repr": "1.0",
+      "type": "Float64",
+      "value": "1/1"
+     }
+    ]
+   },
+   "positions_from": "record layout (tuple element k -> beta[k][k-1]); values from execution",
+   "agreement": {
+    "form": "shu_osher",
+    "rows": [
+     {
+      "pos": "beta[1][0]",
+      "status": "agree",
+      "text": "0.1481",
+      "factors": [
+       "0.1481"
+      ],
+      "line": 63,
+      "adjudicated": {
+       "value": "1333966209627141/9007199254740992",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.1481",
+       "type": "Float64",
+       "value": "1333966209627141/9007199254740992"
+      }
+     },
+     {
+      "pos": "beta[2][1]",
+      "status": "agree",
+      "text": "0.4",
+      "factors": [
+       "0.4"
+      ],
+      "line": 63,
+      "adjudicated": {
+       "value": "3602879701896397/9007199254740992",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.4",
+       "type": "Float64",
+       "value": "3602879701896397/9007199254740992"
+      }
+     },
+     {
+      "pos": "beta[3][2]",
+      "status": "agree",
+      "text": "1.0",
+      "factors": [
+       "1.0"
+      ],
+      "line": 63,
+      "adjudicated": {
+       "value": "1/1",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "float": true,
+       "repr": "1.0",
+       "type": "Float64",
+       "value": "1/1"
+      }
+     }
+    ],
+    "counts": {
+     "agree": 3
+    }
+   }
   },
   {
    "repository": "mberto79/XCALibre.jl",
@@ -5961,10 +7199,159 @@
    "inactive": false,
    "round1_row": "incomplete",
    "round1_cause": "G8 incomplete",
-   "attempted": false,
-   "executable": null,
-   "bucket": "not attempted: Julia repository outside the brief list",
-   "reason": "the brief orders RootedTrees.jl, ClimaTimeSteppers.jl, XCALibre.jl only"
+   "attempted": true,
+   "executable": true,
+   "method": "function call",
+   "calls": [
+    "src/Solvers/Solvers_4_Godunov.jl:64 _rk_alpha(::RKJST{4})",
+    "src/Solvers/Solvers_4_Godunov.jl:59-62 RKJST, RK3/RK4/RK5"
+   ],
+   "replaced": "nothing",
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/mberto79__XCALibre.jl.jl",
+   "adapter_sha256": "a409eb6a07faf8172518c2d2c89143162bd9095c01cb09c399fe59bc87aff9c5",
+   "reading": {
+    "shu_osher": {
+     "beta[1][0]": {
+      "float": true,
+      "repr": "0.25",
+      "type": "Float64",
+      "value": "1/4"
+     },
+     "beta[2][1]": {
+      "float": true,
+      "repr": "0.3333333333333333",
+      "type": "Float64",
+      "value": "6004799503160661/18014398509481984"
+     },
+     "beta[3][2]": {
+      "float": true,
+      "repr": "0.5",
+      "type": "Float64",
+      "value": "1/2"
+     },
+     "beta[4][3]": {
+      "float": true,
+      "repr": "1.0",
+      "type": "Float64",
+      "value": "1/1"
+     }
+    },
+    "tuple": [
+     {
+      "float": true,
+      "repr": "0.25",
+      "type": "Float64",
+      "value": "1/4"
+     },
+     {
+      "float": true,
+      "repr": "0.3333333333333333",
+      "type": "Float64",
+      "value": "6004799503160661/18014398509481984"
+     },
+     {
+      "float": true,
+      "repr": "0.5",
+      "type": "Float64",
+      "value": "1/2"
+     },
+     {
+      "float": true,
+      "repr": "1.0",
+      "type": "Float64",
+      "value": "1/1"
+     }
+    ]
+   },
+   "positions_from": "record layout (tuple element k -> beta[k][k-1]); values from execution",
+   "agreement": {
+    "form": "shu_osher",
+    "rows": [
+     {
+      "pos": "beta[1][0]",
+      "status": "agree",
+      "text": "1/4",
+      "factors": [
+       "1/4"
+      ],
+      "line": 64,
+      "adjudicated": {
+       "value": "1/4",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.25",
+       "type": "Float64",
+       "value": "1/4"
+      }
+     },
+     {
+      "pos": "beta[2][1]",
+      "status": "agree",
+      "text": "1/3",
+      "factors": [
+       "1/3"
+      ],
+      "line": 64,
+      "adjudicated": {
+       "value": "1/3",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.3333333333333333",
+       "type": "Float64",
+       "value": "6004799503160661/18014398509481984"
+      }
+     },
+     {
+      "pos": "beta[3][2]",
+      "status": "agree",
+      "text": "1/2",
+      "factors": [
+       "1/2"
+      ],
+      "line": 64,
+      "adjudicated": {
+       "value": "1/2",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.5",
+       "type": "Float64",
+       "value": "1/2"
+      }
+     },
+     {
+      "pos": "beta[4][3]",
+      "status": "agree",
+      "text": "1.0",
+      "factors": [
+       "1.0"
+      ],
+      "line": 64,
+      "adjudicated": {
+       "value": "1/1",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "float": true,
+       "repr": "1.0",
+       "type": "Float64",
+       "value": "1/1"
+      }
+     }
+    ],
+    "counts": {
+     "agree": 4
+    }
+   }
   },
   {
    "repository": "mberto79/XCALibre.jl",
@@ -5981,10 +7368,191 @@
    "inactive": false,
    "round1_row": "incomplete",
    "round1_cause": "G8 incomplete",
-   "attempted": false,
-   "executable": null,
-   "bucket": "not attempted: Julia repository outside the brief list",
-   "reason": "the brief orders RootedTrees.jl, ClimaTimeSteppers.jl, XCALibre.jl only"
+   "attempted": true,
+   "executable": true,
+   "method": "function call",
+   "calls": [
+    "src/Solvers/Solvers_4_Godunov.jl:65 _rk_alpha(::RKJST{5})",
+    "src/Solvers/Solvers_4_Godunov.jl:59-62 RKJST, RK3/RK4/RK5"
+   ],
+   "replaced": "nothing",
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/mberto79__XCALibre.jl.jl",
+   "adapter_sha256": "a409eb6a07faf8172518c2d2c89143162bd9095c01cb09c399fe59bc87aff9c5",
+   "reading": {
+    "shu_osher": {
+     "beta[1][0]": {
+      "float": true,
+      "repr": "0.25",
+      "type": "Float64",
+      "value": "1/4"
+     },
+     "beta[2][1]": {
+      "float": true,
+      "repr": "0.16666666666666666",
+      "type": "Float64",
+      "value": "6004799503160661/36028797018963968"
+     },
+     "beta[3][2]": {
+      "float": true,
+      "repr": "0.375",
+      "type": "Float64",
+      "value": "3/8"
+     },
+     "beta[4][3]": {
+      "float": true,
+      "repr": "0.5",
+      "type": "Float64",
+      "value": "1/2"
+     },
+     "beta[5][4]": {
+      "float": true,
+      "repr": "1.0",
+      "type": "Float64",
+      "value": "1/1"
+     }
+    },
+    "tuple": [
+     {
+      "float": true,
+      "repr": "0.25",
+      "type": "Float64",
+      "value": "1/4"
+     },
+     {
+      "float": true,
+      "repr": "0.16666666666666666",
+      "type": "Float64",
+      "value": "6004799503160661/36028797018963968"
+     },
+     {
+      "float": true,
+      "repr": "0.375",
+      "type": "Float64",
+      "value": "3/8"
+     },
+     {
+      "float": true,
+      "repr": "0.5",
+      "type": "Float64",
+      "value": "1/2"
+     },
+     {
+      "float": true,
+      "repr": "1.0",
+      "type": "Float64",
+      "value": "1/1"
+     }
+    ]
+   },
+   "positions_from": "record layout (tuple element k -> beta[k][k-1]); values from execution",
+   "agreement": {
+    "form": "shu_osher",
+    "rows": [
+     {
+      "pos": "beta[1][0]",
+      "status": "agree",
+      "text": "1/4",
+      "factors": [
+       "1/4"
+      ],
+      "line": 65,
+      "adjudicated": {
+       "value": "1/4",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.25",
+       "type": "Float64",
+       "value": "1/4"
+      }
+     },
+     {
+      "pos": "beta[2][1]",
+      "status": "agree",
+      "text": "1/6",
+      "factors": [
+       "1/6"
+      ],
+      "line": 65,
+      "adjudicated": {
+       "value": "1/6",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.16666666666666666",
+       "type": "Float64",
+       "value": "6004799503160661/36028797018963968"
+      }
+     },
+     {
+      "pos": "beta[3][2]",
+      "status": "agree",
+      "text": "3/8",
+      "factors": [
+       "3/8"
+      ],
+      "line": 65,
+      "adjudicated": {
+       "value": "3/8",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.375",
+       "type": "Float64",
+       "value": "3/8"
+      }
+     },
+     {
+      "pos": "beta[4][3]",
+      "status": "agree",
+      "text": "1/2",
+      "factors": [
+       "1/2"
+      ],
+      "line": 65,
+      "adjudicated": {
+       "value": "1/2",
+       "exact": true,
+       "float": false
+      },
+      "exec": {
+       "float": true,
+       "repr": "0.5",
+       "type": "Float64",
+       "value": "1/2"
+      }
+     },
+     {
+      "pos": "beta[5][4]",
+      "status": "agree",
+      "text": "1.0",
+      "factors": [
+       "1.0"
+      ],
+      "line": 65,
+      "adjudicated": {
+       "value": "1/1",
+       "exact": false,
+       "float": true
+      },
+      "exec": {
+       "float": true,
+       "repr": "1.0",
+       "type": "Float64",
+       "value": "1/1"
+      }
+     }
+    ],
+    "counts": {
+     "agree": 5
+    }
+   }
   },
   {
    "repository": "mberto79/XCALibre.jl",
@@ -6001,10 +7569,19 @@
    "inactive": false,
    "round1_row": "schema_refusal",
    "round1_cause": "G1 schema other",
-   "attempted": false,
-   "executable": null,
-   "bucket": "not attempted: Julia repository outside the brief list",
-   "reason": "the brief orders RootedTrees.jl, ClimaTimeSteppers.jl, XCALibre.jl only"
+   "attempted": true,
+   "executable": false,
+   "method": null,
+   "calls": [
+    "src/Solvers/Solvers_4_Godunov.jl:1488-1526 step!(::RK2)",
+    "src/Solvers/Solvers_4_Godunov.jl:843-859 _forward_euler!",
+    "src/Solvers/Solvers_4_Godunov.jl:890-902 _rk2_average!"
+   ],
+   "replaced": null,
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/mberto79__XCALibre.jl.jl",
+   "adapter_sha256": "a409eb6a07faf8172518c2d2c89143162bd9095c01cb09c399fe59bc87aff9c5",
+   "bucket": "float-typed buffers / kernels",
+   "reason": "arithmetic in KernelAbstractions kernels _forward_euler! (src/Solvers/Solvers_4_Godunov.jl:843-859) and _rk2_average! (src/Solvers/Solvers_4_Godunov.jl:890-902) writing in place into the model's float field arrays (TF = _get_float(mesh), src/Solvers/Solvers_4_Godunov.jl:1501); clamps max(rho, TF(1e-10)) at src/Solvers/Solvers_4_Godunov.jl:857 and src/Solvers/Solvers_4_Godunov.jl:896 need numbers; only the kernels (not the RHS) could be swapped"
   },
   {
    "repository": "mberto79/XCALibre.jl",
@@ -6021,10 +7598,17 @@
    "inactive": true,
    "round1_row": "schema_refusal",
    "round1_cause": "G1 schema other",
-   "attempted": false,
-   "executable": null,
-   "bucket": "not attempted: Julia repository outside the brief list",
-   "reason": "the brief orders RootedTrees.jl, ClimaTimeSteppers.jl, XCALibre.jl only"
+   "attempted": true,
+   "executable": false,
+   "method": null,
+   "calls": [
+    "src/Solvers/Solvers_4_Godunov.jl:1485"
+   ],
+   "replaced": null,
+   "adapter": "benchmark/artifact_harvest/exec_spike/adapters/mberto79__XCALibre.jl.jl",
+   "adapter_sha256": "a409eb6a07faf8172518c2d2c89143162bd9095c01cb09c399fe59bc87aff9c5",
+   "bucket": "not code: docstring prose",
+   "reason": "src/Solvers/Solvers_4_Godunov.jl:1485 is prose inside the step!(::RK2) docstring (lines 1484-1487); not a doctest, nothing runs it"
   },
   {
    "repository": "trixi-framework/Trixi.jl",

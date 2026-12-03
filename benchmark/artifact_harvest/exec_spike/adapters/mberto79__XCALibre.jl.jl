@@ -4,7 +4,7 @@
 # Source: git archive at the commit, developed into a fresh environment (dependencies resolved by Pkg at install time).
 #
 # Executable (method: function call): T0007.5-7. The adapter calls the repository's own method
-# `_rk_alpha(::RKJST{N})` (lines 63-65; RKJST at 59, RK3/RK4/RK5 aliases at 60-62) on an instance RKJST{N}() and
+# `_rk_alpha(::RKJST{N})` (module XCALibre.Solvers, src/Solvers/Solvers.jl:1, included at 49; lines 63-65; RKJST at 59, RK3/RK4/RK5 aliases at 60-62) on an instance RKJST{N}() and
 # reads the returned tuple exactly. Only the VALUES come from execution: the position of tuple element k in the
 # Shu-Osher layout (beta[k][k-1]) is the record's own mapping (step!(::RKJST{N}) at 1455-1482 applies alpha_k through
 # kernel _rk_stage! at 874-888); the step itself is not executed (see T0010.1). Nothing is replaced.
@@ -40,7 +40,7 @@ function extract(src)
     mod = Module(:adapter_xcal)
     Core.eval(mod, :(using XCALibre))
     for (aid, n, line) in CALLS
-        alphas = Core.eval(mod, :(XCALibre._rk_alpha(XCALibre.RKJST{$n}())))
+        alphas = Core.eval(mod, :(XCALibre.Solvers._rk_alpha(XCALibre.Solvers.RKJST{$n}())))
         so = Dict{String,Any}()
         for (k, a) in enumerate(alphas)
             so["beta[$k][$(k - 1)]"] = StmtEval.exact_entry(a)
