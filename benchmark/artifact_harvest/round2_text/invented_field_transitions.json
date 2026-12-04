@@ -1,0 +1,236 @@
+{
+ "header": "EXPLORATORY, mechanical, not a pinned measurement",
+ "pairs": 74,
+ "round1_cause": "G1 invented off-schema field",
+ "n": 24,
+ "round1_rows_with_cause_not_in_pairs": [],
+ "rows": [
+  {
+   "chunk": "CliMA__ClimaTimeSteppers.jl__c1of1",
+   "round1_artifact_id": "T0007.1",
+   "v2_artifact_id": "T0007.1",
+   "round1_cause": "G1 invented off-schema field",
+   "v2_row": "typed",
+   "v2_cause": null,
+   "typed": true
+  },
+  {
+   "chunk": "CliMA__ClimaTimeSteppers.jl__c1of1",
+   "round1_artifact_id": "T0007.2",
+   "v2_artifact_id": "T0007.2",
+   "round1_cause": "G1 invented off-schema field",
+   "v2_row": "typed",
+   "v2_cause": null,
+   "typed": true
+  },
+  {
+   "chunk": "CliMA__ClimaTimeSteppers.jl__c1of1",
+   "round1_artifact_id": "T0007.3",
+   "v2_artifact_id": "T0007.3",
+   "round1_cause": "G1 invented off-schema field",
+   "v2_row": "typed",
+   "v2_cause": null,
+   "typed": true
+  },
+  {
+   "chunk": "GeoscienceAustralia__anuga_core__c2of2",
+   "round1_artifact_id": "T0054.1",
+   "v2_artifact_id": "T0054.1",
+   "round1_cause": "G1 invented off-schema field",
+   "v2_row": "v2_field_refusal",
+   "v2_cause": "divisor_refused",
+   "typed": false
+  },
+  {
+   "chunk": "GeoscienceAustralia__anuga_core__c2of2",
+   "round1_artifact_id": "T0056.1",
+   "v2_artifact_id": "T0056.1",
+   "round1_cause": "G1 invented off-schema field",
+   "v2_row": "v2_field_refusal",
+   "v2_cause": "divisor_refused",
+   "typed": false
+  },
+  {
+   "chunk": "GeoscienceAustralia__anuga_core__c2of2",
+   "round1_artifact_id": "T0090.2",
+   "v2_artifact_id": "T0090.1",
+   "round1_cause": "G1 invented off-schema field",
+   "v2_row": "v2_field_refusal",
+   "v2_cause": "divisor_refused",
+   "typed": false
+  },
+  {
+   "chunk": "GeoscienceAustralia__anuga_core__c2of2",
+   "round1_artifact_id": "T0093.2",
+   "v2_artifact_id": "T0093.1",
+   "round1_cause": "G1 invented off-schema field",
+   "v2_row": "v2_field_refusal",
+   "v2_cause": "divisor_refused",
+   "typed": false
+  },
+  {
+   "chunk": "conservation-laws__ryujin__c1of1",
+   "round1_artifact_id": "T0023.1",
+   "v2_artifact_id": "T0023.1",
+   "round1_cause": "G1 invented off-schema field",
+   "v2_row": "v2_field_refusal",
+   "v2_cause": "implicit_unit_refused",
+   "typed": false
+  },
+  {
+   "chunk": "conservation-laws__ryujin__c1of1",
+   "round1_artifact_id": "T0024.1",
+   "v2_artifact_id": "T0024.1",
+   "round1_cause": "G1 invented off-schema field",
+   "v2_row": "v2_field_refusal",
+   "v2_cause": "implicit_unit_refused",
+   "typed": false
+  },
+  {
+   "chunk": "idaholab__moose__c1of1",
+   "round1_artifact_id": "T0003.1",
+   "v2_artifact_id": "T0003.2",
+   "round1_cause": "G1 invented off-schema field",
+   "v2_row": "maximal_literal_refusal",
+   "v2_cause": "G10 other",
+   "typed": false
+  },
+  {
+   "chunk": "idaholab__moose__c1of1",
+   "round1_artifact_id": "T0003.2",
+   "v2_artifact_id": "T0003.1",
+   "round1_cause": "G1 invented off-schema field",
+   "v2_row": "typed",
+   "v2_cause": null,
+   "typed": true
+  },
+  {
+   "chunk": "idaholab__moose__c1of1",
+   "round1_artifact_id": "T0007.1",
+   "v2_artifact_id": "T0007.2",
+   "round1_cause": "G1 invented off-schema field",
+   "v2_row": "maximal_literal_refusal",
+   "v2_cause": "G10 other",
+   "typed": false
+  },
+  {
+   "chunk": "idaholab__moose__c1of1",
+   "round1_artifact_id": "T0007.2",
+   "v2_artifact_id": "T0007.1",
+   "round1_cause": "G1 invented off-schema field",
+   "v2_row": "typed",
+   "v2_cause": null,
+   "typed": true
+  },
+  {
+   "chunk": "idaholab__moose__c1of1",
+   "round1_artifact_id": "T0014.1",
+   "v2_artifact_id": "T0014.2",
+   "round1_cause": "G1 invented off-schema field",
+   "v2_row": "maximal_literal_refusal",
+   "v2_cause": "G10 other",
+   "typed": false
+  },
+  {
+   "chunk": "idaholab__moose__c1of1",
+   "round1_artifact_id": "T0014.2",
+   "v2_artifact_id": "T0014.1",
+   "round1_cause": "G1 invented off-schema field",
+   "v2_row": "typed",
+   "v2_cause": null,
+   "typed": true
+  },
+  {
+   "chunk": "idaholab__moose__c1of1",
+   "round1_artifact_id": "T0017.1",
+   "v2_artifact_id": "T0017.1",
+   "round1_cause": "G1 invented off-schema field",
+   "v2_row": "schema_refusal",
+   "v2_cause": "G1 schema other",
+   "typed": false
+  },
+  {
+   "chunk": "idaholab__moose__c1of1",
+   "round1_artifact_id": "T0017.2",
+   "v2_artifact_id": "T0017.2",
+   "round1_cause": "G1 invented off-schema field",
+   "v2_row": "schema_refusal",
+   "v2_cause": "G1 schema other",
+   "typed": false
+  },
+  {
+   "chunk": "idaholab__moose__c1of1",
+   "round1_artifact_id": "T0017.3",
+   "v2_artifact_id": "T0017.3",
+   "round1_cause": "G1 invented off-schema field",
+   "v2_row": "schema_refusal",
+   "v2_cause": "G1 schema other",
+   "typed": false
+  },
+  {
+   "chunk": "idaholab__moose__c1of1",
+   "round1_artifact_id": "T0030.1",
+   "v2_artifact_id": "T0030.1",
+   "round1_cause": "G1 invented off-schema field",
+   "v2_row": "schema_refusal",
+   "v2_cause": "G1 schema other",
+   "typed": false
+  },
+  {
+   "chunk": "idaholab__moose__c1of1",
+   "round1_artifact_id": "T0030.2",
+   "v2_artifact_id": "T0030.2",
+   "round1_cause": "G1 invented off-schema field",
+   "v2_row": "schema_refusal",
+   "v2_cause": "G1 schema other",
+   "typed": false
+  },
+  {
+   "chunk": "idaholab__moose__c1of1",
+   "round1_artifact_id": "T0030.3",
+   "v2_artifact_id": "T0030.3",
+   "round1_cause": "G1 invented off-schema field",
+   "v2_row": "schema_refusal",
+   "v2_cause": "G1 schema other",
+   "typed": false
+  },
+  {
+   "chunk": "jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1",
+   "round1_artifact_id": "T0002.1",
+   "v2_artifact_id": "T0002.1",
+   "round1_cause": "G1 invented off-schema field",
+   "v2_row": "schema_refusal",
+   "v2_cause": "G1 schema other",
+   "typed": false
+  },
+  {
+   "chunk": "jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1",
+   "round1_artifact_id": "T0002.2",
+   "v2_artifact_id": "T0002.2",
+   "round1_cause": "G1 invented off-schema field",
+   "v2_row": "v2_field_refusal",
+   "v2_cause": "implicit_unit_refused",
+   "typed": false
+  },
+  {
+   "chunk": "jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1",
+   "round1_artifact_id": "T0007.1",
+   "v2_artifact_id": "T0007.1",
+   "round1_cause": "G1 invented off-schema field",
+   "v2_row": "v2_field_refusal",
+   "v2_cause": "implicit_unit_refused",
+   "typed": false
+  }
+ ],
+ "summary_by_v2_cause": {
+  "G1 schema other": 7,
+  "typed": 6,
+  "divisor_refused": 4,
+  "implicit_unit_refused": 4,
+  "G10 other": 3
+ },
+ "typed_by_chunk": {
+  "CliMA__ClimaTimeSteppers.jl__c1of1": 3,
+  "idaholab__moose__c1of1": 3
+ }
+}

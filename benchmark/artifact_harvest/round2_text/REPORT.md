@@ -197,3 +197,8 @@ that comparison: the readj chunks differ (round 1: ClimaTimeSteppers, code_satur
 round 2: anuga c2, ryujin, pyGIMLi, Fortran-Astrodynamics-Toolkit, 1657 entries in (i)), and 1468 of round 2's 1974
 entry positions in (i) come from the one Fortran-Astrodynamics-Toolkit chunk (1369 of 1468 P vs Q agreeing there; all
 99 Q missing and 99 of the 107 readj missing are there).
+
+## Agreement per chunk (exploratory)
+
+round2_text/agreement_perchunk.md/.json (agreement_perchunk.py, EXPLORATORY): readj and P vs Q per chunk, (i) and (ii); without the Fortran-Astrodynamics-Toolkit chunk readj 8/189 = 0.042 and P vs Q 503/506 = 0.994 (both figures); round 1 readj per chunk (different draw) 19/38 ClimaTimeSteppers, 0/26 code_saturne, 0/0 in the other two.
+round2_text/invented_field_transitions.md/.json: the 24 round-1 G1 invented off-schema field rows under the v2 loader: typed 6 (ClimaTimeSteppers 3, moose 3), G1 schema other 7, divisor_refused 4, implicit_unit_refused 4, G10 other 3.

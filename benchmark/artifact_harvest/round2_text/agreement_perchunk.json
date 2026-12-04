@@ -1,0 +1,1293 @@
+{
+ "header": "EXPLORATORY, mechanical, not a pinned measurement",
+ "fat_chunk": "jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1",
+ "readj_chunks": [
+  "GeoscienceAustralia__anuga_core__c2of2",
+  "conservation-laws__ryujin__c1of1",
+  "gimli-org__pyGIMLi__c1of1",
+  "jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1"
+ ],
+ "per_chunk": {
+  "CliMA__ClimaTimeSteppers.jl__c1of1": {
+   "i": {
+    "pq": {
+     "counts": {
+      "positions": 38,
+      "pq_agree": 38,
+      "pq_both_missing": 0,
+      "P_missing": 0,
+      "P_mismatch": 0,
+      "P_extra": 0,
+      "Q_missing": 0,
+      "Q_mismatch": 0,
+      "Q_extra": 0
+     },
+     "pq_raw_agreement": {
+      "num": 38,
+      "den": 38,
+      "rate": 1.0
+     },
+     "P_error": {
+      "num": 0,
+      "den": 38,
+      "rate": 0.0
+     },
+     "Q_error": {
+      "num": 0,
+      "den": 38,
+      "rate": 0.0
+     }
+    }
+   },
+   "ii": {
+    "pq": {
+     "counts": {
+      "positions": 38,
+      "pq_agree": 38,
+      "pq_both_missing": 0,
+      "P_missing": 0,
+      "P_mismatch": 0,
+      "P_extra": 0,
+      "Q_missing": 0,
+      "Q_mismatch": 0,
+      "Q_extra": 0
+     },
+     "pq_raw_agreement": {
+      "num": 38,
+      "den": 38,
+      "rate": 1.0
+     },
+     "P_error": {
+      "num": 0,
+      "den": 38,
+      "rate": 0.0
+     },
+     "Q_error": {
+      "num": 0,
+      "den": 38,
+      "rate": 0.0
+     }
+    }
+   }
+  },
+  "GeoscienceAustralia__anuga_core__c1of2": {
+   "i": {
+    "pq": {
+     "counts": {
+      "positions": 13,
+      "pq_agree": 13,
+      "pq_both_missing": 0,
+      "P_missing": 0,
+      "P_mismatch": 0,
+      "P_extra": 0,
+      "Q_missing": 0,
+      "Q_mismatch": 0,
+      "Q_extra": 0
+     },
+     "pq_raw_agreement": {
+      "num": 13,
+      "den": 13,
+      "rate": 1.0
+     },
+     "P_error": {
+      "num": 0,
+      "den": 13,
+      "rate": 0.0
+     },
+     "Q_error": {
+      "num": 0,
+      "den": 13,
+      "rate": 0.0
+     }
+    }
+   },
+   "ii": {
+    "pq": {
+     "counts": {
+      "positions": 13,
+      "pq_agree": 13,
+      "pq_both_missing": 0,
+      "P_missing": 0,
+      "P_mismatch": 0,
+      "P_extra": 0,
+      "Q_missing": 0,
+      "Q_mismatch": 0,
+      "Q_extra": 0
+     },
+     "pq_raw_agreement": {
+      "num": 13,
+      "den": 13,
+      "rate": 1.0
+     },
+     "P_error": {
+      "num": 0,
+      "den": 13,
+      "rate": 0.0
+     },
+     "Q_error": {
+      "num": 0,
+      "den": 13,
+      "rate": 0.0
+     }
+    }
+   }
+  },
+  "GeoscienceAustralia__anuga_core__c2of2": {
+   "i": {
+    "pq": {
+     "counts": {
+      "positions": 49,
+      "pq_agree": 49,
+      "pq_both_missing": 0,
+      "P_missing": 0,
+      "P_mismatch": 0,
+      "P_extra": 0,
+      "Q_missing": 0,
+      "Q_mismatch": 0,
+      "Q_extra": 0
+     },
+     "pq_raw_agreement": {
+      "num": 49,
+      "den": 49,
+      "rate": 1.0
+     },
+     "P_error": {
+      "num": 0,
+      "den": 49,
+      "rate": 0.0
+     },
+     "Q_error": {
+      "num": 0,
+      "den": 49,
+      "rate": 0.0
+     }
+    },
+    "R": {
+     "counts": {
+      "positions": 49,
+      "R_missing": 8,
+      "R_mismatch": 0,
+      "R_extra": 0,
+      "artifact_type_T_n": 8,
+      "artifact_type_T_R_wrong": 1
+     },
+     "R_error": {
+      "num": 8,
+      "den": 49,
+      "rate": 0.16326530612244897
+     },
+     "artifact_type_T_R_wrong": {
+      "num": 1,
+      "den": 8,
+      "rate": 0.125
+     }
+    }
+   },
+   "ii": {
+    "pq": {
+     "counts": {
+      "positions": 49,
+      "pq_agree": 49,
+      "pq_both_missing": 0,
+      "P_missing": 0,
+      "P_mismatch": 0,
+      "P_extra": 0,
+      "Q_missing": 0,
+      "Q_mismatch": 0,
+      "Q_extra": 0
+     },
+     "pq_raw_agreement": {
+      "num": 49,
+      "den": 49,
+      "rate": 1.0
+     },
+     "P_error": {
+      "num": 0,
+      "den": 49,
+      "rate": 0.0
+     },
+     "Q_error": {
+      "num": 0,
+      "den": 49,
+      "rate": 0.0
+     }
+    },
+    "R": {
+     "counts": {
+      "positions": 49,
+      "R_missing": 8,
+      "R_mismatch": 0,
+      "R_extra": 0,
+      "artifact_type_T_n": 8,
+      "artifact_type_T_R_wrong": 1
+     },
+     "R_error": {
+      "num": 8,
+      "den": 49,
+      "rate": 0.16326530612244897
+     },
+     "artifact_type_T_R_wrong": {
+      "num": 1,
+      "den": 8,
+      "rate": 0.125
+     }
+    }
+   }
+  },
+  "SciML__RootedTrees.jl__c1of1": {
+   "i": {
+    "pq": {
+     "counts": {
+      "positions": 142,
+      "pq_agree": 142,
+      "pq_both_missing": 0,
+      "P_missing": 0,
+      "P_mismatch": 0,
+      "P_extra": 0,
+      "Q_missing": 0,
+      "Q_mismatch": 0,
+      "Q_extra": 0
+     },
+     "pq_raw_agreement": {
+      "num": 142,
+      "den": 142,
+      "rate": 1.0
+     },
+     "P_error": {
+      "num": 0,
+      "den": 142,
+      "rate": 0.0
+     },
+     "Q_error": {
+      "num": 0,
+      "den": 142,
+      "rate": 0.0
+     }
+    }
+   },
+   "ii": {
+    "pq": {
+     "counts": {
+      "positions": 142,
+      "pq_agree": 142,
+      "pq_both_missing": 0,
+      "P_missing": 0,
+      "P_mismatch": 0,
+      "P_extra": 0,
+      "Q_missing": 0,
+      "Q_mismatch": 0,
+      "Q_extra": 0
+     },
+     "pq_raw_agreement": {
+      "num": 142,
+      "den": 142,
+      "rate": 1.0
+     },
+     "P_error": {
+      "num": 0,
+      "den": 142,
+      "rate": 0.0
+     },
+     "Q_error": {
+      "num": 0,
+      "den": 142,
+      "rate": 0.0
+     }
+    }
+   }
+  },
+  "code-saturne__code_saturne__c3of3": {
+   "i": {
+    "pq": {
+     "counts": {
+      "positions": 26,
+      "pq_agree": 26,
+      "pq_both_missing": 0,
+      "P_missing": 0,
+      "P_mismatch": 0,
+      "P_extra": 0,
+      "Q_missing": 0,
+      "Q_mismatch": 0,
+      "Q_extra": 0
+     },
+     "pq_raw_agreement": {
+      "num": 26,
+      "den": 26,
+      "rate": 1.0
+     },
+     "P_error": {
+      "num": 0,
+      "den": 26,
+      "rate": 0.0
+     },
+     "Q_error": {
+      "num": 0,
+      "den": 26,
+      "rate": 0.0
+     }
+    }
+   },
+   "ii": {
+    "pq": {
+     "counts": {
+      "positions": 26,
+      "pq_agree": 26,
+      "pq_both_missing": 0,
+      "P_missing": 0,
+      "P_mismatch": 0,
+      "P_extra": 0,
+      "Q_missing": 0,
+      "Q_mismatch": 0,
+      "Q_extra": 0
+     },
+     "pq_raw_agreement": {
+      "num": 26,
+      "den": 26,
+      "rate": 1.0
+     },
+     "P_error": {
+      "num": 0,
+      "den": 26,
+      "rate": 0.0
+     },
+     "Q_error": {
+      "num": 0,
+      "den": 26,
+      "rate": 0.0
+     }
+    }
+   }
+  },
+  "conservation-laws__ryujin__c1of1": {
+   "i": {
+    "pq": {
+     "counts": {
+      "positions": 119,
+      "pq_agree": 119,
+      "pq_both_missing": 0,
+      "P_missing": 0,
+      "P_mismatch": 0,
+      "P_extra": 0,
+      "Q_missing": 0,
+      "Q_mismatch": 0,
+      "Q_extra": 0
+     },
+     "pq_raw_agreement": {
+      "num": 119,
+      "den": 119,
+      "rate": 1.0
+     },
+     "P_error": {
+      "num": 0,
+      "den": 119,
+      "rate": 0.0
+     },
+     "Q_error": {
+      "num": 0,
+      "den": 119,
+      "rate": 0.0
+     }
+    },
+    "R": {
+     "counts": {
+      "positions": 119,
+      "R_missing": 0,
+      "R_mismatch": 0,
+      "R_extra": 0,
+      "artifact_type_T_n": 12,
+      "artifact_type_T_R_wrong": 0
+     },
+     "R_error": {
+      "num": 0,
+      "den": 119,
+      "rate": 0.0
+     },
+     "artifact_type_T_R_wrong": {
+      "num": 0,
+      "den": 12,
+      "rate": 0.0
+     }
+    }
+   },
+   "ii": {
+    "pq": {
+     "counts": {
+      "positions": 119,
+      "pq_agree": 119,
+      "pq_both_missing": 0,
+      "P_missing": 0,
+      "P_mismatch": 0,
+      "P_extra": 0,
+      "Q_missing": 0,
+      "Q_mismatch": 0,
+      "Q_extra": 0
+     },
+     "pq_raw_agreement": {
+      "num": 119,
+      "den": 119,
+      "rate": 1.0
+     },
+     "P_error": {
+      "num": 0,
+      "den": 119,
+      "rate": 0.0
+     },
+     "Q_error": {
+      "num": 0,
+      "den": 119,
+      "rate": 0.0
+     }
+    },
+    "R": {
+     "counts": {
+      "positions": 119,
+      "R_missing": 0,
+      "R_mismatch": 0,
+      "R_extra": 0,
+      "artifact_type_T_n": 12,
+      "artifact_type_T_R_wrong": 0
+     },
+     "R_error": {
+      "num": 0,
+      "den": 119,
+      "rate": 0.0
+     },
+     "artifact_type_T_R_wrong": {
+      "num": 0,
+      "den": 12,
+      "rate": 0.0
+     }
+    }
+   }
+  },
+  "flexi-framework__flexi__c1of1": {
+   "i": {
+    "pq": {
+     "counts": {
+      "positions": 0,
+      "pq_agree": 0,
+      "pq_both_missing": 0,
+      "P_missing": 0,
+      "P_mismatch": 0,
+      "P_extra": 0,
+      "Q_missing": 0,
+      "Q_mismatch": 0,
+      "Q_extra": 0
+     },
+     "pq_raw_agreement": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+     },
+     "P_error": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+     },
+     "Q_error": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+     }
+    }
+   },
+   "ii": {
+    "pq": {
+     "counts": {
+      "positions": 0,
+      "pq_agree": 0,
+      "pq_both_missing": 0,
+      "P_missing": 0,
+      "P_mismatch": 0,
+      "P_extra": 0,
+      "Q_missing": 0,
+      "Q_mismatch": 0,
+      "Q_extra": 0
+     },
+     "pq_raw_agreement": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+     },
+     "P_error": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+     },
+     "Q_error": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+     }
+    }
+   }
+  },
+  "gimli-org__pyGIMLi__c1of1": {
+   "i": {
+    "pq": {
+     "counts": {
+      "positions": 21,
+      "pq_agree": 21,
+      "pq_both_missing": 0,
+      "P_missing": 0,
+      "P_mismatch": 0,
+      "P_extra": 0,
+      "Q_missing": 0,
+      "Q_mismatch": 0,
+      "Q_extra": 0
+     },
+     "pq_raw_agreement": {
+      "num": 21,
+      "den": 21,
+      "rate": 1.0
+     },
+     "P_error": {
+      "num": 0,
+      "den": 21,
+      "rate": 0.0
+     },
+     "Q_error": {
+      "num": 0,
+      "den": 21,
+      "rate": 0.0
+     }
+    },
+    "R": {
+     "counts": {
+      "positions": 21,
+      "R_missing": 0,
+      "R_mismatch": 0,
+      "R_extra": 0,
+      "artifact_type_T_n": 3,
+      "artifact_type_T_R_wrong": 0
+     },
+     "R_error": {
+      "num": 0,
+      "den": 21,
+      "rate": 0.0
+     },
+     "artifact_type_T_R_wrong": {
+      "num": 0,
+      "den": 3,
+      "rate": 0.0
+     }
+    }
+   },
+   "ii": {
+    "pq": {
+     "counts": {
+      "positions": 21,
+      "pq_agree": 21,
+      "pq_both_missing": 0,
+      "P_missing": 0,
+      "P_mismatch": 0,
+      "P_extra": 0,
+      "Q_missing": 0,
+      "Q_mismatch": 0,
+      "Q_extra": 0
+     },
+     "pq_raw_agreement": {
+      "num": 21,
+      "den": 21,
+      "rate": 1.0
+     },
+     "P_error": {
+      "num": 0,
+      "den": 21,
+      "rate": 0.0
+     },
+     "Q_error": {
+      "num": 0,
+      "den": 21,
+      "rate": 0.0
+     }
+    },
+    "R": {
+     "counts": {
+      "positions": 21,
+      "R_missing": 0,
+      "R_mismatch": 0,
+      "R_extra": 0,
+      "artifact_type_T_n": 3,
+      "artifact_type_T_R_wrong": 0
+     },
+     "R_error": {
+      "num": 0,
+      "den": 21,
+      "rate": 0.0
+     },
+     "artifact_type_T_R_wrong": {
+      "num": 0,
+      "den": 3,
+      "rate": 0.0
+     }
+    }
+   }
+  },
+  "idaholab__moose__c1of1": {
+   "i": {
+    "pq": {
+     "counts": {
+      "positions": 74,
+      "pq_agree": 74,
+      "pq_both_missing": 0,
+      "P_missing": 0,
+      "P_mismatch": 0,
+      "P_extra": 0,
+      "Q_missing": 0,
+      "Q_mismatch": 0,
+      "Q_extra": 0
+     },
+     "pq_raw_agreement": {
+      "num": 74,
+      "den": 74,
+      "rate": 1.0
+     },
+     "P_error": {
+      "num": 0,
+      "den": 74,
+      "rate": 0.0
+     },
+     "Q_error": {
+      "num": 0,
+      "den": 74,
+      "rate": 0.0
+     }
+    }
+   },
+   "ii": {
+    "pq": {
+     "counts": {
+      "positions": 74,
+      "pq_agree": 74,
+      "pq_both_missing": 0,
+      "P_missing": 0,
+      "P_mismatch": 0,
+      "P_extra": 0,
+      "Q_missing": 0,
+      "Q_mismatch": 0,
+      "Q_extra": 0
+     },
+     "pq_raw_agreement": {
+      "num": 74,
+      "den": 74,
+      "rate": 1.0
+     },
+     "P_error": {
+      "num": 0,
+      "den": 74,
+      "rate": 0.0
+     },
+     "Q_error": {
+      "num": 0,
+      "den": 74,
+      "rate": 0.0
+     }
+    }
+   }
+  },
+  "jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1": {
+   "i": {
+    "pq": {
+     "counts": {
+      "positions": 1468,
+      "pq_agree": 1369,
+      "pq_both_missing": 0,
+      "P_missing": 0,
+      "P_mismatch": 0,
+      "P_extra": 0,
+      "Q_missing": 99,
+      "Q_mismatch": 0,
+      "Q_extra": 0
+     },
+     "pq_raw_agreement": {
+      "num": 1369,
+      "den": 1468,
+      "rate": 0.9325613079019074
+     },
+     "P_error": {
+      "num": 0,
+      "den": 1468,
+      "rate": 0.0
+     },
+     "Q_error": {
+      "num": 99,
+      "den": 1468,
+      "rate": 0.06743869209809264
+     }
+    },
+    "R": {
+     "counts": {
+      "positions": 1468,
+      "R_missing": 99,
+      "R_mismatch": 1,
+      "R_extra": 0,
+      "artifact_type_T_n": 7,
+      "artifact_type_T_R_wrong": 2
+     },
+     "R_error": {
+      "num": 100,
+      "den": 1468,
+      "rate": 0.0681198910081744
+     },
+     "artifact_type_T_R_wrong": {
+      "num": 2,
+      "den": 7,
+      "rate": 0.2857142857142857
+     }
+    }
+   },
+   "ii": {
+    "pq": {
+     "counts": {
+      "positions": 1479,
+      "pq_agree": 1369,
+      "pq_both_missing": 11,
+      "P_missing": 11,
+      "P_mismatch": 0,
+      "P_extra": 0,
+      "Q_missing": 110,
+      "Q_mismatch": 0,
+      "Q_extra": 0
+     },
+     "pq_raw_agreement": {
+      "num": 1369,
+      "den": 1479,
+      "rate": 0.9256254225828262
+     },
+     "P_error": {
+      "num": 11,
+      "den": 1479,
+      "rate": 0.0074374577417173765
+     },
+     "Q_error": {
+      "num": 110,
+      "den": 1479,
+      "rate": 0.07437457741717377
+     }
+    },
+    "R": {
+     "counts": {
+      "positions": 1479,
+      "R_missing": 110,
+      "R_mismatch": 1,
+      "R_extra": 0,
+      "artifact_type_T_n": 8,
+      "artifact_type_T_R_wrong": 3
+     },
+     "R_error": {
+      "num": 111,
+      "den": 1479,
+      "rate": 0.07505070993914807
+     },
+     "artifact_type_T_R_wrong": {
+      "num": 3,
+      "den": 8,
+      "rate": 0.375
+     }
+    }
+   }
+  },
+  "mberto79__XCALibre.jl__c1of1": {
+   "i": {
+    "pq": {
+     "counts": {
+      "positions": 15,
+      "pq_agree": 12,
+      "pq_both_missing": 0,
+      "P_missing": 0,
+      "P_mismatch": 3,
+      "P_extra": 0,
+      "Q_missing": 0,
+      "Q_mismatch": 0,
+      "Q_extra": 0
+     },
+     "pq_raw_agreement": {
+      "num": 12,
+      "den": 15,
+      "rate": 0.8
+     },
+     "P_error": {
+      "num": 3,
+      "den": 15,
+      "rate": 0.2
+     },
+     "Q_error": {
+      "num": 0,
+      "den": 15,
+      "rate": 0.0
+     }
+    }
+   },
+   "ii": {
+    "pq": {
+     "counts": {
+      "positions": 15,
+      "pq_agree": 12,
+      "pq_both_missing": 0,
+      "P_missing": 0,
+      "P_mismatch": 3,
+      "P_extra": 0,
+      "Q_missing": 0,
+      "Q_mismatch": 0,
+      "Q_extra": 0
+     },
+     "pq_raw_agreement": {
+      "num": 12,
+      "den": 15,
+      "rate": 0.8
+     },
+     "P_error": {
+      "num": 3,
+      "den": 15,
+      "rate": 0.2
+     },
+     "Q_error": {
+      "num": 0,
+      "den": 15,
+      "rate": 0.0
+     }
+    }
+   }
+  },
+  "mdolab__adflow__c1of1": {
+   "i": {
+    "pq": {
+     "counts": {
+      "positions": 0,
+      "pq_agree": 0,
+      "pq_both_missing": 0,
+      "P_missing": 0,
+      "P_mismatch": 0,
+      "P_extra": 0,
+      "Q_missing": 0,
+      "Q_mismatch": 0,
+      "Q_extra": 0
+     },
+     "pq_raw_agreement": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+     },
+     "P_error": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+     },
+     "Q_error": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+     }
+    }
+   },
+   "ii": {
+    "pq": {
+     "counts": {
+      "positions": 0,
+      "pq_agree": 0,
+      "pq_both_missing": 0,
+      "P_missing": 0,
+      "P_mismatch": 0,
+      "P_extra": 0,
+      "Q_missing": 0,
+      "Q_mismatch": 0,
+      "Q_extra": 0
+     },
+     "pq_raw_agreement": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+     },
+     "P_error": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+     },
+     "Q_error": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+     }
+    }
+   }
+  },
+  "trixi-framework__Trixi.jl__c14of14": {
+   "i": {
+    "pq": {
+     "counts": {
+      "positions": 9,
+      "pq_agree": 9,
+      "pq_both_missing": 0,
+      "P_missing": 0,
+      "P_mismatch": 0,
+      "P_extra": 0,
+      "Q_missing": 0,
+      "Q_mismatch": 0,
+      "Q_extra": 0
+     },
+     "pq_raw_agreement": {
+      "num": 9,
+      "den": 9,
+      "rate": 1.0
+     },
+     "P_error": {
+      "num": 0,
+      "den": 9,
+      "rate": 0.0
+     },
+     "Q_error": {
+      "num": 0,
+      "den": 9,
+      "rate": 0.0
+     }
+    }
+   },
+   "ii": {
+    "pq": {
+     "counts": {
+      "positions": 9,
+      "pq_agree": 9,
+      "pq_both_missing": 0,
+      "P_missing": 0,
+      "P_mismatch": 0,
+      "P_extra": 0,
+      "Q_missing": 0,
+      "Q_mismatch": 0,
+      "Q_extra": 0
+     },
+     "pq_raw_agreement": {
+      "num": 9,
+      "den": 9,
+      "rate": 1.0
+     },
+     "P_error": {
+      "num": 0,
+      "den": 9,
+      "rate": 0.0
+     },
+     "Q_error": {
+      "num": 0,
+      "den": 9,
+      "rate": 0.0
+     }
+    }
+   }
+  }
+ },
+ "pooled": {
+  "i": {
+   "pq": {
+    "counts": {
+     "positions": 1974,
+     "pq_agree": 1872,
+     "pq_both_missing": 0,
+     "P_missing": 0,
+     "P_mismatch": 3,
+     "P_extra": 0,
+     "Q_missing": 99,
+     "Q_mismatch": 0,
+     "Q_extra": 0
+    },
+    "pq_raw_agreement": {
+     "num": 1872,
+     "den": 1974,
+     "rate": 0.9483282674772037
+    },
+    "P_error": {
+     "num": 3,
+     "den": 1974,
+     "rate": 0.001519756838905775
+    },
+    "Q_error": {
+     "num": 99,
+     "den": 1974,
+     "rate": 0.05015197568389058
+    }
+   },
+   "R": {
+    "counts": {
+     "positions": 1657,
+     "R_missing": 107,
+     "R_mismatch": 1,
+     "R_extra": 0,
+     "artifact_type_T_n": 30,
+     "artifact_type_T_R_wrong": 3
+    },
+    "R_error": {
+     "num": 108,
+     "den": 1657,
+     "rate": 0.06517803258901629
+    },
+    "artifact_type_T_R_wrong": {
+     "num": 3,
+     "den": 30,
+     "rate": 0.1
+    }
+   }
+  },
+  "ii": {
+   "pq": {
+    "counts": {
+     "positions": 1985,
+     "pq_agree": 1872,
+     "pq_both_missing": 11,
+     "P_missing": 11,
+     "P_mismatch": 3,
+     "P_extra": 0,
+     "Q_missing": 110,
+     "Q_mismatch": 0,
+     "Q_extra": 0
+    },
+    "pq_raw_agreement": {
+     "num": 1872,
+     "den": 1985,
+     "rate": 0.9430730478589421
+    },
+    "P_error": {
+     "num": 14,
+     "den": 1985,
+     "rate": 0.007052896725440806
+    },
+    "Q_error": {
+     "num": 110,
+     "den": 1985,
+     "rate": 0.055415617128463476
+    }
+   },
+   "R": {
+    "counts": {
+     "positions": 1668,
+     "R_missing": 118,
+     "R_mismatch": 1,
+     "R_extra": 0,
+     "artifact_type_T_n": 31,
+     "artifact_type_T_R_wrong": 4
+    },
+    "R_error": {
+     "num": 119,
+     "den": 1668,
+     "rate": 0.07134292565947242
+    },
+    "artifact_type_T_R_wrong": {
+     "num": 4,
+     "den": 31,
+     "rate": 0.12903225806451613
+    }
+   }
+  }
+ },
+ "excluding_fat": {
+  "i": {
+   "pq": {
+    "counts": {
+     "positions": 506,
+     "pq_agree": 503,
+     "pq_both_missing": 0,
+     "P_missing": 0,
+     "P_mismatch": 3,
+     "P_extra": 0,
+     "Q_missing": 0,
+     "Q_mismatch": 0,
+     "Q_extra": 0
+    },
+    "pq_raw_agreement": {
+     "num": 503,
+     "den": 506,
+     "rate": 0.9940711462450593
+    },
+    "P_error": {
+     "num": 3,
+     "den": 506,
+     "rate": 0.005928853754940711
+    },
+    "Q_error": {
+     "num": 0,
+     "den": 506,
+     "rate": 0.0
+    }
+   },
+   "R": {
+    "counts": {
+     "positions": 189,
+     "R_missing": 8,
+     "R_mismatch": 0,
+     "R_extra": 0,
+     "artifact_type_T_n": 23,
+     "artifact_type_T_R_wrong": 1
+    },
+    "R_error": {
+     "num": 8,
+     "den": 189,
+     "rate": 0.042328042328042326
+    },
+    "artifact_type_T_R_wrong": {
+     "num": 1,
+     "den": 23,
+     "rate": 0.043478260869565216
+    }
+   }
+  },
+  "ii": {
+   "pq": {
+    "counts": {
+     "positions": 506,
+     "pq_agree": 503,
+     "pq_both_missing": 0,
+     "P_missing": 0,
+     "P_mismatch": 3,
+     "P_extra": 0,
+     "Q_missing": 0,
+     "Q_mismatch": 0,
+     "Q_extra": 0
+    },
+    "pq_raw_agreement": {
+     "num": 503,
+     "den": 506,
+     "rate": 0.9940711462450593
+    },
+    "P_error": {
+     "num": 3,
+     "den": 506,
+     "rate": 0.005928853754940711
+    },
+    "Q_error": {
+     "num": 0,
+     "den": 506,
+     "rate": 0.0
+    }
+   },
+   "R": {
+    "counts": {
+     "positions": 189,
+     "R_missing": 8,
+     "R_mismatch": 0,
+     "R_extra": 0,
+     "artifact_type_T_n": 23,
+     "artifact_type_T_R_wrong": 1
+    },
+    "R_error": {
+     "num": 8,
+     "den": 189,
+     "rate": 0.042328042328042326
+    },
+    "artifact_type_T_R_wrong": {
+     "num": 1,
+     "den": 23,
+     "rate": 0.043478260869565216
+    }
+   }
+  }
+ },
+ "round1_readj": {
+  "source": "recounted per chunk from extracted/<chunk>/adjudicated.json + readj.json with the pinned functions; round1/agreement.json gives readj pooled only; the sum equals its pooled readj counts",
+  "chunks": [
+   "CliMA__ClimaTimeSteppers.jl__c1of1",
+   "code-saturne__code_saturne__c3of3",
+   "trixi-framework__Trixi.jl__c12of14",
+   "usnistgov__fipy__c1of1"
+  ],
+  "per_chunk": {
+   "CliMA__ClimaTimeSteppers.jl__c1of1": {
+    "counts": {
+     "positions": 38,
+     "R_missing": 19,
+     "R_mismatch": 0,
+     "R_extra": 0,
+     "artifact_type_T_n": 3,
+     "artifact_type_T_R_wrong": 3
+    },
+    "R_error": {
+     "num": 19,
+     "den": 38,
+     "rate": 0.5
+    },
+    "artifact_type_T_R_wrong": {
+     "num": 3,
+     "den": 3,
+     "rate": 1.0
+    }
+   },
+   "code-saturne__code_saturne__c3of3": {
+    "counts": {
+     "positions": 26,
+     "R_missing": 0,
+     "R_mismatch": 0,
+     "R_extra": 0,
+     "artifact_type_T_n": 4,
+     "artifact_type_T_R_wrong": 0
+    },
+    "R_error": {
+     "num": 0,
+     "den": 26,
+     "rate": 0.0
+    },
+    "artifact_type_T_R_wrong": {
+     "num": 0,
+     "den": 4,
+     "rate": 0.0
+    }
+   },
+   "trixi-framework__Trixi.jl__c12of14": {
+    "counts": {
+     "positions": 0,
+     "R_missing": 0,
+     "R_mismatch": 0,
+     "R_extra": 0,
+     "artifact_type_T_n": 0,
+     "artifact_type_T_R_wrong": 0
+    },
+    "R_error": {
+     "num": 0,
+     "den": 0,
+     "rate": null
+    },
+    "artifact_type_T_R_wrong": {
+     "num": 0,
+     "den": 0,
+     "rate": null
+    }
+   },
+   "usnistgov__fipy__c1of1": {
+    "counts": {
+     "positions": 0,
+     "R_missing": 0,
+     "R_mismatch": 0,
+     "R_extra": 0,
+     "artifact_type_T_n": 0,
+     "artifact_type_T_R_wrong": 0
+    },
+    "R_error": {
+     "num": 0,
+     "den": 0,
+     "rate": null
+    },
+    "artifact_type_T_R_wrong": {
+     "num": 0,
+     "den": 0,
+     "rate": null
+    }
+   }
+  },
+  "pooled": {
+   "counts": {
+    "positions": 64,
+    "R_missing": 19,
+    "R_mismatch": 0,
+    "R_extra": 0,
+    "artifact_type_T_n": 7,
+    "artifact_type_T_R_wrong": 3
+   },
+   "R_error": {
+    "num": 19,
+    "den": 64,
+    "rate": 0.296875
+   },
+   "artifact_type_T_R_wrong": {
+    "num": 3,
+    "den": 7,
+    "rate": 0.42857142857142855
+   }
+  }
+ }
+}
