@@ -40,6 +40,8 @@ OFF_HISTORY = {
     "fdcdddd": "a Lean measurement recorded in docs/derivations.md",
     "87cf0a0": ("benchmark/ARTIFACT_PREREG.md section 1.1: the v1 source-list script; its text is kept byte-identical "
                 "as benchmark/artifact_harvest/source_list_v1.py, pinned in section 12 of that document"),
+    "41312c3": ("benchmark/artifact_harvest/exec_r2/RUN.md: the route (b) amendment commit as recorded then, on the "
+                "work branch; carried onto main as 686e005 (same message, author date and ARTIFACT_PREREG.md line)"),
 }
 
 # a hex word written as a commit: "commit 87cf0a0", "commits `87cf0a0`", "commit (87cf0a0"
