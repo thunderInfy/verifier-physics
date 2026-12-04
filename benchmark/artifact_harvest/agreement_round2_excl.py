@@ -213,6 +213,14 @@ def _frac(r: dict) -> str:
     return f"{r['num']}/{r['den']} = {_f(r['rate'])}"
 
 
+def _rel(p: Path) -> str:
+    """Repository-relative path when under the repository, else the path as given."""
+    try:
+        return str(p.resolve().relative_to(HERE.parent.parent))
+    except ValueError:
+        return str(p)
+
+
 def compute(src: Path, excl_dir: Path, report: Path) -> dict:
     excluded = find_excluded(src)
     removed = build_excl(src, excl_dir, excluded)
@@ -233,7 +241,7 @@ def compute(src: Path, excl_dir: Path, report: Path) -> dict:
         raise Refused("per-chunk readj counts do not sum to the pinned pooled readj counts")
 
     out = {"deviation": "benchmark/ARTIFACT_PREREG.md s12, 2026-12-04 DEVIATION round-2 agreement",
-           "pinned_sha256": PINNED_SHA256, "input": str(src), "excl_dir": str(excl_dir),
+           "pinned_sha256": PINNED_SHA256, "input": _rel(src), "excl_dir": _rel(excl_dir),
            "N": len(excluded), "excluded": excluded, "removed": removed, "round1": ROUND1,
            "per_chunk": {}, "total": {}}
     for name in res["chunks"]:
