@@ -159,10 +159,6 @@ def _profile(ver) -> dict:
     return out
 
 
-def fs(x):
-    return None if x is None else str(x)
-
-
 def recognise(step, contract="state", shape=None, glue=(), as_float=False, verdicts=True) -> dict:
     """The verdict for one map (module docstring). step(t, y, h, f) -> y_next or the increment."""
     if contract not in ("state", "increment"):

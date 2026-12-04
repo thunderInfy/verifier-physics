@@ -1,0 +1,275 @@
+{
+ "moose SSPRK.solveStep ssprk11": {
+  "verdict": "RK-FORM",
+  "y_coefficient_note": null,
+  "contract": "state",
+  "stages": 1,
+  "A": [
+   [
+    "0"
+   ]
+  ],
+  "b": [
+   "1"
+  ],
+  "c": [
+   "0"
+  ],
+  "c_read": [
+   "0"
+  ],
+  "alpha": [
+   "1"
+  ],
+  "c_note": null,
+  "gamma": [
+   "1"
+  ],
+  "gamma_out": "1",
+  "inexact": {
+   "A": [
+    [
+     false
+    ]
+   ],
+   "b": [
+    false
+   ],
+   "c": [
+    false
+   ]
+  },
+  "used_float": true,
+  "problems": [],
+  "scope": "the executed path at the three probed (t, h) pairs only",
+  "rk_round2": {
+   "table_kind": "COMPUTED",
+   "orders": {
+    "1": {
+     "autonomous": "VERIFIED",
+     "nonautonomous": "VERIFIED"
+    },
+    "2": {
+     "autonomous": "COMPUTED-OUTSIDE-BOUND",
+     "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+    },
+    "3": {
+     "autonomous": "COMPUTED-OUTSIDE-BOUND",
+     "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+    },
+    "4": {
+     "autonomous": "COMPUTED-OUTSIDE-BOUND",
+     "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+    }
+   },
+   "stage_times": [
+    "CONSISTENT"
+   ],
+   "nonautonomous_exact_order": 1,
+   "nonautonomous_within_bound_order": 1
+  },
+  "adapter": "benchmark/stepmap/adapters/moose.py"
+ },
+ "moose SSPRK.solveStep ssprk22": {
+  "verdict": "RK-FORM",
+  "y_coefficient_note": null,
+  "contract": "state",
+  "stages": 2,
+  "A": [
+   [
+    "0",
+    "0"
+   ],
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "b": [
+   "1/2",
+   "1/2"
+  ],
+  "c": [
+   "0",
+   "1"
+  ],
+  "c_read": [
+   "0",
+   "1"
+  ],
+  "alpha": [
+   "1",
+   "1"
+  ],
+  "c_note": null,
+  "gamma": [
+   "1",
+   "1"
+  ],
+  "gamma_out": "1",
+  "inexact": {
+   "A": [
+    [
+     false,
+     false
+    ],
+    [
+     false,
+     false
+    ]
+   ],
+   "b": [
+    false,
+    false
+   ],
+   "c": [
+    false,
+    false
+   ]
+  },
+  "used_float": true,
+  "problems": [],
+  "scope": "the executed path at the three probed (t, h) pairs only",
+  "rk_round2": {
+   "table_kind": "COMPUTED",
+   "orders": {
+    "1": {
+     "autonomous": "VERIFIED",
+     "nonautonomous": "VERIFIED"
+    },
+    "2": {
+     "autonomous": "VERIFIED",
+     "nonautonomous": "VERIFIED"
+    },
+    "3": {
+     "autonomous": "COMPUTED-OUTSIDE-BOUND",
+     "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+    },
+    "4": {
+     "autonomous": "COMPUTED-OUTSIDE-BOUND",
+     "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+    }
+   },
+   "stage_times": [
+    "CONSISTENT",
+    "CONSISTENT"
+   ],
+   "nonautonomous_exact_order": 2,
+   "nonautonomous_within_bound_order": 2
+  },
+  "adapter": "benchmark/stepmap/adapters/moose.py"
+ },
+ "moose SSPRK.solveStep ssprk33": {
+  "verdict": "AFFINE-BUT-INCONSISTENT",
+  "y_coefficient_note": "an inexact float touched a y-coefficient; every y-coefficient is within ulp(1)/2 of its target",
+  "contract": "state",
+  "stages": 3,
+  "A": [
+   [
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "1",
+    "0",
+    "0"
+   ],
+   [
+    "1/4",
+    "1/4",
+    "0"
+   ]
+  ],
+  "b": [
+   "6004799503160661/36028797018963968",
+   "6004799503160661/36028797018963968",
+   "6004799503160661/9007199254740992"
+  ],
+  "c": [
+   "0",
+   "1",
+   "1/2"
+  ],
+  "c_read": [
+   "0",
+   "1",
+   "1/2"
+  ],
+  "alpha": [
+   "1",
+   "1",
+   "1"
+  ],
+  "c_note": null,
+  "gamma": [
+   "1",
+   "1",
+   "1"
+  ],
+  "gamma_out": "18014398509481983/18014398509481984",
+  "inexact": {
+   "A": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ]
+   ],
+   "b": [
+    true,
+    true,
+    true
+   ],
+   "c": [
+    false,
+    false,
+    false
+   ]
+  },
+  "used_float": true,
+  "problems": [
+   "output: y-coefficient 18014398509481983/18014398509481984, not 1 (contract 'state')"
+  ],
+  "scope": "the executed path at the three probed (t, h) pairs only",
+  "rk_round2": {
+   "table_kind": "COMPUTED",
+   "orders": {
+    "1": {
+     "autonomous": "COMPUTED-WITHIN-BOUND",
+     "nonautonomous": "COMPUTED-WITHIN-BOUND"
+    },
+    "2": {
+     "autonomous": "COMPUTED-WITHIN-BOUND",
+     "nonautonomous": "COMPUTED-WITHIN-BOUND"
+    },
+    "3": {
+     "autonomous": "COMPUTED-WITHIN-BOUND",
+     "nonautonomous": "COMPUTED-WITHIN-BOUND"
+    },
+    "4": {
+     "autonomous": "COMPUTED-OUTSIDE-BOUND",
+     "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+    }
+   },
+   "stage_times": [
+    "CONSISTENT",
+    "CONSISTENT",
+    "CONSISTENT"
+   ],
+   "nonautonomous_exact_order": 0,
+   "nonautonomous_within_bound_order": 3
+  },
+  "adapter": "benchmark/stepmap/adapters/moose.py"
+ }
+}

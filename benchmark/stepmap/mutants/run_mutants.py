@@ -105,6 +105,8 @@ def run(mutdir, out):
                 step = _pyg_step(mod.RungeKutta, int(mp.split("=")[1])) if m["base"] == "pyGIMLi" else \
                     moose_adapter.table_maps(mod)[f"moose SSPRK.solveStep {mp}"]
                 got = recognise(step, "state", None, GLUE, verdicts=False)
+            if got.get("site"):
+                got["site"] = os.path.basename(got["site"])     # <mutant id>.py:<line> (the dir is scratch)
             row = {"id": m["id"], "base": m["base"], "operator": m["operator"], "map": mp, "edit": m["edit"],
                    "key": key, "got": {k: got.get(k) for k in ("verdict", "class", "op", "site", "error", "A", "b",
                                                               "c", "c_note", "gamma", "gamma_out", "problems")}}

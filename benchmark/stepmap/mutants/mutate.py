@@ -266,7 +266,7 @@ def key_for(base, src, m):
         return {"verdict": "NO KEY", "reason": str(e)}
 
 
-def generate(pyg_src, moose_src, outdir):
+def generate(pyg_src, moose_src, outdir, json_path=os.path.join(HERE, "mutants.json")):
     os.makedirs(outdir, exist_ok=True)
     bases = {"pyGIMLi": base_pygimli(pyg_src), "moose": base_moose(moose_src)}
     muts = pygimli_mutants(bases["pyGIMLi"]) + moose_mutants(bases["moose"])
@@ -292,7 +292,7 @@ def generate(pyg_src, moose_src, outdir):
                                                "commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66"}},
            "generator": "benchmark/stepmap/mutants/mutate.py", "key_reader": "benchmark/stepmap/mutants/keys.py",
            "mutants": rows}
-    with open(os.path.join(HERE, "mutants.json"), "w") as fh:
+    with open(json_path, "w") as fh:
         json.dump(doc, fh, indent=1)
         fh.write("\n")
     return doc
