@@ -708,3 +708,355 @@ def test_label_field_not_read():
     art[LABEL] = "something else entirely"
     b = ev(f, art)
     assert L2.result_json(a)["items"] == L2.result_json(b)["items"] and a["row"] == b["row"]
+
+
+# ================================================================ loader_v2_r56: R5 (step-code absent terms), R6 (repeats)
+# The SECONDARY round-2 number; loader_v2.py itself (PRIMARY, 'loader_v2 blind') must stay byte-identical.
+
+import hashlib                                            # noqa: E402
+
+import loader_v2_r56 as R56                               # noqa: E402
+
+LOADER_V2_BLIND_SHA256 = "5d37e637e9bddfb12f8a15776c255ac0711ebfacf5fa62eadf13ada903232fe7"
+
+
+def ev56(files, art):
+    return R56.evaluate_artifact(art, files.get, meta={"repository": "syn/repo", "chunk": "c1"})
+
+
+def test_loader_v2_blind_sha256_unchanged():
+    path = ROOT / "benchmark" / "artifact_harvest" / "loader_v2.py"
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == LOADER_V2_BLIND_SHA256
+
+
+def test_r56_docstring_states_the_rules_were_designed_after_seeing_outputs():
+    doc = " ".join(R56.__doc__.split())
+    assert "Rules R5 and R6 were designed after seeing round-2 e1/e2/adjudicated outputs" in doc
+    assert "(Fortran-Astrodynamics-Toolkit rk4, pyGIMLi)" in doc and "SECONDARY" in doc
+    assert {r["id"] for r in R56.RULES} == {"R5", "R6"}
+
+
+def _fac(src, line, lit, nth, after="*dt"):
+    x = FS(src, line, lit + after, nth)
+    x["col_end"] = x["col_start"] + len(lit) - 1
+    return [lit], [x]
+
+
+# ---------------------------------------------------------------- R5: SSPRK3 / the pyGIMLi shape, no zero terms
+
+PYG = """class Solver:
+    def step(self):
+        u1 = self.u + self.dt*self.L(self.u, self.time)
+        u2 = (3*self.u + u1 + self.dt*self.L(u1, self.time))/4
+        self.u = (self.u + 2*u2 + 2*self.dt*self.L(u2, self.time))/3
+"""
+
+
+def pygimli_no_zeros(src=PYG):
+    """The shape of pyGIMLi's SSPRK3 step (T0002.2: self.u, self.dt, self.L, self.time, the last stage written back
+    into self.u), with each stage call on its stage line and NO 0* term: beta[2][0], alpha[3][1], beta[3][0] and
+    beta[3][1] have no term in the code (as the record's implicit_zeros says)."""
+    fa, fs = _fac(src, 5, "2", 0, "*self.dt")
+    ents = [E("alpha[1][0]", "1", 3, implicit_unit=U("self.u", 3)),
+            E("beta[1][0]", "1", 3, factors=["1"], factor_source=[None],
+              implicit_unit=U("self.dt*self.L(self.u, self.time)", 3)),
+            E("alpha[2][0]", "3", 4, divisor=D("4", 4)),
+            E("alpha[2][1]", "1", 4, implicit_unit=U("u1", 4), divisor=D("4", 4)),
+            E("beta[2][1]", "1", 4, factors=["1"], factor_source=[None],
+              implicit_unit=U("self.dt*self.L(u1, self.time)", 4), divisor=D("4", 4)),
+            E("alpha[3][0]", "1", 5, implicit_unit=U("self.u", 5), divisor=D("3", 5)),
+            E("alpha[3][2]", "2", 5, divisor=D("3", 5)),
+            E("beta[3][2]", "2", 5, factors=fa, factor_source=fs, divisor=D("3", 5))]
+    calls = [CALL(0, 3, "self.time"), CALL(1, 4, "self.time"), CALL(2, 5, "self.time")]
+    return {"m.py": src}, SO(ents, [3, 5], 3, calls)
+
+
+ABSENT_SSP3 = ["alpha[3][1]", "beta[2][0]", "beta[3][0]", "beta[3][1]"]
+
+
+def test_r56_pygimli_shape_without_zero_terms_types_not_certified_rows_2_3():
+    f, art = pygimli_no_zeros()
+    blind = ev(f, art)
+    assert blind["row"] == "incomplete" and blind["cause"] == "G8 incomplete"
+    assert sorted(blind["guards"]["G8"]["missing"]) == ABSENT_SSP3
+    r = ev56(f, art)
+    assert r["row"] == "typed", (r["all_causes"], r["r56"])
+    assert sorted(r["absent_zero"]) == ABSENT_SSP3
+    it = r["items"][0]
+    assert [vals(row) for row in it["A"]] == [["0", "0", "0"], ["1", "0", "0"], ["1/4", "1/4", "0"]]
+    assert vals(it["b"]) == ["1/6", "1/6", "2/3"] and it["table_kind"] == RR.INTENDED
+    assert vals(it["c"]) == ["0", "0", "0"]
+    for ps in ABSENT_SSP3:
+        assert it["provenance"][ps]["absent_zero"] is True and it["provenance"][ps]["value"] == "0"
+    v = RR.verdicts(it["A"], it["b"], it["c"], orders=[3])
+    assert [x["label"] for x in v["stage_times"]] == [RR.CONSISTENT, RR.INCONSISTENT, RR.INCONSISTENT]
+    assert v["orders"][3]["autonomous"]["label"] in RR.CERTIFIED
+    non = v["orders"][3]["nonautonomous"]
+    assert non["label"] == RR.NOT_CERTIFIED and "rows [2, 3]" in non["text"]
+    ids = {x["id"] for x in r["relaxed"]}
+    assert "R5" in ids and "R6" not in ids
+    assert r["v1_guards"]["G8"]["missing"] == blind["v1_guards"]["G8"]["missing"]   # round-1's own guards kept
+
+
+def test_r56_synthetic_zero_term_variant_types_the_same_values():
+    f0, art0 = ssp3()                                       # every term written, 0*dt*L(...) included
+    blind, r = ev(f0, art0), ev56(f0, art0)
+    assert blind["row"] == r["row"] == "typed" and r["absent_zero"] == [] and r["r56"]["stages"] == {}
+    assert L2.result_json(blind)["items"] == L2.result_json(r)["items"]
+    f1, art1 = pygimli_no_zeros()
+    a, b = r["items"][0], ev56(f1, art1)["items"][0]
+    assert [[(e.value, e.kind) for e in row] for row in a["A"]] == [[(e.value, e.kind) for e in row] for row in b["A"]]
+    for k in ("b", "c"):
+        assert [(e.value, e.kind) for e in a[k]] == [(e.value, e.kind) for e in b[k]]
+
+
+SSPRK3 = """def step(u, dt, t):
+    u1 = u + dt*L(u, t)
+    u2 = (3*u + u1 + dt*L(u1, t + dt))/4
+    u3 = (u + 2*u2 + 2*dt*L(u2, t + dt/2))/3
+    return u3
+"""
+
+
+def ssprk3_step(src=SSPRK3, drop=(), rename=None, shift=0):
+    """SSPRK3 in Shu-Osher step code, no zero term written. `shift` moves every cited line down (a wrapper above)."""
+    lines = src.splitlines()
+    ln = [next(n + 1 for n, x in enumerate(lines) if x.strip().startswith(v + " ")) for v in ("u1", "u2", "u3")]
+    fa, fs = _fac(src, ln[2], "2", 0)
+    ents = [E("alpha[1][0]", "1", ln[0], implicit_unit=U("u", ln[0])),
+            E("beta[1][0]", "1", ln[0], factors=["1"], factor_source=[None], implicit_unit=U("dt*L(u, t)", ln[0])),
+            E("alpha[2][0]", "3", ln[1], divisor=D("4", ln[1])),
+            E("alpha[2][1]", "1", ln[1], implicit_unit=U("u1", ln[1]), divisor=D("4", ln[1])),
+            E("beta[2][1]", "1", ln[1], factors=["1"], factor_source=[None],
+              implicit_unit=U("dt*L(u1, t + dt)", ln[1]), divisor=D("4", ln[1])),
+            E("alpha[3][0]", "1", ln[2], implicit_unit=U("u", ln[2]), divisor=D("3", ln[2])),
+            E("alpha[3][2]", "2", ln[2], divisor=D("3", ln[2])),
+            E("beta[3][2]", "2", ln[2], factors=fa, factor_source=fs, divisor=D("3", ln[2]))]
+    ents = [e for e in ents if e["pos"] not in drop]
+    for e in ents:
+        if rename and e["pos"] in rename:
+            e["pos"] = rename[e["pos"]]
+    calls = [CALL(0, ln[0], "t"), CALL(1, ln[1], "t + dt"), CALL(2, ln[2], "t + dt/2")]
+    return {"m.py": src}, SO(ents, [ln[0], ln[2]], 3, calls)
+
+
+def test_r56_ssprk3_step_code_without_zero_terms_certifies_order_3():
+    f, art = ssprk3_step()
+    assert ev(f, art)["row"] == "incomplete"                # blind: G8
+    r = ev56(f, art)
+    assert r["row"] == "typed", (r["all_causes"], r["r56"])
+    it = r["items"][0]
+    assert [vals(row) for row in it["A"]] == [["0", "0", "0"], ["1", "0", "0"], ["1/4", "1/4", "0"]]
+    assert vals(it["b"]) == ["1/6", "1/6", "2/3"] and vals(it["c"]) == ["0", "1", "1/2"]
+    v = RR.verdicts(it["A"], it["b"], it["c"], orders=[3])
+    assert v["orders"][3]["autonomous"]["label"] == VERIFIED
+    assert v["orders"][3]["nonautonomous"]["label"] == VERIFIED
+    assert {s: x["status"] for s, x in r["r56"]["stages"].items()} == {"2": "covered", "3": "covered"}
+
+
+@pytest.mark.parametrize("pos,where", [("beta[2][1]", "m.py:3:22"), ("alpha[2][1]", "m.py:3:17"),
+                                       ("alpha[3][0]", "m.py:4:11")])
+def test_r56_term_in_the_code_with_no_entry_is_unclaimed_never_typed(pos, where):
+    f, art = ssprk3_step(drop=(pos,))
+    r = ev56(f, art)
+    assert r["row"] == "incomplete" and r["cause"] == R56.UNCLAIMED and not r["items"]
+    st = r["r56"]["stages"][pos[pos.index("[") + 1]]
+    assert st["status"] == "refused" and st["where"] == where
+    assert R56.UNCLAIMED in r["all_causes"] and "G8 incomplete" not in r["all_causes"]
+
+
+def test_r56_entry_at_the_wrong_position_is_an_operand_mismatch():
+    f, art = ssprk3_step(rename={"beta[2][1]": "beta[2][0]"})   # the dt*L(u1, ...) term recorded as k = 0
+    r = ev56(f, art)
+    assert r["row"] == "incomplete" and r["cause"] == R56.MISMATCH
+    assert r["r56"]["stages"]["2"]["cause"] == R56.MISMATCH
+
+
+@pytest.mark.parametrize("old,new", [
+    ("L(u1, t + dt))/4\n", "L(u1, t + dt))/4; w = u2\n"),              # a second statement on the line
+    ("    u2 = (3*u", "    u2 += (3*u"),                                # accumulation over statements
+])
+def test_r56_statement_not_delimited_is_unparsed(old, new):
+    f, art = ssprk3_step(src=SSPRK3.replace(old, new))
+    r = ev56(f, art)
+    assert r["row"] != "typed"
+    assert r["r56"]["stages"]["2"]["cause"] == R56.UNPARSED
+
+
+def test_r56_time_loop_accepted_stage_loop_variable_refused():
+    body = "".join("    " + x + "\n" for x in SSPRK3.splitlines()[1:4])
+    src = "def step(u, dt, t):\n    for n in range(10):\n" + body
+    f, art = ssprk3_step(src=src)
+    r = ev56(f, art)
+    assert r["row"] == "typed", (r["all_causes"], r["r56"])
+    f2, art2 = ssprk3_step(src=src.replace("for n in range(10)", "for u1 in range(10)"))
+    r2 = ev56(f2, art2)
+    assert r2["row"] != "typed" and r2["r56"]["stages"]["2"]["cause"] == R56.UNPARSED
+    assert "loop" in r2["r56"]["stages"]["2"]["why"]
+
+
+def test_r56_butcher_table_g8_unchanged():
+    f, art = kutta3()
+    art["entries"] = [e for e in art["entries"] if e["pos"] != "A[3][1]"]
+    blind, r = ev(f, art), ev56(f, art)
+    assert r["row"] == blind["row"] and r["cause"] == blind["cause"]
+    assert "A[3][1]" in r["guards"]["G8"]["missing"] and "G8 incomplete" in r["all_causes"]
+    assert r["r56"]["stages"] == {} and r["absent_zero"] == []
+    assert not any(x["id"] in ("R5", "R6") for x in r["relaxed"])
+
+
+# ---------------------------------------------------------------- R6: a term written twice
+
+RK4 = """def step(u, dt, t):
+    u1 = (2*u + 1*dt*L(u, t))/2
+    u2 = (2*u + 1*dt*L(u1, t + dt/2))/2
+    u3 = u + dt*L(u2, t + dt/2)
+    u4 = (6*u + 1*dt*L(u, t) + 1*dt*L(u1, t + dt/2) + 1*dt*L(u1, t + dt/2) + 1*dt*L(u2, t + dt/2) + 1*dt*L(u2, t + dt/2) + 1*dt*L(u3, t + dt))/6
+    return u4
+"""
+
+
+def rk4_twice(same_column=False):
+    """RK4 step code with k2 and k3 written twice: u4 = u + dt*(k1 + k2 + k2 + k3 + k3 + k4)/6, the k's written as
+    the stage calls themselves (round-1 G3 and B2, kept, refuse a factor whose call sits in a name bound elsewhere)."""
+    src = RK4
+    ents = []
+    for i, line in ((1, 2), (2, 3)):
+        fa, fs = _fac(src, line, "1", 0)
+        ents += [E(f"alpha[{i}][0]", "2", line, divisor=D("2", line)),
+                 E(f"beta[{i}][{i - 1}]", "1", line, factors=fa, factor_source=fs, divisor=D("2", line))]
+    ents += [E("alpha[3][0]", "1", 4, implicit_unit=U("u", 4)),
+             E("beta[3][2]", "1", 4, factors=["1"], factor_source=[None], implicit_unit=U("dt*L(u2, t + dt/2)", 4)),
+             E("alpha[4][0]", "6", 5, divisor=D("6", 5))]
+    for nth, k in enumerate((0, 1, 1, 2, 2, 3)):
+        fa, fs = _fac(src, 5, "1", nth - 1 if (same_column and nth in (2, 4)) else nth)
+        ents.append(E(f"beta[4][{k}]", "1", 5, factors=fa, factor_source=fs, divisor=D("6", 5)))
+    calls = [CALL(0, 2, "t"), CALL(1, 3, "t + dt/2"), CALL(2, 4, "t + dt/2"), CALL(0, 5, "t"),
+             CALL(1, 5, "t + dt/2"), CALL(1, 5, "t + dt/2"), CALL(2, 5, "t + dt/2"), CALL(2, 5, "t + dt/2"),
+             CALL(3, 5, "t + dt")]
+    return {"m.py": src}, SO(ents, [2, 5], 4, calls)
+
+
+def test_r56_rk4_with_repeated_terms_sums_them_and_certifies_order_4():
+    f, art = rk4_twice()
+    blind = ev(f, art)
+    assert blind["row"] == "schema_refusal"
+    assert sum("position recorded twice" in x for x in blind["guards"]["G1"]["problems"]) == 2
+    r = ev56(f, art)
+    assert r["row"] == "typed", (r["all_causes"], r["r56"])
+    it = r["items"][0]
+    assert vals(it["b"]) == ["1/6", "1/3", "1/3", "1/6"]
+    assert [vals(row) for row in it["A"]] == [["0"] * 4, ["1/2", "0", "0", "0"], ["0", "1/2", "0", "0"],
+                                             ["0", "0", "1", "0"]]
+    assert vals(it["c"]) == ["0", "1/2", "1/2", "1"] and it["table_kind"] == RR.INTENDED
+    v = RR.verdicts(it["A"], it["b"], it["c"], orders=[4])
+    assert v["orders"][4]["autonomous"]["label"] == VERIFIED
+    assert v["orders"][4]["nonautonomous"]["label"] == VERIFIED
+    assert sorted(r["summed"]) == ["beta[4][1]", "beta[4][2]"]
+    for ps in ("beta[4][1]", "beta[4][2]"):
+        s = it["provenance"][ps]["summed"]
+        assert len(s) == 2 and [x["value"] for x in s] == ["1/6", "1/6"]
+        assert s[0]["factor_source"][0]["col_start"] != s[1]["factor_source"][0]["col_start"]
+    assert {"R5", "R6"} <= {x["id"] for x in r["relaxed"]}  # R5: the absent alpha/beta terms of stages 2-4
+
+
+def test_r56_repeated_entries_citing_the_same_column_stay_refused():
+    f, art = rk4_twice(same_column=True)
+    r = ev56(f, art)
+    assert r["row"] == "schema_refusal" and not r["items"]
+    assert any(x.endswith("position recorded twice") for x in r["guards"]["G1"]["problems"])
+    assert r["r56"]["R6"]["beta[4][1]"]["decision"] == "refused"
+    assert "same occurrence" in r["r56"]["R6"]["beta[4][1]"]["reason"]
+
+
+def test_r56_repeated_implicit_unit_alphas_on_one_line_refused():
+    """alpha entries with implicit_unit are not in loader_v2's v1 view, so round-1 G1 never sees two of them; R6's
+    stated tightening adds the refusal (no column tells their occurrences apart)."""
+    f, art = ssprk3_step()
+    art["entries"].append(copy.deepcopy(art["entries"][0]))
+    assert ev(f, art)["row"] != "schema_refusal"            # blind: not seen as recorded twice
+    r = ev56(f, art)
+    assert r["row"] == "schema_refusal"
+    assert any("position recorded twice" in x for x in r["guards"]["G1"]["problems"])
+
+
+# ---------------------------------------------------------------- invariance: nothing for R5/R6 to do
+
+@pytest.mark.parametrize("make", [kutta3, _heun_step, ssp3, _ssp2w,
+                                  lambda: _via({"kind": "function", "name": "tab", "line_start": 1, "line_end": 4})])
+def test_r56_identical_to_blind_when_no_rule_applies(make):
+    f, art = make()
+    blind, r = ev(f, art), ev56(f, art)
+    assert not r["absent_zero"] and not r["summed"]
+    for k in ("row", "cause", "all_causes", "guards", "v1_guards", "v2_guards", "relaxed", "c"):
+        assert r[k] == blind[k], k
+    assert L2.result_json(blind)["items"] == L2.result_json(r)["items"]
+
+
+@pytest.mark.parametrize("aid", ["T0013.2", "T0015.1", "T0019.1"])
+def test_r56_round1_typed_items_same_values_synthetic(aid):
+    rec, a = _round1_artifact(aid)
+    files = {k: "\n".join(v) + "\n" for k, v in SYN.items()}
+    v1 = LO.evaluate_artifact(a, files.get, 6)
+    r = R56.evaluate_artifact(_as_v2(a), files.get)
+    assert r["row"] == "typed"
+    _same_values(v1, r)
+
+
+def test_r56_real_pygimli_record_still_refused_by_round1_g3_with_g8_resolved():
+    """The hand-written v2 version of the round-1 pyGIMLi record: T0002.2's absent terms are covered by R5 (G8 is
+    no longer a cause), but round-1 G3 (no call on the bare-unit lines) and B2 (k1, k2, k3 rebound) still refuse it."""
+    rec = json.loads((FIX / "pygimli_v2_adjudicated.json").read_text())
+    clone = CLONES / "gimli-org__pyGIMLi"
+    if not clone.is_dir():
+        pytest.skip("no pyGIMLi clone")
+    src = LO.GitSource(clone, rec["commit"])
+    if not src.has_commit():
+        pytest.skip("commit not in the clone")
+    res = {r["artifact_id"]: r for r in R56.load_record(rec, src, "gimli-org__pyGIMLi__c1of1")}
+    r2 = res["T0002.2"]
+    assert r2["row"] == "verbatim_refusal" and r2["cause"] == "G3 bare unit"
+    assert "G8 incomplete" not in r2["all_causes"] and "factor hidden in name" in r2["all_causes"]
+    assert {s: x["status"] for s, x in r2["r56"]["stages"].items()} == {"2": "covered", "3": "covered"}
+
+
+F90_SSPRK3 = """subroutine step(u, u1, u2, u3, dt, t)
+  real(8) :: u, u1, u2, u3, dt, t
+  u1 = u + dt*L(u, t)
+  u2 = (3*u + u1 &
+        + dt*L(u1, t + dt))/4
+  u3 = (u + 2*u2 + 2*dt*L(u2, t + dt/2))/3
+end subroutine
+"""
+
+
+def f90_ssprk3(drop=()):
+    src, p = F90_SSPRK3, "m.f90"
+    fa, fs = _fac(src, 6, "2", 0)
+    for x in fs:
+        x["file"] = p
+    ents = [E("alpha[1][0]", "1", 3, file=p, implicit_unit=U("u", 3, p)),
+            E("beta[1][0]", "1", 3, file=p, factors=["1"], factor_source=[None], implicit_unit=U("dt*L(u, t)", 3, p)),
+            E("alpha[2][0]", "3", 4, file=p, divisor=D("4", 5, p)),
+            E("alpha[2][1]", "1", 4, file=p, implicit_unit=U("u1", 4, p), divisor=D("4", 5, p)),
+            E("beta[2][1]", "1", 5, file=p, factors=["1"], factor_source=[None],
+              implicit_unit=U("dt*L(u1, t + dt)", 5, p), divisor=D("4", 5, p)),
+            E("alpha[3][0]", "1", 6, file=p, implicit_unit=U("u", 6, p), divisor=D("3", 6, p)),
+            E("alpha[3][2]", "2", 6, file=p, divisor=D("3", 6, p)),
+            E("beta[3][2]", "2", 6, file=p, factors=fa, factor_source=fs, divisor=D("3", 6, p))]
+    ents = [e for e in ents if e["pos"] not in drop]
+    calls = [CALL(0, 3, "t", p), CALL(1, 5, "t + dt", p), CALL(2, 6, "t + dt/2", p)]
+    return {p: src}, SO(ents, [3, 6], 3, calls, file=p)
+
+
+def test_r56_fortran_statement_over_a_continuation_line():
+    f, art = f90_ssprk3()
+    r = ev56(f, art)
+    assert r["row"] == "typed", (r["all_causes"], r["r56"])
+    assert r["r56"]["stages"]["2"]["statement"] == "m.f90:4-5"
+    assert vals(r["items"][0]["b"]) == ["1/6", "1/6", "2/3"] and vals(r["items"][0]["c"]) == ["0", "1", "1/2"]
+    # the term on the continuation line, recorded by no entry, is found though no entry cites that line
+    f, art = f90_ssprk3(drop=("beta[2][1]",))
+    r = ev56(f, art)
+    assert r["row"] == "incomplete" and r["cause"] == R56.UNCLAIMED
+    assert r["r56"]["stages"]["2"]["where"] == "m.f90:5:11"
