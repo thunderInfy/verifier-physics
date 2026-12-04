@@ -313,8 +313,10 @@ def report(results, vers, r1_rows, match, cands, others, agreement, field_agree,
     rel = Counter()
     for r in results:
         for x in r.get("relaxed") or []:
-            if x["id"] == "R1" and not x["pass_unblanked"] and x["pass"]:
-                rel["R1 G11 passes only with divisor / time-argument literals blanked"] += 1
+            if x["id"] == "R1":
+                for k, ok in x["pass"].items():
+                    if ok and not x["pass_unblanked"][k]:
+                        rel[f"R1 {k} passes only with the divisor / time arguments blanked"] += 1
             elif x["id"] == "R2" and x["positions"]:
                 rel["R2 G8 implicit-unit alpha positions not missing"] += 1
             elif x["id"] == "R3":

@@ -14,13 +14,18 @@ the cause buckets) is run by benchmark/artifact_harvest/loader.py (pinned, impor
 The v2 structure of these fields is checked here; a key inside them outside the v2 schema is an unknown field.
 
 RELAXED ROUND-1 GUARDS (each only for the field that carries what round 1 had to refuse; nothing else is relaxed):
-  R1 G11 (literal coverage), fields `divisor` and `rhs_calls[].time_arg`. The divisor literal of a group
-     ("(/ 1, 4, 1 /) / 6", "(3*u + u1 + dt*L(u1))/4") and the literals of a time argument ("t + 0.5*dt") are
-     consumed by those fields, not by an entry, so round-1 G11 would refuse them as unconsumed. G11 is therefore
-     read from a SECOND run of evaluate_artifact on the source with exactly those characters blanked (the divisor's
-     '/' or './' operator and its literal; every numeric literal token inside a time argument's verbatim
-     occurrence). Only G11 is taken from that run; every other guard is read from the run on the unblanked
-     source, so G10, 4a, 4b, B2, G13 and R18 still see the divisor and the time arguments.
+  R1 the occurrence guards G11 (coverage), G10 (maximal literal), 4a (literal inside a call), 4b (sign lost) and
+     R18 (occurrence reuse), fields `divisor` and `rhs_calls[].time_arg`. The divisor of a group ("(/ 1, 4, 1 /) /
+     6", "(3*u + u1 + dt*L(u1))/4") and a time argument ("L(u1, t + dt/2)") are carried by those fields, not by an
+     entry. Round 1 would refuse them only for that: G11 finds their literals unconsumed; G10, which requires EVERY
+     occurrence of a claimant's text on its line to be maximal, refuses a claimant that shares its text with the
+     divisor ("3" in "(3*u + ...)/3") or with a time-argument literal, and refuses a '*'-chain through a call whose
+     time argument holds a '/'; 4a counts a time-argument literal equal to a claimant as a literal inside a call.
+     These five guards are therefore read from a SECOND run of evaluate_artifact on the source with exactly these
+     characters blanked: the divisor's '/' (or './') and its literal; each verbatim occurrence of a time argument
+     that is a whole call argument on its cited line (see time_arg_occurrences). Every other guard (G1, G2/G3,
+     G13, B2, G8, SHAPE, the kept mapping refusals) is read from the run on the unblanked source. A claimant whose
+     only occurrence is a blanked one has no occurrence in the second run and is refused by G10.
   R2 G8 (no defaulting), field `implicit_unit` on an alpha. The alpha of a bare operand ("u + dt*L(u)") has no
      literal; round 1 could only leave the position missing. A position whose implicit_unit guard passes is not
      missing; its value is 1, INTENDED.
@@ -30,6 +35,10 @@ RELAXED ROUND-1 GUARDS (each only for the field that carries what round 1 had to
      round-1 refusals; the literal-form ones (literal_form, exponent, arithmetic, quotient, product, other) are
      superseded by the typing below, whose refusals carry typed_entry_v2's Refused.reason. SHAPE is applied again
      with the v2 values (loader.out_of_shape; a value exactly 0 is a padding zero, anything else refuses).
+  R4 G2 (verbatim), field `implicit_unit` on a beta. The v2 brief exempts the text "1" of an entry with
+     implicit_unit from the verbatim check (the operand is checked instead). Exactly the G2 problem "<pos>: text '1'
+     not verbatim at <file>:<line>" of such an entry whose implicit_unit guard passes is dropped; its bare factor
+     "1" still goes through round-1 G3. (Implicit-unit alphas are not in the v1 view at all, see R2.)
   NOT relaxed, stated: G3 (a bare unit factor needs exactly one call on its line, round-1 rule (ii)) also when
   `implicit_unit` names the operand, so `k1 = L(u); u1 = u + dt*k1` stays refused; G13 counts bindings in the whole
   file whatever `scope` says; G8 for step-code terms absent from the code (no v2 field carries a zero).
@@ -50,16 +59,20 @@ NEW GUARDS, one per new field, each with its own refusal cause (row v2_field_ref
                       it); same file as the entry. The operand occurs verbatim and BARE on its line in the code view
                       (comments and strings stripped): not part of a longer name, call or subscript, and with only
                       additive context: left of it (whitespace skipped) the line start, '=' (also '+=', not '==',
-                      '<=', '>=', '!=', '-=', '*=', '/='), '+', or the '(' that opens the entry's divisor group;
-                      right of it the line end, '+', '-', ';', or the ')' that closes the entry's divisor group.
-                      Value 1, INTENDED.
+                      '<=', '>=', '!=', '-=', '*=', '/='), '+', or the '(' that opens the entry's divisor group
+                      (itself in additive context); right of it the line end, '+', '-', ';', or the ')' that closes
+                      the entry's divisor group. Inside any other bracket only one place is accepted: the argument
+                      list of a call opened on a line that rhs_calls cites, where the operand is one additive term
+                      of a multi-term argument ("L(u + dt*k1, t)"; not the whole argument as in "L(u, t)", which
+                      is the input of the call). Value 1, INTENDED.
   scope            -> "scope_refused". Required with `via_name`, forbidden without. {kind: file | function | block,
                       name, line_start, line_end}; function needs a name occurring on line_start; file needs name
                       null and the whole file; the binding line (entry line) and the use line (via_name.line) lie in
                       [line_start, line_end]. (G13 is unchanged, see above.)
   rhs_calls        -> "time_arg_refused". Step-code artifacts only. Each item {k, file, line, time_arg}, 0 <= k < s,
                       the call's line exists; time_arg is "absent" or {text, file, line} whose text occurs verbatim
-                      on its line.
+                      on its line as a whole call argument (token-aligned, '(' or ',' or a line start before it,
+                      ')' or ',' or a line end after it).
   unknown fields   -> "schema_unknown_field" (row schema_refusal; round-1 G1 behaviour kept, on the v1 view plus
                       the v2 objects' own keys).
 
@@ -137,11 +150,16 @@ CALL_FIELDS = {"k", "file", "line", "time_arg"}
 TARG_FIELDS = {"text", "file", "line"}
 NOTE_FIELDS = {"artifact_id", "region_id", "note"}
 KEPT_MAPPING_KINDS = ("computed", "computed_shared_default", "outside")
+R1_GUARDS = ("G11", "G10", "call", "sign", "reuse")         # read from the blanked run (R1)
 
 RELAXED = (
-    {"id": "R1", "guard": "G11", "fields": ["divisor", "rhs_calls[].time_arg"],
-     "reason": "the divisor literal of a group and the literals of a time argument are consumed by those fields; G11 "
-               "is read from a run with exactly those characters blanked, every other guard from the unblanked run"},
+    {"id": "R1", "guard": "G11, G10, 4a, 4b, R18", "fields": ["divisor", "rhs_calls[].time_arg"],
+     "reason": "the divisor of a group and a time argument are carried by those fields; the occurrence guards are "
+               "read from a run with exactly those characters blanked (divisor '/' and literal; whole time-argument "
+               "call arguments), every other guard from the unblanked run"},
+    {"id": "R4", "guard": "G2", "fields": ["implicit_unit (beta)"],
+     "reason": "the brief exempts the text '1' of an entry with implicit_unit from the verbatim check (the operand "
+               "is checked); only that exact G2 problem is dropped"},
     {"id": "R2", "guard": "G8", "fields": ["implicit_unit (alpha)"],
      "reason": "an alpha of 1 written as a bare operand has no literal; a position whose implicit_unit guard passes is "
                "not missing (value 1, INTENDED)"},
@@ -355,6 +373,20 @@ def check_divisor(e, view_of, read_source, files):
     if e.get("file") != d["file"] or not _int(e.get("line")) or not f.line_of(o) <= e["line"] <= f.line_of(c):
         return [f"{w}: the group it divides (lines {f.line_of(o)}-{f.line_of(c)}) does not span the entry's line"], \
             None, None, None
+    # the entry itself (its text, its written factors, or its implicit-unit operand) lies inside the group
+    u = e.get("implicit_unit")
+    if isinstance(u, dict) and isinstance(u.get("operand"), str):
+        texts = [u["operand"]]
+    elif isinstance(e.get("factors"), list):
+        texts = [x for x in e["factors"] if isinstance(x, str)]
+    else:
+        texts = [e.get("text")] if isinstance(e.get("text"), str) else []
+    v = view_of(d["file"])
+    s0, e0 = f.line_range(e["line"])
+    inside = any(o < s0 + m.start() and s0 + m.end() <= c
+                 for t in texts if t for m in re.finditer(re.escape(t), v[s0:e0]))
+    if not inside:
+        return [f"{w}: the entry {texts!r} does not occur inside the group it divides"], None, None, None
     try:
         t = TV.typed_literal(d["text"], parser_lang(d["file"]))
     except TV.Refused as x:
@@ -497,8 +529,9 @@ def check_implicit_unit(e, step, view_of, spans_of, read_source, files, group, c
                     (u["file"], f.line_of(inner[0])) not in call_lines:
                 continue
             call = (inner[0], inner[1], lambda j: _innermost(spans, j, j + 1))
-            if _left_ok(v, a, None, call) and _right_ok(v, b, None, call):
-                return []
+            if _left_ok(v, a, None, call) and _right_ok(v, b, None, call) and \
+                    (v[:a].rstrip()[-1:] == "+" or v[b:].lstrip()[:1] in ("+", "-")):
+                return []                             # one term of a multi-term argument (a stage combination)
             continue
         if _left_ok(v, a, group) and _right_ok(v, b, group):
             return []
@@ -574,10 +607,28 @@ def check_rhs_calls(art, files, read_source):
         if raw is None or ta["text"] not in raw:
             out.append(f"{w}: time_arg {ta['text']!r} not verbatim at {ta['file']}:{ta['line']}")
             continue
+        args = time_arg_occurrences(raw, ta["text"])
+        if not args:
+            out.append(f"{w}: time_arg {ta['text']!r} at {ta['file']}:{ta['line']} is not a whole call argument")
+            continue
         s0 = f.line_range(ta["line"])[0]
-        for m in re.finditer(re.escape(ta["text"]), raw):
-            occ.append((ta["file"], s0 + m.start(), s0 + m.end()))
+        occ += [(ta["file"], s0 + a, s0 + b) for a, b in args]
     return out, occ
+
+
+def time_arg_occurrences(raw, text):
+    """[(start, end)] of the occurrences of `text` on the line `raw` that are a whole call argument: token-aligned,
+    with '(' or ',' (or only whitespace: a continuation line) before it and ')' or ',' (or only whitespace) after."""
+    out = []
+    for m in re.finditer(re.escape(text), raw):
+        a, b = m.start(), m.end()
+        if (a > 0 and re.match(r"[\w.]", raw[a - 1]) and re.match(r"[\w.]", text[0])) or \
+                (b < len(raw) and re.match(r"\w", raw[b]) and re.match(r"\w", text[-1])):
+            continue
+        left, right = raw[:a].rstrip(), raw[b:].lstrip()
+        if (not left or left[-1] in "(,") and (not right or right[0] in "),"):
+            out.append((a, b))
+    return out
 
 
 # ---------------------------------------------------------------- time arguments -> c
@@ -825,13 +876,6 @@ def blanked_reader(read_source, ranges):
     return read
 
 
-def _literal_ranges(f, start, end):
-    """Offsets of the numeric literal tokens (loader's G11 tokenizer) inside [start, end) of file f."""
-    if f is None or f.lang is None:
-        return []
-    return [(start + t.start, start + t.end) for t in LO.tokens(f.text[start:end], f.lang)]
-
-
 # ---------------------------------------------------------------- typing
 
 def _typed(text, path, refusals, where):
@@ -983,19 +1027,21 @@ def evaluate_artifact(art, read_source, S=6, record_problems=(), region_problems
     if step and not rc_probs and _int(art.get("stages")):
         out["c"] = _c_json(stage_times_from_calls(art, files, read_source))
 
-    # ---------------- R1: G11 from the blanked run
+    # ---------------- R1: the occurrence guards from the blanked run
     ranges = {}
     for path, rs in div_ranges.items():
         ranges.setdefault(path, []).extend(sorted(rs))
     for path, a, b in ta_occ:
-        ranges.setdefault(path, []).extend(_literal_ranges(_file(read_source, files, path), a, b))
+        ranges.setdefault(path, []).append((a, b))
     if ranges:
         v1b = LO.evaluate_artifact(view, blanked_reader(read_source, ranges), S, record_problems,
                                    list(region_problems) + unknown, meta)
-        before = g["G11"]["pass"]
-        g["G11"] = v1b["guards"]["G11"]
-        out["relaxed"].append({"id": "R1", "guard": "G11", "blanked": {p: len(r) for p, r in ranges.items()},
-                               "pass_unblanked": before, "pass": g["G11"]["pass"]})
+        before = {k: g[k]["pass"] for k in R1_GUARDS}
+        for k in R1_GUARDS:
+            g[k] = v1b["guards"][k]
+        out["relaxed"].append({"id": "R1", "guards": list(R1_GUARDS),
+                               "blanked": {p: len(r) for p, r in ranges.items()},
+                               "pass_unblanked": before, "pass": {k: g[k]["pass"] for k in R1_GUARDS}})
 
     # ---------------- R2: G8 for implicit-unit alphas
     if dropped:
