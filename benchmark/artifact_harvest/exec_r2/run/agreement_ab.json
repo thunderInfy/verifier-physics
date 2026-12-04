@@ -1,0 +1,868 @@
+[
+ {
+  "a_c": {
+   "cause": "c_not_given",
+   "status": "not observed"
+  },
+  "adapter_status": "ACCEPTING",
+  "agree_all": true,
+  "artifact_id": "T0007.1",
+  "b_c": {
+   "c[1]": "0/1",
+   "c[2]": "1/1"
+  },
+  "b_kinds": [
+   "double",
+   "exact"
+  ],
+  "file": "src/solvers/explicit_tableaus.jl",
+  "lines": [
+   93,
+   95
+  ],
+  "manifest_status": "ACCEPTING",
+  "n_compared": 6,
+  "positions": [
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "exact",
+    "pos": "A[1][1]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "exact",
+    "pos": "A[1][2]"
+   },
+   {
+    "a": "1",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "1/1",
+    "b_kind": "exact",
+    "pos": "A[2][1]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "exact",
+    "pos": "A[2][2]"
+   },
+   {
+    "a": "1/2",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "1/2",
+    "b_kind": "double",
+    "pos": "b[1]"
+   },
+   {
+    "a": "1/2",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "1/2",
+    "b_kind": "double",
+    "pos": "b[2]"
+   }
+  ],
+  "positions_from": "code",
+  "repository": "CliMA/ClimaTimeSteppers.jl",
+  "typed_b": false,
+  "why_not_b": "not refused for lexical causes only under either loader"
+ },
+ {
+  "a_c": {
+   "cause": "c_not_given",
+   "status": "not observed"
+  },
+  "adapter_status": "ACCEPTING",
+  "agree_all": true,
+  "artifact_id": "T0007.2",
+  "b_c": {
+   "c[1]": "0/1",
+   "c[2]": "1/1",
+   "c[3]": "1/2"
+  },
+  "b_kinds": [
+   "double"
+  ],
+  "file": "src/solvers/explicit_tableaus.jl",
+  "lines": [
+   107,
+   111
+  ],
+  "manifest_status": "ACCEPTING",
+  "n_compared": 12,
+  "positions": [
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "double",
+    "pos": "A[1][1]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "double",
+    "pos": "A[1][2]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "double",
+    "pos": "A[1][3]"
+   },
+   {
+    "a": "1",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "1/1",
+    "b_kind": "double",
+    "pos": "A[2][1]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "double",
+    "pos": "A[2][2]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "double",
+    "pos": "A[2][3]"
+   },
+   {
+    "a": "1/4",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "1/4",
+    "b_kind": "double",
+    "pos": "A[3][1]"
+   },
+   {
+    "a": "1/4",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "1/4",
+    "b_kind": "double",
+    "pos": "A[3][2]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "double",
+    "pos": "A[3][3]"
+   },
+   {
+    "a": "1/6",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "6004799503160661/36028797018963968",
+    "b_kind": "double",
+    "pos": "b[1]"
+   },
+   {
+    "a": "1/6",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "6004799503160661/36028797018963968",
+    "b_kind": "double",
+    "pos": "b[2]"
+   },
+   {
+    "a": "2/3",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "6004799503160661/9007199254740992",
+    "b_kind": "double",
+    "pos": "b[3]"
+   }
+  ],
+  "positions_from": "code",
+  "repository": "CliMA/ClimaTimeSteppers.jl",
+  "typed_b": false,
+  "why_not_b": "not refused for lexical causes only under either loader"
+ },
+ {
+  "a_c": {
+   "cause": "c_not_given",
+   "status": "not observed"
+  },
+  "adapter_status": "ACCEPTING",
+  "agree_all": true,
+  "artifact_id": "T0007.3",
+  "b_c": {
+   "c[1]": "0/1",
+   "c[2]": "1/2",
+   "c[3]": "1/2",
+   "c[4]": "1/1"
+  },
+  "b_kinds": [
+   "double"
+  ],
+  "file": "src/solvers/explicit_tableaus.jl",
+  "lines": [
+   125,
+   130
+  ],
+  "manifest_status": "ACCEPTING",
+  "n_compared": 20,
+  "positions": [
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "double",
+    "pos": "A[1][1]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "double",
+    "pos": "A[1][2]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "double",
+    "pos": "A[1][3]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "double",
+    "pos": "A[1][4]"
+   },
+   {
+    "a": "1/2",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "1/2",
+    "b_kind": "double",
+    "pos": "A[2][1]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "double",
+    "pos": "A[2][2]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "double",
+    "pos": "A[2][3]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "double",
+    "pos": "A[2][4]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "double",
+    "pos": "A[3][1]"
+   },
+   {
+    "a": "1/2",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "1/2",
+    "b_kind": "double",
+    "pos": "A[3][2]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "double",
+    "pos": "A[3][3]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "double",
+    "pos": "A[3][4]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "double",
+    "pos": "A[4][1]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "double",
+    "pos": "A[4][2]"
+   },
+   {
+    "a": "1",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "1/1",
+    "b_kind": "double",
+    "pos": "A[4][3]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "double",
+    "pos": "A[4][4]"
+   },
+   {
+    "a": "1/6",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "6004799503160661/36028797018963968",
+    "b_kind": "double",
+    "pos": "b[1]"
+   },
+   {
+    "a": "1/3",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "6004799503160661/18014398509481984",
+    "b_kind": "double",
+    "pos": "b[2]"
+   },
+   {
+    "a": "1/3",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "6004799503160661/18014398509481984",
+    "b_kind": "double",
+    "pos": "b[3]"
+   },
+   {
+    "a": "1/6",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "6004799503160661/36028797018963968",
+    "b_kind": "double",
+    "pos": "b[4]"
+   }
+  ],
+  "positions_from": "code",
+  "repository": "CliMA/ClimaTimeSteppers.jl",
+  "typed_b": false,
+  "why_not_b": "not refused for lexical causes only under either loader"
+ },
+ {
+  "a_c": {
+   "cause": "c_not_given",
+   "status": "not observed"
+  },
+  "adapter_status": "NON-ACCEPTING",
+  "agree_all": true,
+  "artifact_id": "T0001.1",
+  "b_c": {
+   "c[1]": "0/1",
+   "c[2]": "1/2",
+   "c[3]": "1/2",
+   "c[4]": "1/1"
+  },
+  "b_kinds": [
+   "exact"
+  ],
+  "file": "benchmark/benchmarks.jl",
+  "lines": [
+   6,
+   12
+  ],
+  "manifest_status": "NON-ACCEPTING",
+  "n_compared": 20,
+  "positions": [
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "exact",
+    "pos": "A[1][1]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "exact",
+    "pos": "A[1][2]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "exact",
+    "pos": "A[1][3]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "exact",
+    "pos": "A[1][4]"
+   },
+   {
+    "a": "1/2",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "1/2",
+    "b_kind": "exact",
+    "pos": "A[2][1]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "exact",
+    "pos": "A[2][2]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "exact",
+    "pos": "A[2][3]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "exact",
+    "pos": "A[2][4]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "exact",
+    "pos": "A[3][1]"
+   },
+   {
+    "a": "1/2",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "1/2",
+    "b_kind": "exact",
+    "pos": "A[3][2]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "exact",
+    "pos": "A[3][3]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "exact",
+    "pos": "A[3][4]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "exact",
+    "pos": "A[4][1]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "exact",
+    "pos": "A[4][2]"
+   },
+   {
+    "a": "1",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "1/1",
+    "b_kind": "exact",
+    "pos": "A[4][3]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "exact",
+    "pos": "A[4][4]"
+   },
+   {
+    "a": "1/6",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "1/6",
+    "b_kind": "exact",
+    "pos": "b[1]"
+   },
+   {
+    "a": "1/3",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "1/3",
+    "b_kind": "exact",
+    "pos": "b[2]"
+   },
+   {
+    "a": "1/3",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "1/3",
+    "b_kind": "exact",
+    "pos": "b[3]"
+   },
+   {
+    "a": "1/6",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "1/6",
+    "b_kind": "exact",
+    "pos": "b[4]"
+   }
+  ],
+  "positions_from": "code",
+  "repository": "SciML/RootedTrees.jl",
+  "typed_b": false,
+  "why_not_b": "manifest status NON-ACCEPTING"
+ },
+ {
+  "a_c": {
+   "cause": "c_not_given",
+   "status": "not observed"
+  },
+  "adapter_status": "NON-ACCEPTING",
+  "agree_all": true,
+  "artifact_id": "T0009.1",
+  "b_c": {
+   "c[1]": "0/1",
+   "c[2]": "1/2"
+  },
+  "b_kinds": [
+   "exact"
+  ],
+  "file": "src/RootedTrees.jl",
+  "lines": [
+   2105,
+   2106
+  ],
+  "manifest_status": "NON-ACCEPTING",
+  "n_compared": 6,
+  "positions": [
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "exact",
+    "pos": "A[1][1]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "exact",
+    "pos": "A[1][2]"
+   },
+   {
+    "a": "1/2",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "1/2",
+    "b_kind": "exact",
+    "pos": "A[2][1]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "exact",
+    "pos": "A[2][2]"
+   },
+   {
+    "a": "1/2",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "1/2",
+    "b_kind": "exact",
+    "pos": "b[1]"
+   },
+   {
+    "a": "1/2",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "1/2",
+    "b_kind": "exact",
+    "pos": "b[2]"
+   }
+  ],
+  "positions_from": "code",
+  "repository": "SciML/RootedTrees.jl",
+  "typed_b": false,
+  "why_not_b": "manifest status NON-ACCEPTING"
+ },
+ {
+  "a_c": {
+   "cause": "c_not_given",
+   "status": "not observed"
+  },
+  "adapter_status": "NON-ACCEPTING",
+  "agree_all": true,
+  "artifact_id": "T0015.1",
+  "b_c": {
+   "c[1]": "0/1",
+   "c[2]": "1/1"
+  },
+  "b_kinds": [
+   "double"
+  ],
+  "file": "src/time_integration_methods.jl",
+  "lines": [
+   26,
+   26
+  ],
+  "manifest_status": "NON-ACCEPTING",
+  "n_compared": 6,
+  "positions": [
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "double",
+    "pos": "A[1][1]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "double",
+    "pos": "A[1][2]"
+   },
+   {
+    "a": "1",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "1/1",
+    "b_kind": "double",
+    "pos": "A[2][1]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "double",
+    "pos": "A[2][2]"
+   },
+   {
+    "a": "1/2",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "1/2",
+    "b_kind": "double",
+    "pos": "b[1]"
+   },
+   {
+    "a": "1/2",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "1/2",
+    "b_kind": "double",
+    "pos": "b[2]"
+   }
+  ],
+  "positions_from": "code",
+  "repository": "SciML/RootedTrees.jl",
+  "typed_b": false,
+  "why_not_b": "manifest status NON-ACCEPTING"
+ },
+ {
+  "a_c": {
+   "cause": "c_not_given",
+   "status": "not observed"
+  },
+  "adapter_status": "NON-ACCEPTING",
+  "agree_all": true,
+  "artifact_id": "T0019.1",
+  "b_c": {
+   "c[1]": "0/1",
+   "c[2]": "1/1",
+   "c[3]": "1/2"
+  },
+  "b_kinds": [
+   "double"
+  ],
+  "file": "test/order_conditions_tests.jl",
+  "lines": [
+   7,
+   8
+  ],
+  "manifest_status": "NON-ACCEPTING",
+  "n_compared": 12,
+  "positions": [
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "double",
+    "pos": "A[1][1]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "double",
+    "pos": "A[1][2]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "double",
+    "pos": "A[1][3]"
+   },
+   {
+    "a": "1",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "1/1",
+    "b_kind": "double",
+    "pos": "A[2][1]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "double",
+    "pos": "A[2][2]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "double",
+    "pos": "A[2][3]"
+   },
+   {
+    "a": "1/4",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "1/4",
+    "b_kind": "double",
+    "pos": "A[3][1]"
+   },
+   {
+    "a": "1/4",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "1/4",
+    "b_kind": "double",
+    "pos": "A[3][2]"
+   },
+   {
+    "a": "0",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "0/1",
+    "b_kind": "double",
+    "pos": "A[3][3]"
+   },
+   {
+    "a": "1/6",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "6004799503160661/36028797018963968",
+    "b_kind": "double",
+    "pos": "b[1]"
+   },
+   {
+    "a": "1/6",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "6004799503160661/36028797018963968",
+    "b_kind": "double",
+    "pos": "b[2]"
+   },
+   {
+    "a": "2/3",
+    "a_kind": "exact rational (INTENDED)",
+    "agree": true,
+    "b": "6004799503160661/9007199254740992",
+    "b_kind": "double",
+    "pos": "b[3]"
+   }
+  ],
+  "positions_from": "code",
+  "repository": "SciML/RootedTrees.jl",
+  "typed_b": false,
+  "why_not_b": "manifest status NON-ACCEPTING"
+ }
+]

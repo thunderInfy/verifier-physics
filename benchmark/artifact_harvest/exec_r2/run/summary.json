@@ -1,0 +1,121 @@
+{
+ "candidates": 3,
+ "n": 74,
+ "per_repository": {
+  "CliMA/ClimaTimeSteppers.jl": {
+   "a": 3,
+   "artifacts": 3,
+   "b": 0,
+   "either": 3,
+   "round1": 0
+  },
+  "GeoscienceAustralia/anuga_core": {
+   "a": 0,
+   "artifacts": 11,
+   "b": 0,
+   "either": 0,
+   "round1": 0
+  },
+  "SciML/RootedTrees.jl": {
+   "a": 6,
+   "artifacts": 11,
+   "b": 0,
+   "either": 6,
+   "round1": 3
+  },
+  "code-saturne/code_saturne": {
+   "a": 0,
+   "artifacts": 4,
+   "b": 0,
+   "either": 0,
+   "round1": 0
+  },
+  "conservation-laws/ryujin": {
+   "a": 0,
+   "artifacts": 12,
+   "b": 0,
+   "either": 0,
+   "round1": 0
+  },
+  "gimli-org/pyGIMLi": {
+   "a": 0,
+   "artifacts": 3,
+   "b": 3,
+   "either": 3,
+   "round1": 0
+  },
+  "idaholab/moose": {
+   "a": 3,
+   "artifacts": 12,
+   "b": 0,
+   "either": 3,
+   "round1": 0
+  },
+  "jacobwilliams/Fortran-Astrodynamics-Toolkit": {
+   "a": 0,
+   "artifacts": 8,
+   "b": 0,
+   "either": 0,
+   "round1": 0
+  },
+  "mberto79/XCALibre.jl": {
+   "a": 0,
+   "artifacts": 9,
+   "b": 0,
+   "either": 0,
+   "round1": 0
+  },
+  "trixi-framework/Trixi.jl": {
+   "a": 0,
+   "artifacts": 1,
+   "b": 0,
+   "either": 0,
+   "round1": 0
+  }
+ },
+ "seen_by_spike": {
+  "not_seen": 53,
+  "not_seen_b": 0,
+  "not_seen_either": 5,
+  "seen_by_spike": 21,
+  "seen_by_spike_b": 3,
+  "seen_by_spike_either": 10
+ },
+ "status": {
+  "ACCEPTING": 9,
+  "NON-ACCEPTING": 12,
+  "not code": 10,
+  "not executable on this VM": 42,
+  "not executable with exact types": 1
+ },
+ "threshold": 20,
+ "total": {
+  "a": 12,
+  "artifacts": 74,
+  "b": 3,
+  "either": 15,
+  "round1": 3
+ },
+ "typed_b_ids": [
+  "gimli-org__pyGIMLi__c1of1:T0002.1",
+  "gimli-org__pyGIMLi__c1of1:T0002.2",
+  "gimli-org__pyGIMLi__c1of1:T0002.3"
+ ],
+ "typed_either_ids": [
+  "CliMA__ClimaTimeSteppers.jl__c1of1:T0007.1",
+  "CliMA__ClimaTimeSteppers.jl__c1of1:T0007.2",
+  "CliMA__ClimaTimeSteppers.jl__c1of1:T0007.3",
+  "SciML__RootedTrees.jl__c1of1:T0001.1",
+  "SciML__RootedTrees.jl__c1of1:T0009.1",
+  "SciML__RootedTrees.jl__c1of1:T0013.1",
+  "SciML__RootedTrees.jl__c1of1:T0013.2",
+  "SciML__RootedTrees.jl__c1of1:T0015.1",
+  "SciML__RootedTrees.jl__c1of1:T0019.1",
+  "gimli-org__pyGIMLi__c1of1:T0002.1",
+  "gimli-org__pyGIMLi__c1of1:T0002.2",
+  "gimli-org__pyGIMLi__c1of1:T0002.3",
+  "idaholab__moose__c1of1:T0003.2",
+  "idaholab__moose__c1of1:T0007.2",
+  "idaholab__moose__c1of1:T0014.2"
+ ]
+}
