@@ -69,7 +69,7 @@ CLAIMS. Each entry of the stage claims one span of the right-hand side (RHS):
   - via_name, computed or outside entries, and a factor "1" with neither a column nor implicit_unit: unparsed.
   A claim inside a call's arguments or a subscript, or a chain through a bracket group holding a top-level '+' or
   '-' (a literal multiplying several terms, e.g. 0.5*(u + u1 + dt*L(u1))), is unparsed. Two entries claiming one
-  token: unparsed.
+  token: unparsed. ('+' and '-' include Julia's broadcast '.+' and '.-' throughout.)
 COVERAGE. Every token of the RHS is claimed by exactly one entry, or is the '/' and literal of a divisor of the
 stage's entries (loader_v2.divisor_occurrence), or is '+', a plain bracket, or a final ';'. Any other token (a name,
 a call, a literal, '-', '*', ...) is unclaimed: step_term_unclaimed at its file:line:col. This contains the brief's
@@ -114,6 +114,7 @@ from physverify import rk_round2 as RR                    # noqa: E402
 UNCLAIMED, UNPARSED, MISMATCH = "step_term_unclaimed", "step_coverage_unparsed", "step_operand_mismatch"
 R56_CAUSES = (UNCLAIMED, UNPARSED, MISMATCH)
 TWICE = "position recorded twice"
+_TWICE_PROBLEM = re.compile(r"entry \d+ \((.*)\): " + re.escape(TWICE))         # loader.artifact_schema's wording
 MAX_LINES = 50
 
 RULES = (
@@ -153,6 +154,8 @@ _TOK = re.compile(r"""
 |(?P<op>\.\*|\./|\.\^|\.\+|\.-|\*\*|//|[-+*/^=;,()\[\]{}])
 """, re.X)
 MUL = {"*", "/", ".*", "./", "**", "^", ".^"}
+PLUS = ("+", ".+")
+ADDSUB = ("+", "-", ".+", ".-")
 OPEN, CLOSE = "([{", ")]}"
 
 
@@ -268,7 +271,7 @@ class Expr:
 
     def top_additive(self, o):
         c = self.match[o]
-        return any(self.T[j].text in ("+", "-") and self.parent[j] == o for j in range(o + 1, c))
+        return any(self.T[j].text in ADDSUB and self.parent[j] == o for j in range(o + 1, c))
 
     def check_context(self, first, last):
         """Refuse a claim inside a call's arguments or a subscript (every enclosing bracket must be a plain group)."""
@@ -548,8 +551,8 @@ def _col(f, off):
 def _additive_ctx(X, first, last):
     before = X.T[first - 1] if first > 0 else None
     after = X.T[last] if last < len(X.T) else None
-    ok_l = before is None or before.text == "+" or (before.text == "(" and X.plain(first - 1))
-    ok_r = after is None or after.text in ("+", "-", ";") or (after.text == ")" and X.plain(X.match[last]))
+    ok_l = before is None or before.text in PLUS or (before.text == "(" and X.plain(first - 1))
+    ok_r = after is None or after.text in ADDSUB + (";",) or (after.text == ")" and X.plain(X.match[last]))
     return ok_l and ok_r
 
 
@@ -625,7 +628,7 @@ def stage_claims(entries, st, f, lang, divisor_ranges):
                     continue
                 if not _additive_ctx(X, k, last):
                     continue
-                if any(X.T[j].text in ("+", "-") and X.parent[j] == X.parent[k] for j in range(k, last)):
+                if any(X.T[j].text in ADDSUB and X.parent[j] == X.parent[k] for j in range(k, last)):
                     raise _unparsed(f"implicit_unit operand {text!r} spans several terms")
                 cands.append((k, last))
             else:
@@ -662,7 +665,7 @@ def coverage(X, claims, in_div, f):
     for k, t in enumerate(X.T):
         if k in owner or k in in_div:
             continue
-        if t.text == "+":
+        if t.text in PLUS:
             continue
         if t.text in "()" and X.plain(k if t.text == "(" else X.match[k]):
             continue
@@ -949,11 +952,10 @@ class _LoaderProxy:
             self._plan.v1_guards = r.get("guards")
         g = copy.deepcopy(r.get("guards") or {})
         if "G1" in g:
-            ok = set(self._plan.approved)
-            probs = [x for x in g["G1"]["problems"]
-                     if not (x.endswith(": " + TWICE) and re.fullmatch(r"entry \d+ \((.*)\): " + re.escape(TWICE), x)
-                             and re.fullmatch(r"entry \d+ \((.*)\): " + re.escape(TWICE), x)[1] in ok)]
-            probs += self._plan.inject
+            def approved(x):
+                m = _TWICE_PROBLEM.fullmatch(x)
+                return m is not None and m[1] in self._plan.approved
+            probs = [x for x in g["G1"]["problems"] if not approved(x)] + self._plan.inject
             g["G1"] = {**g["G1"], "problems": probs, "pass": not probs}
         if "G8" in g:
             miss = [m for m in g["G8"]["missing"] if m not in set(self._plan.absent_zero)]

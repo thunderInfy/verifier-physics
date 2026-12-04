@@ -1060,3 +1060,14 @@ def test_r56_fortran_statement_over_a_continuation_line():
     r = ev56(f, art)
     assert r["row"] == "incomplete" and r["cause"] == R56.UNCLAIMED
     assert r["r56"]["stages"]["2"]["where"] == "m.f90:5:11"
+
+
+def test_r56_julia_ssprk3_step_code_types():
+    src = "function step(u, dt, t)\n" + "".join(x + "\n" for x in SSPRK3.splitlines()[1:]) + "end\n"
+    _, art = ssprk3_step(src=src)
+    art = json.loads(json.dumps(art).replace('"m.py"', '"m.jl"'))
+    f = {"m.jl": src}
+    assert ev(f, art)["cause"] == "G8 incomplete"
+    r = ev56(f, art)
+    assert r["row"] == "typed", (r["all_causes"], r["r56"])
+    assert vals(r["items"][0]["b"]) == ["1/6", "1/6", "2/3"] and sorted(r["absent_zero"]) == ABSENT_SSP3
