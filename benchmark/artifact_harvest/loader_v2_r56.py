@@ -116,6 +116,8 @@ R56_CAUSES = (UNCLAIMED, UNPARSED, MISMATCH)
 TWICE = "position recorded twice"
 _TWICE_PROBLEM = re.compile(r"entry \d+ \((.*)\): " + re.escape(TWICE))         # loader.artifact_schema's wording
 MAX_LINES = 50
+# a record field of the wrong shape met while planning (loader_v2's own guards refuse it): the rule is not applied
+_MALFORMED = (KeyError, TypeError, ValueError, IndexError, AttributeError)
 
 RULES = (
     {"id": "R5", "guard": "G8", "fields": ["(none: absent step-code term)"],
@@ -786,13 +788,8 @@ def make_plan(art, read_source):
         return stmt_at(next(iter(paths)), min(e["line"] for _, e in es))
 
     # ---------------- R6
-    dups = defaultdict(list)
-    for n, e in ents:
-        dups[e["pos"]].append((n, e))
-    for pos, es in sorted(dups.items()):
-        if len(es) < 2:
-            continue
-        p = LO.parse_pos(pos)
+    def r6_why(p, es):
+        """None if R6 sums the entries es at position p, else the reason."""
         why = None
         if len({json.dumps(e.get("divisor"), sort_keys=True) for _, e in es}) != 1:
             why = "the entries carry different divisors"
@@ -821,6 +818,19 @@ def make_plan(art, read_source):
                     why = f"statement not delimited: {st.msg}"
                 elif not all(st.lo <= e["line"] <= st.hi for _, e in es):
                     why = f"the entries are not in one statement ({st.lo}-{st.hi})"
+        return why
+
+    dups = defaultdict(list)
+    for n, e in ents:
+        dups[e["pos"]].append((n, e))
+    for pos, es in sorted(dups.items()):
+        if len(es) < 2:
+            continue
+        p = LO.parse_pos(pos)
+        try:
+            why = r6_why(p, es)
+        except _MALFORMED as x:
+            why = f"malformed or unreadable record field ({type(x).__name__}: {x})"
         if why is None:
             plan.approved[pos] = [n for n, _ in es]
             plan.r6[pos] = {"decision": "summed", "entries": [n for n, _ in es]}
@@ -929,6 +939,9 @@ def make_plan(art, read_source):
             check_operands(X, claims, by_row[i], resolver(i, st.file), lang, f)
         except _Refuse as x:
             rep.update(cause=x.cause, why=x.msg, where=x.where)
+            continue
+        except _MALFORMED as x:                    # a field loader_v2's own guards refuse; never a relaxation
+            rep.update(cause=UNPARSED, why=f"malformed or unreadable record field ({type(x).__name__}: {x})")
             continue
         rep["status"] = "covered"
         plan.absent_zero += miss

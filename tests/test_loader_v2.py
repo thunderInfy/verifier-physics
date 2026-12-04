@@ -1071,3 +1071,18 @@ def test_r56_julia_ssprk3_step_code_types():
     r = ev56(f, art)
     assert r["row"] == "typed", (r["all_causes"], r["r56"])
     assert vals(r["items"][0]["b"]) == ["1/6", "1/6", "2/3"] and sorted(r["absent_zero"]) == ABSENT_SSP3
+
+
+@pytest.mark.parametrize("which", ["rk4", "ssprk3"])
+def test_r56_malformed_factor_source_is_refused_not_a_crash(which):
+    f, art = rk4_twice() if which == "rk4" else ssprk3_step()
+    for e in art["entries"]:
+        if e["pos"] == ("beta[4][1]" if which == "rk4" else "beta[3][2]"):
+            e["factor_source"][0]["col_start"] = "x"
+            del e["factor_source"][0]["col_end"]
+    r = ev56(f, art)
+    assert r["row"] != "typed" and r["row"] == ev(f, art)["row"]
+    if which == "rk4":
+        assert "malformed" in r["r56"]["R6"]["beta[4][1]"]["reason"]
+    else:
+        assert r["r56"]["stages"]["3"]["cause"] == R56.UNPARSED
