@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "benchmark" / "artifact_harvest"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import run_round2_text as RUN                             # noqa: E402
-from test_loader_v2 import SSP3, ssp3                     # noqa: E402
+from test_loader_v2 import SSP3, ssp3, ssprk3_step        # noqa: E402
 
 CHUNK = "syn__repo__c1of1"
 
@@ -25,7 +25,11 @@ def _git(cwd, *args):
                            "core.hooksPath=/dev/null", *args], cwd=cwd, capture_output=True, text=True, check=True)
 
 
-def _setup(tmp_path, src=SSP3, time_args=("t", "t", "t", "t")):
+def _setup(tmp_path, src=SSP3, time_args=("t", "t", "t", "t"), make=None):
+    made = None
+    if make is not None:
+        files, made = make()
+        src = files["m.py"]
     repo = tmp_path / "clones" / "syn__repo"
     repo.mkdir(parents=True)
     _git(repo, "init", "-q")
@@ -33,7 +37,7 @@ def _setup(tmp_path, src=SSP3, time_args=("t", "t", "t", "t")):
     _git(repo, "add", "m.py")
     _git(repo, "commit", "-q", "-m", "x")
     sha = _git(repo, "rev-parse", "HEAD").stdout.strip()
-    _, art = ssp3(time_args=time_args, src=src)
+    art = made if made is not None else ssp3(time_args=time_args, src=src)[1]
     art["artifact_id"] = "T1.1"
     other = {"artifact_id": "T2.1", "form": "low_storage", "type_T": False, "step_code": False, "inactive": False,
              "name_in_code": None, "file": "m.py", "lines": [5, 5], "stages": 1, "embedded_pair": False,
@@ -122,3 +126,35 @@ def test_runner_refuses_other_chunk_sets_and_missing_commits(tmp_path, capsys):
 
 def test_expected_chunk_set_is_the_13():
     assert len(RUN.round1_chunks_with_artifacts(ROOT / "benchmark" / "artifact_harvest" / "extracted")) == 13
+
+
+def test_runner_rules_both_writes_primary_and_secondary_side_by_side(tmp_path):
+    """SSPRK3 step code with no zero term written: refused by the blind loader (G8), typed under r56 by R5."""
+    tmp = _setup(tmp_path, make=ssprk3_step)
+    assert _run(tmp, "--any-chunks", "--rules", "both") == 0
+    out = tmp / "out"
+    blind = json.loads((out / "summary.json").read_text())
+    assert blind["rules"] == "blind" and blind["typed_route_a"] == 0
+    assert (out / "loader_v2.jsonl").exists() and (out / "r56" / "loader_v2_r56.jsonl").exists()
+    s56 = json.loads((out / "r56" / "summary.json").read_text())
+    assert s56["rules"] == "r56" and s56["typed_route_a"] == 1
+    rep56 = (out / "r56" / "report.md").read_text()
+    assert "SECONDARY" in rep56 and "designed after seeing round-2" in rep56
+    cmp = json.loads((out / "rules_compare.json").read_text())
+    assert cmp["primary"]["typed"] == 0 and cmp["secondary"]["typed"] == 1
+    (d,) = cmp["delta"]
+    assert d["round1_artifact"] == f"{CHUNK}:T1.1" and d["typed_under"] == "r56 only"
+    assert (d["blind_row"], d["blind_cause"], d["r56_row"]) == ("incomplete", "G8 incomplete", "typed")
+    assert d["rules"] == ["R5 (4 absent_zero: beta[2][0], beta[3][0], alpha[3][1], beta[3][1])"]
+    md = (out / "rules_compare.md").read_text()
+    assert "| PRIMARY |" in md and "| SECONDARY |" in md and "not evaluated here" in md
+    (v,) = [json.loads(x) for x in (out / "r56" / "verdicts.jsonl").read_text().splitlines()]
+    assert v["certified_order"] == {"autonomous": 3, "nonautonomous": 3}
+
+
+def test_runner_rules_r56_alone(tmp_path):
+    tmp = _setup(tmp_path, make=ssprk3_step)
+    assert _run(tmp, "--any-chunks", "--rules", "r56") == 0
+    out = tmp / "out"
+    assert (out / "loader_v2_r56.jsonl").exists() and not (out / "loader_v2.jsonl").exists()
+    assert json.loads((out / "summary.json").read_text())["typed_route_a"] == 1
