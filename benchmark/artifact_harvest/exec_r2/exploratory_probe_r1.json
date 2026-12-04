@@ -1,0 +1,244 @@
+{
+ "artifacts": [
+  {
+   "adapter": "benchmark/artifact_harvest/exec_r2/adapters/gimli-org__pyGIMLi.py",
+   "adapter_form": "shu_osher",
+   "adapter_sha256": "f9293f9269fedb570b2f83010a3ac3bbc7f93eafac2d38edc234e16830c4c2a8",
+   "adapter_status": "ACCEPTING",
+   "artifact_id": "T0002.1",
+   "c": {
+    "c[1]": {
+     "kind": "exact",
+     "value": "0/1"
+    }
+   },
+   "chunk": "gimli-org__pyGIMLi__c1of1",
+   "executed_kinds": [
+    "exact"
+   ],
+   "extra": [],
+   "file": "pygimli/solver/solver.py",
+   "lines": [
+    2768,
+    2772
+   ],
+   "method": "tagging probe (step code)",
+   "mismatch": [],
+   "missing_c": [],
+   "not_comparable": [],
+   "pass": true,
+   "positions": 2,
+   "problem": null,
+   "record_form": "shu_osher",
+   "reproduced": true,
+   "table_kind": "COMPUTED (exact)"
+  },
+  {
+   "adapter": "benchmark/artifact_harvest/exec_r2/adapters/gimli-org__pyGIMLi.py",
+   "adapter_form": "shu_osher",
+   "adapter_sha256": "f9293f9269fedb570b2f83010a3ac3bbc7f93eafac2d38edc234e16830c4c2a8",
+   "adapter_status": "ACCEPTING",
+   "artifact_id": "T0002.2",
+   "c": {
+    "c[1]": {
+     "kind": "exact",
+     "value": "0/1"
+    },
+    "c[2]": {
+     "kind": "exact",
+     "value": "0/1"
+    },
+    "c[3]": {
+     "kind": "exact",
+     "value": "0/1"
+    }
+   },
+   "chunk": "gimli-org__pyGIMLi__c1of1",
+   "executed_kinds": [
+    "exact"
+   ],
+   "extra": [],
+   "file": "pygimli/solver/solver.py",
+   "lines": [
+    2774,
+    2783
+   ],
+   "method": "tagging probe (step code)",
+   "mismatch": [],
+   "missing_c": [],
+   "not_comparable": [],
+   "pass": true,
+   "positions": 8,
+   "problem": null,
+   "record_form": "shu_osher",
+   "reproduced": true,
+   "table_kind": "COMPUTED (exact)"
+  },
+  {
+   "adapter": "benchmark/artifact_harvest/exec_r2/adapters/gimli-org__pyGIMLi.py",
+   "adapter_form": "shu_osher",
+   "adapter_sha256": "f9293f9269fedb570b2f83010a3ac3bbc7f93eafac2d38edc234e16830c4c2a8",
+   "adapter_status": "ACCEPTING",
+   "artifact_id": "T0002.3",
+   "c": {
+    "c[1]": {
+     "kind": "exact",
+     "value": "0/1"
+    },
+    "c[2]": {
+     "kind": "exact",
+     "value": "1/2"
+    },
+    "c[3]": {
+     "kind": "exact",
+     "value": "1/2"
+    },
+    "c[4]": {
+     "kind": "exact",
+     "value": "1/1"
+    }
+   },
+   "chunk": "gimli-org__pyGIMLi__c1of1",
+   "executed_kinds": [
+    "double",
+    "exact"
+   ],
+   "extra": [],
+   "file": "pygimli/solver/solver.py",
+   "lines": [
+    2785,
+    2795
+   ],
+   "method": "tagging probe (step code)",
+   "mismatch": [],
+   "missing_c": [],
+   "not_comparable": [],
+   "pass": true,
+   "positions": 11,
+   "problem": null,
+   "record_form": "shu_osher",
+   "reproduced": true,
+   "table_kind": "COMPUTED"
+  },
+  {
+   "adapter": "benchmark/artifact_harvest/exec_r2/adapters/idaholab__moose.py",
+   "adapter_form": "shu_osher",
+   "adapter_sha256": "b9f4253655f62280e3b1dee6b1a9b0e061764303e24d512d6396db94f6452e52",
+   "adapter_status": "ACCEPTING",
+   "artifact_id": "T0030.1",
+   "c": {
+    "c[1]": {
+     "kind": "double",
+     "repr": "0.0",
+     "value": "0/1"
+    }
+   },
+   "chunk": "idaholab__moose__c1of1",
+   "executed_kinds": [
+    "double"
+   ],
+   "extra": [],
+   "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+   "lines": [
+    61,
+    61
+   ],
+   "method": "tagging probe (step code)",
+   "mismatch": [],
+   "missing_c": [],
+   "not_comparable": [],
+   "pass": true,
+   "positions": 3,
+   "problem": null,
+   "record_form": "shu_osher",
+   "reproduced": true,
+   "table_kind": "COMPUTED"
+  },
+  {
+   "adapter": "benchmark/artifact_harvest/exec_r2/adapters/idaholab__moose.py",
+   "adapter_form": "shu_osher",
+   "adapter_sha256": "b9f4253655f62280e3b1dee6b1a9b0e061764303e24d512d6396db94f6452e52",
+   "adapter_status": "ACCEPTING",
+   "artifact_id": "T0030.2",
+   "c": {
+    "c[1]": {
+     "kind": "double",
+     "repr": "0.0",
+     "value": "0/1"
+    },
+    "c[2]": {
+     "kind": "double",
+     "repr": "1.0",
+     "value": "1/1"
+    }
+   },
+   "chunk": "idaholab__moose__c1of1",
+   "executed_kinds": [
+    "double"
+   ],
+   "extra": [],
+   "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+   "lines": [
+    62,
+    62
+   ],
+   "method": "tagging probe (step code)",
+   "mismatch": [],
+   "missing_c": [],
+   "not_comparable": [],
+   "pass": true,
+   "positions": 8,
+   "problem": null,
+   "record_form": "shu_osher",
+   "reproduced": true,
+   "table_kind": "COMPUTED"
+  },
+  {
+   "adapter": "benchmark/artifact_harvest/exec_r2/adapters/idaholab__moose.py",
+   "adapter_form": "shu_osher",
+   "adapter_sha256": "b9f4253655f62280e3b1dee6b1a9b0e061764303e24d512d6396db94f6452e52",
+   "adapter_status": "ACCEPTING",
+   "artifact_id": "T0030.3",
+   "c": {
+    "c[1]": {
+     "kind": "double",
+     "repr": "0.0",
+     "value": "0/1"
+    },
+    "c[2]": {
+     "kind": "double",
+     "repr": "1.0",
+     "value": "1/1"
+    },
+    "c[3]": {
+     "kind": "double",
+     "repr": "0.5",
+     "value": "1/2"
+    }
+   },
+   "chunk": "idaholab__moose__c1of1",
+   "executed_kinds": [
+    "double"
+   ],
+   "extra": [],
+   "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+   "lines": [
+    63,
+    68
+   ],
+   "method": "tagging probe (step code)",
+   "mismatch": [],
+   "missing_c": [],
+   "not_comparable": [],
+   "pass": true,
+   "positions": 15,
+   "problem": null,
+   "record_form": "shu_osher",
+   "reproduced": true,
+   "table_kind": "COMPUTED"
+  }
+ ],
+ "n": 6,
+ "reproduced": 6,
+ "rule": "ARTIFACT_PREREG.md s12, 2026-12-04 AMENDMENT route (b) (3): EXPLORATORY, not gating; round-1 adjudicated positions only"
+}

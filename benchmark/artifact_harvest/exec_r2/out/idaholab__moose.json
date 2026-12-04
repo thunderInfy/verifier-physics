@@ -1,0 +1,393 @@
+{
+ "adapter": "benchmark/artifact_harvest/exec_r2/adapters/idaholab__moose.py",
+ "adapter_sha256": "b9f4253655f62280e3b1dee6b1a9b0e061764303e24d512d6396db94f6452e52",
+ "artifacts": [
+  {
+   "all_non_c_mapped": true,
+   "artifact_id": "T0030.1",
+   "butcher": {
+    "b[1]": {
+     "kind": "double",
+     "repr": "1.0",
+     "value": "1/1"
+    },
+    "c[1]": {
+     "kind": "double",
+     "repr": "0.0",
+     "value": "0/1"
+    }
+   },
+   "c": {
+    "c[1]": {
+     "kind": "double",
+     "repr": "0.0",
+     "value": "0/1"
+    }
+   },
+   "c_calls": 1,
+   "c_source": "time argument",
+   "calls": 1,
+   "form": "shu_osher",
+   "method": "tagging probe (step code)",
+   "positions": {
+    "alpha[1][0]": {
+     "kind": "double",
+     "repr": "1.0",
+     "value": "1/1"
+    },
+    "beta[1][0]": {
+     "kind": "double",
+     "repr": "1.0",
+     "value": "1/1"
+    }
+   },
+   "positions_from": "code",
+   "replaced": "f, the right-hand side argument of solveStep",
+   "stages": 1,
+   "status": "ACCEPTING",
+   "table_as_stored": {
+    "a[0][0]": {
+     "kind": "double",
+     "repr": "1.0",
+     "value": "1/1"
+    },
+    "b[0]": {
+     "kind": "double",
+     "repr": "1.0",
+     "value": "1/1"
+    },
+    "c[0]": {
+     "kind": "double",
+     "repr": "0.0",
+     "value": "0/1"
+    }
+   },
+   "unmapped": {}
+  },
+  {
+   "all_non_c_mapped": true,
+   "artifact_id": "T0030.2",
+   "butcher": {
+    "A[2][1]": {
+     "kind": "double",
+     "repr": "1.0",
+     "value": "1/1"
+    },
+    "b[1]": {
+     "kind": "double",
+     "repr": "0.5",
+     "value": "1/2"
+    },
+    "b[2]": {
+     "kind": "double",
+     "repr": "0.5",
+     "value": "1/2"
+    },
+    "c[1]": {
+     "kind": "double",
+     "repr": "0.0",
+     "value": "0/1"
+    },
+    "c[2]": {
+     "kind": "double",
+     "repr": "1.0",
+     "value": "1/1"
+    }
+   },
+   "c": {
+    "c[1]": {
+     "kind": "double",
+     "repr": "0.0",
+     "value": "0/1"
+    },
+    "c[2]": {
+     "kind": "double",
+     "repr": "1.0",
+     "value": "1/1"
+    }
+   },
+   "c_calls": 2,
+   "c_source": "time argument",
+   "calls": 2,
+   "form": "shu_osher",
+   "method": "tagging probe (step code)",
+   "positions": {
+    "alpha[1][0]": {
+     "kind": "double",
+     "repr": "1.0",
+     "value": "1/1"
+    },
+    "alpha[2][0]": {
+     "kind": "double",
+     "repr": "0.5",
+     "value": "1/2"
+    },
+    "alpha[2][1]": {
+     "kind": "double",
+     "repr": "0.5",
+     "value": "1/2"
+    },
+    "beta[1][0]": {
+     "kind": "double",
+     "repr": "1.0",
+     "value": "1/1"
+    },
+    "beta[2][1]": {
+     "kind": "double",
+     "repr": "0.5",
+     "value": "1/2"
+    }
+   },
+   "positions_from": "code",
+   "replaced": "f, the right-hand side argument of solveStep",
+   "stages": 2,
+   "status": "ACCEPTING",
+   "table_as_stored": {
+    "a[0][0]": {
+     "kind": "double",
+     "repr": "1.0",
+     "value": "1/1"
+    },
+    "a[0][1]": {
+     "kind": "double",
+     "repr": "0.0",
+     "value": "0/1"
+    },
+    "a[1][0]": {
+     "kind": "double",
+     "repr": "0.5",
+     "value": "1/2"
+    },
+    "a[1][1]": {
+     "kind": "double",
+     "repr": "0.5",
+     "value": "1/2"
+    },
+    "b[0]": {
+     "kind": "double",
+     "repr": "1.0",
+     "value": "1/1"
+    },
+    "b[1]": {
+     "kind": "double",
+     "repr": "0.5",
+     "value": "1/2"
+    },
+    "c[0]": {
+     "kind": "double",
+     "repr": "0.0",
+     "value": "0/1"
+    },
+    "c[1]": {
+     "kind": "double",
+     "repr": "1.0",
+     "value": "1/1"
+    }
+   },
+   "unmapped": {}
+  },
+  {
+   "all_non_c_mapped": true,
+   "artifact_id": "T0030.3",
+   "butcher": {
+    "A[2][1]": {
+     "kind": "double",
+     "repr": "1.0",
+     "value": "1/1"
+    },
+    "A[3][1]": {
+     "kind": "double",
+     "repr": "0.25",
+     "value": "1/4"
+    },
+    "A[3][2]": {
+     "kind": "double",
+     "repr": "0.25",
+     "value": "1/4"
+    },
+    "b[1]": {
+     "kind": "double",
+     "repr": "0.16666666666666666",
+     "value": "6004799503160661/36028797018963968"
+    },
+    "b[2]": {
+     "kind": "double",
+     "repr": "0.16666666666666666",
+     "value": "6004799503160661/36028797018963968"
+    },
+    "b[3]": {
+     "kind": "double",
+     "repr": "0.6666666666666666",
+     "value": "6004799503160661/9007199254740992"
+    },
+    "c[1]": {
+     "kind": "double",
+     "repr": "0.0",
+     "value": "0/1"
+    },
+    "c[2]": {
+     "kind": "double",
+     "repr": "1.0",
+     "value": "1/1"
+    },
+    "c[3]": {
+     "kind": "double",
+     "repr": "0.5",
+     "value": "1/2"
+    }
+   },
+   "c": {
+    "c[1]": {
+     "kind": "double",
+     "repr": "0.0",
+     "value": "0/1"
+    },
+    "c[2]": {
+     "kind": "double",
+     "repr": "1.0",
+     "value": "1/1"
+    },
+    "c[3]": {
+     "kind": "double",
+     "repr": "0.5",
+     "value": "1/2"
+    }
+   },
+   "c_calls": 3,
+   "c_source": "time argument",
+   "calls": 3,
+   "form": "shu_osher",
+   "method": "tagging probe (step code)",
+   "positions": {
+    "alpha[1][0]": {
+     "kind": "double",
+     "repr": "1.0",
+     "value": "1/1"
+    },
+    "alpha[2][0]": {
+     "kind": "double",
+     "repr": "0.75",
+     "value": "3/4"
+    },
+    "alpha[2][1]": {
+     "kind": "double",
+     "repr": "0.25",
+     "value": "1/4"
+    },
+    "alpha[3][0]": {
+     "kind": "double",
+     "repr": "0.3333333333333333",
+     "value": "6004799503160661/18014398509481984"
+    },
+    "alpha[3][2]": {
+     "kind": "double",
+     "repr": "0.6666666666666666",
+     "value": "6004799503160661/9007199254740992"
+    },
+    "beta[1][0]": {
+     "kind": "double",
+     "repr": "1.0",
+     "value": "1/1"
+    },
+    "beta[2][1]": {
+     "kind": "double",
+     "repr": "0.25",
+     "value": "1/4"
+    },
+    "beta[3][2]": {
+     "kind": "double",
+     "repr": "0.6666666666666666",
+     "value": "6004799503160661/9007199254740992"
+    }
+   },
+   "positions_from": "code",
+   "replaced": "f, the right-hand side argument of solveStep",
+   "stages": 3,
+   "status": "ACCEPTING",
+   "table_as_stored": {
+    "a[0][0]": {
+     "kind": "double",
+     "repr": "1.0",
+     "value": "1/1"
+    },
+    "a[0][1]": {
+     "kind": "double",
+     "repr": "0.0",
+     "value": "0/1"
+    },
+    "a[0][2]": {
+     "kind": "double",
+     "repr": "0.0",
+     "value": "0/1"
+    },
+    "a[1][0]": {
+     "kind": "double",
+     "repr": "0.75",
+     "value": "3/4"
+    },
+    "a[1][1]": {
+     "kind": "double",
+     "repr": "0.25",
+     "value": "1/4"
+    },
+    "a[1][2]": {
+     "kind": "double",
+     "repr": "0.0",
+     "value": "0/1"
+    },
+    "a[2][0]": {
+     "kind": "double",
+     "repr": "0.3333333333333333",
+     "value": "6004799503160661/18014398509481984"
+    },
+    "a[2][1]": {
+     "kind": "double",
+     "repr": "0.0",
+     "value": "0/1"
+    },
+    "a[2][2]": {
+     "kind": "double",
+     "repr": "0.6666666666666666",
+     "value": "6004799503160661/9007199254740992"
+    },
+    "b[0]": {
+     "kind": "double",
+     "repr": "1.0",
+     "value": "1/1"
+    },
+    "b[1]": {
+     "kind": "double",
+     "repr": "0.25",
+     "value": "1/4"
+    },
+    "b[2]": {
+     "kind": "double",
+     "repr": "0.6666666666666666",
+     "value": "6004799503160661/9007199254740992"
+    },
+    "c[0]": {
+     "kind": "double",
+     "repr": "0.0",
+     "value": "0/1"
+    },
+    "c[1]": {
+     "kind": "double",
+     "repr": "1.0",
+     "value": "1/1"
+    },
+    "c[2]": {
+     "kind": "double",
+     "repr": "0.5",
+     "value": "1/2"
+    }
+   },
+   "unmapped": {}
+  }
+ ],
+ "commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+ "probe_sha256": "9fc4571e95d34367f7bb4e091cca7c79bce4821932e5dc1006b35f3903ad5f48",
+ "python": "3.12.3",
+ "repository": "idaholab/moose",
+ "route": "b",
+ "run_adapter_sha256": "9a13d26bc471274eabf7a3385886e7d4ff585823022c7a284b86f6befffb386d"
+}

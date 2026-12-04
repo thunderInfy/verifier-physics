@@ -1,0 +1,1437 @@
+{
+ "artifacts": [
+  {
+   "artifact_id": "T0007.1",
+   "call_path": [
+    "src/solvers/explicit_tableaus.jl:91-96 ExplicitTableau(::SSP22Heuns)",
+    "src/solvers/explicit_tableaus.jl:27-38"
+   ],
+   "chunk": "CliMA__ClimaTimeSteppers.jl__c1of1",
+   "file": "src/solvers/explicit_tableaus.jl",
+   "inactive": false,
+   "language": "julia",
+   "lines": [
+    93,
+    95
+   ],
+   "reason": null,
+   "repository": "CliMA/ClimaTimeSteppers.jl",
+   "seen_by_spike": true,
+   "status": "ACCEPTING",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0007.2",
+   "call_path": [
+    "src/solvers/explicit_tableaus.jl:104-113 ExplicitTableau(::SSP33ShuOsher)",
+    "src/solvers/explicit_tableaus.jl:27-38"
+   ],
+   "chunk": "CliMA__ClimaTimeSteppers.jl__c1of1",
+   "file": "src/solvers/explicit_tableaus.jl",
+   "inactive": false,
+   "language": "julia",
+   "lines": [
+    107,
+    111
+   ],
+   "reason": null,
+   "repository": "CliMA/ClimaTimeSteppers.jl",
+   "seen_by_spike": true,
+   "status": "ACCEPTING",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0007.3",
+   "call_path": [
+    "src/solvers/explicit_tableaus.jl:122-132 ExplicitTableau(::RK4)",
+    "src/solvers/explicit_tableaus.jl:27-38"
+   ],
+   "chunk": "CliMA__ClimaTimeSteppers.jl__c1of1",
+   "file": "src/solvers/explicit_tableaus.jl",
+   "inactive": false,
+   "language": "julia",
+   "lines": [
+    125,
+    130
+   ],
+   "reason": null,
+   "repository": "CliMA/ClimaTimeSteppers.jl",
+   "seen_by_spike": true,
+   "status": "ACCEPTING",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0037.1",
+   "call_path": [
+    "anuga/shallow_water/gpu/gpu_kernels.c:686-817"
+   ],
+   "chunk": "GeoscienceAustralia__anuga_core__c1of2",
+   "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+   "inactive": false,
+   "language": "c",
+   "lines": [
+    686,
+    817
+   ],
+   "reason": "C file of anuga's GPU/OpenMP extension (gcc exists, but the extension is built by meson, which needs a C++ compiler, meson.build:9; none on this VM, no root); its arithmetic is on float64 device arrays",
+   "repository": "GeoscienceAustralia/anuga_core",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": true
+  },
+  {
+   "artifact_id": "T0037.2",
+   "call_path": [
+    "anuga/shallow_water/gpu/gpu_kernels.c:835-839"
+   ],
+   "chunk": "GeoscienceAustralia__anuga_core__c1of2",
+   "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+   "inactive": true,
+   "language": "c",
+   "lines": [
+    835,
+    839
+   ],
+   "reason": "C file of anuga's GPU/OpenMP extension (gcc exists, but the extension is built by meson, which needs a C++ compiler, meson.build:9; none on this VM, no root); its arithmetic is on float64 device arrays",
+   "repository": "GeoscienceAustralia/anuga_core",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": true
+  },
+  {
+   "artifact_id": "T0050.1",
+   "call_path": [
+    "anuga/shallow_water/shallow_water_domain.py:7130 _evolve_one_rk2_step_gpu",
+    "anuga/shallow_water/shallow_water_domain.py:7315"
+   ],
+   "chunk": "GeoscienceAustralia__anuga_core__c2of2",
+   "file": "anuga/shallow_water/shallow_water_domain.py",
+   "inactive": false,
+   "language": "python",
+   "lines": [
+    7170,
+    7315
+   ],
+   "reason": "anuga's stage arithmetic is in its compiled extension (C/C++/Cython, meson-python); the build at the commit fails on this VM: meson.build:9 declares 'cpp' and there is no C++ compiler (no root to install one); built, it would still combine float64 arrays in compiled code (not exact types)",
+   "repository": "GeoscienceAustralia/anuga_core",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": true
+  },
+  {
+   "artifact_id": "T0054.1",
+   "call_path": [
+    "anuga/shallow_water/shallow_water_domain.py:7639 _evolve_one_rk3_step_gpu",
+    "anuga/shallow_water/shallow_water_domain.py:7771",
+    "anuga/shallow_water/shallow_water_domain.py:7791"
+   ],
+   "chunk": "GeoscienceAustralia__anuga_core__c2of2",
+   "file": "anuga/shallow_water/shallow_water_domain.py",
+   "inactive": false,
+   "language": "python",
+   "lines": [
+    7733,
+    7791
+   ],
+   "reason": "anuga's stage arithmetic is in its compiled extension (C/C++/Cython, meson-python); the build at the commit fails on this VM: meson.build:9 declares 'cpp' and there is no C++ compiler (no root to install one); built, it would still combine float64 arrays in compiled code (not exact types)",
+   "repository": "GeoscienceAustralia/anuga_core",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": true
+  },
+  {
+   "artifact_id": "T0055.1",
+   "call_path": [
+    "anuga/shallow_water/shallow_water_domain.py:7903-7905"
+   ],
+   "chunk": "GeoscienceAustralia__anuga_core__c2of2",
+   "file": "anuga/shallow_water/shallow_water_domain.py",
+   "inactive": true,
+   "language": "python",
+   "lines": [
+    7904,
+    7905
+   ],
+   "reason": "docstring prose of evolve_one_rk3_step",
+   "repository": "GeoscienceAustralia/anuga_core",
+   "seen_by_spike": false,
+   "status": "not code",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0056.1",
+   "call_path": [
+    "anuga/shallow_water/shallow_water_domain.py:7902 evolve_one_rk3_step",
+    "anuga/shallow_water/shallow_water_domain.py:7993",
+    "anuga/shallow_water/shallow_water_domain.py:8030",
+    "anuga/shallow_water/shallow_water_domain.py:8054-8070"
+   ],
+   "chunk": "GeoscienceAustralia__anuga_core__c2of2",
+   "file": "anuga/shallow_water/shallow_water_domain.py",
+   "inactive": false,
+   "language": "python",
+   "lines": [
+    7923,
+    8030
+   ],
+   "reason": "anuga's stage arithmetic is in its compiled extension (C/C++/Cython, meson-python); the build at the commit fails on this VM: meson.build:9 declares 'cpp' and there is no C++ compiler (no root to install one); built, it would still combine float64 arrays in compiled code (not exact types)",
+   "repository": "GeoscienceAustralia/anuga_core",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": true
+  },
+  {
+   "artifact_id": "T0056.2",
+   "call_path": [
+    "anuga/shallow_water/shallow_water_domain.py:8026"
+   ],
+   "chunk": "GeoscienceAustralia__anuga_core__c2of2",
+   "file": "anuga/shallow_water/shallow_water_domain.py",
+   "inactive": true,
+   "language": "python",
+   "lines": [
+    8026,
+    8026
+   ],
+   "reason": "commented-out call",
+   "repository": "GeoscienceAustralia/anuga_core",
+   "seen_by_spike": false,
+   "status": "not code",
+   "step_code": true
+  },
+  {
+   "artifact_id": "T0090.1",
+   "call_path": [
+    "cdac_script/test_DE_gpu.py:353-428"
+   ],
+   "chunk": "GeoscienceAustralia__anuga_core__c2of2",
+   "file": "cdac_script/test_DE_gpu.py",
+   "inactive": false,
+   "language": "python",
+   "lines": [
+    353,
+    428
+   ],
+   "reason": "anuga's stage arithmetic is in its compiled extension (C/C++/Cython, meson-python); the build at the commit fails on this VM: meson.build:9 declares 'cpp' and there is no C++ compiler (no root to install one); built, it would still combine float64 arrays in compiled code (not exact types)",
+   "repository": "GeoscienceAustralia/anuga_core",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": true
+  },
+  {
+   "artifact_id": "T0090.2",
+   "call_path": [
+    "cdac_script/test_DE_gpu.py:352-427"
+   ],
+   "chunk": "GeoscienceAustralia__anuga_core__c2of2",
+   "file": "cdac_script/test_DE_gpu.py",
+   "inactive": false,
+   "language": "python",
+   "lines": [
+    352,
+    427
+   ],
+   "reason": "anuga's stage arithmetic is in its compiled extension (C/C++/Cython, meson-python); the build at the commit fails on this VM: meson.build:9 declares 'cpp' and there is no C++ compiler (no root to install one); built, it would still combine float64 arrays in compiled code (not exact types)",
+   "repository": "GeoscienceAustralia/anuga_core",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": true
+  },
+  {
+   "artifact_id": "T0093.1",
+   "call_path": [
+    "cdac_script/test_DE_gpu.py:674-748"
+   ],
+   "chunk": "GeoscienceAustralia__anuga_core__c2of2",
+   "file": "cdac_script/test_DE_gpu.py",
+   "inactive": false,
+   "language": "python",
+   "lines": [
+    674,
+    748
+   ],
+   "reason": "anuga's stage arithmetic is in its compiled extension (C/C++/Cython, meson-python); the build at the commit fails on this VM: meson.build:9 declares 'cpp' and there is no C++ compiler (no root to install one); built, it would still combine float64 arrays in compiled code (not exact types)",
+   "repository": "GeoscienceAustralia/anuga_core",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": true
+  },
+  {
+   "artifact_id": "T0093.2",
+   "call_path": [
+    "cdac_script/test_DE_gpu.py:673-747"
+   ],
+   "chunk": "GeoscienceAustralia__anuga_core__c2of2",
+   "file": "cdac_script/test_DE_gpu.py",
+   "inactive": false,
+   "language": "python",
+   "lines": [
+    673,
+    747
+   ],
+   "reason": "anuga's stage arithmetic is in its compiled extension (C/C++/Cython, meson-python); the build at the commit fails on this VM: meson.build:9 declares 'cpp' and there is no C++ compiler (no root to install one); built, it would still combine float64 arrays in compiled code (not exact types)",
+   "repository": "GeoscienceAustralia/anuga_core",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": true
+  },
+  {
+   "artifact_id": "T0001.1",
+   "call_path": [
+    "benchmark/benchmarks.jl:6,12,13"
+   ],
+   "chunk": "SciML__RootedTrees.jl__c1of1",
+   "file": "benchmark/benchmarks.jl",
+   "inactive": false,
+   "language": "julia",
+   "lines": [
+    6,
+    12
+   ],
+   "reason": "statement evaluation (inline table in a benchmark script)",
+   "repository": "SciML/RootedTrees.jl",
+   "seen_by_spike": true,
+   "status": "NON-ACCEPTING",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0009.1",
+   "call_path": [
+    "src/RootedTrees.jl:2105-2107"
+   ],
+   "chunk": "SciML__RootedTrees.jl__c1of1",
+   "file": "src/RootedTrees.jl",
+   "inactive": false,
+   "language": "julia",
+   "lines": [
+    2105,
+    2106
+   ],
+   "reason": "statement evaluation (inline table in a precompile workload)",
+   "repository": "SciML/RootedTrees.jl",
+   "seen_by_spike": true,
+   "status": "NON-ACCEPTING",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0013.1",
+   "call_path": [
+    "src/precompile.jl:22-23"
+   ],
+   "chunk": "SciML__RootedTrees.jl__c1of1",
+   "file": "src/precompile.jl",
+   "inactive": true,
+   "language": "julia",
+   "lines": [
+    22,
+    23
+   ],
+   "reason": "commented out (each line starts with '#')",
+   "repository": "SciML/RootedTrees.jl",
+   "seen_by_spike": false,
+   "status": "not code",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0013.2",
+   "call_path": [
+    "src/precompile.jl:70-71"
+   ],
+   "chunk": "SciML__RootedTrees.jl__c1of1",
+   "file": "src/precompile.jl",
+   "inactive": true,
+   "language": "julia",
+   "lines": [
+    70,
+    71
+   ],
+   "reason": "commented out (each line starts with '#')",
+   "repository": "SciML/RootedTrees.jl",
+   "seen_by_spike": false,
+   "status": "not code",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0015.1",
+   "call_path": [
+    "src/time_integration_methods.jl:26 (jldoctest input)"
+   ],
+   "chunk": "SciML__RootedTrees.jl__c1of1",
+   "file": "src/time_integration_methods.jl",
+   "inactive": true,
+   "language": "julia",
+   "lines": [
+    26,
+    26
+   ],
+   "reason": "statement evaluation of a doctest input; CONTROL artifact (AMENDMENT route (b) (1))",
+   "repository": "SciML/RootedTrees.jl",
+   "seen_by_spike": true,
+   "status": "NON-ACCEPTING",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0019.1",
+   "call_path": [
+    "test/order_conditions_tests.jl:7-9"
+   ],
+   "chunk": "SciML__RootedTrees.jl__c1of1",
+   "file": "test/order_conditions_tests.jl",
+   "inactive": false,
+   "language": "julia",
+   "lines": [
+    7,
+    8
+   ],
+   "reason": "statement evaluation (inline table in a test); CONTROL artifact (AMENDMENT route (b) (1))",
+   "repository": "SciML/RootedTrees.jl",
+   "seen_by_spike": true,
+   "status": "NON-ACCEPTING",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0019.2",
+   "call_path": [
+    "test/order_conditions_tests.jl:26-28"
+   ],
+   "chunk": "SciML__RootedTrees.jl__c1of1",
+   "file": "test/order_conditions_tests.jl",
+   "inactive": false,
+   "language": "julia",
+   "lines": [
+    26,
+    27
+   ],
+   "reason": "statement evaluation (inline table in a test)",
+   "repository": "SciML/RootedTrees.jl",
+   "seen_by_spike": true,
+   "status": "NON-ACCEPTING",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0019.3",
+   "call_path": [
+    "test/order_conditions_tests.jl:57"
+   ],
+   "chunk": "SciML__RootedTrees.jl__c1of1",
+   "file": "test/order_conditions_tests.jl",
+   "inactive": false,
+   "language": "julia",
+   "lines": [
+    57,
+    57
+   ],
+   "reason": "statement evaluation (inline table in a test)",
+   "repository": "SciML/RootedTrees.jl",
+   "seen_by_spike": true,
+   "status": "NON-ACCEPTING",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0019.4",
+   "call_path": [
+    "test/order_conditions_tests.jl:143-145"
+   ],
+   "chunk": "SciML__RootedTrees.jl__c1of1",
+   "file": "test/order_conditions_tests.jl",
+   "inactive": false,
+   "language": "julia",
+   "lines": [
+    143,
+    144
+   ],
+   "reason": "statement evaluation (inline table in a test)",
+   "repository": "SciML/RootedTrees.jl",
+   "seen_by_spike": true,
+   "status": "NON-ACCEPTING",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0019.5",
+   "call_path": [
+    "test/order_conditions_tests.jl:172,178,184"
+   ],
+   "chunk": "SciML__RootedTrees.jl__c1of1",
+   "file": "test/order_conditions_tests.jl",
+   "inactive": false,
+   "language": "julia",
+   "lines": [
+    172,
+    183
+   ],
+   "reason": "statement evaluation (inline table in a test)",
+   "repository": "SciML/RootedTrees.jl",
+   "seen_by_spike": true,
+   "status": "NON-ACCEPTING",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0019.6",
+   "call_path": [
+    "test/order_conditions_tests.jl:218-220"
+   ],
+   "chunk": "SciML__RootedTrees.jl__c1of1",
+   "file": "test/order_conditions_tests.jl",
+   "inactive": false,
+   "language": "julia",
+   "lines": [
+    218,
+    219
+   ],
+   "reason": "statement evaluation (inline table in a test)",
+   "repository": "SciML/RootedTrees.jl",
+   "seen_by_spike": true,
+   "status": "NON-ACCEPTING",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0138.1",
+   "call_path": [
+    "src/base/cs_runge_kutta_integrator.h:434-435"
+   ],
+   "chunk": "code-saturne__code_saturne__c3of3",
+   "file": "src/base/cs_runge_kutta_integrator.h",
+   "inactive": false,
+   "language": "c",
+   "lines": [
+    434,
+    435
+   ],
+   "reason": "C++ source (or C built only inside a C++ project); no C++ compiler on this VM and no root to install one (not attempted); in-place double buffers would also make exact execution unlikely",
+   "repository": "code-saturne/code_saturne",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0138.2",
+   "call_path": [
+    "src/base/cs_runge_kutta_integrator.h:443-447"
+   ],
+   "chunk": "code-saturne__code_saturne__c3of3",
+   "file": "src/base/cs_runge_kutta_integrator.h",
+   "inactive": false,
+   "language": "c",
+   "lines": [
+    443,
+    447
+   ],
+   "reason": "C++ source (or C built only inside a C++ project); no C++ compiler on this VM and no root to install one (not attempted); in-place double buffers would also make exact execution unlikely",
+   "repository": "code-saturne/code_saturne",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0139.1",
+   "call_path": [
+    "src/base/cs_runge_kutta_integrator.h:478-484"
+   ],
+   "chunk": "code-saturne__code_saturne__c3of3",
+   "file": "src/base/cs_runge_kutta_integrator.h",
+   "inactive": false,
+   "language": "c",
+   "lines": [
+    478,
+    484
+   ],
+   "reason": "C++ source (or C built only inside a C++ project); no C++ compiler on this VM and no root to install one (not attempted); in-place double buffers would also make exact execution unlikely",
+   "repository": "code-saturne/code_saturne",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0139.2",
+   "call_path": [
+    "src/base/cs_runge_kutta_integrator.h:490-498"
+   ],
+   "chunk": "code-saturne__code_saturne__c3of3",
+   "file": "src/base/cs_runge_kutta_integrator.h",
+   "inactive": false,
+   "language": "c",
+   "lines": [
+    490,
+    498
+   ],
+   "reason": "C++ source (or C built only inside a C++ project); no C++ compiler on this VM and no root to install one (not attempted); in-place double buffers would also make exact execution unlikely",
+   "repository": "code-saturne/code_saturne",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0002.1",
+   "call_path": [
+    "include/ryujin/discretization/butcher_tableau.h:164-172"
+   ],
+   "chunk": "conservation-laws__ryujin__c1of1",
+   "file": "include/ryujin/discretization/butcher_tableau.h",
+   "inactive": false,
+   "language": "c",
+   "lines": [
+    164,
+    172
+   ],
+   "reason": "C++ source (or C built only inside a C++ project); no C++ compiler on this VM and no root to install one (not attempted); in-place double buffers would also make exact execution unlikely",
+   "repository": "conservation-laws/ryujin",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0002.2",
+   "call_path": [
+    "include/ryujin/discretization/butcher_tableau.h:174-183"
+   ],
+   "chunk": "conservation-laws__ryujin__c1of1",
+   "file": "include/ryujin/discretization/butcher_tableau.h",
+   "inactive": false,
+   "language": "c",
+   "lines": [
+    174,
+    183
+   ],
+   "reason": "C++ source (or C built only inside a C++ project); no C++ compiler on this VM and no root to install one (not attempted); in-place double buffers would also make exact execution unlikely",
+   "repository": "conservation-laws/ryujin",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0002.3",
+   "call_path": [
+    "include/ryujin/discretization/butcher_tableau.h:185-195"
+   ],
+   "chunk": "conservation-laws__ryujin__c1of1",
+   "file": "include/ryujin/discretization/butcher_tableau.h",
+   "inactive": false,
+   "language": "c",
+   "lines": [
+    185,
+    195
+   ],
+   "reason": "C++ source (or C built only inside a C++ project); no C++ compiler on this VM and no root to install one (not attempted); in-place double buffers would also make exact execution unlikely",
+   "repository": "conservation-laws/ryujin",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0002.4",
+   "call_path": [
+    "include/ryujin/discretization/butcher_tableau.h:197-208"
+   ],
+   "chunk": "conservation-laws__ryujin__c1of1",
+   "file": "include/ryujin/discretization/butcher_tableau.h",
+   "inactive": false,
+   "language": "c",
+   "lines": [
+    197,
+    208
+   ],
+   "reason": "C++ source (or C built only inside a C++ project); no C++ compiler on this VM and no root to install one (not attempted); in-place double buffers would also make exact execution unlikely",
+   "repository": "conservation-laws/ryujin",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0002.5",
+   "call_path": [
+    "include/ryujin/discretization/butcher_tableau.h:210-222"
+   ],
+   "chunk": "conservation-laws__ryujin__c1of1",
+   "file": "include/ryujin/discretization/butcher_tableau.h",
+   "inactive": false,
+   "language": "c",
+   "lines": [
+    210,
+    222
+   ],
+   "reason": "C++ source (or C built only inside a C++ project); no C++ compiler on this VM and no root to install one (not attempted); in-place double buffers would also make exact execution unlikely",
+   "repository": "conservation-laws/ryujin",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0004.1",
+   "call_path": [
+    "include/ryujin/discretization/time_integrator.h:71-77"
+   ],
+   "chunk": "conservation-laws__ryujin__c1of1",
+   "file": "include/ryujin/discretization/time_integrator.h",
+   "inactive": true,
+   "language": "c",
+   "lines": [
+    71,
+    77
+   ],
+   "reason": "C++ source (or C built only inside a C++ project); no C++ compiler on this VM and no root to install one (not attempted); in-place double buffers would also make exact execution unlikely",
+   "repository": "conservation-laws/ryujin",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0004.2",
+   "call_path": [
+    "include/ryujin/discretization/time_integrator.h:84-91"
+   ],
+   "chunk": "conservation-laws__ryujin__c1of1",
+   "file": "include/ryujin/discretization/time_integrator.h",
+   "inactive": true,
+   "language": "c",
+   "lines": [
+    84,
+    91
+   ],
+   "reason": "C++ source (or C built only inside a C++ project); no C++ compiler on this VM and no root to install one (not attempted); in-place double buffers would also make exact execution unlikely",
+   "repository": "conservation-laws/ryujin",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0004.3",
+   "call_path": [
+    "include/ryujin/discretization/time_integrator.h:104-110"
+   ],
+   "chunk": "conservation-laws__ryujin__c1of1",
+   "file": "include/ryujin/discretization/time_integrator.h",
+   "inactive": true,
+   "language": "c",
+   "lines": [
+    104,
+    110
+   ],
+   "reason": "C++ source (or C built only inside a C++ project); no C++ compiler on this VM and no root to install one (not attempted); in-place double buffers would also make exact execution unlikely",
+   "repository": "conservation-laws/ryujin",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0004.4",
+   "call_path": [
+    "include/ryujin/discretization/time_integrator.h:117-124"
+   ],
+   "chunk": "conservation-laws__ryujin__c1of1",
+   "file": "include/ryujin/discretization/time_integrator.h",
+   "inactive": true,
+   "language": "c",
+   "lines": [
+    117,
+    124
+   ],
+   "reason": "C++ source (or C built only inside a C++ project); no C++ compiler on this VM and no root to install one (not attempted); in-place double buffers would also make exact execution unlikely",
+   "repository": "conservation-laws/ryujin",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0004.5",
+   "call_path": [
+    "include/ryujin/discretization/time_integrator.h:131-138"
+   ],
+   "chunk": "conservation-laws__ryujin__c1of1",
+   "file": "include/ryujin/discretization/time_integrator.h",
+   "inactive": true,
+   "language": "c",
+   "lines": [
+    131,
+    138
+   ],
+   "reason": "C++ source (or C built only inside a C++ project); no C++ compiler on this VM and no root to install one (not attempted); in-place double buffers would also make exact execution unlikely",
+   "repository": "conservation-laws/ryujin",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0023.1",
+   "call_path": [
+    "source/discretization/time_stepping.template.h:50-62"
+   ],
+   "chunk": "conservation-laws__ryujin__c1of1",
+   "file": "source/discretization/time_stepping.template.h",
+   "inactive": false,
+   "language": "c",
+   "lines": [
+    50,
+    62
+   ],
+   "reason": "C++ source (or C built only inside a C++ project); no C++ compiler on this VM and no root to install one (not attempted); in-place double buffers would also make exact execution unlikely",
+   "repository": "conservation-laws/ryujin",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": true
+  },
+  {
+   "artifact_id": "T0024.1",
+   "call_path": [
+    "source/discretization/time_stepping.template.h:82-103"
+   ],
+   "chunk": "conservation-laws__ryujin__c1of1",
+   "file": "source/discretization/time_stepping.template.h",
+   "inactive": false,
+   "language": "c",
+   "lines": [
+    82,
+    103
+   ],
+   "reason": "C++ source (or C built only inside a C++ project); no C++ compiler on this VM and no root to install one (not attempted); in-place double buffers would also make exact execution unlikely",
+   "repository": "conservation-laws/ryujin",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": true
+  },
+  {
+   "artifact_id": "T0002.1",
+   "call_path": [
+    "pygimli/solver/solver.py:2763 step",
+    "pygimli/solver/solver.py:2768-2772"
+   ],
+   "chunk": "gimli-org__pyGIMLi__c1of1",
+   "file": "pygimli/solver/solver.py",
+   "inactive": false,
+   "language": "python",
+   "lines": [
+    2768,
+    2772
+   ],
+   "reason": null,
+   "repository": "gimli-org/pyGIMLi",
+   "seen_by_spike": true,
+   "status": "ACCEPTING",
+   "step_code": true
+  },
+  {
+   "artifact_id": "T0002.2",
+   "call_path": [
+    "pygimli/solver/solver.py:2763 step",
+    "pygimli/solver/solver.py:2774-2783"
+   ],
+   "chunk": "gimli-org__pyGIMLi__c1of1",
+   "file": "pygimli/solver/solver.py",
+   "inactive": false,
+   "language": "python",
+   "lines": [
+    2774,
+    2783
+   ],
+   "reason": null,
+   "repository": "gimli-org/pyGIMLi",
+   "seen_by_spike": true,
+   "status": "ACCEPTING",
+   "step_code": true
+  },
+  {
+   "artifact_id": "T0002.3",
+   "call_path": [
+    "pygimli/solver/solver.py:2763 step",
+    "pygimli/solver/solver.py:2785-2795"
+   ],
+   "chunk": "gimli-org__pyGIMLi__c1of1",
+   "file": "pygimli/solver/solver.py",
+   "inactive": false,
+   "language": "python",
+   "lines": [
+    2785,
+    2795
+   ],
+   "reason": null,
+   "repository": "gimli-org/pyGIMLi",
+   "seen_by_spike": true,
+   "status": "ACCEPTING",
+   "step_code": true
+  },
+  {
+   "artifact_id": "T0003.1",
+   "call_path": [
+    "framework/include/timeintegrators/ExplicitMidpoint.h:18-21"
+   ],
+   "chunk": "idaholab__moose__c1of1",
+   "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+   "inactive": true,
+   "language": "c",
+   "lines": [
+    18,
+    21
+   ],
+   "reason": "C++ source (or C built only inside a C++ project); no C++ compiler on this VM and no root to install one (not attempted); in-place double buffers would also make exact execution unlikely",
+   "repository": "idaholab/moose",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0003.2",
+   "call_path": [
+    "framework/include/timeintegrators/ExplicitMidpoint.h:35-37"
+   ],
+   "chunk": "idaholab__moose__c1of1",
+   "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+   "inactive": false,
+   "language": "c",
+   "lines": [
+    35,
+    37
+   ],
+   "reason": "C++ source (or C built only inside a C++ project); no C++ compiler on this VM and no root to install one (not attempted); in-place double buffers would also make exact execution unlikely",
+   "repository": "idaholab/moose",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0007.1",
+   "call_path": [
+    "framework/include/timeintegrators/Heun.h:18-21"
+   ],
+   "chunk": "idaholab__moose__c1of1",
+   "file": "framework/include/timeintegrators/Heun.h",
+   "inactive": true,
+   "language": "c",
+   "lines": [
+    18,
+    21
+   ],
+   "reason": "C++ source (or C built only inside a C++ project); no C++ compiler on this VM and no root to install one (not attempted); in-place double buffers would also make exact execution unlikely",
+   "repository": "idaholab/moose",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0007.2",
+   "call_path": [
+    "framework/include/timeintegrators/Heun.h:34-36"
+   ],
+   "chunk": "idaholab__moose__c1of1",
+   "file": "framework/include/timeintegrators/Heun.h",
+   "inactive": false,
+   "language": "c",
+   "lines": [
+    34,
+    36
+   ],
+   "reason": "C++ source (or C built only inside a C++ project); no C++ compiler on this VM and no root to install one (not attempted); in-place double buffers would also make exact execution unlikely",
+   "repository": "idaholab/moose",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0014.1",
+   "call_path": [
+    "framework/include/timeintegrators/Ralston.h:18-21"
+   ],
+   "chunk": "idaholab__moose__c1of1",
+   "file": "framework/include/timeintegrators/Ralston.h",
+   "inactive": true,
+   "language": "c",
+   "lines": [
+    18,
+    21
+   ],
+   "reason": "C++ source (or C built only inside a C++ project); no C++ compiler on this VM and no root to install one (not attempted); in-place double buffers would also make exact execution unlikely",
+   "repository": "idaholab/moose",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0014.2",
+   "call_path": [
+    "framework/include/timeintegrators/Ralston.h:34-36"
+   ],
+   "chunk": "idaholab__moose__c1of1",
+   "file": "framework/include/timeintegrators/Ralston.h",
+   "inactive": false,
+   "language": "c",
+   "lines": [
+    34,
+    36
+   ],
+   "reason": "C++ source (or C built only inside a C++ project); no C++ compiler on this VM and no root to install one (not attempted); in-place double buffers would also make exact execution unlikely",
+   "repository": "idaholab/moose",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0017.1",
+   "call_path": [
+    "framework/src/timeintegrators/ExplicitSSPRungeKutta.C:44-46"
+   ],
+   "chunk": "idaholab__moose__c1of1",
+   "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+   "inactive": false,
+   "language": "c",
+   "lines": [
+    44,
+    46
+   ],
+   "reason": "C++ source (or C built only inside a C++ project); no C++ compiler on this VM and no root to install one (not attempted); in-place double buffers would also make exact execution unlikely",
+   "repository": "idaholab/moose",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0017.2",
+   "call_path": [
+    "framework/src/timeintegrators/ExplicitSSPRungeKutta.C:50-52"
+   ],
+   "chunk": "idaholab__moose__c1of1",
+   "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+   "inactive": false,
+   "language": "c",
+   "lines": [
+    50,
+    52
+   ],
+   "reason": "C++ source (or C built only inside a C++ project); no C++ compiler on this VM and no root to install one (not attempted); in-place double buffers would also make exact execution unlikely",
+   "repository": "idaholab/moose",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0017.3",
+   "call_path": [
+    "framework/src/timeintegrators/ExplicitSSPRungeKutta.C:56-58"
+   ],
+   "chunk": "idaholab__moose__c1of1",
+   "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+   "inactive": false,
+   "language": "c",
+   "lines": [
+    56,
+    58
+   ],
+   "reason": "C++ source (or C built only inside a C++ project); no C++ compiler on this VM and no root to install one (not attempted); in-place double buffers would also make exact execution unlikely",
+   "repository": "idaholab/moose",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0030.1",
+   "call_path": [
+    "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35-45 solveStep",
+    "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:61 ssprk11"
+   ],
+   "chunk": "idaholab__moose__c1of1",
+   "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+   "inactive": false,
+   "language": "python",
+   "lines": [
+    61,
+    61
+   ],
+   "reason": null,
+   "repository": "idaholab/moose",
+   "seen_by_spike": true,
+   "status": "ACCEPTING",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0030.2",
+   "call_path": [
+    "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35-45 solveStep",
+    "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:62 ssprk22"
+   ],
+   "chunk": "idaholab__moose__c1of1",
+   "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+   "inactive": false,
+   "language": "python",
+   "lines": [
+    62,
+    62
+   ],
+   "reason": null,
+   "repository": "idaholab/moose",
+   "seen_by_spike": true,
+   "status": "ACCEPTING",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0030.3",
+   "call_path": [
+    "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35-45 solveStep",
+    "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:63-68 ssprk33"
+   ],
+   "chunk": "idaholab__moose__c1of1",
+   "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+   "inactive": false,
+   "language": "python",
+   "lines": [
+    63,
+    68
+   ],
+   "reason": null,
+   "repository": "idaholab/moose",
+   "seen_by_spike": true,
+   "status": "ACCEPTING",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0002.1",
+   "call_path": [
+    "src/rk_module.f90:338-348"
+   ],
+   "chunk": "jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1",
+   "file": "src/rk_module.f90",
+   "inactive": false,
+   "language": "fortran",
+   "lines": [
+    338,
+    348
+   ],
+   "reason": "Fortran source; no Fortran compiler on this VM and no root to install one (not attempted)",
+   "repository": "jacobwilliams/Fortran-Astrodynamics-Toolkit",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": true
+  },
+  {
+   "artifact_id": "T0002.2",
+   "call_path": [
+    "src/rk_module.f90:376-445"
+   ],
+   "chunk": "jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1",
+   "file": "src/rk_module.f90",
+   "inactive": false,
+   "language": "fortran",
+   "lines": [
+    376,
+    445
+   ],
+   "reason": "Fortran source; no Fortran compiler on this VM and no root to install one (not attempted)",
+   "repository": "jacobwilliams/Fortran-Astrodynamics-Toolkit",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": true
+  },
+  {
+   "artifact_id": "T0007.1",
+   "call_path": [
+    "src/rk_module_variable_step.f90:837-942"
+   ],
+   "chunk": "jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1",
+   "file": "src/rk_module_variable_step.f90",
+   "inactive": false,
+   "language": "fortran",
+   "lines": [
+    837,
+    942
+   ],
+   "reason": "Fortran source; no Fortran compiler on this VM and no root to install one (not attempted)",
+   "repository": "jacobwilliams/Fortran-Astrodynamics-Toolkit",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0008.1",
+   "call_path": [
+    "src/rk_module_variable_step.f90:967-1112"
+   ],
+   "chunk": "jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1",
+   "file": "src/rk_module_variable_step.f90",
+   "inactive": false,
+   "language": "fortran",
+   "lines": [
+    967,
+    1112
+   ],
+   "reason": "Fortran source; no Fortran compiler on this VM and no root to install one (not attempted)",
+   "repository": "jacobwilliams/Fortran-Astrodynamics-Toolkit",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0009.1",
+   "call_path": [
+    "src/rk_module_variable_step.f90:1137-1275"
+   ],
+   "chunk": "jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1",
+   "file": "src/rk_module_variable_step.f90",
+   "inactive": false,
+   "language": "fortran",
+   "lines": [
+    1137,
+    1275
+   ],
+   "reason": "Fortran source; no Fortran compiler on this VM and no root to install one (not attempted)",
+   "repository": "jacobwilliams/Fortran-Astrodynamics-Toolkit",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0010.1",
+   "call_path": [
+    "src/rk_module_variable_step.f90:1300-1456"
+   ],
+   "chunk": "jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1",
+   "file": "src/rk_module_variable_step.f90",
+   "inactive": false,
+   "language": "fortran",
+   "lines": [
+    1300,
+    1456
+   ],
+   "reason": "Fortran source; no Fortran compiler on this VM and no root to install one (not attempted)",
+   "repository": "jacobwilliams/Fortran-Astrodynamics-Toolkit",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0011.1",
+   "call_path": [
+    "src/rk_module_variable_step.f90:1479-1953"
+   ],
+   "chunk": "jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1",
+   "file": "src/rk_module_variable_step.f90",
+   "inactive": false,
+   "language": "fortran",
+   "lines": [
+    1479,
+    1953
+   ],
+   "reason": "Fortran source; no Fortran compiler on this VM and no root to install one (not attempted)",
+   "repository": "jacobwilliams/Fortran-Astrodynamics-Toolkit",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0012.1",
+   "call_path": [
+    "src/rk_module_variable_step.f90:1977-2855"
+   ],
+   "chunk": "jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1",
+   "file": "src/rk_module_variable_step.f90",
+   "inactive": false,
+   "language": "fortran",
+   "lines": [
+    1977,
+    2855
+   ],
+   "reason": "Fortran source; no Fortran compiler on this VM and no root to install one (not attempted)",
+   "repository": "jacobwilliams/Fortran-Astrodynamics-Toolkit",
+   "seen_by_spike": false,
+   "status": "not executable on this VM",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0007.1",
+   "call_path": [
+    "src/Solvers/Solvers_4_Godunov.jl:44-47"
+   ],
+   "chunk": "mberto79__XCALibre.jl__c1of1",
+   "file": "src/Solvers/Solvers_4_Godunov.jl",
+   "inactive": true,
+   "language": "julia",
+   "lines": [
+    44,
+    47
+   ],
+   "reason": "docstring prose (struct RK2, 43-48)",
+   "repository": "mberto79/XCALibre.jl",
+   "seen_by_spike": false,
+   "status": "not code",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0007.2",
+   "call_path": [
+    "src/Solvers/Solvers_4_Godunov.jl:54"
+   ],
+   "chunk": "mberto79__XCALibre.jl__c1of1",
+   "file": "src/Solvers/Solvers_4_Godunov.jl",
+   "inactive": true,
+   "language": "julia",
+   "lines": [
+    54,
+    54
+   ],
+   "reason": "docstring prose (struct RKJST, 51-58)",
+   "repository": "mberto79/XCALibre.jl",
+   "seen_by_spike": false,
+   "status": "not code",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0007.3",
+   "call_path": [
+    "src/Solvers/Solvers_4_Godunov.jl:54"
+   ],
+   "chunk": "mberto79__XCALibre.jl__c1of1",
+   "file": "src/Solvers/Solvers_4_Godunov.jl",
+   "inactive": true,
+   "language": "julia",
+   "lines": [
+    54,
+    54
+   ],
+   "reason": "docstring prose (struct RKJST, 51-58)",
+   "repository": "mberto79/XCALibre.jl",
+   "seen_by_spike": false,
+   "status": "not code",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0007.4",
+   "call_path": [
+    "src/Solvers/Solvers_4_Godunov.jl:55"
+   ],
+   "chunk": "mberto79__XCALibre.jl__c1of1",
+   "file": "src/Solvers/Solvers_4_Godunov.jl",
+   "inactive": true,
+   "language": "julia",
+   "lines": [
+    55,
+    55
+   ],
+   "reason": "docstring prose (struct RKJST, 51-58)",
+   "repository": "mberto79/XCALibre.jl",
+   "seen_by_spike": false,
+   "status": "not code",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T0007.5",
+   "call_path": [
+    "src/Solvers/Solvers_4_Godunov.jl:63 _rk_alpha(::RKJST{3})"
+   ],
+   "chunk": "mberto79__XCALibre.jl__c1of1",
+   "file": "src/Solvers/Solvers_4_Godunov.jl",
+   "inactive": false,
+   "language": "julia",
+   "lines": [
+    63,
+    63
+   ],
+   "reason": "function call gives values only; position map (tuple element k -> beta[k][k-1]) supplied by the record; the consuming step (1455-1482, float kernel _rk_stage! 874-888) cannot run under the probe",
+   "repository": "mberto79/XCALibre.jl",
+   "seen_by_spike": true,
+   "status": "NON-ACCEPTING",
+   "step_code": true
+  },
+  {
+   "artifact_id": "T0007.6",
+   "call_path": [
+    "src/Solvers/Solvers_4_Godunov.jl:64 _rk_alpha(::RKJST{4})"
+   ],
+   "chunk": "mberto79__XCALibre.jl__c1of1",
+   "file": "src/Solvers/Solvers_4_Godunov.jl",
+   "inactive": false,
+   "language": "julia",
+   "lines": [
+    64,
+    64
+   ],
+   "reason": "function call gives values only; position map (tuple element k -> beta[k][k-1]) supplied by the record; the consuming step (1455-1482, float kernel _rk_stage! 874-888) cannot run under the probe",
+   "repository": "mberto79/XCALibre.jl",
+   "seen_by_spike": true,
+   "status": "NON-ACCEPTING",
+   "step_code": true
+  },
+  {
+   "artifact_id": "T0007.7",
+   "call_path": [
+    "src/Solvers/Solvers_4_Godunov.jl:65 _rk_alpha(::RKJST{5})"
+   ],
+   "chunk": "mberto79__XCALibre.jl__c1of1",
+   "file": "src/Solvers/Solvers_4_Godunov.jl",
+   "inactive": false,
+   "language": "julia",
+   "lines": [
+    65,
+    65
+   ],
+   "reason": "function call gives values only; position map (tuple element k -> beta[k][k-1]) supplied by the record; the consuming step (1455-1482, float kernel _rk_stage! 874-888) cannot run under the probe",
+   "repository": "mberto79/XCALibre.jl",
+   "seen_by_spike": true,
+   "status": "NON-ACCEPTING",
+   "step_code": true
+  },
+  {
+   "artifact_id": "T0010.1",
+   "call_path": [
+    "src/Solvers/Solvers_4_Godunov.jl:1488-1526 step!(::RK2)",
+    "src/Solvers/Solvers_4_Godunov.jl:843-859",
+    "src/Solvers/Solvers_4_Godunov.jl:890-902"
+   ],
+   "chunk": "mberto79__XCALibre.jl__c1of1",
+   "file": "src/Solvers/Solvers_4_Godunov.jl",
+   "inactive": false,
+   "language": "julia",
+   "lines": [
+    1488,
+    1526
+   ],
+   "reason": "KernelAbstractions kernels write in place into mesh-float field arrays (TF = _get_float(mesh), 1501) and clamp with max(rho, TF(1e-10)) (857, 896)",
+   "repository": "mberto79/XCALibre.jl",
+   "seen_by_spike": false,
+   "status": "not executable with exact types",
+   "step_code": true
+  },
+  {
+   "artifact_id": "T0010.2",
+   "call_path": [
+    "src/Solvers/Solvers_4_Godunov.jl:1485"
+   ],
+   "chunk": "mberto79__XCALibre.jl__c1of1",
+   "file": "src/Solvers/Solvers_4_Godunov.jl",
+   "inactive": true,
+   "language": "julia",
+   "lines": [
+    1485,
+    1485
+   ],
+   "reason": "docstring prose (step!(::RK2), 1484-1487)",
+   "repository": "mberto79/XCALibre.jl",
+   "seen_by_spike": false,
+   "status": "not code",
+   "step_code": false
+  },
+  {
+   "artifact_id": "T1007.2",
+   "call_path": [
+    "src/time_integration/methods_SSP.jl:41-47"
+   ],
+   "chunk": "trixi-framework__Trixi.jl__c14of14",
+   "file": "src/time_integration/methods_SSP.jl",
+   "inactive": true,
+   "language": "julia",
+   "lines": [
+    41,
+    47
+   ],
+   "reason": "comment block (the Butcher tableau drawn in '#' lines inside SimpleSSPRK33's constructor); no Trixi.jl precompile was run, since no Trixi.jl artifact is code",
+   "repository": "trixi-framework/Trixi.jl",
+   "seen_by_spike": false,
+   "status": "not code",
+   "step_code": false
+  }
+ ],
+ "counts": {
+  "ACCEPTING": 9,
+  "NON-ACCEPTING": 12,
+  "not code": 10,
+  "not executable on this VM": 42,
+  "not executable with exact types": 1
+ },
+ "n": 74,
+ "population": "the 74 type-T artifacts of round1/loader_S6.jsonl",
+ "seen_by_spike": 21
+}

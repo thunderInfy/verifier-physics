@@ -1,0 +1,115 @@
+{
+ "c_control": {
+  "adapter": "benchmark/artifact_harvest/exec_r2/adapters/gimli-org__pyGIMLi.py",
+  "adapter_sha256": "f9293f9269fedb570b2f83010a3ac3bbc7f93eafac2d38edc234e16830c4c2a8",
+  "artifact_id": "T0002.2",
+  "c_expected": {
+   "c[1]": "0/1",
+   "c[2]": "0/1",
+   "c[3]": "0/1"
+  },
+  "c_read": {
+   "c[1]": "0/1",
+   "c[2]": "0/1",
+   "c[3]": "0/1"
+  },
+  "c_source": "time argument",
+  "pass": true,
+  "probe_sha256": "9fc4571e95d34367f7bb4e091cca7c79bce4821932e5dc1006b35f3903ad5f48",
+  "reference": "benchmark/artifact_harvest/findings/pygimli_rk3_stage_time.md",
+  "repository": "gimli-org/pyGIMLi",
+  "where": "pygimli/solver/solver.py:2775-2781"
+ },
+ "control": [
+  {
+   "adapter": "benchmark/artifact_harvest/exec_r2/adapters/SciML__RootedTrees.jl.jl",
+   "adapter_form": "butcher",
+   "adapter_sha256": "45dd934ff67f941aabf7920841e27140e767082dc4aaaf826af4d095f392820b",
+   "adapter_status": "NON-ACCEPTING",
+   "artifact_id": "T0015.1",
+   "c": {
+    "c[1]": {
+     "kind": "double",
+     "repr": "0.0",
+     "type": "Float64",
+     "value": "0/1"
+    },
+    "c[2]": {
+     "kind": "double",
+     "repr": "1.0",
+     "type": "Float64",
+     "value": "1/1"
+    }
+   },
+   "chunk": "SciML__RootedTrees.jl__c1of1",
+   "executed_kinds": [
+    "double"
+   ],
+   "extra": [],
+   "file": "src/time_integration_methods.jl",
+   "lines": [
+    26,
+    26
+   ],
+   "method": "statement evaluation (doctest input) + constructor",
+   "mismatch": [],
+   "missing_c": [],
+   "not_comparable": [],
+   "pass": true,
+   "positions": 6,
+   "problem": null,
+   "record_form": "butcher",
+   "reproduced": true,
+   "table_kind": "COMPUTED"
+  },
+  {
+   "adapter": "benchmark/artifact_harvest/exec_r2/adapters/SciML__RootedTrees.jl.jl",
+   "adapter_form": "butcher",
+   "adapter_sha256": "45dd934ff67f941aabf7920841e27140e767082dc4aaaf826af4d095f392820b",
+   "adapter_status": "NON-ACCEPTING",
+   "artifact_id": "T0019.1",
+   "c": {
+    "c[1]": {
+     "kind": "double",
+     "repr": "0.0",
+     "type": "Float64",
+     "value": "0/1"
+    },
+    "c[2]": {
+     "kind": "double",
+     "repr": "1.0",
+     "type": "Float64",
+     "value": "1/1"
+    },
+    "c[3]": {
+     "kind": "double",
+     "repr": "0.5",
+     "type": "Float64",
+     "value": "1/2"
+    }
+   },
+   "chunk": "SciML__RootedTrees.jl__c1of1",
+   "executed_kinds": [
+    "double"
+   ],
+   "extra": [],
+   "file": "test/order_conditions_tests.jl",
+   "lines": [
+    7,
+    8
+   ],
+   "method": "statement evaluation + constructor",
+   "mismatch": [],
+   "missing_c": [],
+   "not_comparable": [],
+   "pass": true,
+   "positions": 12,
+   "problem": null,
+   "record_form": "butcher",
+   "reproduced": true,
+   "table_kind": "COMPUTED"
+  }
+ ],
+ "route_b": "CONTINUE",
+ "rule": "ARTIFACT_PREREG.md s12, 2026-12-04 AMENDMENT route (b) (1), (2)"
+}
