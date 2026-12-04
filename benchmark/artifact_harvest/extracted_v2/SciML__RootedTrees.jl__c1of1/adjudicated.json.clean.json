@@ -1,0 +1,195 @@
+{
+  "team": "founders",
+  "worker": "w0671",
+  "staged_at": "2026-12-04T02:26:11Z",
+  "repo_main": "4a2a78df91b60f4c90138ccdf4aebcac98ce7ceb",
+  "files": [
+    {
+      "from": "local:src",
+      "path": "/work/src/test/rootedtree_tests.jl",
+      "sha256": "98bc54d6a1c68788aab161f8f686c33e7abcd4f3f652ae01f42c1c229680ddec"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/test/coloredrootedtree_tests.jl",
+      "sha256": "f41b4158ce41da2ce6c2f3423ea00f9f6bcebc163c3c97342a29b31d69e96c7f"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/test/order_conditions_tests.jl",
+      "sha256": "5d093687b7bd8c8da5eda09a618704448fca4f6957c2cfe8facd203fb7738af8"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/time_integration_methods.jl",
+      "sha256": "ce12ce411439f271d4b73bbd863658882ccb62d42dc4163702b01e464511b200"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/precompile.jl",
+      "sha256": "664205958026d3868b29ced00073635a2eeb0c54911fff6f6ef41c618fbbb4ad"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/RootedTrees.jl",
+      "sha256": "96396f512c140efe5590f60c76f82b2cd18f8bb629f783d68ae4b433e0ffc58d"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/latexify.jl",
+      "sha256": "8796efe3a870a11e96b90063ae70fd1ad81aa07483cd0f5bf90fe0955cdf14a7"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/colored_trees.jl",
+      "sha256": "e5760535875fd39f49c8f8817598f44b8358804a9214d408ed79000445b6109c"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/benchmark/benchmarks.jl",
+      "sha256": "8456351233ede80cb8ddf53e3e66c9874775286b0150afa174d4d25a311d012f"
+    },
+    {
+      "from": "local:grep_rule.json",
+      "path": "/work/grep_rule.json",
+      "sha256": "076b8365b0dbf0c1ca7e9eda14e96fe5807e48b85a9f0450afca418fbc825836"
+    },
+    {
+      "from": "local:regions.json",
+      "path": "/work/regions.json",
+      "sha256": "714a83776533f2e25e62934f8ba471f21796a0b42e6c8dfd5befd930c1ae0ce1"
+    },
+    {
+      "from": "local:scope_rules.md",
+      "path": "/work/scope_rules.md",
+      "sha256": "8df02097492dd6f6f0fd106238ff349ac5d8fe8db72e0ac272169cc963c5188c"
+    },
+    {
+      "from": "local:record_P.json",
+      "path": "/work/record_P.json",
+      "sha256": "9fcd4f3562908d036fbac4d52089b355a1b60a28aa159e53b309837f66b13a19"
+    },
+    {
+      "from": "local:record_Q.json",
+      "path": "/work/record_Q.json",
+      "sha256": "b7329e892b51e258c332969c0c494728ca35af5a31752af2b633c85a09e8ca6b"
+    },
+    {
+      "from": "local:record_L.json",
+      "path": "/work/record_L.json",
+      "sha256": "5e870a3011a8d994364b689a31e45cd183a4f0a33e7451f23e7c6c9bb8832c07"
+    }
+  ],
+  "output": "adjudicated.json",
+  "save_as": "benchmark/artifact_harvest/extracted_v2/SciML__RootedTrees.jl__c1of1/adjudicated.json",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "session_id": "80be774e-dfbd-4c56-9c27-9a4a42db13fa",
+  "started": "2026-12-04T02:26:16Z",
+  "allowed_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "Bash(python3:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(sort:*)",
+    "Bash(diff:*)",
+    "Bash(mkdir:*)",
+    "Bash(sha256sum:*)"
+  ],
+  "denied_tools": [
+    "WebSearch",
+    "WebFetch",
+    "Agent",
+    "Skill",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(pip:*)",
+    "Bash(pip3:*)",
+    "Bash(git:*)",
+    "Bash(ssh:*)",
+    "Bash(nc:*)"
+  ],
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "~/.local/share/claude/versions/2.1.332",
+    "/opt/claude",
+    "--bind",
+    "<clean-room>/w0671/cfg",
+    "/cfg",
+    "--bind",
+    "<clean-room>/w0671/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "/opt/claude",
+    "<claude args: see session log>"
+  ],
+  "env_names": [
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CONFIG_DIR",
+    "HOME",
+    "LANG",
+    "PATH"
+  ],
+  "brief_sha256": "ed9b7bcbbb54604e822097105fd20d9a8b28b93d8cb388450b87c3805d883000",
+  "prompt_sha256": "c15cb89c5f017c0b0fe327766498892964a68789bd29fd322af78461cc400a90",
+  "ended": "2026-12-04T02:27:54Z",
+  "session_ok": true,
+  "tool_calls": 16,
+  "tool_calls_naming_outside_paths": 2,
+  "session_log": "w0671.jsonl",
+  "output_sha256": "9dc38339aafc6ec3a042462c7e6e4bd8d3717e7577a6871d15a3337c780b637e"
+}

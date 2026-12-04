@@ -1,0 +1,785 @@
+{
+ "repository": "gimli-org/pyGIMLi",
+ "commit": "70fbea8fa9422657524123203b232416d6af2627",
+ "regions": [
+  {
+   "id": "T0001",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Low-storage coefficient lists in class RungeKutta; rest of region is a theta-scheme loop and constructor.",
+   "artifacts": [
+    {
+     "artifact_id": "T0001.1",
+     "form": "low_storage",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "RungeKutta.rk4a/rk4b/rk4c",
+     "file": "pygimli/solver/solver.py",
+     "lines": [
+      2711,
+      2725
+     ],
+     "stages": 5,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "pygimli/solver/solver.py",
+       "lines": [
+        2701,
+        2705
+       ],
+       "text": "        #     # print(min(u[n]), max(u[n]))\n        #     print(\"timesteps:\", n, \"/\", len(times),\n        #           'runtime:', sw.duration(), \"s\",\n        #           'assemble:', np.mean(timeAssemble),\n        #           'solve:', np.mean(timeSolve))"
+      },
+      {
+       "file": "pygimli/solver/solver.py",
+       "lines": [
+        2710,
+        2710
+       ],
+       "text": "    \"\"\"TODO DOCUMENT ME\"\"\""
+      },
+      {
+       "file": "pygimli/solver/solver.py",
+       "lines": [
+        1,
+        1
+       ],
+       "text": "\"\"\"Finite-element solver and utility functions.\"\"\""
+      }
+     ],
+     "remarks": "Class attributes rk4a (2711-2715), rk4b (2716-2720), rk4c (2721-2725) as Python lists, used by the 2N low-storage loop in RungeKutta.step (lines 2797-2812); entries not copied (not a round-1 form)."
+    }
+   ]
+  },
+  {
+   "id": "T0002",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "RungeKutta.step branches order 1, 3, 4 as step code; order 5 branch uses the low-storage lists already recorded as T0001.1 (literal lines outside this region).",
+   "artifacts": [
+    {
+     "artifact_id": "T0002.1",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": false,
+     "name_in_code": "step",
+     "file": "pygimli/solver/solver.py",
+     "lines": [
+      2770,
+      2772
+     ],
+     "stages": 1,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[1][0]",
+       "text": "1",
+       "file": "pygimli/solver/solver.py",
+       "line": 2772,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": {
+        "operand": "self.u",
+        "file": "pygimli/solver/solver.py",
+        "line": 2772
+       },
+       "scope": null
+      },
+      {
+       "pos": "beta[1][0]",
+       "text": "1",
+       "file": "pygimli/solver/solver.py",
+       "line": 2772,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": {
+        "operand": "self.dt * k1",
+        "file": "pygimli/solver/solver.py",
+        "line": 2772
+       },
+       "scope": null,
+       "factors": [
+        "1"
+       ],
+       "factor_source": [
+        null
+       ]
+      }
+     ],
+     "implicit_zeros": null,
+     "rhs_calls": [
+      {
+       "k": 0,
+       "file": "pygimli/solver/solver.py",
+       "line": 2770,
+       "time_arg": {
+        "text": "self.time",
+        "file": "pygimli/solver/solver.py",
+        "line": 2771
+       }
+      }
+     ],
+     "attached_text": [
+      {
+       "file": "pygimli/solver/solver.py",
+       "lines": [
+        2769,
+        2769
+       ],
+       "text": "            # explicit Euler"
+      },
+      {
+       "file": "pygimli/solver/solver.py",
+       "lines": [
+        2764,
+        2764
+       ],
+       "text": "        \"\"\"TODO DOCUMENT ME\"\"\""
+      },
+      {
+       "file": "pygimli/solver/solver.py",
+       "lines": [
+        2710,
+        2710
+       ],
+       "text": "    \"\"\"TODO DOCUMENT ME\"\"\""
+      },
+      {
+       "file": "pygimli/solver/solver.py",
+       "lines": [
+        1,
+        1
+       ],
+       "text": "\"\"\"Finite-element solver and utility functions.\"\"\""
+      }
+     ],
+     "remarks": "Branch self.order == 1 of RungeKutta.step; in-place update 'self.u += self.dt * k1' read as u1 = u0 + dt*L(u0); k1 holds L(u0); the call spans lines 2770-2771."
+    },
+    {
+     "artifact_id": "T0002.2",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": false,
+     "name_in_code": "step",
+     "file": "pygimli/solver/solver.py",
+     "lines": [
+      2775,
+      2783
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[1][0]",
+       "text": "1",
+       "file": "pygimli/solver/solver.py",
+       "line": 2776,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": {
+        "operand": "self.u",
+        "file": "pygimli/solver/solver.py",
+        "line": 2776
+       },
+       "scope": null
+      },
+      {
+       "pos": "beta[1][0]",
+       "text": "1",
+       "file": "pygimli/solver/solver.py",
+       "line": 2776,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": {
+        "operand": "self.dt * k1",
+        "file": "pygimli/solver/solver.py",
+        "line": 2776
+       },
+       "scope": null,
+       "factors": [
+        "1"
+       ],
+       "factor_source": [
+        null
+       ]
+      },
+      {
+       "pos": "alpha[2][0]",
+       "text": "3",
+       "file": "pygimli/solver/solver.py",
+       "line": 2779,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": {
+        "text": "4",
+        "file": "pygimli/solver/solver.py",
+        "line": 2779
+       },
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "alpha[2][1]",
+       "text": "1",
+       "file": "pygimli/solver/solver.py",
+       "line": 2779,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": {
+        "text": "4",
+        "file": "pygimli/solver/solver.py",
+        "line": 2779
+       },
+       "implicit_unit": {
+        "operand": "k1",
+        "file": "pygimli/solver/solver.py",
+        "line": 2779
+       },
+       "scope": null
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "1",
+       "file": "pygimli/solver/solver.py",
+       "line": 2779,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": {
+        "text": "4",
+        "file": "pygimli/solver/solver.py",
+        "line": 2779
+       },
+       "implicit_unit": {
+        "operand": "self.dt*k2",
+        "file": "pygimli/solver/solver.py",
+        "line": 2779
+       },
+       "scope": null,
+       "factors": [
+        "1"
+       ],
+       "factor_source": [
+        null
+       ]
+      },
+      {
+       "pos": "alpha[3][0]",
+       "text": "1",
+       "file": "pygimli/solver/solver.py",
+       "line": 2783,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": {
+        "text": "3",
+        "file": "pygimli/solver/solver.py",
+        "line": 2783
+       },
+       "implicit_unit": {
+        "operand": "self.u",
+        "file": "pygimli/solver/solver.py",
+        "line": 2783
+       },
+       "scope": null
+      },
+      {
+       "pos": "alpha[3][2]",
+       "text": "2",
+       "file": "pygimli/solver/solver.py",
+       "line": 2783,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": {
+        "text": "3",
+        "file": "pygimli/solver/solver.py",
+        "line": 2783
+       },
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "beta[3][2]",
+       "text": "2",
+       "file": "pygimli/solver/solver.py",
+       "line": 2783,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": {
+        "text": "3",
+        "file": "pygimli/solver/solver.py",
+        "line": 2783
+       },
+       "implicit_unit": null,
+       "scope": null,
+       "factors": [
+        "2"
+       ],
+       "factor_source": [
+        {
+         "file": "pygimli/solver/solver.py",
+         "line": 2783,
+         "col_start": 39,
+         "col_end": 39
+        }
+       ]
+      }
+     ],
+     "implicit_zeros": "beta[2][0], alpha[3][1], beta[3][0], beta[3][1] are not written by the code",
+     "rhs_calls": [
+      {
+       "k": 0,
+       "file": "pygimli/solver/solver.py",
+       "line": 2775,
+       "time_arg": {
+        "text": "self.time",
+        "file": "pygimli/solver/solver.py",
+        "line": 2775
+       }
+      },
+      {
+       "k": 1,
+       "file": "pygimli/solver/solver.py",
+       "line": 2778,
+       "time_arg": {
+        "text": "self.time",
+        "file": "pygimli/solver/solver.py",
+        "line": 2778
+       }
+      },
+      {
+       "k": 2,
+       "file": "pygimli/solver/solver.py",
+       "line": 2781,
+       "time_arg": {
+        "text": "self.time",
+        "file": "pygimli/solver/solver.py",
+        "line": 2781
+       }
+      }
+     ],
+     "attached_text": [
+      {
+       "file": "pygimli/solver/solver.py",
+       "lines": [
+        2769,
+        2769
+       ],
+       "text": "            # explicit Euler"
+      },
+      {
+       "file": "pygimli/solver/solver.py",
+       "lines": [
+        2764,
+        2764
+       ],
+       "text": "        \"\"\"TODO DOCUMENT ME\"\"\""
+      },
+      {
+       "file": "pygimli/solver/solver.py",
+       "lines": [
+        2710,
+        2710
+       ],
+       "text": "    \"\"\"TODO DOCUMENT ME\"\"\""
+      },
+      {
+       "file": "pygimli/solver/solver.py",
+       "lines": [
+        1,
+        1
+       ],
+       "text": "\"\"\"Finite-element solver and utility functions.\"\"\""
+      }
+     ],
+     "remarks": "Branch self.order == 3; u0=self.u, u1=k1 (line 2776), u2=k2 (line 2779), u3=self.u (line 2783); variables k1,k2,k3 first hold L(u_k) then are overwritten by stage values; groups divided by a literal recorded with divisor."
+    },
+    {
+     "artifact_id": "T0002.3",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": false,
+     "name_in_code": "step",
+     "file": "pygimli/solver/solver.py",
+     "lines": [
+      2787,
+      2795
+     ],
+     "stages": 4,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[1][0]",
+       "text": "1",
+       "file": "pygimli/solver/solver.py",
+       "line": 2789,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": {
+        "operand": "self.u",
+        "file": "pygimli/solver/solver.py",
+        "line": 2789
+       },
+       "scope": null
+      },
+      {
+       "pos": "beta[1][0]",
+       "text": "1",
+       "file": "pygimli/solver/solver.py",
+       "line": 2789,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": {
+        "text": "2",
+        "file": "pygimli/solver/solver.py",
+        "line": 2789
+       },
+       "implicit_unit": {
+        "operand": "self.dt/2 * k1",
+        "file": "pygimli/solver/solver.py",
+        "line": 2789
+       },
+       "scope": null,
+       "factors": [
+        "1"
+       ],
+       "factor_source": [
+        null
+       ]
+      },
+      {
+       "pos": "alpha[2][0]",
+       "text": "1",
+       "file": "pygimli/solver/solver.py",
+       "line": 2791,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": {
+        "operand": "self.u",
+        "file": "pygimli/solver/solver.py",
+        "line": 2791
+       },
+       "scope": null
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "1",
+       "file": "pygimli/solver/solver.py",
+       "line": 2791,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": {
+        "text": "2",
+        "file": "pygimli/solver/solver.py",
+        "line": 2791
+       },
+       "implicit_unit": {
+        "operand": "self.dt/2 * k2",
+        "file": "pygimli/solver/solver.py",
+        "line": 2791
+       },
+       "scope": null,
+       "factors": [
+        "1"
+       ],
+       "factor_source": [
+        null
+       ]
+      },
+      {
+       "pos": "alpha[3][0]",
+       "text": "1",
+       "file": "pygimli/solver/solver.py",
+       "line": 2793,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": {
+        "operand": "self.u",
+        "file": "pygimli/solver/solver.py",
+        "line": 2793
+       },
+       "scope": null
+      },
+      {
+       "pos": "beta[3][2]",
+       "text": "1",
+       "file": "pygimli/solver/solver.py",
+       "line": 2793,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": {
+        "operand": "self.dt * k3",
+        "file": "pygimli/solver/solver.py",
+        "line": 2793
+       },
+       "scope": null,
+       "factors": [
+        "1"
+       ],
+       "factor_source": [
+        null
+       ]
+      },
+      {
+       "pos": "alpha[4][0]",
+       "text": "1",
+       "file": "pygimli/solver/solver.py",
+       "line": 2795,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": {
+        "operand": "self.u",
+        "file": "pygimli/solver/solver.py",
+        "line": 2795
+       },
+       "scope": null
+      },
+      {
+       "pos": "beta[4][0]",
+       "text": "1./6.",
+       "file": "pygimli/solver/solver.py",
+       "line": 2795,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": {
+        "operand": "k1",
+        "file": "pygimli/solver/solver.py",
+        "line": 2795
+       },
+       "scope": null,
+       "factors": [
+        "1./6.",
+        "1"
+       ],
+       "factor_source": [
+        {
+         "file": "pygimli/solver/solver.py",
+         "line": 2795,
+         "col_start": 23,
+         "col_end": 27
+        },
+        null
+       ]
+      },
+      {
+       "pos": "beta[4][1]",
+       "text": "1./6.",
+       "file": "pygimli/solver/solver.py",
+       "line": 2795,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null,
+       "factors": [
+        "1./6.",
+        "2.0"
+       ],
+       "factor_source": [
+        {
+         "file": "pygimli/solver/solver.py",
+         "line": 2795,
+         "col_start": 23,
+         "col_end": 27
+        },
+        {
+         "file": "pygimli/solver/solver.py",
+         "line": 2795,
+         "col_start": 47,
+         "col_end": 49
+        }
+       ]
+      },
+      {
+       "pos": "beta[4][2]",
+       "text": "1./6.",
+       "file": "pygimli/solver/solver.py",
+       "line": 2795,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null,
+       "factors": [
+        "1./6.",
+        "2.0"
+       ],
+       "factor_source": [
+        {
+         "file": "pygimli/solver/solver.py",
+         "line": 2795,
+         "col_start": 23,
+         "col_end": 27
+        },
+        {
+         "file": "pygimli/solver/solver.py",
+         "line": 2795,
+         "col_start": 58,
+         "col_end": 60
+        }
+       ]
+      },
+      {
+       "pos": "beta[4][3]",
+       "text": "1./6.",
+       "file": "pygimli/solver/solver.py",
+       "line": 2795,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": {
+        "operand": "k4",
+        "file": "pygimli/solver/solver.py",
+        "line": 2795
+       },
+       "scope": null,
+       "factors": [
+        "1./6.",
+        "1"
+       ],
+       "factor_source": [
+        {
+         "file": "pygimli/solver/solver.py",
+         "line": 2795,
+         "col_start": 23,
+         "col_end": 27
+        },
+        null
+       ]
+      }
+     ],
+     "implicit_zeros": "alpha[i][k] for k>=1 and beta[i][k] for k<i-1 in stages 2-3, and alpha[4][1..3], are not written by the code",
+     "rhs_calls": [
+      {
+       "k": 0,
+       "file": "pygimli/solver/solver.py",
+       "line": 2787,
+       "time_arg": {
+        "text": "self.time",
+        "file": "pygimli/solver/solver.py",
+        "line": 2788
+       }
+      },
+      {
+       "k": 1,
+       "file": "pygimli/solver/solver.py",
+       "line": 2789,
+       "time_arg": {
+        "text": "self.time + self.dt/2",
+        "file": "pygimli/solver/solver.py",
+        "line": 2790
+       }
+      },
+      {
+       "k": 2,
+       "file": "pygimli/solver/solver.py",
+       "line": 2791,
+       "time_arg": {
+        "text": "self.time + self.dt/2",
+        "file": "pygimli/solver/solver.py",
+        "line": 2792
+       }
+      },
+      {
+       "k": 3,
+       "file": "pygimli/solver/solver.py",
+       "line": 2793,
+       "time_arg": {
+        "text": "self.time + self.dt",
+        "file": "pygimli/solver/solver.py",
+        "line": 2794
+       }
+      }
+     ],
+     "attached_text": [
+      {
+       "file": "pygimli/solver/solver.py",
+       "lines": [
+        2786,
+        2786
+       ],
+       "text": "            # classical 4 step Runge-Kutta rk4"
+      },
+      {
+       "file": "pygimli/solver/solver.py",
+       "lines": [
+        2764,
+        2764
+       ],
+       "text": "        \"\"\"TODO DOCUMENT ME\"\"\""
+      },
+      {
+       "file": "pygimli/solver/solver.py",
+       "lines": [
+        2710,
+        2710
+       ],
+       "text": "    \"\"\"TODO DOCUMENT ME\"\"\""
+      },
+      {
+       "file": "pygimli/solver/solver.py",
+       "lines": [
+        1,
+        1
+       ],
+       "text": "\"\"\"Finite-element solver and utility functions.\"\"\""
+      }
+     ],
+     "remarks": "Branch self.order == 4; stage values written as RHS-call arguments: u1 = arg of k2 call (2789), u2 = arg of k3 call (2791), u3 = arg of k4 call (2793), u4 = self.u after '+=' (2795); k_j holds L(u_{j-1}); 'self.dt/2' recorded as divisor 2 of the dt*L term; the beta texts on line 2795 are the shared literal factor."
+    }
+   ]
+  }
+ ],
+ "passover_notes": [
+  {
+   "artifact_id": "T0002.3",
+   "note": "Divisions of dt by a literal inside a single term are recorded via divisor with an implicit-unit text, since the schema has no field for a per-term divisor of dt."
+  }
+ ],
+ "counts": {
+  "regions": 2,
+  "with_artifacts": 2,
+  "passover_by_reason": {},
+  "artifacts": 4,
+  "artifacts_type_T": 3,
+  "step_code": 3,
+  "inactive": 0,
+  "entries": 21,
+  "computed_entries": 0
+ }
+}

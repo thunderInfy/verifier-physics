@@ -1,0 +1,2511 @@
+{
+ "repository": "conservation-laws/ryujin",
+ "commit": "56dcc48411bab4bf94d79dbec5307f090b4db9b8",
+ "regions": [
+  {
+   "id": "T0001",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "enum RungeKuttaMethod, struct ButcherTableau and its helper functions; tableau literals start after the region",
+   "artifacts": []
+  },
+  {
+   "id": "T0002",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "function butcher_tableau(): erk_* cases recorded; imex_11, imex_22, imex_33, gsa_imex_22, gsa_imex_43 (IMEX; explicit part exists only inside the IMEX tableau object) and dirk_midpoint, dirk_22, dirk_23 (diagonally implicit) cases are out of type and not recorded",
+   "artifacts": [
+    {
+     "artifact_id": "T0002.1",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "erk_11",
+     "file": "include/ryujin/discretization/butcher_tableau.h",
+     "lines": [
+      167,
+      170
+     ],
+     "stages": 1,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "c[1]",
+       "text": "0.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 167,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "1.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 170,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": "A[1][*] (first row written as empty {}), the diagonal and upper triangle, and omitted trailing entries of each row are not written",
+     "attached_text": [
+      {
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "lines": [
+        156,
+        160
+       ],
+       "text": "    /*\n     * The tableaux are stored row by row. The first row belongs to the old\n     * state and is empty, the last row contains the weights of the final\n     * update; trailing zeros are omitted.\n     */"
+      },
+      {
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "lines": [
+        166,
+        166
+       ],
+       "text": "          /* c: */"
+      },
+      {
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "lines": [
+        168,
+        168
+       ],
+       "text": "          /* explicit: */"
+      },
+      {
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "lines": [
+        171,
+        171
+       ],
+       "text": "          /* implicit: */"
+      }
+     ],
+     "remarks": "Case erk_11 of switch in butcher_tableau(). ButcherTableau stores c with s+1 entries and a_explicit with s+1 rows: row 1 is empty (old state), rows 2..s are A rows i=2..s, row s+1 holds b. c[1..s] are the first s entries of c; the last entry of c belongs to the update row and is not recorded. a_implicit is {} (empty).",
+     "found_by_adjudicator": false,
+     "doc_code_mismatch": null,
+     "ambiguous": true,
+     "note": "Scope rule (e) can be read to cover this layout, since the weights are the last row of the same literal row list as the stage rows, although that row is written literally and documented as the weights of the final update."
+    },
+    {
+     "artifact_id": "T0002.2",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "erk_22",
+     "file": "include/ryujin/discretization/butcher_tableau.h",
+     "lines": [
+      177,
+      181
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "c[1]",
+       "text": "0.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 177,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[2]",
+       "text": "1. / 2.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 177,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1. / 2.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 180,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "0.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 181,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": "1.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 181,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": "A[1][*] (first row written as empty {}), the diagonal and upper triangle, and omitted trailing entries of each row are not written",
+     "attached_text": [
+      {
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "lines": [
+        156,
+        160
+       ],
+       "text": "    /*\n     * The tableaux are stored row by row. The first row belongs to the old\n     * state and is empty, the last row contains the weights of the final\n     * update; trailing zeros are omitted.\n     */"
+      },
+      {
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "lines": [
+        176,
+        176
+       ],
+       "text": "          /* c: */"
+      },
+      {
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "lines": [
+        178,
+        178
+       ],
+       "text": "          /* explicit: */"
+      },
+      {
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "lines": [
+        182,
+        182
+       ],
+       "text": "          /* implicit: */"
+      }
+     ],
+     "remarks": "Case erk_22 of switch in butcher_tableau(). ButcherTableau stores c with s+1 entries and a_explicit with s+1 rows: row 1 is empty (old state), rows 2..s are A rows i=2..s, row s+1 holds b. c[1..s] are the first s entries of c; the last entry of c belongs to the update row and is not recorded. a_implicit is {} (empty).",
+     "found_by_adjudicator": false,
+     "doc_code_mismatch": null,
+     "ambiguous": true,
+     "note": "Scope rule (e) can be read to cover this layout, since the weights are the last row of the same literal row list as the stage rows, although that row is written literally and documented as the weights of the final update."
+    },
+    {
+     "artifact_id": "T0002.3",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "erk_33",
+     "file": "include/ryujin/discretization/butcher_tableau.h",
+     "lines": [
+      188,
+      193
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "c[1]",
+       "text": "0.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 188,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[2]",
+       "text": "1. / 3.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 188,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[3]",
+       "text": "2. / 3.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 188,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1. / 3.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 191,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][1]",
+       "text": "0.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 192,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "2. / 3.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 192,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "1. / 4.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 193,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": "0.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 193,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[3]",
+       "text": "3. / 4.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 193,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": "A[1][*] (first row written as empty {}), the diagonal and upper triangle, and omitted trailing entries of each row are not written",
+     "attached_text": [
+      {
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "lines": [
+        156,
+        160
+       ],
+       "text": "    /*\n     * The tableaux are stored row by row. The first row belongs to the old\n     * state and is empty, the last row contains the weights of the final\n     * update; trailing zeros are omitted.\n     */"
+      },
+      {
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "lines": [
+        187,
+        187
+       ],
+       "text": "          /* c: */"
+      },
+      {
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "lines": [
+        189,
+        189
+       ],
+       "text": "          /* explicit: */"
+      },
+      {
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "lines": [
+        194,
+        194
+       ],
+       "text": "          /* implicit: */"
+      }
+     ],
+     "remarks": "Case erk_33 of switch in butcher_tableau(). ButcherTableau stores c with s+1 entries and a_explicit with s+1 rows: row 1 is empty (old state), rows 2..s are A rows i=2..s, row s+1 holds b. c[1..s] are the first s entries of c; the last entry of c belongs to the update row and is not recorded. a_implicit is {} (empty).",
+     "found_by_adjudicator": false,
+     "doc_code_mismatch": null,
+     "ambiguous": true,
+     "note": "Scope rule (e) can be read to cover this layout, since the weights are the last row of the same literal row list as the stage rows, although that row is written literally and documented as the weights of the final update."
+    },
+    {
+     "artifact_id": "T0002.4",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "erk_43",
+     "file": "include/ryujin/discretization/butcher_tableau.h",
+     "lines": [
+      200,
+      206
+     ],
+     "stages": 4,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "c[1]",
+       "text": "0.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 200,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[2]",
+       "text": "1. / 4.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 200,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[3]",
+       "text": "1. / 2.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 200,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[4]",
+       "text": "3. / 4.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 200,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1. / 4.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 203,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][1]",
+       "text": "0.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 204,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "1. / 2.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 204,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][1]",
+       "text": "0.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 205,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][2]",
+       "text": "1. / 4.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 205,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][3]",
+       "text": "1. / 2.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 205,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "0.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 206,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": "2. / 3.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 206,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[3]",
+       "text": "-1. / 3.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 206,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[4]",
+       "text": "2. / 3.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 206,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": "A[1][*] (first row written as empty {}), the diagonal and upper triangle, and omitted trailing entries of each row are not written",
+     "attached_text": [
+      {
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "lines": [
+        156,
+        160
+       ],
+       "text": "    /*\n     * The tableaux are stored row by row. The first row belongs to the old\n     * state and is empty, the last row contains the weights of the final\n     * update; trailing zeros are omitted.\n     */"
+      },
+      {
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "lines": [
+        199,
+        199
+       ],
+       "text": "          /* c: */"
+      },
+      {
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "lines": [
+        201,
+        201
+       ],
+       "text": "          /* explicit: */"
+      },
+      {
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "lines": [
+        207,
+        207
+       ],
+       "text": "          /* implicit: */"
+      }
+     ],
+     "remarks": "Case erk_43 of switch in butcher_tableau(). ButcherTableau stores c with s+1 entries and a_explicit with s+1 rows: row 1 is empty (old state), rows 2..s are A rows i=2..s, row s+1 holds b. c[1..s] are the first s entries of c; the last entry of c belongs to the update row and is not recorded. a_implicit is {} (empty).",
+     "found_by_adjudicator": false,
+     "doc_code_mismatch": null,
+     "ambiguous": true,
+     "note": "Scope rule (e) can be read to cover this layout, since the weights are the last row of the same literal row list as the stage rows, although that row is written literally and documented as the weights of the final update."
+    },
+    {
+     "artifact_id": "T0002.5",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "erk_54",
+     "file": "include/ryujin/discretization/butcher_tableau.h",
+     "lines": [
+      213,
+      220
+     ],
+     "stages": 5,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "c[1]",
+       "text": "0.",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 213,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[2]",
+       "text": "0.2",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 213,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[3]",
+       "text": "0.4",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 213,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[4]",
+       "text": "0.6",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 213,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[5]",
+       "text": "0.8",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 213,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "+0.2",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 216,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][1]",
+       "text": "+0.26075582269554909",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 217,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "+0.13924417730445096",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 217,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][1]",
+       "text": "-0.25856517872570289",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 218,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][2]",
+       "text": "+0.91136274166280729",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 218,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][3]",
+       "text": "-0.05279756293710430",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 218,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[5][1]",
+       "text": "+0.21623276431503774",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 219,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[5][2]",
+       "text": "+0.51534223099602405",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 219,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[5][3]",
+       "text": "-0.81662794199265554",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 219,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[5][4]",
+       "text": "+0.88505294668159373",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 219,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "-0.10511678454691901",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 220,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": "+0.87880047152100838",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 220,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[3]",
+       "text": "-0.58903404061484477",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 220,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[4]",
+       "text": "+0.46213380485434047",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 220,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[5]",
+       "text": "+0.35321654878641495",
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "line": 220,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": "A[1][*] (first row written as empty {}), the diagonal and upper triangle, and omitted trailing entries of each row are not written",
+     "attached_text": [
+      {
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "lines": [
+        156,
+        160
+       ],
+       "text": "    /*\n     * The tableaux are stored row by row. The first row belongs to the old\n     * state and is empty, the last row contains the weights of the final\n     * update; trailing zeros are omitted.\n     */"
+      },
+      {
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "lines": [
+        212,
+        212
+       ],
+       "text": "          /* c: */"
+      },
+      {
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "lines": [
+        214,
+        214
+       ],
+       "text": "          /* explicit: */"
+      },
+      {
+       "file": "include/ryujin/discretization/butcher_tableau.h",
+       "lines": [
+        221,
+        221
+       ],
+       "text": "          /* implicit: */"
+      }
+     ],
+     "remarks": "Case erk_54 of switch in butcher_tableau(). ButcherTableau stores c with s+1 entries and a_explicit with s+1 rows: row 1 is empty (old state), rows 2..s are A rows i=2..s, row s+1 holds b. c[1..s] are the first s entries of c; the last entry of c belongs to the update row and is not recorded. a_implicit is {} (empty).",
+     "found_by_adjudicator": false,
+     "doc_code_mismatch": null,
+     "ambiguous": true,
+     "note": "Scope rule (e) can be read to cover this layout, since the weights are the last row of the same literal row list as the stage rows, although that row is written literally and documented as the weights of the final update."
+    }
+   ]
+  },
+  {
+   "id": "T0003",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "includes and CFLRecoveryStrategy enum doc comments",
+   "artifacts": []
+  },
+  {
+   "id": "T0004",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Doxygen LaTeX tableaux in doc comments of TimeSteppingScheme enum values, recorded as inactive; DIRK22/DIRK23 and IMEX (imex_22, imex_33, gsa_imex_22, gsa_imex_43) documentation tableaux are out of type and not recorded",
+   "artifacts": [
+    {
+     "artifact_id": "T0004.1",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": true,
+     "name_in_code": "ssprk_22",
+     "file": "include/ryujin/discretization/time_integrator.h",
+     "lines": [
+      71,
+      76
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "c[1]",
+       "text": "0",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 72,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 72,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[2]",
+       "text": "1",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 73,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 73,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 73,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "\\tfrac{1}{2}",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 75,
+       "via_name": null,
+       "computed": true,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": "\\tfrac{1}{2}",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 75,
+       "via_name": null,
+       "computed": true,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": "positions to the right of the last written cell in each A row are not written",
+     "attached_text": [
+      {
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "lines": [
+        67,
+        78
+       ],
+       "text": "    /**\n     * The strong stability preserving Runge Kutta method of order 2,\n     * SSPRK(2,2;1/2), with the following butcher tableau\n     * \\f{align*}\n     * \\begin{array}{c|ccc}\n     *   0            & 0 \\\\\n     *   1            & 1            & 0 \\\\\n     *   \\hline\n     *   1            & \\tfrac{1}{2} & \\tfrac{1}{2}\n     * \\end{array}\n     * \\f}\n     */"
+      },
+      {
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "lines": [
+        61,
+        65
+       ],
+       "text": "  /**\n   * Controls the chosen time-stepping scheme.\n   *\n   * @ingroup MeshAndOfflineData\n   */"
+      }
+     ],
+     "remarks": "Doxygen/LaTeX array in the doc comment of enum value ssprk_22 of TimeSteppingScheme: first column is c, the next cells of rows 1..s are A[i][1..] (written zeros on the diagonal are recorded at A[i][i]); the row after \\hline holds the update-row c (not recorded) followed by b. \\tfrac cells are recorded as written with computed true.",
+     "found_by_adjudicator": false,
+     "doc_code_mismatch": null,
+     "ambiguous": false,
+     "note": null
+    },
+    {
+     "artifact_id": "T0004.2",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": true,
+     "name_in_code": "ssprk_33",
+     "file": "include/ryujin/discretization/time_integrator.h",
+     "lines": [
+      84,
+      90
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "c[1]",
+       "text": "0",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 85,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 85,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[2]",
+       "text": "1",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 86,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 86,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 86,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[3]",
+       "text": "\\tfrac{1}{2}",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 87,
+       "via_name": null,
+       "computed": true,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][1]",
+       "text": "\\tfrac{1}{4}",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 87,
+       "via_name": null,
+       "computed": true,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "\\tfrac{1}{4}",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 87,
+       "via_name": null,
+       "computed": true,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][3]",
+       "text": "0",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 87,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "\\tfrac{1}{6}",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 89,
+       "via_name": null,
+       "computed": true,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": "\\tfrac{1}{6}",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 89,
+       "via_name": null,
+       "computed": true,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[3]",
+       "text": "\\tfrac{2}{3}",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 89,
+       "via_name": null,
+       "computed": true,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": "positions to the right of the last written cell in each A row are not written",
+     "attached_text": [
+      {
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "lines": [
+        80,
+        92
+       ],
+       "text": "    /**\n     * The strong stability preserving Runge Kutta method of order 3,\n     * SSPRK(3,3;1/3), with the following butcher tableau\n     * \\f{align*}\n     * \\begin{array}{c|ccc}\n     *   0            & 0 \\\\\n     *   1            & 1            & 0 \\\\\n     *   \\tfrac{1}{2} & \\tfrac{1}{4} & \\tfrac{1}{4} & 0\\\\\n     *   \\hline\n     *   1            & \\tfrac{1}{6} & \\tfrac{1}{6} & \\tfrac{2}{3}\n     * \\end{array}\n     * \\f}\n     */"
+      },
+      {
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "lines": [
+        61,
+        65
+       ],
+       "text": "  /**\n   * Controls the chosen time-stepping scheme.\n   *\n   * @ingroup MeshAndOfflineData\n   */"
+      }
+     ],
+     "remarks": "Doxygen/LaTeX array in the doc comment of enum value ssprk_33 of TimeSteppingScheme: first column is c, the next cells of rows 1..s are A[i][1..] (written zeros on the diagonal are recorded at A[i][i]); the row after \\hline holds the update-row c (not recorded) followed by b. \\tfrac cells are recorded as written with computed true.",
+     "found_by_adjudicator": false,
+     "doc_code_mismatch": null,
+     "ambiguous": false,
+     "note": null
+    },
+    {
+     "artifact_id": "T0004.3",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": true,
+     "name_in_code": "erk_22",
+     "file": "include/ryujin/discretization/time_integrator.h",
+     "lines": [
+      104,
+      109
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "c[1]",
+       "text": "0",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 105,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 105,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[2]",
+       "text": "\\tfrac{1}{2}",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 106,
+       "via_name": null,
+       "computed": true,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "\\tfrac{1}{2}",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 106,
+       "via_name": null,
+       "computed": true,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 106,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "0",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 108,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": "1",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 108,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": "positions to the right of the last written cell in each A row are not written",
+     "attached_text": [
+      {
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "lines": [
+        101,
+        111
+       ],
+       "text": "    /**\n     * The explicit Runge-Kutta method RK(2,2;1) with the butcher tableau\n     * \\f{align*}\n     * \\begin{array}{c|ccc}\n     *   0            & 0 \\\\\n     *   \\tfrac{1}{2} & \\tfrac{1}{2} & 0 \\\\\n     *   \\hline\n     *   1            & 0  & 1\n     * \\end{array}\n     * \\f}\n     */"
+      },
+      {
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "lines": [
+        61,
+        65
+       ],
+       "text": "  /**\n   * Controls the chosen time-stepping scheme.\n   *\n   * @ingroup MeshAndOfflineData\n   */"
+      }
+     ],
+     "remarks": "Doxygen/LaTeX array in the doc comment of enum value erk_22 of TimeSteppingScheme: first column is c, the next cells of rows 1..s are A[i][1..] (written zeros on the diagonal are recorded at A[i][i]); the row after \\hline holds the update-row c (not recorded) followed by b. \\tfrac cells are recorded as written with computed true.",
+     "found_by_adjudicator": false,
+     "doc_code_mismatch": null,
+     "ambiguous": false,
+     "note": null
+    },
+    {
+     "artifact_id": "T0004.4",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": true,
+     "name_in_code": "erk_33",
+     "file": "include/ryujin/discretization/time_integrator.h",
+     "lines": [
+      117,
+      123
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "c[1]",
+       "text": "0",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 118,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 118,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[2]",
+       "text": "\\tfrac{1}{3}",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 119,
+       "via_name": null,
+       "computed": true,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "\\tfrac{1}{3}",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 119,
+       "via_name": null,
+       "computed": true,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 119,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[3]",
+       "text": "\\tfrac{2}{3}",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 120,
+       "via_name": null,
+       "computed": true,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][1]",
+       "text": "0",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 120,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "\\tfrac{2}{3}",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 120,
+       "via_name": null,
+       "computed": true,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][3]",
+       "text": "0",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 120,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "\\tfrac{1}{4}",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 122,
+       "via_name": null,
+       "computed": true,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": "0",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 122,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[3]",
+       "text": "\\tfrac{3}{4}",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 122,
+       "via_name": null,
+       "computed": true,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": "positions to the right of the last written cell in each A row are not written",
+     "attached_text": [
+      {
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "lines": [
+        114,
+        125
+       ],
+       "text": "    /**\n     * The explicit Runge-Kutta method RK(3,3;1) with the butcher tableau\n     * \\f{align*}\n     * \\begin{array}{c|ccc}\n     *   0            & 0 \\\\\n     *   \\tfrac{1}{3} & \\tfrac{1}{3} & 0 \\\\\n     *   \\tfrac{2}{3} & 0            & \\tfrac{2}{3} & 0 \\\\\n     *   \\hline\n     *   1            & \\tfrac{1}{4} & 0            & \\tfrac{3}{4}\n     * \\end{array}\n     * \\f}\n     */"
+      },
+      {
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "lines": [
+        61,
+        65
+       ],
+       "text": "  /**\n   * Controls the chosen time-stepping scheme.\n   *\n   * @ingroup MeshAndOfflineData\n   */"
+      }
+     ],
+     "remarks": "Doxygen/LaTeX array in the doc comment of enum value erk_33 of TimeSteppingScheme: first column is c, the next cells of rows 1..s are A[i][1..] (written zeros on the diagonal are recorded at A[i][i]); the row after \\hline holds the update-row c (not recorded) followed by b. \\tfrac cells are recorded as written with computed true.",
+     "found_by_adjudicator": false,
+     "doc_code_mismatch": null,
+     "ambiguous": false,
+     "note": null
+    },
+    {
+     "artifact_id": "T0004.5",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": true,
+     "name_in_code": "erk_43",
+     "file": "include/ryujin/discretization/time_integrator.h",
+     "lines": [
+      131,
+      138
+     ],
+     "stages": 4,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "c[1]",
+       "text": "0",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 132,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 132,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[2]",
+       "text": "\\tfrac{1}{4}",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 133,
+       "via_name": null,
+       "computed": true,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "\\tfrac{1}{4}",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 133,
+       "via_name": null,
+       "computed": true,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 133,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[3]",
+       "text": "\\tfrac{1}{2}",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 134,
+       "via_name": null,
+       "computed": true,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][1]",
+       "text": "0",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 134,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "\\tfrac{1}{2}",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 134,
+       "via_name": null,
+       "computed": true,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][3]",
+       "text": "0",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 134,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[4]",
+       "text": "\\tfrac{3}{4}",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 135,
+       "via_name": null,
+       "computed": true,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][1]",
+       "text": "0",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 135,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][2]",
+       "text": "\\tfrac{1}{4}",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 135,
+       "via_name": null,
+       "computed": true,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][3]",
+       "text": "\\tfrac{1}{2}",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 135,
+       "via_name": null,
+       "computed": true,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][4]",
+       "text": "0",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 135,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "0",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 137,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": "\\tfrac{2}{3}",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 137,
+       "via_name": null,
+       "computed": true,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[3]",
+       "text": "-\\tfrac{1}{3}",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 137,
+       "via_name": null,
+       "computed": true,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[4]",
+       "text": "\\tfrac{2}{3}",
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "line": 138,
+       "via_name": null,
+       "computed": true,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": "positions to the right of the last written cell in each A row are not written",
+     "attached_text": [
+      {
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "lines": [
+        128,
+        139
+       ],
+       "text": "    /**\n     * The explicit Runge-Kutta method RK(4,3;1) with the butcher tableau\n     * \\f{align*}\n     * \\begin{array}{c|ccc}\n     *   0            & 0 \\\\\n     *   \\tfrac{1}{4} & \\tfrac{1}{4} & 0 \\\\\n     *   \\tfrac{1}{2} & 0            & \\tfrac{1}{2} & 0 \\\\\n     *   \\tfrac{3}{4} & 0            & \\tfrac{1}{4} & \\tfrac{1}{2}  & 0 \\\\\n     *   \\hline\n     *   1            & 0            & \\tfrac{2}{3} & -\\tfrac{1}{3} &\n     * \\tfrac{2}{3} \\end{array} \\f}\n     */"
+      },
+      {
+       "file": "include/ryujin/discretization/time_integrator.h",
+       "lines": [
+        61,
+        65
+       ],
+       "text": "  /**\n   * Controls the chosen time-stepping scheme.\n   *\n   * @ingroup MeshAndOfflineData\n   */"
+      }
+     ],
+     "remarks": "Doxygen/LaTeX array in the doc comment of enum value erk_43 of TimeSteppingScheme: first column is c, the next cells of rows 1..s are A[i][1..] (written zeros on the diagonal are recorded at A[i][i]); the row after \\hline holds the update-row c (not recorded) followed by b. \\tfrac cells are recorded as written with computed true.",
+     "found_by_adjudicator": false,
+     "doc_code_mismatch": null,
+     "ambiguous": false,
+     "note": null
+    }
+   ]
+  },
+  {
+   "id": "T0005",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "end of the gsa_imex_43 documentation tableaux (IMEX, implicit part, lines 315-322), DECLARE_ENUM string lists and class declaration",
+   "artifacts": []
+  },
+  {
+   "id": "T0006",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "class TimeIntegrator declaration and doc comments",
+   "artifacts": []
+  },
+  {
+   "id": "T0007",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "member declarations of ButcherTableau type",
+   "artifacts": []
+  },
+  {
+   "id": "T0008",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "includes and doc comment of the step functions",
+   "artifacts": []
+  },
+  {
+   "id": "T0009",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "function declarations with doc comments naming methods; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0010",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment mentioning Runge-Kutta start stages in parabolic module code",
+   "artifacts": []
+  },
+  {
+   "id": "T0011",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "accessor doc comments and constructor of HyperbolicModule",
+   "artifacts": []
+  },
+  {
+   "id": "T0012",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "IDViolationStrategy enum doc comment mentioning Runge Kutta",
+   "artifacts": []
+  },
+  {
+   "id": "T0013",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "doc comment of backward_euler_step describing generic stage weights symbolically",
+   "artifacts": []
+  },
+  {
+   "id": "T0014",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "doc comments of backward_euler_step and stage_combination_step",
+   "artifacts": []
+  },
+  {
+   "id": "T0015",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "doc comment mentioning SSPRK33/ERK33 efficiency",
+   "artifacts": []
+  },
+  {
+   "id": "T0016",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "TimeIntegrator constructor with parameter string naming schemes",
+   "artifacts": []
+  },
+  {
+   "id": "T0017",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "constructor parameters (cfl, recovery strategy); no RK coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0018",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "prepare(): selection of RungeKuttaMethod values; coefficients come from butcher_tableau()",
+   "artifacts": []
+  },
+  {
+   "id": "T0019",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "prepare(): storage setup and calls to butcher_tableau(); no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0020",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "step(): dispatch to step_ssprk_22, step_ssprk_33, step_runge_kutta and step_strang",
+   "artifacts": []
+  },
+  {
+   "id": "T0021",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "step(): Strang dispatch and CFL recovery logic",
+   "artifacts": []
+  },
+  {
+   "id": "T0022",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "explicit template instantiations of step functions",
+   "artifacts": []
+  },
+  {
+   "id": "T0023",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "step_ssprk_22 step code recorded; step_ssprk_33 begins in the region but its literal entries lie in T0024",
+   "artifacts": [
+    {
+     "artifact_id": "T0023.1",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": false,
+     "name_in_code": "step_ssprk_22",
+     "file": "source/discretization/time_stepping.template.h",
+     "lines": [
+      36,
+      65
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[1][0]",
+       "text": "1",
+       "file": "source/discretization/time_stepping.template.h",
+       "line": 51,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": {
+        "operand": "old_state_vector",
+        "file": "source/discretization/time_stepping.template.h",
+        "line": 51
+       },
+       "scope": null
+      },
+      {
+       "pos": "beta[1][0]",
+       "text": "1",
+       "file": "source/discretization/time_stepping.template.h",
+       "line": 51,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": {
+        "operand": "tau",
+        "file": "source/discretization/time_stepping.template.h",
+        "line": 51
+       },
+       "scope": null,
+       "factors": [
+        "1"
+       ],
+       "factor_source": [
+        null
+       ]
+      },
+      {
+       "pos": "alpha[2][0]",
+       "text": "1.0 / 2.0",
+       "file": "source/discretization/time_stepping.template.h",
+       "line": 61,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "alpha[2][1]",
+       "text": "1.0 / 2.0",
+       "file": "source/discretization/time_stepping.template.h",
+       "line": 60,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "1.0 / 2.0",
+       "file": "source/discretization/time_stepping.template.h",
+       "line": 60,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": {
+        "operand": "tau",
+        "file": "source/discretization/time_stepping.template.h",
+        "line": 56
+       },
+       "scope": null,
+       "factors": [
+        "1.0 / 2.0",
+        "1"
+       ],
+       "factor_source": [
+        {
+         "file": "source/discretization/time_stepping.template.h",
+         "line": 60,
+         "col_start": 42,
+         "col_end": 50
+        },
+        null
+       ]
+      }
+     ],
+     "implicit_zeros": "beta[2][0] is not written",
+     "rhs_calls": [
+      {
+       "k": 0,
+       "file": "source/discretization/time_stepping.template.h",
+       "line": 50,
+       "time_arg": {
+        "text": "t",
+        "file": "source/discretization/time_stepping.template.h",
+        "line": 51
+       }
+      },
+      {
+       "k": 1,
+       "file": "source/discretization/time_stepping.template.h",
+       "line": 55,
+       "time_arg": {
+        "text": "t + 1.0 * tau",
+        "file": "source/discretization/time_stepping.template.h",
+        "line": 56
+       }
+      }
+     ],
+     "attached_text": [
+      {
+       "file": "source/discretization/time_stepping.template.h",
+       "lines": [
+        45,
+        45
+       ],
+       "text": "    /* SSP-RK2, see @cite Shu1988, Eq. 2.15. */"
+      },
+      {
+       "file": "source/discretization/time_stepping.template.h",
+       "lines": [
+        49,
+        49
+       ],
+       "text": "    /* Step 1: T0 = U_old + tau * L(U_old) at t -> t + tau */"
+      },
+      {
+       "file": "source/discretization/time_stepping.template.h",
+       "lines": [
+        53,
+        53
+       ],
+       "text": "    /* Step 2: U_new = T0 + tau L(T0) at time t + tau -> t + 2*tau */"
+      },
+      {
+       "file": "source/discretization/time_stepping.template.h",
+       "lines": [
+        58,
+        58
+       ],
+       "text": "    /* Step 2: convex combination: U_new = 1/2 U_old + 1/2 U_new at t + tau */"
+      },
+      {
+       "file": "include/ryujin/discretization/time_stepping.h",
+       "lines": [
+        88,
+        91
+       ],
+       "text": "  /**\n   * Perform an explicit second-order strong-stability preserving\n   * Runge-Kutta SSPRK(2,2;1/2) time step, see @cite Shu1988, Eq. 2.15.\n   */"
+      }
+     ],
+     "remarks": "Step code: module.forward_euler_step(U_k, {}, {}, out, time, tau[, tau_max]) forms out = U_k + tau*L(U_k); sadd(x, s, a, y) is read as x = s*x + a*y following the adjacent comments (sadd is defined in a file not given): the first Number(...) argument multiplies the forward Euler result held in x, the second multiplies old_state_vector (u_0). u_0 = old_state_vector, u_1 = temp (line 50), u_2 = new_state_vector after the sadd on lines 59-62. Docstring is in the declaration in the header file.",
+     "found_by_adjudicator": false,
+     "doc_code_mismatch": null,
+     "ambiguous": true,
+     "note": "Scope rule (f) requires the same operator and argument pattern in every stage, and the first forward_euler_step call passes one extra trailing argument and is not preceded by prepare_state_vector as the later calls are."
+    }
+   ]
+  },
+  {
+   "id": "T0024",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "step_ssprk_33 step code recorded; overlapping step_ssprk_22 lines are T0023.1",
+   "artifacts": [
+    {
+     "artifact_id": "T0024.1",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": false,
+     "name_in_code": "step_ssprk_33",
+     "file": "source/discretization/time_stepping.template.h",
+     "lines": [
+      68,
+      106
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[1][0]",
+       "text": "1",
+       "file": "source/discretization/time_stepping.template.h",
+       "line": 83,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": {
+        "operand": "old_state_vector",
+        "file": "source/discretization/time_stepping.template.h",
+        "line": 83
+       },
+       "scope": null
+      },
+      {
+       "pos": "beta[1][0]",
+       "text": "1",
+       "file": "source/discretization/time_stepping.template.h",
+       "line": 83,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": {
+        "operand": "tau",
+        "file": "source/discretization/time_stepping.template.h",
+        "line": 83
+       },
+       "scope": null,
+       "factors": [
+        "1"
+       ],
+       "factor_source": [
+        null
+       ]
+      },
+      {
+       "pos": "alpha[2][0]",
+       "text": "3.0 / 4.0",
+       "file": "source/discretization/time_stepping.template.h",
+       "line": 92,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "alpha[2][1]",
+       "text": "1.0 / 4.0",
+       "file": "source/discretization/time_stepping.template.h",
+       "line": 92,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "1.0 / 4.0",
+       "file": "source/discretization/time_stepping.template.h",
+       "line": 92,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": {
+        "operand": "tau",
+        "file": "source/discretization/time_stepping.template.h",
+        "line": 88
+       },
+       "scope": null,
+       "factors": [
+        "1.0 / 4.0",
+        "1"
+       ],
+       "factor_source": [
+        {
+         "file": "source/discretization/time_stepping.template.h",
+         "line": 92,
+         "col_start": 22,
+         "col_end": 30
+        },
+        null
+       ]
+      },
+      {
+       "pos": "alpha[3][0]",
+       "text": "1.0 / 3.0",
+       "file": "source/discretization/time_stepping.template.h",
+       "line": 102,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "alpha[3][2]",
+       "text": "2.0 / 3.0",
+       "file": "source/discretization/time_stepping.template.h",
+       "line": 101,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "beta[3][2]",
+       "text": "2.0 / 3.0",
+       "file": "source/discretization/time_stepping.template.h",
+       "line": 101,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": {
+        "operand": "tau",
+        "file": "source/discretization/time_stepping.template.h",
+        "line": 97
+       },
+       "scope": null,
+       "factors": [
+        "2.0 / 3.0",
+        "1"
+       ],
+       "factor_source": [
+        {
+         "file": "source/discretization/time_stepping.template.h",
+         "line": 101,
+         "col_start": 42,
+         "col_end": 50
+        },
+        null
+       ]
+      }
+     ],
+     "implicit_zeros": "beta[2][0], alpha[3][1], beta[3][0] and beta[3][1] are not written",
+     "rhs_calls": [
+      {
+       "k": 0,
+       "file": "source/discretization/time_stepping.template.h",
+       "line": 82,
+       "time_arg": {
+        "text": "t",
+        "file": "source/discretization/time_stepping.template.h",
+        "line": 83
+       }
+      },
+      {
+       "k": 1,
+       "file": "source/discretization/time_stepping.template.h",
+       "line": 87,
+       "time_arg": {
+        "text": "t + 1.0 * tau",
+        "file": "source/discretization/time_stepping.template.h",
+        "line": 88
+       }
+      },
+      {
+       "k": 2,
+       "file": "source/discretization/time_stepping.template.h",
+       "line": 96,
+       "time_arg": {
+        "text": "t + 0.5 * tau",
+        "file": "source/discretization/time_stepping.template.h",
+        "line": 97
+       }
+      }
+     ],
+     "attached_text": [
+      {
+       "file": "source/discretization/time_stepping.template.h",
+       "lines": [
+        77,
+        77
+       ],
+       "text": "    /* SSP-RK3, see @cite Shu1988, Eq. 2.18. */"
+      },
+      {
+       "file": "source/discretization/time_stepping.template.h",
+       "lines": [
+        81,
+        81
+       ],
+       "text": "    /* Step 1: U_new = U_old + tau * L(U_old) at time t -> t + tau */"
+      },
+      {
+       "file": "source/discretization/time_stepping.template.h",
+       "lines": [
+        85,
+        85
+       ],
+       "text": "    /* Step 2: T0 = U_new + tau L(U_new) at time t + tau -> t + 2*tau */"
+      },
+      {
+       "file": "source/discretization/time_stepping.template.h",
+       "lines": [
+        90,
+        90
+       ],
+       "text": "    /* Step 2: convex combination T0 = 3/4 U_old + 1/4 T0 at time t + 0.5*tau */"
+      },
+      {
+       "file": "source/discretization/time_stepping.template.h",
+       "lines": [
+        94,
+        94
+       ],
+       "text": "    /* Step 3: U_new = T0 + tau L(T0) at time t + 0.5*tau -> t + 1.5*tau */"
+      },
+      {
+       "file": "source/discretization/time_stepping.template.h",
+       "lines": [
+        99,
+        99
+       ],
+       "text": "    /* Step 3: convex combination: U_new = 1/3 U_old + 2/3 U_new at t + tau */"
+      },
+      {
+       "file": "include/ryujin/discretization/time_stepping.h",
+       "lines": [
+        101,
+        104
+       ],
+       "text": "  /**\n   * Perform an explicit third-order strong-stability preserving\n   * Runge-Kutta SSPRK(3,3;1/3) time step, see @cite Shu1988, Eq. 2.18.\n   */"
+      }
+     ],
+     "remarks": "Step code: module.forward_euler_step(U_k, {}, {}, out, time, tau[, tau_max]) forms out = U_k + tau*L(U_k); sadd(x, s, a, y) is read as x = s*x + a*y following the adjacent comments (sadd is defined in a file not given): the first Number(...) argument multiplies the forward Euler result held in x, the second multiplies old_state_vector (u_0). u_0 = old_state_vector, u_1 = new_state_vector after line 82, u_2 = temp after the sadd on lines 91-92, u_3 = new_state_vector after the sadd on lines 100-103. Docstring is in the declaration in the header file.",
+     "found_by_adjudicator": false,
+     "doc_code_mismatch": null,
+     "ambiguous": true,
+     "note": "Scope rule (f) requires the same operator and argument pattern in every stage, and the first forward_euler_step call passes one extra trailing argument and is not preceded by prepare_state_vector as the later calls are."
+    }
+   ]
+  },
+  {
+   "id": "T0025",
+   "outcome": "passover",
+   "reason": "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+   "note": "T0024.1 (step_ssprk_33); the rest is step_runge_kutta, a generic driver computing weights from a ButcherTableau at run time",
+   "artifacts": []
+  },
+  {
+   "id": "T0026",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "End of the generic step_runge_kutta and step_strang; the weights are read at run time from a ButcherTableau whose literals are recorded in T0002, so no coefficient data is written here.",
+   "artifacts": []
+  },
+  {
+   "id": "T0027",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test program checking order conditions of butcher_tableau(); no tableau literals",
+   "artifacts": []
+  }
+ ],
+ "matching": [
+  {
+   "artifact_id": "T0002.1",
+   "P_id": "T0002.1",
+   "Q_id": "T0002.1",
+   "L_id": "T0002.1"
+  },
+  {
+   "artifact_id": "T0002.2",
+   "P_id": "T0002.2",
+   "Q_id": "T0002.2",
+   "L_id": "T0002.2"
+  },
+  {
+   "artifact_id": "T0002.3",
+   "P_id": "T0002.3",
+   "Q_id": "T0002.3",
+   "L_id": "T0002.3"
+  },
+  {
+   "artifact_id": "T0002.4",
+   "P_id": "T0002.4",
+   "Q_id": "T0002.4",
+   "L_id": "T0002.4"
+  },
+  {
+   "artifact_id": "T0002.5",
+   "P_id": "T0002.5",
+   "Q_id": "T0002.5",
+   "L_id": "T0002.5"
+  },
+  {
+   "artifact_id": "T0004.1",
+   "P_id": "T0004.1",
+   "Q_id": "T0004.1",
+   "L_id": "T0004.1"
+  },
+  {
+   "artifact_id": "T0004.2",
+   "P_id": "T0004.2",
+   "Q_id": "T0004.2",
+   "L_id": "T0004.2"
+  },
+  {
+   "artifact_id": "T0004.3",
+   "P_id": "T0004.3",
+   "Q_id": "T0004.3",
+   "L_id": "T0004.3"
+  },
+  {
+   "artifact_id": "T0004.4",
+   "P_id": "T0004.4",
+   "Q_id": "T0004.4",
+   "L_id": "T0004.4"
+  },
+  {
+   "artifact_id": "T0004.5",
+   "P_id": "T0004.5",
+   "Q_id": "T0004.5",
+   "L_id": "T0004.5"
+  },
+  {
+   "artifact_id": "T0023.1",
+   "P_id": "T0023.1",
+   "Q_id": "T0023.1",
+   "L_id": "T0024.1"
+  },
+  {
+   "artifact_id": "T0024.1",
+   "P_id": "T0024.1",
+   "Q_id": "T0024.1",
+   "L_id": "T0024.2"
+  }
+ ],
+ "unmatched": {
+  "P": [],
+  "Q": [],
+  "L": []
+ },
+ "passover_notes": [
+  {
+   "region_id": "T0004",
+   "note": "The documentation tableaux of erk_22, erk_33 and erk_43 were read position by position against the code tableaux T0002.2 to T0002.4 and differ only in notation and in written diagonal zeros the code omits, so no doc_code_mismatch is set; the ssprk_22 and ssprk_33 documentation tableaux have no same-form code tableau to compare with."
+  },
+  {
+   "artifact_id": "T0002.1",
+   "note": "In T0002.1 to T0002.5 the last c initializer entry belongs to the final-update row and has no schema position, so it is not recorded."
+  },
+  {
+   "region_id": "T0023",
+   "note": "step_ssprk_22 also lies inside T0024 and is recorded once, from T0023, the first region holding its entries."
+  },
+  {
+   "region_id": "T0002",
+   "note": "The explicit halves of the imex_* and gsa_imex_* cases exist only inside the IMEX objects and are out of type under rule (c); the dirk_* cases are implicit."
+  }
+ ],
+ "counts": {
+  "regions": 27,
+  "with_artifacts": 4,
+  "passover_by_reason": {
+   "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 21,
+   "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 1,
+   "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 1
+  },
+  "artifacts": 12,
+  "artifacts_type_T": 12,
+  "step_code": 2,
+  "inactive": 5,
+  "entries": 119,
+  "computed_entries": 26,
+  "found_by_adjudicator": 0,
+  "ambiguous": 7,
+  "doc_code_mismatch": 0
+ }
+}

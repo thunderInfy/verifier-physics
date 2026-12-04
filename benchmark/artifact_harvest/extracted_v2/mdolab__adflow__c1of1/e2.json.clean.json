@@ -1,0 +1,245 @@
+{
+  "team": "founders",
+  "worker": "w0696",
+  "staged_at": "2026-12-04T03:02:26Z",
+  "repo_main": "4a2a78df91b60f4c90138ccdf4aebcac98ce7ceb",
+  "files": [
+    {
+      "from": "local:src",
+      "path": "/work/src/tests/reg_tests/reg_default_options.py",
+      "sha256": "d915a9ca4a406ed4ec0160531be8cd4a06b66ae0a57d63453795c2c605f888c8"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/adflow/pyADflow.py",
+      "sha256": "2a080ffeb022939a011a4a52b21cb498c9f6626d4ea8f944cb23a805de73d27b"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/modules/block.F90",
+      "sha256": "f5da746216fdf77454a79c4df20b007fd7442b51b9ff1c62b31d895eeebfc7fd"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/modules/inputParam.F90",
+      "sha256": "457a856182e893d292c12b9362846bb942336ced81b559a2b2e0ae30e45c612e"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/modules/iteration.f90",
+      "sha256": "120b8df170f6c798ae67702e191fc1e702b6789d7873d16b745e04c2970647eb"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/modules/constants.F90",
+      "sha256": "1a2242b5a892e98ea2c648d8aa596c381aef27d37798476e8105cdc8215cc8af"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/NKSolver/blockette.F90",
+      "sha256": "ae4b1c442503c96aeb445830c716ca727400d6dbd43429848133bf6bea75a4ff"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/partitioning/loadBalance.F90",
+      "sha256": "fb194d76869232c06e9de90016a72e690b26811975081e01ecbfd282fd483b0a"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/utils/utils.F90",
+      "sha256": "28ec71101995c41838e77176e419df2fbad06a283608172795626e2c2972114c"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/solver/residuals.F90",
+      "sha256": "9216324842ce47eaca12835195e54c5024b2b93416abbd6b7999571c4339b7b3"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/solver/solvers.F90",
+      "sha256": "b1567dc3cf78ffa76c8e2c6fd5a7b13a3970cbb134277aa68df1be3dd7264c69"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/solver/smoothers.F90",
+      "sha256": "d3f4ff752969b7c5a4500b415be8ed3657951ee61dd1831a89cd8ede2b2d3181"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/solver/multiGrid.F90",
+      "sha256": "c682f190b128d3424ef3d995777dff5fa7fd75954b3630fdf64704d57b9afb87"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/solver/fluxes.F90",
+      "sha256": "3ee9da5b4cc2155e49bc760870b2b299d3ae4c7fe919cc30d273adc66a8e2e72"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/adjoint/outputReverse/fluxes_b.f90",
+      "sha256": "bdb82cad5959b2f334da92b27c2128d61f8e99bb947f423d5df0946f618fea3e"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/adjoint/outputReverse/residuals_b.f90",
+      "sha256": "90884dba97bb0e263d719a2eb0ea3bfc9416e7bc2f72e472afe6b11cbe740d7a"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/adjoint/outputReverseFast/fluxes_fast_b.f90",
+      "sha256": "7d6ac7f7a924822f095c001f31f5be4ca5e6a3af015a0b508001176e772d3b67"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/adjoint/outputReverseFast/residuals_fast_b.f90",
+      "sha256": "deb36f70fe16e24817cc4619854494339536aef0b9ef556f05d276e22b031c19"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/adjoint/outputForward/fluxes_d.f90",
+      "sha256": "355c19527499cec977a9fad84b30b0671eadb4378bcab4006a555b8772b49db8"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/adjoint/outputForward/residuals_d.f90",
+      "sha256": "490d422c77f903c9be3f1ffd79504d62eb4619ac293720234ee5ddb0f7312f62"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/initFlow/initializeFlow.F90",
+      "sha256": "cee36940bedd91cc1a65e4c46e4d0b45ea1c0ce40f6c8a00db6879b8b5d035df"
+    },
+    {
+      "from": "local:src",
+      "path": "/work/src/src/inputParam/inputParamRoutines.F90",
+      "sha256": "1f80820d90a4cb7a7fee4d4532471a60eba42e2659af91cf3a2fd7f31cb88d38"
+    },
+    {
+      "from": "local:grep_rule.json",
+      "path": "/work/grep_rule.json",
+      "sha256": "076b8365b0dbf0c1ca7e9eda14e96fe5807e48b85a9f0450afca418fbc825836"
+    },
+    {
+      "from": "local:regions.json",
+      "path": "/work/regions.json",
+      "sha256": "44603521f6f617e0c81379d6c86d82ac2ac729547e3f42867089da8b6d300efd"
+    },
+    {
+      "from": "local:scope_rules.md",
+      "path": "/work/scope_rules.md",
+      "sha256": "8df02097492dd6f6f0fd106238ff349ac5d8fe8db72e0ac272169cc963c5188c"
+    }
+  ],
+  "output": "extracted.json",
+  "save_as": "benchmark/artifact_harvest/extracted_v2/mdolab__adflow__c1of1/e2.json",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "session_id": "62ca1c9c-9fc5-4a1b-ba57-6e44bcc1fc5a",
+  "started": "2026-12-04T03:02:28Z",
+  "allowed_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "Bash(python3:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(sort:*)",
+    "Bash(diff:*)",
+    "Bash(mkdir:*)",
+    "Bash(sha256sum:*)"
+  ],
+  "denied_tools": [
+    "WebSearch",
+    "WebFetch",
+    "Agent",
+    "Skill",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(pip:*)",
+    "Bash(pip3:*)",
+    "Bash(git:*)",
+    "Bash(ssh:*)",
+    "Bash(nc:*)"
+  ],
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "~/.local/share/claude/versions/2.1.332",
+    "/opt/claude",
+    "--bind",
+    "<clean-room>/w0696/cfg",
+    "/cfg",
+    "--bind",
+    "<clean-room>/w0696/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "/opt/claude",
+    "<claude args: see session log>"
+  ],
+  "env_names": [
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CONFIG_DIR",
+    "HOME",
+    "LANG",
+    "PATH"
+  ],
+  "brief_sha256": "7fdae1f526d405e2fbd76896d06d7d50b3b0254fc3931c0240c7c10b38360ebe",
+  "prompt_sha256": "7884df182186074d514831c0c1d6a71985bfcd97eeb931dc8ef1463034a5346d",
+  "ended": "2026-12-04T03:04:37Z",
+  "session_ok": true,
+  "tool_calls": 24,
+  "tool_calls_naming_outside_paths": 1,
+  "session_log": "w0696.jsonl",
+  "output_sha256": "4ffa6804929c29812a1450906cde03ef7975db3668e75f16b1e912197b0dd1ea"
+}

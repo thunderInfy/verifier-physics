@@ -1,0 +1,637 @@
+{
+ "repository": "mdolab/adflow",
+ "commit": "ecc311b5b698833c2fe5b2a8de4a98bad271f35c",
+ "regions": [
+  {
+   "id": "T0001",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0002",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0003",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0004",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0005",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0006",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0007",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0008",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0009",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0010",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0011",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0012",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0013",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0014",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0015",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0016",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0017",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0018",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0019",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0020",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0021",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are the header comment and stage-count selection of setStageCoeffExplicitRK; the coefficient assignments start after the region end (recorded from T0022).",
+   "artifacts": []
+  },
+  {
+   "id": "T0022",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0022.1",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "betaRKUnsteady",
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "lines": [
+      2258,
+      2259
+     ],
+     "stages": 1,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/inputParam/inputParamRoutines.F90",
+       "lines": [
+        2210,
+        2214
+       ],
+       "text": "        !\n        !       setStageCoeffExplicitRK determines the coefficients of the\n        !       stages for the explicit Runge Kutta time integration schemes\n        !       for unsteady problems.\n        !"
+      },
+      {
+       "file": "src/inputParam/inputParamRoutines.F90",
+       "lines": [
+        2257,
+        2257
+       ],
+       "text": "            ! Just the forward Euler time integration scheme."
+      }
+     ],
+     "remarks": "Coefficients assigned element-wise into betaRKUnsteady(stage,m) (matrix pre-set to zero) and gammaRKUnsteady(stage); used in solvers.F90 solverUnsteadyExplicitRK as an incremental update of the current state with residuals of all earlier stages (w = w - betaRKUnsteady(stage,m)*dwOldRK(m) - betaRKUnsteady(stage,stage)*dw), not Butcher or Shu-Osher layout; entries not copied. Case firstOrder."
+    },
+    {
+     "artifact_id": "T0022.2",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "betaRKUnsteady",
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "lines": [
+      2268,
+      2273
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/inputParam/inputParamRoutines.F90",
+       "lines": [
+        2210,
+        2214
+       ],
+       "text": "        !\n        !       setStageCoeffExplicitRK determines the coefficients of the\n        !       stages for the explicit Runge Kutta time integration schemes\n        !       for unsteady problems.\n        !"
+      },
+      {
+       "file": "src/inputParam/inputParamRoutines.F90",
+       "lines": [
+        2262,
+        2262
+       ],
+       "text": "            !=============================================================="
+      },
+      {
+       "file": "src/inputParam/inputParamRoutines.F90",
+       "lines": [
+        2266,
+        2267
+       ],
+       "text": "            ! The TVD Runge Kutta scheme which allows for the maximum\n            ! CFL number (1.0)."
+      }
+     ],
+     "remarks": "Coefficients assigned element-wise into betaRKUnsteady(stage,m) (matrix pre-set to zero) and gammaRKUnsteady(stage); used in solvers.F90 solverUnsteadyExplicitRK as an incremental update of the current state with residuals of all earlier stages (w = w - betaRKUnsteady(stage,m)*dwOldRK(m) - betaRKUnsteady(stage,stage)*dw), not Butcher or Shu-Osher layout; entries not copied. Case secondOrder."
+    },
+    {
+     "artifact_id": "T0022.3",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "betaRKUnsteady",
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "lines": [
+      2282,
+      2290
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/inputParam/inputParamRoutines.F90",
+       "lines": [
+        2210,
+        2214
+       ],
+       "text": "        !\n        !       setStageCoeffExplicitRK determines the coefficients of the\n        !       stages for the explicit Runge Kutta time integration schemes\n        !       for unsteady problems.\n        !"
+      },
+      {
+       "file": "src/inputParam/inputParamRoutines.F90",
+       "lines": [
+        2276,
+        2276
+       ],
+       "text": "            !=============================================================="
+      },
+      {
+       "file": "src/inputParam/inputParamRoutines.F90",
+       "lines": [
+        2280,
+        2281
+       ],
+       "text": "            ! Low storage (although not exploited in this implemetation)\n            ! 3 stage scheme of Le and Moin."
+      }
+     ],
+     "remarks": "Coefficients assigned element-wise into betaRKUnsteady(stage,m) (matrix pre-set to zero) and gammaRKUnsteady(stage); used in solvers.F90 solverUnsteadyExplicitRK as an incremental update of the current state with residuals of all earlier stages (w = w - betaRKUnsteady(stage,m)*dwOldRK(m) - betaRKUnsteady(stage,stage)*dw), not Butcher or Shu-Osher layout; entries not copied. Case thirdOrder, active assignments."
+    },
+    {
+     "artifact_id": "T0022.4",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": true,
+     "name_in_code": "betaRKUnsteady",
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "lines": [
+      2295,
+      2305
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/inputParam/inputParamRoutines.F90",
+       "lines": [
+        2210,
+        2214
+       ],
+       "text": "        !\n        !       setStageCoeffExplicitRK determines the coefficients of the\n        !       stages for the explicit Runge Kutta time integration schemes\n        !       for unsteady problems.\n        !"
+      },
+      {
+       "file": "src/inputParam/inputParamRoutines.F90",
+       "lines": [
+        2293,
+        2294
+       ],
+       "text": "            ! The TVD Runge Kutta scheme which allows for the maximum\n            ! CFL number (1.0)."
+      },
+      {
+       "file": "src/inputParam/inputParamRoutines.F90",
+       "lines": [
+        2296,
+        2301
+       ],
+       "text": "            ! betaRKUnsteady(1,1) =  1.0_realType\n            ! betaRKUnsteady(2,1) = -3.0_realType/ 4.0_realType\n            ! betaRKUnsteady(2,2) =  1.0_realType/ 4.0_realType\n            ! betaRKUnsteady(3,1) = -1.0_realType/12.0_realType\n            ! betaRKUnsteady(3,2) = -1.0_realType/12.0_realType\n            ! betaRKUnsteady(3,3) =  2.0_realType/ 3.0_realType"
+      },
+      {
+       "file": "src/inputParam/inputParamRoutines.F90",
+       "lines": [
+        2303,
+        2305
+       ],
+       "text": "            ! gammaRKUnsteady(1)  = 0.0_realType\n            ! gammaRKUnsteady(2)  = 1.0_realType\n            ! gammaRKUnsteady(3)  = 0.5_realType"
+      }
+     ],
+     "remarks": "Coefficients assigned element-wise into betaRKUnsteady(stage,m) (matrix pre-set to zero) and gammaRKUnsteady(stage); used in solvers.F90 solverUnsteadyExplicitRK as an incremental update of the current state with residuals of all earlier stages (w = w - betaRKUnsteady(stage,m)*dwOldRK(m) - betaRKUnsteady(stage,stage)*dw), not Butcher or Shu-Osher layout; entries not copied. Case thirdOrder, commented-out alternative assignments."
+    }
+   ]
+  },
+  {
+   "id": "T0023",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is a comment in checkInputParam about calling the RK coefficient routine; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0024",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0024.1",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "etaRK",
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "lines": [
+      3578,
+      3580
+     ],
+     "stages": 1,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/inputParam/inputParamRoutines.F90",
+       "lines": [
+        3574,
+        3574
+       ],
+       "text": "        ! Determine the case we are having here."
+      }
+     ],
+     "remarks": "Single coefficient per stage etaRK(rkStage) multiplying cfl*dt times the residual, with per-stage dissipation blending cdisRK; used in smoothers.F90 executeRkStage (multistage smoother, stage built from stored zeroth state wn); entries not copied. Assignments are a select case on nRKStages. Case 1_intType."
+    },
+    {
+     "artifact_id": "T0024.2",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "etaRK",
+     "file": "src/inputParam/inputParamRoutines.F90",
+     "lines": [
+      3583,
+      3587
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/inputParam/inputParamRoutines.F90",
+       "lines": [
+        3574,
+        3574
+       ],
+       "text": "        ! Determine the case we are having here."
+      }
+     ],
+     "remarks": "Single coefficient per stage etaRK(rkStage) multiplying cfl*dt times the residual, with per-stage dissipation blending cdisRK; used in smoothers.F90 executeRkStage (multistage smoother, stage built from stored zeroth state wn); entries not copied. Assignments are a select case on nRKStages. Case 2_intType."
+    }
+   ]
+  },
+  {
+   "id": "T0025",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0026",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0027",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0028",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0029",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are declaration comments for etaRk and cdisRk; no data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0030",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are declaration comments for betaRKUnsteady and gammaRKUnsteady; no data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0031",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0032",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0033",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0034",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0035",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0036",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0037",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0038",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0039",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0040",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0041",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0042",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0043",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0044",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0045",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0046",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0047",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0048",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0049",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0050",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0051",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0052",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0053",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0054",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, calls, strings or rk1/rk2/rk3 metric variables; no RK coefficient data.",
+   "artifacts": []
+  }
+ ],
+ "passover_notes": [
+  {
+   "artifact_id": "T0024.2",
+   "note": "The same select case continues with cases for 3 to 6 stages below the end of region T0024 (outside every hit region), not recorded."
+  }
+ ],
+ "counts": {
+  "regions": 54,
+  "with_artifacts": 2,
+  "passover_by_reason": {
+   "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 52
+  },
+  "artifacts": 6,
+  "artifacts_type_T": 0,
+  "step_code": 0,
+  "inactive": 1,
+  "entries": 0,
+  "computed_entries": 0
+ }
+}
