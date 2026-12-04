@@ -1,0 +1,604 @@
+"""Exact linear forms for the round-3 probe (benchmark/ARTIFACT_PREREG.md s13.3) and what happens to everything else.
+
+A LinearForm is an exact map {basis: Fraction}, basis 'y' or ('k', j) for a scalar state, ('y', i) or ('k', j, i)
+for component i of an array state. Linear ops (+, - between forms of one probed call, form * scalar, scalar * form,
+form / nonzero scalar) give a LinearForm. Scalars: int, Fraction, float (the exact rational of the double); a float
+marks the run as having used floats, and marks the coefficients it scaled INEXACT unless the shortest decimal that
+names the double (repr) is exactly the double (0.5, 0.75, 2.0, 2^-m are exact; 1/6, 2/3, 0.1 are not). Adding the
+exact number 0 is the identity (accumulators that start at 0.0).
+
+Every other op on a form is nonlinear. It does not raise at once: it yields an Opaque value that remembers the first
+nonlinear op (its name, class and site in repository code) and whether every form it came from had a zero
+y-coefficient (a difference of two states: an error estimate or a convergence test). Arithmetic on an Opaque gives an
+Opaque. The probe stops (ProbeRaise) when a value can no longer be followed exactly:
+* an Opaque reaches the state argument of f or the map's output: class of its first op (nonlinear op on the state;
+  implicit solve for a linear solve whose matrix holds forms; other for a nonzero constant added to a form);
+* an Opaque reaches the time argument of f: adaptive step control (the step size depends on the state);
+* a comparison, bool(), or a numpy predicate (allclose, any, ...) on a LinearForm: data-dependent branch;
+* the same on an Opaque: BRANCH_ON_OPAQUE, which the recogniser turns into a named class from what the map does
+  after the branch (recognise.py: implicit solve, adaptive step control, or data-dependent branch);
+* float()/int()/index of a form or an Opaque (math.* functions do this): other ('converted to a number');
+* forms of two different probed calls combined (a state kept from an earlier call): other ('state leak').
+A raise records the op, the class and the site: the first stack frame outside physverify/, numpy, the standard
+library and the caller's declared glue files (adapters), as file:line. ProbeRaise derives from BaseException, so a
+repository's `except Exception` does not swallow it; every raise is also kept on the run.
+"""
+
+from __future__ import annotations
+
+import math
+import operator
+import os
+import sys
+import sysconfig
+from fractions import Fraction
+
+import numpy as np
+from numpy.lib.mixins import NDArrayOperatorsMixin
+
+IMPLICIT = "implicit solve"
+ADAPTIVE = "adaptive step control"
+NONLINEAR = "nonlinear op on the state"
+BRANCH = "data-dependent branch"
+OTHER = "other"
+CLASSES = (IMPLICIT, ADAPTIVE, NONLINEAR, BRANCH, OTHER)
+BRANCH_ON_OPAQUE = "branch on a nonlinear value"      # internal; the recogniser names the class
+
+_HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))           # physverify/
+_SKIP = tuple(os.path.abspath(p) + os.sep for p in {
+    _HERE, os.path.dirname(np.__file__), sysconfig.get_paths()["stdlib"], sysconfig.get_paths()["platstdlib"]})
+
+
+class ProbeRaise(BaseException):
+    """The probe could not follow the map exactly: op, class, site (file:line in repository code), and for an Opaque
+    the origin (op, class, site of its first nonlinear op) and whether it came from y-free forms."""
+
+    def __init__(self, op, cls, site, origin=None, ydiff=None, detail=""):
+        super().__init__(f"{cls}: {op} at {site}" + (f" ({detail})" if detail else ""))
+        self.op, self.cls, self.site, self.origin, self.ydiff, self.detail = op, cls, site, origin, ydiff, detail
+
+    def as_dict(self) -> dict:
+        return {"op": self.op, "class": self.cls, "site": self.site, "origin": self.origin, "ydiff": self.ydiff,
+                "detail": self.detail}
+
+
+class Budget(BaseException):
+    """A continuation pass reached its f-call budget (recognise.py)."""
+
+
+def raise_site(glue=()) -> str | None:
+    """file:line of the first frame outside physverify/, numpy, the standard library and the glue files."""
+    f = sys._getframe(1)
+    while f is not None:
+        fn = f.f_code.co_filename
+        if not fn.startswith("<"):
+            ab = os.path.abspath(fn)
+            if not ab.startswith(_SKIP) and ab not in glue:
+                return f"{ab}:{f.f_lineno}"
+        f = f.f_back
+    return None
+
+
+class Run:
+    """One probed call of a map: the f calls, the raises, float use, and the continuation answer for branches on an
+    Opaque (mode 'strict' raises there; 'continue' answers `answer` and records where)."""
+
+    def __init__(self, mode="strict", answer=None, glue=(), budget=None):
+        self.mode, self.answer, self.budget = mode, answer, budget
+        self.glue = frozenset(os.path.abspath(g) for g in glue)
+        self.calls = []            # [(state value, time value)] in call order
+        self.raises = []
+        self.used_float = False
+        self.opaque_branches = []  # number of f calls made when each branch on an Opaque was answered
+
+    def stop(self, op, cls, origin=None, ydiff=None, detail=""):
+        e = ProbeRaise(op, cls, raise_site(self.glue), origin, ydiff, detail)
+        self.raises.append(e)
+        raise e
+
+    def scalar(self, x):
+        """(Fraction, exact) for a number, None otherwise."""
+        if isinstance(x, (bool, np.bool_)):
+            return Fraction(int(x)), True
+        if isinstance(x, (int, np.integer)):
+            return Fraction(int(x)), True
+        if isinstance(x, Fraction):
+            return x, True
+        if isinstance(x, (float, np.floating)):
+            x = float(x)
+            self.used_float = True
+            if not math.isfinite(x):
+                self.stop("non-finite float", OTHER)
+            v = Fraction(x)
+            return v, Fraction(repr(x)) == v
+        return None
+
+    def branch_on_opaque(self, op, o):
+        if self.mode == "strict":
+            self.stop(op, BRANCH_ON_OPAQUE, origin=o.origin, ydiff=o.ydiff)
+        self.opaque_branches.append(len(self.calls))
+        return self.answer
+
+
+def _is_y(b):
+    return b == "y" or (isinstance(b, tuple) and b[0] == "y")
+
+
+class LinearForm:
+    __slots__ = ("coef", "run", "inexact")
+    __array_priority__ = 1000
+
+    def __init__(self, coef: dict, run: Run, inexact=frozenset()):
+        self.coef = {b: v for b, v in coef.items() if v != 0}
+        self.run = run
+        self.inexact = frozenset(b for b in inexact if b in self.coef)
+
+    def y_coefficient(self) -> Fraction:
+        return sum((v for b, v in self.coef.items() if _is_y(b)), Fraction(0))
+
+    def _join(self, o):
+        if o.run is not self.run:
+            self.run.stop("combine values of two probed calls", OTHER, detail="state leak: a value kept from an "
+                          "earlier call of the map")
+
+    def _lin(self, o, sign):
+        if isinstance(o, LinearForm):
+            self._join(o)
+            c = dict(self.coef)
+            for b, v in o.coef.items():
+                c[b] = c.get(b, Fraction(0)) + sign * v
+            return LinearForm(c, self.run, self.inexact | o.inexact)
+        if isinstance(o, Opaque):
+            return Opaque.of(self.run, "add", None, [self, o])
+        if isinstance(o, (np.ndarray, ProbeArray, list, tuple)):
+            return NotImplemented
+        s = self.run.scalar(o)
+        if s is None:
+            return NotImplemented
+        if s[0] == 0:
+            return self
+        return Opaque.of(self.run, "add a nonzero constant", OTHER, [self])
+
+    def __add__(self, o):
+        return self._lin(o, 1)
+
+    __radd__ = __add__
+
+    def __sub__(self, o):
+        return self._lin(o, -1)
+
+    def __rsub__(self, o):
+        r = (-self)._lin(o, 1)
+        return r
+
+    def __neg__(self):
+        return LinearForm({b: -v for b, v in self.coef.items()}, self.run, self.inexact)
+
+    def __pos__(self):
+        return self
+
+    def _scale(self, s, exact):
+        return LinearForm({b: v * s for b, v in self.coef.items()}, self.run,
+                          self.inexact if exact else frozenset(self.coef))
+
+    def __mul__(self, o):
+        if isinstance(o, (LinearForm, Opaque)):
+            if isinstance(o, LinearForm):
+                self._join(o)
+            return Opaque.of(self.run, "multiply", NONLINEAR, [self, o])
+        if isinstance(o, (np.ndarray, ProbeArray, list, tuple)):
+            return NotImplemented
+        s = self.run.scalar(o)
+        if s is None:
+            return NotImplemented
+        return self._scale(*s)
+
+    __rmul__ = __mul__
+
+    def __truediv__(self, o):
+        if isinstance(o, (LinearForm, Opaque)):
+            return Opaque.of(self.run, "divide", NONLINEAR, [self, o])
+        if isinstance(o, (np.ndarray, ProbeArray, list, tuple)):
+            return NotImplemented
+        s = self.run.scalar(o)
+        if s is None:
+            return NotImplemented
+        if s[0] == 0:
+            self.run.stop("divide by zero", OTHER)
+        return self._scale(1 / s[0], s[1])
+
+    def __rtruediv__(self, o):
+        return Opaque.of(self.run, "divide by a form", NONLINEAR, [self])
+
+    def _nonlinear(name):
+        def op(self, *o):
+            return Opaque.of(self.run, name, NONLINEAR, [self, *(x for x in o if isinstance(x, (LinearForm, Opaque)))])
+        return op
+
+    __pow__ = _nonlinear("power")
+    __rpow__ = _nonlinear("power")
+    __abs__ = _nonlinear("abs")
+    __floordiv__ = _nonlinear("floordiv")
+    __rfloordiv__ = _nonlinear("floordiv")
+    __mod__ = _nonlinear("mod")
+    __rmod__ = _nonlinear("mod")
+    del _nonlinear
+
+    def _branch(name):
+        def op(self, *o):
+            self.run.stop(name, BRANCH)
+        return op
+
+    __lt__ = _branch("compare <")
+    __le__ = _branch("compare <=")
+    __gt__ = _branch("compare >")
+    __ge__ = _branch("compare >=")
+    __eq__ = _branch("compare ==")
+    __ne__ = _branch("compare !=")
+    __bool__ = _branch("bool()")
+    del _branch
+
+    def _number(name):
+        def op(self, *a):
+            self.run.stop(name, OTHER, detail="converted to a number")
+        return op
+
+    __float__ = _number("float()")
+    __int__ = _number("int()")
+    __index__ = _number("index")
+    __complex__ = _number("complex()")
+    __round__ = _number("round()")
+    __trunc__ = _number("trunc()")
+    __floor__ = _number("floor()")
+    __ceil__ = _number("ceil()")
+    del _number
+
+    __hash__ = object.__hash__
+
+    def copy(self):
+        return self
+
+    def __array_ufunc__(self, ufunc, method, *inputs, **kw):
+        return _ufunc(self.run, ufunc, method, inputs, kw)
+
+    def __array_function__(self, func, types, args, kwargs):
+        return _afunc(self.run, func, args, kwargs)
+
+    def __repr__(self):
+        return "LinearForm(" + " + ".join(f"{v}*{b}" for b, v in self.coef.items()) + ")"
+
+
+class Opaque:
+    """A value computed by a nonlinear op from forms. origin = (op, class, site) of the first such op."""
+    __slots__ = ("run", "origin", "ydiff")
+    __array_priority__ = 1000
+
+    def __init__(self, run, origin, ydiff):
+        self.run, self.origin, self.ydiff = run, origin, ydiff
+
+    @staticmethod
+    def of(run, op, cls, sources):
+        """A new Opaque. Its origin is the first source Opaque's origin, else (op, cls or OTHER, site here)."""
+        ydiff = True
+        origin = None
+        for s in sources:
+            if isinstance(s, LinearForm):
+                ydiff = ydiff and s.y_coefficient() == 0 and all(not _is_y(b) for b in s.coef)
+            if s.run is not run:
+                run.stop("combine values of two probed calls", OTHER, detail="state leak")
+            if isinstance(s, Opaque):
+                ydiff = ydiff and s.ydiff
+                origin = origin or s.origin
+        if origin is None:      # the first nonlinear op names the value; later ops on it keep that origin
+            origin = {"op": op, "class": cls or OTHER, "site": raise_site(run.glue)}
+        return Opaque(run, origin, ydiff)
+
+    def _any(self, *o):
+        return Opaque.of(self.run, "arith", None, [self, *(x for x in o if isinstance(x, (LinearForm, Opaque)))])
+
+    def _arith(self, o):
+        if isinstance(o, (np.ndarray, ProbeArray, list, tuple)):
+            return NotImplemented
+        if not isinstance(o, (LinearForm, Opaque)) and self.run.scalar(o) is None:
+            return NotImplemented
+        return self._any(o)
+
+    __add__ = __radd__ = __sub__ = __rsub__ = __mul__ = __rmul__ = _arith
+    __truediv__ = __rtruediv__ = __pow__ = __rpow__ = __floordiv__ = __rfloordiv__ = __mod__ = __rmod__ = _arith
+
+    def __neg__(self):
+        return self
+
+    __pos__ = __abs__ = __neg__
+
+    def _branch(name):
+        def op(self, *o):
+            return self.run.branch_on_opaque(name, self)
+        return op
+
+    __lt__ = _branch("compare <")
+    __le__ = _branch("compare <=")
+    __gt__ = _branch("compare >")
+    __ge__ = _branch("compare >=")
+    __eq__ = _branch("compare ==")
+    __ne__ = _branch("compare !=")
+    __bool__ = _branch("bool()")
+    del _branch
+
+    def _number(name):
+        def op(self, *a):
+            self.run.stop(name, OTHER, origin=self.origin, ydiff=self.ydiff, detail="converted to a number")
+        return op
+
+    __float__ = _number("float()")
+    __int__ = _number("int()")
+    __index__ = _number("index")
+    __complex__ = _number("complex()")
+    __round__ = _number("round()")
+    __trunc__ = _number("trunc()")
+    __floor__ = _number("floor()")
+    __ceil__ = _number("ceil()")
+    del _number
+
+    __hash__ = object.__hash__
+
+    def __array_ufunc__(self, ufunc, method, *inputs, **kw):
+        return _ufunc(self.run, ufunc, method, inputs, kw)
+
+    def __array_function__(self, func, types, args, kwargs):
+        return _afunc(self.run, func, args, kwargs)
+
+    def __repr__(self):
+        return f"Opaque({self.origin['op']})"
+
+
+# ---------------------------------------------------------------- numpy
+
+def _probe_value(x):
+    return isinstance(x, (LinearForm, Opaque))
+
+
+def _objects(x):
+    """ProbeArray -> its object array; lists/tuples recursively; everything else unchanged."""
+    if isinstance(x, ProbeArray):
+        return x.a
+    if isinstance(x, (list, tuple)):
+        return type(x)(_objects(v) for v in x)
+    return x
+
+
+def _elements(x):
+    if isinstance(x, ProbeArray):
+        return list(x.a.flat)
+    if isinstance(x, np.ndarray) and x.dtype == object:
+        return list(x.flat)
+    if isinstance(x, (list, tuple)):
+        return [e for v in x for e in _elements(v)]
+    return [x]
+
+
+def _wrap(r):
+    if isinstance(r, np.ndarray) and r.dtype == object:
+        if r.ndim == 0:
+            return r[()]
+        return ProbeArray(r)
+    return r
+
+
+def _contains(args, kind):
+    return [e for a in args for e in _elements(a) if isinstance(e, kind)]
+
+
+_LINEAR_UFUNCS = {"add": operator.add, "subtract": operator.sub, "multiply": operator.mul,
+                  "true_divide": operator.truediv, "divide": operator.truediv,
+                  "negative": operator.neg, "positive": operator.pos}
+_PREDICATE_UFUNCS = {"less", "less_equal", "greater", "greater_equal", "equal", "not_equal", "logical_and",
+                     "logical_or", "logical_not", "logical_xor", "isfinite", "isnan", "isinf", "signbit"}
+
+
+def _branch(run, op, args):
+    if _contains(args, LinearForm):
+        run.stop(op, BRANCH)
+    opq = _contains(args, Opaque)
+    return run.branch_on_opaque(op, Opaque.of(run, op, None, opq))
+
+
+def _opaque_like(run, op, cls, args, shape):
+    o = Opaque.of(run, op, cls, _contains(args, (LinearForm, Opaque)))
+    if shape == ():
+        return o
+    a = np.empty(shape, dtype=object)
+    a.fill(o)
+    return ProbeArray(a)
+
+
+def _ufunc(run, ufunc, method, inputs, kw):
+    name = ufunc.__name__
+    out = kw.pop("out", None)
+    objs = [_objects(i) for i in inputs]
+    probed = _contains(inputs, (LinearForm, Opaque))
+    if not probed:
+        r = getattr(ufunc, method)(*[np.asarray(o, dtype=object) if isinstance(o, np.ndarray) else o
+                                     for o in objs], **kw)
+    elif method == "__call__" and name in _LINEAR_UFUNCS:
+        arrs = [np.asarray(o, dtype=object) for o in objs]
+        r = np.frompyfunc(_LINEAR_UFUNCS[name], len(arrs), 1)(*arrs)
+    elif method == "reduce" and name == "add":
+        r = np.add.reduce(np.asarray(objs[0], dtype=object), **kw)
+    elif name in _PREDICATE_UFUNCS:
+        ans = _branch(run, f"numpy {name}", inputs)
+        shape = np.broadcast_shapes(*[np.shape(o) for o in objs]) if method == "__call__" else ()
+        r = np.full(shape, bool(ans), dtype=object)
+    elif method in ("__call__", "reduce"):
+        cls = IMPLICIT if name in _SOLVE_FUNCS else NONLINEAR
+        shape = (np.broadcast_shapes(*[np.shape(o) for o in objs]) if method == "__call__" else
+                 np.add.reduce(np.zeros(np.shape(objs[0])), **kw).shape)
+        return _put(_opaque_like(run, f"numpy {name}", cls, inputs, shape), out, run)
+    else:
+        run.stop(f"numpy {name}.{method}", OTHER)
+    return _put(_wrap(r), out, run)
+
+
+def _put(r, out, run):
+    if out is None:
+        return r
+    tgt = out[0] if isinstance(out, tuple) else out
+    if isinstance(tgt, ProbeArray):
+        tgt.a[...] = _objects(r)
+        return tgt
+    if any(_probe_value(e) for e in _elements(r)):
+        run.stop("write a form into a numeric array", OTHER, detail="converted to a number")
+    tgt[...] = r
+    return tgt
+
+
+_PREDICATE_FUNCS = {"allclose", "isclose", "array_equal", "array_equiv", "any", "all", "argmax", "argmin",
+                    "argsort", "nonzero", "count_nonzero", "searchsorted", "argwhere", "flatnonzero"}
+_SOLVE_FUNCS = {"solve", "inv", "lstsq", "pinv", "cholesky", "eig", "eigh", "eigvals", "svd", "qr", "det",
+                "slogdet", "matrix_power", "tensorsolve", "tensorinv"}
+_NONLINEAR_FUNCS = {"norm", "max", "min", "amax", "amin", "ptp", "std", "var", "sort", "median", "percentile",
+                    "quantile", "clip", "prod", "cumprod", "round", "around", "nanmax", "nanmin", "nanmean",
+                    "nanstd", "nanvar", "cross", "outer", "kron", "vdot", "inner", "unique", "where", "select",
+                    "piecewise", "interp", "maximum", "minimum", "abs", "absolute", "sqrt", "exp", "log"}
+
+
+def _linear_solve(run, M, rhs):
+    """x with M x = rhs for a numeric square M (exact rationals of its entries) and rhs holding forms."""
+    M = np.asarray(M)
+    n = M.shape[0]
+    A = [[run.scalar(M[i, j].item() if hasattr(M[i, j], "item") else M[i, j]) for j in range(n)] for i in range(n)]
+    exact = all(e[1] for row in A for e in row)
+    A = [[e[0] for e in row] for row in A]
+    r = np.asarray(_objects(rhs), dtype=object)
+    vec = r.ndim == 1
+    cols = r.reshape(n, -1)
+    x = np.empty_like(cols)
+    for col in range(cols.shape[1]):
+        aug = [A[i][:] + [cols[i, col]] for i in range(n)]
+        for c in range(n):
+            p = next((i for i in range(c, n) if aug[i][c] != 0), None)
+            if p is None:
+                run.stop("linalg.solve on a singular matrix", OTHER)
+            aug[c], aug[p] = aug[p], aug[c]
+            for i in range(n):
+                if i != c and aug[i][c] != 0:
+                    f = aug[i][c] / aug[c][c]
+                    aug[i] = [aug[i][j] - f * aug[c][j] for j in range(n)] + [aug[i][n] - aug[c][n] * f]
+        for i in range(n):
+            v = aug[i][n] * (1 / aug[i][i])
+            x[i, col] = v if exact or not isinstance(v, LinearForm) else v._scale(Fraction(1), False)
+    return ProbeArray(x.reshape(n) if vec else x)
+
+
+def _afunc(run, func, args, kwargs):
+    name = func.__name__
+    allargs = list(args) + list(kwargs.values())
+    if not _contains(allargs, (LinearForm, Opaque)):
+        return _wrap(func(*_objects(list(args)), **_objects(kwargs)))
+    if name in _PREDICATE_FUNCS:
+        ans = _branch(run, f"numpy {name}", allargs)
+        if name in ("allclose", "array_equal", "array_equiv", "any", "all"):
+            return bool(ans)
+        run.stop(f"numpy {name}", BRANCH)
+    if name in _SOLVE_FUNCS and "linalg" in (func.__module__ or ""):
+        if name == "solve" and not _contains([args[0]], (LinearForm, Opaque)):
+            return _linear_solve(run, args[0], args[1])
+        shape = np.shape(_objects(args[1])) if name == "solve" else np.shape(_objects(args[0])) if name == "inv" \
+            else ()
+        return _opaque_like(run, f"numpy.linalg.{name}", IMPLICIT, allargs, shape)
+    if name in _NONLINEAR_FUNCS:
+        try:
+            shape = np.shape(func(*[np.zeros(np.shape(_objects(a))) if isinstance(a, (ProbeArray, np.ndarray))
+                                    or _probe_value(a) else a for a in args], **kwargs))
+        except Exception:
+            shape = ()
+        return _opaque_like(run, f"numpy {name}", NONLINEAR, allargs, shape)
+    return _wrap(func(*_objects(list(args)), **_objects(kwargs)))
+
+
+class ProbeArray(NDArrayOperatorsMixin):
+    """A numpy-like array whose elements are LinearForm, Opaque or numbers (an object ndarray inside)."""
+    __array_priority__ = 1000
+
+    def __init__(self, a):
+        self.a = np.asarray(a, dtype=object)
+
+    @property
+    def run(self):
+        return next(e.run for e in self.a.flat if _probe_value(e))
+
+    def _run_of(self, *more):
+        for e in _elements([self, *more]):
+            if _probe_value(e):
+                return e.run
+        return None
+
+    def __array_ufunc__(self, ufunc, method, *inputs, **kw):
+        run = self._run_of(*inputs)
+        if run is None:
+            r = getattr(ufunc, method)(*[_objects(i) for i in inputs], **{k: _objects(v) for k, v in kw.items()})
+            return _wrap(r) if not isinstance(r, tuple) else r
+        return _ufunc(run, ufunc, method, inputs, kw)
+
+    def __array_function__(self, func, types, args, kwargs):
+        run = self._run_of(*args, *kwargs.values())
+        if run is None:
+            return _wrap(func(*_objects(list(args)), **_objects(kwargs)))
+        return _afunc(run, func, args, kwargs)
+
+    def __array__(self, dtype=None, copy=None):
+        if dtype is not None and dtype != object and any(_probe_value(e) for e in self.a.flat):
+            e = next(e for e in self.a.flat if _probe_value(e))
+            e.run.stop("convert an array of forms to numbers", OTHER, detail="converted to a number")
+        return self.a if dtype is None else self.a.astype(dtype)
+
+    shape = property(lambda self: self.a.shape)
+    ndim = property(lambda self: self.a.ndim)
+    size = property(lambda self: self.a.size)
+    dtype = property(lambda self: self.a.dtype)
+    T = property(lambda self: ProbeArray(self.a.T))
+
+    def __len__(self):
+        return len(self.a)
+
+    def __iter__(self):
+        for i in range(len(self.a)):
+            yield self[i]
+
+    def __getitem__(self, i):
+        return _wrap(self.a[_objects(i)])
+
+    def __setitem__(self, i, v):
+        self.a[_objects(i)] = _objects(v)
+
+    def __bool__(self):
+        return bool(_branch(self._run_of(), "bool() of an array", [self]))
+
+    def copy(self):
+        return ProbeArray(self.a.copy())
+
+    def reshape(self, *s):
+        return ProbeArray(self.a.reshape(*s))
+
+    def ravel(self):
+        return ProbeArray(self.a.ravel())
+
+    flatten = ravel
+
+    def sum(self, *a, **k):
+        return np.sum(self, *a, **k)
+
+    def dot(self, o):
+        return np.dot(self, o)
+
+    def astype(self, dtype, *a, **k):
+        return ProbeArray(self.__array__(dtype))
+
+    def tolist(self):
+        return self.a.tolist()
+
+    def fill(self, v):
+        self.a.fill(_objects(v))
+
+    def __repr__(self):
+        return f"ProbeArray({self.a!r})"
