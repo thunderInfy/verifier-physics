@@ -1,0 +1,48 @@
+"""Section 13 of benchmark/ARTIFACT_PREREG.md (round 3 preregistration) and the one CORRECTION line that ends
+section 12: section 12 is main's section 12 as it stood before section 13 (main f6e9ec6) plus exactly that line."""
+
+from __future__ import annotations
+
+import hashlib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DOC = ROOT / "benchmark" / "ARTIFACT_PREREG.md"
+
+# sha256 of section 12 at main f6e9ec6: from "## 12. Dated lines" up to the next "\n## " (or end of file),
+# trailing newlines stripped.
+S12_BEFORE_SHA256 = "5654a82f9f7c88057c7b9412a2d530aa3291331a9fa8a230c3d4ba6e0d218014"
+CORRECTION = ("- 2026-12-04 CORRECTION to PIN route (b): pyGIMLi T0002.1 and T0002.2 compute exactly (radius 0); "
+              "T0002.3's b is computed in floating point (1./6.) and gets the ulp/2 radius; this was visible in "
+              "exec_r2/out before the PIN and does not change any verdict rule.")
+S13_HEADING = ("## 13. Round 3: the executed step map (preregistered 2026-12-04, before any round-3 code or harvest "
+               "exists)")
+
+
+def _section(text: str, heading: str) -> str:
+    s = text.index(heading)
+    e = text.find("\n## ", s + 1)
+    return text[s:e if e >= 0 else len(text)].rstrip("\n")
+
+
+TEXT = DOC.read_text()
+
+
+def test_s13_follows_s12_and_ends_the_file():
+    s12 = TEXT.index("\n## 12. Dated lines\n")
+    s13 = TEXT.index("\n" + S13_HEADING + "\n")
+    assert s12 < s13
+    assert TEXT.find("\n## ", s13 + 1) == -1
+
+
+def test_s13_contents():
+    s13 = _section(TEXT, S13_HEADING)
+    for needle in ("STOP RULE", "AFFINE-BUT-INCONSISTENT", "n = min(30, #rejections)", "X = 50%", "13.9"):
+        assert needle in s13, needle
+
+
+def test_s12_is_main_plus_correction_line():
+    s12 = _section(TEXT, "## 12. Dated lines\n")
+    before, last = s12.rsplit("\n", 1)
+    assert last == CORRECTION
+    assert hashlib.sha256(before.encode()).hexdigest() == S12_BEFORE_SHA256
