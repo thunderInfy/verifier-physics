@@ -178,7 +178,7 @@ claim verdict (sufficient, necessary, equivalent) is in [docs/schemes.md](docs/s
 | Planners and tools that search for proofs and witnesses | Planners that search for proofs and certificates are not trusted where their output is replayed (linear-programming certificates, Lean proofs, trajectory boxes); the witness of a scheme refutation is replayed on the spec's own expressions before `REFUTED` is printed, except the cases [docs/TRUST.md](docs/TRUST.md#trusted-today-need-not-be) lists (truncation order, the "at every dt/dx" and "for every small nu" parts, the reconstruction files). | `physverify/tools/`, `planner.py`, `schemes/lean_planner.py` |
 | Float64 studies | evidence only | `physverify/schemes/` |
 
-The function-level account is [docs/TRUST.md](docs/TRUST.md): 12,775 of 18,725 code lines (68%) are trusted today.
+The function-level account is [docs/TRUST.md](docs/TRUST.md): 13,003 of 18,953 code lines (69%) are trusted today.
 
 ## What is not verified
 
