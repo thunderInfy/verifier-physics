@@ -5,7 +5,7 @@ Usage (venv and source as in pygimli_rk3_stage_time.md):
 
 Runs pyGIMLi's own pygimli.solver.solver.RungeKutta.run(u0, dt, tMax) unedited. The only thing we supply is the
 `solver` object, whose explicitRHS(u, t) is the right-hand side; this is the interface step() calls
-(solver.py:2770-2802 at commit 70fbea8f), and the one the exec spike's adapter used.
+(solver.py:2770-2802 at pyGIMLi revision 70fbea8f), and the one the exec spike's adapter used.
 """
 import math
 import sys

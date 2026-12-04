@@ -19,7 +19,7 @@ Not a round-2 result and not part of any preregistered count. Nothing was report
 
 ## Source
 
-Repository gimli-org/pyGIMLi, commit `70fbea8fa9422657524123203b232416d6af2627` (the commit of
+Repository gimli-org/pyGIMLi, revision `70fbea8fa9422657524123203b232416d6af2627` (the revision of
 `extracted/gimli-org__pyGIMLi__c1of1/adjudicated.json`), read with `git -C /tmp/harvest/clones/gimli-org__pyGIMLi
 show <commit>:pygimli/solver/solver.py`. sha256 of that file: `74eada56517239d8ed3a5a2ed2091d404489bc366d2ecb2ab00811fd54477113`.
 
@@ -74,8 +74,9 @@ defines `explicitRHS`. So there is no in-repo caller to classify as time-depende
 
 ## Convergence study
 
-Script: `pygimli_rk3_stage_time.py` (sha256 `2c02d7883896e34e3e3332b29683a16dbd81dc1ebadd75bb269d34d356026c08`), raw
-output: `pygimli_rk3_stage_time_output.txt` (stdout, verbatim). It calls pyGIMLi's own `RungeKutta.run(u0, dt,
+Script: `pygimli_rk3_stage_time.py` (sha256 `7f68e8014e6c9d067d7243c70bdbd366b4cd4b90a4f2fafe30c3d070972d1634`), raw
+output: `pygimli_rk3_stage_time_output.txt` (stdout, verbatim). It was run twice: before and after a one-word
+docstring edit ("commit" to "pyGIMLi revision"); both runs printed byte-identical stdout. It calls pyGIMLi's own `RungeKutta.run(u0, dt,
 tMax=1)` after setting `rk.order`; the only thing we supply is the `solver` object, a `types.SimpleNamespace` with
 `explicitRHS(u, t)`, the interface the exec spike's adapter used (it called `step()` directly with a tagging RHS;
 here `run()` and `start()` are used as written). u0 is a float64 numpy array of length 1. No pyGIMLi file was
