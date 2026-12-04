@@ -62,3 +62,26 @@ def test_named_commit_is_an_ancestor_of_head(pin_line):
     full = _git("rev-parse", "--verify", f"{commit}^{{commit}}")
     assert full.returncode == 0, full.stderr.decode()
     assert _git("merge-base", "--is-ancestor", full.stdout.decode().strip(), "HEAD").returncode == 0
+
+
+# The '2026-12-04 PIN round-2 loaders' line: the blind loader (PRIMARY), the post-hoc r56 loader (SECONDARY) and the
+# round-2 text runner, frozen by sha256 before any of them runs on a round-2 extraction record.
+LOADER_PINS = {
+    "benchmark/artifact_harvest/loader_v2.py": "5d37e637e9bddfb12f8a15776c255ac0711ebfacf5fa62eadf13ada903232fe7",
+    "benchmark/artifact_harvest/loader_v2_r56.py": "60fbfe83ae94e2af425c647e7a756982a5517d2c5f2ce7da9985b53149b5485e",
+    "benchmark/artifact_harvest/run_round2_text.py": "b4a0233718341e5bef274de9a4ed19e2fa06e309b26f342c0a68416e47d33ab5",
+}
+
+
+@pytest.mark.parametrize("path", sorted(LOADER_PINS))
+def test_round2_loader_sha256(path):
+    assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == LOADER_PINS[path]
+
+
+def test_prereg_round2_loaders_line_names_the_three_hashes():
+    text = PREREG.read_text()
+    sec = text[text.index("\n## 12"):]
+    lines = [x for x in sec.splitlines() if x.startswith("- 2026-12-04 PIN round-2 loaders")]
+    assert len(lines) == 1, lines
+    for path, sha in LOADER_PINS.items():
+        assert f"{path} {sha}" in lines[0], path
