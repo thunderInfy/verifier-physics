@@ -1,0 +1,415 @@
+{
+ "header": "EXPLORATORY, mechanical, not a pinned measurement",
+ "expected": 9,
+ "count": 9,
+ "rows": [
+  {
+   "chunk": "CliMA__ClimaTimeSteppers.jl__c1of1",
+   "artifact_id": "T0007.1",
+   "round1_artifact_id": "T0007.1",
+   "file": "src/solvers/explicit_tableaus.jl",
+   "lines": [
+    92,
+    95
+   ],
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 invented off-schema field",
+   "round1_all_causes": [
+    "G1 invented off-schema field"
+   ],
+   "round1_off_schema_fields": [
+    "outside_round1_forms"
+   ],
+   "off_schema_now_schema": [],
+   "v2_fields_used": {
+    "divisor": 0,
+    "factor_source": 0,
+    "implicit_unit": 0,
+    "scope": 0,
+    "rhs_calls": 0
+   },
+   "v1_view_row": "typed",
+   "v1_view_causes": [],
+   "relaxations": [],
+   "round1_causes_cleared_by_v2_record": [
+    "G1 invented off-schema field"
+   ],
+   "entry_positions_text_differs": 0,
+   "entries_round1": 6,
+   "entries_v2": 6,
+   "needed": "no R1-R4: the round-1 loader types the v2 record's v1 view (newer record alone)"
+  },
+  {
+   "chunk": "CliMA__ClimaTimeSteppers.jl__c1of1",
+   "artifact_id": "T0007.2",
+   "round1_artifact_id": "T0007.2",
+   "file": "src/solvers/explicit_tableaus.jl",
+   "lines": [
+    105,
+    112
+   ],
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 invented off-schema field",
+   "round1_all_causes": [
+    "G1 invented off-schema field"
+   ],
+   "round1_off_schema_fields": [
+    "outside_round1_forms"
+   ],
+   "off_schema_now_schema": [],
+   "v2_fields_used": {
+    "divisor": 0,
+    "factor_source": 0,
+    "implicit_unit": 0,
+    "scope": 0,
+    "rhs_calls": 0
+   },
+   "v1_view_row": "typed",
+   "v1_view_causes": [],
+   "relaxations": [],
+   "round1_causes_cleared_by_v2_record": [
+    "G1 invented off-schema field"
+   ],
+   "entry_positions_text_differs": 0,
+   "entries_round1": 12,
+   "entries_v2": 12,
+   "needed": "no R1-R4: the round-1 loader types the v2 record's v1 view (newer record alone)"
+  },
+  {
+   "chunk": "CliMA__ClimaTimeSteppers.jl__c1of1",
+   "artifact_id": "T0007.3",
+   "round1_artifact_id": "T0007.3",
+   "file": "src/solvers/explicit_tableaus.jl",
+   "lines": [
+    123,
+    131
+   ],
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 invented off-schema field",
+   "round1_all_causes": [
+    "G1 invented off-schema field"
+   ],
+   "round1_off_schema_fields": [
+    "outside_round1_forms"
+   ],
+   "off_schema_now_schema": [],
+   "v2_fields_used": {
+    "divisor": 0,
+    "factor_source": 0,
+    "implicit_unit": 0,
+    "scope": 0,
+    "rhs_calls": 0
+   },
+   "v1_view_row": "typed",
+   "v1_view_causes": [],
+   "relaxations": [],
+   "round1_causes_cleared_by_v2_record": [
+    "G1 invented off-schema field"
+   ],
+   "entry_positions_text_differs": 0,
+   "entries_round1": 20,
+   "entries_v2": 20,
+   "needed": "no R1-R4: the round-1 loader types the v2 record's v1 view (newer record alone)"
+  },
+  {
+   "chunk": "SciML__RootedTrees.jl__c1of1",
+   "artifact_id": "T0001.1",
+   "round1_artifact_id": "T0001.1",
+   "file": "benchmark/benchmarks.jl",
+   "lines": [
+    6,
+    12
+   ],
+   "round1_row": "outside_input_form",
+   "round1_cause": "arithmetic or other form",
+   "round1_all_causes": [
+    "arithmetic or other form"
+   ],
+   "round1_off_schema_fields": [],
+   "off_schema_now_schema": [],
+   "v2_fields_used": {
+    "divisor": 0,
+    "factor_source": 0,
+    "implicit_unit": 0,
+    "scope": 0,
+    "rhs_calls": 0
+   },
+   "v1_view_row": "outside_input_form",
+   "v1_view_causes": [
+    "arithmetic or other form"
+   ],
+   "relaxations": [
+    {
+     "id": "R3",
+     "superseded_kinds": [
+      "arithmetic"
+     ]
+    }
+   ],
+   "round1_causes_cleared_by_v2_record": [],
+   "entry_positions_text_differs": 0,
+   "entries_round1": 20,
+   "entries_v2": 20,
+   "needed": "R3 (clears v1_causes ['arithmetic or other form'])"
+  },
+  {
+   "chunk": "SciML__RootedTrees.jl__c1of1",
+   "artifact_id": "T0009.1",
+   "round1_artifact_id": "T0009.1",
+   "file": "src/RootedTrees.jl",
+   "lines": [
+    2105,
+    2106
+   ],
+   "round1_row": "outside_input_form",
+   "round1_cause": "arithmetic or other form",
+   "round1_all_causes": [
+    "arithmetic or other form"
+   ],
+   "round1_off_schema_fields": [],
+   "off_schema_now_schema": [],
+   "v2_fields_used": {
+    "divisor": 0,
+    "factor_source": 0,
+    "implicit_unit": 0,
+    "scope": 0,
+    "rhs_calls": 0
+   },
+   "v1_view_row": "outside_input_form",
+   "v1_view_causes": [
+    "arithmetic or other form"
+   ],
+   "relaxations": [
+    {
+     "id": "R3",
+     "superseded_kinds": [
+      "arithmetic"
+     ]
+    }
+   ],
+   "round1_causes_cleared_by_v2_record": [],
+   "entry_positions_text_differs": 0,
+   "entries_round1": 6,
+   "entries_v2": 6,
+   "needed": "R3 (clears v1_causes ['arithmetic or other form'])"
+  },
+  {
+   "chunk": "SciML__RootedTrees.jl__c1of1",
+   "artifact_id": "T0013.1",
+   "round1_artifact_id": "T0013.1",
+   "file": "src/precompile.jl",
+   "lines": [
+    22,
+    23
+   ],
+   "round1_row": "outside_input_form",
+   "round1_cause": "arithmetic or other form",
+   "round1_all_causes": [
+    "arithmetic or other form"
+   ],
+   "round1_off_schema_fields": [],
+   "off_schema_now_schema": [],
+   "v2_fields_used": {
+    "divisor": 0,
+    "factor_source": 0,
+    "implicit_unit": 0,
+    "scope": 0,
+    "rhs_calls": 0
+   },
+   "v1_view_row": "outside_input_form",
+   "v1_view_causes": [
+    "arithmetic or other form"
+   ],
+   "relaxations": [
+    {
+     "id": "R3",
+     "superseded_kinds": [
+      "arithmetic"
+     ]
+    }
+   ],
+   "round1_causes_cleared_by_v2_record": [],
+   "entry_positions_text_differs": 0,
+   "entries_round1": 20,
+   "entries_v2": 20,
+   "needed": "R3 (clears v1_causes ['arithmetic or other form'])"
+  },
+  {
+   "chunk": "idaholab__moose__c1of1",
+   "artifact_id": "T0003.1",
+   "round1_artifact_id": "T0003.2",
+   "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+   "lines": [
+    35,
+    37
+   ],
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 invented off-schema field",
+   "round1_all_causes": [
+    "G1 invented off-schema field",
+    "G2 verbatim",
+    "G13 name not resolved in the file",
+    "occurrence reused",
+    "typed_entry refused the literal form: other",
+    "typed_entry refused the literal form: trailing dot"
+   ],
+   "round1_off_schema_fields": [
+    "adjudicator_notes",
+    "end_line",
+    "explicit_rk_other_layouts",
+    "path",
+    "start_line"
+   ],
+   "off_schema_now_schema": [],
+   "v2_fields_used": {
+    "divisor": 0,
+    "factor_source": 0,
+    "implicit_unit": 0,
+    "scope": 0,
+    "rhs_calls": 0
+   },
+   "v1_view_row": "outside_input_form",
+   "v1_view_causes": [
+    "typed_entry refused the literal form: other",
+    "typed_entry refused the literal form: trailing dot"
+   ],
+   "relaxations": [
+    {
+     "id": "R3",
+     "superseded_kinds": [
+      "literal_form:other",
+      "literal_form:trailing dot"
+     ]
+    }
+   ],
+   "round1_causes_cleared_by_v2_record": [
+    "G1 invented off-schema field",
+    "G2 verbatim",
+    "G13 name not resolved in the file",
+    "occurrence reused"
+   ],
+   "entry_positions_text_differs": 1,
+   "entries_round1": 4,
+   "entries_v2": 3,
+   "needed": "R3 (clears v1_causes ['typed_entry refused the literal form: other', 'typed_entry refused the literal form: trailing dot'])"
+  },
+  {
+   "chunk": "idaholab__moose__c1of1",
+   "artifact_id": "T0007.1",
+   "round1_artifact_id": "T0007.2",
+   "file": "framework/include/timeintegrators/Heun.h",
+   "lines": [
+    34,
+    36
+   ],
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 invented off-schema field",
+   "round1_all_causes": [
+    "G1 invented off-schema field",
+    "G2 verbatim",
+    "G13 name not resolved in the file",
+    "occurrence reused",
+    "typed_entry refused the literal form: trailing dot",
+    "typed_entry refused the literal form: other"
+   ],
+   "round1_off_schema_fields": [
+    "adjudicator_notes",
+    "end_line",
+    "explicit_rk_other_layouts",
+    "path",
+    "start_line"
+   ],
+   "off_schema_now_schema": [],
+   "v2_fields_used": {
+    "divisor": 0,
+    "factor_source": 0,
+    "implicit_unit": 0,
+    "scope": 0,
+    "rhs_calls": 0
+   },
+   "v1_view_row": "outside_input_form",
+   "v1_view_causes": [
+    "typed_entry refused the literal form: trailing dot",
+    "typed_entry refused the literal form: other"
+   ],
+   "relaxations": [
+    {
+     "id": "R3",
+     "superseded_kinds": [
+      "literal_form:other",
+      "literal_form:trailing dot"
+     ]
+    }
+   ],
+   "round1_causes_cleared_by_v2_record": [
+    "G1 invented off-schema field",
+    "G2 verbatim",
+    "G13 name not resolved in the file",
+    "occurrence reused"
+   ],
+   "entry_positions_text_differs": 1,
+   "entries_round1": 4,
+   "entries_v2": 3,
+   "needed": "R3 (clears v1_causes ['typed_entry refused the literal form: trailing dot', 'typed_entry refused the literal form: other'])"
+  },
+  {
+   "chunk": "idaholab__moose__c1of1",
+   "artifact_id": "T0014.1",
+   "round1_artifact_id": "T0014.2",
+   "file": "framework/include/timeintegrators/Ralston.h",
+   "lines": [
+    34,
+    36
+   ],
+   "round1_row": "schema_refusal",
+   "round1_cause": "G1 invented off-schema field",
+   "round1_all_causes": [
+    "G1 invented off-schema field",
+    "G2 verbatim",
+    "G13 name not resolved in the file",
+    "occurrence reused",
+    "typed_entry refused the literal form: trailing dot",
+    "typed_entry refused the literal form: other"
+   ],
+   "round1_off_schema_fields": [
+    "adjudicator_notes",
+    "end_line",
+    "explicit_rk_other_layouts",
+    "path",
+    "start_line"
+   ],
+   "off_schema_now_schema": [],
+   "v2_fields_used": {
+    "divisor": 0,
+    "factor_source": 0,
+    "implicit_unit": 0,
+    "scope": 0,
+    "rhs_calls": 0
+   },
+   "v1_view_row": "outside_input_form",
+   "v1_view_causes": [
+    "typed_entry refused the literal form: trailing dot",
+    "typed_entry refused the literal form: other"
+   ],
+   "relaxations": [
+    {
+     "id": "R3",
+     "superseded_kinds": [
+      "literal_form:other",
+      "literal_form:trailing dot"
+     ]
+    }
+   ],
+   "round1_causes_cleared_by_v2_record": [
+    "G1 invented off-schema field",
+    "G2 verbatim",
+    "G13 name not resolved in the file",
+    "occurrence reused"
+   ],
+   "entry_positions_text_differs": 1,
+   "entries_round1": 4,
+   "entries_v2": 3,
+   "needed": "R3 (clears v1_causes ['typed_entry refused the literal form: trailing dot', 'typed_entry refused the literal form: other'])"
+  }
+ ]
+}
