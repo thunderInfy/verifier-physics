@@ -505,6 +505,11 @@ def test_unknown_fields_refused_at_every_level():
     assert ev(f, art)["cause"] == L2.SCHEMA_UNKNOWN
 
 
+def test_an_artifact_that_is_not_an_object_is_a_schema_refusal():
+    r = L2.evaluate_artifact("T1.1", {}.get)
+    assert r["row"] == "schema_refusal" and r["cause"] == "G1 schema other"
+
+
 def test_passover_notes_counted_and_checked():
     f, art = kutta3()
     rec = {"repository": "syn/repo", "commit": "x", "regions": [{"id": "T1", "outcome": "artifacts", "reason": None,

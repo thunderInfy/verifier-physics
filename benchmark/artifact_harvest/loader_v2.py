@@ -97,7 +97,8 @@ radius of its exact interval enclosure over the alpha/beta box, and text None al
 box is not a box of Butcher entries, so no written-precision certificate is claimed for it (its exclusions and
 necessary-only containments stay sound: the enclosure contains the image).
 
-STAGE TIMES. Butcher: c from c entries (all s, else 'not observed', cause "c_partial"). Step code: from rhs_calls; the
+STAGE TIMES. Butcher: c from c entries (all s, else 'not observed', cause "c_partial", or "c_not_given" when there is
+no c entry). Step code: from rhs_calls; the
 call with k feeds c[k+1]. A time argument is parsed only as `t` or `t + E` / `E + t`, E a product/quotient (`*`,
 `/`, parentheses) of exactly ONE occurrence of the step-size name and literals typed_entry_v2 types (with lang);
 c = E / step size, exact Fraction, kind = weakest literal kind (INTENDED if E has no decimal literal). The names
@@ -965,6 +966,9 @@ def evaluate_artifact(art, read_source, S=6, record_problems=(), region_problems
                 "v1_row": v1["row"], "v1_causes": v1.get("all_causes"), "guards": {}, "v2_guards": {},
                 "relaxed": [], "typing_refusals": [], "items": [], "c": None, "row": None, "cause": None,
                 "all_causes": [], "v1_guards": v1.get("guards")})
+    if not isinstance(art, dict):
+        out["row"], out["cause"], out["all_causes"] = "schema_refusal", "G1 schema other", ["G1 schema other"]
+        return out
     if not is_T:
         out["row"] = "not_type_T"
         return out
