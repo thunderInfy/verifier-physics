@@ -13,8 +13,7 @@ from __future__ import annotations
 
 from fractions import Fraction
 
-from .forms import (ADAPTIVE, OTHER, Budget, LinearForm, Opaque, ProbeArray, ProbeRaise, Run, _elements,
-                    _objects)
+from .forms import ADAPTIVE, OTHER, Budget, ExactNum, LinearForm, Opaque, ProbeArray, ProbeRaise, Run, _objects
 
 import numpy as np
 
@@ -78,13 +77,13 @@ class Tagger:
             if run.mode == "strict":
                 run.stop("the time argument of f is computed from the state", ADAPTIVE, origin=t.origin,
                          ydiff=t.ydiff)
-            tv = OPAQUE
+            tv, exact = OPAQUE, False
         else:
             s = run.scalar(t)
             if s is None:
                 run.stop(f"the time argument of f is a {type(t).__name__}", OTHER)
-            tv = s[0]
-        run.calls.append((state, tv))
+            tv, exact = s
+        run.calls.append((state, tv, exact))
         return fresh(run, ("k", len(run.calls)), self.shape)
 
 
@@ -92,6 +91,8 @@ def probe_once(step, t, h, shape=None, mode="strict", answer=None, glue=(), budg
     """Run step(t, y, h, f) once with y and f from the probe. Returns {'run', 'out' (object array of forms or
     'opaque'), 'raise' (ProbeRaise or None), 'error' (another exception's text, the map failed to run) }."""
     run = Run(mode, answer, glue, budget)
+    if isinstance(t, Fraction):
+        t, h = ExactNum(t, run), ExactNum(h, run)
     y = fresh(run, "y", shape)
     f = Tagger(run, shape)
     res = {"run": run, "out": None, "raise": None, "error": None, "budget": False}

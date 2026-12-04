@@ -102,6 +102,8 @@ class Run:
             return Fraction(int(x)), True
         if isinstance(x, (int, np.integer)):
             return Fraction(int(x)), True
+        if isinstance(x, ExactNum):
+            return Fraction(x), not x.inexact
         if isinstance(x, Fraction):
             return x, True
         if isinstance(x, (float, np.floating)):
@@ -118,6 +120,51 @@ class Run:
             self.stop(op, BRANCH_ON_OPAQUE, origin=o.origin, ydiff=o.ydiff)
         self.opaque_branches.append(len(self.calls))
         return self.answer
+
+
+class ExactNum(Fraction):
+    """The probe's t and h, and every number computed from them: a Fraction whose arithmetic with a float operand
+    stays exact (the float's exact rational), so t + c*h with a float c is the exact rational, not a rounded double.
+    inexact = a float operand whose repr is not exactly the double (as for forms) touched the value."""
+    __slots__ = ("inexact", "run")
+
+    def __new__(cls, value, run, inexact=False):
+        self = super().__new__(cls, value)
+        self.inexact, self.run = inexact, run
+        return self
+
+    def _op(fn, reflected=False):
+        def op(self, o):
+            if isinstance(o, ExactNum):
+                v, ex = Fraction(o), not o.inexact
+            elif isinstance(o, (bool, np.bool_, int, np.integer, Fraction, float, np.floating)):
+                v, ex = self.run.scalar(o)
+            else:
+                return NotImplemented
+            r = fn(v, Fraction(self)) if reflected else fn(Fraction(self), v)
+            return ExactNum(r, self.run, self.inexact or not ex)
+        return op
+
+    __add__, __radd__ = _op(operator.add), _op(operator.add, True)
+    __sub__, __rsub__ = _op(operator.sub), _op(operator.sub, True)
+    __mul__, __rmul__ = _op(operator.mul), _op(operator.mul, True)
+    __truediv__, __rtruediv__ = _op(operator.truediv), _op(operator.truediv, True)
+    del _op
+
+    def __neg__(self):
+        return ExactNum(-Fraction(self), self.run, self.inexact)
+
+    def __pos__(self):
+        return self
+
+    def __abs__(self):
+        return ExactNum(abs(Fraction(self)), self.run, self.inexact)
+
+    def __reduce__(self):
+        return (Fraction, (self.numerator, self.denominator))
+
+    def __hash__(self):
+        return Fraction.__hash__(self)
 
 
 def _is_y(b):
@@ -367,6 +414,30 @@ def _objects(x):
     return x
 
 
+def _shape(o):
+    if isinstance(o, (np.ndarray, ProbeArray)):
+        return o.shape
+    if isinstance(o, (list, tuple)):
+        return np.shape(_boxed(o))
+    return ()
+
+
+def _boxed(x):
+    """_objects, with bare LinearForm / Opaque values put in 0-d object arrays, so a numpy function called on them
+    does not dispatch back to their __array_function__."""
+    if _probe_value(x):
+        a = np.empty((), dtype=object)
+        a[()] = x
+        return a
+    if isinstance(x, ProbeArray):
+        return x.a
+    if isinstance(x, (list, tuple)):
+        return type(x)(_boxed(v) for v in x)
+    if isinstance(x, dict):
+        return {k: _boxed(v) for k, v in x.items()}
+    return x
+
+
 def _elements(x):
     if isinstance(x, ProbeArray):
         return list(x.a.flat)
@@ -412,6 +483,29 @@ def _opaque_like(run, op, cls, args, shape):
     return ProbeArray(a)
 
 
+def _py(x):
+    """A numpy scalar as the Python number of the same value (so its operator does not re-enter a ufunc)."""
+    return x.item() if isinstance(x, np.generic) else x
+
+
+def _elementwise(fn, objs):
+    """fn applied element by element (Python operators, so forms do their own arithmetic), broadcast; never through a
+    numpy ufunc on object arrays (which would dispatch back to __array_ufunc__)."""
+    shape = np.broadcast_shapes(*[_shape(o) for o in objs])
+    arrs = []
+    for o in objs:
+        a = np.empty(_shape(o), dtype=object)
+        if np.ndim(o) == 0:
+            a[()] = o[()] if isinstance(o, np.ndarray) else o
+        else:
+            a[...] = o
+        arrs.append(np.broadcast_to(a, shape))
+    r = np.empty(shape, dtype=object)
+    for idx in np.ndindex(*shape):
+        r[idx] = fn(*[_py(a[idx]) for a in arrs])
+    return r
+
+
 def _ufunc(run, ufunc, method, inputs, kw):
     name = ufunc.__name__
     out = kw.pop("out", None)
@@ -421,18 +515,17 @@ def _ufunc(run, ufunc, method, inputs, kw):
         r = getattr(ufunc, method)(*[np.asarray(o, dtype=object) if isinstance(o, np.ndarray) else o
                                      for o in objs], **kw)
     elif method == "__call__" and name in _LINEAR_UFUNCS:
-        arrs = [np.asarray(o, dtype=object) for o in objs]
-        r = np.frompyfunc(_LINEAR_UFUNCS[name], len(arrs), 1)(*arrs)
+        r = _elementwise(_LINEAR_UFUNCS[name], objs)
     elif method == "reduce" and name == "add":
-        r = np.add.reduce(np.asarray(objs[0], dtype=object), **kw)
+        r = np.add.reduce(_boxed(objs[0]), **kw)
     elif name in _PREDICATE_UFUNCS:
         ans = _branch(run, f"numpy {name}", inputs)
-        shape = np.broadcast_shapes(*[np.shape(o) for o in objs]) if method == "__call__" else ()
+        shape = np.broadcast_shapes(*[_shape(o) for o in objs]) if method == "__call__" else ()
         r = np.full(shape, bool(ans), dtype=object)
     elif method in ("__call__", "reduce"):
         cls = IMPLICIT if name in _SOLVE_FUNCS else NONLINEAR
-        shape = (np.broadcast_shapes(*[np.shape(o) for o in objs]) if method == "__call__" else
-                 np.add.reduce(np.zeros(np.shape(objs[0])), **kw).shape)
+        shape = (np.broadcast_shapes(*[_shape(o) for o in objs]) if method == "__call__" else
+                 np.add.reduce(np.zeros(_shape(objs[0])), **kw).shape)
         return _put(_opaque_like(run, f"numpy {name}", cls, inputs, shape), out, run)
     else:
         run.stop(f"numpy {name}.{method}", OTHER)
@@ -503,17 +596,16 @@ def _afunc(run, func, args, kwargs):
     if name in _SOLVE_FUNCS and "linalg" in (func.__module__ or ""):
         if name == "solve" and not _contains([args[0]], (LinearForm, Opaque)):
             return _linear_solve(run, args[0], args[1])
-        shape = np.shape(_objects(args[1])) if name == "solve" else np.shape(_objects(args[0])) if name == "inv" \
-            else ()
+        shape = _shape(args[1]) if name == "solve" else _shape(args[0]) if name == "inv" else ()
         return _opaque_like(run, f"numpy.linalg.{name}", IMPLICIT, allargs, shape)
     if name in _NONLINEAR_FUNCS:
         try:
-            shape = np.shape(func(*[np.zeros(np.shape(_objects(a))) if isinstance(a, (ProbeArray, np.ndarray))
+            shape = np.shape(func(*[np.zeros(_shape(a)) if isinstance(a, (ProbeArray, np.ndarray))
                                     or _probe_value(a) else a for a in args], **kwargs))
         except Exception:
             shape = ()
         return _opaque_like(run, f"numpy {name}", NONLINEAR, allargs, shape)
-    return _wrap(func(*_objects(list(args)), **_objects(kwargs)))
+    return _wrap(func(*_boxed(list(args)), **_boxed(kwargs)))
 
 
 class ProbeArray(NDArrayOperatorsMixin):

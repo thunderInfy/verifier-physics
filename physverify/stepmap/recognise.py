@@ -2,8 +2,10 @@
 REJECTED (class + raise site) or UNKNOWN.
 
 PAIRS. The map is probed at three (t, h) pairs, h = 2^-m (m = 3, 4, 5), t dyadic: (1/2, 1/8), (3/4, 1/16), (5/8, 1/32),
-passed as Fractions (or as floats where the map is declared to need floats; both are exact). Each pair is one strict
-probe run (probe.py).
+passed as forms.ExactNum (a Fraction whose arithmetic with floats stays exact, so t + c*h is exact for any double c)
+or, where the map is declared to need floats, as floats (exact for these dyadic values). Each pair is one strict
+probe run (probe.py). An entry is inexact when an inexact float touched it (forms.py), for c through the time
+argument.
 
 REJECTED, from a raise (forms.py gives op, class and site). A branch on an Opaque (BRANCH_ON_OPAQUE) is named here,
 from what the map does after the branch, by two continuation passes at the pair that raised (every branch on an
@@ -30,7 +32,9 @@ holds; else c is 'not observed' and the reason is kept.
 CONTRACT (declared per map, an input): 'state' (the map returns y_next: output y-coefficient 1) or 'increment' (it
 returns y_next - y: output y-coefficient 0). Every stage argument is a state (y-coefficient 1). A y-coefficient
 against the contract, or a stage using a k_j not yet produced: AFFINE-BUT-INCONSISTENT (a CANDIDATE, not a
-rejection); A, b, c and the y-coefficients are still reported.
+rejection); A, b, c and the y-coefficients are still reported. Where an inexact float touched a y-coefficient
+(1/3 + 2/3 as doubles sum to 1 - 2^-54) a note says whether every y-coefficient is within ulp(1)/2 of its target; the
+verdict does not change (s13.3: 'not exactly 1').
 
 TABLE KIND. Every entry is a physverify.rk_round2 Entry of kind COMPUTED; radius 0 where no inexact float touched it
 (forms.py: a float whose repr is not exactly the double), else ulp/2 of the entry (rk_round2's default for one
@@ -113,7 +117,7 @@ def _name_branch(step, pair, shape, glue, as_float):
         pre = set(times[:first])
         post = run.calls[first:]
         it = ad = False
-        for state, tau in post:
+        for state, tau, _ in post:
             if tau == OPAQUE or tau not in pre:
                 ad = True
                 continue
@@ -179,12 +183,12 @@ def recognise(step, contract="state", shape=None, glue=(), as_float=False, verdi
         if r["error"] is not None:
             return {"verdict": UNKNOWN, "error": r["error"], "pair": pi}
         run = r["run"]
-        stages = [_norm(s) for s, _ in run.calls]
+        stages = [_norm(c[0]) for c in run.calls]
         out = _norm(r["out"])
         if any(isinstance(x, str) for x in stages + [out]):
             return _reject(OTHER, "a component uses another component's y or k", None, detail="not componentwise",
                            pair=pi)
-        reads.append({"t": t, "h": h, "stages": stages, "times": [c[1] for c in run.calls], "out": out,
+        reads.append({"t": t, "h": h, "stages": stages, "times": [c[1] for c in run.calls], "time_exact": [c[2] for c in run.calls], "out": out,
                       "used_float": run.used_float})
     shapes = [(len(r["stages"]), [_support(s) for s in r["stages"]], _support(r["out"])) for r in reads]
     if any(s != shapes[0] for s in shapes[1:]):
@@ -204,6 +208,7 @@ def recognise(step, contract="state", shape=None, glue=(), as_float=False, verdi
     inexact_rows = [set().union(*(r["stages"][i][1] for r in reads)) for i in range(s)]
     inexact_out = set().union(*(r["out"][1] for r in reads))
     used_float = any(r["used_float"] for r in reads)
+    c_inexact = [not all(r["time_exact"][i] for r in reads) for i in range(s)]
     # c: tau_i = alpha_i t + c_i h from pairs 1-2, checked at pair 3
     c, alpha, c_note = [], [], None
     (t1, h1), (t2, h2), (t3, h3) = [(r["t"], r["h"]) for r in reads]
@@ -233,12 +238,19 @@ def recognise(step, contract="state", shape=None, glue=(), as_float=False, verdi
         for j in range(i, s):
             if A[i][j] != 0:
                 problems.append(f"stage {i + 1} uses k_{j + 1}, not yet produced")
-    res = {"verdict": ABI if problems else RK_FORM, "contract": contract, "stages": s,
+    y_inexact = any("y" in x for x in inexact_rows) or "y" in inexact_out
+    half_ulp_1 = Fraction(math.ulp(1.0)) / 2
+    within = [abs(g - 1) <= half_ulp_1 for g in gamma] + [abs(gamma_out - want) <= half_ulp_1]
+    res = {"verdict": ABI if problems else RK_FORM,
+           "y_coefficient_note": None if not problems or not y_inexact else (
+               "an inexact float touched a y-coefficient; every y-coefficient is within ulp(1)/2 of its target"
+               if all(within) else "an inexact float touched a y-coefficient; some y-coefficient is off by more "
+               "than ulp(1)/2") , "contract": contract, "stages": s,
            "A": [[str(x) for x in row] for row in A], "b": [str(x) for x in b],
            "c": None if c_note else [str(x) for x in c], "c_read": [str(x) for x in c], "alpha": [str(a) for a in alpha],
            "c_note": c_note, "gamma": [str(g) for g in gamma], "gamma_out": str(gamma_out),
            "inexact": {"A": [[("k", j + 1) in inexact_rows[i] for j in range(s)] for i in range(s)],
-                       "b": [("k", j + 1) in inexact_out for j in range(s)]},
+                       "b": [("k", j + 1) in inexact_out for j in range(s)], "c": c_inexact},
            "used_float": used_float, "problems": problems,
            "scope": "the executed path at the three probed (t, h) pairs only"}
     if verdicts:
@@ -256,7 +268,7 @@ def attach_verdicts(res: dict) -> dict:
         return res
     Ae = [[_entry(RR, A[i][j], res["inexact"]["A"][i][j]) for j in range(s)] for i in range(s)]
     be = [_entry(RR, b[j], res["inexact"]["b"][j]) for j in range(s)]
-    ce = None if c is None else [_entry(RR, ci, Fraction(repr(float(ci))) != ci) for ci in c]
+    ce = None if c is None else [_entry(RR, ci, res["inexact"]["c"][i]) for i, ci in enumerate(c)]
     res["rk_round2"] = _profile(RR.verdicts(Ae, be, ce, orders=ORDERS))
     return res
 
