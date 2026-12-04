@@ -1,0 +1,1377 @@
+{
+ "repository": "CliMA/ClimaTimeSteppers.jl",
+ "commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1",
+ "regions": [
+  {
+   "id": "T0001",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "documentation build script: page titles naming algorithm formulation pages",
+   "artifacts": []
+  },
+  {
+   "id": "T0002",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "documentation script: algorithm names in comments and strings",
+   "artifacts": []
+  },
+  {
+   "id": "T0003",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "documentation report script: algorithm names in a comment and a call argument",
+   "artifacts": []
+  },
+  {
+   "id": "T0004",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "module docstring, exports and abstract-type docstrings naming tableaux",
+   "artifacts": []
+  },
+  {
+   "id": "T0005",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "include statements of solver files",
+   "artifacts": []
+  },
+  {
+   "id": "T0006",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "problem/function type definitions with a docstring naming LowStorageRungeKutta2N",
+   "artifacts": []
+  },
+  {
+   "id": "T0007",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Explicit Butcher tableaux built standalone via ExplicitTableau.",
+   "artifacts": [
+    {
+     "artifact_id": "T0007.1",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "SSP22Heuns",
+     "file": "src/solvers/explicit_tableaus.jl",
+     "lines": [
+      91,
+      96
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 93,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][2]",
+       "text": "0",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 93,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 94,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 94,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "1 / 2",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 95,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": "1 / 2",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 95,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/solvers/explicit_tableaus.jl",
+       "lines": [
+        84,
+        89
+       ],
+       "text": "\"\"\"\n    SSP22Heuns\n\nAn SSPRK algorithm from [SO1988](@cite), with 2 stages and 2nd order accuracy.\nAlso called Heun's method ([Heun1900](@cite)).\n\"\"\""
+      }
+     ],
+     "remarks": "A written as a full s x s @SArray matrix literal, one stage row per source line, entries space-separated (diagonal and upper triangle written as literal 0 and recorded); b written as a comma-separated @SArray vector on one line; c not written in the source (keyword default of the ExplicitTableau constructor, not recorded). Positions are 1-based row/column as in the source."
+    },
+    {
+     "artifact_id": "T0007.2",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "SSP33ShuOsher",
+     "file": "src/solvers/explicit_tableaus.jl",
+     "lines": [
+      104,
+      113
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 107,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][2]",
+       "text": "0",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 107,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][3]",
+       "text": "0",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 107,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 108,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 108,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][3]",
+       "text": "0",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 108,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][1]",
+       "text": "1/4",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 109,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "1/4",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 109,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][3]",
+       "text": "0",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 109,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "1 / 6",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 111,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": "1 / 6",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 111,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[3]",
+       "text": "2 / 3",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 111,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/solvers/explicit_tableaus.jl",
+       "lines": [
+        98,
+        102
+       ],
+       "text": "\"\"\"\n    SSP33ShuOsher\n\nAn SSPRK algorithm from [SO1988](@cite), with 3 stages and 3rd order accuracy.\n\"\"\""
+      }
+     ],
+     "remarks": "A written as a full s x s @SArray matrix literal, one stage row per source line, entries space-separated (diagonal and upper triangle written as literal 0 and recorded); b written as a comma-separated @SArray vector on one line; c not written in the source (keyword default of the ExplicitTableau constructor, not recorded). Positions are 1-based row/column as in the source."
+    },
+    {
+     "artifact_id": "T0007.3",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "RK4",
+     "file": "src/solvers/explicit_tableaus.jl",
+     "lines": [
+      122,
+      132
+     ],
+     "stages": 4,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 125,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][2]",
+       "text": "0",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 125,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][3]",
+       "text": "0",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 125,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][4]",
+       "text": "0",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 125,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1/2",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 126,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 126,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][3]",
+       "text": "0",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 126,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][4]",
+       "text": "0",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 126,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][1]",
+       "text": "0",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 127,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "1/2",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 127,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][3]",
+       "text": "0",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 127,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][4]",
+       "text": "0",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 127,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][1]",
+       "text": "0",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 128,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][2]",
+       "text": "0",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 128,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][3]",
+       "text": "1",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 128,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][4]",
+       "text": "0",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 128,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "1 / 6",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 130,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": "1 / 3",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 130,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[3]",
+       "text": "1 / 3",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 130,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[4]",
+       "text": "1 / 6",
+       "file": "src/solvers/explicit_tableaus.jl",
+       "line": 130,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/solvers/explicit_tableaus.jl",
+       "lines": [
+        115,
+        120
+       ],
+       "text": "\"\"\"\n    RK4\n\nThe RK4 algorithm from [SM2003](@cite), a Runge-Kutta method with\n4 stages and 4th order accuracy.\n\"\"\""
+      }
+     ],
+     "remarks": "A written as a full s x s @SArray matrix literal, one stage row per source line, entries space-separated (diagonal and upper triangle written as literal 0 and recorded); b written as a comma-separated @SArray vector on one line; c not written in the source (keyword default of the ExplicitTableau constructor, not recorded). Positions are 1-based row/column as in the source."
+    }
+   ]
+  },
+  {
+   "id": "T0008",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "IMEX ARK cache and step code reading coefficients from an IMEXTableau object; no literal coefficients",
+   "artifacts": []
+  },
+  {
+   "id": "T0009",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "IMEX ARK stage helper code; coefficients come from the tableau object",
+   "artifacts": []
+  },
+  {
+   "id": "T0010",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "IMEX ARK stage loop code; coefficients come from the tableau object",
+   "artifacts": []
+  },
+  {
+   "id": "T0011",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "IMEX ARK end-of-step code; coefficients come from the tableau object",
+   "artifacts": []
+  },
+  {
+   "id": "T0012",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "IMEX SSPRK cache code deriving Shu-Osher coefficients from an IMEXTableau; no literals",
+   "artifacts": []
+  },
+  {
+   "id": "T0013",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "IMEX SSPRK stage loop code; coefficients come from the cache",
+   "artifacts": []
+  },
+  {
+   "id": "T0014",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "IMEX ARK tableaux (ARS family) and the IMKG IMEX tableau generator; explicit halves exist only inside IMEXTableau (scope rule c)",
+   "artifacts": []
+  },
+  {
+   "id": "T0015",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "IMEX tableaux (IMKG family, SSP222/SSP322/SSP332/SSP333 and others) built only as IMEXTableau",
+   "artifacts": []
+  },
+  {
+   "id": "T0016",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "IMEX tableaux (SSP433, DBM453, HOMMEM1 and others) built only as IMEXTableau",
+   "artifacts": []
+  },
+  {
+   "id": "T0017",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "IMEX tableaux (ARK2GKC, ARK437L2SA1) built only as IMEXTableau",
+   "artifacts": []
+  },
+  {
+   "id": "T0018",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "IMEX tableau coefficient assignments (ARK437L2SA1/ARK548L2SA2) built only as IMEXTableau",
+   "artifacts": []
+  },
+  {
+   "id": "T0019",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "IMEX tableau ARK548L2SA2 coefficient assignments built only as IMEXTableau",
+   "artifacts": []
+  },
+  {
+   "id": "T0020",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Two 2N low-storage tableaux.",
+   "artifacts": [
+    {
+     "artifact_id": "T0020.1",
+     "form": "low_storage",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "LSRK54CarpenterKennedy",
+     "file": "src/solvers/lsrk.jl",
+     "lines": [
+      117,
+      143
+     ],
+     "stages": 5,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/solvers/lsrk.jl",
+       "lines": [
+        109,
+        114
+       ],
+       "text": "\"\"\"\n    LSRK54CarpenterKennedy()\n\nThe 4th-order, 5-stage [`LowStorageRungeKutta2N`](@ref) scheme from Solution\n3 of [CK1994](@cite).\n\"\"\""
+      }
+     ],
+     "remarks": "2N low-storage tableau: three NTuple vectors RKA, RKB, RKC, one RT(...) literal per line; entries not copied (outside the round-1 forms)."
+    },
+    {
+     "artifact_id": "T0020.2",
+     "form": "low_storage",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "LSRK144NiegemannDiehlBusch",
+     "file": "src/solvers/lsrk.jl",
+     "lines": [
+      153,
+      207
+     ],
+     "stages": 14,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/solvers/lsrk.jl",
+       "lines": [
+        145,
+        150
+       ],
+       "text": "\"\"\"\n    LSRK144NiegemannDiehlBusch()\n\nThe 4th-order, 14-stage [`LowStorageRungeKutta2N`](@ref) scheme of\n[NDB2012](@cite) with optimized stability region.\n\"\"\""
+      }
+     ],
+     "remarks": "2N low-storage tableau: three NTuple vectors RKA, RKB, RKC, one RT(...) literal per line; entries not copied (outside the round-1 forms). Lines extend past this region's end into region T0021."
+    }
+   ]
+  },
+  {
+   "id": "T0021",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "One 2N low-storage tableau; the tableau at lines 153-207 is recorded from region T0020.",
+   "artifacts": [
+    {
+     "artifact_id": "T0021.1",
+     "form": "low_storage",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "LSRKEulerMethod",
+     "file": "src/solvers/lsrk.jl",
+     "lines": [
+      217,
+      217
+     ],
+     "stages": 1,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/solvers/lsrk.jl",
+       "lines": [
+        210,
+        215
+       ],
+       "text": "\"\"\"\n    LSRKEulerMethod()\n\nAn implementation of explicit Euler method using [`LowStorageRungeKutta2N`](@ref) infrastructure.\nThis is mainly for debugging.\n\"\"\""
+      }
+     ],
+     "remarks": "2N low-storage tableau with one stage: three one-element tuples on a single line; entries not copied (outside the round-1 forms)."
+    }
+   ]
+  },
+  {
+   "id": "T0022",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "MIS tableau struct, constructor deriving d and c, cache and update code; MIS literal data starts in region T0023",
+   "artifacts": []
+  },
+  {
+   "id": "T0023",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Also holds the mis_update! code (lines 139-160), which reads coefficients from the tableau.",
+   "artifacts": [
+    {
+     "artifact_id": "T0023.1",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "MIS2",
+     "file": "src/solvers/mis.jl",
+     "lines": [
+      169,
+      186
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/solvers/mis.jl",
+       "lines": [
+        163,
+        167
+       ],
+       "text": "\"\"\"\n    MIS2()\n\nThe MIS2 Multirate Infinitesimal Step (MIS) method of [KW2014](@cite).\n\"\"\""
+      }
+     ],
+     "remarks": "Multirate infinitesimal step coefficient set: three @SArray matrices (alpha, beta, gamma), one stage row per line; d and c derived by code in MultirateInfinitesimalStepTableau; entries not copied (multirate, scope rule d)."
+    },
+    {
+     "artifact_id": "T0023.2",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "MIS3C",
+     "file": "src/solvers/mis.jl",
+     "lines": [
+      194,
+      211
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/solvers/mis.jl",
+       "lines": [
+        188,
+        192
+       ],
+       "text": "\"\"\"\n    MIS3C()\n\nThe MIS3C Multirate Infinitesimal Step (MIS) method of [KW2014](@cite).\n\"\"\""
+      }
+     ],
+     "remarks": "Multirate infinitesimal step coefficient set: three @SArray matrices (alpha, beta, gamma), one stage row per line; d and c derived by code in MultirateInfinitesimalStepTableau; entries not copied (multirate, scope rule d)."
+    },
+    {
+     "artifact_id": "T0023.3",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "MIS4",
+     "file": "src/solvers/mis.jl",
+     "lines": [
+      219,
+      239
+     ],
+     "stages": 4,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/solvers/mis.jl",
+       "lines": [
+        213,
+        217
+       ],
+       "text": "\"\"\"\n    MIS4()\n\nThe MIS4 Multirate Infinitesimal Step (MIS) method of [KW2014](@cite).\n\"\"\""
+      }
+     ],
+     "remarks": "Multirate infinitesimal step coefficient set: three @SArray matrices (alpha, beta, gamma), one stage row per line; d and c derived by code in MultirateInfinitesimalStepTableau; entries not copied (multirate, scope rule d)."
+    },
+    {
+     "artifact_id": "T0023.4",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "MIS4a",
+     "file": "src/solvers/mis.jl",
+     "lines": [
+      247,
+      269
+     ],
+     "stages": 4,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/solvers/mis.jl",
+       "lines": [
+        241,
+        245
+       ],
+       "text": "\"\"\"\n    MIS4a()\n\nThe MIS4a Multirate Infinitesimal Step (MIS) method of [KW2014](@cite).\n\"\"\""
+      },
+      {
+       "file": "src/solvers/mis.jl",
+       "lines": [
+        254,
+        255
+       ],
+       "text": "    # β₅₁ in the paper is incorrect\n    # the correct value (β[4,1]) is used below (from authors)"
+      }
+     ],
+     "remarks": "Multirate infinitesimal step coefficient set: three @SArray matrices (alpha, beta, gamma), one stage row per line; d and c derived by code in MultirateInfinitesimalStepTableau; entries not copied (multirate, scope rule d)."
+    },
+    {
+     "artifact_id": "T0023.5",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "TVDMISA",
+     "file": "src/solvers/mis.jl",
+     "lines": [
+      278,
+      295
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/solvers/mis.jl",
+       "lines": [
+        271,
+        276
+       ],
+       "text": "\"\"\"\n    TVDMISA()\n\nThe TVDMISA Total Variation Diminishing (TVD) Multirate Infinitesimal Step (MIS)\nmethod of [KW2014](@cite).\n\"\"\""
+      }
+     ],
+     "remarks": "Multirate infinitesimal step coefficient set: three @SArray matrices (alpha, beta, gamma), one stage row per line; d and c derived by code in MultirateInfinitesimalStepTableau; entries not copied (multirate, scope rule d)."
+    },
+    {
+     "artifact_id": "T0023.6",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "TVDMISB",
+     "file": "src/solvers/mis.jl",
+     "lines": [
+      304,
+      321
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/solvers/mis.jl",
+       "lines": [
+        297,
+        302
+       ],
+       "text": "\"\"\"\n    TVDMISB()\n\nThe TVDMISB Total Variation Diminishing (TVD) Multirate Infinitesimal Step (MIS)\nmethod of [KW2014](@cite).\n\"\"\""
+      }
+     ],
+     "remarks": "Multirate infinitesimal step coefficient set: three @SArray matrices (alpha, beta, gamma), one stage row per line; d and c derived by code in MultirateInfinitesimalStepTableau; entries not copied (multirate, scope rule d)."
+    }
+   ]
+  },
+  {
+   "id": "T0024",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Multirate driver docstring and struct",
+   "artifacts": []
+  },
+  {
+   "id": "T0025",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Multirate cache and step loop code",
+   "artifacts": []
+  },
+  {
+   "id": "T0026",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "Rosenbrock tableau struct and transformation constructor",
+   "artifacts": []
+  },
+  {
+   "id": "T0027",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "Rosenbrock cache and step code",
+   "artifacts": []
+  },
+  {
+   "id": "T0028",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "Rosenbrock step code",
+   "artifacts": []
+  },
+  {
+   "id": "T0029",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "Rosenbrock step code",
+   "artifacts": []
+  },
+  {
+   "id": "T0030",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "Rosenbrock (SSPKnoth) tableau literal data: alpha, b and Gamma matrices",
+   "artifacts": []
+  },
+  {
+   "id": "T0031",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Two Wicker-Skamarock multirate tableaux.",
+   "artifacts": [
+    {
+     "artifact_id": "T0031.1",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "WSRK2",
+     "file": "src/solvers/wickerskamarock.jl",
+     "lines": [
+      99,
+      99
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/solvers/wickerskamarock.jl",
+       "lines": [
+        93,
+        97
+       ],
+       "text": "\"\"\"\n    WSRK2()\n\nThe 2 stage, 2nd order RK2 scheme of [WS1998](@cite).\n\"\"\""
+      }
+     ],
+     "remarks": "Wicker-Skamarock multirate tableau: only a tuple of stage-time fractions written on one line; entries not copied (multirate, scope rule d)."
+    },
+    {
+     "artifact_id": "T0031.2",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "WSRK3",
+     "file": "src/solvers/wickerskamarock.jl",
+     "lines": [
+      107,
+      107
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/solvers/wickerskamarock.jl",
+       "lines": [
+        101,
+        105
+       ],
+       "text": "\"\"\"\n    WSRK3()\n\nThe 3 stage, 2nd order (3rd order for linear problems) RK3 scheme of [WS2002](@cite).\n\"\"\""
+      }
+     ],
+     "remarks": "Wicker-Skamarock multirate tableau: only a tuple of stage-time fractions written on one line; entries not copied (multirate, scope rule d)."
+    }
+   ]
+  },
+  {
+   "id": "T0032",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comments and error strings naming tableaux",
+   "artifacts": []
+  },
+  {
+   "id": "T0033",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "docstring mentioning a Runge-Kutta stage",
+   "artifacts": []
+  },
+  {
+   "id": "T0034",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test code naming algorithms in constructor calls, test-set names and comments",
+   "artifacts": []
+  },
+  {
+   "id": "T0035",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test code naming algorithms in constructor calls, test-set names and comments",
+   "artifacts": []
+  },
+  {
+   "id": "T0036",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test code naming algorithms in constructor calls, test-set names and comments",
+   "artifacts": []
+  },
+  {
+   "id": "T0037",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test code naming algorithms in constructor calls, test-set names and comments",
+   "artifacts": []
+  },
+  {
+   "id": "T0038",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test code naming algorithms in constructor calls, test-set names and comments",
+   "artifacts": []
+  },
+  {
+   "id": "T0039",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test code naming algorithms in constructor calls, test-set names and comments",
+   "artifacts": []
+  },
+  {
+   "id": "T0040",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test code naming algorithms in constructor calls, test-set names and comments",
+   "artifacts": []
+  },
+  {
+   "id": "T0041",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test code naming algorithms in constructor calls, test-set names and comments",
+   "artifacts": []
+  },
+  {
+   "id": "T0042",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test code naming algorithms in constructor calls, test-set names and comments",
+   "artifacts": []
+  },
+  {
+   "id": "T0043",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test code naming algorithms in constructor calls, test-set names and comments",
+   "artifacts": []
+  },
+  {
+   "id": "T0044",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test code naming algorithms in constructor calls, test-set names and comments",
+   "artifacts": []
+  },
+  {
+   "id": "T0045",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test code naming algorithms in constructor calls, test-set names and comments",
+   "artifacts": []
+  },
+  {
+   "id": "T0046",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test code naming algorithms in constructor calls, test-set names and comments",
+   "artifacts": []
+  },
+  {
+   "id": "T0047",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test code naming algorithms in constructor calls, test-set names and comments",
+   "artifacts": []
+  },
+  {
+   "id": "T0048",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test code naming algorithms in constructor calls, test-set names and comments",
+   "artifacts": []
+  },
+  {
+   "id": "T0049",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test code naming algorithms in constructor calls, test-set names and comments",
+   "artifacts": []
+  },
+  {
+   "id": "T0050",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test code naming algorithms in constructor calls, test-set names and comments",
+   "artifacts": []
+  },
+  {
+   "id": "T0051",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test code naming algorithms in constructor calls, test-set names and comments",
+   "artifacts": []
+  },
+  {
+   "id": "T0052",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test code naming algorithms in constructor calls, test-set names and comments",
+   "artifacts": []
+  },
+  {
+   "id": "T0053",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test code naming algorithms in constructor calls, test-set names and comments",
+   "artifacts": []
+  },
+  {
+   "id": "T0054",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test code naming algorithms in constructor calls, test-set names and comments",
+   "artifacts": []
+  },
+  {
+   "id": "T0055",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test code naming algorithms in constructor calls, test-set names and comments",
+   "artifacts": []
+  },
+  {
+   "id": "T0056",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test code naming algorithms in constructor calls, test-set names and comments",
+   "artifacts": []
+  },
+  {
+   "id": "T0057",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test code naming algorithms in constructor calls, test-set names and comments",
+   "artifacts": []
+  },
+  {
+   "id": "T0058",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "tests iterating over named explicit and IMEX tableaux",
+   "artifacts": []
+  },
+  {
+   "id": "T0059",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Also holds a Rosenbrock test tableau (lines 165-166) and IMEX tableau constructor tests (lines 185-191), out of type.",
+   "artifacts": [
+    {
+     "artifact_id": "T0059.1",
+     "form": "butcher",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "a",
+     "file": "test/unit/tableaus.jl",
+     "lines": [
+      183,
+      192
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "test/unit/tableaus.jl",
+       "lines": [
+        175,
+        176
+       ],
+       "text": "        # The generic accessor works for IMEX-ARK, explicit-RK, and Rosenbrock\n        # names."
+      },
+      {
+       "file": "test/unit/tableaus.jl",
+       "lines": [
+        183,
+        184
+       ],
+       "text": "        a = [0.0 0.0; 1.0 0.0]   # strictly lower triangular, row sums (0, 1)\n        # valid"
+      },
+      {
+       "file": "test/unit/tableaus.jl",
+       "lines": [
+        187,
+        187
+       ],
+       "text": "        # wrong-length b"
+      },
+      {
+       "file": "test/unit/tableaus.jl",
+       "lines": [
+        190,
+        190
+       ],
+       "text": "        # c inconsistent with the row sums of a"
+      }
+     ],
+     "remarks": "Butcher matrix a written as a literal 2x2 Array on line 183 inside a @testset block; ExplicitTableau(; a = a) on line 186 takes b from the constructor default (last row of a), so there is no literal (A, b) pair (scope rule e); lines 189 and 192 pass the same a with a b or c keyword inside @test_throws constructor-validation tests. Entries not copied."
+    }
+   ]
+  },
+  {
+   "id": "T0060",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test code naming algorithms in constructor calls, test-set names and comments",
+   "artifacts": []
+  },
+  {
+   "id": "T0061",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test code naming algorithms in constructor calls, test-set names and comments",
+   "artifacts": []
+  },
+  {
+   "id": "T0062",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test code naming algorithms in constructor calls, test-set names and comments",
+   "artifacts": []
+  }
+ ],
+ "passover_notes": [
+  {
+   "artifact_id": "T0059.1",
+   "note": "The same literal matrix is reused with a deliberately mismatched b or c keyword in constructor-validation tests expected to throw; the schema has no field for such invalid-by-design uses."
+  }
+ ],
+ "counts": {
+  "regions": 62,
+  "with_artifacts": 6,
+  "passover_by_reason": {
+   "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 39,
+   "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 17
+  },
+  "artifacts": 15,
+  "artifacts_type_T": 3,
+  "step_code": 0,
+  "inactive": 0,
+  "entries": 38,
+  "computed_entries": 0
+ }
+}

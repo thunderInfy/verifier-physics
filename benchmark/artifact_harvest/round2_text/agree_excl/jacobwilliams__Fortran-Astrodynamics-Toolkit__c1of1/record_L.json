@@ -1,0 +1,191 @@
+{
+ "repository": "jacobwilliams/Fortran-Astrodynamics-Toolkit",
+ "commit": "a6da9b0d2f340fd17c45e3c2497152872c84f3a4",
+ "regions": [
+  {
+   "id": "T0001",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "module header, comments and rk_class / rk4_class / rk8_10_class type declarations only",
+   "artifacts": []
+  },
+  {
+   "id": "T0002",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0002.2",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "rk8_10",
+     "file": "src/rk_module.f90",
+     "lines": [
+      376,
+      432
+     ],
+     "remarks": "Scalar parameter assignments, factored layout: nodes a1..a8 (a7/a9 node written inline as t+h in stage calls), per-row scale factors aa1..aa9, row multipliers b<row><col> (0-based stages f0..f9; coefficient 1 of f0 implicit in stage calls lines 435-438), weights as common factor c times c0..c9. Matrix entry = aa<row>*b<row><col>; stage-call usage at lines 434-445 shows the combination."
+    }
+   ]
+  },
+  {
+   "id": "T0003",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "module header comment listing method names and stepsize_class declarations",
+   "artifacts": []
+  },
+  {
+   "id": "T0004",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "stepsize_class / rk_variable_step_class declarations and type-bound procedure names; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0005",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "class type declarations (rkf78_class ... rkf1412_class) and abstract interfaces; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0006",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "compute_stepsize step-size control code and comment reference; no RK coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0007",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0007.1",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "rkf78",
+     "file": "src/rk_module_variable_step.f90",
+     "lines": [
+      837,
+      941
+     ],
+     "remarks": "Fortran 'real(wp),parameter ::' scalar assignments inside the subroutine; nodes named a*, stage matrix entries named b<row><col> (0-based stage index, f0 is first stage), weights named c*; embedded pair: error estimate written inline at line 941 as literal factor times combination of f0,f10,f11,f12. Parameters on lines 837-911."
+    }
+   ]
+  },
+  {
+   "id": "T0008",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0008.1",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "rkf89",
+     "file": "src/rk_module_variable_step.f90",
+     "lines": [
+      967,
+      1074
+     ],
+     "remarks": "Fortran 'real(wp),parameter ::' scalar assignments inside the subroutine; nodes named a*, stage matrix entries named b<row><col> (0-based stage index, f0 is first stage), weights named c*; embedded pair: error estimate at line 1112 uses parameter c14 times combination of f0,f14,f15,f16 (no extra literal)."
+    }
+   ]
+  },
+  {
+   "id": "T0009",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0009.1",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "rkv89",
+     "file": "src/rk_module_variable_step.f90",
+     "lines": [
+      1137,
+      1246
+     ],
+     "remarks": "Fortran 'real(wp),parameter ::' scalar assignments, 1-based stages f1..f16; line 1137 defines helper s6=sqrt(6) used in entry expressions; nodes a*, matrix entries b<row><col> (row 2 uses a2 inline in stage call), weights c*, error-estimate weights e* (embedded pair, error weights given directly)."
+    }
+   ]
+  },
+  {
+   "id": "T0010",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0010.1",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "rkf108",
+     "file": "src/rk_module_variable_step.f90",
+     "lines": [
+      1300,
+      1456
+     ],
+     "remarks": "Fortran 'real(wp),parameter ::' scalar assignments inside the subroutine; nodes named a*, stage matrix entries named b<row><col> (0-based stage index, f0 is first stage), weights named c*; 0-based stages f0..f16; embedded pair: error estimate written inline at line 1456 as literal factor times (f1-f15). Parameters on lines 1300-1417."
+    }
+   ]
+  },
+  {
+   "id": "T0011",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0011.1",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "rkf1210",
+     "file": "src/rk_module_variable_step.f90",
+     "lines": [
+      1479,
+      1994
+     ],
+     "remarks": "Fortran 'real(wp),parameter ::' scalar assignments inside the subroutine; nodes named a*, stage matrix entries named b<row><col> (0-based stage index, f0 is first stage), weights named c*; 0-based stages f0..f24; embedded pair: error estimate written inline at line 1994 as literal factor times (f1-f23). Parameters on lines 1479-1830."
+    }
+   ]
+  },
+  {
+   "id": "T0012",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0012.1",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "rkf1412",
+     "file": "src/rk_module_variable_step.f90",
+     "lines": [
+      1977,
+      2855
+     ],
+     "remarks": "Fortran 'real(wp),parameter ::' scalar assignments inside the subroutine; nodes named a*, stage matrix entries named b<row><col> (0-based stage index, f0 is first stage), weights named c*; 0-based stages f0..f34; embedded pair: error estimate written inline at line 2855 as literal factor times (f1-f33). Parameters on lines 1977-2643."
+    }
+   ]
+  }
+ ],
+ "counts": {
+  "regions": 12,
+  "with_artifacts": 7,
+  "passover_by_reason": {
+   "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 5
+  },
+  "artifacts": 8,
+  "artifacts_type_T": 7,
+  "explicit_rk_other_layouts": 1
+ }
+}

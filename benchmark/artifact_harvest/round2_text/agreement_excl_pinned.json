@@ -1,0 +1,1960 @@
+{
+ "chunks": [
+  "CliMA__ClimaTimeSteppers.jl__c1of1",
+  "GeoscienceAustralia__anuga_core__c1of2",
+  "GeoscienceAustralia__anuga_core__c2of2",
+  "SciML__RootedTrees.jl__c1of1",
+  "code-saturne__code_saturne__c3of3",
+  "conservation-laws__ryujin__c1of1",
+  "flexi-framework__flexi__c1of1",
+  "gimli-org__pyGIMLi__c1of1",
+  "idaholab__moose__c1of1",
+  "jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1",
+  "mberto79__XCALibre.jl__c1of1",
+  "mdolab__adflow__c1of1",
+  "trixi-framework__Trixi.jl__c14of14"
+ ],
+ "pooled": {
+  "entry": {
+   "counts": {
+    "positions": 1974,
+    "pq_agree": 1872,
+    "pq_both_missing": 0,
+    "pq_text_equal_line_differs": 0,
+    "P_missing": 0,
+    "P_mismatch": 3,
+    "P_extra": 0,
+    "P_text_equal_line_differs": 0,
+    "Q_missing": 99,
+    "Q_mismatch": 0,
+    "Q_extra": 0,
+    "Q_text_equal_line_differs": 0
+   },
+   "pq_raw_agreement": 0.9483282674772037,
+   "P_error_rate": 0.001519756838905775,
+   "Q_error_rate": 0.05015197568389058
+  },
+  "artifact": {
+   "counts": {
+    "all": {
+     "artifacts": 121,
+     "pq_agree": 110,
+     "P_wrong": 2,
+     "Q_wrong": 9
+    },
+    "type_T": {
+     "artifacts": 66,
+     "pq_agree": 64,
+     "P_wrong": 1,
+     "Q_wrong": 1
+    },
+    "found_by_adjudicator_flag": 0,
+    "found_only_by_adjudicator": 0,
+    "P_extra_artifacts": 0,
+    "Q_extra_artifacts": 1
+   },
+   "all_pq_raw_agreement": 0.9090909090909091,
+   "all_P_error_rate": 0.01652892561983471,
+   "all_Q_error_rate": 0.0743801652892562,
+   "type_T_pq_raw_agreement": 0.9696969696969697,
+   "type_T_P_error_rate": 0.015151515151515152,
+   "type_T_Q_error_rate": 0.015151515151515152
+  },
+  "region": {
+   "P_vs_Q": {
+    "n": 479,
+    "categories": [
+     "artifacts",
+     "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+     "generated or computed: the coefficients are computed at run time and no literal holds them",
+     "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+     "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)"
+    ],
+    "table": {
+     "artifacts": {
+      "artifacts": 63,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+      "generated or computed: the coefficients are computed at run time and no literal holds them": 1,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+     },
+     "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": {
+      "artifacts": 1,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 4,
+      "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+     },
+     "generated or computed: the coefficients are computed at run time and no literal holds them": {
+      "artifacts": 0,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+      "generated or computed: the coefficients are computed at run time and no literal holds them": 10,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 1,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+     },
+     "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+      "artifacts": 1,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+      "generated or computed: the coefficients are computed at run time and no literal holds them": 1,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 357,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 10
+     },
+     "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": {
+      "artifacts": 0,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+      "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 2,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 28
+     }
+    },
+    "raw_agreement": 0.964509394572025,
+    "kappa": 0.9106627609737901
+   },
+   "P_vs_adjudicated": {
+    "n": 479,
+    "categories": [
+     "artifacts",
+     "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+     "generated or computed: the coefficients are computed at run time and no literal holds them",
+     "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+     "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)"
+    ],
+    "table": {
+     "artifacts": {
+      "artifacts": 64,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+      "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+     },
+     "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": {
+      "artifacts": 1,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 3,
+      "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 1,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+     },
+     "generated or computed: the coefficients are computed at run time and no literal holds them": {
+      "artifacts": 0,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+      "generated or computed: the coefficients are computed at run time and no literal holds them": 11,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+     },
+     "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+      "artifacts": 0,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+      "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 369,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+     },
+     "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": {
+      "artifacts": 0,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+      "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 5,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 25
+     }
+    },
+    "raw_agreement": 0.9853862212943633,
+    "kappa": 0.9610206928621251
+   },
+   "Q_vs_adjudicated": {
+    "n": 479,
+    "categories": [
+     "artifacts",
+     "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+     "generated or computed: the coefficients are computed at run time and no literal holds them",
+     "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+     "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)"
+    ],
+    "table": {
+     "artifacts": {
+      "artifacts": 63,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+      "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 2,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+     },
+     "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": {
+      "artifacts": 1,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 3,
+      "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+     },
+     "generated or computed: the coefficients are computed at run time and no literal holds them": {
+      "artifacts": 1,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+      "generated or computed: the coefficients are computed at run time and no literal holds them": 10,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 1,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+     },
+     "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+      "artifacts": 0,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+      "generated or computed: the coefficients are computed at run time and no literal holds them": 1,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 359,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+     },
+     "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": {
+      "artifacts": 0,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+      "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 13,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 25
+     }
+    },
+    "raw_agreement": 0.9603340292275574,
+    "kappa": 0.8978815556203855
+   }
+  }
+ },
+ "per_chunk": {
+  "CliMA__ClimaTimeSteppers.jl__c1of1": {
+   "entry": {
+    "counts": {
+     "positions": 38,
+     "pq_agree": 38,
+     "pq_both_missing": 0,
+     "pq_text_equal_line_differs": 0,
+     "P_missing": 0,
+     "P_mismatch": 0,
+     "P_extra": 0,
+     "P_text_equal_line_differs": 0,
+     "Q_missing": 0,
+     "Q_mismatch": 0,
+     "Q_extra": 0,
+     "Q_text_equal_line_differs": 0
+    },
+    "pq_raw_agreement": 1.0,
+    "P_error_rate": 0.0,
+    "Q_error_rate": 0.0
+   },
+   "artifact": {
+    "counts": {
+     "all": {
+      "artifacts": 15,
+      "pq_agree": 14,
+      "P_wrong": 1,
+      "Q_wrong": 0
+     },
+     "type_T": {
+      "artifacts": 3,
+      "pq_agree": 3,
+      "P_wrong": 0,
+      "Q_wrong": 0
+     },
+     "found_by_adjudicator_flag": 0,
+     "found_only_by_adjudicator": 0,
+     "P_extra_artifacts": 0,
+     "Q_extra_artifacts": 0
+    },
+    "all_pq_raw_agreement": 0.9333333333333333,
+    "all_P_error_rate": 0.06666666666666667,
+    "all_Q_error_rate": 0.0,
+    "type_T_pq_raw_agreement": 1.0,
+    "type_T_P_error_rate": 0.0,
+    "type_T_Q_error_rate": 0.0
+   },
+   "region": {
+    "P_vs_Q": {
+     "n": 62,
+     "categories": [
+      "artifacts",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 6,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 39,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 10
+      },
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 7
+      }
+     },
+     "raw_agreement": 0.8387096774193549,
+     "kappa": 0.6512935883014624
+    },
+    "P_vs_adjudicated": {
+     "n": 62,
+     "categories": [
+      "artifacts",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 6,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 49,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 7
+      }
+     },
+     "raw_agreement": 1.0,
+     "kappa": 1.0
+    },
+    "Q_vs_adjudicated": {
+     "n": 62,
+     "categories": [
+      "artifacts",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 6,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 39,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 10,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 7
+      }
+     },
+     "raw_agreement": 0.8387096774193549,
+     "kappa": 0.6512935883014624
+    }
+   }
+  },
+  "GeoscienceAustralia__anuga_core__c1of2": {
+   "entry": {
+    "counts": {
+     "positions": 13,
+     "pq_agree": 13,
+     "pq_both_missing": 0,
+     "pq_text_equal_line_differs": 0,
+     "P_missing": 0,
+     "P_mismatch": 0,
+     "P_extra": 0,
+     "P_text_equal_line_differs": 0,
+     "Q_missing": 0,
+     "Q_mismatch": 0,
+     "Q_extra": 0,
+     "Q_text_equal_line_differs": 0
+    },
+    "pq_raw_agreement": 1.0,
+    "P_error_rate": 0.0,
+    "Q_error_rate": 0.0
+   },
+   "artifact": {
+    "counts": {
+     "all": {
+      "artifacts": 3,
+      "pq_agree": 3,
+      "P_wrong": 0,
+      "Q_wrong": 0
+     },
+     "type_T": {
+      "artifacts": 2,
+      "pq_agree": 2,
+      "P_wrong": 0,
+      "Q_wrong": 0
+     },
+     "found_by_adjudicator_flag": 0,
+     "found_only_by_adjudicator": 0,
+     "P_extra_artifacts": 0,
+     "Q_extra_artifacts": 0
+    },
+    "all_pq_raw_agreement": 1.0,
+    "all_P_error_rate": 0.0,
+    "all_Q_error_rate": 0.0,
+    "type_T_pq_raw_agreement": 1.0,
+    "type_T_P_error_rate": 0.0,
+    "type_T_Q_error_rate": 0.0
+   },
+   "region": {
+    "P_vs_Q": {
+     "n": 47,
+     "categories": [
+      "artifacts",
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 1,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": {
+       "artifacts": 1,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 1,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 42,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 2
+      }
+     },
+     "raw_agreement": 0.9787234042553191,
+     "kappa": 0.8924485125858123
+    },
+    "P_vs_adjudicated": {
+     "n": 47,
+     "categories": [
+      "artifacts",
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 1,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": {
+       "artifacts": 1,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 1,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 42,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 2
+      }
+     },
+     "raw_agreement": 0.9574468085106383,
+     "kappa": 0.7632241813602018
+    },
+    "Q_vs_adjudicated": {
+     "n": 47,
+     "categories": [
+      "artifacts",
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 1,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 1,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": {
+       "artifacts": 1,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 42,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 2
+      }
+     },
+     "raw_agreement": 0.9574468085106383,
+     "kappa": 0.7620253164556965
+    }
+   }
+  },
+  "GeoscienceAustralia__anuga_core__c2of2": {
+   "entry": {
+    "counts": {
+     "positions": 49,
+     "pq_agree": 49,
+     "pq_both_missing": 0,
+     "pq_text_equal_line_differs": 0,
+     "P_missing": 0,
+     "P_mismatch": 0,
+     "P_extra": 0,
+     "P_text_equal_line_differs": 0,
+     "Q_missing": 0,
+     "Q_mismatch": 0,
+     "Q_extra": 0,
+     "Q_text_equal_line_differs": 0
+    },
+    "pq_raw_agreement": 1.0,
+    "P_error_rate": 0.0,
+    "Q_error_rate": 0.0
+   },
+   "artifact": {
+    "counts": {
+     "all": {
+      "artifacts": 8,
+      "pq_agree": 8,
+      "P_wrong": 0,
+      "Q_wrong": 0
+     },
+     "type_T": {
+      "artifacts": 8,
+      "pq_agree": 8,
+      "P_wrong": 0,
+      "Q_wrong": 0
+     },
+     "found_by_adjudicator_flag": 0,
+     "found_only_by_adjudicator": 0,
+     "P_extra_artifacts": 0,
+     "Q_extra_artifacts": 0
+    },
+    "all_pq_raw_agreement": 1.0,
+    "all_P_error_rate": 0.0,
+    "all_Q_error_rate": 0.0,
+    "type_T_pq_raw_agreement": 1.0,
+    "type_T_P_error_rate": 0.0,
+    "type_T_Q_error_rate": 0.0
+   },
+   "region": {
+    "P_vs_Q": {
+     "n": 46,
+     "categories": [
+      "artifacts",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 6,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 40
+      }
+     },
+     "raw_agreement": 1.0,
+     "kappa": 1.0
+    },
+    "P_vs_adjudicated": {
+     "n": 46,
+     "categories": [
+      "artifacts",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 6,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 40
+      }
+     },
+     "raw_agreement": 1.0,
+     "kappa": 1.0
+    },
+    "Q_vs_adjudicated": {
+     "n": 46,
+     "categories": [
+      "artifacts",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 6,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 40
+      }
+     },
+     "raw_agreement": 1.0,
+     "kappa": 1.0
+    }
+   }
+  },
+  "SciML__RootedTrees.jl__c1of1": {
+   "entry": {
+    "counts": {
+     "positions": 142,
+     "pq_agree": 142,
+     "pq_both_missing": 0,
+     "pq_text_equal_line_differs": 0,
+     "P_missing": 0,
+     "P_mismatch": 0,
+     "P_extra": 0,
+     "P_text_equal_line_differs": 0,
+     "Q_missing": 0,
+     "Q_mismatch": 0,
+     "Q_extra": 0,
+     "Q_text_equal_line_differs": 0
+    },
+    "pq_raw_agreement": 1.0,
+    "P_error_rate": 0.0,
+    "Q_error_rate": 0.0
+   },
+   "artifact": {
+    "counts": {
+     "all": {
+      "artifacts": 11,
+      "pq_agree": 11,
+      "P_wrong": 0,
+      "Q_wrong": 0
+     },
+     "type_T": {
+      "artifacts": 11,
+      "pq_agree": 11,
+      "P_wrong": 0,
+      "Q_wrong": 0
+     },
+     "found_by_adjudicator_flag": 0,
+     "found_only_by_adjudicator": 0,
+     "P_extra_artifacts": 0,
+     "Q_extra_artifacts": 0
+    },
+    "all_pq_raw_agreement": 1.0,
+    "all_P_error_rate": 0.0,
+    "all_Q_error_rate": 0.0,
+    "type_T_pq_raw_agreement": 1.0,
+    "type_T_P_error_rate": 0.0,
+    "type_T_Q_error_rate": 0.0
+   },
+   "region": {
+    "P_vs_Q": {
+     "n": 23,
+     "categories": [
+      "artifacts",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 5,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 16,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 2
+      }
+     },
+     "raw_agreement": 1.0,
+     "kappa": 1.0
+    },
+    "P_vs_adjudicated": {
+     "n": 23,
+     "categories": [
+      "artifacts",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 5,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 16,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 2
+      }
+     },
+     "raw_agreement": 1.0,
+     "kappa": 1.0
+    },
+    "Q_vs_adjudicated": {
+     "n": 23,
+     "categories": [
+      "artifacts",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 5,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 16,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 2
+      }
+     },
+     "raw_agreement": 1.0,
+     "kappa": 1.0
+    }
+   }
+  },
+  "code-saturne__code_saturne__c3of3": {
+   "entry": {
+    "counts": {
+     "positions": 26,
+     "pq_agree": 26,
+     "pq_both_missing": 0,
+     "pq_text_equal_line_differs": 0,
+     "P_missing": 0,
+     "P_mismatch": 0,
+     "P_extra": 0,
+     "P_text_equal_line_differs": 0,
+     "Q_missing": 0,
+     "Q_mismatch": 0,
+     "Q_extra": 0,
+     "Q_text_equal_line_differs": 0
+    },
+    "pq_raw_agreement": 1.0,
+    "P_error_rate": 0.0,
+    "Q_error_rate": 0.0
+   },
+   "artifact": {
+    "counts": {
+     "all": {
+      "artifacts": 4,
+      "pq_agree": 4,
+      "P_wrong": 0,
+      "Q_wrong": 0
+     },
+     "type_T": {
+      "artifacts": 4,
+      "pq_agree": 4,
+      "P_wrong": 0,
+      "Q_wrong": 0
+     },
+     "found_by_adjudicator_flag": 0,
+     "found_only_by_adjudicator": 0,
+     "P_extra_artifacts": 0,
+     "Q_extra_artifacts": 0
+    },
+    "all_pq_raw_agreement": 1.0,
+    "all_P_error_rate": 0.0,
+    "all_Q_error_rate": 0.0,
+    "type_T_pq_raw_agreement": 1.0,
+    "type_T_P_error_rate": 0.0,
+    "type_T_Q_error_rate": 0.0
+   },
+   "region": {
+    "P_vs_Q": {
+     "n": 53,
+     "categories": [
+      "artifacts",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 2,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 51
+      }
+     },
+     "raw_agreement": 1.0,
+     "kappa": 1.0
+    },
+    "P_vs_adjudicated": {
+     "n": 53,
+     "categories": [
+      "artifacts",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 2,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 51
+      }
+     },
+     "raw_agreement": 1.0,
+     "kappa": 1.0
+    },
+    "Q_vs_adjudicated": {
+     "n": 53,
+     "categories": [
+      "artifacts",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 2,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 51
+      }
+     },
+     "raw_agreement": 1.0,
+     "kappa": 1.0
+    }
+   }
+  },
+  "conservation-laws__ryujin__c1of1": {
+   "entry": {
+    "counts": {
+     "positions": 119,
+     "pq_agree": 119,
+     "pq_both_missing": 0,
+     "pq_text_equal_line_differs": 0,
+     "P_missing": 0,
+     "P_mismatch": 0,
+     "P_extra": 0,
+     "P_text_equal_line_differs": 0,
+     "Q_missing": 0,
+     "Q_mismatch": 0,
+     "Q_extra": 0,
+     "Q_text_equal_line_differs": 0
+    },
+    "pq_raw_agreement": 1.0,
+    "P_error_rate": 0.0,
+    "Q_error_rate": 0.0
+   },
+   "artifact": {
+    "counts": {
+     "all": {
+      "artifacts": 12,
+      "pq_agree": 12,
+      "P_wrong": 0,
+      "Q_wrong": 0
+     },
+     "type_T": {
+      "artifacts": 12,
+      "pq_agree": 12,
+      "P_wrong": 0,
+      "Q_wrong": 0
+     },
+     "found_by_adjudicator_flag": 0,
+     "found_only_by_adjudicator": 0,
+     "P_extra_artifacts": 0,
+     "Q_extra_artifacts": 0
+    },
+    "all_pq_raw_agreement": 1.0,
+    "all_P_error_rate": 0.0,
+    "all_Q_error_rate": 0.0,
+    "type_T_pq_raw_agreement": 1.0,
+    "type_T_P_error_rate": 0.0,
+    "type_T_Q_error_rate": 0.0
+   },
+   "region": {
+    "P_vs_Q": {
+     "n": 27,
+     "categories": [
+      "artifacts",
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+      "generated or computed: the coefficients are computed at run time and no literal holds them",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 4,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 1,
+       "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "generated or computed: the coefficients are computed at run time and no literal holds them": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "generated or computed: the coefficients are computed at run time and no literal holds them": 1,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 20,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 1
+      }
+     },
+     "raw_agreement": 0.9629629629629629,
+     "kappa": 0.9072164948453607
+    },
+    "P_vs_adjudicated": {
+     "n": 27,
+     "categories": [
+      "artifacts",
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 4,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 1,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 21,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 1
+      }
+     },
+     "raw_agreement": 1.0,
+     "kappa": 1.0
+    },
+    "Q_vs_adjudicated": {
+     "n": 27,
+     "categories": [
+      "artifacts",
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+      "generated or computed: the coefficients are computed at run time and no literal holds them",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 4,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 1,
+       "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "generated or computed: the coefficients are computed at run time and no literal holds them": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 1,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 20,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 1
+      }
+     },
+     "raw_agreement": 0.9629629629629629,
+     "kappa": 0.9072164948453607
+    }
+   }
+  },
+  "flexi-framework__flexi__c1of1": {
+   "entry": {
+    "counts": {
+     "positions": 0,
+     "pq_agree": 0,
+     "pq_both_missing": 0,
+     "pq_text_equal_line_differs": 0,
+     "P_missing": 0,
+     "P_mismatch": 0,
+     "P_extra": 0,
+     "P_text_equal_line_differs": 0,
+     "Q_missing": 0,
+     "Q_mismatch": 0,
+     "Q_extra": 0,
+     "Q_text_equal_line_differs": 0
+    },
+    "pq_raw_agreement": null,
+    "P_error_rate": null,
+    "Q_error_rate": null
+   },
+   "artifact": {
+    "counts": {
+     "all": {
+      "artifacts": 8,
+      "pq_agree": 8,
+      "P_wrong": 0,
+      "Q_wrong": 0
+     },
+     "type_T": {
+      "artifacts": 0,
+      "pq_agree": 0,
+      "P_wrong": 0,
+      "Q_wrong": 0
+     },
+     "found_by_adjudicator_flag": 0,
+     "found_only_by_adjudicator": 0,
+     "P_extra_artifacts": 0,
+     "Q_extra_artifacts": 0
+    },
+    "all_pq_raw_agreement": 1.0,
+    "all_P_error_rate": 0.0,
+    "all_Q_error_rate": 0.0,
+    "type_T_pq_raw_agreement": null,
+    "type_T_P_error_rate": null,
+    "type_T_Q_error_rate": null
+   },
+   "region": {
+    "P_vs_Q": {
+     "n": 28,
+     "categories": [
+      "artifacts",
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 7,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 1,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 15,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 2,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 3
+      }
+     },
+     "raw_agreement": 0.9285714285714286,
+     "kappa": 0.8793103448275863
+    },
+    "P_vs_adjudicated": {
+     "n": 28,
+     "categories": [
+      "artifacts",
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 7,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 1,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 15,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 3,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 2
+      }
+     },
+     "raw_agreement": 0.8928571428571429,
+     "kappa": 0.814977973568282
+    },
+    "Q_vs_adjudicated": {
+     "n": 28,
+     "categories": [
+      "artifacts",
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 7,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 1,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 17,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 1,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 2
+      }
+     },
+     "raw_agreement": 0.9642857142857143,
+     "kappa": 0.9336492890995263
+    }
+   }
+  },
+  "gimli-org__pyGIMLi__c1of1": {
+   "entry": {
+    "counts": {
+     "positions": 21,
+     "pq_agree": 21,
+     "pq_both_missing": 0,
+     "pq_text_equal_line_differs": 0,
+     "P_missing": 0,
+     "P_mismatch": 0,
+     "P_extra": 0,
+     "P_text_equal_line_differs": 0,
+     "Q_missing": 0,
+     "Q_mismatch": 0,
+     "Q_extra": 0,
+     "Q_text_equal_line_differs": 0
+    },
+    "pq_raw_agreement": 1.0,
+    "P_error_rate": 0.0,
+    "Q_error_rate": 0.0
+   },
+   "artifact": {
+    "counts": {
+     "all": {
+      "artifacts": 4,
+      "pq_agree": 4,
+      "P_wrong": 0,
+      "Q_wrong": 0
+     },
+     "type_T": {
+      "artifacts": 3,
+      "pq_agree": 3,
+      "P_wrong": 0,
+      "Q_wrong": 0
+     },
+     "found_by_adjudicator_flag": 0,
+     "found_only_by_adjudicator": 0,
+     "P_extra_artifacts": 0,
+     "Q_extra_artifacts": 0
+    },
+    "all_pq_raw_agreement": 1.0,
+    "all_P_error_rate": 0.0,
+    "all_Q_error_rate": 0.0,
+    "type_T_pq_raw_agreement": 1.0,
+    "type_T_P_error_rate": 0.0,
+    "type_T_Q_error_rate": 0.0
+   },
+   "region": {
+    "P_vs_Q": {
+     "n": 2,
+     "categories": [
+      "artifacts"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 2
+      }
+     },
+     "raw_agreement": 1.0,
+     "kappa": null
+    },
+    "P_vs_adjudicated": {
+     "n": 2,
+     "categories": [
+      "artifacts"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 2
+      }
+     },
+     "raw_agreement": 1.0,
+     "kappa": null
+    },
+    "Q_vs_adjudicated": {
+     "n": 2,
+     "categories": [
+      "artifacts"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 2
+      }
+     },
+     "raw_agreement": 1.0,
+     "kappa": null
+    }
+   }
+  },
+  "idaholab__moose__c1of1": {
+   "entry": {
+    "counts": {
+     "positions": 74,
+     "pq_agree": 74,
+     "pq_both_missing": 0,
+     "pq_text_equal_line_differs": 0,
+     "P_missing": 0,
+     "P_mismatch": 0,
+     "P_extra": 0,
+     "P_text_equal_line_differs": 0,
+     "Q_missing": 0,
+     "Q_mismatch": 0,
+     "Q_extra": 0,
+     "Q_text_equal_line_differs": 0
+    },
+    "pq_raw_agreement": 1.0,
+    "P_error_rate": 0.0,
+    "Q_error_rate": 0.0
+   },
+   "artifact": {
+    "counts": {
+     "all": {
+      "artifacts": 13,
+      "pq_agree": 13,
+      "P_wrong": 0,
+      "Q_wrong": 0
+     },
+     "type_T": {
+      "artifacts": 12,
+      "pq_agree": 12,
+      "P_wrong": 0,
+      "Q_wrong": 0
+     },
+     "found_by_adjudicator_flag": 0,
+     "found_only_by_adjudicator": 0,
+     "P_extra_artifacts": 0,
+     "Q_extra_artifacts": 1
+    },
+    "all_pq_raw_agreement": 1.0,
+    "all_P_error_rate": 0.0,
+    "all_Q_error_rate": 0.0,
+    "type_T_pq_raw_agreement": 1.0,
+    "type_T_P_error_rate": 0.0,
+    "type_T_Q_error_rate": 0.0
+   },
+   "region": {
+    "P_vs_Q": {
+     "n": 32,
+     "categories": [
+      "artifacts",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 6,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 1,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 12,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 13
+      }
+     },
+     "raw_agreement": 0.96875,
+     "kappa": 0.9512937595129376
+    },
+    "P_vs_adjudicated": {
+     "n": 32,
+     "categories": [
+      "artifacts",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 6,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 13,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 2,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 11
+      }
+     },
+     "raw_agreement": 0.9375,
+     "kappa": 0.9015384615384615
+    },
+    "Q_vs_adjudicated": {
+     "n": 32,
+     "categories": [
+      "artifacts",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 6,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 1,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 12,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+      },
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 2,
+       "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 11
+      }
+     },
+     "raw_agreement": 0.90625,
+     "kappa": 0.8543247344461306
+    }
+   }
+  },
+  "jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1": {
+   "entry": {
+    "counts": {
+     "positions": 1468,
+     "pq_agree": 1369,
+     "pq_both_missing": 0,
+     "pq_text_equal_line_differs": 0,
+     "P_missing": 0,
+     "P_mismatch": 0,
+     "P_extra": 0,
+     "P_text_equal_line_differs": 0,
+     "Q_missing": 99,
+     "Q_mismatch": 0,
+     "Q_extra": 0,
+     "Q_text_equal_line_differs": 0
+    },
+    "pq_raw_agreement": 0.9325613079019074,
+    "P_error_rate": 0.0,
+    "Q_error_rate": 0.06743869209809264
+   },
+   "artifact": {
+    "counts": {
+     "all": {
+      "artifacts": 7,
+      "pq_agree": 6,
+      "P_wrong": 0,
+      "Q_wrong": 1
+     },
+     "type_T": {
+      "artifacts": 7,
+      "pq_agree": 6,
+      "P_wrong": 0,
+      "Q_wrong": 1
+     },
+     "found_by_adjudicator_flag": 0,
+     "found_only_by_adjudicator": 0,
+     "P_extra_artifacts": 0,
+     "Q_extra_artifacts": 0
+    },
+    "all_pq_raw_agreement": 0.8571428571428571,
+    "all_P_error_rate": 0.0,
+    "all_Q_error_rate": 0.14285714285714285,
+    "type_T_pq_raw_agreement": 0.8571428571428571,
+    "type_T_P_error_rate": 0.0,
+    "type_T_Q_error_rate": 0.14285714285714285
+   },
+   "region": {
+    "P_vs_Q": {
+     "n": 12,
+     "categories": [
+      "artifacts",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 7,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 5
+      }
+     },
+     "raw_agreement": 1.0,
+     "kappa": 1.0
+    },
+    "P_vs_adjudicated": {
+     "n": 12,
+     "categories": [
+      "artifacts",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 7,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 5
+      }
+     },
+     "raw_agreement": 1.0,
+     "kappa": 1.0
+    },
+    "Q_vs_adjudicated": {
+     "n": 12,
+     "categories": [
+      "artifacts",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 7,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 5
+      }
+     },
+     "raw_agreement": 1.0,
+     "kappa": 1.0
+    }
+   }
+  },
+  "mberto79__XCALibre.jl__c1of1": {
+   "entry": {
+    "counts": {
+     "positions": 15,
+     "pq_agree": 12,
+     "pq_both_missing": 0,
+     "pq_text_equal_line_differs": 0,
+     "P_missing": 0,
+     "P_mismatch": 3,
+     "P_extra": 0,
+     "P_text_equal_line_differs": 0,
+     "Q_missing": 0,
+     "Q_mismatch": 0,
+     "Q_extra": 0,
+     "Q_text_equal_line_differs": 0
+    },
+    "pq_raw_agreement": 0.8,
+    "P_error_rate": 0.2,
+    "Q_error_rate": 0.0
+   },
+   "artifact": {
+    "counts": {
+     "all": {
+      "artifacts": 10,
+      "pq_agree": 2,
+      "P_wrong": 1,
+      "Q_wrong": 7
+     },
+     "type_T": {
+      "artifacts": 3,
+      "pq_agree": 2,
+      "P_wrong": 1,
+      "Q_wrong": 0
+     },
+     "found_by_adjudicator_flag": 0,
+     "found_only_by_adjudicator": 0,
+     "P_extra_artifacts": 0,
+     "Q_extra_artifacts": 0
+    },
+    "all_pq_raw_agreement": 0.2,
+    "all_P_error_rate": 0.1,
+    "all_Q_error_rate": 0.7,
+    "type_T_pq_raw_agreement": 0.6666666666666666,
+    "type_T_P_error_rate": 0.3333333333333333,
+    "type_T_Q_error_rate": 0.0
+   },
+   "region": {
+    "P_vs_Q": {
+     "n": 18,
+     "categories": [
+      "artifacts",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 2,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 16
+      }
+     },
+     "raw_agreement": 1.0,
+     "kappa": 1.0
+    },
+    "P_vs_adjudicated": {
+     "n": 18,
+     "categories": [
+      "artifacts",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 2,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 16
+      }
+     },
+     "raw_agreement": 1.0,
+     "kappa": 1.0
+    },
+    "Q_vs_adjudicated": {
+     "n": 18,
+     "categories": [
+      "artifacts",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 2,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 16
+      }
+     },
+     "raw_agreement": 1.0,
+     "kappa": 1.0
+    }
+   }
+  },
+  "mdolab__adflow__c1of1": {
+   "entry": {
+    "counts": {
+     "positions": 0,
+     "pq_agree": 0,
+     "pq_both_missing": 0,
+     "pq_text_equal_line_differs": 0,
+     "P_missing": 0,
+     "P_mismatch": 0,
+     "P_extra": 0,
+     "P_text_equal_line_differs": 0,
+     "Q_missing": 0,
+     "Q_mismatch": 0,
+     "Q_extra": 0,
+     "Q_text_equal_line_differs": 0
+    },
+    "pq_raw_agreement": null,
+    "P_error_rate": null,
+    "Q_error_rate": null
+   },
+   "artifact": {
+    "counts": {
+     "all": {
+      "artifacts": 6,
+      "pq_agree": 6,
+      "P_wrong": 0,
+      "Q_wrong": 0
+     },
+     "type_T": {
+      "artifacts": 0,
+      "pq_agree": 0,
+      "P_wrong": 0,
+      "Q_wrong": 0
+     },
+     "found_by_adjudicator_flag": 0,
+     "found_only_by_adjudicator": 0,
+     "P_extra_artifacts": 0,
+     "Q_extra_artifacts": 0
+    },
+    "all_pq_raw_agreement": 1.0,
+    "all_P_error_rate": 0.0,
+    "all_Q_error_rate": 0.0,
+    "type_T_pq_raw_agreement": null,
+    "type_T_P_error_rate": null,
+    "type_T_Q_error_rate": null
+   },
+   "region": {
+    "P_vs_Q": {
+     "n": 54,
+     "categories": [
+      "artifacts",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 2,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 52
+      }
+     },
+     "raw_agreement": 1.0,
+     "kappa": 1.0
+    },
+    "P_vs_adjudicated": {
+     "n": 54,
+     "categories": [
+      "artifacts",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 2,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 52
+      }
+     },
+     "raw_agreement": 1.0,
+     "kappa": 1.0
+    },
+    "Q_vs_adjudicated": {
+     "n": 54,
+     "categories": [
+      "artifacts",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 2,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 52
+      }
+     },
+     "raw_agreement": 1.0,
+     "kappa": 1.0
+    }
+   }
+  },
+  "trixi-framework__Trixi.jl__c14of14": {
+   "entry": {
+    "counts": {
+     "positions": 9,
+     "pq_agree": 9,
+     "pq_both_missing": 0,
+     "pq_text_equal_line_differs": 0,
+     "P_missing": 0,
+     "P_mismatch": 0,
+     "P_extra": 0,
+     "P_text_equal_line_differs": 0,
+     "Q_missing": 0,
+     "Q_mismatch": 0,
+     "Q_extra": 0,
+     "Q_text_equal_line_differs": 0
+    },
+    "pq_raw_agreement": 1.0,
+    "P_error_rate": 0.0,
+    "Q_error_rate": 0.0
+   },
+   "artifact": {
+    "counts": {
+     "all": {
+      "artifacts": 20,
+      "pq_agree": 19,
+      "P_wrong": 0,
+      "Q_wrong": 1
+     },
+     "type_T": {
+      "artifacts": 1,
+      "pq_agree": 1,
+      "P_wrong": 0,
+      "Q_wrong": 0
+     },
+     "found_by_adjudicator_flag": 0,
+     "found_only_by_adjudicator": 0,
+     "P_extra_artifacts": 0,
+     "Q_extra_artifacts": 0
+    },
+    "all_pq_raw_agreement": 0.95,
+    "all_P_error_rate": 0.0,
+    "all_Q_error_rate": 0.05,
+    "type_T_pq_raw_agreement": 1.0,
+    "type_T_P_error_rate": 0.0,
+    "type_T_Q_error_rate": 0.0
+   },
+   "region": {
+    "P_vs_Q": {
+     "n": 75,
+     "categories": [
+      "artifacts",
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+      "generated or computed: the coefficients are computed at run time and no literal holds them",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 13,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "generated or computed: the coefficients are computed at run time and no literal holds them": 1,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0
+      },
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 1,
+       "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0
+      },
+      "generated or computed: the coefficients are computed at run time and no literal holds them": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "generated or computed: the coefficients are computed at run time and no literal holds them": 10,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 1
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 49
+      }
+     },
+     "raw_agreement": 0.9733333333333334,
+     "kappa": 0.9477533960292583
+    },
+    "P_vs_adjudicated": {
+     "n": 75,
+     "categories": [
+      "artifacts",
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+      "generated or computed: the coefficients are computed at run time and no literal holds them",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 14,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0
+      },
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 1,
+       "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0
+      },
+      "generated or computed: the coefficients are computed at run time and no literal holds them": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "generated or computed: the coefficients are computed at run time and no literal holds them": 11,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 49
+      }
+     },
+     "raw_agreement": 1.0,
+     "kappa": 1.0
+    },
+    "Q_vs_adjudicated": {
+     "n": 75,
+     "categories": [
+      "artifacts",
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+      "generated or computed: the coefficients are computed at run time and no literal holds them",
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region"
+     ],
+     "table": {
+      "artifacts": {
+       "artifacts": 13,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0
+      },
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 1,
+       "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0
+      },
+      "generated or computed: the coefficients are computed at run time and no literal holds them": {
+       "artifacts": 1,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "generated or computed: the coefficients are computed at run time and no literal holds them": 10,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0
+      },
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+       "artifacts": 0,
+       "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+       "generated or computed: the coefficients are computed at run time and no literal holds them": 1,
+       "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 49
+      }
+     },
+     "raw_agreement": 0.9733333333333334,
+     "kappa": 0.9477533960292583
+    }
+   }
+  }
+ },
+ "readj_chunks": [
+  "GeoscienceAustralia__anuga_core__c2of2",
+  "conservation-laws__ryujin__c1of1",
+  "gimli-org__pyGIMLi__c1of1",
+  "jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1"
+ ],
+ "readj": {
+  "entry": {
+   "counts": {
+    "positions": 1657,
+    "R_missing": 107,
+    "R_mismatch": 1,
+    "R_extra": 0,
+    "R_text_equal_line_differs": 1
+   },
+   "R_error_rate": 0.06517803258901629
+  },
+  "artifact": {
+   "counts": {
+    "all": {
+     "artifacts": 31,
+     "R_wrong": 3
+    },
+    "type_T": {
+     "artifacts": 30,
+     "R_wrong": 3
+    },
+    "found_by_adjudicator_flag": 0,
+    "R_extra_artifacts": 0
+   },
+   "all_R_error_rate": 0.0967741935483871,
+   "type_T_R_error_rate": 0.1
+  },
+  "region": {
+   "R_vs_adjudicated": {
+    "n": 87,
+    "categories": [
+     "artifacts",
+     "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+     "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+     "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)"
+    ],
+    "table": {
+     "artifacts": {
+      "artifacts": 16,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 3,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+     },
+     "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": {
+      "artifacts": 3,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 1,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+     },
+     "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+      "artifacts": 0,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 63,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+     },
+     "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": {
+      "artifacts": 0,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 1
+     }
+    },
+    "raw_agreement": 0.9310344827586207,
+    "kappa": 0.8285714285714285
+   }
+  }
+ }
+}

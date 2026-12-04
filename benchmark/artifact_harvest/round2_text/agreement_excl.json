@@ -1,0 +1,2171 @@
+{
+ "deviation": "benchmark/ARTIFACT_PREREG.md s12, 2026-12-04 DEVIATION round-2 agreement",
+ "pinned_sha256": "db416946a3e08d3215368aa5f95188eb6f5fbe688fb42ed328fae58e86d50e90",
+ "input": "benchmark/artifact_harvest/round2_text/agree_input",
+ "excl_dir": "benchmark/artifact_harvest/round2_text/agree_excl",
+ "N": 1,
+ "excluded": [
+  {
+   "chunk": "jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1",
+   "artifact_id": "T0002.1",
+   "file": "src/rk_module.f90",
+   "lines": [
+    338,
+    348
+   ],
+   "repeated_positions": {
+    "beta[4][1]": 2,
+    "beta[4][2]": 2
+   },
+   "entries": 13,
+   "distinct_positions": 11,
+   "readj_chunk": true
+  }
+ ],
+ "removed": [
+  {
+   "chunk": "jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1",
+   "excluded": "T0002.1",
+   "record": "P",
+   "removed_id": "T0002.1"
+  },
+  {
+   "chunk": "jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1",
+   "excluded": "T0002.1",
+   "record": "Q",
+   "removed_id": "T0002.1"
+  },
+  {
+   "chunk": "jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1",
+   "excluded": "T0002.1",
+   "record": "L",
+   "removed_id": "T0002.1"
+  },
+  {
+   "chunk": "jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1",
+   "excluded": "T0002.1",
+   "record": "R",
+   "removed_id": "T0002.1"
+  }
+ ],
+ "round1": {
+  "readj_entry_missing": 19,
+  "readj_entry_mismatch": 0,
+  "readj_entry_positions": 64,
+  "readj_entry_error_rate_printed": "0.297",
+  "source": "benchmark/artifact_harvest/round1/agreement.json"
+ },
+ "per_chunk": {
+  "CliMA__ClimaTimeSteppers.jl__c1of1": {
+   "i": {
+    "entry_positions": 38,
+    "entry_pq_raw_agreement": {
+     "num": 38,
+     "den": 38,
+     "rate": 1.0
+    },
+    "entry_pq_both_missing": 0,
+    "entry_P_error": {
+     "num": 0,
+     "den": 38,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "entry_Q_error": {
+     "num": 0,
+     "den": 38,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "artifact_type_T_n": 3,
+    "artifact_type_T_pq_raw_agreement": {
+     "num": 3,
+     "den": 3,
+     "rate": 1.0
+    },
+    "artifact_type_T_P_error": {
+     "num": 0,
+     "den": 3,
+     "rate": 0.0
+    },
+    "artifact_type_T_Q_error": {
+     "num": 0,
+     "den": 3,
+     "rate": 0.0
+    },
+    "artifact_all_n": 15,
+    "artifact_all_pq_raw_agreement": {
+     "num": 14,
+     "den": 15,
+     "rate": 0.9333333333333333
+    },
+    "artifact_all_P_error": {
+     "num": 1,
+     "den": 15,
+     "rate": 0.06666666666666667
+    },
+    "artifact_all_Q_error": {
+     "num": 0,
+     "den": 15,
+     "rate": 0.0
+    }
+   },
+   "ii": {
+    "entry_positions": 38,
+    "entry_pq_raw_agreement": {
+     "num": 38,
+     "den": 38,
+     "rate": 1.0
+    },
+    "entry_pq_both_missing": 0,
+    "entry_P_error": {
+     "num": 0,
+     "den": 38,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "entry_Q_error": {
+     "num": 0,
+     "den": 38,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "artifact_type_T_n": 3,
+    "artifact_type_T_pq_raw_agreement": {
+     "num": 3,
+     "den": 3,
+     "rate": 1.0
+    },
+    "artifact_type_T_P_error": {
+     "num": 0,
+     "den": 3,
+     "rate": 0.0
+    },
+    "artifact_type_T_Q_error": {
+     "num": 0,
+     "den": 3,
+     "rate": 0.0
+    },
+    "artifact_all_n": 15,
+    "artifact_all_pq_raw_agreement": {
+     "num": 14,
+     "den": 15,
+     "rate": 0.9333333333333333
+    },
+    "artifact_all_P_error": {
+     "num": 1,
+     "den": 15,
+     "rate": 0.06666666666666667
+    },
+    "artifact_all_Q_error": {
+     "num": 0,
+     "den": 15,
+     "rate": 0.0
+    }
+   },
+   "added_positions": 0,
+   "added_artifacts": 0
+  },
+  "GeoscienceAustralia__anuga_core__c1of2": {
+   "i": {
+    "entry_positions": 13,
+    "entry_pq_raw_agreement": {
+     "num": 13,
+     "den": 13,
+     "rate": 1.0
+    },
+    "entry_pq_both_missing": 0,
+    "entry_P_error": {
+     "num": 0,
+     "den": 13,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "entry_Q_error": {
+     "num": 0,
+     "den": 13,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "artifact_type_T_n": 2,
+    "artifact_type_T_pq_raw_agreement": {
+     "num": 2,
+     "den": 2,
+     "rate": 1.0
+    },
+    "artifact_type_T_P_error": {
+     "num": 0,
+     "den": 2,
+     "rate": 0.0
+    },
+    "artifact_type_T_Q_error": {
+     "num": 0,
+     "den": 2,
+     "rate": 0.0
+    },
+    "artifact_all_n": 3,
+    "artifact_all_pq_raw_agreement": {
+     "num": 3,
+     "den": 3,
+     "rate": 1.0
+    },
+    "artifact_all_P_error": {
+     "num": 0,
+     "den": 3,
+     "rate": 0.0
+    },
+    "artifact_all_Q_error": {
+     "num": 0,
+     "den": 3,
+     "rate": 0.0
+    }
+   },
+   "ii": {
+    "entry_positions": 13,
+    "entry_pq_raw_agreement": {
+     "num": 13,
+     "den": 13,
+     "rate": 1.0
+    },
+    "entry_pq_both_missing": 0,
+    "entry_P_error": {
+     "num": 0,
+     "den": 13,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "entry_Q_error": {
+     "num": 0,
+     "den": 13,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "artifact_type_T_n": 2,
+    "artifact_type_T_pq_raw_agreement": {
+     "num": 2,
+     "den": 2,
+     "rate": 1.0
+    },
+    "artifact_type_T_P_error": {
+     "num": 0,
+     "den": 2,
+     "rate": 0.0
+    },
+    "artifact_type_T_Q_error": {
+     "num": 0,
+     "den": 2,
+     "rate": 0.0
+    },
+    "artifact_all_n": 3,
+    "artifact_all_pq_raw_agreement": {
+     "num": 3,
+     "den": 3,
+     "rate": 1.0
+    },
+    "artifact_all_P_error": {
+     "num": 0,
+     "den": 3,
+     "rate": 0.0
+    },
+    "artifact_all_Q_error": {
+     "num": 0,
+     "den": 3,
+     "rate": 0.0
+    }
+   },
+   "added_positions": 0,
+   "added_artifacts": 0
+  },
+  "GeoscienceAustralia__anuga_core__c2of2": {
+   "i": {
+    "entry_positions": 49,
+    "entry_pq_raw_agreement": {
+     "num": 49,
+     "den": 49,
+     "rate": 1.0
+    },
+    "entry_pq_both_missing": 0,
+    "entry_P_error": {
+     "num": 0,
+     "den": 49,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "entry_Q_error": {
+     "num": 0,
+     "den": 49,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "artifact_type_T_n": 8,
+    "artifact_type_T_pq_raw_agreement": {
+     "num": 8,
+     "den": 8,
+     "rate": 1.0
+    },
+    "artifact_type_T_P_error": {
+     "num": 0,
+     "den": 8,
+     "rate": 0.0
+    },
+    "artifact_type_T_Q_error": {
+     "num": 0,
+     "den": 8,
+     "rate": 0.0
+    },
+    "artifact_all_n": 8,
+    "artifact_all_pq_raw_agreement": {
+     "num": 8,
+     "den": 8,
+     "rate": 1.0
+    },
+    "artifact_all_P_error": {
+     "num": 0,
+     "den": 8,
+     "rate": 0.0
+    },
+    "artifact_all_Q_error": {
+     "num": 0,
+     "den": 8,
+     "rate": 0.0
+    }
+   },
+   "ii": {
+    "entry_positions": 49,
+    "entry_pq_raw_agreement": {
+     "num": 49,
+     "den": 49,
+     "rate": 1.0
+    },
+    "entry_pq_both_missing": 0,
+    "entry_P_error": {
+     "num": 0,
+     "den": 49,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "entry_Q_error": {
+     "num": 0,
+     "den": 49,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "artifact_type_T_n": 8,
+    "artifact_type_T_pq_raw_agreement": {
+     "num": 8,
+     "den": 8,
+     "rate": 1.0
+    },
+    "artifact_type_T_P_error": {
+     "num": 0,
+     "den": 8,
+     "rate": 0.0
+    },
+    "artifact_type_T_Q_error": {
+     "num": 0,
+     "den": 8,
+     "rate": 0.0
+    },
+    "artifact_all_n": 8,
+    "artifact_all_pq_raw_agreement": {
+     "num": 8,
+     "den": 8,
+     "rate": 1.0
+    },
+    "artifact_all_P_error": {
+     "num": 0,
+     "den": 8,
+     "rate": 0.0
+    },
+    "artifact_all_Q_error": {
+     "num": 0,
+     "den": 8,
+     "rate": 0.0
+    }
+   },
+   "i_readj": {
+    "entry_positions": 49,
+    "entry_R_error": {
+     "num": 8,
+     "den": 49,
+     "rate": 0.16326530612244897,
+     "missing": 8,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.16326530612244897
+    },
+    "artifact_type_T_n": 8,
+    "artifact_type_T_R_error": {
+     "num": 1,
+     "den": 8,
+     "rate": 0.125
+    },
+    "artifact_all_n": 8,
+    "artifact_all_R_error": {
+     "num": 1,
+     "den": 8,
+     "rate": 0.125
+    }
+   },
+   "ii_readj": {
+    "entry_positions": 49,
+    "entry_R_error": {
+     "num": 8,
+     "den": 49,
+     "rate": 0.16326530612244897,
+     "missing": 8,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.16326530612244897
+    },
+    "artifact_type_T_n": 8,
+    "artifact_type_T_R_error": {
+     "num": 1,
+     "den": 8,
+     "rate": 0.125
+    },
+    "artifact_all_n": 8,
+    "artifact_all_R_error": {
+     "num": 1,
+     "den": 8,
+     "rate": 0.125
+    }
+   },
+   "added_positions": 0,
+   "added_artifacts": 0
+  },
+  "SciML__RootedTrees.jl__c1of1": {
+   "i": {
+    "entry_positions": 142,
+    "entry_pq_raw_agreement": {
+     "num": 142,
+     "den": 142,
+     "rate": 1.0
+    },
+    "entry_pq_both_missing": 0,
+    "entry_P_error": {
+     "num": 0,
+     "den": 142,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "entry_Q_error": {
+     "num": 0,
+     "den": 142,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "artifact_type_T_n": 11,
+    "artifact_type_T_pq_raw_agreement": {
+     "num": 11,
+     "den": 11,
+     "rate": 1.0
+    },
+    "artifact_type_T_P_error": {
+     "num": 0,
+     "den": 11,
+     "rate": 0.0
+    },
+    "artifact_type_T_Q_error": {
+     "num": 0,
+     "den": 11,
+     "rate": 0.0
+    },
+    "artifact_all_n": 11,
+    "artifact_all_pq_raw_agreement": {
+     "num": 11,
+     "den": 11,
+     "rate": 1.0
+    },
+    "artifact_all_P_error": {
+     "num": 0,
+     "den": 11,
+     "rate": 0.0
+    },
+    "artifact_all_Q_error": {
+     "num": 0,
+     "den": 11,
+     "rate": 0.0
+    }
+   },
+   "ii": {
+    "entry_positions": 142,
+    "entry_pq_raw_agreement": {
+     "num": 142,
+     "den": 142,
+     "rate": 1.0
+    },
+    "entry_pq_both_missing": 0,
+    "entry_P_error": {
+     "num": 0,
+     "den": 142,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "entry_Q_error": {
+     "num": 0,
+     "den": 142,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "artifact_type_T_n": 11,
+    "artifact_type_T_pq_raw_agreement": {
+     "num": 11,
+     "den": 11,
+     "rate": 1.0
+    },
+    "artifact_type_T_P_error": {
+     "num": 0,
+     "den": 11,
+     "rate": 0.0
+    },
+    "artifact_type_T_Q_error": {
+     "num": 0,
+     "den": 11,
+     "rate": 0.0
+    },
+    "artifact_all_n": 11,
+    "artifact_all_pq_raw_agreement": {
+     "num": 11,
+     "den": 11,
+     "rate": 1.0
+    },
+    "artifact_all_P_error": {
+     "num": 0,
+     "den": 11,
+     "rate": 0.0
+    },
+    "artifact_all_Q_error": {
+     "num": 0,
+     "den": 11,
+     "rate": 0.0
+    }
+   },
+   "added_positions": 0,
+   "added_artifacts": 0
+  },
+  "code-saturne__code_saturne__c3of3": {
+   "i": {
+    "entry_positions": 26,
+    "entry_pq_raw_agreement": {
+     "num": 26,
+     "den": 26,
+     "rate": 1.0
+    },
+    "entry_pq_both_missing": 0,
+    "entry_P_error": {
+     "num": 0,
+     "den": 26,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "entry_Q_error": {
+     "num": 0,
+     "den": 26,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "artifact_type_T_n": 4,
+    "artifact_type_T_pq_raw_agreement": {
+     "num": 4,
+     "den": 4,
+     "rate": 1.0
+    },
+    "artifact_type_T_P_error": {
+     "num": 0,
+     "den": 4,
+     "rate": 0.0
+    },
+    "artifact_type_T_Q_error": {
+     "num": 0,
+     "den": 4,
+     "rate": 0.0
+    },
+    "artifact_all_n": 4,
+    "artifact_all_pq_raw_agreement": {
+     "num": 4,
+     "den": 4,
+     "rate": 1.0
+    },
+    "artifact_all_P_error": {
+     "num": 0,
+     "den": 4,
+     "rate": 0.0
+    },
+    "artifact_all_Q_error": {
+     "num": 0,
+     "den": 4,
+     "rate": 0.0
+    }
+   },
+   "ii": {
+    "entry_positions": 26,
+    "entry_pq_raw_agreement": {
+     "num": 26,
+     "den": 26,
+     "rate": 1.0
+    },
+    "entry_pq_both_missing": 0,
+    "entry_P_error": {
+     "num": 0,
+     "den": 26,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "entry_Q_error": {
+     "num": 0,
+     "den": 26,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "artifact_type_T_n": 4,
+    "artifact_type_T_pq_raw_agreement": {
+     "num": 4,
+     "den": 4,
+     "rate": 1.0
+    },
+    "artifact_type_T_P_error": {
+     "num": 0,
+     "den": 4,
+     "rate": 0.0
+    },
+    "artifact_type_T_Q_error": {
+     "num": 0,
+     "den": 4,
+     "rate": 0.0
+    },
+    "artifact_all_n": 4,
+    "artifact_all_pq_raw_agreement": {
+     "num": 4,
+     "den": 4,
+     "rate": 1.0
+    },
+    "artifact_all_P_error": {
+     "num": 0,
+     "den": 4,
+     "rate": 0.0
+    },
+    "artifact_all_Q_error": {
+     "num": 0,
+     "den": 4,
+     "rate": 0.0
+    }
+   },
+   "added_positions": 0,
+   "added_artifacts": 0
+  },
+  "conservation-laws__ryujin__c1of1": {
+   "i": {
+    "entry_positions": 119,
+    "entry_pq_raw_agreement": {
+     "num": 119,
+     "den": 119,
+     "rate": 1.0
+    },
+    "entry_pq_both_missing": 0,
+    "entry_P_error": {
+     "num": 0,
+     "den": 119,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "entry_Q_error": {
+     "num": 0,
+     "den": 119,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "artifact_type_T_n": 12,
+    "artifact_type_T_pq_raw_agreement": {
+     "num": 12,
+     "den": 12,
+     "rate": 1.0
+    },
+    "artifact_type_T_P_error": {
+     "num": 0,
+     "den": 12,
+     "rate": 0.0
+    },
+    "artifact_type_T_Q_error": {
+     "num": 0,
+     "den": 12,
+     "rate": 0.0
+    },
+    "artifact_all_n": 12,
+    "artifact_all_pq_raw_agreement": {
+     "num": 12,
+     "den": 12,
+     "rate": 1.0
+    },
+    "artifact_all_P_error": {
+     "num": 0,
+     "den": 12,
+     "rate": 0.0
+    },
+    "artifact_all_Q_error": {
+     "num": 0,
+     "den": 12,
+     "rate": 0.0
+    }
+   },
+   "ii": {
+    "entry_positions": 119,
+    "entry_pq_raw_agreement": {
+     "num": 119,
+     "den": 119,
+     "rate": 1.0
+    },
+    "entry_pq_both_missing": 0,
+    "entry_P_error": {
+     "num": 0,
+     "den": 119,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "entry_Q_error": {
+     "num": 0,
+     "den": 119,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "artifact_type_T_n": 12,
+    "artifact_type_T_pq_raw_agreement": {
+     "num": 12,
+     "den": 12,
+     "rate": 1.0
+    },
+    "artifact_type_T_P_error": {
+     "num": 0,
+     "den": 12,
+     "rate": 0.0
+    },
+    "artifact_type_T_Q_error": {
+     "num": 0,
+     "den": 12,
+     "rate": 0.0
+    },
+    "artifact_all_n": 12,
+    "artifact_all_pq_raw_agreement": {
+     "num": 12,
+     "den": 12,
+     "rate": 1.0
+    },
+    "artifact_all_P_error": {
+     "num": 0,
+     "den": 12,
+     "rate": 0.0
+    },
+    "artifact_all_Q_error": {
+     "num": 0,
+     "den": 12,
+     "rate": 0.0
+    }
+   },
+   "i_readj": {
+    "entry_positions": 119,
+    "entry_R_error": {
+     "num": 0,
+     "den": 119,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "artifact_type_T_n": 12,
+    "artifact_type_T_R_error": {
+     "num": 0,
+     "den": 12,
+     "rate": 0.0
+    },
+    "artifact_all_n": 12,
+    "artifact_all_R_error": {
+     "num": 0,
+     "den": 12,
+     "rate": 0.0
+    }
+   },
+   "ii_readj": {
+    "entry_positions": 119,
+    "entry_R_error": {
+     "num": 0,
+     "den": 119,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "artifact_type_T_n": 12,
+    "artifact_type_T_R_error": {
+     "num": 0,
+     "den": 12,
+     "rate": 0.0
+    },
+    "artifact_all_n": 12,
+    "artifact_all_R_error": {
+     "num": 0,
+     "den": 12,
+     "rate": 0.0
+    }
+   },
+   "added_positions": 0,
+   "added_artifacts": 0
+  },
+  "flexi-framework__flexi__c1of1": {
+   "i": {
+    "entry_positions": 0,
+    "entry_pq_raw_agreement": {
+     "num": 0,
+     "den": 0,
+     "rate": null
+    },
+    "entry_pq_both_missing": 0,
+    "entry_P_error": {
+     "num": 0,
+     "den": 0,
+     "rate": null,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": null
+    },
+    "entry_Q_error": {
+     "num": 0,
+     "den": 0,
+     "rate": null,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": null
+    },
+    "artifact_type_T_n": 0,
+    "artifact_type_T_pq_raw_agreement": {
+     "num": 0,
+     "den": 0,
+     "rate": null
+    },
+    "artifact_type_T_P_error": {
+     "num": 0,
+     "den": 0,
+     "rate": null
+    },
+    "artifact_type_T_Q_error": {
+     "num": 0,
+     "den": 0,
+     "rate": null
+    },
+    "artifact_all_n": 8,
+    "artifact_all_pq_raw_agreement": {
+     "num": 8,
+     "den": 8,
+     "rate": 1.0
+    },
+    "artifact_all_P_error": {
+     "num": 0,
+     "den": 8,
+     "rate": 0.0
+    },
+    "artifact_all_Q_error": {
+     "num": 0,
+     "den": 8,
+     "rate": 0.0
+    }
+   },
+   "ii": {
+    "entry_positions": 0,
+    "entry_pq_raw_agreement": {
+     "num": 0,
+     "den": 0,
+     "rate": null
+    },
+    "entry_pq_both_missing": 0,
+    "entry_P_error": {
+     "num": 0,
+     "den": 0,
+     "rate": null,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": null
+    },
+    "entry_Q_error": {
+     "num": 0,
+     "den": 0,
+     "rate": null,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": null
+    },
+    "artifact_type_T_n": 0,
+    "artifact_type_T_pq_raw_agreement": {
+     "num": 0,
+     "den": 0,
+     "rate": null
+    },
+    "artifact_type_T_P_error": {
+     "num": 0,
+     "den": 0,
+     "rate": null
+    },
+    "artifact_type_T_Q_error": {
+     "num": 0,
+     "den": 0,
+     "rate": null
+    },
+    "artifact_all_n": 8,
+    "artifact_all_pq_raw_agreement": {
+     "num": 8,
+     "den": 8,
+     "rate": 1.0
+    },
+    "artifact_all_P_error": {
+     "num": 0,
+     "den": 8,
+     "rate": 0.0
+    },
+    "artifact_all_Q_error": {
+     "num": 0,
+     "den": 8,
+     "rate": 0.0
+    }
+   },
+   "added_positions": 0,
+   "added_artifacts": 0
+  },
+  "gimli-org__pyGIMLi__c1of1": {
+   "i": {
+    "entry_positions": 21,
+    "entry_pq_raw_agreement": {
+     "num": 21,
+     "den": 21,
+     "rate": 1.0
+    },
+    "entry_pq_both_missing": 0,
+    "entry_P_error": {
+     "num": 0,
+     "den": 21,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "entry_Q_error": {
+     "num": 0,
+     "den": 21,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "artifact_type_T_n": 3,
+    "artifact_type_T_pq_raw_agreement": {
+     "num": 3,
+     "den": 3,
+     "rate": 1.0
+    },
+    "artifact_type_T_P_error": {
+     "num": 0,
+     "den": 3,
+     "rate": 0.0
+    },
+    "artifact_type_T_Q_error": {
+     "num": 0,
+     "den": 3,
+     "rate": 0.0
+    },
+    "artifact_all_n": 4,
+    "artifact_all_pq_raw_agreement": {
+     "num": 4,
+     "den": 4,
+     "rate": 1.0
+    },
+    "artifact_all_P_error": {
+     "num": 0,
+     "den": 4,
+     "rate": 0.0
+    },
+    "artifact_all_Q_error": {
+     "num": 0,
+     "den": 4,
+     "rate": 0.0
+    }
+   },
+   "ii": {
+    "entry_positions": 21,
+    "entry_pq_raw_agreement": {
+     "num": 21,
+     "den": 21,
+     "rate": 1.0
+    },
+    "entry_pq_both_missing": 0,
+    "entry_P_error": {
+     "num": 0,
+     "den": 21,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "entry_Q_error": {
+     "num": 0,
+     "den": 21,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "artifact_type_T_n": 3,
+    "artifact_type_T_pq_raw_agreement": {
+     "num": 3,
+     "den": 3,
+     "rate": 1.0
+    },
+    "artifact_type_T_P_error": {
+     "num": 0,
+     "den": 3,
+     "rate": 0.0
+    },
+    "artifact_type_T_Q_error": {
+     "num": 0,
+     "den": 3,
+     "rate": 0.0
+    },
+    "artifact_all_n": 4,
+    "artifact_all_pq_raw_agreement": {
+     "num": 4,
+     "den": 4,
+     "rate": 1.0
+    },
+    "artifact_all_P_error": {
+     "num": 0,
+     "den": 4,
+     "rate": 0.0
+    },
+    "artifact_all_Q_error": {
+     "num": 0,
+     "den": 4,
+     "rate": 0.0
+    }
+   },
+   "i_readj": {
+    "entry_positions": 21,
+    "entry_R_error": {
+     "num": 0,
+     "den": 21,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "artifact_type_T_n": 3,
+    "artifact_type_T_R_error": {
+     "num": 0,
+     "den": 3,
+     "rate": 0.0
+    },
+    "artifact_all_n": 4,
+    "artifact_all_R_error": {
+     "num": 0,
+     "den": 4,
+     "rate": 0.0
+    }
+   },
+   "ii_readj": {
+    "entry_positions": 21,
+    "entry_R_error": {
+     "num": 0,
+     "den": 21,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "artifact_type_T_n": 3,
+    "artifact_type_T_R_error": {
+     "num": 0,
+     "den": 3,
+     "rate": 0.0
+    },
+    "artifact_all_n": 4,
+    "artifact_all_R_error": {
+     "num": 0,
+     "den": 4,
+     "rate": 0.0
+    }
+   },
+   "added_positions": 0,
+   "added_artifacts": 0
+  },
+  "idaholab__moose__c1of1": {
+   "i": {
+    "entry_positions": 74,
+    "entry_pq_raw_agreement": {
+     "num": 74,
+     "den": 74,
+     "rate": 1.0
+    },
+    "entry_pq_both_missing": 0,
+    "entry_P_error": {
+     "num": 0,
+     "den": 74,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "entry_Q_error": {
+     "num": 0,
+     "den": 74,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "artifact_type_T_n": 12,
+    "artifact_type_T_pq_raw_agreement": {
+     "num": 12,
+     "den": 12,
+     "rate": 1.0
+    },
+    "artifact_type_T_P_error": {
+     "num": 0,
+     "den": 12,
+     "rate": 0.0
+    },
+    "artifact_type_T_Q_error": {
+     "num": 0,
+     "den": 12,
+     "rate": 0.0
+    },
+    "artifact_all_n": 13,
+    "artifact_all_pq_raw_agreement": {
+     "num": 13,
+     "den": 13,
+     "rate": 1.0
+    },
+    "artifact_all_P_error": {
+     "num": 0,
+     "den": 13,
+     "rate": 0.0
+    },
+    "artifact_all_Q_error": {
+     "num": 0,
+     "den": 13,
+     "rate": 0.0
+    }
+   },
+   "ii": {
+    "entry_positions": 74,
+    "entry_pq_raw_agreement": {
+     "num": 74,
+     "den": 74,
+     "rate": 1.0
+    },
+    "entry_pq_both_missing": 0,
+    "entry_P_error": {
+     "num": 0,
+     "den": 74,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "entry_Q_error": {
+     "num": 0,
+     "den": 74,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "artifact_type_T_n": 12,
+    "artifact_type_T_pq_raw_agreement": {
+     "num": 12,
+     "den": 12,
+     "rate": 1.0
+    },
+    "artifact_type_T_P_error": {
+     "num": 0,
+     "den": 12,
+     "rate": 0.0
+    },
+    "artifact_type_T_Q_error": {
+     "num": 0,
+     "den": 12,
+     "rate": 0.0
+    },
+    "artifact_all_n": 13,
+    "artifact_all_pq_raw_agreement": {
+     "num": 13,
+     "den": 13,
+     "rate": 1.0
+    },
+    "artifact_all_P_error": {
+     "num": 0,
+     "den": 13,
+     "rate": 0.0
+    },
+    "artifact_all_Q_error": {
+     "num": 0,
+     "den": 13,
+     "rate": 0.0
+    }
+   },
+   "added_positions": 0,
+   "added_artifacts": 0
+  },
+  "jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1": {
+   "i": {
+    "entry_positions": 1468,
+    "entry_pq_raw_agreement": {
+     "num": 1369,
+     "den": 1468,
+     "rate": 0.9325613079019074
+    },
+    "entry_pq_both_missing": 0,
+    "entry_P_error": {
+     "num": 0,
+     "den": 1468,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "entry_Q_error": {
+     "num": 99,
+     "den": 1468,
+     "rate": 0.06743869209809264,
+     "missing": 99,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.06743869209809264
+    },
+    "artifact_type_T_n": 7,
+    "artifact_type_T_pq_raw_agreement": {
+     "num": 6,
+     "den": 7,
+     "rate": 0.8571428571428571
+    },
+    "artifact_type_T_P_error": {
+     "num": 0,
+     "den": 7,
+     "rate": 0.0
+    },
+    "artifact_type_T_Q_error": {
+     "num": 1,
+     "den": 7,
+     "rate": 0.14285714285714285
+    },
+    "artifact_all_n": 7,
+    "artifact_all_pq_raw_agreement": {
+     "num": 6,
+     "den": 7,
+     "rate": 0.8571428571428571
+    },
+    "artifact_all_P_error": {
+     "num": 0,
+     "den": 7,
+     "rate": 0.0
+    },
+    "artifact_all_Q_error": {
+     "num": 1,
+     "den": 7,
+     "rate": 0.14285714285714285
+    }
+   },
+   "ii": {
+    "entry_positions": 1479,
+    "entry_pq_raw_agreement": {
+     "num": 1369,
+     "den": 1479,
+     "rate": 0.9256254225828262
+    },
+    "entry_pq_both_missing": 11,
+    "entry_P_error": {
+     "num": 11,
+     "den": 1479,
+     "rate": 0.0074374577417173765,
+     "missing": 11,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0074374577417173765
+    },
+    "entry_Q_error": {
+     "num": 110,
+     "den": 1479,
+     "rate": 0.07437457741717377,
+     "missing": 110,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.07437457741717377
+    },
+    "artifact_type_T_n": 8,
+    "artifact_type_T_pq_raw_agreement": {
+     "num": 6,
+     "den": 8,
+     "rate": 0.75
+    },
+    "artifact_type_T_P_error": {
+     "num": 1,
+     "den": 8,
+     "rate": 0.125
+    },
+    "artifact_type_T_Q_error": {
+     "num": 2,
+     "den": 8,
+     "rate": 0.25
+    },
+    "artifact_all_n": 8,
+    "artifact_all_pq_raw_agreement": {
+     "num": 6,
+     "den": 8,
+     "rate": 0.75
+    },
+    "artifact_all_P_error": {
+     "num": 1,
+     "den": 8,
+     "rate": 0.125
+    },
+    "artifact_all_Q_error": {
+     "num": 2,
+     "den": 8,
+     "rate": 0.25
+    }
+   },
+   "i_readj": {
+    "entry_positions": 1468,
+    "entry_R_error": {
+     "num": 100,
+     "den": 1468,
+     "rate": 0.0681198910081744,
+     "missing": 99,
+     "mismatch": 1,
+     "extra": 0,
+     "missing_rate": 0.06743869209809264
+    },
+    "artifact_type_T_n": 7,
+    "artifact_type_T_R_error": {
+     "num": 2,
+     "den": 7,
+     "rate": 0.2857142857142857
+    },
+    "artifact_all_n": 7,
+    "artifact_all_R_error": {
+     "num": 2,
+     "den": 7,
+     "rate": 0.2857142857142857
+    }
+   },
+   "ii_readj": {
+    "entry_positions": 1479,
+    "entry_R_error": {
+     "num": 111,
+     "den": 1479,
+     "rate": 0.07505070993914807,
+     "missing": 110,
+     "mismatch": 1,
+     "extra": 0,
+     "missing_rate": 0.07437457741717377
+    },
+    "artifact_type_T_n": 8,
+    "artifact_type_T_R_error": {
+     "num": 3,
+     "den": 8,
+     "rate": 0.375
+    },
+    "artifact_all_n": 8,
+    "artifact_all_R_error": {
+     "num": 3,
+     "den": 8,
+     "rate": 0.375
+    }
+   },
+   "added_positions": 11,
+   "added_artifacts": 1
+  },
+  "mberto79__XCALibre.jl__c1of1": {
+   "i": {
+    "entry_positions": 15,
+    "entry_pq_raw_agreement": {
+     "num": 12,
+     "den": 15,
+     "rate": 0.8
+    },
+    "entry_pq_both_missing": 0,
+    "entry_P_error": {
+     "num": 3,
+     "den": 15,
+     "rate": 0.2,
+     "missing": 0,
+     "mismatch": 3,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "entry_Q_error": {
+     "num": 0,
+     "den": 15,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "artifact_type_T_n": 3,
+    "artifact_type_T_pq_raw_agreement": {
+     "num": 2,
+     "den": 3,
+     "rate": 0.6666666666666666
+    },
+    "artifact_type_T_P_error": {
+     "num": 1,
+     "den": 3,
+     "rate": 0.3333333333333333
+    },
+    "artifact_type_T_Q_error": {
+     "num": 0,
+     "den": 3,
+     "rate": 0.0
+    },
+    "artifact_all_n": 10,
+    "artifact_all_pq_raw_agreement": {
+     "num": 2,
+     "den": 10,
+     "rate": 0.2
+    },
+    "artifact_all_P_error": {
+     "num": 1,
+     "den": 10,
+     "rate": 0.1
+    },
+    "artifact_all_Q_error": {
+     "num": 7,
+     "den": 10,
+     "rate": 0.7
+    }
+   },
+   "ii": {
+    "entry_positions": 15,
+    "entry_pq_raw_agreement": {
+     "num": 12,
+     "den": 15,
+     "rate": 0.8
+    },
+    "entry_pq_both_missing": 0,
+    "entry_P_error": {
+     "num": 3,
+     "den": 15,
+     "rate": 0.2,
+     "missing": 0,
+     "mismatch": 3,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "entry_Q_error": {
+     "num": 0,
+     "den": 15,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "artifact_type_T_n": 3,
+    "artifact_type_T_pq_raw_agreement": {
+     "num": 2,
+     "den": 3,
+     "rate": 0.6666666666666666
+    },
+    "artifact_type_T_P_error": {
+     "num": 1,
+     "den": 3,
+     "rate": 0.3333333333333333
+    },
+    "artifact_type_T_Q_error": {
+     "num": 0,
+     "den": 3,
+     "rate": 0.0
+    },
+    "artifact_all_n": 10,
+    "artifact_all_pq_raw_agreement": {
+     "num": 2,
+     "den": 10,
+     "rate": 0.2
+    },
+    "artifact_all_P_error": {
+     "num": 1,
+     "den": 10,
+     "rate": 0.1
+    },
+    "artifact_all_Q_error": {
+     "num": 7,
+     "den": 10,
+     "rate": 0.7
+    }
+   },
+   "added_positions": 0,
+   "added_artifacts": 0
+  },
+  "mdolab__adflow__c1of1": {
+   "i": {
+    "entry_positions": 0,
+    "entry_pq_raw_agreement": {
+     "num": 0,
+     "den": 0,
+     "rate": null
+    },
+    "entry_pq_both_missing": 0,
+    "entry_P_error": {
+     "num": 0,
+     "den": 0,
+     "rate": null,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": null
+    },
+    "entry_Q_error": {
+     "num": 0,
+     "den": 0,
+     "rate": null,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": null
+    },
+    "artifact_type_T_n": 0,
+    "artifact_type_T_pq_raw_agreement": {
+     "num": 0,
+     "den": 0,
+     "rate": null
+    },
+    "artifact_type_T_P_error": {
+     "num": 0,
+     "den": 0,
+     "rate": null
+    },
+    "artifact_type_T_Q_error": {
+     "num": 0,
+     "den": 0,
+     "rate": null
+    },
+    "artifact_all_n": 6,
+    "artifact_all_pq_raw_agreement": {
+     "num": 6,
+     "den": 6,
+     "rate": 1.0
+    },
+    "artifact_all_P_error": {
+     "num": 0,
+     "den": 6,
+     "rate": 0.0
+    },
+    "artifact_all_Q_error": {
+     "num": 0,
+     "den": 6,
+     "rate": 0.0
+    }
+   },
+   "ii": {
+    "entry_positions": 0,
+    "entry_pq_raw_agreement": {
+     "num": 0,
+     "den": 0,
+     "rate": null
+    },
+    "entry_pq_both_missing": 0,
+    "entry_P_error": {
+     "num": 0,
+     "den": 0,
+     "rate": null,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": null
+    },
+    "entry_Q_error": {
+     "num": 0,
+     "den": 0,
+     "rate": null,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": null
+    },
+    "artifact_type_T_n": 0,
+    "artifact_type_T_pq_raw_agreement": {
+     "num": 0,
+     "den": 0,
+     "rate": null
+    },
+    "artifact_type_T_P_error": {
+     "num": 0,
+     "den": 0,
+     "rate": null
+    },
+    "artifact_type_T_Q_error": {
+     "num": 0,
+     "den": 0,
+     "rate": null
+    },
+    "artifact_all_n": 6,
+    "artifact_all_pq_raw_agreement": {
+     "num": 6,
+     "den": 6,
+     "rate": 1.0
+    },
+    "artifact_all_P_error": {
+     "num": 0,
+     "den": 6,
+     "rate": 0.0
+    },
+    "artifact_all_Q_error": {
+     "num": 0,
+     "den": 6,
+     "rate": 0.0
+    }
+   },
+   "added_positions": 0,
+   "added_artifacts": 0
+  },
+  "trixi-framework__Trixi.jl__c14of14": {
+   "i": {
+    "entry_positions": 9,
+    "entry_pq_raw_agreement": {
+     "num": 9,
+     "den": 9,
+     "rate": 1.0
+    },
+    "entry_pq_both_missing": 0,
+    "entry_P_error": {
+     "num": 0,
+     "den": 9,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "entry_Q_error": {
+     "num": 0,
+     "den": 9,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "artifact_type_T_n": 1,
+    "artifact_type_T_pq_raw_agreement": {
+     "num": 1,
+     "den": 1,
+     "rate": 1.0
+    },
+    "artifact_type_T_P_error": {
+     "num": 0,
+     "den": 1,
+     "rate": 0.0
+    },
+    "artifact_type_T_Q_error": {
+     "num": 0,
+     "den": 1,
+     "rate": 0.0
+    },
+    "artifact_all_n": 20,
+    "artifact_all_pq_raw_agreement": {
+     "num": 19,
+     "den": 20,
+     "rate": 0.95
+    },
+    "artifact_all_P_error": {
+     "num": 0,
+     "den": 20,
+     "rate": 0.0
+    },
+    "artifact_all_Q_error": {
+     "num": 1,
+     "den": 20,
+     "rate": 0.05
+    }
+   },
+   "ii": {
+    "entry_positions": 9,
+    "entry_pq_raw_agreement": {
+     "num": 9,
+     "den": 9,
+     "rate": 1.0
+    },
+    "entry_pq_both_missing": 0,
+    "entry_P_error": {
+     "num": 0,
+     "den": 9,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "entry_Q_error": {
+     "num": 0,
+     "den": 9,
+     "rate": 0.0,
+     "missing": 0,
+     "mismatch": 0,
+     "extra": 0,
+     "missing_rate": 0.0
+    },
+    "artifact_type_T_n": 1,
+    "artifact_type_T_pq_raw_agreement": {
+     "num": 1,
+     "den": 1,
+     "rate": 1.0
+    },
+    "artifact_type_T_P_error": {
+     "num": 0,
+     "den": 1,
+     "rate": 0.0
+    },
+    "artifact_type_T_Q_error": {
+     "num": 0,
+     "den": 1,
+     "rate": 0.0
+    },
+    "artifact_all_n": 20,
+    "artifact_all_pq_raw_agreement": {
+     "num": 19,
+     "den": 20,
+     "rate": 0.95
+    },
+    "artifact_all_P_error": {
+     "num": 0,
+     "den": 20,
+     "rate": 0.0
+    },
+    "artifact_all_Q_error": {
+     "num": 1,
+     "den": 20,
+     "rate": 0.05
+    }
+   },
+   "added_positions": 0,
+   "added_artifacts": 0
+  }
+ },
+ "total": {
+  "i": {
+   "entry_positions": 1974,
+   "entry_pq_raw_agreement": {
+    "num": 1872,
+    "den": 1974,
+    "rate": 0.9483282674772037
+   },
+   "entry_pq_both_missing": 0,
+   "entry_P_error": {
+    "num": 3,
+    "den": 1974,
+    "rate": 0.001519756838905775,
+    "missing": 0,
+    "mismatch": 3,
+    "extra": 0,
+    "missing_rate": 0.0
+   },
+   "entry_Q_error": {
+    "num": 99,
+    "den": 1974,
+    "rate": 0.05015197568389058,
+    "missing": 99,
+    "mismatch": 0,
+    "extra": 0,
+    "missing_rate": 0.05015197568389058
+   },
+   "artifact_type_T_n": 66,
+   "artifact_type_T_pq_raw_agreement": {
+    "num": 64,
+    "den": 66,
+    "rate": 0.9696969696969697
+   },
+   "artifact_type_T_P_error": {
+    "num": 1,
+    "den": 66,
+    "rate": 0.015151515151515152
+   },
+   "artifact_type_T_Q_error": {
+    "num": 1,
+    "den": 66,
+    "rate": 0.015151515151515152
+   },
+   "artifact_all_n": 121,
+   "artifact_all_pq_raw_agreement": {
+    "num": 110,
+    "den": 121,
+    "rate": 0.9090909090909091
+   },
+   "artifact_all_P_error": {
+    "num": 2,
+    "den": 121,
+    "rate": 0.01652892561983471
+   },
+   "artifact_all_Q_error": {
+    "num": 9,
+    "den": 121,
+    "rate": 0.0743801652892562
+   }
+  },
+  "ii": {
+   "entry_positions": 1985,
+   "entry_pq_raw_agreement": {
+    "num": 1872,
+    "den": 1985,
+    "rate": 0.9430730478589421
+   },
+   "entry_pq_both_missing": 11,
+   "entry_P_error": {
+    "num": 14,
+    "den": 1985,
+    "rate": 0.007052896725440806,
+    "missing": 11,
+    "mismatch": 3,
+    "extra": 0,
+    "missing_rate": 0.0055415617128463475
+   },
+   "entry_Q_error": {
+    "num": 110,
+    "den": 1985,
+    "rate": 0.055415617128463476,
+    "missing": 110,
+    "mismatch": 0,
+    "extra": 0,
+    "missing_rate": 0.055415617128463476
+   },
+   "artifact_type_T_n": 67,
+   "artifact_type_T_pq_raw_agreement": {
+    "num": 64,
+    "den": 67,
+    "rate": 0.9552238805970149
+   },
+   "artifact_type_T_P_error": {
+    "num": 2,
+    "den": 67,
+    "rate": 0.029850746268656716
+   },
+   "artifact_type_T_Q_error": {
+    "num": 2,
+    "den": 67,
+    "rate": 0.029850746268656716
+   },
+   "artifact_all_n": 122,
+   "artifact_all_pq_raw_agreement": {
+    "num": 110,
+    "den": 122,
+    "rate": 0.9016393442622951
+   },
+   "artifact_all_P_error": {
+    "num": 3,
+    "den": 122,
+    "rate": 0.02459016393442623
+   },
+   "artifact_all_Q_error": {
+    "num": 10,
+    "den": 122,
+    "rate": 0.08196721311475409
+   }
+  },
+  "i_readj": {
+   "entry_positions": 1657,
+   "entry_R_error": {
+    "num": 108,
+    "den": 1657,
+    "rate": 0.06517803258901629,
+    "missing": 107,
+    "mismatch": 1,
+    "extra": 0,
+    "missing_rate": 0.06457453228726615
+   },
+   "artifact_type_T_n": 30,
+   "artifact_type_T_R_error": {
+    "num": 3,
+    "den": 30,
+    "rate": 0.1
+   },
+   "artifact_all_n": 31,
+   "artifact_all_R_error": {
+    "num": 3,
+    "den": 31,
+    "rate": 0.0967741935483871
+   }
+  },
+  "ii_readj": {
+   "entry_positions": 1668,
+   "entry_R_error": {
+    "num": 119,
+    "den": 1668,
+    "rate": 0.07134292565947242,
+    "missing": 118,
+    "mismatch": 1,
+    "extra": 0,
+    "missing_rate": 0.07074340527577938
+   },
+   "artifact_type_T_n": 31,
+   "artifact_type_T_R_error": {
+    "num": 4,
+    "den": 31,
+    "rate": 0.12903225806451613
+   },
+   "artifact_all_n": 32,
+   "artifact_all_R_error": {
+    "num": 4,
+    "den": 32,
+    "rate": 0.125
+   }
+  },
+  "readj_chunks": [
+   "GeoscienceAustralia__anuga_core__c2of2",
+   "conservation-laws__ryujin__c1of1",
+   "gimli-org__pyGIMLi__c1of1",
+   "jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1"
+  ],
+  "added_readj_positions": 11,
+  "added_readj_artifacts": 1,
+  "added_positions": 11,
+  "added_artifacts": 1,
+  "region": {
+   "P_vs_Q": {
+    "n": 479,
+    "categories": [
+     "artifacts",
+     "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+     "generated or computed: the coefficients are computed at run time and no literal holds them",
+     "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+     "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)"
+    ],
+    "table": {
+     "artifacts": {
+      "artifacts": 63,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+      "generated or computed: the coefficients are computed at run time and no literal holds them": 1,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+     },
+     "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": {
+      "artifacts": 1,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 4,
+      "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+     },
+     "generated or computed: the coefficients are computed at run time and no literal holds them": {
+      "artifacts": 0,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+      "generated or computed: the coefficients are computed at run time and no literal holds them": 10,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 1,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+     },
+     "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+      "artifacts": 1,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+      "generated or computed: the coefficients are computed at run time and no literal holds them": 1,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 357,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 10
+     },
+     "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": {
+      "artifacts": 0,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+      "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 2,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 28
+     }
+    },
+    "raw_agreement": 0.964509394572025,
+    "kappa": 0.9106627609737901
+   },
+   "P_vs_adjudicated": {
+    "n": 479,
+    "categories": [
+     "artifacts",
+     "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+     "generated or computed: the coefficients are computed at run time and no literal holds them",
+     "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+     "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)"
+    ],
+    "table": {
+     "artifacts": {
+      "artifacts": 64,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+      "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+     },
+     "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": {
+      "artifacts": 1,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 3,
+      "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 1,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+     },
+     "generated or computed: the coefficients are computed at run time and no literal holds them": {
+      "artifacts": 0,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+      "generated or computed: the coefficients are computed at run time and no literal holds them": 11,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+     },
+     "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+      "artifacts": 0,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+      "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 369,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+     },
+     "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": {
+      "artifacts": 0,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+      "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 5,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 25
+     }
+    },
+    "raw_agreement": 0.9853862212943633,
+    "kappa": 0.9610206928621251
+   },
+   "Q_vs_adjudicated": {
+    "n": 479,
+    "categories": [
+     "artifacts",
+     "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+     "generated or computed: the coefficients are computed at run time and no literal holds them",
+     "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+     "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)"
+    ],
+    "table": {
+     "artifacts": {
+      "artifacts": 63,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+      "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 2,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+     },
+     "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": {
+      "artifacts": 1,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 3,
+      "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 0,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+     },
+     "generated or computed: the coefficients are computed at run time and no literal holds them": {
+      "artifacts": 1,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+      "generated or computed: the coefficients are computed at run time and no literal holds them": 10,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 1,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+     },
+     "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": {
+      "artifacts": 0,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+      "generated or computed: the coefficients are computed at run time and no literal holds them": 1,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 359,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 0
+     },
+     "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": {
+      "artifacts": 0,
+      "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 0,
+      "generated or computed: the coefficients are computed at run time and no literal holds them": 0,
+      "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 13,
+      "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 25
+     }
+    },
+    "raw_agreement": 0.9603340292275574,
+    "kappa": 0.8978815556203855
+   }
+  }
+ },
+ "pinned_pooled_rates": {
+  "entry_pq_raw_agreement": 0.9483282674772037,
+  "entry_P_error_rate": 0.001519756838905775,
+  "entry_Q_error_rate": 0.05015197568389058,
+  "readj_entry_R_error_rate": 0.06517803258901629
+ }
+}

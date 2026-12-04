@@ -167,3 +167,33 @@ this run produced no agreement figure.
   c. There were none.
 - 40 passover_notes items in the adjudicated records were counted and not typed.
 - Extraction agreement is missing for the reason given in section 6.
+
+## Agreement (deviation 2026-12-04)
+
+Rule: ARTIFACT_PREREG.md s12, "2026-12-04 DEVIATION round-2 agreement", committed before any round-2 agreement
+number was computed. One run of `uv run python benchmark/artifact_harvest/agreement_round2_excl.py`, exit 0. The
+pinned extraction_agreement.py (sha256 db416946...0e90, checked) ran unchanged through its own entry point on
+`agree_excl/` and did not refuse. Outputs: `agreement_excl.md` / `.json` (both figures, per chunk),
+`agreement_excl_pinned.md` / `.json` (the pinned script's own output for figure (i)), `agree_excl/` (the copy).
+
+EXCLUDED, N = 1 (found by counting positions over all 13 adjudicated records): Fortran-Astrodynamics-Toolkit
+c1of1 T0002.1, src/rk_module.f90:338-348, beta[4][1] and beta[4][2] twice each, 13 entries at 11 distinct
+positions. Removed with it: P, Q, L and readj T0002.1 (mechanical_matching, equal to the adjudicator's matching row).
+
+| figure | entry positions | P vs Q raw agreement | P error (missing/mismatch) | Q error (missing/mismatch) | readj error (missing/mismatch), readj chunks |
+|---|---|---|---|---|---|
+| (i) UPPER | 1974 | 1872/1974 = 0.948 | 3/1974 = 0.002 (0/3) | 99/1974 = 0.050 (99/0) | 108/1657 = 0.065 (107/1) |
+| (ii) CONSERVATIVE | 1985 | 1872/1985 = 0.943 | 14/1985 = 0.007 (11/3) | 110/1985 = 0.055 (110/0) | 119/1668 = 0.071 (118/1) |
+| round 1 | 1984 | 0.944 | 0.038 | 0.028 | 19/64 = 0.297 (19/0) |
+
+Extra entries (not in the rates): 0 for P, Q and readj in both figures. Artifact level, type T: P vs Q 64/66 =
+0.970 (i), 64/67 = 0.955 (ii); readj wrong 3/30 = 0.100 (i), 4/31 = 0.129 (ii). Region figures are those of (i)
+(479 regions, P vs Q kappa 0.911).
+
+Bias: figure (i) is biased upward, because the excluded artifact is the hard case (a repeated step-code term).
+Figure (ii) counts its 11 positions as missing for P, Q and readj and the artifact as wrong. Round 1 had no repeated
+positions, so its readj 0.297 compares only with figure (i)'s population definition. Two further differences limit
+that comparison: the readj chunks differ (round 1: ClimaTimeSteppers, code_saturne, Trixi.jl c12, fipy, 64 entries;
+round 2: anuga c2, ryujin, pyGIMLi, Fortran-Astrodynamics-Toolkit, 1657 entries in (i)), and 1468 of round 2's 1974
+entry positions in (i) come from the one Fortran-Astrodynamics-Toolkit chunk (1369 of 1468 P vs Q agreeing there; all
+99 Q missing and 99 of the 107 readj missing are there).

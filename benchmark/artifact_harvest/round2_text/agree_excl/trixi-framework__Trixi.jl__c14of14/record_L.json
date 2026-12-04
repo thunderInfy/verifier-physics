@@ -1,0 +1,733 @@
+{
+ "repository": "trixi-framework/Trixi.jl",
+ "commit": "bf8b8f74d37311527e0cd5a83a212543689bb077",
+ "regions": [
+  {
+   "id": "T0978",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0979",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0980",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0981",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0982",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0983",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0984",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0985",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0986",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0987",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0988",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0989",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0990",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0991",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Stability polynomial constants k1, k2 (lines 56-57) in ConvexECOS extension; not RK coefficient tables.",
+   "artifacts": []
+  },
+  {
+   "id": "T0992",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Docstring/optimization code; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0993",
+   "outcome": "passover",
+   "reason": "generated or computed: the coefficients are computed at run time and no literal holds them",
+   "note": "Nonlinear-solve objective for PERK3 A-matrix; coefficients computed at run time.",
+   "artifacts": []
+  },
+  {
+   "id": "T0994",
+   "outcome": "passover",
+   "reason": "generated or computed: the coefficients are computed at run time and no literal holds them",
+   "note": "solve_a_butcher_coeffs_unknown! computes A entries at run time via NLsolve.",
+   "artifacts": []
+  },
+  {
+   "id": "T0995",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Docstring mention of Runge-Kutta stage in limiter callback.",
+   "artifacts": []
+  },
+  {
+   "id": "T0996",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Docstring mention of SSPRK in bounds-check callback.",
+   "artifacts": []
+  },
+  {
+   "id": "T0997",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comment on coupled Euler-gravity stage; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0998",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Generic timestep_gravity_2N! loop taking a, b, c as arguments; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0999",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0999.1",
+     "form": "low_storage",
+     "type_T": false,
+     "name_in_code": "timestep_gravity_carpenter_kennedy_erk54_2N!",
+     "file": "src/semidiscretization/semidiscretization_euler_gravity.jl",
+     "lines": [
+      397,
+      411
+     ],
+     "remarks": "2N low-storage coefficients as local SVectors inside the function: a (397-401), b (402-406), c (407-411), 5 entries each, Float64 fraction expressions."
+    }
+   ]
+  },
+  {
+   "id": "T1000",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T1000.1",
+     "form": "low_storage",
+     "type_T": false,
+     "name_in_code": "timestep_gravity_erk51_3Sstar!",
+     "file": "src/semidiscretization/semidiscretization_euler_gravity.jl",
+     "lines": [
+      476,
+      492
+     ],
+     "remarks": "3S* low-storage coefficients as local SVectors inside the function: gamma1 (476-478), gamma2 (479-481), gamma3 (482-484), beta (485-487), delta (488-490), c (491-492), 5 entries each."
+    }
+   ]
+  },
+  {
+   "id": "T1001",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Docstring mentioning Runge-Kutta stage; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T1002",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T1002.1",
+     "form": "low_storage",
+     "type_T": false,
+     "name_in_code": "CarpenterKennedy2N54",
+     "file": "src/time_integration/methods_2N.jl",
+     "lines": [
+      30,
+      44
+     ],
+     "remarks": "2N low-storage scheme; struct constructor assigns three SVectors a, b, c (5 entries each, 1-based) as Float64 fraction expressions; a at lines 30-34, b at 35-39, c at 40-44."
+    }
+   ]
+  },
+  {
+   "id": "T1003",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "CarpenterKennedy2N54 (lines 30-44) also overlaps this region; already recorded as T1002.1.",
+   "artifacts": [
+    {
+     "artifact_id": "T1003.1",
+     "form": "low_storage",
+     "type_T": false,
+     "name_in_code": "CarpenterKennedy2N43",
+     "file": "src/time_integration/methods_2N.jl",
+     "lines": [
+      69,
+      71
+     ],
+     "remarks": "2N low-storage scheme; struct constructor assigns SVectors a (line 69), b (line 70), c (line 71), 4 entries each, integer fraction expressions."
+    }
+   ]
+  },
+  {
+   "id": "T1004",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "step! loop of SimpleIntegrator2N uses alg.a/alg.b/alg.c; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T1005",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T1005.1",
+     "form": "low_storage",
+     "type_T": false,
+     "name_in_code": "HypDiffN3Erk3Sstar52",
+     "file": "src/time_integration/methods_3Sstar.jl",
+     "lines": [
+      26,
+      43
+     ],
+     "remarks": "3S* low-storage scheme; struct constructor assigns SVectors gamma1 (26-28), gamma2 (29-31), gamma3 (32-34), beta (35-37), delta (38-40), c (41-43), 5 entries each, scientific-notation literals."
+    }
+   ]
+  },
+  {
+   "id": "T1006",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "step! loop of SimpleIntegrator3Sstar; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T1007",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T1007.1",
+     "form": "shu_osher",
+     "type_T": true,
+     "name_in_code": "SimpleSSPRK33",
+     "file": "src/time_integration/methods_SSP.jl",
+     "lines": [
+      36,
+      39
+     ],
+     "remarks": "Compact convex-combination (Shu-Osher type) layout: SVectors numerator_a (line 36), numerator_b (line 37), denominator (line 38), c (line 39), 3 entries each; per inline comments a = numerator_a / denominator and b = numerator_b / denominator, stage-wise. A Butcher tableau of the same method is also written as a comment block at lines 41-47 (comment only, not code data)."
+    }
+   ]
+  },
+  {
+   "id": "T1008",
+   "outcome": "passover",
+   "reason": "generated or computed: the coefficients are computed at run time and no literal holds them",
+   "note": "PERK2 c and A coefficients computed at run time from parameters/monomial coefficients (loops, bisect_stability_polynomial).",
+   "artifacts": []
+  },
+  {
+   "id": "T1009",
+   "outcome": "passover",
+   "reason": "generated or computed: the coefficients are computed at run time and no literal holds them",
+   "note": "PERK2 Butcher tableau built at run time; A read from file or computed.",
+   "artifacts": []
+  },
+  {
+   "id": "T1010",
+   "outcome": "passover",
+   "reason": "generated or computed: the coefficients are computed at run time and no literal holds them",
+   "note": "PERK2 docstring and constructors; coefficients computed or read from file; b1 = 1 - bS from parameter.",
+   "artifacts": []
+  },
+  {
+   "id": "T1011",
+   "outcome": "passover",
+   "reason": "generated or computed: the coefficients are computed at run time and no literal holds them",
+   "note": "PERK2 integrator step! using alg.b1/alg.bS computed from parameter; no literal tableau.",
+   "artifacts": []
+  },
+  {
+   "id": "T1012",
+   "outcome": "passover",
+   "reason": "generated or computed: the coefficients are computed at run time and no literal holds them",
+   "note": "PERK3 c computed by loop from cS2; A computed by nonlinear solve or read from file (single literal special-case a_unknown = [0.25] at line 49 is not a full table).",
+   "artifacts": []
+  },
+  {
+   "id": "T1013",
+   "outcome": "passover",
+   "reason": "generated or computed: the coefficients are computed at run time and no literal holds them",
+   "note": "PERK3 tableau read from file or computed at run time; docstring/constructors only.",
+   "artifacts": []
+  },
+  {
+   "id": "T1014",
+   "outcome": "passover",
+   "reason": "generated or computed: the coefficients are computed at run time and no literal holds them",
+   "note": "PERK3 step! with hard-coded final weighted update (lines 276-278) but A matrix is computed at run time; no literal tableau.",
+   "artifacts": []
+  },
+  {
+   "id": "T1015",
+   "outcome": "passover",
+   "reason": "generated or computed: the coefficients are computed at run time and no literal holds them",
+   "note": "PERK4 c and a_matrix_constant (lines 9-23) depend on run-time parameter cS3; remaining A computed from monomial coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T1016",
+   "outcome": "passover",
+   "reason": "generated or computed: the coefficients are computed at run time and no literal holds them",
+   "note": "PERK4 Butcher tableau read from file or computed at run time.",
+   "artifacts": []
+  },
+  {
+   "id": "T1017",
+   "outcome": "passover",
+   "reason": "generated or computed: the coefficients are computed at run time and no literal holds them",
+   "note": "PERK4 docstring/constructors; coefficients computed or read from file.",
+   "artifacts": []
+  },
+  {
+   "id": "T1018",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "PERK4 step! uses alg fields; no coefficient table.",
+   "artifacts": []
+  },
+  {
+   "id": "T1019",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "PERK abstract types and options; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T1020",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "modify_dt_for_tstops! and includes; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T1021",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Entropy relaxation code; hit is a name/comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T1022",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Entropy relaxation code; hit is a name/comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T1023",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T1023.1",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "Ralston3",
+     "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+     "lines": [
+      76,
+      77
+     ],
+     "remarks": "Sub-diagonal Butcher layout: only b (SVector, line 76) and c (SVector, line 77) are stored; A is not stored, per the docstring of SubDiagonalAlgorithm (lines 13-26) its only nonzero entries are a_{i,i-1} = c_i. Docstring lines 63-64 repeat b and c in text."
+    },
+    {
+     "artifact_id": "T1023.2",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "RK44",
+     "file": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+     "lines": [
+      109,
+      110
+     ],
+     "remarks": "Sub-diagonal Butcher layout: only b (SVector, line 109) and c (SVector, line 110) stored; A implied as a_{i,i-1} = c_i per SubDiagonalAlgorithm docstring (lines 13-26). Docstring lines 101-102 repeat b and c in text."
+    }
+   ]
+  },
+  {
+   "id": "T1024",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T1024.1",
+     "form": "low_storage",
+     "type_T": false,
+     "name_in_code": "CKL43",
+     "file": "src/time_integration/relaxation_methods/methods_vanderHouwen.jl",
+     "lines": [
+      79,
+      91
+     ],
+     "remarks": "van der Houwen (2R) low-storage layout: SVector a (79-82, entry 1 zero) holds the sub-diagonal a_{i,i-1}, SVector b (84-87) the weights; c (88-91) is written as expressions of a and b entries. Full Butcher structure described in the vanderHouwenAlgorithm docstring (lines 13-26)."
+    },
+    {
+     "artifact_id": "T1024.2",
+     "form": "low_storage",
+     "type_T": false,
+     "name_in_code": "CKL54",
+     "file": "src/time_integration/relaxation_methods/methods_vanderHouwen.jl",
+     "lines": [
+      129,
+      144
+     ],
+     "remarks": "van der Houwen (2R) low-storage layout: SVector a (129-133), SVector b (135-139), c (140-144) as expressions of a and b entries; 5 entries each, 1-based."
+    }
+   ]
+  },
+  {
+   "id": "T1025",
+   "outcome": "passover",
+   "reason": "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+   "note": "Only coefficient data in region is CKL54, duplicate of artifact T1024.2.",
+   "artifacts": []
+  },
+  {
+   "id": "T1026",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "include statements only.",
+   "artifacts": []
+  },
+  {
+   "id": "T1027",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T1028",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T1029",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T1030",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T1031",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T1032",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T1033",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T1034",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T1035",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T1036",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T1037",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T1038",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T1039",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T1040",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T1041",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T1042",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T1043",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T1044",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T1045",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T1046",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T1047",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T1048",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T1048.1",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "name_in_code": null,
+     "file": "test/test_unit.jl",
+     "lines": [
+      4326,
+      4329
+     ],
+     "remarks": "Test expectation literal inside isapprox(transpose(ode_algorithm.a_matrix), [...]): Julia matrix literal, one row per line, two columns = rows of the PERK-style 2-row a_matrix (transposed). Only part of A; weights and c are not given as a literal here. Object built by Trixi.PairedExplicitRK2(6, path_coeff_file) (line 4319); c expected via range at line 4322, b1/bS checked at 4323-4324."
+    },
+    {
+     "artifact_id": "T1048.2",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "name_in_code": null,
+     "file": "test/test_unit.jl",
+     "lines": [
+      4350,
+      4359
+     ],
+     "remarks": "Test expectation literal inside isapprox(transpose(ode_algorithm.a_matrix), [...]): Julia matrix literal, one row per line, two columns = rows of the PERK-style 2-row a_matrix (transposed). Only part of A; weights and c are not given as a literal here. Object built by Trixi.PairedExplicitRK2(12, tspan, ...) (line 4336); c expected via range at line 4342, b1/bS checked at 4343-4344."
+    },
+    {
+     "artifact_id": "T1048.3",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "name_in_code": "c_expected",
+     "file": "test/test_unit.jl",
+     "lines": [
+      4370,
+      4378
+     ],
+     "remarks": "Test expectation literal inside isapprox(transpose(ode_algorithm.a_matrix), [...]): Julia matrix literal, one row per line, two columns = rows of the PERK-style 2-row a_matrix (transposed). Only part of A; weights and c are not given as a literal here. Object built by Trixi.PairedExplicitRK3(8, path_coeff_file) (line 4367); expected c vector c_expected literal at line 4370; a_matrix rows at 4373-4378."
+    },
+    {
+     "artifact_id": "T1048.4",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "name_in_code": null,
+     "file": "test/test_unit.jl",
+     "lines": [
+      4397,
+      4402
+     ],
+     "remarks": "Test expectation literal inside isapprox(transpose(ode_algorithm.a_matrix), [...]): Julia matrix literal, one row per line, two columns = rows of the PERK-style 2-row a_matrix (transposed). Only part of A; weights and c are not given as a literal here. Object built by Trixi.PairedExplicitRK3(8, tspan, ...) (line 4385); its c is compared to c_expected defined at line 4370 (recorded with artifact T1048.3). Last lines 4400-4402 lie just outside region T1048."
+    }
+   ]
+  },
+  {
+   "id": "T1049",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Also overlaps T1048.4 (lines 4397-4402), already recorded.",
+   "artifacts": [
+    {
+     "artifact_id": "T1049.1",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "name_in_code": null,
+     "file": "test/test_unit.jl",
+     "lines": [
+      4417,
+      4434
+     ],
+     "remarks": "Test expectations for Trixi.PairedExplicitRK4(8, tspan, ...) (line 4412): c vector literal at line 4417; a_matrix_constant as 2x3 Julia matrix literal at lines 4420-4421; transposed 2-row a_matrix literal at lines 4432-4434. Weights not given as literal."
+    }
+   ]
+  },
+  {
+   "id": "T1050",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T1051",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T1052",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an import, solver name/call, test name or comment; no coefficient data.",
+   "artifacts": []
+  }
+ ],
+ "counts": {
+  "regions": 75,
+  "with_artifacts": 10,
+  "passover_by_reason": {
+   "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 52,
+   "generated or computed: the coefficients are computed at run time and no literal holds them": 12,
+   "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 1
+  },
+  "artifacts": 15,
+  "artifacts_type_T": 3,
+  "explicit_rk_other_layouts": 12
+ }
+}

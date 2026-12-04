@@ -1,0 +1,24 @@
+{
+  "repository": "gimli-org/pyGIMLi",
+  "commit": "70fbea8fa9422657524123203b232416d6af2627",
+  "regions": [
+    {"id": "T0001", "outcome": "artifacts", "reason": null,
+     "note": "Class RungeKutta holds three class-level coefficient lists for a low-storage scheme; the rest of the region is Crank-Nicolson theta stepping (not RK).",
+     "artifacts": [
+       {"artifact_id": "T0001.1", "form": "low_storage", "type_T": false, "name_in_code": "RungeKutta.rk4a / rk4b / rk4c",
+        "file": "pygimli/solver/solver.py", "lines": [2711, 2725],
+        "remarks": "Three flat Python lists as class attributes, 5 entries each, entries written as fraction expressions: rk4a (lines 2711-2715, the A_k array), rk4b (2716-2720, the B_k array), rk4c (2721-2725, stage time nodes). Indexed 0-based by jRK in step() (lines 2797-2816), used as resU = rk4a[j]*resU + dt*rhs; u += rk4b[j]*resU."}
+     ]},
+    {"id": "T0002", "outcome": "artifacts", "reason": null,
+     "note": "RungeKutta.step() codes methods inline as arithmetic with literal constants. The order==1 branch (lines 2768-2772) has no literal coefficient and is not recorded. The order==5 branch (2797-2816) only uses rk4a/rk4b/rk4c, already recorded as T0001.1 (no literal entries here).",
+     "artifacts": [
+       {"artifact_id": "T0002.1", "form": "shu_osher", "type_T": true, "name_in_code": "step",
+        "file": "pygimli/solver/solver.py", "lines": [2776, 2783],
+        "remarks": "Branch 'self.order == 3' of RungeKutta.step: no table; coefficients appear inline as convex-combination stage updates on lines 2776, 2779 and 2783 (Shu-Osher-style layout written in code). Stage values reuse the names k1, k2, k3."},
+       {"artifact_id": "T0002.2", "form": "butcher", "type_T": true, "name_in_code": "step",
+        "file": "pygimli/solver/solver.py", "lines": [2789, 2795],
+        "remarks": "Branch 'self.order == 4' of RungeKutta.step: no table; Butcher coefficients appear inline in the stage calls (A entries and c nodes as dt/2 and dt multipliers on lines 2789-2794) and the weights in the final update on line 2795."}
+     ]}
+  ],
+  "counts": {"regions": 2, "with_artifacts": 2, "passover_by_reason": {}, "artifacts": 3, "artifacts_type_T": 2, "explicit_rk_other_layouts": 1}
+}

@@ -1,0 +1,354 @@
+{
+ "repository": "conservation-laws/ryujin",
+ "commit": "56dcc48411bab4bf94d79dbec5307f090b4db9b8",
+ "regions": [
+  {
+   "id": "T0001",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Enum RungeKuttaMethod and struct ButcherTableau members; tableau literals start at line 164, outside this region (recorded from T0002).",
+   "artifacts": []
+  },
+  {
+   "id": "T0002",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Explicit tableaux recorded; the imex_*, gsa_imex_*, dirk_* cases of the same switch (lines 224-343) are IMEX or diagonally implicit and not recorded.",
+   "artifacts": [
+    {
+     "artifact_id": "T0002.1",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "erk_11",
+     "file": "include/ryujin/discretization/butcher_tableau.h",
+     "lines": [
+      167,
+      170
+     ],
+     "remarks": "Case of the switch in butcher_tableau(); brace-initialized ButcherTableau T{c, a_explicit, a_implicit}: c vector first, then a_explicit as nested vector stored row by row (first row empty = old state, last row = weights b of the final update), trailing zeros omitted, zero-based; a_implicit empty."
+    },
+    {
+     "artifact_id": "T0002.2",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "erk_22",
+     "file": "include/ryujin/discretization/butcher_tableau.h",
+     "lines": [
+      177,
+      181
+     ],
+     "remarks": "Case of the switch in butcher_tableau(); brace-initialized ButcherTableau T{c, a_explicit, a_implicit}: c vector first, then a_explicit as nested vector stored row by row (first row empty = old state, last row = weights b of the final update), trailing zeros omitted, zero-based; a_implicit empty."
+    },
+    {
+     "artifact_id": "T0002.3",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "erk_33",
+     "file": "include/ryujin/discretization/butcher_tableau.h",
+     "lines": [
+      188,
+      193
+     ],
+     "remarks": "Case of the switch in butcher_tableau(); brace-initialized ButcherTableau T{c, a_explicit, a_implicit}: c vector first, then a_explicit as nested vector stored row by row (first row empty = old state, last row = weights b of the final update), trailing zeros omitted, zero-based; a_implicit empty."
+    },
+    {
+     "artifact_id": "T0002.4",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "erk_43",
+     "file": "include/ryujin/discretization/butcher_tableau.h",
+     "lines": [
+      200,
+      206
+     ],
+     "remarks": "Case of the switch in butcher_tableau(); brace-initialized ButcherTableau T{c, a_explicit, a_implicit}: c vector first, then a_explicit as nested vector stored row by row (first row empty = old state, last row = weights b of the final update), trailing zeros omitted, zero-based; a_implicit empty."
+    },
+    {
+     "artifact_id": "T0002.5",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "erk_54",
+     "file": "include/ryujin/discretization/butcher_tableau.h",
+     "lines": [
+      213,
+      220
+     ],
+     "remarks": "Case of the switch in butcher_tableau(); brace-initialized ButcherTableau T{c, a_explicit, a_implicit}: c vector first, then a_explicit as nested vector stored row by row (first row empty = old state, last row = weights b of the final update), trailing zeros omitted, zero-based; a_implicit empty. Entries are signed decimal literals."
+    }
+   ]
+  },
+  {
+   "id": "T0003",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Mentions of Runge-Kutta/Butcher/SSPRK in names or comments only.",
+   "artifacts": []
+  },
+  {
+   "id": "T0004",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Tableaux in Doxygen comments of enum TimeSteppingScheme; the IMEX/DIRK tableaux in comments (lines 167-322) are out of type and not recorded.",
+   "artifacts": [
+    {
+     "artifact_id": "T0004.1",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "ssprk_22",
+     "file": "include/ryujin/discretization/time_integrator.h",
+     "lines": [
+      72,
+      75
+     ],
+     "remarks": "Doxygen LaTeX array (begin{array}{c|...}) in the comment above the enum value; each row: c in first column, then A row entries; the row after hline holds the weights b."
+    },
+    {
+     "artifact_id": "T0004.2",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "ssprk_33",
+     "file": "include/ryujin/discretization/time_integrator.h",
+     "lines": [
+      85,
+      89
+     ],
+     "remarks": "Doxygen LaTeX array (begin{array}{c|...}) in the comment above the enum value; each row: c in first column, then A row entries; the row after hline holds the weights b."
+    },
+    {
+     "artifact_id": "T0004.3",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "erk_22",
+     "file": "include/ryujin/discretization/time_integrator.h",
+     "lines": [
+      105,
+      108
+     ],
+     "remarks": "Doxygen LaTeX array (begin{array}{c|...}) in the comment above the enum value; each row: c in first column, then A row entries; the row after hline holds the weights b."
+    },
+    {
+     "artifact_id": "T0004.4",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "erk_33",
+     "file": "include/ryujin/discretization/time_integrator.h",
+     "lines": [
+      118,
+      122
+     ],
+     "remarks": "Doxygen LaTeX array (begin{array}{c|...}) in the comment above the enum value; each row: c in first column, then A row entries; the row after hline holds the weights b."
+    },
+    {
+     "artifact_id": "T0004.5",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "erk_43",
+     "file": "include/ryujin/discretization/time_integrator.h",
+     "lines": [
+      132,
+      138
+     ],
+     "remarks": "Doxygen LaTeX array (begin{array}{c|...}) in the comment above the enum value; each row: c in first column, then A row entries; the row after hline holds the weights b. The weight row wraps onto line 138."
+    }
+   ]
+  },
+  {
+   "id": "T0005",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "Holds the tail of the comment tableaux of gsa_imex_43 (IMEX explicit and implicit parts) and enum string lists.",
+   "artifacts": []
+  },
+  {
+   "id": "T0006",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Mentions of Runge-Kutta/Butcher/SSPRK in names or comments only.",
+   "artifacts": []
+  },
+  {
+   "id": "T0007",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Mentions of Runge-Kutta/Butcher/SSPRK in names or comments only.",
+   "artifacts": []
+  },
+  {
+   "id": "T0008",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Mentions of Runge-Kutta/Butcher/SSPRK in names or comments only.",
+   "artifacts": []
+  },
+  {
+   "id": "T0009",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Mentions of Runge-Kutta/Butcher/SSPRK in names or comments only.",
+   "artifacts": []
+  },
+  {
+   "id": "T0010",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Mentions of Runge-Kutta/Butcher/SSPRK in names or comments only.",
+   "artifacts": []
+  },
+  {
+   "id": "T0011",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Mentions of Runge-Kutta/Butcher/SSPRK in names or comments only.",
+   "artifacts": []
+  },
+  {
+   "id": "T0012",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Mentions of Runge-Kutta/Butcher/SSPRK in names or comments only.",
+   "artifacts": []
+  },
+  {
+   "id": "T0013",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Mentions of Runge-Kutta/Butcher/SSPRK in names or comments only.",
+   "artifacts": []
+  },
+  {
+   "id": "T0014",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Mentions of Runge-Kutta/Butcher/SSPRK in names or comments only.",
+   "artifacts": []
+  },
+  {
+   "id": "T0015",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Mentions of Runge-Kutta/Butcher/SSPRK in names or comments only.",
+   "artifacts": []
+  },
+  {
+   "id": "T0016",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Scheme selection/dispatch code and parameter strings; tableaux obtained by calling butcher_tableau().",
+   "artifacts": []
+  },
+  {
+   "id": "T0017",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Scheme selection/dispatch code and parameter strings; tableaux obtained by calling butcher_tableau().",
+   "artifacts": []
+  },
+  {
+   "id": "T0018",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Scheme selection/dispatch code and parameter strings; tableaux obtained by calling butcher_tableau().",
+   "artifacts": []
+  },
+  {
+   "id": "T0019",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Scheme selection/dispatch code and parameter strings; tableaux obtained by calling butcher_tableau().",
+   "artifacts": []
+  },
+  {
+   "id": "T0020",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Scheme selection/dispatch code and parameter strings; tableaux obtained by calling butcher_tableau().",
+   "artifacts": []
+  },
+  {
+   "id": "T0021",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Scheme selection/dispatch code and parameter strings; tableaux obtained by calling butcher_tableau().",
+   "artifacts": []
+  },
+  {
+   "id": "T0022",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Mentions of Runge-Kutta/Butcher/SSPRK in names or comments only.",
+   "artifacts": []
+  },
+  {
+   "id": "T0023",
+   "outcome": "passover",
+   "reason": "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+   "note": "Only step_ssprk_22 coefficients; duplicates T0024.1.",
+   "artifacts": []
+  },
+  {
+   "id": "T0024",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Hard-coded SSPRK step functions.",
+   "artifacts": [
+    {
+     "artifact_id": "T0024.1",
+     "form": "shu_osher",
+     "type_T": true,
+     "name_in_code": "step_ssprk_22",
+     "file": "source/discretization/time_stepping.template.h",
+     "lines": [
+      54,
+      61
+     ],
+     "remarks": "Procedural Shu-Osher form inside the step function: forward Euler calls (module.forward_euler_step with step tau; beta factor implicit, not a literal) and convex-combination weights as Number(...) arguments of sadd(new, factor_on_new, factor_on_old, old) on lines 60-61; stage time t + 1.0 * tau on lines 54/56."
+    },
+    {
+     "artifact_id": "T0024.2",
+     "form": "shu_osher",
+     "type_T": true,
+     "name_in_code": "step_ssprk_33",
+     "file": "source/discretization/time_stepping.template.h",
+     "lines": [
+      86,
+      102
+     ],
+     "remarks": "Procedural Shu-Osher form inside the step function: forward Euler calls with step tau (beta factor implicit, not a literal), convex-combination weights as Number(...) arguments of sadd(target, factor_on_target, factor_on_old, old) on line 92 and lines 101-102; stage times t + 1.0*tau, t + 0.5*tau on lines 86-97."
+    }
+   ]
+  },
+  {
+   "id": "T0025",
+   "outcome": "passover",
+   "reason": "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+   "note": "Only step_ssprk_33 coefficients; duplicates T0024.2. step_runge_kutta reads tableau entries at run time.",
+   "artifacts": []
+  },
+  {
+   "id": "T0026",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Mentions of Runge-Kutta/Butcher/SSPRK in names or comments only.",
+   "artifacts": []
+  },
+  {
+   "id": "T0027",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Test calling butcher_tableau() for each method; only order-condition constants, no tableau data.",
+   "artifacts": []
+  }
+ ],
+ "counts": {
+  "regions": 27,
+  "with_artifacts": 3,
+  "passover_by_reason": {
+   "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 21,
+   "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 1,
+   "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 2
+  },
+  "artifacts": 12,
+  "artifacts_type_T": 12,
+  "explicit_rk_other_layouts": 0
+ }
+}
