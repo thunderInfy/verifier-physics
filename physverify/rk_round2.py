@@ -61,10 +61,13 @@ enclosure of c_i - sum_j a_ij over the box contains 0 and INCONSISTENT if it exc
 rows share no entry, so here the natural enclosure is the exact range: CONSISTENT-WITHIN-BOUND means a table of the
 box is consistent in every row.) The non-autonomous verdict for p:
 * c absent: 'c not observed'.
-* some row INCONSISTENT: NOT-CERTIFIED, 'order p certified for autonomous problems only; non-autonomous order NOT
-  CERTIFIED' when the autonomous verdict is positive (VERIFIED, WITHIN-WRITTEN-PRECISION, COMPUTED-WITHIN-BOUND),
-  else 'non-autonomous order NOT CERTIFIED (the autonomous verdict is <label>)'. Consistent c is sufficient for the
-  autonomous conditions to imply the non-autonomous ones, not necessary; the extended conditions below say more.
+* some row INCONSISTENT: NOT-CERTIFIED, with a text that follows the autonomous verdict. Certified (VERIFIED,
+  WITHIN-WRITTEN-PRECISION, the only certified labels): 'order p certified for autonomous problems only;
+  non-autonomous order NOT CERTIFIED'. COMPUTED-WITHIN-BOUND, a necessary condition only, never called certified:
+  'autonomous order-p residuals within the rounding bound (necessary condition, not certified); non-autonomous order
+  NOT CERTIFIED'. Otherwise 'non-autonomous order NOT CERTIFIED (the autonomous verdict is <label>)'. Each text ends
+  with the inconsistent rows. Consistent c is sufficient for the autonomous conditions to imply the non-autonomous
+  ones, not necessary; the extended conditions below say more.
 * every row consistent: the three steps above on A, b AND the c conditions together (one exact table, one box,
   one certificate), so a box VERIFIED is a table of the box that has order p and consistent c.
 
@@ -100,7 +103,7 @@ WITHIN_BOUND = "COMPUTED-WITHIN-BOUND"
 OUTSIDE_BOUND = "COMPUTED-OUTSIDE-BOUND"
 NOT_CERTIFIED = "NOT-CERTIFIED"
 C_NOT_OBSERVED = "c not observed"
-POSITIVE = (VERIFIED, WITHIN_WRITTEN, WITHIN_BOUND)
+CERTIFIED = (VERIFIED, WITHIN_WRITTEN)
 
 CONSISTENT = "CONSISTENT"
 CONSISTENT_WITHIN = "CONSISTENT-WITHIN-BOUND"
@@ -260,7 +263,7 @@ def _check(A, b, c, p) -> dict:
         return {**out, "label": WITHIN_BOUND,
                 "text": (f"{WITHIN_BOUND}: every order-{p} condition's enclosure over the {bound} contains its "
                          f"value (max |exact residual| at the doubles {R._dec(worst, 20)}); a necessary condition "
-                         "only, no exact table certified")}
+                         "only, not certified (no exact table in the box is certified)")}
     box = R.order(_method(A, b, c, _as_text), p)
     out["box_text"] = box["text"]
     out["certificate"] = box["certificate"]
@@ -361,9 +364,13 @@ def verdicts(A, b, c=None, orders=range(1, R.MAX_ORDER + 1), extended=True) -> d
         if c is None:
             non = {"label": C_NOT_OBSERVED, "text": C_NOT_OBSERVED}
         elif bad:
-            why = (f"order {p} certified for autonomous problems only; non-autonomous order NOT CERTIFIED"
-                   if auto["label"] in POSITIVE else
-                   f"non-autonomous order NOT CERTIFIED (the autonomous verdict is {auto['label']})")
+            if auto["label"] in CERTIFIED:
+                why = f"order {p} certified for autonomous problems only; non-autonomous order NOT CERTIFIED"
+            elif auto["label"] == WITHIN_BOUND:
+                why = (f"autonomous order-{p} residuals within the rounding bound (necessary condition, not "
+                       "certified); non-autonomous order NOT CERTIFIED")
+            else:
+                why = f"non-autonomous order NOT CERTIFIED (the autonomous verdict is {auto['label']})"
             non = {"label": NOT_CERTIFIED, "text": f"{why} (stage times inconsistent in rows {bad})"}
         else:
             non = _check(A, b, c, p)

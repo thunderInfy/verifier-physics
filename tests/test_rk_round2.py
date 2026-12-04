@@ -173,6 +173,22 @@ def test_computed_rk4_doubles():
     assert "necessary condition only" in v["orders"][4]["autonomous"]["text"]
 
 
+def test_computed_within_bound_never_called_certified():
+    """RK4 as doubles with c_4 = 0.5 instead of 1.0: COMPUTED-WITHIN-BOUND is a necessary condition only, so the
+    non-autonomous text must not call the autonomous order certified."""
+    A = lower(RK4_A, lambda x: K.computed(float(x)))
+    b = [K.computed(1.0 / 6.0), K.computed(1.0 / 3.0), K.computed(1.0 / 3.0), K.computed(1.0 / 6.0)]
+    v = K.verdicts(A, b, [K.computed(x) for x in (0.0, 0.5, 0.5, 0.5)], orders=[4])
+    assert [r["label"] for r in v["stage_times"]] == [K.CONSISTENT] * 3 + [K.INCONSISTENT]
+    assert v["orders"][4]["autonomous"]["label"] == K.WITHIN_BOUND
+    non = v["orders"][4]["nonautonomous"]
+    assert non["label"] == K.NOT_CERTIFIED
+    assert "certified for autonomous" not in non["text"] and "not certified" in non["text"]
+    assert non["text"] == ("autonomous order-4 residuals within the rounding bound (necessary condition, not "
+                           "certified); non-autonomous order NOT CERTIFIED (stage times inconsistent in rows [4])")
+    assert "not certified" in v["orders"][4]["autonomous"]["text"]
+
+
 def test_computed_exact_doubles_verified():
     A = lower([[], [1.0]], K.computed)
     v = K.verdicts(A, [K.computed(0.5), K.computed(0.5)], orders=[2, 3])
