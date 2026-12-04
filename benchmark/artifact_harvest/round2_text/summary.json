@@ -1,0 +1,28 @@
+{
+ "candidates": 0,
+ "round1_type_T": 74,
+ "rules": "blind",
+ "rules_label": "PRIMARY: loader_v2 blind (rules R1-R4, pinned)",
+ "typed_by_repository": {
+  "CliMA/ClimaTimeSteppers.jl": 3,
+  "SciML/RootedTrees.jl": 6,
+  "idaholab/moose": 3
+ },
+ "typed_round1": 3,
+ "typed_route_a": 12,
+ "typing_refusal_reasons": {},
+ "unmatched_v2_not_type_T": 48,
+ "unmatched_v2_type_T": [
+  "GeoscienceAustralia__anuga_core__c1of2:T0038.1"
+ ],
+ "v2_rows": {
+  "coverage_refusal": 10,
+  "incomplete": 4,
+  "maximal_literal_refusal": 14,
+  "not_type_T": 55,
+  "schema_refusal": 7,
+  "typed": 12,
+  "v2_field_refusal": 15,
+  "verbatim_refusal": 5
+ }
+}

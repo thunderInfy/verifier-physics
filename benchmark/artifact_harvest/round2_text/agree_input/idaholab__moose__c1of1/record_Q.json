@@ -1,0 +1,1590 @@
+{
+ "repository": "idaholab/moose",
+ "commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+ "regions": [
+  {
+   "id": "T0001",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "AStableDirk4 class header: diagonally implicit RK tableau in a comment",
+   "artifacts": []
+  },
+  {
+   "id": "T0002",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "AStableDirk4 member declarations with comments listing implicit DIRK coefficients",
+   "artifacts": []
+  },
+  {
+   "id": "T0003",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "doc-comment Butcher tableau and coefficient override functions",
+   "artifacts": [
+    {
+     "artifact_id": "T0003.1",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": true,
+     "name_in_code": "ExplicitMidpoint",
+     "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+     "lines": [
+      18,
+      21
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "c[1]",
+       "text": "0",
+       "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+       "line": 18,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+       "line": 18,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[2]",
+       "text": "1/2",
+       "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+       "line": 19,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1/2",
+       "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+       "line": 19,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+       "line": 19,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "0",
+       "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+       "line": 21,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": "1",
+       "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+       "line": 21,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": "A[1][2] (upper triangle) left blank in the comment tableau",
+     "attached_text": [
+      {
+       "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+       "lines": [
+        14,
+        24
+       ],
+       "text": "/**\n * The explicit midpoint time integration method.\n *\n * The Butcher tableau for this method is:\n * 0   | 0\n * 1/2 | 1/2 0\n * ---------------------\n *     | 0   1\n *\n * See: ExplicitRK2.h for more information.\n */"
+      }
+     ],
+     "remarks": "Doxygen comment tableau: rows 'c | A row', a separator line, then '| b' row; the diagonal zeros written in the comment are recorded as A[i][i]."
+    },
+    {
+     "artifact_id": "T0003.2",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "ExplicitMidpoint",
+     "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+     "lines": [
+      35,
+      37
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[2][1]",
+       "text": ".5",
+       "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+       "line": 35,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "0.",
+       "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+       "line": 36,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": "1.",
+       "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+       "line": 37,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": "all A entries other than A[2][1] (diagonal and upper triangle) are not written; c is not given as data",
+     "attached_text": [
+      {
+       "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+       "lines": [
+        14,
+        24
+       ],
+       "text": "/**\n * The explicit midpoint time integration method.\n *\n * The Butcher tableau for this method is:\n * 0   | 0\n * 1/2 | 1/2 0\n * ---------------------\n *     | 0   1\n *\n * See: ExplicitRK2.h for more information.\n */"
+      },
+      {
+       "file": "framework/include/timeintegrators/ExplicitMidpoint.h",
+       "lines": [
+        34,
+        34
+       ],
+       "text": "  /// Method coefficient overrides"
+      }
+     ],
+     "remarks": "virtual functions a(), b1(), b2() override the base-class ExplicitRK2 coefficients; a() is A[2][1], b1() is b[1], b2() is b[2]; each entry is the literal returned on its line."
+    }
+   ]
+  },
+  {
+   "id": "T0004",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "generic doc-comment tableau with symbolic entries a, b1, b2",
+   "artifacts": [
+    {
+     "artifact_id": "T0004.1",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": true,
+     "name_in_code": "ExplicitRK2",
+     "file": "framework/include/timeintegrators/ExplicitRK2.h",
+     "lines": [
+      23,
+      26
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "framework/include/timeintegrators/ExplicitRK2.h",
+       "lines": [
+        14,
+        53
+       ],
+       "text": "/**\n * Base class for three different explicit second-order Runge-Kutta\n * time integration methods:\n * - Explicit midpoint method (ExplicitMidpoint.C)\n * - Heun's method (Heun.C)\n * - Ralston's method (Ralston.C)\n *\n * Each of these methods is characterized by the following generic\n * Butcher tableau:\n * 0   | 0\n * a   | a   0\n * ---------------------\n *     | b1  b2\n *\n * where a, b1, and b2 are constants that define the different\n * methods.\n *\n * The stability function for each of these methods is:\n * R(z) = z*(z + 2)/2 + 1\n *\n * The methods are all explicit, so they are neither A-stable nor L-stable,\n * lim R(z), z->oo = oo\n *\n * See also:\n *   https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods\n *   https://en.wikipedia.org/wiki/Midpoint_method\n *   https://en.wikipedia.org/wiki/Heun%27s_method\n *\n * All three methods require two mass matrix (linear) system solves\n * per timestep. Although strictly speaking these are \"two stage\"\n * methods, we treat the \"update\" step as a third stage, since in\n * finite element analysis the update step requires a mass matrix\n * solve.\n *\n * IMPORTANT: To use the explicit TimeIntegrators derived from this\n * method, you must generally add \"implicit=false\" to the Kernels,\n * Materials, etc. used in your simulation, so that MOOSE evaluates\n * them correctly!  An important exception are TimeDerivative kernels,\n * which should never be marked \"implicit=false\".\n */"
+      }
+     ],
+     "remarks": "generic two-stage Butcher tableau in a Doxygen comment whose entries are names (a, b1, b2) set by subclasses; entries not copied."
+    }
+   ]
+  },
+  {
+   "id": "T0005",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "ExplicitSSPRungeKutta header: member declarations of _a, _b, _c without data",
+   "artifacts": []
+  },
+  {
+   "id": "T0006",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "doc-comment stage residual equations of ExplicitTVDRK2",
+   "artifacts": [
+    {
+     "artifact_id": "T0006.1",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": true,
+     "name_in_code": "ExplicitTVDRK2",
+     "file": "framework/include/timeintegrators/ExplicitTVDRK2.h",
+     "lines": [
+      19,
+      25
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "framework/include/timeintegrators/ExplicitTVDRK2.h",
+       "lines": [
+        14,
+        44
+       ],
+       "text": "/**\n * Explicit TVD (total-variation-diminishing)\n * second-order Runge-Kutta time integration methods:\n *\n *\n *   Stage 1. R_{NL} = M*(U^{(1)}-U^n)/dt - F(t^n,U^n)\n *\n *            t^{(1)} = t^{n} + dt = t^{n+1}\n *\n *   Stage 2. R_{NL} = M*(2*U^{(2)}-U^{(1)}-U^n)/(2*dt) - (1/2)*F(t^{(1)},U^{(1)})\n *\n *            U^{n+1} = U^{(2)}\n *\n *   Reference:\n *   Gottlieb, S., & Shu, C. W. (1998).\n *   Total variation diminishing Runge-Kutta schemes.\n *   Mathematics of computation of the American Mathematical Society,\n *   67(221), 73-85.\n *\n * The method requires two mass matrix (linear) system solves\n * per timestep. Although strictly speaking these are \"two stage\"\n * methods, we treat the \"update\" step as a third stage, since in\n * finite element analysis the update step requires a mass matrix\n * solve.\n *\n * IMPORTANT: To use the explicit TimeIntegrators derived from this\n * method, you must generally add \"implicit=false\" to the Kernels,\n * Materials, etc. used in your simulation, so that MOOSE evaluates\n * them correctly!  An important exception are TimeDerivative kernels,\n * which should never be marked \"implicit=false\".\n */"
+      }
+     ],
+     "remarks": "stages documented as mass-matrix residual equations (scaled time-derivative term and scaled right-hand-side term), not as a tableau nor as a Shu-Osher combination with per-term factors; entries not copied."
+    }
+   ]
+  },
+  {
+   "id": "T0007",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "doc-comment Butcher tableau and coefficient override functions",
+   "artifacts": [
+    {
+     "artifact_id": "T0007.1",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": true,
+     "name_in_code": "Heun",
+     "file": "framework/include/timeintegrators/Heun.h",
+     "lines": [
+      18,
+      21
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "c[1]",
+       "text": "0",
+       "file": "framework/include/timeintegrators/Heun.h",
+       "line": 18,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "framework/include/timeintegrators/Heun.h",
+       "line": 18,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[2]",
+       "text": "1",
+       "file": "framework/include/timeintegrators/Heun.h",
+       "line": 19,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1",
+       "file": "framework/include/timeintegrators/Heun.h",
+       "line": 19,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "framework/include/timeintegrators/Heun.h",
+       "line": 19,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "1/2",
+       "file": "framework/include/timeintegrators/Heun.h",
+       "line": 21,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": "1/2",
+       "file": "framework/include/timeintegrators/Heun.h",
+       "line": 21,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": "A[1][2] (upper triangle) left blank in the comment tableau",
+     "attached_text": [
+      {
+       "file": "framework/include/timeintegrators/Heun.h",
+       "lines": [
+        14,
+        24
+       ],
+       "text": "/**\n * Heun's (aka improved Euler) time integration method.\n *\n * The Butcher tableau for this method is:\n * 0   | 0\n * 1   | 1    0\n * ---------------------\n *     | 1/2  1/2\n *\n * See: ExplicitRK2.h for more information.\n */"
+      }
+     ],
+     "remarks": "Doxygen comment tableau: rows 'c | A row', a separator line, then '| b' row; the diagonal zeros written in the comment are recorded as A[i][i]."
+    },
+    {
+     "artifact_id": "T0007.2",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "Heun",
+     "file": "framework/include/timeintegrators/Heun.h",
+     "lines": [
+      34,
+      36
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[2][1]",
+       "text": "1.",
+       "file": "framework/include/timeintegrators/Heun.h",
+       "line": 34,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": ".5",
+       "file": "framework/include/timeintegrators/Heun.h",
+       "line": 35,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": ".5",
+       "file": "framework/include/timeintegrators/Heun.h",
+       "line": 36,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": "all A entries other than A[2][1] (diagonal and upper triangle) are not written; c is not given as data",
+     "attached_text": [
+      {
+       "file": "framework/include/timeintegrators/Heun.h",
+       "lines": [
+        14,
+        24
+       ],
+       "text": "/**\n * Heun's (aka improved Euler) time integration method.\n *\n * The Butcher tableau for this method is:\n * 0   | 0\n * 1   | 1    0\n * ---------------------\n *     | 1/2  1/2\n *\n * See: ExplicitRK2.h for more information.\n */"
+      },
+      {
+       "file": "framework/include/timeintegrators/Heun.h",
+       "lines": [
+        33,
+        33
+       ],
+       "text": "  /// Method coefficient overrides"
+      }
+     ],
+     "remarks": "virtual functions a(), b1(), b2() override the base-class ExplicitRK2 coefficients; a() is A[2][1], b1() is b[1], b2() is b[2]; each entry is the literal returned on its line."
+    }
+   ]
+  },
+  {
+   "id": "T0008",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "ImplicitMidpoint: implicit RK tableau in a comment",
+   "artifacts": []
+  },
+  {
+   "id": "T0009",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "LStableDirk2: diagonally implicit RK tableau in a comment",
+   "artifacts": []
+  },
+  {
+   "id": "T0010",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "LStableDirk3: diagonally implicit RK tableau in a comment",
+   "artifacts": []
+  },
+  {
+   "id": "T0011",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "LStableDirk3: member declarations and comments of implicit DIRK coefficients",
+   "artifacts": []
+  },
+  {
+   "id": "T0012",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "LStableDirk4: diagonally implicit RK tableau in a comment",
+   "artifacts": []
+  },
+  {
+   "id": "T0013",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "LStableDirk4: member declarations of implicit DIRK coefficients",
+   "artifacts": []
+  },
+  {
+   "id": "T0014",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "doc-comment Butcher tableau and coefficient override functions",
+   "artifacts": [
+    {
+     "artifact_id": "T0014.1",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": true,
+     "name_in_code": "Ralston",
+     "file": "framework/include/timeintegrators/Ralston.h",
+     "lines": [
+      18,
+      21
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "c[1]",
+       "text": "0",
+       "file": "framework/include/timeintegrators/Ralston.h",
+       "line": 18,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "framework/include/timeintegrators/Ralston.h",
+       "line": 18,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[2]",
+       "text": "2/3",
+       "file": "framework/include/timeintegrators/Ralston.h",
+       "line": 19,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "2/3",
+       "file": "framework/include/timeintegrators/Ralston.h",
+       "line": 19,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "framework/include/timeintegrators/Ralston.h",
+       "line": 19,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "1/4",
+       "file": "framework/include/timeintegrators/Ralston.h",
+       "line": 21,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": "3/4",
+       "file": "framework/include/timeintegrators/Ralston.h",
+       "line": 21,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": "A[1][2] (upper triangle) left blank in the comment tableau",
+     "attached_text": [
+      {
+       "file": "framework/include/timeintegrators/Ralston.h",
+       "lines": [
+        14,
+        24
+       ],
+       "text": "/**\n * Ralston's time integration method.\n *\n * The Butcher tableau for this method is:\n * 0   | 0\n * 2/3 | 2/3    0\n * ---------------------\n *     | 1/4  3/4\n *\n * See: ExplicitRK2.h for more information.\n */"
+      }
+     ],
+     "remarks": "Doxygen comment tableau: rows 'c | A row', a separator line, then '| b' row; the diagonal zeros written in the comment are recorded as A[i][i]."
+    },
+    {
+     "artifact_id": "T0014.2",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "Ralston",
+     "file": "framework/include/timeintegrators/Ralston.h",
+     "lines": [
+      34,
+      36
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[2][1]",
+       "text": "2. / 3.",
+       "file": "framework/include/timeintegrators/Ralston.h",
+       "line": 34,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": ".25",
+       "file": "framework/include/timeintegrators/Ralston.h",
+       "line": 35,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": ".75",
+       "file": "framework/include/timeintegrators/Ralston.h",
+       "line": 36,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": "all A entries other than A[2][1] (diagonal and upper triangle) are not written; c is not given as data",
+     "attached_text": [
+      {
+       "file": "framework/include/timeintegrators/Ralston.h",
+       "lines": [
+        14,
+        24
+       ],
+       "text": "/**\n * Ralston's time integration method.\n *\n * The Butcher tableau for this method is:\n * 0   | 0\n * 2/3 | 2/3    0\n * ---------------------\n *     | 1/4  3/4\n *\n * See: ExplicitRK2.h for more information.\n */"
+      },
+      {
+       "file": "framework/include/timeintegrators/Ralston.h",
+       "lines": [
+        33,
+        33
+       ],
+       "text": "  /// Method coefficient overrides"
+      }
+     ],
+     "remarks": "virtual functions a(), b1(), b2() override the base-class ExplicitRK2 coefficients; a() is A[2][1], b1() is b[1], b2() is b[2]; each entry is the literal returned on its line."
+    }
+   ]
+  },
+  {
+   "id": "T0015",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "AStableDirk4.C: implicit DIRK coefficients computed from gamma",
+   "artifacts": []
+  },
+  {
+   "id": "T0016",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "ExplicitRK2.C lines 1-59: constructor info string and time-derivative code; coefficients come from virtual functions defined in subclass headers",
+   "artifacts": []
+  },
+  {
+   "id": "T0017",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "three Shu-Osher coefficient sets selected by order in the constructor",
+   "artifacts": [
+    {
+     "artifact_id": "T0017.1",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "ExplicitSSPRungeKutta",
+     "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+     "lines": [
+      44,
+      46
+     ],
+     "stages": 1,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[1][0]",
+       "text": "1.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 44,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "beta[1][0]",
+       "text": "1.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 45,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[1]",
+       "text": "0.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 46,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": "beta[i][k] for k < i-1 (the layout holds one weight per stage, applied to the latest stage only)",
+     "attached_text": [
+      {
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "lines": [
+        39,
+        39
+       ],
+       "text": "  // For SSPRK methods up to order 3, the number of stages equals the order"
+      },
+      {
+       "file": "framework/include/timeintegrators/ExplicitSSPRungeKutta.h",
+       "lines": [
+        14,
+        16
+       ],
+       "text": "/**\n * Explicit strong stability preserving Runge-Kutta methods\n */"
+      }
+     ],
+     "remarks": "Shu-Osher layout: code _a[i][k] (0-based, i = stage index, k = 0..i) is alpha[i+1][k]; code _b[i] multiplies dt*f(u[i]) and is beta[i+1][i]; code _c[i] is the stage time of the evaluation of f(u[i]) and is recorded as c[i+1]. Padding zeros of _a rows at k > i are written but not recorded (no Shu-Osher position)."
+    },
+    {
+     "artifact_id": "T0017.2",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "ExplicitSSPRungeKutta",
+     "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+     "lines": [
+      50,
+      52
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[1][0]",
+       "text": "1.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 50,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "alpha[2][0]",
+       "text": "0.5",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 50,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "alpha[2][1]",
+       "text": "0.5",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 50,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "beta[1][0]",
+       "text": "1.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 51,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "0.5",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 51,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[1]",
+       "text": "0.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 52,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[2]",
+       "text": "1.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 52,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": "beta[i][k] for k < i-1 (the layout holds one weight per stage, applied to the latest stage only)",
+     "attached_text": [
+      {
+       "file": "framework/include/timeintegrators/ExplicitSSPRungeKutta.h",
+       "lines": [
+        14,
+        16
+       ],
+       "text": "/**\n * Explicit strong stability preserving Runge-Kutta methods\n */"
+      }
+     ],
+     "remarks": "Shu-Osher layout: code _a[i][k] (0-based, i = stage index, k = 0..i) is alpha[i+1][k]; code _b[i] multiplies dt*f(u[i]) and is beta[i+1][i]; code _c[i] is the stage time of the evaluation of f(u[i]) and is recorded as c[i+1]. Padding zeros of _a rows at k > i are written but not recorded (no Shu-Osher position)."
+    },
+    {
+     "artifact_id": "T0017.3",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "ExplicitSSPRungeKutta",
+     "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+     "lines": [
+      56,
+      58
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[1][0]",
+       "text": "1.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 56,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "alpha[2][0]",
+       "text": "0.75",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 56,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "alpha[2][1]",
+       "text": "0.25",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 56,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "alpha[3][0]",
+       "text": "1.0 / 3.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 56,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "alpha[3][1]",
+       "text": "0.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 56,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "alpha[3][2]",
+       "text": "2.0 / 3.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 56,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "beta[1][0]",
+       "text": "1.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 57,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "0.25",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 57,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "beta[3][2]",
+       "text": "2.0 / 3.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 57,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[1]",
+       "text": "0.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 58,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[2]",
+       "text": "1.0",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 58,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[3]",
+       "text": "0.5",
+       "file": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+       "line": 58,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": "beta[i][k] for k < i-1 (the layout holds one weight per stage, applied to the latest stage only)",
+     "attached_text": [
+      {
+       "file": "framework/include/timeintegrators/ExplicitSSPRungeKutta.h",
+       "lines": [
+        14,
+        16
+       ],
+       "text": "/**\n * Explicit strong stability preserving Runge-Kutta methods\n */"
+      }
+     ],
+     "remarks": "Shu-Osher layout: code _a[i][k] (0-based, i = stage index, k = 0..i) is alpha[i+1][k]; code _b[i] multiplies dt*f(u[i]) and is beta[i+1][i]; code _c[i] is the stage time of the evaluation of f(u[i]) and is recorded as c[i+1]. Padding zeros of _a rows at k > i are written but not recorded (no Shu-Osher position)."
+    }
+   ]
+  },
+  {
+   "id": "T0018",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "ExplicitSSPRungeKutta.C solve/solveStage code using _a, _b, _c by name; no literal coefficients in this region",
+   "artifacts": []
+  },
+  {
+   "id": "T0019",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "ExplicitSSPRungeKutta.C postResidual/duDotDuCoeff using _a, _b by name; no literal coefficients",
+   "artifacts": []
+  },
+  {
+   "id": "T0020",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "ExplicitTVDRK2.C lines 1-51: class description string, constructor and time-derivative call; no coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0021",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Heun.C: registration and class description string",
+   "artifacts": []
+  },
+  {
+   "id": "T0022",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "ImplicitMidpoint.C: implicit method",
+   "artifacts": []
+  },
+  {
+   "id": "T0023",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "LStableDirk2.C: diagonally implicit method",
+   "artifacts": []
+  },
+  {
+   "id": "T0024",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "LStableDirk3.C: implicit DIRK coefficients computed from gamma",
+   "artifacts": []
+  },
+  {
+   "id": "T0025",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "LStableDirk4.C: implicit DIRK coefficient tables",
+   "artifacts": []
+  },
+  {
+   "id": "T0026",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Ralston.C: registration and class description string",
+   "artifacts": []
+  },
+  {
+   "id": "T0027",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "convergence script: integrator names in command-line strings and plot labels",
+   "artifacts": []
+  },
+  {
+   "id": "T0028",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "convergence script: integrator names in command-line strings and plot labels",
+   "artifacts": []
+  },
+  {
+   "id": "T0029",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "SSPRK class: generic step using self.a, self.b, self.c by name; the coefficient data lie outside this region",
+   "artifacts": []
+  },
+  {
+   "id": "T0030",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "three SSPRK constructor calls with literal a, b, c lists",
+   "artifacts": [
+    {
+     "artifact_id": "T0030.1",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "ssprk11",
+     "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+     "lines": [
+      61,
+      61
+     ],
+     "stages": 1,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[1][0]",
+       "text": "1.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 61,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "beta[1][0]",
+       "text": "1.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 61,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[1]",
+       "text": "0.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 61,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": "beta[i][k] for k < i-1 (the layout holds one weight per stage, applied to the latest stage only)",
+     "attached_text": [],
+     "remarks": "Shu-Osher layout as consumed by SSPRK.solveStep: a[i][k] (0-based, k = 0..i) is alpha[i+1][k]; b[i] multiplies dt*f(u[i]) and is beta[i+1][i]; c[i] is the stage time of f(u[i]) and is recorded as c[i+1]. Padding zeros of a rows at k > i are written but not recorded (no Shu-Osher position)."
+    },
+    {
+     "artifact_id": "T0030.2",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "ssprk22",
+     "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+     "lines": [
+      62,
+      62
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[1][0]",
+       "text": "1.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 62,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "alpha[2][0]",
+       "text": "0.5",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 62,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "alpha[2][1]",
+       "text": "0.5",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 62,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "beta[1][0]",
+       "text": "1.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 62,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "0.5",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 62,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[1]",
+       "text": "0.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 62,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[2]",
+       "text": "1.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 62,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": "beta[i][k] for k < i-1 (the layout holds one weight per stage, applied to the latest stage only)",
+     "attached_text": [],
+     "remarks": "Shu-Osher layout as consumed by SSPRK.solveStep: a[i][k] (0-based, k = 0..i) is alpha[i+1][k]; b[i] multiplies dt*f(u[i]) and is beta[i+1][i]; c[i] is the stage time of f(u[i]) and is recorded as c[i+1]. Padding zeros of a rows at k > i are written but not recorded (no Shu-Osher position)."
+    },
+    {
+     "artifact_id": "T0030.3",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "ssprk33",
+     "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+     "lines": [
+      63,
+      68
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[1][0]",
+       "text": "1.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 65,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "alpha[2][0]",
+       "text": "0.75",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 65,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "alpha[2][1]",
+       "text": "0.25",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 65,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "alpha[3][0]",
+       "text": "1.0 / 3.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 65,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "alpha[3][1]",
+       "text": "0.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 65,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "alpha[3][2]",
+       "text": "2.0 / 3.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 65,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "beta[1][0]",
+       "text": "1.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 66,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "0.25",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 66,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "beta[3][2]",
+       "text": "2.0 / 3.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 66,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[1]",
+       "text": "0.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 67,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[2]",
+       "text": "1.0",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 67,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[3]",
+       "text": "0.5",
+       "file": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+       "line": 67,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": "beta[i][k] for k < i-1 (the layout holds one weight per stage, applied to the latest stage only)",
+     "attached_text": [],
+     "remarks": "Shu-Osher layout as consumed by SSPRK.solveStep: a[i][k] (0-based, k = 0..i) is alpha[i+1][k]; b[i] multiplies dt*f(u[i]) and is beta[i+1][i]; c[i] is the stage time of f(u[i]) and is recorded as c[i+1]. Padding zeros of a rows at k > i are written but not recorded (no Shu-Osher position)."
+    }
+   ]
+  },
+  {
+   "id": "T0031",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "run script: integrator names in a list of strings",
+   "artifacts": []
+  },
+  {
+   "id": "T0032",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "run script: integrator names in a list of strings",
+   "artifacts": []
+  }
+ ],
+ "passover_notes": [
+  {
+   "artifact_id": "T0017.2",
+   "note": "The written padding zeros of the alpha rows at positions k >= i have no Shu-Osher position in the schema and are not recorded."
+  },
+  {
+   "artifact_id": "T0017.3",
+   "note": "The written padding zeros of the alpha rows at positions k >= i have no Shu-Osher position in the schema and are not recorded."
+  },
+  {
+   "artifact_id": "T0030.2",
+   "note": "The written padding zeros of the alpha rows at positions k >= i have no Shu-Osher position in the schema and are not recorded."
+  },
+  {
+   "artifact_id": "T0030.3",
+   "note": "The written padding zeros of the alpha rows at positions k >= i have no Shu-Osher position in the schema and are not recorded."
+  },
+  {
+   "artifact_id": "T0017.1",
+   "note": "The attached class docstring is taken from the header file of the same class, not from the file holding the entries."
+  },
+  {
+   "artifact_id": "T0017.2",
+   "note": "The attached class docstring is taken from the header file of the same class, not from the file holding the entries."
+  },
+  {
+   "artifact_id": "T0017.3",
+   "note": "The attached class docstring is taken from the header file of the same class, not from the file holding the entries."
+  },
+  {
+   "artifact_id": "T0003.2",
+   "note": "The stage time of stage 2 is set in ExplicitRK2.C from the a() coefficient, so no c data is recorded."
+  },
+  {
+   "artifact_id": "T0007.2",
+   "note": "The stage time of stage 2 is set in ExplicitRK2.C from the a() coefficient, so no c data is recorded."
+  },
+  {
+   "artifact_id": "T0014.2",
+   "note": "The stage time of stage 2 is set in ExplicitRK2.C from the a() coefficient, so no c data is recorded."
+  }
+ ],
+ "counts": {
+  "regions": 32,
+  "with_artifacts": 7,
+  "passover_by_reason": {
+   "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 13,
+   "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 12
+  },
+  "artifacts": 14,
+  "artifacts_type_T": 12,
+  "step_code": 0,
+  "inactive": 5,
+  "entries": 74,
+  "computed_entries": 0
+ }
+}

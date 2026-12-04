@@ -1,0 +1,2301 @@
+{
+ "repository": "SciML/RootedTrees.jl",
+ "commit": "0242c75c60cfa055015d81006060893b8a78bde9",
+ "regions": [
+  {
+   "id": "T0001",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "RK4 Butcher matrix A_rk4 and weights b_rk4 as literals, used in RungeKuttaMethod at line 13.",
+   "artifacts": [
+    {
+     "artifact_id": "T0001.1",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "A_rk4",
+     "file": "benchmark/benchmarks.jl",
+     "lines": [
+      6,
+      12
+     ],
+     "stages": 4,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "benchmark/benchmarks.jl",
+       "line": 7,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][2]",
+       "text": "0",
+       "file": "benchmark/benchmarks.jl",
+       "line": 7,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][3]",
+       "text": "0",
+       "file": "benchmark/benchmarks.jl",
+       "line": 7,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][4]",
+       "text": "0",
+       "file": "benchmark/benchmarks.jl",
+       "line": 7,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1 // 2",
+       "file": "benchmark/benchmarks.jl",
+       "line": 8,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "benchmark/benchmarks.jl",
+       "line": 8,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][3]",
+       "text": "0",
+       "file": "benchmark/benchmarks.jl",
+       "line": 8,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][4]",
+       "text": "0",
+       "file": "benchmark/benchmarks.jl",
+       "line": 8,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][1]",
+       "text": "0",
+       "file": "benchmark/benchmarks.jl",
+       "line": 9,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "1 // 2",
+       "file": "benchmark/benchmarks.jl",
+       "line": 9,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][3]",
+       "text": "0",
+       "file": "benchmark/benchmarks.jl",
+       "line": 9,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][4]",
+       "text": "0",
+       "file": "benchmark/benchmarks.jl",
+       "line": 9,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][1]",
+       "text": "0",
+       "file": "benchmark/benchmarks.jl",
+       "line": 10,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][2]",
+       "text": "0",
+       "file": "benchmark/benchmarks.jl",
+       "line": 10,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][3]",
+       "text": "1",
+       "file": "benchmark/benchmarks.jl",
+       "line": 10,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][4]",
+       "text": "0",
+       "file": "benchmark/benchmarks.jl",
+       "line": 10,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "1 // 6",
+       "file": "benchmark/benchmarks.jl",
+       "line": 12,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": "1 // 3",
+       "file": "benchmark/benchmarks.jl",
+       "line": 12,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[3]",
+       "text": "1 // 3",
+       "file": "benchmark/benchmarks.jl",
+       "line": 12,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[4]",
+       "text": "1 // 6",
+       "file": "benchmark/benchmarks.jl",
+       "line": 12,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "benchmark/benchmarks.jl",
+       "lines": [
+        5,
+        5
+       ],
+       "text": "# Classical explicit RK4 tableau"
+      }
+     ],
+     "remarks": "Full 4x4 matrix literal, one row per line (7-10); b vector on line 12; c not given.",
+     "found_by_adjudicator": false,
+     "ambiguous": false,
+     "doc_code_mismatch": null
+    }
+   ]
+  },
+  {
+   "id": "T0002",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, docstrings or strings with no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0003",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, docstrings or strings with no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0004",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, docstrings or strings with no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0005",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, docstrings or strings with no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0006",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, docstrings or strings with no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0007",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, docstrings or strings with no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0008",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, docstrings or strings with no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0009",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "A and b literals inside @compile_workload; the same names are reused at line 2116 in an AdditiveRungeKuttaMethod without new literals.",
+   "artifacts": [
+    {
+     "artifact_id": "T0009.1",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "A",
+     "file": "src/RootedTrees.jl",
+     "lines": [
+      2105,
+      2106
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "src/RootedTrees.jl",
+       "line": 2105,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][2]",
+       "text": "0",
+       "file": "src/RootedTrees.jl",
+       "line": 2105,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1 // 2",
+       "file": "src/RootedTrees.jl",
+       "line": 2105,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "src/RootedTrees.jl",
+       "line": 2105,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "1 // 2",
+       "file": "src/RootedTrees.jl",
+       "line": 2106,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": "1 // 2",
+       "file": "src/RootedTrees.jl",
+       "line": 2106,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": null,
+     "attached_text": [],
+     "remarks": "2x2 matrix literal on line 2105 with ';' row separators; b on line 2106; c not given.",
+     "found_by_adjudicator": false,
+     "ambiguous": false,
+     "doc_code_mismatch": null
+    }
+   ]
+  },
+  {
+   "id": "T0010",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, docstrings or strings with no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0011",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, docstrings or strings with no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0012",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, docstrings or strings with no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0013",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Two commented-out (inactive) explicit tableaux; the commented additive components (diagonal entries written) and Rosenbrock data in the region are out of type.",
+   "artifacts": [
+    {
+     "artifact_id": "T0013.1",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": true,
+     "name_in_code": "A",
+     "file": "src/precompile.jl",
+     "lines": [
+      22,
+      23
+     ],
+     "stages": 4,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][2]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][3]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][4]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1//2",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][3]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][4]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][1]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "1//2",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][3]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][4]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][1]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][2]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][3]",
+       "text": "1",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][4]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 22,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "1 // 6",
+       "file": "src/precompile.jl",
+       "line": 23,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": "1 // 3",
+       "file": "src/precompile.jl",
+       "line": 23,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[3]",
+       "text": "1 // 3",
+       "file": "src/precompile.jl",
+       "line": 23,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[4]",
+       "text": "1 // 6",
+       "file": "src/precompile.jl",
+       "line": 23,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/precompile.jl",
+       "lines": [
+        12,
+        24
+       ],
+       "text": "#\n# @precompile_all_calls begin\n#     t = rootedtree([1, 2, 3, 2])\n#     butcher_representation(t)\n#     order(t)\n#     for (forest, subtree) in SplittingIterator(t)\n#     end\n#     for (forest, skeleton) in PartitionIterator(t)\n#     end\n#\n#     A = [0 0 0 0; 1//2 0 0 0; 0 1//2 0 0; 0 0 1 0]\n#     b = [1 // 6, 1 // 3, 1 // 3, 1 // 6]\n#     rk = RungeKuttaMethod(A, b)"
+      }
+     ],
+     "remarks": "Commented-out code: 4x4 matrix literal on line 22, b on line 23; c not given.",
+     "found_by_adjudicator": false,
+     "ambiguous": false,
+     "doc_code_mismatch": null
+    },
+    {
+     "artifact_id": "T0013.2",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": true,
+     "name_in_code": "A",
+     "file": "src/precompile.jl",
+     "lines": [
+      70,
+      71
+     ],
+     "stages": 4,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][2]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][3]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][4]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1//2",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][3]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][4]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][1]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "1//2",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][3]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][4]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][1]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][2]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][3]",
+       "text": "1",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][4]",
+       "text": "0",
+       "file": "src/precompile.jl",
+       "line": 70,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "1//6",
+       "file": "src/precompile.jl",
+       "line": 71,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": "1//3",
+       "file": "src/precompile.jl",
+       "line": 71,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[3]",
+       "text": "1//3",
+       "file": "src/precompile.jl",
+       "line": 71,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[4]",
+       "text": "1//6",
+       "file": "src/precompile.jl",
+       "line": 71,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/precompile.jl",
+       "lines": [
+        60,
+        72
+       ],
+       "text": "# julia> using SnoopCompile, ProfileView; tinf = @snoopi_deep begin\n#\n#     using RootedTrees\n#\n#     t = rootedtree([1, 2, 3, 2])\n#     butcher_representation(t)\n#     order(t)\n#     for (forest, subtree) in SplittingIterator(t) end\n#     for (forest, skeleton) in PartitionIterator(t) end\n#\n#     A = [0 0 0 0; 1//2 0 0 0; 0 1//2 0 0; 0 0 1 0]\n#     b = [1//6, 1//3, 1//3, 1//6]\n#     rk = RungeKuttaMethod(A, b)"
+      }
+     ],
+     "remarks": "Commented-out code inside a fenced julia block in comments: 4x4 matrix literal on line 70, b on line 71; c not given.",
+     "found_by_adjudicator": false,
+     "ambiguous": false,
+     "doc_code_mismatch": null
+    }
+   ]
+  },
+  {
+   "id": "T0014",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "Only commented-out Rosenbrock data and generated precompile statements lie in the region; the explicit commented tableau at lines 70-71 is outside it.",
+   "artifacts": []
+  },
+  {
+   "id": "T0015",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Docstring jldoctest tableau at line 26 (inactive); the AdditiveRungeKuttaMethod doctest at lines 244-245 builds its explicit component only inside the additive object, so it is out under rule (c).",
+   "artifacts": [
+    {
+     "artifact_id": "T0015.1",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": true,
+     "name_in_code": null,
+     "file": "src/time_integration_methods.jl",
+     "lines": [
+      26,
+      26
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[1][1]",
+       "text": "0.0",
+       "file": "src/time_integration_methods.jl",
+       "line": 26,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][2]",
+       "text": "0.0",
+       "file": "src/time_integration_methods.jl",
+       "line": 26,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1.0",
+       "file": "src/time_integration_methods.jl",
+       "line": 26,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0.0",
+       "file": "src/time_integration_methods.jl",
+       "line": 26,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "0.5",
+       "file": "src/time_integration_methods.jl",
+       "line": 26,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": "0.5",
+       "file": "src/time_integration_methods.jl",
+       "line": 26,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/time_integration_methods.jl",
+       "lines": [
+        3,
+        33
+       ],
+       "text": "\"\"\"\n    RungeKuttaMethod(A, b, c=vec(sum(A, dims=2)))\n\nRepresent a Runge-Kutta method with Butcher coefficients `A`, `b`, and `c`.\nIf `c` is not provided, the usual \"row sum\" requirement of consistency with\nautonomous problems is applied.\n\n# Fields\n\n- `A`: Stage-coefficient matrix.\n- `b`: Final-update weights.\n- `c`: Stage abscissae.\n\n# Arguments\n\n- `A`: Square matrix of stage coefficients.\n- `b`: Final-update weights, one per stage.\n- `c=vec(sum(A, dims=2))`: Stage abscissae, one per stage. The default uses row\n  sums of `A`.\n\n# Examples\n\n```jldoctest\njulia> rk = RungeKuttaMethod([0.0 0.0; 1.0 0.0], [0.5, 0.5]);\n\njulia> rk.c\n2-element Vector{Float64}:\n 0.0\n 1.0\n```\n\"\"\""
+      }
+     ],
+     "remarks": "jldoctest example in the RungeKuttaMethod docstring: A and b inline on line 26; c not given.",
+     "found_by_adjudicator": false,
+     "ambiguous": false,
+     "doc_code_mismatch": null
+    }
+   ]
+  },
+  {
+   "id": "T0016",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, docstrings or strings with no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0017",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, docstrings or strings with no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0018",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, docstrings or strings with no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0019",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Standalone explicit RungeKuttaMethod tableaux recorded; im_euler, Stoermer-Verlet and Lobatto pairs, and the A_implicit components are implicit and out of type; Rosenbrock data from line 233 is out of type.",
+   "artifacts": [
+    {
+     "artifact_id": "T0019.1",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "A",
+     "file": "test/order_conditions_tests.jl",
+     "lines": [
+      7,
+      8
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 7,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][2]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 7,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][3]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 7,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1",
+       "file": "test/order_conditions_tests.jl",
+       "line": 7,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 7,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][3]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 7,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][1]",
+       "text": "1 / 4",
+       "file": "test/order_conditions_tests.jl",
+       "line": 7,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "1 / 4",
+       "file": "test/order_conditions_tests.jl",
+       "line": 7,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][3]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 7,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "1 / 6",
+       "file": "test/order_conditions_tests.jl",
+       "line": 8,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": "1 / 6",
+       "file": "test/order_conditions_tests.jl",
+       "line": 8,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[3]",
+       "text": "2 / 3",
+       "file": "test/order_conditions_tests.jl",
+       "line": 8,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "test/order_conditions_tests.jl",
+       "lines": [
+        5,
+        5
+       ],
+       "text": "# Runge-Kutta method SSPRK33 of order 3"
+      }
+     ],
+     "remarks": "3x3 matrix literal on line 7, b on line 8; c not given.",
+     "found_by_adjudicator": false,
+     "ambiguous": false,
+     "doc_code_mismatch": null
+    },
+    {
+     "artifact_id": "T0019.2",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "A",
+     "file": "test/order_conditions_tests.jl",
+     "lines": [
+      26,
+      27
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 26,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][2]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 26,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][3]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 26,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1",
+       "file": "test/order_conditions_tests.jl",
+       "line": 26,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 26,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][3]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 26,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][1]",
+       "text": "1 / 4",
+       "file": "test/order_conditions_tests.jl",
+       "line": 26,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "1 / 4",
+       "file": "test/order_conditions_tests.jl",
+       "line": 26,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][3]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 26,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "1 / 6",
+       "file": "test/order_conditions_tests.jl",
+       "line": 27,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": "1 / 6",
+       "file": "test/order_conditions_tests.jl",
+       "line": 27,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[3]",
+       "text": "2 / 3",
+       "file": "test/order_conditions_tests.jl",
+       "line": 27,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": null,
+     "attached_text": [],
+     "remarks": "@SArray 3x3 matrix literal on line 26, b on line 27; c not given.",
+     "found_by_adjudicator": false,
+     "ambiguous": false,
+     "doc_code_mismatch": null
+    },
+    {
+     "artifact_id": "T0019.3",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "ex_euler",
+     "file": "test/order_conditions_tests.jl",
+     "lines": [
+      57,
+      57
+     ],
+     "stages": 1,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[1][1]",
+       "text": "0 // 1",
+       "file": "test/order_conditions_tests.jl",
+       "line": 57,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "1",
+       "file": "test/order_conditions_tests.jl",
+       "line": 57,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": null,
+     "attached_text": [],
+     "remarks": "One stage: @SMatrix and @SVector inline on line 57; standalone RungeKuttaMethod later combined in an additive method.",
+     "found_by_adjudicator": false,
+     "ambiguous": false,
+     "doc_code_mismatch": null
+    },
+    {
+     "artifact_id": "T0019.4",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "A_explicit",
+     "file": "test/order_conditions_tests.jl",
+     "lines": [
+      143,
+      144
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 143,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][2]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 143,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][3]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 143,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1 // 2",
+       "file": "test/order_conditions_tests.jl",
+       "line": 143,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 143,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][3]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 143,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][1]",
+       "text": "-1",
+       "file": "test/order_conditions_tests.jl",
+       "line": 143,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "2",
+       "file": "test/order_conditions_tests.jl",
+       "line": 143,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][3]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 143,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "1 // 6",
+       "file": "test/order_conditions_tests.jl",
+       "line": 144,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": "2 // 3",
+       "file": "test/order_conditions_tests.jl",
+       "line": 144,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[3]",
+       "text": "1 // 6",
+       "file": "test/order_conditions_tests.jl",
+       "line": 144,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "test/order_conditions_tests.jl",
+       "lines": [
+        139,
+        142
+       ],
+       "text": "    # Oswald Knoth and J. Wensch (2014)\n    # \"Generalized Split-Explicit Runge-Kutta Methods for the\n    # Compressible Euler Equations\".\n    # Monthly Weather Review, 142, 2067-2081"
+      }
+     ],
+     "remarks": "@SArray matrix on line 143, b on line 144; built standalone as rk_explicit at line 145.",
+     "found_by_adjudicator": false,
+     "ambiguous": false,
+     "doc_code_mismatch": null
+    },
+    {
+     "artifact_id": "T0019.5",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "A_explicit",
+     "file": "test/order_conditions_tests.jl",
+     "lines": [
+      172,
+      183
+     ],
+     "stages": 4,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 173,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][2]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 173,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][3]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 173,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][4]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 173,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1767732205903 / 2027836641118",
+       "file": "test/order_conditions_tests.jl",
+       "line": 174,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 174,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][3]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 174,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][4]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 174,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][1]",
+       "text": "5535828885825 / 10492691773637",
+       "file": "test/order_conditions_tests.jl",
+       "line": 175,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "788022342437 / 10882634858940",
+       "file": "test/order_conditions_tests.jl",
+       "line": 175,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][3]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 175,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][4]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 175,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][1]",
+       "text": "6485989280629 / 16251701735622",
+       "file": "test/order_conditions_tests.jl",
+       "line": 176,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][2]",
+       "text": "-4246266847089 / 9704473918619",
+       "file": "test/order_conditions_tests.jl",
+       "line": 176,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][3]",
+       "text": "10755448449292 / 10357097424841",
+       "file": "test/order_conditions_tests.jl",
+       "line": 176,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][4]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 176,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "1471266399579 / 7840856788654",
+       "file": "test/order_conditions_tests.jl",
+       "line": 179,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": "-4482444167858 / 7529755066697",
+       "file": "test/order_conditions_tests.jl",
+       "line": 180,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[3]",
+       "text": "11266239266428 / 11593286722821",
+       "file": "test/order_conditions_tests.jl",
+       "line": 181,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[4]",
+       "text": "1767732205903 / 4055673282236",
+       "file": "test/order_conditions_tests.jl",
+       "line": 182,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "test/order_conditions_tests.jl",
+       "lines": [
+        168,
+        171
+       ],
+       "text": "    # Kennedy, Christopher A., and Mark H. Carpenter.\n    # \"Additive Runge-Kutta schemes for convection-diffusion-reaction equations.\"\n    # Applied Numerical Mathematics 44, no. 1-2 (2003): 139-181.\n    # https://doi.org/10.1016/S0168-9274(02)00138-1"
+      }
+     ],
+     "remarks": "@SArray matrix rows on lines 173-176, b entries on lines 179-182; built standalone as rk_explicit at line 184.",
+     "found_by_adjudicator": false,
+     "ambiguous": false,
+     "doc_code_mismatch": null
+    },
+    {
+     "artifact_id": "T0019.6",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "A",
+     "file": "test/order_conditions_tests.jl",
+     "lines": [
+      218,
+      219
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[1][1]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 218,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][2]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 218,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[1][3]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 218,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][1]",
+       "text": "1",
+       "file": "test/order_conditions_tests.jl",
+       "line": 218,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][2]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 218,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[2][3]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 218,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][1]",
+       "text": "1 / 4",
+       "file": "test/order_conditions_tests.jl",
+       "line": 218,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "1 / 4",
+       "file": "test/order_conditions_tests.jl",
+       "line": 218,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][3]",
+       "text": "0",
+       "file": "test/order_conditions_tests.jl",
+       "line": 218,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "1 / 6",
+       "file": "test/order_conditions_tests.jl",
+       "line": 219,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": "1 / 6",
+       "file": "test/order_conditions_tests.jl",
+       "line": 219,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[3]",
+       "text": "2 / 3",
+       "file": "test/order_conditions_tests.jl",
+       "line": 219,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "test/order_conditions_tests.jl",
+       "lines": [
+        216,
+        217
+       ],
+       "text": "    # Using the same method multiple times is equivalent to using a plain RK\n    # method without any splitting/partitioning/decomposition"
+      }
+     ],
+     "remarks": "@SArray matrix on line 218, b on line 219; built standalone as rk at line 220.",
+     "found_by_adjudicator": false,
+     "ambiguous": false,
+     "doc_code_mismatch": null
+    }
+   ]
+  },
+  {
+   "id": "T0020",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "Rosenbrock coefficient data only (lines 233-274), out of type.",
+   "artifacts": []
+  },
+  {
+   "id": "T0021",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, docstrings or strings with no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0022",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, docstrings or strings with no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0023",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, comments, docstrings or strings with no coefficient data.",
+   "artifacts": []
+  }
+ ],
+ "matching": [
+  {
+   "artifact_id": "T0001.1",
+   "P_id": "T0001.1",
+   "Q_id": "T0001.1",
+   "L_id": "T0001.1"
+  },
+  {
+   "artifact_id": "T0009.1",
+   "P_id": "T0009.1",
+   "Q_id": "T0009.1",
+   "L_id": "T0009.1"
+  },
+  {
+   "artifact_id": "T0013.1",
+   "P_id": "T0013.1",
+   "Q_id": "T0013.1",
+   "L_id": "T0013.1"
+  },
+  {
+   "artifact_id": "T0013.2",
+   "P_id": "T0013.2",
+   "Q_id": "T0013.2",
+   "L_id": "T0013.2"
+  },
+  {
+   "artifact_id": "T0015.1",
+   "P_id": "T0015.1",
+   "Q_id": "T0015.1",
+   "L_id": "T0015.1"
+  },
+  {
+   "artifact_id": "T0019.1",
+   "P_id": "T0019.1",
+   "Q_id": "T0019.1",
+   "L_id": "T0019.1"
+  },
+  {
+   "artifact_id": "T0019.2",
+   "P_id": "T0019.2",
+   "Q_id": "T0019.2",
+   "L_id": "T0019.2"
+  },
+  {
+   "artifact_id": "T0019.3",
+   "P_id": "T0019.3",
+   "Q_id": "T0019.3",
+   "L_id": "T0019.3"
+  },
+  {
+   "artifact_id": "T0019.4",
+   "P_id": "T0019.4",
+   "Q_id": "T0019.4",
+   "L_id": "T0019.4"
+  },
+  {
+   "artifact_id": "T0019.5",
+   "P_id": "T0019.5",
+   "Q_id": "T0019.5",
+   "L_id": "T0019.5"
+  },
+  {
+   "artifact_id": "T0019.6",
+   "P_id": "T0019.6",
+   "Q_id": "T0019.6",
+   "L_id": "T0019.6"
+  }
+ ],
+ "unmatched": {
+  "P": [],
+  "Q": [],
+  "L": []
+ },
+ "passover_notes": [
+  {
+   "artifact_id": "T0013.2",
+   "note": "This tableau sits in a fenced julia block in comments and matches the active benchmark RK4 tableau position by position except for spacing inside the rational literals, which was not treated as a documentation-versus-code mismatch."
+  },
+  {
+   "region_id": "T0015",
+   "note": "The additive pair in the AdditiveRungeKuttaMethod doctest has no standalone explicit component and was passed under scope rule (c)."
+  }
+ ],
+ "counts": {
+  "regions": 23,
+  "with_artifacts": 5,
+  "passover_by_reason": {
+   "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 16,
+   "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 2
+  },
+  "artifacts": 11,
+  "artifacts_type_T": 11,
+  "step_code": 0,
+  "inactive": 3,
+  "entries": 142,
+  "computed_entries": 0,
+  "found_by_adjudicator": 0,
+  "ambiguous": 0,
+  "doc_code_mismatch": 0
+ }
+}

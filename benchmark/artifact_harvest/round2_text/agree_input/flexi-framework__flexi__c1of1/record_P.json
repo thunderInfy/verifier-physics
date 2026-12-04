@@ -1,0 +1,474 @@
+{
+ "repository": "flexi-framework/flexi",
+ "commit": "2e65f4a7e217ae852916396cbe8987e7074959fe",
+ "regions": [
+  {
+   "id": "T0001",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment mentioning RK3 in a variable declaration of the exact-function routine",
+   "artifacts": []
+  },
+  {
+   "id": "T0002",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comments mentioning RK3 (fullBoundaryOrder) in the exact-function routine",
+   "artifacts": []
+  },
+  {
+   "id": "T0003",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comments mentioning Runge-Kutta stage time and RK3 in the exact-function routine",
+   "artifacts": []
+  },
+  {
+   "id": "T0004",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "CASE comment naming the Shu Osher shock-density test case of the exact-function routine",
+   "artifacts": []
+  },
+  {
+   "id": "T0005",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comments mentioning Runge-Kutta stage time and RK3 in the exact-function routine",
+   "artifacts": []
+  },
+  {
+   "id": "T0006",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "CASE comment naming the Shu Osher shock-density test case of the exact-function routine",
+   "artifacts": []
+  },
+  {
+   "id": "T0007",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "parameter-file option string for FV_toDGinRK",
+   "artifacts": []
+  },
+  {
+   "id": "T0008",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment about switching FV to DG between Runge-Kutta stages",
+   "artifacts": []
+  },
+  {
+   "id": "T0009",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "variable declaration FV_toDGinRK with comment",
+   "artifacts": []
+  },
+  {
+   "id": "T0010",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "parameter-file option string for adaptepsNewton",
+   "artifacts": []
+  },
+  {
+   "id": "T0011",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "literature comment and dense-output predictor loop of the implicit ESDIRK scheme (arrays RKb_denseout, RKc_implicit); no literal coefficients in the region",
+   "artifacts": []
+  },
+  {
+   "id": "T0012",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment in the time loop and call of the TimeStep procedure pointer",
+   "artifacts": []
+  },
+  {
+   "id": "T0013",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "parameter-file option help string listing time discretization names",
+   "artifacts": []
+  },
+  {
+   "id": "T0014",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comments in FillCFL_DFL (CFL/DFL scaling); no RK coefficient data",
+   "artifacts": []
+  },
+  {
+   "id": "T0015",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "low-storage coefficient arrays (entries not copied)",
+   "artifacts": [
+    {
+     "artifact_id": "T0015.1",
+     "form": "low_storage",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "RKA/RKb/RKc",
+     "file": "src/timedisc/timedisc_vars.f90",
+     "lines": [
+      168,
+      170
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/timedisc/timedisc_vars.f90",
+       "lines": [
+        106,
+        108
+       ],
+       "text": "!==================================================================================================================================\n!> Function returning the coefficients of the timestepping scheme (e.g. Runge-Kutta)\n!=================================================================================================================================="
+      }
+     ],
+     "remarks": "CASE('standardrk3-3'); low-storage 2-register coefficient arrays RKA(2:s), RKb(1:s), RKc(2:s) in a SELECT CASE branch of SetTimeDiscCoefs; used by TimeStepByLSERKW2 in src/timedisc/timestep.f90; entries not copied"
+    },
+    {
+     "artifact_id": "T0015.2",
+     "form": "low_storage",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "RKA/RKb/RKc",
+     "file": "src/timedisc/timedisc_vars.f90",
+     "lines": [
+      200,
+      214
+     ],
+     "stages": 5,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/timedisc/timedisc_vars.f90",
+       "lines": [
+        106,
+        108
+       ],
+       "text": "!==================================================================================================================================\n!> Function returning the coefficients of the timestepping scheme (e.g. Runge-Kutta)\n!=================================================================================================================================="
+      }
+     ],
+     "remarks": "CASE('carpenterrk4-5'); low-storage 2-register coefficient arrays RKA(2:s), RKb(1:s), RKc(2:s) in a SELECT CASE branch of SetTimeDiscCoefs; used by TimeStepByLSERKW2 in src/timedisc/timestep.f90; entries not copied"
+    }
+   ]
+  },
+  {
+   "id": "T0016",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "low-storage coefficient arrays (entries not copied)",
+   "artifacts": [
+    {
+     "artifact_id": "T0016.1",
+     "form": "low_storage",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "RKA/RKb/RKc",
+     "file": "src/timedisc/timedisc_vars.f90",
+     "lines": [
+      246,
+      287
+     ],
+     "stages": 14,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/timedisc/timedisc_vars.f90",
+       "lines": [
+        106,
+        108
+       ],
+       "text": "!==================================================================================================================================\n!> Function returning the coefficients of the timestepping scheme (e.g. Runge-Kutta)\n!=================================================================================================================================="
+      }
+     ],
+     "remarks": "CASE('niegemannrk4-14'); low-storage 2-register coefficient arrays RKA(2:s), RKb(1:s), RKc(2:s) in a SELECT CASE branch of SetTimeDiscCoefs; used by TimeStepByLSERKW2 in src/timedisc/timestep.f90; entries not copied"
+    }
+   ]
+  },
+  {
+   "id": "T0017",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "low-storage coefficient arrays (entries not copied)",
+   "artifacts": [
+    {
+     "artifact_id": "T0017.1",
+     "form": "low_storage",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "RKA/RKb/RKc",
+     "file": "src/timedisc/timedisc_vars.f90",
+     "lines": [
+      318,
+      341
+     ],
+     "stages": 8,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/timedisc/timedisc_vars.f90",
+       "lines": [
+        106,
+        108
+       ],
+       "text": "!==================================================================================================================================\n!> Function returning the coefficients of the timestepping scheme (e.g. Runge-Kutta)\n!=================================================================================================================================="
+      }
+     ],
+     "remarks": "CASE('toulorgerk4-8c'); low-storage 2-register coefficient arrays RKA(2:s), RKb(1:s), RKc(2:s) in a SELECT CASE branch of SetTimeDiscCoefs; used by TimeStepByLSERKW2 in src/timedisc/timestep.f90; entries not copied"
+    }
+   ]
+  },
+  {
+   "id": "T0018",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "low-storage coefficient arrays (entries not copied)",
+   "artifacts": [
+    {
+     "artifact_id": "T0018.1",
+     "form": "low_storage",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "RKA/RKb/RKc",
+     "file": "src/timedisc/timedisc_vars.f90",
+     "lines": [
+      373,
+      393
+     ],
+     "stages": 7,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/timedisc/timedisc_vars.f90",
+       "lines": [
+        106,
+        108
+       ],
+       "text": "!==================================================================================================================================\n!> Function returning the coefficients of the timestepping scheme (e.g. Runge-Kutta)\n!=================================================================================================================================="
+      }
+     ],
+     "remarks": "CASE('toulorgerk3-7c'); low-storage 2-register coefficient arrays RKA(2:s), RKb(1:s), RKc(2:s) in a SELECT CASE branch of SetTimeDiscCoefs; used by TimeStepByLSERKW2 in src/timedisc/timestep.f90; entries not copied"
+    }
+   ]
+  },
+  {
+   "id": "T0019",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "low-storage coefficient arrays (entries not copied)",
+   "artifacts": [
+    {
+     "artifact_id": "T0019.1",
+     "form": "low_storage",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "RKA/RKb/RKc",
+     "file": "src/timedisc/timedisc_vars.f90",
+     "lines": [
+      424,
+      447
+     ],
+     "stages": 8,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/timedisc/timedisc_vars.f90",
+       "lines": [
+        106,
+        108
+       ],
+       "text": "!==================================================================================================================================\n!> Function returning the coefficients of the timestepping scheme (e.g. Runge-Kutta)\n!=================================================================================================================================="
+      }
+     ],
+     "remarks": "CASE('toulorgerk4-8f'); low-storage 2-register coefficient arrays RKA(2:s), RKb(1:s), RKc(2:s) in a SELECT CASE branch of SetTimeDiscCoefs; used by TimeStepByLSERKW2 in src/timedisc/timestep.f90; entries not copied"
+    }
+   ]
+  },
+  {
+   "id": "T0020",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "low-storage coefficient arrays (entries not copied)",
+   "artifacts": [
+    {
+     "artifact_id": "T0020.1",
+     "form": "low_storage",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "RKg1/RKg2/RKg3/RKb/RKc/RKdelta",
+     "file": "src/timedisc/timedisc_vars.f90",
+     "lines": [
+      485,
+      610
+     ],
+     "stages": 20,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/timedisc/timedisc_vars.f90",
+       "lines": [
+        106,
+        108
+       ],
+       "text": "!==================================================================================================================================\n!> Function returning the coefficients of the timestepping scheme (e.g. Runge-Kutta)\n!=================================================================================================================================="
+      }
+     ],
+     "remarks": "CASE('ketchesonrk4-20'); low-storage 3-register coefficient arrays RKg1, RKg2, RKg3, RKb, RKc, RKdelta (1:s) in a SELECT CASE branch of SetTimeDiscCoefs; used by TimeStepByLSERKK3 in src/timedisc/timestep.f90; entries not copied"
+    }
+   ]
+  },
+  {
+   "id": "T0021",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "low-storage coefficient arrays (entries not copied)",
+   "artifacts": [
+    {
+     "artifact_id": "T0021.1",
+     "form": "low_storage",
+     "type_T": false,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "RKg1/RKg2/RKg3/RKb/RKc/RKdelta",
+     "file": "src/timedisc/timedisc_vars.f90",
+     "lines": [
+      645,
+      757
+     ],
+     "stages": 18,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "src/timedisc/timedisc_vars.f90",
+       "lines": [
+        106,
+        108
+       ],
+       "text": "!==================================================================================================================================\n!> Function returning the coefficients of the timestepping scheme (e.g. Runge-Kutta)\n!=================================================================================================================================="
+      }
+     ],
+     "remarks": "CASE('ketchesonrk4-18'); low-storage 3-register coefficient arrays RKg1, RKg2, RKg3, RKb, RKc, RKdelta (1:s) in a SELECT CASE branch of SetTimeDiscCoefs; used by TimeStepByLSERKK3 in src/timedisc/timestep.f90; entries not copied"
+    }
+   ]
+  },
+  {
+   "id": "T0022",
+   "outcome": "passover",
+   "reason": "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+   "note": "low-storage artifact T0021.1 (src/timedisc/timedisc_vars.f90 lines 645-757); the rest of the region is the implicit 'eulerimplicit' tableau (out of type)",
+   "artifacts": []
+  },
+  {
+   "id": "T0023",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "implicit ESDIRK and Crank-Nicolson tableaux (RKA_implicit, RKb_implicit, RKb_embedded, RKc_implicit, RKb_denseout) and CFL scaling arrays",
+   "artifacts": []
+  },
+  {
+   "id": "T0024",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "implicit ESDIRK tableaux (RKA_implicit, RKb_implicit, RKb_embedded, RKc_implicit) and CFL scaling arrays",
+   "artifacts": []
+  },
+  {
+   "id": "T0025",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "SetTimeStep selector and the generic 2-register low-storage step routine TimeStepByLSERKW2, which reads coefficient arrays from timedisc_vars.f90; no literal weights",
+   "artifacts": []
+  },
+  {
+   "id": "T0026",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "generic 3-register low-storage step routine TimeStepByLSERKK3, which reads coefficient arrays from timedisc_vars.f90; no literal weights",
+   "artifacts": []
+  },
+  {
+   "id": "T0027",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "implicit ESDIRK step routine TimeStepByESDIRK (Newton solve) reading coefficient arrays",
+   "artifacts": []
+  },
+  {
+   "id": "T0028",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "implicit ESDIRK step routine with adaptive Newton tolerance from embedded weights",
+   "artifacts": []
+  }
+ ],
+ "passover_notes": [
+  {
+   "region_id": "T0016",
+   "note": "Region also overlaps artifact T0015.2, recorded once under T0015."
+  },
+  {
+   "region_id": "T0017",
+   "note": "Region also overlaps artifact T0016.1, recorded once under T0016."
+  },
+  {
+   "region_id": "T0018",
+   "note": "Region also overlaps artifact T0017.1, recorded once under T0017."
+  },
+  {
+   "region_id": "T0019",
+   "note": "Region also overlaps artifact T0018.1, recorded once under T0018."
+  },
+  {
+   "region_id": "T0020",
+   "note": "Region also overlaps artifact T0019.1, recorded once under T0019."
+  },
+  {
+   "region_id": "T0021",
+   "note": "Region also overlaps artifact T0020.1, recorded once under T0020."
+  }
+ ],
+ "counts": {
+  "regions": 28,
+  "with_artifacts": 7,
+  "passover_by_reason": {
+   "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 15,
+   "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 5,
+   "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 1
+  },
+  "artifacts": 8,
+  "artifacts_type_T": 0,
+  "step_code": 0,
+  "inactive": 0,
+  "entries": 0,
+  "computed_entries": 0
+ }
+}

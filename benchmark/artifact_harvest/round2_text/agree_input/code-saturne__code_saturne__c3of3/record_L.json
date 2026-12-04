@@ -1,0 +1,437 @@
+{
+ "repository": "code-saturne/code_saturne",
+ "commit": "70ed2f2418912c97fafdd633f78a7ee79e07c8f6",
+ "regions": [
+  {
+   "id": "T0109",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments/identifiers of mesh preprocessor code; no RK coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0110",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments/identifiers of mesh preprocessor code; no RK coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0111",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments/identifiers of mesh preprocessor code; no RK coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0112",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments/identifiers of mesh preprocessor code; no RK coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0113",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments/identifiers of mesh preprocessor code; no RK coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0114",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments/identifiers of mesh preprocessor code; no RK coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0115",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments/identifiers of mesh preprocessor code; no RK coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0116",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments/identifiers of mesh preprocessor code; no RK coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0117",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments/identifiers of mesh preprocessor code; no RK coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0118",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments/identifiers of mesh preprocessor code; no RK coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0119",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments/identifiers of mesh preprocessor code; no RK coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0120",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments/identifiers of mesh preprocessor code; no RK coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0121",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments/identifiers of mesh preprocessor code; no RK coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0122",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments/identifiers of mesh preprocessor code; no RK coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0123",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments/identifiers of mesh preprocessor code; no RK coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0124",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments/identifiers of mesh preprocessor code; no RK coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0125",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments/identifiers of mesh preprocessor code; no RK coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0126",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments/identifiers of mesh preprocessor code; no RK coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0127",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the residual variable name 'rk0' in the saddle-point solver; no RK coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0128",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Only names, includes, calls, comments or member declarations of the RK integrator; no literal coefficients in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0129",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Only names, includes, calls, comments or member declarations of the RK integrator; no literal coefficients in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0130",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Only names, includes, calls, comments or member declarations of the RK integrator; no literal coefficients in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0131",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Only names, includes, calls, comments or member declarations of the RK integrator; no literal coefficients in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0132",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Only names, includes, calls, comments or member declarations of the RK integrator; no literal coefficients in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0133",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Only names, includes, calls, comments or member declarations of the RK integrator; no literal coefficients in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0134",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Only names, includes, calls, comments or member declarations of the RK integrator; no literal coefficients in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0135",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Only names, includes, calls, comments or member declarations of the RK integrator; no literal coefficients in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0136",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Only names, includes, calls, comments or member declarations of the RK integrator; no literal coefficients in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0137",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Only names, includes, calls, comments or member declarations of the RK integrator; no literal coefficients in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0138",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Explicit RK coefficient tables in runge_kutta_integrator::init_scheme_(). Cases CS_RK2_MP (lines 453-457) and CS_RK3/CS_RK3_WRAY (lines 466-472) lie outside this region and outside T0139, so they are not recorded.",
+   "artifacts": [
+    {
+     "artifact_id": "T0138.1",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "CS_RK1",
+     "file": "src/base/cs_runge_kutta_integrator.h",
+     "lines": [
+      434,
+      435
+     ],
+     "remarks": "case CS_RK1. Scalar assignments inside a switch case of init_scheme_() into cs_array_2d _a(i,j) (0-based) and cs_array _c[i]. Shifted layout 'adapted from the Butcher tableau' (code comment): row i of _a holds the coefficients used to form stage i+1, so the last row holds the weights; _c[i] likewise belongs to the stage formed by row i. Several entries may share one line, separated by commas. _a and _c are zeroed before the switch (unset entries are 0)."
+    },
+    {
+     "artifact_id": "T0138.2",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "CS_RK2_HEUN",
+     "file": "src/base/cs_runge_kutta_integrator.h",
+     "lines": [
+      443,
+      447
+     ],
+     "remarks": "case CS_RK2 falls through to case CS_RK2_HEUN (one table for both enum values). Scalar assignments inside a switch case of init_scheme_() into cs_array_2d _a(i,j) (0-based) and cs_array _c[i]. Shifted layout 'adapted from the Butcher tableau' (code comment): row i of _a holds the coefficients used to form stage i+1, so the last row holds the weights; _c[i] likewise belongs to the stage formed by row i. Several entries may share one line, separated by commas. _a and _c are zeroed before the switch (unset entries are 0)."
+    }
+   ]
+  },
+  {
+   "id": "T0139",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Explicit RK coefficient tables in runge_kutta_integrator::init_scheme_().",
+   "artifacts": [
+    {
+     "artifact_id": "T0139.1",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "CS_RK3_SSP",
+     "file": "src/base/cs_runge_kutta_integrator.h",
+     "lines": [
+      478,
+      484
+     ],
+     "remarks": "case CS_RK3_SSP. Scalar assignments inside a switch case of init_scheme_() into cs_array_2d _a(i,j) (0-based) and cs_array _c[i]. Shifted layout 'adapted from the Butcher tableau' (code comment): row i of _a holds the coefficients used to form stage i+1, so the last row holds the weights; _c[i] likewise belongs to the stage formed by row i. Several entries may share one line, separated by commas. _a and _c are zeroed before the switch (unset entries are 0)."
+    },
+    {
+     "artifact_id": "T0139.2",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "CS_RK4",
+     "file": "src/base/cs_runge_kutta_integrator.h",
+     "lines": [
+      490,
+      498
+     ],
+     "remarks": "case CS_RK4. Scalar assignments inside a switch case of init_scheme_() into cs_array_2d _a(i,j) (0-based) and cs_array _c[i]. Shifted layout 'adapted from the Butcher tableau' (code comment): row i of _a holds the coefficients used to form stage i+1, so the last row holds the weights; _c[i] likewise belongs to the stage formed by row i. Several entries may share one line, separated by commas. _a and _c are zeroed before the switch (unset entries are 0)."
+    }
+   ]
+  },
+  {
+   "id": "T0140",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Overlaps T0139 (695-722) but holds only rhs-completion function declarations/docs; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0141",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Only names, includes, calls, comments or member declarations of the RK integrator; no literal coefficients in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0142",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Enum of RK scheme identifiers and a descriptor struct; no coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0143",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Enum of RK scheme identifiers and a descriptor struct; no coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0144",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Only names, includes, calls, comments or member declarations of the RK integrator; no literal coefficients in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0145",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Only names, includes, calls, comments or member declarations of the RK integrator; no literal coefficients in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0146",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Only names, includes, calls, comments or member declarations of the RK integrator; no literal coefficients in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0147",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Only names, includes, calls, comments or member declarations of the RK integrator; no literal coefficients in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0148",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Only names, includes, calls, comments or member declarations of the RK integrator; no literal coefficients in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0149",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Only names, includes, calls, comments or member declarations of the RK integrator; no literal coefficients in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0150",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Only names, includes, calls, comments or member declarations of the RK integrator; no literal coefficients in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0151",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Only names, includes, calls, comments or member declarations of the RK integrator; no literal coefficients in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0152",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Only names, includes, calls, comments or member declarations of the RK integrator; no literal coefficients in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0153",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Only names, includes, calls, comments or member declarations of the RK integrator; no literal coefficients in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0154",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Only names, includes, calls, comments or member declarations of the RK integrator; no literal coefficients in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0155",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Only names, includes, calls, comments or member declarations of the RK integrator; no literal coefficients in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0156",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Only names, includes, calls, comments or member declarations of the RK integrator; no literal coefficients in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0157",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Only names, includes, calls, comments or member declarations of the RK integrator; no literal coefficients in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0158",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Only names, includes, calls, comments or member declarations of the RK integrator; no literal coefficients in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0159",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Only names, includes, calls, comments or member declarations of the RK integrator; no literal coefficients in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0160",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Only names, includes, calls, comments or member declarations of the RK integrator; no literal coefficients in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0161",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Only names, includes, calls, comments or member declarations of the RK integrator; no literal coefficients in the region.",
+   "artifacts": []
+  }
+ ],
+ "counts": {
+  "regions": 53,
+  "with_artifacts": 2,
+  "passover_by_reason": {
+   "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 51
+  },
+  "artifacts": 4,
+  "artifacts_type_T": 4,
+  "explicit_rk_other_layouts": 0
+ }
+}

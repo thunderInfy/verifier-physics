@@ -1,0 +1,377 @@
+{
+ "repository": "GeoscienceAustralia/anuga_core",
+ "commit": "2eb1c9b8731cb3a9999128c81de49762d22be3e0",
+ "regions": [
+  {
+   "id": "T0048",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0049",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0050",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0050.1",
+     "form": "shu_osher",
+     "type_T": true,
+     "name_in_code": "_evolve_one_rk2_step_gpu",
+     "file": "anuga/shallow_water/shallow_water_domain.py",
+     "lines": [
+      7315,
+      7315
+     ],
+     "remarks": "Procedural layout: two Euler substeps via update_conserved_quantities_gpu(gpu_dom, self.timestep) (step multiplier implicit, no literal), then the only literal combination coefficients are the two positional arguments of saxpy_conserved_quantities_gpu(gpu_dom, a, b) on this line, meaning Q = a*Q_current + b*Q_backup (backup taken at step start)."
+    }
+   ]
+  },
+  {
+   "id": "T0051",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0052",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0053",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Region holds the start of _evolve_one_rk3_step_gpu (docstring, imports); its literal combination coefficients are at lines 7771/7791, outside this region (recorded from T0054).",
+   "artifacts": []
+  },
+  {
+   "id": "T0054",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0054.1",
+     "form": "shu_osher",
+     "type_T": true,
+     "name_in_code": "_evolve_one_rk3_step_gpu",
+     "file": "anuga/shallow_water/shallow_water_domain.py",
+     "lines": [
+      7771,
+      7791
+     ],
+     "remarks": "Procedural layout: three Euler substeps via update_conserved_quantities_gpu(gpu_dom, self.timestep) (step multiplier implicit). Literal combination coefficients are call arguments: line 7771 saxpy_conserved_quantities_gpu(gpu_dom, a, b) meaning Q = a*Q_current + b*Q_backup; line 7791 saxpy3_conserved_quantities_gpu(gpu_dom, a, b, c) meaning Q = (a*Q_current + b*Q_backup)/c. Backup is the step-start state. Line 7771 lies just before this region; 7791 is inside."
+    }
+   ]
+  },
+  {
+   "id": "T0055",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Region holds the C-loop RK3 dispatch call and comments; the coefficients live in compiled C code not provided. evolve_one_rk3_step literals at 7993/8030 are outside this region (recorded from T0056).",
+   "artifacts": []
+  },
+  {
+   "id": "T0056",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0056.1",
+     "form": "shu_osher",
+     "type_T": true,
+     "name_in_code": "evolve_one_rk3_step",
+     "file": "anuga/shallow_water/shallow_water_domain.py",
+     "lines": [
+      7993,
+      8030
+     ],
+     "remarks": "Procedural layout (CPU path): three Euler substeps via self.update_conserved_quantities() (step multiplier implicit). Literal combination coefficients are call arguments: line 7993 self.saxpy_conserved_quantities(a, b) meaning Q = a*Q_current + b*Q_backup; line 8030 self.saxpy_conserved_quantities(a, b, c) meaning (a*Q_current + b*Q_backup)/c. Line 8026 is a commented-out alternative call, not live code. Line 7993 lies before this region; 8030 is inside."
+    }
+   ]
+  },
+  {
+   "id": "T0057",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0058",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0059",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0060",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Cython extern declarations and comments for RK2/RK3 kernels; coefficients are function parameters, no literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0061",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0062",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0063",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Docstrings of rk2/rk3 GPU step wrappers calling compiled C loops not provided; no literal coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0064",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Kernel wrappers saxpy/saxpy3 take coefficients as parameters; docstrings mention example argument values only as text.",
+   "artifacts": []
+  },
+  {
+   "id": "T0065",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Kernel wrapper methods passing coefficients as parameters; no literals.",
+   "artifacts": []
+  },
+  {
+   "id": "T0066",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0067",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0068",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0069",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0070",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0071",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0072",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Unit test of the saxpy3 kernel with literal arguments checking arithmetic; a kernel test, not an RK method definition.",
+   "artifacts": []
+  },
+  {
+   "id": "T0073",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0074",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0075",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0076",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0077",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0078",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0079",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0080",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0081",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0082",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0083",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0084",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0085",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0086",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0087",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0088",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Kernel-by-kernel comparison test calling saxpy with literal arguments; a kernel test, not an RK method definition.",
+   "artifacts": []
+  },
+  {
+   "id": "T0089",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0090",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Test harness comparing OMP vs GPU kernels; final saxpy call with literal arguments reproduces a step for comparison, not an RK method definition in the solver.",
+   "artifacts": []
+  },
+  {
+   "id": "T0091",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0092",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are RK2/RK3/SSP-RK3 names in comments, docstrings, strings or method selectors; no coefficient data in region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0093",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Test harness comparing OMP vs GPU kernels; final saxpy call with literal arguments reproduces a step for comparison, not an RK method definition in the solver.",
+   "artifacts": []
+  }
+ ],
+ "counts": {
+  "regions": 46,
+  "with_artifacts": 3,
+  "passover_by_reason": {
+   "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 43
+  },
+  "artifacts": 3,
+  "artifacts_type_T": 3,
+  "explicit_rk_other_layouts": 0
+ }
+}

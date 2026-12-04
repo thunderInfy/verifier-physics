@@ -1,0 +1,637 @@
+{
+ "repository": "CliMA/ClimaTimeSteppers.jl",
+ "commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1",
+ "regions": [
+  {
+   "id": "T0001",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0002",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0003",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0004",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0005",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0006",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0007",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0007.1",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "SSP22Heuns",
+     "file": "src/solvers/explicit_tableaus.jl",
+     "lines": [
+      93,
+      95
+     ],
+     "remarks": "ExplicitTableau(; a=@SArray([...]) matrix rows on separate lines (93-94), b=@SArray vector on line 95); c not given (defaults to row sums of a)."
+    },
+    {
+     "artifact_id": "T0007.2",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "SSP33ShuOsher",
+     "file": "src/solvers/explicit_tableaus.jl",
+     "lines": [
+      107,
+      111
+     ],
+     "remarks": "Butcher form despite the name: a=@SArray matrix rows on lines 107-109, b vector on line 111; c not given (defaults to row sums of a)."
+    },
+    {
+     "artifact_id": "T0007.3",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "RK4",
+     "file": "src/solvers/explicit_tableaus.jl",
+     "lines": [
+      125,
+      130
+     ],
+     "remarks": "a=@SArray matrix rows on lines 125-128, b vector on line 130; c not given (defaults to row sums of a)."
+    }
+   ]
+  },
+  {
+   "id": "T0008",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0009",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0010",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0011",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0012",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "IMEX SSPRK solver code; β is derived at run time from a given tableau (diag of vcat(a_exp, b_exp')); no literal coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0013",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "IMEX SSPRK solver stage-update code; no literal coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0014",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "IMEX ARK tableaux (ARS family) with explicit and implicit parts, plus IMEXTableau struct code.",
+   "artifacts": []
+  },
+  {
+   "id": "T0015",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "IMEX tableaux (ARS443, IMKG family via IMKGTableau, IMEX SSP222/SSP322/SSP332/SSP333/SSP433, DBM453).",
+   "artifacts": []
+  },
+  {
+   "id": "T0016",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "IMEX tableaux DBM453/HOMMEM1 (a_exp together with a_imp).",
+   "artifacts": []
+  },
+  {
+   "id": "T0017",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "IMEX tableaux HOMMEM1, ARK2GKC, ARK437L2SA1 (explicit and implicit parts).",
+   "artifacts": []
+  },
+  {
+   "id": "T0018",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "IMEX tableaux ARK437L2SA1/ARK548L2SA2 as scalar element assignments of a_exp/a_imp/b/c.",
+   "artifacts": []
+  },
+  {
+   "id": "T0019",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "IMEX tableau ARK548L2SA2 element assignments and IMEXTableau construction.",
+   "artifacts": []
+  },
+  {
+   "id": "T0020",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "",
+   "artifacts": [
+    {
+     "artifact_id": "T0020.1",
+     "form": "low_storage",
+     "type_T": false,
+     "name_in_code": "LSRK54CarpenterKennedy",
+     "file": "src/solvers/lsrk.jl",
+     "lines": [
+      119,
+      139
+     ],
+     "remarks": "2N low-storage tuples RKA (lines 119-123), RKB (127-131), RKC (135-139) of RT(p // q) rational entries, one per line; in function tableau(::LSRK54CarpenterKennedy, RT)."
+    },
+    {
+     "artifact_id": "T0020.2",
+     "form": "low_storage",
+     "type_T": false,
+     "name_in_code": "LSRK144NiegemannDiehlBusch",
+     "file": "src/solvers/lsrk.jl",
+     "lines": [
+      156,
+      203
+     ],
+     "remarks": "2N low-storage tuples RKA (lines 156-169), RKB (173-186), RKC (190-203) of RT(decimal) entries, one per line."
+    }
+   ]
+  },
+  {
+   "id": "T0021",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "LSRK144NiegemannDiehlBusch (lines 156-203) overlaps this region but is already recorded as T0020.2.",
+   "artifacts": [
+    {
+     "artifact_id": "T0021.1",
+     "form": "low_storage",
+     "type_T": false,
+     "name_in_code": "LSRKEulerMethod",
+     "file": "src/solvers/lsrk.jl",
+     "lines": [
+      217,
+      217
+     ],
+     "remarks": "One-line 2N low-storage tableau: LowStorageRungeKutta2NTableau((A,), (B,), (C,)) with single-entry tuples, in order A, B, C."
+    }
+   ]
+  },
+  {
+   "id": "T0022",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "MIS struct/solver code only; MIS coefficient literals start at line 170 (recorded in T0023).",
+   "artifacts": []
+  },
+  {
+   "id": "T0023",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Lines 139-160 are update code; MIS coefficient matrices recorded as other explicit RK layout (multirate).",
+   "artifacts": [
+    {
+     "artifact_id": "T0023.1",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "name_in_code": "MIS2",
+     "file": "src/solvers/mis.jl",
+     "lines": [
+      171,
+      183
+     ],
+     "remarks": "Multirate infinitesimal step (MIS) coefficients: three @SArray RT[...] matrices α, β, γ written row by row (rows on separate lines, entries separated by spaces), 1-based row/column indexing; β has diagonal entries; d, c, c̃ are derived at run time by MultirateInfinitesimalStepTableau, not literal. Not Butcher form."
+    },
+    {
+     "artifact_id": "T0023.2",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "name_in_code": "MIS3C",
+     "file": "src/solvers/mis.jl",
+     "lines": [
+      196,
+      208
+     ],
+     "remarks": "Multirate infinitesimal step (MIS) coefficients: three @SArray RT[...] matrices α, β, γ written row by row (rows on separate lines, entries separated by spaces), 1-based row/column indexing; β has diagonal entries; d, c, c̃ are derived at run time by MultirateInfinitesimalStepTableau, not literal. Not Butcher form."
+    },
+    {
+     "artifact_id": "T0023.3",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "name_in_code": "MIS4",
+     "file": "src/solvers/mis.jl",
+     "lines": [
+      221,
+      236
+     ],
+     "remarks": "Multirate infinitesimal step (MIS) coefficients: three @SArray RT[...] matrices α, β, γ written row by row (rows on separate lines, entries separated by spaces), 1-based row/column indexing; β has diagonal entries; d, c, c̃ are derived at run time by MultirateInfinitesimalStepTableau, not literal. Not Butcher form."
+    },
+    {
+     "artifact_id": "T0023.4",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "name_in_code": "MIS4a",
+     "file": "src/solvers/mis.jl",
+     "lines": [
+      249,
+      266
+     ],
+     "remarks": "Multirate infinitesimal step (MIS) coefficients: three @SArray RT[...] matrices α, β, γ written row by row (rows on separate lines, entries separated by spaces), 1-based row/column indexing; β has diagonal entries; d, c, c̃ are derived at run time by MultirateInfinitesimalStepTableau, not literal. Not Butcher form."
+    },
+    {
+     "artifact_id": "T0023.5",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "name_in_code": "TVDMISA",
+     "file": "src/solvers/mis.jl",
+     "lines": [
+      280,
+      292
+     ],
+     "remarks": "Multirate infinitesimal step (MIS) coefficients: three @SArray RT[...] matrices α, β, γ written row by row (rows on separate lines, entries separated by spaces), 1-based row/column indexing; β has diagonal entries; d, c, c̃ are derived at run time by MultirateInfinitesimalStepTableau, not literal. Not Butcher form."
+    },
+    {
+     "artifact_id": "T0023.6",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "name_in_code": "TVDMISB",
+     "file": "src/solvers/mis.jl",
+     "lines": [
+      306,
+      318
+     ],
+     "remarks": "Multirate infinitesimal step (MIS) coefficients: three @SArray RT[...] matrices α, β, γ written row by row (rows on separate lines, entries separated by spaces), 1-based row/column indexing; β has diagonal entries; d, c, c̃ are derived at run time by MultirateInfinitesimalStepTableau, not literal. Not Butcher form."
+    }
+   ]
+  },
+  {
+   "id": "T0024",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0025",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0026",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0027",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0028",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0029",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0030",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "Rosenbrock tableau SSPKnoth (α, Γ, b @SMatrix literals, lines 281-291).",
+   "artifacts": []
+  },
+  {
+   "id": "T0031",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Multirate Wicker-Skamarock tableaux hold only stage fractions; recorded as other explicit RK layout.",
+   "artifacts": [
+    {
+     "artifact_id": "T0031.1",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "name_in_code": "WSRK2",
+     "file": "src/solvers/wickerskamarock.jl",
+     "lines": [
+      99,
+      99
+     ],
+     "remarks": "Wicker-Skamarock multirate RK layout: only a tuple c of stage time fractions in WickerSkamarockRungeKuttaTableau((...)); stage update rule is in update_inner! code. Not Butcher form."
+    },
+    {
+     "artifact_id": "T0031.2",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "name_in_code": "WSRK3",
+     "file": "src/solvers/wickerskamarock.jl",
+     "lines": [
+      107,
+      107
+     ],
+     "remarks": "Wicker-Skamarock multirate RK layout: only a tuple c of stage time fractions in WickerSkamarockRungeKuttaTableau((...)). Not Butcher form."
+    }
+   ]
+  },
+  {
+   "id": "T0032",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0033",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0034",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0035",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0036",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0037",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0038",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0039",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0040",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0041",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0042",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0043",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0044",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0045",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0046",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0047",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0048",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0049",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0050",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0051",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0052",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0053",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0054",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0055",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0056",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0057",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0058",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0059",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Region also holds a Rosenbrock test tableau (lines 165-168, out of type) and IMEXTableau constructor calls.",
+   "artifacts": [
+    {
+     "artifact_id": "T0059.1",
+     "form": "butcher",
+     "type_T": true,
+     "name_in_code": "a",
+     "file": "test/unit/tableaus.jl",
+     "lines": [
+      183,
+      183
+     ],
+     "remarks": "Test fixture: 2x2 matrix literal a = [0.0 0.0; 1.0 0.0] passed to ExplicitTableau(; a = a) on line 186 (b and c default from a). Lines 188-192 pass deliberately invalid b/c in assertion-failure tests; not part of the artifact."
+    }
+   ]
+  },
+  {
+   "id": "T0060",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0061",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0062",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are names, docstrings, imports, calls or solver/test code only; no coefficient data.",
+   "artifacts": []
+  }
+ ],
+ "counts": {
+  "regions": 62,
+  "with_artifacts": 6,
+  "passover_by_reason": {
+   "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 49,
+   "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 7
+  },
+  "artifacts": 15,
+  "artifacts_type_T": 4,
+  "explicit_rk_other_layouts": 11
+ }
+}

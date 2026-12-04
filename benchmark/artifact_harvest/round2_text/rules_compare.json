@@ -1,0 +1,13 @@
+{
+ "delta": [],
+ "primary": {
+  "label": "PRIMARY: loader_v2 blind (rules R1-R4, pinned)",
+  "typed": 12
+ },
+ "round1_type_T": 74,
+ "secondary": {
+  "label": "SECONDARY: loader_v2_r56 (R1-R4 + R5/R6; rules R5/R6 were designed after seeing round-2 e1/e2/adjudicated outputs (Fortran-Astrodynamics-Toolkit rk4, pyGIMLi))",
+  "typed": 12
+ },
+ "threshold": "fewer than 20 of 74 (routes (a) and (b) together)"
+}

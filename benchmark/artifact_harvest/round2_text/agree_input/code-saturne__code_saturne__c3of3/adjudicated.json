@@ -1,0 +1,872 @@
+{
+ "repository": "code-saturne/code_saturne",
+ "commit": "70ed2f2418912c97fafdd633f78a7ee79e07c8f6",
+ "regions": [
+  {
+   "id": "T0109",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments, identifiers or strings; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0110",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments, identifiers or strings; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0111",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments, identifiers or strings; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0112",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments, identifiers or strings; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0113",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments, identifiers or strings; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0114",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments, identifiers or strings; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0115",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments, identifiers or strings; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0116",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments, identifiers or strings; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0117",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments, identifiers or strings; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0118",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments, identifiers or strings; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0119",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments, identifiers or strings; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0120",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments, identifiers or strings; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0121",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments, identifiers or strings; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0122",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments, identifiers or strings; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0123",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments, identifiers or strings; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0124",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments, identifiers or strings; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0125",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments, identifiers or strings; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0126",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the French word 'tableau' (array) in comments, identifiers or strings; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0127",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is the residual name 'rk0' in a comment of a saddle-point solver; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0128",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are Runge-Kutta integrator names, includes, calls or comments; no coefficient data in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0129",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are Runge-Kutta integrator names, includes, calls or comments; no coefficient data in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0130",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are Runge-Kutta integrator names, includes, calls or comments; no coefficient data in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0131",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are Runge-Kutta integrator names, includes, calls or comments; no coefficient data in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0132",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are Runge-Kutta integrator names, includes, calls or comments; no coefficient data in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0133",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are Runge-Kutta integrator names, includes, calls or comments; no coefficient data in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0134",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are Runge-Kutta integrator names, includes, calls or comments; no coefficient data in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0135",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are Runge-Kutta integrator names, includes, calls or comments; no coefficient data in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0136",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are Runge-Kutta integrator names, includes, calls or comments; no coefficient data in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0137",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are Runge-Kutta integrator names, includes, calls or comments; no coefficient data in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0138",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Explicit RK coefficient assignments in init_scheme_() of cs_runge_kutta_integrator.h.",
+   "artifacts": [
+    {
+     "artifact_id": "T0138.1",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "CS_RK1",
+     "file": "src/base/cs_runge_kutta_integrator.h",
+     "lines": [
+      434,
+      435
+     ],
+     "stages": 1,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "b[1]",
+       "text": "1.",
+       "file": "src/base/cs_runge_kutta_integrator.h",
+       "line": 434,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": "A is empty for one stage; c[1] is not written.",
+     "attached_text": [
+      {
+       "file": "src/base/cs_runge_kutta_integrator.h",
+       "lines": [
+        411,
+        419
+       ],
+       "text": "  /*--------------------------------------------------------------------------*/\n  /*!\n   * \\brief  Fill integrator coeffs for a given scheme.\n   *\n   * Reference: Accuracy analysis of explicit Runge–Kutta methods\n   * applied to the incompressible Navier–Stokes equations.\n   * J.Comput.Phys. 231 (2012) 3041–3063\n   */\n  /*--------------------------------------------------------------------------*/"
+      }
+     ],
+     "remarks": "Coefficients are assigned element-wise to a 2D array _a(i,j) and 1D array _c[i] (0-based) in a switch on the scheme enum in init_scheme_(); solve_stage (lines 201-210) forms u0 + dt*sum_{j<=i} _a(i,j)*rhs_j, so row i of _a forms the input of stage i+2 and the last row the step update. Translation: _a(i,j) -> A[i+2][j+1] for i < s-1; _a(s-1,j) -> b[j+1]; _c[i] -> c[i+2] for i < s-1; the last _c entry is the time of the step update, has no Butcher position and is not recorded. The weights b are written as their own literals in the last row (not derived by code), so scope rule (e) does not apply. Arrays are zeroed by _a.zero() and _c.zero() at lines 425-426. Single-stage case: _a(0,0) at line 434 is b[1]; _c[0] at line 435 is the update time.",
+     "found_by_adjudicator": false,
+     "ambiguous": false,
+     "doc_code_mismatch": null
+    },
+    {
+     "artifact_id": "T0138.2",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "CS_RK2_HEUN",
+     "file": "src/base/cs_runge_kutta_integrator.h",
+     "lines": [
+      443,
+      447
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[2][1]",
+       "text": "1.",
+       "file": "src/base/cs_runge_kutta_integrator.h",
+       "line": 443,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "0.5",
+       "file": "src/base/cs_runge_kutta_integrator.h",
+       "line": 444,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": "0.5",
+       "file": "src/base/cs_runge_kutta_integrator.h",
+       "line": 444,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[2]",
+       "text": "1.",
+       "file": "src/base/cs_runge_kutta_integrator.h",
+       "line": 446,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": "A row 1, the diagonal and upper triangle of A, and c[1] are not written (arrays zeroed by _a.zero(), _c.zero() at lines 425-426).",
+     "attached_text": [
+      {
+       "file": "src/base/cs_runge_kutta_integrator.h",
+       "lines": [
+        411,
+        419
+       ],
+       "text": "  /*--------------------------------------------------------------------------*/\n  /*!\n   * \\brief  Fill integrator coeffs for a given scheme.\n   *\n   * Reference: Accuracy analysis of explicit Runge–Kutta methods\n   * applied to the incompressible Navier–Stokes equations.\n   * J.Comput.Phys. 231 (2012) 3041–3063\n   */\n  /*--------------------------------------------------------------------------*/"
+      }
+     ],
+     "remarks": "Coefficients are assigned element-wise to a 2D array _a(i,j) and 1D array _c[i] (0-based) in a switch on the scheme enum in init_scheme_(); solve_stage (lines 201-210) forms u0 + dt*sum_{j<=i} _a(i,j)*rhs_j, so row i of _a forms the input of stage i+2 and the last row the step update. Translation: _a(i,j) -> A[i+2][j+1] for i < s-1; _a(s-1,j) -> b[j+1]; _c[i] -> c[i+2] for i < s-1; the last _c entry is the time of the step update, has no Butcher position and is not recorded. The weights b are written as their own literals in the last row (not derived by code), so scope rule (e) does not apply. Arrays are zeroed by _a.zero() and _c.zero() at lines 425-426. Case CS_RK2 falls through to CS_RK2_HEUN (lines 439-441); _c[1] at line 447 is the update time.",
+     "found_by_adjudicator": false,
+     "ambiguous": false,
+     "doc_code_mismatch": null
+    }
+   ]
+  },
+  {
+   "id": "T0139",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Explicit RK coefficient assignments in init_scheme_() of cs_runge_kutta_integrator.h.",
+   "artifacts": [
+    {
+     "artifact_id": "T0139.1",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "CS_RK3_SSP",
+     "file": "src/base/cs_runge_kutta_integrator.h",
+     "lines": [
+      478,
+      484
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[2][1]",
+       "text": "1.",
+       "file": "src/base/cs_runge_kutta_integrator.h",
+       "line": 478,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][1]",
+       "text": "1./4.",
+       "file": "src/base/cs_runge_kutta_integrator.h",
+       "line": 479,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "1./4.",
+       "file": "src/base/cs_runge_kutta_integrator.h",
+       "line": 479,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "1./6.",
+       "file": "src/base/cs_runge_kutta_integrator.h",
+       "line": 480,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": "1./6.",
+       "file": "src/base/cs_runge_kutta_integrator.h",
+       "line": 480,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[3]",
+       "text": "2./3.",
+       "file": "src/base/cs_runge_kutta_integrator.h",
+       "line": 480,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[2]",
+       "text": "1.",
+       "file": "src/base/cs_runge_kutta_integrator.h",
+       "line": 482,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[3]",
+       "text": "1./2.",
+       "file": "src/base/cs_runge_kutta_integrator.h",
+       "line": 483,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": "A row 1, the diagonal and upper triangle of A, and c[1] are not written (arrays zeroed by _a.zero(), _c.zero() at lines 425-426).",
+     "attached_text": [
+      {
+       "file": "src/base/cs_runge_kutta_integrator.h",
+       "lines": [
+        411,
+        419
+       ],
+       "text": "  /*--------------------------------------------------------------------------*/\n  /*!\n   * \\brief  Fill integrator coeffs for a given scheme.\n   *\n   * Reference: Accuracy analysis of explicit Runge–Kutta methods\n   * applied to the incompressible Navier–Stokes equations.\n   * J.Comput.Phys. 231 (2012) 3041–3063\n   */\n  /*--------------------------------------------------------------------------*/"
+      }
+     ],
+     "remarks": "Coefficients are assigned element-wise to a 2D array _a(i,j) and 1D array _c[i] (0-based) in a switch on the scheme enum in init_scheme_(); solve_stage (lines 201-210) forms u0 + dt*sum_{j<=i} _a(i,j)*rhs_j, so row i of _a forms the input of stage i+2 and the last row the step update. Translation: _a(i,j) -> A[i+2][j+1] for i < s-1; _a(s-1,j) -> b[j+1]; _c[i] -> c[i+2] for i < s-1; the last _c entry is the time of the step update, has no Butcher position and is not recorded. The weights b are written as their own literals in the last row (not derived by code), so scope rule (e) does not apply. Arrays are zeroed by _a.zero() and _c.zero() at lines 425-426. _c[2] at line 484 is the update time.",
+     "found_by_adjudicator": false,
+     "ambiguous": false,
+     "doc_code_mismatch": null
+    },
+    {
+     "artifact_id": "T0139.2",
+     "form": "butcher",
+     "type_T": true,
+     "step_code": false,
+     "inactive": false,
+     "name_in_code": "CS_RK4",
+     "file": "src/base/cs_runge_kutta_integrator.h",
+     "lines": [
+      490,
+      498
+     ],
+     "stages": 4,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "A[2][1]",
+       "text": "1.",
+       "file": "src/base/cs_runge_kutta_integrator.h",
+       "line": 490,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][1]",
+       "text": "3./8.",
+       "file": "src/base/cs_runge_kutta_integrator.h",
+       "line": 491,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[3][2]",
+       "text": "1./8.",
+       "file": "src/base/cs_runge_kutta_integrator.h",
+       "line": 491,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][1]",
+       "text": "-1./8.",
+       "file": "src/base/cs_runge_kutta_integrator.h",
+       "line": 492,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][2]",
+       "text": "-3./8.",
+       "file": "src/base/cs_runge_kutta_integrator.h",
+       "line": 492,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "A[4][3]",
+       "text": "3./2.",
+       "file": "src/base/cs_runge_kutta_integrator.h",
+       "line": 492,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[1]",
+       "text": "1./6.",
+       "file": "src/base/cs_runge_kutta_integrator.h",
+       "line": 493,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[2]",
+       "text": "-1./18.",
+       "file": "src/base/cs_runge_kutta_integrator.h",
+       "line": 493,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[3]",
+       "text": "2./3.",
+       "file": "src/base/cs_runge_kutta_integrator.h",
+       "line": 493,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "b[4]",
+       "text": "2./9.",
+       "file": "src/base/cs_runge_kutta_integrator.h",
+       "line": 493,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[2]",
+       "text": "1.",
+       "file": "src/base/cs_runge_kutta_integrator.h",
+       "line": 495,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[3]",
+       "text": "1./2.",
+       "file": "src/base/cs_runge_kutta_integrator.h",
+       "line": 496,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "c[4]",
+       "text": "1.",
+       "file": "src/base/cs_runge_kutta_integrator.h",
+       "line": 497,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      }
+     ],
+     "implicit_zeros": "A row 1, the diagonal and upper triangle of A, and c[1] are not written (arrays zeroed by _a.zero(), _c.zero() at lines 425-426).",
+     "attached_text": [
+      {
+       "file": "src/base/cs_runge_kutta_integrator.h",
+       "lines": [
+        411,
+        419
+       ],
+       "text": "  /*--------------------------------------------------------------------------*/\n  /*!\n   * \\brief  Fill integrator coeffs for a given scheme.\n   *\n   * Reference: Accuracy analysis of explicit Runge–Kutta methods\n   * applied to the incompressible Navier–Stokes equations.\n   * J.Comput.Phys. 231 (2012) 3041–3063\n   */\n  /*--------------------------------------------------------------------------*/"
+      }
+     ],
+     "remarks": "Coefficients are assigned element-wise to a 2D array _a(i,j) and 1D array _c[i] (0-based) in a switch on the scheme enum in init_scheme_(); solve_stage (lines 201-210) forms u0 + dt*sum_{j<=i} _a(i,j)*rhs_j, so row i of _a forms the input of stage i+2 and the last row the step update. Translation: _a(i,j) -> A[i+2][j+1] for i < s-1; _a(s-1,j) -> b[j+1]; _c[i] -> c[i+2] for i < s-1; the last _c entry is the time of the step update, has no Butcher position and is not recorded. The weights b are written as their own literals in the last row (not derived by code), so scope rule (e) does not apply. Arrays are zeroed by _a.zero() and _c.zero() at lines 425-426. _c[3] at line 498 is the update time.",
+     "found_by_adjudicator": false,
+     "ambiguous": false,
+     "doc_code_mismatch": null
+    }
+   ]
+  },
+  {
+   "id": "T0140",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Region holds doc comments and function declarations of the RK integrator API; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0141",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Region holds RHS-completion code and inline helpers of the RK integrator; no coefficient data.",
+   "artifacts": []
+  },
+  {
+   "id": "T0142",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are Runge-Kutta integrator names, includes, calls or comments; no coefficient data in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0143",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are Runge-Kutta integrator names, includes, calls or comments; no coefficient data in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0144",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are Runge-Kutta integrator names, includes, calls or comments; no coefficient data in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0145",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are Runge-Kutta integrator names, includes, calls or comments; no coefficient data in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0146",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are Runge-Kutta integrator names, includes, calls or comments; no coefficient data in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0147",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are Runge-Kutta integrator names, includes, calls or comments; no coefficient data in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0148",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are Runge-Kutta integrator names, includes, calls or comments; no coefficient data in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0149",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are Runge-Kutta integrator names, includes, calls or comments; no coefficient data in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0150",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are Runge-Kutta integrator names, includes, calls or comments; no coefficient data in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0151",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are Runge-Kutta integrator names, includes, calls or comments; no coefficient data in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0152",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are Runge-Kutta integrator names, includes, calls or comments; no coefficient data in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0153",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are Runge-Kutta integrator names, includes, calls or comments; no coefficient data in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0154",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are Runge-Kutta integrator names, includes, calls or comments; no coefficient data in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0155",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are Runge-Kutta integrator names, includes, calls or comments; no coefficient data in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0156",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are Runge-Kutta integrator names, includes, calls or comments; no coefficient data in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0157",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are Runge-Kutta integrator names, includes, calls or comments; no coefficient data in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0158",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are Runge-Kutta integrator names, includes, calls or comments; no coefficient data in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0159",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are Runge-Kutta integrator names, includes, calls or comments; no coefficient data in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0160",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are Runge-Kutta integrator names, includes, calls or comments; no coefficient data in the region.",
+   "artifacts": []
+  },
+  {
+   "id": "T0161",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hits are Runge-Kutta integrator names, includes, calls or comments; no coefficient data in the region.",
+   "artifacts": []
+  }
+ ],
+ "matching": [
+  {
+   "artifact_id": "T0138.1",
+   "P_id": "T0138.1",
+   "Q_id": "T0138.1",
+   "L_id": "T0138.1"
+  },
+  {
+   "artifact_id": "T0138.2",
+   "P_id": "T0138.2",
+   "Q_id": "T0138.2",
+   "L_id": "T0138.2"
+  },
+  {
+   "artifact_id": "T0139.1",
+   "P_id": "T0139.1",
+   "Q_id": "T0139.1",
+   "L_id": "T0139.1"
+  },
+  {
+   "artifact_id": "T0139.2",
+   "P_id": "T0139.2",
+   "Q_id": "T0139.2",
+   "L_id": "T0139.2"
+  }
+ ],
+ "unmatched": {
+  "P": [],
+  "Q": [],
+  "L": []
+ },
+ "passover_notes": [
+  {
+   "region_id": "T0138",
+   "note": "The same switch assigns literal coefficients for CS_RK2_MP (lines 451-457) and CS_RK3/CS_RK3_WRAY (lines 461-472), which lie outside every hit region and so are not in round 1."
+  }
+ ],
+ "counts": {
+  "regions": 53,
+  "with_artifacts": 2,
+  "passover_by_reason": {
+   "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 51
+  },
+  "artifacts": 4,
+  "artifacts_type_T": 4,
+  "step_code": 0,
+  "inactive": 0,
+  "entries": 26,
+  "computed_entries": 0,
+  "found_by_adjudicator": 0,
+  "ambiguous": 0,
+  "doc_code_mismatch": 0
+ }
+}

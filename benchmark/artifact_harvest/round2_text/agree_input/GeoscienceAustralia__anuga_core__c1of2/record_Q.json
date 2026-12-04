@@ -1,0 +1,969 @@
+{
+ "repository": "GeoscienceAustralia/anuga_core",
+ "commit": "2eb1c9b8731cb3a9999128c81de49762d22be3e0",
+ "regions": [
+  {
+   "id": "T0001",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "timestepping method names and substep counts list in set_timestepping_method",
+   "artifacts": []
+  },
+  {
+   "id": "T0002",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "evolve loop dispatching on timestepping method names",
+   "artifacts": []
+  },
+  {
+   "id": "T0003",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test calling set_timestepping_method with method names",
+   "artifacts": []
+  },
+  {
+   "id": "T0004",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment on default timestepping method",
+   "artifacts": []
+  },
+  {
+   "id": "T0005",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "boundary flux integral accumulation with per-substep weights on boundary_flux_sum (lines 52-61); flux time-integration weights, not an RK step or tableau",
+   "artifacts": []
+  },
+  {
+   "id": "T0006",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment mentioning RK2 in rate operator",
+   "artifacts": []
+  },
+  {
+   "id": "T0007",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test docstrings mentioning rk2/rk3",
+   "artifacts": []
+  },
+  {
+   "id": "T0008",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "tracer boundary flux integral accumulation with per-substep weights (lines 40-49); flux time-integration weights, not an RK step or tableau",
+   "artifacts": []
+  },
+  {
+   "id": "T0009",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "module docstring mentioning RK2",
+   "artifacts": []
+  },
+  {
+   "id": "T0010",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "docstring mentioning RK2 modes",
+   "artifacts": []
+  },
+  {
+   "id": "T0011",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "test docstrings and prints mentioning RK2",
+   "artifacts": []
+  },
+  {
+   "id": "T0012",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "module docstring mentioning RK3",
+   "artifacts": []
+  },
+  {
+   "id": "T0013",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "docstring mentioning RK3 modes",
+   "artifacts": []
+  },
+  {
+   "id": "T0014",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "prints mentioning RK3",
+   "artifacts": []
+  },
+  {
+   "id": "T0015",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment mentioning RK2 in extrapolation kernel",
+   "artifacts": []
+  },
+  {
+   "id": "T0016",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "per-cell update kernel with run-time saxpy parameters a, b; comments only",
+   "artifacts": []
+  },
+  {
+   "id": "T0017",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "forcing/update kernel with run-time saxpy parameters a, b; no literal weights",
+   "artifacts": []
+  },
+  {
+   "id": "T0018",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "forcing/update kernel with run-time parameters; backup kernel",
+   "artifacts": []
+  },
+  {
+   "id": "T0019",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "backup kernel and saxpy kernel with run-time parameters a, b, c",
+   "artifacts": []
+  },
+  {
+   "id": "T0020",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "saxpy kernel with run-time parameters a, b, c",
+   "artifacts": []
+  },
+  {
+   "id": "T0021",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "saxpy kernel with run-time parameters; protect kernel",
+   "artifacts": []
+  },
+  {
+   "id": "T0022",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "fused prepare-step kernel; comments mentioning RK2 backup",
+   "artifacts": []
+  },
+  {
+   "id": "T0023",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "fused prepare-step kernel; comment mentioning RK2 backup",
+   "artifacts": []
+  },
+  {
+   "id": "T0024",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment mentioning RK2 average in edge-based kernel",
+   "artifacts": []
+  },
+  {
+   "id": "T0025",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment mentioning RK2 flux calls in ghost-ring update",
+   "artifacts": []
+  },
+  {
+   "id": "T0026",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "function prototypes and comments mentioning RK2",
+   "artifacts": []
+  },
+  {
+   "id": "T0027",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "struct field comment for RK2 backup arrays",
+   "artifacts": []
+  },
+  {
+   "id": "T0028",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "function prototypes and comments for RK2/RK3 step functions",
+   "artifacts": []
+  },
+  {
+   "id": "T0029",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment on mapping RK2 backup arrays",
+   "artifacts": []
+  },
+  {
+   "id": "T0030",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment mentioning RK2 backup in fused kernel wrapper",
+   "artifacts": []
+  },
+  {
+   "id": "T0031",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment on boundary flux substep indexing; wrapper functions",
+   "artifacts": []
+  },
+  {
+   "id": "T0032",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "saxpy wrapper functions with run-time parameters",
+   "artifacts": []
+  },
+  {
+   "id": "T0033",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "fused forcing/update wrapper with run-time parameters a, b",
+   "artifacts": []
+  },
+  {
+   "id": "T0034",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "ADER-2 step code; comment mentioning RK2 backup",
+   "artifacts": []
+  },
+  {
+   "id": "T0035",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "forward Euler step; comment mentioning RK2/ADER2 launch structure",
+   "artifacts": []
+  },
+  {
+   "id": "T0036",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": null,
+   "artifacts": [
+    {
+     "artifact_id": "T0036.1",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": false,
+     "name_in_code": "gpu_evolve_one_rk2_step",
+     "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+     "lines": [
+      686,
+      817
+     ],
+     "stages": 2,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[1][0]",
+       "text": "1",
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "line": 773,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": {
+        "operand": "&GD->D",
+        "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+        "line": 773
+       },
+       "scope": null
+      },
+      {
+       "pos": "beta[1][0]",
+       "text": "1",
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "line": 773,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": {
+        "operand": "timestep",
+        "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+        "line": 773
+       },
+       "scope": null,
+       "factors": [
+        "1"
+       ],
+       "factor_source": [
+        null
+       ]
+      },
+      {
+       "pos": "alpha[2][0]",
+       "text": "0.5",
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "line": 811,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "alpha[2][1]",
+       "text": "0.5",
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "line": 811,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "0.5",
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "line": 811,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": {
+        "operand": "timestep",
+        "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+        "line": 811
+       },
+       "scope": null,
+       "factors": [
+        "0.5",
+        "1"
+       ],
+       "factor_source": [
+        {
+         "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+         "line": 811,
+         "col_start": 78,
+         "col_end": 80
+        },
+        null
+       ]
+      }
+     ],
+     "implicit_zeros": "beta[2][0] is not written (no dt*L(u0) term in the final combination)",
+     "rhs_calls": [
+      {
+       "k": 0,
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "line": 736,
+       "time_arg": "absent"
+      },
+      {
+       "k": 1,
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "line": 805,
+       "time_arg": "absent"
+      }
+     ],
+     "attached_text": [
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        678,
+        678
+       ],
+       "text": "// gpu_evolve_one_euler_step"
+      },
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        682,
+        684
+       ],
+       "text": "// ============================================================================\n// Full RK2 Step - Orchestrates all GPU operations\n// ============================================================================"
+      },
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        688,
+        702
+       ],
+       "text": "// Full RK2 step orchestrated entirely in C - eliminates Python round-trip overhead\n//\n// This function performs:\n// 1. Backup conserved quantities\n// 2. First Euler step (protect, extrapolate, boundaries, fluxes, forcing, update, ghost exchange)\n// 3. Second Euler step (same pattern)\n// 4. RK2 averaging (saxpy)\n//\n// Parameters:\n// - max_timestep: Maximum allowed timestep (respecting yieldstep/finaltime constraints)\n// - apply_forcing: Whether to apply forcing terms (Manning friction)\n//\n// Time-dependent boundary values (Time_boundary, Transmissive_n_zero_t) must be set\n// by Python BEFORE calling this function via set_time_boundary_values() and\n// set_transmissive_n_zero_t_stage()."
+      },
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        709,
+        711
+       ],
+       "text": "// ========================================\n// First Euler step\n// ========================================"
+      },
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        713,
+        715
+       ],
+       "text": "// RK2 backup + protect + extrapolate centroid pass, fused into one\n// cell-local launch; the edge pass (which reads neighbour centroids)\n// follows as its own launch."
+      },
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        724,
+        724
+       ],
+       "text": "// Evaluate all GPU-supported boundary conditions"
+      },
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        735,
+        735
+       ],
+       "text": "// Compute fluxes - returns local minimum timestep"
+      },
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        739,
+        739
+       ],
+       "text": "// Compute global timestep"
+      },
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        742,
+        742
+       ],
+       "text": "// Fixed timestep - skip MPI allreduce entirely"
+      },
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        754,
+        754
+       ],
+       "text": "// MPI reduce to get global minimum timestep"
+      },
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        761,
+        761
+       ],
+       "text": "// Apply CFL condition and respect max_timestep from Python"
+      },
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        763,
+        763
+       ],
+       "text": "// CFL constraint before the yieldstep/finaltime cap (for recorded stats)"
+      },
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        771,
+        772
+       ],
+       "text": "// Forcing + update, fused into one launch (edge-based: also the flux\n// gather itself -- see gpu_apply_phase)"
+      },
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        776,
+        776
+       ],
+       "text": "// Ghost exchange (MPI) - sync ghost cells between processes"
+      },
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        781,
+        783
+       ],
+       "text": "// ========================================\n// Second Euler step\n// ========================================"
+      },
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        785,
+        785
+       ],
+       "text": "// no backup on the second substep"
+      },
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        793,
+        793
+       ],
+       "text": "// Evaluate boundary conditions (same as first step)"
+      },
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        804,
+        804
+       ],
+       "text": "// Compute fluxes (ignore timestep from second step)"
+      },
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        808,
+        810
+       ],
+       "text": "// Forcing + update + the RK2 average (Q_final = 0.5*Q_backup + 0.5*Q),\n// all three fused into one launch.  The timestep is the one the first\n// substep already computed, so nothing here waits on a reduction."
+      },
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        815,
+        815
+       ],
+       "text": "// gpu_evolve_one_rk2_step"
+      }
+     ],
+     "remarks": "Step code. u0 is the state backed up by core_prepare_step_on(..., 1, ...) at line 717; each stage update Q + timestep*L(Q) is done in place by core_forcing_and_update_on (kernel in anuga/shallow_water/gpu/core_kernels.c lines 2532-2534); with do_saxpy=1 the kernel forms a*Q_new + b*Q_backup (core_kernels.c line 2552), so the first literal on line 811 (a) is alpha[2][1] and the factor of beta[2][1], the second (b) is alpha[2][0]. The else-branch on line 812 (gpu_apply_phase) passes the same literals; RHS calls recorded from the as_c branch (lines 736, 805), the alternative gpu_flux_phase calls are on lines 737, 806. i=1 is the first substep update (line 773), i=2 the final fused update (line 811)."
+    }
+   ]
+  },
+  {
+   "id": "T0037",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "also overlaps T0036.1 (lines 778-817)",
+   "artifacts": [
+    {
+     "artifact_id": "T0037.1",
+     "form": "shu_osher",
+     "type_T": true,
+     "step_code": true,
+     "inactive": false,
+     "name_in_code": "gpu_evolve_one_rk3_step",
+     "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+     "lines": [
+      823,
+      948
+     ],
+     "stages": 3,
+     "embedded_pair": false,
+     "entries": [
+      {
+       "pos": "alpha[1][0]",
+       "text": "1",
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "line": 893,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": {
+        "operand": "GD",
+        "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+        "line": 893
+       },
+       "scope": null
+      },
+      {
+       "pos": "beta[1][0]",
+       "text": "1",
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "line": 893,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": {
+        "operand": "timestep",
+        "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+        "line": 893
+       },
+       "scope": null,
+       "factors": [
+        "1"
+       ],
+       "factor_source": [
+        null
+       ]
+      },
+      {
+       "pos": "alpha[2][0]",
+       "text": "0.75",
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "line": 919,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "alpha[2][1]",
+       "text": "0.25",
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "line": 919,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "beta[2][1]",
+       "text": "0.25",
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "line": 919,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": null,
+       "implicit_unit": {
+        "operand": "timestep",
+        "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+        "line": 916
+       },
+       "scope": null,
+       "factors": [
+        "0.25",
+        "1"
+       ],
+       "factor_source": [
+        {
+         "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+         "line": 919,
+         "col_start": 40,
+         "col_end": 43
+        },
+        null
+       ]
+      },
+      {
+       "pos": "alpha[3][0]",
+       "text": "1.0",
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "line": 944,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": {
+        "text": "3.0",
+        "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+        "line": 944
+       },
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "alpha[3][2]",
+       "text": "2.0",
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "line": 944,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": {
+        "text": "3.0",
+        "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+        "line": 944
+       },
+       "implicit_unit": null,
+       "scope": null
+      },
+      {
+       "pos": "beta[3][2]",
+       "text": "2.0",
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "line": 944,
+       "via_name": null,
+       "computed": false,
+       "outside": false,
+       "divisor": {
+        "text": "3.0",
+        "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+        "line": 944
+       },
+       "implicit_unit": {
+        "operand": "timestep",
+        "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+        "line": 941
+       },
+       "scope": null,
+       "factors": [
+        "2.0",
+        "1"
+       ],
+       "factor_source": [
+        {
+         "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+         "line": 944,
+         "col_start": 41,
+         "col_end": 43
+        },
+        null
+       ]
+      }
+     ],
+     "implicit_zeros": "alpha[3][1], beta[2][0], beta[3][0], beta[3][1] are not written",
+     "rhs_calls": [
+      {
+       "k": 0,
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "line": 866,
+       "time_arg": "absent"
+      },
+      {
+       "k": 1,
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "line": 914,
+       "time_arg": "absent"
+      },
+      {
+       "k": 2,
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "line": 939,
+       "time_arg": "absent"
+      }
+     ],
+     "attached_text": [
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        815,
+        815
+       ],
+       "text": "// gpu_evolve_one_rk2_step"
+      },
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        819,
+        821
+       ],
+       "text": "// ============================================================================\n// Full SSP-RK3 Step (Shu-Osher)\n// ============================================================================"
+      },
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        833,
+        842
+       ],
+       "text": "// Full SSP-RK3 step orchestrated entirely in C.\n//\n// Algorithm (Shu-Osher, 3rd-order strong-stability-preserving):\n//   Stage 1:      Q^(1)   = Q^n + h * L(Q^n)\n//   Intermediate: Q^(1)   = 0.25 * Q^(1) + 0.75 * Q^n     [saxpy a=0.25, b=0.75]\n//   Stage 2:      Q^(2)   = Q^(1)_mid + h * L(Q^(1)_mid)\n//   Final:        Q^{n+1} = (2 * Q^(2) + Q^n) / 3          [saxpy3 a=2, b=1, c=3]\n//\n// Ghost exchanges after Stage 1 and after the intermediate combination.\n// Time-dependent boundary values must be set by Python BEFORE calling this."
+      },
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        846,
+        846
+       ],
+       "text": "// Backup Q^n"
+      },
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        849,
+        851
+       ],
+       "text": "// ========================================\n// Stage 1: Q^(1) = Q^n + h*L(Q^n)\n// ========================================"
+      },
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        868,
+        868
+       ],
+       "text": "// Determine global timestep (same logic as RK2)"
+      },
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        886,
+        886
+       ],
+       "text": "// CFL constraint before the yieldstep/finaltime cap (for recorded stats)"
+      },
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        897,
+        899
+       ],
+       "text": "// ========================================\n// Stage 2: Q^(2) = Q^(1) + h*L(Q^(1))\n// ========================================"
+      },
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        918,
+        918
+       ],
+       "text": "// Intermediate: Q = 0.25*Q^(2) + 0.75*Q^n, then sync ghost cells"
+      },
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        922,
+        924
+       ],
+       "text": "// ========================================\n// Stage 3: Q^(3) = Q^(1)_mid + h*L(Q^(1)_mid)\n// ========================================"
+      },
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        943,
+        943
+       ],
+       "text": "// Final: Q^{n+1} = (2*Q^(3) + Q^n) / 3"
+      },
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        946,
+        946
+       ],
+       "text": "// gpu_evolve_one_rk3_step"
+      }
+     ],
+     "remarks": "Step code. u0 is backed up at line 847; each stage forms Q + timestep*L(Q) in place via gpu_update_conserved_quantities (lines 893, 916, 941); gpu_saxpy_conserved_quantities(GD, a, b) and gpu_saxpy3_conserved_quantities(GD, a, b, c) form (a*Q + b*Q_backup)/c (anuga/shallow_water/gpu/core_kernels.c lines 2743 and 2763-2768; gpu_kernels.c line 120 passes c = 0.0, meaning no division). First argument a weights the just-updated stage, second b weights u0, third c is recorded as divisor. i=1 ends at line 893, i=2 at line 919, i=3 at line 944."
+    },
+    {
+     "artifact_id": "T0037.2",
+     "form": "other_explicit_rk",
+     "type_T": false,
+     "step_code": false,
+     "inactive": true,
+     "name_in_code": null,
+     "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+     "lines": [
+      835,
+      839
+     ],
+     "stages": null,
+     "embedded_pair": false,
+     "entries": [],
+     "implicit_zeros": null,
+     "attached_text": [
+      {
+       "file": "anuga/shallow_water/gpu/gpu_kernels.c",
+       "lines": [
+        835,
+        839
+       ],
+       "text": "// Algorithm (Shu-Osher, 3rd-order strong-stability-preserving):\n//   Stage 1:      Q^(1)   = Q^n + h * L(Q^n)\n//   Intermediate: Q^(1)   = 0.25 * Q^(1) + 0.75 * Q^n     [saxpy a=0.25, b=0.75]\n//   Stage 2:      Q^(2)   = Q^(1)_mid + h * L(Q^(1)_mid)\n//   Final:        Q^{n+1} = (2 * Q^(2) + Q^n) / 3          [saxpy3 a=2, b=1, c=3]"
+      }
+     ],
+     "remarks": "Comment documentation inside gpu_evolve_one_rk3_step, written as stage formulas in which the right-hand side of one formula is applied to a combined intermediate state rather than to a stage, so it is not laid out in Shu-Osher form; entries not copied."
+    }
+   ]
+  },
+  {
+   "id": "T0038",
+   "outcome": "passover",
+   "reason": "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+   "note": "T0037.1 and T0037.2",
+   "artifacts": []
+  },
+  {
+   "id": "T0039",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "DE0 default settings; commented timestepping method names",
+   "artifacts": []
+  },
+  {
+   "id": "T0040",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "DE1 default settings; timestepping method selection",
+   "artifacts": []
+  },
+  {
+   "id": "T0041",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "DE1/DE_ader2 default settings; print mentioning rk2",
+   "artifacts": []
+  },
+  {
+   "id": "T0042",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "DE2 default settings; commented timestepping method names",
+   "artifacts": []
+  },
+  {
+   "id": "T0043",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "DE2/DE1_7 default settings; prints mentioning rk3/rk2",
+   "artifacts": []
+  },
+  {
+   "id": "T0044",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "DE1_7/DE0_7 default settings; commented timestepping method names",
+   "artifacts": []
+  },
+  {
+   "id": "T0045",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "docstring of set_use_active_set mentioning rk2/rk3",
+   "artifacts": []
+  },
+  {
+   "id": "T0046",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comment mentioning euler vs rk2 in volume check",
+   "artifacts": []
+  },
+  {
+   "id": "T0047",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "comments and docstring on C RK loop boundary dispatch",
+   "artifacts": []
+  }
+ ],
+ "passover_notes": [
+  {
+   "artifact_id": "T0037.1",
+   "note": "The step-code literals of this artifact lie on lines 919 and 944, after the end of every given region; it is recorded because the function starts inside T0037."
+  },
+  {
+   "artifact_id": "T0036.1",
+   "note": "Each stage's in-place update call also applies a semi-implicit friction factor and is preceded by a depth-protection pass, identically in every stage; the schema has no field for this."
+  }
+ ],
+ "counts": {
+  "regions": 47,
+  "with_artifacts": 2,
+  "passover_by_reason": {
+   "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 42,
+   "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 2,
+   "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 1
+  },
+  "artifacts": 3,
+  "artifacts_type_T": 2,
+  "step_code": 2,
+  "inactive": 1,
+  "entries": 13,
+  "computed_entries": 0
+ }
+}

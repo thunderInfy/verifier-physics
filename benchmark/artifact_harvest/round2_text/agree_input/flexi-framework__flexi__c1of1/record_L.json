@@ -1,0 +1,317 @@
+{
+ "repository": "flexi-framework/flexi",
+ "commit": "2e65f4a7e217ae852916396cbe8987e7074959fe",
+ "regions": [
+  {
+   "id": "T0001",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comment mentioning RK3 for fullBoundaryOrder; no coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0002",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments mentioning RK3; no coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0003",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments mentioning Runge-Kutta stage / RK3; no coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0004",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an exact-function case comment ('Shu Osher' test case); no RK coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0005",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments mentioning Runge-Kutta stage / RK3; no coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0006",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Hit is an exact-function case comment ('Shu Osher' test case); no RK coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0007",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Parameter description string mentioning Runge Kutta stages.",
+   "artifacts": []
+  },
+  {
+   "id": "T0008",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comment mentioning Runge-Kutta time step.",
+   "artifacts": []
+  },
+  {
+   "id": "T0009",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Variable declaration comment mentioning Runge Kutta stages.",
+   "artifacts": []
+  },
+  {
+   "id": "T0010",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Parameter description string mentioning Runge-Kutta error estimation.",
+   "artifacts": []
+  },
+  {
+   "id": "T0011",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comment citing a paper; predictor code uses RKb_denseout/RKc_implicit defined elsewhere; no literal data here.",
+   "artifacts": []
+  },
+  {
+   "id": "T0012",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comment mentioning RK3; no coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0013",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Parameter description string; no coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0014",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Comments; only CFL/DFL scaling code, no RK coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0015",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Region also holds CFLScaleAlpha stability-scaling arrays (not RK coefficients).",
+   "artifacts": [
+    {
+     "artifact_id": "T0015.1",
+     "form": "low_storage",
+     "type_T": false,
+     "name_in_code": "RKA",
+     "file": "src/timedisc/timedisc_vars.f90",
+     "lines": [
+      168,
+      170
+     ],
+     "remarks": "Williamson-type 2-register low-storage coefficient arrays RKA (indexed 2:nRKStages), RKb (1:nRKStages), RKc (2:nRKStages), each an array constructor (/ ... /) assigned inside SELECT CASE branch CASE('standardrk3-3'); one line per array."
+    },
+    {
+     "artifact_id": "T0015.2",
+     "form": "low_storage",
+     "type_T": false,
+     "name_in_code": "RKA",
+     "file": "src/timedisc/timedisc_vars.f90",
+     "lines": [
+      200,
+      214
+     ],
+     "remarks": "Williamson-type 2-register low-storage coefficient arrays RKA (indexed 2:nRKStages), RKb (1:nRKStages), RKc (2:nRKStages), each an array constructor (/ ... /) assigned inside SELECT CASE branch CASE('carpenterrk4-5'); entries written as integer-ratio fractions spanning several lines."
+    }
+   ]
+  },
+  {
+   "id": "T0016",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Also overlaps carpenterrk4-5 arrays already recorded as T0015.2.",
+   "artifacts": [
+    {
+     "artifact_id": "T0016.1",
+     "form": "low_storage",
+     "type_T": false,
+     "name_in_code": "RKA",
+     "file": "src/timedisc/timedisc_vars.f90",
+     "lines": [
+      246,
+      287
+     ],
+     "remarks": "Williamson-type 2-register low-storage coefficient arrays RKA (indexed 2:nRKStages), RKb (1:nRKStages), RKc (2:nRKStages), each an array constructor (/ ... /) assigned inside SELECT CASE branch CASE('niegemannrk4-14'); one entry per line."
+    }
+   ]
+  },
+  {
+   "id": "T0017",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Also overlaps niegemannrk4-14 arrays already recorded as T0016.1.",
+   "artifacts": [
+    {
+     "artifact_id": "T0017.1",
+     "form": "low_storage",
+     "type_T": false,
+     "name_in_code": "RKA",
+     "file": "src/timedisc/timedisc_vars.f90",
+     "lines": [
+      318,
+      341
+     ],
+     "remarks": "Williamson-type 2-register low-storage coefficient arrays RKA (indexed 2:nRKStages), RKb (1:nRKStages), RKc (2:nRKStages), each an array constructor (/ ... /) assigned inside SELECT CASE branch CASE('toulorgerk4-8c'); one entry per line."
+    }
+   ]
+  },
+  {
+   "id": "T0018",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Also overlaps toulorgerk4-8c arrays already recorded as T0017.1.",
+   "artifacts": [
+    {
+     "artifact_id": "T0018.1",
+     "form": "low_storage",
+     "type_T": false,
+     "name_in_code": "RKA",
+     "file": "src/timedisc/timedisc_vars.f90",
+     "lines": [
+      373,
+      393
+     ],
+     "remarks": "Williamson-type 2-register low-storage coefficient arrays RKA (indexed 2:nRKStages), RKb (1:nRKStages), RKc (2:nRKStages), each an array constructor (/ ... /) assigned inside SELECT CASE branch CASE('toulorgerk3-7c'); one entry per line."
+    }
+   ]
+  },
+  {
+   "id": "T0019",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Also overlaps toulorgerk3-7c arrays already recorded as T0018.1.",
+   "artifacts": [
+    {
+     "artifact_id": "T0019.1",
+     "form": "low_storage",
+     "type_T": false,
+     "name_in_code": "RKA",
+     "file": "src/timedisc/timedisc_vars.f90",
+     "lines": [
+      424,
+      447
+     ],
+     "remarks": "Williamson-type 2-register low-storage coefficient arrays RKA (indexed 2:nRKStages), RKb (1:nRKStages), RKc (2:nRKStages), each an array constructor (/ ... /) assigned inside SELECT CASE branch CASE('toulorgerk4-8f'); one entry per line."
+    }
+   ]
+  },
+  {
+   "id": "T0020",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Also overlaps toulorgerk4-8f arrays already recorded as T0019.1.",
+   "artifacts": [
+    {
+     "artifact_id": "T0020.1",
+     "form": "low_storage",
+     "type_T": false,
+     "name_in_code": "RKg1",
+     "file": "src/timedisc/timedisc_vars.f90",
+     "lines": [
+      485,
+      610
+     ],
+     "remarks": "Ketcheson-type 3-register low-storage coefficient arrays RKg1, RKg2, RKg3, RKb, RKc, RKdelta (each 1:nRKStages), array constructors (/ ... /) with one entry per line, assigned inside SELECT CASE branch CASE('ketchesonrk4-20')."
+    }
+   ]
+  },
+  {
+   "id": "T0021",
+   "outcome": "artifacts",
+   "reason": null,
+   "note": "Also overlaps ketchesonrk4-20 arrays already recorded as T0020.1.",
+   "artifacts": [
+    {
+     "artifact_id": "T0021.1",
+     "form": "low_storage",
+     "type_T": false,
+     "name_in_code": "RKg1",
+     "file": "src/timedisc/timedisc_vars.f90",
+     "lines": [
+      645,
+      757
+     ],
+     "remarks": "Ketcheson-type 3-register low-storage coefficient arrays RKg1, RKg2, RKg3, RKb, RKc, RKdelta (each 1:nRKStages), array constructors (/ ... /) with one entry per line, assigned inside SELECT CASE branch CASE('ketchesonrk4-18')."
+    }
+   ]
+  },
+  {
+   "id": "T0022",
+   "outcome": "passover",
+   "reason": "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region",
+   "note": "Duplicates T0021.1 (ketchesonrk4-18 arrays, lines 645-757). Rest of region is the 'eulerimplicit' implicit tableau (RKA_implicit/RKc_implicit, lines 792-793), which is out of type.",
+   "artifacts": []
+  },
+  {
+   "id": "T0023",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "Holds implicit ESDIRK tableaux: 'esdirk2-3' (RKA_implicit, RKb_implicit, RKb_embedded, partly computed from ESDIRK_gamma, lines 822-834), 'cranknicolson2-2' (lines 863-866), start of 'esdirk3-4' (lines 900-913).",
+   "artifacts": []
+  },
+  {
+   "id": "T0024",
+   "outcome": "passover",
+   "reason": "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)",
+   "note": "Holds implicit ESDIRK tableaux 'esdirk3-4' (RKA_implicit, RKb_implicit, RKb_embedded, RKb_denseout, lines 900-920) and 'esdirk4-6' (lines 952-965 onward).",
+   "artifacts": []
+  },
+  {
+   "id": "T0025",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Low-storage 2-register time-stepping routine using RKA/RKb/RKc; no literal coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0026",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "Low-storage 3-register time-stepping routine; no literal coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0027",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "ESDIRK time-stepping routine; no literal coefficients.",
+   "artifacts": []
+  },
+  {
+   "id": "T0028",
+   "outcome": "passover",
+   "reason": "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region",
+   "note": "ESDIRK routine and comment citing a paper; no literal coefficients.",
+   "artifacts": []
+  }
+ ],
+ "counts": {
+  "regions": 28,
+  "with_artifacts": 7,
+  "passover_by_reason": {
+   "no artifact: the hit is a name, comment, import, call or string with no coefficient data in the region": 18,
+   "duplicate: the same artifact (same file, same literal lines) is already recorded from an overlapping region": 1,
+   "out of type: the coefficients are not of this region's type (e.g. an implicit or IMEX tableau, a flux, a nonlinear stencil, a limiter function of more than two slope ratios)": 2
+  },
+  "artifacts": 8,
+  "artifacts_type_T": 0,
+  "explicit_rk_other_layouts": 8
+ }
+}
