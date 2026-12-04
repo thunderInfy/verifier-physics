@@ -1,0 +1,43 @@
+{
+ "what": "chunks re-done blind with the v2 extractor brief (benchmark/artifact_harvest/briefs/extractor_T_v2.md), round 2 (benchmark/ARTIFACT_PREREG.md, section 12, 2026-12-04 PIN round 2); as round 1's re-adjudication, a fresh extraction compared against the adjudicated record: random.Random(seed).sample(sorted population, n), sorted",
+ "script": "benchmark/artifact_harvest/readj_draw_v2.py",
+ "seed": "20261204:readj2",
+ "n": 4,
+ "population": 13,
+ "population_chunks": [
+  "CliMA__ClimaTimeSteppers.jl__c1of1",
+  "GeoscienceAustralia__anuga_core__c1of2",
+  "GeoscienceAustralia__anuga_core__c2of2",
+  "SciML__RootedTrees.jl__c1of1",
+  "code-saturne__code_saturne__c3of3",
+  "conservation-laws__ryujin__c1of1",
+  "flexi-framework__flexi__c1of1",
+  "gimli-org__pyGIMLi__c1of1",
+  "idaholab__moose__c1of1",
+  "jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1",
+  "mberto79__XCALibre.jl__c1of1",
+  "mdolab__adflow__c1of1",
+  "trixi-framework__Trixi.jl__c14of14"
+ ],
+ "round1_adjudicated_sha256": {
+  "CliMA__ClimaTimeSteppers.jl__c1of1": "eb495c943b27ae6b0d319eaf3a69fa330cdc52911d4d335e32667014bbe72b6c",
+  "GeoscienceAustralia__anuga_core__c1of2": "60e106911628b22eb97c804f8abe4a51061f9d6133015e86fde10177237158ac",
+  "GeoscienceAustralia__anuga_core__c2of2": "8e52c5b172829144ebb0ca8e8705b5ff47816fd748464357da1e78218a8ce3e4",
+  "SciML__RootedTrees.jl__c1of1": "f60504ee5f8dbd8f553e9edbc8343eddd24568f7c9c150ea633797c0cc4c7e5d",
+  "code-saturne__code_saturne__c3of3": "aa72d0edc06557ed7719f701aaf35b6280b660c50017240bbe7f31cbeca12b57",
+  "conservation-laws__ryujin__c1of1": "e237ebc032c17fb8688a6547f620bb7025df335e7bd9b5820a2abd47a5c95da6",
+  "flexi-framework__flexi__c1of1": "ec6e1cc55fa425869d7729fe953beed79d5559a44772ca7c8e8cd5faf3ed15c8",
+  "gimli-org__pyGIMLi__c1of1": "df7c033ca884e1476a6168c74c0ac09f0b82c739d99ffec55d7a8b1b353f1bb7",
+  "idaholab__moose__c1of1": "25022464e87e6bbba4df097ce0294cf399808411db9c84c88437a1f1862bb709",
+  "jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1": "b038ba889ffc0ad46737035950f27e2fd019293d25dfe511debee0140b4986fe",
+  "mberto79__XCALibre.jl__c1of1": "e0d41f16a92b9384371fff0452ed982ed37f933d93c16ad8d00b49727f75c98d",
+  "mdolab__adflow__c1of1": "8da8ad4924f36a87878be8960e95adbc93e31cdb7a0f2e7bdebaf069aa060121",
+  "trixi-framework__Trixi.jl__c14of14": "dfdf6ead73d5256347872465e8edd5abb122ce79304626f0e2bf331321f39038"
+ },
+ "chunks": [
+  "GeoscienceAustralia__anuga_core__c2of2",
+  "conservation-laws__ryujin__c1of1",
+  "gimli-org__pyGIMLi__c1of1",
+  "jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1"
+ ]
+}
