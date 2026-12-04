@@ -1,0 +1,148 @@
+{
+ "chunks": {
+  "CliMA__ClimaTimeSteppers.jl__c1of1": {
+   "labels": {
+    "e1": "Q",
+    "e2": "P"
+   },
+   "staged_sha256": {
+    "record_L.json": "93d0065d3aff55d6c967c645442869fa7f119c82425118186f3f5680713de3f1",
+    "record_P.json": "114a2f58a981d3c83210ee7e592cc958d76155a664cd8e8cc8dabf8ea2f04f90",
+    "record_Q.json": "de0f04149d555f6536fabb02106376a3f12f6ff52745ea25671008cfc8499ae2"
+   }
+  },
+  "GeoscienceAustralia__anuga_core__c1of2": {
+   "labels": {
+    "e1": "P",
+    "e2": "Q"
+   },
+   "staged_sha256": {
+    "record_L.json": "b9b5462e7449093ef6c912609fe020facc721de1d922bf821e93531cc22e886f",
+    "record_P.json": "032111925245336dc4137ef144c3a5fc18d75bb55d9a868e84aff83186059876",
+    "record_Q.json": "1ad0eaeefd1b8a358c486b2093e8c8a5963dee84aca6b0651e8413be1c091d3b"
+   }
+  },
+  "GeoscienceAustralia__anuga_core__c2of2": {
+   "labels": {
+    "e1": "Q",
+    "e2": "P"
+   },
+   "staged_sha256": {
+    "record_L.json": "12e3ce764bf38392c518eee7de5ac4d4c58f1c36cbdcff2bc46b0a51df089922",
+    "record_P.json": "c9428609b2942da6d96342e51fbdcce0c916979f4dc7eaa7c73327d6810d33bd",
+    "record_Q.json": "165cc65e163f42b856b54df45ab63c0cacfbf06f91a6e5fc2e455b66bb94611e"
+   }
+  },
+  "SciML__RootedTrees.jl__c1of1": {
+   "labels": {
+    "e1": "Q",
+    "e2": "P"
+   },
+   "staged_sha256": {
+    "record_L.json": "5e870a3011a8d994364b689a31e45cd183a4f0a33e7451f23e7c6c9bb8832c07",
+    "record_P.json": "9fcd4f3562908d036fbac4d52089b355a1b60a28aa159e53b309837f66b13a19",
+    "record_Q.json": "b7329e892b51e258c332969c0c494728ca35af5a31752af2b633c85a09e8ca6b"
+   }
+  },
+  "code-saturne__code_saturne__c3of3": {
+   "labels": {
+    "e1": "P",
+    "e2": "Q"
+   },
+   "staged_sha256": {
+    "record_L.json": "16f5eb86403b1b3e90faad736dd3943a527bd4bec86e5bb665bb2dfbc90fc1ae",
+    "record_P.json": "879e43d4e01bfdea238fb86f7f3235afaa8c3909dfa6fa8a92fd9b1d6ca86972",
+    "record_Q.json": "a37ee34b2c09f8fb1aefab0b5f523333295832236cfaeb1d7d07c32e8512d43d"
+   }
+  },
+  "conservation-laws__ryujin__c1of1": {
+   "labels": {
+    "e1": "P",
+    "e2": "Q"
+   },
+   "staged_sha256": {
+    "record_L.json": "ff207c1354cdd50df43b633ef62f321907d75e0ea22a2d835d7d139530af5233",
+    "record_P.json": "d2e639d499a9b482cfa0079390f5a46348ca3411f0d812b4a14623b828d9a8e0",
+    "record_Q.json": "e5abb0bce89eeda0b4a5187f860f1bcf6b357640b81e87c66b5f7296052714ff"
+   }
+  },
+  "flexi-framework__flexi__c1of1": {
+   "labels": {
+    "e1": "Q",
+    "e2": "P"
+   },
+   "staged_sha256": {
+    "record_L.json": "ebaa031d41f5c65506b6d5acc69c57dd5e8ffddf60654037bffe5a090dd16102",
+    "record_P.json": "24ed37b32a43010444094452f54e478de3173405c72c1985729c75537b0c6f86",
+    "record_Q.json": "1144a168a14f91ed2d76ff95e2d117465d527e6f880e75c87345a03f0f0a1b7f"
+   }
+  },
+  "gimli-org__pyGIMLi__c1of1": {
+   "labels": {
+    "e1": "P",
+    "e2": "Q"
+   },
+   "staged_sha256": {
+    "record_L.json": "cb7cf62e61c5d1d9852d09c4d17de6f300ba6336c7d4ec63528b9b52d24d3aea",
+    "record_P.json": "47707745fc85ea2eee911de180c25fc08684d58d238df19274cd0b2107c9d573",
+    "record_Q.json": "7ef2cda22276f64846981d196422b5b0bcee21eb445f878c2bea0708175db855"
+   }
+  },
+  "idaholab__moose__c1of1": {
+   "labels": {
+    "e1": "P",
+    "e2": "Q"
+   },
+   "staged_sha256": {
+    "record_L.json": "516854d7ac38be6782b8b9a687b216bb4f8a2edf8385e1f65f495a135d6d780c",
+    "record_P.json": "a9ffe6bbfec722b2eed8983cf7dfcf1ab44a1019e35ce2eefc6dbf271f3fc439",
+    "record_Q.json": "5cde97188b0e65e31ffeb31702980fff498af3ea39a8aca5f4dead09a7a2ac5b"
+   }
+  },
+  "jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1": {
+   "labels": {
+    "e1": "P",
+    "e2": "Q"
+   },
+   "staged_sha256": {
+    "record_L.json": "68144696cbfb92aedff6a454a537e84a68a884bb6434072cb06dc26418de95ee",
+    "record_P.json": "74db5902404df54548ffe601d5ccb93fca80f56c9f2df41188244d7faecbaeff",
+    "record_Q.json": "a43084fdb9ed579b540a5995cd2f0101bb2701523190d7ec9c6b179ed128cd19"
+   }
+  },
+  "mberto79__XCALibre.jl__c1of1": {
+   "labels": {
+    "e1": "P",
+    "e2": "Q"
+   },
+   "staged_sha256": {
+    "record_L.json": "9a4ba9c6f09d062ba5ef431ebaec9fbaeb95e9ee720eda1cc5a5cd0c04099e3a",
+    "record_P.json": "0564e1739111e51f0706fa16d4ae5543f04337ee19143736b437837bbb426104",
+    "record_Q.json": "7b1711fcfc1abada79524025572e14bdf58e3a397ed6b3a93a4c700618e067b3"
+   }
+  },
+  "mdolab__adflow__c1of1": {
+   "labels": {
+    "e1": "P",
+    "e2": "Q"
+   },
+   "staged_sha256": {
+    "record_L.json": "11e6bd536afa4a4cb4ea0cace3064d942ee7ffe9ece40ac22c84e1b0ef78ec3a",
+    "record_P.json": "c721e07d5e24aa030cce6b7a5741503e9318982155e7420b658e1d1a0e65035f",
+    "record_Q.json": "4ffa6804929c29812a1450906cde03ef7975db3668e75f16b1e912197b0dd1ea"
+   }
+  },
+  "trixi-framework__Trixi.jl__c14of14": {
+   "labels": {
+    "e1": "Q",
+    "e2": "P"
+   },
+   "staged_sha256": {
+    "record_L.json": "3d5192048f11c33491517fcf1b03fabce01816df27903759963a88c1fa2d7611",
+    "record_P.json": "f59435a754c09f5aea0813b4bb84f111d56711299db0751fe6be95ad860e7a4b",
+    "record_Q.json": "4c5c259c177a7d45cdd4cae174a3483ec8da12dce11b3edf9ecb061c651803ca"
+   }
+  }
+ },
+ "what": "round-2 (schema v2) staging to the adjudicator: which extraction (e1/e2) was shown as P and as Q, and the sha256 of record_P/Q/L.json as staged (record_L = the round-1 adjudicated record, given as context)"
+}
