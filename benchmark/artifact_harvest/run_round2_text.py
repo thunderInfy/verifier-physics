@@ -294,11 +294,13 @@ def report(results, vers, r1_rows, match, cands, others, agreement, field_agree,
                  [("total", sum(tot_r1.values()), sum(typed_r1.values()), n_text)]), "",
           f"Text route (a): {n_text} of {len(r1T)} typed. The PRE-STATED INTERPRETATION (fewer than 20 of 74 by routes "
           "(a) and (b) together) is not evaluated here: route (b) is reported separately.", ""]
-    um = [by_key[k] for k in match["unmatched_v2"] if k in by_key]
-    md += ["## v2 artifacts with no round-1 partner (not counted in the 74)", ""]
-    md += [_table(["v2 artifact", "file", "lines", "type_T", "row", "cause"],
-                  [(f"{r['chunk']}:{r['artifact_id']}", r["file"], r["lines"], r["type_T"], r["row"], r["cause"])
+    um = [by_key[k] for k in match["unmatched_v2"] if k in by_key and by_key[k]["type_T"] is not False]
+    um_not_T = sum(1 for k in match["unmatched_v2"] if k in by_key and by_key[k]["type_T"] is False)
+    md += ["## v2 type-T artifacts with no round-1 partner (not counted in the 74)", ""]
+    md += [_table(["v2 artifact", "file", "lines", "row", "cause"],
+                  [(f"{r['chunk']}:{r['artifact_id']}", r["file"], r["lines"], r["row"], r["cause"])
                    for r in um])] if um else ["None."]
+    md += ["", f"v2 artifacts with type_T false and no round-1 type-T partner (counted only): {um_not_T}"]
     md += ["", "## Refusal causes, round 1 and v2, per round-1 type-T artifact", "",
            _table(["round-1 artifact", "file", "lines", "round-1 row", "round-1 cause", "v2 artifact", "v2 row",
                    "v2 cause"], side), ""]
@@ -384,7 +386,9 @@ def report(results, vers, r1_rows, match, cands, others, agreement, field_agree,
     notes = sum(r.get("passover_notes") or 0 for r in {r["chunk"]: r for r in results}.values())
     md += [f"passover_notes items in the adjudicated records (counted, never typed): {notes}", ""]
     summary = {"typed_route_a": n_text, "round1_type_T": len(r1T), "typed_round1": sum(typed_r1.values()),
-               "typed_by_repository": dict(typed_v2), "unmatched_v2": match["unmatched_v2"],
+               "typed_by_repository": dict(typed_v2),
+               "unmatched_v2_type_T": [f"{r['chunk']}:{r['artifact_id']}" for r in um],
+               "unmatched_v2_not_type_T": um_not_T,
                "v2_rows": dict(Counter(r["row"] for r in results)), "candidates": len(cands),
                "typing_refusal_reasons": dict(reasons)}
     return "\n".join(md), summary
