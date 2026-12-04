@@ -76,10 +76,16 @@ partitioned method, t' = 1, advanced by the stage times c and, at the end of the
 order 1 requires anyway; how the code advances t is not observed, this is an assumption). The conditions are the
 rooted trees with a black root whose leaves may be white (t' = 1 has zero derivatives, so a white node has no
 children): sum_i b_i Phi_i(u) = 1/gamma(u), gamma of the uncoloured shape, a black child contributing
-sum_j a_ij Phi_j and a white leaf c_i. With c_i = sum_j a_ij these coincide with the autonomous ones. They are
-evaluated exactly at the entries' rational values; the result is the highest p <= 5 whose conditions all hold
-(0 if order 1 fails). For a WRITTEN-DECIMAL or COMPUTED item that is the order of those rationals themselves, not of
-a table of the box, and the report says so.
+sum_j a_ij Phi_j and a white leaf c_i. With c_i = sum_j a_ij these coincide with the autonomous ones. Two results,
+each with its first failing condition (tree):
+* exact_order: the highest p <= 5 whose conditions all hold exactly at the entries' rational values (0 if order 1
+  fails). For a WRITTEN-DECIMAL or COMPUTED item that is the order of those rationals themselves, not of a table of
+  the box, and the report says so. It can be useless about the code: SSPRK(3,3)'s b as the doubles 1/6, 1/6, 2/3
+  sums exactly to 1 - 2^-54, so exact_order is 0 for any c.
+* within_bound_order (items with any non-INTENDED entry): the highest p such that every extended condition up to p
+  has an enclosure over the entries' box (the written-precision box or the COMPUTED radii, the boxes _check uses)
+  containing 0, by rk_box's enclosures (_Search.refute). A necessary condition only, not certified, and the text
+  says so. For an all-INTENDED item it equals exact_order (no box). Always >= exact_order.
 """
 
 from __future__ import annotations
@@ -311,9 +317,67 @@ def _bicoloured(p):
     return sorted(((lab, n, g) for lab, (n, g) in out.items()), key=lambda t: (t[1], t[0]))
 
 
+class _ExtendedProblem(_RadiusProblem):
+    """The radius box of (A, b, c) as in _RadiusProblem, with rk_box's conditions replaced by the extended
+    non-autonomous ones of every bicoloured tree up to rk_box.MAX_ORDER, as rk_box polynomials in the box variables
+    (a white leaf contributes the polynomial of c_i), in the order of _bicoloured."""
+
+    def __init__(self, A, b, c):
+        self.cpoly = []
+        super().__init__({"butcher": {"A": _upper_zero(A), "b": b, "c": c}}, 1)
+        s, rows = self.s, {}
+
+        def phi(lab):
+            if lab not in rows:
+                vec = [R._pconst(1)] * s
+                for k in R._children(lab):
+                    if k == "w":
+                        w = self.cpoly
+                    else:
+                        ph = phi(k)
+                        w = [{}] * s
+                        for i in range(s):
+                            for j in range(i):
+                                w[i] = R._padd(w[i], R._pmul(self.A[i][j], ph[j]))
+                    vec = [R._pmul(vec[i], w[i]) for i in range(s)]
+                rows[lab] = vec
+            return rows[lab]
+
+        self.conditions, self.orders = [], []
+        for lab, n, g in _bicoloured(R.MAX_ORDER):
+            ph = phi(lab)
+            gp = R._pconst(Fraction(-1, g))
+            for i in range(s):
+                gp = R._padd(gp, R._pmul(self.b[i], ph[i]))
+            self.conditions.append((lab, gp, Fraction(1, g)))
+            self.orders.append(n)
+
+    def _poly(self, name, x):
+        P = super()._poly(name, x)
+        if name.startswith("c["):
+            self.cpoly.append(P)
+        return P
+
+
+def _within_bound_order(A, b, c):
+    """(highest p <= MAX_ORDER such that every extended condition up to p has an enclosure over the entries' box
+    containing 0, first excluded tree or None, None or the enclosure of sum_i b_i Phi_i(u) over the box with the
+    value 1/gamma it excludes), by rk_box's natural and mean-value
+    enclosures (_Search.refute on _ExtendedProblem). Necessary only: no exact table of the box is certified."""
+    prob = _ExtendedProblem(A, b, c)
+    ref = R._Search(prob, float("inf")).refute()
+    if ref is None:
+        return R.MAX_ORDER, None, None
+    n = prob.orders[[lab for lab, _, _ in prob.conditions].index(ref["condition"])]
+    return n - 1, ref["condition"], {"enclosure": ref["enclosure"], "required": ref["required"]}
+
+
 def nonautonomous_order(A, b, c) -> dict:
-    """The highest p <= 5 whose extended (partitioned, t a component) conditions hold exactly at the entries'
-    rational values, with the first failing condition (module docstring)."""
+    """The extended (partitioned, t a component) conditions, two ways (module docstring): exact_order, the highest
+    p <= 5 whose conditions hold exactly at the entries' rational values, and within_bound_order, the highest p whose
+    conditions all have an enclosure over the entries' box (written precision or COMPUTED radius) containing 0, a
+    necessary condition only; with the first failing condition (tree) of each. "order" and
+    "first_failing_condition" are the exact ones."""
     _check_shape(A, b, c)
     s = len(b)
     a = [[e.value for e in r] for r in A]
@@ -341,10 +405,24 @@ def nonautonomous_order(A, b, c) -> dict:
         if sum((bb[i] * ph[i] for i in range(s)), Fraction(0)) != Fraction(1, g):
             best, failed = n - 1, lab
     kind = _kind([x for r in A for x in r] + b + c)
-    note = ("" if kind == INTENDED else f" (a {kind} item: the order of these rationals themselves, not of a "
-            "table in the box)")
-    return {"order": best, "first_failing_condition": failed, "table_kind": kind,
-            "text": f"extended non-autonomous conditions hold exactly up to order {best}{note}"}
+    out = {"order": best, "first_failing_condition": failed, "table_kind": kind,
+           "exact_order": best, "exact_first_failing_condition": failed}
+    if kind == INTENDED:
+        return {**out, "within_bound_order": best, "within_bound_first_failing_condition": failed,
+                "text": f"extended non-autonomous conditions hold exactly up to order {best}"
+                        f"{_failing(failed, best)} (an INTENDED item: no box, within_bound_order = exact_order)"}
+    wb, wfail, enc = _within_bound_order(A, b, c)
+    radius = "written-precision box" if kind == WRITTEN else "box of the a-priori radii"
+    return {**out, "within_bound_order": wb, "within_bound_first_failing_condition": wfail,
+            "within_bound_enclosure": enc,
+            "text": (f"extended non-autonomous conditions hold exactly up to order {best}{_failing(failed, best)} "
+                     f"(a {kind} item: the order of these rationals themselves, not of a table in the box); every "
+                     f"extended condition's enclosure over the {radius} contains 0 up to order {wb}"
+                     f"{_failing(wfail, wb)} (a necessary condition only, not certified)")}
+
+
+def _failing(tree, order):
+    return "" if tree is None else f" (first failing condition {tree}, order {order + 1})"
 
 
 def verdicts(A, b, c=None, orders=range(1, R.MAX_ORDER + 1), extended=True) -> dict:

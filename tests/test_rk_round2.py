@@ -189,6 +189,53 @@ def test_computed_within_bound_never_called_certified():
     assert "not certified" in v["orders"][4]["autonomous"]["text"]
 
 
+def test_ssprk33_doubles_zero_stage_times_theory_vs_measurement():
+    """The pyGIMLi shape (benchmark/artifact_harvest/findings/pygimli_rk3_stage_time): SSPRK(3,3) A and b as the
+    doubles the code uses, every stage at t_n (c = 0). The measured convergence order of that stepper on
+    y' = cos t was 1.00; the extended conditions within the rounding bound give 1 too, while the exact check at the
+    doubles gives 0 (sum b = 1 - 2^-54), true about the doubles and useless about the code."""
+    A = lower(SSP33_A, lambda x: K.computed(float(x)))
+    b = [K.computed(1.0 / 6.0), K.computed(1.0 / 6.0), K.computed(2.0 / 3.0)]
+    assert sum((e.value for e in b), F(0)) == 1 - F(1, 2 ** 54)
+    v = K.verdicts(A, b, [K.computed(0.0)] * 3)
+    assert v["table_kind"] == v["table_kind_with_c"] == K.COMPUTED
+    assert [r["label"] for r in v["stage_times"]] == [K.CONSISTENT, K.INCONSISTENT, K.INCONSISTENT]
+    assert labels(v) == {1: K.WITHIN_BOUND, 2: K.WITHIN_BOUND, 3: K.WITHIN_BOUND, 4: K.OUTSIDE_BOUND,
+                         5: K.OUTSIDE_BOUND}            # p = 3 not VERIFIED: 1/6 is not a double
+    assert v["orders"][3]["autonomous"]["exact_pass"] == "REFUTED"
+    assert "condition [[[t]]] excluded" in v["orders"][4]["autonomous"]["text"]
+    non = v["orders"][3]["nonautonomous"]
+    assert non["label"] == K.NOT_CERTIFIED
+    assert non["text"] == ("autonomous order-3 residuals within the rounding bound (necessary condition, not "
+                           "certified); non-autonomous order NOT CERTIFIED (stage times inconsistent in rows [2, 3])")
+    ext = v["nonautonomous_order"]
+    assert ext["exact_order"] == ext["order"] == 0 and ext["exact_first_failing_condition"] == "t"
+    assert ext["within_bound_order"] == 1 and ext["within_bound_first_failing_condition"] == "[w]"
+    assert ext["within_bound_enclosure"]["required"] == "1/2"
+    assert "necessary condition only, not certified" in ext["text"]
+
+
+def test_ssprk33_intended_zero_stage_times_extended_orders():
+    A = lower(SSP33_A, K.intended)
+    v = K.verdicts(A, [K.intended(x) for x in SSP33_B], [ZERO, ZERO, ZERO])
+    assert all(labels(v)[p] == "VERIFIED" for p in (1, 2, 3))
+    ext = v["nonautonomous_order"]
+    assert ext["exact_order"] == ext["within_bound_order"] == 1
+    assert ext["exact_first_failing_condition"] == ext["within_bound_first_failing_condition"] == "[w]"
+
+
+def test_within_bound_order_written_box():
+    """SSPRK(3,3) to 10 digits with c written 0.0, 1.0, 0.5: the exact order of those rationals is 0 (the
+    weights sum to 1.0000000001), the written-precision box contains SSPRK(3,3), so within_bound_order is 3 and
+    order 4 is excluded ([[[t]]] holds for no table of the box: sum b_i a_ij a_jk is 0 for 3 stages, 1/24 needed)."""
+    A = lower([[], ["1.0"], ["0.25", "0.25"]], K.written)
+    b = [K.written(t) for t in ("0.1666666667", "0.1666666667", "0.6666666667")]
+    ext = K.nonautonomous_order(A, b, [K.written(t) for t in ("0.0", "1.0", "0.5")])
+    assert ext["exact_order"] == 0 and ext["within_bound_order"] == 3
+    assert ext["within_bound_first_failing_condition"] == "[[[t]]]"
+    assert "written-precision box" in ext["text"]
+
+
 def test_computed_exact_doubles_verified():
     A = lower([[], [1.0]], K.computed)
     v = K.verdicts(A, [K.computed(0.5), K.computed(0.5)], orders=[2, 3])
