@@ -234,4 +234,4 @@ def generate(cts_src, outdir, json_path=os.path.join(HERE, "mutants_jl.json"), c
 
 
 if __name__ == "__main__":
-    generate(sys.argv[1], sys.argv[2])
+    generate(*sys.argv[1:4])        # CTS_SRC OUTDIR [JSON_PATH]
