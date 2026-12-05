@@ -17,7 +17,8 @@ GROUPS = [
     ("judge, trace analysis, runners", ["benchmark/stepmap/judge.py", "benchmark/stepmap/julia_traces.py",
                                         "benchmark/stepmap/run_maps.py", "benchmark/stepmap/run_layer2.py",
                                         "benchmark/stepmap/run_soundness.py", "benchmark/stepmap/run_round3.sh",
-                                        "benchmark/stepmap/sb.sh", "benchmark/stepmap/adapters/"]),
+                                        "benchmark/stepmap/sb.sh", "benchmark/stepmap/install_round3.sh",
+                                        "benchmark/stepmap/adapters/"]),
     ("fixtures and EXPECTED (both languages)", ["benchmark/stepmap/fixtures.py", "benchmark/stepmap/false_accept/",
                                                 "benchmark/stepmap/equivalent/",
                                                 "benchmark/stepmap/julia/EXPECTED.json",
@@ -47,13 +48,12 @@ def files(spec):
 
 
 def main():
-    head = _git("rev-parse", "--short", "HEAD").decode().strip()
     out = ["# Round 3: s13.9 pin candidate (2026-12-05)", "",
-           "Candidate list for the s13.9 PIN of the round-3 artifacts, after the second s13.5 soundness run (both",
-           "languages, under the 2026-12-04 floating-point amendment). It is NOT the PIN: the team appends the dated",
-           "PIN line to benchmark/ARTIFACT_PREREG.md. Each sha256 is of the file as committed (git show",
-           f"<commit>:<path>); the files are those of the commit that adds this list (its parent is {head}; no file",
-           "below changes in that commit). Regenerate: `uv run python benchmark/stepmap/pin_candidate.py`.", ""]
+           "Candidate list for the s13.9 PIN of the round-3 artifacts, after the second s13.5 soundness run (run 2c:",
+           "both languages, under the 2026-12-04 floating-point amendment). It is NOT the PIN: the team appends the",
+           "dated PIN line to benchmark/ARTIFACT_PREREG.md. Each sha256 is of the file as committed (git show",
+           "<commit>:<path>) in the commit that adds this list; that commit changes no file below.",
+           "Regenerate: `uv run python benchmark/stepmap/pin_candidate.py` (it reads HEAD).", ""]
     seen = set()
     for title, specs in GROUPS:
         paths = [p for s in specs for p in files(s) if p not in seen]
