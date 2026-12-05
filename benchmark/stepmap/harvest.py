@@ -1,17 +1,16 @@
 """Round 3 harvest driver (benchmark/ARTIFACT_PREREG.md s13, the 2026-12-05 AMENDMENT and PIN 13.2 lines).
 
-CONTRACT RULE (AMENDMENT (b)). No in-scope map declares 'state' or 'increment', so every map's trace is analysed
-under both contracts with the pinned physverify.stepmap.recognise.analyse (one probe run gives one trace; the
-contract enters only the analysis):
-* exactly one contract gives RK-FORM: ACCEPTED, under that contract;
-* both give RK-FORM: AMBIGUOUS-CONTRACT (reported, not accepted);
-* neither: the verdict of 13.6. A rejection or an UNKNOWN does not depend on the contract (analyse decides them
-  before it reads the output's y-coefficient), so both analyses agree and that verdict is kept; AFFINE-BUT-INCONSISTENT
-  under both is a CANDIDATE (13.3), with both reads kept. Should the two analyses ever give different non-RK-FORM
-  verdicts, the map is UNKNOWN 'contract analyses disagree' (never seen; listed if it happens).
+CONTRACT RULE (AMENDMENT C, which withdraws rule (b) and AMBIGUOUS-CONTRACT). Every map is analysed under the
+STATE contract with the pinned physverify.stepmap.recognise.analyse; the verdict is the STATE verdict (RK-FORM =
+ACCEPTED). The same trace is also analysed under 'increment' only to set a flag: a map whose STATE verdict is not
+RK-FORM but whose increment reading is RK-FORM carries INCREMENT-ONLY. In the harvest such a map is reported as
+'AFFINE-BUT-INCONSISTENT, INCREMENT-ONLY: contract evidence needed', is never a CANDIDATE and is outside both parts
+of the 13.8 numerator. The increment analysis never changes a verdict.
+History: rule (b) (exactly one contract RK-FORM = ACCEPTED; both = AMBIGUOUS-CONTRACT) failed its own gate (4
+verdicts changed); its gate record is out/harvest_gate/ and is kept as committed.
 Nothing pinned in PIN_CANDIDATE.md or PIN_POPULATION.md is edited; this file calls the pinned code.
 
-STEP 0, THE GATE (AMENDMENT (b): the rule is untested by 13.5). `gate RUN_DIR` reruns the 13.5 fixtures and
+STEP 0, THE GATE (AMENDMENT C). `gate RUN_DIR` reruns the 13.5 fixtures and
 mutants, Python and Julia, every step under benchmark/stepmap/sb.sh (bwrap, no network, sources read-only), with the
 pinned probes, writes their traces, and `gate-score` puts each trace through the rule and compares with the pinned
 13.5 run 2c results committed in this directory:
@@ -21,10 +20,10 @@ pinned probes, writes their traces, and `gate-score` puts each trace through the
   mutants.json) and mutants/results_jl.json (Julia, the same with mutate_jl.py).
 An item is IDENTICAL iff (a) the fresh trace analysed under the item's declared contract gives the pinned verdict,
 class, site, A, b, c and table_kind (the trace is reproduced), and (b) the rule's verdict equals the pinned one:
-ACCEPTED under the declared contract with the same A, b, c, table_kind for a pinned RK-FORM; AFFINE-BUT-INCONSISTENT
-for a pinned AFFINE-BUT-INCONSISTENT; the same verdict and class (and site) for a REJECTED or UNKNOWN. And
-false_accept/increment_as_state (both languages) must not be ACCEPTED. Any difference is STOP: no harvested map is
-run.
+ACCEPTED with the same A, b, c, table_kind for a pinned RK-FORM; AFFINE-BUT-INCONSISTENT for a pinned
+AFFINE-BUT-INCONSISTENT; the same verdict and class (and site) for a REJECTED or UNKNOWN. And the INCREMENT-ONLY flags
+are exactly the 4 items AMENDMENT C names before the run (EXPECTED_FLAGS). Any difference is STOP: no harvested map is
+run, and (AMENDMENT C) round 3 ends there.
 """
 from __future__ import annotations
 
@@ -44,8 +43,16 @@ sys.path.insert(0, HERE)
 from physverify.stepmap.recognise import ABI, REJECTED, RK_FORM, UNKNOWN, analyse  # noqa: E402
 
 ACCEPTED = "ACCEPTED"
-AMBIGUOUS = "AMBIGUOUS-CONTRACT"
+INCREMENT_ONLY = "INCREMENT-ONLY"
 CONTRACTS = ("state", "increment")
+# AMENDMENT C's pre-written gate expectation: exactly these items carry INCREMENT-ONLY (item names as gate-score
+# writes them).
+EXPECTED_FLAGS = (
+    "benchmark/stepmap/false_accept/increment_as_state.py",
+    "benchmark/stepmap/julia/false_accept/increment_as_state.jl",
+    "M077 ssprk11",
+    "J037 LSRKEulerMethod",
+)
 
 # scratch tools (route (b) install, the same paths as run_round3.sh)
 PY = os.path.join(ROOT, ".venv", "bin", "python")
@@ -66,29 +73,19 @@ def _analyse(trace, contract):
 
 
 def decide(trace) -> dict:
-    """The AMENDMENT (b) decision for one trace: {'decision', 'contract', 'state', 'increment'} with the two
-    analyse() results."""
+    """The AMENDMENT C decision for one trace: {'decision', 'flag', 'state', 'increment'} with the two analyse()
+    results. decision = the STATE verdict (RK-FORM reported as ACCEPTED); flag = INCREMENT-ONLY iff the STATE verdict
+    is not RK-FORM and the increment reading is RK-FORM, else None."""
     r = {c: _analyse(trace, c) for c in CONTRACTS}
-    rk = [c for c in CONTRACTS if r[c]["verdict"] == RK_FORM]
-    out = {"state": r["state"], "increment": r["increment"], "contract": None}
-    if len(rk) == 2:
-        out["decision"] = AMBIGUOUS
-    elif len(rk) == 1:
-        out["decision"], out["contract"] = ACCEPTED, rk[0]
-    else:
-        vs, vi = r["state"]["verdict"], r["increment"]["verdict"]
-        if vs == vi and (vs != REJECTED or r["state"].get("class") == r["increment"].get("class")):
-            out["decision"] = vs
-        else:
-            out["decision"] = UNKNOWN
-            out["error"] = f"contract analyses disagree: state {vs}, increment {vi}"
-    return out
+    vs = r["state"]["verdict"]
+    flag = INCREMENT_ONLY if vs != RK_FORM and r["increment"]["verdict"] == RK_FORM else None
+    return {"state": r["state"], "increment": r["increment"], "decision": ACCEPTED if vs == RK_FORM else vs,
+            "flag": flag}
 
 
 def chosen(d: dict) -> dict:
-    """The analyse() result the decision rests on (the accepted contract's; 'state' otherwise: both agree on
-    everything but the output y-coefficient)."""
-    return d[d["contract"]] if d.get("contract") else d["state"]
+    """The analyse() result the decision rests on: always the STATE one (AMENDMENT C)."""
+    return d["state"]
 
 
 # ---------------------------------------------------------------- small helpers
@@ -261,7 +258,7 @@ def _same(pinned, d, declared, site_fn):
         rep["site"] = site_fn(fresh.get("site")) == site_fn(pinned.get("site"))
     rule = {}
     if pv == RK_FORM:
-        rule["decision"] = d["decision"] == ACCEPTED and d["contract"] == declared
+        rule["decision"] = d["decision"] == ACCEPTED
         rule.update(_cmp_read(pinned, chosen(d), ("A", "b", "c", "table_kind")))
     elif pv == ABI:
         rule["decision"] = d["decision"] == ABI
@@ -278,7 +275,7 @@ def _row(item, pinned, d, declared, site_fn):
     rep, same, det = _same(pinned, d, declared, site_fn)
     return {"item": item, "declared": declared, "pinned_verdict": pinned["verdict"],
             "pinned_class": pinned.get("class"), "fresh_declared_verdict": d[declared]["verdict"],
-            "rule_decision": d["decision"], "rule_contract": d["contract"],
+            "rule_decision": d["decision"], "flag": d["flag"],
             "state_verdict": d["state"]["verdict"], "increment_verdict": d["increment"]["verdict"],
             "reproduced": rep, "rule_identical": same, "checks": det}
 
@@ -320,33 +317,36 @@ def gate_score(run, out_json):
             key = (t["id"], t["map"])
             declared = t.get("declared", t.get("contract", "state"))
             if "load_error" in t:
-                d = {"decision": UNKNOWN, "contract": None, "state": {"verdict": UNKNOWN, "error": t["load_error"]},
+                d = {"decision": UNKNOWN, "flag": None, "state": {"verdict": UNKNOWN, "error": t["load_error"]},
                      "increment": {"verdict": UNKNOWN, "error": t["load_error"]}}
             else:
                 d = decide(t["trace"])
             rows.append({"group": f"{lang} mutant", **_row(f"{t['id']} {t['map']}", pin[key], d, declared,
                                                            lambda s: base(s) if s else None)})
-    ias = [r for r in rows if r["item"].endswith(("false_accept/increment_as_state.py",
-                                                  "false_accept/increment_as_state.jl"))]
     diffs = [r for r in rows if not (r["reproduced"] and r["rule_identical"])]
-    ias_refused = len(ias) == 2 and all(r["rule_decision"] != ACCEPTED for r in ias)
+    flagged = sorted(r["item"] for r in rows if r["flag"] == INCREMENT_ONLY)
+    flags_as_expected = flagged == sorted(EXPECTED_FLAGS)
     groups = {}
     for r in rows:
-        g = groups.setdefault(r["group"], {"items": 0, "identical": 0, "reproduced": 0})
+        g = groups.setdefault(r["group"], {"items": 0, "identical": 0, "reproduced": 0, "increment_only": 0})
         g["items"] += 1
         g["identical"] += r["reproduced"] and r["rule_identical"]
         g["reproduced"] += r["reproduced"]
-    summary = {"items": len(rows), "by_group": groups,
+        g["increment_only"] += r["flag"] == INCREMENT_ONLY
+    summary = {"rule": "AMENDMENT C", "items": len(rows), "by_group": groups,
                "mutant_files_regenerated_identical": {"python": same_py, "julia": same_jl},
+               "verdict_changes": len(diffs),
                "differences": [{k: r[k] for k in ("group", "item", "declared", "pinned_verdict", "rule_decision",
-                                                  "rule_contract", "reproduced", "rule_identical")} for r in diffs],
-               "increment_as_state": [{k: r[k] for k in ("item", "rule_decision", "rule_contract", "state_verdict",
-                                                         "increment_verdict")} for r in ias],
-               "increment_as_state_refused": ias_refused,
+                                                  "flag", "reproduced", "rule_identical")} for r in diffs],
+               "increment_only": [{k: r[k] for k in ("item", "pinned_verdict", "rule_decision", "state_verdict",
+                                                     "increment_verdict")} for r in rows
+                                  if r["flag"] == INCREMENT_ONLY],
+               "expected_increment_only": sorted(EXPECTED_FLAGS),
+               "increment_only_as_expected": flags_as_expected,
                "decisions": {}}
     for r in rows:
         summary["decisions"][r["rule_decision"]] = summary["decisions"].get(r["rule_decision"], 0) + 1
-    summary["stop"] = bool(diffs) or not ias_refused or not (same_py and same_jl)
+    summary["stop"] = bool(diffs) or not flags_as_expected or not (same_py and same_jl)
     with open(out_json, "w") as fh:
         json.dump({"summary": summary, "rows": rows}, fh, indent=1, default=str)
         fh.write("\n")
@@ -365,9 +365,8 @@ if __name__ == "__main__":
         gate(*args)
     elif cmd == "gate-score":
         s = gate_score(*args)
-        print(json.dumps({k: s[k] for k in ("items", "by_group", "mutant_files_regenerated_identical",
-                                            "increment_as_state", "increment_as_state_refused", "decisions",
-                                            "stop")}, indent=1))
-        print(f"differences: {len(s['differences'])}")
+        print(json.dumps({k: s[k] for k in ("rule", "items", "by_group", "mutant_files_regenerated_identical",
+                                            "verdict_changes", "differences", "increment_only",
+                                            "increment_only_as_expected", "decisions", "stop")}, indent=1))
     else:
         raise SystemExit(f"unknown command {cmd}")
