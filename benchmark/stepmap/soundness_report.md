@@ -39,8 +39,9 @@ gap/bound ratio is 6.9e13).
    read-only worktree. We fixed the command line and restarted. In attempt 2b, every Julia mutant map failed to run
    (a world-age MethodError in our driver julia/run_mutants.jl: it called the mutant's constructors in an older
    world). All 60 rows were UNKNOWN, no table was read, and nothing was scored. We fixed the driver and re-ran
-   EVERYTHING as run 2c at commit 4fd69cd. **Run 2c is the run reported here.** No probe, recogniser, fixture,
-   EXPECTED or key changed between 2a, 2b and 2c. The logs of 2a and 2b are not committed. 2c's log is
+   EVERYTHING as run 2c, at the branch state whose code files have the sha256 listed in PIN_CANDIDATE.md
+   (out/run2/run.log records the pre-rebase commit id). **Run 2c is the run reported here.** No probe, recogniser,
+   fixture, EXPECTED or key changed between 2a, 2b and 2c. The logs of 2a and 2b are not committed. 2c's log is
    out/run2/run.log.
 6. Not part of the scored run: during development, layer 2 ran once on pyGIMLi's order-3 map, unsandboxed, to test
    the runner (the same verdict as below). As in run 1, the Python (ii)/(ii') fixtures run in the test suite.
