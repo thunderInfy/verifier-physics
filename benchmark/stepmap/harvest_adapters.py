@@ -69,6 +69,49 @@ PYG = "gimli-org/pyGIMLi:pygimli/solver/solver.py:2763:RungeKutta.step"
 MOOSE = "idaholab/moose:test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35:SSPRK.solveStep"
 CTS_LSRK = "CliMA/ClimaTimeSteppers.jl:src/solvers/lsrk.jl:56:step_u!"
 LSRK_ALGS = ("LSRK144NiegemannDiehlBusch", "LSRK54CarpenterKennedy", "LSRKEulerMethod")
+REASONS = ("not a step map", "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)",
+           "f is not a right-hand side of y", "signature unreadable")
+REASONS_JSON = os.path.join(HERE, "adapters", "harvest", "reasons.json")
+
+# R2' templates: map id -> (template key = repository + object type, template file, [algorithm types the source
+# pairs with the map], config label, choices the source does not force). The Julia instance file of an algorithm is
+# adapters/harvest/<template>__<alg>.jl (const ALG = :<alg>; include(template)).
+_TRIXI_CHOICES = [
+    "f!(du, u, p, t) = (du .= f(t, u)): step! calls integrator.f(du, u, p, t) (in place forced; the wrapper is ours)",
+    "p omitted (SciMLBase NullParameters; step! only forwards it to f)",
+    "callback = nothing (the default; no callback runs)",
+    "tspan = (t0, t0 + 10h): only limit_dt! and tstops read the end; dt stays h",
+    "state shape (2,), the probe's element type (no Float64 conversion)",
+]
+TEMPLATES = {
+    "trixi-framework/Trixi.jl:src/time_integration/methods_2N.jl:131:step!": (
+        "trixi-framework/Trixi.jl:SimpleIntegrator2N", "trixi__SimpleIntegrator2N",
+        ["CarpenterKennedy2N54", "CarpenterKennedy2N43"], "Trixi step! SimpleIntegrator2N",
+        ["algorithm: each SimpleAlgorithm2N subtype in methods_2N.jl (CarpenterKennedy2N54 :24, "
+         "CarpenterKennedy2N43 :63), one config each", *_TRIXI_CHOICES]),
+    "trixi-framework/Trixi.jl:src/time_integration/methods_SSP.jl:170:step!": (
+        "trixi-framework/Trixi.jl:SimpleIntegratorSSP", "trixi__SimpleIntegratorSSP",
+        ["SimpleSSPRK33"], "Trixi step! SimpleIntegratorSSP",
+        ["algorithm: SimpleSSPRK33() (methods_SSP.jl:23, the only SimpleAlgorithmSSP subtype), default "
+         "stage_callbacks = ()", *_TRIXI_CHOICES]),
+    "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:244:step!": (
+        "trixi-framework/Trixi.jl:PairedExplicitRK2Integrator", "trixi__PairedExplicitRK2Integrator",
+        ["PairedExplicitRK2"], "Trixi step! PairedExplicitRK2Integrator",
+        ["algorithm: PairedExplicitRK2(2, \"\") (methods_PERK2.jl:152): num_stages = 2 is the only instance built "
+         "without a coefficient file, a semidiscretization or the Convex/ECOS extension (num_coeffs_max = 0, "
+         "methods_PERK2.jl:76-81); default bS = 1.0, cS = 0.5", *_TRIXI_CHOICES]),
+    "CliMA/ClimaTimeSteppers.jl:src/solvers/rosenbrock.jl:154:step_u!": (
+        "CliMA/ClimaTimeSteppers.jl:TimeStepperIntegrator+RosenbrockCache", "cts__RosenbrockCache",
+        ["SSPKnoth"], "ClimaTimeSteppers step_u! RosenbrockCache",
+        ["algorithm: RosenbrockAlgorithm(tableau(SSPKnoth())) (rosenbrock.jl:277, the only RosenbrockAlgorithmName "
+         "subtype)",
+         "f enters as the explicit tendency T_exp! of ClimaODEFunction (T_imp! = nothing: the source takes "
+         "W = nothing, rosenbrock.jl:121-125, and k = -fU, 249, i.e. the tableau's method with J = 0); the "
+         "repository's own Rosenbrock tests pass T_imp! with a Jacobian (Wfact), which the five inputs do not give",
+         "f!(du, u, p, t) = (du .= f(t, u)); p = nothing",
+         "tspan = (t0, t0 + h); init(prob, alg; dt = h, save = false); int.u is prob.u0, so y0 is copied",
+         "state shape (2,), the probe's element type"]),
+}
 
 
 def sha256(path):
@@ -138,18 +181,40 @@ def jl_params(c):
     return out, None
 
 
-def classify(src, c):
+def template_entry(cid):
+    """The R2' adapter entry of a map with a template (one config per paired algorithm type)."""
+    key, tpl, algs, label, choices = TEMPLATES[cid]
+    tf = os.path.join(HERE, "adapters", "harvest", f"{tpl}.jl")
+    cfgs = []
+    for a in algs:
+        f = os.path.join(HERE, "adapters", "harvest", f"{tpl}__{a}.jl")
+        cfgs.append({"config": f"{label} {a}", "adapter": os.path.relpath(f, ROOT), "sha256": sha256(f),
+                     "template": os.path.relpath(tf, ROOT), "template_sha256": sha256(tf)})
+    return {"language": "julia", "runner": "jl", "template_key": key, "adapter_mediated": True, "configs": cfgs,
+            "choices": choices}
+
+
+def no_adapter(rule, reading, **extra):
+    assert reading["decision"] == "no adapter" and reading["reason"] in REASONS, reading
+    return {"adapter": False, "rule": rule, "reason": reading["reason"], "cite": reading["cite"],
+            "why": reading["evidence"], **extra}
+
+
+def classify(src, c, reading):
+    """reading: this map's entry of reasons.json (the code reading done before the run)."""
     e = r0(c["id"])
     if e is not None:
+        assert reading["decision"] == "R0"
         return {"adapter": True, "rule": "R0", **e}
     req, err = (py_params(src, c) if c["language"] == "python" else jl_params(c))
     if req is None:
-        return {"adapter": False, "rule": "R1", "why": err}
+        assert reading["reason"] == "signature unreadable"
+        return no_adapter("R1", reading, r1=err)
     if c["adapter_kind"] in R2_KINDS:
-        ev = ", ".join(sorted({x["expr"] for x in c["f_evidence"]}))[:120]
-        return {"adapter": False, "rule": "R2",
-                "why": f"f enters via {c['adapter_kind']} ({ev}); the object or callee is not buildable from the "
-                       f"signature"}
+        if c["id"] in TEMPLATES:
+            assert reading["decision"] == "adapter"
+            return {"adapter": True, "rule": "R2'", **template_entry(c["id"])}
+        return no_adapter("R2'", reading)
     if req and req[0] in ("self", "cls"):
         req = req[1:]
     m = re.search(r"with f passed as parameter (\S+)", c["call_recipe"])
@@ -168,8 +233,10 @@ def classify(src, c):
     elif "F" not in vals:
         why = "f is not a parameter"
     else:
-        why = "passes R3 but no generic-template adapter was written (not expected at this population)"
-    return {"adapter": False, "rule": "R3", "why": f"{why} (required: {', '.join(req) or 'none'})"}
+        # passes R3 with no R0 adapter: the generic template. No map of this population reaches here (the one map
+        # passing R3, moose SSPRK.solveStep, has its R0 adapter), so no generic template file exists; refuse.
+        raise SystemExit(f"{c['id']} passes R3 and needs the generic template, which was not written")
+    return no_adapter("R3", reading, r3=f"{why} (required: {', '.join(req) or 'none'})")
 
 
 def harvest_set():
@@ -187,21 +254,37 @@ def main():
     a = ap.parse_args()
     byid, direct, deleg = harvest_set()
     assert len(direct) == 242 and len(deleg) == 150 and not set(direct) & set(deleg)
+    readings = json.load(open(REASONS_JSON))["maps"]
+    assert set(readings) == set(direct) | set(deleg)
+    assert {i for i, r in readings.items() if r["decision"] == "adapter"} == set(TEMPLATES)
     maps = {}
     for stratum, ids in (("DIRECT", direct), ("DELEGATE", deleg)):
         for i in ids:
             c = byid[i]
             maps[i] = {"stratum": stratum, "repo": c["repo"], "language": c["language"],
-                       "adapter_kind": c["adapter_kind"], **classify(a.src, c)}
-    n = {s: sum(1 for m in maps.values() if m["stratum"] == s and m["adapter"]) for s in ("DIRECT", "DELEGATE")}
-    doc = {"what": "round 3 harvest adapter manifest (harvest_adapters.py); id -> adapter files with sha256, or "
-                   "'no adapter' with the rule and one line why",
+                       "adapter_kind": c["adapter_kind"], **classify(a.src, c, readings[i])}
+    strata = ("DIRECT", "DELEGATE")
+    n = {s: sum(1 for m in maps.values() if m["stratum"] == s and m["adapter"]) for s in strata}
+    by_rule = {s: {r: sum(1 for m in maps.values() if m["stratum"] == s and m["adapter"] and m["rule"] == r)
+                   for r in ("R0", "R2'")} for s in strata}
+    reasons = {s: {r: sum(1 for m in maps.values() if m["stratum"] == s and not m["adapter"] and m["reason"] == r)
+                   for r in REASONS} for s in strata}
+    by_repo = {}
+    for m in maps.values():
+        k = m["reason"] if not m["adapter"] else f"adapter ({m['rule']})"
+        d = by_repo.setdefault(m["stratum"], {}).setdefault(m["repo"], {})
+        d[k] = d.get(k, 0) + 1
+    doc = {"what": "round 3 harvest adapter manifest (harvest_adapters.py, rule R0/R1/R2'/R3 of AMENDMENT D); id -> "
+                   "adapter files with sha256 (R2' templates: instance and template files), or 'no adapter' with "
+                   "one reason from the fixed list, the cited line and the evidence (reasons.json)",
            "population_json_sha256": sha256(os.path.join(HERE, "population.json")),
            "delegate_sample_json_sha256": sha256(os.path.join(HERE, "delegate_sample.json")),
+           "reasons_json_sha256": sha256(REASONS_JSON),
            "harvest_adapters_py_sha256": sha256(os.path.abspath(__file__)),
-           "counts": {"maps": len(maps), "with_adapter": n,
-                      "no_adapter_by_rule": {r: sum(1 for m in maps.values() if not m["adapter"] and m["rule"] == r)
-                                             for r in ("R1", "R2", "R3")}},
+           "counts": {"maps": len(maps), "with_adapter": n, "with_adapter_by_rule": by_rule,
+                      "no_adapter_by_reason": reasons, "by_stratum_and_repository": by_repo,
+                      "templates": sorted({m["template_key"] for m in maps.values() if m.get("template_key")}),
+                      "generic_template_maps": 0},
            "maps": maps}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as fh:

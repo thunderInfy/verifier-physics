@@ -116,15 +116,31 @@ def test_manifest_committed():
     assert man["counts"]["maps"] == 392
     strata = [m["stratum"] for m in man["maps"].values()]
     assert strata.count("DIRECT") == 242 and strata.count("DELEGATE") == 150
-    for m in man["maps"].values():
+    reasons = ("not a step map", "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)",
+               "f is not a right-hand side of y", "signature unreadable")
+    readings = json.load(open(os.path.join(SM, "adapters", "harvest", "reasons.json")))["maps"]
+    assert set(readings) == set(man["maps"])
+    for mid, m in man["maps"].items():
         if m["adapter"]:
+            assert m["rule"] in ("R0", "R2'")
             for c in m["configs"]:
-                with open(os.path.join(ROOT, c["adapter"]), "rb") as fh:
-                    assert hashlib.sha256(fh.read()).hexdigest() == c["sha256"]
+                for k, h in (("adapter", "sha256"), ("template", "template_sha256")):
+                    if k in c:
+                        with open(os.path.join(ROOT, c[k]), "rb") as fh:
+                            assert hashlib.sha256(fh.read()).hexdigest() == c[h]
             assert m["choices"]
+            # R2' templates are adapter-mediated (AMENDMENT D (iii)); R0 adapters are the pinned 13.5 ones
+            assert bool(m.get("adapter_mediated")) == (m["rule"] == "R2'")
         else:
-            assert m["rule"] in ("R1", "R2", "R3") and m["why"]
-    for name in ("population.json", "delegate_sample.json"):
+            # AMENDMENT D: one reason from the fixed list, read from the code and cited path:line
+            assert m["rule"] in ("R1", "R2'", "R3") and m["reason"] in reasons and m["why"]
+            assert m["reason"] == readings[mid]["reason"] and m["cite"] == readings[mid]["cite"]
+            path, _, line = m["cite"].rpartition(":")
+            assert path and int(line) >= 1
+    # the counts as frozen before the run
+    assert man["counts"]["with_adapter"] == {"DIRECT": 6, "DELEGATE": 1}
+    assert man["counts"]["generic_template_maps"] == 0
+    for name in ("population.json", "delegate_sample.json", "adapters/harvest/reasons.json"):
         with open(os.path.join(SM, name), "rb") as fh:
-            key = name.replace(".", "_") + "_sha256"
+            key = os.path.basename(name).replace(".", "_") + "_sha256"
             assert hashlib.sha256(fh.read()).hexdigest() == man[key]

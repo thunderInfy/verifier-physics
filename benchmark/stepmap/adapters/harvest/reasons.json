@@ -1,0 +1,3202 @@
+{
+ "maps": {
+  "CliMA/ClimaTimeSteppers.jl:src/Callbacks.jl:149:EveryXSimulationSteps": {
+   "cite": "src/Callbacks.jl:149",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "EveryXSimulationSteps(f!, Δsteps; atinit) builds a discrete callback that calls f!(integrator) every Δsteps steps.",
+   "note": "callback constructor. R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/functions.jl:255:initialize_function!": {
+   "cite": "src/functions.jl:256",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "initialize_function!(f::ClimaODEFunction, u0, p, t0) only calls the user cache initializer f.cache!(u0, p, t0).",
+   "note": "solver set-up (parameter-cache initialization called by init). R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/functions.jl:280:(::ForwardEulerODEFunction{F})": {
+   "cite": "src/functions.jl:280",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "(f::ForwardEulerODEFunction)(un, u, p, t, dt) = f.f(un, u, p, t, dt): the wrapped f is itself a user-written update un = u + dt*tendency, not y' = f(t, y); the wrapper adds no numerics.",
+   "note": "call-forwarding wrapper; any one-step behaviour belongs entirely to the user's f (see test/unit/forward_euler.jl:9). Not a step map the package implements; R3's naming did not miss a package step.",
+   "reason": "f is not a right-hand side of y"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/functions.jl:317:(::OffsetODEFunction)": {
+   "cite": "src/functions.jl:318",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "OffsetODEFunction call evaluates o.f(u, p, o.α + o.β*t) plus the forcing γ*x: a time-shifted right-hand-side evaluation, no state advance.",
+   "note": "RHS evaluation wrapper used for the inner problem of Multirate methods (multirate.jl:77-78). R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/functions.jl:320:(::OffsetODEFunction)": {
+   "cite": "src/functions.jl:321",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "OffsetODEFunction call evaluates o.f(u, p, o.α + o.β*t) plus the forcing γ*x: a time-shifted right-hand-side evaluation, no state advance.",
+   "note": "RHS evaluation wrapper used for the inner problem of Multirate methods (multirate.jl:77-78). R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/functions.jl:324:(::OffsetODEFunction)": {
+   "cite": "src/functions.jl:325",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "OffsetODEFunction call evaluates o.f(u, p, o.α + o.β*t) plus the forcing γ*x: a time-shifted right-hand-side evaluation, no state advance.",
+   "note": "RHS evaluation wrapper used for the inner problem of Multirate methods (multirate.jl:77-78). R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/functions.jl:328:(::OffsetODEFunction)": {
+   "cite": "src/functions.jl:329",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "OffsetODEFunction call evaluates o.f(u, p, o.α + o.β*t) plus the forcing γ*x: a time-shifted right-hand-side evaluation, no state advance.",
+   "note": "RHS evaluation wrapper used for the inner problem of Multirate methods (multirate.jl:77-78). R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:189:init": {
+   "cite": "src/integrators.jl:252",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "init(prob, alg; dt, ...) builds a TimeStepperIntegrator (init_cache(prob, alg; dt, kwargs...), callbacks, solution) and returns it without stepping.",
+   "note": "solver set-up (integrator construction). It is the public constructor the Rosenbrock step_u! adapter uses. R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/nl_solvers/newtons_method.jl:736:solve_newton!": {
+   "cite": "src/nl_solvers/newtons_method.jl:743",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "solve_newton!(alg, cache::Nothing, x, f!, j!, prepare_for_f!) = nothing: the no-cache method of the Newton solver is a no-op.",
+   "note": "nonlinear-solver internals (Newton). R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/nl_solvers/newtons_method.jl:745:solve_newton!": {
+   "cite": "src/nl_solvers/newtons_method.jl:753",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "solve_newton! iterates Newton's method on the residual f!(x) = 0 with Jacobian j! (max_iters, update_j, krylov_method, line_search).",
+   "note": "nonlinear-solver internals (Newton solve of an implicit stage). R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/problems.jl:110:(::ODEFunction)": {
+   "cite": "src/problems.jl:110",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "(o::ODEFunction)(args...) = o.f(args...): forwards the call to the wrapped tendency.",
+   "note": "RHS evaluation wrapper (carries jac_prototype/Wfact/tgrad for implicit solvers). R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/problems.jl:83:(::IncrementingODEFunction)": {
+   "cite": "src/problems.jl:83",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "IncrementingODEFunction call forwards (du, u, p, t[, α[, β]]) to o.f, i.e. du .= α*f(u,p,t) + β*du: a tendency evaluation.",
+   "note": "RHS evaluation wrapper required by the LSRK step_u!. R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/problems.jl:84:(::IncrementingODEFunction)": {
+   "cite": "src/problems.jl:84",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "IncrementingODEFunction call forwards (du, u, p, t[, α[, β]]) to o.f, i.e. du .= α*f(u,p,t) + β*du: a tendency evaluation.",
+   "note": "RHS evaluation wrapper required by the LSRK step_u!. R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/problems.jl:85:(::IncrementingODEFunction)": {
+   "cite": "src/problems.jl:85",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "IncrementingODEFunction call forwards (du, u, p, t[, α[, β]]) to o.f, i.e. du .= α*f(u,p,t) + β*du: a tendency evaluation.",
+   "note": "RHS evaluation wrapper required by the LSRK step_u!. R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/imex_ark.jl:108:update_stage!": {
+   "cite": "src/solvers/imex_ark.jl:109",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "update_stage!(integrator, cache, is::Tuple{Any}) runs a single IMEX-ARK stage (stage value, implicit solve, stage tendencies); the step's final combination is done in step_u! (imex_ark.jl:81-90).",
+   "note": "one stage of the IMEX ARK/SSPRK stage loop, not a whole step. R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/imex_ark.jl:140:compute_stage_value!": {
+   "cite": "src/solvers/imex_ark.jl:163",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "compute_stage_value! assigns U = u + dt*sum_j a[i,j]*T[j] from stored stage tendencies (assign_with_increments!(U, u, inc_exp, inc_imp)).",
+   "note": "stage-value assembly inside an IMEX step. R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/imex_ark.jl:267:evaluate_stage_tendencies!": {
+   "cite": "src/solvers/imex_ark.jl:273",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "evaluate_stage_tendencies! stores T_exp[i], T_lim[i] via f.T_exp_T_lim! and T_imp[i] = (U - temp)/dtγ for later stages; it does not advance u.",
+   "note": "stage tendency evaluation inside an IMEX step. R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/imex_ark.jl:298:solve_implicit_equation!": {
+   "cite": "src/solvers/imex_ark.jl:314",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "solve_implicit_equation! solves the stage equation U = U₀ + dtγ*T(U) with solve_newton! using T!.Wfact as Jacobian.",
+   "note": "implicit stage solve (nonlinear solver call), not a step. R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/lsrk.jl:117:tableau": {
+   "cite": "src/solvers/lsrk.jl:142",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "tableau(::LSRK54CarpenterKennedy, RT) only returns LowStorageRungeKutta2NTableau(RKA, RKB, RKC) with coefficients converted to RT.",
+   "note": "tableau constructor (coefficients), no state. R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/lsrk.jl:153:tableau": {
+   "cite": "src/solvers/lsrk.jl:206",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "tableau(::LSRK144NiegemannDiehlBusch, RT) only returns LowStorageRungeKutta2NTableau(RKA, RKB, RKC) with coefficients converted to RT.",
+   "note": "tableau constructor (coefficients), no state. R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/lsrk.jl:217:tableau": {
+   "cite": "src/solvers/lsrk.jl:217",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "tableau(::LSRKEulerMethod, RT) only returns LowStorageRungeKutta2NTableau(RKA, RKB, RKC) with coefficients converted to RT.",
+   "note": "tableau constructor (coefficients), no state. R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/lsrk.jl:56:step_u!": {
+   "cite": "src/solvers/lsrk.jl:56",
+   "cite_fix": null,
+   "decision": "R0",
+   "evidence": "has_pinned_R0_adapter = true: step_u!(int, cache::LowStorageRungeKutta2NIncCache) keeps its pinned adapter.",
+   "note": "pinned adapters benchmark/stepmap/adapters/harvest/cts_lsrk_step_u__{LSRK54CarpenterKennedy,LSRK144NiegemannDiehlBusch,LSRKEulerMethod}.jl.",
+   "reason": null
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/lsrk.jl:73:update_inner!": {
+   "cite": "src/solvers/lsrk.jl:93",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "update_inner! (LSRK outer cache) evaluates the slow tendency into f_offset.x, sets the offset coefficients and re-arms the inner integrator's t/tstops (lsrk.jl:102-104); it does not advance u.",
+   "note": "multirate stage set-up of the inner integrator (called from Multirate step_u!, multirate.jl:101). R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/mis.jl:139:mis_update!": {
+   "cite": "src/solvers/mis.jl:155",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "mis_update! fills ΔU, the inner-integrator start state and the forcing vector f_offset_x from the MIS tableau (KW2014 eqs 1a/1b); u is only read.",
+   "note": "MIS stage bookkeeping inside the multirate step. R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/mis.jl:98:update_inner!": {
+   "cite": "src/solvers/mis.jl:136",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "update_inner! (MIS outer cache) evaluates f_slow into F[i], calls mis_update!, sets the offset α/β and re-arms innerinteg.t and tstops.",
+   "note": "multirate stage set-up of the inner integrator. R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/multirate.jl:59:cts_remake": {
+   "cite": "src/solvers/multirate.jl:60",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "cts_remake(prob; f) returns ODEProblem(f, prob.u0, prob.tspan, prob.p).",
+   "note": "problem set-up (replace the ODE function). R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/rosenbrock.jl:154:step_u!": {
+   "algorithms": [
+    "SSPKnoth (struct at src/solvers/rosenbrock.jl:277, tableau at :279-293; the only RosenbrockAlgorithmName subtype in the repository; RosenbrockAlgorithmName abstract type at :6, RosenbrockAlgorithm(name) at :80)"
+   ],
+   "call": "CTS.step_u!(int, int.cache) once (equivalently CTS.step_u!(int), src/integrators.jl:449-450); not CTS.step!, which also runs callbacks/tstop handling and increments t.",
+   "cite": "src/solvers/rosenbrock.jl:154",
+   "cite_fix": null,
+   "construction": "import ClimaTimeSteppers as CTS; fexp! = (du, u, p, tt) -> (du .= f(tt, u); nothing); prob = CTS.ODEProblem(CTS.ClimaODEFunction(; T_exp! = fexp!), copy(y0), (t0, t0 + h), nothing) [test/unit/forward_diff.jl:17-18]; alg = CTS.RosenbrockAlgorithm(CTS.tableau(CTS.SSPKnoth())) [test/unit/forward_diff.jl:129, test/integration/long_time_stability.jl:100]; int = CTS.init(prob, alg; dt = h, save = false) [src/integrators.jl:178-183 docstring example; save = false documented at src/integrators.jl:168-170 and used at src/solvers/multirate.jl:81]. init builds int.cache via init_cache(prob, alg) (rosenbrock.jl:112-136) and int.u === prob.u0 (integrators.jl:236-238, no copy), hence copy(y0).",
+   "decision": "adapter",
+   "evidence": "step_u!(int, cache::RosenbrockCache) reads u, p, t, dt from int and f = int.sol.prob.f, and advances u in place (u .+= m[i] .* k[i], line 254); with T_imp! = nothing the Jacobian path is skipped (W = nothing at lines 121-125, k[i] .= .-fU at 249), so an explicit-only ClimaODEFunction(; T_exp!) built from f suffices.",
+   "note": "BORDERLINE: every repository usage of RosenbrockAlgorithm passes T_imp! = CTS.ODEFunction(f!; jac_prototype, Wfact) (test/unit/forward_diff.jl:122-129, test/integration/long_time_stability.jl:87-100, test/utils/test_case_utils.jl:31-40), i.e. a Jacobian, which (f, alg, y0, h, t0) do not give. The explicit-only path is public API (ClimaODEFunction(; T_exp!) as in test/unit/forward_diff.jl:17) and handled explicitly by the source (rosenbrock.jl:121-125, 161, 170, 246-250), and the test utilities predict its order for SSPKnoth (test/utils/convergence_utils.jl:49 exp_order = 3, used at :97-98), but no test pairs T_exp!-only with RosenbrockAlgorithm. Under the T_exp! path the map is the explicit method the tableau gives with J = 0 (W = -I).",
+   "object_type": "ClimaTimeSteppers TimeStepperIntegrator with RosenbrockCache (alg = RosenbrockAlgorithm{RosenbrockTableau})",
+   "read": "int.u (mutated in place by rosenbrock.jl:253-255; dss!/constrain_state!/cache! are Returns(nothing) defaults, functions.jl:141-146).",
+   "reason": null,
+   "rhs_form": "in-place T_exp!(du, u, p, t) (argument order u, p, t; the probe's f(t, y) swapped and written into du); p = nothing. T_exp! is wrapped by the ClimaODEFunction constructor into T_exp_T_lim!(du_exp, du_lim, u, p, t) (functions.jl:164-168).",
+   "template_key": "CliMA/ClimaTimeSteppers.jl:step_u!:RosenbrockCache",
+   "unforced_choices": [
+    "f enters as T_exp! (explicit path, J treated as 0) rather than T_imp! = CTS.ODEFunction(f!; jac_prototype, Wfact[, tgrad]); the T_imp! form needs a Jacobian/Wfact not derivable from (f, alg, y0, h, t0). T_lim! = f! would give the same arithmetic (rosenbrock.jl:230-234) and is not chosen.",
+    "tableau built via CTS.tableau(CTS.SSPKnoth()) (tests) or RosenbrockAlgorithm(SSPKnoth()) (docstring rosenbrock.jl:72); same object.",
+    "tspan end t0 + h (any tf > t0 works; dt must be positive, integrators.jl:211).",
+    "save = false (otherwise a saving callback is attached; it does not affect step_u!).",
+    "element type Float64; state a dense Vector{Float64}; p = nothing.",
+    "update_cache/update_constrain_state defaults (no-op handlers since cache!/constrain_state! are Returns(nothing))."
+   ]
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/rosenbrock.jl:80:RosenbrockAlgorithm": {
+   "cite": "src/solvers/rosenbrock.jl:80",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "RosenbrockAlgorithm(name::RosenbrockAlgorithmName) = RosenbrockAlgorithm(tableau(name)): wraps a tableau into an algorithm object.",
+   "note": "algorithm constructor (no state); it is the alg object of the Rosenbrock step_u! template. R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/wickerskamarock.jl:107:tableau": {
+   "cite": "src/solvers/wickerskamarock.jl:107",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "tableau(::WSRK3, RT) only returns a WickerSkamarockRungeKuttaTableau of stage coefficients.",
+   "note": "tableau constructor (coefficients), no state. R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/wickerskamarock.jl:57:update_inner!": {
+   "cite": "src/solvers/wickerskamarock.jl:73",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "update_inner! (Wicker-Skamarock outer cache) evaluates f_slow into f_offset.x, sets innerinteg.u and re-arms innerinteg.t and tstops (lines 86-89).",
+   "note": "multirate stage set-up of the inner integrator. R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/wickerskamarock.jl:99:tableau": {
+   "cite": "src/solvers/wickerskamarock.jl:99",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "tableau(::WSRK2, RT) only returns a WickerSkamarockRungeKuttaTableau of stage coefficients.",
+   "note": "tableau constructor (coefficients), no state. R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/utilities/async_utils.jl:11:maybe_update_jacobian!": {
+   "cite": "src/utilities/async_utils.jl:29",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "maybe_update_jacobian! calls T_imp!.Wfact(jacobian, u, p, dt*γ, t) when the update policy fires, else returns nothing.",
+   "note": "Jacobian refresh for the Newton solver. R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/utilities/async_utils.jl:55:step_stages!": {
+   "cite": "src/utilities/async_utils.jl:67",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "step_stages! refreshes the Jacobian and runs update_stage! for all stages; the final combination u += dt*sum b*T is done afterwards in step_u! (imex_ark.jl:81-90).",
+   "note": "stage loop of the IMEX ARK/SSPRK step_u!, does not produce y_{n+1} on its own (the IMEX step_u! methods themselves are not in this group). R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:test/integration/single_column_ars.jl:148:linsolve_direct": {
+   "cite": "test/integration/single_column_ars.jl:150",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "linsolve_direct(::Type{Val{:init}}, f, u0) returns a closure _linsolve!(x, A, b) doing x .= A \\ b.",
+   "note": "linear-solver set-up in a test. R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "CliMA/ClimaTimeSteppers.jl:test/integration/single_column_ars.jl:224:f_imp_solve": {
+   "cite": "test/integration/single_column_ars.jl:230",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "f_imp_solve computes k = (I - γ*J0) \\ f_imp(u0): one linearised implicit stage increment for the test's hand-written ARS343 reference.",
+   "note": "test helper (linear implicit stage solve), not a step. R3 missed nothing: not a one-step y_n -> y_{n+1} map.",
+   "reason": "not a step map"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:examples/tutorial/convection_tvd_1d.jl:17:compare_upwind_tvd": {
+   "cite": "examples/tutorial/convection_tvd_1d.jl:39",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "compare_upwind_tvd() builds a 1D mesh, BCs and convection terms, loops for t in dt:dt:t_end solving linear PDEs, then plots (lines 53-56).",
+   "note": "whole-run tutorial driver with plotting, no arguments; not one step. R3 missed nothing.",
+   "reason": "not a step map"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/averagingTerms.jl:243:tvdMean": {
+   "cite": "src/averagingTerms.jl:243",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "tvdMean(phi::CellValue, u::FaceValue, FL::Function) computes TVD face averages of a cell variable using the flux limiter FL.",
+   "note": "spatial face averaging (FL is a flux limiter). Not a time step.",
+   "reason": "not a step map"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:103:convectionTvdRHS": {
+   "cite": "src/convectionTerms.jl:104",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "convectionTvdRHS(u, phi, FL, u_upwind) dispatches on u.domain.coordinatesystem to the TVD convection RHS assembler for that mesh.",
+   "note": "spatial-operator assembly (FL is a flux limiter, the RHS vector is a PDE term on a mesh). Not a time step.",
+   "reason": "not a step map"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:1101:convectionTvdRHS2D": {
+   "cite": "src/convectionTerms.jl:1101",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "convectionTvdRHS2D(u::FaceValue, phi::CellValue, FL::Function...) assembles the TVD convection RHS vector on u.domain (cell sizes, face velocities), with FL applied to gradient ratios as a flux limiter (e.g. convectionTerms.jl:605/670).",
+   "note": "spatial-operator assembly for a finite-volume mesh; FL is a flux limiter, not a right-hand side. Not a time step.",
+   "reason": "not a step map"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:1184:convectionTvdRHS2D": {
+   "cite": "src/convectionTerms.jl:1184",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "convectionTvdRHS2D(u::FaceValue, phi::CellValue, FL::Function...) assembles the TVD convection RHS vector on u.domain (cell sizes, face velocities), with FL applied to gradient ratios as a flux limiter (e.g. convectionTerms.jl:605/670).",
+   "note": "spatial-operator assembly for a finite-volume mesh; FL is a flux limiter, not a right-hand side. Not a time step.",
+   "reason": "not a step map"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:1520:convectionTvdTermCylindrical2D": {
+   "cite": "src/convectionTerms.jl:1520",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "convectionTvdTermCylindrical2D(u::FaceValue, phi::CellValue, FL::Function...) assembles the TVD convection matrix and RHS on u.domain (cell sizes, face velocities), with FL applied to gradient ratios as a flux limiter (e.g. convectionTerms.jl:605/670).",
+   "note": "spatial-operator assembly for a finite-volume mesh; FL is a flux limiter, not a right-hand side. Not a time step.",
+   "reason": "not a step map"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:1661:convectionTvdRHSCylindrical2D": {
+   "cite": "src/convectionTerms.jl:1661",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "convectionTvdRHSCylindrical2D(u::FaceValue, phi::CellValue, FL::Function...) assembles the TVD convection RHS vector on u.domain (cell sizes, face velocities), with FL applied to gradient ratios as a flux limiter (e.g. convectionTerms.jl:605/670).",
+   "note": "spatial-operator assembly for a finite-volume mesh; FL is a flux limiter, not a right-hand side. Not a time step.",
+   "reason": "not a step map"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:1748:convectionTvdRHSCylindrical2D": {
+   "cite": "src/convectionTerms.jl:1748",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "convectionTvdRHSCylindrical2D(u::FaceValue, phi::CellValue, FL::Function...) assembles the TVD convection RHS vector on u.domain (cell sizes, face velocities), with FL applied to gradient ratios as a flux limiter (e.g. convectionTerms.jl:605/670).",
+   "note": "spatial-operator assembly for a finite-volume mesh; FL is a flux limiter, not a right-hand side. Not a time step.",
+   "reason": "not a step map"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:2090:convectionTvdTermRadial2D": {
+   "cite": "src/convectionTerms.jl:2090",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "convectionTvdTermRadial2D(u::FaceValue, phi::CellValue, FL::Function...) assembles the TVD convection matrix and RHS on u.domain (cell sizes, face velocities), with FL applied to gradient ratios as a flux limiter (e.g. convectionTerms.jl:605/670).",
+   "note": "spatial-operator assembly for a finite-volume mesh; FL is a flux limiter, not a right-hand side. Not a time step.",
+   "reason": "not a step map"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:2231:convectionTvdRHSRadial2D": {
+   "cite": "src/convectionTerms.jl:2231",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "convectionTvdRHSRadial2D(u::FaceValue, phi::CellValue, FL::Function...) assembles the TVD convection RHS vector on u.domain (cell sizes, face velocities), with FL applied to gradient ratios as a flux limiter (e.g. convectionTerms.jl:605/670).",
+   "note": "spatial-operator assembly for a finite-volume mesh; FL is a flux limiter, not a right-hand side. Not a time step.",
+   "reason": "not a step map"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:2318:convectionTvdRHSRadial2D": {
+   "cite": "src/convectionTerms.jl:2318",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "convectionTvdRHSRadial2D(u::FaceValue, phi::CellValue, FL::Function...) assembles the TVD convection RHS vector on u.domain (cell sizes, face velocities), with FL applied to gradient ratios as a flux limiter (e.g. convectionTerms.jl:605/670).",
+   "note": "spatial-operator assembly for a finite-volume mesh; FL is a flux limiter, not a right-hand side. Not a time step.",
+   "reason": "not a step map"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:2733:convectionTvdTerm3D": {
+   "cite": "src/convectionTerms.jl:2733",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "convectionTvdTerm3D(u::FaceValue, phi::CellValue, FL::Function...) assembles the TVD convection matrix and RHS on u.domain (cell sizes, face velocities), with FL applied to gradient ratios as a flux limiter (e.g. convectionTerms.jl:605/670).",
+   "note": "spatial-operator assembly for a finite-volume mesh; FL is a flux limiter, not a right-hand side. Not a time step.",
+   "reason": "not a step map"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:2911:convectionTvdRHS3D": {
+   "cite": "src/convectionTerms.jl:2911",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "convectionTvdRHS3D(u::FaceValue, phi::CellValue, FL::Function...) assembles the TVD convection RHS vector on u.domain (cell sizes, face velocities), with FL applied to gradient ratios as a flux limiter (e.g. convectionTerms.jl:605/670).",
+   "note": "spatial-operator assembly for a finite-volume mesh; FL is a flux limiter, not a right-hand side. Not a time step.",
+   "reason": "not a step map"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:3015:convectionTvdRHS3D": {
+   "cite": "src/convectionTerms.jl:3015",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "convectionTvdRHS3D(u::FaceValue, phi::CellValue, FL::Function...) assembles the TVD convection RHS vector on u.domain (cell sizes, face velocities), with FL applied to gradient ratios as a flux limiter (e.g. convectionTerms.jl:605/670).",
+   "note": "spatial-operator assembly for a finite-volume mesh; FL is a flux limiter, not a right-hand side. Not a time step.",
+   "reason": "not a step map"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:3478:convectionTvdTermCylindrical3D": {
+   "cite": "src/convectionTerms.jl:3478",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "convectionTvdTermCylindrical3D(u::FaceValue, phi::CellValue, FL::Function...) assembles the TVD convection matrix and RHS on u.domain (cell sizes, face velocities), with FL applied to gradient ratios as a flux limiter (e.g. convectionTerms.jl:605/670).",
+   "note": "spatial-operator assembly for a finite-volume mesh; FL is a flux limiter, not a right-hand side. Not a time step.",
+   "reason": "not a step map"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:3667:convectionTvdRHSCylindrical3D": {
+   "cite": "src/convectionTerms.jl:3667",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "convectionTvdRHSCylindrical3D(u::FaceValue, phi::CellValue, FL::Function...) assembles the TVD convection RHS vector on u.domain (cell sizes, face velocities), with FL applied to gradient ratios as a flux limiter (e.g. convectionTerms.jl:605/670).",
+   "note": "spatial-operator assembly for a finite-volume mesh; FL is a flux limiter, not a right-hand side. Not a time step.",
+   "reason": "not a step map"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:3782:convectionTvdRHSCylindrical3D": {
+   "cite": "src/convectionTerms.jl:3782",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "convectionTvdRHSCylindrical3D(u::FaceValue, phi::CellValue, FL::Function...) assembles the TVD convection RHS vector on u.domain (cell sizes, face velocities), with FL applied to gradient ratios as a flux limiter (e.g. convectionTerms.jl:605/670).",
+   "note": "spatial-operator assembly for a finite-volume mesh; FL is a flux limiter, not a right-hand side. Not a time step.",
+   "reason": "not a step map"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:406:convectionTvdTermCylindrical1D": {
+   "cite": "src/convectionTerms.jl:406",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "convectionTvdTermCylindrical1D(u::FaceValue, phi::CellValue, FL::Function...) assembles the TVD convection matrix and RHS on u.domain (cell sizes, face velocities), with FL applied to gradient ratios as a flux limiter (e.g. convectionTerms.jl:605/670).",
+   "note": "spatial-operator assembly for a finite-volume mesh; FL is a flux limiter, not a right-hand side. Not a time step.",
+   "reason": "not a step map"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:482:convectionTvdRHSCylindrical1D": {
+   "cite": "src/convectionTerms.jl:482",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "convectionTvdRHSCylindrical1D(u::FaceValue, phi::CellValue, FL::Function...) assembles the TVD convection RHS vector on u.domain (cell sizes, face velocities), with FL applied to gradient ratios as a flux limiter (e.g. convectionTerms.jl:605/670).",
+   "note": "spatial-operator assembly for a finite-volume mesh; FL is a flux limiter, not a right-hand side. Not a time step.",
+   "reason": "not a step map"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:528:convectionTvdRHSCylindrical1D": {
+   "cite": "src/convectionTerms.jl:528",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "convectionTvdRHSCylindrical1D(u::FaceValue, phi::CellValue, FL::Function...) assembles the TVD convection RHS vector on u.domain (cell sizes, face velocities), with FL applied to gradient ratios as a flux limiter (e.g. convectionTerms.jl:605/670).",
+   "note": "spatial-operator assembly for a finite-volume mesh; FL is a flux limiter, not a right-hand side. Not a time step.",
+   "reason": "not a step map"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:580:convectionTvdTerm1D": {
+   "cite": "src/convectionTerms.jl:580",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "convectionTvdTerm1D(u::FaceValue, phi::CellValue, FL::Function...) assembles the TVD convection matrix and RHS on u.domain (cell sizes, face velocities), with FL applied to gradient ratios as a flux limiter (e.g. convectionTerms.jl:605/670).",
+   "note": "spatial-operator assembly for a finite-volume mesh; FL is a flux limiter, not a right-hand side. Not a time step.",
+   "reason": "not a step map"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:650:convectionTvdRHS1D": {
+   "cite": "src/convectionTerms.jl:650",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "convectionTvdRHS1D(u::FaceValue, phi::CellValue, FL::Function...) assembles the TVD convection RHS vector on u.domain (cell sizes, face velocities), with FL applied to gradient ratios as a flux limiter (e.g. convectionTerms.jl:605/670).",
+   "note": "spatial-operator assembly for a finite-volume mesh; FL is a flux limiter, not a right-hand side. Not a time step.",
+   "reason": "not a step map"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:690:convectionTvdRHS1D": {
+   "cite": "src/convectionTerms.jl:690",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "convectionTvdRHS1D(u::FaceValue, phi::CellValue, FL::Function...) assembles the TVD convection RHS vector on u.domain (cell sizes, face velocities), with FL applied to gradient ratios as a flux limiter (e.g. convectionTerms.jl:605/670).",
+   "note": "spatial-operator assembly for a finite-volume mesh; FL is a flux limiter, not a right-hand side. Not a time step.",
+   "reason": "not a step map"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:965:convectionTvdTerm2D": {
+   "cite": "src/convectionTerms.jl:965",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "convectionTvdTerm2D(u::FaceValue, phi::CellValue, FL::Function...) assembles the TVD convection matrix and RHS on u.domain (cell sizes, face velocities), with FL applied to gradient ratios as a flux limiter (e.g. convectionTerms.jl:605/670).",
+   "note": "spatial-operator assembly for a finite-volume mesh; FL is a flux limiter, not a right-hand side. Not a time step.",
+   "reason": "not a step map"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/solveVisualizePDE.jl:89:solveExplicitPDE": {
+   "cite": "src/solveVisualizePDE.jl:92",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "solveExplicitPDE(phi_old::CellValue, dt, RHS, BC) computes phi_old.value + dt*RHS on phi_old.domain and rebuilds a CellValue with the BoundaryCondition (line 94).",
+   "note": "This IS an explicit-Euler one-step update y_{n+1} = y_n + dt*RHS (R3 failed only on the unfilled BC), but the state is a mesh CellValue with ghost cells and boundary conditions, and RHS is a precomputed vector, not f.",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/solveVisualizePDE.jl:97:solveExplicitPDE": {
+   "cite": "src/solveVisualizePDE.jl:100",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "solveExplicitPDE(phi_old, dt, RHS, BC, alfa) computes phi_old.value + dt*RHS./alfa.value on phi_old.domain and rebuilds a CellValue with BC (line 102).",
+   "note": "Explicit-Euler one-step update with a capacity field alfa (R3 failed on unfilled BC, alfa); needs mesh CellValue/BoundaryCondition; RHS is a precomputed vector, not f.",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/abstract_2d_finite_volumes/tests/test_gauge.py:594:Test_quantities2csv.test_stage": {
+   "cite": "anuga/abstract_2d_finite_volumes/tests/test_gauge.py:595",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Tests _quantities2csv, a helper that formats one gauge CSV row from point quantities; nothing is advanced in time.",
+   "note": "unit test; I/O (gauge CSV row formatting)",
+   "reason": "not a step map"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/fit_interpolate/tests/test_interpolate.py:2065:Test_Interpolation_function.test_call_spatial_at_last_timestep": {
+   "cite": "anuga/fit_interpolate/tests/test_interpolate.py:2068",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Calls an Interpolation_function at t=1.0, point_id=0 and checks the interpolated value.",
+   "note": "unit test; space/time interpolation, not a time step",
+   "reason": "not a step map"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/set_friction_operators.py:126:Set_depth_friction_operator.timestepping_statistics": {
+   "cite": "anuga/operators/set_friction_operators.py:131",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Builds a statistics message string from the min/max of the friction values.",
+   "note": "reporting/statistics string",
+   "reason": "not a step map"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_collect_operators.py:105:Test_collect_max_quantities_operator.test_call_no_update_before_start_time": {
+   "cite": "anuga/operators/tests/test_collect_operators.py:109",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Collect_max_quantities_operator(self.domain, ...) only records running maxima of domain quantities, a diagnostic.",
+   "note": "unit test of a diagnostic collector on an anuga mesh Domain; no state advance",
+   "reason": "not a step map"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_collect_operators.py:145:Test_collect_max_quantities_operator_extra.test_timestepping_statistics_quantities": {
+   "cite": "anuga/operators/tests/test_collect_operators.py:149",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Calls op.timestepping_statistics() and checks that a string comes back.",
+   "note": "unit test of reporting",
+   "reason": "not a step map"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_collect_operators.py:275:Test_collect_max_stage_operator_extra.test_timestepping_statistics": {
+   "cite": "anuga/operators/tests/test_collect_operators.py:279",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Calls op.timestepping_statistics() and checks that a string comes back.",
+   "note": "unit test of reporting",
+   "reason": "not a step map"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_collect_operators.py:42:Test_collect_max_stage_operator.test_max_stage_quantity_initialised": {
+   "cite": "anuga/operators/tests/test_collect_operators.py:45",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Only checks that constructing the operator initialises the max_stage quantity.",
+   "note": "unit test of initialisation",
+   "reason": "not a step map"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_collect_operators.py:51:Test_collect_max_stage_operator.test_call_updates_max_stage": {
+   "cite": "anuga/operators/tests/test_collect_operators.py:54",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Collect_max_stage_operator(self.domain) records the maximum stage seen; it does not advance the state.",
+   "note": "unit test of a diagnostic collector on an anuga mesh Domain",
+   "reason": "not a step map"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_collect_operators.py:85:Test_collect_max_quantities_operator.test_update_frequency_and_start_time_stored": {
+   "cite": "anuga/operators/tests/test_collect_operators.py:87",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Only checks that constructor arguments are stored as attributes.",
+   "note": "unit test of attribute storage",
+   "reason": "not a step map"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_collect_operators.py:92:Test_collect_max_quantities_operator.test_call_updates_max_stage_when_time_exceeds_start": {
+   "cite": "anuga/operators/tests/test_collect_operators.py:96",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Collect_max_quantities_operator records running maxima of domain quantities, a diagnostic.",
+   "note": "unit test of a diagnostic collector on an anuga mesh Domain",
+   "reason": "not a step map"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_elliptic_operator.py:88:Test_elliptic_operator.test_update_elliptic_matrix_runs": {
+   "cite": "anuga/operators/tests/test_elliptic_operator.py:92",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "operator.update_elliptic_matrix() assembles the elliptic operator's matrix.",
+   "note": "solver set-up (matrix assembly) on an anuga Domain",
+   "reason": "not a step map"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_erosion_operators.py:381:Test_circular_operators.test_circular_set_stage_operator": {
+   "cite": "anuga/operators/tests/test_erosion_operators.py:384",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Circular_set_stage_operator(self.domain, center, radius, stage) acts on the triangle quantities of an anuga Domain.",
+   "note": "unit test; operator imposes stage inside a circle of mesh triangles",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_set_elevation_operator.py:752:Test_set_elevation_operator_extra.test_timestepping_statistics": {
+   "cite": "anuga/operators/tests/test_set_elevation_operator.py:755",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Calls op.timestepping_statistics() and checks that a string comes back.",
+   "note": "unit test of reporting",
+   "reason": "not a step map"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_set_quantity.py:344:Test_set_quantity.test_set_stage_operator_line": {
+   "cite": "anuga/operators/tests/test_set_quantity.py:353",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Builds rectangular_cross_domain(...) before applying the set-stage operator to it.",
+   "note": "unit test; operator acts on an anuga triangular-mesh Domain",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_set_quantity.py:449:Test_set_quantity_extra.test_update_valueerror_with_indices": {
+   "cite": "anuga/operators/tests/test_set_quantity.py:451",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "domain = self._make_domain(), then Set_quantity(domain, 'stage', ...) is applied to it.",
+   "note": "unit test of an error path; needs an anuga mesh Domain",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_set_stage_operator.py:146:Test_set_stage_operators.test_set_stage_operator_function": {
+   "cite": "anuga/operators/tests/test_set_stage_operator.py:190",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Set_stage_operator is built on a Domain made from an explicit triangular mesh (points a..f).",
+   "note": "unit test; operator acts on an anuga mesh Domain",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_set_stage_operator.py:223:Test_set_stage_operators.test_set_stage_operator_large_function": {
+   "cite": "anuga/operators/tests/test_set_stage_operator.py:232",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Builds rectangular_cross_domain(...) before the Polygonal_set_stage_operator is applied.",
+   "note": "unit test; operator acts on an anuga mesh Domain",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_set_stage_operator.py:324:Test_set_stage_operators.test_set_stage_operator_line": {
+   "cite": "anuga/operators/tests/test_set_stage_operator.py:333",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Builds rectangular_cross_domain(...) before the Set_stage_operator is applied.",
+   "note": "unit test; operator acts on an anuga mesh Domain",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_set_stage_operator.py:33:Test_set_stage_operators.test_set_stage_operator_simple": {
+   "cite": "anuga/operators/tests/test_set_stage_operator.py:69",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Set_stage_operator is built on a Domain made from an explicit triangular mesh (points a..f).",
+   "note": "unit test; operator acts on an anuga mesh Domain",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_set_stage_operator.py:87:Test_set_stage_operators.test_set_stage_operator_negative": {
+   "cite": "anuga/operators/tests/test_set_stage_operator.py:127",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Set_stage_operator is built on a Domain made from an explicit triangular mesh (points a..f).",
+   "note": "unit test; operator acts on an anuga mesh Domain",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_set_w_uh_vh_operators.py:240:Test_set_w_uh_vh_operator_extra.test_timestepping_statistics": {
+   "cite": "anuga/operators/tests/test_set_w_uh_vh_operators.py:242",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Calls op.timestepping_statistics() and checks that a string comes back.",
+   "note": "unit test of reporting",
+   "reason": "not a step map"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_wind_barometric_operators.py:110:TestWindStressOperator.test_east_wind_updates_xmom_only": {
+   "cite": "anuga/operators/tests/test_wind_barometric_operators.py:113",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "domain = _make_domain(), then Wind_stress_operator(domain, ...) updates the mesh momenta using domain.timestep.",
+   "note": "unit test; one operator application on an anuga mesh Domain",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_wind_barometric_operators.py:128:TestWindStressOperator.test_north_wind_updates_ymom_only": {
+   "cite": "anuga/operators/tests/test_wind_barometric_operators.py:131",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "domain = _make_domain(), then Wind_stress_operator(domain, ...) updates the mesh momenta.",
+   "note": "unit test; one operator application on an anuga mesh Domain",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_wind_barometric_operators.py:168:TestWindStressOperator.test_zero_speed_no_update": {
+   "cite": "anuga/operators/tests/test_wind_barometric_operators.py:171",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "domain = _make_domain(), then Wind_stress_operator(domain, speed=0.0) is applied.",
+   "note": "unit test; one operator application on an anuga mesh Domain",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_wind_barometric_operators.py:29:TestBarometricPressureOperator.test_constant_pressure_no_update": {
+   "cite": "anuga/operators/tests/test_wind_barometric_operators.py:32",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "domain = _make_domain(), then Barometric_pressure_operator(domain, pressure=...) is applied.",
+   "note": "unit test; pressure-gradient source on an anuga mesh Domain",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_wind_barometric_operators.py:42:TestBarometricPressureOperator.test_callable_pressure_updates_xmom": {
+   "cite": "anuga/operators/tests/test_wind_barometric_operators.py:46",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "domain = _make_domain(stage=1.0), then Barometric_pressure_operator(domain, pressure=pressure) is applied.",
+   "note": "unit test; the callable is a spatial forcing p(t,x,y), not y'=f(t,y)",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/parallel/parallel_structure_operator.py:871:Parallel_Structure_operator.log_timestepping_statistics": {
+   "cite": "anuga/parallel/parallel_structure_operator.py:875",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Writes timestepping_statistics() to a log file on the master process.",
+   "note": "I/O (logging)",
+   "reason": "not a step map"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/rain/tests/test_rain_operators.py:314:TestRasterRateOperator.test_call_advances_slice": {
+   "cite": "anuga/rain/tests/test_rain_operators.py:317",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Raster_rate_operator(self.domain, raster) needs a mesh Domain and a rain raster.",
+   "note": "unit test; also needs raster data",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/rain/tests/test_rain_operators.py:348:TestRasterRateOperator.test_adds_water_to_stage": {
+   "cite": "anuga/rain/tests/test_rain_operators.py:353",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Runs self.domain.evolve(yieldstep=1.0, finaltime=1.0) on a mesh Domain with a Raster_rate_operator attached.",
+   "note": "unit test; whole evolve run on a mesh",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/rain/tests/test_rain_operators.py:426:TestARRRateOperator.test_call_advances_step": {
+   "cite": "anuga/rain/tests/test_rain_operators.py:430",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "ARR_rate_operator(self.domain, depth_array, self.pattern) needs a mesh Domain and an ARR rainfall pattern.",
+   "note": "unit test; 'step' here is a rainfall-pattern slice index",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/shallow_water/tests/test_DE_gpu_omp.py:2402:Test_GPU_TimeBoundarySubstep.test_DE1_rk2_time_boundary": {
+   "cite": "anuga/shallow_water/tests/test_DE_gpu_omp.py:2403",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "_assert_agree('DE1') runs two evolve loops on rectangular_cross_domain meshes (built in _make_domain) and compares them.",
+   "note": "unit test; whole shallow-water runs on a mesh with a Time_boundary",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/shallow_water/tests/test_forcing.py:940:Test_Forcing.test_constant_wind_stress_from_file_evolve": {
+   "cite": "anuga/shallow_water/tests/test_forcing.py:941",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "_check_field_from_file_evolve builds a domain and wind field files, then evolves the domain.",
+   "note": "unit test; needs mesh and forcing files",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/shallow_water/tests/test_forcing.py:971:Test_Forcing.test_spatially_varying_pressure_stress_from_file_evolve": {
+   "cite": "anuga/shallow_water/tests/test_forcing.py:972",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "_check_field_from_file_evolve builds a domain and pressure field files, then evolves the domain.",
+   "note": "unit test; needs mesh and forcing files",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/shallow_water/tests/test_sediment_source.py:292:test_the_no_grain_size_warning_is_raised_once_not_per_timestep": {
+   "cite": "anuga/shallow_water/tests/test_sediment_source.py:294",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "d = still() builds a domain, then the sediment operator is initialised and evolve_to_end runs on it.",
+   "note": "unit test of a warning; whole run on a mesh",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/structures/tests/test_inlet_operator.py:430:Test_inlet_operator.test_timestepping_statistics": {
+   "cite": "anuga/structures/tests/test_inlet_operator.py:432",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "domain = self._simple_domain(), then Inlet_operator(domain, line, Q=3.0) and domain.evolve(...).",
+   "note": "unit test; whole run on a mesh, then checks a statistics string",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "GeoscienceAustralia/anuga_core:benchmarks/distribute_benchmarks.py:383:run_evolve_check": {
+   "cite": "benchmarks/distribute_benchmarks.py:391",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "bm = make_basic_mesh(small) is built and distributed across MPI ranks before an evolve step.",
+   "note": "benchmark check; needs mesh and MPI distribution",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "GeoscienceAustralia/anuga_core:examples/cairns_toml_excel/xlrd/compdoc.py:57:DirNode.dump": {
+   "cite": "examples/cairns_toml_excel/xlrd/compdoc.py:58",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Prints the fields of an OLE2 compound-document directory node to a log file.",
+   "note": "I/O (vendored xlrd debug dump)",
+   "reason": "not a step map"
+  },
+  "SciML/FiniteVolumeMethod.jl:src/equations/dirichlet.jl:46:serial_update_dirichlet_nodes!": {
+   "cite": "src/equations/dirichlet.jl:49",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "serial_update_dirichlet_nodes!(u, t, prob::FVMSystem) overwrites u at each variable's Dirichlet nodes via update_dirichlet_nodes_single!.",
+   "note": "boundary condition application (Dirichlet nodes) on a triangulated FVM problem. R3 missed nothing.",
+   "reason": "not a step map"
+  },
+  "SciML/RootedTrees.jl:src/time_integration_methods.jl:98:elementary_weight": {
+   "cite": "src/time_integration_methods.jl:99",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "elementary_weight(t::RootedTree, rk::RungeKuttaMethod) = dot(rk.b, derivative_weight(t, rk)): a B-series order-condition coefficient.",
+   "note": "order-condition algebra on rooted trees; no state, no time step.",
+   "reason": "not a step map"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_assemblydata.jl:245:assemble_res_jac": {
+   "cite": "src/vfvm_assemblydata.jl:257",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "assemble_res_jac(node, system, asm_res, asm_jac, asm_param) loops over node dofs calling the assembly callbacks asm_res/asm_jac/asm_param.",
+   "note": "finite-volume residual/Jacobian assembly callback driver. Not a time step.",
+   "reason": "not a step map"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_assemblydata.jl:278:assemble_res_jac": {
+   "cite": "src/vfvm_assemblydata.jl:289",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "assemble_res_jac(bnode, ...) loops over boundary-node dofs calling asm_res/asm_jac/asm_param.",
+   "note": "boundary residual/Jacobian assembly. Not a time step.",
+   "reason": "not a step map"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_assemblydata.jl:310:assemble_res": {
+   "cite": "src/vfvm_assemblydata.jl:316",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "assemble_res(node, system, asm_res) calls asm_res(idof, ispec) for every region species at the node.",
+   "note": "residual assembly. Not a time step.",
+   "reason": "not a step map"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_assemblydata.jl:328:assemble_res": {
+   "cite": "src/vfvm_assemblydata.jl:333",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "assemble_res(bnode, system, asm_res) calls asm_res(idof, ispec) for every boundary-node species.",
+   "note": "boundary residual assembly. Not a time step.",
+   "reason": "not a step map"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_formfactors.jl:347:integrate": {
+   "cite": "src/vfvm_formfactors.jl:355",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "integrate(::Type{<:Cartesian2D}, coordl, coordr, hnormal, velofunc) applies Simpson's rule to velofunc along an edge.",
+   "note": "quadrature (edge velocity flux form factor). Not a time step.",
+   "reason": "not a step map"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_formfactors.jl:365:integrate": {
+   "cite": "src/vfvm_formfactors.jl:378",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "integrate(::Type{<:Cylindrical2D}, ...) applies Simpson's rule to r*velofunc along an edge.",
+   "note": "quadrature (cylindrical edge form factor). Not a time step.",
+   "reason": "not a step map"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_geometryitems.jl:225:rhs": {
+   "cite": "src/vfvm_geometryitems.jl:225",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "rhs(node, f) = NodeRHS(f, node.nspec, node): wraps a vector as node RHS data.",
+   "note": "constructor of an indexing wrapper. Not a time step.",
+   "reason": "not a step map"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_geometryitems.jl:357:rhs": {
+   "cite": "src/vfvm_geometryitems.jl:358",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "rhs(bnode, f) returns BNodeRHS(f, bnode.nspec, bnode).",
+   "note": "constructor of an indexing wrapper. Not a time step.",
+   "reason": "not a step map"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_geometryitems.jl:49:Base.setindex!": {
+   "cite": "src/vfvm_geometryitems.jl:49",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Base.setindex!(f::AbstractNodeData, v, i) = f.val[i] = v.",
+   "note": "array indexing. Not a time step.",
+   "reason": "not a step map"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_postprocess.jl:113:edgeintegrate": {
+   "cite": "src/vfvm_postprocess.jl:113",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "edgeintegrate(system, F, U) integrates the edge function F of a solution region-wise over the grid.",
+   "note": "post-processing integral over a mesh. Not a time step.",
+   "reason": "not a step map"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_postprocess.jl:18:integrate": {
+   "cite": "src/vfvm_postprocess.jl:61",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "integrate(system, F, U::AbstractMatrix) evaluates node function F per node and sums node.fac-weighted values per region.",
+   "note": "post-processing integral over a mesh. Not a time step.",
+   "reason": "not a step map"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_postprocess.jl:80:integrate": {
+   "cite": "src/vfvm_postprocess.jl:87",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "integrate(system, F, U::AbstractTransientSolution) maps the matrix integrate over the saved time levels into a DiffEqArray.",
+   "note": "post-processing integral over a transient solution. Not a time step.",
+   "reason": "not a step map"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_postprocess.jl:98:integrate": {
+   "cite": "src/vfvm_postprocess.jl:102",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "integrate(system, U::AbstractMatrix) calls integrate with the identity node function f .= u.",
+   "note": "post-processing integral. Not a time step.",
+   "reason": "not a step map"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_quantities.jl:358:Base.setindex!": {
+   "cite": "src/vfvm_quantities.jl:358",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Base.setindex!(f::AbstractNodeData, v, q::AbstractQuantity) = f[q[f.geom]] = v.",
+   "note": "quantity-based indexing. Not a time step.",
+   "reason": "not a step map"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_quantities.jl:365:Base.getindex": {
+   "cite": "src/vfvm_quantities.jl:365",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Base.getindex(f::BNodeRHS, q::DiscontinuousQuantity, j) = f[q[f.geom, j]].",
+   "note": "quantity-based indexing. Not a time step.",
+   "reason": "not a step map"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_quantities.jl:371:Base.setindex!": {
+   "cite": "src/vfvm_quantities.jl:371",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Base.setindex!(f::BNodeRHS, v, q::DiscontinuousQuantity, j) = f[q[f.geom, j]] = v.",
+   "note": "quantity-based indexing. Not a time step.",
+   "reason": "not a step map"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_testfunctions.jl:210:integrate_TxFunc": {
+   "cite": "src/vfvm_testfunctions.jl:241",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "integrate_TxFunc accumulates node.fac * func!(U) * T over nodes into a per-species integral.",
+   "note": "test-function integral (quadrature) on the grid. Not a time step.",
+   "reason": "not a step map"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_testfunctions.jl:254:integrate_TxSrc": {
+   "cite": "src/vfvm_testfunctions.jl:276",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "integrate_TxSrc accumulates node.fac * src!(...) * T over nodes.",
+   "note": "test-function integral of a source term. Not a time step.",
+   "reason": "not a step map"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_testfunctions.jl:289:integrate_∇TxFlux": {
+   "cite": "src/vfvm_testfunctions.jl:321",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "integrate_∇TxFlux accumulates edge.fac * flux!(...) * (T[K] - T[L]) over edges.",
+   "note": "test-function integral of a flux. Not a time step.",
+   "reason": "not a step map"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_testfunctions.jl:343:integrate_TxEdgefunc": {
+   "cite": "src/vfvm_testfunctions.jl:370",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "integrate_TxEdgefunc accumulates edge.fac * func!(...) * (T[K] + T[L]) over edges.",
+   "note": "test-function integral of an edge function. Not a time step.",
+   "reason": "not a step map"
+  },
+  "code-saturne/code_saturne:python/code_saturne/gui/case/BalanceView.py:167:StandardItemModelScalarBalance.__init__": {
+   "cite": "python/code_saturne/gui/case/BalanceView.py:170",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Initialises a Qt QStandardItemModel with table headers.",
+   "note": "GUI",
+   "reason": "not a step map"
+  },
+  "code-saturne/code_saturne:python/code_saturne/gui/case/BoundaryConditionsCoalInletView.py:80:StandardItemModelCoal.__init__": {
+   "cite": "python/code_saturne/gui/case/BoundaryConditionsCoalInletView.py:81",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Initialises a Qt QStandardItemModel with table headers.",
+   "note": "GUI",
+   "reason": "not a step map"
+  },
+  "code-saturne/code_saturne:python/code_saturne/gui/case/FansView.py:164:StandardItemModelFans.__init__": {
+   "cite": "python/code_saturne/gui/case/FansView.py:167",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Initialises a Qt QStandardItemModel with table headers.",
+   "note": "GUI",
+   "reason": "not a step map"
+  },
+  "code-saturne/code_saturne:python/code_saturne/gui/case/FluidCharacteristicsView.py:784:FluidCharacteristicsView.updateTypeChoice": {
+   "cite": "python/code_saturne/gui/case/FluidCharacteristicsView.py:791",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Enables/disables GUI combo-box items for thermo-table choices.",
+   "note": "GUI",
+   "reason": "not a step map"
+  },
+  "code-saturne/code_saturne:python/code_saturne/gui/case/ImmersedBoundariesThermodynamicsFieldView.py:179:ImmersedBoundariesThermodynamicsFieldView.update": {
+   "cite": "python/code_saturne/gui/case/ImmersedBoundariesThermodynamicsFieldView.py:184",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Reads object flags from the XML model and shows/hides GUI group boxes.",
+   "note": "GUI",
+   "reason": "not a step map"
+  },
+  "code-saturne/code_saturne:python/code_saturne/gui/case/OutputControlView.py:854:StandardItemModelWriter.__init__": {
+   "cite": "python/code_saturne/gui/case/OutputControlView.py:857",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Initialises a Qt QStandardItemModel for output writers.",
+   "note": "GUI",
+   "reason": "not a step map"
+  },
+  "code-saturne/code_saturne:python/code_saturne/gui/case/PreprocessingView.py:285:StandardItemModelExtrude.__init__": {
+   "cite": "python/code_saturne/gui/case/PreprocessingView.py:288",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Initialises a Qt QStandardItemModel with table headers.",
+   "note": "GUI",
+   "reason": "not a step map"
+  },
+  "code-saturne/code_saturne:python/code_saturne/gui/case/ThermodynamicsFieldView.py:260:StandardItemModelProperty.__init__": {
+   "cite": "python/code_saturne/gui/case/ThermodynamicsFieldView.py:263",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Initialises a Qt QStandardItemModel with table headers.",
+   "note": "GUI",
+   "reason": "not a step map"
+  },
+  "code-saturne/code_saturne:python/code_saturne/gui/studymanager_gui/ManageCasesView.py:329:CaseStandardItemModel.__init__": {
+   "cite": "python/code_saturne/gui/studymanager_gui/ManageCasesView.py:332",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Initialises a Qt QAbstractItemModel for the study-manager case tree.",
+   "note": "GUI",
+   "reason": "not a step map"
+  },
+  "code-saturne/code_saturne:python/code_saturne/gui/studymanager_gui/ManagePlotterView.py:647:StandardItemModelFigure.__init__": {
+   "cite": "python/code_saturne/gui/studymanager_gui/ManagePlotterView.py:650",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Initialises a Qt QStandardItemModel for plotter figures.",
+   "note": "GUI",
+   "reason": "not a step map"
+  },
+  "code-saturne/code_saturne:python/code_saturne/model/CathareCouplingModel.py:360:CathareCouplingModel.getCathareFCell": {
+   "cite": "python/code_saturne/model/CathareCouplingModel.py:369",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Returns an integer read from the case XML via __getIntData.",
+   "note": "I/O (XML case-file getter)",
+   "reason": "not a step map"
+  },
+  "code-saturne/code_saturne:python/code_saturne/model/FluidStructureInteractionModel.py:197:FluidStructureInteractionModel.getDisplacementPredictionAlpha": {
+   "cite": "python/code_saturne/model/FluidStructureInteractionModel.py:201",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Returns a double read from the case XML via __getDoubleData.",
+   "note": "I/O (XML case-file getter); 'displacement prediction' is an FSI setting, not a step",
+   "reason": "not a step map"
+  },
+  "code-saturne/code_saturne:python/code_saturne/model/FluidStructureInteractionModel.py:239:FluidStructureInteractionModel.getDisplacementPredictionBeta": {
+   "cite": "python/code_saturne/model/FluidStructureInteractionModel.py:243",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Returns a double read from the case XML via __getDoubleData.",
+   "note": "I/O (XML case-file getter)",
+   "reason": "not a step map"
+  },
+  "code-saturne/code_saturne:python/code_saturne/model/FluidStructureInteractionModel.py:396:FluidStructureInteractionModel.getDisplacementPredictionMethodCA": {
+   "cite": "python/code_saturne/model/FluidStructureInteractionModel.py:402",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Returns a string read from the case XML via __getCodeAsterStringData.",
+   "note": "I/O (XML case-file getter)",
+   "reason": "not a step map"
+  },
+  "code-saturne/code_saturne:python/code_saturne/model/ImmersedBoundariesModel.py:1088:ImmersedBoundariesModel.getObjectBlockRX": {
+   "cite": "python/code_saturne/model/ImmersedBoundariesModel.py:1090",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Returns a string read from the case XML via __getStringData.",
+   "note": "I/O (XML case-file getter)",
+   "reason": "not a step map"
+  },
+  "code-saturne/code_saturne:python/code_saturne/model/ImmersedBoundariesModel.py:1158:ImmersedBoundariesModel.getObjectBlockDZ": {
+   "cite": "python/code_saturne/model/ImmersedBoundariesModel.py:1160",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Returns a string read from the case XML via __getStringData.",
+   "note": "I/O (XML case-file getter)",
+   "reason": "not a step map"
+  },
+  "code-saturne/code_saturne:python/code_saturne/model/ImmersedBoundariesModel.py:1249:ImmersedBoundariesModel.getObjectBoundaryConditionNature": {
+   "cite": "python/code_saturne/model/ImmersedBoundariesModel.py:1251",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Returns a string read from the case XML via __getStringData.",
+   "note": "I/O (XML case-file getter of a boundary-condition setting)",
+   "reason": "not a step map"
+  },
+  "code-saturne/code_saturne:python/code_saturne/model/ImmersedBoundariesModel.py:341:ImmersedBoundariesModel.getObjectMoving": {
+   "cite": "python/code_saturne/model/ImmersedBoundariesModel.py:343",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Returns a string read from the case XML via __getStringData.",
+   "note": "I/O (XML case-file getter)",
+   "reason": "not a step map"
+  },
+  "code-saturne/code_saturne:python/code_saturne/model/MainFieldsInitializationModel.py:74:MainFieldsInitializationModel.setFormulaPressure": {
+   "cite": "python/code_saturne/model/MainFieldsInitializationModel.py:79",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Writes a pressure formula string into an XML node for a zone.",
+   "note": "I/O (XML setter). R3: not a one-step time-advance map; R3's naming missed nothing",
+   "reason": "not a step map"
+  },
+  "gimli-org/pyGIMLi:doc/paper/cg17/example-2.py:21:solveDarcy": {
+   "cite": "doc/paper/cg17/example-2.py:34",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Solves the stationary Darcy equation on a given mesh with Dirichlet boundary markers via pg.solver.solve(mesh, a=k, bc=...); no time advance and nothing of the form y'=f(t,y).",
+   "note": "Steady-state PDE solve (Darcy pressure) on a mesh; not a time stepper.",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "gimli-org/pyGIMLi:doc/paper/cg17/example-2.py:69:solveERT": {
+   "cite": "doc/paper/cg17/example-2.py:96",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Builds an ERT scheme and mesh and maps concentration to resistivity with resistivityArchie; a geophysical forward simulation, not a time step.",
+   "note": "ERT forward-simulation driver (scheme + mesh + Archie petrophysics); no time advance.",
+   "reason": "not a step map"
+  },
+  "gimli-org/pyGIMLi:pygimli/frameworks/methodManager.py:110:MethodManager.__init__": {
+   "cite": "pygimli/frameworks/methodManager.py:132",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Constructor of the inversion MethodManager: sets up the inversion framework and forward operator and stores data via self.setData.",
+   "note": "Solver/inversion set-up (constructor); no time advance.",
+   "reason": "not a step map"
+  },
+  "gimli-org/pyGIMLi:pygimli/frameworks/methodManager.py:295:MethodManager.simulate": {
+   "cite": "pygimli/frameworks/methodManager.py:317",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Returns self.fop.response(par=model), the geophysical forward response of a model vector (plus optional noise); the f that enters is a forward operator, not y'=f(t,y).",
+   "note": "Forward modelling (model -> data), no time variable; not a time stepper.",
+   "reason": "f is not a right-hand side of y"
+  },
+  "gimli-org/pyGIMLi:pygimli/frameworks/modelling.py:1159:ParameterModelling.response": {
+   "cite": "pygimli/frameworks/modelling.py:1167",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Evaluates self.function(self.dataSpace, *params), a parametric curve-fit model over a data space; not y'=f(t,y) and no step.",
+   "note": "Parametric forward response for curve fitting; not a time stepper.",
+   "reason": "f is not a right-hand side of y"
+  },
+  "gimli-org/pyGIMLi:pygimli/frameworks/modelling.py:770:MeshModelling.drawModel": {
+   "cite": "pygimli/frameworks/modelling.py:806",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Draws the model on self.paraDomain with pg.show.",
+   "note": "Plotting.",
+   "reason": "not a step map"
+  },
+  "gimli-org/pyGIMLi:pygimli/frameworks/modelling.py:871:PetroModelling.createJacobian": {
+   "cite": "pygimli/frameworks/modelling.py:880",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Fills the Jacobian blocks J = dF/dp * dp/dm of a petrophysical forward operator.",
+   "note": "Jacobian assembly for inversion; not a time stepper.",
+   "reason": "not a step map"
+  },
+  "gimli-org/pyGIMLi:pygimli/frameworks/modelling.py:92:Modelling.__hash__": {
+   "cite": "pygimli/frameworks/modelling.py:96",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Returns a hash of the class type and data.",
+   "note": "Hash utility.",
+   "reason": "not a step map"
+  },
+  "gimli-org/pyGIMLi:pygimli/frameworks/timelapse.py:23:MultiFrameModelling.setData": {
+   "cite": "pygimli/frameworks/timelapse.py:29",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Builds one forward operator per data frame (modellingOperator(**ini)) and distributes the data containers to them.",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. Set-up of time-lapse inversion operators (data distribution).",
+   "reason": "not a step map"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/SIP/sipspectrum.py:69:SpectrumModelling.freqs": {
+   "cite": "pygimli/physics/SIP/sipspectrum.py:70",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Property setter storing the frequency vector f as the data space.",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. Setter; f is a frequency vector.",
+   "reason": "not a step map"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/em/hemmodelling.py:21:HEMmodelling.__init__": {
+   "cite": "pygimli/physics/em/hemmodelling.py:30",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Constructor of the helicopter-EM forward operator; f is documented as the frequency vector.",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. Solver set-up (constructor); f is frequencies.",
+   "reason": "not a step map"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/em/mt1dmodelling.py:21:MT1dBlockModelling.response_mt": {
+   "cite": "pygimli/physics/em/mt1dmodelling.py:24",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Builds a pg.core.MT1dModelling for the layer parameters and returns its forward response; the f that enters is a magnetotelluric forward operator.",
+   "note": "1D MT forward response; not a time stepper.",
+   "reason": "f is not a right-hand side of y"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/em/mt1dmodelling.py:81:MT1dSmoothModelling.response": {
+   "cite": "pygimli/physics/em/mt1dmodelling.py:83",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Returns self.fwd.response(model), an MT forward-operator response.",
+   "note": "1D MT forward response; not a time stepper.",
+   "reason": "f is not a right-hand side of y"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/em/vmd.py:183:VMDModelling.btp": {
+   "cite": "pygimli/physics/em/vmd.py:193",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Computes the admittance of a layered halfspace for wave number k and frequency f (recursion over layers, not over time).",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. Physics kernel (layer recursion); f is frequency.",
+   "reason": "not a step map"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/em/vmd.py:245:VMDTimeDomainModelling.response_mt": {
+   "cite": "pygimli/physics/em/vmd.py:253",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Splits par into thicknesses and resistivities and returns self.calcRhoa(thk, res), a TEM apparent-resistivity forward response.",
+   "note": "TEM forward response; not a time stepper.",
+   "reason": "f is not a right-hand side of y"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/ert/ertModelling.py:498:ERTModellingReference.pointSource": {
+   "cite": "pygimli/physics/ert/ertModelling.py:509",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Writes point-source shape-function values into the FEM right-hand-side vector f for one cell.",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. FEM source-term assembly callback.",
+   "reason": "not a step map"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/ert/ertScheme.py:676:DataSchemeWennerBeta.__init__": {
+   "cite": "pygimli/physics/ert/ertScheme.py:678",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Constructor of a Wenner-beta electrode data scheme (name, prefix, type).",
+   "note": "Data-scheme set-up (constructor).",
+   "reason": "not a step map"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/ert/ipModelling.py:102:DCIPMModelling.createJacobian": {
+   "cite": "pygimli/physics/ert/ipModelling.py:113",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Updates the chargeability Jacobian using the DC forward operator self.f.createJacobian.",
+   "note": "Jacobian assembly for IP inversion.",
+   "reason": "not a step map"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/ert/ipModelling.py:73:DCIPMModelling.__init__": {
+   "cite": "pygimli/physics/ert/ipModelling.py:76",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Constructor: sets a mesh, stores the DC forward operator f and computes f.response(rho) and its Jacobian.",
+   "note": "Solver set-up (constructor) needing a mesh and a DC forward operator.",
+   "reason": "not a step map"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/petro/modelling.py:28:PetroModelling.setData": {
+   "cite": "pygimli/physics/petro/modelling.py:31",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Passes the data container to the base class and to the wrapped forward operator.",
+   "note": "Data set-up.",
+   "reason": "not a step map"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/petro/modelling.py:57:PetroModelling.createJacobian": {
+   "cite": "pygimli/physics/petro/modelling.py:60",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Fills the forward Jacobian and the inner derivative self.trans.deriv(model).",
+   "note": "Jacobian assembly for petrophysical inversion.",
+   "reason": "not a step map"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/petro/modelling.py:66:PetroJointModelling.__init__": {
+   "cite": "pygimli/physics/petro/modelling.py:77",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Constructor of a joint petrophysical forward operator (warns 'do not use'); f is a list of forward operators.",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. Solver set-up (constructor).",
+   "reason": "not a step map"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/sNMR/mrstools.py:43:MRS1dBlockQTModelling.response": {
+   "cite": "pygimli/physics/sNMR/mrstools.py:46",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Splits par into thickness, water content and T2 and computes the MRS kernel response.",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. Forward response of a magnetic-resonance sounding model; time is a data axis, not stepped.",
+   "reason": "not a step map"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/traveltime/modelling.py:95:TravelTimeDijkstraModelling.createJacobian": {
+   "cite": "pygimli/physics/traveltime/modelling.py:100",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Requires a mesh and returns self._core.createJacobian(par), the traveltime way matrix.",
+   "note": "Jacobian assembly (Dijkstra traveltime).",
+   "reason": "not a step map"
+  },
+  "gimli-org/pyGIMLi:pygimli/solver/solver.py:2763:RungeKutta.step": {
+   "cite": "pygimli/solver/solver.py:2763",
+   "cite_fix": null,
+   "decision": "R0",
+   "evidence": "Pinned 13.5 adapter: RungeKutta.step advances self.u by self.dt using self.solver.explicitRHS.",
+   "note": "R0 keeps the pinned adapter. For reference: RungeKutta.__init__(self, solver, verbose=False) at solver.py:2727 only needs an object with explicitRHS(u, t); start(u0, dt, tMax) at solver.py:2748 sets the state."
+  },
+  "gimli-org/pyGIMLi:pygimli/utils/cache.py:316:CacheManager.funcInfo": {
+   "cite": "pygimli/utils/cache.py:330",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Returns 'filename:qualname' of a function for cache keys.",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. Cache utility.",
+   "reason": "not a step map"
+  },
+  "idaholab/moose:modules/porous_flow/examples/thm_example/paper_solns.py:108:integrate_over_r": {
+   "cite": "modules/porous_flow/examples/thm_example/paper_solns.py:108",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Trapezoidal-rule integral of r^n fcn(r) over [rmin, rmax].",
+   "note": "quadrature. R3: not a one-step time-advance map; R3's naming missed nothing",
+   "reason": "not a step map"
+  },
+  "idaholab/moose:python/MooseDocs/base/Translator.py:153:Translator.update": {
+   "cite": "python/MooseDocs/base/Translator.py:155",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Updates the documentation translator's configuration from kwargs.",
+   "note": "configuration (MooseDocs)",
+   "reason": "not a step map"
+  },
+  "idaholab/moose:python/MooseDocs/extensions/algorithm.py:119:AlgorithmComponentBase.createTokenHelper": {
+   "cite": "python/MooseDocs/extensions/algorithm.py:122",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Builds documentation tokens for a pseudo-code algorithm block.",
+   "note": "documentation parsing (MooseDocs)",
+   "reason": "not a step map"
+  },
+  "idaholab/moose:python/MooseDocs/extensions/algorithm.py:91:AlgorithmCommand.createToken": {
+   "cite": "python/MooseDocs/extensions/algorithm.py:94",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Creates a documentation float token and tokenizes its content.",
+   "note": "documentation parsing (MooseDocs)",
+   "reason": "not a step map"
+  },
+  "idaholab/moose:python/MooseDocs/tree/html.py:132:Node.__init__": {
+   "cite": "python/MooseDocs/tree/html.py:137",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "HTML tree node constructor that appends itself to its parent's children.",
+   "note": "documentation tree building",
+   "reason": "not a step map"
+  },
+  "idaholab/moose:python/chigger/exodus/ExodusSource.py:241:ExodusSource.update": {
+   "cite": "python/chigger/exodus/ExodusSource.py:251",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Updates the VTK/Exodus reader options of a visualization source.",
+   "note": "plotting/visualization (chigger)",
+   "reason": "not a step map"
+  },
+  "idaholab/moose:python/moosecontrol/tests/test_runners_subprocessportrunner.py:146:TestSubprocessPortRunner.test_cleanup": {
+   "cite": "python/moosecontrol/tests/test_runners_subprocessportrunner.py:154",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Tests that runner.cleanup() calls the parent cleanup methods in order.",
+   "note": "unit test of a process runner",
+   "reason": "not a step map"
+  },
+  "idaholab/moose:python/moosepy/perfgraph/perfgraphnode.py:24:PerfGraphNode.__init__": {
+   "cite": "python/moosepy/perfgraph/perfgraphnode.py:69",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Performance-graph node constructor that registers itself with its parent and section.",
+   "note": "profiling data structure",
+   "reason": "not a step map"
+  },
+  "idaholab/moose:python/moosesyntax/nodes.py:103:SyntaxNode.parameters": {
+   "cite": "python/moosesyntax/nodes.py:108",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Collects action parameters from syntax-tree nodes into a dict.",
+   "note": "syntax-tree query",
+   "reason": "not a step map"
+  },
+  "idaholab/moose:python/moosesyntax/nodes.py:125:SyntaxNode.actions": {
+   "cite": "python/moosesyntax/nodes.py:129",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Finds ActionNode children in the syntax tree via __nodeFinder.",
+   "note": "syntax-tree query",
+   "reason": "not a step map"
+  },
+  "idaholab/moose:python/peacock/ExodusViewer/plugins/GoldDiffPlugin.py:199:GoldDiffPlugin.updateOptions": {
+   "cite": "python/peacock/ExodusViewer/plugins/GoldDiffPlugin.py:203",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Shows/hides the Gold/Diff VTK windows in the Peacock GUI.",
+   "note": "GUI",
+   "reason": "not a step map"
+  },
+  "idaholab/moose:python/peacock/ExodusViewer/plugins/MeshPlugin.py:195:MeshPlugin.updateOptions": {
+   "cite": "python/peacock/ExodusViewer/plugins/MeshPlugin.py:199",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Updates mesh-view transform filters from GUI spin boxes.",
+   "note": "GUI",
+   "reason": "not a step map"
+  },
+  "idaholab/moose:python/peacock/utils/FileCache.py:144:FileCache.clearAll": {
+   "cite": "python/peacock/utils/FileCache.py:150",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Removes cache files listed in QSettings and clears the setting.",
+   "note": "GUI settings / file I/O",
+   "reason": "not a step map"
+  },
+  "idaholab/moose:python/peacock/utils/RecentlyUsedMenu.py:89:RecentlyUsedMenu.updateRecentlyUsed": {
+   "cite": "python/peacock/utils/RecentlyUsedMenu.py:90",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Updates a recently-used-files menu stored in QSettings.",
+   "note": "GUI",
+   "reason": "not a step map"
+  },
+  "idaholab/moose:python/pyhit/pyhit.py:92:Node.comment": {
+   "cite": "python/pyhit/pyhit.py:103",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Returns a copy of a HIT input-file comment for a block or parameter.",
+   "note": "I/O (input-file parsing)",
+   "reason": "not a step map"
+  },
+  "idaholab/moose:test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:25:SSPRK.solve": {
+   "cite": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:28",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "A while t < t_final loop calls self.solveStep repeatedly from t = 0 to t_final.",
+   "note": "whole-run driver loop over solveStep (the R0 map). Borderline: solve(y0, f, h, h) would take exactly one step, but t0 is hard-coded to 0 and the map is a driver",
+   "reason": "not a step map"
+  },
+  "idaholab/moose:test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35:SSPRK.solveStep": {
+   "cite_fix": null,
+   "decision": "R0",
+   "note": "keeps its pinned 13.5 adapter"
+  },
+  "mberto79/XCALibre.jl:src/Discretise/Discretise_5_apply_bcs.jl:121:apply!": {
+   "cite": "src/Discretise/Discretise_5_apply_bcs.jl:130",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "The generated body calls the boundary-condition functor BC(terms[t], colval, rowptr, nzval, ...) and adds its ap/bp into matrix/source coefficients.",
+   "note": "boundary condition assembly into the FV sparse matrix; not a time-advance map; R3 naming did not miss a real one-step map y_n -> y_{n+1}.",
+   "reason": "not a step map"
+  },
+  "mberto79/XCALibre.jl:src/Discretise/Discretise_5_apply_bcs.jl:60:apply_boundary_conditions_kernel!": {
+   "cite": "src/Discretise/Discretise_5_apply_bcs.jl:67",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "KernelAbstractions kernel that loops over boundary faces calling calculate_coefficients to write BC contributions into nzval and b.",
+   "note": "boundary condition kernel",
+   "reason": "not a step map"
+  },
+  "mberto79/XCALibre.jl:src/Distribute/Distribute_5_solvers.jl:38:Solve.solve_equation!": {
+   "cite": "src/Distribute/Distribute_5_solvers.jl:41",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Body discretises the FV equation over the mesh (discretise!), applies phiBCs and solves the assembled linear system with solversetup (PETSc).",
+   "note": "one implicit linear solve of a distributed FV equation inside a pressure-velocity loop; needs mesh, BCs, solver set-up",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "mberto79/XCALibre.jl:src/ModelPhysics/FluidProperties/HelmholtzEnergy/HelmholtzFunctions.jl:212:find_density_advanced": {
+   "cite": "src/ModelPhysics/FluidProperties/HelmholtzEnergy/HelmholtzFunctions.jl:212",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Iteration for density at given T and P_target from a Helmholtz equation of state (max_iter, tol).",
+   "note": "root finding for an equation of state",
+   "reason": "not a step map"
+  },
+  "mberto79/XCALibre.jl:src/ModelPhysics/Turbulence/RANS_kOmegaSST.jl:346:eddy_viscosity!": {
+   "cite": "src/ModelPhysics/Turbulence/RANS_kOmegaSST.jl:353",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Computes velocity gradients and the k-omega SST eddy viscosity field from model.turbulence; no time advance.",
+   "note": "turbulence closure field update",
+   "reason": "not a step map"
+  },
+  "mberto79/XCALibre.jl:src/ModelPhysics/Turbulence/RANS_laminar.jl:96:turbulence!": {
+   "cite": "src/ModelPhysics/Turbulence/RANS_laminar.jl:100",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Only computes and limits the velocity gradient gradU for the laminar model.",
+   "note": "gradient evaluation",
+   "reason": "not a step map"
+  },
+  "mberto79/XCALibre.jl:src/Solve/Solve_1_api.jl:119:set_preconditioner": {
+   "cite": "src/Solve/Solve_1_api.jl:119",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Dispatches to _set_preconditioner on setup.precision to build a linear-solver preconditioner.",
+   "note": "solver set-up",
+   "reason": "not a step map"
+  },
+  "mberto79/XCALibre.jl:src/Solve/Solve_1_api.jl:79:SolverSetup": {
+   "cite": "src/Solve/Solve_1_api.jl:79",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Keyword constructor of the SolverSetup linear-solver configuration (solver, preconditioner, tolerances).",
+   "note": "solver set-up constructor; R3 naming did not miss a real one-step map y_n -> y_{n+1}.",
+   "reason": "not a step map"
+  },
+  "mberto79/XCALibre.jl:src/Solvers/Solvers_1_CSIMPLE.jl:54:setup_compressible_solvers": {
+   "cite": "src/Solvers/Solvers_1_CSIMPLE.jl:54",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Unpacks config and model.domain and pre-allocates fields to set up the compressible SIMPLE solver.",
+   "note": "whole-run driver/solver set-up, not one step; R3 naming did not miss a real one-step map y_n -> y_{n+1}.",
+   "reason": "not a step map"
+  },
+  "mberto79/XCALibre.jl:src/Solvers/Solvers_1_FilmModel.jl:21:setup_FilmModel_Solver": {
+   "cite": "src/Solvers/Solvers_1_FilmModel.jl:21",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Unpacks config and model.domain and pre-allocates FaceScalarFields to set up the film model solver.",
+   "note": "whole-run driver/solver set-up; R3 naming did not miss a real one-step map y_n -> y_{n+1}.",
+   "reason": "not a step map"
+  },
+  "mberto79/XCALibre.jl:src/Solvers/Solvers_1_FilmModel.jl:508:update_film_fluxes!": {
+   "cite": "src/Solvers/Solvers_1_FilmModel.jl:512",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Interpolates U to faces, corrects boundaries and computes face mass fluxes.",
+   "note": "face flux update",
+   "reason": "not a step map"
+  },
+  "mberto79/XCALibre.jl:src/Solvers/Solvers_1_FilmModel.jl:820:solve_film_h_equation!": {
+   "cite": "src/Solvers/Solvers_1_FilmModel.jl:823",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Discretises the film height equation on the mesh, applies hBCs, updates the preconditioner with h.mesh and solves the linear system.",
+   "note": "implicit h-equation solve inside the film solver; needs mesh, BCs, solver set-up",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "mberto79/XCALibre.jl:src/Solvers/Solvers_1_LAPLACE.jl:55:setup_laplace_solver": {
+   "cite": "src/Solvers/Solvers_1_LAPLACE.jl:55",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Unpacks runtime/hardware/boundaries and model.domain to set up the Laplace solver.",
+   "note": "whole-run driver/solver set-up; R3 naming did not miss a real one-step map y_n -> y_{n+1}.",
+   "reason": "not a step map"
+  },
+  "mberto79/XCALibre.jl:src/Solvers/Solvers_1_SIMPLE-MRF.jl:50:setup_incompressible_solvers_MRF": {
+   "cite": "src/Solvers/Solvers_1_SIMPLE-MRF.jl:50",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Unpacks config and model.domain and pre-allocates fields for the MRF SIMPLE solver.",
+   "note": "whole-run driver/solver set-up; R3 naming did not miss a real one-step map y_n -> y_{n+1}.",
+   "reason": "not a step map"
+  },
+  "mberto79/XCALibre.jl:src/Solvers/Solvers_1_SIMPLE.jl:56:setup_incompressible_solvers": {
+   "cite": "src/Solvers/Solvers_1_SIMPLE.jl:56",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Unpacks config and model.domain and pre-allocates fields for the incompressible SIMPLE solver.",
+   "note": "whole-run driver/solver set-up; R3 naming did not miss a real one-step map y_n -> y_{n+1}.",
+   "reason": "not a step map"
+  },
+  "mberto79/XCALibre.jl:src/Solvers/Solvers_2_CPISO.jl:48:setup_unsteady_compressible_solvers": {
+   "cite": "src/Solvers/Solvers_2_CPISO.jl:48",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Unpacks config and model.domain and pre-allocates fields for the unsteady compressible solver.",
+   "note": "whole-run driver/solver set-up; R3 naming did not miss a real one-step map y_n -> y_{n+1}.",
+   "reason": "not a step map"
+  },
+  "mberto79/XCALibre.jl:src/Solvers/Solvers_4_Godunov.jl:1430:refresh_stage!": {
+   "cite": "src/Solvers/Solvers_4_Godunov.jl:1442",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Recovers primitives, interpolates face fields and recomputes gradients for the Godunov stage; it does not advance the state.",
+   "note": "auxiliary field refresh between RK stages of a FV Godunov solver (the stage advance is elsewhere and needs a mesh)",
+   "reason": "not a step map"
+  },
+  "mberto79/XCALibre.jl:src/Solvers/Solvers_5_Multiphase.jl:31:setup_multiphase_solvers": {
+   "cite": "src/Solvers/Solvers_5_Multiphase.jl:31",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Unpacks config and model.fluid fields to set up the multiphase solver.",
+   "note": "whole-run driver/solver set-up; R3 naming did not miss a real one-step map y_n -> y_{n+1}.",
+   "reason": "not a step map"
+  },
+  "mberto79/XCALibre.jl:src/UNV2/UNV2_4_update_format.jl:2:update_mesh_format": {
+   "cite": "src/UNV2/UNV2_4_update_format.jl:2",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Re-allocates mesh boundaries/cells/faces/nodes with new integer and float types.",
+   "note": "mesh format conversion (I/O); R3 naming did not miss a real one-step map y_n -> y_{n+1}.",
+   "reason": "not a step map"
+  },
+  "mberto79/XCALibre.jl:test/unit/Solve/test_krylov_breakdown.jl:69:coarse_breakdown_solve": {
+   "cite": "test/unit/Solve/test_krylov_breakdown.jl:74",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Test helper that builds a coarse AMG operator and calls _apply_coarse_direct! on a linear system.",
+   "note": "linear solver test; R3 naming did not miss a real one-step map y_n -> y_{n+1}.",
+   "reason": "not a step map"
+  },
+  "mberto79/XCALibre.jl:test/unit/Solve/test_stop_criterion.jl:66:solve_warm!": {
+   "cite": "test/unit/Solve/test_stop_criterion.jl:68",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Test helper that calls solve_system! on an assembled equation and returns residuals.",
+   "note": "linear solver test",
+   "reason": "not a step map"
+  },
+  "mdolab/adflow:adflow/mphys/mphys_adflow.py:511:ADflowSolver.apply_nonlinear": {
+   "cite": "adflow/mphys/mphys_adflow.py:517",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Sets the aero problem and stores the CFD flow residual solver.getResidual(ap).",
+   "note": "OpenMDAO residual evaluation on an ADflow CFD solver (which also needs a mesh). R3: not a one-step time-advance map",
+   "reason": "not a step map"
+  },
+  "mdolab/adflow:adflow/mphys/mphys_adflow.py:625:ADflowSolver.linearize": {
+   "cite": "adflow/mphys/mphys_adflow.py:630",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Updates the aero problem and intermediate variables ahead of Jacobian linearisation.",
+   "note": "OpenMDAO linearize (solver set-up). R3: not a one-step time-advance map",
+   "reason": "not a step map"
+  },
+  "mdolab/adflow:adflow/mphys/mphys_adflow.py:686:ADflowSolver.solve_linear": {
+   "cite": "adflow/mphys/mphys_adflow.py:712",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Solves the linearised direct/adjoint CFD system via solver.solveDirectForRHS.",
+   "note": "linear solve; also needs a full ADflow mesh/solver",
+   "reason": "not a step map"
+  },
+  "mdolab/adflow:adflow/pyADflow.py:1784:ADFLOW.propagateUncertainty": {
+   "cite": "adflow/pyADflow.py:1821",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "First-order second-moment uncertainty propagation using evalFunctionsSens on the current solution.",
+   "note": "uncertainty quantification on a converged CFD solution",
+   "reason": "not a step map"
+  },
+  "mdolab/adflow:adflow/pyADflow.py:2369:ADFLOW.solveTargetFuncs": {
+   "cite": "adflow/pyADflow.py:2454",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Broyden iteration that calls self(aeroProblem) (full CFD solves) to hit target function values.",
+   "note": "nonlinear trim/target solve driver, not one step",
+   "reason": "not a step map"
+  },
+  "mdolab/adflow:adflow/pyADflow.py:4222:ADFLOW.solveAdjointForRHS": {
+   "cite": "adflow/pyADflow.py:4238",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Solves the adjoint linear system for an arbitrary RHS through the Fortran adjoint API.",
+   "note": "linear solve; also needs a full ADflow mesh/solver",
+   "reason": "not a step map"
+  },
+  "mdolab/adflow:adflow/pyADflow.py:4242:ADFLOW.solveDirectForRHS": {
+   "cite": "adflow/pyADflow.py:4258",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Solves the direct linear system for an arbitrary RHS through the Fortran adjoint API.",
+   "note": "linear solve; also needs a full ADflow mesh/solver",
+   "reason": "not a step map"
+  },
+  "simpeg/discretize:tests/simplex/test_inner_products.py:901:TestBadModels.test_bad_model_size": {
+   "cite": "tests/simplex/test_inner_products.py:907",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Unit test asserting ValueError for bad model sizes in mesh inner products.",
+   "note": "Test of mesh inner products.",
+   "reason": "not a step map"
+  },
+  "simpeg/discretize:tests/simplex/test_inner_products.py:909:TestBadModels.test_cant_invert": {
+   "cite": "tests/simplex/test_inner_products.py:915",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Unit test asserting NotImplementedError for inverted inner-product derivatives.",
+   "note": "Test of mesh inner products.",
+   "reason": "not a step map"
+  },
+  "simpeg/simpeg:examples/20-published/plot_heagyetal2017_casing.py:605:PrimSecCasingExample.solveSecondary": {
+   "cite": "examples/20-published/plot_heagyetal2017_casing.py:610",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Calls sec_problem.fields(m) and sec_problem.dpred on a supplied EM simulation (mesh, survey, sources); a frequency-domain forward solve, not a step.",
+   "note": "EM secondary-field forward-solve driver; needs a full SimPEG simulation.",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "simpeg/simpeg:simpeg/models.py:32:Model.transformDeriv": {
+   "cite": "simpeg/models.py:34",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Property returning the cached mapping derivative self.mapping.deriv of the model vector.",
+   "note": "Mapping-derivative property.",
+   "reason": "not a step map"
+  },
+  "simpeg/simpeg:simpeg/regularization/sparse.py:580:SparseSmoothness.update_weights": {
+   "cite": "simpeg/regularization/sparse.py:662",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Computes the regularization kernel f_m(m) and sets IRLS weights.",
+   "note": "IRLS weight update in regularization (an inversion iteration helper), not a time step.",
+   "reason": "not a step map"
+  },
+  "simpeg/simpeg:tests/base/test_base_pde_sim.py:1235:TestSimEdgeProperties.test_forward_expected_shapes": {
+   "cite": "tests/base/test_base_pde_sim.py:1250",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Unit test checking output shapes of sim._Me_edge_area_conductance_deriv.",
+   "note": "Shape test.",
+   "reason": "not a step map"
+  },
+  "simpeg/simpeg:tests/base/test_base_pde_sim.py:894:TestSimSurfaceProperties.test_forward_expected_shapes": {
+   "cite": "tests/base/test_base_pde_sim.py:909",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Unit test checking output shapes of sim._Mf_face_conductance_deriv.",
+   "note": "Shape test.",
+   "reason": "not a step map"
+  },
+  "simpeg/simpeg:tests/flow/test_Richards_empirical.py:108:TestModels.test_haverkamp_k_u": {
+   "cite": "tests/flow/test_Richards_empirical.py:113",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Unit test running check_derivative on a Richards empirical constitutive model (test_haverkamp_k_u); a derivative check, no time advance.",
+   "note": "Derivative test of Richards empirical models.",
+   "reason": "not a step map"
+  },
+  "simpeg/simpeg:tests/flow/test_Richards_empirical.py:121:TestModels.test_haverkamp_k_m": {
+   "cite": "tests/flow/test_Richards_empirical.py:165",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Unit test running check_derivative on a Richards empirical constitutive model (test_haverkamp_k_m); a derivative check, no time advance.",
+   "note": "Derivative test of Richards empirical models.",
+   "reason": "not a step map"
+  },
+  "simpeg/simpeg:tests/flow/test_Richards_empirical.py:170:TestModels.test_vangenuchten_k_u": {
+   "cite": "tests/flow/test_Richards_empirical.py:176",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Unit test running check_derivative on a Richards empirical constitutive model (test_vangenuchten_k_u); a derivative check, no time advance.",
+   "note": "Derivative test of Richards empirical models.",
+   "reason": "not a step map"
+  },
+  "simpeg/simpeg:tests/flow/test_Richards_empirical.py:184:TestModels.test_vangenuchten_k_m": {
+   "cite": "tests/flow/test_Richards_empirical.py:219",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Unit test running check_derivative on a Richards empirical constitutive model (test_vangenuchten_k_m); a derivative check, no time advance.",
+   "note": "Derivative test of Richards empirical models.",
+   "reason": "not a step map"
+  },
+  "simpeg/simpeg:tests/flow/test_Richards_empirical.py:18:TestModels.test_haverkamp_theta_u": {
+   "cite": "tests/flow/test_Richards_empirical.py:21",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Unit test running check_derivative on a Richards empirical constitutive model (test_haverkamp_theta_u); a derivative check, no time advance.",
+   "note": "Derivative test of Richards empirical models.",
+   "reason": "not a step map"
+  },
+  "simpeg/simpeg:tests/flow/test_Richards_empirical.py:29:TestModels.test_haverkamp_theta_m": {
+   "cite": "tests/flow/test_Richards_empirical.py:60",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Unit test running check_derivative on a Richards empirical constitutive model (test_haverkamp_theta_m); a derivative check, no time advance.",
+   "note": "Derivative test of Richards empirical models.",
+   "reason": "not a step map"
+  },
+  "simpeg/simpeg:tests/flow/test_Richards_empirical.py:63:TestModels.test_vangenuchten_theta_u": {
+   "cite": "tests/flow/test_Richards_empirical.py:66",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Unit test running check_derivative on a Richards empirical constitutive model (test_vangenuchten_theta_u); a derivative check, no time advance.",
+   "note": "Derivative test of Richards empirical models.",
+   "reason": "not a step map"
+  },
+  "simpeg/simpeg:tests/flow/test_Richards_empirical.py:74:TestModels.test_vangenuchten_theta_m": {
+   "cite": "tests/flow/test_Richards_empirical.py:105",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Unit test running check_derivative on a Richards empirical constitutive model (test_vangenuchten_theta_m); a derivative check, no time advance.",
+   "note": "Derivative test of Richards empirical models.",
+   "reason": "not a step map"
+  },
+  "simpeg/simpeg:tests/pf/test_base_pf_simulation.py:114:TestGetActiveNodes.test_no_inactive_cells_tensor": {
+   "cite": "tests/pf/test_base_pf_simulation.py:119",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Unit test of simulation._get_active_nodes on a mesh fixture.",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. Mesh active-node test.",
+   "reason": "not a step map"
+  },
+  "simpeg/simpeg:tests/pf/test_base_pf_simulation.py:123:TestGetActiveNodes.test_no_inactive_cells_tree": {
+   "cite": "tests/pf/test_base_pf_simulation.py:128",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Unit test of simulation._get_active_nodes on a mesh fixture.",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. Mesh active-node test.",
+   "reason": "not a step map"
+  },
+  "simpeg/simpeg:tests/pf/test_base_pf_simulation.py:132:TestGetActiveNodes.test_inactive_cells_tensor": {
+   "cite": "tests/pf/test_base_pf_simulation.py:145",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Unit test of simulation._get_active_nodes on a mesh fixture.",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. Mesh active-node test.",
+   "reason": "not a step map"
+  },
+  "simpeg/simpeg:tests/pf/test_base_pf_simulation.py:149:TestGetActiveNodes.test_inactive_cells_tree": {
+   "cite": "tests/pf/test_base_pf_simulation.py:173",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Unit test of simulation._get_active_nodes on a mesh fixture.",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. Mesh active-node test.",
+   "reason": "not a step map"
+  },
+  "simpeg/simpeg:tests/utils/test_gmm_utils.py:344:TestCustomPrintMethod.test_custom_print_verbose_method": {
+   "cite": "tests/utils/test_gmm_utils.py:348",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Unit test that calls a GMM's custom verbose print method.",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. Print/logging test.",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:ext/JutulPartitionedArraysExt/overloads.jl:149:Jutul.forces_for_timestep": {
+   "cite": "ext/JutulPartitionedArraysExt/overloads.jl:151",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Maps Jutul.forces_for_timestep over the partitioned sub-simulators to pick forces per step.",
+   "note": "forces lookup",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/KAPreconditioners/KAPreconditioners.jl:53:update_ka_smoother!": {
+   "cite": "src/KAPreconditioners/KAPreconditioners.jl:54",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Wraps update_smoother!(state, A) for an AMG smoother.",
+   "note": "preconditioner set-up",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/KAPreconditioners/cycle.jl:164:solve!": {
+   "cite": "src/KAPreconditioners/cycle.jl:173",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "AMG V-cycle iteration solving A x = b until a residual tolerance.",
+   "note": "linear solver",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/KAPreconditioners/kernels.jl:413:coarse_solve!": {
+   "cite": "src/KAPreconditioners/kernels.jl:417",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Calls ldiv! with a dense LU factorization.",
+   "note": "linear solve",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/KAPreconditioners/smoothers/ilu0.jl:571:update_smoother!": {
+   "cite": "src/KAPreconditioners/smoothers/ilu0.jl:573",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Copies matrix values into the ILU(0) factors and runs the level-scheduled factorization.",
+   "note": "preconditioner factorization",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/KAPreconditioners/smoothers/ilu0.jl:842:ilu_solve_cpu!": {
+   "cite": "src/KAPreconditioners/smoothers/ilu0.jl:842",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Level-scheduled DILU triangular solves.",
+   "note": "preconditioner apply",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/KAPreconditioners/smoothers/multicolor_ilu.jl:208:update_permuted_ilu!": {
+   "cite": "src/KAPreconditioners/smoothers/multicolor_ilu.jl:208",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Calls update_smoother! on the inner ILU state.",
+   "note": "preconditioner set-up",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/KAPreconditioners/sparse_lu.jl:167:sparse_lu_solve_kernel!": {
+   "cite": "src/KAPreconditioners/sparse_lu.jl:172",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Forward/back substitution with sparse LU factors.",
+   "note": "linear solve kernel; R3 naming did not miss a real one-step map y_n -> y_{n+1}.",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/KernelExecution/execution.jl:991:backend_copyto!": {
+   "cite": "src/KernelExecution/execution.jl:992",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Copies AD cache entries from source to destination.",
+   "note": "data copy",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/ad/AdjointsDI/adjoints.jl:56:solve_adjoint_generic!": {
+   "cite": "src/ad/AdjointsDI/adjoints.jl:57",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Packs states/dt and runs the adjoint gradient computation over all steps.",
+   "note": "adjoint sensitivity over a whole run",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/ad/AdjointsDI/adjoints.jl:625:reset_context_and_groups": {
+   "cite": "src/ad/AdjointsDI/adjoints.jl:627",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Rebuilds a SimulationModel with the default context from model.domain/system.",
+   "note": "model set-up",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/ad/ad.jl:537:updated_state_value": {
+   "cite": "src/ad/ad.jl:538",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Returns old - value(old) + value(new) to keep AD partials.",
+   "note": "AD value helper",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/ad/ad.jl:539:updated_state_value": {
+   "cite": "src/ad/ad.jl:539",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Returns value(new), stripping AD partials.",
+   "note": "AD value helper",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/ad/gradients.jl:104:solve_adjoint_sensitivities": {
+   "cite": "src/ad/gradients.jl:105",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Forwards a JutulCase to the adjoint sensitivity solver.",
+   "note": "adjoint sensitivity",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/ad/gradients.jl:114:solve_adjoint_sensitivities": {
+   "cite": "src/ad/gradients.jl:122",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Expands a simulation result to ministeps and calls the adjoint sensitivity solver.",
+   "note": "adjoint sensitivity",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/ad/gradients.jl:1181:update_state0_sensitivities!": {
+   "cite": "src/ad/gradients.jl:1190",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Builds the backward linear operator and maps Lagrange multipliers to state0 sensitivities.",
+   "note": "adjoint sensitivity",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/ad/local_ad.jl:150:Base.getproperty": {
+   "cite": "src/ad/local_ad.jl:153",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "getproperty on a local AD state wrapper.",
+   "note": "AD accessor",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/conservation/conservation.jl:353:update_linearized_system_equation!": {
+   "cite": "src/conservation/conservation.jl:362",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Forwards to the TPFA conservation-law Jacobian/residual assembly.",
+   "note": "linearized system assembly",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/conservation/conservation.jl:468:update_linearized_system_subset_conservation_accumulation!": {
+   "cite": "src/conservation/conservation.jl:470",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Fills conservation equation Jacobian entries per cell.",
+   "note": "linearized system assembly",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/conservation/conservation.jl:661:update_half_face_flux!": {
+   "cite": "src/conservation/conservation.jl:667",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Evaluates TPFA half-face fluxes of a conservation law on cells and faces.",
+   "note": "PDE flux evaluation on a mesh",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/conservation/fvm_assembly.jl:197:fvm_update_face_fluxes_inner!": {
+   "cite": "src/conservation/fvm_assembly.jl:204",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Calls face_flux! for each face and stores the flux into the face cache.",
+   "note": "PDE flux assembly",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/core_types/core_types.jl:1069:JutulCase": {
+   "cite": "src/core_types/core_types.jl:1069",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Constructor bundling model, dt, forces, state0 and parameters into a JutulCase.",
+   "note": "case set-up",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/dd/subdomains.jl:208:subforces": {
+   "cite": "src/dd/subdomains.jl:212",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Restricts a forces dict to the sub-models of a MultiModel.",
+   "note": "forces lookup",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/dd/submodels.jl:2:submodel": {
+   "cite": "src/dd/submodels.jl:3",
+   "cite_fix": "cite corrected by us before the run: the classifier wrote line 720 (past the end of the file)",
+   "decision": "no adapter",
+   "evidence": "Builds a sub-model on a subdomain of the partitioned domain.",
+   "note": "domain partition set-up",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/equations.jl:522:update_linearized_system_equation!": {
+   "cite": "src/equations.jl:524",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Fills diagonal Jacobian/residual entries for an equation.",
+   "note": "linearized system assembly",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/interpolation.jl:317:update_secondary_variable!": {
+   "cite": "src/interpolation.jl:318",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Evaluates a tabulated secondary variable by interpolation of a state field.",
+   "note": "secondary-variable evaluation",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/linsolve/precond/diagonal.jl:6:update_preconditioner!": {
+   "cite": "src/linsolve/precond/diagonal.jl:12",
+   "cite_fix": "cite corrected by us before the run: the classifier wrote line 760 (past the end of the file)",
+   "decision": "no adapter",
+   "evidence": "Builds/updates a diagonal (Jacobi) preconditioner from A.",
+   "note": "preconditioner set-up",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/linsolve/precond/various.jl:46:update_preconditioner!": {
+   "cite": "src/linsolve/precond/various.jl:47",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Stores the dimension of the trivial preconditioner from the Jacobian and residual.",
+   "note": "preconditioner set-up",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/linsolve/utils.jl:52:linear_solver_tolerance": {
+   "cite": "src/linsolve/utils.jl:52",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Reads a tolerance value from an IterativeSolverConfig.",
+   "note": "solver configuration accessor; R3 naming did not miss a real one-step map y_n -> y_{n+1}.",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/models.jl:317:setup_parameters": {
+   "cite": "src/models.jl:319",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Sets up model parameters from the data domain.",
+   "note": "model set-up",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/models.jl:352:setup_state_and_parameters": {
+   "cite": "src/models.jl:354",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Sets up state and parameters from the model's data domain.",
+   "note": "model set-up",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/models.jl:357:setup_state_and_parameters": {
+   "cite": "src/models.jl:359",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Sets up state and parameters from an init dict and the data domain.",
+   "note": "model set-up",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/models.jl:420:setup_storage!": {
+   "cite": "src/models.jl:420",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Allocates simulator storage (state0, parameters, linearized system, equations) for a model.",
+   "note": "solver set-up",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/multimodel/crossterm.jl:385:sub_number_of_equations": {
+   "cite": "src/multimodel/crossterm.jl:385",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Maps number_of_equations over the sub-models.",
+   "note": "bookkeeping",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/multimodel/crossterm.jl:386:sub_number_of_degrees_of_freedom": {
+   "cite": "src/multimodel/crossterm.jl:386",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Maps number_of_degrees_of_freedom over the sub-models.",
+   "note": "bookkeeping",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/multimodel/gradients.jl:175:transfer_gradient!": {
+   "cite": "src/multimodel/gradients.jl:177",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Transfers gradients per sub-model.",
+   "note": "adjoint/optimization bookkeeping",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/multimodel/gradients.jl:197:determine_sparsity_simple": {
+   "cite": "src/multimodel/gradients.jl:197",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Determines parameter/variable sparsity per sub-model.",
+   "note": "sparsity detection; R3 naming did not miss a real one-step map y_n -> y_{n+1}.",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/multimodel/model.jl:1164:internal_multimodel_setup_state": {
+   "cite": "src/multimodel/model.jl:1175",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Builds an init dict per sub-model and calls the setup function F(model, init).",
+   "note": "initial state set-up; R3 naming did not miss a real one-step map y_n -> y_{n+1}.",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/multimodel/model.jl:1312:update_extra_state_fields!": {
+   "cite": "src/multimodel/model.jl:1315",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Calls update_extra_state_fields! per sub-model.",
+   "note": "auxiliary state update",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/multimodel/model.jl:1432:apply_boundary_conditions!": {
+   "cite": "src/multimodel/model.jl:1435",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Calls apply_boundary_conditions! per sub-model.",
+   "note": "boundary condition",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/multimodel/model.jl:1448:get_output_state": {
+   "cite": "src/multimodel/model.jl:1452",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Collects the output state of each sub-model.",
+   "note": "output",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/multimodel/model.jl:326:get_sparse_arguments": {
+   "cite": "src/multimodel/model.jl:333",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Builds sparse matrix pattern arguments for diagonal/cross-term blocks.",
+   "note": "sparsity set-up",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/multimodel/utils.jl:65:group_linearized_system_offset": {
+   "cite": "src/multimodel/utils.jl:65",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Computes a sub-model's offset in the grouped linear system.",
+   "note": "bookkeeping; R3 naming did not miss a real one-step map y_n -> y_{n+1}.",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/multimodel/utils.jl:87:add_cross_term!": {
+   "cite": "src/multimodel/utils.jl:87",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Adds a cross term between sub-model equations of a MultiModel.",
+   "note": "model set-up",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/simulator/simulator.jl:402:perform_step!": {
+   "cite": "src/simulator/simulator.jl:403",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Signature takes simulator storage and a Jutul model (domain, system, equations, linear solver config); the body updates equations, assembles the linearized system (line 443) and solves it.",
+   "note": "one Newton iteration of an implicit step, not a full step; Jutul equations are JutulEquation types on a domain, and no public API takes a plain y' = f(t, y)",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "sintefmath/Jutul.jl:src/simulator/simulator.jl:543:perform_step_per_process_initial_update!": {
+   "cite": "src/simulator/simulator.jl:554",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Updates secondary variables before a Newton iteration.",
+   "note": "pre-iteration update",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/simulator/simulator.jl:751:update_before_step!": {
+   "cite": "src/simulator/simulator.jl:754",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Fetches simulator storage/model and calls the before-step hook.",
+   "note": "callback/hook",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/simulator/simulator.jl:781:forces_for_timestep": {
+   "cite": "src/simulator/simulator.jl:782",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Returns the forces object unchanged.",
+   "note": "forces lookup; R3 naming did not miss a real one-step map y_n -> y_{n+1}.",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/simulator/simulator.jl:785:forces_for_timestep": {
+   "cite": "src/simulator/simulator.jl:787",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Returns f[step_index] when forces are given per step.",
+   "note": "forces lookup; R3 naming did not miss a real one-step map y_n -> y_{n+1}.",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/timesteps.jl:108:pick_next_timestep": {
+   "cite": "src/timesteps.jl:109",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Chooses the next time step size from previous reports and variable changes.",
+   "note": "time step size selection",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/timesteps.jl:6:pick_next_timestep": {
+   "cite": "src/timesteps.jl:6",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Returns dt_prev * increase_factor(sel).",
+   "note": "time step size selection",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/utils.jl:1139:merge_step_report_errors": {
+   "cite": "src/utils.jl:1139",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Merges error data from step reports with fn = max.",
+   "note": "report bookkeeping; R3 naming did not miss a real one-step map y_n -> y_{n+1}.",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/variable_evaluation.jl:242:select_primary_variables!": {
+   "cite": "src/variable_evaluation.jl:244",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Selects primary variables from domain, system and formulation.",
+   "note": "model set-up",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/variables/utils.jl:110:update_primary_variable!": {
+   "cite": "src/variables/utils.jl:117",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Applies a limited Newton increment dx (relaxation w) to a primary variable on the domain's active entities.",
+   "note": "Newton update, not a time advance",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/variables/utils.jl:187:update_value": {
+   "cite": "src/variables/utils.jl:187",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Returns v + choose_increment(...) for a limited Newton increment.",
+   "note": "Newton increment limiting",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/variables/utils.jl:441:unit_update_direction_local!": {
+   "cite": "src/variables/utils.jl:451",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Computes relaxation factors so fraction updates stay in [0,1].",
+   "note": "Newton update chopping",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/variables/utils.jl:511:unit_update_magnitude_local!": {
+   "cite": "src/variables/utils.jl:519",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Adds limited increments to fraction variables, the last one implicitly.",
+   "note": "Newton update chopping",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:src/variables/vectorization.jl:89:vectorize_variable_values!": {
+   "cite": "src/variables/vectorization.jl:95",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Copies scalarized state values into a flat vector.",
+   "note": "state packing; R3 naming did not miss a real one-step map y_n -> y_{n+1}.",
+   "reason": "not a step map"
+  },
+  "sintefmath/Jutul.jl:test/adjoints/basic_adjoint.jl:139:solve_in_place!": {
+   "cite": "test/adjoints/basic_adjoint.jl:141",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Test helper that sets up adjoint storage and solves adjoint sensitivities.",
+   "note": "adjoint test",
+   "reason": "not a step map"
+  },
+  "stfc/PSyclone:src/psyclone/psyir/nodes/psy_data_node.py:285:PSyDataNode.generate_symbols": {
+   "cite": "src/psyclone/psyir/nodes/psy_data_node.py:296",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Adds container/type symbols for a PSyData API to a symbol table.",
+   "note": "Compiler symbol-table set-up.",
+   "reason": "not a step map"
+  },
+  "stfc/PSyclone:src/psyclone/tests/domain/nemo/transformations/acc_update_test.py:398:test_if_update_device": {
+   "cite": "src/psyclone/tests/domain/nemo/transformations/acc_update_test.py:398",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Pytest test of PSyclone Fortran code transformation/generation taking fortran_reader/fortran_writer (or parser) fixtures; 'step' refers to a Fortran loop step.",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. Compiler (code-generation) test.",
+   "reason": "not a step map"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/backend/fortran_routine_test.py:287:test_fw_routine_flatten_tables_unresolved_sym": {
+   "cite": "src/psyclone/tests/psyir/backend/fortran_routine_test.py:287",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Pytest test of PSyclone Fortran code transformation/generation taking fortran_reader/fortran_writer (or parser) fixtures; 'step' refers to a Fortran loop step.",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. Compiler (code-generation) test.",
+   "reason": "not a step map"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/frontend/fparser2_select_case_test.py:597:test_unresolved_types_case": {
+   "cite": "src/psyclone/tests/psyir/frontend/fparser2_select_case_test.py:597",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Pytest test of PSyclone Fortran code transformation/generation taking fortran_reader/fortran_writer (or parser) fixtures; 'step' refers to a Fortran loop step.",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. Compiler (code-generation) test.",
+   "reason": "not a step map"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/frontend/fparser2_test.py:2557:test_codeblock_symbol_propagation": {
+   "cite": "src/psyclone/tests/psyir/frontend/fparser2_test.py:2557",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Pytest test of PSyclone Fortran code transformation/generation taking fortran_reader/fortran_writer (or parser) fixtures; 'step' refers to a Fortran loop step.",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. Compiler (code-generation) test.",
+   "reason": "not a step map"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/nodes/acc_directives_test.py:638:test_accdatadirective_update_data_movement_clauses": {
+   "cite": "src/psyclone/tests/psyir/nodes/acc_directives_test.py:638",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Pytest test of PSyclone Fortran code transformation/generation taking fortran_reader/fortran_writer (or parser) fixtures; 'step' refers to a Fortran loop step.",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. Compiler (code-generation) test.",
+   "reason": "not a step map"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:1266:test_omp_task_directive_stepval_not_yet_firstprivate": {
+   "cite": "src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:1266",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Pytest test of PSyclone Fortran code transformation/generation taking fortran_reader/fortran_writer (or parser) fixtures; 'step' refers to a Fortran loop step.",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. Compiler (code-generation) test.",
+   "reason": "not a step map"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:164:test_omp_task_directive_full_step_input_access": {
+   "cite": "src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:164",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Pytest test of PSyclone Fortran code transformation/generation taking fortran_reader/fortran_writer (or parser) fixtures; 'step' refers to a Fortran loop step.",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. Compiler (code-generation) test.",
+   "reason": "not a step map"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:208:test_omp_task_directive_sub_step_input_access": {
+   "cite": "src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:208",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Pytest test of PSyclone Fortran code transformation/generation taking fortran_reader/fortran_writer (or parser) fixtures; 'step' refers to a Fortran loop step.",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. Compiler (code-generation) test.",
+   "reason": "not a step map"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:259:test_omp_task_directive_sub_step_access_chunked_loop": {
+   "cite": "src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:259",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Pytest test of PSyclone Fortran code transformation/generation taking fortran_reader/fortran_writer (or parser) fixtures; 'step' refers to a Fortran loop step.",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. Compiler (code-generation) test.",
+   "reason": "not a step map"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:2818:test_omp_task_directive_multi_step_if_indirection": {
+   "cite": "src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:2818",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Pytest test of PSyclone Fortran code transformation/generation taking fortran_reader/fortran_writer (or parser) fixtures; 'step' refers to a Fortran loop step.",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. Compiler (code-generation) test.",
+   "reason": "not a step map"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:306:test_omp_task_directive_sub_step_access_double_chunked_loop": {
+   "cite": "src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:306",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Pytest test of PSyclone Fortran code transformation/generation taking fortran_reader/fortran_writer (or parser) fixtures; 'step' refers to a Fortran loop step.",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. Compiler (code-generation) test.",
+   "reason": "not a step map"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:364:test_omp_task_directive_multi_step_access_chunked_loops": {
+   "cite": "src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:364",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Pytest test of PSyclone Fortran code transformation/generation taking fortran_reader/fortran_writer (or parser) fixtures; 'step' refers to a Fortran loop step.",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. Compiler (code-generation) test.",
+   "reason": "not a step map"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:415:test_omp_task_directive_output_sub_step_access_chunked_loop": {
+   "cite": "src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:415",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Pytest test of PSyclone Fortran code transformation/generation taking fortran_reader/fortran_writer (or parser) fixtures; 'step' refers to a Fortran loop step.",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. Compiler (code-generation) test.",
+   "reason": "not a step map"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:461:test_omp_task_directive_output_sub_step_access_double_chunked_loop": {
+   "cite": "src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:461",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Pytest test of PSyclone Fortran code transformation/generation taking fortran_reader/fortran_writer (or parser) fixtures; 'step' refers to a Fortran loop step.",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. Compiler (code-generation) test.",
+   "reason": "not a step map"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:511:test_omp_task_directive_output_multi_step_access_double_chunked_loop": {
+   "cite": "src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:511",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Pytest test of PSyclone Fortran code transformation/generation taking fortran_reader/fortran_writer (or parser) fixtures; 'step' refers to a Fortran loop step.",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. Compiler (code-generation) test.",
+   "reason": "not a step map"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:663:test_omp_task_directive_input_sub_step_access_parameter_ignored": {
+   "cite": "src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:663",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Pytest test of PSyclone Fortran code transformation/generation taking fortran_reader/fortran_writer (or parser) fixtures; 'step' refers to a Fortran loop step.",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. Compiler (code-generation) test.",
+   "reason": "not a step map"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/transformations/inline_trans_test.py:384:test_apply_unresolved_struct_arg": {
+   "cite": "src/psyclone/tests/psyir/transformations/inline_trans_test.py:384",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Pytest test of PSyclone Fortran code transformation/generation taking fortran_reader/fortran_writer (or parser) fixtures; 'step' refers to a Fortran loop step.",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. Compiler (code-generation) test.",
+   "reason": "not a step map"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/transformations/loop_fusion_test.py:289:test_fuse_incorrect_bounds_step": {
+   "cite": "src/psyclone/tests/psyir/transformations/loop_fusion_test.py:291",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Pytest test that loop fusion rejects loops with different bounds/step sizes.",
+   "note": "Compiler transformation test; 'step' is a Fortran loop step.",
+   "reason": "not a step map"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/transformations/replace_induction_variables_trans_test.py:151:test_riv_other_step_size": {
+   "cite": "src/psyclone/tests/psyir/transformations/replace_induction_variables_trans_test.py:151",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Pytest test of PSyclone Fortran code transformation/generation taking fortran_reader/fortran_writer (or parser) fixtures; 'step' refers to a Fortran loop step.",
+   "note": "R3 naming missed nothing: not a one-step time-advance map. Compiler (code-generation) test.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:benchmark/benchmark_ec.jl:24:benchmark_euler": {
+   "cite": "benchmark/benchmark_ec.jl:46",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Builds a TreeMesh/DGSEM semidiscretization and returns @benchmark Trixi.rhs_hyperbolic!(du, u0, semi, t0); no time step.",
+   "note": "benchmark of one rhs evaluation (also needs mesh/solver set-up).",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:examples/p4est_2d_dgsem/elixir_euler_double_mach_amr.jl:59:boundary_condition_mixed_dirichlet_wall": {
+   "cite": "examples/p4est_2d_dgsem/elixir_euler_double_mach_amr.jl:59",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Signature (u_inner, normal/orientation, direction, x, t, surface_flux_function, equations) returns a boundary flux for a DG surface.",
+   "note": "boundary condition. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:examples/p4est_2d_dgsem/elixir_euler_double_mach_amr_adaptive_vol_int.jl:59:boundary_condition_mixed_dirichlet_wall": {
+   "cite": "examples/p4est_2d_dgsem/elixir_euler_double_mach_amr_adaptive_vol_int.jl:59",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Signature (u_inner, normal/orientation, direction, x, t, surface_flux_function, equations) returns a boundary flux for a DG surface.",
+   "note": "boundary condition. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:examples/p4est_2d_dgsem/elixir_euler_imex_warm_bubble.jl:55:boundary_condition_slip_wall_simple": {
+   "cite": "examples/p4est_2d_dgsem/elixir_euler_imex_warm_bubble.jl:55",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Signature (u_inner, normal/orientation, direction, x, t, surface_flux_function, equations) returns a boundary flux for a DG surface.",
+   "note": "boundary condition. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:examples/p4est_2d_dgsem/elixir_euler_subsonic_cylinder.jl:64:boundary_condition_subsonic_constant": {
+   "cite": "examples/p4est_2d_dgsem/elixir_euler_subsonic_cylinder.jl:64",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Signature (u_inner, normal/orientation, direction, x, t, surface_flux_function, equations) returns a boundary flux for a DG surface.",
+   "note": "boundary condition. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:examples/p4est_2d_dgsem/elixir_navierstokes_viscous_shock.jl:121:boundary_condition_outflow": {
+   "cite": "examples/p4est_2d_dgsem/elixir_navierstokes_viscous_shock.jl:121",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Signature (u_inner, normal/orientation, direction, x, t, surface_flux_function, equations) returns a boundary flux for a DG surface.",
+   "note": "boundary condition.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:examples/p4est_3d_dgsem/elixir_euler_ONERA_M6_wing.jl:45:bc_symmetry": {
+   "cite": "examples/p4est_3d_dgsem/elixir_euler_ONERA_M6_wing.jl:45",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Signature (u_inner, normal/orientation, direction, x, t, surface_flux_function, equations) returns a boundary flux for a DG surface.",
+   "note": "boundary condition. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:examples/paper_self_gravitating_gas_dynamics/elixir_eulergravity_sedov_blast_wave.jl:66:boundary_condition_sedov_self_gravity": {
+   "cite": "examples/paper_self_gravitating_gas_dynamics/elixir_eulergravity_sedov_blast_wave.jl:66",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Signature (u_inner, normal/orientation, direction, x, t, surface_flux_function, equations) returns a boundary flux for a DG surface.",
+   "note": "boundary condition. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:examples/tree_1d_dgsem/elixir_eulermulti_two_interacting_blast_waves.jl:45:boundary_condition_two_interacting_blast_waves": {
+   "cite": "examples/tree_1d_dgsem/elixir_eulermulti_two_interacting_blast_waves.jl:45",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Signature (u_inner, normal/orientation, direction, x, t, surface_flux_function, equations) returns a boundary flux for a DG surface.",
+   "note": "boundary condition. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:examples/tree_1d_dgsem/elixir_navierstokes_viscous_shock.jl:118:boundary_condition_outflow": {
+   "cite": "examples/tree_1d_dgsem/elixir_navierstokes_viscous_shock.jl:118",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Signature (u_inner, normal/orientation, direction, x, t, surface_flux_function, equations) returns a boundary flux for a DG surface.",
+   "note": "boundary condition.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:examples/tree_2d_dgsem/elixir_euler_riemannproblem_quadrants_amr.jl:41:boundary_condition_subsonic": {
+   "cite": "examples/tree_2d_dgsem/elixir_euler_riemannproblem_quadrants_amr.jl:41",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Signature (u_inner, normal/orientation, direction, x, t, surface_flux_function, equations) returns a boundary flux for a DG surface.",
+   "note": "boundary condition.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:examples/tree_2d_dgsem/elixir_euleracoustics_co-rotating_vortex_pair.jl:186:(::BoundaryCondition)": {
+   "cite": "examples/tree_2d_dgsem/elixir_euleracoustics_co-rotating_vortex_pair.jl:186",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Signature (u_inner, normal/orientation, direction, x, t, surface_flux_function, equations) returns a boundary flux for a DG surface.",
+   "note": "boundary condition. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:examples/tree_2d_dgsem/elixir_navierstokes_viscous_shock.jl:112:boundary_condition_inflow": {
+   "cite": "examples/tree_2d_dgsem/elixir_navierstokes_viscous_shock.jl:112",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Signature (u_inner, normal/orientation, direction, x, t, surface_flux_function, equations) returns a boundary flux for a DG surface.",
+   "note": "boundary condition.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:examples/tree_3d_dgsem/elixir_euler_sedov_blast_wave.jl:67:boundary_condition_sedov_self_gravity": {
+   "cite": "examples/tree_3d_dgsem/elixir_euler_sedov_blast_wave.jl:67",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Signature (u_inner, normal/orientation, direction, x, t, surface_flux_function, equations) returns a boundary flux for a DG surface.",
+   "note": "boundary condition. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:examples/tree_3d_dgsem/elixir_navierstokes_viscous_shock.jl:112:boundary_condition_inflow": {
+   "cite": "examples/tree_3d_dgsem/elixir_navierstokes_viscous_shock.jl:112",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Signature (u_inner, normal/orientation, direction, x, t, surface_flux_function, equations) returns a boundary flux for a DG surface.",
+   "note": "boundary condition.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:examples/tree_3d_dgsem/elixir_navierstokes_viscous_shock.jl:120:boundary_condition_outflow": {
+   "cite": "examples/tree_3d_dgsem/elixir_navierstokes_viscous_shock.jl:120",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Signature (u_inner, normal/orientation, direction, x, t, surface_flux_function, equations) returns a boundary flux for a DG surface.",
+   "note": "boundary condition.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_stage/subcell_limiter_idp_correction.jl:31:(::SubcellLimiterIDPCorrection)": {
+   "cite": "src/callbacks_stage/subcell_limiter_idp_correction.jl:31",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Stage callback (u_ode, integrator::SimpleIntegratorSSP, stage) applies the subcell IDP limiter correction to the stage value.",
+   "note": "callback (stage limiter) inside SimpleIntegratorSSP; not a step. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/amr_dg2d.jl:461:adapt!": {
+   "cite": "src/callbacks_step/amr_dg2d.jl:461",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Takes (u_ode, adaptor, mesh::T8codeMesh, equations, dg, cache, difference, limiter!) and refines/coarsens the mesh.",
+   "note": "mesh adaptation (AMR). Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/amr_dg2d.jl:9:rebalance_solver!": {
+   "cite": "src/callbacks_step/amr_dg2d.jl:9",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Redistributes u_ode across MPI ranks after mesh partitioning (reinit_containers!).",
+   "note": "mesh/MPI load balancing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/amr_dg3d.jl:420:adapt!": {
+   "cite": "src/callbacks_step/amr_dg3d.jl:420",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Takes (u_ode, adaptor, mesh::T8codeMesh, equations, dg, cache, difference, limiter!) and refines/coarsens the mesh.",
+   "note": "mesh adaptation (AMR). Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_blockfv_1d.jl:8:integrate": {
+   "cite": "src/callbacks_step/analysis_blockfv_1d.jl:8",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_blockfv_2d.jl:8:integrate": {
+   "cite": "src/callbacks_step/analysis_blockfv_2d.jl:8",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg1d.jl:130:integrate_reference_element": {
+   "cite": "src/callbacks_step/analysis_dg1d.jl:130",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg1d.jl:182:integrate_via_indices": {
+   "cite": "src/callbacks_step/analysis_dg1d.jl:182",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg1d.jl:207:integrate_via_indices": {
+   "cite": "src/callbacks_step/analysis_dg1d.jl:207",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg1d.jl:235:integrate": {
+   "cite": "src/callbacks_step/analysis_dg1d.jl:235",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg2d.jl:257:integrate_reference_element": {
+   "cite": "src/callbacks_step/analysis_dg2d.jl:257",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg2d.jl:383:integrate_via_indices": {
+   "cite": "src/callbacks_step/analysis_dg2d.jl:383",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg2d.jl:419:integrate_via_indices": {
+   "cite": "src/callbacks_step/analysis_dg2d.jl:419",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg2d.jl:452:integrate_via_indices": {
+   "cite": "src/callbacks_step/analysis_dg2d.jl:452",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg2d.jl:500:integrate": {
+   "cite": "src/callbacks_step/analysis_dg2d.jl:500",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg2d.jl:517:integrate": {
+   "cite": "src/callbacks_step/analysis_dg2d.jl:517",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg2d_parallel.jl:142:integrate_via_indices": {
+   "cite": "src/callbacks_step/analysis_dg2d_parallel.jl:142",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg2d_parallel.jl:223:integrate_via_indices": {
+   "cite": "src/callbacks_step/analysis_dg2d_parallel.jl:223",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg2d_parallel.jl:248:integrate_via_indices": {
+   "cite": "src/callbacks_step/analysis_dg2d_parallel.jl:248",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg3d.jl:297:integrate_reference_element": {
+   "cite": "src/callbacks_step/analysis_dg3d.jl:297",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg3d.jl:450:integrate_via_indices": {
+   "cite": "src/callbacks_step/analysis_dg3d.jl:450",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg3d.jl:484:integrate_via_indices": {
+   "cite": "src/callbacks_step/analysis_dg3d.jl:484",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg3d.jl:515:integrate_via_indices": {
+   "cite": "src/callbacks_step/analysis_dg3d.jl:515",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg3d.jl:560:integrate": {
+   "cite": "src/callbacks_step/analysis_dg3d.jl:560",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg3d.jl:576:integrate": {
+   "cite": "src/callbacks_step/analysis_dg3d.jl:576",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg3d_parallel.jl:103:integrate_via_indices": {
+   "cite": "src/callbacks_step/analysis_dg3d_parallel.jl:103",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg3d_parallel.jl:78:integrate_via_indices": {
+   "cite": "src/callbacks_step/analysis_dg3d_parallel.jl:78",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dgmulti.jl:30:integrate": {
+   "cite": "src/callbacks_step/analysis_dgmulti.jl:30",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/euler_acoustics_coupling.jl:171:(::EulerAcousticsCouplingCallback)": {
+   "cite": "src/callbacks_step/euler_acoustics_coupling.jl:200",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Step callback of the acoustics integrator: syncs dt, calls step!(integrator_euler) (line 191) and then reads semi = integrator_acoustics.p and semi.cache to compute acoustic source terms (lines 200-204).",
+   "note": "callback coupling two semidiscretizations; it would also need mesh/solver set-up.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/stepsize.jl:132:(::DiscreteCallback{Condition, Affect!})": {
+   "cite": "src/callbacks_step/stepsize.jl:140",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "StepsizeCallback applied to an ODEProblem returns calculate_dt(u0, t, cfl, cfl, semi = ode.p), a CFL time step.",
+   "note": "step-size (CFL) computation, solver set-up. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/equations/linearized_euler_1d.jl:104:boundary_condition_wall": {
+   "cite": "src/equations/linearized_euler_1d.jl:104",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Signature (u_inner, normal/orientation, direction, x, t, surface_flux_function, equations) returns a boundary flux for a DG surface.",
+   "note": "boundary condition. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/equations/linearized_euler_2d.jl:109:boundary_condition_wall": {
+   "cite": "src/equations/linearized_euler_2d.jl:109",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Signature (u_inner, normal/orientation, direction, x, t, surface_flux_function, equations) returns a boundary flux for a DG surface.",
+   "note": "boundary condition. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/equations/linearized_euler_3d.jl:127:boundary_condition_wall": {
+   "cite": "src/equations/linearized_euler_3d.jl:127",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Signature (u_inner, normal/orientation, direction, x, t, surface_flux_function, equations) returns a boundary flux for a DG surface.",
+   "note": "boundary condition. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/postprocessing/spectral_analysis_2d.jl:33:compute_kinetic_energy_spectrum": {
+   "cite": "src/postprocessing/spectral_analysis_2d.jl:33",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Interpolates the DG solution to a uniform grid and computes a kinetic energy spectrum.",
+   "note": "postprocessing/analysis.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/postprocessing/spectral_analysis_3d.jl:34:compute_kinetic_energy_spectrum": {
+   "cite": "src/postprocessing/spectral_analysis_3d.jl:34",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Interpolates the DG solution to a uniform grid and computes a kinetic energy spectrum.",
+   "note": "postprocessing/analysis.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/semidiscretization/semidiscretization.jl:530:jacobian_ad_forward": {
+   "cite": "src/semidiscretization/semidiscretization.jl:530",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Computes the Jacobian of the semidiscretization rhs by forward AD at (t0, u0).",
+   "note": "Jacobian computation (solver set-up, used for PERK eigenvalues).",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/semidiscretization/semidiscretization.jl:58:integrate": {
+   "cite": "src/semidiscretization/semidiscretization.jl:58",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/semidiscretization/semidiscretization_euler_acoustics.jl:171:rhs_hyperbolic!": {
+   "cite": "src/semidiscretization/semidiscretization_euler_acoustics.jl:171",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "rhs_hyperbolic!(du_ode, u_ode, semi::SemidiscretizationEulerAcoustics, t) evaluates the semidiscrete right-hand side; it does not advance time.",
+   "note": "right-hand-side evaluation (the f of a PDE semidiscretization), not a step.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/semidiscretization/semidiscretization_euler_gravity.jl:594:(::AMRCallback)": {
+   "cite": "src/semidiscretization/semidiscretization_euler_gravity.jl:594",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "AMRCallback applied to (u_ode, semi::SemidiscretizationEulerGravity, t, iter) adapts the mesh.",
+   "note": "callback (AMR). Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/solvers/blockfv/blockfv.jl:40:integrate": {
+   "cite": "src/solvers/blockfv/blockfv.jl:40",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/solvers/blockfv/blockfv_1d.jl:119:integrate_via_indices": {
+   "cite": "src/solvers/blockfv/blockfv_1d.jl:119",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/solvers/blockfv/blockfv_2d.jl:163:integrate_via_indices": {
+   "cite": "src/solvers/blockfv/blockfv_2d.jl:163",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/solvers/blockfv/blockfv_p4est_2d.jl:596:integrate_via_indices": {
+   "cite": "src/solvers/blockfv/blockfv_p4est_2d.jl:596",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/solvers/dgsem/basis_gauss_legendre.jl:123:integrate": {
+   "cite": "src/solvers/dgsem/basis_gauss_legendre.jl:123",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/solvers/dgsem/basis_lobatto_legendre.jl:142:integrate": {
+   "cite": "src/solvers/dgsem/basis_lobatto_legendre.jl:142",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/solvers/dgsem_t8code/dg_parallel.jl:7:create_cache_hyperbolic": {
+   "cite": "src/solvers/dgsem_t8code/dg_parallel.jl:7",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Builds the DG cache (elements, interfaces, MPI partition) for a T8codeMeshParallel.",
+   "note": "solver set-up.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/solvers/fdsbp_tree/fdsbp_1d.jl:274:integrate_via_indices": {
+   "cite": "src/solvers/fdsbp_tree/fdsbp_1d.jl:274",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/solvers/fdsbp_tree/fdsbp_2d.jl:339:integrate_via_indices": {
+   "cite": "src/solvers/fdsbp_tree/fdsbp_2d.jl:339",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/solvers/fdsbp_tree/fdsbp_3d.jl:400:integrate_via_indices": {
+   "cite": "src/solvers/fdsbp_tree/fdsbp_3d.jl:400",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/solvers/fdsbp_unstructured/fdsbp_2d.jl:336:integrate_via_indices": {
+   "cite": "src/solvers/fdsbp_unstructured/fdsbp_2d.jl:336",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Integrates func over the mesh/element/basis (quadrature with solver weights); no time step is taken.",
+   "note": "quadrature/integrate. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/methods_2N.jl:131:step!": {
+   "algorithms": [
+    "CarpenterKennedy2N54() (src/time_integration/methods_2N.jl:24)",
+    "CarpenterKennedy2N43() (src/time_integration/methods_2N.jl:63)"
+   ],
+   "call": "Trixi.step!(integ)  (== SciMLBase.step!, method at src/time_integration/methods_2N.jl:131)",
+   "cite": "src/time_integration/methods_2N.jl:148",
+   "cite_fix": null,
+   "construction": "prob = Trixi.ODEProblem(f!, copy(y0), (t0, t0 + 10h)); integ = Trixi.init(prob, alg; dt = h, callback = nothing). init is SciMLBase.init extended in Trixi (src/Trixi.jl:47-48 imports SciMLBase init, step!; method at src/time_integration/methods_2N.jl:113). Repo usage: Trixi.init(ode, ode_algorithm, dt = 42.0, callback = callbacks) at test/test_structured_1d.jl:85; Trixi.ODEProblem(rhs_custom!, ode.u0, (0.0, 2.0e-3), semi_custom) with a user-written rhs at test/test_unit.jl:6408; Trixi.CarpenterKennedy2N54() passed to Trixi.solve at examples/tree_2d_dgsem/elixir_advection_timeintegration.jl:60-61.",
+   "decision": "adapter",
+   "evidence": "One call does one full low-storage RK step: the stage loop calls integrator.f(integrator.du, integrator.u, prob.p, t_stage) and updates integrator.u in place, then t += dt (lines 146-161); init (113-129) only copies ode.u0, ode.tspan, ode.p, ode.f and never treats p as a semidiscretization.",
+   "note": "Works from a plain ODEProblem(f!, y0, tspan) without a semidiscretization: init and step! never call mesh_equations_solver_cache or wrap_array on ode.p.",
+   "object_type": "Trixi SimpleIntegrator2N",
+   "read": "integ.u (mutated in place, methods_2N.jl:156); integ.t == t0 + h after the call (line 161)",
+   "rhs_form": "in-place f!(du, u, p, t) is forced: step! calls integrator.f(integrator.du, integrator.u, prob.p, t_stage) (methods_2N.jl:148); an out-of-place ODEProblem would fail. State must be an AbstractVector (struct param uType <: AbstractVector, methods_2N.jl:95), so a dense Vector{Float64}.",
+   "template_key": "trixi-framework/Trixi.jl:SimpleIntegrator2N",
+   "unforced_choices": [
+    "element type: source forces nothing; t and dt are promoted together (init: `t, dt = promote(t, dt)`), use Float64 for y0, h, t0",
+    "p: init stores ode.p and step! only forwards it to f; leave it as SciMLBase.NullParameters() (omit p in ODEProblem)",
+    "callbacks: callback=nothing is the default; initialize_callbacks!/handle_callbacks! are no-ops for nothing (time_integration.jl:57-85)",
+    "tspan end: only used by limit_dt!/tstops; choose t_end = t0 + 10*h so that dt is not clipped and isapprox(t+dt, t_end) is false (time_integration.jl:46-55); h > 0",
+    "threading: @threaded loops run serially when Threads.nthreads()==1 (auxiliary.jl:247-271); run with 1 thread"
+   ]
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/methods_SSP.jl:170:step!": {
+   "algorithms": [
+    "SimpleSSPRK33(; stage_callbacks = ()) (src/time_integration/methods_SSP.jl:23, constructor line 30); the only subtype of SimpleAlgorithmSSP"
+   ],
+   "call": "Trixi.step!(integ)  (method at src/time_integration/methods_SSP.jl:170)",
+   "cite": "src/time_integration/methods_SSP.jl:193",
+   "cite_fix": null,
+   "construction": "prob = Trixi.ODEProblem(f!, copy(y0), (t0, t0 + 10h)); integ = Trixi.init(prob, Trixi.SimpleSSPRK33(); dt = h, callback = nothing). Method at src/time_integration/methods_SSP.jl:121; constructor SimpleSSPRK33(; stage_callbacks = ()) at methods_SSP.jl:30. Repo usage: Trixi.SimpleSSPRK33(stage_callbacks = (;)) at test/test_p4est_2d.jl:460, Trixi.solve(ode, Trixi.SimpleSSPRK33(stage_callbacks = ...); dt = ...) at examples/tree_2d_dgsem/elixir_euler_shockcapturing_subcell.jl:98, Trixi.init(...) at test/test_structured_1d.jl:85.",
+   "decision": "adapter",
+   "evidence": "One call does one Shu-Osher SSP step: per stage integrator.f(du, u, integrator.p, t_stage), forward Euler update and convex combination of u in place, then t += dt (lines 186-217); init (121-145) reads only ode.u0/tspan/p/f, and init_callback(stage_callback, integrator.p) runs only for alg.stage_callbacks, which default to () (line 30).",
+   "note": "Works from a plain ODEProblem(f!, y0, tspan) without a semidiscretization: init and step! never call mesh_equations_solver_cache or wrap_array on ode.p.",
+   "object_type": "Trixi SimpleIntegratorSSP",
+   "read": "integ.u (mutated in place, methods_SSP.jl:197 and 212); integ.t == t0 + h after the call (line 217)",
+   "rhs_form": "in-place f!(du, u, p, t) is forced (methods_SSP.jl:193). uType is unconstrained but eachindex/copy/similar are used; use a dense Vector{Float64}. tspan must be a homogeneous float tuple: SimpleIntegratorSSPOptions builds BinaryHeap{eltype(tspan)} (methods_SSP.jl:64); modify_dt_for_tstops! sets dt = min(dtcache, t_end - t) (methods_SSP.jl:257), so t_end > t0 + h keeps dt == h.",
+   "template_key": "trixi-framework/Trixi.jl:SimpleIntegratorSSP",
+   "unforced_choices": [
+    "element type: source forces nothing; t and dt are promoted together (init: `t, dt = promote(t, dt)`), use Float64 for y0, h, t0",
+    "p: init stores ode.p and step! only forwards it to f; leave it as SciMLBase.NullParameters() (omit p in ODEProblem)",
+    "callbacks: callback=nothing is the default; initialize_callbacks!/handle_callbacks! are no-ops for nothing (time_integration.jl:57-85)",
+    "tspan end: only used by limit_dt!/tstops; choose t_end = t0 + 10*h so that dt is not clipped and isapprox(t+dt, t_end) is false (time_integration.jl:46-55); h > 0",
+    "threading: @threaded loops run serially when Threads.nthreads()==1 (auxiliary.jl:247-271); run with 1 thread"
+   ]
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:244:step!": {
+   "algorithms": [
+    "PairedExplicitRK2 (src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:139), the only algorithm dispatched to this step! (integrator field const alg::PairedExplicitRK2, line 208); instances differ by num_stages and coefficients from gamma_<S>.txt or from eig_vals"
+   ],
+   "call": "Trixi.step!(integ)  (method at methods_PERK2.jl:244)",
+   "cite": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:261",
+   "cite_fix": null,
+   "construction": "alg = Trixi.PairedExplicitRK2(S, coeff_dir) (methods_PERK2.jl:152; repo usage test/test_unit.jl:4319, with gamma_S.txt downloaded at test_unit.jl:4316) or Trixi.PairedExplicitRK2(S, tspan, eig_vals::Vector{ComplexF64}) (methods_PERK2.jl:177; repo usage test/test_unit.jl:4336; needs the TrixiConvexECOSExt extension, bisect_stability_polynomial is only declared at polynomial_optimizer.jl:27, and Convex/ECOS are NOT in /tmp/w0708/depot/packages). File-free, extension-free case: Trixi.PairedExplicitRK2(2, \"\") never opens the file because num_coeffs_max = 0 skips the read (methods_PERK2.jl:76-81), giving c = [0, 0.5], b1 = 0, bS = 1 (explicit midpoint). Then prob = Trixi.ODEProblem(f!, copy(y0), (t0, t0 + 10h)); integ = Trixi.init(prob, alg; dt = h, callback = nothing) (methods_PERK2.jl:217).",
+   "decision": "adapter",
+   "evidence": "One call does one full PERK2 step: PERK_k1!, PERK_k2!, PERK_ki! for stages 3..S (each calls integrator.f(du, u_tmp, p, t) with p = prob.p, paired_explicit_runge_kutta.jl:91,102,118), then u += dt*(b1*k1 + bS*du) and t += dt (lines 261-277); init (217-242) reads only ode.u0/tspan/p/f. The semidiscretization is needed only by one ALGORITHM constructor, PairedExplicitRK2(num_stages, tspan, semi) (line 166-173, eigvals(jacobian_ad_forward(semi))), not by init or step!.",
+   "note": "Works from a plain ODEProblem(f!, y0, tspan) without a semidiscretization: init and step! never call mesh_equations_solver_cache or wrap_array on ode.p.",
+   "object_type": "Trixi PairedExplicitRK2Integrator",
+   "read": "integ.u (mutated in place, methods_PERK2.jl:270); integ.t == t0 + h (line 277)",
+   "rhs_form": "in-place f!(du, u, p, t) is forced (paired_explicit_runge_kutta.jl:91, 102, 118). State must be an AbstractVector (uType <: AbstractVector, methods_PERK2.jl:193). tspan must be a float tuple (BinaryHeap{eltype(tspan)}, paired_explicit_runge_kutta.jl:27).",
+   "template_key": "trixi-framework/Trixi.jl:PairedExplicitRK2Integrator",
+   "unforced_choices": [
+    "element type: source forces nothing; t and dt are promoted together (init: `t, dt = promote(t, dt)`), use Float64 for y0, h, t0",
+    "p: init stores ode.p and step! only forwards it to f; leave it as SciMLBase.NullParameters() (omit p in ODEProblem)",
+    "callbacks: callback=nothing is the default; initialize_callbacks!/handle_callbacks! are no-ops for nothing (time_integration.jl:57-85)",
+    "tspan end: only used by limit_dt!/tstops; choose t_end = t0 + 10*h so that dt is not clipped and isapprox(t+dt, t_end) is false (time_integration.jl:46-55); h > 0",
+    "threading: @threaded loops run serially when Threads.nthreads()==1 (auxiliary.jl:247-271); run with 1 thread",
+    "num_stages S and the coefficient source: S = 2 needs no file and no extension; S >= 3 needs gamma_S.txt (a file outside the five inputs) or eig_vals plus Convex/ECOS (not installed)",
+    "bS (default 1.0) and cS (default 0.5) keyword arguments of the constructor"
+   ]
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl:173:PairedExplicitRK3": {
+   "cite": "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl:176",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Algorithm constructor: computes the PERK3 Butcher tableau from eigenvalues (compute_PairedExplicitRK3_butcher_tableau, needs the Convex/ECOS and NLsolve extensions) and returns a PairedExplicitRK3 object.",
+   "note": "tableau construction (solver set-up). PairedExplicitRK3Integrator step! (methods_PERK3.jl:241) is NOT in this group; it would be adapter-eligible like PERK2 except that every PERK3 constructor needs an a_<S>.txt file (methods_PERK3.jl:85, even for S=3) or eigenvalues + Convex/ECOS/NLsolve.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl:240:PERK4_kS2_to_kS!": {
+   "cite": "src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl:240",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Stage helper of the PERK step!: it computes only the last three PERK4 stages and the final update; it needs k1 and du from the earlier stages computed by step! (methods_PERK4.jl:298-306); one call does not advance y_n -> y_{n+1}.",
+   "note": "stage evaluation helper inside a step. The integrators themselves are built from a plain ODEProblem (no semi needed), see the PERK2 step! entry.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:108:PERK_ki!": {
+   "cite": "src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:108",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Stage helper of the PERK step!: it forms one stage value from k1 and du and evaluates stage `stage` into integrator.du; one call does not advance y_n -> y_{n+1}.",
+   "note": "stage evaluation helper inside a step. The integrators themselves are built from a plain ODEProblem (no semi needed), see the PERK2 step! entry.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:49:calculate_cfl": {
+   "cite": "src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:59",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Treats ode.p as a semidiscretization (mesh_equations_solver_cache(semi), max_dt) to compute dt_opt / max_dt, a CFL number.",
+   "note": "CFL number computation, solver set-up. Not a one-step time-advance map y_n -> y_{n+1}; R3's naming missed nothing.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:90:PERK_k1!": {
+   "cite": "src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:90",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Stage helper of the PERK step!: it evaluates only the first stage k1 = f(u, t) into integrator.k1 (paired_explicit_runge_kutta.jl:91); one call does not advance y_n -> y_{n+1}.",
+   "note": "stage evaluation helper inside a step. The integrators themselves are built from a plain ODEProblem (no semi needed), see the PERK2 step! entry.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:96:PERK_k2!": {
+   "cite": "src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:96",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Stage helper of the PERK step!: it forms u_tmp = u + c2*dt*k1 and evaluates the second stage into integrator.du; one call does not advance y_n -> y_{n+1}.",
+   "note": "stage evaluation helper inside a step. The integrators themselves are built from a plain ODEProblem (no semi needed), see the PERK2 step! entry.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/relaxation_methods/entropy_relaxation.jl:8:integrate_w_dot_stage": {
+   "cite": "src/time_integration/relaxation_methods/entropy_relaxation.jl:8",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Computes the entropy-variable dot stage integral via integrate_via_indices over the mesh for the relaxation solver.",
+   "note": "quadrature for entropy relaxation.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/relaxation_methods/methods_subdiagonal.jl:163:init": {
+   "cite": "src/time_integration/relaxation_methods/methods_subdiagonal.jl:176",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "init(ode, alg::SubDiagonalRelaxationAlgorithm; dt, callback) builds the integrator and sets semi = ode.p, wrap_array(u, semi), integrate(entropy, ..., semi.mesh, semi.equations, semi.solver, semi.cache) (lines 176-179).",
+   "note": "integrator set-up, not a step; it also needs a semidiscretization in ode.p.",
+   "reason": "not a step map"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/relaxation_methods/methods_subdiagonal.jl:196:step!": {
+   "cite": "src/time_integration/relaxation_methods/methods_subdiagonal.jl:210",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "step! calls mesh_equations_solver_cache(prob.p) and wrap_array(integrator.u, prob.p) and integrates the entropy over the mesh for the relaxation parameter, so ode.p must be a Trixi semidiscretization (init also does semi = ode.p).",
+   "note": "real one-step map (RelaxationRalston3, RelaxationRK44 (methods_subdiagonal.jl:89,122)), but the entropy relaxation needs a mesh, equations, solver and cache; not buildable from (f, alg, y0, h, t0).",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/relaxation_methods/methods_vanderHouwen.jl:233:step!": {
+   "cite": "src/time_integration/relaxation_methods/methods_vanderHouwen.jl:249",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "step! calls mesh_equations_solver_cache(prob.p) and wrap_array(integrator.u, prob.p) and integrates the entropy over the mesh for the relaxation parameter, so ode.p must be a Trixi semidiscretization (init also does semi = ode.p).",
+   "note": "real one-step map (RelaxationCKL43, RelaxationCKL54 (methods_vanderHouwen.jl:103,156)), but the entropy relaxation needs a mesh, equations, solver and cache; not buildable from (f, alg, y0, h, t0).",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/time_integration.jl:111:solve!": {
+   "cite": "src/time_integration/time_integration.jl:116",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "while !integrator.finalstep; step!(integrator); end: a whole-run driver loop, then finalize_callbacks.",
+   "note": "whole-run driver loop that is not one step.",
+   "reason": "not a step map"
+  },
+  "usnistgov/fipy:fipy/solvers/trilinos/trilinosNonlinearSolver.py:100:TrilinosNonlinearSolver.__init__": {
+   "cite": "fipy/solvers/trilinos/trilinosNonlinearSolver.py:103",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Constructor of a Trilinos NOX nonlinear solver for a FiPy equation (tolerances, NOX parameter lists).",
+   "note": "Solver set-up (constructor).",
+   "reason": "not a step map"
+  },
+  "usnistgov/fipy:fipy/steppers/stepper.py:42:Stepper.step": {
+   "cite": "fipy/steppers/stepper.py:18",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "Each sub-step calls eqn.sweep(var=var, dt=dt, boundaryConditions=bcs) over self.vardata triples of FiPy variable, PDE equation and boundary conditions, none of which can be built from (f, alg, y0, h, t0).",
+   "note": "A real time-advance map that R3's naming missed: it advances the FiPy variables in self.vardata by dt (sub-steps of dtTry, loop at stepper.py:55-72, var.updateOld at line 63); the state lives in vardata, not in a parameter. No adapter anyway: it needs FiPy mesh variables and PDE terms (eqn.sweep).",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  },
+  "vavrines/Kinetic.jl:example/python/advection.py:91:step": {
+   "cite": "example/python/advection.py:93",
+   "cite_fix": null,
+   "decision": "no adapter",
+   "evidence": "step(f, df, Q, ps, vs, dt) updates the distribution f[i] -= vs.u*df[i]*dt - Q[i] over the physical-space cells of ps, then writes moments into the module-global w.",
+   "note": "This IS a one-step time advance of the kinetic distribution f (forward Euler with precomputed upwind gradient df and collision term Q), missed by R3 because the state is named f; it needs the phase/velocity spaces ps, vs (KitBase PSpace1D/VSpace3D) and precomputed df, Q, not an RHS f.",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"
+  }
+ },
+ "what": "round 3 harvest: the per-map reading behind adapter rule R2' (AMENDMENT D), written before any harvested map was called by reading each map's code at the record commit (no map was run). For every id of the harvest set: decision ('R0', 'adapter' = an R2' template applies, 'no adapter'), for 'no adapter' ONE reason from the fixed list with the cited line (repository-relative path:line) and a one-sentence evidence; for 'adapter' the construction, call, read, algorithm types and unforced choices. The reading was split by repository between five read-only reading sessions with the same written instructions, then checked by us (every id once, every reason from the list, every cite an existing line; two out-of-range cites corrected, marked cite_fix). Frozen into adapters/harvest/manifest.json by harvest_adapters.py."
+}

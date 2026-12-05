@@ -1,0 +1,5 @@
+{"constructs": true, "file": "benchmark/stepmap/adapters/harvest/trixi__SimpleIntegrator2N__CarpenterKennedy2N54.jl", "finite": true, "is_array": true, "ok": true, "shape_ok": true}
+{"constructs": true, "file": "benchmark/stepmap/adapters/harvest/trixi__SimpleIntegrator2N__CarpenterKennedy2N43.jl", "finite": true, "is_array": true, "ok": true, "shape_ok": true}
+{"constructs": true, "file": "benchmark/stepmap/adapters/harvest/trixi__SimpleIntegratorSSP__SimpleSSPRK33.jl", "finite": true, "is_array": true, "ok": true, "shape_ok": true}
+{"constructs": true, "file": "benchmark/stepmap/adapters/harvest/trixi__PairedExplicitRK2Integrator__PairedExplicitRK2.jl", "finite": true, "is_array": true, "ok": true, "shape_ok": true}
+{"constructs": true, "file": "benchmark/stepmap/adapters/harvest/cts__RosenbrockCache__SSPKnoth.jl", "finite": true, "is_array": true, "ok": true, "shape_ok": true}

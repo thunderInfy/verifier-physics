@@ -379,8 +379,22 @@ def gate_score(run, out_json):
 # * Resumable: RUN/state.json holds one finished result per id and a restart skips those; every start and restart is
 #   logged in RUN/run.log with the sha256 of this file and of the manifest. A restart with any code or adapter change
 #   is refused (the hashes must equal the first start's).
+# AMENDMENT D (adapter rule R2'; added before any harvested map was called):
+# * 'no adapter' carries ONE reason from the manifest (frozen before the run, read from the map's code, cited
+#   path:line): the cause is 'no adapter: <reason>' with reason one of NO_ADAPTER_REASONS.
+# * A template (R2' or the generic R3 template) builds its object inside the step it gives the probe, and raises
+#   AdapterConstructionFailed (its text first) on any failure of that building. A configuration whose trace holds
+#   that error text anywhere (any pair or continuation run) is UNKNOWN 'adapter construction failed: <error>',
+#   whatever else its trace holds. Templates are never patched per map.
+# * Julia templates: one template file per (repository, object type) and one instance file per algorithm type
+#   (it sets the algorithm and includes the template); the manifest holds the sha256 of both and the run checks both.
+# * A map whose adapter is a template is 'adapter-mediated': its REJECTED or CANDIDATE results carry that label and
+#   all of them enter the 13.7 hand check (besides the seeded sample); none is reported as a repository defect.
 
 H3 = "/tmp/w0708/h3"
+NO_ADAPTER_REASONS = ("not a step map", "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)",
+                      "f is not a right-hand side of y", "signature unreadable")
+CONSTRUCTION_FAILED = "AdapterConstructionFailed"
 MANIFEST = os.path.join(HERE, "adapters", "harvest", "manifest.json")
 ENV_STATUS = os.path.join(HERE, "out", "harvest_env", "status.json")
 T_PROBE, T_LAYER2 = 600, 300
@@ -479,6 +493,26 @@ def trace_py_map(adapter, src, config, out):
     _write_jsonl(out, [{"config": config, "declared": mod.CONTRACT, "trace": collect(step, mod.SHAPE, glue)}])
 
 
+CONSTRUCTION_LOG = "adapter_construction_errors.txt"
+
+
+def construction_failure(trace, wdir=None):
+    """The first construction failure of a template, or None. A template appends one line per failure to
+    CONSTRUCTION_LOG in its working directory (sb.sh runs with the work directory as cwd), because a probe raise
+    inside a repository constructor is recorded by the pinned probe even when the template catches it, and then the
+    run's status is 'raise' with no error text. Also any AdapterConstructionFailed error text in the trace (pairs and
+    continuation runs)."""
+    if wdir is not None and os.path.exists(os.path.join(wdir, CONSTRUCTION_LOG)):
+        lines = [x for x in open(os.path.join(wdir, CONSTRUCTION_LOG), errors="replace").read().splitlines() if x]
+        if lines:
+            return f"{CONSTRUCTION_FAILED}: {lines[0]}"
+    for run in list(trace.get("pairs", [])) + list(trace.get("continuation", []) or []):
+        e = run.get("error")
+        if isinstance(e, str) and CONSTRUCTION_FAILED in e:
+            return e[e.find(CONSTRUCTION_FAILED):]
+    return None
+
+
 def _env_python(repo):
     return f"{H3}/py/{repo_dir(repo)}/bin/python"
 
@@ -503,6 +537,10 @@ def _probe_config(run, mid, k, m, cfg, log):
         res.update({"verdict": UNKNOWN, "cause": st, "detail": tail[-300:]})
         return res
     tr = _read_jsonl(tr_out)[0]["trace"]
+    cf = construction_failure(tr, w)
+    if cf is not None:
+        res.update({"verdict": UNKNOWN, "cause": f"adapter construction failed: {cf[:200]}", "detail": cf[:300]})
+        return res
     d = decide(tr)
     s = d["state"]
     res.update({"verdict": d["decision"], "flag": d["flag"], "increment_verdict": d["increment"]["verdict"]})
@@ -572,6 +610,8 @@ def harvest_run(run):
         for cfg in m.get("configs", []):
             if sha256(os.path.join(ROOT, cfg["adapter"])) != cfg["sha256"]:
                 raise SystemExit(f"adapter hash differs from the manifest: {cfg['adapter']}")
+            if "template" in cfg and sha256(os.path.join(ROOT, cfg["template"])) != cfg["template_sha256"]:
+                raise SystemExit(f"template hash differs from the manifest: {cfg['template']}")
     env = json.load(open(ENV_STATUS))["repositories"]
     kind = "start" if not state["starts"] else f"restart {len(state['starts'])}"
     state["starts"].append({"at": now(), "harvest_py": me, "manifest": man, "done_before": len(state["maps"])})
@@ -590,12 +630,16 @@ def harvest_run(run):
         if e["status"] != "OK":
             r.update({"verdict": UNKNOWN, "cause": "environment", "detail": e.get("reason")})
         elif not m["adapter"]:
-            r.update({"verdict": UNKNOWN, "cause": "no adapter", "detail": f"{m['rule']}: {m['why']}"})
+            assert m["reason"] in NO_ADAPTER_REASONS
+            r.update({"verdict": UNKNOWN, "cause": f"no adapter: {m['reason']}",
+                      "detail": f"{m['rule']}: {m['cite']}: {m['why']}" + (f" [R3: {m['r3']}]" if m.get("r3") else "")})
         else:
             log.write(f"map {mid} {now()}\n")
             cfgs = [_probe_config(run, mid, k, m, cfg, log) for k, cfg in enumerate(m["configs"])]
             r["configs"] = cfgs
             r["choices"] = m.get("choices", [])
+            r["adapter_rule"] = m["rule"]
+            r["adapter_mediated"] = bool(m.get("adapter_mediated"))
             r.update(_aggregate(cfgs))
             log.write(f"  -> {r['verdict']}{' ' + r['flag'] if r.get('flag') else ''} {now()}\n")
         state["maps"][mid] = r
@@ -623,6 +667,18 @@ CLAIMS = {
     "ClimaTimeSteppers step_u! LSRKEulerMethod": (1, "lsrk.jl:11 docstring 'forward Euler (1 stage, order 1)'"),
     "ClimaTimeSteppers step_u! LSRK54CarpenterKennedy": (4, "lsrk.jl:12 docstring '5 stages, order 4'"),
     "ClimaTimeSteppers step_u! LSRK144NiegemannDiehlBusch": (4, "lsrk.jl:13 docstring '14 stages, order 4'"),
+    # R2' template configurations (AMENDMENT D), claims from the docstrings of the algorithm types
+    "Trixi step! SimpleIntegrator2N CarpenterKennedy2N54": (4, "methods_2N.jl:18 docstring 'Fourth-order 2N-storage "
+                                                               "Runge-Kutta schemes' (the name: 5 stages, order 4)"),
+    "Trixi step! SimpleIntegrator2N CarpenterKennedy2N43": (3, "methods_2N.jl:57 docstring 'Third-order 2N-storage "
+                                                               "Runge-Kutta schemes' (the name: 4 stages, order 3)"),
+    "Trixi step! SimpleIntegratorSSP SimpleSSPRK33": (3, "methods_SSP.jl:15 docstring 'The third-order SSP "
+                                                         "Runge-Kutta method of Shu and Osher'"),
+    "Trixi step! PairedExplicitRK2Integrator PairedExplicitRK2": (2, "methods_PERK2.jl:107 docstring 'the "
+                                                                     "second-order paired explicit Runge-Kutta'"),
+    "ClimaTimeSteppers step_u! RosenbrockCache SSPKnoth": (2, "rosenbrock.jl:269 docstring 'A 3-stage, 2nd-order "
+                                                              "Rosenbrock method' (claimed for the Rosenbrock "
+                                                              "method; the adapter runs it with J = 0)"),
 }
 CONSTANTS = {
     "pyGIMLi RungeKutta.step": "gimli-org/pyGIMLi pygimli/solver/solver.py:2709-2726 (class attributes rk4a, rk4b, "
@@ -635,6 +691,20 @@ CONSTANTS = {
                                                         "(tableau) and 56-67 (step_u!)",
     "ClimaTimeSteppers step_u! LSRK144NiegemannDiehlBusch": "CliMA/ClimaTimeSteppers.jl src/solvers/lsrk.jl:153-207 "
                                                             "(tableau) and 56-67 (step_u!)",
+    "Trixi step! SimpleIntegrator2N CarpenterKennedy2N54": "trixi-framework/Trixi.jl src/time_integration/"
+                                                           "methods_2N.jl:24-48 (the A2N/B2N/c tables) and 131-168",
+    "Trixi step! SimpleIntegrator2N CarpenterKennedy2N43": "trixi-framework/Trixi.jl src/time_integration/"
+                                                           "methods_2N.jl:63-75 (tables) and 131-168",
+    "Trixi step! SimpleIntegratorSSP SimpleSSPRK33": "trixi-framework/Trixi.jl src/time_integration/methods_SSP.jl:"
+                                                     "23-52 (the SSPRK33 tables) and 170-224",
+    "Trixi step! PairedExplicitRK2Integrator PairedExplicitRK2": "trixi-framework/Trixi.jl src/time_integration/"
+                                                                 "paired_explicit_runge_kutta/methods_PERK2.jl:8-15, "
+                                                                 "69-97, 139-162 (c, a_matrix, b1, bS for "
+                                                                 "num_stages = 2) and 244-284; "
+                                                                 "paired_explicit_runge_kutta.jl:90-122",
+    "ClimaTimeSteppers step_u! RosenbrockCache SSPKnoth": "CliMA/ClimaTimeSteppers.jl src/solvers/rosenbrock.jl:"
+                                                          "279-293 (SSPKnoth tableau), 38-57 (RosenbrockTableau "
+                                                          "derived coefficients) and 154-264 (step_u!)",
 }
 NONAUTONOMOUS_PROBLEMS = ("forced", "riccati")
 SAMPLE_SEED = "20261205:rej3"
@@ -795,6 +865,15 @@ def cross_check(maps):
     return {"typed_artifacts": len(typed), "round2_verdict_rows": len(vrows), "pairs": pairs}
 
 
+def _cause_group(cause):
+    """The AMENDMENT D (vi) reporting group of an UNKNOWN cause."""
+    if cause.startswith("no adapter: ") or cause in ("environment", "timeout", "crash"):
+        return cause
+    if cause.startswith("adapter construction failed"):
+        return "adapter construction failed"
+    return cause
+
+
 def harvest_report(run, out_dir):
     state = json.load(open(os.path.join(run, "state.json")))
     maps = [state["maps"][k] for k in sorted(state["maps"])]
@@ -809,14 +888,20 @@ def harvest_report(run, out_dir):
         abi = [r for r in ms if r["verdict"] == ABI and r.get("flag") != INCREMENT_ONLY]
         rej = [r for r in ms if r["verdict"] == REJECTED]
         unk = [r for r in ms if r["verdict"] == UNKNOWN]
-        by_cls, by_cause = {}, {}
+        by_cls, by_cause, by_cause_repo = {}, {}, {}
         for r in rej:
-            by_cls.setdefault(r["class"], []).append({"id": r["id"], "site": r["site"]})
+            by_cls.setdefault(r["class"], []).append({"id": r["id"], "site": r["site"],
+                                                      "adapter_mediated": bool(r.get("adapter_mediated"))})
         for r in unk:
-            by_cause.setdefault(r["cause"], []).append({"id": r["id"], "detail": r.get("detail")})
-        cands = [{"id": r["id"], "config": cf, "reason": why,
+            cause = _cause_group(r["cause"])
+            by_cause.setdefault(cause, []).append({"id": r["id"], "cause": r["cause"], "detail": r.get("detail")})
+            d = by_cause_repo.setdefault(cause, {})
+            d[r["repo"]] = d.get(r["repo"], 0) + 1
+        cands = [{"id": r["id"], "config": cf, "reason": why, "adapter_mediated": bool(r.get("adapter_mediated")),
                   "constants": CONSTANTS.get(cf.rsplit(" ", 1)[0], CONSTANTS.get(cf, "see the adapter"))}
                  for r in ms for cf, why in candidates_of(r)]
+        with_adapter = [r for r in ms if "configs" in r]
+        not_step = sum(1 for r in ms if r.get("cause") == "no adapter: not a step map")
         lo, hi = len(acc), len(acc) + len(rej)
         st = {"maps": n, "population": POP_N[s],
               "accepted": len(acc),
@@ -825,7 +910,21 @@ def harvest_report(run, out_dir):
               "increment_only": [r["id"] for r in inc],
               "affine_but_inconsistent_not_flagged": [r["id"] for r in abi],
               "rejections_by_class": by_cls, "unknown_by_cause": {k: len(v) for k, v in by_cause.items()},
+              "unknown_by_cause_and_repository": by_cause_repo,
               "unknown_by_cause_items": by_cause, "candidates": cands,
+              "adapter_mediated_candidates_or_rejections": sorted(
+                  {c["id"] for c in cands if c["adapter_mediated"]}
+                  | {r["id"] for r in rej if r.get("adapter_mediated")}),
+              "EXPLORATORY_accepted_among_maps_with_adapter": {
+                  "note": "EXPLORATORY (AMENDMENT D (vi)); never the 13.8 headline",
+                  "maps_with_adapter": len(with_adapter),
+                  "accepted": sum(r["verdict"] == ACCEPTED for r in with_adapter),
+                  "share": (sum(r["verdict"] == ACCEPTED for r in with_adapter) / len(with_adapter)
+                            if with_adapter else None),
+                  "wilson95": wilson(sum(r["verdict"] == ACCEPTED for r in with_adapter), len(with_adapter))},
+              "step_maps_by_reading": {"at_least_maps_with_adapter": len(with_adapter),
+                                       "at_most_maps_not_called_not_a_step_map": n - not_step,
+                                       "not_a_step_map": not_step},
               "x13_8": {"numerator_if_none_confirm": lo, "numerator_if_all_sampled_confirm": hi,
                         "share_if_none_confirm": lo / n if n else None,
                         "share_if_all_sampled_confirm": hi / n if n else None}}
@@ -879,7 +978,108 @@ def write_sample_and_checklist(run, out_dir):
             L.append(f"- {c['config']}: A = {c.get('A')}, b = {c.get('b')}, c = {c.get('c')}, table_kind "
                      f"{c.get('table_kind')}; constants: {CONSTANTS.get(c['config'].rsplit(' ', 1)[0], CONSTANTS.get(c['config']))}")
         L += ["- [ ] the choices do not change what is certified", ""]
+    # AMENDMENT D (iii): every CANDIDATE or REJECTED result on a map whose adapter is an R2' template, in addition
+    # to the seeded sample. An adapter fault must be ruled out before anything is called a repository defect.
+    med = []
+    for s in ("DIRECT", "DELEGATE"):
+        med += [(s, i) for i in rep["strata"][s]["adapter_mediated_candidates_or_rejections"]]
+    L += ["# Adapter-mediated results (AMENDMENT D (iii))", "",
+          f"{len(med)} map(s) with an R2' template adapter have a CANDIDATE or REJECTED result. Each is "
+          "'adapter-mediated': before it is reported as a defect in the repository, the founders must rule out a fault "
+          "of the adapter (our code). None is reported as a repository defect here.", ""]
+    for i, (s, mid) in enumerate(med, 1):
+        r = maps[mid]
+        L += [f"## M{i}. {mid} ({s}), adapter-mediated", f"- verdict: {r['verdict']}; class: {r.get('class')}; "
+              f"site: {r.get('site')}; from config: {r.get('from_config')}"]
+        if r.get("site"):
+            L.append(f"- line: `{_src_line(r['repo'], r['site'])}`")
+        L += [f"- adapter choice: {c}" for c in r.get("choices", [])]
+        for c in r.get("configs", []):
+            L.append(f"- {c['config']} ({c['adapter']}): {c['verdict']}"
+                     + (f", A = {c.get('A')}, b = {c.get('b')}, c = {c.get('c')}" if c.get("A") is not None else ""))
+        for cf, why in candidates_of(r):
+            L.append(f"- CANDIDATE {cf}: {why}")
+        L += ["- [ ] adapter fault ruled out (template, its choices, the f! wrapper)  - [ ] site/class right", ""]
     with open(os.path.join(out_dir, "HANDCHECK.md"), "w") as fh:
+        fh.write("\n".join(L) + "\n")
+
+
+DISCLOSURES = [
+    "Contract rule (b) of the 2026-12-05 AMENDMENT failed its own gate (4 verdicts changed against run 2c) and was "
+    "withdrawn by AMENDMENT C; its gate record (out/harvest_gate/) is kept as committed.",
+    "A duplicate harvest worker ran Step 0 only and was discarded unread; it scored 0 harvested maps.",
+    "An earlier harvest worker under C committed an adapter rule R0-R3 that gave 3 of 392 maps an adapter (its R2 "
+    "refused every object/instance/local/global-julia/delegate map). It was stopped before the scored run; no "
+    "harvested map was called. AMENDMENT D's rule R2' superseded it before any map was called; the earlier commit "
+    "is kept as history.",
+    "Timeouts 600 s for the layer-1 probe run and 300 s for layer 2, set before the run (a deviation from the earlier "
+    "300 s per contract; one probe run serves both contract analyses).",
+    "The per-map reading behind the 'no adapter' reasons (adapters/harvest/reasons.json) was done before the run by "
+    "five read-only reading sessions, split by repository, from the same written instructions, and checked by us "
+    "(every id once, reasons from the fixed list, cites resolve; two out-of-range cites corrected before the run).",
+]
+
+
+def write_report_md(out_dir):
+    """harvest_report.md from harvest_report.json (layout fixed before the run)."""
+    rep = json.load(open(os.path.join(out_dir, "harvest_report.json")))
+    L = ["# Round 3 harvest report (s13.6-13.8, AMENDMENT C contract rule, AMENDMENT D adapters)", "",
+         f"harvest.py sha256 `{rep['harvest_py_sha256']}`, manifest sha256 `{rep['manifest_sha256']}`; starts: "
+         f"{len(rep['starts'])}.", ""]
+    for s in ("DIRECT", "DELEGATE"):
+        st = rep["strata"][s]
+        x = st["x13_8"]
+        L += [f"## {s} ({st['maps']} maps; population {st['population']})", "",
+              f"- accepted: {st['accepted']} (exact table {st['accepted_computed_exact']}, within bound "
+              f"{st['accepted_computed_within_bound']})",
+              f"- INCREMENT-ONLY (AFFINE-BUT-INCONSISTENT, contract evidence needed; never a CANDIDATE): "
+              f"{len(st['increment_only'])}",
+              f"- AFFINE-BUT-INCONSISTENT not flagged: {len(st['affine_but_inconsistent_not_flagged'])}",
+              f"- rejections by class: " + (", ".join(f"{k} {len(v)}" for k, v in sorted(st["rejections_by_class"].items()))
+                                            or "none")]
+        for k, v in sorted(st["rejections_by_class"].items()):
+            for it in v:
+                L.append(f"  - {k}: {it['id']} raised at {it['site']}"
+                         + (" (adapter-mediated)" if it["adapter_mediated"] else ""))
+        L.append("- UNKNOWN by cause:")
+        for k, n in sorted(st["unknown_by_cause"].items()):
+            reps = ", ".join(f"{r} {m}" for r, m in sorted(st["unknown_by_cause_and_repository"][k].items()))
+            L.append(f"  - {k}: {n} ({reps})")
+        L.append(f"- candidates: {len(st['candidates'])}")
+        for c in st["candidates"]:
+            L.append(f"  - {c['id']} | {c['config']}: {c['reason']}"
+                     + (" (adapter-mediated: not a repository defect unless the hand check rules out an adapter "
+                        "fault)" if c["adapter_mediated"] else ""))
+        L.append(f"- 13.8 bounds: {x['numerator_if_none_confirm']}/{st['maps']} if no sampled rejection is "
+                 f"confirmed, {x['numerator_if_all_sampled_confirm']}/{st['maps']} if all are"
+                 + (f"; Wilson 95% {x.get('wilson95_if_none_confirm')} / {x.get('wilson95_if_all_sampled_confirm')}"
+                    if s == "DELEGATE" else "") + f". {x['interpretation']}.")
+        e = st["EXPLORATORY_accepted_among_maps_with_adapter"]
+        L += [f"- EXPLORATORY (never the 13.8 headline): accepted among maps that got an adapter: {e['accepted']}/"
+              f"{e['maps_with_adapter']} (Wilson 95% {e['wilson95']}).", ""]
+    d, g = rep["strata"]["DIRECT"]["step_maps_by_reading"], rep["strata"]["DELEGATE"]["step_maps_by_reading"]
+    L += ["## How many maps are step maps", "",
+          f"By the adapter reasons read from the code before the run, DIRECT holds at least {d['at_least_maps_with_adapter']} "
+          f"and at most {d['at_most_maps_not_called_not_a_step_map']} step maps of its {rep['strata']['DIRECT']['maps']} "
+          f"({d['not_a_step_map']} are 'not a step map': quadrature 'integrate*', boundary conditions, callbacks, GUI, "
+          f"solver set-up, tests); the DELEGATE sample holds at least {g['at_least_maps_with_adapter']} and at most "
+          f"{g['at_most_maps_not_called_not_a_step_map']} of its {rep['strata']['DELEGATE']['maps']} "
+          f"({g['not_a_step_map']} not a step map). 13.8's X = 50% is computed over the pinned population, non-step "
+          "maps included. 13.8 on DIRECT is low for population reasons: STEP_NAME matches quadrature 'integrate*' and "
+          "similar names; a corrected STEP_NAME is round-4 material, pinned separately. No map leaves the denominator.",
+          "", "## Disclosures", ""]
+    L += [f"- {x}" for x in DISCLOSURES]
+    L += ["", "## 13.7", "", f"Rejection sample (seed '{rep['sample']['seed']}'): {len(rep['sample']['rejection_items'])} "
+          f"of {rep['sample']['rejections']} rejections; accepted with adapter choices: "
+          f"{len(rep['sample']['accepted_adapter_choice_items'])}. The list is rejection_sample.json and the checklist "
+          "HANDCHECK.md (including every adapter-mediated CANDIDATE or REJECTED map); the hand check is the founders' "
+          "and has not been done.", "",
+          f"Cross-check with the round-2 typed artifacts: {len(rep['cross_check_74']['pairs'])} pairs, "
+          f"{sum(p['agree_exactly'] for p in rep['cross_check_74']['pairs'])} agree exactly.", "",
+          "## Layer 2 (13.4)", ""]
+    for k, v in sorted(rep["layer2"].items()):
+        L.append(f"- {k}: {v}")
+    with open(os.path.join(out_dir, "harvest_report.md"), "w") as fh:
         fh.write("\n".join(L) + "\n")
 
 
@@ -947,5 +1147,6 @@ if __name__ == "__main__":
     elif cmd == "report":
         harvest_report(*args)
         write_sample_and_checklist(*args)
+        write_report_md(args[1])
     else:
         raise SystemExit(f"unknown command {cmd}")
