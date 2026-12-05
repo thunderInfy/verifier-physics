@@ -99,10 +99,15 @@ install_one() {
       venv $d && pipi $d meson-python meson ninja Cython setuptools_scm numpy scipy pytest \
         && pipi $d --no-build-isolation "$H3/src/$d" && pycheck $d "" discretize ;;
     simpeg__simpeg)
+      # fix (w0734): the global SETUPTOOLS_SCM_PRETEND_VERSION also reached the pymatsolver sdist build (its metadata
+      # then disagreed with the requested 0.5.1, install aborted). The global variable is now set only for the
+      # discretize build (its meson.build calls get_version() with no distribution name, so the per-distribution
+      # variable does not reach it); simpeg gets 0.26.0 by its per-distribution variable (its tree's release notes
+      # end at 0.26.0-notes.rst; the clone has no tags).
       checkout simpeg/discretize simpeg__discretize || return 1
-      export SETUPTOOLS_SCM_PRETEND_VERSION=0.13.0+g73504b2
+      export SETUPTOOLS_SCM_PRETEND_VERSION_FOR_SIMPEG=0.26.0+gfcfe6c4
       venv $d && pipi $d meson-python meson ninja Cython setuptools_scm numpy scipy pytest pymatsolver h5py dask scikit-learn matplotlib \
-        && pipi $d --no-build-isolation "$H3/src/simpeg__discretize" && unset SETUPTOOLS_SCM_PRETEND_VERSION \
+        && SETUPTOOLS_SCM_PRETEND_VERSION=0.13.0+g73504b2 pipi $d --no-build-isolation "$H3/src/simpeg__discretize" \
         && pipi $d "$H3/src/$d" && pycheck $d "$H3/src/$d" discretize simpeg ;;
     stfc__PSyclone)
       venv $d && pipi $d "$H3/src/$d" pytest && pycheck $d "$H3/src/$d/src" psyclone fparser ;;
@@ -111,8 +116,12 @@ install_one() {
     vavrines__Kinetic.jl)
       # pyjulia needs a julia on PATH and PyCall in the Julia depot (julia.install() fetches it)
       export PATH="/tmp/w0708/julia/bin:$PATH"
+      # fix (w0734): the uv-managed Python links libpython statically, which pyjulia only supports with
+      # compiled_modules=False; the repository's own Python examples call it that way (example/python/advection.py:6).
+      # They import KitBase (advection.py:7), which is added to the depot's default Julia environment pyjulia uses.
       venv $d && pipi $d numpy matplotlib julia && "$H3/py/$d/bin/python" -c "import julia; julia.install()" \
-        && "$H3/py/$d/bin/python" -c "from julia import Main; print('julia Main ok', Main.eval('1+1'))" \
+        && "$JL" --startup-file=no -e 'using Pkg; Pkg.add("KitBase")' \
+        && "$H3/py/$d/bin/python" -c "from julia.api import Julia; Julia(compiled_modules=False); from julia import Main, KitBase; print('julia Main ok', Main.eval('1+1'))" \
         && pycheck $d "" julia ;;
     CliMA__ClimaTimeSteppers.jl) jlenv $d && jlcheck $d ClimaTimeSteppers ;;
     FiniteVolumeTransportPhenomena__JFVTool.jl) jlenv $d && jlcheck $d JFVTool ;;
@@ -134,7 +143,7 @@ WIAS-PDELib__VoronoiFVM.jl mberto79__XCALibre.jl sintefmath__Jutul.jl trixi-fram
 for d in $ALL; do
   if [ -e "$H3/done.$d" ] || [ -e "$H3/failed.$d" ]; then echo "skip $d" >> "$SUM"; continue; fi
   repo=$(echo "$d" | sed 's/__/\//')
-  unset SETUPTOOLS_SCM_PRETEND_VERSION
+  unset SETUPTOOLS_SCM_PRETEND_VERSION SETUPTOOLS_SCM_PRETEND_VERSION_FOR_DISCRETIZE SETUPTOOLS_SCM_PRETEND_VERSION_FOR_SIMPEG
   log="$H3/logs/$d.log"
   echo "== $d start $(date -u +%FT%TZ)" >> "$SUM"
   t0=$(date +%s)
