@@ -1,8 +1,12 @@
 """s13: AMENDMENT D, the round-3 adapter rule R2' (benchmark/ARTIFACT_PREREG.md, the last bullet).
 
-Checks that the line appears once, as the last line of the file and the last bullet of section 13, directly after
-AMENDMENT C; that it is the approved text (sha256, its newline included); that the file before it is byte-identical
-to main's file at MAIND; and that the commit that added it added only this line.
+Checks that the line appears once, as the last line of section 13 (the last bullet, directly after AMENDMENT C);
+that it is the approved text (sha256, its newline included); that the file before it is byte-identical to main's file
+at MAIND; and that the commit that added it added only this line.
+
+The line was the last line of the file until section 14 (round 4) was pinned after it. These checks are scoped to the
+end of s13: s13 ends at the blank line before the '## 14. ' heading, and what follows s13 must be exactly the s14
+heading and its lines (one more '## ' heading in the file, s14's, and none after it).
 
 The line commit is a work-branch commit whose id changes when the branch is rebased, so it is found from the history
 (git log), never written down. Earlier versions are read with `git show`.
@@ -35,10 +39,20 @@ def _git(*args):
     return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True)
 
 
-def _lines():
+S14_HEADING = b"## 14. Round 4 (preregistered 2026-12-05, after the round-3 hand check; items pinned one at a time)"
+
+
+def _split_s13():
+    """(whole file, file up to the end of s13, s13's lines as str). s13 ends with the newline of its last line; the
+    rest of the file is a blank line then s14, and s14 is the last section."""
     data = PREREG.read_bytes()
     assert data.endswith(b"\n")
-    return data, data.decode("utf-8").split("\n")[:-1]
+    end = data.index(b"\n\n" + S14_HEADING + b"\n") + 1
+    rest = data[end:]
+    assert rest.startswith(b"\n" + S14_HEADING + b"\n")
+    assert rest.count(b"\n## ") == 1  # only s14's heading follows s13
+    upto = data[:end]
+    return data, upto, upto.decode("utf-8").split("\n")[:-1]
 
 
 def _line_commit():
@@ -54,8 +68,9 @@ def _line_commit():
 
 
 def test_line_once_and_last():
-    _, lines = _lines()
-    assert sum(l.startswith(D_START) for l in lines) == 1
+    data, _, lines = _split_s13()
+    # once in the whole file, and the last line of s13
+    assert sum(l.startswith(D_START) for l in data.decode("utf-8").split("\n")) == 1
     assert lines[-1].startswith(D_START)
     assert lines[-2].startswith(C_START)
     headings = [l for l in lines if l.startswith("## ")]
@@ -63,7 +78,7 @@ def test_line_once_and_last():
 
 
 def test_line_text():
-    _, lines = _lines()
+    _, _, lines = _split_s13()
     d = lines[-1]
     assert hashlib.sha256((d + "\n").encode("utf-8")).hexdigest() == D_SHA256
     for part in (
@@ -81,12 +96,12 @@ def test_line_text():
 
 
 def test_file_before_line_is_maind():
-    data, lines = _lines()
+    _, upto, lines = _split_s13()
     tail = (lines[-1] + "\n").encode("utf-8")
-    assert data.endswith(tail)
-    before = data[: len(data) - len(tail)]
+    assert upto.endswith(tail)
+    before = upto[: len(upto) - len(tail)]
     assert before == show_on_history(MAIND, PREREG_REL)
-    # the line commit appended exactly this line
+    # the line commit appended exactly this line (the file then ended with it; s14 was added later)
     commit = _line_commit()
     assert show_on_history(commit + "^", PREREG_REL) == before
-    assert show_on_history(commit, PREREG_REL) == data
+    assert show_on_history(commit, PREREG_REL) == upto
