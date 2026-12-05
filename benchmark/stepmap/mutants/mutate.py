@@ -301,4 +301,4 @@ def generate(pyg_src, moose_src, outdir, json_path=os.path.join(HERE, "mutants.j
 
 
 if __name__ == "__main__":
-    generate(*sys.argv[1:4])
+    generate(*sys.argv[1:5])        # PYGIMLI_SRC MOOSE_SRC OUTDIR [JSON_PATH]
