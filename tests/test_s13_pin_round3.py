@@ -1,6 +1,7 @@
 """s13.9: the dated PIN line for the round-3 artifacts (benchmark/ARTIFACT_PREREG.md, last bullet).
 
-Checks that the line appears once, as the last line of the file; that the file before it is byte-identical to
+Checks that the line appears once, as the last line of the file up to it (only later dated lines, such as the s13
+AMENDMENT and PIN 13.2 population, may follow); that the file before it is byte-identical to
 benchmark/ARTIFACT_PREREG.md at the main commit the line names; that benchmark/stepmap/PIN_CANDIDATE.md at that
 commit has the stated sha256; and that every file it lists has, at that commit, the sha256 listed. Everything is read
 with `git show <commit>:<path>` (the commit is on main's history, checked by conftest.show_on_history), so later
@@ -49,9 +50,16 @@ ROW = re.compile(r"\| (\S+) \| ([0-9a-f]{64}) \|")
 
 
 def _data():
+    """The file cut after the PIN line: later dated lines (the s13 AMENDMENT and PIN 13.2 population, checked by
+    tests/test_s13_pin_population.py) may follow it, and these tests judge only what comes up to it."""
     data = PREREG.read_bytes()
     assert data.endswith(b"\n")
-    return data
+    lines = data.decode("utf-8").split("\n")[:-1]
+    pin = [i for i, l in enumerate(lines) if l.startswith(PIN_START)]
+    assert len(pin) == 1
+    cut = "".join(l + "\n" for l in lines[: pin[0] + 1]).encode("utf-8")
+    assert data.startswith(cut)
+    return cut
 
 
 def test_pin_line_once_and_last():
