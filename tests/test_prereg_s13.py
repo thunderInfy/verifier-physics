@@ -28,11 +28,17 @@ def _section(text: str, heading: str) -> str:
 TEXT = DOC.read_text()
 
 
-def test_s13_follows_s12_and_ends_the_file():
+S14_HEADING = ("## 14. Round 4 (preregistered 2026-12-05, after the round-3 hand check; items pinned one at a time)")
+
+
+def test_s13_follows_s12_and_only_s14_follows_it():
+    # s13 ended the file until s14 (round 4) was added after it; nothing but s14 may follow s13.
     s12 = TEXT.index("\n## 12. Dated lines\n")
     s13 = TEXT.index("\n" + S13_HEADING + "\n")
     assert s12 < s13
-    assert TEXT.find("\n## ", s13 + 1) == -1
+    nxt = TEXT.find("\n## ", s13 + 1)
+    assert nxt == TEXT.index("\n" + S14_HEADING + "\n")
+    assert TEXT.find("\n## ", nxt + 1) == -1
 
 
 def test_s13_contents():
