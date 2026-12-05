@@ -34,7 +34,7 @@ def test_every_macro_used_is_defined_and_sourced():
         if m:
             defined[m.group(1)] = m.group(2)
     body = "\n".join(l for l in (PAPER / "main.tex").read_text().splitlines() if not l.lstrip().startswith("%"))
-    used = set(re.findall(r"\\hn\{(\w+)\}", body))
+    used = set(re.findall(r"\\(?:hn|strip)\{(\w+)\}", body))
     assert used, "main.tex uses no generated number"
     assert not used - set(defined), f"undefined: {sorted(used - set(defined))}"
     assert all(src.strip() for src in defined.values())

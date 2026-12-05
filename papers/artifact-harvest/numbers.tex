@@ -162,6 +162,26 @@
 \hnset{rTwoNewlyVTwoFieldsUsed}{0}% benchmark/artifact_harvest/round2_text/newly_typed.json :: rows with a nonzero count in v2_fields_used (EXPLORATORY)
 \hnset{rTwoNewlyRootedTrees}{3}% benchmark/artifact_harvest/round2_text/newly_typed.json :: rows of the RootedTrees.jl chunk (EXPLORATORY)
 \hnset{rTwoNewlyMoose}{3}% benchmark/artifact_harvest/round2_text/newly_typed.json :: rows of the moose chunk (EXPLORATORY)
+\hnset{rTwoNewlyBriefOnly}{3}% benchmark/artifact_harvest/round2_text/newly_typed.json :: rows with round1_cause == 'G1 invented off-schema field' (yes) and 'needed' starting with R3 (no) (EXPLORATORY)
+\hnset{rTwoNewlyRThreeOnly}{3}% benchmark/artifact_harvest/round2_text/newly_typed.json :: rows with round1_cause == 'G1 invented off-schema field' (no) and 'needed' starting with R3 (yes) (EXPLORATORY)
+\hnset{rTwoNewlyBoth}{3}% benchmark/artifact_harvest/round2_text/newly_typed.json :: rows with round1_cause == 'G1 invented off-schema field' (yes) and 'needed' starting with R3 (yes) (EXPLORATORY)
+\hnset{rTwoStripName}{SSP22Heuns}% benchmark/artifact_harvest/extracted_v2/CliMA__ClimaTimeSteppers.jl__c1of1/adjudicated.json :: name_in_code of T0007.1 (first INTENDED item of benchmark/artifact_harvest/round2_text/verdicts.jsonl with labels V V R R R)
+\hnset{rTwoStripRepo}{CliMA/ClimaTimeSteppers.jl}% benchmark/artifact_harvest/round2_text/verdicts.jsonl :: repository of CliMA__ClimaTimeSteppers.jl__c1of1:T0007.1
+\hnset{rTwoStripId}{T0007.1}% benchmark/artifact_harvest/round2_text/verdicts.jsonl :: artifact_id of the strip item
+\hnset{rTwoStripCert}{2}% benchmark/artifact_harvest/round2_text/verdicts.jsonl :: certified_order.autonomous of the strip item
+\hnset{rTwoStripA}{VERIFIED}% benchmark/artifact_harvest/round2_text/verdicts.jsonl :: T0007.1 orders[1].autonomous.label
+\hnset{rTwoStripB}{VERIFIED}% benchmark/artifact_harvest/round2_text/verdicts.jsonl :: T0007.1 orders[2].autonomous.label
+\hnset{rTwoStripC}{REFUTED}% benchmark/artifact_harvest/round2_text/verdicts.jsonl :: T0007.1 orders[3].autonomous.label
+\hnset{rTwoStripD}{REFUTED}% benchmark/artifact_harvest/round2_text/verdicts.jsonl :: T0007.1 orders[4].autonomous.label
+\hnset{rTwoStripE}{REFUTED}% benchmark/artifact_harvest/round2_text/verdicts.jsonl :: T0007.1 orders[5].autonomous.label
+\hnset{exMooseFile}{framework/include/timeintegrators/Heun.h}% benchmark/artifact_harvest/round1/loader_S6.jsonl :: idaholab__moose__c1of1:T0007.2 file
+\hnset{exMooseCause}{G1 invented off-schema field}% benchmark/artifact_harvest/round1/loader_S6.jsonl :: idaholab__moose__c1of1:T0007.2 cause
+\hnset{exMooseNCauses}{6}% benchmark/artifact_harvest/round1/loader_S6.jsonl :: idaholab__moose__c1of1:T0007.2 len(all_causes)
+\hnset{exMooseInvented}{5}% benchmark/artifact_harvest/round1/loader_S6.jsonl :: idaholab__moose__c1of1:T0007.2 len(guards.G1.problems)
+\hnset{exMooseVTwoRow}{typed}% benchmark/artifact_harvest/round2_text/loader_v2.jsonl :: row of the v2 artifact matched to idaholab__moose__c1of1:T0007.2
+\hnset{exMooseVTwoCert}{2}% benchmark/artifact_harvest/round2_text/verdicts.jsonl :: certified_order.autonomous of idaholab__moose__c1of1:T0007.1
+\hnset{exMooseVTwoRadiusOne}{1/2}% benchmark/artifact_harvest/round2_text/loader_v2.jsonl :: T0007.1 items[0].provenance['A[2][1]'].radius (text '1.')
+\hnset{exMooseVTwoRadiusHalf}{1/20}% benchmark/artifact_harvest/round2_text/loader_v2.jsonl :: T0007.1 items[0].provenance['b[1]'].radius (text '.5')
 \hnset{rTwoInventedRows}{24}% benchmark/artifact_harvest/round2_text/invented_field_transitions.json :: number of rows (EXPLORATORY)
 \hnset{rTwoInventedTyped}{6}% benchmark/artifact_harvest/round2_text/invented_field_transitions.json :: rows with v2 cause 'typed' (EXPLORATORY)
 \hnset{rTwoInventedGOneOther}{7}% benchmark/artifact_harvest/round2_text/invented_field_transitions.json :: rows with v2 cause 'G1 schema other' (EXPLORATORY)
@@ -240,6 +260,11 @@
 \hnset{bABPositions}{82}% benchmark/artifact_harvest/exec_r2/run/agreement_ab.json (EXPLORATORY) :: sum of n_compared
 \hnset{bABAgree}{82}% benchmark/artifact_harvest/exec_r2/run/agreement_ab.json (EXPLORATORY) :: positions with agree true
 \hnset{bABAccepting}{3}% benchmark/artifact_harvest/exec_r2/run/agreement_ab.json (EXPLORATORY) :: rows with adapter_status ACCEPTING
+\hnset{bExSixPos}{b[1]}% benchmark/artifact_harvest/exec_r2/run/agreement_ab.json (EXPLORATORY) :: T0019.1 first position with a == '1/6'
+\hnset{bExSixA}{1/6}% benchmark/artifact_harvest/exec_r2/run/agreement_ab.json (EXPLORATORY) :: T0019.1 b[1].a
+\hnset{bExSixB}{6004799503160661/36028797018963968}% benchmark/artifact_harvest/exec_r2/run/agreement_ab.json (EXPLORATORY) :: T0019.1 b[1].b (the stored double as an exact rational)
+\hnset{bExSixBDouble}{0.16666666666666666}% benchmark/artifact_harvest/exec_r2/run/agreement_ab.json (EXPLORATORY) :: repr(float(T0019.1 b[1].b))
+\hnset{bExSixAgree}{agree}% benchmark/artifact_harvest/exec_r2/run/agreement_ab.json (EXPLORATORY) :: T0019.1 b[1].agree
 \hnset{spikeArtifacts}{21}% benchmark/artifact_harvest/exec_spike/agreement.md :: line '| total | artifacts | compared | agree | mismatch | not comparable | exec-only c | exec-only other |' col 1 (EXPLORATORY)
 \hnset{spikePositions}{199}% benchmark/artifact_harvest/exec_spike/agreement.md :: line '| total | artifacts | compared | agree | mismatch | not comparable | exec-only c | exec-only other |' col 2 (EXPLORATORY)
 \hnset{spikeAgree}{199}% benchmark/artifact_harvest/exec_spike/agreement.md :: line '| total | artifacts | compared | agree | mismatch | not comparable | exec-only c | exec-only other |' col 3 (EXPLORATORY)

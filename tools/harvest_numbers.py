@@ -246,6 +246,19 @@ def round1(n: Numbers) -> dict:
 
 
 # ---------------------------------------------------------------------------------------------------- round 2 text
+def newcomer_cause(r: dict) -> str:
+    """A newly typed row of newly_typed.json: 'brief', 'R3' or 'both' (see round2_text)."""
+    brief = r["round1_cause"] == "G1 invented off-schema field"
+    r3 = str(r.get("needed", "")).startswith("R3")
+    if brief and r3:
+        return "both"
+    if r3:
+        return "R3"
+    if brief:
+        return "brief"
+    raise SystemExit(f"newly typed row needs neither the brief nor R3: {r['chunk']}:{r['artifact_id']}")
+
+
 def round2_text(n: Numbers, r1: dict) -> dict:
     d = H / "round2_text"
     s = jload(d / "summary.json")
@@ -308,6 +321,48 @@ def round2_text(n: Numbers, r1: dict) -> dict:
           f"{rel(d/'newly_typed.json')} :: rows of the RootedTrees.jl chunk (EXPLORATORY)")
     n.put("rTwoNewlyMoose", sum(1 for r in rows if "moose" in r["chunk"]),
           f"{rel(d/'newly_typed.json')} :: rows of the moose chunk (EXPLORATORY)")
+    # what each newcomer needed: the stricter brief (round 1 refused it for an invented field the round-2 record
+    # no longer has), R3 (the v2 literal parser), or both
+    nc = collections.Counter(newcomer_cause(r) for r in rows)
+    for k, lab in (("BriefOnly", "brief"), ("RThreeOnly", "R3"), ("Both", "both")):
+        n.put("rTwoNewly" + k, nc[lab], f"{rel(d/'newly_typed.json')} :: rows with round1_cause == 'G1 invented "
+              f"off-schema field' ({'yes' if lab != 'R3' else 'no'}) and 'needed' starting with R3 "
+              f"({'yes' if lab != 'brief' else 'no'}) (EXPLORATORY)")
+    if sum(nc.values()) != len(rows):
+        raise SystemExit(f"newly typed rows not split into brief / R3 / both: {nc}")
+    # one worked strip for the verdict table: the first INTENDED item VERIFIED to p = 2 exactly
+    pick = [x for x in v if x["table_kind"] == "INTENDED" and
+            [o["autonomous"]["label"] for _, o in sorted(x["orders"].items())] ==
+            ["VERIFIED", "VERIFIED", "REFUTED", "REFUTED", "REFUTED"]][0]
+    adj = jload(H / "extracted_v2" / pick["chunk"] / "adjudicated.json")
+    name = [a["name_in_code"] for r in adj["regions"] for a in r.get("artifacts", [])
+            if a["artifact_id"] == pick["artifact_id"]][0]
+    n.put("rTwoStripName", name, f"{rel(H/'extracted_v2'/pick['chunk']/'adjudicated.json')} :: name_in_code of "
+          f"{pick['artifact_id']} (first INTENDED item of {srcv} with labels V V R R R)")
+    n.put("rTwoStripRepo", pick["repository"], f"{srcv} :: repository of {pick['chunk']}:{pick['artifact_id']}")
+    n.put("rTwoStripId", pick["artifact_id"], f"{srcv} :: artifact_id of the strip item")
+    n.put("rTwoStripCert", pick["certified_order"]["autonomous"], f"{srcv} :: certified_order.autonomous of the strip item")
+    for p, o in sorted(pick["orders"].items()):
+        n.put(f"rTwoStrip{'ABCDE'[int(p)-1]}", o["autonomous"]["label"],
+              f"{srcv} :: {pick['artifact_id']} orders[{p}].autonomous.label")
+    # the moose worked example: one round-1 code artifact, its causes and what round 2 did
+    m1 = [r for r in r1["rows"] if r["chunk"] == "idaholab__moose__c1of1" and r["artifact_id"] == "T0007.2"][0]
+    s1 = rel(H / "round1" / "loader_S6.jsonl")
+    n.put("exMooseFile", m1["file"], f"{s1} :: idaholab__moose__c1of1:T0007.2 file")
+    n.put("exMooseCause", m1["cause"], f"{s1} :: idaholab__moose__c1of1:T0007.2 cause")
+    n.put("exMooseNCauses", len(m1["all_causes"]), f"{s1} :: idaholab__moose__c1of1:T0007.2 len(all_causes)")
+    n.put("exMooseInvented", len(m1["guards"]["G1"]["problems"]),
+          f"{s1} :: idaholab__moose__c1of1:T0007.2 len(guards.G1.problems)")
+    mv = lv2[pairs["idaholab__moose__c1of1:T0007.2"]]
+    n.put("exMooseVTwoRow", mv["row"], f"{rel(d/'loader_v2.jsonl')} :: row of the v2 artifact matched to "
+          "idaholab__moose__c1of1:T0007.2")
+    it0 = mv["items"][0]
+    n.put("exMooseVTwoCert", [x for x in v if x["chunk"] == mv["chunk"] and x["artifact_id"] == mv["artifact_id"]][0]
+          ["certified_order"]["autonomous"], f"{srcv} :: certified_order.autonomous of {mv['chunk']}:{mv['artifact_id']}")
+    n.put("exMooseVTwoRadiusOne", it0["provenance"]["A[2][1]"]["radius"],
+          f"{rel(d/'loader_v2.jsonl')} :: {mv['artifact_id']} items[0].provenance['A[2][1]'].radius (text '1.')")
+    n.put("exMooseVTwoRadiusHalf", it0["provenance"]["b[1]"]["radius"],
+          f"{rel(d/'loader_v2.jsonl')} :: {mv['artifact_id']} items[0].provenance['b[1]'].radius (text '.5')")
     it = jload(d / "invented_field_transitions.json")
     trows = it["rows"] if isinstance(it, dict) and "rows" in it else it
     srct = rel(d / "invented_field_transitions.json")
@@ -316,7 +371,172 @@ def round2_text(n: Numbers, r1: dict) -> dict:
     for k, cause in (("Typed", "typed"), ("GOneOther", "G1 schema other"), ("Divisor", "divisor_refused"),
                      ("Implicit", "implicit_unit_refused"), ("GTen", "G10 other")):
         n.put("rTwoInvented" + k, tc[cause], f"{srct} :: rows with v2 cause {cause!r} (EXPLORATORY)")
-    return {"pairs": pairs, "lv2": lv2}
+    return {"pairs": pairs, "lv2": lv2, "newly": rows}
+
+
+# ---------------------------------------------------------------------------------------------------- figures
+# Each figure is generated here from the record, like the tables: every count and coordinate comes from a file.
+R1_NODES = [("typed", "typed"), ("G1inv", "G1 invented field"), ("G1oth", "G1 other schema"),
+            ("verbatim_refusal", "verbatim"), ("maximal_literal_refusal", "maximal literal"),
+            ("coverage_refusal", "coverage"), ("incomplete", "incomplete"), ("outside_input_form", "outside input form")]
+R2_NODES = [("typed", "typed"), ("schema_refusal", "schema"), ("verbatim_refusal", "verbatim"),
+            ("maximal_literal_refusal", "maximal literal"), ("coverage_refusal", "coverage"),
+            ("incomplete", "incomplete"), ("v2_field_refusal", "v2 field"), ("outside_input_form", "outside input form"),
+            ("not_type_T", "not type T (r2)"), ("no_v2_artifact", "no r2 artifact")]
+FLOW_STYLE = {"old": "black!35", "brief": "blue!55", "R3": "green!50!black", "both": "violet!70",
+              "inv": "orange!80", "other": "black!12"}
+
+
+def alluvial_figure(r1: dict, r2: dict) -> str:
+    """Round-1 loader row (schema split by cause) -> round-2 row, one band per (left, right, colour) group."""
+    newc = {r["chunk"] + ":" + r["round1_artifact_id"]: newcomer_cause(r) for r in r2["newly"]}
+    flows = collections.Counter()
+    for r in r1["rows"]:
+        if r["row"] == "not_type_T":
+            continue
+        k = r["chunk"] + ":" + r["artifact_id"]
+        left = r["row"]
+        if left == "schema_refusal":
+            left = "G1inv" if r["cause"] == "G1 invented off-schema field" else "G1oth"
+        v = r2["lv2"].get(r2["pairs"][k])
+        right = v["row"] if v is not None else "no_v2_artifact"
+        if left == "typed":
+            cls = "old"
+        elif right == "typed":
+            cls = newc[k]
+        elif left == "G1inv":
+            cls = "inv"
+        else:
+            cls = "other"
+        flows[(left, right, cls)] += 1
+    lorder = [k for k, _ in R1_NODES]
+    rorder = [k for k, _ in R2_NODES]
+    unknown = {f[0] for f in flows} - set(lorder) | {f[1] for f in flows} - set(rorder)
+    if unknown:
+        raise SystemExit(f"alluvial: rows with no node: {sorted(unknown)}")
+    cls_order = list(FLOW_STYLE)
+    u, gap, x1, x2, bw = 0.085, 0.22, 0.0, 6.2, 0.35    # cm per artifact, cm between nodes, bar x, bar width
+
+    def stack(order, side):
+        tot = collections.Counter()
+        for (l, r, _c), n in flows.items():
+            tot[l if side == 0 else r] += n
+        y, pos = 0.0, {}
+        for k in order:
+            if tot[k]:
+                pos[k] = (y, tot[k])
+                y -= tot[k] * u + gap
+        return pos
+    lpos, rpos = stack(lorder, 0), stack(rorder, 1)
+    lcur = {k: v[0] for k, v in lpos.items()}
+    rcur = {k: v[0] for k, v in rpos.items()}
+    lkey = lambda f: (lorder.index(f[0]), rorder.index(f[1]), cls_order.index(f[2]))
+    rkey = lambda f: (rorder.index(f[1]), lorder.index(f[0]), cls_order.index(f[2]))
+    ly, ry = {}, {}
+    for f in sorted(flows, key=lkey):
+        ly[f] = lcur[f[0]]
+        lcur[f[0]] -= flows[f] * u
+    for f in sorted(flows, key=rkey):
+        ry[f] = rcur[f[1]]
+        rcur[f[1]] -= flows[f] * u
+    out = ["% generated by tools/harvest_numbers.py from round1/loader_S6.jsonl, round2_text/loader_v2.jsonl,",
+           "% round2_text/matching.json and round2_text/newly_typed.json (benchmark/artifact_harvest/); do not edit",
+           r"\begin{tikzpicture}[font=\scriptsize]"]
+    xa, xb = x1 + bw, x2
+    xm = (xa + xb) / 2
+    for f in sorted(flows, key=lambda f: (f[2] != "other", f[2] != "inv", lkey(f))):   # highlighted bands on top
+        h = flows[f] * u
+        a, b = ly[f], ry[f]
+        op = "0.45" if f[2] == "other" else "0.8"
+        out.append(f"\\fill[{FLOW_STYLE[f[2]]}, opacity={op}] ({xa:.3f},{a:.3f}) .. controls ({xm:.3f},{a:.3f}) and "
+                   f"({xm:.3f},{b:.3f}) .. ({xb:.3f},{b:.3f}) -- ({xb:.3f},{b - h:.3f}) .. controls ({xm:.3f},{b - h:.3f}) "
+                   f"and ({xm:.3f},{a - h:.3f}) .. ({xa:.3f},{a - h:.3f}) -- cycle;")
+    for k, (y, n) in lpos.items():
+        out.append(f"\\fill[black!70] ({x1:.3f},{y:.3f}) rectangle ({x1 + bw:.3f},{y - n * u:.3f});")
+        out.append(f"\\node[anchor=east] at ({x1 - 0.05:.3f},{y - n * u / 2:.3f}) {{{tex(dict(R1_NODES)[k])} {n}}};")
+    for k, (y, n) in rpos.items():
+        out.append(f"\\fill[black!70] ({x2:.3f},{y:.3f}) rectangle ({x2 + bw:.3f},{y - n * u:.3f});")
+        out.append(f"\\node[anchor=west] at ({x2 + bw + 0.05:.3f},{y - n * u / 2:.3f}) {{{n} {tex(dict(R2_NODES)[k])}}};")
+    n1 = sum(n for (_y, n) in lpos.values())
+    n2 = sum(n for (_y, n) in rpos.values())
+    out.append(f"\\node[anchor=south, font=\\small] at ({x1 + bw / 2:.3f},0.1) {{round 1 ({n1})}};")
+    out.append(f"\\node[anchor=south, font=\\small] at ({x2 + bw / 2:.3f},0.1) {{round 2, route (a) ({n2})}};")
+    ytop = min(min(y - n * u for y, n in lpos.values()), min(y - n * u for y, n in rpos.values())) - 0.45
+    legend = [("old", "typed in both rounds"), ("brief", "newly typed: stricter brief"), ("R3", "newly typed: R3 parser"),
+              ("both", "newly typed: brief and R3"), ("inv", "other G1-invented-field artifacts")]
+    for i, (c, lab) in enumerate(legend):
+        xx = -2.8 + (i % 3) * 4.5
+        yy = ytop - (i // 3) * 0.38
+        out.append(f"\\fill[{FLOW_STYLE[c]}, opacity=0.8] ({xx:.3f},{yy:.3f}) rectangle ({xx + 0.3:.3f},{yy - 0.2:.3f});")
+        out.append(f"\\node[anchor=west] at ({xx + 0.35:.3f},{yy - 0.1:.3f}) {{{lab}}};")
+    if n1 != n2:
+        raise SystemExit(f"alluvial: {n1} on the left, {n2} on the right")
+    out.append(r"\end{tikzpicture}")
+    return "\n".join(out) + "\n"
+
+
+def probe_figure() -> str:
+    """pyGIMLi T0002.2: the stage time each right-hand-side call received (c) against the row sum of A."""
+    g = {x["artifact_id"]: x for x in jsonl(H / "exec_r2" / "run" / "verdicts.jsonl")}["T0002.2"]
+    w = 6.0
+    out = ["% generated by tools/harvest_numbers.py from benchmark/artifact_harvest/exec_r2/run/verdicts.jsonl "
+           "(T0002.2 stage_times); do not edit",
+           r"\begin{tikzpicture}[font=\scriptsize]",
+           f"\\draw[-{{Stealth[length=1.5mm]}}] (0,0.35) -- ({w + 0.4:.2f},0.35) node[right] {{time within the step}};",
+           ] + [f"\\draw ({x:.2f},0.42) -- ({x:.2f},0.28) node[above=2.5mm] {{{lab}}};"
+                for x, lab in ((0, "$t$"), (w / 2, "$t+\\frac{h}{2}$"), (w, "$t+h$"))]
+    for r in g["stage_times"]:
+        y = -0.5 * (r["row"] - 1)
+        c, s = Fraction(r["c"]), Fraction(r["row_sum"])
+        out.append(f"\\draw[black!20] (0,{y:.2f}) -- ({w:.2f},{y:.2f});")
+        out.append(f"\\node[anchor=east] at (-0.1,{y:.2f}) {{call {r['row']}}};")
+        out.append(f"\\draw[dashed, thick] ({float(s) * w:.3f},{y:.2f}) circle (1.3mm);")
+        out.append(f"\\fill ({float(c) * w:.3f},{y:.2f}) circle (0.9mm);")
+        out.append(f"\\node[anchor=west] at ({w + 0.3:.2f},{y:.2f}) {{read {r['c']}, row sum {r['row_sum']}: "
+                   f"{r['label']}}};")
+    out.append(r"\end{tikzpicture}")
+    return "\n".join(out) + "\n"
+
+
+STATUS_ORDER = ["ACCEPTING", "NON-ACCEPTING", "not code", "not executable with exact types", "not executable on this VM"]
+
+
+def status_figure() -> str:
+    """The 74 by route-(b) status, and by typed route, on one axis with the threshold."""
+    s = jload(H / "exec_r2" / "run" / "summary.json")
+    tot = sum(s["status"].values())
+    if set(s["status"]) != set(STATUS_ORDER):
+        raise SystemExit(f"status figure: unexpected statuses {sorted(s['status'])}")
+    w = 12.0
+    u = w / tot
+    shade = ["green!45", "yellow!50", "black!15", "black!25", "red!30"]
+    out = ["% generated by tools/harvest_numbers.py from benchmark/artifact_harvest/exec_r2/run/summary.json; do not edit",
+           r"\begin{tikzpicture}[font=\scriptsize]"]
+    x = 0.0
+    for i, (k, col) in enumerate(zip(STATUS_ORDER, shade)):
+        n = s["status"][k]
+        out.append(f"\\draw[fill={col}] ({x:.3f},0) rectangle ({x + n * u:.3f},0.5);")
+        out.append(f"\\node at ({x + n * u / 2:.3f},0.25) {{{n}}};")
+        # legend below the bars: swatch and full status name
+        lx, ly = (i % 2) * 6.2, -1.55 - (i // 2) * 0.4
+        out.append(f"\\draw[fill={col}] ({lx:.3f},{ly:.3f}) rectangle ({lx + 0.3:.3f},{ly - 0.22:.3f});")
+        out.append(f"\\node[anchor=west] at ({lx + 0.35:.3f},{ly - 0.11:.3f}) {{{tex(k)} ({n})}};")
+        x += n * u
+    a, b = s["total"]["a"], s["total"]["b"]
+    t = s["threshold"] * u
+    out.append(f"\\draw[fill=blue!35] (0,-0.75) rectangle ({a * u:.3f},-0.25);")
+    out.append(f"\\node at ({a * u / 2:.3f},-0.5) {{(a) {a}}};")
+    out.append(f"\\draw[fill=violet!45] ({a * u:.3f},-0.75) rectangle ({(a + b) * u:.3f},-0.25);")
+    out.append(f"\\node at ({(a + b / 2) * u:.3f},-0.5) {{{b}}};")
+    out.append(f"\\draw (0,-0.75) rectangle ({w:.3f},-0.25);")
+    out.append(f"\\node[anchor=west] at ({t + 0.1:.3f},-0.5) {{(a) {a} + (b) {b} = union {s['total']['either']}}};")
+    out.append(f"\\draw[thick, dashed] ({t:.3f},0.75) -- ({t:.3f},-0.95);")
+    out.append(f"\\node[anchor=south] at ({t:.3f},0.75) {{threshold {s['threshold']}}};")
+    out.append(f"\\node[anchor=east] at (-0.1,0.25) {{status}};")
+    out.append(f"\\node[anchor=east] at (-0.1,-0.5) {{typed}};")
+    out.append(f"\\node[anchor=west] at ({w + 0.1:.3f},0) {{{tot}}};")
+    out.append(r"\end{tikzpicture}")
+    return "\n".join(out) + "\n"
 
 
 def agreement2(n: Numbers):
@@ -436,6 +656,15 @@ def route_b(n: Numbers) -> dict:
     n.put("bABPositions", sum(x["n_compared"] for x in ab), f"{srca} :: sum of n_compared")
     n.put("bABAgree", sum(sum(1 for p in x["positions"] if p["agree"]) for x in ab), f"{srca} :: positions with agree true")
     n.put("bABAccepting", sum(1 for x in ab if x["adapter_status"] == "ACCEPTING"), f"{srca} :: rows with adapter_status ACCEPTING")
+    # one worked position: the text's exact 1/6 against the double the code stores (T0019.1, written 1 / 6)
+    ex = [p for x in ab if x["artifact_id"] == "T0019.1" for p in x["positions"] if p["a"] == "1/6"][0]
+    n.put("bExSixPos", ex["pos"], f"{srca} :: T0019.1 first position with a == '1/6'")
+    n.put("bExSixA", ex["a"], f"{srca} :: T0019.1 {ex['pos']}.a")
+    n.put("bExSixB", ex["b"], f"{srca} :: T0019.1 {ex['pos']}.b (the stored double as an exact rational)")
+    n.put("bExSixBDouble", repr(float(Fraction(ex["b"]))), f"{srca} :: repr(float(T0019.1 {ex['pos']}.b))")
+    n.put("bExSixAgree", "agree" if ex["agree"] else "disagree", f"{srca} :: T0019.1 {ex['pos']}.agree")
+    if float(Fraction(ex["a"])) != float(Fraction(ex["b"])):
+        raise SystemExit("T0019.1: the stored double is not the nearest double of 1/6")
     # EXPLORATORY spike
     sp = H / "exec_spike" / "agreement.md"
     m = re.search(r"^\| total \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \|$", sp.read_text(), re.M)
@@ -584,7 +813,10 @@ def dated_table(dl: list[dict]) -> str:
            r"\begin{longtable}{@{}r l >{\raggedright\arraybackslash}p{2.5cm} l >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{4.0cm}@{}}",
            r"\toprule \# & date & kind & timing & what it changed & the line's own words on timing\\ \midrule\endhead"]
     for i, x in enumerate(dl, 1):
-        q = r"\emph{``" + tex(x["quote"]).replace("/", r"/\allowbreak{}").replace(r"\_", r"\_\allowbreak{}") + "''}" if x["quote"] else "---"
+        if x["key"] == "Scope cases":
+            out.append(r"\midrule\multicolumn{6}{@{}l}{\emph{From here on, collector outputs existed when the line was "
+                       r"written.}}\\ \midrule")
+        q =r"\emph{``" + tex(x["quote"]).replace("/", r"/\allowbreak{}").replace(r"\_", r"\_\allowbreak{}") + "''}" if x["quote"] else "---"
         out.append(f"{i} & {x['date']} & {tex(x['kind'])} & {x['cls']} & {tex(x['changed'])} & {q}\\\\")
     out += [r"\bottomrule", r"\end{longtable}"]
     return "\n".join(out) + "\n"
@@ -735,13 +967,15 @@ def build() -> dict[Path, str]:
     n = Numbers()
     pop = population(n)
     r1 = round1(n)
-    round2_text(n, r1)
+    r2 = round2_text(n, r1)
     agreement2(n)
     rb = route_b(n)
     dl = prereg(n)
     gt = guard_rows(n)
     return {OUT / "numbers.tex": n.text(), OUT / "repo_table.tex": repo_table(pop, r1, rb),
-            OUT / "dated_lines_table.tex": dated_table(dl), OUT / "guard_table.tex": gt}
+            OUT / "dated_lines_table.tex": dated_table(dl), OUT / "guard_table.tex": gt,
+            OUT / "alluvial_figure.tex": alluvial_figure(r1, r2), OUT / "probe_figure.tex": probe_figure(),
+            OUT / "status_figure.tex": status_figure()}
 
 
 def main(argv: list[str]) -> int:
