@@ -371,6 +371,8 @@ def round2_text(n: Numbers, r1: dict) -> dict:
     for k, cause in (("Typed", "typed"), ("GOneOther", "G1 schema other"), ("Divisor", "divisor_refused"),
                      ("Implicit", "implicit_unit_refused"), ("GTen", "G10 other")):
         n.put("rTwoInvented" + k, tc[cause], f"{srct} :: rows with v2 cause {cause!r} (EXPLORATORY)")
+    n.put("rTwoInventedUntyped", len(trows) - tc["typed"],
+          f"{srct} :: number of rows minus rows with v2 cause 'typed' (EXPLORATORY)")
     return {"pairs": pairs, "lv2": lv2, "newly": rows}
 
 

@@ -57,11 +57,12 @@ mechanical loader and exact checkers decide. In round~1 the loader accepted \hn{
 \hn{rOneTypeT}; with a second form and a wider literal parser (round~2, text route) it accepted
 \hn{rTwoTyped}. Running the repositories' own code added \hn{bTotalB} more, all from one repository (pyGIMLi), for
 \hn{bTotalEither} of \hn{rOneTypeT}. One of those three is the paper's only CANDIDATE defect, a stage-time reading
-that a check fixed before the run required us to reproduce: a preset reproduction, not a discovery. The total is
+an earlier study had already made, which a check fixed before the run required route~(b) to reproduce: a preset
+reproduction, not a discovery. The total is
 exactly the ceiling of \hn{preCeiling} that we computed before the run, below the preregistered threshold of
 \hn{bThreshold}. In round~1 every order verdict on an accepted item agreed with a second method that shares no code
 with ours, but there were only \hn{rOneItems} such tables, all examined before the preregistration froze (so none is
-confirmatory), and \hn{rOneTypedInactive} of them are inactive code. The useful output is the record of what the
+confirmatory). The useful output is the record of what the
 loader refused and why. A refusal means only that the loader could not confirm the copy; whether the reading was
 actually wrong is unmeasured. The other half of the opening question was not measured either: no output of the planned
 mutation measurement exists, so we give no rate at which the pipeline says \vw{VERIFIED} wrongly. Round~3's soundness
@@ -507,8 +508,8 @@ reached it (\hn{rTwoTypingRefusals} refusal reasons)\gP. Every refusal happened 
 \centering
 \input{alluvial_figure.tex}
 \caption{Where each of the \hn{rOneTypeT} type-T artifacts went, from its round-1 loader row (left; the schema row
-split by cause) to its round-2 route-(a) row (right)\gE. Orange: the \hn{rTwoInventedRows} artifacts round~1 refused
-for an invented field and round~2 did not type. The \hn{rTwoTyped} typed in round~2 are the \hn{rOneRowTyped} typed
+split by cause) to its round-2 route-(a) row (right)\gE. Orange: the \hn{rTwoInventedUntyped} of the \hn{rTwoInventedRows} artifacts
+round~1 refused for an invented field that round~2 did not type. The \hn{rTwoTyped} typed in round~2 are the \hn{rOneRowTyped} typed
 before (grey) and \hn{rTwoNewlyTyped} newcomers, coloured by what they needed: the stricter brief alone
 (\hn{rTwoNewlyBriefOnly}), R3 alone (\hn{rTwoNewlyRThreeOnly}) or both (\hn{rTwoNewlyBoth}). Sources:
 \fp{round1/loader_S6.jsonl}, \fp{round2_text/loader_v2.jsonl} through \fp{matching.json}, and
@@ -634,7 +635,8 @@ study, not a discovery. Source: \fp{exec_r2/run/verdicts.jsonl}.}
 \item \emph{Order-4 step} (T0002.3). The weights are computed in floating point (\code{1./6.} times the stage sum),
   so the verdict is \vw{COMPUTED-WITHIN-BOUND} up to $p = \hn{bRkFourWithinMax}$: every condition's enclosure over the
   stated rounding radius (ulp/2 per coefficient, an assumption the adapters do not check) contains~0. That is a
-  necessary condition and is not certified, so it is not \vw{VERIFIED}. Its c is \hn{bRkFourC}, consistent in every
+  necessary condition and is not certified, so it is not \vw{VERIFIED}. Round~3 replaces the ulp/2 assumption with
+  a bound counted from the executed operations (preregistration s13 amendment, 2026-12-04, commit f656bc2). Its c is \hn{bRkFourC}, consistent in every
   row.
 \item \emph{Order-1 step} (T0002.1, explicit Euler): \vw{VERIFIED} at $p = 1$, autonomous and non-autonomous.
 \end{itemize}
