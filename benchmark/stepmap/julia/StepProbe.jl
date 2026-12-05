@@ -337,6 +337,15 @@ end
 Base.:-(a::LinearForm, x::ExactNum) = addconst(a, -x)
 Base.:*(a::LinearForm, b::LinearForm) = (joinrun(a, b); opaque_of(runof(a, b), "multiply", NONLINEAR, [a, b]))
 Base.:/(a::LinearForm, b::LinearForm) = (joinrun(a, b); opaque_of(runof(a, b), "divide", NONLINEAR, [a, b]))
+# s14 R4-(ii-b) (1): muladd on forms, only the two operand combinations Trixi's @muladd reaches, each the unfused
+# a * b + c through the exact form operations above (same coefficients, same metadata; a Float64 scalar is recorded
+# by scalar() as in the product). An ExactNum scalar is left out of FormScalar: the R4-(ii) ExactNum muladd above
+# already computes a * b + c for it, and a second method would be ambiguous with that one.
+const FormScalar = Union{Bool,Integer,Rational,AbstractFloat}
+# scalar x form + form: methods_SSP.jl:212 (a * u_tmp[i] + b * u[i]) and methods_PERK2.jl:270 (alg.b1 * k1[i] + ...)
+Base.muladd(a::FormScalar, b::LinearForm, c::LinearForm) = a * b + c
+# form x scalar + form: methods_2N.jl:154 (du[i] - u_tmp[i] * a_stage)
+Base.muladd(a::LinearForm, b::FormScalar, c::LinearForm) = a * b + c
 
 const PF = Union{LinearForm,Opaque}
 # Opaque arithmetic: anything with an Opaque is an Opaque that keeps the first origin
