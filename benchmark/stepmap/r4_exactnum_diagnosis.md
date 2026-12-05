@@ -206,3 +206,20 @@ Observation only, not a result (a scratch copy of the probe outside the reposito
 once outside the sandbox, for the first pair only, nothing scored): all 4 configurations then construct and step,
 returning a form vector (f called 5, 4, 3 and 2 times for 2N54, 2N43, SSPRK33 and PERK2). We record no verdict, order
 or table for them; that is round-4 scored-run material.
+
+## Appended after the s14 R4-(ii-b) form muladd: status of the 4 configurations
+
+Added after the sections above were committed; those sections are unchanged. Probe: StepProbe.jl with the R4-(ii)
+extension and the R4-(ii-b) form muladd (commit b473507, sha256
+`bcc79aaac63dcc3e66e55970076c193f236b19428ffa4cc52c8b7c23b7c5453a`): `Base.muladd` for scalar x form + form and form x
+scalar + form only, each `a * b + c` through the exact form operations. Same driver (r4_exactnum_diag.jl), same
+environment, the R2' templates and instance files unchanged, run under sb.sh as in the Environment section, first
+pair only. As the R4-(ii-b) line (3) allows, only 'constructs and steps / fails with X' is recorded:
+
+- trixi__SimpleIntegrator2N__CarpenterKennedy2N54: constructs and steps.
+- trixi__SimpleIntegrator2N__CarpenterKennedy2N43: constructs and steps.
+- trixi__SimpleIntegratorSSP__SimpleSSPRK33: constructs and steps.
+- trixi__PairedExplicitRK2Integrator__PairedExplicitRK2: constructs and steps.
+
+No missing method appeared, so the stopping rule (R4-(ii-b) line (5)) was not triggered. No verdict, order or table
+is recorded here; that is round-4 scored-run material.
