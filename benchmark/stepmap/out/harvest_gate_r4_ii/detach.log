@@ -1,0 +1,93 @@
+{
+ "rule": "AMENDMENT C",
+ "items": 195,
+ "by_group": {
+  "python false_accept": {
+   "items": 8,
+   "identical": 8,
+   "reproduced": 8,
+   "increment_only": 1
+  },
+  "python equivalent": {
+   "items": 4,
+   "identical": 4,
+   "reproduced": 4,
+   "increment_only": 0
+  },
+  "julia false_accept": {
+   "items": 8,
+   "identical": 8,
+   "reproduced": 8,
+   "increment_only": 1
+  },
+  "julia equivalent": {
+   "items": 4,
+   "identical": 4,
+   "reproduced": 4,
+   "increment_only": 0
+  },
+  "13.5 map": {
+   "items": 7,
+   "identical": 7,
+   "reproduced": 7,
+   "increment_only": 0
+  },
+  "python mutant": {
+   "items": 104,
+   "identical": 104,
+   "reproduced": 104,
+   "increment_only": 1
+  },
+  "julia mutant": {
+   "items": 60,
+   "identical": 60,
+   "reproduced": 60,
+   "increment_only": 1
+  }
+ },
+ "mutant_files_regenerated_identical": {
+  "python": true,
+  "julia": true
+ },
+ "verdict_changes": 0,
+ "differences": [],
+ "increment_only": [
+  {
+   "item": "benchmark/stepmap/false_accept/increment_as_state.py",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "RK-FORM"
+  },
+  {
+   "item": "benchmark/stepmap/julia/false_accept/increment_as_state.jl",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "RK-FORM"
+  },
+  {
+   "item": "M077 ssprk11",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "RK-FORM"
+  },
+  {
+   "item": "J037 LSRKEulerMethod",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "RK-FORM"
+  }
+ ],
+ "increment_only_as_expected": true,
+ "decisions": {
+  "REJECTED": 16,
+  "AFFINE-BUT-INCONSISTENT": 39,
+  "ACCEPTED": 130,
+  "UNKNOWN": 10
+ },
+ "stop": false
+}
+[office detach] exit 0

@@ -312,8 +312,10 @@ def test_round3_report_regenerates_byte_identical(R, tmp_path):
         assert filecmp.cmp(tmp_path / f, os.path.join(SM, f), shallow=False), f
 
 
-def test_gate_under_c_rerun_for_r4_reproduces_final_gate():
-    new = json.load(open(os.path.join(SM, "out", "harvest_gate_r4", "gate_score.json")))
+@pytest.mark.parametrize("rerun", ["harvest_gate_r4", "harvest_gate_r4_ii"])
+def test_gate_under_c_rerun_for_r4_reproduces_final_gate(rerun):
+    # harvest_gate_r4_ii: the R4-(ii) rerun with the extended ExactNum (s14 R4-(ii) (3))
+    new = json.load(open(os.path.join(SM, "out", rerun, "gate_score.json")))
     old = json.load(open(os.path.join(SM, "out", "harvest_gate_final", "gate_score.json")))
     s = new["summary"]
     assert s["items"] == 195 and s["verdict_changes"] == 0 and s["stop"] is False
