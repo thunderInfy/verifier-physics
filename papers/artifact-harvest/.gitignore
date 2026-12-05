@@ -1,0 +1,9 @@
+*.pdf
+*.log
+*.aux
+*.bbl
+*.blg
+*.out
+*.toc
+*.xdv
+__pycache__/

@@ -29,6 +29,11 @@
 \input{numbers.tex}
 
 \newcommand{\code}[1]{\texttt{#1}}
+% one verdict of a generated strip, abbreviated: V = VERIFIED, R = REFUTED, else the label itself
+\makeatletter
+\newcommand{\strip}[1]{\edef\strip@l{\@nameuse{hn@#1}}\def\strip@v{VERIFIED}\def\strip@r{REFUTED}%
+  \ifx\strip@l\strip@v\textsf{V}\else\ifx\strip@l\strip@r\textsf{R}\else\textsf{\strip@l}\fi\fi}
+\makeatother
 \newcommand{\fp}[1]{\nolinkurl{#1}}
 \newcommand{\vw}[1]{\textsf{#1}}   % a verdict word exactly as the code prints it
 % grade marks: every claim is from a pinned measurement, exploratory, or design only
@@ -36,7 +41,7 @@
 \newcommand{\gE}{\textsuperscript{\scriptsize[EXPLORATORY]}}
 \newcommand{\gD}{\textsuperscript{\scriptsize[design]}}
 
-\title{Reading Runge--Kutta tables out of solver code:\\what a mechanical loader refused, and why we stopped copying tables}
+\title{Reading Runge--Kutta tables out of solver code:\\what a mechanical loader refused, and why we are moving\\from copied tables to running code}
 \author{The physics-verifier team}
 \date{Draft, 2026-12-04}
 
@@ -50,12 +55,19 @@ order, and never say \vw{VERIFIED} for something the code does not contain? We t
 artifacts of the two forms we score), had model sessions read each artifact into a fixed form, and let only a
 mechanical loader and exact checkers decide. In round~1 the loader accepted \hn{rOneRowTyped} of the
 \hn{rOneTypeT}; with a second form and a wider literal parser (round~2, text route) it accepted
-\hn{rTwoTyped}. Running the repositories' own code added \hn{bTotalB} more, for \hn{bTotalEither} of
-\hn{rOneTypeT}, exactly the ceiling of \hn{preCeiling} that we wrote down before the run. In round~1 every order
-verdict on an accepted item agreed with an independent second method. The useful output is the record of what
-the loader refused and why: most refusals are the loader declining to confirm that a copy is faithful, not evidence
-that the code is wrong. This forced the design of round~3, which we describe but have not run: the unit of
-verification becomes the step the code executes, not a table copied out of its text.
+\hn{rTwoTyped}. Running the repositories' own code added \hn{bTotalB} more, all from one repository (pyGIMLi), for
+\hn{bTotalEither} of \hn{rOneTypeT}. One of those three is the paper's only CANDIDATE defect, a stage-time reading
+that a check fixed before the run required us to reproduce: a preset reproduction, not a discovery. The total is
+exactly the ceiling of \hn{preCeiling} that we computed before the run, below the preregistered threshold of
+\hn{bThreshold}. In round~1 every order verdict on an accepted item agreed with a second method that shares no code
+with ours, but there were only \hn{rOneItems} such tables, all examined before the preregistration froze (so none is
+confirmatory), and \hn{rOneTypedInactive} of them are inactive code. The useful output is the record of what the
+loader refused and why. A refusal means only that the loader could not confirm the copy; whether the reading was
+actually wrong is unmeasured. The other half of the opening question was not measured either: no output of the planned
+mutation measurement exists, so we give no rate at which the pipeline says \vw{VERIFIED} wrongly. Round~3's soundness
+set is the first test of that half, and its results are not in this paper. By a rule fixed before the code was run,
+a total below the threshold moves round~3 from tables copied out of the text to the step the code executes. We describe
+that design; we have not run it.
 \end{abstract}
 
 \paragraph{How to read the grades.} Each claim carries one of three marks. \gP\ means a number from a run whose
@@ -63,6 +75,28 @@ code and inputs were pinned by sha256 in the preregistration \fp{benchmark/ARTIF
 \gE\ means a number the repository itself labels EXPLORATORY: computed after the fact, mechanically, but not
 preregistered. It never enters a headline. \gD\ means a design that has not been run. Section numbers such as
 ``s12'' or ``13.5'' refer to that preregistration.
+
+\paragraph{Words we use.}
+\begin{description}[style=nextline,leftmargin=2.2em,font=\normalfont\itshape]
+\item[artifact] one Runge--Kutta table or step found in a repository's files.
+\item[type T] an artifact written explicitly in Butcher or Shu--Osher form, as a table or as step code; only these
+  are scored.
+\item[typed] (or accepted) the loader accepted the copy of an artifact as faithful to the source, so it may go to the
+  checkers. It says nothing about whether the method is right.
+\item[refused] the loader could not confirm the copy. It names a cause and the line of loader code that decides it.
+\item[loader] the mechanical program between a model's reading and a verdict (Section~\ref{sec:guards}).
+\item[collector, extractor, adjudicator] model sessions: the collector locates artifacts, two extractors copy each
+  one into the fixed form, the adjudicator settles their copies against the source.
+\item[chunk] the unit one collector session handles: at most a fixed number of grep regions of one repository.
+\item[route (a), route (b)] (a) copies the table out of the text; (b) runs the repository's own code and reads what
+  it computes.
+\item[lexical cause] a refusal of a reading of text (a literal, a coverage gap), as opposed to one of the record's
+  structure; only artifacts refused for lexical causes alone may pass by route (b).
+\item[ceiling] the most route (b) could add, counted before it ran from the refusal causes running code can remove.
+\item[SEEN list] tables we had examined before the preregistration froze; agreement on them is not confirmatory (s1.5).
+\item[PIN, dated line, s12] after the freeze the preregistration changes only by dated lines appended to its
+  section~12 (s12); a PIN line fixes the sha256 of a file before that file is used.
+\end{description}
 
 % =====================================================================================================
 \section{Introduction}
@@ -76,11 +110,15 @@ different: it is already the formal object. ``Is this table of order~$p$?'' need
 be read is the code, so we can measure that reading by itself. One choice was made with the earlier data in view:
 studying formal artifacts at all was decided after we saw the prose result, and s0 says so.
 
-\textbf{What we found.} On the items that reached it, the order checker did not disagree with the independent
-method. In round~1 it ran on \hn{rOneItems} typed items and
-gave \hn{rOneVerdicts} order verdicts; the independent second method gave the same verdict on all
-\hn{rOneVerdictsAgree}\gP. The bottleneck was getting from code to a typed table that a mechanical loader would
-accept as a faithful copy. Two blind model extractors and an adjudicator read every artifact. The loader then refused
+\textbf{What we found.} On the \hn{rOneItems} items that reached it in round~1, the order checker did not disagree
+with the second method. It gave \hn{rOneVerdicts} order verdicts, and the second method gave the same verdict on all
+\hn{rOneVerdictsAgree}\gP. That method is independent in code (it shares no code with ours), not in authorship: a
+clean-room session of the same model family wrote it (s4). All \hn{rOneTypedSeen} items are on the SEEN list, examined
+before the freeze, and \hn{rOneTypedInactive} are inactive code, so this agreement is not confirmatory. The
+bottleneck was getting from code to a typed table that a mechanical loader would accept as a faithful copy. Two model
+extractors and an adjudicator read every artifact. The extractors are blind to each other because each runs in its
+own clean room whose sandbox holds only the staged source files and the brief (s2.1; each record's
+\fp{.clean.json} manifest lists the files). The loader then refused
 \hn{rOneRefused} of the \hn{rOneTypeT} in round~1\gP, each with a named cause and a line of source where the refusal
 is decided. A refusal says only that the loader \emph{could not confirm the copy}. Whether a refused item was really
 misread is UNMEASURED.
@@ -91,11 +129,13 @@ misread is UNMEASURED.
 \item Round~2, route (a), text with a second form: \hn{rTwoTyped} of \hn{rOneTypeT}\gP. The rules were frozen
   before running.
 \item Round~2, route (b), running the code: \hn{bTotalB} more, all steps of one class in pyGIMLi; the union is
-  \hn{bTotalEither} of \hn{rOneTypeT}\gP. Before the run, the route-(b) amendment (s12, commit \code{c7f9e01})
-  computed a ceiling of \hn{preCeiling}. The run hit it exactly.
-\item The preregistered threshold was \hn{bThreshold} of \hn{rOneTypeT}. Below it, round~3 changes the unit of
-  verification rather than the form (s12 DESIGN round~2, PRE-STATED INTERPRETATION). The ceiling triggered that
-  conclusion before route (b) ran.
+  \hn{bTotalEither} of \hn{rOneTypeT}\gP.
+\item The preregistered threshold was \hn{bThreshold} of \hn{rOneTypeT}. Below it, round~3 verifies the step the
+  code runs instead of a table copied from its text (s12 DESIGN round~2, PRE-STATED INTERPRETATION). Running code
+  can remove only some refusal causes. Counting the artifacts refused for those causes alone gave the most route (b)
+  could add, a ceiling of \hn{preCeiling} in all (route-(b) amendment, s12, commit \code{c7f9e01}). Even if every one
+  of them got through, the total stayed below the threshold, so the round-3 decision was fixed by rule before route
+  (b) ran. The run then reached exactly \hn{preCeiling}.
 \end{itemize}
 
 \textbf{Contributions.}
@@ -148,7 +188,7 @@ Recall was not measured.
 % =====================================================================================================
 \section{Pipeline}\label{sec:pipe}
 
-\begin{figure}[t]
+\begin{figure}[!tbp]
 \centering
 \begin{tikzpicture}[node distance=6mm and 9mm, every node/.style={font=\small},
   box/.style={draw, rounded corners, align=center, minimum height=9mm, inner sep=3pt},
@@ -197,8 +237,8 @@ converted to Butcher form first), and a second method written in a clean room th
 its SSP coefficient uses the monotonicity result of~\cite{kraaijevanger1991}). Our checker's verdict words are fixed in s3.2.
 
 \textbf{One model family.} Every model session in every round, collectors, extractors, adjudicators and
-re-extractors alike, comes from one model family, the one the team runs on (s0). Agreement between these sessions
-overstates what independent readers would give.
+re-extractors alike, comes from one model family, the one the team runs on (s0). So does the clean-room session that
+wrote the second method. Agreement between these sessions overstates what independent readers would give.
 
 % =====================================================================================================
 \section{Where trust lives: the loader}\label{sec:guards}
@@ -207,6 +247,13 @@ The loader is the only step between a model's reading and a verdict. Each guard 
 record copy the source faithfully, in the frozen form?} A guard that fails refuses the artifact. It names a cause,
 and the loader keeps evaluating every other guard, so each refusal can be counted by every cause that applies
 (\code{all\_causes}) as well as by the first one (\code{cause}).
+
+\textbf{What a guard does not check.} Every guard checks faithful copying in a fixed form. None checks whether the
+solver is correct, or whether the table the code uses is the one its author meant. A typed table is a faithful copy
+of what is written, read rationally (s3.3). The round-1 report lists \hn{rOneIntQuotients} entries written as integer
+quotients (\code{1/2} in C++), which the code evaluates to 0. Their verdicts would concern the table the author
+wrote, not what the code computes. None of them was typed in round~1. So a refusal means ``could not confirm the
+copy'' and an acceptance means ``faithful copy''; neither says the code is right or wrong.
 
 \textbf{Enumerated from the code.} We listed the guards by reading the three loaders (\fp{loader.py},
 \fp{loader_v2.py}, \fp{loader_v2_r56.py}) and the v2 literal parser (\fp{physverify/typed_entry_v2.py}). For
@@ -219,7 +266,8 @@ one of them is in the table. \fp{loader_v2.py} imports \fp{loader.py} and reuses
 once, at the loader that decides it.
 
 Table~\ref{tab:rows} gives the rows, which are what the headline counts. Each guard is tagged with when it was
-designed. The round-1 guards (\code{A-r1}) were written after the round-1 extraction records landed and after we
+designed: \code{A} means designed after seeing the data it applies to, \code{B} before. The round-1 guards
+(\code{A-r1}) were written after the round-1 extraction records landed and after we
 had seen the extraction outputs of anuga\_core, ClimaTimeSteppers.jl, ryujin, Fortran-Astrodynamics-Toolkit,
 moose and one Trixi.jl chunk. They are not blind to those repositories, and s12 says so
 (PIN round-1 loader). Two refusals, \code{sign lost} and \code{literal inside call}, and the rule that every
@@ -227,25 +275,33 @@ occurrence of a claimant must be maximal, were added after a hole was found in r
 guards and the v2 literal parser were pinned before they saw any round-2 record (\code{B-r2}). The r56 rules were
 designed after round-2 outputs were seen (\code{A-r2}) and are SECONDARY (s12, PIN round-2 loaders).
 
-\begin{table}[t]
+\begin{table}[!tbp]
 \centering\small
-\begin{tabular}{@{}lrr@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}Xrr@{}}
 \toprule
-loader row (one per type-T artifact) & round 1 & round 2, route (a) blind\\
+loader row (one per type-T artifact) & in plain words & round 1 & round 2 (a)\\
 \midrule
-\code{schema\_refusal} (G1) & \hn{rOneRowSchemaRefusal} & \hn{rTwoRowSchemaRefusal}\\
-\code{verbatim\_refusal} (G2, G3) & \hn{rOneRowVerbatimRefusal} & \hn{rTwoRowVerbatimRefusal}\\
-\code{maximal\_literal\_refusal} (G10, 4a, 4b) & \hn{rOneRowMaximalLiteralRefusal} & \hn{rTwoRowMaximalLiteralRefusal}\\
-\code{coverage\_refusal} (G11) & \hn{rOneRowCoverageRefusal} & \hn{rTwoRowCoverageRefusal}\\
-\code{incomplete} (G8) & \hn{rOneRowIncomplete} & \hn{rTwoRowIncomplete}\\
-\code{outside\_input\_form} (G13, B2, reuse, shape, mapping) & \hn{rOneRowOutsideInputForm} & \hn{rTwoRowOutsideInputForm}\\
-\code{v2\_field\_refusal} (v2 field guards) & --- & \hn{rTwoRowV2FieldRefusal}\\
-\code{not\_type\_T} in the round-2 record & --- & \hn{rTwoRowNotTypeT}\\
-no round-2 artifact matched & --- & \hn{rTwoRowNoV2Artifact}\\
+\code{schema\_refusal} (G1) & the record has a field the frozen form lacks, or a malformed one &
+  \hn{rOneRowSchemaRefusal} & \hn{rTwoRowSchemaRefusal}\\
+\code{verbatim\_refusal} (G2, G3) & the copied text is not at the line it cites, or a factor 1 is assumed without
+  support & \hn{rOneRowVerbatimRefusal} & \hn{rTwoRowVerbatimRefusal}\\
+\code{maximal\_literal\_refusal} (G10, 4a, 4b) & the copied number is not the whole literal written there: an
+  operator, sign, call or glued token next to it changes it & \hn{rOneRowMaximalLiteralRefusal} &
+  \hn{rTwoRowMaximalLiteralRefusal}\\
+\code{coverage\_refusal} (G11) & a number in the cited lines that no entry accounts for & \hn{rOneRowCoverageRefusal}
+  & \hn{rTwoRowCoverageRefusal}\\
+\code{incomplete} (G8) & a required slot of the table left empty & \hn{rOneRowIncomplete} & \hn{rTwoRowIncomplete}\\
+\code{outside\_input\_form} (G13, B2, reuse, shape, mapping) & written in a way the loader does not read as a
+  literal: a name, arithmetic, one occurrence used twice, a literal form the parser refuses &
+  \hn{rOneRowOutsideInputForm} & \hn{rTwoRowOutsideInputForm}\\
+\code{v2\_field\_refusal} (v2 field guards) & a round-2 field (divisor, implicit unit, \ldots) malformed or not
+  supported by the text & --- & \hn{rTwoRowV2FieldRefusal}\\
+\code{not\_type\_T} in the round-2 record & the round-2 adjudicator did not mark it type T & --- & \hn{rTwoRowNotTypeT}\\
+no round-2 artifact matched & no round-2 artifact at the same file and lines & --- & \hn{rTwoRowNoV2Artifact}\\
 \midrule
-\code{typed} & \hn{rOneRowTyped} & \hn{rTwoRowTyped}\\
+\code{typed} & accepted as a faithful copy; goes to the checkers & \hn{rOneRowTyped} & \hn{rTwoRowTyped}\\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \caption{Loader rows over the \hn{rOneTypeT} round-1 type-T artifacts\gP. Round~1:
 \fp{round1/loader_S6.jsonl}. Round~2: \fp{round2_text/loader_v2.jsonl} through \fp{round2_text/matching.json}.
 A row is the first failing group in the fixed precedence order. The round-2 adjudicated records mark
@@ -265,39 +321,52 @@ literals (\code{1.}) to \hn{rOneAllTrailingDot}\gP. The last is a limit of our p
 says so. The adjudicator had marked \hn{rOneRefusedAmbiguous} of the \hn{rOneRefused} refused artifacts ambiguous.
 The other \hn{rOneRefusedNotAmbiguous} were refused although the adjudicator raised no doubt\gP.
 
-\begingroup\sloppy
-\textbf{Names in the preregistration and in the code.} The preregistration names guards in three places: the
-module docstring (pinned as the rule text, s12), the cause lists of the route-(b) amendment (s12, item (4)), and the
-round-2 PIN lines. Mostly the names agree. These differ:
-\begin{itemize}
-\item ``G1 position recorded twice'' and ``G1 R6 refused'' (route-(b) amendment, NOT LEXICAL list) are never emitted
-  as causes. The code records them as G1 problem strings, and the cause it emits is \code{G1 schema other}.
-\item ``G4 implicit unit alpha'' (loader docstring) has no cause of its own. Such cases are refused by G2, G3 or G8,
-  as the docstring itself says.
-\item ``outside input form'', ``maximal literal'' and ``coverage'' (amendment, LEXICAL list) are row names, not
-  cause tags. \code{not\_type\_T} is a row with no cause. ``(no v2 artifact)'' is a reporting label, which no loader
-  emits.
-\item The amendment names ``typed\_entry\_v2 reasons'' and ``G11 (\ldots{} <form>)'' as families. The code emits
-  concrete strings: \hn{guardGElevenForms} G11 forms and \hn{guardTypedEntryVTwo} \code{typed\_entry\_v2:}
-  reasons. The route-(b) runner (\fp{exec_r2/run_route_b.py}, \code{classify}) matches the
-  \code{typed\_entry\_v2:} and literal-form families by prefix. It does not list the G11 forms, \code{G11 no\_code},
-  \code{G13 bound value not a literal}, \code{exponent rewrite loses the box}, \code{step-code product with a box
-  factor}, or the bare mapping cause \code{other}, which the amendment's standing rulings call lexical (the last as
-  ``mapping `other' '', not lexical). Any of these would have stopped the run with an unknown cause rather than be
-  misclassified. None occurs in the outputs the run read.
-\item The amendment names \code{step\_term\_unclaimed} and \code{step\_operand\_mismatch}. Both are emitted by
-  \fp{loader_v2_r56.py} only, and neither occurs in any output.
-\item \fp{loader_v2.py} catches any \code{ValueError} while building items and labels it
-  \code{shu\_osher\_alpha\_sum}. A different failure inside that call would be mislabelled. No artifact carries this
-  cause in the round-2 output.
-\end{itemize}
-\endgroup
+\textbf{Names in the preregistration and in the code.} In a few places the guard names the preregistration uses
+differ from the cause strings the code emits. None of the differences changes a count or a verdict.
+Appendix~\ref{app:names} lists them, together with two code paths that would stop on, or mislabel, a cause that never
+occurred.
 
-\textbf{What a guard does not check.} Every guard checks faithful copying in a fixed form. None checks whether the
-solver is correct, or whether the table the code uses is the one its author meant. A typed table is a faithful copy
-of what is written, read rationally (s3.3). The round-1 report lists \hn{rOneIntQuotients} entries written as integer
-quotients (\code{1/2} in C++), which the code evaluates to 0. Their verdicts would concern the table the author
-wrote, not what the code computes. None of them was typed in round~1.
+\textbf{One artifact through the loader.} moose's Heun method gives its table as the return values of three methods
+that override a generic two-stage class (\fp{framework/include/timeintegrators/Heun.h} at the pinned commit):
+{\small
+\begin{verbatim}
+34    virtual Real a() const { return 1.; }
+35    virtual Real b1() const { return .5; }
+36    virtual Real b2() const { return .5; }
+\end{verbatim}}
+\noindent The round-1 adjudicated record copied $A_{21} = c_2 =$ \code{1.} from line~34 and $b = ($\code{.5},
+\code{.5}$)$ from lines 35--36, each with a \code{via\_name} pointing to where the generic class
+(\fp{ExplicitRK2.C}) uses the method. The loader refused it with \hn{exMooseNCauses} causes\gP. The first,
+\code{\hn{exMooseCause}}, has nothing to do with the table: the adjudicator had added \hn{exMooseInvented} fields
+that the frozen form lacks to the chunk's record and region (G1, \fp{loader.py}:366). The others: the pinned round-1
+parser does not read \code{1.} (trailing dot) or \code{.5} as literals; the one occurrence of \code{1.} feeds two
+positions, $A_{21}$ and $c_2$ (\code{occurrence reused}); and the \code{via\_name} lines point into another file, so
+the names are neither at the cited lines (G2) nor bound in this one (G13). In round~2 the new extraction added no
+extra field and no \code{via\_name}, and gave only the three entries. The v2 parser (R3) reads \code{1.} as 1 with a
+written-precision radius of \hn{exMooseVTwoRadiusOne} and \code{.5} as $1/2$ with radius \hn{exMooseVTwoRadiusHalf}.
+The v2 loader's row for it is \code{\hn{exMooseVTwoRow}}, and the checker certifies order \hn{exMooseVTwoCert}
+(Section~\ref{sec:results})\gP. This artifact needed both changes: the stricter brief removed the G1 refusal, and R3
+read the literals. Table~\ref{tab:three} sets it beside the other two ways an artifact became typed in round~2.
+
+\begin{table}[!tbp]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+repository & as written & round-1 refusal & round~2\\
+\midrule
+RootedTrees.jl & \code{1 // 6} & \code{arithmetic or other form}: the old parser does not read this form & R3 reads $1/6$;
+  typed\\
+moose & \code{1.}, \code{.5} & invented fields (G1), and the old parser refuses both literal forms & no extra
+  field, and R3 reads 1 and $1/2$; typed\\
+ClimaTimeSteppers.jl & same entry text in both rounds & the record carried a field the form lacks
+  (\fp{outside_round1_forms}, G1) & the new record does not; typed by the round-1 loader itself\\
+\bottomrule
+\end{tabularx}
+\caption{The three ways an artifact became typed in round~2, one example each (round-1 refusals from
+\fp{round1/loader_S6.jsonl}; round~2 from \fp{round2_text/newly_typed.json}\gE). The literal texts are the
+adjudicated records' entries.}
+\label{tab:three}
+\end{table}
 
 % =====================================================================================================
 \section{What model extraction got wrong}\label{sec:errors}
@@ -366,6 +435,12 @@ judgment, made by the same family as the extractors, and nobody checked them.
 % =====================================================================================================
 \section{Amendments after seeing data}\label{sec:amend}
 
+A preregistration is a document that fixes, before any data are collected, what will be measured, how, and what each
+outcome will be taken to mean. Freezing it means that from then on its text may not be rewritten; it may only grow by
+dated lines, each saying when and why it was added, and a PIN line fixes the sha256 of a file before that file is
+used, so any later change to the file shows. What matters for a reader is which lines were written after some data
+had been seen.
+
 The preregistration froze on 2026-12-03. After that it changed only by dated lines appended to s12. There are
 \hn{preDated} such lines. Appendix~\ref{app:dated} lists each with its date, its kind and what it changed, and
 classifies its timing by what the line itself says. \hn{preDatedAfter} lines state that they were written after
@@ -385,13 +460,18 @@ The amendments that matter most for the results:
 \item \textbf{DESIGN round~2} (2026-12-04): written after round~1, the EXPLORATORY execution spike and the pyGIMLi
   check, and not blind to them. It fixes the two routes, the table kinds, the stage-time check and the threshold of
   \hn{bThreshold}. Its TABLE KIND sub-paragraph was replaced in a later commit before the round-2 PIN (commit
-  \code{3f40204}, whose message says so). A dated line was edited there rather than appended to.
+  \code{3f40204}, whose message says so): the replacement made the verdict order exact-first and consistent with the
+  labels (\vw{VERIFIED} with its table kind for every kind; the box and bound labels only after the exact check
+  fails; only \vw{VERIFIED} and WITHIN-WRITTEN-PRECISION certified) and fixed its example, and a CANDIDATE DEFECTS
+  sub-paragraph was added after it. A dated line was thus edited rather than a new one appended, which breaks the
+  preregistration's own rule that after the freeze it changes only by appended dated lines.
 \item \textbf{PIN round-2 loaders}: the blind loader is PRIMARY. Rules R5/R6, designed after round-2 outputs were
   seen, are SECONDARY. A known defect of the blind loader was left unfixed so that the pin stays blind.
 \item \textbf{DEVIATION round-2 agreement}: written after the pinned agreement script refused one round-2 artifact,
   before any agreement number was computed.
 \item \textbf{AMENDMENT route (b)} (commit \code{c7f9e01}): written before any adapter output existed, using only
-  the cause names of the round-1 and round-2 loader outputs. It lets the control run by statement evaluation, adds the
+  the cause names of the round-1 and round-2 loader outputs. Appendix~\ref{app:dated} classes it AFTER because it
+  used those cause names from the round-1 and round-2 outputs; it preceded any route-(b) output. It lets the control run by statement evaluation, adds the
   pyGIMLi stage-time reading as a gating control, defines the lexical causes, and computes the ceiling of
   \hn{preCeiling}.
 \item \textbf{PIN route (b)} (commit \code{b06810d}) and its \textbf{CORRECTION} (commit \code{9401716}, written after
@@ -408,8 +488,11 @@ The amendments that matter most for the results:
 \hn{rOneRowTyped} are inactive code: one commented out, one a doctest. On these \hn{rOneItems} items our checker
 gave \hn{rOneVerdicts} order verdicts for $p = 1,\dots,5$, \hn{rOneVerified} \vw{VERIFIED} and \hn{rOneRefuted}
 \vw{REFUTED}. The second method agreed on all \hn{rOneVerdictsAgree}. No stop rule fired, and the zero-box
-sensitivity run moved \hn{rOneZeroBoxMoved} verdicts\gP. No output of the mutation measurement (s5 to s7) is
-recorded under \fp{benchmark/artifact_harvest/}, so we report no detection rate.
+sensitivity run moved \hn{rOneZeroBoxMoved} verdicts\gP. What these items show is that the loader, our checker and
+the second method fit together end to end on real copied tables, and that the two checkers agree there. They do not
+show that agreement on tables we had not seen, or on code that runs, since all of them were seen before the freeze and
+most are not active code. No output of the mutation measurement (s5 to s7) is recorded under
+\fp{benchmark/artifact_harvest/}, so we report no detection rate.
 
 \textbf{Round 2, route (a).} New briefs with first-class fields, a wider literal parser (\code{typed\_entry\_v2},
 which reads Fortran \code{1.d0}, trailing dots and digit separators) and a schema-v2 loader. All were frozen before
@@ -420,15 +503,31 @@ Appendix~\ref{app:repos}). The post-hoc rules gave
 \hn{rTwoTypedRFiftySix}, with a per-artifact difference of \hn{rTwoRulesDelta}\gP. The v2 parser refused nothing that
 reached it (\hn{rTwoTypingRefusals} refusal reasons)\gP. Every refusal happened in the loader before typing.
 
-\textbf{Where the gain came from}\gE. Of the \hn{rTwoTyped}, \hn{rTwoNewlyTyped} were not typed in round~1
-(\fp{round2_text/newly_typed.json}). \hn{rTwoNewlyNoRule} (ClimaTimeSteppers.jl) needed no new rule: the
-round-1 loader itself types the round-2 record of each. The new extraction simply did not add the field that G1 had
-refused, so the stricter brief alone did it. \hn{rTwoNewlyRThree} needed rule R3, the v2 literal parser. For
-\hn{rTwoNewlyRootedTrees} (RootedTrees.jl) it superseded \code{arithmetic or other form}. For \hn{rTwoNewlyMoose}
-(moose) it superseded our old parser's refusal of trailing-dot and other literal forms. The new v2 fields typed
-nothing: \hn{rTwoNewlyVTwoFieldsUsed} of the \hn{rTwoNewlyTyped} use any of them.
+\begin{figure}[!tbp]
+\centering
+\input{alluvial_figure.tex}
+\caption{Where each of the \hn{rOneTypeT} type-T artifacts went, from its round-1 loader row (left; the schema row
+split by cause) to its round-2 route-(a) row (right)\gE. Orange: the \hn{rTwoInventedRows} artifacts round~1 refused
+for an invented field and round~2 did not type. The \hn{rTwoTyped} typed in round~2 are the \hn{rOneRowTyped} typed
+before (grey) and \hn{rTwoNewlyTyped} newcomers, coloured by what they needed: the stricter brief alone
+(\hn{rTwoNewlyBriefOnly}), R3 alone (\hn{rTwoNewlyRThreeOnly}) or both (\hn{rTwoNewlyBoth}). Sources:
+\fp{round1/loader_S6.jsonl}, \fp{round2_text/loader_v2.jsonl} through \fp{matching.json}, and
+\fp{newly_typed.json}; generated by \fp{tools/harvest_numbers.py}.}
+\label{fig:alluvial}
+\end{figure}
 
-\begin{table}[t]
+\textbf{Where the gain came from}\gE. Of the \hn{rTwoTyped}, \hn{rTwoNewlyTyped} were not typed in round~1
+(\fp{round2_text/newly_typed.json}; Figure~\ref{fig:alluvial}, Table~\ref{tab:three}). They split
+\hn{rTwoNewlyBriefOnly}/\hn{rTwoNewlyRThreeOnly}/\hn{rTwoNewlyBoth}. \hn{rTwoNewlyBriefOnly}
+(ClimaTimeSteppers.jl) needed the stricter brief alone: the round-1 loader itself types the round-2 record of each,
+because the new extraction did not add the field that G1 had refused. \hn{rTwoNewlyRThreeOnly} (RootedTrees.jl)
+needed rule R3 alone, the v2 literal parser, which superseded \code{arithmetic or other form}. The
+\hn{rTwoNewlyBoth} moose artifacts needed both. They were among the \hn{rTwoInventedRows} invented-field refusals of
+Section~\ref{sec:errors}(b), so the new extraction had to drop the field, and R3 had to supersede our old parser's
+refusal of trailing-dot and other literal forms. The new v2 fields typed nothing: \hn{rTwoNewlyVTwoFieldsUsed} of the
+\hn{rTwoNewlyTyped} use any of them.
+
+\begin{table}[!tbp]
 \centering\small
 \begin{tabular}{@{}l l rrrrr@{}}
 \toprule
@@ -439,21 +538,30 @@ INTENDED & \vw{REFUTED} & \hn{rTwoVAIntRef} & \hn{rTwoVBIntRef} & \hn{rTwoVCIntR
 WRITTEN-DECIMAL & \vw{VERIFIED} & \hn{rTwoVADecVer} & \hn{rTwoVBDecVer} & \hn{rTwoVCDecVer} & \hn{rTwoVDDecVer} & \hn{rTwoVEDecVer}\\
 WRITTEN-DECIMAL & \vw{NOT-WITHIN-WRITTEN-PRECISION} & \hn{rTwoVADecNotWithin} & \hn{rTwoVBDecNotWithin} & \hn{rTwoVCDecNotWithin} & \hn{rTwoVDDecNotWithin} & \hn{rTwoVEDecNotWithin}\\
 WRITTEN-DECIMAL & \vw{UNSUPPORTED} & \hn{rTwoVADecUnsup} & \hn{rTwoVBDecUnsup} & \hn{rTwoVCDecUnsup} & \hn{rTwoVDDecUnsup} & \hn{rTwoVEDecUnsup}\\
+\midrule
+\multicolumn{2}{@{}l}{one item: \hn{rTwoStripName} (\hn{rTwoStripRepo})} & \strip{rTwoStripA} & \strip{rTwoStripB}
+  & \strip{rTwoStripC} & \strip{rTwoStripD} & \strip{rTwoStripE}\\
 \bottomrule
 \end{tabular}
 \caption{Round~2, route (a): autonomous order verdicts on the \hn{rTwoItems} typed items, by table kind and order
-$p$\gP (\fp{round2_text/verdicts.jsonl}). An UNSUPPORTED verdict carries no table kind of its own, so the item's
-kind is used.}
+$p$\gP (\fp{round2_text/verdicts.jsonl}). No claimed order was supplied, so a \vw{REFUTED} or
+\vw{NOT-WITHIN-WRITTEN-PRECISION} above an item's certified order is not a defect: it marks where the method's order
+stops. The last row is one item read across (V = \vw{VERIFIED}, R = \vw{REFUTED}): a second-order method,
+\vw{VERIFIED} at $p = 1, 2$ and \vw{REFUTED} above, so its certified order is \hn{rTwoStripCert}, as designed. An UNSUPPORTED verdict carries no table kind of its
+own, so the item's kind is used.}
 \label{tab:v2}
 \end{table}
 
-\textbf{Verdicts}\gP. Table~\ref{tab:v2} gives them. A \vw{REFUTED} or \vw{NOT-WITHIN-WRITTEN-PRECISION} above an
-item's certified order is not a defect: no claimed order was supplied, so these simply mark where each method's order
-stops. The runner reported \hn{rTwoCandidates} CANDIDATE defects. The \vw{UNSUPPORTED} rows are the three moose
-items at $p \ge 3$. All of them carry one checker text (\hn{rTwoUnsupportedTexts} distinct), ``entry None: expected
-text, an int or a Fraction''. That is the box check not taking these items' input, a limit of our code that we have
-not examined further. No typed item had stage times observed from the text: c was ``not observed'' for
-\hn{rTwoCNotObserved} of \hn{rTwoItems}, so no non-autonomous verdict was certified on the text route.
+\textbf{Verdicts}\gP. Table~\ref{tab:v2} gives them. The runner reported \hn{rTwoCandidates} CANDIDATE defects. The
+\vw{UNSUPPORTED} rows are the \hn{rTwoVCDecUnsup} moose items at $p \ge 3$. All of them carry one checker text
+(\hn{rTwoUnsupportedTexts} distinct), ``entry None: expected text, an int or a Fraction''. These are moose's Butcher
+tables, and some of their entries are written with no digit after the point (\code{1.}, \code{0.}) or as a quotient of
+such literals (\code{2. / 3.}). Such an entry has no plain decimal $d.ddd$ with the same value and written-precision
+radius, so the loader gives it no text (\fp{loader_v2.py}, module docstring, ITEMS), and the written-precision check
+cannot run on it. That is by design, and the check then reports \vw{UNSUPPORTED} through a generic message. The text
+route certifies these \hn{rTwoVCDecUnsup} to order~\hn{exMooseVTwoCert} and decides nothing at $p \ge 3$. That is not evidence against order~3. No
+typed item had stage times observed from the text: c was ``not observed'' for \hn{rTwoCNotObserved} of
+\hn{rTwoItems}, so no non-autonomous verdict was certified on the text route.
 
 % =====================================================================================================
 \section{Running the code (route b)}\label{sec:routeb}
@@ -467,7 +575,18 @@ statements are reported and clear nothing. Of the \hn{rOneTypeT}, the manifest c
 ACCEPTING, \hn{bStatusNONACCEPTING} NON-ACCEPTING, \hn{bStatusNotCode} not code,
 \hn{bStatusNotExecutableWithExactTypes} not executable with exact types, and \hn{bStatusNotExecutableOnThisVM} not
 executable on this VM\gP. The last class is the \hn{bCompiled} artifacts in C, C++ or Fortran files, plus
-\hn{bNotExecPy} Python artifacts whose arithmetic runs in a compiled extension. The machine had no C++ or Fortran compiler.
+\hn{bNotExecPy} Python artifacts whose arithmetic runs in a compiled extension. At the time of the run the machine had
+no C++ or Fortran compiler (installed later, on 2026-12-04; no compiled artifact has been run since).
+Figure~\ref{fig:status} sets these classes beside what was typed.
+
+\begin{figure}[!tbp]
+\centering
+\input{status_figure.tex}
+\caption{The \hn{rOneTypeT} type-T artifacts by route-(b) status (top) and by the route that typed them (bottom),
+on one axis\gP. The union of the two routes, \hn{bTotalEither}, equals the ceiling computed before the run and falls
+short of the preregistered threshold of \hn{bThreshold} (dashed). Source: \fp{exec_r2/run/summary.json}.}
+\label{fig:status}
+\end{figure}
 
 \textbf{Reproduction control.} Before anything counts, the round-1 typed artifacts whose lines are executable code
 (RootedTrees.jl T0015.1, a doctest, and T0019.1, a test) must be reproduced position by position. T0015.1 reproduced
@@ -497,10 +616,21 @@ right-hand-side call):
 \begin{itemize}
 \item \emph{Order-3 step} (T0002.2, Shu--Osher SSPRK(3,3) updates). All entries are exact. Autonomous order:
   \vw{VERIFIED} up to $p = \hn{bRkThreeAutMax}$. The observed c is \hn{bRkThreeC}, against row sums
-  \hn{bRkThreeRowSums}: \hn{bRkThreeInconsistent} rows are INCONSISTENT. Non-autonomous: \vw{NOT-CERTIFIED} at
-  every $p$ (\hn{bRkThreeNotCertified} of \hn{bRkThreeNotCertified} orders). The exact extended conditions hold only
+  \hn{bRkThreeRowSums}: \hn{bRkThreeInconsistent} rows are INCONSISTENT (Figure~\ref{fig:probe}). Non-autonomous:
+  \vw{NOT-CERTIFIED}\footnote{The code prints \vw{NOT-CERTIFIED}; the preregistration writes ``NOT CERTIFIED''. They
+  are the same verdict.} at every $p$ (\hn{bRkThreeNotCertified} of \hn{bRkThreeNotCertified} orders). The exact extended conditions hold only
   up to order \hn{bRkThreeNonAutExact}. The rule makes this a CANDIDATE, in \hn{bCandidateRows} rows ($p = 1,2,3$).
   It is a reproduction of the earlier study's reading, as above.
+
+\begin{figure}[!tbp]
+\centering
+\input{probe_figure.tex}
+\caption{The tagging probe on pyGIMLi's order-3 step (T0002.2)\gP. The step is run with its right-hand side
+replaced by a probe that logs the time argument of each call. Dots: the time each call received. Dashed circles: the
+row sum of the executed table's $A$, where a consistent step would evaluate. A preset reproduction of the earlier
+study, not a discovery. Source: \fp{exec_r2/run/verdicts.jsonl}.}
+\label{fig:probe}
+\end{figure}
 \item \emph{Order-4 step} (T0002.3). The weights are computed in floating point (\code{1./6.} times the stage sum),
   so the verdict is \vw{COMPUTED-WITHIN-BOUND} up to $p = \hn{bRkFourWithinMax}$: every condition's enclosure over the
   stated rounding radius (ulp/2 per coefficient, an assumption the adapters do not check) contains~0. That is a
@@ -510,12 +640,16 @@ right-hand-side call):
 \end{itemize}
 
 \textbf{Text values against executed values}\gE. Route (b) typed nothing that route (a) also typed, so the
-preregistered route agreement has no artifacts. Instead, a script written after the run compares (a)'s rational values
-with what execution reads, for the \hn{bABArtifacts} artifacts (a) typed that have adapter output.
-\hn{bABAgree} of \hn{bABPositions} positions agree under the pinned equality rule (a double equals the nearest double
-of the rational). Only \hn{bABAccepting} of the \hn{bABArtifacts} have accepting adapters. The two routes agree on
-values but type different things: (a) types the rational the text intends, while execution types the double the code
-stores, and it also supplies c, which (a) observed for none of these. Earlier, the EXPLORATORY spike had compared
+preregistered route agreement has no artifacts. Instead, an EXPLORATORY script written after the run
+(\fp{exec_r2/run/agreement_ab.py}) compares (a)'s rational values with what execution reads, for the
+\hn{bABArtifacts} artifacts (a) typed that have adapter output. \hn{bABAgree} of \hn{bABPositions} positions agree
+under the pinned equality rule (a double equals the nearest double of the rational). Only \hn{bABAccepting} of the
+\hn{bABArtifacts} have accepting adapters. The two routes agree on values but type different things: (a) types the
+rational the text intends, while execution types the double the code stores, and it also supplies c, which (a)
+observed for none of these. For example, at \code{\hn{bExSixPos}} of T0019.1, (a) reads the written \code{1 / 6} as
+the rational \hn{bExSixA}, while execution stores the double \hn{bExSixBDouble}, exactly the rational
+\hn{bExSixB}. That double is the nearest one to \hn{bExSixA}, so the two
+\hn{bExSixAgree} under the pinned rule. Earlier, the EXPLORATORY spike had compared
 \hn{spikePositions} positions over \hn{spikeArtifacts} artifacts, with \hn{spikeMismatch} mismatches; the
 \hn{spikeExecOnlyC} coefficients that appeared only on execution were all stage times\gE.
 
@@ -559,16 +693,39 @@ quoted by subsection\gD.
   as its result.
 \end{description}
 
+\textbf{What layer~1 is meant to read, on paper}\gD. This is an illustration worked by hand, not a run: no round-3
+code exists yet. Take Heun's method written as a step. With $f$ replaced by a probe that returns symbols, the trace
+would be
+\[
+k_1 = f(t,\ y), \qquad k_2 = f(t + h,\ y + h\,k_1), \qquad y_{\text{next}} = y + \tfrac{h}{2}\,k_1 + \tfrac{h}{2}\,k_2 .
+\]
+Every argument and the output are affine in $y$ and the earlier $k_j$, so the map is RK-FORM, and the forms give
+$A = \bigl(\begin{smallmatrix}0 & 0\\ 1 & 0\end{smallmatrix}\bigr)$, $b = (\tfrac12, \tfrac12)$ and, from the time
+arguments, $c = (0, 1)$. A step that solved an implicit equation for its stage would instead raise inside the solve
+and be recorded as REJECTED with the class ``implicit solve'' and the file:line of the raise. We give no such line
+here, since none has been recorded.
+
 % =====================================================================================================
 \section{Limits}\label{sec:limits}
 
 \begin{itemize}
-\item \textbf{One model family} for every session: collectors, extractors, adjudicators and re-extractors. Their
-  agreement is not the agreement of independent readers, and the disagreement buckets of Section~\ref{sec:errors}(d)
-  are that family's judgment of itself.
+\item \textbf{One model family} for every session: collectors, extractors, adjudicators and re-extractors, and
+  also the clean-room session that wrote the second method. That method is independent of ours in code (no shared
+  code), not in authorship model. Their agreement is not the agreement of independent readers, and the disagreement
+  buckets of Section~\ref{sec:errors}(d) are that family's judgment of itself.
+\item \textbf{``Never says VERIFIED wrongly'' was not measured.} Rounds 1 and 2 produced no output of the mutation
+  measurement, so the second half of the opening question has no number here. Round~3's soundness set (13.5) is the
+  first test of it, and its results are not in this paper.
 \item \textbf{Compiled languages were not executed.} \hn{bCompiled} of the \hn{rOneTypeT} are in C, C++ or Fortran
-  files. The machine the rounds ran on had no C++ or Fortran compiler and no root to install one. That is a limit of
-  the toolchain there, not of the method, but it bounds route (b) and the ceiling.
+  files. At the time of the run the machine had no C++ or Fortran compiler. We did not test the method on compiled
+  code. This bounds route (b) and the ceiling.
+\item \textbf{``Typed'' is not ``fully checked''.} Of the \hn{rTwoTyped} typed by route (a), the \hn{rTwoVCDecUnsup}
+  moose items are \vw{UNSUPPORTED} at $p \ge 3$: entries such as \code{1.} have no plain-decimal text, so the
+  written-precision check cannot run on them by design (Section~\ref{sec:results}). The text route decides nothing about
+  them above order~\hn{exMooseVTwoCert}.
+\item \textbf{One dated line was edited, not appended.} The TABLE KIND sub-paragraph of the DESIGN round~2 line was
+  replaced before the round-2 PIN (commit \code{3f40204}), against the preregistration's append-only rule
+  (Section~\ref{sec:amend}).
 \item \textbf{Guards check faithful copying, never correctness.} A typed table is what the text says, read rationally.
   A refusal means the copy could not be confirmed; whether the refused reading was wrong is UNMEASURED. Nothing here
   says a solver is right or wrong.
@@ -623,17 +780,56 @@ Fortran file; typed by round~1, route (a), route (b), and either route (\fp{exec
 \section{The loader's refusal causes, enumerated from the code}\label{app:guards}
 {\small One row per cause tag and per loader that decides it. ``decided at'' is the line where the failure is
 recorded (\fp{benchmark/artifact_harvest/} for the loaders, \fp{physverify/} for \fp{typed_entry_v2.py}).
-Where a guard records failures at several lines, the most specific is cited, or else the first. Designed:
-\code{A-r1} after round-1 extraction records were seen; \code{A-rev} added after a hole was found in review;
-\code{B-r2} pinned before any round-2 record; \code{A-r2} after round-2 outputs (SECONDARY). r1 and r2 count the
-type-T artifacts whose \code{all\_causes} hold the tag, in round~1 and in route (a) blind. Stage-time statuses
-(\code{c\_not\_given} and others), which never refuse an artifact, are left out. A row whose tag appeared earlier in
-the table leaves the counts blank.
+Where a guard records failures at several lines, the most specific is cited, or else the first. Designed
+(\code{A} = after seeing the data it applies to, \code{B} = before): \code{A-r1} after round-1 extraction records
+were seen; \code{A-rev} added after a hole was found in review; \code{B-r2} pinned before any round-2 record;
+\code{A-r2} after round-2 outputs (SECONDARY). r1 and r2 count the type-T artifacts whose \code{all\_causes} hold the
+tag, in round~1 and in route (a) blind. A refused artifact can carry several causes, so a column sums to more than
+\hn{rOneTypeT}. Rows with 0 in both columns are guards that never fired on this population; they are listed because
+the table claims to be complete. Stage-time statuses (\code{c\_not\_given} and others), which never refuse an
+artifact, are left out. A row whose tag appeared earlier in the table leaves the counts blank.
 \input{guard_table.tex}}
+
+\section{Guard names in the preregistration and in the code}\label{app:names}
+{\small\begingroup\sloppy
+The preregistration names guards in three places: the module docstring (pinned as the rule text, s12), the cause
+lists of the route-(b) amendment (s12, item (4)), and the round-2 PIN lines. Mostly the names agree. These differ;
+none changes a count or a verdict.
+\begin{itemize}
+\item ``G1 position recorded twice'' and ``G1 R6 refused'' (route-(b) amendment, NOT LEXICAL list) are never emitted
+  as causes. The code records them as G1 problem strings, and the cause it emits is \code{G1 schema other}.
+\item ``G4 implicit unit alpha'' (loader docstring) has no cause of its own. Such cases are refused by G2, G3 or G8,
+  as the docstring itself says.
+\item ``outside input form'', ``maximal literal'' and ``coverage'' (amendment, LEXICAL list) are row names, not
+  cause tags. \code{not\_type\_T} is a row with no cause. ``(no v2 artifact)'' is a reporting label, which no loader
+  emits.
+\item The amendment names ``typed\_entry\_v2 reasons'' and ``G11 (\ldots{} <form>)'' as families. The code emits
+  concrete strings: \hn{guardGElevenForms} G11 forms and \hn{guardTypedEntryVTwo} \code{typed\_entry\_v2:}
+  reasons. The route-(b) runner (\fp{exec_r2/run_route_b.py}, \code{classify}) matches the
+  \code{typed\_entry\_v2:} and literal-form families by prefix. It does not list the G11 forms, \code{G11 no\_code},
+  \code{G13 bound value not a literal}, \code{exponent rewrite loses the box}, \code{step-code product with a box
+  factor}, or the bare mapping cause \code{other}, which the amendment's standing rulings call lexical (the last as
+  ``mapping `other' '', not lexical). Any of these would have stopped the run with an unknown cause rather than be
+  misclassified. None occurs in the outputs the run read. The runner was not changed, because the file is pinned;
+  round~3 does not reuse this code path.
+\item The amendment names \code{step\_term\_unclaimed} and \code{step\_operand\_mismatch}. Both are emitted by
+  \fp{loader_v2_r56.py} only, and neither occurs in any output.
+\item \fp{loader_v2.py} catches any \code{ValueError} while building items and labels it
+  \code{shu\_osher\_alpha\_sum}. A different failure inside that call would be mislabelled. No artifact carries this
+  cause in the round-2 output. The loader was not changed, because the file is pinned; round~3 does not reuse this
+  code path.
+\end{itemize}
+\endgroup}
 
 \section{Dated lines of the preregistration (s12)}\label{app:dated}
 {\small Timing: AFTER = the line says it was written after seeing harvest data or outputs, or rests on them;
-BEFORE = it says only that it precedes a step; NONE = it says neither. ``What it changed'' is our summary; the line's
+BEFORE = it says only that it precedes a step; NONE = it says neither. Kind is the line's own first word:
+Reporting only = changes only what the report prints; PIN = fixes a file by sha256 before it is used; FREEZE = closes
+a rule set before a step; AMEND and AMENDMENT are the same kind, spelled both ways in the record, and change an
+earlier pinned rule or tool; DESIGN = a new design; DEVIATION = a stated departure from a pinned procedure;
+CORRECTION = corrects a statement of an earlier line; rule/note = any other rule or note. The rule across the table
+marks the ``Scope cases'' line: it and every line below it were written when collector outputs existed, whatever
+their own timing words say. ``What it changed'' is our summary; the line's
 text in \fp{benchmark/ARTIFACT_PREREG.md} is the authority. Commits that hold the lines named in the text:
 \code{ad29721} (PIN round-1 loader), \code{c7f9e01} (AMENDMENT route (b)), \code{b06810d} (PIN route (b)),
 \code{9401716} (CORRECTION), \code{1bb04dc} (s13).
