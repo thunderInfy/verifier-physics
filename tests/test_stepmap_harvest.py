@@ -144,3 +144,91 @@ def test_manifest_committed():
         with open(os.path.join(SM, name), "rb") as fh:
             key = os.path.basename(name).replace(".", "_") + "_sha256"
             assert hashlib.sha256(fh.read()).hexdigest() == man[key]
+
+
+# ---- the claim rules and report pieces fixed in the run commit (before the first harvested map is called)
+
+J0 = "ClimaTimeSteppers step_u! RosenbrockCache SSPKnoth"
+PERK2 = "Trixi step! PairedExplicitRK2Integrator PairedExplicitRK2"
+
+
+def _acc(config, order):
+    prof = {str(q): {"autonomous": "VERIFIED" if q <= order else "FAILS",
+                     "nonautonomous": "VERIFIED" if q <= order else "FAILS"} for q in range(1, 5)}
+    return {"config": config, "verdict": "ACCEPTED", "table_kind": "COMPUTED", "rk_round2": {"orders": prof},
+            "A": [["0"]], "b": ["1"], "c": ["0"], "layer2": {"status": "not run"}}
+
+
+def test_j0_rule_never_candidate(H):
+    # the source states no W-method order for SSPKnoth (read before the run)
+    assert H.J0_REDUCTION[J0]["w_method_order"] is None
+    low = {"configs": [_acc(J0, 1)]}
+    assert H.candidates_of(low) == []
+    notes = H.j0_notes_of(low)
+    assert len(notes) == 1 and notes[0][1].startswith(H.J0_SHORTFALL)
+    assert H.j0_notes_of({"configs": [_acc(J0, 2)]}) == []
+    abi = {"configs": [{"config": J0, "verdict": "AFFINE-BUT-INCONSISTENT", "flag": None, "problems": ["y"]}]}
+    assert H.candidates_of(abi) == [] and len(H.j0_notes_of(abi)) == 1
+
+
+def test_perk2_claim_is_two_stage_only(H):
+    p, why = H.CLAIMS[PERK2]
+    assert p == 2 and "2-stage instance only" in why
+    assert "2-stage instance" in H.CAVEATS[PERK2] and "J = 0" in H.CAVEATS[J0]
+    assert H.candidates_of({"configs": [_acc(PERK2, 1)]})      # an order shortfall is a CANDIDATE there
+    assert H.candidates_of({"configs": [_acc(PERK2, 2)]}) == []
+
+
+def test_population_finding_recount(H):
+    direct, deleg = H.harvest_ids()
+    pf = H.population_finding({"DIRECT": direct, "DELEGATE": deleg})
+    t = pf["total"]
+    assert (t["maps"], t["adapter"], t["not a step map"], t["f is not a right-hand side of y"]) == (392, 7, 346, 6)
+    assert t["needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)"] == 33
+    assert pf["DIRECT"]["adapter"] == 6 and pf["DELEGATE"]["adapter"] == 1
+
+
+def test_report_on_synthetic_state(H, tmp_path):
+    """The report code end to end on made-up results (no map is called): every map with an adapter gets fake
+    configuration results; the J = 0 note and the adapter-mediated rejection reach the hand-check list."""
+    man = json.load(open(os.path.join(SM, "adapters", "harvest", "manifest.json")))
+    direct, deleg = H.harvest_ids()
+    strat = {i: "DIRECT" for i in direct} | {i: "DELEGATE" for i in deleg}
+    maps = {}
+    for mid in sorted(strat):
+        m = man["maps"][mid]
+        r = {"id": mid, "stratum": strat[mid], "repo": m["repo"], "language": m["language"],
+             "adapter_kind": m["adapter_kind"]}
+        if not m["adapter"]:
+            r.update({"verdict": "UNKNOWN", "cause": f"no adapter: {m['reason']}", "detail": m["cite"]})
+        else:
+            cfgs = []
+            for c in m["configs"]:
+                if c["config"] == J0:
+                    cfgs.append(_acc(J0, 1))
+                elif c["config"].startswith("Trixi step! SimpleIntegratorSSP"):
+                    cfgs.append({"config": c["config"], "verdict": "REJECTED", "class": "other",
+                                 "site": "src/x.jl:1", "layer2": {"status": "not run"}})
+                else:
+                    cfgs.append(_acc(c["config"], 4))
+                cfgs[-1]["adapter"] = c["adapter"]
+            r.update({"configs": cfgs, "choices": m.get("choices", []), "adapter_rule": m["rule"],
+                      "adapter_mediated": bool(m.get("adapter_mediated"))})
+            r.update(H._aggregate(cfgs))
+        maps[mid] = r
+    run = tmp_path / "run"
+    out = tmp_path / "out"
+    run.mkdir()
+    (run / "state.json").write_text(json.dumps({"starts": [{"at": "x"}], "maps": maps}))
+    rep = H.harvest_report(str(run), str(out))
+    H.write_sample_and_checklist(str(run), str(out))
+    H.write_report_md(str(out))
+    md = (out / "harvest_report.md").read_text()
+    assert md.index("Population finding") < md.index("## DIRECT")
+    assert "Of 392 harvested maps, 7 got an adapter; 346 are not step maps, 33 need" in md
+    assert "CAVEAT: the adapter covers only the 2-stage instance" in md
+    assert "J=0 reduction: below claimed Rosenbrock order (expected unless W-method)" in md
+    assert all(c["config"] != J0 for s in rep["strata"].values() for c in s["candidates"])
+    hc = (out / "HANDCHECK.md").read_text()
+    assert "NOTE " + J0 in hc and "adapter-mediated" in hc
+    assert rep["restarts"] == 0

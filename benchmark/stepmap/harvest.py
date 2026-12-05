@@ -592,8 +592,48 @@ def _aggregate(cfgs):
     return out
 
 
+RUN_RECORD = os.path.join(HERE, "out", "harvest_run", "RUN_RECORD.json")
+
+
+def run_record_files():
+    """{path: sha256} of everything the scored run's result depends on that we wrote: the manifest, every adapter,
+    template and instance file it names, reasons.json, the env status, this driver and the rule text."""
+    man = json.load(open(MANIFEST))
+    paths = {os.path.relpath(MANIFEST, ROOT), os.path.relpath(ENV_STATUS, ROOT), os.path.relpath(ME, ROOT),
+             "benchmark/stepmap/harvest_adapters.py", "benchmark/stepmap/adapters/harvest/reasons.json",
+             "benchmark/stepmap/run_layer2.py", "benchmark/stepmap/julia/run_probe.jl", "benchmark/stepmap/sb.sh"}
+    for m in man["maps"].values():
+        for cfg in m.get("configs", []):
+            paths.add(cfg["adapter"])
+            if "template" in cfg:
+                paths.add(cfg["template"])
+    return {p: sha256(os.path.join(ROOT, p)) for p in sorted(paths)}
+
+
+def write_run_record(out_json):
+    doc = {"what": "round 3 scored harvest run: the hashes recorded before the first harvested map is called "
+                   "(AMENDMENT D (ii)); harvest.py run refuses to start or restart if any file differs",
+           "manifest_sha256": sha256(MANIFEST), "files": run_record_files(),
+           "timeouts_s": {"probe": T_PROBE, "layer2": T_LAYER2}}
+    os.makedirs(os.path.dirname(out_json), exist_ok=True)
+    with open(out_json, "w") as fh:
+        json.dump(doc, fh, indent=1)
+        fh.write("\n")
+    return doc
+
+
+def check_run_record():
+    rec = json.load(open(RUN_RECORD))
+    got = run_record_files()
+    bad = sorted(p for p in set(rec["files"]) | set(got) if rec["files"].get(p) != got.get(p))
+    return bad or ([] if rec["manifest_sha256"] == sha256(MANIFEST) else ["manifest"])
+
+
 def harvest_run(run):
     os.makedirs(run, exist_ok=True)
+    bad = check_run_record()
+    if bad:
+        raise SystemExit(f"files differ from the committed run record {RUN_RECORD}: {bad}")
     statef = os.path.join(run, "state.json")
     state = json.load(open(statef)) if os.path.exists(statef) else {"starts": [], "maps": {}}
     me, man = sha256(ME), sha256(MANIFEST)
@@ -675,7 +715,10 @@ CLAIMS = {
     "Trixi step! SimpleIntegratorSSP SimpleSSPRK33": (3, "methods_SSP.jl:15 docstring 'The third-order SSP "
                                                          "Runge-Kutta method of Shu and Osher'"),
     "Trixi step! PairedExplicitRK2Integrator PairedExplicitRK2": (2, "methods_PERK2.jl:107 docstring 'the "
-                                                                     "second-order paired explicit Runge-Kutta'"),
+                                                                     "second-order paired explicit Runge-Kutta'; "
+                                                                     "checked for the 2-stage instance only (explicit "
+                                                                     "midpoint), nothing said about other stage "
+                                                                     "counts"),
     "ClimaTimeSteppers step_u! RosenbrockCache SSPKnoth": (2, "rosenbrock.jl:269 docstring 'A 3-stage, 2nd-order "
                                                               "Rosenbrock method' (claimed for the Rosenbrock "
                                                               "method; the adapter runs it with J = 0)"),
@@ -705,6 +748,37 @@ CONSTANTS = {
     "ClimaTimeSteppers step_u! RosenbrockCache SSPKnoth": "CliMA/ClimaTimeSteppers.jl src/solvers/rosenbrock.jl:"
                                                           "279-293 (SSPKnoth tableau), 38-57 (RosenbrockTableau "
                                                           "derived coefficients) and 154-264 (step_u!)",
+}
+# Claim rules fixed in the run commit, before the first harvested map is called (the team's brief for the run).
+# (1) J = 0 REDUCTION. The ClimaTimeSteppers Rosenbrock (SSPKnoth) configuration runs with T_imp! = nothing, so the
+# source takes W = nothing and the tableau acts with J = 0. The order one can expect there is the tableau's W-method
+# order (order for arbitrary W), not its Rosenbrock order (exact J). The claim checked is the W-method order the
+# repository's source states for SSPKnoth, with the cited line, if it states one. Read before the run: it states
+# none (src/solvers/rosenbrock.jl:269 '3-stage, 2nd-order Rosenbrock method' and docs/src/algorithm_formulations/
+# rosenbrock.md:145 'second-order accurate Rosenbrock' are Rosenbrock orders; no file of the source tree contains
+# 'W-method' or 'arbitrary W'). So that configuration is at best VERIFIED / COMPUTED-WITHIN-BOUND and is NEVER a
+# CANDIDATE defect (we read 'never' as covering every candidate kind, AFFINE-BUT-INCONSISTENT included); an order
+# shortfall against the Rosenbrock claim is reported as J0_SHORTFALL, any other non-ACCEPTED result as a J = 0 note.
+# Both put the map on the adapter-mediated hand-check list. Not used as a claim, reported only: the repository's
+# test/utils/convergence_utils.jl:49 expects SSPKnoth to converge with order 3 'when using only an explicit
+# tendency' (the docstring at 11-17); that is a test expectation about this J = 0 reduction, not a stated W-method
+# order, and the rule above does not check it.
+# (2) Trixi PERK2: the claim (order 2) is about the 2-stage instance the adapter builds (explicit midpoint) only;
+# nothing is said about other stage counts.
+J0_REDUCTION = {
+    "ClimaTimeSteppers step_u! RosenbrockCache SSPKnoth": {
+        "rosenbrock_order": 2, "rosenbrock_cite": "src/solvers/rosenbrock.jl:269",
+        "w_method_order": None, "w_method_cite": None,
+        "explicit_tendency_test_order": (3, "test/utils/convergence_utils.jl:49 (not a claim; reported only)")},
+}
+J0_SHORTFALL = "J=0 reduction: below claimed Rosenbrock order (expected unless W-method)"
+CAVEATS = {
+    "Trixi step! PairedExplicitRK2Integrator PairedExplicitRK2":
+        "the adapter covers only the 2-stage instance (explicit midpoint), built without a coefficient file "
+        "(PairedExplicitRK2(2, \"\")); the verdict and the claim say nothing about other stage counts",
+    "ClimaTimeSteppers step_u! RosenbrockCache SSPKnoth":
+        "the adapter runs with T_imp! = nothing, so W = nothing and the tableau acts with J = 0: a verdict here is "
+        "about that explicit reduction, not the Rosenbrock method or the W-method",
 }
 NONAUTONOMOUS_PROBLEMS = ("forced", "riccati")
 SAMPLE_SEED = "20261205:rej3"
@@ -766,6 +840,15 @@ def candidates_of(r):
     """13.6 CANDIDATEs of one map: [(config, reason)]. INCREMENT-ONLY is never a candidate (rule C)."""
     out = []
     for c in r.get("configs", []):
+        j0 = J0_REDUCTION.get(c["config"])
+        if j0 is not None:
+            # the J = 0 rule: only a stated W-method order is checked; without one, never a CANDIDATE
+            if j0["w_method_order"] is not None and c["verdict"] == ACCEPTED:
+                got = certified_order(c, "autonomous")
+                if got < j0["w_method_order"]:
+                    out.append((c["config"], f"below the stated W-method order: certified order {got} < "
+                                             f"{j0['w_method_order']} ({j0['w_method_cite']})"))
+            continue
         if c["verdict"] == ABI and c.get("flag") != INCREMENT_ONLY:
             out.append((c["config"], "AFFINE-BUT-INCONSISTENT under STATE: " + "; ".join(c.get("problems", []))))
         if c["verdict"] == ACCEPTED:
@@ -781,6 +864,46 @@ def candidates_of(r):
                 if got < claim[0]:
                     out.append((c["config"], f"below the translated claim: certified order {got} < claimed "
                                              f"{claim[0]} ({claim[1]})"))
+    return out
+
+
+def j0_notes_of(r):
+    """Notes (never CANDIDATEs) of the J = 0 rule for one map: [(config, note)]."""
+    out = []
+    for c in r.get("configs", []):
+        j0 = J0_REDUCTION.get(c["config"])
+        if j0 is None:
+            continue
+        if c["verdict"] == ACCEPTED:
+            got = certified_order(c, "autonomous")
+            if got < j0["rosenbrock_order"]:
+                out.append((c["config"], f"{J0_SHORTFALL}: certified order {got} < Rosenbrock order "
+                                         f"{j0['rosenbrock_order']} ({j0['rosenbrock_cite']})"))
+        else:
+            out.append((c["config"], f"J=0 reduction: {c['verdict']}"
+                                     + (f" ({c['flag']})" if c.get("flag") else "")
+                                     + (f", cause {c['cause']}" if c.get("cause") else "")
+                                     + (f", class {c['class']} at {c.get('site')}" if c.get("class") else "")
+                                     + "; never a CANDIDATE under the J = 0 rule"))
+    return out
+
+
+def population_finding(maps_ids_by_stratum):
+    """The population finding (AMENDMENT D (vi), opening of the report), recounted from reasons.json (the per-map
+    reading done before the run): per stratum and in total, how many maps got an adapter and how many have each
+    'no adapter' reason."""
+    rs = json.load(open(os.path.join(HERE, "adapters", "harvest", "reasons.json")))["maps"]
+    out = {"source": "benchmark/stepmap/adapters/harvest/reasons.json",
+           "reasons_json_sha256": sha256(os.path.join(HERE, "adapters", "harvest", "reasons.json"))}
+    for s, ids in list(maps_ids_by_stratum.items()) + [("total", sum(maps_ids_by_stratum.values(), []))]:
+        cnt = {"maps": len(ids), "adapter": 0, **{x: 0 for x in NO_ADAPTER_REASONS}}
+        for i in ids:
+            v = rs[i]
+            if v["decision"] == "no adapter":
+                cnt[v["reason"]] += 1
+            else:
+                cnt["adapter"] += 1
+        out[s] = cnt
     return out
 
 
@@ -880,6 +1003,9 @@ def harvest_report(run, out_dir):
     rep = {"what": "round 3 harvest report (benchmark/ARTIFACT_PREREG.md s13.6-13.8, AMENDMENT C)",
            "harvest_py_sha256": sha256(ME), "manifest_sha256": sha256(MANIFEST), "starts": state["starts"],
            "strata": {}, "maps": maps}
+    rep["population_finding"] = population_finding(
+        {s: [r["id"] for r in maps if r["stratum"] == s] for s in ("DIRECT", "DELEGATE")})
+    rep["restarts"] = len(state["starts"]) - 1
     for s in ("DIRECT", "DELEGATE"):
         ms = [r for r in maps if r["stratum"] == s]
         n = len(ms)
@@ -900,6 +1026,14 @@ def harvest_report(run, out_dir):
         cands = [{"id": r["id"], "config": cf, "reason": why, "adapter_mediated": bool(r.get("adapter_mediated")),
                   "constants": CONSTANTS.get(cf.rsplit(" ", 1)[0], CONSTANTS.get(cf, "see the adapter"))}
                  for r in ms for cf, why in candidates_of(r)]
+        j0n = [{"id": r["id"], "config": cf, "note": why} for r in ms for cf, why in j0_notes_of(r)]
+        by_repo = {}
+        for r in ms:
+            key = r["verdict"] if r["verdict"] != UNKNOWN else f"UNKNOWN {_cause_group(r['cause'])}"
+            if r.get("flag") == INCREMENT_ONLY:
+                key += " INCREMENT-ONLY"
+            d = by_repo.setdefault(r["repo"], {})
+            d[key] = d.get(key, 0) + 1
         with_adapter = [r for r in ms if "configs" in r]
         not_step = sum(1 for r in ms if r.get("cause") == "no adapter: not a step map")
         lo, hi = len(acc), len(acc) + len(rej)
@@ -911,10 +1045,23 @@ def harvest_report(run, out_dir):
               "affine_but_inconsistent_not_flagged": [r["id"] for r in abi],
               "rejections_by_class": by_cls, "unknown_by_cause": {k: len(v) for k, v in by_cause.items()},
               "unknown_by_cause_and_repository": by_cause_repo,
-              "unknown_by_cause_items": by_cause, "candidates": cands,
+              "unknown_by_cause_items": by_cause, "candidates": cands, "j0_reduction_notes": j0n,
+              "by_repository": by_repo,
+              "maps_with_adapter": [
+                  {"id": r["id"], "verdict": r["verdict"], "flag": r.get("flag"), "table_kind": r.get("table_kind"),
+                   "adapter_rule": r.get("adapter_rule"), "adapter_mediated": bool(r.get("adapter_mediated")),
+                   "configs": [{"config": c["config"], "verdict": c["verdict"], "flag": c.get("flag"),
+                                "table_kind": c.get("table_kind"), "cause": c.get("cause"), "class": c.get("class"),
+                                "site": c.get("site"),
+                                "certified_order": {sd: certified_order(c, sd)
+                                                    for sd in ("autonomous", "nonautonomous")}
+                                if c["verdict"] == ACCEPTED else None,
+                                "claim": CLAIMS.get(c["config"]), "caveat": CAVEATS.get(c["config"])}
+                               for c in r["configs"]]} for r in ms if "configs" in r],
               "adapter_mediated_candidates_or_rejections": sorted(
                   {c["id"] for c in cands if c["adapter_mediated"]}
-                  | {r["id"] for r in rej if r.get("adapter_mediated")}),
+                  | {r["id"] for r in rej if r.get("adapter_mediated")}
+                  | {n["id"] for n in j0n}),
               "EXPLORATORY_accepted_among_maps_with_adapter": {
                   "note": "EXPLORATORY (AMENDMENT D (vi)); never the 13.8 headline",
                   "maps_with_adapter": len(with_adapter),
@@ -984,7 +1131,7 @@ def write_sample_and_checklist(run, out_dir):
     for s in ("DIRECT", "DELEGATE"):
         med += [(s, i) for i in rep["strata"][s]["adapter_mediated_candidates_or_rejections"]]
     L += ["# Adapter-mediated results (AMENDMENT D (iii))", "",
-          f"{len(med)} map(s) with an R2' template adapter have a CANDIDATE or REJECTED result. Each is "
+          f"{len(med)} map(s) with an R2' template adapter have a CANDIDATE or REJECTED result or a J = 0 note. Each is "
           "'adapter-mediated': before it is reported as a defect in the repository, the founders must rule out a fault "
           "of the adapter (our code). None is reported as a repository defect here.", ""]
     for i, (s, mid) in enumerate(med, 1):
@@ -998,7 +1145,13 @@ def write_sample_and_checklist(run, out_dir):
             L.append(f"- {c['config']} ({c['adapter']}): {c['verdict']}"
                      + (f", A = {c.get('A')}, b = {c.get('b')}, c = {c.get('c')}" if c.get("A") is not None else ""))
         for cf, why in candidates_of(r):
-            L.append(f"- CANDIDATE {cf}: {why}")
+            L.append(f"- CANDIDATE {cf}: {why}; constants (check their provenance, PIN 13.9 line): "
+                     f"{CONSTANTS.get(cf.rsplit(' ', 1)[0], CONSTANTS.get(cf, 'see the adapter'))}")
+        for cf, why in j0_notes_of(r):
+            L.append(f"- NOTE {cf}: {why}")
+        for c in r.get("configs", []):
+            if CAVEATS.get(c["config"]):
+                L.append(f"- caveat {c['config']}: {CAVEATS[c['config']]}")
         L += ["- [ ] adapter fault ruled out (template, its choices, the f! wrapper)  - [ ] site/class right", ""]
     with open(os.path.join(out_dir, "HANDCHECK.md"), "w") as fh:
         fh.write("\n".join(L) + "\n")
@@ -1017,7 +1170,29 @@ DISCLOSURES = [
     "The per-map reading behind the 'no adapter' reasons (adapters/harvest/reasons.json) was done before the run by "
     "five read-only reading sessions, split by repository, from the same written instructions, and checked by us "
     "(every id once, reasons from the fixed list, cites resolve; two out-of-range cites corrected before the run).",
+    "After the R2' templates, reasons.json and the manifest were committed, the work was paused on purpose before the "
+    "environment summary and the run, so that the team could read the templates. The team read them and changed "
+    "nothing; no map was called during the pause.",
+    "The pre-run adapter check (out/harvest_smoke/) had two failed attempts before its result (our smoke script's "
+    "JSON writer; instance files that used include in a bare Module); the instance files were fixed before the "
+    "templates and manifest were committed.",
+    "Installer fixes, each logged in out/harvest_env/install.log and applied before the run: a first pass that ran "
+    "the unfixed install script by mistake (markers removed by hand, logs kept); simpeg (setuptools_scm pretend "
+    "version only for the discretize build step; OK on pass 4); Kinetic.jl (pyjulia compiled_modules=False, KitBase "
+    "added; still FAILED: its dependency FiniteMesh's build runs a system pip3, which this machine does not have). "
+    "mdolab/adflow FAILED (no libmpi on this machine). System libraries were not chased; the 8 maps of those two "
+    "repositories are UNKNOWN 'environment' (none of them had an adapter).",
+    "Claim rules fixed in the run commit before the first harvested map was called: the ClimaTimeSteppers "
+    "Rosenbrock (SSPKnoth) configuration runs the tableau with J = 0, so only a W-method order stated in the source "
+    "would be checked there; the source states none, so that configuration is never a CANDIDATE and an order "
+    "shortfall is reported as '" + J0_SHORTFALL + "'. The repository's test/utils/convergence_utils.jl:49 expects "
+    "order 3 with only an explicit tendency; it is reported, not used as a claim. The Trixi PERK2 claim (order 2) "
+    "is about the 2-stage instance only.",
 ]
+
+
+def _ci(w):
+    return "n/a" if not w else f"[{w[0]:.4f}, {w[1]:.4f}]"
 
 
 def write_report_md(out_dir):
@@ -1025,11 +1200,29 @@ def write_report_md(out_dir):
     rep = json.load(open(os.path.join(out_dir, "harvest_report.json")))
     L = ["# Round 3 harvest report (s13.6-13.8, AMENDMENT C contract rule, AMENDMENT D adapters)", "",
          f"harvest.py sha256 `{rep['harvest_py_sha256']}`, manifest sha256 `{rep['manifest_sha256']}`; starts: "
-         f"{len(rep['starts'])}.", ""]
+         f"{len(rep['starts'])} (restarts: {rep['restarts']}; a restart with no code change is the same run).", ""]
+    pf = rep["population_finding"]
+    t = pf["total"]
+    L += ["## Population finding (read from the code before the run; before any verdict)", "",
+          f"Of {t['maps']} harvested maps, {t['adapter']} got an adapter; {t['not a step map']} are not step maps, "
+          f"{t['needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)']} need mesh/domain/solver set-up beyond "
+          f"(f, alg, y0, h, t0), {t['f is not a right-hand side of y']} have f not as a right-hand side of y, and "
+          f"{t['signature unreadable']} have an unreadable signature (recounted from reasons.json, sha256 "
+          f"`{pf['reasons_json_sha256']}`).", ""]
+    for s in ("DIRECT", "DELEGATE"):
+        c = pf[s]
+        L.append(f"- {s}: {c['maps']} maps; adapter {c['adapter']}; not a step map {c['not a step map']}; needs "
+                 f"mesh/solver set-up {c['needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)']}; f not a "
+                 f"RHS {c['f is not a right-hand side of y']}; signature unreadable {c['signature unreadable']}")
+    L += ["", "So almost every UNKNOWN below is a map that is not a step map or that the five inputs cannot drive; "
+          "the 13.8 rate is low for that reason (see 'How many maps are step maps').", ""]
     for s in ("DIRECT", "DELEGATE"):
         st = rep["strata"][s]
         x = st["x13_8"]
-        L += [f"## {s} ({st['maps']} maps; population {st['population']})", "",
+        L += [f"## {s} ({st['maps']} maps; population {st['population']}; "
+              + ("headline, exact counts over all DIRECT maps" if s == "DIRECT" else
+                 "seeded sample of 150 of 1123: rates are estimates with 95% Wilson intervals, never pooled with "
+                 "DIRECT") + ")", "",
               f"- accepted: {st['accepted']} (exact table {st['accepted_computed_exact']}, within bound "
               f"{st['accepted_computed_within_bound']})",
               f"- INCREMENT-ONLY (AFFINE-BUT-INCONSISTENT, contract evidence needed; never a CANDIDATE): "
@@ -1050,13 +1243,39 @@ def write_report_md(out_dir):
             L.append(f"  - {c['id']} | {c['config']}: {c['reason']}"
                      + (" (adapter-mediated: not a repository defect unless the hand check rules out an adapter "
                         "fault)" if c["adapter_mediated"] else ""))
+        L.append(f"- J = 0 notes (never CANDIDATEs): {len(st['j0_reduction_notes'])}")
+        for n in st["j0_reduction_notes"]:
+            L.append(f"  - {n['id']} | {n['config']}: {n['note']} (adapter-mediated; on the hand-check list)")
+        L.append("- maps that got an adapter (verdict per configuration, with the caveats):")
+        for m in st["maps_with_adapter"]:
+            L.append(f"  - {m['id']} [{m['adapter_rule']}{', adapter-mediated' if m['adapter_mediated'] else ''}]: "
+                     f"{m['verdict']}{' ' + m['flag'] if m['flag'] else ''}"
+                     + (f" ({m['table_kind']})" if m.get("table_kind") else ""))
+            for c in m["configs"]:
+                L.append(f"    - {c['config']}: {c['verdict']}{' ' + c['flag'] if c.get('flag') else ''}"
+                         + (f", {c['table_kind']}" if c.get("table_kind") else "")
+                         + (f", certified order autonomous {c['certified_order']['autonomous']} / non-autonomous "
+                            f"{c['certified_order']['nonautonomous']}" if c.get("certified_order") else "")
+                         + (f", cause {c['cause']}" if c.get("cause") else "")
+                         + (f", class {c['class']} at {c['site']}" if c.get("class") else "")
+                         + (f"; claim {c['claim'][0]} ({c['claim'][1]})" if c.get("claim") else "")
+                         + (f". CAVEAT: {c['caveat']}" if c.get("caveat") else ""))
+        L.append("- per repository: " + "; ".join(
+            f"{repo}: " + ", ".join(f"{k} {v}" for k, v in sorted(d.items()))
+            for repo, d in sorted(st["by_repository"].items())))
         L.append(f"- 13.8 bounds: {x['numerator_if_none_confirm']}/{st['maps']} if no sampled rejection is "
                  f"confirmed, {x['numerator_if_all_sampled_confirm']}/{st['maps']} if all are"
-                 + (f"; Wilson 95% {x.get('wilson95_if_none_confirm')} / {x.get('wilson95_if_all_sampled_confirm')}"
-                    if s == "DELEGATE" else "") + f". {x['interpretation']}.")
+                 + (f"; Wilson 95% {_ci(x.get('wilson95_if_none_confirm'))} / "
+                    f"{_ci(x.get('wilson95_if_all_sampled_confirm'))}" if s == "DELEGATE" else "")
+                 + f". 13.8's pre-stated reading: {x['interpretation']}. AMENDMENT D (vi): this rate is over the "
+                 "pinned population, non-step maps included, so it is low for population reasons (see 'Population "
+                 "finding' and 'How many maps are step maps').")
         e = st["EXPLORATORY_accepted_among_maps_with_adapter"]
+        if s == "DELEGATE":
+            L.append(f"- DELEGATE accepted share {st['accepted']}/{st['maps']}, Wilson 95% "
+                     f"{_ci(st['accepted_share_wilson95'])} (estimate for the 1123)")
         L += [f"- EXPLORATORY (never the 13.8 headline): accepted among maps that got an adapter: {e['accepted']}/"
-              f"{e['maps_with_adapter']} (Wilson 95% {e['wilson95']}).", ""]
+              f"{e['maps_with_adapter']} (Wilson 95% {_ci(e['wilson95'])}).", ""]
     d, g = rep["strata"]["DIRECT"]["step_maps_by_reading"], rep["strata"]["DELEGATE"]["step_maps_by_reading"]
     L += ["## How many maps are step maps", "",
           f"By the adapter reasons read from the code before the run, DIRECT holds at least {d['at_least_maps_with_adapter']} "
@@ -1142,6 +1361,9 @@ if __name__ == "__main__":
         raise SystemExit(0 if d["ok"] else 1)
     elif cmd == "env-status":
         print(json.dumps(env_status(*args)["counts"]))
+    elif cmd == "run-record":
+        d = write_run_record(RUN_RECORD)
+        print(json.dumps({"manifest_sha256": d["manifest_sha256"], "files": len(d["files"])}))
     elif cmd == "run":
         harvest_run(*args)
     elif cmd == "report":
