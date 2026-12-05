@@ -1,8 +1,9 @@
 """s13: the RECORD 13.5 run 1 line, the floating-point coefficient AMENDMENT and
 the RECORD 13.5 run 1 (code) line.
 
-Checks that the three dated lines are the last three bullets of section 13 (end
-of file), in that order, each present once; that every hash in both RECORD
+Checks that the three dated lines are consecutive bullets at the end of section 13
+(only later dated lines, such as the s13.9 PIN, may follow), in that order, each
+present once; that every hash in both RECORD
 lines matches the file at the named commit (re-hashed with git show); and that
 the prereg before them is byte-identical to main's file before they were
 appended.
@@ -39,9 +40,15 @@ AMEND_SHA256 = "f2e8366679479b0b271bb23378eb9fbc768974a5aa3ee3837a5d5df05a77de8a
 
 
 def _lines():
+    """The file and its lines, cut after the code RECORD line: later dated lines (the s13.9 PIN, checked by
+    tests/test_s13_pin_round3.py) may follow it, and these tests judge only what comes up to it."""
     data = PREREG.read_bytes()
     assert data.endswith(b"\n")
-    return data, data.decode("utf-8").split("\n")[:-1]
+    lines = data.decode("utf-8").split("\n")[:-1]
+    code = [i for i, l in enumerate(lines) if l.startswith(CODE_START)]
+    assert len(code) == 1
+    lines = lines[: code[0] + 1]
+    return "".join(l + "\n" for l in lines).encode("utf-8"), lines
 
 
 def test_prefix_is_mains_file():
@@ -52,6 +59,7 @@ def test_prefix_is_mains_file():
 
 def test_last_three_bullets_of_section_13():
     data, lines = _lines()
+    assert PREREG.read_bytes().startswith(data)
     headings = [i for i, l in enumerate(lines) if l.startswith("## ")]
     assert lines[headings[-1]].startswith("## 13. ")
     assert sum(l.startswith(RECORD_START) for l in lines) == 1
