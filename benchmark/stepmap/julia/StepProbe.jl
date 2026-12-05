@@ -176,6 +176,52 @@ Base.:(==)(a::Real, b::ExactNum) = a == b.v
 Base.hash(a::ExactNum, h::UInt) = hash(a.v, h)
 Base.show(io::IO, a::ExactNum) = print(io, "ExactNum(", a.v, ")")
 
+# s14 R4-(ii) (1) extension: standard number-interface methods only, each exact or raising, none through a Float64.
+# Motivating calls: benchmark/stepmap/r4_exactnum_diagnosis.md. A 1-argument constructor has no value to take the
+# run from, so it takes the run of the probed call in progress (CURRENT_RUN, set by probe_once) and raises outside one.
+const CURRENT_RUN = Ref{Union{Run,Nothing}}(nothing)
+function current_run()
+    r = CURRENT_RUN[]
+    r === nothing && throw(ArgumentError("an ExactNum built from a number outside a probed call (no run)"))
+    return r
+end
+# sign -> oftype(one(x), -1) -> convert(ExactNum, -1) -> ExactNum(::Int64) (init, methods_SSP.jl:128, methods_PERK2.jl:227)
+ExactNum(x::Integer) = ExactNum(Q(x), exact_meta(x), current_run())
+# construction from a rational (the line's 'construction from integers and rationals'; exact)
+ExactNum(x::Rational) = ExactNum(Q(x), exact_meta(x), current_run())
+# promotion with integers and rationals (the line; isapprox's promote(x, y), floatfuncs.jl:225); floats get no rule,
+# so promote(ExactNum, Float64) still raises
+Base.promote_rule(::Type{ExactNum}, ::Type{<:Integer}) = ExactNum
+Base.promote_rule(::Type{ExactNum}, ::Type{<:Rational}) = ExactNum
+# isapprox -> isfinite(::Real) (floatfuncs.jl:226, from limit_dt!, time_integration.jl:48-49); a rational is finite
+Base.isfinite(a::ExactNum) = true
+# isfinite(::Real) -> decompose(x) (float.jl:712): (num, 0, den) of the exact value, as Base's decompose(::Rational)
+Base.decompose(a::ExactNum) = (numerator(a.v), 0, denominator(a.v))
+# sign (number.jl:206 through oftype, above): the exact sign as an ExactNum of the same run, no conversion
+Base.sign(a::ExactNum) = ExactNum(Q(sign(a.v)), exact_meta(sign(a.v)), a.run)
+# zero(T) / one(T) (the line); the instance methods are above
+Base.zero(::Type{ExactNum}) = ExactNum(0)
+Base.one(::Type{ExactNum}) = ExactNum(1)
+# iszero (the line): exact, on the rational value
+Base.iszero(a::ExactNum) = iszero(a.v)
+# isapprox (limit_dt!, time_integration.jl:49): EXACT EQUALITY, whatever atol, rtol, nans or norm say. A tolerance
+# exists to absorb floating-point rounding, and t and h here are exact, so none is honoured; it never returns true
+# for unequal values. A Float64 operand goes through scalar(), so the run records it (used_float) as for any op.
+Base.isapprox(a::ExactNum, b::ExactNum; kwargs...) = a.v == b.v
+function Base.isapprox(a::ExactNum, b::Real; kwargs...)
+    s = scalar(a.run, b)
+    s === nothing && throw(ArgumentError("isapprox of an ExactNum and a $(typeof(b))"))
+    return a.v == s[1]
+end
+Base.isapprox(a::Real, b::ExactNum; kwargs...) = isapprox(b, a)
+# muladd -> promote fails (methods_2N.jl:147 t + dt * c[stage] with a Float64 c; paired_explicit_runge_kutta.jl:98
+# with form operands; both under @muladd): computed as a * b + c through the ops above (exact; a Float64 operand is
+# recorded by scalar() as in any product or sum), never fused through a float
+Base.muladd(a::ExactNum, b::Number, c::Number) = a * b + c
+Base.muladd(a::Number, b::ExactNum, c::Number) = a * b + c
+Base.muladd(a::ExactNum, b::ExactNum, c::Number) = a * b + c
+Base.muladd(a::ExactNum, b::ExactNum, c::ExactNum) = a * b + c
+
 # ---------------------------------------------------------------- LinearForm and Opaque
 
 const Basis = Tuple
@@ -452,6 +498,8 @@ function probe_once(step, t, h, shape; mode=:strict, answer=false, glue=String[]
         t, h = ExactNum(t, run), ExactNum(h, run)
     end
     res = Dict{String,Any}("run" => run, "raise" => nothing, "error" => nothing, "budget" => false, "out" => nothing)
+    prev = CURRENT_RUN[]
+    CURRENT_RUN[] = run         # s14 R4-(ii): the run a 1-argument ExactNum constructor attaches to
     try
         y = fresh(run, "y", shape)
         f = Tagger(run, shape)
@@ -465,6 +513,8 @@ function probe_once(step, t, h, shape; mode=:strict, answer=false, glue=String[]
         else
             res["error"] = errtext(e)
         end
+    finally
+        CURRENT_RUN[] = prev
     end
     if res["raise"] === nothing && !isempty(run.raises)
         res["raise"] = run.raises[1]

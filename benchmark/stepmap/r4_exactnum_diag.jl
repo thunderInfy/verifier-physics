@@ -18,6 +18,8 @@ function main(args)
     t, h = SP.PAIRS[1]
     run = SP.Run(:strict, false, nothing, String[abspath(@__FILE__)], Any[], Any[], false, Int[])
     te, he = SP.ExactNum(t, run), SP.ExactNum(h, run)
+    # as probe_once does once the probe has CURRENT_RUN (the R4-(ii) extension); the pinned probe has none
+    isdefined(SP, :CURRENT_RUN) && (SP.CURRENT_RUN[] = run)
     println("instance: ", basename(path), "  t = ", t, "  h = ", h)
     try
         y = SP.fresh(run, "y", shape)

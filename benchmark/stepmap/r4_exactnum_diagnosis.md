@@ -136,3 +136,73 @@ code; we record it and change nothing.
 Plus the methods the line names (construction and promotion from integers and rationals, hash, zero, one, sign) and
 an exact `isapprox`. Whatever the 3 configurations reach after these is appended below as a new section, with its
 stack trace.
+
+## Appended after the extension, iteration 1: `muladd(::ExactNum, ::Float64, ::ExactNum)` (all 3 maps)
+
+Added after the sections above were committed (3a3310f); those sections are unchanged. Probe: StepProbe.jl with the
+first extension (constructors from integers and rationals with CURRENT_RUN, promote_rule with integers and
+rationals, isfinite, decompose, sign, zero/one of the type, iszero, exact isapprox). Same driver and templates; the
+driver now also sets `StepProbe.CURRENT_RUN` as probe_once does. All 3 maps get past the first failure and stop at
+the next one, a muladd from Trixi's `@muladd` blocks (methods_2N.jl:5, methods_SSP.jl:5, methods_PERK2.jl:5 and
+paired_explicit_runge_kutta.jl:5 wrap their whole files):
+
+    promotion of types ExactNum, Float64 and ExactNum failed to change any arguments
+      [1] error(::String, ::String, ::String)          @ Base ./error.jl:54
+      [2] sametype_error(input::Tuple{ExactNum, Float64, ExactNum})  @ Base ./promotion.jl:428
+      [3] not_sametype(...)                            @ Base ./promotion.jl:422
+      [4] promote                                      @ ./promotion.jl:411 [inlined]
+      [5] muladd(a::ExactNum, b::Float64, c::ExactNum) @ Base ./promotion.jl:486
+      [6] step!(integrator::Trixi.SimpleIntegrator2N{ExactNum, ...})   @ Trixi src/time_integration/methods_2N.jl:147
+          (SSP: step!(::SimpleIntegratorSSP) @ methods_SSP.jl:191)
+
+- 2N (both): methods_2N.jl:147 `t_stage = integrator.t + integrator.dt * alg.c[stage]` (alg.c is Float64), f called
+  0 times.
+- SSP: methods_SSP.jl:191 `t_stage = integrator.t + dt * alg.c[stage]`, f called 0 times.
+- PERK2 (f called once, by PERK_k1!): `muladd(::ExactNum, ::LinearForm, ::LinearForm)` at
+  paired_explicit_runge_kutta.jl:98 (`u_tmp[i] = u[i] + alg.c[2] * integrator.dt * k1[i]`, from PERK_k2!,
+  methods_PERK2.jl:262):
+
+      promotion of types ExactNum, LinearForm and LinearForm failed to change any arguments
+        [5] muladd(a::ExactNum, b::LinearForm, c::LinearForm)  @ Base ./promotion.jl:486
+        [6] macro expansion  @ Trixi src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:98
+        [9] PERK_k2!         @ Trixi .../paired_explicit_runge_kutta.jl:97 [inlined]
+       [12] step!(::Trixi.PairedExplicitRK2Integrator{ExactNum, ...})  @ Trixi .../methods_PERK2.jl:259
+
+Base's generic `muladd(x::Number, y::Number, z::Number) = muladd(promote(x, y, z)...)` (promotion.jl:486) needs a
+common type; there is none for ExactNum with Float64 (deliberately: no float promotion) or with a form. Added: muladd
+with an ExactNum as first or second factor, computed as `a * b + c` through ExactNum's existing exact operations (a
+Float64 factor goes through `scalar()` and is recorded as for any product). Template-independent (the stage times and
+the stage update are reached for any time span).
+
+## Appended, iteration 2: `muladd` on the form type, outside the R4-(ii) line (NOT added)
+
+With the muladd above, all 3 maps stop at a muladd that has no ExactNum operand:
+
+    promotion of types LinearForm, Float64 and LinearForm failed to change any arguments
+      [5] muladd(a::LinearForm, b::Float64, c::LinearForm)   @ Base ./promotion.jl:486
+      [6] macro expansion  @ Trixi src/time_integration/methods_2N.jl:154 [inlined]
+     [11] step!(::Trixi.SimpleIntegrator2N{ExactNum, ...})   @ Trixi src/time_integration/methods_2N.jl:152
+
+    promotion of types Float64, LinearForm and LinearForm failed to change any arguments
+      [5] muladd(a::Float64, b::LinearForm, c::LinearForm)   @ Base ./promotion.jl:486
+      [6] macro expansion  @ Trixi src/time_integration/methods_SSP.jl:212 [inlined]
+      [9] step!(::Trixi.SimpleIntegratorSSP{ExactNum, ...})  @ Trixi src/time_integration/methods_SSP.jl:211
+
+    promotion of types Float64, LinearForm and LinearForm failed to change any arguments
+      [5] muladd(a::Float64, b::LinearForm, c::LinearForm)   @ Base ./promotion.jl:486
+      [6] macro expansion  @ Trixi .../paired_explicit_runge_kutta/methods_PERK2.jl:270 [inlined]
+     [11] step!(::Trixi.PairedExplicitRK2Integrator{ExactNum, ...})  @ Trixi .../methods_PERK2.jl:259
+
+- 2N (both, f called once): methods_2N.jl:154 `u_tmp[i] = du[i] - u_tmp[i] * a_stage` (a_stage Float64).
+- SSP (f called twice): methods_SSP.jl:212 `u[i] = (a * u_tmp[i] + b * u[i]) / d` (a, b, d Float64).
+- PERK2 (f called twice): methods_PERK2.jl:270-272 `u[i] += dt * (alg.b1 * k1[i] + alg.bS * du[i])`.
+
+These are operations on the probe's form type (LinearForm), with a Float64 tableau coefficient; ExactNum is not an
+operand. The R4-(ii) line authorises number-interface methods on ExactNum only, so we did not add them. A form muladd
+would need its own dated line (it changes how the form type treats a fused multiply-add: computed as a * b + c through
+the form's linear operations, which would keep it exact).
+
+Observation only, not a result (a scratch copy of the probe outside the repository, with a form muladd added, run
+once outside the sandbox, for the first pair only, nothing scored): all 4 configurations then construct and step,
+returning a form vector (f called 5, 4, 3 and 2 times for 2N54, 2N43, SSPRK33 and PERK2). We record no verdict, order
+or table for them; that is round-4 scored-run material.
