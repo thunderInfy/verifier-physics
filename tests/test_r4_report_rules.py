@@ -167,7 +167,73 @@ def test_absence_is_never_a_number(R):
 
 def test_moved_to_no_stated_claim_per_repository(R):
     m = R.moved_to_no_stated_claim()
-    assert {k: len(v) for k, v in m.items()} == {"gimli-org/pyGIMLi": 2, "idaholab/moose": 3}
+    # pyGIMLi order=1 is stated (1) under the s14 R4-(i) DATA line ('explicit Euler'); order=3 and the moose tables
+    # still have no stated claim
+    assert {k: len(v) for k, v in m.items()} == {"gimli-org/pyGIMLi": 1, "idaholab/moose": 3}
+    assert m["gimli-org/pyGIMLi"] == [O3]
+
+
+# ---------------------------------------------------------------- (c) standard method names (s14 R4-(i) DATA)
+
+def test_standard_method_names_are_the_prereg_list(R):
+    line = [ln for ln in open(os.path.join(ROOT, "benchmark", "ARTIFACT_PREREG.md"), encoding="utf-8")
+            if ln.startswith("- 2026-12-05 R4-(i) DATA: standard method names")]
+    assert len(line) == 1
+    # the whole list, in order, exactly as the line gives it (so no name is added or dropped)
+    listed = "; ".join(f"order {p}: " + ", ".join(f"'{n}'" for n in names)
+                       for p, names in sorted(R.STANDARD_METHOD_NAMES.items()))
+    assert "result exists: " + listed + ". Left out as ambiguous" in line[0]
+
+
+def test_pygimli_order1_is_stated_1_by_explicit_euler(R):
+    cl = R.claim_of("pyGIMLi RungeKutta.step order=1")
+    assert isinstance(cl, R.StatedClaim) and cl.order == 1 and cl.cite.endswith("solver.py:2769")
+    assert R.method_names(cl.text) == [("explicit Euler", 1)]
+
+
+@pytest.mark.parametrize("text,orders", [
+    ("# explicit Euler", [1]), ("Forward_Euler", [1]), ("explicit-euler step", [1]), ("SSPRK11", [1]),
+    ("Heun's method", [2]), ("the explicit midpoint rule", [2]), ("ssprk22", [2]), ("ssprk-33", []),
+    ("# classical 4 step Runge-Kutta rk4", [4]), ("# low storage Version of rk4", [4]), ("Classical RK4", [4]),
+    ("classical runge_kutta", [4]), ("SSPRK104", [4]),
+    # not listed, ambiguous, or not whole tokens
+    ("Heun", []), ("heun scheme", []), ("Ralston", []), ("Ralston's method", []), ("Euler", []),
+    ("implicit Euler", []), ("4 step", []), ("5 stages", []), ("classical 4 step Runge-Kutta", []),
+    ("rk4a", []), ("lsrk4", []), ("SSPRK", []), ("SSPRK1", []), ("SSPRK1104", []), ("explicitEuler", []),
+])
+def test_method_names_matching_rule(R, text, orders):
+    assert sorted({p for _, p in R.method_names(text)}) == orders
+
+
+@pytest.mark.parametrize("role", ["test", "gold-value script", "example", "documentation"])
+def test_listed_name_outside_the_code_that_runs_is_no_claim(R, role):
+    for kind, text in (("identifier", "ssprk11"), ("comment", "# classical RK4"), ("docstring", "Forward Euler")):
+        assert R.name_claim([(role, kind, "x.py:1", text)]) is None
+    # the same text on the code that runs is a claim
+    assert R.name_claim([("branch taken", "comment", "x.py:1", "# classical RK4")]).order == 4
+
+
+def test_heun_ralston_euler_four_step_alone_make_no_claim(R):
+    for text in ("Heun", "Ralston", "Euler", "4 step"):
+        for role in R.RUNNING_CODE:
+            assert R.name_claim([(role, "comment", "x.py:1", "# " + text)]) is None, (role, text)
+
+
+def test_name_sites_agree_with_the_claims_table(R):
+    # every pyGIMLi and moose configuration is re-derived by the name rule plus the existing (c) rules: where the
+    # rule finds a listed name the table states that order at that cite; where it finds none, the table has no
+    # stated claim (no other stated order exists on these sources)
+    assert set(R.NAME_SITES) == {c for c in R.CLAIMS_R4 if c.startswith(("pyGIMLi", "moose"))}
+    for cfg, sites in R.NAME_SITES.items():
+        got, cl = R.name_claim(sites), R.claim_of(cfg)
+        if got is None:
+            assert isinstance(cl, R.NoStatedClaim), cfg
+        else:
+            assert (cl.order, cl.cite, cl.text) == (got.order, got.cite, got.text), cfg
+    for s in (1, 2, 3):
+        cfg = f"moose SSPRK.solveStep ssprk{s}{s}"
+        assert isinstance(R.claim_of(cfg), R.NoStatedClaim)
+        assert any(role == "gold-value script" and R.method_names(t) for role, _, _, t in R.NAME_SITES[cfg])
 
 
 def test_every_round3_claim_has_a_round4_decision_with_a_cite(R):

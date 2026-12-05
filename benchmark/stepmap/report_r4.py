@@ -18,7 +18,8 @@ lines to be our report code):
   Reading of (b) 'a claim outside the decided range': if the checker certified that an order <= the highest decided
   one fails (so every higher order fails too), the claim is contradicted by a certified value under (a), whatever
   its size; only when no such failure is certified is a claim above the decided range INCONCLUSIVE.
-(c) CLAIMS_R4: claims translated from a stated order only, with path:line; else NoStatedClaim.
+(c) CLAIMS_R4: claims translated from a stated order only, with path:line; else NoStatedClaim. A standard method
+  name from the closed list STANDARD_METHOD_NAMES (s14 R4-(i) DATA line) on the code that runs is a stated order.
 (d) step-map bounds from reasons.json (harvest.population_finding), not from run causes.
 (e) self-comparison findings (autonomous vs non-autonomous order, layer 1 vs layer 2, stage times) are computed
   without the claim, so they are reported for NoStatedClaim configurations too; the per-repository count of
@@ -39,6 +40,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import os
+import re
 import sys
 from dataclasses import asdict, dataclass
 
@@ -130,19 +132,101 @@ def show(v) -> str:
 # to each repository. Trixi.jl: its source tree is not on this machine any more, so its four claims are carried from
 # the round-3 table (docstrings quoted there, read before the round-3 run) and were not re-read; all four are
 # UNKNOWN in round 3, so no line of the replay depends on them.
+#
+# Standard method names (s14, the 2026-12-05 R4-(i) DATA line). A name whose order is fixed by its definition is a
+# stated order, cited path:line, iff it occurs as a whole token (case-insensitive; '-', '_' and spaces equivalent) in
+# a docstring, a comment or an identifier OF THE CODE THAT RUNS for the configuration: the executed function, its
+# class, or the branch taken. A name met only in tests, gold-value scripts, examples or documentation elsewhere is not
+# a stated order. The list is closed: no name is added after any round-4 result exists.
+# Left out as ambiguous (never matched): bare 'Heun' (also names a third-order method), 'Ralston' (second- and
+# higher-order variants), 'Euler' alone (explicit or implicit). Stage counts next to a name ('4 step', '5 stages')
+# are not orders.
+STANDARD_METHOD_NAMES = {
+    1: ("forward Euler", "explicit Euler", "SSPRK11"),
+    2: ("explicit midpoint", "midpoint method", "Heun's method", "SSPRK22"),
+    3: ("SSPRK33",),
+    4: ("rk4", "classical Runge-Kutta", "classical RK4", "SSPRK104"),
+}
+# Where a name may sit: the code that runs for the configuration. Any other role (a test, a gold-value script's own
+# driver code, an example, documentation) never yields a stated order.
+RUNNING_CODE = ("executed function", "class", "branch taken")
+SITE_KINDS = ("docstring", "comment", "identifier")
+
+
+def _norm(text):
+    """Lower case, with every run of '-', '_' and whitespace made one space."""
+    return re.sub(r"[-_\s]+", " ", text.lower())
+
+
+def method_names(text):
+    """[(name, order)] of the listed names occurring in text as whole tokens (s14 R4-(i) DATA matching rule)."""
+    t = _norm(text)
+    return [(n, p) for p, names in sorted(STANDARD_METHOD_NAMES.items()) for n in names
+            if re.search(r"(?<![a-z0-9])" + re.escape(_norm(n)) + r"(?![a-z0-9])", t)]
+
+
+def name_claim(sites):
+    """StatedClaim from a listed name on the code that runs, or None.
+
+    sites: [(role, kind, cite, text)], role in RUNNING_CODE or anything else (e.g. 'gold-value script', 'test'),
+    kind in SITE_KINDS. Only RUNNING_CODE sites of a SITE_KINDS kind count. Two listed names of different orders on
+    the code that runs is not decided by the line: ValueError."""
+    hits = [(cite, text, p) for role, kind, cite, text in sites
+            if role in RUNNING_CODE and kind in SITE_KINDS for _, p in method_names(text)]
+    if not hits:
+        return None
+    if len({p for *_, p in hits}) > 1:
+        raise ValueError(f"listed names of different orders on the code that runs: {hits}")
+    cite, text, p = hits[0]
+    return StatedClaim(p, cite, text)
+
+
 PYG = "pygimli/solver/solver.py"
 MOOSE = "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py"
-MOOSE_NOTE = ("the script names the table 'SSPRK{s}{p}' ({MOOSE}:{line}) but documents no naming convention; its "
-              "header ({MOOSE}:10-11) says it computes gold values for explicit_ssp_runge_kutta.i, whose test spec "
-              "(tests:14, 23, 32) states '1st/2nd/3rd order' for the C++ integrator's tests; linking a table to a "
-              "test goes through the gold values, not through a stated order of this code")
+# What the code that runs carries, as read from the pinned sources (role, kind, path:line, text). pyGIMLi: the class
+# RungeKutta (2709-2814), its docstring (2710), its class attributes rk4a / rk4b / rk4c (2711-2725; not the token
+# 'rk4'), the executed function step (2763, docstring 2764) and the branch of the configuration (only its own
+# branch: the comments of the other branches are not on the code that runs). moose: the adapter runs
+# SSPRK.solveStep (35-45) of class SSPRK (17-45) on one of the tables built at 61-68; the class has no docstring and
+# no comment, its identifiers (SSPRK, __init__, solve, solveStep, name, a, b, c, s, and the locals) hold no listed
+# name ('SSPRK' alone is not listed), and solveStep has no branch on the method (the table is data). 'SSPRK11/22/33'
+# occur only at 61-64: a string argument (not a docstring, comment or identifier) and the module-level names
+# ssprk11 / ssprk22 / ssprk33 of the script's gold-value driver (61-77), a gold-value script, not the code that runs.
+_PYG_CLASS = [("class", "identifier", f"{PYG}:2709", "RungeKutta"),
+              ("class", "docstring", f"{PYG}:2710", "TODO DOCUMENT ME"),
+              ("class", "identifier", f"{PYG}:2711", "rk4a"), ("class", "identifier", f"{PYG}:2716", "rk4b"),
+              ("class", "identifier", f"{PYG}:2721", "rk4c"),
+              ("executed function", "identifier", f"{PYG}:2763", "step"),
+              ("executed function", "docstring", f"{PYG}:2764", "TODO DOCUMENT ME")]
+_MOOSE_CLASS = [("class", "identifier", f"{MOOSE}:17", "SSPRK"),
+                ("class", "identifier", f"{MOOSE}:18", "__init__ name a b c"),
+                ("class", "identifier", f"{MOOSE}:23", "s"),
+                ("class", "identifier", f"{MOOSE}:25", "solve u0 f dt t_final t u dt_step"),
+                ("executed function", "identifier", f"{MOOSE}:35", "solveStep u_old f dt t_old u i k")]
+NAME_SITES = {
+    "pyGIMLi RungeKutta.step order=1": _PYG_CLASS + [("branch taken", "comment", f"{PYG}:2769", "# explicit Euler")],
+    "pyGIMLi RungeKutta.step order=3": _PYG_CLASS + [("branch taken", "identifier", f"{PYG}:2775",
+                                                      "k1 k2 k3 u dt time explicitRHS solver")],
+    "pyGIMLi RungeKutta.step order=4": _PYG_CLASS + [("branch taken", "comment", f"{PYG}:2786",
+                                                      "# classical 4 step Runge-Kutta rk4")],
+    "pyGIMLi RungeKutta.step order=5": _PYG_CLASS + [("branch taken", "comment", f"{PYG}:2798",
+                                                      "# low storage Version of rk4")],
+    **{f"moose SSPRK.solveStep ssprk{s}{s}": _MOOSE_CLASS + [
+        ("gold-value script", "identifier", f"{MOOSE}:{line}", f"ssprk{s}{s}")] for s, line in ((1, 61), (2, 62),
+                                                                                                (3, 63))},
+}
+MOOSE_NOTE = ("no listed method name on the code that runs: class SSPRK ({MOOSE}:17-45) has no docstring or comment "
+              "and its identifiers hold none ('SSPRK' alone is not listed); solveStep ({MOOSE}:35-45) has no branch "
+              "on the method, the table is data; 'SSPRK{s}{p}' occurs only at {MOOSE}:{line}, a string argument and "
+              "the module-level name of the script's gold-value driver, which is not the code that runs (s14 R4-(i) "
+              "DATA)")
 CLAIMS_R4 = {
-    "pyGIMLi RungeKutta.step order=1": ("gimli-org/pyGIMLi", NoStatedClaim(
-        f"{PYG}:2769 comment '# explicit Euler' names the method and states no order; order == 1 ({PYG}:2768) is a "
-        "branch selector")),
+    "pyGIMLi RungeKutta.step order=1": ("gimli-org/pyGIMLi", StatedClaim(
+        1, f"{PYG}:2769", "# explicit Euler")),
     "pyGIMLi RungeKutta.step order=3": ("gimli-org/pyGIMLi", NoStatedClaim(
         f"no comment or docstring on the branch {PYG}:2774-2783 (class docstring 'TODO DOCUMENT ME', {PYG}:2710); "
-        f"order == 3 ({PYG}:2774) is a branch selector")),
+        f"order == 3 ({PYG}:2774) is a branch selector; no listed method name on the class, step or this branch "
+        f"(rk4a/rk4b/rk4c, {PYG}:2711-2725, are not the token 'rk4')")),
     "pyGIMLi RungeKutta.step order=4": ("gimli-org/pyGIMLi", StatedClaim(
         4, f"{PYG}:2786", "# classical 4 step Runge-Kutta rk4")),
     "pyGIMLi RungeKutta.step order=5": ("gimli-org/pyGIMLi", StatedClaim(
@@ -152,7 +236,7 @@ CLAIMS_R4 = {
     "moose SSPRK.solveStep ssprk22": ("idaholab/moose", NoStatedClaim(
         MOOSE_NOTE.format(s=2, p=2, MOOSE=MOOSE, line=62))),
     "moose SSPRK.solveStep ssprk33": ("idaholab/moose", NoStatedClaim(
-        MOOSE_NOTE.format(s=3, p=3, MOOSE=MOOSE, line=64))),
+        MOOSE_NOTE.format(s=3, p=3, MOOSE=MOOSE, line="63-64"))),
     "ClimaTimeSteppers step_u! LSRKEulerMethod": ("CliMA/ClimaTimeSteppers.jl", StatedClaim(
         1, "src/solvers/lsrk.jl:11", "forward Euler (1 stage, order 1; for debugging)")),
     "ClimaTimeSteppers step_u! LSRK54CarpenterKennedy": ("CliMA/ClimaTimeSteppers.jl", StatedClaim(
