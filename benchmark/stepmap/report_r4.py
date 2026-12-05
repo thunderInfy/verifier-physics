@@ -275,10 +275,106 @@ CLAIMS_R4 = {
         2, "src/solvers/rosenbrock.jl:269", "A 3-stage, 2nd-order Rosenbrock method (a Rosenbrock order; the J = 0 "
                                             "rule of round 3 applies: never a CANDIDATE)")),
 }
+# ---------------------------------------------------------------- (c) round-4 configurations (the scored run)
+#
+# Claims of the configurations the round-4 adapters add (adapters/harvest_r4/, harvest_adapters_r4.py), translated
+# under (c) BEFORE the round-4 scored run from the sources at the record commits (/tmp/w0708/h3/src, the round-3
+# checkouts): the docstring of the algorithm type the configuration runs, whose order sentence is cited path:line.
+# ClimaTimeSteppers.jl (record commit 70702b21...), step_u!(integrator) at src/integrators.jl:449 with each algorithm
+# type: every docstring states 'N-th order accuracy' (imex_tableaus.jl, explicit_tableaus.jl) or the Rosenbrock
+# order (rosenbrock.jl:269). For the IMEX types the stated order is that of the IMEX pair, and the adapter runs the
+# explicit tableau alone (T_imp! = nothing); an additive Runge-Kutta method of order p has an explicit tableau of
+# order p (the additive order conditions contain the explicit tableau's classical ones), so the stated order is a
+# claim about the configuration as run; the caveat says so. SSPKnoth keeps the round-3 J = 0 rule (J0_R4): only a
+# stated W-method order could make it a CANDIDATE, and the source states none.
+# Trixi.jl (record commit bf8b8f74...), step! of SimpleIntegrator3Sstar: HypDiffN3Erk3Sstar52's docstring states
+# 'second-order accurate' (methods_3Sstar.jl:13); the two ParsaniKetchesonDeconinck3Sstar docstrings cite a paper
+# only, and no convention in the source gives the digits of the name a meaning: NO STATED CLAIM.
+CTS_SOLVERS = "src/solvers"
+CTS_R4_ORDERS = (       # (algorithm type, stated order, file:line of the order sentence, the sentence)
+    ("ARS111", 1, "imex_tableaus.jl:189", "1 explicit stage and 1st order accuracy"),
+    ("ARS121", 1, "imex_tableaus.jl:201", "explicit stages, and 1st order accuracy"),
+    ("ARS122", 2, "imex_tableaus.jl:217", "explicit stages, and 2nd order accuracy"),
+    ("ARS233", 3, "imex_tableaus.jl:233", "3 explicit stages, and 3rd order accuracy"),
+    ("ARS232", 2, "imex_tableaus.jl:258", "3 explicit stages, and 2nd order accuracy"),
+    ("ARS222", 2, "imex_tableaus.jl:283", "2 explicit stages, and 2nd order accuracy"),
+    ("ARS343", 3, "imex_tableaus.jl:307", "4 explicit stages, and 3rd order accuracy"),
+    ("ARS443", 3, "imex_tableaus.jl:345", "4 explicit stages, and 3rd order accuracy"),
+    ("IMKG232a", 2, "imex_tableaus.jl:413", "3 explicit stages, and 2nd order accuracy"),
+    ("IMKG232b", 2, "imex_tableaus.jl:424", "3 explicit stages, and 2nd order accuracy"),
+    ("IMKG242a", 2, "imex_tableaus.jl:435", "4 explicit stages, and 2nd order accuracy"),
+    ("IMKG242b", 2, "imex_tableaus.jl:450", "4 explicit stages, and 2nd order accuracy"),
+    ("IMKG243a", 2, "imex_tableaus.jl:465", "4 explicit stages, and 2nd order accuracy"),
+    ("IMKG252a", 2, "imex_tableaus.jl:481", "5 explicit stages, and 2nd order accuracy"),
+    ("IMKG252b", 2, "imex_tableaus.jl:496", "5 explicit stages, and 2nd order accuracy"),
+    ("IMKG253a", 2, "imex_tableaus.jl:511", "5 explicit stages, and 2nd order accuracy"),
+    ("IMKG253b", 2, "imex_tableaus.jl:527", "5 explicit stages, and 2nd order accuracy"),
+    ("IMKG254a", 2, "imex_tableaus.jl:543", "5 explicit stages, and 2nd order accuracy"),
+    ("IMKG254b", 2, "imex_tableaus.jl:558", "5 explicit stages, and 2nd order accuracy"),
+    ("IMKG254c", 2, "imex_tableaus.jl:573", "5 explicit stages, and 2nd order accuracy"),
+    ("IMKG342a", 3, "imex_tableaus.jl:588", "4 explicit stages, and 3rd order accuracy"),
+    ("IMKG343a", 3, "imex_tableaus.jl:613", "4 explicit stages, and 3rd order accuracy"),
+    ("DBM453", 3, "imex_tableaus.jl:803", "stages, 5 explicit stages, and 3rd order accuracy"),
+    ("HOMMEM1", 2, "imex_tableaus.jl:841", "stages, 6 explicit stages, and 2nd order accuracy"),
+    ("ARK437L2SA1", 4, "imex_tableaus.jl:901", "explicit stages, and 4th order accuracy"),
+    ("ARK548L2SA2", 5, "imex_tableaus.jl:988", "explicit stages, and 5th order accuracy"),
+    ("SSP222", 2, "imex_tableaus.jl:668", "stages, and 2nd order accuracy"),
+    ("SSP322", 2, "imex_tableaus.jl:691", "stages, and 2nd order accuracy"),
+    ("SSP332", 2, "imex_tableaus.jl:715", "stages, and 2nd order accuracy"),
+    ("SSP433", 3, "imex_tableaus.jl:770", "stages, and 3rd order accuracy"),
+    ("RK4", 4, "explicit_tableaus.jl:119", "4 stages and 4th order accuracy"),
+    ("SSP22Heuns", 2, "explicit_tableaus.jl:87", "with 2 stages and 2nd order accuracy"),
+    ("SSP33ShuOsher", 3, "explicit_tableaus.jl:101", "with 3 stages and 3rd order accuracy"),
+    ("SSPKnoth", 2, "rosenbrock.jl:269", "A 3-stage, 2nd-order Rosenbrock method (a Rosenbrock order; the J = 0 "
+                                         "rule of round 3 applies: never a CANDIDATE)"),
+)
+CTS_R4_LABEL = "ClimaTimeSteppers step_u!(integrator)"
+CTS_R4_IMEX = {a for a, *_ in CTS_R4_ORDERS[:30]}
+TRIXI3S_LABEL = "Trixi step! SimpleIntegrator3Sstar"
+TRIXI3S_FILE = "src/time_integration/methods_3Sstar.jl"
+CLAIMS_R4.update({f"{CTS_R4_LABEL} {a}": ("CliMA/ClimaTimeSteppers.jl", StatedClaim(p, f"{CTS_SOLVERS}/{f}", t))
+                  for a, p, f, t in CTS_R4_ORDERS})
+CLAIMS_R4.update({
+    f"{TRIXI3S_LABEL} HypDiffN3Erk3Sstar52": ("trixi-framework/Trixi.jl", StatedClaim(
+        2, f"{TRIXI3S_FILE}:13", "Five stage, second-order accurate explicit Runge-Kutta scheme")),
+    f"{TRIXI3S_LABEL} ParsaniKetchesonDeconinck3Sstar94": ("trixi-framework/Trixi.jl", NoStatedClaim(
+        f"the docstring ({TRIXI3S_FILE}:49-56) cites a paper only; no order is stated on the type, its fields or "
+        "step!, and no convention in the source gives the digits of the name a meaning")),
+    f"{TRIXI3S_LABEL} ParsaniKetchesonDeconinck3Sstar32": ("trixi-framework/Trixi.jl", NoStatedClaim(
+        f"the docstring ({TRIXI3S_FILE}:101-108) cites a paper only; no order is stated on the type, its fields or "
+        "step!, and no convention in the source gives the digits of the name a meaning")),
+})
+# The round-3 J = 0 rule (harvest.J0_REDUCTION) applied to the round-4 Rosenbrock configuration too.
+J0_R4 = dict(H.J0_REDUCTION)
+J0_R4[f"{CTS_R4_LABEL} SSPKnoth"] = dict(H.J0_REDUCTION["ClimaTimeSteppers step_u! RosenbrockCache SSPKnoth"])
+IMEX_CAVEAT = ("the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = "
+               "nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim "
+               "applies to the configuration as run")
+CAVEATS_R4 = dict(H.CAVEATS)
+CAVEATS_R4.update({f"{CTS_R4_LABEL} {a}": IMEX_CAVEAT for a in CTS_R4_IMEX})
+CAVEATS_R4[f"{CTS_R4_LABEL} SSPKnoth"] = H.CAVEATS["ClimaTimeSteppers step_u! RosenbrockCache SSPKnoth"]
+CONSTANTS_R4 = dict(H.CONSTANTS)
+CONSTANTS_R4.update({f"{CTS_R4_LABEL} {a}": f"CliMA/ClimaTimeSteppers.jl {CTS_SOLVERS}/{f.split(':')[0]} (the "
+                     f"tableau of {a}, defined after its docstring at {f}) and src/integrators.jl:449-451"
+                     for a, p, f, t in CTS_R4_ORDERS})
+CONSTANTS_R4.update({f"{TRIXI3S_LABEL} {a}": f"trixi-framework/Trixi.jl {TRIXI3S_FILE}:{ln} (the gamma1/gamma2/"
+                     "gamma3/beta/delta/c tables of the type) and 175-218 (step!)"
+                     for a, ln in (("HypDiffN3Erk3Sstar52", "17-47"), ("ParsaniKetchesonDeconinck3Sstar94", "57-99"),
+                                   ("ParsaniKetchesonDeconinck3Sstar32", "109-133"))})
+
+
+def constants_of(cf):
+    return CONSTANTS_R4.get(cf.rsplit(" ", 1)[0], CONSTANTS_R4.get(cf, "see the adapter"))
+
+
 # Findings already established elsewhere: a candidate whose configuration is listed here is still a CANDIDATE and
 # still traced; the report prints the pointer so that it is not counted as new.
 KNOWN = {"pyGIMLi RungeKutta.step order=3": "benchmark/artifact_harvest/findings/pygimli_rk3_stage_time.md "
                                             "(round 2; the 13.5 positive control)"}
+# s14 PIN R4 population REPORT RULE (iv): the label of the pyGIMLi order-3 stage-time defect in round-4 reports; it is
+# excluded from every discovery count.
+ALREADY_KNOWN = "already known (findings/pygimli_rk3_stage_time.md), not a round-4 discovery"
+KNOWN_R4 = {"pyGIMLi RungeKutta.step order=3": ALREADY_KNOWN}
 
 
 def claim_of(config):
@@ -410,7 +506,7 @@ def lines_of(r):
 
     for c in r.get("configs", []):
         claim = claim_of(c["config"])
-        j0 = H.J0_REDUCTION.get(c["config"])
+        j0 = J0_R4.get(c["config"])
         if c["verdict"] == ABI and c.get("flag") != INCREMENT_ONLY and j0 is None:
             add(c, "AFFINE-BUT-INCONSISTENT", CANDIDATE,
                 "AFFINE-BUT-INCONSISTENT under STATE: " + "; ".join(c.get("problems", [])))
@@ -451,7 +547,7 @@ def config_rows(r):
         row = {"config": c["config"], "verdict": c["verdict"], "flag": c.get("flag"),
                "claim": tagged(claim_of(c["config"])),
                "round3_claim": list(H.CLAIMS[c["config"]]) if c["config"] in H.CLAIMS else None,
-               "caveat": H.CAVEATS.get(c["config"]), "known": KNOWN.get(c["config"]),
+               "caveat": CAVEATS_R4.get(c["config"]), "known": KNOWN.get(c["config"]),
                "label": label_of(r.get("repo"), c["config"])}
         if c["verdict"] == ACCEPTED:
             row["autonomous"] = tagged(profile_value(c, "autonomous"))
@@ -489,7 +585,7 @@ def trace_list(maps):
                           "config": cf, "kind": ln["kind"], "reason": ln["text"],
                           "report_code_path": CODE_PATH[ln["kind"]],
                           "claim": show(claim_of(cf)),
-                          "constants": H.CONSTANTS.get(cf.rsplit(" ", 1)[0], H.CONSTANTS.get(cf, "see the adapter")),
+                          "constants": constants_of(cf),
                           "known": KNOWN.get(cf), "label": ln["label"],
                           "to_check": f"{REVIEW_LABEL}: report-code path traced; repository source at the cited lines "
                                       "read; constants provenance checked as PIN 13.9 requires (s14 R4-(i) (f))"})
@@ -590,5 +686,494 @@ def render_trace_md(items):
     return "\n".join(L)
 
 
+# ================================================================ ROUND-4 SCORED REPORT (`scored RUN_DIR OUT_DIR`)
+#
+# Written and committed before the round-4 scored run (s14: R4-(i) (a)-(f), R4 REVIEW WORDING, PIN R4 Julia probe,
+# PIN R4 population REPORT RULES (i)-(iv); s13 13.6-13.8 with AMENDMENT C and D). Inputs: RUN_DIR/state.json
+# (harvest_r4.py), adapters/harvest_r4/manifest.json (the frozen adapter decisions and choices). Outputs in OUT_DIR:
+# harvest_report_r4.json / .md, trace_list_r4.json / .md ((f), before any trace), rejection_sample_r4.json and
+# HANDCHECK_R4.md (13.7, before any check). Nothing here is checked or confirmed: every check is a
+# REVIEW_LABEL check done after these files are committed.
+PYGIMLI = "gimli-org/pyGIMLi"
+STRATA = ("DIRECT", "DELEGATE")
+STRATUM_N = {"DIRECT": 14, "DELEGATE": 45}
+SAMPLE_SEED_R4 = "20261205:rej4"
+MANIFEST_R4 = os.path.join(HERE, "adapters", "harvest_r4", "manifest.json")
+# s14 PIN R4 population REPORT RULE (iii), the line's numbers copied
+LOW_RECALL = ("Recall is low by construction: callee matching is liberal (simple name and arity, no Julia type "
+              "resolution) and the population still came out at 59, with 0 kept in sintefmath/Jutul.jl (371 in "
+              "scope), code-saturne/code_saturne (134) and GeoscienceAustralia/anuga_core (111), so the miss is the "
+              "gate's structure, not its matching; the recall gap goes to round 5 under its own dated line and "
+              "predictions.")
+# s14 PIN R4 population line, KNOWN RULE ARTEFACT, its wording copied
+RULE_ARTEFACT = ("KNOWN RULE ARTEFACT (disclosed, not fixed this round): the frozen own-body rule counts a loop index "
+                 "over an RHS buffer (for i in eachindex(integrator.du)) as an RHS result; it is the (c) evidence "
+                 "recorded for PERK_k2!.")
+AMBIGUOUS_NOTE = ("AMBIGUOUS-CONTRACT: 0 by definition. The both-contract rule (b) and AMBIGUOUS-CONTRACT were "
+                  "withdrawn by s13 AMENDMENT C, which s14 keeps (the 13.5 gate under C); every verdict is the STATE "
+                  "verdict, and a map that is RK-FORM only when read as an increment is reported as INCREMENT-ONLY.")
+CATS = ("ACCEPTED", "INCREMENT-ONLY", "AFFINE-BUT-INCONSISTENT", "REJECTED", "UNKNOWN")
+
+
+def category(r):
+    if r["verdict"] == ACCEPTED:
+        return "ACCEPTED"
+    if r.get("flag") == INCREMENT_ONLY:
+        return "INCREMENT-ONLY"
+    if r["verdict"] == ABI:
+        return "AFFINE-BUT-INCONSISTENT"
+    return r["verdict"]
+
+
+def cause_group(cause):
+    if cause.startswith("adapter construction failed"):
+        return "adapter construction failed"
+    return cause
+
+
+INCONCLUSIVE_REASONS = (("checker refusal", "checker refusal"), ("missing profile", "missing profile"),
+                        ("above the highest decided order", "claim above the decided range"),
+                        ("no RK-FORM verdict", "no RK-FORM verdict"),
+                        ("no pinned Julia layer-2 code", "layer 2 not run (no pinned Julia layer-2 code)"),
+                        ("layer 2 not run", "layer 2 not run on this problem"),
+                        ("CONSISTENT with no p", "13.4 fit consistent with no p"),
+                        ("CONSISTENT with several p", "13.4 fit consistent with several p"),
+                        ("layer 2 ", "layer 2 not run (timeout or crash)"),
+                        ("profile: order 1 is", "NOT-CERTIFIED at order 1"),
+                        ("profile orders not", "profile orders not 1..n"))
+
+
+def inconclusive_reason(text):
+    for key, label in INCONCLUSIVE_REASONS:
+        if key in text:
+            return label
+    return "other"
+
+
+def wilson_of(k, n):
+    return {"k": k, "n": n, "share": (k / n if n else None), "wilson95": H.wilson(k, n)}
+
+
+def _rate_md(x):
+    if not x["n"]:
+        return f"{x['k']}/0 (n/a)"
+    return f"{x['k']}/{x['n']} = {x['share']:.3f} (Wilson 95% [{x['wilson95'][0]:.3f}, {x['wilson95'][1]:.3f}])"
+
+
+def _tl(repo):
+    return f" ({TRIXI_LABEL})" if repo == TRIXI_REPO else ""
+
+
+def rejection_sample_r4(maps):
+    """13.7 with the round-4 seed: n = min(30, #rejections), stratified by class (largest remainder, at least 1 per
+    class, ties by class name), within a class the first by sha256(seed|id); plus min(5, #) ACCEPTED maps whose
+    adapter made a non-forced choice (harvest.rejection_sample's rule, seed SAMPLE_SEED_R4)."""
+    import hashlib
+    from fractions import Fraction
+
+    def rank(key):
+        return hashlib.sha256(f"{SAMPLE_SEED_R4}|{key}".encode()).hexdigest()
+
+    rej = [r for r in maps if r["verdict"] == H.REJECTED]
+    n = min(30, len(rej))
+    by = {}
+    for r in rej:
+        by.setdefault(r["class"], []).append(r)
+    alloc = {k: 1 for k in by} if n else {}
+    rest = n - len(alloc)
+    if rest > 0:
+        quota = {k: Fraction(rest * len(v), len(rej)) for k, v in by.items()}
+        base = {k: int(q) for k, q in quota.items()}
+        left = rest - sum(base.values())
+        for k in by:
+            alloc[k] += base[k]
+        for k in sorted(by, key=lambda k: (-(quota[k] - base[k]), k))[:left]:
+            alloc[k] += 1
+    picked = []
+    for k in sorted(by):
+        picked += sorted(by[k], key=lambda r: rank(r["id"]))[:min(alloc[k], len(by[k]))]
+    acc = [r for r in maps if r["verdict"] == ACCEPTED and any(c != "none" for c in r.get("choices", []))]
+    acc_pick = sorted(acc, key=lambda r: rank(r["id"]))[:min(5, len(acc))]
+    acc_pick.sort(key=lambda r: (r["stratum"] != "DIRECT", r["id"]))
+    return {"seed": SAMPLE_SEED_R4, "rejections": len(rej), "n": n, "allocation": alloc,
+            "rejection_items": [{"id": r["id"], "stratum": r["stratum"], "repo": r["repo"], "class": r["class"],
+                                 "site": r["site"], "config": r.get("from_config"),
+                                 "adapter_mediated": bool(r.get("adapter_mediated")),
+                                 "label": TRIXI_LABEL if r["repo"] == TRIXI_REPO else None} for r in picked],
+            "accepted_adapter_choice_items": [{"id": r["id"], "stratum": r["stratum"], "repo": r["repo"],
+                                               "choices": r["choices"], "mark": "accepted, adapter choice",
+                                               "label": TRIXI_LABEL if r["repo"] == TRIXI_REPO else None}
+                                              for r in acc_pick]}
+
+
+def _count_block(ms):
+    """Counts of one group of maps: categories, accepted split by table_kind, rejections by class, UNKNOWN by cause."""
+    out = {"maps": len(ms), **{c: 0 for c in CATS}, "accepted_computed_exact": 0,
+           "accepted_computed_within_bound": 0, "ambiguous_contract": 0, "rejections_by_class": {},
+           "unknown_by_cause": {}}
+    for r in ms:
+        cat = category(r)
+        out[cat] += 1
+        if cat == "ACCEPTED":
+            out["accepted_computed_exact" if r.get("table_kind") == "COMPUTED"
+                else "accepted_computed_within_bound"] += 1
+        elif cat == "REJECTED":
+            out["rejections_by_class"][r["class"]] = out["rejections_by_class"].get(r["class"], 0) + 1
+        elif cat == "UNKNOWN":
+            g = cause_group(r["cause"])
+            out["unknown_by_cause"][g] = out["unknown_by_cause"].get(g, 0) + 1
+    return out
+
+
+def _bounds(ms):
+    n = len(ms)
+    acc = sum(r["verdict"] == ACCEPTED for r in ms)
+    rej = sum(r["verdict"] == H.REJECTED for r in ms)
+    lo, hi = acc, acc + rej
+    return {"n": n, "if_none_confirm": wilson_of(lo, n), "if_all_sampled_confirm": wilson_of(hi, n),
+            "interpretation": ("both bounds are under 50%: the recogniser is the bottleneck (13.8)" if n and hi / n < 0.5
+                               else "both bounds are at or above 50%" if n and lo / n >= 0.5 else
+                               "the bounds straddle 50%: the 13.7 check decides" if n else "no maps")}
+
+
+def _r4_bounds_from_manifest(man):
+    """(d) from the frozen round-4 adapter decisions (manifest), per stratum: at least the maps with an adapter, at
+    most the maps not read as 'not a step map'."""
+    out = {}
+    for s in STRATA:
+        es = [e for e in man["maps"].values() if e["stratum"] == s]
+        nsm = sum(1 for e in es if not e["adapter"] and e["reason"] == "not a step map")
+        out[s] = {"maps": len(es), "at_least": sum(1 for e in es if e["adapter"]), "at_most": len(es) - nsm,
+                  "not_a_step_map": nsm,
+                  "no_adapter_by_reason": {x: sum(1 for e in es if not e["adapter"] and e["reason"] == x)
+                                           for x in H.NO_ADAPTER_REASONS}}
+    return out
+
+
+def scored(run, out_dir):
+    state = json.load(open(os.path.join(run, "state.json")))
+    maps = [state["maps"][k] for k in sorted(state["maps"])]
+    man = json.load(open(MANIFEST_R4))
+    assert len(maps) == 59, f"expected 59 maps, got {len(maps)}"
+    sel = {"all": lambda r: True, "excluding gimli-org/pyGIMLi": lambda r: r["repo"] != PYGIMLI}
+    rep = {"what": "round 4 scored report (s14; report_r4.scored)", "report_r4_py_sha256": H.sha256(ME),
+           "harvest_py_sha256": H.sha256(os.path.join(HERE, "harvest.py")),
+           "harvest_r4_py_sha256": H.sha256(os.path.join(HERE, "harvest_r4.py")),
+           "manifest_sha256": H.sha256(MANIFEST_R4), "starts": state["starts"],
+           "restarts": len(state["starts"]) - 1,
+           "notes": {"low_recall": LOW_RECALL, "rule_artefact": RULE_ARTEFACT, "ambiguous_contract": AMBIGUOUS_NOTE,
+                     "trixi_label": TRIXI_LABEL, "review": REVIEW_LABEL, "already_known": ALREADY_KNOWN},
+           "step_map_bounds_r4": _r4_bounds_from_manifest(man)}
+    per_map_lines = {r["id"]: lines_of(r) for r in maps if "configs" in r}
+    rep["strata"] = {}
+    for s in STRATA:
+        ms = [r for r in maps if r["stratum"] == s]
+        assert len(ms) == STRATUM_N[s], (s, len(ms))
+        st = {}
+        for name, f in sel.items():
+            sub = [r for r in ms if f(r)]
+            blk = _count_block(sub)
+            blk["accepted_rate"] = wilson_of(blk["ACCEPTED"], len(sub))
+            blk["accepted_exact_rate"] = wilson_of(blk["accepted_computed_exact"], len(sub))
+            blk["accepted_within_bound_rate"] = wilson_of(blk["accepted_computed_within_bound"], len(sub))
+            blk["x13_8"] = _bounds(sub)
+            st[name] = blk
+        st["by_entry"] = {k: _count_block([r for r in ms if r["passed_on"] == k]) for k in ("own body", "one level")}
+        st["by_round3"] = {"seen in round 3": _count_block([r for r in ms if r["seen_in_round3"]]),
+                           "new": _count_block([r for r in ms if not r["seen_in_round3"]])}
+        st["by_entry_excluding_pygimli"] = {k: _count_block([r for r in ms if r["passed_on"] == k
+                                                             and r["repo"] != PYGIMLI])
+                                            for k in ("own body", "one level")}
+        st["by_round3_excluding_pygimli"] = {
+            "seen in round 3": _count_block([r for r in ms if r["seen_in_round3"] and r["repo"] != PYGIMLI]),
+            "new": _count_block([r for r in ms if not r["seen_in_round3"] and r["repo"] != PYGIMLI])}
+        rep["strata"][s] = st
+    rep["totals_counts_only"] = {name: _count_block([r for r in maps if f(r)]) for name, f in sel.items()}
+    rep["totals_by_entry"] = {k: _count_block([r for r in maps if r["passed_on"] == k])
+                              for k in ("own body", "one level")}
+    rep["totals_by_round3"] = {"seen in round 3": _count_block([r for r in maps if r["seen_in_round3"]]),
+                               "new": _count_block([r for r in maps if not r["seen_in_round3"]])}
+    repos = {}
+    for r in maps:
+        d = repos.setdefault(r["repo"], {"maps": 0, "DIRECT": 0, "DELEGATE": 0, "own body": 0, "one level": 0,
+                                         "seen": 0, "new": 0, **{c: 0 for c in CATS}, "candidates": 0,
+                                         "candidates_already_known": 0, "no_stated_claim_configs": 0,
+                                         "label": TRIXI_LABEL if r["repo"] == TRIXI_REPO else None})
+        d["maps"] += 1
+        d[r["stratum"]] += 1
+        d[r["passed_on"]] += 1
+        d["seen" if r["seen_in_round3"] else "new"] += 1
+        d[category(r)] += 1
+        for ln in per_map_lines.get(r["id"], []):
+            if ln["status"] == CANDIDATE:
+                d["candidates_already_known" if KNOWN_R4.get(ln["config"]) else "candidates"] += 1
+        d["no_stated_claim_configs"] += sum(isinstance(claim_of(c["config"]), NoStatedClaim)
+                                            for c in r.get("configs", []))
+    rep["by_repository"] = dict(sorted(repos.items()))
+    rep["maps"] = [{"id": r["id"], "stratum": r["stratum"], "repo": r["repo"], "passed_on": r["passed_on"],
+                    "seen_in_round3": r["seen_in_round3"], "category": category(r), "verdict": r["verdict"],
+                    "flag": r.get("flag"), "table_kind": r.get("table_kind"), "class": r.get("class"),
+                    "site": r.get("site"), "cause": r.get("cause"), "detail": r.get("detail"),
+                    "adapter_rule": r.get("adapter_rule"), "adapter_mediated": bool(r.get("adapter_mediated")),
+                    "adapter_source": r.get("adapter_source"), "choices": r.get("choices"),
+                    "label": TRIXI_LABEL if r["repo"] == TRIXI_REPO else None,
+                    "configs": config_rows(r) if "configs" in r else None,
+                    "config_results": [{k: c.get(k) for k in ("config", "verdict", "flag", "table_kind", "cause",
+                                                              "class", "site", "detail", "stacktrace")}
+                                       for c in r.get("configs", [])] or None}
+                   for r in maps]
+    lines = [dict(ln, id=mid, stratum=state["maps"][mid]["stratum"], repo=state["maps"][mid]["repo"],
+                  known=KNOWN_R4.get(ln["config"])) for mid, ls in per_map_lines.items() for ln in ls]
+    cands = [ln for ln in lines if ln["status"] == CANDIDATE]
+    rep["candidates"] = cands
+    rep["candidate_counts"] = {s: {"discoveries": sum(1 for ln in cands if ln["stratum"] == s and not ln["known"]),
+                                   "already_known": sum(1 for ln in cands if ln["stratum"] == s and ln["known"])}
+                               for s in STRATA}
+    rep["inconclusive_by_reason"] = {}
+    for ln in lines:
+        if ln["status"] == INCONCLUSIVE:
+            k = inconclusive_reason(ln["text"])
+            rep["inconclusive_by_reason"].setdefault(ln["stratum"], {}).setdefault(k, []).append(
+                {"id": ln["id"], "config": ln["config"], "kind": ln["kind"], "text": ln["text"],
+                 "label": ln["label"]})
+    rep["notes_lines"] = [ln for ln in lines if ln["status"] == "NOTE"]
+    rep["no_stated_claim_configs"] = [{"id": r["id"], "stratum": r["stratum"], "repo": r["repo"],
+                                       "config": c["config"], "note": claim_of(c["config"]).note}
+                                      for r in maps for c in r.get("configs", [])
+                                      if isinstance(claim_of(c["config"]), NoStatedClaim)]
+    run_cfgs = {c["config"] for r in maps for c in r.get("configs", [])}
+    rep["moved_to_no_stated_claim"] = {repo: {"count": len([c for c in v if c in run_cfgs]),
+                                              "configs": [c for c in v if c in run_cfgs]}
+                                       for repo, v in sorted(moved_to_no_stated_claim().items())}
+    rep["layer2"] = {f"{r['id']} | {c['config']}": H.layer2_status(c)[0] for r in maps for c in r.get("configs", [])}
+    rep["sample"] = rejection_sample_r4(maps)
+    rep["trace_list"] = trace_list(maps)
+    for it in rep["trace_list"]:
+        it["already_known"] = KNOWN_R4.get(it["config"])
+    os.makedirs(out_dir, exist_ok=True)
+    _dump(os.path.join(out_dir, "harvest_report_r4.json"), rep)
+    _dump(os.path.join(out_dir, "trace_list_r4.json"),
+          {"what": "s14 R4-(i) (f): every CANDIDATE of the round-4 scored run, to trace; generated and committed "
+                   "before any trace starts", "review": REVIEW_LABEL,
+           "report_r4_py_sha256": rep["report_r4_py_sha256"], "run": run, "items": rep["trace_list"]})
+    _dump(os.path.join(out_dir, "rejection_sample_r4.json"), rep["sample"])
+    with open(os.path.join(out_dir, "harvest_report_r4.md"), "w") as fh:
+        fh.write(render_scored_md(rep))
+    with open(os.path.join(out_dir, "trace_list_r4.md"), "w") as fh:
+        fh.write(render_trace_md(rep["trace_list"]).replace("# Round 4: CANDIDATEs to trace",
+                                                            "# Round 4 scored run: CANDIDATEs to trace", 1)
+                 + "\n" + _trace_checklist(rep, state))
+    with open(os.path.join(out_dir, "HANDCHECK_R4.md"), "w") as fh:
+        fh.write(render_handcheck_md(rep, state))
+    return rep
+
+
+def _dump(path, doc):
+    with open(path, "w") as fh:
+        json.dump(doc, fh, indent=1, ensure_ascii=False, default=str)
+        fh.write("\n")
+
+
+def _src_line(repo, cite):
+    """Text of a repository-relative 'path:line' (first line of a range) in the round-3 checkout."""
+    try:
+        path, _, line = cite.split("  (")[0].rpartition(":")
+        first = int(line.split("-")[0].split(",")[0])
+        txt = open(os.path.join(H.H3, "src", H.repo_dir(repo), path), errors="replace").read().splitlines()
+        return txt[first - 1].strip()
+    except Exception:      # noqa: BLE001
+        return None
+
+
+def _trace_checklist(rep, state):
+    L = ["# Checklist for the reviewing session (nothing below has been checked)", "",
+         f"Every item is checked by {REVIEW_LABEL}. For each T-item: (1) open the report-code function named and "
+         "confirm the CANDIDATE comes from a certified value or a two-layer contradiction, not from an absent value; "
+         "(2) read the repository source at the claim's cite and at the constants' lines; (3) check the provenance "
+         "of every constant the table is built from (PIN 13.9): written as an exact literal, or computed with more "
+         "than one floating-point operation before the probe sees it; (4) for an adapter-mediated map, rule out a "
+         "fault of the adapter (template, its choices, the f! wrapper).", ""]
+    for i, it in enumerate(rep["trace_list"], 1):
+        cite = getattr(claim_of(it["config"]), "cite", None)
+        L += [f"## T{i} checklist: {it['config']}" + (f" ({it['label']})" if it.get("label") else ""),
+              f"- claim cite: {cite or 'none (NO STATED CLAIM)'}"
+              + (f"; line: `{_src_line(it['repo'], cite)}`" if cite else ""),
+              f"- constants: {it['constants']}",
+              f"- adapter choices: {'; '.join(state['maps'][it['id']].get('choices', [])) or 'none'}"]
+        if it.get("already_known"):
+            L.append(f"- {it['already_known']}")
+        L += ["- [ ] report-code path traced  - [ ] source lines read  - [ ] constants provenance checked"
+              + ("  - [ ] adapter fault ruled out" if it["adapter_mediated"] else ""), ""]
+    return "\n".join(L) + "\n"
+
+
+def render_handcheck_md(rep, state):
+    smp = rep["sample"]
+    L = ["# Round 4 scored run: 13.7 check list", "",
+         f"Seed '{smp['seed']}'. Rejections: {smp['rejections']}; sampled n = {smp['n']} (allocation by class "
+         f"{smp['allocation']}). ACCEPTED maps whose adapter made a non-forced choice: "
+         f"{len(smp['accepted_adapter_choice_items'])} listed, marked 'accepted, adapter choice'.",
+         f"Checks: {REVIEW_LABEL}. Generated and committed before any check; nothing below has been checked.", ""]
+    if not smp["rejection_items"]:
+        L += ["No rejections: the rejection sample is empty.", ""]
+    for i, it in enumerate(smp["rejection_items"], 1):
+        L += [f"## R{i}. {it['id']} ({it['stratum']}){_tl(it['repo'])}",
+              f"- class: {it['class']}; config: {it.get('config')}"
+              + (" (adapter-mediated)" if it["adapter_mediated"] else ""),
+              f"- raise site: {it['site']}", f"- line: `{H._src_line(it['repo'], it['site'])}`",
+              "- [ ] site right  - [ ] class right", ""]
+    for i, it in enumerate(smp["accepted_adapter_choice_items"], 1):
+        r = state["maps"][it["id"]]
+        L += [f"## A{i}. {it['id']} ({it['stratum']}), accepted, adapter choice{_tl(it['repo'])}"]
+        L += [f"- choice: {c}" for c in it["choices"]]
+        for c in r.get("configs", []):
+            L.append(f"- {c['config']}: A = {c.get('A')}, b = {c.get('b')}, c = {c.get('c')}, table_kind "
+                     f"{c.get('table_kind')}; constants: {constants_of(c['config'])}")
+        L += ["- [ ] the choices do not change what is certified", ""]
+    cand_ids = {ln["id"] for ln in rep["candidates"]}
+    med = [r for r in rep["maps"] if r["adapter_mediated"]
+           and (r["category"] in ("REJECTED", "AFFINE-BUT-INCONSISTENT") or r["id"] in cand_ids)]
+    L += ["# Adapter-mediated results (AMENDMENT D (iii))", "",
+          f"{len(med)} map(s) with an R2' template adapter have a REJECTED or AFFINE-BUT-INCONSISTENT verdict or a "
+          "CANDIDATE line. Each is 'adapter-mediated': a fault of the adapter (our code) is ruled out before "
+          "anything is reported as a defect in the repository.", ""]
+    for i, r in enumerate(med, 1):
+        L += [f"## M{i}. {r['id']} ({r['stratum']}), adapter-mediated{_tl(r['repo'])}",
+              f"- verdict: {r['verdict']}{' ' + r['flag'] if r.get('flag') else ''}; class: {r.get('class')}; site: "
+              f"{r.get('site')}"]
+        if r.get("site"):
+            L.append(f"- line: `{H._src_line(r['repo'], r['site'])}`")
+        L += [f"- adapter choice: {c}" for c in (r.get("choices") or [])]
+        L += ["- [ ] adapter fault ruled out (template, its choices, the f! wrapper)  - [ ] site/class right", ""]
+    return "\n".join(L) + "\n"
+
+
+def _blk_md(b):
+    rej = ", ".join(f"{k} {v}" for k, v in sorted(b["rejections_by_class"].items())) or "none"
+    unk = ", ".join(f"{k} {v}" for k, v in sorted(b["unknown_by_cause"].items())) or "none"
+    return (f"{b['maps']} maps: ACCEPTED {b['ACCEPTED']} (COMPUTED exact {b['accepted_computed_exact']}, "
+            f"COMPUTED-WITHIN-BOUND {b['accepted_computed_within_bound']}); AMBIGUOUS-CONTRACT "
+            f"{b['ambiguous_contract']}; INCREMENT-ONLY {b['INCREMENT-ONLY']}; AFFINE-BUT-INCONSISTENT (not flagged) "
+            f"{b['AFFINE-BUT-INCONSISTENT']}; REJECTED {b['REJECTED']} ({rej}); UNKNOWN {b['UNKNOWN']} ({unk})")
+
+
+def render_scored_md(rep):
+    L = ["# Round 4 scored run report (s14; 59 maps of the PIN R4 population)", "",
+         f"report_r4.py sha256 `{rep['report_r4_py_sha256']}`; harvest_r4.py sha256 `{rep['harvest_r4_py_sha256']}`; "
+         f"harvest.py sha256 `{rep['harvest_py_sha256']}`; manifest sha256 `{rep['manifest_sha256']}`. Starts: "
+         f"{len(rep['starts'])} (restarts: {rep['restarts']}).", "",
+         "Wording: a CANDIDATE is a candidate, never a defect, until it is traced ((f)) and checked "
+         f"({REVIEW_LABEL}). Every Trixi.jl line, row and item carries the label '{TRIXI_LABEL}'.", "",
+         "## Rules stated before the run", "", f"- {LOW_RECALL}", f"- {RULE_ARTEFACT}", f"- {AMBIGUOUS_NOTE}",
+         f"- The pyGIMLi order-3 stage-time defect is reported as '{ALREADY_KNOWN}' and is excluded from every "
+         "discovery count.",
+         "- Rates are given per stratum only (DIRECT n = 14, DELEGATE n = 45), each also excluding gimli-org/pyGIMLi; "
+         "they are never pooled (R4-(iii)(5)). DELEGATE has 45 maps, all taken (no draw), so its counts are exact "
+         "counts of the stratum; the Wilson intervals are given as REPORT RULE (ii) asks.", ""]
+    b = rep["step_map_bounds_r4"]
+    L += ["## Step-map bounds from the frozen adapter decisions ((d); adapters/harvest_r4/manifest.json)", ""]
+    for s in STRATA:
+        L.append(f"- {s}: at least {b[s]['at_least']}, at most {b[s]['at_most']} of {b[s]['maps']} maps "
+                 f"({b[s]['not_a_step_map']} read as 'not a step map'; no adapter by reason: "
+                 + ", ".join(f"{k} {v}" for k, v in b[s]["no_adapter_by_reason"].items()) + ")")
+    L += ["", "## Per repository (REPORT RULE (i))", "",
+          "| repository | maps | DIRECT | DELEGATE | own body | one level | seen | new | ACCEPTED | INCREMENT-ONLY | "
+          "ABI | REJECTED | UNKNOWN | CANDIDATE lines (discoveries) | already known | NO STATED CLAIM configs |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for repo, d in rep["by_repository"].items():
+        L.append(f"| {repo}{_tl(repo)} | {d['maps']} | {d['DIRECT']} | {d['DELEGATE']} | {d['own body']} | "
+                 f"{d['one level']} | {d['seen']} | {d['new']} | {d['ACCEPTED']} | {d['INCREMENT-ONLY']} | "
+                 f"{d['AFFINE-BUT-INCONSISTENT']} | {d['REJECTED']} | {d['UNKNOWN']} | {d['candidates']} | "
+                 f"{d['candidates_already_known']} | {d['no_stated_claim_configs']} |")
+    L += ["", "## Headline per stratum (accepted RK-FORM and certified, split by table_kind)", ""]
+    for s in STRATA:
+        st = rep["strata"][s]
+        L += [f"### {s}", ""]
+        for name in ("all", "excluding gimli-org/pyGIMLi"):
+            x = st[name]
+            L += [f"- {name}: {_blk_md(x)}",
+                  f"  - accepted rate {_rate_md(x['accepted_rate'])}; COMPUTED exact "
+                  f"{_rate_md(x['accepted_exact_rate'])}; COMPUTED-WITHIN-BOUND "
+                  f"{_rate_md(x['accepted_within_bound_rate'])}",
+                  f"  - 13.8: if none of the sampled rejections is confirmed {_rate_md(x['x13_8']['if_none_confirm'])}"
+                  f"; if all sampled sites confirm {_rate_md(x['x13_8']['if_all_sampled_confirm'])}; "
+                  f"{x['x13_8']['interpretation']}"]
+        for k, v in st["by_entry"].items():
+            L.append(f"- entered by {k}: {_blk_md(v)}; excluding pyGIMLi: "
+                     f"{_blk_md(st['by_entry_excluding_pygimli'][k])}")
+        for k, v in st["by_round3"].items():
+            L.append(f"- {k}: {_blk_md(v)}; excluding pyGIMLi: {_blk_md(st['by_round3_excluding_pygimli'][k])}")
+        c = rep["candidate_counts"][s]
+        L += [f"- CANDIDATE lines: {c['discoveries']} counted as discoveries; {c['already_known']} already known "
+              "(not counted)", ""]
+    L += ["## Totals (counts only; rates are never pooled)", ""]
+    for name, x in rep["totals_counts_only"].items():
+        L.append(f"- {name}: {_blk_md(x)}")
+    for k, v in rep["totals_by_entry"].items():
+        L.append(f"- entered by {k}: {_blk_md(v)}")
+    for k, v in rep["totals_by_round3"].items():
+        L.append(f"- {k}: {_blk_md(v)}")
+    L += ["", "## Every map", ""]
+    for m in rep["maps"]:
+        L.append(f"- {m['id']} [{m['stratum']}, {m['passed_on']}, "
+                 f"{'seen in round 3' if m['seen_in_round3'] else 'new'}]: {m['category']}"
+                 + (f" ({m['table_kind']})" if m.get("table_kind") else "")
+                 + (f", class {m['class']} at {m['site']}" if m.get("class") else "")
+                 + (f", cause {m['cause']}" if m.get("cause") else "")
+                 + (", adapter-mediated" if m["adapter_mediated"] else "") + _tl(m["repo"]))
+        for c in m.get("config_results") or []:
+            L.append(f"  - {c['config']}: {c['verdict']}{' ' + c['flag'] if c.get('flag') else ''}"
+                     + (f", {c['table_kind']}" if c.get("table_kind") else "")
+                     + (f", cause {c['cause']}" if c.get("cause") else "")
+                     + (f", class {c['class']} at {c['site']}" if c.get("class") else "")
+                     + (f", stack trace {c['stacktrace']}" if c.get("stacktrace") else "") + _tl(m["repo"]))
+        if m["category"] == "ACCEPTED" and m.get("choices"):
+            L.append("  - adapter choices the source does not force: " + "; ".join(m["choices"]) + _tl(m["repo"]))
+    L += ["", "## Rejections by class, with raise site", ""]
+    rej = sorted((m for m in rep["maps"] if m["category"] == "REJECTED"), key=lambda m: (m["class"], m["id"]))
+    L += [f"- {m['class']}: {m['id']} raised at {m['site']}" + (" (adapter-mediated)" if m["adapter_mediated"] else "")
+          + _tl(m["repo"]) for m in rej] or ["- none"]
+    L += ["", "## UNKNOWN by cause", ""]
+    unk = {}
+    for m in rep["maps"]:
+        if m["category"] == "UNKNOWN":
+            unk.setdefault(cause_group(m["cause"]), []).append(m)
+    for k, ms in sorted(unk.items()):
+        L.append(f"- {k}: {len(ms)}")
+        L += [f"  - {m['id']}{_tl(m['repo'])}" for m in ms]
+    L += ["", "## CANDIDATE lines (R4-(i) (a); every one is on the trace list)", ""]
+    L += [f"- {ln['id']} | {ln['config']} [{ln['kind']}]: {ln['text']}"
+          + (f" -- {ln['known']}" if ln.get("known") else "") + _tl(ln["repo"]) for ln in rep["candidates"]] \
+        or ["- none"]
+    L += ["", "## INCONCLUSIVE lines by reason (R4-(i) (b))", ""]
+    for s in STRATA:
+        for k, v in sorted(rep["inconclusive_by_reason"].get(s, {}).items()):
+            L.append(f"- {s}, {k}: {len(v)}")
+            L += [f"  - {x['id']} | {x['config']} [{x['kind']}]: {x['text']}"
+                  + (f" ({x['label']})" if x.get("label") else "") for x in v]
+    if rep["notes_lines"]:
+        L += ["", "Notes (never CANDIDATEs):", ""]
+        L += [f"- {ln['id']} | {ln['config']}: {ln['text']}{_tl(ln['repo'])}" for ln in rep["notes_lines"]]
+    L += ["", "## NO STATED CLAIM (R4-(i) (c), (e))", "",
+          f"Configurations run with NO STATED CLAIM: {len(rep['no_stated_claim_configs'])}."]
+    L += [f"- {x['id']} | {x['config']}: {x['note']}{_tl(x['repo'])}" for x in rep["no_stated_claim_configs"]]
+    L += ["", "Configurations that had a round-3 claim and moved to NO STATED CLAIM under (c), per repository "
+          "(counted over the configurations run in round 4):"]
+    L += [f"- {repo}: {v['count']} ({'; '.join(v['configs'])})" for repo, v in rep["moved_to_no_stated_claim"].items()]
+    smp = rep["sample"]
+    L += ["", "## 13.7", "",
+          f"Rejection sample (seed '{smp['seed']}'): {len(smp['rejection_items'])} of {smp['rejections']} rejections; "
+          f"ACCEPTED maps with a non-forced adapter choice: {len(smp['accepted_adapter_choice_items'])}. The list is "
+          f"rejection_sample_r4.json and the check list HANDCHECK_R4.md; checks are {REVIEW_LABEL} and have not been "
+          "done.", "", f"Trace list ((f)): {len(rep['trace_list'])} CANDIDATE lines in trace_list_r4.json / "
+          f"trace_list_r4.md, with a checklist; each is checked by {REVIEW_LABEL}; none is traced here.", "",
+          "## Layer 2 (13.4; Python configurations only, no pinned Julia layer-2 code)", ""]
+    L += [f"- {k}: {v}" + _tl(k.split(":", 1)[0]) for k, v in sorted(rep["layer2"].items())]
+    return "\n".join(L) + "\n"
+
+
 if __name__ == "__main__":
-    report(sys.argv[1], sys.argv[2])
+    if sys.argv[1] == "scored":
+        scored(sys.argv[2], sys.argv[3])
+    else:
+        report(sys.argv[1], sys.argv[2])

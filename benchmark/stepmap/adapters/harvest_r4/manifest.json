@@ -1,0 +1,1855 @@
+{
+ "counts": {
+  "DELEGATE": {
+   "adapter (new R2')": 2,
+   "adapter (reused R2')": 1,
+   "f is not a right-hand side of y": 1,
+   "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)": 7,
+   "not a step map": 34
+  },
+  "DIRECT": {
+   "adapter (reused R0)": 3,
+   "adapter (reused R2')": 3,
+   "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)": 1,
+   "not a step map": 7
+  }
+ },
+ "delegate_sample_r4_json_sha256": "c1e4f0275c9d45eac55513dc68f1a4e5ba2d5977cc45e4d1a448b7e60b80c046",
+ "harvest_adapters_r4_py_sha256": "0b56609132909f3c7b37ea8a21b9e412dd66ab831ac0a3b1c22b47ff4bf6c5a8",
+ "maps": {
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!": {
+   "adapter": true,
+   "adapter_kind": "delegate",
+   "adapter_mediated": true,
+   "algorithm_definitions": {
+    "ARK437L2SA1": "src/solvers/imex_tableaus.jl:904",
+    "ARK548L2SA2": "src/solvers/imex_tableaus.jl:991",
+    "ARS111": "src/solvers/imex_tableaus.jl:192",
+    "ARS121": "src/solvers/imex_tableaus.jl:204",
+    "ARS122": "src/solvers/imex_tableaus.jl:219",
+    "ARS222": "src/solvers/imex_tableaus.jl:285",
+    "ARS232": "src/solvers/imex_tableaus.jl:260",
+    "ARS233": "src/solvers/imex_tableaus.jl:235",
+    "ARS343": "src/solvers/imex_tableaus.jl:309",
+    "ARS443": "src/solvers/imex_tableaus.jl:347",
+    "DBM453": "src/solvers/imex_tableaus.jl:805",
+    "HOMMEM1": "src/solvers/imex_tableaus.jl:843",
+    "IMKG232a": "src/solvers/imex_tableaus.jl:415",
+    "IMKG232b": "src/solvers/imex_tableaus.jl:426",
+    "IMKG242a": "src/solvers/imex_tableaus.jl:437",
+    "IMKG242b": "src/solvers/imex_tableaus.jl:452",
+    "IMKG243a": "src/solvers/imex_tableaus.jl:467",
+    "IMKG252a": "src/solvers/imex_tableaus.jl:483",
+    "IMKG252b": "src/solvers/imex_tableaus.jl:498",
+    "IMKG253a": "src/solvers/imex_tableaus.jl:513",
+    "IMKG253b": "src/solvers/imex_tableaus.jl:529",
+    "IMKG254a": "src/solvers/imex_tableaus.jl:545",
+    "IMKG254b": "src/solvers/imex_tableaus.jl:560",
+    "IMKG254c": "src/solvers/imex_tableaus.jl:575",
+    "IMKG342a": "src/solvers/imex_tableaus.jl:590",
+    "IMKG343a": "src/solvers/imex_tableaus.jl:615",
+    "RK4": "src/solvers/explicit_tableaus.jl:121",
+    "SSP222": "src/solvers/imex_tableaus.jl:670",
+    "SSP22Heuns": "src/solvers/explicit_tableaus.jl:90",
+    "SSP322": "src/solvers/imex_tableaus.jl:693",
+    "SSP332": "src/solvers/imex_tableaus.jl:717",
+    "SSP33ShuOsher": "src/solvers/explicit_tableaus.jl:103",
+    "SSP433": "src/solvers/imex_tableaus.jl:772",
+    "SSPKnoth": "src/solvers/rosenbrock.jl:277"
+   },
+   "choices": [
+    "algorithm: every algorithm type CTS.init pairs with step_u!(integrator) from the five inputs, one config each: the 26 Unconstrained IMEXARKAlgorithmName types and the 4 IMEXSSPRKAlgorithmName types as IMEXAlgorithm(name, NewtonsMethod()), RK4 / SSP22Heuns / SSP33ShuOsher as ExplicitAlgorithm(name), SSPKnoth as RosenbrockAlgorithm(tableau(SSPKnoth()))",
+    "excluded algorithm family: LowStorageRungeKutta2N (LSRKEulerMethod, LSRK54CarpenterKennedy, LSRK144NiegemannDiehlBusch): not instantiated; init_cache builds the tableau in the state's element type, tableau(alg, eltype(du)) (lsrk.jl:49-51), and the step calls f in the incrementing form f(du, u, p, t, 1, A) (lsrk.jl:65), so through CTS.init the tableau would be converted to the probe's form type; the 2-argument map step_u!(int, ::LowStorageRungeKutta2NIncCache) (lsrk.jl:56) is probed by its own round-3 R0 adapter (RT = Float64)",
+    "excluded algorithm family: Multirate (multirate.jl:31), MultirateInfinitesimalStep (mis.jl:17) and WickerSkamarockRungeKutta (wickerskamarock.jl:15): not instantiated; their caches need a split right-hand side (prob.f isa SplitFunction, multirate.jl:71; prob.f.f1, mis.jl:95, wickerskamarock.jl:55), a fast/slow split that is not one of the five inputs",
+    "f enters as the explicit tendency T_exp! of ClimaODEFunction only (T_imp! = nothing: no Newton cache, imex_ark.jl:53-55, implicit increments NullBroadcasted, imex_ark.jl:82-83, so an IMEX algorithm runs its explicit tableau alone; for SSPKnoth W = nothing and J = 0, rosenbrock.jl:121-125, as in round 3)",
+    "NewtonsMethod() with its defaults for the IMEX constructors (unused without T_imp!)",
+    "f!(du, u, p, t) = (du .= f(t, u)); p = nothing",
+    "tspan = (t0, t0 + h); init(prob, alg; dt = h, save = false); int.u is prob.u0, so y0 is copied",
+    "state shape (2,), the probe's element type"
+   ],
+   "configs": [
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__ARS111.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS111",
+     "sha256": "889019c08c78bb4c8a939a94633075045f8b4091cac6796864ba7b115f29c95f",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__ARS121.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS121",
+     "sha256": "14229f315f49c9543da4d495f215b00eaeb1324497e2dfadd776e998fcf6327a",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__ARS122.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS122",
+     "sha256": "a55cc5c76b0043fb59878fcdee32878723b9e819406166c4bada7b76419932d7",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__ARS233.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS233",
+     "sha256": "3c89a8a1579c41acedf73734a2e2a622e1dd3c0a52bcb92731318ee2238dd717",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__ARS232.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS232",
+     "sha256": "ae120a830ecbe075f5bb3624ba79fc1d9f9a6e5806978599e6743fad5d632db6",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__ARS222.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS222",
+     "sha256": "e32d65bd693f6b4553d24c3b03e28aedd0bef821b79df3c6a3cd4f1596a909b8",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__ARS343.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS343",
+     "sha256": "427ba8aa4b386da21eedeae2d1ca31d86f84a7353029717be5810afaabe7d41a",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__ARS443.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS443",
+     "sha256": "a03419e4936d2f01823ed4639192ab0d4f0ba9ee68d22c4a2fe579338755298d",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__IMKG232a.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG232a",
+     "sha256": "7655da3770fe79216eb024afe50300d7d0e3c3cbc7d1305f900a6538d8ab0ab4",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__IMKG232b.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG232b",
+     "sha256": "0b9a2961537597a7e8f484c4fa8e3394cb4a90124c9ee2a94300e1fdc0774a5d",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__IMKG242a.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG242a",
+     "sha256": "b936335649a7ca22a5eb20982ce9b2d0fe352f0d6c9227223e1ebc259dd7c04a",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__IMKG242b.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG242b",
+     "sha256": "83805f48973d1d29242ce2ba5ddd72fb4ab80e534f949c275f0d87787bc94d48",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__IMKG243a.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG243a",
+     "sha256": "685fb549ceedf8e4ca144abb84fbbf5989ffcc157d5ad17bc3b641b7af40bbd2",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__IMKG252a.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG252a",
+     "sha256": "0e57b5c8e93b1b8e308caeed6891310e60454a1d7d8d16f8337bdaee3f98c798",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__IMKG252b.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG252b",
+     "sha256": "62688e611774d0857c48aa06c6a3affd5060cffa590fc79898a8bc02e3a6745d",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__IMKG253a.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG253a",
+     "sha256": "7862d55d326f958f6ee395a7dcfe6788da1ff80aff4ea535b6de97ef10349fa9",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__IMKG253b.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG253b",
+     "sha256": "98d5d888654421721bc7018d1a25393c69f8f827bd9ecd5fa04882ff826dc4e0",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__IMKG254a.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG254a",
+     "sha256": "ef1179407c37cbb88bd3f08c6fae36ff98c4525efce0200e22d836136ac09392",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__IMKG254b.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG254b",
+     "sha256": "9e2c6661baff701e9bdbf5ac7a7d603bed203e0f1f379d8c9c632835db2aaefe",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__IMKG254c.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG254c",
+     "sha256": "24fce689314ae5f5ebda5989f7c11f4adcbdfb13771d735cd3015b22f24e33b8",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__IMKG342a.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG342a",
+     "sha256": "efe93b40a93729f77abcea6c91b406cb6cfa40450cb2f7d3bca8f74d6210a588",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__IMKG343a.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG343a",
+     "sha256": "cc6eca23d91975b21a35c1fbb48b506fd656b7ae5c94c20e484bdae640ebb169",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__DBM453.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) DBM453",
+     "sha256": "266c69b73cefcc122e563a92c25518802aa812337c86d8f230a7a0ea7336d7f7",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__HOMMEM1.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) HOMMEM1",
+     "sha256": "1a1de65bca359287a8b27091c2851c9e4fec6556e0974a61d82662d90523d265",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__ARK437L2SA1.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) ARK437L2SA1",
+     "sha256": "828be9d6affe80036c7d8ce217564a238dbe5efb13d94139cd0f1f73462b6dae",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__ARK548L2SA2.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) ARK548L2SA2",
+     "sha256": "a7c62f05cbec88a04a3d709f6ee3a40a328ab662319802866e70c76861896a8d",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__SSP222.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) SSP222",
+     "sha256": "f33e2c3ff1f8598e144245fecbf469a14952dc1868cd4fdb96eb8c95d3de71a9",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__SSP322.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) SSP322",
+     "sha256": "e7f8968ad90bf5810e2949b6bddea9da0ab3a188b64a173333d174f61544e662",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__SSP332.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) SSP332",
+     "sha256": "22fc9a291b00ed9c3d313684f90e0c6c2432c68ae3a68cca7654ad0e7175d623",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__SSP433.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) SSP433",
+     "sha256": "a1982e01037e9303a8d68e4c866dd118658199df4bd6618ab2536df60536f148",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__RK4.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) RK4",
+     "sha256": "64298200a89e0eee9fa1434a3ab65b0ed3d732f34babe999efa60a84a9f0a1cb",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__SSP22Heuns.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) SSP22Heuns",
+     "sha256": "2f7d8d9583ec089672320cdd08ca51f560e3919c31d0c21f53692b5f7dff7f30",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__SSP33ShuOsher.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) SSP33ShuOsher",
+     "sha256": "f6f858a711eeda0bd0476583f961812d344000f84b15a9c8a310b597732a9531",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__SSPKnoth.jl",
+     "config": "ClimaTimeSteppers step_u!(integrator) SSPKnoth",
+     "sha256": "373aa6bfa38392c64e1a74d104a6a748f278f5b4185c971559b889e3791d048d",
+     "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
+     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+    }
+   ],
+   "language": "julia",
+   "one_level": {
+    "a": {
+     "call": "src/integrators.jl:450",
+     "callee": "step_u!",
+     "definition": "src/solvers/imex_ark.jl:69"
+    },
+    "b": {
+     "call": "src/integrators.jl:450",
+     "callee": "step_u!",
+     "definition": "src/solvers/imex_ark.jl:69"
+    },
+    "c": {
+     "call": "src/integrators.jl:450",
+     "callee": "step_u!",
+     "definition": "src/solvers/lsrk.jl:56"
+    }
+   },
+   "passed_on": "one level",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R2'",
+   "runner": "jl",
+   "seen_in_round3": false,
+   "source": "round-4 reading (new template from cts__RosenbrockCache.jl)",
+   "stratum": "DELEGATE",
+   "template_key": "CliMA/ClimaTimeSteppers.jl:TimeStepperIntegrator(init)"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/nl_solvers/newtons_method.jl:567:solve_krylov!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "src/nl_solvers/newtons_method.jl:567",
+   "language": "julia",
+   "one_level": {
+    "c": {
+     "call": "src/nl_solvers/newtons_method.jl:583",
+     "callee": "jvp!",
+     "definition": "src/nl_solvers/newtons_method.jl:173"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "Krylov solve for the Newton correction Δx inside NewtonsMethod; no state is advanced in time"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/nl_solvers/newtons_method.jl:745:solve_newton!": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "cite": "src/nl_solvers/newtons_method.jl:753",
+   "language": "julia",
+   "one_level": {
+    "c": {
+     "call": "src/nl_solvers/newtons_method.jl:799",
+     "callee": "line_search!",
+     "definition": "src/utilities/line_search.jl:30"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R2'",
+   "seen_in_round3": true,
+   "source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "stratum": "DIRECT",
+   "why": "solve_newton! iterates Newton's method on the residual f!(x) = 0 with Jacobian j! (max_iters, update_j, krylov_method, line_search)."
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/imex_ark.jl:108:update_stage!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "src/solvers/imex_ark.jl:109",
+   "language": "julia",
+   "one_level": {
+    "a": {
+     "call": "src/solvers/imex_ark.jl:108",
+     "callee": "update_stage!",
+     "definition": "src/solvers/imex_ssprk.jl:141"
+    },
+    "b": {
+     "call": "src/solvers/imex_ark.jl:108",
+     "callee": "update_stage!",
+     "definition": "src/solvers/imex_ssprk.jl:141"
+    },
+    "c": {
+     "call": "src/solvers/imex_ark.jl:108",
+     "callee": "update_stage!",
+     "definition": "src/solvers/imex_ssprk.jl:141"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R2'",
+   "seen_in_round3": true,
+   "source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "stratum": "DELEGATE",
+   "why": "update_stage!(integrator, cache, is::Tuple{Any}) runs a single IMEX-ARK stage (stage value, implicit solve, stage tendencies); the step's final combination is done in step_u! (imex_ark.jl:81-90)."
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/imex_ark.jl:110:update_stage!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "src/solvers/imex_ark.jl:110",
+   "language": "julia",
+   "one_level": {
+    "a": {
+     "call": "src/solvers/imex_ark.jl:111",
+     "callee": "update_stage!",
+     "definition": "src/solvers/imex_ssprk.jl:141"
+    },
+    "b": {
+     "call": "src/solvers/imex_ark.jl:111",
+     "callee": "update_stage!",
+     "definition": "src/solvers/imex_ssprk.jl:141"
+    },
+    "c": {
+     "call": "src/solvers/imex_ark.jl:111",
+     "callee": "update_stage!",
+     "definition": "src/solvers/imex_ssprk.jl:141"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "recursion over a tuple of stage indices, one stage update each (111-112); the step is step_u! (imex_ark.jl:69)"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/imex_ark.jl:114:update_stage!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "src/solvers/imex_ark.jl:114",
+   "language": "julia",
+   "one_level": {
+    "a": {
+     "call": "src/solvers/imex_ark.jl:125",
+     "callee": "solve_stage_implicit!",
+     "definition": "src/solvers/imex_ark.jl:177"
+    },
+    "b": {
+     "call": "src/solvers/imex_ark.jl:124",
+     "callee": "compute_stage_value!",
+     "definition": "src/solvers/imex_ark.jl:140"
+    },
+    "c": {
+     "call": "src/solvers/imex_ark.jl:125",
+     "callee": "solve_stage_implicit!",
+     "definition": "src/solvers/imex_ark.jl:177"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "one stage of the IMEX ARK step (stage value, implicit solve, stage tendencies); the step is step_u! (imex_ark.jl:69)"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/imex_ark.jl:177:solve_stage_implicit!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "src/solvers/imex_ark.jl:177",
+   "language": "julia",
+   "one_level": null,
+   "passed_on": "own body",
+   "reason": "not a step map",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "implicit solve of one stage equation (Newton on the stage value), not a step"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/imex_ark.jl:298:solve_implicit_equation!": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "cite": "src/solvers/imex_ark.jl:314",
+   "language": "julia",
+   "one_level": {
+    "a": {
+     "call": "src/solvers/imex_ark.jl:314",
+     "callee": "solve_newton!",
+     "definition": "src/nl_solvers/newtons_method.jl:745"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R2'",
+   "seen_in_round3": true,
+   "source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "stratum": "DIRECT",
+   "why": "solve_implicit_equation! solves the stage equation U = U₀ + dtγ*T(U) with solve_newton! using T!.Wfact as Jacobian."
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/imex_ssprk.jl:141:update_stage!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "src/solvers/imex_ssprk.jl:141",
+   "language": "julia",
+   "one_level": null,
+   "passed_on": "own body",
+   "reason": "not a step map",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "one stage of the IMEX SSPRK step; the step is step_u! of IMEXSSPRKCache"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/lsrk.jl:56:step_u!": {
+   "adapter": true,
+   "adapter_kind": "object",
+   "adapter_mediated": false,
+   "choices": [
+    "algorithm: each of the 3 LowStorageRungeKutta2N subtypes in lsrk.jl, one config each",
+    "tableau(alg, Float64) (RT = Float64)",
+    "state shape (2,)",
+    "p = nothing",
+    "integrator = NamedTuple stub (u, p, t, dt, sol.prob.f) of the pinned 13.5 harness",
+    "f!(du, u, p, t, a, b): du .= a .* f(t, u) .+ b .* du (the incrementing call form the lsrk.jl docstring states)"
+   ],
+   "configs": [
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest/cts_lsrk_step_u__LSRK144NiegemannDiehlBusch.jl",
+     "config": "ClimaTimeSteppers step_u! LSRK144NiegemannDiehlBusch",
+     "sha256": "c109862fa1fd797e1a1f423864a5195a11d0b106b563fe2f5a88f0e3cfffc813"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest/cts_lsrk_step_u__LSRK54CarpenterKennedy.jl",
+     "config": "ClimaTimeSteppers step_u! LSRK54CarpenterKennedy",
+     "sha256": "86c27d9cd74fd9581390076663f46160829e16eafd0f9585e01911833d1c4c76"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest/cts_lsrk_step_u__LSRKEulerMethod.jl",
+     "config": "ClimaTimeSteppers step_u! LSRKEulerMethod",
+     "sha256": "2b02e2a6cf17cd8680dfc136e6eede5e77ebd3a94367a9d6182f42b4a3cbbf67"
+    }
+   ],
+   "language": "julia",
+   "one_level": null,
+   "passed_on": "own body",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R0",
+   "runner": "jl",
+   "seen_in_round3": true,
+   "source": "round-3 manifest (adapters/harvest/manifest.json sha256 6ea0bfc9edee7ad121b629da8e0e509f5d037c5f483d4f4ae89b46f44f1dcbde), entry and files reused byte-identical",
+   "stratum": "DIRECT"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/rosenbrock.jl:154:step_u!": {
+   "adapter": true,
+   "adapter_kind": "local",
+   "adapter_mediated": true,
+   "choices": [
+    "algorithm: RosenbrockAlgorithm(tableau(SSPKnoth())) (rosenbrock.jl:277, the only RosenbrockAlgorithmName subtype)",
+    "f enters as the explicit tendency T_exp! of ClimaODEFunction (T_imp! = nothing: the source takes W = nothing, rosenbrock.jl:121-125, and k = -fU, 249, i.e. the tableau's method with J = 0); the repository's own Rosenbrock tests pass T_imp! with a Jacobian (Wfact), which the five inputs do not give",
+    "f!(du, u, p, t) = (du .= f(t, u)); p = nothing",
+    "tspan = (t0, t0 + h); init(prob, alg; dt = h, save = false); int.u is prob.u0, so y0 is copied",
+    "state shape (2,), the probe's element type"
+   ],
+   "configs": [
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest/cts__RosenbrockCache__SSPKnoth.jl",
+     "config": "ClimaTimeSteppers step_u! RosenbrockCache SSPKnoth",
+     "sha256": "c6f89d4c6a801578df2c54ffee0181a3f1d7c839d9cf1b174905c1a52a63ab34",
+     "template": "benchmark/stepmap/adapters/harvest/cts__RosenbrockCache.jl",
+     "template_sha256": "6d9439200351127d26fcd9f6ea25c85148b61c36788655437212a3143127e75b"
+    }
+   ],
+   "language": "julia",
+   "one_level": null,
+   "passed_on": "own body",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R2'",
+   "runner": "jl",
+   "seen_in_round3": true,
+   "source": "round-3 manifest (adapters/harvest/manifest.json sha256 6ea0bfc9edee7ad121b629da8e0e509f5d037c5f483d4f4ae89b46f44f1dcbde), entry and files reused byte-identical",
+   "stratum": "DIRECT",
+   "template_key": "CliMA/ClimaTimeSteppers.jl:TimeStepperIntegrator+RosenbrockCache"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/utilities/async_utils.jl:55:step_stages!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "src/utilities/async_utils.jl:67",
+   "language": "julia",
+   "one_level": {
+    "a": {
+     "call": "src/utilities/async_utils.jl:67",
+     "callee": "update_stage!",
+     "definition": "src/solvers/imex_ssprk.jl:141"
+    },
+    "b": {
+     "call": "src/utilities/async_utils.jl:61",
+     "callee": "maybe_update_jacobian!",
+     "definition": "src/utilities/async_utils.jl:11"
+    },
+    "c": {
+     "call": "src/utilities/async_utils.jl:67",
+     "callee": "update_stage!",
+     "definition": "src/solvers/imex_ssprk.jl:141"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R2'",
+   "seen_in_round3": true,
+   "source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "stratum": "DELEGATE",
+   "why": "step_stages! refreshes the Jacobian and runs update_stage! for all stages; the final combination u += dt*sum b*T is done afterwards in step_u! (imex_ark.jl:81-90)."
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_solver.jl:13:solve_step!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "src/vfvm_solver.jl:13",
+   "language": "julia",
+   "one_level": null,
+   "passed_on": "own body",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)",
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "one implicit time step of a VoronoiFVM SystemState (a PDE system discretised on a grid, solved by Newton); the state and its right-hand side come from the system, not from a user f of y"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_solver.jl:267:solve_transient!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "src/vfvm_solver.jl:267",
+   "language": "julia",
+   "one_level": null,
+   "passed_on": "own body",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)",
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "transient driver over a VoronoiFVM SystemState (grid-discretised PDE system); no user f of y"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_solver.jl:551:CommonSolve.solve!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "src/vfvm_solver.jl:551",
+   "language": "julia",
+   "one_level": {
+    "a": {
+     "call": "src/vfvm_solver.jl:585",
+     "callee": "solve_transient!",
+     "definition": "src/vfvm_solver.jl:267"
+    },
+    "b": {
+     "call": "src/vfvm_solver.jl:585",
+     "callee": "solve_transient!",
+     "definition": "src/vfvm_solver.jl:267"
+    },
+    "c": {
+     "call": "src/vfvm_solver.jl:585",
+     "callee": "solve_transient!",
+     "definition": "src/vfvm_solver.jl:267"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)",
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "solve! of a VoronoiFVM SystemState (state::SystemState, 552); needs the discretised system and grid"
+  },
+  "gimli-org/pyGIMLi:doc/paper/cg17/example-2.py:69:solveERT": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "doc/paper/cg17/example-2.py:96",
+   "language": "python",
+   "one_level": {
+    "a": {
+     "call": "doc/paper/cg17/example-2.py:120",
+     "callee": "TravelTimeManager.simulate",
+     "definition": "pygimli/physics/traveltime/TravelTimeManager.py:124"
+    },
+    "b": {
+     "call": "doc/paper/cg17/example-2.py:120",
+     "callee": "TravelTimeManager.simulate",
+     "definition": "pygimli/physics/traveltime/TravelTimeManager.py:124"
+    },
+    "c": {
+     "call": "doc/paper/cg17/example-2.py:120",
+     "callee": "TravelTimeManager.simulate",
+     "definition": "pygimli/physics/traveltime/TravelTimeManager.py:124"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2'",
+   "seen_in_round3": true,
+   "source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "stratum": "DELEGATE",
+   "why": "Builds an ERT scheme and mesh and maps concentration to resistivity with resistivityArchie; a geophysical forward simulation, not a time step."
+  },
+  "gimli-org/pyGIMLi:pygimli/frameworks/inversion.py:376:InversionBase.oneStep": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "pygimli/frameworks/inversion.py:376",
+   "language": "python",
+   "one_level": {
+    "a": {
+     "call": "pygimli/frameworks/inversion.py:378",
+     "callee": "GaussNewtonInversion.modelUpdate",
+     "definition": "pygimli/frameworks/inversion.py:731"
+    },
+    "c": {
+     "call": "pygimli/frameworks/inversion.py:378",
+     "callee": "GaussNewtonInversion.modelUpdate",
+     "definition": "pygimli/frameworks/inversion.py:731"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "one iteration of an inversion (modelUpdate, lineSearch, 378-381), not a time step"
+  },
+  "gimli-org/pyGIMLi:pygimli/frameworks/inversion.py:731:GaussNewtonInversion.modelUpdate": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "pygimli/frameworks/inversion.py:731",
+   "language": "python",
+   "one_level": null,
+   "passed_on": "own body",
+   "reason": "not a step map",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "Gauss-Newton model update of an inversion (Jacobian, 738)"
+  },
+  "gimli-org/pyGIMLi:pygimli/frameworks/lsqrinversion.py:28:LSQRInversion.oneStep": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "pygimli/frameworks/lsqrinversion.py:28",
+   "language": "python",
+   "one_level": null,
+   "passed_on": "own body",
+   "reason": "not a step map",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "one LSQR inversion step (Jacobian, 35), not a time step"
+  },
+  "gimli-org/pyGIMLi:pygimli/frameworks/methodManager.py:416:MethodManager.invert": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "pygimli/frameworks/methodManager.py:416",
+   "language": "python",
+   "one_level": {
+    "a": {
+     "call": "pygimli/frameworks/methodManager.py:442",
+     "callee": "MethodManager._ensureError",
+     "definition": "pygimli/frameworks/methodManager.py:386"
+    },
+    "c": {
+     "call": "pygimli/frameworks/methodManager.py:445",
+     "callee": "InversionBase.run",
+     "definition": "pygimli/frameworks/inversion.py:470"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "runs a data inversion (docstring 417-420)"
+  },
+  "gimli-org/pyGIMLi:pygimli/frameworks/methodManager.py:809:MeshMethodManager.invert": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "pygimli/frameworks/methodManager.py:809",
+   "language": "python",
+   "one_level": {
+    "c": {
+     "call": "pygimli/frameworks/methodManager.py:887",
+     "callee": "InversionBase.run",
+     "definition": "pygimli/frameworks/inversion.py:470"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "runs a mesh-based data inversion (docstring 810)"
+  },
+  "gimli-org/pyGIMLi:pygimli/frameworks/methodManager.py:892:MeshMethodManager.showFit": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "pygimli/frameworks/methodManager.py:892",
+   "language": "python",
+   "one_level": {
+    "c": {
+     "call": "pygimli/frameworks/methodManager.py:912",
+     "callee": "RemanentMagneticsModelling.response",
+     "definition": "pygimli/physics/gravimetry/MagneticsModelling.py:165"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "plots data and the inversion response (GUI)"
+  },
+  "gimli-org/pyGIMLi:pygimli/frameworks/modelling.py:119:Modelling.__call__": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "pygimli/frameworks/modelling.py:119",
+   "language": "python",
+   "one_level": {
+    "a": {
+     "call": "pygimli/frameworks/modelling.py:121",
+     "callee": "FDEM2dFOPold.response",
+     "definition": "pygimli/physics/em/fdemmodelling.py:23"
+    },
+    "c": {
+     "call": "pygimli/frameworks/modelling.py:121",
+     "callee": "RemanentMagneticsModelling.response",
+     "definition": "pygimli/physics/gravimetry/MagneticsModelling.py:165"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "calls the forward operator's response (121)"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/em/hemmodelling.py:79:HEMmodelling.response_mt": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "pygimli/physics/em/hemmodelling.py:79",
+   "language": "python",
+   "one_level": {
+    "a": {
+     "call": "pygimli/physics/em/hemmodelling.py:81",
+     "callee": "FDEM2dFOPold.response",
+     "definition": "pygimli/physics/em/fdemmodelling.py:23"
+    },
+    "c": {
+     "call": "pygimli/physics/em/hemmodelling.py:81",
+     "callee": "RemanentMagneticsModelling.response",
+     "definition": "pygimli/physics/gravimetry/MagneticsModelling.py:165"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "forward response of an EM model (81)"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/em/mt1dmodelling.py:81:MT1dSmoothModelling.response": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "pygimli/physics/em/mt1dmodelling.py:83",
+   "language": "python",
+   "one_level": {
+    "a": {
+     "call": "pygimli/physics/em/mt1dmodelling.py:83",
+     "callee": "FDEM2dFOPold.response",
+     "definition": "pygimli/physics/em/fdemmodelling.py:23"
+    },
+    "c": {
+     "call": "pygimli/physics/em/mt1dmodelling.py:83",
+     "callee": "RemanentMagneticsModelling.response",
+     "definition": "pygimli/physics/gravimetry/MagneticsModelling.py:165"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "f is not a right-hand side of y",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2'",
+   "seen_in_round3": true,
+   "source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "stratum": "DELEGATE",
+   "why": "Returns self.fwd.response(model), an MT forward-operator response."
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/em/vmd.py:262:VMDTimeDomainModelling.calcRhoa": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "pygimli/physics/em/vmd.py:262",
+   "language": "python",
+   "one_level": {
+    "a": {
+     "call": "pygimli/physics/em/vmd.py:266",
+     "callee": "VMDTimeDomainModelling.calcEphiT",
+     "definition": "pygimli/physics/em/vmd.py:279"
+    },
+    "c": {
+     "call": "pygimli/physics/em/vmd.py:266",
+     "callee": "VMDTimeDomainModelling.calcEphiT",
+     "definition": "pygimli/physics/em/vmd.py:279"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "apparent resistivity from a transient EM field (264-273)"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/em/vmd.py:279:VMDTimeDomainModelling.calcEphiT": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "pygimli/physics/em/vmd.py:279",
+   "language": "python",
+   "one_level": null,
+   "passed_on": "own body",
+   "reason": "not a step map",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "radial electric field on a time grid by a Hankel transform (282-290), not a step of an ODE"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/em/vmd.py:72:VMDModelling.calcEPhiF": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "pygimli/physics/em/vmd.py:72",
+   "language": "python",
+   "one_level": null,
+   "passed_on": "own body",
+   "reason": "not a step map",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "frequency-domain EM field of a vertical magnetic dipole (73-78)"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/ert/ertModelling.py:204:ERTModelling.response": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "pygimli/physics/ert/ertModelling.py:204",
+   "language": "python",
+   "one_level": {
+    "a": {
+     "call": "pygimli/physics/ert/ertModelling.py:213",
+     "callee": "FDEM2dFOPold.response",
+     "definition": "pygimli/physics/em/fdemmodelling.py:23"
+    },
+    "c": {
+     "call": "pygimli/physics/ert/ertModelling.py:213",
+     "callee": "RemanentMagneticsModelling.response",
+     "definition": "pygimli/physics/gravimetry/MagneticsModelling.py:165"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "ERT forward response (apparent resistivity, 205)"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/ert/ertModelling.py:347:ERTModellingReference.createJacobian": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "pygimli/physics/ert/ertModelling.py:347",
+   "language": "python",
+   "one_level": {
+    "a": {
+     "call": "pygimli/physics/ert/ertModelling.py:350",
+     "callee": "FDEM2dFOPold.response",
+     "definition": "pygimli/physics/em/fdemmodelling.py:23"
+    },
+    "c": {
+     "call": "pygimli/physics/ert/ertModelling.py:350",
+     "callee": "RemanentMagneticsModelling.response",
+     "definition": "pygimli/physics/gravimetry/MagneticsModelling.py:165"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "builds the ERT Jacobian matrix (348)"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/ert/ipModelling.py:73:DCIPMModelling.__init__": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "pygimli/physics/ert/ipModelling.py:76",
+   "language": "python",
+   "one_level": {
+    "a": {
+     "call": "pygimli/physics/ert/ipModelling.py:76",
+     "callee": "PriorModelling.setMesh",
+     "definition": "pygimli/frameworks/modelling.py:1204"
+    },
+    "c": {
+     "call": "pygimli/physics/ert/ipModelling.py:82",
+     "callee": "RemanentMagneticsModelling.response",
+     "definition": "pygimli/physics/gravimetry/MagneticsModelling.py:165"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2'",
+   "seen_in_round3": true,
+   "source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "stratum": "DELEGATE",
+   "why": "Constructor: sets a mesh, stores the DC forward operator f and computes f.response(rho) and its Jacobian."
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/ert/ipModelling.py:8:IPSeigelModelling.__init__": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "pygimli/physics/ert/ipModelling.py:8",
+   "language": "python",
+   "one_level": {
+    "a": {
+     "call": "pygimli/physics/ert/ipModelling.py:16",
+     "callee": "FDEM2dFOPold.response",
+     "definition": "pygimli/physics/em/fdemmodelling.py:23"
+    },
+    "c": {
+     "call": "pygimli/physics/ert/ipModelling.py:16",
+     "callee": "RemanentMagneticsModelling.response",
+     "definition": "pygimli/physics/gravimetry/MagneticsModelling.py:165"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "constructor of an IP forward operator (9-19)"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/traveltime/modelling.py:102:TravelTimeDijkstraModelling.response": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "pygimli/physics/traveltime/modelling.py:102",
+   "language": "python",
+   "one_level": {
+    "a": {
+     "call": "pygimli/physics/traveltime/modelling.py:106",
+     "callee": "FDEM2dFOPold.response",
+     "definition": "pygimli/physics/em/fdemmodelling.py:23"
+    },
+    "c": {
+     "call": "pygimli/physics/traveltime/modelling.py:106",
+     "callee": "RemanentMagneticsModelling.response",
+     "definition": "pygimli/physics/gravimetry/MagneticsModelling.py:165"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "travel-time forward response (103-106)"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/ves/vesModelling.py:442:VESRhoModelling.response": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "pygimli/physics/ves/vesModelling.py:442",
+   "language": "python",
+   "one_level": {
+    "a": {
+     "call": "pygimli/physics/ves/vesModelling.py:444",
+     "callee": "FDEM2dFOPold.response",
+     "definition": "pygimli/physics/em/fdemmodelling.py:23"
+    },
+    "c": {
+     "call": "pygimli/physics/ves/vesModelling.py:444",
+     "callee": "RemanentMagneticsModelling.response",
+     "definition": "pygimli/physics/gravimetry/MagneticsModelling.py:165"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "VES forward response (443-444)"
+  },
+  "gimli-org/pyGIMLi:pygimli/solver/solver.py:2739:RungeKutta.run": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "pygimli/solver/solver.py:2739",
+   "language": "python",
+   "one_level": {
+    "a": {
+     "call": "pygimli/solver/solver.py:2741",
+     "callee": "InversionBase.start",
+     "definition": "pygimli/frameworks/inversion.py:420"
+    },
+    "c": {
+     "call": "pygimli/solver/solver.py:2744",
+     "callee": "RungeKutta.step",
+     "definition": "pygimli/solver/solver.py:2763"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "driver loop: start() then nSteps calls of step() (2741-2744); start() sets time = 0 (2752), so no t0 can be given; the step map is step() (2763), probed by its own round-3 R0 adapter"
+  },
+  "gimli-org/pyGIMLi:pygimli/solver/solver.py:2763:RungeKutta.step": {
+   "adapter": true,
+   "adapter_kind": "instance",
+   "adapter_mediated": false,
+   "choices": [
+    "orders 1, 3, 4, 5 (rk.order is set by the adapter; the 13.5 adapter's set, reused)",
+    "solver = SimpleNamespace(explicitRHS=lambda u, t: f(t, u)) (argument order from the call site solver.py, glue)",
+    "start() not called: time, dt, tMax = 1, u, resU = 0 set on the instance as start() would"
+   ],
+   "configs": [
+    {
+     "adapter": "benchmark/stepmap/adapters/pygimli.py",
+     "config": "pyGIMLi RungeKutta.step order=1",
+     "sha256": "2267b3de38c3836b2661e12a8e0f72d817b7091a3adc6eefba157e56033c03af"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/pygimli.py",
+     "config": "pyGIMLi RungeKutta.step order=3",
+     "sha256": "2267b3de38c3836b2661e12a8e0f72d817b7091a3adc6eefba157e56033c03af"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/pygimli.py",
+     "config": "pyGIMLi RungeKutta.step order=4",
+     "sha256": "2267b3de38c3836b2661e12a8e0f72d817b7091a3adc6eefba157e56033c03af"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/pygimli.py",
+     "config": "pyGIMLi RungeKutta.step order=5",
+     "sha256": "2267b3de38c3836b2661e12a8e0f72d817b7091a3adc6eefba157e56033c03af"
+    }
+   ],
+   "language": "python",
+   "one_level": null,
+   "passed_on": "own body",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R0",
+   "runner": "py",
+   "seen_in_round3": true,
+   "source": "round-3 manifest (adapters/harvest/manifest.json sha256 6ea0bfc9edee7ad121b629da8e0e509f5d037c5f483d4f4ae89b46f44f1dcbde), entry and files reused byte-identical",
+   "stratum": "DIRECT"
+  },
+  "idaholab/moose:test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:25:SSPRK.solve": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:28",
+   "language": "python",
+   "one_level": {
+    "a": {
+     "call": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:30",
+     "callee": "SSPRK.solveStep",
+     "definition": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35"
+    },
+    "c": {
+     "call": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:30",
+     "callee": "SSPRK.solveStep",
+     "definition": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "idaholab/moose",
+   "rule": "R2'",
+   "seen_in_round3": true,
+   "source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "stratum": "DELEGATE",
+   "why": "A while t < t_final loop calls self.solveStep repeatedly from t = 0 to t_final."
+  },
+  "idaholab/moose:test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35:SSPRK.solveStep": {
+   "adapter": true,
+   "adapter_kind": "argument",
+   "adapter_mediated": false,
+   "choices": [
+    "tables ssprk11, ssprk22, ssprk33 (every SSPRK instance the file defines)"
+   ],
+   "configs": [
+    {
+     "adapter": "benchmark/stepmap/adapters/moose.py",
+     "config": "moose SSPRK.solveStep ssprk11",
+     "sha256": "972cb66c63e3e3071bc28254897fca315706d4727e1f33f81b432e0d11ae42e6"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/moose.py",
+     "config": "moose SSPRK.solveStep ssprk22",
+     "sha256": "972cb66c63e3e3071bc28254897fca315706d4727e1f33f81b432e0d11ae42e6"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/moose.py",
+     "config": "moose SSPRK.solveStep ssprk33",
+     "sha256": "972cb66c63e3e3071bc28254897fca315706d4727e1f33f81b432e0d11ae42e6"
+    }
+   ],
+   "language": "python",
+   "one_level": null,
+   "passed_on": "own body",
+   "repo": "idaholab/moose",
+   "rule": "R0",
+   "runner": "py",
+   "seen_in_round3": true,
+   "source": "round-3 manifest (adapters/harvest/manifest.json sha256 6ea0bfc9edee7ad121b629da8e0e509f5d037c5f483d4f4ae89b46f44f1dcbde), entry and files reused byte-identical",
+   "stratum": "DIRECT"
+  },
+  "mdolab/adflow:adflow/pyADflow.py:1847:ADFLOW.solveCL": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "adflow/pyADflow.py:1847",
+   "language": "python",
+   "one_level": {
+    "c": {
+     "call": "adflow/pyADflow.py:2082",
+     "callee": "ADFLOW.getConvergenceHistory",
+     "definition": "adflow/pyADflow.py:1404"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "mdolab/adflow",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "solves the flow for a target lift coefficient by iterating on the angle of attack (CLStar, tol, maxIter, 1850-1856); not a time step"
+  },
+  "simpeg/simpeg:examples/20-published/plot_heagyetal2017_casing.py:432:PrimSecCasingExample.solvePrimary": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "examples/20-published/plot_heagyetal2017_casing.py:432",
+   "language": "python",
+   "one_level": {
+    "a": {
+     "call": "examples/20-published/plot_heagyetal2017_casing.py:437",
+     "callee": "Simulation1DLayered.fields",
+     "definition": "simpeg/electromagnetics/frequency_domain/simulation_1d.py:100"
+    },
+    "c": {
+     "call": "examples/20-published/plot_heagyetal2017_casing.py:437",
+     "callee": "Simulation1DLayered.fields",
+     "definition": "simpeg/electromagnetics/frequency_domain/simulation_1d.py:100"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)",
+   "repo": "simpeg/simpeg",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "computes the fields of a primary simulation on a mesh (primaryProblem.fields(m), 437); round 3 read its sibling solveSecondary (605) the same way"
+  },
+  "simpeg/simpeg:examples/20-published/plot_heagyetal2017_casing.py:605:PrimSecCasingExample.solveSecondary": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "examples/20-published/plot_heagyetal2017_casing.py:610",
+   "language": "python",
+   "one_level": {
+    "a": {
+     "call": "examples/20-published/plot_heagyetal2017_casing.py:610",
+     "callee": "Simulation1DLayered.fields",
+     "definition": "simpeg/electromagnetics/frequency_domain/simulation_1d.py:100"
+    },
+    "c": {
+     "call": "examples/20-published/plot_heagyetal2017_casing.py:610",
+     "callee": "Simulation1DLayered.fields",
+     "definition": "simpeg/electromagnetics/frequency_domain/simulation_1d.py:100"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)",
+   "repo": "simpeg/simpeg",
+   "rule": "R2'",
+   "seen_in_round3": true,
+   "source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "stratum": "DELEGATE",
+   "why": "Calls sec_problem.fields(m) and sec_problem.dpred on a supplied EM simulation (mesh, survey, sources); a frequency-domain forward solve, not a step."
+  },
+  "simpeg/simpeg:simpeg/electromagnetics/static/induced_polarization/simulation.py:130:BaseIPSimulation.forward": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "simpeg/electromagnetics/static/induced_polarization/simulation.py:130",
+   "language": "python",
+   "one_level": {
+    "a": {
+     "call": "simpeg/electromagnetics/static/induced_polarization/simulation.py:131",
+     "callee": "BaseFDEMSimulation.Jvec",
+     "definition": "simpeg/electromagnetics/frequency_domain/simulation.py:206"
+    },
+    "c": {
+     "call": "simpeg/electromagnetics/static/induced_polarization/simulation.py:131",
+     "callee": "BaseDCSimulation.Jvec",
+     "definition": "simpeg/electromagnetics/static/resistivity/simulation.py:234"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "simpeg/simpeg",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "predicted IP data, Jvec(m, m) (131), not a time step"
+  },
+  "simpeg/simpeg:simpeg/electromagnetics/static/spectral_induced_polarization/simulation.py:428:BaseSIPSimulation.forward": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "simpeg/electromagnetics/static/spectral_induced_polarization/simulation.py:428",
+   "language": "python",
+   "one_level": null,
+   "passed_on": "own body",
+   "reason": "not a step map",
+   "repo": "simpeg/simpeg",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "predicted spectral IP data (429-438), not a time step"
+  },
+  "simpeg/simpeg:simpeg/models.py:32:Model.transformDeriv": {
+   "adapter": false,
+   "adapter_kind": "instance",
+   "cite": "simpeg/models.py:34",
+   "language": "python",
+   "one_level": {
+    "a": {
+     "call": "simpeg/models.py:34",
+     "callee": "ParametricSplineMap.deriv",
+     "definition": "simpeg/maps/_parametric.py:947"
+    },
+    "b": {
+     "call": "simpeg/models.py:34",
+     "callee": "L2DataMisfit.deriv",
+     "definition": "simpeg/data_misfit.py:280"
+    },
+    "c": {
+     "call": "simpeg/models.py:34",
+     "callee": "L2DataMisfit.deriv",
+     "definition": "simpeg/data_misfit.py:280"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "simpeg/simpeg",
+   "rule": "R2'",
+   "seen_in_round3": true,
+   "source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "stratum": "DIRECT",
+   "why": "Property returning the cached mapping derivative self.mapping.deriv of the model vector."
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/euler_acoustics_coupling.jl:171:(::EulerAcousticsCouplingCallback)": {
+   "adapter": false,
+   "adapter_kind": "global-julia",
+   "cite": "src/callbacks_step/euler_acoustics_coupling.jl:200",
+   "language": "julia",
+   "one_level": {
+    "c": {
+     "call": "src/callbacks_step/euler_acoustics_coupling.jl:191",
+     "callee": "step!",
+     "definition": "src/time_integration/methods_2N.jl:131"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2'",
+   "seen_in_round3": true,
+   "source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "stratum": "DIRECT",
+   "why": "Step callback of the acoustics integrator: syncs dt, calls step!(integrator_euler) (line 191) and then reads semi = integrator_acoustics.p and semi.cache to compute acoustic source terms (lines 200-204)."
+  },
+  "trixi-framework/Trixi.jl:src/semidiscretization/semidiscretization_euler_gravity.jl:238:rhs_hyperbolic!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "src/semidiscretization/semidiscretization_euler_gravity.jl:238",
+   "language": "julia",
+   "one_level": {
+    "a": {
+     "call": "src/semidiscretization/semidiscretization_euler_gravity.jl:252",
+     "callee": "update_gravity!",
+     "definition": "src/semidiscretization/semidiscretization_euler_gravity.jl:299"
+    },
+    "b": {
+     "call": "src/semidiscretization/semidiscretization_euler_gravity.jl:252",
+     "callee": "update_gravity!",
+     "definition": "src/semidiscretization/semidiscretization_euler_gravity.jl:299"
+    },
+    "c": {
+     "call": "src/semidiscretization/semidiscretization_euler_gravity.jl:252",
+     "callee": "update_gravity!",
+     "definition": "src/semidiscretization/semidiscretization_euler_gravity.jl:299"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "the semidiscretization's right-hand side du = RHS(u, t) (Euler solver plus gravity update, 249-252), not a step"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/methods_2N.jl:131:step!": {
+   "adapter": true,
+   "adapter_kind": "object",
+   "adapter_mediated": true,
+   "choices": [
+    "algorithm: each SimpleAlgorithm2N subtype in methods_2N.jl (CarpenterKennedy2N54 :24, CarpenterKennedy2N43 :63), one config each",
+    "f!(du, u, p, t) = (du .= f(t, u)): step! calls integrator.f(du, u, p, t) (in place forced; the wrapper is ours)",
+    "p omitted (SciMLBase NullParameters; step! only forwards it to f)",
+    "callback = nothing (the default; no callback runs)",
+    "tspan = (t0, t0 + 10h): only limit_dt! and tstops read the end; dt stays h",
+    "state shape (2,), the probe's element type (no Float64 conversion)"
+   ],
+   "configs": [
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest/trixi__SimpleIntegrator2N__CarpenterKennedy2N54.jl",
+     "config": "Trixi step! SimpleIntegrator2N CarpenterKennedy2N54",
+     "sha256": "1453508298d31272c7fa0cdf5b21fcb27ae25a02994b30e8fa5e20ba2ef4eb85",
+     "template": "benchmark/stepmap/adapters/harvest/trixi__SimpleIntegrator2N.jl",
+     "template_sha256": "4e773263b0f8096916687e1db953a06325c313382d3f98f8b2ee891cbbc6b4b8"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest/trixi__SimpleIntegrator2N__CarpenterKennedy2N43.jl",
+     "config": "Trixi step! SimpleIntegrator2N CarpenterKennedy2N43",
+     "sha256": "93980bd3f891da75e211a302a9e33dd90098eea4cb39b1636cb15fe525a74472",
+     "template": "benchmark/stepmap/adapters/harvest/trixi__SimpleIntegrator2N.jl",
+     "template_sha256": "4e773263b0f8096916687e1db953a06325c313382d3f98f8b2ee891cbbc6b4b8"
+    }
+   ],
+   "language": "julia",
+   "one_level": null,
+   "passed_on": "own body",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2'",
+   "runner": "jl",
+   "seen_in_round3": true,
+   "source": "round-3 manifest (adapters/harvest/manifest.json sha256 6ea0bfc9edee7ad121b629da8e0e509f5d037c5f483d4f4ae89b46f44f1dcbde), entry and files reused byte-identical",
+   "stratum": "DIRECT",
+   "template_key": "trixi-framework/Trixi.jl:SimpleIntegrator2N"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/methods_3Sstar.jl:175:step!": {
+   "adapter": true,
+   "adapter_kind": "delegate",
+   "adapter_mediated": true,
+   "algorithm_definitions": {
+    "HypDiffN3Erk3Sstar52": "src/time_integration/methods_3Sstar.jl:17",
+    "ParsaniKetchesonDeconinck3Sstar32": "src/time_integration/methods_3Sstar.jl:109",
+    "ParsaniKetchesonDeconinck3Sstar94": "src/time_integration/methods_3Sstar.jl:57"
+   },
+   "choices": [
+    "algorithm: each SimpleAlgorithm3Sstar subtype in methods_3Sstar.jl (HypDiffN3Erk3Sstar52 :17, ParsaniKetchesonDeconinck3Sstar94 :57, ParsaniKetchesonDeconinck3Sstar32 :109), one config each",
+    "f!(du, u, p, t) = (du .= f(t, u)): step! calls prob.f(du, u, p, t_stage) (methods_3Sstar.jl:193; the wrapper is ours)",
+    "p omitted (SciMLBase NullParameters; step! only forwards it to f)",
+    "callback = nothing (the default; no callback runs)",
+    "tspan = (t0, t0 + 10h): only limit_dt! and tstops read the end; dt stays h",
+    "state shape (2,), the probe's element type (no Float64 conversion)"
+   ],
+   "configs": [
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/trixi__SimpleIntegrator3Sstar__HypDiffN3Erk3Sstar52.jl",
+     "config": "Trixi step! SimpleIntegrator3Sstar HypDiffN3Erk3Sstar52",
+     "sha256": "ad7c9d6c1a1439f662f12c7a28365cbe56665c1007745e80630209c19b4e9912",
+     "template": "benchmark/stepmap/adapters/harvest_r4/trixi__SimpleIntegrator3Sstar.jl",
+     "template_sha256": "8e541a0a5474a0d3b9fbb2b4dfddc9e7ce37dbd890bb51a516a56165436ec41a"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/trixi__SimpleIntegrator3Sstar__ParsaniKetchesonDeconinck3Sstar94.jl",
+     "config": "Trixi step! SimpleIntegrator3Sstar ParsaniKetchesonDeconinck3Sstar94",
+     "sha256": "97fe8d582942f4f4583ea21718d5d25c76b496bc418334f08b3eeb2d8fbc9796",
+     "template": "benchmark/stepmap/adapters/harvest_r4/trixi__SimpleIntegrator3Sstar.jl",
+     "template_sha256": "8e541a0a5474a0d3b9fbb2b4dfddc9e7ce37dbd890bb51a516a56165436ec41a"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest_r4/trixi__SimpleIntegrator3Sstar__ParsaniKetchesonDeconinck3Sstar32.jl",
+     "config": "Trixi step! SimpleIntegrator3Sstar ParsaniKetchesonDeconinck3Sstar32",
+     "sha256": "b96c6ec9757fa7c404e4ef818124a6f6d5a8aab4d9696aa2c39562b64578822b",
+     "template": "benchmark/stepmap/adapters/harvest_r4/trixi__SimpleIntegrator3Sstar.jl",
+     "template_sha256": "8e541a0a5474a0d3b9fbb2b4dfddc9e7ce37dbd890bb51a516a56165436ec41a"
+    }
+   ],
+   "language": "julia",
+   "one_level": null,
+   "passed_on": "own body",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2'",
+   "runner": "jl",
+   "seen_in_round3": false,
+   "source": "round-4 reading (new template from trixi__SimpleIntegrator2N.jl)",
+   "stratum": "DELEGATE",
+   "template_key": "trixi-framework/Trixi.jl:SimpleIntegrator3Sstar"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/methods_SSP.jl:147:solve!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "src/time_integration/methods_SSP.jl:147",
+   "language": "julia",
+   "one_level": {
+    "a": {
+     "call": "src/time_integration/methods_SSP.jl:153",
+     "callee": "step!",
+     "definition": "src/time_integration/methods_2N.jl:131"
+    },
+    "b": {
+     "call": "src/time_integration/methods_SSP.jl:153",
+     "callee": "step!",
+     "definition": "src/time_integration/methods_2N.jl:131"
+    },
+    "c": {
+     "call": "src/time_integration/methods_SSP.jl:153",
+     "callee": "step!",
+     "definition": "src/time_integration/methods_2N.jl:131"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "driver loop: step!(integrator) until finalstep (152-154); round 3 read solve! (time_integration.jl:111) the same way; the step map is step! (methods_SSP.jl:170), probed by its own adapter"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/methods_SSP.jl:170:step!": {
+   "adapter": true,
+   "adapter_kind": "object",
+   "adapter_mediated": true,
+   "choices": [
+    "algorithm: SimpleSSPRK33() (methods_SSP.jl:23, the only SimpleAlgorithmSSP subtype), default stage_callbacks = ()",
+    "f!(du, u, p, t) = (du .= f(t, u)): step! calls integrator.f(du, u, p, t) (in place forced; the wrapper is ours)",
+    "p omitted (SciMLBase NullParameters; step! only forwards it to f)",
+    "callback = nothing (the default; no callback runs)",
+    "tspan = (t0, t0 + 10h): only limit_dt! and tstops read the end; dt stays h",
+    "state shape (2,), the probe's element type (no Float64 conversion)"
+   ],
+   "configs": [
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest/trixi__SimpleIntegratorSSP__SimpleSSPRK33.jl",
+     "config": "Trixi step! SimpleIntegratorSSP SimpleSSPRK33",
+     "sha256": "4244d19179a42b92c3db4039a8480676dcd87c4d817804403a96ac0edffe8125",
+     "template": "benchmark/stepmap/adapters/harvest/trixi__SimpleIntegratorSSP.jl",
+     "template_sha256": "4302f01b1b341bc0d56b7dce21f0f0ab937bcccfd1fb54a2c67a0bf5fb474440"
+    }
+   ],
+   "language": "julia",
+   "one_level": null,
+   "passed_on": "own body",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2'",
+   "runner": "jl",
+   "seen_in_round3": true,
+   "source": "round-3 manifest (adapters/harvest/manifest.json sha256 6ea0bfc9edee7ad121b629da8e0e509f5d037c5f483d4f4ae89b46f44f1dcbde), entry and files reused byte-identical",
+   "stratum": "DIRECT",
+   "template_key": "trixi-framework/Trixi.jl:SimpleIntegratorSSP"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:244:step!": {
+   "adapter": true,
+   "adapter_kind": "delegate",
+   "adapter_mediated": true,
+   "choices": [
+    "algorithm: PairedExplicitRK2(2, \"\") (methods_PERK2.jl:152): num_stages = 2 is the only instance built without a coefficient file, a semidiscretization or the Convex/ECOS extension (num_coeffs_max = 0, methods_PERK2.jl:76-81); default bS = 1.0, cS = 0.5",
+    "f!(du, u, p, t) = (du .= f(t, u)): step! calls integrator.f(du, u, p, t) (in place forced; the wrapper is ours)",
+    "p omitted (SciMLBase NullParameters; step! only forwards it to f)",
+    "callback = nothing (the default; no callback runs)",
+    "tspan = (t0, t0 + 10h): only limit_dt! and tstops read the end; dt stays h",
+    "state shape (2,), the probe's element type (no Float64 conversion)"
+   ],
+   "configs": [
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest/trixi__PairedExplicitRK2Integrator__PairedExplicitRK2.jl",
+     "config": "Trixi step! PairedExplicitRK2Integrator PairedExplicitRK2",
+     "sha256": "bcec56d7bb5c69523516b58fd0d64a933b43bbdfa055e45cc04b902ff06b8c88",
+     "template": "benchmark/stepmap/adapters/harvest/trixi__PairedExplicitRK2Integrator.jl",
+     "template_sha256": "bacbf517b2b27210dfc7875ac0897d6e665182d4196b272921af91a03cbd7e74"
+    }
+   ],
+   "language": "julia",
+   "one_level": {
+    "a": {
+     "call": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:262",
+     "callee": "PERK_k2!",
+     "definition": "src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:96"
+    },
+    "b": {
+     "call": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:261",
+     "callee": "PERK_k1!",
+     "definition": "src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:90"
+    },
+    "c": {
+     "call": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:262",
+     "callee": "PERK_k2!",
+     "definition": "src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:96"
+    }
+   },
+   "passed_on": "one level",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2'",
+   "runner": "jl",
+   "seen_in_round3": true,
+   "source": "round-3 manifest (adapters/harvest/manifest.json sha256 6ea0bfc9edee7ad121b629da8e0e509f5d037c5f483d4f4ae89b46f44f1dcbde), entry and files reused byte-identical",
+   "stratum": "DELEGATE",
+   "template_key": "trixi-framework/Trixi.jl:PairedExplicitRK2Integrator"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl:241:step!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl:152",
+   "language": "julia",
+   "one_level": {
+    "a": {
+     "call": "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl:259",
+     "callee": "PERK_k2!",
+     "definition": "src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:96"
+    },
+    "b": {
+     "call": "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl:258",
+     "callee": "PERK_k1!",
+     "definition": "src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:90"
+    },
+    "c": {
+     "call": "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl:259",
+     "callee": "PERK_k2!",
+     "definition": "src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:96"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "the algorithm object PairedExplicitRK3 cannot be built from the five inputs: its file constructor asserts a coefficient file a_<S>.txt for every stage count (methods_PERK3.jl:152-160, 82-86), and the other constructors need a semidiscretization or eigenvalues and the Convex/ECOS stability optimisation (methods_PERK3.jl:164-182, 42; ext/TrixiConvexECOSExt.jl:113); the step map itself is not reached"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl:240:PERK4_kS2_to_kS!": {
+   "adapter": false,
+   "adapter_kind": "object",
+   "cite": "src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl:240",
+   "language": "julia",
+   "one_level": null,
+   "passed_on": "own body",
+   "reason": "not a step map",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2'",
+   "seen_in_round3": true,
+   "source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "stratum": "DIRECT",
+   "why": "Stage helper of the PERK step!: it computes only the last three PERK4 stages and the final update; it needs k1 and du from the earlier stages computed by step! (methods_PERK4.jl:298-306); one call does not advance y_n -> y_{n+1}."
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl:282:step!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl:152",
+   "language": "julia",
+   "one_level": {
+    "a": {
+     "call": "src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl:299",
+     "callee": "PERK_k2!",
+     "definition": "src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:96"
+    },
+    "b": {
+     "call": "src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl:298",
+     "callee": "PERK_k1!",
+     "definition": "src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:90"
+    },
+    "c": {
+     "call": "src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl:299",
+     "callee": "PERK_k2!",
+     "definition": "src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:96"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "the algorithm object PairedExplicitRK4 cannot be built from the five inputs: its file constructor asserts a coefficient file a_<S>.txt for every stage count (methods_PERK4.jl:152-160, 80-83 (the assert at 83 runs for S = 5 too)), and the other constructors need a semidiscretization or eigenvalues and the Convex/ECOS stability optimisation (methods_PERK4.jl:164-182, 42; ext/TrixiConvexECOSExt.jl:113); the step map itself is not reached"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:108:PERK_ki!": {
+   "adapter": false,
+   "adapter_kind": "object",
+   "cite": "src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:108",
+   "language": "julia",
+   "one_level": null,
+   "passed_on": "own body",
+   "reason": "not a step map",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2'",
+   "seen_in_round3": true,
+   "source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "stratum": "DIRECT",
+   "why": "Stage helper of the PERK step!: it forms one stage value from k1 and du and evaluates stage `stage` into integrator.du; one call does not advance y_n -> y_{n+1}."
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:96:PERK_k2!": {
+   "adapter": false,
+   "adapter_kind": "object",
+   "cite": "src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:96",
+   "language": "julia",
+   "one_level": null,
+   "passed_on": "own body",
+   "reason": "not a step map",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2'",
+   "seen_in_round3": true,
+   "source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "stratum": "DIRECT",
+   "why": "Stage helper of the PERK step!: it forms u_tmp = u + c2*dt*k1 and evaluates the second stage into integrator.du; one call does not advance y_n -> y_{n+1}."
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/time_integration.jl:111:solve!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "src/time_integration/time_integration.jl:116",
+   "language": "julia",
+   "one_level": {
+    "a": {
+     "call": "src/time_integration/time_integration.jl:117",
+     "callee": "step!",
+     "definition": "src/time_integration/methods_2N.jl:131"
+    },
+    "b": {
+     "call": "src/time_integration/time_integration.jl:117",
+     "callee": "step!",
+     "definition": "src/time_integration/methods_2N.jl:131"
+    },
+    "c": {
+     "call": "src/time_integration/time_integration.jl:117",
+     "callee": "step!",
+     "definition": "src/time_integration/methods_2N.jl:131"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2'",
+   "seen_in_round3": true,
+   "source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "stratum": "DELEGATE",
+   "why": "while !integrator.finalstep; step!(integrator); end: a whole-run driver loop, then finalize_callbacks."
+  },
+  "usnistgov/fipy:fipy/steppers/stepper.py:42:Stepper.step": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "cite": "fipy/steppers/stepper.py:18",
+   "language": "python",
+   "one_level": {
+    "a": {
+     "call": "fipy/steppers/stepper.py:65",
+     "callee": "PIDStepper._step",
+     "definition": "fipy/steppers/pidStepper.py:33"
+    },
+    "c": {
+     "call": "fipy/steppers/stepper.py:65",
+     "callee": "PseudoRKQSStepper._step",
+     "definition": "fipy/steppers/pseudoRKQSStepper.py:24"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)",
+   "repo": "usnistgov/fipy",
+   "rule": "R2'",
+   "seen_in_round3": true,
+   "source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "stratum": "DIRECT",
+   "why": "Each sub-step calls eqn.sweep(var=var, dt=dt, boundaryConditions=bcs) over self.vardata triples of FiPy variable, PDE equation and boundary conditions, none of which can be built from (f, alg, y0, h, t0)."
+  },
+  "usnistgov/fipy:fipy/terms/__init__.py:6:ExplicitVariableError.__init__": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "cite": "fipy/terms/__init__.py:6",
+   "language": "python",
+   "one_level": {
+    "a": {
+     "call": "fipy/terms/__init__.py:7",
+     "callee": "Gmsh2D.__init__",
+     "definition": "fipy/meshes/gmshMesh.py:1623"
+    },
+    "b": {
+     "call": "fipy/terms/__init__.py:7",
+     "callee": "PlotVariable.__init__",
+     "definition": "examples/levelSet/electroChem/gold.py:168"
+    },
+    "c": {
+     "call": "fipy/terms/__init__.py:7",
+     "callee": "MeshVariable.__init__",
+     "definition": "fipy/variables/meshVariable.py:14"
+    }
+   },
+   "passed_on": "one level",
+   "reason": "not a step map",
+   "repo": "usnistgov/fipy",
+   "rule": "R2'",
+   "seen_in_round3": false,
+   "source": "round-4 reading",
+   "stratum": "DELEGATE",
+   "why": "exception constructor (7)"
+  }
+ },
+ "population_r4_json_sha256": "33823c27464b7e013f6291ada785652cba7b480839cb98f74cedbf5363e96ab0",
+ "round3_manifest_sha256": "6ea0bfc9edee7ad121b629da8e0e509f5d037c5f483d4f4ae89b46f44f1dcbde",
+ "round3_reasons_json_sha256": "a70e7deb760e9d992f637581ee5815987d79632b109fd203984cae52d4cbde80",
+ "what": "round 4 harvest adapter manifest (harvest_adapters_r4.py; AMENDMENT D rule, s14 PIN R4 population): id -> adapter configurations with sha256 and the choices the source does not force, or 'no adapter' with one reason, cite and why. Committed before any of these maps is called."
+}
