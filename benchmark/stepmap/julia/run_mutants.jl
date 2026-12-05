@@ -21,9 +21,11 @@ function make_step(m, alg)
             return nothing
         end
         int = (u = copy(y), p = nothing, t = t, dt = h, sol = (prob = (f = fbang,),))
-        tab = Base.invokelatest(getfield(m, :tableau), Base.invokelatest(getfield, m, alg)(), Float64)
-        cache = Base.invokelatest(getfield(m, :LowStorageRungeKutta2NIncCache), tab, zero(int.u))
-        Base.invokelatest(getfield(m, :step_u!), int, cache)
+        # the mutant's definitions are newer than this function: look up AND call them in the latest world
+        getm(name) = Base.invokelatest(getfield, m, name)
+        tab = Base.invokelatest(getm(:tableau), Base.invokelatest(getm(alg)), Float64)
+        cache = Base.invokelatest(getm(:LowStorageRungeKutta2NIncCache), tab, zero(int.u))
+        Base.invokelatest(getm(:step_u!), int, cache)
         return int.u
     end
     return step
