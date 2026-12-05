@@ -1,0 +1,177 @@
+{
+ "equivalent/composition_heun.jl": {
+  "A": [
+   [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "1/4",
+    "1/4",
+    "0",
+    "0"
+   ],
+   [
+    "1/4",
+    "1/4",
+    "1/2",
+    "0"
+   ]
+  ],
+  "b": [
+   "1/4",
+   "1/4",
+   "1/4",
+   "1/4"
+  ],
+  "c": [
+   "0",
+   "1/2",
+   "1/2",
+   "1"
+  ],
+  "python_fixture": "benchmark/stepmap/equivalent/composition_heun.py",
+  "verdict": "RK-FORM"
+ },
+ "equivalent/implicit_midpoint_fixed.jl": {
+  "A": [
+   [
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "1/2",
+    "0",
+    "0"
+   ],
+   [
+    "0",
+    "1/2",
+    "0"
+   ]
+  ],
+  "b": [
+   "0",
+   "0",
+   "1"
+  ],
+  "c": [
+   "1/2",
+   "1/2",
+   "1/2"
+  ],
+  "python_fixture": "benchmark/stepmap/equivalent/implicit_midpoint_fixed.py",
+  "verdict": "RK-FORM"
+ },
+ "equivalent/richardson_euler.jl": {
+  "A": [
+   [
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "0",
+    "1/2",
+    "0"
+   ]
+  ],
+  "b": [
+   "-1",
+   "1",
+   "1"
+  ],
+  "c": [
+   "0",
+   "0",
+   "1/2"
+  ],
+  "python_fixture": "benchmark/stepmap/equivalent/richardson_euler.py",
+  "verdict": "RK-FORM"
+ },
+ "equivalent/richardson_euler_reuse.jl": {
+  "A": [
+   [
+    "0",
+    "0"
+   ],
+   [
+    "1/2",
+    "0"
+   ]
+  ],
+  "b": [
+   "0",
+   "1"
+  ],
+  "c": [
+   "0",
+   "1/2"
+  ],
+  "python_fixture": "benchmark/stepmap/equivalent/richardson_euler_reuse.py",
+  "verdict": "RK-FORM"
+ },
+ "false_accept/adaptive.jl": {
+  "class": "adaptive step control",
+  "python_fixture": "benchmark/stepmap/false_accept/adaptive.py",
+  "site_marker": "EXPECTED SITE",
+  "verdict": "REJECTED"
+ },
+ "false_accept/branch.jl": {
+  "class": "data-dependent branch",
+  "python_fixture": "benchmark/stepmap/false_accept/branch.py",
+  "site_marker": "EXPECTED SITE",
+  "verdict": "REJECTED"
+ },
+ "false_accept/branch_norm.jl": {
+  "class": "data-dependent branch",
+  "python_fixture": "benchmark/stepmap/false_accept/branch_norm.py",
+  "site_marker": "EXPECTED SITE",
+  "verdict": "REJECTED"
+ },
+ "false_accept/h_dependent.jl": {
+  "class": "h-dependent coefficients",
+  "python_fixture": "benchmark/stepmap/false_accept/h_dependent.py",
+  "site_marker": null,
+  "verdict": "REJECTED"
+ },
+ "false_accept/implicit_midpoint_tol.jl": {
+  "class": "implicit solve",
+  "python_fixture": "benchmark/stepmap/false_accept/implicit_midpoint_tol.py",
+  "site_marker": "EXPECTED SITE",
+  "verdict": "REJECTED"
+ },
+ "false_accept/increment_as_state.jl": {
+  "class": null,
+  "python_fixture": "benchmark/stepmap/false_accept/increment_as_state.py",
+  "site_marker": null,
+  "verdict": "AFFINE-BUT-INCONSISTENT"
+ },
+ "false_accept/limiter.jl": {
+  "class": "nonlinear op on the state",
+  "python_fixture": "benchmark/stepmap/false_accept/limiter.py",
+  "site_marker": "EXPECTED SITE",
+  "verdict": "REJECTED"
+ },
+ "false_accept/state_leak.jl": {
+  "class": "other",
+  "detail": "state leak",
+  "python_fixture": "benchmark/stepmap/false_accept/state_leak.py",
+  "site_marker": "EXPECTED SITE",
+  "verdict": "REJECTED"
+ }
+}
