@@ -1,6 +1,6 @@
 # Round 3, s13.5 soundness set: results (2026-12-04)
 
-Spec: benchmark/ARTIFACT_PREREG.md section 13 (pinned by the 2026-12-04 PIN s13 line, commit 07cadc7, before any of
+Spec: benchmark/ARTIFACT_PREREG.md section 13 (pinned by the 2026-12-04 PIN s13 line, committed alone before any of
 this code existed). Layer 1 only: the layer-2 suite (13.4), the population script and the harvest are not built
 (13.9 order). Machine-readable: soundness_report.json; mutant rows: mutants/results.json.
 
@@ -9,14 +9,14 @@ read-back mismatch on a non-equivalent mutant that layer 1 read.
 
 ## What ran, in order
 
-1. `07cadc7` PIN s13 alone. `79515f6` probe, recogniser and pyGIMLi adapter; the (ii)/(ii') fixtures and their
+1. The PIN s13 commit, alone. Then the commit with the probe, recogniser and pyGIMLi adapter; the (ii)/(ii') fixtures and their
    EXPECTED were committed before any of them ran. The pyGIMLi control had already been run once at that point,
    because its expectation is fixed by s13.5 (i) itself.
 2. First (ii)/(ii') run: 8/8 and 4/4. Then the probe changed: t and h became `ExactNum`, so that `t + c*h` stays
    exact for a non-dyadic double c (moose tables, pyGIMLi's low-storage rk4c), plus two numpy dispatch fixes
    (np.float64 * form recursed; numpy functions on bare forms recursed). The fixtures and EXPECTED were not
    touched. Re-run: 8/8 and 4/4.
-3. `574e350`: the mutant generator, the static key reader and mutants.json (every key) were committed before any
+3. In its own commit: the mutant generator, the static key reader and mutants.json (every key) were committed before any
    mutant ran. Then one run of `run_mutants.py`. After that run, only the output path of `mutate.generate` became
    a parameter (for the regeneration test) and the site in result rows became a basename; keys and generation
    are unchanged (tests/test_stepmap_soundness.py regenerates mutants.json byte-for-byte from the pinned sources).

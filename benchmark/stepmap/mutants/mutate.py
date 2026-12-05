@@ -42,6 +42,8 @@ import keys as K  # noqa: E402
 
 SEED = "20261204:mut3"
 PYG_FILE = "pygimli/solver/solver.py"
+PYG_COMMIT = "70fbea8fa9422657524123203b232416d6af2627"   # the record commit (third-party, not ours)
+MOOSE_COMMIT = "3ecc5d2d590b53bdb3087a2c599fed762e918e66"
 PYG_SHA = "74eada56517239d8ed3a5a2ed2091d404489bc366d2ecb2ab00811fd54477113"
 MOOSE_FILE = "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py"
 MOOSE_SHA = "f5e3c20785274d50bc329e2cbfdd04bcea8c09fad91350ef45db5cf30dd8fc7d"
@@ -287,9 +289,9 @@ def generate(pyg_src, moose_src, outdir, json_path=os.path.join(HERE, "mutants.j
                      "line_in_base_copy": m["line_in_base_copy"], "sha256": _sha(src.encode()),
                      "keys": {mp: key_for(m["base"], src, mp) for mp in m["maps"]}})
     doc = {"seed": SEED, "sources": {"pyGIMLi": {"file": PYG_FILE, "sha256": PYG_SHA,
-                                                 "commit": "70fbea8fa9422657524123203b232416d6af2627"},
+                                                 "commit": PYG_COMMIT},
                                      "moose": {"file": MOOSE_FILE, "sha256": MOOSE_SHA,
-                                               "commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66"}},
+                                               "commit": MOOSE_COMMIT}},
            "generator": "benchmark/stepmap/mutants/mutate.py", "key_reader": "benchmark/stepmap/mutants/keys.py",
            "mutants": rows}
     with open(json_path, "w") as fh:
