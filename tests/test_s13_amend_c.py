@@ -1,7 +1,8 @@
 """s13: AMENDMENT C, the contract rule that replaces rule (b) of the 2026-12-05 AMENDMENT
 (benchmark/ARTIFACT_PREREG.md, the last bullet).
 
-Checks that the line appears once, as the last line of the file and the last bullet of section 13; that it is the
+Checks that the line appears once, directly after the PIN 13.2 population line (only later dated lines, such as
+AMENDMENT D, may follow it) in section 13; that it is the
 text of the brief (sha256, its newline included); that the file before it is byte-identical to main's file at MAINC;
 and that the commit that added it added only this line.
 
@@ -37,9 +38,17 @@ def _git(*args):
 
 
 def _lines():
+    """The file and its lines, cut after the AMENDMENT C line: later dated lines (AMENDMENT D, checked by
+    tests/test_s13_amend_d.py) may follow it, and these tests judge only what comes up to it."""
     data = PREREG.read_bytes()
     assert data.endswith(b"\n")
-    return data, data.decode("utf-8").split("\n")[:-1]
+    lines = data.decode("utf-8").split("\n")[:-1]
+    c = [i for i, l in enumerate(lines) if l.startswith(C_START)]
+    assert len(c) == 1
+    lines = lines[: c[0] + 1]
+    cut = "".join(l + "\n" for l in lines).encode("utf-8")
+    assert data.startswith(cut)
+    return cut, lines
 
 
 def _line_commit():
