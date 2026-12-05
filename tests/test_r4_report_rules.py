@@ -312,9 +312,10 @@ def test_round3_report_regenerates_byte_identical(R, tmp_path):
         assert filecmp.cmp(tmp_path / f, os.path.join(SM, f), shallow=False), f
 
 
-@pytest.mark.parametrize("rerun", ["harvest_gate_r4", "harvest_gate_r4_ii"])
+@pytest.mark.parametrize("rerun", ["harvest_gate_r4", "harvest_gate_r4_ii", "harvest_gate_r4_iib"])
 def test_gate_under_c_rerun_for_r4_reproduces_final_gate(rerun):
-    # harvest_gate_r4_ii: the R4-(ii) rerun with the extended ExactNum (s14 R4-(ii) (3))
+    # harvest_gate_r4_ii: the R4-(ii) rerun with the extended ExactNum (s14 R4-(ii) (3));
+    # harvest_gate_r4_iib: the rerun with the LinearForm muladd added (s14 R4-(ii-b) (2))
     new = json.load(open(os.path.join(SM, "out", rerun, "gate_score.json")))
     old = json.load(open(os.path.join(SM, "out", "harvest_gate_final", "gate_score.json")))
     s = new["summary"]
