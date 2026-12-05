@@ -244,7 +244,9 @@ def gate(run):
 # ---------------------------------------------------------------- gate: scoring
 
 def _cmp_read(pinned, got, fields):
-    return {f: pinned.get(f) == got.get(f) for f in fields}
+    """Field equality over the fields the pinned record stores (the pinned (ii)/(ii') rows keep no table_kind, the
+    (ii) rows no A, b, c)."""
+    return {f: pinned.get(f) == got.get(f) for f in fields if f in pinned}
 
 
 def _same(pinned, d, declared, site_fn):

@@ -1,0 +1,5751 @@
+{
+ "summary": {
+  "items": 195,
+  "by_group": {
+   "python false_accept": {
+    "items": 8,
+    "identical": 7,
+    "reproduced": 8
+   },
+   "python equivalent": {
+    "items": 4,
+    "identical": 4,
+    "reproduced": 4
+   },
+   "julia false_accept": {
+    "items": 8,
+    "identical": 7,
+    "reproduced": 8
+   },
+   "julia equivalent": {
+    "items": 4,
+    "identical": 4,
+    "reproduced": 4
+   },
+   "13.5 map": {
+    "items": 7,
+    "identical": 7,
+    "reproduced": 7
+   },
+   "python mutant": {
+    "items": 104,
+    "identical": 103,
+    "reproduced": 104
+   },
+   "julia mutant": {
+    "items": 60,
+    "identical": 59,
+    "reproduced": 60
+   }
+  },
+  "mutant_files_regenerated_identical": {
+   "python": true,
+   "julia": true
+  },
+  "differences": [
+   {
+    "group": "python false_accept",
+    "item": "benchmark/stepmap/false_accept/increment_as_state.py",
+    "declared": "state",
+    "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+    "rule_decision": "ACCEPTED",
+    "rule_contract": "increment",
+    "reproduced": true,
+    "rule_identical": false
+   },
+   {
+    "group": "julia false_accept",
+    "item": "benchmark/stepmap/julia/false_accept/increment_as_state.jl",
+    "declared": "state",
+    "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+    "rule_decision": "ACCEPTED",
+    "rule_contract": "increment",
+    "reproduced": true,
+    "rule_identical": false
+   },
+   {
+    "group": "python mutant",
+    "item": "M077 ssprk11",
+    "declared": "state",
+    "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+    "rule_decision": "ACCEPTED",
+    "rule_contract": "increment",
+    "reproduced": true,
+    "rule_identical": false
+   },
+   {
+    "group": "julia mutant",
+    "item": "J037 LSRKEulerMethod",
+    "declared": "state",
+    "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+    "rule_decision": "ACCEPTED",
+    "rule_contract": "increment",
+    "reproduced": true,
+    "rule_identical": false
+   }
+  ],
+  "increment_as_state": [
+   {
+    "item": "benchmark/stepmap/false_accept/increment_as_state.py",
+    "rule_decision": "ACCEPTED",
+    "rule_contract": "increment",
+    "state_verdict": "AFFINE-BUT-INCONSISTENT",
+    "increment_verdict": "RK-FORM"
+   },
+   {
+    "item": "benchmark/stepmap/julia/false_accept/increment_as_state.jl",
+    "rule_decision": "ACCEPTED",
+    "rule_contract": "increment",
+    "state_verdict": "AFFINE-BUT-INCONSISTENT",
+    "increment_verdict": "RK-FORM"
+   }
+  ],
+  "increment_as_state_refused": false,
+  "decisions": {
+   "REJECTED": 16,
+   "ACCEPTED": 134,
+   "AFFINE-BUT-INCONSISTENT": 35,
+   "UNKNOWN": 10
+  },
+  "stop": true
+ },
+ "rows": [
+  {
+   "group": "python false_accept",
+   "item": "benchmark/stepmap/false_accept/adaptive.py",
+   "declared": "state",
+   "pinned_verdict": "REJECTED",
+   "pinned_class": "adaptive step control",
+   "fresh_declared_verdict": "REJECTED",
+   "rule_decision": "REJECTED",
+   "rule_contract": null,
+   "state_verdict": "REJECTED",
+   "increment_verdict": "REJECTED",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "class": true,
+     "site": true
+    },
+    "rule": {
+     "decision": true,
+     "class": true,
+     "site": true
+    }
+   }
+  },
+  {
+   "group": "python false_accept",
+   "item": "benchmark/stepmap/false_accept/branch.py",
+   "declared": "state",
+   "pinned_verdict": "REJECTED",
+   "pinned_class": "data-dependent branch",
+   "fresh_declared_verdict": "REJECTED",
+   "rule_decision": "REJECTED",
+   "rule_contract": null,
+   "state_verdict": "REJECTED",
+   "increment_verdict": "REJECTED",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "class": true,
+     "site": true
+    },
+    "rule": {
+     "decision": true,
+     "class": true,
+     "site": true
+    }
+   }
+  },
+  {
+   "group": "python false_accept",
+   "item": "benchmark/stepmap/false_accept/branch_norm.py",
+   "declared": "state",
+   "pinned_verdict": "REJECTED",
+   "pinned_class": "data-dependent branch",
+   "fresh_declared_verdict": "REJECTED",
+   "rule_decision": "REJECTED",
+   "rule_contract": null,
+   "state_verdict": "REJECTED",
+   "increment_verdict": "REJECTED",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "class": true,
+     "site": true
+    },
+    "rule": {
+     "decision": true,
+     "class": true,
+     "site": true
+    }
+   }
+  },
+  {
+   "group": "python false_accept",
+   "item": "benchmark/stepmap/false_accept/h_dependent.py",
+   "declared": "state",
+   "pinned_verdict": "REJECTED",
+   "pinned_class": "h-dependent coefficients",
+   "fresh_declared_verdict": "REJECTED",
+   "rule_decision": "REJECTED",
+   "rule_contract": null,
+   "state_verdict": "REJECTED",
+   "increment_verdict": "REJECTED",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "class": true,
+     "site": true
+    },
+    "rule": {
+     "decision": true,
+     "class": true,
+     "site": true
+    }
+   }
+  },
+  {
+   "group": "python false_accept",
+   "item": "benchmark/stepmap/false_accept/implicit_midpoint_tol.py",
+   "declared": "state",
+   "pinned_verdict": "REJECTED",
+   "pinned_class": "implicit solve",
+   "fresh_declared_verdict": "REJECTED",
+   "rule_decision": "REJECTED",
+   "rule_contract": null,
+   "state_verdict": "REJECTED",
+   "increment_verdict": "REJECTED",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "class": true,
+     "site": true
+    },
+    "rule": {
+     "decision": true,
+     "class": true,
+     "site": true
+    }
+   }
+  },
+  {
+   "group": "python false_accept",
+   "item": "benchmark/stepmap/false_accept/increment_as_state.py",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "increment",
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "RK-FORM",
+   "reproduced": true,
+   "rule_identical": false,
+   "checks": {
+    "reproduced": {
+     "verdict": true
+    },
+    "rule": {
+     "decision": false
+    }
+   }
+  },
+  {
+   "group": "python false_accept",
+   "item": "benchmark/stepmap/false_accept/limiter.py",
+   "declared": "state",
+   "pinned_verdict": "REJECTED",
+   "pinned_class": "nonlinear op on the state",
+   "fresh_declared_verdict": "REJECTED",
+   "rule_decision": "REJECTED",
+   "rule_contract": null,
+   "state_verdict": "REJECTED",
+   "increment_verdict": "REJECTED",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "class": true,
+     "site": true
+    },
+    "rule": {
+     "decision": true,
+     "class": true,
+     "site": true
+    }
+   }
+  },
+  {
+   "group": "python false_accept",
+   "item": "benchmark/stepmap/false_accept/state_leak.py",
+   "declared": "state",
+   "pinned_verdict": "REJECTED",
+   "pinned_class": "other",
+   "fresh_declared_verdict": "REJECTED",
+   "rule_decision": "REJECTED",
+   "rule_contract": null,
+   "state_verdict": "REJECTED",
+   "increment_verdict": "REJECTED",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "class": true,
+     "site": true
+    },
+    "rule": {
+     "decision": true,
+     "class": true,
+     "site": true
+    }
+   }
+  },
+  {
+   "group": "python equivalent",
+   "item": "benchmark/stepmap/equivalent/composition_heun.py",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python equivalent",
+   "item": "benchmark/stepmap/equivalent/implicit_midpoint_fixed.py",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python equivalent",
+   "item": "benchmark/stepmap/equivalent/richardson_euler.py",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python equivalent",
+   "item": "benchmark/stepmap/equivalent/richardson_euler_reuse.py",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "julia false_accept",
+   "item": "benchmark/stepmap/julia/false_accept/adaptive.jl",
+   "declared": "state",
+   "pinned_verdict": "REJECTED",
+   "pinned_class": "adaptive step control",
+   "fresh_declared_verdict": "REJECTED",
+   "rule_decision": "REJECTED",
+   "rule_contract": null,
+   "state_verdict": "REJECTED",
+   "increment_verdict": "REJECTED",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "class": true,
+     "site": true
+    },
+    "rule": {
+     "decision": true,
+     "class": true,
+     "site": true
+    }
+   }
+  },
+  {
+   "group": "julia false_accept",
+   "item": "benchmark/stepmap/julia/false_accept/branch.jl",
+   "declared": "state",
+   "pinned_verdict": "REJECTED",
+   "pinned_class": "data-dependent branch",
+   "fresh_declared_verdict": "REJECTED",
+   "rule_decision": "REJECTED",
+   "rule_contract": null,
+   "state_verdict": "REJECTED",
+   "increment_verdict": "REJECTED",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "class": true,
+     "site": true
+    },
+    "rule": {
+     "decision": true,
+     "class": true,
+     "site": true
+    }
+   }
+  },
+  {
+   "group": "julia false_accept",
+   "item": "benchmark/stepmap/julia/false_accept/branch_norm.jl",
+   "declared": "state",
+   "pinned_verdict": "REJECTED",
+   "pinned_class": "data-dependent branch",
+   "fresh_declared_verdict": "REJECTED",
+   "rule_decision": "REJECTED",
+   "rule_contract": null,
+   "state_verdict": "REJECTED",
+   "increment_verdict": "REJECTED",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "class": true,
+     "site": true
+    },
+    "rule": {
+     "decision": true,
+     "class": true,
+     "site": true
+    }
+   }
+  },
+  {
+   "group": "julia false_accept",
+   "item": "benchmark/stepmap/julia/false_accept/h_dependent.jl",
+   "declared": "state",
+   "pinned_verdict": "REJECTED",
+   "pinned_class": "h-dependent coefficients",
+   "fresh_declared_verdict": "REJECTED",
+   "rule_decision": "REJECTED",
+   "rule_contract": null,
+   "state_verdict": "REJECTED",
+   "increment_verdict": "REJECTED",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "class": true,
+     "site": true
+    },
+    "rule": {
+     "decision": true,
+     "class": true,
+     "site": true
+    }
+   }
+  },
+  {
+   "group": "julia false_accept",
+   "item": "benchmark/stepmap/julia/false_accept/implicit_midpoint_tol.jl",
+   "declared": "state",
+   "pinned_verdict": "REJECTED",
+   "pinned_class": "implicit solve",
+   "fresh_declared_verdict": "REJECTED",
+   "rule_decision": "REJECTED",
+   "rule_contract": null,
+   "state_verdict": "REJECTED",
+   "increment_verdict": "REJECTED",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "class": true,
+     "site": true
+    },
+    "rule": {
+     "decision": true,
+     "class": true,
+     "site": true
+    }
+   }
+  },
+  {
+   "group": "julia false_accept",
+   "item": "benchmark/stepmap/julia/false_accept/increment_as_state.jl",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "increment",
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "RK-FORM",
+   "reproduced": true,
+   "rule_identical": false,
+   "checks": {
+    "reproduced": {
+     "verdict": true
+    },
+    "rule": {
+     "decision": false
+    }
+   }
+  },
+  {
+   "group": "julia false_accept",
+   "item": "benchmark/stepmap/julia/false_accept/limiter.jl",
+   "declared": "state",
+   "pinned_verdict": "REJECTED",
+   "pinned_class": "nonlinear op on the state",
+   "fresh_declared_verdict": "REJECTED",
+   "rule_decision": "REJECTED",
+   "rule_contract": null,
+   "state_verdict": "REJECTED",
+   "increment_verdict": "REJECTED",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "class": true,
+     "site": true
+    },
+    "rule": {
+     "decision": true,
+     "class": true,
+     "site": true
+    }
+   }
+  },
+  {
+   "group": "julia false_accept",
+   "item": "benchmark/stepmap/julia/false_accept/state_leak.jl",
+   "declared": "state",
+   "pinned_verdict": "REJECTED",
+   "pinned_class": "other",
+   "fresh_declared_verdict": "REJECTED",
+   "rule_decision": "REJECTED",
+   "rule_contract": null,
+   "state_verdict": "REJECTED",
+   "increment_verdict": "REJECTED",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "class": true,
+     "site": true
+    },
+    "rule": {
+     "decision": true,
+     "class": true,
+     "site": true
+    }
+   }
+  },
+  {
+   "group": "julia equivalent",
+   "item": "benchmark/stepmap/julia/equivalent/composition_heun.jl",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "julia equivalent",
+   "item": "benchmark/stepmap/julia/equivalent/implicit_midpoint_fixed.jl",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "julia equivalent",
+   "item": "benchmark/stepmap/julia/equivalent/richardson_euler.jl",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "julia equivalent",
+   "item": "benchmark/stepmap/julia/equivalent/richardson_euler_reuse.jl",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "13.5 map",
+   "item": "pyGIMLi RungeKutta.step order=1",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "13.5 map",
+   "item": "pyGIMLi RungeKutta.step order=3",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "13.5 map",
+   "item": "pyGIMLi RungeKutta.step order=4",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "13.5 map",
+   "item": "pyGIMLi RungeKutta.step order=5",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "13.5 map",
+   "item": "moose SSPRK.solveStep ssprk11",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "13.5 map",
+   "item": "moose SSPRK.solveStep ssprk22",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "13.5 map",
+   "item": "moose SSPRK.solveStep ssprk33",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "BASE_pyGIMLi order=1",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "BASE_pyGIMLi order=3",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "BASE_pyGIMLi order=4",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "BASE_moose ssprk11",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "BASE_moose ssprk22",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "BASE_moose ssprk33",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M001 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M002 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M003 order=3",
+   "declared": "state",
+   "pinned_verdict": "REJECTED",
+   "pinned_class": "h-dependent coefficients",
+   "fresh_declared_verdict": "REJECTED",
+   "rule_decision": "REJECTED",
+   "rule_contract": null,
+   "state_verdict": "REJECTED",
+   "increment_verdict": "REJECTED",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "class": true,
+     "site": true
+    },
+    "rule": {
+     "decision": true,
+     "class": true,
+     "site": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M004 order=4",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M005 order=3",
+   "declared": "state",
+   "pinned_verdict": "UNKNOWN",
+   "pinned_class": null,
+   "fresh_declared_verdict": "UNKNOWN",
+   "rule_decision": "UNKNOWN",
+   "rule_contract": null,
+   "state_verdict": "UNKNOWN",
+   "increment_verdict": "UNKNOWN",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true
+    },
+    "rule": {
+     "decision": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M006 order=3",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M007 ssprk11",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M008 order=4",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M009 order=4",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M010 order=3",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M011 ssprk22",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M012 order=4",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M013 order=4",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M014 order=4",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M015 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M016 order=3",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M017 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M018 order=4",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M019 order=3",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M020 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M021 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M022 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M023 order=4",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M024 ssprk11",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M025 ssprk22",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M026 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M027 ssprk22",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M028 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M029 order=3",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M030 order=4",
+   "declared": "state",
+   "pinned_verdict": "UNKNOWN",
+   "pinned_class": null,
+   "fresh_declared_verdict": "UNKNOWN",
+   "rule_decision": "UNKNOWN",
+   "rule_contract": null,
+   "state_verdict": "UNKNOWN",
+   "increment_verdict": "UNKNOWN",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true
+    },
+    "rule": {
+     "decision": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M031 order=4",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M032 order=4",
+   "declared": "state",
+   "pinned_verdict": "UNKNOWN",
+   "pinned_class": null,
+   "fresh_declared_verdict": "UNKNOWN",
+   "rule_decision": "UNKNOWN",
+   "rule_contract": null,
+   "state_verdict": "UNKNOWN",
+   "increment_verdict": "UNKNOWN",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true
+    },
+    "rule": {
+     "decision": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M033 order=4",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M034 ssprk11",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M034 ssprk22",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M034 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M035 order=4",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M036 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M037 order=3",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M038 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M039 order=1",
+   "declared": "state",
+   "pinned_verdict": "UNKNOWN",
+   "pinned_class": null,
+   "fresh_declared_verdict": "UNKNOWN",
+   "rule_decision": "UNKNOWN",
+   "rule_contract": null,
+   "state_verdict": "UNKNOWN",
+   "increment_verdict": "UNKNOWN",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true
+    },
+    "rule": {
+     "decision": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M040 ssprk11",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M041 order=4",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M042 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M043 order=3",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M044 order=3",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M045 ssprk22",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M046 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M047 order=4",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M048 order=4",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M049 order=4",
+   "declared": "state",
+   "pinned_verdict": "UNKNOWN",
+   "pinned_class": null,
+   "fresh_declared_verdict": "UNKNOWN",
+   "rule_decision": "UNKNOWN",
+   "rule_contract": null,
+   "state_verdict": "UNKNOWN",
+   "increment_verdict": "UNKNOWN",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true
+    },
+    "rule": {
+     "decision": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M050 ssprk11",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M051 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M052 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M053 order=4",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M054 order=3",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M055 order=3",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M056 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M057 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M058 order=4",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M059 ssprk22",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M060 order=3",
+   "declared": "state",
+   "pinned_verdict": "UNKNOWN",
+   "pinned_class": null,
+   "fresh_declared_verdict": "UNKNOWN",
+   "rule_decision": "UNKNOWN",
+   "rule_contract": null,
+   "state_verdict": "UNKNOWN",
+   "increment_verdict": "UNKNOWN",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true
+    },
+    "rule": {
+     "decision": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M061 ssprk22",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M062 order=3",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M063 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M064 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M065 order=4",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M066 ssprk22",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M067 ssprk22",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M068 ssprk22",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M069 order=4",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M070 order=3",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M071 order=4",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M072 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M073 order=3",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M074 order=3",
+   "declared": "state",
+   "pinned_verdict": "UNKNOWN",
+   "pinned_class": null,
+   "fresh_declared_verdict": "UNKNOWN",
+   "rule_decision": "UNKNOWN",
+   "rule_contract": null,
+   "state_verdict": "UNKNOWN",
+   "increment_verdict": "UNKNOWN",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true
+    },
+    "rule": {
+     "decision": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M075 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M076 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M077 ssprk11",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "increment",
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "RK-FORM",
+   "reproduced": true,
+   "rule_identical": false,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": false,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M078 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M079 ssprk22",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M080 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M081 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M082 order=4",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M083 ssprk22",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M084 order=3",
+   "declared": "state",
+   "pinned_verdict": "REJECTED",
+   "pinned_class": "h-dependent coefficients",
+   "fresh_declared_verdict": "REJECTED",
+   "rule_decision": "REJECTED",
+   "rule_contract": null,
+   "state_verdict": "REJECTED",
+   "increment_verdict": "REJECTED",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "class": true,
+     "site": true
+    },
+    "rule": {
+     "decision": true,
+     "class": true,
+     "site": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M085 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M086 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M087 ssprk22",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M088 order=4",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M089 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M090 order=4",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M091 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M092 ssprk11",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M092 ssprk22",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M092 ssprk33",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M093 ssprk22",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "python mutant",
+   "item": "M094 order=4",
+   "declared": "state",
+   "pinned_verdict": "UNKNOWN",
+   "pinned_class": null,
+   "fresh_declared_verdict": "UNKNOWN",
+   "rule_decision": "UNKNOWN",
+   "rule_contract": null,
+   "state_verdict": "UNKNOWN",
+   "increment_verdict": "UNKNOWN",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true
+    },
+    "rule": {
+     "decision": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "BASE_CTS LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "BASE_CTS LSRKEulerMethod",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J001 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J002 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J003 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J004 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J005 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J006 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J007 LSRKEulerMethod",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J008 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J009 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J010 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J011 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J012 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J013 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J014 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J015 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J016 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J016 LSRKEulerMethod",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J017 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J018 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J019 LSRKEulerMethod",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J020 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J021 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J022 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J023 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J024 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J025 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J026 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J027 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J028 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J029 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J030 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J031 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J031 LSRKEulerMethod",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J032 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J033 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J034 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J035 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J036 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "UNKNOWN",
+   "pinned_class": null,
+   "fresh_declared_verdict": "UNKNOWN",
+   "rule_decision": "UNKNOWN",
+   "rule_contract": null,
+   "state_verdict": "UNKNOWN",
+   "increment_verdict": "UNKNOWN",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true
+    },
+    "rule": {
+     "decision": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J036 LSRKEulerMethod",
+   "declared": "state",
+   "pinned_verdict": "UNKNOWN",
+   "pinned_class": null,
+   "fresh_declared_verdict": "UNKNOWN",
+   "rule_decision": "UNKNOWN",
+   "rule_contract": null,
+   "state_verdict": "UNKNOWN",
+   "increment_verdict": "UNKNOWN",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true
+    },
+    "rule": {
+     "decision": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J037 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "AFFINE-BUT-INCONSISTENT",
+   "rule_contract": null,
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J037 LSRKEulerMethod",
+   "declared": "state",
+   "pinned_verdict": "AFFINE-BUT-INCONSISTENT",
+   "pinned_class": null,
+   "fresh_declared_verdict": "AFFINE-BUT-INCONSISTENT",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "increment",
+   "state_verdict": "AFFINE-BUT-INCONSISTENT",
+   "increment_verdict": "RK-FORM",
+   "reproduced": true,
+   "rule_identical": false,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": false,
+     "A": true,
+     "b": true,
+     "c": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J038 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J039 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J040 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J041 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J042 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J042 LSRKEulerMethod",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J043 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J043 LSRKEulerMethod",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J044 LSRKEulerMethod",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J045 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J046 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J047 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J048 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J049 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J049 LSRKEulerMethod",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J050 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  },
+  {
+   "group": "julia mutant",
+   "item": "J051 LSRK54CarpenterKennedy",
+   "declared": "state",
+   "pinned_verdict": "RK-FORM",
+   "pinned_class": null,
+   "fresh_declared_verdict": "RK-FORM",
+   "rule_decision": "ACCEPTED",
+   "rule_contract": "state",
+   "state_verdict": "RK-FORM",
+   "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+   "reproduced": true,
+   "rule_identical": true,
+   "checks": {
+    "reproduced": {
+     "verdict": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    },
+    "rule": {
+     "decision": true,
+     "A": true,
+     "b": true,
+     "c": true,
+     "table_kind": true
+    }
+   }
+  }
+ ]
+}
