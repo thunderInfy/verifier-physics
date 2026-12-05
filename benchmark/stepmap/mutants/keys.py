@@ -18,7 +18,12 @@ Converted to Butcher form with the y-coefficient carried (gamma_0 = 1, gamma_{i+
 incremental-form matrix as in physverify.schemes.ssp.shu_osher_K, which is called and must agree wherever every row
 of alpha sums to 1). The tables are read from the SSPRK(...) calls; solveStep's body is checked statically against the
 base shape: its time argument (t_old + self.c[i] * dt, or t_old alone after M2) and the two statements of the i loop
-in either order (both only add into u[i+1], which neither reads, so the order does not change the key)."""
+in either order (both only add into u[i+1], which neither reads, so the order does not change the key).
+
+AMENDED Y-RULE (round 3 re-score, s13.3 amendment of 2026-12-04, added after run 1). Every coefficient also carries
+the probe's floating-point metadata (forms.Meta: n roundings, S, fp), propagated by the probe's own rules over the
+same expression tree (Poly), or, for moose, over solveStep's accumulation order (gamma_meta_moose). The key's verdict
+and table_kind are the recogniser's y-rule (recognise._yrule) applied to the key's values and metadata."""
 from __future__ import annotations
 
 import ast
@@ -29,6 +34,14 @@ from fractions import Fraction
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
 
 from physverify.schemes.ssp import Unsupported, shu_osher_K  # noqa: E402
+from physverify.stepmap import forms as FM  # noqa: E402
+from physverify.stepmap.recognise import CWB, INCONSISTENT, _yrule  # noqa: E402
+
+
+def _const_meta(c):
+    """The metadata of a pure-constant subexpression's value: a double enters with no op (float_meta); an int is
+    exact."""
+    return FM.float_meta(Fraction(c)) if isinstance(c, float) else FM.exact_meta(c)
 
 
 class Invalid(Exception):
@@ -49,38 +62,66 @@ def _mono(*syms):
 
 
 class Poly(dict):
+    """{monomial: Fraction}, with .meta {monomial: forms.Meta}: the floating-point metadata of each coefficient,
+    propagated by the same rules as the probe's forms (s13.3 amendment; forms.meta_add / meta_mul / meta_div), so
+    the key's y-coefficients carry the n and S the probe's trace gives. Equality ignores meta."""
+
+    def __init__(self, d=None, meta=None):
+        super().__init__({m: v for m, v in (d or {}).items() if v != 0})
+        meta = meta or {}
+        self.meta = {m: meta.get(m) or FM.exact_meta(v) for m, v in self.items()}
+
     @staticmethod
-    def const(v):
-        return Poly({(): Fraction(v)}) if v else Poly()
+    def const(v, meta=None):
+        v = Fraction(v)
+        return Poly({(): v}, {(): meta}) if v else Poly()
 
     @staticmethod
     def sym(s):
         return Poly({(s,): Fraction(1)})
 
-    def __add__(self, o):
-        r = Poly(self)
+    def _addsub(self, o, sign):
+        d, meta = dict(self), dict(self.meta)
         for m, v in o.items():
-            r[m] = r.get(m, Fraction(0)) + v
-            if r[m] == 0:
-                del r[m]
-        return r
+            if m in d:
+                d[m] = d[m] + sign * v
+                meta[m] = FM.meta_add(meta[m], o.meta[m], d[m])
+            else:
+                d[m], meta[m] = sign * v, o.meta[m]
+        return Poly(d, meta)
+
+    def __add__(self, o):
+        return self._addsub(o, 1)
 
     def __neg__(self):
-        return Poly({m: -v for m, v in self.items()})
+        return Poly({m: -v for m, v in self.items()}, self.meta)
 
     def __sub__(self, o):
-        return self + (-o)
+        return self._addsub(o, -1)
 
     def __mul__(self, o):
-        r = Poly()
+        d, meta = {}, {}
         for m1, v1 in self.items():
             for m2, v2 in o.items():
                 m = _mono(*m1, *m2)
-                r[m] = r.get(m, Fraction(0)) + v1 * v2
-        return Poly({m: v for m, v in r.items() if v != 0})
+                p = v1 * v2
+                pm = FM.meta_mul(self.meta[m1], o.meta[m2], p)
+                if m in d:
+                    d[m] = d[m] + p
+                    meta[m] = FM.meta_add(meta[m], pm, d[m])
+                else:
+                    d[m], meta[m] = p, pm
+        return Poly(d, meta)
 
-    def scale(self, s: Fraction):
-        return Poly({m: v * s for m, v in self.items() if v * s != 0})
+    def scale(self, s: Fraction, sm=None):
+        sm = sm or FM.exact_meta(s)
+        return Poly({m: v * s for m, v in self.items()},
+                    {m: FM.meta_mul(self.meta[m], sm, v * s) for m, v in self.items()})
+
+    def div(self, s: Fraction, sm=None):
+        sm = sm or FM.exact_meta(s)
+        return Poly({m: v / s for m, v in self.items()},
+                    {m: FM.meta_div(self.meta[m], sm, s, v / s) for m, v in self.items()})
 
 
 def _num(v):
@@ -113,7 +154,7 @@ class _PyGimli:
     def ev(self, n) -> Poly:
         c = _pyconst(n)
         if c is not None:
-            return Poly.const(Fraction(c))
+            return Poly.const(Fraction(c), _const_meta(c))
         if isinstance(n, ast.Name):
             if n.id not in self.env:
                 raise Invalid(f"{n.id} used before definition (line {n.lineno})")
@@ -139,7 +180,7 @@ class _PyGimli:
                     raise NoKey("division by a non-constant")
                 if not b:
                     raise NoKey("division by zero")
-                return a.scale(1 / b[()])
+                return a.div(b[()], b.meta[()])
         if isinstance(n, ast.Call) and ast.unparse(n.func) == "self.solver.explicitRHS" and len(n.args) == 2:
             u, tt = self.ev(n.args[0]), self.ev(n.args[1])
             self.stages.append((u, tt))
@@ -209,7 +250,13 @@ def key_pygimli(src: str, order: int) -> dict:
     rows = [_linear(u, s, f"stage {i + 1}") for i, (u, _) in enumerate(ev.stages)]
     times = [_time(tt, f"stage {i + 1}") for i, (_, tt) in enumerate(ev.stages)]
     g_out, b = _linear(ev.env["self.u"], s, "output")
-    return _key([r[1] for r in rows], b, [t[1] for t in times], [r[0] for r in rows], g_out, [t[0] for t in times])
+    return _key([r[1] for r in rows], b, [t[1] for t in times], [r[0] for r in rows], g_out, [t[0] for t in times],
+                [ymeta(u) for u, _ in ev.stages], ymeta(ev.env["self.u"]))
+
+
+def ymeta(p: Poly):
+    """The metadata of the y-coefficient of a stage or output polynomial (exact if absent)."""
+    return p.meta.get(("y",)) or FM.exact_meta(0)
 
 
 # ---------------------------------------------------------------- moose
@@ -262,6 +309,29 @@ def shu_osher_general(alpha, beta_diag):
     return gamma, K
 
 
+def gamma_meta_moose(alpha):
+    """The floating-point metadata of gamma_1..gamma_s as solveStep's trace produces them: u[i+1] starts at 0.0 (the
+    identity for a form), then u[i+1] += a[i][k] * u[k] for k = 0..i (a an np.array of doubles: every entry enters
+    as a double, float_meta); a zero product is dropped (as a form drops a zero coefficient). The b term adds no y."""
+    vals, metas = [Fraction(1)], [FM.exact_meta(1)]
+    for i in range(len(alpha)):
+        acc = None
+        for k in range(i + 1):
+            a = alpha[i][k]
+            v = a * vals[k]
+            if v == 0:
+                continue
+            m = FM.meta_mul(metas[k], FM.float_meta(a), v)
+            if acc is None:
+                acc = (v, m)
+            else:
+                nv = acc[0] + v
+                acc = None if nv == 0 else (nv, FM.meta_add(acc[1], m, nv))
+        vals.append(acc[0] if acc else Fraction(0))
+        metas.append(acc[1] if acc else FM.exact_meta(0))
+    return vals, metas
+
+
 def key_moose(src: str, table: str) -> dict:
     tree = ast.parse(src)
     shape = _solve_step_shape(tree)
@@ -284,14 +354,23 @@ def key_moose(src: str, table: str) -> dict:
         assert [row[:s] for row in Kp] == K, "general Shu-Osher conversion disagrees with physverify's"
     A = [K[j] for j in range(s)]                 # stage j+1 is evaluated at u_j
     cc = [ci if shape == "c" else Fraction(0) for ci in c]
-    return _key(A, K[s], cc, gamma[:s], gamma[s], [Fraction(1)] * s)
+    gv, gm = gamma_meta_moose(alpha)
+    assert gv == gamma
+    return _key(A, K[s], cc, gamma[:s], gamma[s], [Fraction(1)] * s, gm[:s], gm[s])
 
 
-def _key(A, b, c, gamma, gamma_out, alpha):
+def _key(A, b, c, gamma, gamma_out, alpha, gamma_meta=None, gout_meta=None):
+    """The key under the amended y-rule (recognise._yrule, the recogniser's own decision on the key's values and
+    metadata); 'state' contract (every keyed map returns the new state)."""
     s = len(b)
-    verdict = "RK-FORM"
-    if any(g != 1 for g in gamma) or gamma_out != 1 or any(A[i][j] for i in range(s) for j in range(i, s)):
-        verdict = "AFFINE-BUT-INCONSISTENT"
+    gamma_meta = gamma_meta or [FM.exact_meta(g) for g in gamma]
+    gout_meta = gout_meta or FM.exact_meta(gamma_out)
+    yr = [_yrule(f"stage {i + 1}", g, Fraction(1), m) for i, (g, m) in enumerate(zip(gamma, gamma_meta))]
+    yr.append(_yrule("output", gamma_out, Fraction(1), gout_meta))
+    bad = any(r["status"] == INCONSISTENT for r in yr) or any(A[i][j] for i in range(s) for j in range(i, s))
+    verdict = "AFFINE-BUT-INCONSISTENT" if bad else "RK-FORM"
     return {"verdict": verdict, "A": [[str(x) for x in r] for r in A], "b": [str(x) for x in b],
             "c": None if any(a != 1 for a in alpha) else [str(x) for x in c],
-            "gamma": [str(g) for g in gamma], "gamma_out": str(gamma_out)}
+            "gamma": [str(g) for g in gamma], "gamma_out": str(gamma_out),
+            "table_kind": None if bad else (CWB if any(r["kind"] == "FLOATING" for r in yr) else "COMPUTED"),
+            "y_rule": yr}

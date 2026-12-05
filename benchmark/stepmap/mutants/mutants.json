@@ -43,7 +43,32 @@
      "gamma": [
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     },
     "order=3": {
      "verdict": "RK-FORM",
@@ -79,7 +104,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     },
     "order=4": {
      "verdict": "RK-FORM",
@@ -127,7 +199,65 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 4",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -159,7 +289,32 @@
      "gamma": [
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     },
     "ssprk22": {
      "verdict": "RK-FORM",
@@ -185,10 +340,46 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     },
     "ssprk33": {
-     "verdict": "AFFINE-BUT-INCONSISTENT",
+     "verdict": "RK-FORM",
      "A": [
       [
        "0",
@@ -221,7 +412,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "18014398509481983/18014398509481984"
+     "gamma_out": "18014398509481983/18014398509481984",
+     "table_kind": "COMPUTED-WITHIN-BOUND",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "18014398509481983/18014398509481984",
+       "target": "1",
+       "gap": "1/18014398509481984",
+       "n": 2,
+       "S": "18014398509481983/18014398509481984",
+       "kind": "FLOATING",
+       "bound": "6004799503160661/27043212804868887893796831887360",
+       "status": "CONSISTENT-WITHIN-BOUND"
+      }
+     ]
     }
    }
   },
@@ -270,7 +508,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "9436113504966753/9007199254740992"
+     "gamma_out": "9436113504966753/9007199254740992",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "9436113504966753/9007199254740992",
+       "target": "1",
+       "gap": "428914250225761/9007199254740992",
+       "n": 2,
+       "S": "9436113504966753/9007199254740992",
+       "kind": "FLOATING",
+       "bound": "3145371168322251/13521606402434443946898415943680",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -286,7 +571,7 @@
    "sha256": "d76f864fdbf6c0f03f336a74899fa3bdca9837a237b98b164cc8d58d4cd2b58d",
    "keys": {
     "ssprk33": {
-     "verdict": "AFFINE-BUT-INCONSISTENT",
+     "verdict": "RK-FORM",
      "A": [
       [
        "0",
@@ -319,7 +604,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "18014398509481983/18014398509481984"
+     "gamma_out": "18014398509481983/18014398509481984",
+     "table_kind": "COMPUTED-WITHIN-BOUND",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "18014398509481983/18014398509481984",
+       "target": "1",
+       "gap": "1/18014398509481984",
+       "n": 2,
+       "S": "18014398509481983/18014398509481984",
+       "kind": "FLOATING",
+       "bound": "6004799503160661/27043212804868887893796831887360",
+       "status": "CONSISTENT-WITHIN-BOUND"
+      }
+     ]
     }
    }
   },
@@ -398,7 +730,65 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 4",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -464,7 +854,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -495,7 +932,32 @@
      "gamma": [
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -556,7 +1018,65 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 4",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -617,7 +1137,65 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 4",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -666,7 +1244,54 @@
       "1",
       "4503599627370496/4664442471205157"
      ],
-     "gamma_out": "13671641725946149/13993327413615471"
+     "gamma_out": "13671641725946149/13993327413615471",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "4503599627370496/4664442471205157",
+       "target": "1",
+       "gap": "160842843834661/4664442471205157",
+       "n": 2,
+       "S": "4503599627370496/4664442471205157",
+       "kind": "FLOATING",
+       "bound": "4503599627370496/21006781375210655919045593642715",
+       "status": "INCONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "13671641725946149/13993327413615471",
+       "target": "1",
+       "gap": "321685687669322/13993327413615471",
+       "n": 5,
+       "S": "13671641725946149/13993327413615471",
+       "kind": "FLOATING",
+       "bound": "68358208629730745/126040688251263893534291321009877",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -705,7 +1330,43 @@
       "1",
       "1"
      ],
-     "gamma_out": "1/2"
+     "gamma_out": "1/2",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1/2",
+       "target": "1",
+       "gap": "1/2",
+       "n": 0,
+       "S": "1/2",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -766,7 +1427,65 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 4",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -827,7 +1546,65 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 4",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -888,7 +1665,65 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 4",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -937,7 +1772,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "10508399130531157/9007199254740992"
+     "gamma_out": "10508399130531157/9007199254740992",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "10508399130531157/9007199254740992",
+       "target": "1",
+       "gap": "1501199875790165/9007199254740992",
+       "n": 2,
+       "S": "10508399130531157/9007199254740992",
+       "kind": "FLOATING",
+       "bound": "10508399130531157/40564819207303331840695247831040",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -986,7 +1868,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "2/3"
+     "gamma_out": "2/3",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "2/3",
+       "target": "1",
+       "gap": "1/3",
+       "n": 0,
+       "S": "2/3",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -1035,7 +1964,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "6004799503160661/9007199254740992"
+     "gamma_out": "6004799503160661/9007199254740992",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "6004799503160661/9007199254740992",
+       "target": "1",
+       "gap": "3002399751580331/9007199254740992",
+       "n": 1,
+       "S": "6004799503160661/9007199254740992",
+       "kind": "FLOATING",
+       "bound": "6004799503160661/81129638414606672688589750403072",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -1096,7 +2072,65 @@
       "1",
       "0"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 4",
+       "value": "0",
+       "target": "1",
+       "gap": "1",
+       "n": 0,
+       "S": "0",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "INCONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -1145,7 +2179,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "6755399441055744/7077085128725065"
+     "gamma_out": "6755399441055744/7077085128725065",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "6755399441055744/7077085128725065",
+       "target": "1",
+       "gap": "321685687669321/7077085128725065",
+       "n": 2,
+       "S": "6755399441055744/7077085128725065",
+       "kind": "FLOATING",
+       "bound": "2251799813685248/10624119316198491458105915985725",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -1161,7 +2242,7 @@
    "sha256": "e442b7b2098cee123b8bff05928b8becae7c57357a09f991c7524259382233d0",
    "keys": {
     "ssprk33": {
-     "verdict": "AFFINE-BUT-INCONSISTENT",
+     "verdict": "RK-FORM",
      "A": [
       [
        "0",
@@ -1194,7 +2275,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "18014398509481983/18014398509481984"
+     "gamma_out": "18014398509481983/18014398509481984",
+     "table_kind": "COMPUTED-WITHIN-BOUND",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "18014398509481983/18014398509481984",
+       "target": "1",
+       "gap": "1/18014398509481984",
+       "n": 2,
+       "S": "18014398509481983/18014398509481984",
+       "kind": "FLOATING",
+       "bound": "6004799503160661/27043212804868887893796831887360",
+       "status": "CONSISTENT-WITHIN-BOUND"
+      }
+     ]
     }
    }
   },
@@ -1243,7 +2371,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "2573485501354569/2251799813685248"
+     "gamma_out": "2573485501354569/2251799813685248",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "2573485501354569/2251799813685248",
+       "target": "1",
+       "gap": "321685687669321/2251799813685248",
+       "n": 1,
+       "S": "2573485501354569/2251799813685248",
+       "kind": "FLOATING",
+       "bound": "2573485501354569/20282409603651668172147437600768",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -1259,7 +2434,7 @@
    "sha256": "1e34b71a83528a3839f4bd87985effe90cbcf63487e4790a722a2a051bad33e8",
    "keys": {
     "ssprk33": {
-     "verdict": "AFFINE-BUT-INCONSISTENT",
+     "verdict": "RK-FORM",
      "A": [
       [
        "0",
@@ -1292,7 +2467,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "18014398509481983/18014398509481984"
+     "gamma_out": "18014398509481983/18014398509481984",
+     "table_kind": "COMPUTED-WITHIN-BOUND",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "18014398509481983/18014398509481984",
+       "target": "1",
+       "gap": "1/18014398509481984",
+       "n": 2,
+       "S": "18014398509481983/18014398509481984",
+       "kind": "FLOATING",
+       "bound": "6004799503160661/27043212804868887893796831887360",
+       "status": "CONSISTENT-WITHIN-BOUND"
+      }
+     ]
     }
    }
   },
@@ -1353,7 +2575,65 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 4",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -1384,7 +2664,32 @@
      "gamma": [
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -1423,7 +2728,43 @@
       "1",
       "1"
      ],
-     "gamma_out": "1/2"
+     "gamma_out": "1/2",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1/2",
+       "target": "1",
+       "gap": "1/2",
+       "n": 0,
+       "S": "1/2",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -1472,7 +2813,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "17468507645558287/18014398509481984"
+     "gamma_out": "17468507645558287/18014398509481984",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "17468507645558287/18014398509481984",
+       "target": "1",
+       "gap": "545890863923697/18014398509481984",
+       "n": 2,
+       "S": "17468507645558287/18014398509481984",
+       "kind": "FLOATING",
+       "bound": "17468507645558287/81129638414606663681390495662080",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -1511,7 +2899,43 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -1560,7 +2984,54 @@
       "1",
       "3/4"
      ],
-     "gamma_out": "30023997515803305/36028797018963968"
+     "gamma_out": "30023997515803305/36028797018963968",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "3/4",
+       "target": "1",
+       "gap": "1/4",
+       "n": 0,
+       "S": "3/4",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "INCONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "30023997515803305/36028797018963968",
+       "target": "1",
+       "gap": "6004799503160663/36028797018963968",
+       "n": 3,
+       "S": "30023997515803305/36028797018963968",
+       "kind": "FLOATING",
+       "bound": "90071992547409915/324518553658426618696764963684352",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -1609,7 +3080,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -1687,7 +3205,65 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 4",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -1765,7 +3341,65 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 4",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -1798,7 +3432,32 @@
      "gamma": [
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     },
     "ssprk22": {
      "verdict": "RK-FORM",
@@ -1824,10 +3483,46 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     },
     "ssprk33": {
-     "verdict": "AFFINE-BUT-INCONSISTENT",
+     "verdict": "RK-FORM",
      "A": [
       [
        "0",
@@ -1860,7 +3555,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "18014398509481983/18014398509481984"
+     "gamma_out": "18014398509481983/18014398509481984",
+     "table_kind": "COMPUTED-WITHIN-BOUND",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "18014398509481983/18014398509481984",
+       "target": "1",
+       "gap": "1/18014398509481984",
+       "n": 2,
+       "S": "18014398509481983/18014398509481984",
+       "kind": "FLOATING",
+       "bound": "6004799503160661/27043212804868887893796831887360",
+       "status": "CONSISTENT-WITHIN-BOUND"
+      }
+     ]
     }
    }
   },
@@ -1921,7 +3663,65 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 4",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -1937,7 +3737,7 @@
    "sha256": "3bb196a9091853125bb673a5c0a97d6e69917e93604955a767bfe54d0c9c14df",
    "keys": {
     "ssprk33": {
-     "verdict": "AFFINE-BUT-INCONSISTENT",
+     "verdict": "RK-FORM",
      "A": [
       [
        "0",
@@ -1970,7 +3770,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "18014398509481983/18014398509481984"
+     "gamma_out": "18014398509481983/18014398509481984",
+     "table_kind": "COMPUTED-WITHIN-BOUND",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "18014398509481983/18014398509481984",
+       "target": "1",
+       "gap": "1/18014398509481984",
+       "n": 2,
+       "S": "18014398509481983/18014398509481984",
+       "kind": "FLOATING",
+       "bound": "6004799503160661/27043212804868887893796831887360",
+       "status": "CONSISTENT-WITHIN-BOUND"
+      }
+     ]
     }
    }
   },
@@ -2019,7 +3866,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -2035,7 +3929,7 @@
    "sha256": "9b02562bc8dc1ff3b84926db8466dbc6fa965b3fee3292ed9cbc5b7b9f4c6a95",
    "keys": {
     "ssprk33": {
-     "verdict": "AFFINE-BUT-INCONSISTENT",
+     "verdict": "RK-FORM",
      "A": [
       [
        "0",
@@ -2068,7 +3962,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "18014398509481983/18014398509481984"
+     "gamma_out": "18014398509481983/18014398509481984",
+     "table_kind": "COMPUTED-WITHIN-BOUND",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "18014398509481983/18014398509481984",
+       "target": "1",
+       "gap": "1/18014398509481984",
+       "n": 2,
+       "S": "18014398509481983/18014398509481984",
+       "kind": "FLOATING",
+       "bound": "6004799503160661/27043212804868887893796831887360",
+       "status": "CONSISTENT-WITHIN-BOUND"
+      }
+     ]
     }
    }
   },
@@ -2116,7 +4057,32 @@
      "gamma": [
       "1"
      ],
-     "gamma_out": "2573485501354569/2251799813685248"
+     "gamma_out": "2573485501354569/2251799813685248",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "2573485501354569/2251799813685248",
+       "target": "1",
+       "gap": "321685687669321/2251799813685248",
+       "n": 1,
+       "S": "2573485501354569/2251799813685248",
+       "kind": "FLOATING",
+       "bound": "2573485501354569/20282409603651668172147437600768",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -2177,7 +4143,65 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 4",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -2226,7 +4250,54 @@
       "1",
       "10293942005418277/9007199254740992"
      ],
-     "gamma_out": "88856270644569220450645296058953/81129638414606681695789005144064"
+     "gamma_out": "88856270644569220450645296058953/81129638414606681695789005144064",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "10293942005418277/9007199254740992",
+       "target": "1",
+       "gap": "1286742750677285/9007199254740992",
+       "n": 2,
+       "S": "10293942005418277/9007199254740992",
+       "kind": "FLOATING",
+       "bound": "10293942005418277/40564819207303331840695247831040",
+       "status": "INCONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "88856270644569220450645296058953/81129638414606681695789005144064",
+       "target": "1",
+       "gap": "7726632229962538754856290914889/81129638414606681695789005144064",
+       "n": 5,
+       "S": "88856270644569220450645296058953/81129638414606681695789005144064",
+       "kind": "FLOATING",
+       "bound": "49364594802538455805914053366085/81194535407272339272627815924970336764771172352",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -2275,7 +4346,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -2324,7 +4442,54 @@
       "0",
       "3/4"
      ],
-     "gamma_out": "5/6"
+     "gamma_out": "5/6",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "0",
+       "target": "1",
+       "gap": "1",
+       "n": 0,
+       "S": "0",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "INCONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "3/4",
+       "target": "1",
+       "gap": "1/4",
+       "n": 0,
+       "S": "3/4",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "INCONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "5/6",
+       "target": "1",
+       "gap": "1/6",
+       "n": 0,
+       "S": "5/6",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -2363,7 +4528,43 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -2412,7 +4613,54 @@
       "0",
       "3/4"
      ],
-     "gamma_out": "30023997515803305/36028797018963968"
+     "gamma_out": "30023997515803305/36028797018963968",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "0",
+       "target": "1",
+       "gap": "1",
+       "n": 0,
+       "S": "0",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "INCONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "3/4",
+       "target": "1",
+       "gap": "1/4",
+       "n": 0,
+       "S": "3/4",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "INCONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "30023997515803305/36028797018963968",
+       "target": "1",
+       "gap": "6004799503160663/36028797018963968",
+       "n": 3,
+       "S": "30023997515803305/36028797018963968",
+       "kind": "FLOATING",
+       "bound": "90071992547409915/324518553658426618696764963684352",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -2473,7 +4721,65 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 4",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -2534,7 +4840,65 @@
       "0",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "0",
+       "target": "1",
+       "gap": "1",
+       "n": 0,
+       "S": "0",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "INCONSISTENT"
+      },
+      {
+       "where": "stage 4",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -2582,7 +4946,32 @@
      "gamma": [
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -2598,7 +4987,7 @@
    "sha256": "b100f1d3c478cd7d1523b87cf171b5f0fbbd11f556566def5ac7a3969dc0b21c",
    "keys": {
     "ssprk33": {
-     "verdict": "AFFINE-BUT-INCONSISTENT",
+     "verdict": "RK-FORM",
      "A": [
       [
        "0",
@@ -2631,7 +5020,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "18014398509481983/18014398509481984"
+     "gamma_out": "18014398509481983/18014398509481984",
+     "table_kind": "COMPUTED-WITHIN-BOUND",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "18014398509481983/18014398509481984",
+       "target": "1",
+       "gap": "1/18014398509481984",
+       "n": 2,
+       "S": "18014398509481983/18014398509481984",
+       "kind": "FLOATING",
+       "bound": "6004799503160661/27043212804868887893796831887360",
+       "status": "CONSISTENT-WITHIN-BOUND"
+      }
+     ]
     }
    }
   },
@@ -2647,7 +5083,7 @@
    "sha256": "dbf66a8eb350832481db7352779d55672d3395ed43a7c860dbb15f65e2bc3004",
    "keys": {
     "ssprk33": {
-     "verdict": "AFFINE-BUT-INCONSISTENT",
+     "verdict": "RK-FORM",
      "A": [
       [
        "0",
@@ -2680,7 +5116,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "18014398509481983/18014398509481984"
+     "gamma_out": "18014398509481983/18014398509481984",
+     "table_kind": "COMPUTED-WITHIN-BOUND",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "18014398509481983/18014398509481984",
+       "target": "1",
+       "gap": "1/18014398509481984",
+       "n": 2,
+       "S": "18014398509481983/18014398509481984",
+       "kind": "FLOATING",
+       "bound": "6004799503160661/27043212804868887893796831887360",
+       "status": "CONSISTENT-WITHIN-BOUND"
+      }
+     ]
     }
    }
   },
@@ -2741,7 +5224,65 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 4",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -2790,7 +5331,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "1/3"
+     "gamma_out": "1/3",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1/3",
+       "target": "1",
+       "gap": "2/3",
+       "n": 0,
+       "S": "1/3",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -2839,7 +5427,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "7077085128725065/6755399441055744"
+     "gamma_out": "7077085128725065/6755399441055744",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "7077085128725065/6755399441055744",
+       "target": "1",
+       "gap": "321685687669321/6755399441055744",
+       "n": 2,
+       "S": "7077085128725065/6755399441055744",
+       "kind": "FLOATING",
+       "bound": "1415417025745013/6084722881095499776104287174656",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -2888,7 +5523,54 @@
       "1",
       "1/4"
      ],
-     "gamma_out": "18014398509481983/36028797018963968"
+     "gamma_out": "18014398509481983/36028797018963968",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1/4",
+       "target": "1",
+       "gap": "3/4",
+       "n": 0,
+       "S": "1/4",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "INCONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "18014398509481983/36028797018963968",
+       "target": "1",
+       "gap": "18014398509481985/36028797018963968",
+       "n": 2,
+       "S": "18014398509481983/36028797018963968",
+       "kind": "FLOATING",
+       "bound": "6004799503160661/54086425609737775787593663774720",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -2937,7 +5619,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "18872227009933507/18014398509481984"
+     "gamma_out": "18872227009933507/18014398509481984",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "18872227009933507/18014398509481984",
+       "target": "1",
+       "gap": "857828500451523/18014398509481984",
+       "n": 2,
+       "S": "18872227009933507/18014398509481984",
+       "kind": "FLOATING",
+       "bound": "18872227009933507/81129638414606663681390495662080",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -2998,7 +5727,65 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 4",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -3037,7 +5824,43 @@
       "1",
       "1"
      ],
-     "gamma_out": "10293942005418277/9007199254740992"
+     "gamma_out": "10293942005418277/9007199254740992",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "10293942005418277/9007199254740992",
+       "target": "1",
+       "gap": "1286742750677285/9007199254740992",
+       "n": 2,
+       "S": "10293942005418277/9007199254740992",
+       "kind": "FLOATING",
+       "bound": "10293942005418277/40564819207303331840695247831040",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -3093,7 +5916,43 @@
       "1",
       "2573485501354569/2251799813685248"
      ],
-     "gamma_out": "4825285315039817/4503599627370496"
+     "gamma_out": "4825285315039817/4503599627370496",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "2573485501354569/2251799813685248",
+       "target": "1",
+       "gap": "321685687669321/2251799813685248",
+       "n": 1,
+       "S": "2573485501354569/2251799813685248",
+       "kind": "FLOATING",
+       "bound": "2573485501354569/20282409603651668172147437600768",
+       "status": "INCONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "4825285315039817/4503599627370496",
+       "target": "1",
+       "gap": "321685687669321/4503599627370496",
+       "n": 1,
+       "S": "4825285315039817/4503599627370496",
+       "kind": "FLOATING",
+       "bound": "4825285315039817/40564819207303336344294875201536",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -3142,7 +6001,54 @@
       "1",
       "3/4"
      ],
-     "gamma_out": "5/6"
+     "gamma_out": "5/6",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "3/4",
+       "target": "1",
+       "gap": "1/4",
+       "n": 0,
+       "S": "3/4",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "INCONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "5/6",
+       "target": "1",
+       "gap": "1/6",
+       "n": 0,
+       "S": "5/6",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -3158,7 +6064,7 @@
    "sha256": "716120c5fb7a5970e805d35b2d656be7b7100bd4befdd699bf59267b3b6b9e36",
    "keys": {
     "ssprk33": {
-     "verdict": "AFFINE-BUT-INCONSISTENT",
+     "verdict": "RK-FORM",
      "A": [
       [
        "0",
@@ -3191,7 +6097,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "18014398509481983/18014398509481984"
+     "gamma_out": "18014398509481983/18014398509481984",
+     "table_kind": "COMPUTED-WITHIN-BOUND",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "18014398509481983/18014398509481984",
+       "target": "1",
+       "gap": "1/18014398509481984",
+       "n": 2,
+       "S": "18014398509481983/18014398509481984",
+       "kind": "FLOATING",
+       "bound": "6004799503160661/27043212804868887893796831887360",
+       "status": "CONSISTENT-WITHIN-BOUND"
+      }
+     ]
     }
    }
   },
@@ -3240,7 +6193,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "24019198012642645/18014398509481984"
+     "gamma_out": "24019198012642645/18014398509481984",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "24019198012642645/18014398509481984",
+       "target": "1",
+       "gap": "6004799503160661/18014398509481984",
+       "n": 2,
+       "S": "24019198012642645/18014398509481984",
+       "kind": "FLOATING",
+       "bound": "4803839602528529/16225927682921332736278099132416",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -3301,7 +6301,65 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 4",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -3340,7 +6398,43 @@
       "1",
       "1"
      ],
-     "gamma_out": "10293942005418277/9007199254740992"
+     "gamma_out": "10293942005418277/9007199254740992",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "10293942005418277/9007199254740992",
+       "target": "1",
+       "gap": "1286742750677285/9007199254740992",
+       "n": 2,
+       "S": "10293942005418277/9007199254740992",
+       "kind": "FLOATING",
+       "bound": "10293942005418277/40564819207303331840695247831040",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -3379,7 +6473,43 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -3418,7 +6548,43 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -3479,7 +6645,65 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 4",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -3528,7 +6752,54 @@
       "1",
       "1/4"
      ],
-     "gamma_out": "1/2"
+     "gamma_out": "1/2",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1/4",
+       "target": "1",
+       "gap": "3/4",
+       "n": 0,
+       "S": "1/4",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "INCONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1/2",
+       "target": "1",
+       "gap": "1/2",
+       "n": 0,
+       "S": "1/2",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -3589,7 +6860,65 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 4",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -3605,7 +6934,7 @@
    "sha256": "ac5eba239de466d9467a7123f1d2e3d3e1adaaff5a6716588118fedb0809fda2",
    "keys": {
     "ssprk33": {
-     "verdict": "AFFINE-BUT-INCONSISTENT",
+     "verdict": "RK-FORM",
      "A": [
       [
        "0",
@@ -3638,7 +6967,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "18014398509481983/18014398509481984"
+     "gamma_out": "18014398509481983/18014398509481984",
+     "table_kind": "COMPUTED-WITHIN-BOUND",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "18014398509481983/18014398509481984",
+       "target": "1",
+       "gap": "1/18014398509481984",
+       "n": 2,
+       "S": "18014398509481983/18014398509481984",
+       "kind": "FLOATING",
+       "bound": "6004799503160661/27043212804868887893796831887360",
+       "status": "CONSISTENT-WITHIN-BOUND"
+      }
+     ]
     }
    }
   },
@@ -3687,7 +7063,54 @@
       "1",
       "9328884942410313/9007199254740992"
      ],
-     "gamma_out": "13832484569780809/13510798882111488"
+     "gamma_out": "13832484569780809/13510798882111488",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "9328884942410313/9007199254740992",
+       "target": "1",
+       "gap": "321685687669321/9007199254740992",
+       "n": 3,
+       "S": "9328884942410313/9007199254740992",
+       "kind": "FLOATING",
+       "bound": "27986654827230939/81129638414606654674191240921088",
+       "status": "INCONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "13832484569780809/13510798882111488",
+       "target": "1",
+       "gap": "321685687669321/13510798882111488",
+       "n": 6,
+       "S": "13832484569780809/13510798882111488",
+       "kind": "FLOATING",
+       "bound": "13832484569780809/20282409603651656913148369174528",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -3753,7 +7176,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "6004799503160661/18014398509481984"
+     "gamma_out": "6004799503160661/18014398509481984",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "6004799503160661/18014398509481984",
+       "target": "1",
+       "gap": "12009599006321323/18014398509481984",
+       "n": 1,
+       "S": "6004799503160661/18014398509481984",
+       "kind": "FLOATING",
+       "bound": "6004799503160661/162259276829213345377179500806144",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -3769,7 +7239,7 @@
    "sha256": "e28a0a44f56cd3170eba50992d442dda6e279e173076ce6c6d27b5c26d94085e",
    "keys": {
     "ssprk33": {
-     "verdict": "AFFINE-BUT-INCONSISTENT",
+     "verdict": "RK-FORM",
      "A": [
       [
        "0",
@@ -3802,7 +7272,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "18014398509481983/18014398509481984"
+     "gamma_out": "18014398509481983/18014398509481984",
+     "table_kind": "COMPUTED-WITHIN-BOUND",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "18014398509481983/18014398509481984",
+       "target": "1",
+       "gap": "1/18014398509481984",
+       "n": 2,
+       "S": "18014398509481983/18014398509481984",
+       "kind": "FLOATING",
+       "bound": "6004799503160661/27043212804868887893796831887360",
+       "status": "CONSISTENT-WITHIN-BOUND"
+      }
+     ]
     }
    }
   },
@@ -3833,7 +7350,32 @@
      "gamma": [
       "1"
      ],
-     "gamma_out": "0"
+     "gamma_out": "0",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "0",
+       "target": "1",
+       "gap": "1",
+       "n": 0,
+       "S": "0",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -3882,7 +7424,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "17741453077520135/18014398509481984"
+     "gamma_out": "17741453077520135/18014398509481984",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "17741453077520135/18014398509481984",
+       "target": "1",
+       "gap": "272945431961849/18014398509481984",
+       "n": 2,
+       "S": "17741453077520135/18014398509481984",
+       "kind": "FLOATING",
+       "bound": "3548290615504027/16225927682921332736278099132416",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -3921,7 +7510,43 @@
       "1",
       "0"
      ],
-     "gamma_out": "1/2"
+     "gamma_out": "1/2",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "0",
+       "target": "1",
+       "gap": "1",
+       "n": 0,
+       "S": "0",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "INCONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1/2",
+       "target": "1",
+       "gap": "1/2",
+       "n": 0,
+       "S": "1/2",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -3970,7 +7595,54 @@
       "2573485501354569/2251799813685248",
       "9328884942410313/9007199254740992"
      ],
-     "gamma_out": "83061296472097311505603481554749/81129638414606681695789005144064"
+     "gamma_out": "83061296472097311505603481554749/81129638414606681695789005144064",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "2573485501354569/2251799813685248",
+       "target": "1",
+       "gap": "321685687669321/2251799813685248",
+       "n": 1,
+       "S": "2573485501354569/2251799813685248",
+       "kind": "FLOATING",
+       "bound": "2573485501354569/20282409603651668172147437600768",
+       "status": "INCONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "9328884942410313/9007199254740992",
+       "target": "1",
+       "gap": "321685687669321/9007199254740992",
+       "n": 2,
+       "S": "9328884942410313/9007199254740992",
+       "kind": "FLOATING",
+       "bound": "3109628314136771/13521606402434443946898415943680",
+       "status": "INCONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "83061296472097311505603481554749/81129638414606681695789005144064",
+       "target": "1",
+       "gap": "1931658057490629809814476410685/81129638414606681695789005144064",
+       "n": 5,
+       "S": "83061296472097311505603481554749/81129638414606681695789005144064",
+       "kind": "FLOATING",
+       "bound": "46145164706720728614224156419305/81194535407272339272627815924970336764771172352",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -3986,7 +7658,7 @@
    "sha256": "e32a63809eea1382331dcd287513396cacc030090526cd3031a38f04ee57ae16",
    "keys": {
     "ssprk33": {
-     "verdict": "AFFINE-BUT-INCONSISTENT",
+     "verdict": "RK-FORM",
      "A": [
       [
        "0",
@@ -4019,7 +7691,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "18014398509481983/18014398509481984"
+     "gamma_out": "18014398509481983/18014398509481984",
+     "table_kind": "COMPUTED-WITHIN-BOUND",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "18014398509481983/18014398509481984",
+       "target": "1",
+       "gap": "1/18014398509481984",
+       "n": 2,
+       "S": "18014398509481983/18014398509481984",
+       "kind": "FLOATING",
+       "bound": "6004799503160661/27043212804868887893796831887360",
+       "status": "CONSISTENT-WITHIN-BOUND"
+      }
+     ]
     }
    }
   },
@@ -4080,7 +7799,65 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 4",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -4119,7 +7896,43 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -4186,7 +7999,54 @@
       "1",
       "20587884010836553/18014398509481984"
      ],
-     "gamma_out": "177712541289138434896491088957245/162259276829213363391578010288128"
+     "gamma_out": "177712541289138434896491088957245/162259276829213363391578010288128",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "20587884010836553/18014398509481984",
+       "target": "1",
+       "gap": "2573485501354569/18014398509481984",
+       "n": 2,
+       "S": "20587884010836553/18014398509481984",
+       "kind": "FLOATING",
+       "bound": "20587884010836553/81129638414606663681390495662080",
+       "status": "INCONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "177712541289138434896491088957245/162259276829213363391578010288128",
+       "target": "1",
+       "gap": "15453264459925071504913078669117/162259276829213363391578010288128",
+       "n": 5,
+       "S": "177712541289138434896491088957245/162259276829213363391578010288128",
+       "kind": "FLOATING",
+       "bound": "98729189605076908275828382754025/162389070814544678545255631849940673529542344704",
+       "status": "INCONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -4202,7 +8062,7 @@
    "sha256": "aced5a46cd8f3dbc2c271bc3427ea0bf288497a0b35e28147ed94e3f7e4049b1",
    "keys": {
     "ssprk33": {
-     "verdict": "AFFINE-BUT-INCONSISTENT",
+     "verdict": "RK-FORM",
      "A": [
       [
        "0",
@@ -4235,7 +8095,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "18014398509481983/18014398509481984"
+     "gamma_out": "18014398509481983/18014398509481984",
+     "table_kind": "COMPUTED-WITHIN-BOUND",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "18014398509481983/18014398509481984",
+       "target": "1",
+       "gap": "1/18014398509481984",
+       "n": 2,
+       "S": "18014398509481983/18014398509481984",
+       "kind": "FLOATING",
+       "bound": "6004799503160661/27043212804868887893796831887360",
+       "status": "CONSISTENT-WITHIN-BOUND"
+      }
+     ]
     }
    }
   },
@@ -4274,7 +8181,43 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -4335,7 +8278,65 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 4",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -4351,7 +8352,7 @@
    "sha256": "96807a89f78dc1600cef6269143990c9462939ac5f87495247a04fc2830ca514",
    "keys": {
     "ssprk33": {
-     "verdict": "AFFINE-BUT-INCONSISTENT",
+     "verdict": "RK-FORM",
      "A": [
       [
        "0",
@@ -4384,7 +8385,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "18014398509481983/18014398509481984"
+     "gamma_out": "18014398509481983/18014398509481984",
+     "table_kind": "COMPUTED-WITHIN-BOUND",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "18014398509481983/18014398509481984",
+       "target": "1",
+       "gap": "1/18014398509481984",
+       "n": 2,
+       "S": "18014398509481983/18014398509481984",
+       "kind": "FLOATING",
+       "bound": "6004799503160661/27043212804868887893796831887360",
+       "status": "CONSISTENT-WITHIN-BOUND"
+      }
+     ]
     }
    }
   },
@@ -4445,7 +8493,65 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": null,
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "0",
+       "target": "1",
+       "gap": "1",
+       "n": 0,
+       "S": "0",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "INCONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 4",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },
@@ -4461,7 +8567,7 @@
    "sha256": "136a717f10fa5acc23f4bc53f9e528742a551dff318f2f1a1111cdc6c0ccddcb",
    "keys": {
     "ssprk33": {
-     "verdict": "AFFINE-BUT-INCONSISTENT",
+     "verdict": "RK-FORM",
      "A": [
       [
        "0",
@@ -4494,7 +8600,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "18014398509481983/18014398509481984"
+     "gamma_out": "18014398509481983/18014398509481984",
+     "table_kind": "COMPUTED-WITHIN-BOUND",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "18014398509481983/18014398509481984",
+       "target": "1",
+       "gap": "1/18014398509481984",
+       "n": 2,
+       "S": "18014398509481983/18014398509481984",
+       "kind": "FLOATING",
+       "bound": "6004799503160661/27043212804868887893796831887360",
+       "status": "CONSISTENT-WITHIN-BOUND"
+      }
+     ]
     }
    }
   },
@@ -4527,7 +8680,32 @@
      "gamma": [
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     },
     "ssprk22": {
      "verdict": "RK-FORM",
@@ -4553,10 +8731,46 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     },
     "ssprk33": {
-     "verdict": "AFFINE-BUT-INCONSISTENT",
+     "verdict": "RK-FORM",
      "A": [
       [
        "0",
@@ -4589,7 +8803,54 @@
       "1",
       "1"
      ],
-     "gamma_out": "18014398509481983/18014398509481984"
+     "gamma_out": "18014398509481983/18014398509481984",
+     "table_kind": "COMPUTED-WITHIN-BOUND",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "18014398509481983/18014398509481984",
+       "target": "1",
+       "gap": "1/18014398509481984",
+       "n": 2,
+       "S": "18014398509481983/18014398509481984",
+       "kind": "FLOATING",
+       "bound": "6004799503160661/27043212804868887893796831887360",
+       "status": "CONSISTENT-WITHIN-BOUND"
+      }
+     ]
     }
    }
   },
@@ -4628,7 +8889,43 @@
       "1",
       "1"
      ],
-     "gamma_out": "1"
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ]
     }
    }
   },

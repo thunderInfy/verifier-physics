@@ -43,13 +43,22 @@ def test_committed_report():
     assert [r["pass"] for r in rep["ii_prime_equivalent"]] == [True] * 4
 
 
-def test_mutant_results_consistent_with_mutant_list():
+def test_run1_mutant_results_consistent_with_mutant_list():
+    """results.json is run 1 (kept as it was). The keys were re-computed for the amended y-rule; their values (A, b,
+    c, gamma) are unchanged, only verdicts may differ (17 moose ssprk33 keys: AFFINE-BUT-INCONSISTENT -> RK-FORM)."""
     doc = json.load(open(os.path.join(SM, "mutants", "mutants.json")))
     res = json.load(open(os.path.join(SM, "mutants", "results.json")))
     pairs = {(m["id"], mp) for m in doc["mutants"] for mp in m["maps"]}
     assert {(r["id"], r["map"]) for r in res["rows"]} == pairs
+    changed = 0
     for r in res["rows"]:
-        assert r["key"] == next(m for m in doc["mutants"] if m["id"] == r["id"])["keys"][r["map"]]
+        k = next(m for m in doc["mutants"] if m["id"] == r["id"])["keys"][r["map"]]
+        assert {f: r["key"].get(f) for f in ("A", "b", "c", "gamma", "gamma_out", "class")} == \
+            {f: k.get(f) for f in ("A", "b", "c", "gamma", "gamma_out", "class")}
+        if r["key"]["verdict"] != k["verdict"]:
+            assert (r["map"], r["key"]["verdict"], k["verdict"]) == ("ssprk33", "AFFINE-BUT-INCONSISTENT", "RK-FORM")
+            changed += 1
+    assert changed == 17
     s = res["summary"]
     assert s["stop_rule"] is False and s["stop_rule_rows"] == []
     assert s["invalid"] + s["no_key"] + s["equivalent"] + s["non_equivalent"] == s["mutant_map_pairs"]
@@ -70,8 +79,10 @@ class RungeKutta:
             k2 = self.solver.explicitRHS(k1, self.time)
 '''
     k = K.key_pygimli(src, 2)
-    assert k == {"verdict": "RK-FORM", "A": [["0", "0"], ["1", "0"]], "b": ["1/2", "1/2"], "c": ["0", "1"],
-                 "gamma": ["1", "1"], "gamma_out": "1"}
+    assert {f: k[f] for f in ("verdict", "A", "b", "c", "gamma", "gamma_out", "table_kind")} == {
+        "verdict": "RK-FORM", "A": [["0", "0"], ["1", "0"]], "b": ["1/2", "1/2"], "c": ["0", "1"],
+        "gamma": ["1", "1"], "gamma_out": "1", "table_kind": "COMPUTED"}
+    assert [y["kind"] for y in k["y_rule"]] == ["EXACT"] * 3
     with pytest.raises(K.Invalid):
         K.key_pygimli(src, 7)
 
