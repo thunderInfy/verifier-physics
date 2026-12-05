@@ -27,6 +27,8 @@ lines to be our report code):
 (f) trace_list.json / trace_list.md: every CANDIDATE, any adapter (R0 included), with the report-code function that
   produced it and the cited constants, to be committed before any trace starts. Every check or confirmation the
   report or trace list mentions is labelled REVIEW_LABEL (s14 R4 REVIEW WORDING line).
+Every report line, configuration row and trace item of a Trixi.jl map carries TRIXI_LABEL (s14 PIN R4 Julia probe
+line: the probe was extended after its failure sites were seen).
 
 Sides. The claim is checked against the AUTONOMOUS order (as in round 3). The non-autonomous layer-1 order is the
 extended (t as a component) order rk_round2 computes up to its MAX_ORDER: within_bound_order w, certified to fail at
@@ -71,6 +73,16 @@ CANDIDATE, INCONCLUSIVE, MET = "CANDIDATE", "INCONCLUSIVE", "MET"
 # s14 R4 REVIEW WORDING: every check or confirmation the round-4 report or trace list mentions is done by a reviewing
 # model session whose output a founder session (itself a model session) reviews and records, and is labelled so.
 REVIEW_LABEL = "model-session review, founder-recorded"
+# s14 PIN R4 Julia probe: the R4-(ii) / R4-(ii-b) probe extensions were written after we saw where Trixi.jl's maps
+# crash under the round-3 probe, so every round-4 verdict, report line and trace item of a Trixi.jl map carries this.
+TRIXI_REPO = "trixi-framework/Trixi.jl"
+TRIXI_LABEL = "probe extended after observing this repo's failure sites; no outcome observed"
+
+
+def label_of(repo, config):
+    """TRIXI_LABEL for a Trixi.jl map (by the map's repo, or the configuration's repo in CLAIMS_R4), else None."""
+    hit = CLAIMS_R4.get(config)
+    return TRIXI_LABEL if TRIXI_REPO in (repo, hit and hit[0]) else None
 
 
 # ---------------------------------------------------------------- tagged values ((a), (b))
@@ -393,7 +405,8 @@ def lines_of(r):
     out = []
 
     def add(cfg, kind, status, text):
-        out.append({"config": cfg["config"], "kind": kind, "status": status, "text": text})
+        out.append({"config": cfg["config"], "kind": kind, "status": status, "text": text,
+                    "label": label_of(r.get("repo"), cfg["config"])})
 
     for c in r.get("configs", []):
         claim = claim_of(c["config"])
@@ -438,7 +451,8 @@ def config_rows(r):
         row = {"config": c["config"], "verdict": c["verdict"], "flag": c.get("flag"),
                "claim": tagged(claim_of(c["config"])),
                "round3_claim": list(H.CLAIMS[c["config"]]) if c["config"] in H.CLAIMS else None,
-               "caveat": H.CAVEATS.get(c["config"]), "known": KNOWN.get(c["config"])}
+               "caveat": H.CAVEATS.get(c["config"]), "known": KNOWN.get(c["config"]),
+               "label": label_of(r.get("repo"), c["config"])}
         if c["verdict"] == ACCEPTED:
             row["autonomous"] = tagged(profile_value(c, "autonomous"))
             row["nonautonomous"] = tagged(nonautonomous_value(c))
@@ -476,7 +490,7 @@ def trace_list(maps):
                           "report_code_path": CODE_PATH[ln["kind"]],
                           "claim": show(claim_of(cf)),
                           "constants": H.CONSTANTS.get(cf.rsplit(" ", 1)[0], H.CONSTANTS.get(cf, "see the adapter")),
-                          "known": KNOWN.get(cf),
+                          "known": KNOWN.get(cf), "label": ln["label"],
                           "to_check": f"{REVIEW_LABEL}: report-code path traced; repository source at the cited lines "
                                       "read; constants provenance checked as PIN 13.9 requires (s14 R4-(i) (f))"})
     return items
@@ -522,6 +536,10 @@ def report(run, out_dir):
     return rep
 
 
+def _label_md(ln):
+    return f" (label: '{ln['label']}')" if ln.get("label") else ""
+
+
 def render_md(rep):
     b = rep["step_map_bounds"]
     L = ["# Round 4 report (s14 R4-(i) report rules)", "",
@@ -544,12 +562,13 @@ def render_md(rep):
         st = rep["strata"][s]
         L += ["", f"## {s} ({st['maps']} maps)", "", f"CANDIDATEs: {len(st['candidates'])}", ""]
         for ln in st["candidates"]:
-            L.append(f"- {ln['config']} [{ln['kind']}]: {ln['text']}")
+            L.append(f"- {ln['config']} [{ln['kind']}]: {ln['text']}{_label_md(ln)}")
         L += ["", f"INCONCLUSIVE lines: {len(st['inconclusive'])}", ""]
         for ln in st["inconclusive"]:
-            L.append(f"- {ln['config']} [{ln['kind']}]: {ln['text']}")
+            L.append(f"- {ln['config']} [{ln['kind']}]: {ln['text']}{_label_md(ln)}")
         if st["notes"]:
-            L += ["", "Notes (never CANDIDATEs):", ""] + [f"- {ln['config']}: {ln['text']}" for ln in st["notes"]]
+            L += ["", "Notes (never CANDIDATEs):", ""] + [f"- {ln['config']}: {ln['text']}{_label_md(ln)}"
+                                                         for ln in st["notes"]]
     L += ["", f"Trace list ((f)): {len(rep['trace_list'])} CANDIDATEs, in trace_list.json / trace_list.md; each is "
           f"checked by {REVIEW_LABEL}.", ""]
     return "\n".join(L)
@@ -566,7 +585,8 @@ def render_trace_md(items):
               f"- map: {it['id']} ({it['stratum']}, adapter {it['adapter_rule']}"
               + (", adapter-mediated" if it["adapter_mediated"] else "") + ")",
               f"- reason: {it['reason']}", f"- report code: {it['report_code_path']}", f"- claim: {it['claim']}",
-              f"- constants: {it['constants']}"] + ([f"- known: {it['known']}"] if it["known"] else []) + [""]
+              f"- constants: {it['constants']}"] + ([f"- known: {it['known']}"] if it["known"] else []) \
+            + ([f"- label: '{it['label']}'"] if it.get("label") else []) + [""]
     return "\n".join(L)
 
 

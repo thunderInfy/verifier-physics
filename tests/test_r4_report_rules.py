@@ -291,6 +291,65 @@ def test_trace_list_header_carries_the_review_label(R, tmp_path):
         assert "human" not in low and "person" not in low, f
 
 
+# ---------------------------------------------------------------- Trixi.jl label (s14 PIN R4 Julia probe line)
+
+TRIXI_CFG = "Trixi step! SimpleIntegrator2N CarpenterKennedy2N54"
+
+
+def test_trixi_label_is_the_prereg_string(R):
+    assert R.TRIXI_LABEL == "probe extended after observing this repo's failure sites; no outcome observed"
+    line = [ln for ln in open(os.path.join(ROOT, "benchmark", "ARTIFACT_PREREG.md"), encoding="utf-8")
+            if ln.startswith("- 2026-12-05 PIN R4 Julia probe")]
+    assert len(line) == 1 and f"the label '{R.TRIXI_LABEL}'." in line[0]
+
+
+def _syn_run(R, tmp_path, state, maps):
+    st = copy.deepcopy(state)
+    st["maps"].update({m["id"]: m for m in maps})
+    run = tmp_path / "run"
+    run.mkdir()
+    (run / "state.json").write_text(json.dumps(st))
+    return run
+
+
+def test_synthetic_trixi_row_is_labelled_non_trixi_is_not(R, state, tmp_path, monkeypatch):
+    bad = ["VERIFIED", "COMPUTED-OUTSIDE-BOUND", "COMPUTED-OUTSIDE-BOUND", "COMPUTED-OUTSIDE-BOUND"]
+    trixi = {"id": "trixi-framework/Trixi.jl:src/x.jl:1:step!", "stratum": "DIRECT", "repo": R.TRIXI_REPO,
+             "adapter_rule": "R2'", "adapter_mediated": True, "configs": [_synthetic_cfg(TRIXI_CFG, bad)]}
+    other = {"id": "syn/repo:x.py:1:step", "stratum": "DIRECT", "repo": "syn/repo", "adapter_rule": "R0",
+             "configs": [_synthetic_cfg("syn E", bad)]}
+    monkeypatch.setitem(R.CLAIMS_R4, "syn E", ("syn/repo", R.StatedClaim(4, "x.py:1", "order 4")))
+    # lines and configuration rows
+    tl, ol = R.lines_of(trixi), R.lines_of(other)
+    assert tl and all(ln["label"] == R.TRIXI_LABEL for ln in tl)
+    assert any(ln["status"] == "CANDIDATE" for ln in tl)
+    assert ol and all(ln["label"] is None for ln in ol)
+    assert [r["label"] for r in R.config_rows(trixi)] == [R.TRIXI_LABEL]
+    assert [r["label"] for r in R.config_rows(other)] == [None]
+    # a Trixi configuration is labelled even on a map record without a repo field
+    assert all(ln["label"] == R.TRIXI_LABEL for ln in R.lines_of({"id": "t", "configs": trixi["configs"]}))
+    # the full report and the trace list
+    monkeypatch.setattr(R.H, "population_finding", lambda ids: {
+        s: {"maps": len(v), "adapter": 0, "not a step map": 0} for s, v in ids.items()})
+    out = tmp_path / "out"
+    R.report(str(_syn_run(R, tmp_path, state, [trixi, other])), str(out))
+    items = json.load(open(out / "trace_list.json"))["items"]
+    t_items = [it for it in items if it["config"] == TRIXI_CFG]
+    o_items = [it for it in items if it["config"] == "syn E"]
+    assert t_items and all(it["label"] == R.TRIXI_LABEL for it in t_items)
+    assert o_items and all(it["label"] is None for it in o_items)
+    assert all(it["label"] is None for it in items if it["repo"] != R.TRIXI_REPO)
+    for f in ("report_r4.md", "trace_list.md"):
+        md = (out / f).read_text()
+        assert R.TRIXI_LABEL in md, f
+        # each Trixi line / item carries it; no non-Trixi line does
+        for chunk in (md.split("\n## T") if f == "trace_list.md" else md.split("\n")):
+            if "syn E" in chunk:
+                assert R.TRIXI_LABEL not in chunk, (f, chunk)
+            if chunk.startswith(("- " + TRIXI_CFG, "1. " + TRIXI_CFG)) or f" {TRIXI_CFG} [" in chunk:
+                assert R.TRIXI_LABEL in chunk, (f, chunk)
+
+
 # ---------------------------------------------------------------- round 3 unchanged; the 13.5 gate under C
 
 def test_harvest_py_is_the_run_record_version(R):
