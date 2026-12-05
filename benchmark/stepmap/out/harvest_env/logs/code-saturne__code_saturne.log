@@ -1,0 +1,11 @@
+Using Python 3.12.15 environment at: /tmp/w0708/h3/py/code-saturne__code_saturne
+Resolved 4 packages in 248ms
+Installed 4 packages in 147ms
+ + numpy==2.5.5
+ + pyqt5==5.15.11
+ + pyqt5-qt5==5.15.19
+ + pyqt5-sip==12.20.1
+import PyQt5 ok /tmp/w0708/h3/py/code-saturne__code_saturne/lib/python3.12/site-packages/PyQt5/__init__.py
+import code_saturne ok /tmp/w0708/h3/src/code-saturne__code_saturne/python/code_saturne/__init__.py
+import code_saturne.model.XMLengine ok /tmp/w0708/h3/src/code-saturne__code_saturne/python/code_saturne/model/XMLengine.py
+Using Python 3.12.15 environment at: /tmp/w0708/h3/py/code-saturne__code_saturne

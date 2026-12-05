@@ -1,0 +1,33 @@
+Using Python 3.12.15 environment at: /tmp/w0708/h3/py/usnistgov__fipy
+Resolved 25 packages in 2.17s
+   Building fipy @ file:///tmp/w0708/h3/src/usnistgov__fipy
+      Built fipy @ file:///tmp/w0708/h3/src/usnistgov__fipy
+Prepared 1 package in 1.50s
+Installed 25 packages in 194ms
+ + annotated-doc==0.0.7
+ + annotated-types==0.8.0
+ + contourpy==1.4.0
+ + cycler==0.12.1
+ + fipy==0+unknown (from file:///tmp/w0708/h3/src/usnistgov__fipy)
+ + fonttools==4.69.1
+ + kiwisolver==1.5.1
+ + markdown-it-py==4.3.0
+ + matplotlib==3.11.2
+ + mdurl==0.1.2
+ + numpy==2.5.5
+ + packaging==26.4
+ + pillow==13.0.0
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pygments==2.21.0
+ + pyparsing==3.3.3
+ + python-dateutil==4.0.0
+ + rich==15.0.0
+ + scipy==1.18.1
+ + shellingham==1.5.4
+ + typer==0.29.3
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + tzdata==2026.6
+import fipy ok /tmp/w0708/h3/src/usnistgov__fipy/fipy/__init__.py
+Using Python 3.12.15 environment at: /tmp/w0708/h3/py/usnistgov__fipy

@@ -1,0 +1,19 @@
+Using Python 3.12.15 environment at: /tmp/w0708/h3/py/gimli-org__pyGIMLi
+Resolved 13 packages in 196ms
+Installed 13 packages in 124ms
+ + contourpy==1.4.0
+ + cycler==0.12.1
+ + fonttools==4.69.1
+ + kiwisolver==1.5.1
+ + matplotlib==3.11.2
+ + numpy==2.5.5
+ + packaging==26.4
+ + pgcore==1.6.0
+ + pillow==13.0.0
+ + pyparsing==3.3.3
+ + python-dateutil==4.0.0
+ + scipy==1.18.1
+ + tzdata==2026.6
+import pygimli ok /tmp/w0708/h3/src/gimli-org__pyGIMLi/pygimli/__init__.py
+import pygimli.solver.solver ok /tmp/w0708/h3/src/gimli-org__pyGIMLi/pygimli/solver/solver.py
+Using Python 3.12.15 environment at: /tmp/w0708/h3/py/gimli-org__pyGIMLi

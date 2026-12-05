@@ -1,0 +1,26 @@
+Using Python 3.12.15 environment at: /tmp/w0708/h3/py/idaholab__moose
+Resolved 20 packages in 193ms
+Installed 20 packages in 117ms
+ + contourpy==1.4.0
+ + cycler==0.12.1
+ + fonttools==4.69.1
+ + iniconfig==2.3.1
+ + kiwisolver==1.5.1
+ + matplotlib==3.11.2
+ + numpy==2.5.5
+ + packaging==26.4
+ + pillow==13.0.0
+ + pluggy==1.7.0
+ + pygments==2.21.0
+ + pyparsing==3.3.3
+ + pyqt5==5.15.11
+ + pyqt5-qt5==5.15.19
+ + pyqt5-sip==12.20.1
+ + pytest==9.2.0
+ + python-dateutil==4.0.0
+ + scipy==1.18.1
+ + tzdata==2026.6
+ + vtk==9.7.2
+import numpy ok /tmp/w0708/h3/py/idaholab__moose/lib/python3.12/site-packages/numpy/__init__.py
+import mooseutils ok /tmp/w0708/h3/src/idaholab__moose/python/mooseutils/__init__.py
+Using Python 3.12.15 environment at: /tmp/w0708/h3/py/idaholab__moose

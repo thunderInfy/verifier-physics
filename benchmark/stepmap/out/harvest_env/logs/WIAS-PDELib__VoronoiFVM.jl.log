@@ -1,0 +1,436 @@
+  Activating new project at `/tmp/w0708/h3/jl/WIAS-PDELib__VoronoiFVM.jl`
+   Resolving package versions...
+   Installed NaNMath ────────────────── v1.1.5
+   Installed OpenSpecFun_jll ────────── v0.5.6+0
+   Installed LHLFactorization ───────── v2.2.3
+   Installed FileIO ─────────────────── v1.20.0
+   Installed ChunkCodecLibZstd ──────── v1.0.0
+   Installed ElasticArrays ──────────── v1.2.12
+   Installed SparseBandedMatrices ───── v1.4.1
+   Installed Missings ───────────────── v1.2.1
+   Installed WoodburyMatrices ───────── v1.1.0
+   Installed HypertextLiteral ───────── v1.0.0
+   Installed LinearSolve ────────────── v5.19.0
+   Installed UnPack ─────────────────── v1.0.2
+   Installed DiffResults ────────────── v1.1.0
+   Installed FillArrays ─────────────── v1.19.0
+   Installed AbstractTrees ──────────── v0.4.5
+   Installed Tricks ─────────────────── v0.1.13
+   Installed BandedMatrices ─────────── v1.14.0
+   Installed VectorizationBase ──────── v0.21.74
+   Installed SortingAlgorithms ──────── v1.2.3
+   Installed CodecZlib ──────────────── v0.7.9
+   Installed Observables ────────────── v0.5.5
+   Installed HostCPUFeatures ────────── v0.1.18
+   Installed SparseMatrixColorings ──── v0.4.30
+   Installed CommonSubexpressions ───── v0.3.1
+   Installed StatsBase ──────────────── v0.34.14
+   Installed IrrationalConstants ────── v0.2.7
+   Installed ConcreteStructs ────────── v0.2.8
+   Installed RecursiveFactorization ─── v0.2.30
+   Installed ColorVectorSpace ───────── v0.11.3
+   Installed TriangularSolve ────────── v0.2.6
+   Installed SparseConnectivityTracer ─ v1.2.5
+   Installed Interpolations ─────────── v0.16.3
+   Installed TextWrap ───────────────── v1.0.2
+   Installed ArrayLayouts ───────────── v1.16.1
+   Installed ForwardDiff ────────────── v1.5.0
+   Installed ColorSchemes ───────────── v3.32.0
+   Installed SparseColumnPivotedQR ──── v2.1.8
+   Installed DifferentiationInterface ─ v0.7.22
+   Installed WriteVTK ───────────────── v1.22.0
+   Installed LightXML ───────────────── v0.9.3
+   Installed SLEEFPirates ───────────── v0.6.46
+   Installed AliasTables ────────────── v1.1.3
+   Installed Bijections ─────────────── v0.2.2
+   Installed ExtendableGrids ────────── v1.21.0
+   Installed GridVisualizeTools ─────── v3.1.0
+   Installed Colors ─────────────────── v0.13.4
+   Installed AxisAlgorithms ─────────── v1.1.0
+   Installed ColorTypes ─────────────── v0.12.5
+   Installed LogExpFunctions ────────── v1.0.6
+   Installed Sparspak ───────────────── v0.3.15
+   Installed DiffRules ──────────────── v1.18.0
+   Installed GridVisualize ──────────── v1.22.0
+   Installed ChunkCodecCore ─────────── v1.0.2
+   Installed GeometryBasics ─────────── v0.5.13
+   Installed TensorCore ─────────────── v0.1.1
+   Installed TranscodingStreams ─────── v0.11.3
+   Installed JLD2 ───────────────────── v0.6.7
+   Installed EarCut_jll ─────────────── v2.2.4+0
+   Installed ExtendableSparse ───────── v2.5.1
+   Installed StatsAPI ───────────────── v1.8.0
+   Installed Ratios ─────────────────── v0.4.5
+   Installed ChunkCodecLibZlib ──────── v1.1.0
+   Installed OffsetArrays ───────────── v1.18.0
+   Installed SciMLLogging ───────────── v2.1.0
+   Installed PtrArrays ──────────────── v1.4.0
+   Installed LoopVectorization ──────── v0.12.176
+   Installed ChainRulesCore ─────────── v1.26.10
+   Installed SpecializedDeepcopy ────── v0.2.2
+   Installed SpecialFunctions ───────── v2.9.2
+   Installed IntervalSets ───────────── v0.7.15
+   Installed FixedPointNumbers ──────── v0.8.6
+   Installed VectorizedRNG ──────────── v0.2.26
+   Installed PureKLU ────────────────── v1.6.0
+   Installed VTKBase ────────────────── v1.0.2
+  Installing 2 artifacts
+   Installed artifact OpenSpecFun 105.4 KiB
+   Installed artifact EarCut      60.5 KiB
+    Updating `/tmp/w0708/h3/jl/WIAS-PDELib__VoronoiFVM.jl/Project.toml`
+  [82b139dc] + VoronoiFVM v3.6.0 `/tmp/w0708/h3/src/WIAS-PDELib__VoronoiFVM.jl`
+    Updating `/tmp/w0708/h3/jl/WIAS-PDELib__VoronoiFVM.jl/Manifest.toml`
+  [47edcb42] + ADTypes v1.24.0
+  [14f7f29c] + AMD v0.5.4
+  [1520ce14] + AbstractTrees v0.4.5
+  [7d9f7c33] + Accessors v0.1.46
+  [79e6a3ab] + Adapt v4.8.1
+  [66dad0bd] + AliasTables v1.1.3
+  [ec485272] + ArnoldiMethod v0.4.0
+  [4fba245c] + ArrayInterface v7.31.0
+  [4c555306] + ArrayLayouts v1.16.1
+  [13072b0f] + AxisAlgorithms v1.1.0
+  [aae01518] + BandedMatrices v1.14.0
+  [e2ed5e7c] + Bijections v0.2.2
+  [62783981] + BitTwiddlingConvenienceFunctions v0.1.6
+  [2a0fbf3d] + CPUSummary v0.2.7
+  [d360d2e6] + ChainRulesCore v1.26.10
+  [0b6fb165] + ChunkCodecCore v1.0.2
+  [4c0bbee4] + ChunkCodecLibZlib v1.1.0
+  [55437552] + ChunkCodecLibZstd v1.0.0
+  [fb6a15b2] + CloseOpenIntervals v0.1.13
+  [944b1d66] + CodecZlib v0.7.9
+  [35d6a980] + ColorSchemes v3.32.0
+  [3da002f7] + ColorTypes v0.12.5
+  [c3611d14] + ColorVectorSpace v0.11.3
+  [5ae59095] + Colors v0.13.4
+  [38540f10] + CommonSolve v0.2.14
+  [bbf7d656] + CommonSubexpressions v0.3.1
+  [f70d9fcc] + CommonWorldInvalidations v1.2.2
+  [34da2185] + Compat v4.18.1
+  [a33af91c] + CompositionsBase v0.1.2
+  [2569d6c7] + ConcreteStructs v0.2.8
+  [187b0558] + ConstructionBase v1.6.1
+  [adafc99b] + CpuId v0.3.3
+  [9a962f9c] + DataAPI v1.16.0
+  [864edb3b] + DataStructures v0.19.7
+  [163ba53b] + DiffResults v1.1.0
+  [b552c78f] + DiffRules v1.18.0
+  [a0c0ee7d] + DifferentiationInterface v0.7.22
+⌅ [ffbed154] + DocStringExtensions v0.9.5
+  [fdbdab4c] + ElasticArrays v1.2.12
+  [4e289a0a] + EnumX v1.0.7
+  [e2ba6199] + ExprTools v0.1.11
+  [cfc395e8] + ExtendableGrids v1.21.0
+  [95c220a8] + ExtendableSparse v2.5.1
+  [5789e2e9] + FileIO v1.20.0
+  [1a297f60] + FillArrays v1.19.0
+  [64ca27bc] + FindFirstFunctions v3.4.1
+⌃ [53c48c17] + FixedPointNumbers v0.8.6
+  [f6369f11] + ForwardDiff v1.5.0
+  [069b7b12] + FunctionWrappers v1.1.3
+  [77dc65aa] + FunctionWrappersWrappers v1.13.0
+  [46192b85] + GPUArraysCore v0.2.2
+  [5c1252a2] + GeometryBasics v0.5.13
+  [86223c79] + Graphs v1.15.0
+  [5eed8a63] + GridVisualize v1.22.0
+  [5573ae12] + GridVisualizeTools v3.1.0
+  [076d061b] + HashArrayMappedTries v0.2.0
+  [3e5b6fbb] + HostCPUFeatures v0.1.18
+  [ac1192a8] + HypertextLiteral v1.0.0
+  [88f59080] + ILUZero v0.2.0
+  [615f187c] + IfElse v0.1.1
+  [d25df0c9] + Inflate v0.1.5
+  [a98d9a8b] + Interpolations v0.16.3
+  [8197267c] + IntervalSets v0.7.15
+  [3587e190] + InverseFunctions v0.1.18
+  [92d709cd] + IrrationalConstants v0.2.7
+  [82899510] + IteratorInterfaceExtensions v1.0.0
+  [033835bb] + JLD2 v0.6.7
+  [692b3bcd] + JLLWrappers v1.8.0
+  [ba0b0d4f] + Krylov v0.10.12
+  [2faa5264] + LHLFactorization v2.2.3
+  [10f19ff3] + LayoutPointers v0.1.17
+  [21706172] + LazyJLLWrappers v1.2.7
+  [9c8b4983] + LightXML v0.9.3
+  [7ed4a6bd] + LinearSolve v5.19.0
+  [2ab3a3ac] + LogExpFunctions v1.0.6
+  [e6f89c97] + LoggingExtras v1.3.0
+  [bdcacae8] + LoopVectorization v0.12.176
+  [1914dd2f] + MacroTools v0.5.17
+  [d125e4d3] + ManualMemory v0.1.8
+  [e1d29d7a] + Missings v1.2.1
+  [77ba4419] + NaNMath v1.1.5
+  [510215fc] + Observables v0.5.5
+  [6fe1bfb0] + OffsetArrays v1.18.0
+  [bac558e1] + OrderedCollections v2.0.3
+  [f517fe37] + Polyester v0.7.19
+  [1d0040c9] + PolyesterWeave v0.2.2
+  [d236fae5] + PreallocationTools v1.7.1
+  [aea7be01] + PrecompileTools v1.4.0
+  [21216c6a] + Preferences v1.6.1
+  [43287f4e] + PtrArrays v1.4.0
+  [0c0d3e7f] + PureKLU v1.6.0
+  [c84ed2f1] + Ratios v0.4.5
+  [3cdcf5f2] + RecipesBase v1.4.0
+  [731186ca] + RecursiveArrayTools v4.5.6
+  [f2c3362d] + RecursiveFactorization v0.2.30
+  [189a3867] + Reexport v1.2.2
+  [ae029012] + Requires v1.3.1
+  [7e49a35a] + RuntimeGeneratedFunctions v0.5.27
+  [94e857df] + SIMDTypes v0.1.0
+  [476501e8] + SLEEFPirates v0.6.46
+  [0bca4576] + SciMLBase v3.58.0
+  [a6db7da4] + SciMLLogging v2.1.0
+  [c0aeaf25] + SciMLOperators v1.30.4
+  [431bcebd] + SciMLPublic v1.3.0
+  [53ae85a6] + SciMLStructures v1.10.6
+  [7e506255] + ScopedValues v1.6.2
+  [efcf1570] + Setfield v1.2.0
+  [699a6c99] + SimpleTraits v0.9.6
+  [a2af1166] + SortingAlgorithms v1.2.3
+  [bd59d7e1] + SparseBandedMatrices v1.4.1
+  [a57abbd0] + SparseColumnPivotedQR v2.1.8
+  [9f842d2f] + SparseConnectivityTracer v1.2.5
+  [0a514795] + SparseMatrixColorings v0.4.30
+  [e56a9233] + Sparspak v0.3.15
+  [276daf66] + SpecialFunctions v2.9.2
+  [d9f839d0] + SpecializedDeepcopy v0.2.2
+  [aedffcd0] + Static v1.4.6
+  [0d7ed370] + StaticArrayInterface v1.10.0
+  [90137ffa] + StaticArrays v1.9.26
+  [1e83bf80] + StaticArraysCore v1.4.5
+  [10745b16] + Statistics v1.11.5
+  [82ae8749] + StatsAPI v1.8.0
+  [2913bbd2] + StatsBase v0.34.14
+  [7792a7ef] + StrideArraysCore v0.5.9
+  [2efcf032] + SymbolicIndexingInterface v0.3.56
+  [62fd8b95] + TensorCore v0.1.1
+  [b718987f] + TextWrap v1.0.2
+  [8290d209] + ThreadingUtilities v0.5.7
+  [3bb67fe8] + TranscodingStreams v0.11.3
+  [d5829a12] + TriangularSolve v0.2.6
+  [410a4b4d] + Tricks v0.1.13
+  [3a884ed6] + UnPack v1.0.2
+  [4004b06d] + VTKBase v1.0.2
+  [3d5dd08c] + VectorizationBase v0.21.74
+  [33b4df10] + VectorizedRNG v0.2.26
+  [82b139dc] + VoronoiFVM v3.6.0 `/tmp/w0708/h3/src/WIAS-PDELib__VoronoiFVM.jl`
+  [efce3f68] + WoodburyMatrices v1.1.0
+  [64499a7a] + WriteVTK v1.22.0
+⌅ [5ae413db] + EarCut_jll v2.2.4+0
+  [1d5cc7b8] + IntelOpenMP_jll v2025.2.0+0
+  [94ce4f54] + Libiconv_jll v1.18.1
+  [856f044c] + MKL_jll v2025.2.0+0
+  [efe28fd5] + OpenSpecFun_jll v0.5.6+0
+  [02c8fc9c] + XML2_jll v2.15.6
+  [1317d2d5] + oneTBB_jll v2023.1.0+0
+  [0dad84c5] + ArgTools v1.1.2
+  [56f22d72] + Artifacts v1.11.0
+  [2a0f44e3] + Base64 v1.11.0
+  [ade2ca70] + Dates v1.11.0
+  [8ba89e20] + Distributed v1.11.0
+  [f43a241f] + Downloads v1.7.0
+  [7b1f6079] + FileWatching v1.11.0
+  [9fa8497b] + Future v1.11.0
+  [b77e0a4c] + InteractiveUtils v1.11.0
+  [ac6e5ff7] + JuliaSyntaxHighlighting v1.12.0
+  [4af54fe1] + LazyArtifacts v1.11.0
+  [b27032c2] + LibCURL v1.0.0
+  [76f85450] + LibGit2 v1.11.0
+  [8f399da3] + Libdl v1.11.0
+  [37e2e46d] + LinearAlgebra v1.13.0
+  [56ddb016] + Logging v1.11.0
+  [d6f4376e] + Markdown v1.11.0
+  [a63ad114] + Mmap v1.11.0
+  [ca575930] + NetworkOptions v1.3.0
+  [44cfe95a] + Pkg v1.13.0
+  [de0858da] + Printf v1.11.0
+  [9a3f8284] + Random v1.11.0
+  [ea8e919c] + SHA v1.0.0
+  [9e88b42a] + Serialization v1.11.0
+  [1a1011a3] + SharedArrays v1.11.0
+  [6462fe0b] + Sockets v1.11.0
+  [2f01184e] + SparseArrays v1.13.0
+  [f489334b] + StyledStrings v1.11.0
+  [fa267f1f] + TOML v1.0.3
+  [a4e569a6] + Tar v1.10.0
+  [8dfed614] + Test v1.11.0
+  [cf7118a7] + UUIDs v1.11.0
+  [4ec0a83e] + Unicode v1.11.0
+  [e66e0078] + CompilerSupportLibraries_jll v1.5.5+2
+  [deac9b47] + LibCURL_jll v8.22.0+0
+  [e37daf67] + LibGit2_jll v1.9.7+0
+  [29816b5a] + LibSSH2_jll v1.11.104+0
+  [14a3606d] + MozillaCACerts_jll v2026.11.5
+  [4536629a] + OpenBLAS_jll v0.3.30+1
+  [05823500] + OpenLibm_jll v0.8.7+0
+  [458c3c95] + OpenSSL_jll v3.5.8+0
+  [efcefdf7] + PCRE2_jll v10.47.0+0
+  [bea87d4a] + SuiteSparse_jll v7.10.1+0
+  [83775a58] + Zlib_jll v1.3.2+0
+  [3161d3a3] + Zstd_jll v1.5.7+1
+  [8e850b90] + libblastrampoline_jll v5.15.0+0
+  [8e850ede] + nghttp2_jll v1.70.0+0
+  [3f19e933] + p7zip_jll v17.8.5+0
+        Info Packages marked with ⌃ and ⌅ have new versions available. Those with ⌃ may be upgradable, but those with ⌅ are restricted by compatibility constraints from upgrading. To see why use `status --outdated -m`
+    Updating `/tmp/w0708/h3/jl/WIAS-PDELib__VoronoiFVM.jl/Project.toml`
+  [ea8e919c] + SHA v1.0.0
+    Manifest No packages added to or removed from `/tmp/w0708/h3/jl/WIAS-PDELib__VoronoiFVM.jl/Manifest.toml`
+Precompiling packages...
+   2.3 s  ✓ StatsAPI
+   2.5 s  ✓ TensorCore
+   3.8 s  ✓ IrrationalConstants
+   1.4 s  ✓ Observables
+   1.5 s  ✓ IntervalSets
+   1.2 s  ✓ TextWrap
+   1.2 s  ✓ ChunkCodecCore
+   1.5 s  ✓ TranscodingStreams
+   0.9 s  ✓ Tricks
+   1.0 s  ✓ SpecializedDeepcopy
+   1.1 s  ✓ PtrArrays
+   1.1 s  ✓ Mmap
+   1.2 s  ✓ VTKBase
+   1.9 s  ✓ CommonSubexpressions
+   4.9 s  ✓ ChainRulesCore
+   1.8 s  ✓ AbstractTrees
+   1.4 s  ✓ Bijections
+   1.3 s  ✓ OpenLibm_jll
+   1.0 s  ✓ UnPack
+   3.5 s  ✓ FillArrays
+   2.9 s  ✓ OffsetArrays
+   1.0 s  ✓ DiffResults
+   1.1 s  ✓ ElasticArrays
+   1.3 s  ✓ Missings
+   1.0 s  ✓ Ratios
+   1.6 s  ✓ SortingAlgorithms
+  11.6 s  ✓ FixedPointNumbers
+   2.3 s  ✓ WoodburyMatrices
+  10.8 s  ✓ ConcreteStructs
+  50.8 s  ✓ SparseColumnPivotedQR
+   6.7 s  ✓ SparseBandedMatrices
+   3.8 s  ✓ SciMLLogging
+   2.9 s  ✓ OpenSpecFun_jll
+  45.3 s  ✓ SparseMatrixColorings
+   3.7 s  ✓ DifferentiationInterface
+  22.3 s  ✓ FileIO
+   2.3 s  ✓ EarCut_jll
+   3.8 s  ✓ HostCPUFeatures
+   1.8 s  ✓ LightXML
+   1.8 s  ✓ LogExpFunctions
+   0.9 s  ✓ ConstructionBase → ConstructionBaseIntervalSetsExt
+   0.9 s  ✓ IntervalSets → IntervalSetsRandomExt
+   1.7 s  ✓ IntervalSets → IntervalSetsRecipesBaseExt
+   0.9 s  ✓ IntervalSets → IntervalSetsStatisticsExt
+   1.9 s  ✓ Accessors → IntervalSetsExt
+   1.2 s  ✓ ChunkCodecLibZlib
+   1.3 s  ✓ ChunkCodecLibZstd
+   1.3 s  ✓ CodecZlib
+   1.8 s  ✓ HypertextLiteral
+   1.9 s  ✓ SpecializedDeepcopy → SpecializedDeepcopySparseArraysExt
+   0.8 s  ✓ SpecializedDeepcopy → SpecializedDeepcopyFunctionWrappersExt
+   1.7 s  ✓ SpecializedDeepcopy → SpecializedDeepcopyPreallocationToolsExt
+   1.3 s  ✓ AliasTables
+ 161.7 s  ✓ LHLFactorization
+   1.6 s  ✓ SharedArrays
+   1.0 s  ✓ ArrayInterface → ArrayInterfaceChainRulesCoreExt
+   1.9 s  ✓ ChainRulesCore → ChainRulesCoreSparseArraysExt
+   1.7 s  ✓ ADTypes → ADTypesChainRulesCoreExt
+   2.3 s  ✓ StaticArrays → StaticArraysChainRulesCoreExt
+   1.3 s  ✓ NaNMath
+   3.4 s  ✓ SciMLBase → SciMLBaseChainRulesCoreExt
+   2.2 s  ✓ FillArrays → FillArraysStaticArraysExt
+   1.2 s  ✓ FillArrays → FillArraysStatisticsExt
+   2.5 s  ✓ FillArrays → FillArraysSparseArraysExt
+   1.3 s  ✓ ArrayInterface → ArrayInterfaceFillArraysExt
+   0.9 s  ✓ OffsetArrays → OffsetArraysAdaptExt
+   1.7 s  ✓ StaticArrayInterface → StaticArrayInterfaceOffsetArraysExt
+   4.2 s  ✓ Sparspak
+   1.1 s  ✓ Ratios → RatiosFixedPointNumbersExt
+   2.2 s  ✓ AxisAlgorithms
+   4.6 s  ✓ ColorTypes
+   1.5 s  ✓ DifferentiationInterface → DifferentiationInterfaceGPUArraysCoreExt
+   2.5 s  ✓ SparseColumnPivotedQR → SparseColumnPivotedQRAMDExt
+   2.2 s  ✓ DifferentiationInterface → DifferentiationInterfaceStaticArraysExt
+   3.5 s  ✓ DifferentiationInterface → DifferentiationInterfaceSparseMatrixColoringsExt
+   2.1 s  ✓ DifferentiationInterface → DifferentiationInterfaceChainRulesCoreExt
+   3.4 s  ✓ DifferentiationInterface → DifferentiationInterfaceSparseArraysExt
+   3.2 s  ✓ SciMLBase → SciMLBaseDifferentiationInterfaceExt
+ 197.2 s  ✓ PureKLU
+   4.1 s  ✓ LogExpFunctions → LogExpFunctionsChainRulesCoreExt
+   0.8 s  ✓ LogExpFunctions → LogExpFunctionsInverseFunctionsExt
+   8.7 s  ✓ SpecialFunctions
+  35.5 s  ✓ VectorizationBase
+   3.4 s  ✓ WriteVTK
+  48.9 s  ✓ GeometryBasics
+   7.6 s  ✓ StatsBase
+   4.4 s  ✓ Graphs → GraphsSharedArraysExt
+   1.0 s  ✓ SpecializedDeepcopy → SpecializedDeepcopySharedArraysExt
+  29.4 s  ✓ LHLFactorization → LHLFactorizationPolyesterExt
+  15.7 s  ✓ SparseConnectivityTracer
+  42.9 s  ✓ ArrayLayouts
+   5.2 s  ✓ ExtendableSparse
+   1.0 s  ✓ ColorTypes → StyledStringsExt
+   6.3 s  ✓ Interpolations
+  10.0 s  ✓ ColorVectorSpace
+   4.8 s  ✓ LHLFactorization → LHLFactorizationSparseExt
+  19.9 s  ✓ Colors
+   2.0 s  ✓ DiffRules
+   5.4 s  ✓ SpecialFunctions → SpecialFunctionsChainRulesCoreExt
+   2.4 s  ✓ GeometryBasics → IntervalSetsExt
+   4.2 s  ✓ SLEEFPirates
+   3.1 s  ✓ SparseConnectivityTracer → SparseConnectivityTracerChainRulesCoreExt
+   3.9 s  ✓ SparseConnectivityTracer → SparseConnectivityTracerNaNMathExt
+   3.8 s  ✓ SparseConnectivityTracer → SparseConnectivityTracerLogExpFunctionsExt
+   4.9 s  ✓ SparseConnectivityTracer → SparseConnectivityTracerSpecialFunctionsExt
+  17.4 s  ✓ ExtendableGrids
+   2.7 s  ✓ DifferentiationInterface → DifferentiationInterfaceSparseConnectivityTracerExt
+   6.1 s  ✓ ArrayLayouts → ArrayLayoutsSparseArraysExt
+   1.9 s  ✓ ColorVectorSpace → SpecialFunctionsExt
+ Downloading artifact: MKL
+ 167.4 s  ✓ JLD2
+   5.4 s  ✓ SparseMatrixColorings → SparseMatrixColoringsColorsExt
+  17.0 s  ✓ ColorSchemes
+  86.8 s  ✓ BandedMatrices
+   7.4 s  ✓ VectorizedRNG
+  17.4 s  ✓ ForwardDiff
+   4.9 s  ✓ JLD2 → UnPackExt
+  11.5 s  ✓ GridVisualizeTools
+   9.1 s  ✓ BandedMatrices → BandedMatricesSparseArraysExt
+   5.6 s  ✓ ArrayInterface → ArrayInterfaceBandedMatricesExt
+   2.7 s  ✓ VectorizedRNG → VectorizedRNGStaticArraysExt
+   3.0 s  ✓ ForwardDiff → ForwardDiffStaticArraysExt
+   2.5 s  ✓ ArrayInterface → ArrayInterfaceForwardDiffExt
+   4.3 s  ✓ PreallocationTools → PreallocationToolsForwardDiffExt
+   3.9 s  ✓ RecursiveArrayTools → RecursiveArrayToolsForwardDiffExt
+   7.3 s  ✓ SciMLBase → SciMLBaseForwardDiffExt
+   2.7 s  ✓ DifferentiationInterface → DifferentiationInterfaceForwardDiffExt
+   3.4 s  ✓ PureKLU → PureKLUForwardDiffExt
+   5.8 s  ✓ Interpolations → InterpolationsForwardDiffExt
+  30.4 s  ✓ GridVisualize
+ 243.4 s  ✓ LinearSolve
+   7.1 s  ✓ LinearSolve → LinearSolveChainRulesCoreExt
+ 167.4 s  ✓ LoopVectorization
+   9.9 s  ✓ LinearSolve → LinearSolveBandedMatricesExt
+   7.1 s  ✓ LinearSolve → LinearSolveArnoldiMethodExt
+   8.8 s  ✓ LinearSolve → LinearSolveForwardDiffExt
+   6.5 s  ✓ ExtendableSparse → ExtendableSparseLinearSolveExt
+   2.8 s  ✓ LoopVectorization → SpecialFunctionsExt
+   3.4 s  ✓ LoopVectorization → ForwardDiffExt
+   3.1 s  ✓ SciMLOperators → SciMLOperatorsLoopVectorizationExt
+  26.4 s  ✓ LinearSolve → LinearSolveSparspakExt
+  48.4 s  ✓ TriangularSolve
+  32.8 s  ✓ RecursiveFactorization
+   4.6 s  ✓ LinearSolve → LinearSolveRecursiveFactorizationExt
+  10.6 s  ✓ VoronoiFVM
+   7.1 s  ✓ VoronoiFVM → VoronoiFVMPreallocationToolsExt
+  145 dependencies successfully precompiled in 731 seconds. 128 already precompiled.
+
+  1 dependency had output during precompilation:
+┌ LinearSolve
+│  Downloading artifact: MKL
+└  
+Status `/tmp/w0708/h3/jl/WIAS-PDELib__VoronoiFVM.jl/Project.toml`
+  [82b139dc] VoronoiFVM v3.6.0 `/tmp/w0708/h3/src/WIAS-PDELib__VoronoiFVM.jl`
+  [ea8e919c] SHA v1.0.0
+using VoronoiFVM ok /tmp/w0708/h3/src/WIAS-PDELib__VoronoiFVM.jl/src/VoronoiFVM.jl

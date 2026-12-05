@@ -1,0 +1,47 @@
+  Activating new project at `/tmp/w0708/h3/jl/SciML__RootedTrees.jl`
+    Updating registry at `/tmp/w0708/depot/registries/General.toml`
+   Resolving package versions...
+    Updating `/tmp/w0708/h3/jl/SciML__RootedTrees.jl/Project.toml`
+  [47965b36] + RootedTrees v2.27.0 `/tmp/w0708/h3/src/SciML__RootedTrees.jl`
+    Updating `/tmp/w0708/h3/jl/SciML__RootedTrees.jl/Manifest.toml`
+  [1fa38f19] + Format v1.3.7
+  [692b3bcd] + JLLWrappers v1.8.0
+  [b964fa9f] + LaTeXStrings v1.4.1
+  [23fbe1c1] + Latexify v0.16.18
+  [1914dd2f] + MacroTools v0.5.17
+  [bac558e1] + OrderedCollections v2.0.3
+  [aea7be01] + PrecompileTools v1.4.0
+  [21216c6a] + Preferences v1.6.1
+  [3cdcf5f2] + RecipesBase v1.4.0
+  [ae029012] + Requires v1.3.1
+  [47965b36] + RootedTrees v2.27.0 `/tmp/w0708/h3/src/SciML__RootedTrees.jl`
+  [61579ee1] + Ghostscript_jll v10.8.0+0
+  [56f22d72] + Artifacts v1.11.0
+  [2a0f44e3] + Base64 v1.11.0
+  [ade2ca70] + Dates v1.11.0
+  [b77e0a4c] + InteractiveUtils v1.11.0
+  [ac6e5ff7] + JuliaSyntaxHighlighting v1.12.0
+  [8f399da3] + Libdl v1.11.0
+  [37e2e46d] + LinearAlgebra v1.13.0
+  [d6f4376e] + Markdown v1.11.0
+  [de0858da] + Printf v1.11.0
+  [9a3f8284] + Random v1.11.0
+  [ea8e919c] + SHA v1.0.0
+  [f489334b] + StyledStrings v1.11.0
+  [fa267f1f] + TOML v1.0.3
+  [cf7118a7] + UUIDs v1.11.0
+  [4ec0a83e] + Unicode v1.11.0
+  [e66e0078] + CompilerSupportLibraries_jll v1.5.5+2
+  [4536629a] + OpenBLAS_jll v0.3.30+1
+  [83775a58] + Zlib_jll v1.3.2+0
+  [8e850b90] + libblastrampoline_jll v5.15.0+0
+    Updating `/tmp/w0708/h3/jl/SciML__RootedTrees.jl/Project.toml`
+  [ea8e919c] + SHA v1.0.0
+    Manifest No packages added to or removed from `/tmp/w0708/h3/jl/SciML__RootedTrees.jl/Manifest.toml`
+Precompiling packages...
+  15.0 s  ✓ RootedTrees
+  1 dependency successfully precompiled in 18 seconds. 23 already precompiled.
+Status `/tmp/w0708/h3/jl/SciML__RootedTrees.jl/Project.toml`
+  [47965b36] RootedTrees v2.27.0 `/tmp/w0708/h3/src/SciML__RootedTrees.jl`
+  [ea8e919c] SHA v1.0.0
+using RootedTrees ok /tmp/w0708/h3/src/SciML__RootedTrees.jl/src/RootedTrees.jl

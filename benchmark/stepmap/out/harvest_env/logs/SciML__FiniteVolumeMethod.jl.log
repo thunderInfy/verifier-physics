@@ -1,0 +1,148 @@
+  Activating new project at `/tmp/w0708/h3/jl/SciML__FiniteVolumeMethod.jl`
+   Resolving package versions...
+   Installed OpenBLASConsistentFPCSR_jll ─ v0.3.34+0
+   Installed CommonSolve ───────────────── v0.2.14
+   Installed RuntimeGeneratedFunctions ─── v0.5.27
+   Installed ChunkSplitters ────────────── v3.2.0
+   Installed PreallocationTools ────────── v1.7.1
+   Installed FindFirstFunctions ────────── v3.4.1
+   Installed FunctionWrappersWrappers ──── v1.13.0
+   Installed SymbolicIndexingInterface ─── v0.3.56
+   Installed CoreMath ──────────────────── v0.1.0
+   Installed CoreMath_jll ──────────────── v0.1.0+0
+   Installed FunctionWrappers ──────────── v1.1.3
+   Installed RoundingEmulator ──────────── v0.2.1
+   Installed AdaptivePredicates ────────── v1.2.0
+   Installed SciMLStructures ───────────── v1.10.6
+   Installed SciMLOperators ────────────── v1.30.4
+   Installed CRlibm_jll ────────────────── v1.0.3+0
+   Installed EnumX ─────────────────────── v1.0.7
+   Installed ExactPredicates ───────────── v2.2.9
+   Installed GPUArraysCore ─────────────── v0.2.2
+   Installed RecursiveArrayTools ───────── v4.5.6
+   Installed IntervalArithmetic ────────── v1.0.14
+   Installed SciMLBase ─────────────────── v3.58.0
+   Installed DocStringExtensions ───────── v0.9.5
+   Installed ADTypes ───────────────────── v1.24.0
+   Installed CRlibm ────────────────────── v1.2.0
+   Installed DelaunayTriangulation ─────── v1.7.0
+  Installing 3 artifacts
+   Installed artifact CRlibm                  151.9 KiB
+   Installed artifact CoreMath                451.0 KiB
+   Installed artifact OpenBLASConsistentFPCSR 4.9 MiB
+    Updating `/tmp/w0708/h3/jl/SciML__FiniteVolumeMethod.jl/Project.toml`
+  [d4f04ab7] + FiniteVolumeMethod v1.3.2 `/tmp/w0708/h3/src/SciML__FiniteVolumeMethod.jl`
+    Updating `/tmp/w0708/h3/jl/SciML__FiniteVolumeMethod.jl/Manifest.toml`
+  [47edcb42] + ADTypes v1.24.0
+  [7d9f7c33] + Accessors v0.1.46
+  [79e6a3ab] + Adapt v4.8.1
+  [35492f91] + AdaptivePredicates v1.2.0
+  [4fba245c] + ArrayInterface v7.31.0
+  [96374032] + CRlibm v1.2.0
+  [ae650224] + ChunkSplitters v3.2.0
+  [38540f10] + CommonSolve v0.2.14
+  [a33af91c] + CompositionsBase v0.1.2
+  [187b0558] + ConstructionBase v1.6.1
+  [b7a15901] + CoreMath v0.1.0
+  [927a84f5] + DelaunayTriangulation v1.7.0
+⌅ [ffbed154] + DocStringExtensions v0.9.5
+  [4e289a0a] + EnumX v1.0.7
+  [429591f6] + ExactPredicates v2.2.9
+  [e2ba6199] + ExprTools v0.1.11
+  [64ca27bc] + FindFirstFunctions v3.4.1
+  [d4f04ab7] + FiniteVolumeMethod v1.3.2 `/tmp/w0708/h3/src/SciML__FiniteVolumeMethod.jl`
+  [069b7b12] + FunctionWrappers v1.1.3
+  [77dc65aa] + FunctionWrappersWrappers v1.13.0
+  [46192b85] + GPUArraysCore v0.2.2
+  [d1acc4aa] + IntervalArithmetic v1.0.14
+  [3587e190] + InverseFunctions v0.1.18
+  [82899510] + IteratorInterfaceExtensions v1.0.0
+  [692b3bcd] + JLLWrappers v1.8.0
+  [e6f89c97] + LoggingExtras v1.3.0
+  [1914dd2f] + MacroTools v0.5.17
+  [d236fae5] + PreallocationTools v1.7.1
+  [aea7be01] + PrecompileTools v1.4.0
+  [21216c6a] + Preferences v1.6.1
+  [3cdcf5f2] + RecipesBase v1.4.0
+  [731186ca] + RecursiveArrayTools v4.5.6
+  [5eaf0fd0] + RoundingEmulator v0.2.1
+  [7e49a35a] + RuntimeGeneratedFunctions v0.5.27
+  [0bca4576] + SciMLBase v3.58.0
+  [c0aeaf25] + SciMLOperators v1.30.4
+  [431bcebd] + SciMLPublic v1.3.0
+  [53ae85a6] + SciMLStructures v1.10.6
+  [90137ffa] + StaticArrays v1.9.26
+  [1e83bf80] + StaticArraysCore v1.4.5
+  [10745b16] + Statistics v1.11.5
+  [2efcf032] + SymbolicIndexingInterface v0.3.56
+  [4e9b3aee] + CRlibm_jll v1.0.3+0
+  [a38c48d9] + CoreMath_jll v0.1.0+0
+  [6cdc7f73] + OpenBLASConsistentFPCSR_jll v0.3.34+0
+  [56f22d72] + Artifacts v1.11.0
+  [2a0f44e3] + Base64 v1.11.0
+  [ade2ca70] + Dates v1.11.0
+  [8ba89e20] + Distributed v1.11.0
+  [ac6e5ff7] + JuliaSyntaxHighlighting v1.12.0
+  [8f399da3] + Libdl v1.11.0
+  [37e2e46d] + LinearAlgebra v1.13.0
+  [56ddb016] + Logging v1.11.0
+  [d6f4376e] + Markdown v1.11.0
+  [de0858da] + Printf v1.11.0
+  [9a3f8284] + Random v1.11.0
+  [ea8e919c] + SHA v1.0.0
+  [9e88b42a] + Serialization v1.11.0
+  [6462fe0b] + Sockets v1.11.0
+  [2f01184e] + SparseArrays v1.13.0
+  [f489334b] + StyledStrings v1.11.0
+  [fa267f1f] + TOML v1.0.3
+  [4ec0a83e] + Unicode v1.11.0
+  [e66e0078] + CompilerSupportLibraries_jll v1.5.5+2
+  [4536629a] + OpenBLAS_jll v0.3.30+1
+  [bea87d4a] + SuiteSparse_jll v7.10.1+0
+  [8e850b90] + libblastrampoline_jll v5.15.0+0
+        Info Packages marked with ⌅ have new versions available but compatibility constraints restrict them from upgrading. To see why use `status --outdated -m`
+    Updating `/tmp/w0708/h3/jl/SciML__FiniteVolumeMethod.jl/Project.toml`
+  [ea8e919c] + SHA v1.0.0
+    Manifest No packages added to or removed from `/tmp/w0708/h3/jl/SciML__FiniteVolumeMethod.jl/Manifest.toml`
+Precompiling packages...
+   1.4 s  ✓ ChunkSplitters
+   1.7 s  ✓ GPUArraysCore
+   2.3 s  ✓ FunctionWrappers
+   1.6 s  ✓ DocStringExtensions
+   1.1 s  ✓ RoundingEmulator
+   0.9 s  ✓ EnumX
+   2.6 s  ✓ OpenBLASConsistentFPCSR_jll
+   4.7 s  ✓ AdaptivePredicates
+   2.2 s  ✓ CRlibm_jll
+   2.3 s  ✓ CoreMath_jll
+   3.0 s  ✓ ADTypes
+   2.4 s  ✓ SciMLStructures
+   1.8 s  ✓ CommonSolve
+   4.5 s  ✓ PreallocationTools
+   0.9 s  ✓ ArrayInterface → ArrayInterfaceGPUArraysCoreExt
+   3.1 s  ✓ FunctionWrappersWrappers
+  13.0 s  ✓ FindFirstFunctions
+   8.5 s  ✓ RuntimeGeneratedFunctions
+   2.3 s  ✓ CRlibm
+   1.0 s  ✓ ADTypes → ADTypesConstructionBaseExt
+   1.7 s  ✓ CoreMath
+   4.4 s  ✓ SymbolicIndexingInterface
+   9.1 s  ✓ IntervalArithmetic
+   2.1 s  ✓ IntervalArithmetic → IntervalArithmeticLinearAlgebraExt
+   2.4 s  ✓ IntervalArithmetic → IntervalArithmeticSparseArraysExt
+   1.6 s  ✓ IntervalArithmetic → IntervalArithmeticRecipesBaseExt
+  27.6 s  ✓ SciMLOperators
+  18.7 s  ✓ RecursiveArrayTools
+   3.2 s  ✓ SciMLOperators → SciMLOperatorsSparseArraysExt
+   3.4 s  ✓ RecursiveArrayTools → RecursiveArrayToolsSparseArraysExt
+   1.1 s  ✓ RecursiveArrayTools → RecursiveArrayToolsStatisticsExt
+  15.0 s  ✓ ExactPredicates
+   9.7 s  ✓ DelaunayTriangulation
+  19.0 s  ✓ SciMLBase
+   1.3 s  ✓ SciMLBase → SciMLBaseStaticArraysExt
+  68.6 s  ✓ FiniteVolumeMethod
+  36 dependencies successfully precompiled in 139 seconds. 44 already precompiled.
+Status `/tmp/w0708/h3/jl/SciML__FiniteVolumeMethod.jl/Project.toml`
+  [d4f04ab7] FiniteVolumeMethod v1.3.2 `/tmp/w0708/h3/src/SciML__FiniteVolumeMethod.jl`
+  [ea8e919c] SHA v1.0.0
+using FiniteVolumeMethod ok /tmp/w0708/h3/src/SciML__FiniteVolumeMethod.jl/src/FiniteVolumeMethod.jl

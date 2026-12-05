@@ -1,0 +1,28 @@
+Using Python 3.12.15 environment at: /tmp/w0708/h3/py/simpeg__discretize
+Resolved 15 packages in 224ms
+Prepared 2 packages in 50ms
+Installed 15 packages in 204ms
+ + cython==3.3.2
+ + iniconfig==2.3.1
+ + meson==1.12.1
+ + meson-python==0.22.1
+ + ninja==1.13.2
+ + numpy==2.5.5
+ + packaging==26.4
+ + pluggy==1.7.0
+ + pygments==2.21.0
+ + pyproject-metadata==0.12.1
+ + pytest==9.2.0
+ + scipy==1.18.1
+ + setuptools==84.2.1
+ + setuptools-scm==10.3.4
+ + vcs-versioning==2.6.0
+Using Python 3.12.15 environment at: /tmp/w0708/h3/py/simpeg__discretize
+   Building discretize @ file:///tmp/w0708/h3/src/simpeg__discretize
+      Built discretize @ file:///tmp/w0708/h3/src/simpeg__discretize
+Resolved 3 packages in 1m 33s
+Prepared 1 package in 21ms
+Installed 1 package in 1ms
+ + discretize==0.13.0+g73504b2 (from file:///tmp/w0708/h3/src/simpeg__discretize)
+import discretize ok /tmp/w0708/h3/py/simpeg__discretize/lib/python3.12/site-packages/discretize/__init__.py
+Using Python 3.12.15 environment at: /tmp/w0708/h3/py/simpeg__discretize

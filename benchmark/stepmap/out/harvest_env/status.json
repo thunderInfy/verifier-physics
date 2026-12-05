@@ -1,0 +1,118 @@
+{
+ "what": "round 3 harvest environments (install_harvest_envs.sh), one per repository of the harvest set",
+ "root": "/tmp/w0708/h3",
+ "repositories": {
+  "CliMA/ClimaTimeSteppers.jl": {
+   "status": "OK",
+   "record_commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1",
+   "checked_out": "70702b2133e965d9c78f4d082e8b16a039b4efe1",
+   "reason": null
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl": {
+   "status": "OK",
+   "record_commit": "47232945e569a440c14bc6dd7d169c1eaf47d0fc",
+   "checked_out": "47232945e569a440c14bc6dd7d169c1eaf47d0fc",
+   "reason": null
+  },
+  "GeoscienceAustralia/anuga_core": {
+   "status": "OK",
+   "record_commit": "2eb1c9b8731cb3a9999128c81de49762d22be3e0",
+   "checked_out": "2eb1c9b8731cb3a9999128c81de49762d22be3e0",
+   "reason": null
+  },
+  "SciML/FiniteVolumeMethod.jl": {
+   "status": "OK",
+   "record_commit": "c763fd3f7d1ada547265ed1484e128c2537cd6de",
+   "checked_out": "c763fd3f7d1ada547265ed1484e128c2537cd6de",
+   "reason": null
+  },
+  "SciML/RootedTrees.jl": {
+   "status": "OK",
+   "record_commit": "0242c75c60cfa055015d81006060893b8a78bde9",
+   "checked_out": "0242c75c60cfa055015d81006060893b8a78bde9",
+   "reason": null
+  },
+  "WIAS-PDELib/VoronoiFVM.jl": {
+   "status": "OK",
+   "record_commit": "d70822b02c9a66b37a8cd6551d7a95e79db3f71f",
+   "checked_out": "d70822b02c9a66b37a8cd6551d7a95e79db3f71f",
+   "reason": null
+  },
+  "code-saturne/code_saturne": {
+   "status": "OK",
+   "record_commit": "70ed2f2418912c97fafdd633f78a7ee79e07c8f6",
+   "checked_out": "70ed2f2418912c97fafdd633f78a7ee79e07c8f6",
+   "reason": null
+  },
+  "gimli-org/pyGIMLi": {
+   "status": "OK",
+   "record_commit": "70fbea8fa9422657524123203b232416d6af2627",
+   "checked_out": "70fbea8fa9422657524123203b232416d6af2627",
+   "reason": null
+  },
+  "idaholab/moose": {
+   "status": "OK",
+   "record_commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+   "checked_out": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+   "reason": null
+  },
+  "mberto79/XCALibre.jl": {
+   "status": "OK",
+   "record_commit": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45",
+   "checked_out": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45",
+   "reason": null
+  },
+  "mdolab/adflow": {
+   "status": "FAILED",
+   "record_commit": "ecc311b5b698833c2fe5b2a8de4a98bad271f35c",
+   "checked_out": "ecc311b5b698833c2fe5b2a8de4a98bad271f35c",
+   "reason": "libmpi.so.40: cannot open shared object file: No such file or directory"
+  },
+  "simpeg/discretize": {
+   "status": "OK",
+   "record_commit": "73504b213d47551c89d1b42e6feea37626fa9f2b",
+   "checked_out": "73504b213d47551c89d1b42e6feea37626fa9f2b",
+   "reason": null
+  },
+  "simpeg/simpeg": {
+   "status": "OK",
+   "record_commit": "fcfe6c4d207416d6cb58ffa03825129a04a008fc",
+   "checked_out": "fcfe6c4d207416d6cb58ffa03825129a04a008fc",
+   "reason": null
+  },
+  "sintefmath/Jutul.jl": {
+   "status": "OK",
+   "record_commit": "4bb89d804d4f4cde0bcef24edc603de455e00c11",
+   "checked_out": "4bb89d804d4f4cde0bcef24edc603de455e00c11",
+   "reason": null
+  },
+  "stfc/PSyclone": {
+   "status": "OK",
+   "record_commit": "6fc6b04ab4cf0a369b549797c406b2debf94efa9",
+   "checked_out": "6fc6b04ab4cf0a369b549797c406b2debf94efa9",
+   "reason": null
+  },
+  "trixi-framework/Trixi.jl": {
+   "status": "OK",
+   "record_commit": "bf8b8f74d37311527e0cd5a83a212543689bb077",
+   "checked_out": "bf8b8f74d37311527e0cd5a83a212543689bb077",
+   "reason": null
+  },
+  "usnistgov/fipy": {
+   "status": "OK",
+   "record_commit": "5a5ac4b187c06173235ab15ead3c9440d6f20ee2",
+   "checked_out": "5a5ac4b187c06173235ab15ead3c9440d6f20ee2",
+   "reason": null
+  },
+  "vavrines/Kinetic.jl": {
+   "status": "FAILED",
+   "record_commit": "b60b2ee05333409d0ec62c9d26d12ddcaa6ef1aa",
+   "checked_out": "b60b2ee05333409d0ec62c9d26d12ddcaa6ef1aa",
+   "reason": "    @ Base ./client.jl:577"
+  }
+ },
+ "counts": {
+  "OK": 16,
+  "FAILED": 2
+ }
+}

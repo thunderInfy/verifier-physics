@@ -1,0 +1,91 @@
+== GeoscienceAustralia__anuga_core start 2026-12-05T08:23:04Z
+== GeoscienceAustralia__anuga_core FAILED 15s (see logs/GeoscienceAustralia__anuga_core.log: hint: Build failures usually indicate a problem with the package or the build environment)
+== code-saturne__code_saturne start 2026-12-05T08:23:19Z
+== code-saturne__code_saturne OK 4s commit 70ed2f2418912c97fafdd633f78a7ee79e07c8f6
+== gimli-org__pyGIMLi start 2026-12-05T08:23:23Z
+== gimli-org__pyGIMLi OK 3s commit 70fbea8fa9422657524123203b232416d6af2627
+== idaholab__moose start 2026-12-05T08:23:26Z
+== idaholab__moose OK 22s commit 3ecc5d2d590b53bdb3087a2c599fed762e918e66
+== mdolab__adflow start 2026-12-05T08:23:48Z
+== mdolab__adflow FAILED 7s (see logs/mdolab__adflow.log: libmpi.so.40: cannot open shared object file: No such file or directory)
+== simpeg__discretize start 2026-12-05T08:23:55Z
+== simpeg__discretize FAILED 2s (see logs/simpeg__discretize.log: hint: Build failures usually indicate a problem with the package or the build environment)
+== simpeg__simpeg start 2026-12-05T08:23:57Z
+== simpeg__discretize FAILED 1s (see logs/simpeg__discretize.log: hint: Use the `--clear` flag or set `UV_VENV_CLEAR=1` to replace the existing virtual environment)
+== stfc__PSyclone start 2026-12-05T08:23:58Z
+== stfc__PSyclone OK 6s commit 6fc6b04ab4cf0a369b549797c406b2debf94efa9
+== usnistgov__fipy start 2026-12-05T08:24:04Z
+== usnistgov__fipy OK 11s commit 5a5ac4b187c06173235ab15ead3c9440d6f20ee2
+== vavrines__Kinetic.jl start 2026-12-05T08:24:15Z
+== vavrines__Kinetic.jl FAILED 1s (see logs/vavrines__Kinetic.jl.log: FileNotFoundError: [Errno 2] No such file or directory: 'julia')
+== SciML__RootedTrees.jl start 2026-12-05T08:24:16Z
+== SciML__RootedTrees.jl OK 38s commit 0242c75c60cfa055015d81006060893b8a78bde9
+== CliMA__ClimaTimeSteppers.jl start 2026-12-05T08:24:54Z
+== CliMA__ClimaTimeSteppers.jl OK 16s commit 70702b2133e965d9c78f4d082e8b16a039b4efe1
+== FiniteVolumeTransportPhenomena__JFVTool.jl start 2026-12-05T08:25:11Z
+== FiniteVolumeTransportPhenomena__JFVTool.jl OK 43s commit 47232945e569a440c14bc6dd7d169c1eaf47d0fc
+== SciML__FiniteVolumeMethod.jl start 2026-12-05T08:25:54Z
+== SciML__FiniteVolumeMethod.jl OK 154s commit c763fd3f7d1ada547265ed1484e128c2537cd6de
+== WIAS-PDELib__VoronoiFVM.jl start 2026-12-05T08:28:28Z
+== WIAS-PDELib__VoronoiFVM.jl OK 753s commit d70822b02c9a66b37a8cd6551d7a95e79db3f71f
+== mberto79__XCALibre.jl start 2026-12-05T08:41:01Z
+== mberto79__XCALibre.jl OK 110s commit e22f1a32f6fcf8812041c7fd0b5d740a855e6c45
+== sintefmath__Jutul.jl start 2026-12-05T08:42:51Z
+== sintefmath__Jutul.jl OK 406s commit 4bb89d804d4f4cde0bcef24edc603de455e00c11
+== trixi-framework__Trixi.jl start 2026-12-05T08:49:37Z
+== trixi-framework__Trixi.jl OK 295s commit bf8b8f74d37311527e0cd5a83a212543689bb077
+install pass done 2026-12-05T08:54:32Z
+== GeoscienceAustralia__anuga_core start 2026-12-05T08:54:44Z
+== GeoscienceAustralia__anuga_core FAILED 0s (see logs/GeoscienceAustralia__anuga_core.log: hint: Use the `--clear` flag or set `UV_VENV_CLEAR=1` to replace the existing virtual environment)
+== code-saturne__code_saturne start 2026-12-05T08:54:44Z
+== code-saturne__code_saturne FAILED 0s (see logs/code-saturne__code_saturne.log: hint: Use the `--clear` flag or set `UV_VENV_CLEAR=1` to replace the existing virtual environment)
+== gimli-org__pyGIMLi start 2026-12-05T08:54:44Z
+== gimli-org__pyGIMLi FAILED 0s (see logs/gimli-org__pyGIMLi.log: hint: Use the `--clear` flag or set `UV_VENV_CLEAR=1` to replace the existing virtual environment)
+== idaholab__moose start 2026-12-05T08:54:44Z
+== idaholab__moose FAILED 0s (see logs/idaholab__moose.log: hint: Use the `--clear` flag or set `UV_VENV_CLEAR=1` to replace the existing virtual environment)
+== mdolab__adflow start 2026-12-05T08:54:44Z
+== mdolab__adflow FAILED 0s (see logs/mdolab__adflow.log: hint: Use the `--clear` flag or set `UV_VENV_CLEAR=1` to replace the existing virtual environment)
+== simpeg__discretize start 2026-12-05T08:54:44Z
+== simpeg__discretize FAILED 0s (see logs/simpeg__discretize.log: hint: Use the `--clear` flag or set `UV_VENV_CLEAR=1` to replace the existing virtual environment)
+== simpeg__simpeg start 2026-12-05T08:54:44Z
+== simpeg__discretize FAILED 0s (see logs/simpeg__discretize.log: hint: Use the `--clear` flag or set `UV_VENV_CLEAR=1` to replace the existing virtual environment)
+== stfc__PSyclone start 2026-12-05T08:54:44Z
+== stfc__PSyclone FAILED 0s (see logs/stfc__PSyclone.log: hint: Use the `--clear` flag or set `UV_VENV_CLEAR=1` to replace the existing virtual environment)
+== usnistgov__fipy start 2026-12-05T08:54:45Z
+== usnistgov__fipy FAILED 0s (see logs/usnistgov__fipy.log: hint: Use the `--clear` flag or set `UV_VENV_CLEAR=1` to replace the existing virtual environment)
+== vavrines__Kinetic.jl start 2026-12-05T08:54:45Z
+== vavrines__Kinetic.jl FAILED 0s (see logs/vavrines__Kinetic.jl.log: hint: Use the `--clear` flag or set `UV_VENV_CLEAR=1` to replace the existing virtual environment)
+install pass done 2026-12-05T08:54:45Z
+== note 2026-12-05T08:54:58Z: the pass above (08:54:41-08:54:45Z) ran the unfixed script by mistake and failed at once on every Python repository (venv exists); its markers are removed and its logs kept as *.aborted.log. Pass 2 now runs the fixed install_harvest_envs.sh (local variables; uv-managed Python 3.12 with C headers; discretize version; pyjulia setup) on the 10 Python repositories; their pass-1 logs are kept as *.pass1.log.
+== GeoscienceAustralia__anuga_core start 2026-12-05T08:54:59Z
+== GeoscienceAustralia__anuga_core OK 237s commit 2eb1c9b8731cb3a9999128c81de49762d22be3e0
+== code-saturne__code_saturne start 2026-12-05T08:58:56Z
+== code-saturne__code_saturne OK 3s commit 70ed2f2418912c97fafdd633f78a7ee79e07c8f6
+== gimli-org__pyGIMLi start 2026-12-05T08:58:59Z
+== gimli-org__pyGIMLi OK 3s commit 70fbea8fa9422657524123203b232416d6af2627
+== idaholab__moose start 2026-12-05T08:59:02Z
+== idaholab__moose OK 6s commit 3ecc5d2d590b53bdb3087a2c599fed762e918e66
+== mdolab__adflow start 2026-12-05T08:59:08Z
+== mdolab__adflow FAILED 3s (see logs/mdolab__adflow.log: libmpi.so.40: cannot open shared object file: No such file or directory)
+== simpeg__discretize start 2026-12-05T08:59:11Z
+== simpeg__discretize OK 98s commit 73504b213d47551c89d1b42e6feea37626fa9f2b
+== simpeg__simpeg start 2026-12-05T09:00:49Z
+== simpeg__simpeg FAILED 3s (see logs/simpeg__simpeg.log:   cause: Package metadata version `0.13.0+g73504b2` does not match given version `0.5.1`)
+== stfc__PSyclone start 2026-12-05T09:00:52Z
+== stfc__PSyclone OK 5s commit 6fc6b04ab4cf0a369b549797c406b2debf94efa9
+== usnistgov__fipy start 2026-12-05T09:00:57Z
+== usnistgov__fipy OK 8s commit 5a5ac4b187c06173235ab15ead3c9440d6f20ee2
+== vavrines__Kinetic.jl start 2026-12-05T09:01:05Z
+== vavrines__Kinetic.jl FAILED 210s (see logs/vavrines__Kinetic.jl.log: )
+install pass done 2026-12-05T09:04:35Z
+== note 2026-12-05T09:13:11Z: failed.simpeg__simpeg removed by hand; pass-2 log kept as logs/simpeg__simpeg.pass2.log. Pass 3 re-runs it with the installer fix logged in benchmark/stepmap/install_harvest_envs.sh (simpeg: per-distribution setuptools_scm pretend versions; Kinetic.jl: pyjulia compiled_modules=False as the repository's example calls it, KitBase added)
+== note 2026-12-05T09:13:11Z: failed.vavrines__Kinetic.jl removed by hand; pass-2 log kept as logs/vavrines__Kinetic.jl.pass2.log. Pass 3 re-runs it with the installer fix logged in benchmark/stepmap/install_harvest_envs.sh (simpeg: per-distribution setuptools_scm pretend versions; Kinetic.jl: pyjulia compiled_modules=False as the repository's example calls it, KitBase added)
+== simpeg__simpeg start 2026-12-05T09:13:11Z
+== simpeg__simpeg FAILED 9s (see logs/simpeg__simpeg.log: hint: Build failures usually indicate a problem with the package or the build environment)
+== vavrines__Kinetic.jl start 2026-12-05T09:13:20Z
+== vavrines__Kinetic.jl FAILED 106s (see logs/vavrines__Kinetic.jl.log:     @ Base ./client.jl:577)
+install pass done 2026-12-05T09:15:06Z
+== note 2026-12-05T09:15:24Z: failed.simpeg__simpeg removed by hand; pass-3 log kept as logs/simpeg__simpeg.pass3.log (the per-distribution variable did not reach discretize's meson.build get_version()). Pass 4: the global pretend version is set only for the discretize build step. Kinetic.jl stays FAILED (pass 3: its dependency FiniteMesh's build runs a system 'pip3 install --user', which this machine does not have).
+== simpeg__simpeg start 2026-12-05T09:15:24Z
+== simpeg__simpeg OK 117s commit fcfe6c4d207416d6cb58ffa03825129a04a008fc
+install pass done 2026-12-05T09:17:21Z

@@ -1,0 +1,16 @@
+cython==3.3.2
+discretize @ file:///tmp/w0708/h3/src/simpeg__discretize
+iniconfig==2.3.1
+meson==1.12.1
+meson-python==0.22.1
+ninja==1.13.2
+numpy==2.5.5
+packaging==26.4
+pluggy==1.7.0
+pygments==2.21.0
+pyproject-metadata==0.12.1
+pytest==9.2.0
+scipy==1.18.1
+setuptools==84.2.1
+setuptools-scm==10.3.4
+vcs-versioning==2.6.0
