@@ -7,17 +7,26 @@ why. Written before any harvested map is called; no map is called here. Usage:
   uv run python benchmark/stepmap/harvest_adapters.py [--src /tmp/w0708/h3/src]
 The source tree is read only to find a Python definition's parameter list (Julia's comes from population.json).
 
-THE RULE (mechanical; applied in this order, the first that decides wins):
+THE RULE (benchmark/ARTIFACT_PREREG.md s13, AMENDMENT D; applied to EVERY map of the harvest set, in this order,
+the first that decides wins). It replaces an earlier rule R0-R3 whose R2 refused every object, instance, local,
+global-julia and delegate map outright (3 of 392 maps had an adapter); that rule was committed and superseded before
+any harvested map was called, and its commit is kept as history.
 R0  The map has an adapter in the pinned 13.5 harness: pyGIMLi RungeKutta.step (adapters/pygimli.py) and moose
     SSPRK.solveStep (adapters/moose.py), reused unchanged; ClimaTimeSteppers step_u! for
     LowStorageRungeKutta2NIncCache, whose integrator stub is the pinned julia/run_mutants.jl make_step, ported to the
     loaded package (adapters/harvest/cts_lsrk_step_u__<alg>.jl, one per algorithm type the source pairs with that
     cache: the three LowStorageRungeKutta2N subtypes in lsrk.jl).
 R1  The parameter list cannot be read (Python: no def at path:line, or the file does not parse; Julia: no
-    signature_args): no adapter.
-R2  adapter_kind is object, instance, local, global-julia or delegate: f enters through an attribute of a parameter
-    or of self, a local name, a global method or another definition (population.json call_recipe), so the template
-    would have to build that object or callee from code beyond the signature: no adapter.
+    signature_args): no adapter, reason 'signature unreadable'.
+R2' adapter_kind is object, instance, local, global-julia or delegate (f enters through an object, an instance, a
+    local name, a global method or another definition): an adapter exists iff what the map needs can be built with
+    the REPOSITORY'S OWN PUBLIC API (its constructors / init functions, as its own tests, examples or elixirs use
+    them) from only (right-hand side f, algorithm or tableau object, initial state y0, step size h, start time t0);
+    the map is then called once and y_{n+1} is read from the state it returns or mutates. There is ONE template per
+    (repository, object type), applied unchanged to every map of that type and instantiated per algorithm type the
+    source pairs with the map (as R0 does for the LSRK subtypes); no per-map edits. Every choice the source does not
+    force is listed in the manifest. A template whose building fails for a map gives UNKNOWN 'adapter construction
+    failed: <error>' at run time and is not patched.
 R3  adapter_kind is argument or signature. Every required parameter (self/cls dropped; Python parameters with
     defaults, *args, **kwargs and Julia kwargs/args varargs are optional) must take a role by its exact name:
       F  the parameter call_recipe names ('with f passed as parameter X');
@@ -25,12 +34,18 @@ R3  adapter_kind is argument or signature. Every required parameter (self/cls dr
       H  step size: h dt dT DT Δt delta_t deltat timestep time_step dt_;
       T  time: t t0 tn t_n t_old told time T;
       P  p (a parameters argument, filled with None/nothing: recorded as a choice).
-    No Y: 'no state parameter'. No H: 'no step-size parameter'. A required parameter with no role: 'unfilled X'. No
-    F: 'f is not a parameter'. A map passing R3 with no R0 adapter would get the generic template; at this population
-    no map does (the one map that passes R3, moose SSPRK.solveStep, has its R0 adapter).
-These maps are not step maps in the sense of 13.1 in most cases (boundary conditions, integrals, GUI code, solver
-set-up), which the population script admits by over-inclusion (PIN_POPULATION.md). 'no adapter' is an UNKNOWN cause
-and is reported with its count; it never counts toward 13.8.
+    A map that passes R3 and has no R0 adapter gets the generic template.
+NO ADAPTER. Every other map has 'no adapter' with ONE reason from this list, read from the map's own code and cited
+path:line: 'not a step map' (quadrature/integrate, boundary condition, mesh adaptation, solver set-up, GUI,
+callback, ...), 'needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)', 'f is not a right-hand side of y',
+'signature unreadable'. For an R3 map that fails R3 the mechanical R3 result (e.g. 'no state parameter') is kept
+beside the reason. The reasons are assigned before the run, kept in adapters/harvest/reasons.json and frozen into the
+manifest, whose sha256 is recorded in the run commit before the first harvested map is called; no reason is revised
+after any verdict exists. 'no adapter' is an UNKNOWN cause, reported per stratum and repository by reason; it never
+leaves the denominator (the population is pinned) and never counts toward 13.8.
+NO PEEKING. Before the run an adapter is checked only for 'constructs, and one step on a trivial problem returns a
+finite array of the right shape' (smoke_adapters.py); no reference value, order or verifier call. No map of the
+harvest set is called while the adapters are written.
 """
 from __future__ import annotations
 
