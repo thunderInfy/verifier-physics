@@ -82,9 +82,47 @@ class Tagger:
             s = run.scalar(t)
             if s is None:
                 run.stop(f"the time argument of f is a {type(t).__name__}", OTHER)
-            tv, exact = s
+            tv, exact = s       # exact: the Meta of the time value
         run.calls.append((state, tv, exact))
         return fresh(run, ("k", len(run.calls)), self.shape)
+
+
+# ---------------------------------------------------------------- the trace (JSON), shared with the Julia probe
+
+def enc_basis(b):
+    """'y' -> ['y']; ('y', i, ...) -> ['y', i, ...]; ('k', j) -> ['k', j]; ('k', j, i, ...) -> ['k', j, i, ...]."""
+    return ["y"] if b == "y" else [b[0], *[int(x) for x in b[1:]]]
+
+
+def enc_meta(m):
+    return [m.n, str(m.S), m.fp]
+
+
+def enc_value(v):
+    """An object array of LinearForms (check_value) or 'opaque' -> {'shape', 'elems': [[[basis, value, meta]...]...]}
+    in C order."""
+    if isinstance(v, str):
+        return v
+    return {"shape": list(v.shape), "elems": [[[enc_basis(b), str(c), enc_meta(e.meta[b])] for b, c in e.coef.items()]
+                                              for e in v.flat]}
+
+
+def enc_run(r: dict) -> dict:
+    run = r["run"]
+    d = {"used_float": run.used_float, "budget": r["budget"],
+         "calls": [{"state": enc_value(s), "time": tv if isinstance(tv, str) else str(tv),
+                    "time_meta": None if isinstance(tv, str) else enc_meta(m)} for s, tv, m in run.calls],
+         "opaque_branches": list(run.opaque_branches)}
+    if r["raise"] is not None:
+        d["status"] = "raise"
+        d["raise"] = r["raise"].as_dict()
+    elif r["error"] is not None:
+        d["status"], d["error"] = "error", r["error"]
+    elif r["budget"]:
+        d["status"] = "budget"
+    else:
+        d["status"], d["out"] = "ok", enc_value(r["out"])
+    return d
 
 
 def probe_once(step, t, h, shape=None, mode="strict", answer=None, glue=(), budget=None) -> dict:

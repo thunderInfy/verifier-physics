@@ -1,11 +1,15 @@
-"""The round-3 recogniser (benchmark/ARTIFACT_PREREG.md s13.3): a step map -> RK-FORM, AFFINE-BUT-INCONSISTENT,
-REJECTED (class + raise site) or UNKNOWN.
+"""The round-3 recogniser (benchmark/ARTIFACT_PREREG.md s13.3, with the 2026-12-04 amendment on floating-point
+coefficients): a step map -> RK-FORM, AFFINE-BUT-INCONSISTENT, REJECTED (class + raise site) or UNKNOWN.
+
+TWO PARTS. collect(step) runs the probe and returns a TRACE, a JSON-serialisable record of the probed calls;
+analyse(trace, contract) turns a trace into the verdict. recognise = analyse(collect(...)). The Julia probe
+(benchmark/stepmap/julia/StepProbe.jl) emits the same trace format, so both languages share analyse(), judge.py and
+the scorers.
 
 PAIRS. The map is probed at three (t, h) pairs, h = 2^-m (m = 3, 4, 5), t dyadic: (1/2, 1/8), (3/4, 1/16), (5/8, 1/32),
 passed as forms.ExactNum (a Fraction whose arithmetic with floats stays exact, so t + c*h is exact for any double c)
 or, where the map is declared to need floats, as floats (exact for these dyadic values). Each pair is one strict
-probe run (probe.py). An entry is inexact when an inexact float touched it (forms.py), for c through the time
-argument.
+probe run (probe.py); collection stops at the first pair that does not run through.
 
 REJECTED, from a raise (forms.py gives op, class and site). A branch on an Opaque (BRANCH_ON_OPAQUE) is named here,
 from what the map does after the branch, by two continuation passes at the pair that raised (every branch on an
@@ -30,17 +34,26 @@ checked at pair 3 (two pairs only determine a line). c is passed to rk_round2 on
 holds; else c is 'not observed' and the reason is kept.
 
 CONTRACT (declared per map, an input): 'state' (the map returns y_next: output y-coefficient 1) or 'increment' (it
-returns y_next - y: output y-coefficient 0). Every stage argument is a state (y-coefficient 1). A y-coefficient
-against the contract, or a stage using a k_j not yet produced: AFFINE-BUT-INCONSISTENT (a CANDIDATE, not a
-rejection); A, b, c and the y-coefficients are still reported. Where an inexact float touched a y-coefficient
-(1/3 + 2/3 as doubles sum to 1 - 2^-54) a note says whether every y-coefficient is within ulp(1)/2 of its target; the
-verdict does not change (s13.3: 'not exactly 1').
+returns y_next - y: output y-coefficient 0). Every stage argument is a state (y-coefficient 1).
 
-TABLE KIND. Every entry is a physverify.rk_round2 Entry of kind COMPUTED; radius 0 where no inexact float touched it
-(forms.py: a float whose repr is not exactly the double), else ulp/2 of the entry (rk_round2's default for one
-correctly rounded operation; the code may have done more, the report says so). rk_round2.verdicts (pinned,
-imported) gives the autonomous and non-autonomous verdicts for p = 1..4. They hold for the executed path at the probed
-inputs only.
+Y-RULE (amendment items (1)-(4)). Each y-coefficient (every stage and the output) carries the floating-point
+metadata of forms.py, the worst over the three pairs and over components: EXACT (n = 0) or FLOATING (n >= 1, bound
+gamma_n * S; n = None: FLOATING with no countable bound). EXACT: consistent iff exactly the target (the 13.3 rule
+unchanged). FLOATING with a bound: CONSISTENT-WITHIN-BOUND iff |y-coefficient - target| <= bound, else inconsistent.
+FLOATING without a bound: consistent only if exactly the target (no bound is claimed). A y-coefficient that is not
+consistent, or a stage using a k_j not yet produced: AFFINE-BUT-INCONSISTENT (a CANDIDATE, not a rejection); A, b, c
+and the y-coefficients are still reported. Otherwise RK-FORM; its table_kind is COMPUTED-WITHIN-BOUND if any
+y-coefficient is FLOATING (the map then never prints VERIFIED: attach_verdicts replaces a VERIFIED label of
+rk_round2 by COMPUTED-WITHIN-BOUND and says so), else COMPUTED. Stated limit (item (4)): a real consistency defect
+smaller than the bound (about n * 1e-16 relative) cannot be detected.
+
+TABLE KIND. Every entry is a physverify.rk_round2 Entry of kind COMPUTED; radius 0 where the entry is EXACT, else
+the entry's own rigorous bound gamma_n * S (the caller's error analysis that rk_round2's docstring asks for; it
+dominates rk_round2's default ulp/2, which assumes one rounding: S >= |entry| and gamma_1 > u). For c the bound is
+that of the stage time tau divided by h (worst over the pairs). An entry with no countable bound (n = None) gets
+rk_round2's default ulp/2 and the result says so. rk_round2 itself is not changed. rk_round2.verdicts (pinned,
+imported) gives the autonomous and non-autonomous verdicts for p = 1..4. They hold for the executed path at the
+probed inputs only.
 """
 
 from __future__ import annotations
@@ -48,10 +61,8 @@ from __future__ import annotations
 import math
 from fractions import Fraction
 
-import numpy as np
-
-from .forms import ADAPTIVE, BRANCH, BRANCH_ON_OPAQUE, IMPLICIT, OTHER
-from .probe import OPAQUE, probe_once
+from .forms import ADAPTIVE, BRANCH, BRANCH_ON_OPAQUE, IMPLICIT, OTHER, Meta, bound, meta_worst
+from .probe import OPAQUE, enc_run, probe_once
 
 PAIRS = ((Fraction(1, 2), Fraction(1, 8)), (Fraction(3, 4), Fraction(1, 16)), (Fraction(5, 8), Fraction(1, 32)))
 BUDGET = 40
@@ -61,16 +72,76 @@ ABI = "AFFINE-BUT-INCONSISTENT"
 REJECTED = "REJECTED"
 UNKNOWN = "UNKNOWN"
 H_DEPENDENT = "h-dependent coefficients"
+EXACT = "EXACT"
+FLOATING = "FLOATING"
+CWB = "COMPUTED-WITHIN-BOUND"
+CONSISTENT = "CONSISTENT"
+CONSISTENT_WB = "CONSISTENT-WITHIN-BOUND"
+INCONSISTENT = "INCONSISTENT"
 
 
-def _norm(arr):
-    """One component-free form ({'y' or ('k', j): Fraction}, inexact set) from an object array of LinearForms, or the
-    string 'not componentwise'."""
+# ---------------------------------------------------------------- collect (Python probe)
+
+def _time_float(t, as_float):
+    return float(t) if as_float else t
+
+
+def collect(step, shape=None, glue=(), as_float=False) -> dict:
+    """The trace of a map: strict runs at the pairs (stopping at the first that does not run through) and, if that
+    one raised a branch on an Opaque, the two continuation passes there."""
+    tr = {"language": "python", "pairs": []}
+    for t, h in PAIRS:
+        r = probe_once(step, _time_float(t, as_float), _time_float(h, as_float), shape, glue=glue)
+        d = enc_run(r)
+        d["t"], d["h"] = str(t), str(h)
+        tr["pairs"].append(d)
+        if d["status"] != "ok":
+            if d["status"] == "raise" and d["raise"]["class"] == BRANCH_ON_OPAQUE:
+                tr["continuation"] = []
+                for ans in (True, False):
+                    c = probe_once(step, _time_float(t, as_float), _time_float(h, as_float), shape, "continue", ans,
+                                   glue, BUDGET)
+                    cd = enc_run(c)
+                    cd["answer"] = ans
+                    tr["continuation"].append(cd)
+            break
+    return tr
+
+
+# ---------------------------------------------------------------- decode a trace
+
+def _dec_basis(b):
+    return "y" if b == ["y"] else tuple([b[0], *b[1:]])
+
+
+def _dec_meta(m):
+    return Meta(m[0], Fraction(m[1]), m[2])
+
+
+def _dec_value(v):
+    """'opaque' or (shape, [ {basis: (Fraction, Meta)} in C order ])."""
+    if isinstance(v, str):
+        return v
+    return (tuple(v["shape"]), [{_dec_basis(b): (Fraction(c), _dec_meta(m)) for b, c, m in e} for e in v["elems"]])
+
+
+def _indices(shape):
+    if not shape:
+        return [()]
+    out = [()]
+    for n in shape:
+        out = [i + (k,) for i in out for k in range(n)]
+    return out
+
+
+def _norm(val):
+    """One component-free form ({'y' or ('k', j): Fraction}, {key: Meta}) from a decoded value, or the string 'not
+    componentwise'."""
+    shape, elems = val
     got = None
-    for idx in np.ndindex(*arr.shape):
-        e = arr[idx]
-        d, ix = {}, set()
-        for b, v in e.coef.items():
+    for idx, e in zip(_indices(shape), elems):
+        d, m = {}, {}
+        for b, (v, meta) in e.items():
             if b == "y":
                 key = "y"
             elif b[0] == "y":
@@ -82,45 +153,41 @@ def _norm(arr):
                     return "not componentwise"
                 key = ("k", b[1])
             d[key] = v
-            if b in e.inexact:
-                ix.add(key)
+            m[key] = meta
         if got is None:
-            got = (d, ix)
+            got = (d, m)
         elif got[0] != d:
             return "not componentwise"
         else:
-            got[1].update(ix)
-    return got if got is not None else ({}, set())
+            for k, meta in m.items():
+                got[1][k] = meta_worst(got[1][k], meta)
+    return got if got is not None else ({}, {})
 
 
 def _support(f):
     return tuple(sorted(f[0], key=str))
 
 
-def _time_float(t, as_float):
-    return float(t) if as_float else t
+# ---------------------------------------------------------------- analyse
 
-
-def _name_branch(step, pair, shape, glue, as_float):
-    """The class of a branch on an Opaque, from two continuation passes (module docstring)."""
-    t, h = pair
+def _name_branch(cont):
+    """(iteration?, new time?, evidence) from the two continuation passes (module docstring)."""
     evidence = []
-    for ans in (True, False):
-        r = probe_once(step, _time_float(t, as_float), _time_float(h, as_float), shape, "continue", ans, glue,
-                       BUDGET)
-        run = r["run"]
-        if not run.opaque_branches:
+    for c in cont:
+        ans = c["answer"]
+        if not c["opaque_branches"]:
             evidence.append({"answer": ans, "post_calls": 0, "note": "no branch on an opaque value in this pass"})
             continue
-        first = run.opaque_branches[0]
-        times = [c[1] for c in run.calls]
+        first = c["opaque_branches"][0]
+        times = [x["time"] if x["time"] == OPAQUE else Fraction(x["time"]) for x in c["calls"]]
         pre = set(times[:first])
-        post = run.calls[first:]
+        post = c["calls"][first:]
         it = ad = False
-        for state, tau, _ in post:
+        for call, tau in zip(post, times[first:]):
             if tau == OPAQUE or tau not in pre:
                 ad = True
                 continue
+            state = _dec_value(call["state"])
             if isinstance(state, str):
                 it = True
                 continue
@@ -130,7 +197,7 @@ def _name_branch(step, pair, shape, glue, as_float):
             if any(k != "y" and times[k[1] - 1] == tau for k in forms[0]):
                 it = True
         evidence.append({"answer": ans, "post_calls": len(post), "iteration": it, "new_time": ad,
-                         "budget_hit": r["budget"]})
+                         "budget_hit": c["budget"]})
     it = any(e.get("iteration") for e in evidence)
     ad = any(e.get("new_time") for e in evidence)
     return it, ad, evidence
@@ -140,52 +207,58 @@ def _reject(cls, op, site, **kw):
     return {"verdict": REJECTED, "class": cls, "op": op, "site": site, **kw}
 
 
-def _entry(RR, v, inexact):
-    if not inexact:
-        return RR.Entry(v, RR.COMPUTED, Fraction(0))
-    return RR.Entry(v, RR.COMPUTED, Fraction(math.ulp(float(v))) / 2 if v else Fraction(math.ulp(0.0)) / 2)
+def _yrule(where, g, target, meta: Meta) -> dict:
+    gap = abs(g - target)
+    row = {"where": where, "value": str(g), "target": str(target), "gap": str(gap), "n": meta.n, "S": str(meta.S)}
+    if not meta.floating:
+        row.update(kind=EXACT, bound="0", status=CONSISTENT if gap == 0 else INCONSISTENT)
+        return row
+    bd = bound(meta)
+    if bd is None:
+        row.update(kind=FLOATING, bound=None, status=CONSISTENT_WB if gap == 0 else INCONSISTENT,
+                   note="no countable bound (a library solve on a floating matrix): consistent only if exact")
+        return row
+    row.update(kind=FLOATING, bound=str(bd), status=CONSISTENT_WB if gap <= bd else INCONSISTENT)
+    return row
 
 
-def _profile(ver) -> dict:
-    out = {"table_kind": ver["table_kind"], "orders": {}}
-    for p, v in ver["orders"].items():
-        out["orders"][p] = {"autonomous": v["autonomous"]["label"], "nonautonomous": v["nonautonomous"]["label"]}
-    if ver.get("stage_times"):
-        out["stage_times"] = [r["label"] for r in ver["stage_times"]]
-    if ver.get("nonautonomous_order"):
-        n = ver["nonautonomous_order"]
-        out["nonautonomous_exact_order"] = n["exact_order"]
-        out["nonautonomous_within_bound_order"] = n["within_bound_order"]
-    return out
+def _radius(meta: Meta | None, scale=Fraction(1)):
+    """The rk_round2 radius string of an entry: '0' exact, str(gamma_n S / scale) floating, 'uncounted' (n None)."""
+    if meta is None or not meta.floating:
+        return "0"
+    bd = bound(meta)
+    return "uncounted" if bd is None else str(bd / scale)
 
 
-def recognise(step, contract="state", shape=None, glue=(), as_float=False, verdicts=True) -> dict:
-    """The verdict for one map (module docstring). step(t, y, h, f) -> y_next or the increment."""
+def analyse(trace: dict, contract="state") -> dict:
+    """The verdict for one map from its trace (module docstring)."""
     if contract not in ("state", "increment"):
         raise ValueError("contract is 'state' or 'increment'")
     reads = []
-    for pi, (t, h) in enumerate(PAIRS):
-        r = probe_once(step, _time_float(t, as_float), _time_float(h, as_float), shape, glue=glue)
-        if r["raise"] is not None:
-            e = r["raise"]
-            d = e.as_dict()
-            if e.cls == BRANCH_ON_OPAQUE:
-                it, ad, ev = _name_branch(step, (t, h), shape, glue, as_float)
-                cls = IMPLICIT if (e.ydiff and it) else ADAPTIVE if (e.ydiff and ad) else BRANCH
-                return _reject(cls, e.op, e.site, origin=e.origin, pair=pi, continuation=ev, used_float=r["run"].used_float)
-            site = e.origin["site"] if e.origin else e.site
-            return _reject(e.cls, e.op, site, stop_site=e.site, origin=e.origin, detail=e.detail, pair=pi,
-                           used_float=r["run"].used_float)
-        if r["error"] is not None:
-            return {"verdict": UNKNOWN, "error": r["error"], "pair": pi}
-        run = r["run"]
-        stages = [_norm(c[0]) for c in run.calls]
-        out = _norm(r["out"])
+    for pi, p in enumerate(trace["pairs"]):
+        if p["status"] == "raise":
+            d = p["raise"]
+            if d["class"] == BRANCH_ON_OPAQUE:
+                it, ad, ev = _name_branch(trace["continuation"])
+                cls = IMPLICIT if (d["ydiff"] and it) else ADAPTIVE if (d["ydiff"] and ad) else BRANCH
+                return _reject(cls, d["op"], d["site"], origin=d["origin"], pair=pi, continuation=ev,
+                               used_float=p["used_float"])
+            site = d["origin"]["site"] if d["origin"] else d["site"]
+            return _reject(d["class"], d["op"], site, stop_site=d["site"], origin=d["origin"], detail=d["detail"],
+                           pair=pi, used_float=p["used_float"])
+        if p["status"] != "ok":
+            return {"verdict": UNKNOWN, "error": p.get("error", p["status"]), "pair": pi}
+        stages = [_norm(_dec_value(c["state"])) for c in p["calls"]]
+        out = _norm(_dec_value(p["out"]))
         if any(isinstance(x, str) for x in stages + [out]):
             return _reject(OTHER, "a component uses another component's y or k", None, detail="not componentwise",
                            pair=pi)
-        reads.append({"t": t, "h": h, "stages": stages, "times": [c[1] for c in run.calls], "time_exact": [c[2] for c in run.calls], "out": out,
-                      "used_float": run.used_float})
+        reads.append({"t": Fraction(p["t"]), "h": Fraction(p["h"]), "stages": stages,
+                      "times": [Fraction(c["time"]) for c in p["calls"]],
+                      "time_meta": [_dec_meta(c["time_meta"]) for c in p["calls"]], "out": out,
+                      "used_float": p["used_float"]})
+    if len(reads) != len(PAIRS):
+        raise ValueError("trace has fewer than three pairs and no stopping pair")
     shapes = [(len(r["stages"]), [_support(s) for s in r["stages"]], _support(r["out"])) for r in reads]
     if any(s != shapes[0] for s in shapes[1:]):
         return _reject(BRANCH, "path instability: the trace differs between (t, h) pairs", None,
@@ -201,10 +274,27 @@ def recognise(step, contract="state", shape=None, glue=(), as_float=False, verdi
                        per_pair=[{"stages": [{str(k): str(v) for k, v in row.items()} for row in x[0]],
                                   "out": {str(k): str(v) for k, v in x[1].items()}} for x in sc])
     rows, outd = sc[0]
-    inexact_rows = [set().union(*(r["stages"][i][1] for r in reads)) for i in range(s)]
-    inexact_out = set().union(*(r["out"][1] for r in reads))
+
+    def worst(get):
+        """The worst Meta over the pairs, with S divided by h for a k-coefficient (the read entry is coef / h)."""
+        m = None
+        for r in reads:
+            x = get(r)
+            if x is None:
+                continue
+            key, meta = x
+            if key != "y":
+                meta = Meta(meta.n, meta.S / r["h"], meta.fp)
+            m = meta if m is None else meta_worst(m, meta)
+        return m
+
+    def stage_meta(i, key):
+        return worst(lambda r: (key, r["stages"][i][1][key]) if key in r["stages"][i][1] else None)
+
+    def out_meta(key):
+        return worst(lambda r: (key, r["out"][1][key]) if key in r["out"][1] else None)
+
     used_float = any(r["used_float"] for r in reads)
-    c_inexact = [not all(r["time_exact"][i] for r in reads) for i in range(s)]
     # c: tau_i = alpha_i t + c_i h from pairs 1-2, checked at pair 3
     c, alpha, c_note = [], [], None
     (t1, h1), (t2, h2), (t3, h3) = [(r["t"], r["h"]) for r in reads]
@@ -219,53 +309,119 @@ def recognise(step, contract="state", shape=None, glue=(), as_float=False, verdi
         c.append(ci)
     if c_note is None and any(a != 1 for a in alpha):
         c_note = f"time argument does not follow t (alpha = {[str(a) for a in alpha]})"
+    c_radius = []
+    for i in range(s):
+        rad = Fraction(0)
+        for r in reads:
+            x = _radius(r["time_meta"][i], r["h"])
+            if x == "uncounted":
+                rad = "uncounted"
+                break
+            rad = max(rad, Fraction(x))
+        c_radius.append(str(rad))
     gamma = [row.get("y", Fraction(0)) for row in rows]
     gamma_out = outd.get("y", Fraction(0))
     A = [[row.get(("k", j + 1), Fraction(0)) for j in range(s)] for row in rows]
     b = [outd.get(("k", j + 1), Fraction(0)) for j in range(s)]
-    problems = []
-    for i, g in enumerate(gamma):
-        if g != 1:
-            problems.append(f"stage {i + 1}: y-coefficient {g}, not 1")
     want = 1 if contract == "state" else 0
-    if gamma_out != want:
-        problems.append(f"output: y-coefficient {gamma_out}, not {want} (contract '{contract}')")
+    zero = Meta(0, 0, False)
+    yrule = [_yrule(f"stage {i + 1}", g, Fraction(1), stage_meta(i, "y") or zero) for i, g in enumerate(gamma)]
+    yrule.append(_yrule("output", gamma_out, Fraction(want), out_meta("y") or zero))
+    problems = []
+    for i, row in enumerate(yrule[:-1]):
+        if row["status"] == INCONSISTENT:
+            problems.append(f"stage {i + 1}: y-coefficient {gamma[i]}, not 1" +
+                            (f" (FLOATING, gap {float(Fraction(row['gap'])):.3g} > bound "
+                             f"{float(Fraction(row['bound'])):.3g})" if row["kind"] == FLOATING and row["bound"]
+                             else ""))
+    if yrule[-1]["status"] == INCONSISTENT:
+        row = yrule[-1]
+        problems.append(f"output: y-coefficient {gamma_out}, not {want} (contract '{contract}')" +
+                        (f" (FLOATING, gap {float(Fraction(row['gap'])):.3g} > bound "
+                         f"{float(Fraction(row['bound'])):.3g})" if row["kind"] == FLOATING and row["bound"] else ""))
     for i in range(s):
         for j in range(i, s):
             if A[i][j] != 0:
                 problems.append(f"stage {i + 1} uses k_{j + 1}, not yet produced")
-    y_inexact = any("y" in x for x in inexact_rows) or "y" in inexact_out
-    half_ulp_1 = Fraction(math.ulp(1.0)) / 2
-    within = [abs(g - 1) <= half_ulp_1 for g in gamma] + [abs(gamma_out - want) <= half_ulp_1]
+    y_floating = any(r["kind"] == FLOATING for r in yrule)
+    radius = {"A": [[_radius(stage_meta(i, ("k", j + 1))) for j in range(s)] for i in range(s)],
+              "b": [_radius(out_meta(("k", j + 1))) for j in range(s)], "c": c_radius}
     res = {"verdict": ABI if problems else RK_FORM,
-           "y_coefficient_note": None if not problems or not y_inexact else (
-               "an inexact float touched a y-coefficient; every y-coefficient is within ulp(1)/2 of its target"
-               if all(within) else "an inexact float touched a y-coefficient; some y-coefficient is off by more "
-               "than ulp(1)/2") , "contract": contract, "stages": s,
+           "table_kind": None if problems else (CWB if y_floating else "COMPUTED"),
+           "contract": contract, "stages": s,
            "A": [[str(x) for x in row] for row in A], "b": [str(x) for x in b],
            "c": None if c_note else [str(x) for x in c], "c_read": [str(x) for x in c], "alpha": [str(a) for a in alpha],
            "c_note": c_note, "gamma": [str(g) for g in gamma], "gamma_out": str(gamma_out),
-           "inexact": {"A": [[("k", j + 1) in inexact_rows[i] for j in range(s)] for i in range(s)],
-                       "b": [("k", j + 1) in inexact_out for j in range(s)], "c": c_inexact},
+           "y_rule": yrule, "radius": radius,
+           "inexact": {k: ([[x != "0" for x in row] for row in v] if k == "A" else [x != "0" for x in v])
+                       for k, v in radius.items()},
            "used_float": used_float, "problems": problems,
            "scope": "the executed path at the three probed (t, h) pairs only"}
-    if verdicts:
+    return res
+
+
+def recognise(step, contract="state", shape=None, glue=(), as_float=False, verdicts=True) -> dict:
+    """The verdict for one map (module docstring). step(t, y, h, f) -> y_next or the increment."""
+    if contract not in ("state", "increment"):
+        raise ValueError("contract is 'state' or 'increment'")
+    res = analyse(collect(step, shape, glue, as_float), contract)
+    if verdicts and res["verdict"] in (RK_FORM, ABI):
         attach_verdicts(res)
     return res
 
 
+# ---------------------------------------------------------------- rk_round2
+
+def _entry(RR, v: Fraction, radius: str):
+    if radius == "0":
+        return RR.Entry(v, RR.COMPUTED, Fraction(0))
+    if radius == "uncounted":
+        return RR.Entry(v, RR.COMPUTED, Fraction(math.ulp(float(v))) / 2 if v else Fraction(math.ulp(0.0)) / 2)
+    return RR.Entry(v, RR.COMPUTED, Fraction(radius))
+
+
+def _profile(ver) -> dict:
+    out = {"table_kind": ver["table_kind"], "orders": {}}
+    for p, v in ver["orders"].items():
+        out["orders"][p] = {"autonomous": v["autonomous"]["label"], "nonautonomous": v["nonautonomous"]["label"]}
+    if ver.get("stage_times"):
+        out["stage_times"] = [r["label"] for r in ver["stage_times"]]
+    if ver.get("nonautonomous_order"):
+        n = ver["nonautonomous_order"]
+        out["nonautonomous_exact_order"] = n["exact_order"]
+        out["nonautonomous_within_bound_order"] = n["within_bound_order"]
+    return out
+
+
 def attach_verdicts(res: dict) -> dict:
     """res['rk_round2'] = the rk_round2 profile of a read (A strictly lower triangular, s >= 1); else nothing.
-    Separate so that a probe run in another interpreter (a repository's venv) can be judged here from its JSON."""
+    Separate so that a probe run in another interpreter (a repository's venv, Julia) can be judged here from its
+    JSON. A map whose table_kind is COMPUTED-WITHIN-BOUND (a FLOATING y-coefficient) never prints VERIFIED: such a
+    label becomes COMPUTED-WITHIN-BOUND and 'verified_suppressed' lists where."""
     from .. import rk_round2 as RR
     A, b, c, _, _ = read_table(res)
     s = len(b)
     if s == 0 or any(A[i][j] != 0 for i in range(s) for j in range(i, s)):
         return res
-    Ae = [[_entry(RR, A[i][j], res["inexact"]["A"][i][j]) for j in range(s)] for i in range(s)]
-    be = [_entry(RR, b[j], res["inexact"]["b"][j]) for j in range(s)]
-    ce = None if c is None else [_entry(RR, ci, res["inexact"]["c"][i]) for i, ci in enumerate(c)]
-    res["rk_round2"] = _profile(RR.verdicts(Ae, be, ce, orders=ORDERS))
+    rad = res["radius"]
+    Ae = [[_entry(RR, A[i][j], rad["A"][i][j]) for j in range(s)] for i in range(s)]
+    be = [_entry(RR, b[j], rad["b"][j]) for j in range(s)]
+    ce = None if c is None else [_entry(RR, ci, rad["c"][i]) for i, ci in enumerate(c)]
+    try:
+        prof = _profile(RR.verdicts(Ae, be, ce, orders=ORDERS))
+    except Exception as e:      # noqa: BLE001 (rk_round2 refuses, e.g. a radius too wide for a decimal box)
+        res["rk_round2"] = {"error": f"{type(e).__name__}: {e}"}
+        return res
+    if res.get("table_kind") == CWB:
+        sup = []
+        for p, o in prof["orders"].items():
+            for side in ("autonomous", "nonautonomous"):
+                if o[side] == "VERIFIED":
+                    o[side] = CWB
+                    sup.append(f"{p} {side}")
+        prof["verified_suppressed"] = sup
+        prof["table_kind_y_rule"] = CWB
+    res["rk_round2"] = prof
     return res
 
 

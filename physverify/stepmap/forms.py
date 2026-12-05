@@ -2,10 +2,24 @@
 
 A LinearForm is an exact map {basis: Fraction}, basis 'y' or ('k', j) for a scalar state, ('y', i) or ('k', j, i)
 for component i of an array state. Linear ops (+, - between forms of one probed call, form * scalar, scalar * form,
-form / nonzero scalar) give a LinearForm. Scalars: int, Fraction, float (the exact rational of the double); a float
-marks the run as having used floats, and marks the coefficients it scaled INEXACT unless the shortest decimal that
-names the double (repr) is exactly the double (0.5, 0.75, 2.0, 2^-m are exact; 1/6, 2/3, 0.1 are not). Adding the
+form / nonzero scalar) give a LinearForm. Scalars: int, Fraction, float (the exact rational of the double). Adding the
 exact number 0 is the identity (accumulators that start at 0.0).
+
+FLOATING-POINT METADATA (s13.3 amendment of 2026-12-04, items (1)-(2)). Values stay exact rationals; next to every
+coefficient (and every ExactNum) the probe carries Meta(n, S, fp):
+* fp: a double took part in producing it (a float operand somewhere on its dependency chain);
+* n: the number of roundings on its dependency chain, counted from the trace of executed operations: a double that
+  enters with no operation (a literal or a constant) counts one parse rounding unless it is dyadic with denominator
+  <= 2^20 (0.5, 0.375, 2.0: exact as written); an operation with fp operands counts one rounding when its exact
+  result is not a double (what the same operation in doubles would round). Exact rationals and integer arithmetic
+  never round. Propagation is Higham's (lemma 3.1): a sum or difference takes the larger n of its operands (plus its
+  own rounding), a product or quotient the sum of both (plus its own rounding);
+* S: the sum of the absolute values of the terms (the same expression evaluated on absolute values).
+A coefficient is EXACT iff n = 0 and FLOATING otherwise; its rigorous bound is gamma_n * S, gamma_n = n u / (1 - n u),
+u = 2^-53 (bound()). n = None marks a coefficient produced by an operation whose roundings the trace cannot count (a
+linear solve with a floating matrix); such a coefficient is FLOATING with no bound. Limit: arithmetic a map does on
+plain doubles before they meet a probe value (1.0/3.0 evaluated by the interpreter) is not in the trace; its result
+enters as one double, with one parse rounding.
 
 Every other op on a form is nonlinear. It does not raise at once: it yields an Opaque value that remembers the first
 nonlinear op (its name, class and site in repository code) and whether every form it came from had a zero
@@ -47,6 +61,86 @@ BRANCH_ON_OPAQUE = "branch on a nonlinear value"      # internal; the recogniser
 _HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))           # physverify/
 _SKIP = tuple(os.path.abspath(p) + os.sep for p in {
     _HERE, os.path.dirname(np.__file__), sysconfig.get_paths()["stdlib"], sysconfig.get_paths()["platstdlib"]})
+
+
+U = Fraction(1, 2 ** 53)
+SMALL_DYADIC = 2 ** 20
+
+
+class Meta(tuple):
+    """(n, S, fp) of one exact value (module docstring)."""
+    __slots__ = ()
+
+    def __new__(cls, n, S, fp):
+        return tuple.__new__(cls, (n, Fraction(S), bool(fp)))
+
+    n = property(lambda self: self[0])
+    S = property(lambda self: self[1])
+    fp = property(lambda self: self[2])
+
+    @property
+    def floating(self):
+        return self[0] != 0
+
+
+def gamma(n) -> Fraction | None:
+    """gamma_n = n u / (1 - n u), u = 2^-53; None for n = None."""
+    if n is None:
+        return None
+    return n * U / (1 - n * U)
+
+
+def bound(m: Meta) -> Fraction | None:
+    """The rigorous bound gamma_n * S of a value with metadata m (0 if exact, None if uncounted)."""
+    g = gamma(m.n)
+    return None if g is None else g * m.S
+
+
+def is_double(v: Fraction) -> bool:
+    try:
+        return Fraction(float(v)) == v
+    except OverflowError:
+        return False
+
+
+def exact_meta(v) -> Meta:
+    return Meta(0, abs(Fraction(v)), False)
+
+
+def float_meta(v: Fraction) -> Meta:
+    """A double entering with no operation: exact iff dyadic with denominator <= 2^20, else one parse rounding."""
+    return Meta(0 if v.denominator <= SMALL_DYADIC else 1, abs(v), True)
+
+
+def _r(fp, v):
+    return 1 if fp and not is_double(v) else 0
+
+
+def meta_add(a: Meta, b: Meta, v: Fraction) -> Meta:
+    """Metadata of v = x + y or x - y (a, b those of x, y)."""
+    fp = a.fp or b.fp
+    n = None if a.n is None or b.n is None else max(a.n, b.n) + _r(fp, v)
+    return Meta(n, a.S + b.S, fp)
+
+
+def meta_mul(a: Meta, b: Meta, v: Fraction) -> Meta:
+    """Metadata of v = x * y."""
+    fp = a.fp or b.fp
+    n = None if a.n is None or b.n is None else a.n + b.n + _r(fp, v)
+    return Meta(n, a.S * b.S, fp)
+
+
+def meta_div(a: Meta, b: Meta, bv: Fraction, v: Fraction) -> Meta:
+    """Metadata of v = x / y (bv the value of y, nonzero)."""
+    fp = a.fp or b.fp
+    n = None if a.n is None or b.n is None else a.n + b.n + _r(fp, v)
+    return Meta(n, a.S / abs(bv), fp)
+
+
+def meta_worst(a: Meta, b: Meta) -> Meta:
+    """The larger of two metadata of the same value (componentwise; None n wins)."""
+    n = None if a.n is None or b.n is None else max(a.n, b.n)
+    return Meta(n, max(a.S, b.S), a.fp or b.fp)
 
 
 class ProbeRaise(BaseException):
@@ -97,22 +191,22 @@ class Run:
         raise e
 
     def scalar(self, x):
-        """(Fraction, exact) for a number, None otherwise."""
+        """(Fraction, Meta) for a number, None otherwise."""
         if isinstance(x, (bool, np.bool_)):
-            return Fraction(int(x)), True
+            return Fraction(int(x)), exact_meta(int(x))
         if isinstance(x, (int, np.integer)):
-            return Fraction(int(x)), True
+            return Fraction(int(x)), exact_meta(int(x))
         if isinstance(x, ExactNum):
-            return Fraction(x), not x.inexact
+            return Fraction(x), x.meta
         if isinstance(x, Fraction):
-            return x, True
+            return x, exact_meta(x)
         if isinstance(x, (float, np.floating)):
             x = float(x)
             self.used_float = True
             if not math.isfinite(x):
                 self.stop("non-finite float", OTHER)
             v = Fraction(x)
-            return v, Fraction(repr(x)) == v
+            return v, float_meta(v)
         return None
 
     def branch_on_opaque(self, op, o):
@@ -125,40 +219,47 @@ class Run:
 class ExactNum(Fraction):
     """The probe's t and h, and every number computed from them: a Fraction whose arithmetic with a float operand
     stays exact (the float's exact rational), so t + c*h with a float c is the exact rational, not a rounded double.
-    inexact = a float operand whose repr is not exactly the double (as for forms) touched the value."""
-    __slots__ = ("inexact", "run")
+    meta = its floating-point metadata (module docstring); inexact = meta is FLOATING."""
+    __slots__ = ("meta", "run")
 
-    def __new__(cls, value, run, inexact=False):
+    def __new__(cls, value, run, meta=None):
         self = super().__new__(cls, value)
-        self.inexact, self.run = inexact, run
+        self.meta, self.run = (meta if meta is not None else exact_meta(Fraction(self))), run
         return self
 
-    def _op(fn, reflected=False):
+    @property
+    def inexact(self):
+        return self.meta.floating
+
+    def _op(fn, kind, reflected=False):
         def op(self, o):
-            if isinstance(o, ExactNum):
-                v, ex = Fraction(o), not o.inexact
-            elif isinstance(o, (bool, np.bool_, int, np.integer, Fraction, float, np.floating)):
-                v, ex = self.run.scalar(o)
+            if isinstance(o, (bool, np.bool_, int, np.integer, Fraction, float, np.floating)):
+                v, m = self.run.scalar(o)
             else:
                 return NotImplemented
-            r = fn(v, Fraction(self)) if reflected else fn(Fraction(self), v)
-            return ExactNum(r, self.run, self.inexact or not ex)
+            x, mx, y, my = (v, m, Fraction(self), self.meta) if reflected else (Fraction(self), self.meta, v, m)
+            if kind == "div" and y == 0:
+                raise ZeroDivisionError("division by zero")
+            r = fn(x, y)
+            meta = meta_add(mx, my, r) if kind == "add" else meta_mul(mx, my, r) if kind == "mul" else \
+                meta_div(mx, my, y, r)
+            return ExactNum(r, self.run, meta)
         return op
 
-    __add__, __radd__ = _op(operator.add), _op(operator.add, True)
-    __sub__, __rsub__ = _op(operator.sub), _op(operator.sub, True)
-    __mul__, __rmul__ = _op(operator.mul), _op(operator.mul, True)
-    __truediv__, __rtruediv__ = _op(operator.truediv), _op(operator.truediv, True)
+    __add__, __radd__ = _op(operator.add, "add"), _op(operator.add, "add", True)
+    __sub__, __rsub__ = _op(operator.sub, "add"), _op(operator.sub, "add", True)
+    __mul__, __rmul__ = _op(operator.mul, "mul"), _op(operator.mul, "mul", True)
+    __truediv__, __rtruediv__ = _op(operator.truediv, "div"), _op(operator.truediv, "div", True)
     del _op
 
     def __neg__(self):
-        return ExactNum(-Fraction(self), self.run, self.inexact)
+        return ExactNum(-Fraction(self), self.run, self.meta)
 
     def __pos__(self):
         return self
 
     def __abs__(self):
-        return ExactNum(abs(Fraction(self)), self.run, self.inexact)
+        return ExactNum(abs(Fraction(self)), self.run, self.meta)
 
     def __reduce__(self):
         return (Fraction, (self.numerator, self.denominator))
@@ -172,13 +273,20 @@ def _is_y(b):
 
 
 class LinearForm:
-    __slots__ = ("coef", "run", "inexact")
+    """coef {basis: Fraction}; meta {basis: Meta} (exact_meta where absent)."""
+    __slots__ = ("coef", "run", "meta")
     __array_priority__ = 1000
 
-    def __init__(self, coef: dict, run: Run, inexact=frozenset()):
+    def __init__(self, coef: dict, run: Run, meta=None):
         self.coef = {b: v for b, v in coef.items() if v != 0}
         self.run = run
-        self.inexact = frozenset(b for b in inexact if b in self.coef)
+        meta = meta or {}
+        self.meta = {b: meta.get(b) or exact_meta(v) for b, v in self.coef.items()}
+
+    @property
+    def inexact(self):
+        """The bases whose coefficient is FLOATING."""
+        return frozenset(b for b, m in self.meta.items() if m.floating)
 
     def y_coefficient(self) -> Fraction:
         return sum((v for b, v in self.coef.items() if _is_y(b)), Fraction(0))
@@ -191,10 +299,14 @@ class LinearForm:
     def _lin(self, o, sign):
         if isinstance(o, LinearForm):
             self._join(o)
-            c = dict(self.coef)
+            c, meta = dict(self.coef), dict(self.meta)
             for b, v in o.coef.items():
-                c[b] = c.get(b, Fraction(0)) + sign * v
-            return LinearForm(c, self.run, self.inexact | o.inexact)
+                if b in c:
+                    c[b] = c[b] + sign * v
+                    meta[b] = meta_add(meta[b], o.meta[b], c[b])
+                else:
+                    c[b], meta[b] = sign * v, o.meta[b]
+            return LinearForm(c, self.run, meta)
         if isinstance(o, Opaque):
             return Opaque.of(self.run, "add", None, [self, o])
         if isinstance(o, (np.ndarray, ProbeArray, list, tuple)):
@@ -219,14 +331,18 @@ class LinearForm:
         return r
 
     def __neg__(self):
-        return LinearForm({b: -v for b, v in self.coef.items()}, self.run, self.inexact)
+        return LinearForm({b: -v for b, v in self.coef.items()}, self.run, self.meta)
 
     def __pos__(self):
         return self
 
-    def _scale(self, s, exact):
-        return LinearForm({b: v * s for b, v in self.coef.items()}, self.run,
-                          self.inexact if exact else frozenset(self.coef))
+    def _scale(self, s, sm, div=False):
+        """self * s (or self / s): s a Fraction with Meta sm."""
+        c, meta = {}, {}
+        for b, v in self.coef.items():
+            c[b] = v / s if div else v * s
+            meta[b] = meta_div(self.meta[b], sm, s, c[b]) if div else meta_mul(self.meta[b], sm, c[b])
+        return LinearForm(c, self.run, meta)
 
     def __mul__(self, o):
         if isinstance(o, (LinearForm, Opaque)):
@@ -252,7 +368,7 @@ class LinearForm:
             return NotImplemented
         if s[0] == 0:
             self.run.stop("divide by zero", OTHER)
-        return self._scale(1 / s[0], s[1])
+        return self._scale(s[0], s[1], div=True)
 
     def __rtruediv__(self, o):
         return Opaque.of(self.run, "divide by a form", NONLINEAR, [self])
@@ -560,7 +676,7 @@ def _linear_solve(run, M, rhs):
     M = np.asarray(M)
     n = M.shape[0]
     A = [[run.scalar(M[i, j].item() if hasattr(M[i, j], "item") else M[i, j]) for j in range(n)] for i in range(n)]
-    exact = all(e[1] for row in A for e in row)
+    exact = not any(e[1].fp or e[1].floating for row in A for e in row)     # an exact rational / integer matrix
     A = [[e[0] for e in row] for row in A]
     r = np.asarray(_objects(rhs), dtype=object)
     vec = r.ndim == 1
@@ -579,7 +695,9 @@ def _linear_solve(run, M, rhs):
                     aug[i] = [aug[i][j] - f * aug[c][j] for j in range(n)] + [aug[i][n] - aug[c][n] * f]
         for i in range(n):
             v = aug[i][n] * (1 / aug[i][i])
-            x[i, col] = v if exact or not isinstance(v, LinearForm) else v._scale(Fraction(1), False)
+            # a floating matrix: the solve's roundings are not in the trace (n = None, no bound)
+            x[i, col] = v if exact or not isinstance(v, LinearForm) else LinearForm(
+                v.coef, run, {b: Meta(None, m.S, True) for b, m in v.meta.items()})
     return ProbeArray(x.reshape(n) if vec else x)
 
 
