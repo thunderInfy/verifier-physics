@@ -353,6 +353,572 @@ def gate_score(run, out_json):
     return summary
 
 
+# ================================================================ THE HARVEST RUN (s13.6-13.8 under AMENDMENT C)
+#
+# `run RUN_DIR` probes every map of the harvest set (the 242 DIRECT maps and the 150 sampled DELEGATE ids) in sorted
+# id order. Stated before the run:
+# * Which maps run: the id has an adapter in adapters/harvest/manifest.json (written by harvest_adapters.py, committed
+#   before the run with each adapter file's sha256; the run refuses if a hash differs) and its repository's
+#   environment is OK in out/harvest_env/status.json. Otherwise the map is UNKNOWN without running: cause
+#   'environment' (checked first: a repository whose environment failed gives all its maps this cause) or
+#   'no adapter' (with the manifest's one-line why).
+# * An adapter may give several configurations of one map (a table, an order, an algorithm type the source pairs with
+#   the map); each is probed. Per configuration: layer 1 (the pinned probe, one probe run whose trace is analysed under
+#   STATE for the verdict and under 'increment' only for the INCREMENT-ONLY flag, rule C) and, for Python, layer 2
+#   (the pinned run_layer2.py). There is no pinned Julia layer-2 code, so a Julia map's layer 2 is 'not run'.
+# * Every probe and layer-2 call runs under benchmark/stepmap/sb.sh (bwrap, no network, sources read-only).
+#   Timeouts: 600 s for the layer-1 probe run (300 s per contract; the one run serves both contract analyses) and
+#   300 s for layer 2. A timeout, a non-zero exit or a missing output is UNKNOWN 'timeout' / 'crash'.
+# * A map's verdict: ACCEPTED iff every configuration is ACCEPTED (table_kind COMPUTED iff every configuration is
+#   COMPUTED, else COMPUTED-WITHIN-BOUND). Otherwise the verdict of the first configuration, in manifest order, among
+#   those with the worst verdict in the order UNKNOWN, REJECTED, AFFINE-BUT-INCONSISTENT. A map is INCREMENT-ONLY iff
+#   it is not ACCEPTED and every configuration that is not ACCEPTED is AFFINE-BUT-INCONSISTENT with the flag.
+# * A REJECTED configuration counts as a structural verdict only with a raise site in repository code (a path under
+#   the repository's source tree, or its installed copy in the repository's venv or the Julia depot): else it is
+#   UNKNOWN 'other: rejection without a raise site in repository code' (13.7).
+# * Resumable: RUN/state.json holds one finished result per id and a restart skips those; every start and restart is
+#   logged in RUN/run.log with the sha256 of this file and of the manifest. A restart with any code or adapter change
+#   is refused (the hashes must equal the first start's).
+
+H3 = "/tmp/w0708/h3"
+MANIFEST = os.path.join(HERE, "adapters", "harvest", "manifest.json")
+ENV_STATUS = os.path.join(HERE, "out", "harvest_env", "status.json")
+T_PROBE, T_LAYER2 = 600, 300
+VERDICT_RANK = {UNKNOWN: 0, REJECTED: 1, ABI: 2}
+
+
+def pinned_files():
+    """[(path, sha256)] the run must find unchanged: the PIN_CANDIDATE.md and PIN_POPULATION.md lists, those two
+    files (sha256 from the PREREG PIN lines) and the sampler files of the PIN 13.2 line."""
+    import re
+    out = [("benchmark/stepmap/PIN_CANDIDATE.md", "9a4778e5b0e3aee2cbaa4821ad83d51d36585b4a2bc75da1778801ca6196b509"),
+           ("benchmark/stepmap/PIN_POPULATION.md", "64196e02effa8a8a89416f900b2fc4c47e828605e92d4275ac5a5f3518310437"),
+           ("benchmark/stepmap/sample_delegate.py", "ca5767fe7f605283def8ba3d10e170246bc7346d821840e2b3496e3c1e1e308e"),
+           ("benchmark/stepmap/delegate_sample.json",
+            "ac1372983f5e5a6eb6a1920f348bb8f4b4e0346b729aada08bcefe7267dd6a75")]
+    for line in open(os.path.join(HERE, "PIN_CANDIDATE.md")):
+        m = re.match(r"\| (\S+) \| ([0-9a-f]{64}) \|", line)
+        if m:
+            out.append((m.group(1), m.group(2)))
+    for line in open(os.path.join(HERE, "PIN_POPULATION.md")):
+        m = re.match(r"- `(\S+)` sha256 `([0-9a-f]{64})`", line)
+        if m:
+            out.append((m.group(1), m.group(2)))
+    return out
+
+
+def check_pins(out_json=None):
+    rows = [{"path": p, "want": w, "got": sha256(os.path.join(ROOT, p))} for p, w in pinned_files()]
+    bad = [r for r in rows if r["want"] != r["got"]]
+    doc = {"at": now(), "files": len(rows), "mismatches": bad, "ok": not bad}
+    if out_json:
+        with open(out_json, "w") as fh:
+            json.dump(doc, fh, indent=1)
+            fh.write("\n")
+    return doc
+
+
+def harvest_ids():
+    pop = json.load(open(os.path.join(HERE, "population.json")))
+    ds = json.load(open(os.path.join(HERE, "delegate_sample.json")))
+    direct = sorted(c["id"] for c in pop["candidates"] if c["in_scope"] and c["adapter_kind"] != "delegate")
+    return direct, sorted(ds["ids"])
+
+
+def repo_dir(repo):
+    return repo.replace("/", "__")
+
+
+def repo_site(site, repo):
+    """The repository-relative 'path:line' of a raise site, or None if it is not in repository code."""
+    if not site:
+        return None
+    s = str(site)
+    d = repo_dir(repo)
+    for pre in (f"{H3}/src/{d}/",):
+        if s.startswith(pre):
+            return s[len(pre):]
+    i = s.find("/site-packages/")
+    if i >= 0 and s.startswith(f"{H3}/py/{d}/"):
+        return s[i + len("/site-packages/"):] + "  (installed copy)"
+    name = repo.split("/")[1].removesuffix(".jl")
+    i = s.find(f"/packages/{name}/")
+    if i >= 0:
+        rest = s[i + len(f"/packages/{name}/"):]
+        return rest.split("/", 1)[1] + "  (depot copy)" if "/" in rest else None
+    return None
+
+
+def _timed_sb(wdir, timeout, cmd, log):
+    """Run cmd under sb.sh with a timeout. -> (status, tail): status 'ok', 'timeout' or 'crash'."""
+    os.makedirs(wdir, exist_ok=True)
+    errf = os.path.join(wdir, "stderr.txt")
+    log.write(f"  $ {' '.join(os.path.basename(str(c)) for c in cmd[:4])} (timeout {timeout}s) {now()}\n")
+    log.flush()
+    with open(errf, "a") as ef:
+        try:
+            p = subprocess.run(["bash", SB, wdir, *map(str, cmd)], stdout=ef, stderr=subprocess.STDOUT,
+                               timeout=timeout)
+            rc = p.returncode
+        except subprocess.TimeoutExpired:
+            rc = None
+    tail = open(errf, errors="replace").read()[-600:]
+    log.write(f"  exit {rc} {now()}\n")
+    log.flush()
+    if rc is None:
+        return "timeout", tail
+    return ("ok" if rc == 0 else "crash"), tail
+
+
+def trace_py_map(adapter, src, config, out):
+    """One configuration's trace (harvest run; called under sb.sh in the repository's venv)."""
+    from physverify.stepmap.recognise import collect
+    mod = _load(adapter, "adapter")
+    glue = tuple(mod.GLUE) + (ME,)
+    step = mod.maps(src)[config]
+    _write_jsonl(out, [{"config": config, "declared": mod.CONTRACT, "trace": collect(step, mod.SHAPE, glue)}])
+
+
+def _env_python(repo):
+    return f"{H3}/py/{repo_dir(repo)}/bin/python"
+
+
+def _probe_config(run, mid, k, m, cfg, log):
+    """One configuration -> result dict (verdict per rule C, flag, read, site, layer 2)."""
+    from physverify.stepmap.recognise import attach_verdicts
+    w = os.path.join(run, "w", hashlib.sha256(mid.encode()).hexdigest()[:16], str(k))
+    src = f"{H3}/src/{repo_dir(m['repo'])}"
+    adapter = os.path.join(ROOT, cfg["adapter"])
+    res = {"config": cfg["config"], "adapter": cfg["adapter"]}
+    tr_out = os.path.join(w, "trace.jsonl")
+    if m["language"] == "python":
+        cmd = (_env_python(m["repo"]), "-I", ME, "trace-py-map", adapter, src, cfg["config"], tr_out)
+    else:
+        cmd = (JL, "--startup-file=no", f"--project={H3}/jl/{repo_dir(m['repo'])}",
+               os.path.join(HERE, "julia", "run_probe.jl"), tr_out, adapter)
+    st, tail = _timed_sb(w, T_PROBE, cmd, log)
+    if st == "ok" and not os.path.exists(tr_out):
+        st = "crash"
+    if st != "ok":
+        res.update({"verdict": UNKNOWN, "cause": st, "detail": tail[-300:]})
+        return res
+    tr = _read_jsonl(tr_out)[0]["trace"]
+    d = decide(tr)
+    s = d["state"]
+    res.update({"verdict": d["decision"], "flag": d["flag"], "increment_verdict": d["increment"]["verdict"]})
+    if s["verdict"] == UNKNOWN:
+        res.update({"cause": "crash", "detail": str(s.get("error"))[:300]})
+    elif s["verdict"] == REJECTED:
+        site = s.get("site")
+        res.update({"class": s.get("class"), "op": s.get("op"), "site_raw": site,
+                    "site": repo_site(site, m["repo"])})
+        if res["site"] is None:
+            res.update({"verdict": UNKNOWN, "cause": "other",
+                        "detail": f"rejection ({s.get('class')}) without a raise site in repository code: {site}"})
+    else:
+        if s["verdict"] in (RK_FORM, ABI):
+            attach_verdicts(s)
+        for f in ("A", "b", "c", "c_note", "table_kind", "gamma", "gamma_out", "problems", "y_rule", "rk_round2",
+                  "used_float", "scope"):
+            if f in s:
+                res[f] = s[f]
+        if d["flag"]:
+            res["increment_read"] = {f: d["increment"].get(f) for f in ("A", "b", "c", "table_kind")}
+    # layer 2 (13.4), Python only (no pinned Julia layer-2 code)
+    if m["language"] == "python":
+        l2_out = os.path.join(w, "layer2.json")
+        st2, tail2 = _timed_sb(w, T_LAYER2, (_env_python(m["repo"]), "-I", os.path.join(HERE, "run_layer2.py"),
+                                             adapter, src, l2_out, cfg["config"]), log)
+        if st2 == "ok" and os.path.exists(l2_out):
+            res["layer2"] = json.load(open(l2_out))[cfg["config"]]["suite"]
+        else:
+            res["layer2"] = {"status": st2 if st2 != "ok" else "crash", "detail": tail2[-300:]}
+    else:
+        res["layer2"] = {"status": "not run", "detail": "no pinned Julia layer-2 code (13.4 code is Python)"}
+    return res
+
+
+def _aggregate(cfgs):
+    if all(c["verdict"] == ACCEPTED for c in cfgs):
+        tk = "COMPUTED" if all(c.get("table_kind") == "COMPUTED" for c in cfgs) else "COMPUTED-WITHIN-BOUND"
+        return {"verdict": ACCEPTED, "table_kind": tk, "flag": None}
+    bad = [c for c in cfgs if c["verdict"] != ACCEPTED]
+    worst = min(VERDICT_RANK.get(c["verdict"], 0) for c in bad)
+    first = next(c for c in bad if VERDICT_RANK.get(c["verdict"], 0) == worst)
+    out = {"verdict": first["verdict"], "from_config": first["config"]}
+    for f in ("class", "site", "cause", "detail"):
+        if f in first:
+            out[f] = first[f]
+    out["flag"] = INCREMENT_ONLY if all(c["verdict"] == ABI and c.get("flag") == INCREMENT_ONLY for c in bad) \
+        else None
+    return out
+
+
+def harvest_run(run):
+    os.makedirs(run, exist_ok=True)
+    statef = os.path.join(run, "state.json")
+    state = json.load(open(statef)) if os.path.exists(statef) else {"starts": [], "maps": {}}
+    me, man = sha256(ME), sha256(MANIFEST)
+    log = open(os.path.join(run, "run.log"), "a")
+    if state["starts"] and (state["starts"][0]["harvest_py"], state["starts"][0]["manifest"]) != (me, man):
+        log.write(f"REFUSED restart {now()}: harvest.py or manifest changed since the first start\n")
+        raise SystemExit("code or manifest changed since the first start: not the same scored run")
+    pins = check_pins(os.path.join(run, f"pins_start{len(state['starts'])}.json"))
+    if not pins["ok"]:
+        log.write(f"STOP {now()}: pinned file mismatch {pins['mismatches']}\n")
+        raise SystemExit("pinned file mismatch")
+    manifest = json.load(open(MANIFEST))
+    for mid, m in manifest["maps"].items():
+        for cfg in m.get("configs", []):
+            if sha256(os.path.join(ROOT, cfg["adapter"])) != cfg["sha256"]:
+                raise SystemExit(f"adapter hash differs from the manifest: {cfg['adapter']}")
+    env = json.load(open(ENV_STATUS))["repositories"]
+    kind = "start" if not state["starts"] else f"restart {len(state['starts'])}"
+    state["starts"].append({"at": now(), "harvest_py": me, "manifest": man, "done_before": len(state["maps"])})
+    log.write(f"{kind} {now()} harvest.py {me} manifest {man} pins ok ({pins['files']} files); "
+              f"{len(state['maps'])} maps already done\n")
+    log.flush()
+    direct, deleg = harvest_ids()
+    strat = {i: "DIRECT" for i in direct} | {i: "DELEGATE" for i in deleg}
+    for mid in sorted(strat):
+        if mid in state["maps"]:
+            continue
+        m = manifest["maps"][mid]
+        r = {"id": mid, "stratum": strat[mid], "repo": m["repo"], "language": m["language"],
+             "adapter_kind": m["adapter_kind"]}
+        e = env.get(m["repo"], {"status": "FAILED", "reason": "no environment recorded"})
+        if e["status"] != "OK":
+            r.update({"verdict": UNKNOWN, "cause": "environment", "detail": e.get("reason")})
+        elif not m["adapter"]:
+            r.update({"verdict": UNKNOWN, "cause": "no adapter", "detail": f"{m['rule']}: {m['why']}"})
+        else:
+            log.write(f"map {mid} {now()}\n")
+            cfgs = [_probe_config(run, mid, k, m, cfg, log) for k, cfg in enumerate(m["configs"])]
+            r["configs"] = cfgs
+            r["choices"] = m.get("choices", [])
+            r.update(_aggregate(cfgs))
+            log.write(f"  -> {r['verdict']}{' ' + r['flag'] if r.get('flag') else ''} {now()}\n")
+        state["maps"][mid] = r
+        with open(statef + ".tmp", "w") as fh:
+            json.dump(state, fh, indent=1, default=str)
+        os.replace(statef + ".tmp", statef)
+    log.write(f"run done {now()} ({len(state['maps'])} maps)\n")
+    log.close()
+
+
+# ================================================================ THE REPORT (s13.6-13.8; `report RUN_DIR`)
+#
+# Written before the run. CLAIMS are the translated claims (13.1) of the configurations an adapter probes, each with
+# its source; a claim never changes a verdict, it can only create a CANDIDATE. CONSTANTS are the source lines of
+# every constant a configuration's table is built from, cited for the founders' pre-probe-constant check (PIN 13.9
+# line) of any CANDIDATE.
+CLAIMS = {
+    "pyGIMLi RungeKutta.step order=1": (1, "solver.py:2763-2815, the order attribute (step() branches on it)"),
+    "pyGIMLi RungeKutta.step order=3": (3, "solver.py:2763-2815, the order attribute"),
+    "pyGIMLi RungeKutta.step order=4": (4, "solver.py:2763-2815, the order attribute"),
+    "pyGIMLi RungeKutta.step order=5": (5, "solver.py:2763-2815, the order attribute"),
+    "moose SSPRK.solveStep ssprk11": (1, "compute_gold_values.py:61, name SSPRK11 (SSPRK(s, p): p = 1)"),
+    "moose SSPRK.solveStep ssprk22": (2, "compute_gold_values.py:62, name SSPRK22 (p = 2)"),
+    "moose SSPRK.solveStep ssprk33": (3, "compute_gold_values.py:63, name SSPRK33 (p = 3)"),
+    "ClimaTimeSteppers step_u! LSRKEulerMethod": (1, "lsrk.jl:11 docstring 'forward Euler (1 stage, order 1)'"),
+    "ClimaTimeSteppers step_u! LSRK54CarpenterKennedy": (4, "lsrk.jl:12 docstring '5 stages, order 4'"),
+    "ClimaTimeSteppers step_u! LSRK144NiegemannDiehlBusch": (4, "lsrk.jl:13 docstring '14 stages, order 4'"),
+}
+CONSTANTS = {
+    "pyGIMLi RungeKutta.step": "gimli-org/pyGIMLi pygimli/solver/solver.py:2709-2726 (class attributes rk4a, rk4b, "
+                               "rk4c) and 2763-2815 (step(): the per-order literals)",
+    "moose SSPRK.solveStep": "idaholab/moose test/tests/time_integrators/explicit_ssp_runge_kutta/"
+                             "compute_gold_values.py:61-68 (the SSPRK tables) and 35-45 (solveStep)",
+    "ClimaTimeSteppers step_u! LSRKEulerMethod": "CliMA/ClimaTimeSteppers.jl src/solvers/lsrk.jl:217 (tableau) and "
+                                                 "56-67 (step_u!)",
+    "ClimaTimeSteppers step_u! LSRK54CarpenterKennedy": "CliMA/ClimaTimeSteppers.jl src/solvers/lsrk.jl:117-143 "
+                                                        "(tableau) and 56-67 (step_u!)",
+    "ClimaTimeSteppers step_u! LSRK144NiegemannDiehlBusch": "CliMA/ClimaTimeSteppers.jl src/solvers/lsrk.jl:153-207 "
+                                                            "(tableau) and 56-67 (step_u!)",
+}
+NONAUTONOMOUS_PROBLEMS = ("forced", "riccati")
+SAMPLE_SEED = "20261205:rej3"
+POP_N = {"DIRECT": 242, "DELEGATE": 1123}
+SAMPLE_N = {"DIRECT": 242, "DELEGATE": 150}
+CERT = ("VERIFIED", "COMPUTED-WITHIN-BOUND")
+
+
+def wilson(k, n, z=1.959963984540054):
+    import math
+    if n == 0:
+        return None
+    ph = k / n
+    den = 1 + z * z / n
+    mid = (ph + z * z / (2 * n)) / den
+    half = z * math.sqrt(ph * (1 - ph) / n + z * z / (4 * n * n)) / den
+    return [max(0.0, mid - half), min(1.0, mid + half)]
+
+
+def certified_order(cfg, side):
+    """The largest p such that every order 1..p is VERIFIED or COMPUTED-WITHIN-BOUND on that side (0 if none)."""
+    prof = (cfg.get("rk_round2") or {}).get("orders") or {}
+    p = 0
+    for q in sorted(prof, key=int):
+        if prof[q][side] in CERT and int(q) == p + 1:
+            p = int(q)
+        else:
+            break
+    return p
+
+
+def layer2_status(cfg):
+    """(map-level 13.4 status, per-problem rows) for one configuration."""
+    l2 = cfg.get("layer2") or {}
+    if "status" in l2:
+        return l2["status"], {}
+    if cfg["verdict"] != ACCEPTED:
+        return "no layer-1 order to test", {k: {"order": v.get("order"), "spread": v.get("spread")}
+                                           for k, v in l2.items()}
+    rows, st = {}, []
+    for prob, v in l2.items():
+        side = "nonautonomous" if prob in NONAUTONOMOUS_PROBLEMS else "autonomous"
+        p = certified_order(cfg, side)
+        vb = v.get("verdict_by_p", {})
+        verdict = vb.get(str(p), vb.get(p)) if p else "no certified order"
+        other = [q for q, w in vb.items() if w == "CONSISTENT" and int(q) != p]
+        rows[prob] = {"p": p, "order": v.get("order"), "spread": v.get("spread"), "verdict": verdict,
+                      "consistent_with_other_p": other}
+        st.append(verdict)
+    if all(s == "CONSISTENT" for s in st):
+        return "CONSISTENT", rows
+    if any(s == "inconclusive in doubles" for s in st):
+        return "inconclusive in doubles" if all(s in ("CONSISTENT", "inconclusive in doubles") for s in st) \
+            else "INCONCLUSIVE", rows
+    return "INCONCLUSIVE", rows
+
+
+def candidates_of(r):
+    """13.6 CANDIDATEs of one map: [(config, reason)]. INCREMENT-ONLY is never a candidate (rule C)."""
+    out = []
+    for c in r.get("configs", []):
+        if c["verdict"] == ABI and c.get("flag") != INCREMENT_ONLY:
+            out.append((c["config"], "AFFINE-BUT-INCONSISTENT under STATE: " + "; ".join(c.get("problems", []))))
+        if c["verdict"] == ACCEPTED:
+            _, rows = layer2_status(c)
+            for prob, row in rows.items():
+                if row["consistent_with_other_p"] and row["verdict"] != "CONSISTENT":
+                    out.append((c["config"], f"layer 1 vs layer 2 on {prob}: layer-1 order {row['p']}, layer 2 "
+                                             f"fits {row['order']:.3g} (CONSISTENT with p = "
+                                             f"{', '.join(map(str, row['consistent_with_other_p']))})"))
+            claim = CLAIMS.get(c["config"])
+            if claim:
+                got = certified_order(c, "autonomous")
+                if got < claim[0]:
+                    out.append((c["config"], f"below the translated claim: certified order {got} < claimed "
+                                             f"{claim[0]} ({claim[1]})"))
+    return out
+
+
+def _rank(key):
+    return hashlib.sha256(f"{SAMPLE_SEED}|{key}".encode()).hexdigest()
+
+
+def rejection_sample(maps):
+    """13.7: n = min(30, #rejections), stratified by class (largest remainder, at least 1 per class, ties by class
+    name), within a class the first by sha256(seed|id) ascending. Plus min(5, #) ACCEPTED maps whose adapter made a
+    non-forced choice, the first by the same rank, listed in sorted id order DIRECT first then DELEGATE."""
+    from fractions import Fraction
+    rej = [r for r in maps if r["verdict"] == REJECTED]
+    n = min(30, len(rej))
+    by = {}
+    for r in rej:
+        by.setdefault(r["class"], []).append(r)
+    alloc = {k: 1 for k in by} if n else {}
+    rest = n - len(alloc)
+    if rest > 0:
+        quota = {k: Fraction(rest * len(v), len(rej)) for k, v in by.items()}
+        base = {k: int(q) for k, q in quota.items()}
+        left = rest - sum(base.values())
+        order = sorted(by, key=lambda k: (-(quota[k] - base[k]), k))
+        for k in by:
+            alloc[k] += base[k]
+        for k in order[:left]:
+            alloc[k] += 1
+    picked = []
+    for k in sorted(by):
+        picked += sorted(by[k], key=lambda r: _rank(r["id"]))[:min(alloc[k], len(by[k]))]
+    acc = [r for r in maps if r["verdict"] == ACCEPTED and any(c != "none" for c in r.get("choices", []))]
+    acc_pick = sorted(acc, key=lambda r: _rank(r["id"]))[:min(5, len(acc))]
+    acc_pick.sort(key=lambda r: (r["stratum"] != "DIRECT", r["id"]))
+    return {"seed": SAMPLE_SEED, "rejections": len(rej), "n": n, "allocation": alloc,
+            "rejection_items": [{"id": r["id"], "stratum": r["stratum"], "class": r["class"], "site": r["site"],
+                                 "config": r.get("from_config")} for r in picked],
+            "accepted_adapter_choice_items": [{"id": r["id"], "stratum": r["stratum"], "choices": r["choices"],
+                                               "mark": "accepted, adapter choice"} for r in acc_pick]}
+
+
+def _src_line(repo, site):
+    """The text of a cited 'path:line' in the repository source tree."""
+    if not site:
+        return None
+    path, _, line = site.split("  (")[0].rpartition(":")
+    f = os.path.join(H3, "src", repo_dir(repo), path)
+    try:
+        return open(f, errors="replace").read().splitlines()[int(line) - 1].strip()
+    except Exception:      # noqa: BLE001
+        return None
+
+
+def cross_check(maps):
+    """13.7: every pair (round-2 text route (a) typed artifact, layer-1 ACCEPTED configuration) in the same
+    repository; agree = the same A, b (and c where both have it) exactly."""
+    from fractions import Fraction
+    vrows = {json.loads(x)["artifact_id"] + "|" + json.loads(x)["repository"]: json.loads(x)
+             for x in open(os.path.join(ROOT, "benchmark", "artifact_harvest", "round2_text", "verdicts.jsonl"))}
+    loader = [json.loads(x) for x in open(os.path.join(ROOT, "benchmark", "artifact_harvest", "round2_text",
+                                                       "loader_v2.jsonl"))]
+    typed = [r for r in loader if r.get("row") == "typed"]
+    pairs = []
+    for t in typed:
+        it = t["items"][0]
+        tA = [[Fraction(e["value"]) for e in row] for row in it["A"]]
+        tb = [Fraction(e["value"]) for e in it["b"]]
+        tc = [Fraction(e["value"]) for e in it["c"]] if it.get("c") else None
+        for r in maps:
+            if r["repo"] != t["repository"]:
+                continue
+            for c in r.get("configs", []):
+                if c["verdict"] != ACCEPTED:
+                    continue
+                A = [[Fraction(x) for x in row] for row in c["A"]]
+                b = [Fraction(x) for x in c["b"]]
+                cc = [Fraction(x) for x in c["c"]] if c.get("c") else None
+                same = A == tA and b == tb and (tc is None or cc is None or tc == cc)
+                pairs.append({"artifact": t["artifact_id"], "artifact_site": f"{t['file']}:{t['lines']}",
+                              "map": r["id"], "config": c["config"], "agree_exactly": same,
+                              "same_code": t["file"] in r["id"]})
+    return {"typed_artifacts": len(typed), "round2_verdict_rows": len(vrows), "pairs": pairs}
+
+
+def harvest_report(run, out_dir):
+    state = json.load(open(os.path.join(run, "state.json")))
+    maps = [state["maps"][k] for k in sorted(state["maps"])]
+    rep = {"what": "round 3 harvest report (benchmark/ARTIFACT_PREREG.md s13.6-13.8, AMENDMENT C)",
+           "harvest_py_sha256": sha256(ME), "manifest_sha256": sha256(MANIFEST), "starts": state["starts"],
+           "strata": {}, "maps": maps}
+    for s in ("DIRECT", "DELEGATE"):
+        ms = [r for r in maps if r["stratum"] == s]
+        n = len(ms)
+        acc = [r for r in ms if r["verdict"] == ACCEPTED]
+        inc = [r for r in ms if r.get("flag") == INCREMENT_ONLY]
+        abi = [r for r in ms if r["verdict"] == ABI and r.get("flag") != INCREMENT_ONLY]
+        rej = [r for r in ms if r["verdict"] == REJECTED]
+        unk = [r for r in ms if r["verdict"] == UNKNOWN]
+        by_cls, by_cause = {}, {}
+        for r in rej:
+            by_cls.setdefault(r["class"], []).append({"id": r["id"], "site": r["site"]})
+        for r in unk:
+            by_cause.setdefault(r["cause"], []).append({"id": r["id"], "detail": r.get("detail")})
+        cands = [{"id": r["id"], "config": cf, "reason": why,
+                  "constants": CONSTANTS.get(cf.rsplit(" ", 1)[0], CONSTANTS.get(cf, "see the adapter"))}
+                 for r in ms for cf, why in candidates_of(r)]
+        lo, hi = len(acc), len(acc) + len(rej)
+        st = {"maps": n, "population": POP_N[s],
+              "accepted": len(acc),
+              "accepted_computed_exact": sum(r["table_kind"] == "COMPUTED" for r in acc),
+              "accepted_computed_within_bound": sum(r["table_kind"] == "COMPUTED-WITHIN-BOUND" for r in acc),
+              "increment_only": [r["id"] for r in inc],
+              "affine_but_inconsistent_not_flagged": [r["id"] for r in abi],
+              "rejections_by_class": by_cls, "unknown_by_cause": {k: len(v) for k, v in by_cause.items()},
+              "unknown_by_cause_items": by_cause, "candidates": cands,
+              "x13_8": {"numerator_if_none_confirm": lo, "numerator_if_all_sampled_confirm": hi,
+                        "share_if_none_confirm": lo / n if n else None,
+                        "share_if_all_sampled_confirm": hi / n if n else None}}
+        if s == "DELEGATE":
+            st["accepted_share_wilson95"] = wilson(len(acc), n)
+            st["x13_8"]["wilson95_if_none_confirm"] = wilson(lo, n)
+            st["x13_8"]["wilson95_if_all_sampled_confirm"] = wilson(hi, n)
+        st["x13_8"]["interpretation"] = (
+            "both bounds are under 50%: the recogniser is the bottleneck and round 4 works on it, not on coverage"
+            if n and hi / n < 0.5 else "both bounds are at or above 50%" if n and lo / n >= 0.5 else
+            "the bounds straddle 50%: the founders' hand check decides")
+        rep["strata"][s] = st
+    rep["layer2"] = {f"{r['id']} | {c['config']}": layer2_status(c)[0] for r in maps for c in r.get("configs", [])}
+    rep["sample"] = rejection_sample(maps)
+    rep["cross_check_74"] = cross_check(maps)
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "harvest_report.json"), "w") as fh:
+        json.dump(rep, fh, indent=1, default=str, ensure_ascii=False)
+        fh.write("\n")
+    return rep
+
+
+def write_sample_and_checklist(run, out_dir):
+    """rejection_sample.json (the 13.7 list; committed before any hand check) and HANDCHECK.md (the founders'
+    checklist with the cited lines; nothing is checked here)."""
+    rep = json.load(open(os.path.join(out_dir, "harvest_report.json")))
+    smp = rep["sample"]
+    with open(os.path.join(out_dir, "rejection_sample.json"), "w") as fh:
+        json.dump(smp, fh, indent=1, ensure_ascii=False)
+        fh.write("\n")
+    maps = {r["id"]: r for r in rep["maps"]}
+    L = ["# Round 3 harvest: hand-check list (13.7)", "",
+         f"Seed '{smp['seed']}'. Rejections: {smp['rejections']}; sampled n = {smp['n']} (allocation by class "
+         f"{smp['allocation']}). Accepted maps whose adapter made a non-forced choice: "
+         f"{len(smp['accepted_adapter_choice_items'])} listed, marked 'accepted, adapter choice'.",
+         "For each item: open the cited line in the source at the record commit and tick whether the raise site and "
+         "the class are right (rejections), or whether the adapter's choices change what is being certified "
+         "(accepted). The founders do this; nothing below has been checked.", ""]
+    if not smp["rejection_items"]:
+        L.append("No rejections: the rejection sample is empty.")
+    for i, it in enumerate(smp["rejection_items"], 1):
+        r = maps[it["id"]]
+        L += [f"## R{i}. {it['id']} ({it['stratum']})", f"- class: {it['class']}; config: {it.get('config')}",
+              f"- raise site: {it['site']}", f"- line: `{_src_line(r['repo'], it['site'])}`",
+              "- [ ] site right  - [ ] class right", ""]
+    for i, it in enumerate(smp["accepted_adapter_choice_items"], 1):
+        r = maps[it["id"]]
+        L += [f"## A{i}. {it['id']} ({it['stratum']}), accepted, adapter choice"]
+        L += [f"- choice: {c}" for c in it["choices"]]
+        for c in r.get("configs", []):
+            L.append(f"- {c['config']}: A = {c.get('A')}, b = {c.get('b')}, c = {c.get('c')}, table_kind "
+                     f"{c.get('table_kind')}; constants: {CONSTANTS.get(c['config'].rsplit(' ', 1)[0], CONSTANTS.get(c['config']))}")
+        L += ["- [ ] the choices do not change what is certified", ""]
+    with open(os.path.join(out_dir, "HANDCHECK.md"), "w") as fh:
+        fh.write("\n".join(L) + "\n")
+
+
+def env_status(out_dir):
+    """out/harvest_env/: status.json (repository -> OK / FAILED with the last log line, from the markers and logs
+    install_harvest_envs.sh leaves in /tmp/w0708/h3) and a copy of install.log, every repository log, the Python
+    freeze lists and the Julia manifests (version lists only; no third-party code)."""
+    import shutil
+    pop = json.load(open(os.path.join(HERE, "population_archives.json")))["archives"]
+    man = json.load(open(MANIFEST))
+    repos = sorted({m["repo"] for m in man["maps"].values()})
+    os.makedirs(os.path.join(out_dir, "logs"), exist_ok=True)
+    st = {}
+    for repo in repos:
+        d = repo_dir(repo)
+        ok, failed = os.path.exists(f"{H3}/done.{d}"), os.path.exists(f"{H3}/failed.{d}")
+        log = f"{H3}/logs/{d}.log"
+        last = open(log, errors="replace").read().strip().splitlines()[-1:] if os.path.exists(log) else []
+        st[repo] = {"status": "OK" if ok and not failed else "FAILED",
+                    "record_commit": pop[repo]["commit"],
+                    "checked_out": (open(f"{H3}/src/{d}/.h3_commit").read().strip()
+                                    if os.path.exists(f"{H3}/src/{d}/.h3_commit") else None),
+                    "reason": None if ok and not failed else (last[0][:300] if last else "not installed")}
+        if os.path.exists(log):
+            shutil.copy(log, os.path.join(out_dir, "logs", f"{d}.log"))
+        for extra in (f"{H3}/py/{d}.freeze.txt", f"{H3}/jl/{d}.Manifest.toml"):
+            if os.path.exists(extra):
+                shutil.copy(extra, os.path.join(out_dir, "logs", os.path.basename(extra)))
+    shutil.copy(f"{H3}/install.log", os.path.join(out_dir, "install.log"))
+    doc = {"what": "round 3 harvest environments (install_harvest_envs.sh), one per repository of the harvest set",
+           "root": H3, "repositories": st,
+           "counts": {"OK": sum(v["status"] == "OK" for v in st.values()),
+                      "FAILED": sum(v["status"] != "OK" for v in st.values())}}
+    with open(os.path.join(out_dir, "status.json"), "w") as fh:
+        json.dump(doc, fh, indent=1)
+        fh.write("\n")
+    return doc
+
+
 if __name__ == "__main__":
     cmd, args = sys.argv[1], sys.argv[2:]
     if cmd == "trace-py-fixtures":
@@ -368,5 +934,18 @@ if __name__ == "__main__":
         print(json.dumps({k: s[k] for k in ("rule", "items", "by_group", "mutant_files_regenerated_identical",
                                             "verdict_changes", "differences", "increment_only",
                                             "increment_only_as_expected", "decisions", "stop")}, indent=1))
+    elif cmd == "trace-py-map":
+        trace_py_map(*args)
+    elif cmd == "check-pins":
+        d = check_pins(*args)
+        print(json.dumps({k: d[k] for k in ("files", "mismatches", "ok")}, indent=1))
+        raise SystemExit(0 if d["ok"] else 1)
+    elif cmd == "env-status":
+        print(json.dumps(env_status(*args)["counts"]))
+    elif cmd == "run":
+        harvest_run(*args)
+    elif cmd == "report":
+        harvest_report(*args)
+        write_sample_and_checklist(*args)
     else:
         raise SystemExit(f"unknown command {cmd}")

@@ -1,0 +1,3620 @@
+{
+ "counts": {
+  "maps": 392,
+  "no_adapter_by_rule": {
+   "R1": 0,
+   "R2": 219,
+   "R3": 170
+  },
+  "with_adapter": {
+   "DELEGATE": 0,
+   "DIRECT": 3
+  }
+ },
+ "delegate_sample_json_sha256": "ac1372983f5e5a6eb6a1920f348bb8f4b4e0346b729aada08bcefe7267dd6a75",
+ "harvest_adapters_py_sha256": "aa6954412a810cf2efa69f5a0ea6feaa1447789c6343afaab9e6670c68cdf46f",
+ "maps": {
+  "CliMA/ClimaTimeSteppers.jl:src/Callbacks.jl:149:EveryXSimulationSteps": {
+   "adapter": false,
+   "adapter_kind": "signature",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: atinit, f!, Δsteps)"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/functions.jl:255:initialize_function!": {
+   "adapter": false,
+   "adapter_kind": "signature",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: f, u0, p, t0)"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/functions.jl:280:(::ForwardEulerODEFunction{F})": {
+   "adapter": false,
+   "adapter_kind": "object",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via object (f, f.f); the object or callee is not buildable from the signature"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/functions.jl:317:(::OffsetODEFunction)": {
+   "adapter": false,
+   "adapter_kind": "object",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via object (o.f); the object or callee is not buildable from the signature"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/functions.jl:320:(::OffsetODEFunction)": {
+   "adapter": false,
+   "adapter_kind": "object",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via object (o.f); the object or callee is not buildable from the signature"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/functions.jl:324:(::OffsetODEFunction)": {
+   "adapter": false,
+   "adapter_kind": "object",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via object (o.f); the object or callee is not buildable from the signature"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/functions.jl:328:(::OffsetODEFunction)": {
+   "adapter": false,
+   "adapter_kind": "object",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via object (o.f); the object or callee is not buildable from the signature"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:189:init": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: dt, tstops, saveat, save_everystep, callback, advance_to_tstop, save_func, save, dtchangeable, stepstop, tdir, prob, alg)"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/nl_solvers/newtons_method.jl:736:solve_newton!": {
+   "adapter": false,
+   "adapter_kind": "signature",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: alg, cache, x, f!, j!, prepare_for_f!)"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/nl_solvers/newtons_method.jl:745:solve_newton!": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: alg, cache, x, f!, j!, prepare_for_f!)"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/problems.jl:110:(::ODEFunction)": {
+   "adapter": false,
+   "adapter_kind": "object",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via object (o.f); the object or callee is not buildable from the signature"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/problems.jl:83:(::IncrementingODEFunction)": {
+   "adapter": false,
+   "adapter_kind": "object",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via object (o.f); the object or callee is not buildable from the signature"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/problems.jl:84:(::IncrementingODEFunction)": {
+   "adapter": false,
+   "adapter_kind": "object",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via object (o.f); the object or callee is not buildable from the signature"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/problems.jl:85:(::IncrementingODEFunction)": {
+   "adapter": false,
+   "adapter_kind": "object",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via object (o.f); the object or callee is not buildable from the signature"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/imex_ark.jl:108:update_stage!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (update_stage!); the object or callee is not buildable from the signature"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/imex_ark.jl:140:compute_stage_value!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (T_exp, T_imp, T_lim, f, has_T_exp, has_T_imp, has_T_lim, t_exp); the object or callee is not buildable from the signature"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/imex_ark.jl:267:evaluate_stage_tendencies!": {
+   "adapter": false,
+   "adapter_kind": "object",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via object (T_exp, T_imp, T_lim, f, f.T_imp!, has_T_exp_T_lim, has_T_imp, t_exp, t_imp); the object or callee is not buildable from the signature"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/imex_ark.jl:298:solve_implicit_equation!": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: U, U₀, p, t_imp, dtγ, T!, newtons_method, newtons_method_cache, cache_imp!)"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/lsrk.jl:117:tableau": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: ::LSRK54CarpenterKennedy, RT)"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/lsrk.jl:153:tableau": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: ::LSRK144NiegemannDiehlBusch, RT)"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/lsrk.jl:217:tableau": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: ::LSRKEulerMethod, RT)"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/lsrk.jl:56:step_u!": {
+   "adapter": true,
+   "adapter_kind": "object",
+   "choices": [
+    "algorithm: each of the 3 LowStorageRungeKutta2N subtypes in lsrk.jl, one config each",
+    "tableau(alg, Float64) (RT = Float64)",
+    "state shape (2,)",
+    "p = nothing",
+    "integrator = NamedTuple stub (u, p, t, dt, sol.prob.f) of the pinned 13.5 harness",
+    "f!(du, u, p, t, a, b): du .= a .* f(t, u) .+ b .* du (the incrementing call form the lsrk.jl docstring states)"
+   ],
+   "configs": [
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest/cts_lsrk_step_u__LSRK144NiegemannDiehlBusch.jl",
+     "config": "ClimaTimeSteppers step_u! LSRK144NiegemannDiehlBusch",
+     "sha256": "c109862fa1fd797e1a1f423864a5195a11d0b106b563fe2f5a88f0e3cfffc813"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest/cts_lsrk_step_u__LSRK54CarpenterKennedy.jl",
+     "config": "ClimaTimeSteppers step_u! LSRK54CarpenterKennedy",
+     "sha256": "86c27d9cd74fd9581390076663f46160829e16eafd0f9585e01911833d1c4c76"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/harvest/cts_lsrk_step_u__LSRKEulerMethod.jl",
+     "config": "ClimaTimeSteppers step_u! LSRKEulerMethod",
+     "sha256": "2b02e2a6cf17cd8680dfc136e6eede5e77ebd3a94367a9d6182f42b4a3cbbf67"
+    }
+   ],
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R0",
+   "runner": "jl",
+   "stratum": "DIRECT"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/lsrk.jl:73:update_inner!": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "unfilled innerinteg, outercache, stage (required: innerinteg, outercache, f_slow, u, p, t, dt, stage)"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/mis.jl:139:mis_update!": {
+   "adapter": false,
+   "adapter_kind": "signature",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "unfilled ΔU, innerinteg_u, f_offset_x, tab, i, N (required: u, ΔU, F, innerinteg_u, f_offset_x, tab, i, N, dt)"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/mis.jl:98:update_inner!": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "unfilled innerinteg, outercache, i (required: innerinteg, outercache, f_slow, u, p, t, dt, i)"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/multirate.jl:59:cts_remake": {
+   "adapter": false,
+   "adapter_kind": "signature",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: f, prob)"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/rosenbrock.jl:154:step_u!": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (T_imp!); the object or callee is not buildable from the signature"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/rosenbrock.jl:80:RosenbrockAlgorithm": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (tableau); the object or callee is not buildable from the signature"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/wickerskamarock.jl:107:tableau": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: ::WSRK3, RT)"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/wickerskamarock.jl:57:update_inner!": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "unfilled innerinteg, outercache, i (required: innerinteg, outercache, f_slow, u, p, t, dt, i)"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/wickerskamarock.jl:99:tableau": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: ::WSRK2, RT)"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/utilities/async_utils.jl:11:maybe_update_jacobian!": {
+   "adapter": false,
+   "adapter_kind": "signature",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "unfilled newtons_method, newtons_method_cache, γ, alg (required: T_imp!, newtons_method, newtons_method_cache, u, p, t, dt, γ, alg)"
+  },
+  "CliMA/ClimaTimeSteppers.jl:src/utilities/async_utils.jl:55:step_stages!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (update_stage!); the object or callee is not buildable from the signature"
+  },
+  "CliMA/ClimaTimeSteppers.jl:test/integration/single_column_ars.jl:148:linsolve_direct": {
+   "adapter": false,
+   "adapter_kind": "signature",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: ::Type{Val{:init}}, f, u0)"
+  },
+  "CliMA/ClimaTimeSteppers.jl:test/integration/single_column_ars.jl:224:f_imp_solve": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: f_imp, jac_imp, u0, γ)"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:examples/tutorial/convection_tvd_1d.jl:17:compare_upwind_tvd": {
+   "adapter": false,
+   "adapter_kind": "global-julia",
+   "language": "julia",
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via global-julia (convectionTvdRHS); the object or callee is not buildable from the signature"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/averagingTerms.jl:243:tvdMean": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: phi, u, FL)"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:103:convectionTvdRHS": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (convectionTvdRHS); the object or callee is not buildable from the signature"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:1101:convectionTvdRHS2D": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: u, phi, FL)"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:1184:convectionTvdRHS2D": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: u, phi, FL, u_upwind)"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:1520:convectionTvdTermCylindrical2D": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: u, phi, FL)"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:1661:convectionTvdRHSCylindrical2D": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: u, phi, FL)"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:1748:convectionTvdRHSCylindrical2D": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: u, phi, FL, u_upwind)"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:2090:convectionTvdTermRadial2D": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: u, phi, FL)"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:2231:convectionTvdRHSRadial2D": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: u, phi, FL)"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:2318:convectionTvdRHSRadial2D": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: u, phi, FL, u_upwind)"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:2733:convectionTvdTerm3D": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: u, phi, FL)"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:2911:convectionTvdRHS3D": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: u, phi, FL)"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:3015:convectionTvdRHS3D": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: u, phi, FL, u_upwind)"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:3478:convectionTvdTermCylindrical3D": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: u, phi, FL)"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:3667:convectionTvdRHSCylindrical3D": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: u, phi, FL)"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:3782:convectionTvdRHSCylindrical3D": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: u, phi, FL, u_upwind)"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:406:convectionTvdTermCylindrical1D": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: u, phi, FL)"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:482:convectionTvdRHSCylindrical1D": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: u, phi, FL)"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:528:convectionTvdRHSCylindrical1D": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: u, phi, FL, u_upwind)"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:580:convectionTvdTerm1D": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: u, phi, FL)"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:650:convectionTvdRHS1D": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: u, phi, FL)"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:690:convectionTvdRHS1D": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: u, phi, FL, u_upwind)"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/convectionTerms.jl:965:convectionTvdTerm2D": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: u, phi, FL)"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/solveVisualizePDE.jl:89:solveExplicitPDE": {
+   "adapter": false,
+   "adapter_kind": "signature",
+   "language": "julia",
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "unfilled BC (required: phi_old, dt, RHS, BC)"
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl:src/solveVisualizePDE.jl:97:solveExplicitPDE": {
+   "adapter": false,
+   "adapter_kind": "signature",
+   "language": "julia",
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "unfilled BC, alfa (required: phi_old, dt, RHS, BC, alfa)"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/abstract_2d_finite_volumes/tests/test_gauge.py:594:Test_quantities2csv.test_stage": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self._call); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/fit_interpolate/tests/test_interpolate.py:2065:Test_Interpolation_function.test_call_spatial_at_last_timestep": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (f); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/set_friction_operators.py:126:Set_depth_friction_operator.timestepping_statistics": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (np.max, np.min); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_collect_operators.py:105:Test_collect_max_quantities_operator.test_call_no_update_before_start_time": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (Collect_max_quantities_operator, operator); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_collect_operators.py:145:Test_collect_max_quantities_operator_extra.test_timestepping_statistics_quantities": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (Collect_max_quantities_operator); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_collect_operators.py:275:Test_collect_max_stage_operator_extra.test_timestepping_statistics": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (Collect_max_stage_operator); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_collect_operators.py:42:Test_collect_max_stage_operator.test_max_stage_quantity_initialised": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (Collect_max_stage_operator); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_collect_operators.py:51:Test_collect_max_stage_operator.test_call_updates_max_stage": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (Collect_max_stage_operator, operator); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_collect_operators.py:85:Test_collect_max_quantities_operator.test_update_frequency_and_start_time_stored": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (Collect_max_quantities_operator); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_collect_operators.py:92:Test_collect_max_quantities_operator.test_call_updates_max_stage_when_time_exceeds_start": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (Collect_max_quantities_operator, operator); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_elliptic_operator.py:88:Test_elliptic_operator.test_update_elliptic_matrix_runs": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (Elliptic_operator); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_erosion_operators.py:381:Test_circular_operators.test_circular_set_stage_operator": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (Circular_set_stage_operator, operator); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_set_elevation_operator.py:752:Test_set_elevation_operator_extra.test_timestepping_statistics": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self._make_op); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_set_quantity.py:344:Test_set_quantity.test_set_stage_operator_line": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (operator); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_set_quantity.py:449:Test_set_quantity_extra.test_update_valueerror_with_indices": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self._make_domain); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_set_stage_operator.py:146:Test_set_stage_operators.test_set_stage_operator_function": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (Set_stage_operator, operator); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_set_stage_operator.py:223:Test_set_stage_operators.test_set_stage_operator_large_function": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (Polygonal_set_stage_operator, operator); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_set_stage_operator.py:324:Test_set_stage_operators.test_set_stage_operator_line": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (Set_stage_operator, operator); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_set_stage_operator.py:33:Test_set_stage_operators.test_set_stage_operator_simple": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (Set_stage_operator, operator); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_set_stage_operator.py:87:Test_set_stage_operators.test_set_stage_operator_negative": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (Set_stage_operator, operator); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_set_w_uh_vh_operators.py:240:Test_set_w_uh_vh_operator_extra.test_timestepping_statistics": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self._make_op); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_wind_barometric_operators.py:110:TestWindStressOperator.test_east_wind_updates_xmom_only": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (Wind_stress_operator); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_wind_barometric_operators.py:128:TestWindStressOperator.test_north_wind_updates_ymom_only": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (Wind_stress_operator); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_wind_barometric_operators.py:168:TestWindStressOperator.test_zero_speed_no_update": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (Wind_stress_operator); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_wind_barometric_operators.py:29:TestBarometricPressureOperator.test_constant_pressure_no_update": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (Barometric_pressure_operator); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/operators/tests/test_wind_barometric_operators.py:42:TestBarometricPressureOperator.test_callable_pressure_updates_xmom": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (Barometric_pressure_operator); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/parallel/parallel_structure_operator.py:871:Parallel_Structure_operator.log_timestepping_statistics": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self.timestepping_statistics); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/rain/tests/test_rain_operators.py:314:TestRasterRateOperator.test_call_advances_slice": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (Raster_rate_operator); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/rain/tests/test_rain_operators.py:348:TestRasterRateOperator.test_adds_water_to_stage": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (Raster_rate_operator); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/rain/tests/test_rain_operators.py:426:TestARRRateOperator.test_call_advances_step": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (ARR_rate_operator); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/shallow_water/tests/test_DE_gpu_omp.py:2402:Test_GPU_TimeBoundarySubstep.test_DE1_rk2_time_boundary": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self._assert_agree); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/shallow_water/tests/test_forcing.py:940:Test_Forcing.test_constant_wind_stress_from_file_evolve": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self._check_field_from_file_evolve); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/shallow_water/tests/test_forcing.py:971:Test_Forcing.test_spatially_varying_pressure_stress_from_file_evolve": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self._check_field_from_file_evolve); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/shallow_water/tests/test_sediment_source.py:292:test_the_no_grain_size_warning_is_raised_once_not_per_timestep": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (d.initialize_sediment_operator); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:anuga/structures/tests/test_inlet_operator.py:430:Test_inlet_operator.test_timestepping_statistics": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (Inlet_operator, self._simple_domain); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:benchmarks/distribute_benchmarks.py:383:run_evolve_check": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (min); the object or callee is not buildable from the signature"
+  },
+  "GeoscienceAustralia/anuga_core:examples/cairns_toml_excel/xlrd/compdoc.py:57:DirNode.dump": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (fprintf); the object or callee is not buildable from the signature"
+  },
+  "SciML/FiniteVolumeMethod.jl:src/equations/dirichlet.jl:46:serial_update_dirichlet_nodes!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "SciML/FiniteVolumeMethod.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (update_dirichlet_nodes_single!); the object or callee is not buildable from the signature"
+  },
+  "SciML/RootedTrees.jl:src/time_integration_methods.jl:98:elementary_weight": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "SciML/RootedTrees.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (derivative_weight); the object or callee is not buildable from the signature"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_assemblydata.jl:245:assemble_res_jac": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: node, system, asm_res, asm_jac, asm_param)"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_assemblydata.jl:278:assemble_res_jac": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: bnode, system, asm_res, asm_jac, asm_param)"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_assemblydata.jl:310:assemble_res": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: node, system, asm_res)"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_assemblydata.jl:328:assemble_res": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: bnode, system, asm_res)"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_formfactors.jl:347:integrate": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: ::Type{<:Cartesian2D}, coordl, coordr, hnormal, velofunc)"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_formfactors.jl:365:integrate": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: ::Type{<:Cylindrical2D}, coordl, coordr, hnormal, velofunc)"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_geometryitems.jl:225:rhs": {
+   "adapter": false,
+   "adapter_kind": "signature",
+   "language": "julia",
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: node, f)"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_geometryitems.jl:357:rhs": {
+   "adapter": false,
+   "adapter_kind": "signature",
+   "language": "julia",
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: bnode, f)"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_geometryitems.jl:49:Base.setindex!": {
+   "adapter": false,
+   "adapter_kind": "signature",
+   "language": "julia",
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: f, v, i)"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_postprocess.jl:113:edgeintegrate": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: boundary, data, system, F, U)"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_postprocess.jl:18:integrate": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: boundary, data, system, F, U)"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_postprocess.jl:80:integrate": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (F, integrate); the object or callee is not buildable from the signature"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_postprocess.jl:98:integrate": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (f, integrate); the object or callee is not buildable from the signature"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_quantities.jl:358:Base.setindex!": {
+   "adapter": false,
+   "adapter_kind": "signature",
+   "language": "julia",
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: f, v, q)"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_quantities.jl:365:Base.getindex": {
+   "adapter": false,
+   "adapter_kind": "signature",
+   "language": "julia",
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: f, q, j)"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_quantities.jl:371:Base.setindex!": {
+   "adapter": false,
+   "adapter_kind": "signature",
+   "language": "julia",
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: f, v, q, j)"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_testfunctions.jl:210:integrate_TxFunc": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: params, data, system, T, func!, U)"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_testfunctions.jl:254:integrate_TxSrc": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: params, data, system, T, src!)"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_testfunctions.jl:289:integrate_∇TxFlux": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: params, data, system, T, flux!, U)"
+  },
+  "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_testfunctions.jl:343:integrate_TxEdgefunc": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: params, data, system, T, func!, U)"
+  },
+  "code-saturne/code_saturne:python/code_saturne/gui/case/BalanceView.py:167:StandardItemModelScalarBalance.__init__": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "code-saturne/code_saturne",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (QStandardItemModel.__init__); the object or callee is not buildable from the signature"
+  },
+  "code-saturne/code_saturne:python/code_saturne/gui/case/BoundaryConditionsCoalInletView.py:80:StandardItemModelCoal.__init__": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "code-saturne/code_saturne",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (QStandardItemModel.__init__); the object or callee is not buildable from the signature"
+  },
+  "code-saturne/code_saturne:python/code_saturne/gui/case/FansView.py:164:StandardItemModelFans.__init__": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "code-saturne/code_saturne",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (QStandardItemModel.__init__); the object or callee is not buildable from the signature"
+  },
+  "code-saturne/code_saturne:python/code_saturne/gui/case/FluidCharacteristicsView.py:784:FluidCharacteristicsView.updateTypeChoice": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "code-saturne/code_saturne",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self.__changeChoice); the object or callee is not buildable from the signature"
+  },
+  "code-saturne/code_saturne:python/code_saturne/gui/case/ImmersedBoundariesThermodynamicsFieldView.py:179:ImmersedBoundariesThermodynamicsFieldView.update": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "code-saturne/code_saturne",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self.ibm.getObjectCHT, self.ibm.getObjectDamping, self.ibm.getObjectDensity, self.ibm.getObjectFSI, self.ibm.getObjectMa); the object or callee is not buildable from the signature"
+  },
+  "code-saturne/code_saturne:python/code_saturne/gui/case/OutputControlView.py:854:StandardItemModelWriter.__init__": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "code-saturne/code_saturne",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (QStandardItemModel.__init__); the object or callee is not buildable from the signature"
+  },
+  "code-saturne/code_saturne:python/code_saturne/gui/case/PreprocessingView.py:285:StandardItemModelExtrude.__init__": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "code-saturne/code_saturne",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (QStandardItemModel.__init__); the object or callee is not buildable from the signature"
+  },
+  "code-saturne/code_saturne:python/code_saturne/gui/case/ThermodynamicsFieldView.py:260:StandardItemModelProperty.__init__": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "code-saturne/code_saturne",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (QStandardItemModel.__init__); the object or callee is not buildable from the signature"
+  },
+  "code-saturne/code_saturne:python/code_saturne/gui/studymanager_gui/ManageCasesView.py:329:CaseStandardItemModel.__init__": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "code-saturne/code_saturne",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (QAbstractItemModel.__init__); the object or callee is not buildable from the signature"
+  },
+  "code-saturne/code_saturne:python/code_saturne/gui/studymanager_gui/ManagePlotterView.py:647:StandardItemModelFigure.__init__": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "code-saturne/code_saturne",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (QStandardItemModel.__init__); the object or callee is not buildable from the signature"
+  },
+  "code-saturne/code_saturne:python/code_saturne/model/CathareCouplingModel.py:360:CathareCouplingModel.getCathareFCell": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "code-saturne/code_saturne",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self.__getIntData); the object or callee is not buildable from the signature"
+  },
+  "code-saturne/code_saturne:python/code_saturne/model/FluidStructureInteractionModel.py:197:FluidStructureInteractionModel.getDisplacementPredictionAlpha": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "code-saturne/code_saturne",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self.__getDoubleData); the object or callee is not buildable from the signature"
+  },
+  "code-saturne/code_saturne:python/code_saturne/model/FluidStructureInteractionModel.py:239:FluidStructureInteractionModel.getDisplacementPredictionBeta": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "code-saturne/code_saturne",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self.__getDoubleData); the object or callee is not buildable from the signature"
+  },
+  "code-saturne/code_saturne:python/code_saturne/model/FluidStructureInteractionModel.py:396:FluidStructureInteractionModel.getDisplacementPredictionMethodCA": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "code-saturne/code_saturne",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self.__getCodeAsterStringData); the object or callee is not buildable from the signature"
+  },
+  "code-saturne/code_saturne:python/code_saturne/model/ImmersedBoundariesModel.py:1088:ImmersedBoundariesModel.getObjectBlockRX": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "code-saturne/code_saturne",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self.__getStringData); the object or callee is not buildable from the signature"
+  },
+  "code-saturne/code_saturne:python/code_saturne/model/ImmersedBoundariesModel.py:1158:ImmersedBoundariesModel.getObjectBlockDZ": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "code-saturne/code_saturne",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self.__getStringData); the object or callee is not buildable from the signature"
+  },
+  "code-saturne/code_saturne:python/code_saturne/model/ImmersedBoundariesModel.py:1249:ImmersedBoundariesModel.getObjectBoundaryConditionNature": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "code-saturne/code_saturne",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self.__getStringData); the object or callee is not buildable from the signature"
+  },
+  "code-saturne/code_saturne:python/code_saturne/model/ImmersedBoundariesModel.py:341:ImmersedBoundariesModel.getObjectMoving": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "code-saturne/code_saturne",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self.__getStringData); the object or callee is not buildable from the signature"
+  },
+  "code-saturne/code_saturne:python/code_saturne/model/MainFieldsInitializationModel.py:74:MainFieldsInitializationModel.setFormulaPressure": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "python",
+   "repo": "code-saturne/code_saturne",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: zone, str)"
+  },
+  "gimli-org/pyGIMLi:doc/paper/cg17/example-2.py:21:solveDarcy": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (pg.solver.grad, pg.solver.solve); the object or callee is not buildable from the signature"
+  },
+  "gimli-org/pyGIMLi:doc/paper/cg17/example-2.py:69:solveERT": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (resistivityArchie); the object or callee is not buildable from the signature"
+  },
+  "gimli-org/pyGIMLi:pygimli/frameworks/methodManager.py:110:MethodManager.__init__": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self.setData); the object or callee is not buildable from the signature"
+  },
+  "gimli-org/pyGIMLi:pygimli/frameworks/methodManager.py:295:MethodManager.simulate": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self.fop.response); the object or callee is not buildable from the signature"
+  },
+  "gimli-org/pyGIMLi:pygimli/frameworks/modelling.py:1159:ParameterModelling.response": {
+   "adapter": false,
+   "adapter_kind": "instance",
+   "language": "python",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via instance (self.function); the object or callee is not buildable from the signature"
+  },
+  "gimli-org/pyGIMLi:pygimli/frameworks/modelling.py:770:MeshModelling.drawModel": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (pg.show); the object or callee is not buildable from the signature"
+  },
+  "gimli-org/pyGIMLi:pygimli/frameworks/modelling.py:871:PetroModelling.createJacobian": {
+   "adapter": false,
+   "adapter_kind": "instance",
+   "language": "python",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via instance (self._petroTrans.deriv); the object or callee is not buildable from the signature"
+  },
+  "gimli-org/pyGIMLi:pygimli/frameworks/modelling.py:92:Modelling.__hash__": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (hash); the object or callee is not buildable from the signature"
+  },
+  "gimli-org/pyGIMLi:pygimli/frameworks/timelapse.py:23:MultiFrameModelling.setData": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "python",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: data)"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/SIP/sipspectrum.py:69:SpectrumModelling.freqs": {
+   "adapter": false,
+   "adapter_kind": "signature",
+   "language": "python",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: f)"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/em/hemmodelling.py:21:HEMmodelling.__init__": {
+   "adapter": false,
+   "adapter_kind": "signature",
+   "language": "python",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: nlay, height)"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/em/mt1dmodelling.py:21:MT1dBlockModelling.response_mt": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (fop.response); the object or callee is not buildable from the signature"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/em/mt1dmodelling.py:81:MT1dSmoothModelling.response": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self.fwd.response); the object or callee is not buildable from the signature"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/em/vmd.py:183:VMDModelling.btp": {
+   "adapter": false,
+   "adapter_kind": "signature",
+   "language": "python",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: k, f, rho, d)"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/em/vmd.py:245:VMDTimeDomainModelling.response_mt": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self.calcRhoa); the object or callee is not buildable from the signature"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/ert/ertModelling.py:498:ERTModellingReference.pointSource": {
+   "adapter": false,
+   "adapter_kind": "signature",
+   "language": "python",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: cell, f, userData)"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/ert/ertScheme.py:676:DataSchemeWennerBeta.__init__": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (DataSchemeBase.__init__); the object or callee is not buildable from the signature"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/ert/ipModelling.py:102:DCIPMModelling.createJacobian": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self.f.createJacobian); the object or callee is not buildable from the signature"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/ert/ipModelling.py:73:DCIPMModelling.__init__": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (f, f.response); the object or callee is not buildable from the signature"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/petro/modelling.py:28:PetroModelling.setData": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (pg.core.ModellingBase.setData, self.fop.setData); the object or callee is not buildable from the signature"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/petro/modelling.py:57:PetroModelling.createJacobian": {
+   "adapter": false,
+   "adapter_kind": "instance",
+   "language": "python",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via instance (self.trans.deriv); the object or callee is not buildable from the signature"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/petro/modelling.py:66:PetroJointModelling.__init__": {
+   "adapter": false,
+   "adapter_kind": "signature",
+   "language": "python",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: none)"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/sNMR/mrstools.py:43:MRS1dBlockQTModelling.response": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "python",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: par)"
+  },
+  "gimli-org/pyGIMLi:pygimli/physics/traveltime/modelling.py:95:TravelTimeDijkstraModelling.createJacobian": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self._core.createJacobian); the object or callee is not buildable from the signature"
+  },
+  "gimli-org/pyGIMLi:pygimli/solver/solver.py:2763:RungeKutta.step": {
+   "adapter": true,
+   "adapter_kind": "instance",
+   "choices": [
+    "orders 1, 3, 4, 5 (rk.order is set by the adapter; the 13.5 adapter's set, reused)",
+    "solver = SimpleNamespace(explicitRHS=lambda u, t: f(t, u)) (argument order from the call site solver.py, glue)",
+    "start() not called: time, dt, tMax = 1, u, resU = 0 set on the instance as start() would"
+   ],
+   "configs": [
+    {
+     "adapter": "benchmark/stepmap/adapters/pygimli.py",
+     "config": "pyGIMLi RungeKutta.step order=1",
+     "sha256": "2267b3de38c3836b2661e12a8e0f72d817b7091a3adc6eefba157e56033c03af"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/pygimli.py",
+     "config": "pyGIMLi RungeKutta.step order=3",
+     "sha256": "2267b3de38c3836b2661e12a8e0f72d817b7091a3adc6eefba157e56033c03af"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/pygimli.py",
+     "config": "pyGIMLi RungeKutta.step order=4",
+     "sha256": "2267b3de38c3836b2661e12a8e0f72d817b7091a3adc6eefba157e56033c03af"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/pygimli.py",
+     "config": "pyGIMLi RungeKutta.step order=5",
+     "sha256": "2267b3de38c3836b2661e12a8e0f72d817b7091a3adc6eefba157e56033c03af"
+    }
+   ],
+   "language": "python",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R0",
+   "runner": "py",
+   "stratum": "DIRECT"
+  },
+  "gimli-org/pyGIMLi:pygimli/utils/cache.py:316:CacheManager.funcInfo": {
+   "adapter": false,
+   "adapter_kind": "signature",
+   "language": "python",
+   "repo": "gimli-org/pyGIMLi",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: func)"
+  },
+  "idaholab/moose:modules/porous_flow/examples/thm_example/paper_solns.py:108:integrate_over_r": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "python",
+   "repo": "idaholab/moose",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: rmin, rmax, fcn)"
+  },
+  "idaholab/moose:python/MooseDocs/base/Translator.py:153:Translator.update": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "idaholab/moose",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (kwargs.get, mixins.ConfigObject.update); the object or callee is not buildable from the signature"
+  },
+  "idaholab/moose:python/MooseDocs/extensions/algorithm.py:119:AlgorithmComponentBase.createTokenHelper": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "idaholab/moose",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self.reader.tokenize); the object or callee is not buildable from the signature"
+  },
+  "idaholab/moose:python/MooseDocs/extensions/algorithm.py:91:AlgorithmCommand.createToken": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "idaholab/moose",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (floats.create_float, self.attributes, self.reader.tokenize); the object or callee is not buildable from the signature"
+  },
+  "idaholab/moose:python/MooseDocs/tree/html.py:132:Node.__init__": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "idaholab/moose",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (parent.children.append, self.attributes.update); the object or callee is not buildable from the signature"
+  },
+  "idaholab/moose:python/chigger/exodus/ExodusSource.py:241:ExodusSource.update": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "idaholab/moose",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self.setOptions); the object or callee is not buildable from the signature"
+  },
+  "idaholab/moose:python/moosecontrol/tests/test_runners_subprocessportrunner.py:146:TestSubprocessPortRunner.test_cleanup": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "idaholab/moose",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self.assert_methods_called_in_order); the object or callee is not buildable from the signature"
+  },
+  "idaholab/moose:python/moosepy/perfgraph/perfgraphnode.py:24:PerfGraphNode.__init__": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "idaholab/moose",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self._parent._add_child, self._section._add_node); the object or callee is not buildable from the signature"
+  },
+  "idaholab/moose:python/moosesyntax/nodes.py:103:SyntaxNode.parameters": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "idaholab/moose",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self.actions); the object or callee is not buildable from the signature"
+  },
+  "idaholab/moose:python/moosesyntax/nodes.py:125:SyntaxNode.actions": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "idaholab/moose",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self.__nodeFinder); the object or callee is not buildable from the signature"
+  },
+  "idaholab/moose:python/peacock/ExodusViewer/plugins/GoldDiffPlugin.py:199:GoldDiffPlugin.updateOptions": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "idaholab/moose",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self.DiffVTKWindow.onSetComponent, self.DiffVTKWindow.onSetVariable, self.GoldVTKWindow.onSetComponent, self.GoldVTKWind); the object or callee is not buildable from the signature"
+  },
+  "idaholab/moose:python/peacock/ExodusViewer/plugins/MeshPlugin.py:195:MeshPlugin.updateOptions": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "idaholab/moose",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self.updateResultOptions); the object or callee is not buildable from the signature"
+  },
+  "idaholab/moose:python/peacock/utils/FileCache.py:144:FileCache.clearAll": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "idaholab/moose",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (settings.remove, settings.value); the object or callee is not buildable from the signature"
+  },
+  "idaholab/moose:python/peacock/utils/RecentlyUsedMenu.py:89:RecentlyUsedMenu.updateRecentlyUsed": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "idaholab/moose",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self._values.insert, settings.value); the object or callee is not buildable from the signature"
+  },
+  "idaholab/moose:python/pyhit/pyhit.py:92:Node.comment": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "idaholab/moose",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self.__hitparamcomments.get); the object or callee is not buildable from the signature"
+  },
+  "idaholab/moose:test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:25:SSPRK.solve": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "idaholab/moose",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (f, self.solveStep); the object or callee is not buildable from the signature"
+  },
+  "idaholab/moose:test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35:SSPRK.solveStep": {
+   "adapter": true,
+   "adapter_kind": "argument",
+   "choices": [
+    "tables ssprk11, ssprk22, ssprk33 (every SSPRK instance the file defines)"
+   ],
+   "configs": [
+    {
+     "adapter": "benchmark/stepmap/adapters/moose.py",
+     "config": "moose SSPRK.solveStep ssprk11",
+     "sha256": "972cb66c63e3e3071bc28254897fca315706d4727e1f33f81b432e0d11ae42e6"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/moose.py",
+     "config": "moose SSPRK.solveStep ssprk22",
+     "sha256": "972cb66c63e3e3071bc28254897fca315706d4727e1f33f81b432e0d11ae42e6"
+    },
+    {
+     "adapter": "benchmark/stepmap/adapters/moose.py",
+     "config": "moose SSPRK.solveStep ssprk33",
+     "sha256": "972cb66c63e3e3071bc28254897fca315706d4727e1f33f81b432e0d11ae42e6"
+    }
+   ],
+   "language": "python",
+   "repo": "idaholab/moose",
+   "rule": "R0",
+   "runner": "py",
+   "stratum": "DIRECT"
+  },
+  "mberto79/XCALibre.jl:src/Discretise/Discretise_5_apply_bcs.jl:121:apply!": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "mberto79/XCALibre.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: model, BC, terms, colval, rowptr, nzval, cellID, zcellID, cells, faces, fID, i, component, time)"
+  },
+  "mberto79/XCALibre.jl:src/Discretise/Discretise_5_apply_bcs.jl:60:apply_boundary_conditions_kernel!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "mberto79/XCALibre.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (calculate_coefficients); the object or callee is not buildable from the signature"
+  },
+  "mberto79/XCALibre.jl:src/Distribute/Distribute_5_solvers.jl:38:Solve.solve_equation!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "mberto79/XCALibre.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (apply_boundary_conditions!, discretise!, solve_system!); the object or callee is not buildable from the signature"
+  },
+  "mberto79/XCALibre.jl:src/ModelPhysics/FluidProperties/HelmholtzEnergy/HelmholtzFunctions.jl:212:find_density_advanced": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "mberto79/XCALibre.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (F, compute_pressure, lambda_r_01, lambda_r_02); the object or callee is not buildable from the signature"
+  },
+  "mberto79/XCALibre.jl:src/ModelPhysics/Turbulence/RANS_kOmegaSST.jl:346:eddy_viscosity!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "mberto79/XCALibre.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (correct_eddy_viscosity!, grad!, interpolate!, limit_gradient!, sync!); the object or callee is not buildable from the signature"
+  },
+  "mberto79/XCALibre.jl:src/ModelPhysics/Turbulence/RANS_laminar.jl:96:turbulence!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "mberto79/XCALibre.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (grad!, limit_gradient!); the object or callee is not buildable from the signature"
+  },
+  "mberto79/XCALibre.jl:src/Solve/Solve_1_api.jl:119:set_preconditioner": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "mberto79/XCALibre.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (_set_preconditioner); the object or callee is not buildable from the signature"
+  },
+  "mberto79/XCALibre.jl:src/Solve/Solve_1_api.jl:79:SolverSetup": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "mberto79/XCALibre.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: float_type, solver, smoother, preconditioner, convergence, relax, limit, itmax, atol, rtol, precision)"
+  },
+  "mberto79/XCALibre.jl:src/Solvers/Solvers_1_CSIMPLE.jl:54:setup_compressible_solvers": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "mberto79/XCALibre.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: output, pref, ncorrectors, inner_loops, progress, transpose_stress, consistent, solver_variant, model, config)"
+  },
+  "mberto79/XCALibre.jl:src/Solvers/Solvers_1_FilmModel.jl:21:setup_FilmModel_Solver": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "mberto79/XCALibre.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: output, inner_loops, progress, solver_variant, model, config)"
+  },
+  "mberto79/XCALibre.jl:src/Solvers/Solvers_1_FilmModel.jl:508:update_film_fluxes!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "mberto79/XCALibre.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (interpolate!); the object or callee is not buildable from the signature"
+  },
+  "mberto79/XCALibre.jl:src/Solvers/Solvers_1_FilmModel.jl:820:solve_film_h_equation!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "mberto79/XCALibre.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (apply_boundary_conditions!, discretise!, solve_system!, update_preconditioner!); the object or callee is not buildable from the signature"
+  },
+  "mberto79/XCALibre.jl:src/Solvers/Solvers_1_LAPLACE.jl:55:setup_laplace_solver": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "mberto79/XCALibre.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: output, pref, ncorrectors, inner_loops, progress, petsc_options, solver_variant, model, config)"
+  },
+  "mberto79/XCALibre.jl:src/Solvers/Solvers_1_SIMPLE-MRF.jl:50:setup_incompressible_solvers_MRF": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "mberto79/XCALibre.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: output, pref, ncorrectors, inner_loops, progress, transpose_stress, solver_variant, model, config)"
+  },
+  "mberto79/XCALibre.jl:src/Solvers/Solvers_1_SIMPLE.jl:56:setup_incompressible_solvers": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "mberto79/XCALibre.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: output, pref, ncorrectors, inner_loops, progress, petsc_options, restart, transpose_stress, consistent, solver_variant, model, config)"
+  },
+  "mberto79/XCALibre.jl:src/Solvers/Solvers_2_CPISO.jl:48:setup_unsteady_compressible_solvers": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "mberto79/XCALibre.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: output, pref, ncorrectors, inner_loops, outer_loops, progress, transpose_stress, solver_variant, model, config)"
+  },
+  "mberto79/XCALibre.jl:src/Solvers/Solvers_4_Godunov.jl:1430:refresh_stage!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "mberto79/XCALibre.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (_sync_gradU!, grad!, interpolate_primitive_fields!, limit_gradient!, recover_primitives!, update_recon_gradients!); the object or callee is not buildable from the signature"
+  },
+  "mberto79/XCALibre.jl:src/Solvers/Solvers_5_Multiphase.jl:31:setup_multiphase_solvers": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "mberto79/XCALibre.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: output, pref, ncorrectors, inner_loops, progress, transpose_stress, solver_variant, model, config)"
+  },
+  "mberto79/XCALibre.jl:src/UNV2/UNV2_4_update_format.jl:2:update_mesh_format": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "mberto79/XCALibre.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: mesh, integer, float)"
+  },
+  "mberto79/XCALibre.jl:test/unit/Solve/test_krylov_breakdown.jl:69:coarse_breakdown_solve": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "mberto79/XCALibre.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: n, move, solver, backend)"
+  },
+  "mberto79/XCALibre.jl:test/unit/Solve/test_stop_criterion.jl:66:solve_warm!": {
+   "adapter": false,
+   "adapter_kind": "global-julia",
+   "language": "julia",
+   "repo": "mberto79/XCALibre.jl",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via global-julia (true_residual); the object or callee is not buildable from the signature"
+  },
+  "mdolab/adflow:adflow/mphys/mphys_adflow.py:511:ADflowSolver.apply_nonlinear": {
+   "adapter": false,
+   "adapter_kind": "signature",
+   "language": "python",
+   "repo": "mdolab/adflow",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: inputs, outputs, residuals)"
+  },
+  "mdolab/adflow:adflow/mphys/mphys_adflow.py:625:ADflowSolver.linearize": {
+   "adapter": false,
+   "adapter_kind": "signature",
+   "language": "python",
+   "repo": "mdolab/adflow",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: inputs, outputs, residuals)"
+  },
+  "mdolab/adflow:adflow/mphys/mphys_adflow.py:686:ADflowSolver.solve_linear": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "mdolab/adflow",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (solver.solveDirectForRHS); the object or callee is not buildable from the signature"
+  },
+  "mdolab/adflow:adflow/pyADflow.py:1784:ADFLOW.propagateUncertainty": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "mdolab/adflow",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (self.evalFunctionsSens); the object or callee is not buildable from the signature"
+  },
+  "mdolab/adflow:adflow/pyADflow.py:2369:ADFLOW.solveTargetFuncs": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "mdolab/adflow",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (Func, self.__call__); the object or callee is not buildable from the signature"
+  },
+  "mdolab/adflow:adflow/pyADflow.py:4222:ADFLOW.solveAdjointForRHS": {
+   "adapter": false,
+   "adapter_kind": "instance",
+   "language": "python",
+   "repo": "mdolab/adflow",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via instance (self.adflow.adjointapi.solveadjointforrhs); the object or callee is not buildable from the signature"
+  },
+  "mdolab/adflow:adflow/pyADflow.py:4242:ADFLOW.solveDirectForRHS": {
+   "adapter": false,
+   "adapter_kind": "instance",
+   "language": "python",
+   "repo": "mdolab/adflow",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via instance (self.adflow.adjointapi.solvedirectforrhs); the object or callee is not buildable from the signature"
+  },
+  "simpeg/discretize:tests/simplex/test_inner_products.py:901:TestBadModels.test_bad_model_size": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "simpeg/discretize",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (mesh.get_face_inner_product_deriv); the object or callee is not buildable from the signature"
+  },
+  "simpeg/discretize:tests/simplex/test_inner_products.py:909:TestBadModels.test_cant_invert": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "simpeg/discretize",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (mesh.get_edge_inner_product_deriv, mesh.get_face_inner_product_deriv); the object or callee is not buildable from the signature"
+  },
+  "simpeg/simpeg:examples/20-published/plot_heagyetal2017_casing.py:605:PrimSecCasingExample.solveSecondary": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "simpeg/simpeg",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (sec_problem.dpred, sec_problem.fields); the object or callee is not buildable from the signature"
+  },
+  "simpeg/simpeg:simpeg/models.py:32:Model.transformDeriv": {
+   "adapter": false,
+   "adapter_kind": "instance",
+   "language": "python",
+   "repo": "simpeg/simpeg",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via instance (self.mapping.deriv); the object or callee is not buildable from the signature"
+  },
+  "simpeg/simpeg:simpeg/regularization/sparse.py:580:SparseSmoothness.update_weights": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "simpeg/simpeg",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (obj.f_m, self.f_m); the object or callee is not buildable from the signature"
+  },
+  "simpeg/simpeg:tests/base/test_base_pde_sim.py:1235:TestSimEdgeProperties.test_forward_expected_shapes": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "simpeg/simpeg",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (sim._Me_edge_area_conductance_deriv); the object or callee is not buildable from the signature"
+  },
+  "simpeg/simpeg:tests/base/test_base_pde_sim.py:894:TestSimSurfaceProperties.test_forward_expected_shapes": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "simpeg/simpeg",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (sim._Mf_face_conductance_deriv); the object or callee is not buildable from the signature"
+  },
+  "simpeg/simpeg:tests/flow/test_Richards_empirical.py:108:TestModels.test_haverkamp_k_u": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "simpeg/simpeg",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (check_derivative, hav.derivU); the object or callee is not buildable from the signature"
+  },
+  "simpeg/simpeg:tests/flow/test_Richards_empirical.py:121:TestModels.test_haverkamp_k_m": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "simpeg/simpeg",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (check_derivative, hav.derivM); the object or callee is not buildable from the signature"
+  },
+  "simpeg/simpeg:tests/flow/test_Richards_empirical.py:170:TestModels.test_vangenuchten_k_u": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "simpeg/simpeg",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (check_derivative, van.derivU); the object or callee is not buildable from the signature"
+  },
+  "simpeg/simpeg:tests/flow/test_Richards_empirical.py:184:TestModels.test_vangenuchten_k_m": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "simpeg/simpeg",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (check_derivative, van.derivM); the object or callee is not buildable from the signature"
+  },
+  "simpeg/simpeg:tests/flow/test_Richards_empirical.py:18:TestModels.test_haverkamp_theta_u": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "simpeg/simpeg",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (check_derivative, hav.derivU); the object or callee is not buildable from the signature"
+  },
+  "simpeg/simpeg:tests/flow/test_Richards_empirical.py:29:TestModels.test_haverkamp_theta_m": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "simpeg/simpeg",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (check_derivative, van.derivM); the object or callee is not buildable from the signature"
+  },
+  "simpeg/simpeg:tests/flow/test_Richards_empirical.py:63:TestModels.test_vangenuchten_theta_u": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "simpeg/simpeg",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (check_derivative, van.derivU); the object or callee is not buildable from the signature"
+  },
+  "simpeg/simpeg:tests/flow/test_Richards_empirical.py:74:TestModels.test_vangenuchten_theta_m": {
+   "adapter": false,
+   "adapter_kind": "local",
+   "language": "python",
+   "repo": "simpeg/simpeg",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via local (check_derivative, van.derivM); the object or callee is not buildable from the signature"
+  },
+  "simpeg/simpeg:tests/pf/test_base_pf_simulation.py:114:TestGetActiveNodes.test_no_inactive_cells_tensor": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "python",
+   "repo": "simpeg/simpeg",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: tensor_mesh, mock_simulation_class)"
+  },
+  "simpeg/simpeg:tests/pf/test_base_pf_simulation.py:123:TestGetActiveNodes.test_no_inactive_cells_tree": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "python",
+   "repo": "simpeg/simpeg",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: tree_mesh, mock_simulation_class)"
+  },
+  "simpeg/simpeg:tests/pf/test_base_pf_simulation.py:132:TestGetActiveNodes.test_inactive_cells_tensor": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "python",
+   "repo": "simpeg/simpeg",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: tensor_mesh, mock_simulation_class)"
+  },
+  "simpeg/simpeg:tests/pf/test_base_pf_simulation.py:149:TestGetActiveNodes.test_inactive_cells_tree": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "python",
+   "repo": "simpeg/simpeg",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: tree_mesh, mock_simulation_class)"
+  },
+  "simpeg/simpeg:tests/utils/test_gmm_utils.py:344:TestCustomPrintMethod.test_custom_print_verbose_method": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "python",
+   "repo": "simpeg/simpeg",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: gmmref, gmm_class)"
+  },
+  "sintefmath/Jutul.jl:ext/JutulPartitionedArraysExt/overloads.jl:149:Jutul.forces_for_timestep": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (Jutul.forces_for_timestep, map); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/KAPreconditioners/KAPreconditioners.jl:53:update_ka_smoother!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (update_smoother!); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/KAPreconditioners/cycle.jl:164:solve!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (residual!, vcycle!); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/KAPreconditioners/kernels.jl:413:coarse_solve!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (ldiv!); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/KAPreconditioners/smoothers/ilu0.jl:571:update_smoother!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (launch_factor_levels!); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/KAPreconditioners/smoothers/ilu0.jl:842:ilu_solve_cpu!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (smoother_damping); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/KAPreconditioners/smoothers/multicolor_ilu.jl:208:update_permuted_ilu!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (update_smoother!); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/KAPreconditioners/sparse_lu.jl:167:sparse_lu_solve_kernel!": {
+   "adapter": false,
+   "adapter_kind": "signature",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: output, rhs, factors, rowptr, colval, diagonal, n)"
+  },
+  "sintefmath/Jutul.jl:src/KernelExecution/execution.jl:991:backend_copyto!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (backend_copyto!); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/ad/AdjointsDI/adjoints.jl:56:solve_adjoint_generic!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (AdjointPackedResult, F, solve_adjoint_generic!); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/ad/AdjointsDI/adjoints.jl:625:reset_context_and_groups": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (SimulationModel); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/ad/ad.jl:537:updated_state_value": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (value); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/ad/ad.jl:539:updated_state_value": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (value); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/ad/gradients.jl:104:solve_adjoint_sensitivities": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (solve_adjoint_sensitivities); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/ad/gradients.jl:114:solve_adjoint_sensitivities": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (solve_adjoint_sensitivities); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/ad/gradients.jl:1181:update_state0_sensitivities!": {
+   "adapter": false,
+   "adapter_kind": "global-julia",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via global-julia (linear_operator); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/ad/local_ad.jl:150:Base.getproperty": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (f, getproperty); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/conservation/conservation.jl:353:update_linearized_system_equation!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (update_linearized_system_equation!); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/conservation/conservation.jl:468:update_linearized_system_subset_conservation_accumulation!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (ad_dims, threaded_fill_conservation_eq!); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/conservation/conservation.jl:661:update_half_face_flux!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (update_half_face_flux_tpfa!); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/conservation/fvm_assembly.jl:197:fvm_update_face_fluxes_inner!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (face_flux!, new_entity_index); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/core_types/core_types.jl:1069:JutulCase": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (JutulCase, setup_parameters, setup_state, setup_state_and_parameters); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/dd/subdomains.jl:208:subforces": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (haskey); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/dd/submodels.jl:2:submodel": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (submodel); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/equations.jl:522:update_linearized_system_equation!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (fill_equation_entries!); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/interpolation.jl:317:update_secondary_variable!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (entity_eachindex); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/linsolve/precond/diagonal.jl:6:update_preconditioner!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (diagonal_precond!); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/linsolve/precond/various.jl:46:update_preconditioner!": {
+   "adapter": false,
+   "adapter_kind": "global-julia",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via global-julia (residual); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/linsolve/utils.jl:52:linear_solver_tolerance": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: cfg, variant, T)"
+  },
+  "sintefmath/Jutul.jl:src/models.jl:317:setup_parameters": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (setup_parameters); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/models.jl:352:setup_state_and_parameters": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (setup_state_and_parameters); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/models.jl:357:setup_state_and_parameters": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (setup_state_and_parameters); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/models.jl:420:setup_storage!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (align_equations_to_linearized_system!, convert_state_ad, haskey, setup_equations_and_primary_variable_views!, setup_line); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/multimodel/crossterm.jl:385:sub_number_of_equations": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (map); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/multimodel/crossterm.jl:386:sub_number_of_degrees_of_freedom": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (map); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/multimodel/gradients.jl:175:transfer_gradient!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (transfer_gradient!); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/multimodel/gradients.jl:197:determine_sparsity_simple": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: variant, F, model, state, state0)"
+  },
+  "sintefmath/Jutul.jl:src/multimodel/model.jl:1164:internal_multimodel_setup_state": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: kwarg, F, model)"
+  },
+  "sintefmath/Jutul.jl:src/multimodel/model.jl:1312:update_extra_state_fields!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (submodel_evaluation_pair, update_extra_state_fields!); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/multimodel/model.jl:1432:apply_boundary_conditions!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (submodel_evaluation_pair); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/multimodel/model.jl:1448:get_output_state": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (submodel_evaluation_pair); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/multimodel/model.jl:326:get_sparse_arguments": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (cross_term_pair); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/multimodel/utils.jl:65:group_linearized_system_offset": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: model, target, fn)"
+  },
+  "sintefmath/Jutul.jl:src/multimodel/utils.jl:87:add_cross_term!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (add_cross_term!, haskey); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/simulator/simulator.jl:402:perform_step!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (extra_debug_output!, get_prepare_step_handler, perform_step_check_convergence_impl!, perform_step_solve_impl!, update_li); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/simulator/simulator.jl:543:perform_step_per_process_initial_update!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (update_secondary_variables!); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/simulator/simulator.jl:751:update_before_step!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (update_before_step!); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/simulator/simulator.jl:781:forces_for_timestep": {
+   "adapter": false,
+   "adapter_kind": "signature",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: per_step, sim, f, timesteps, step_index)"
+  },
+  "sintefmath/Jutul.jl:src/simulator/simulator.jl:785:forces_for_timestep": {
+   "adapter": false,
+   "adapter_kind": "signature",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: per_step, sim, f, timesteps, step_index)"
+  },
+  "sintefmath/Jutul.jl:src/timesteps.jl:108:pick_next_timestep": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (successful_reports); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/timesteps.jl:6:pick_next_timestep": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (*); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/utils.jl:1139:merge_step_report_errors": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: fn, data)"
+  },
+  "sintefmath/Jutul.jl:src/variable_evaluation.jl:242:select_primary_variables!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (select_primary_variables!); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/variables/utils.jl:110:update_primary_variable!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (active_entities, transfer, update_jutul_variable_internal!); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/variables/utils.jl:187:update_value": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (choose_increment, value); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/variables/utils.jl:441:unit_update_direction_local!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (*, choose_increment, unit_update_magnitude_local!); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/variables/utils.jl:511:unit_update_magnitude_local!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (choose_increment); the object or callee is not buildable from the signature"
+  },
+  "sintefmath/Jutul.jl:src/variables/vectorization.jl:89:vectorize_variable_values!": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: dest, idx, idx_state, dest_offset, n_dest, F, state_val, model, variable_def)"
+  },
+  "sintefmath/Jutul.jl:test/adjoints/basic_adjoint.jl:139:solve_in_place!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "sintefmath/Jutul.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (setup_adjoint_storage, solve_adjoint_sensitivities!); the object or callee is not buildable from the signature"
+  },
+  "stfc/PSyclone:src/psyclone/psyir/nodes/psy_data_node.py:285:PSyDataNode.generate_symbols": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "stfc/PSyclone",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (symbol_table.find_or_create_tag, symbol_table.new_symbol); the object or callee is not buildable from the signature"
+  },
+  "stfc/PSyclone:src/psyclone/tests/domain/nemo/transformations/acc_update_test.py:398:test_if_update_device": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "python",
+   "repo": "stfc/PSyclone",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: fortran_reader, fortran_writer)"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/backend/fortran_routine_test.py:287:test_fw_routine_flatten_tables_unresolved_sym": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "python",
+   "repo": "stfc/PSyclone",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: fortran_reader, fortran_writer)"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/frontend/fparser2_select_case_test.py:597:test_unresolved_types_case": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "python",
+   "repo": "stfc/PSyclone",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: fortran_reader, fortran_writer)"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/frontend/fparser2_test.py:2557:test_codeblock_symbol_propagation": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "python",
+   "repo": "stfc/PSyclone",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: f2008_parser, monkeypatch, tmp_path)"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/nodes/acc_directives_test.py:638:test_accdatadirective_update_data_movement_clauses": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "python",
+   "repo": "stfc/PSyclone",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: fortran_reader, fortran_writer)"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:1266:test_omp_task_directive_stepval_not_yet_firstprivate": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "python",
+   "repo": "stfc/PSyclone",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: fortran_reader, fortran_writer, tmpdir)"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:164:test_omp_task_directive_full_step_input_access": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "python",
+   "repo": "stfc/PSyclone",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: fortran_reader, fortran_writer, tmpdir)"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:208:test_omp_task_directive_sub_step_input_access": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "python",
+   "repo": "stfc/PSyclone",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: fortran_reader, fortran_writer, tmpdir)"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:259:test_omp_task_directive_sub_step_access_chunked_loop": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "python",
+   "repo": "stfc/PSyclone",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: fortran_reader, fortran_writer, tmpdir)"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:2818:test_omp_task_directive_multi_step_if_indirection": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "python",
+   "repo": "stfc/PSyclone",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: fortran_reader, fortran_writer, tmpdir)"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:306:test_omp_task_directive_sub_step_access_double_chunked_loop": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "python",
+   "repo": "stfc/PSyclone",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: fortran_reader, fortran_writer, tmpdir)"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:364:test_omp_task_directive_multi_step_access_chunked_loops": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "python",
+   "repo": "stfc/PSyclone",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: fortran_reader, fortran_writer, tmpdir)"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:415:test_omp_task_directive_output_sub_step_access_chunked_loop": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "python",
+   "repo": "stfc/PSyclone",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: fortran_reader, fortran_writer, tmpdir)"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:461:test_omp_task_directive_output_sub_step_access_double_chunked_loop": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "python",
+   "repo": "stfc/PSyclone",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: fortran_reader, fortran_writer, tmpdir)"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:511:test_omp_task_directive_output_multi_step_access_double_chunked_loop": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "python",
+   "repo": "stfc/PSyclone",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: fortran_reader, fortran_writer, tmpdir)"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py:663:test_omp_task_directive_input_sub_step_access_parameter_ignored": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "python",
+   "repo": "stfc/PSyclone",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: fortran_reader, fortran_writer, tmpdir)"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/transformations/inline_trans_test.py:384:test_apply_unresolved_struct_arg": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "python",
+   "repo": "stfc/PSyclone",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: fortran_reader, fortran_writer)"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/transformations/loop_fusion_test.py:289:test_fuse_incorrect_bounds_step": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "stfc/PSyclone",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (fuse_loops); the object or callee is not buildable from the signature"
+  },
+  "stfc/PSyclone:src/psyclone/tests/psyir/transformations/replace_induction_variables_trans_test.py:151:test_riv_other_step_size": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "python",
+   "repo": "stfc/PSyclone",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: fortran_reader, fortran_writer)"
+  },
+  "trixi-framework/Trixi.jl:benchmark/benchmark_ec.jl:24:benchmark_euler": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (DGSEM, SemidiscretizationHyperbolic, TreeMesh); the object or callee is not buildable from the signature"
+  },
+  "trixi-framework/Trixi.jl:examples/p4est_2d_dgsem/elixir_euler_double_mach_amr.jl:59:boundary_condition_mixed_dirichlet_wall": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: u_inner, normal_direction, x, t, surface_flux_function, equations)"
+  },
+  "trixi-framework/Trixi.jl:examples/p4est_2d_dgsem/elixir_euler_double_mach_amr_adaptive_vol_int.jl:59:boundary_condition_mixed_dirichlet_wall": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: u_inner, normal_direction, x, t, surface_flux_function, equations)"
+  },
+  "trixi-framework/Trixi.jl:examples/p4est_2d_dgsem/elixir_euler_imex_warm_bubble.jl:55:boundary_condition_slip_wall_simple": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: u_inner, normal_direction, x, t, surface_flux_function, equations)"
+  },
+  "trixi-framework/Trixi.jl:examples/p4est_2d_dgsem/elixir_euler_subsonic_cylinder.jl:64:boundary_condition_subsonic_constant": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: u_inner, normal_direction, x, t, surface_flux_function, equations)"
+  },
+  "trixi-framework/Trixi.jl:examples/p4est_2d_dgsem/elixir_navierstokes_viscous_shock.jl:121:boundary_condition_outflow": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (flux); the object or callee is not buildable from the signature"
+  },
+  "trixi-framework/Trixi.jl:examples/p4est_3d_dgsem/elixir_euler_ONERA_M6_wing.jl:45:bc_symmetry": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: u_inner, normal_direction, x, t, surface_flux_function, equations)"
+  },
+  "trixi-framework/Trixi.jl:examples/paper_self_gravitating_gas_dynamics/elixir_eulergravity_sedov_blast_wave.jl:66:boundary_condition_sedov_self_gravity": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: u_inner, orientation, direction, x, t, surface_flux_function, equations)"
+  },
+  "trixi-framework/Trixi.jl:examples/tree_1d_dgsem/elixir_eulermulti_two_interacting_blast_waves.jl:45:boundary_condition_two_interacting_blast_waves": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: u_inner, orientation, direction, x, t, surface_flux_function, equations)"
+  },
+  "trixi-framework/Trixi.jl:examples/tree_1d_dgsem/elixir_navierstokes_viscous_shock.jl:118:boundary_condition_outflow": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (flux); the object or callee is not buildable from the signature"
+  },
+  "trixi-framework/Trixi.jl:examples/tree_2d_dgsem/elixir_euler_riemannproblem_quadrants_amr.jl:41:boundary_condition_subsonic": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (flux); the object or callee is not buildable from the signature"
+  },
+  "trixi-framework/Trixi.jl:examples/tree_2d_dgsem/elixir_euleracoustics_co-rotating_vortex_pair.jl:186:(::BoundaryCondition)": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: bc, u_inner, orientation, direction, x, t, surface_flux_function, equations)"
+  },
+  "trixi-framework/Trixi.jl:examples/tree_2d_dgsem/elixir_navierstokes_viscous_shock.jl:112:boundary_condition_inflow": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (flux, initial_condition_viscous_shock); the object or callee is not buildable from the signature"
+  },
+  "trixi-framework/Trixi.jl:examples/tree_3d_dgsem/elixir_euler_sedov_blast_wave.jl:67:boundary_condition_sedov_self_gravity": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: u_inner, orientation, direction, x, t, surface_flux_function, equations)"
+  },
+  "trixi-framework/Trixi.jl:examples/tree_3d_dgsem/elixir_navierstokes_viscous_shock.jl:112:boundary_condition_inflow": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (flux, initial_condition_viscous_shock); the object or callee is not buildable from the signature"
+  },
+  "trixi-framework/Trixi.jl:examples/tree_3d_dgsem/elixir_navierstokes_viscous_shock.jl:120:boundary_condition_outflow": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (flux); the object or callee is not buildable from the signature"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_stage/subcell_limiter_idp_correction.jl:31:(::SubcellLimiterIDPCorrection)": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: limiter!, u_ode, integrator, stage)"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/amr_dg2d.jl:461:adapt!": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: u_ode, adaptor, mesh, equations, dg, cache, difference, limiter!)"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/amr_dg2d.jl:9:rebalance_solver!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (local_leaf_cells, reinit_containers!); the object or callee is not buildable from the signature"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/amr_dg3d.jl:420:adapt!": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: u_ode, adaptor, mesh, equations, dg, cache, difference, limiter!)"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_blockfv_1d.jl:8:integrate": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: normalize, func, u, mesh, equations, dg, cache)"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_blockfv_2d.jl:8:integrate": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: normalize, func, u, mesh, equations, dg, cache)"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg1d.jl:130:integrate_reference_element": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: func, u, element, ::Type{<:AbstractTensorProductMesh{1}}, equations, dg, cache)"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg1d.jl:182:integrate_via_indices": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: normalize, func, u, mesh, equations, dg, cache)"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg1d.jl:207:integrate_via_indices": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: normalize, func, u, mesh, equations, dg, cache)"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg1d.jl:235:integrate": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: normalize, func, u, mesh, equations, dg, cache)"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg2d.jl:257:integrate_reference_element": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: func, u, element, ::Type{<:AbstractTensorProductMesh{2}}, equations, dg, cache)"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg2d.jl:383:integrate_via_indices": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: normalize, func, u, mesh, equations, dg, cache)"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg2d.jl:419:integrate_via_indices": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: normalize, func, ::Nothing, u, mesh, equations, dg, cache)"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg2d.jl:452:integrate_via_indices": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: normalize, func, backend, u, mesh, equations, dg, cache)"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg2d.jl:500:integrate": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: normalize, func, u, mesh, equations, dg, cache)"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg2d.jl:517:integrate": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: normalize, func, u, mesh, equations, equations_parabolic, dg, cache, cache_parabolic)"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg2d_parallel.jl:142:integrate_via_indices": {
+   "adapter": false,
+   "adapter_kind": "signature",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: normalize, func, u, mesh, equations, dg, cache)"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg2d_parallel.jl:223:integrate_via_indices": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: normalize, func, backend, u, mesh, equations, dg, cache)"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg2d_parallel.jl:248:integrate_via_indices": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: normalize, func, backend, u, mesh, equations, dg, cache)"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg3d.jl:297:integrate_reference_element": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: func, u, element, ::Type{<:AbstractTensorProductMesh{3}}, equations, dg, cache)"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg3d.jl:450:integrate_via_indices": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: normalize, func, u, mesh, equations, dg, cache)"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg3d.jl:484:integrate_via_indices": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: normalize, func, ::Nothing, u, mesh, equations, dg, cache)"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg3d.jl:515:integrate_via_indices": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: normalize, func, backend, u, mesh, equations, dg, cache)"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg3d.jl:560:integrate": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: normalize, func, u, mesh, equations, dg, cache)"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg3d.jl:576:integrate": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: normalize, func, u, mesh, equations, equations_parabolic, dg, cache, cache_parabolic)"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg3d_parallel.jl:103:integrate_via_indices": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: normalize, func, backend, u, mesh, equations, dg, cache)"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dg3d_parallel.jl:78:integrate_via_indices": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: normalize, func, backend, u, mesh, equations, dg, cache)"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/analysis_dgmulti.jl:30:integrate": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: normalize, func, u, mesh, equations, dg, cache)"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/euler_acoustics_coupling.jl:171:(::EulerAcousticsCouplingCallback)": {
+   "adapter": false,
+   "adapter_kind": "global-julia",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via global-julia (derivative_discontinuity!); the object or callee is not buildable from the signature"
+  },
+  "trixi-framework/Trixi.jl:src/callbacks_step/stepsize.jl:132:(::DiscreteCallback{Condition, Affect!})": {
+   "adapter": false,
+   "adapter_kind": "signature",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: cb, ode)"
+  },
+  "trixi-framework/Trixi.jl:src/equations/linearized_euler_1d.jl:104:boundary_condition_wall": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: u_inner, orientation, direction, x, t, surface_flux_function, equations)"
+  },
+  "trixi-framework/Trixi.jl:src/equations/linearized_euler_2d.jl:109:boundary_condition_wall": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: u_inner, orientation, direction, x, t, surface_flux_function, equations)"
+  },
+  "trixi-framework/Trixi.jl:src/equations/linearized_euler_3d.jl:127:boundary_condition_wall": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: u_inner, orientation, direction, x, t, surface_flux_function, equations)"
+  },
+  "trixi-framework/Trixi.jl:src/postprocessing/spectral_analysis_2d.jl:33:compute_kinetic_energy_spectrum": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (interpolate_lgl_to_uniform_cartesian); the object or callee is not buildable from the signature"
+  },
+  "trixi-framework/Trixi.jl:src/postprocessing/spectral_analysis_3d.jl:34:compute_kinetic_energy_spectrum": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (interpolate_lgl_to_uniform_cartesian); the object or callee is not buildable from the signature"
+  },
+  "trixi-framework/Trixi.jl:src/semidiscretization/semidiscretization.jl:530:jacobian_ad_forward": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (_jacobian_ad_forward_structarrays); the object or callee is not buildable from the signature"
+  },
+  "trixi-framework/Trixi.jl:src/semidiscretization/semidiscretization.jl:58:integrate": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (func, integrate); the object or callee is not buildable from the signature"
+  },
+  "trixi-framework/Trixi.jl:src/semidiscretization/semidiscretization_euler_acoustics.jl:171:rhs_hyperbolic!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (rhs_hyperbolic!); the object or callee is not buildable from the signature"
+  },
+  "trixi-framework/Trixi.jl:src/semidiscretization/semidiscretization_euler_gravity.jl:594:(::AMRCallback)": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: amr_callback, u_ode, semi, t, iter)"
+  },
+  "trixi-framework/Trixi.jl:src/solvers/blockfv/blockfv.jl:40:integrate": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: f, u, basis)"
+  },
+  "trixi-framework/Trixi.jl:src/solvers/blockfv/blockfv_1d.jl:119:integrate_via_indices": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: normalize, func, u, mesh, equations, dg, cache)"
+  },
+  "trixi-framework/Trixi.jl:src/solvers/blockfv/blockfv_2d.jl:163:integrate_via_indices": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: normalize, func, u, mesh, equations, dg, cache)"
+  },
+  "trixi-framework/Trixi.jl:src/solvers/blockfv/blockfv_p4est_2d.jl:596:integrate_via_indices": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: normalize, func, u, mesh, equations, dg, cache)"
+  },
+  "trixi-framework/Trixi.jl:src/solvers/dgsem/basis_gauss_legendre.jl:123:integrate": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: f, u, basis)"
+  },
+  "trixi-framework/Trixi.jl:src/solvers/dgsem/basis_lobatto_legendre.jl:142:integrate": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: f, u, basis)"
+  },
+  "trixi-framework/Trixi.jl:src/solvers/dgsem_t8code/dg_parallel.jl:7:create_cache_hyperbolic": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (create_cache_all_volume_integrals, init_elements, partition!); the object or callee is not buildable from the signature"
+  },
+  "trixi-framework/Trixi.jl:src/solvers/fdsbp_tree/fdsbp_1d.jl:274:integrate_via_indices": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: normalize, func, u, mesh, equations, dg, cache)"
+  },
+  "trixi-framework/Trixi.jl:src/solvers/fdsbp_tree/fdsbp_2d.jl:339:integrate_via_indices": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: normalize, func, u, mesh, equations, dg, cache)"
+  },
+  "trixi-framework/Trixi.jl:src/solvers/fdsbp_tree/fdsbp_3d.jl:400:integrate_via_indices": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: normalize, func, u, mesh, equations, dg, cache)"
+  },
+  "trixi-framework/Trixi.jl:src/solvers/fdsbp_unstructured/fdsbp_2d.jl:336:integrate_via_indices": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no step-size parameter (required: normalize, func, u, mesh, equations, dg, cache)"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/methods_2N.jl:131:step!": {
+   "adapter": false,
+   "adapter_kind": "object",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via object (integrator.f); the object or callee is not buildable from the signature"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/methods_SSP.jl:170:step!": {
+   "adapter": false,
+   "adapter_kind": "object",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via object (integrator.f); the object or callee is not buildable from the signature"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:244:step!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (PERK_k1!, PERK_k2!, PERK_ki!); the object or callee is not buildable from the signature"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl:173:PairedExplicitRK3": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (PairedExplicitRK3); the object or callee is not buildable from the signature"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl:240:PERK4_kS2_to_kS!": {
+   "adapter": false,
+   "adapter_kind": "object",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via object (integrator.f); the object or callee is not buildable from the signature"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:108:PERK_ki!": {
+   "adapter": false,
+   "adapter_kind": "object",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via object (integrator.f); the object or callee is not buildable from the signature"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:49:calculate_cfl": {
+   "adapter": false,
+   "adapter_kind": "signature",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: ode_algorithm, ode)"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:90:PERK_k1!": {
+   "adapter": false,
+   "adapter_kind": "object",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via object (integrator.f); the object or callee is not buildable from the signature"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:96:PERK_k2!": {
+   "adapter": false,
+   "adapter_kind": "object",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via object (integrator.f); the object or callee is not buildable from the signature"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/relaxation_methods/entropy_relaxation.jl:8:integrate_w_dot_stage": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (integrate_via_indices); the object or callee is not buildable from the signature"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/relaxation_methods/methods_subdiagonal.jl:163:init": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (initialize_callbacks!, ode); the object or callee is not buildable from the signature"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/relaxation_methods/methods_subdiagonal.jl:196:step!": {
+   "adapter": false,
+   "adapter_kind": "object",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via object (integrator.f, relaxation_solver!); the object or callee is not buildable from the signature"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/relaxation_methods/methods_vanderHouwen.jl:233:step!": {
+   "adapter": false,
+   "adapter_kind": "object",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2",
+   "stratum": "DIRECT",
+   "why": "f enters via object (integrator.f, relaxation_solver!); the object or callee is not buildable from the signature"
+  },
+  "trixi-framework/Trixi.jl:src/time_integration/time_integration.jl:111:solve!": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "julia",
+   "repo": "trixi-framework/Trixi.jl",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (step!); the object or callee is not buildable from the signature"
+  },
+  "usnistgov/fipy:fipy/solvers/trilinos/trilinosNonlinearSolver.py:100:TrilinosNonlinearSolver.__init__": {
+   "adapter": false,
+   "adapter_kind": "delegate",
+   "language": "python",
+   "repo": "usnistgov/fipy",
+   "rule": "R2",
+   "stratum": "DELEGATE",
+   "why": "f enters via delegate (TrilinosSolver.__init__); the object or callee is not buildable from the signature"
+  },
+  "usnistgov/fipy:fipy/steppers/stepper.py:42:Stepper.step": {
+   "adapter": false,
+   "adapter_kind": "argument",
+   "language": "python",
+   "repo": "usnistgov/fipy",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: dt)"
+  },
+  "vavrines/Kinetic.jl:example/python/advection.py:91:step": {
+   "adapter": false,
+   "adapter_kind": "signature",
+   "language": "python",
+   "repo": "vavrines/Kinetic.jl",
+   "rule": "R3",
+   "stratum": "DIRECT",
+   "why": "no state parameter (required: f, df, Q, ps, vs, dt)"
+  }
+ },
+ "population_json_sha256": "955ce5165b10f762caf8d379fe907dd3786b6d2d120b70e90d42ca90ce3e762f",
+ "what": "round 3 harvest adapter manifest (harvest_adapters.py); id -> adapter files with sha256, or 'no adapter' with the rule and one line why"
+}
