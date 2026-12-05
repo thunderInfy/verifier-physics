@@ -100,14 +100,16 @@ def test_pinned_files_list(H):
     assert len(files) == 62
     assert ("benchmark/stepmap/delegate_sample.json",
             "ac1372983f5e5a6eb6a1920f348bb8f4b4e0346b729aada08bcefe7267dd6a75") in files
-    # s14 R4-(ii): StepProbe.jl was extended (round-4 use only) after its PIN 13.9 hash; every other pinned file must
-    # still match, and StepProbe.jl must be exactly the file of the R4-(ii) re-pin candidate (PIN_CANDIDATE_R4.md).
+    # s14 R4-(ii) and R4-(ii-b): StepProbe.jl was extended (round-4 use only) after its PIN 13.9 hash; every other
+    # pinned file must still match, and StepProbe.jl must be exactly the file of the re-pin candidate
+    # (PIN_CANDIDATE_R4.md, regenerated for R4-(ii-b): the R4-(ii) hash 77dc9ec5... no longer matches).
     # The round-3 driver's own check (harvest.py run) therefore refuses to restart round 3 on this tree, as it should.
     import re
     r4 = open(os.path.join(ROOT, "benchmark", "stepmap", "PIN_CANDIDATE_R4.md")).read()
     want_r4 = re.search(r"^\| benchmark/stepmap/julia/StepProbe\.jl \| ([0-9a-f]{64}) \| changed \|$", r4, re.M).group(1)
     bad = H.check_pins()["mismatches"]
     assert [(b["path"], b["got"]) for b in bad] == [("benchmark/stepmap/julia/StepProbe.jl", want_r4)]
+    assert want_r4 == "bcc79aaac63dcc3e66e55970076c193f236b19428ffa4cc52c8b7c23b7c5453a"
     assert bad[0]["want"] == "00a561c41ea6a5c8f2901cdda5774cecd68b3e7d011ecf10995c77261a190e93"
 
 

@@ -1,13 +1,14 @@
-# Round 4: s14 R4-(ii) re-pin candidate (2026-12-05)
+# Round 4: s14 R4-(ii) and R4-(ii-b) re-pin candidate (2026-12-05)
 
 Candidate list for re-pinning the round-3 artifacts after the s14 R4-(ii) extension of the Julia probe's
-exact number type (benchmark/stepmap/julia/StepProbe.jl) and its 13.5 gate rerun under AMENDMENT C
-(out/harvest_gate_r4_ii/: PASS). Same file groups as PIN_CANDIDATE.md (round 3, pinned, unchanged). It is
+exact number type and the s14 R4-(ii-b) muladd on its form type (benchmark/stepmap/julia/StepProbe.jl),
+each with its 13.5 gate rerun under AMENDMENT C (out/harvest_gate_r4_ii/ and out/harvest_gate_r4_iib/:
+PASS). Same file groups as PIN_CANDIDATE.md (round 3, pinned, unchanged). It is
 NOT a PIN: the team appends the dated re-pin line to benchmark/ARTIFACT_PREREG.md. Each sha256 is of the
 file as committed at HEAD when this list was written; 'changed' marks a file whose sha256 differs from
 PIN_CANDIDATE.md, 'new' one it does not list. The 'new' files under adapters/harvest/ are the AMENDMENT D
 templates, instance files, manifest and reasons, added after the round-3 list and frozen by the adapter
-manifest and out/harvest_run/RUN_RECORD.json; R4-(ii) changes none of them.
+manifest and out/harvest_run/RUN_RECORD.json; R4-(ii) and R4-(ii-b) change none of them.
 Regenerate: `uv run python benchmark/stepmap/pin_candidate_r4.py` (it reads HEAD).
 
 ## probe and recogniser (Python)
@@ -24,7 +25,7 @@ Regenerate: `uv run python benchmark/stepmap/pin_candidate_r4.py` (it reads HEAD
 
 | file | sha256 | vs round 3 |
 |---|---|---|
-| benchmark/stepmap/julia/StepProbe.jl | 77dc9ec54d3e936067d21aca8e03e3018f6d2df3cccf49b67f87dd49c2ba6119 | changed |
+| benchmark/stepmap/julia/StepProbe.jl | bcc79aaac63dcc3e66e55970076c193f236b19428ffa4cc52c8b7c23b7c5453a | changed |
 | benchmark/stepmap/julia/run_probe.jl | 7afcb099c7ac2fb72711d24818fbbf105afda07848f933d9903478347b63d25e |  |
 | benchmark/stepmap/julia/run_mutants.jl | b24c2fa3954212fbbaf8a24f102104ad235846ffec107cd837157295aa45b239 |  |
 
