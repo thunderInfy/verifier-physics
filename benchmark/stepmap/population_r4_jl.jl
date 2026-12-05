@@ -7,7 +7,8 @@
 # Input frames: a line "FILE <repo> <path> <nbytes>", then exactly nbytes of UTF-8 source; a line "END" ends the stream.
 #
 # A "def" record: repo, path, line, name, functor_type, args (name and type text of every positional and keyword
-# argument, the functor argument first), nested, body (tree). A "file" record: repo, path, error.
+# argument, the functor argument first), nested, npos_min/npos_max (positional arity, -1 = unbounded; added for the
+# one-level reading of the R4-(iii) AMENDMENT), body (tree). A "file" record: repo, path, error.
 # Tree encoding: ["S", name] symbol (GlobalRef: its name); ["L", line] line number node; ["Q", tree] quoted node;
 # ["N", text] number; ["T"] string or other literal; ["E", head, [trees]] expression; ["O"] anything else.
 
@@ -140,6 +141,30 @@ function parse_sig(sig)
     return (exprtext(head), nothing, al)
 end
 
+# Positional arity of a signature, for one-level reading (R4-(iii) AMENDMENT): (required, maximum; -1 = unbounded).
+# Keyword arguments (after ;) do not count; a positional argument with a default is optional; x... is unbounded.
+# Not part of the definition walk copied from population_jl.jl; it only adds two fields to each record.
+function arity(sig)
+    while sig isa Expr && (sig.head == :where || (sig.head == :(::) && length(sig.args) == 2 && sig.args[1] isa Expr && sig.args[1].head == :call))
+        sig = sig.args[1]
+    end
+    lo, hi = 0, 0
+    (sig isa Expr && sig.head == :call) || return (lo, hi)
+    for a in sig.args[2:end]
+        if a isa Expr && a.head == :parameters
+            continue
+        elseif a isa Expr && a.head == :...
+            hi = -1
+        elseif a isa Expr && a.head == :kw
+            hi >= 0 && (hi += 1)
+        else
+            lo += 1
+            hi >= 0 && (hi += 1)
+        end
+    end
+    return (lo, hi)
+end
+
 struct Ctx
     io::IO
     repo::String
@@ -150,8 +175,10 @@ function emit_def(ctx::Ctx, sig, body, line::Int, nested::Bool)
     p = parse_sig(sig)
     p === nothing && return
     name, ftype, al = p
+    lo, hi = arity(sig)
     rec = ["kind" => "def", "repo" => ctx.repo, "path" => ctx.path, "line" => line, "name" => name,
-           "functor_type" => ftype, "args" => al, "nested" => nested, "body" => tree(body)]
+           "functor_type" => ftype, "args" => al, "nested" => nested, "npos_min" => lo, "npos_max" => hi,
+           "body" => tree(body)]
     jval(ctx.io, rec)
     print(ctx.io, '\n')
 end

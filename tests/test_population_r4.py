@@ -294,6 +294,201 @@ def test_jl_definition_lines_match_population_helper(tmp_path):
     assert a == b and len(a) == 5
 
 
+# ---------------------------------------------------------------- one level of delegation (R4-(iii) AMENDMENT)
+
+def test_py_own_body_pass_reads_no_callee():
+    r = py("""
+        def helper(f, y, h):
+            return f(y)
+        def step(f, y, t, h):
+            k1 = helper(f, y, h)
+            k2 = f(t, y + h * k1)
+            return y + h * k2
+        """, "step")
+    assert kept(r) and r["passed_on"] == "own body" and r["via"] == {} and r["followed"] == [], r
+
+
+def test_py_stage_rhs_calls_delegated_one_level_kept():
+    r = py("""
+        def stages(f, y, t, h):
+            k1 = f(t, y)
+            k2 = f(t + h, y + h * k1)
+            return [k1, k2]
+
+        def step(f, y, t, h):
+            k = stages(f, y, t, h)
+            return y + 0.5 * (k[0] + k[1])
+        """, "step")
+    assert r["own"] == {"a": False, "b": False, "c": False}, r  # the first gate's verdict on its own body is unchanged
+    assert kept(r) and r["passed_on"] == "one level", r
+    assert r["via"]["b"]["callee"] == "stages" and r["via"]["b"]["definition"] == "x.py:2", r
+    assert r["via"]["b"]["call"] == "x.py:8", r
+    assert r["b_evidence"].startswith("one level: stages (x.py:2)"), r
+
+
+def test_py_method_delegation_one_level_kept():
+    r = py("""
+        class Stepper:
+            def _stage(self, k):
+                return self.u + self.dt * k
+
+            def _rhs_stage(self):
+                k = self.f(self.u, self.t)
+                self.u = self.u + self.dt * k
+
+            def step(self):
+                self._rhs_stage()
+                self.t += self.dt
+        """, "Stepper.step")
+    assert kept(r) and r["passed_on"] == "one level", r
+    assert r["via"]["b"]["callee"] == "Stepper._rhs_stage", r
+
+
+def test_py_two_levels_excluded():
+    r = py("""
+        def inner(f, y, t, h):
+            k1 = f(t, y)
+            return y + h * k1
+
+        def middle(f, y, t, h):
+            return inner(f, y, t, h)
+
+        def step(f, y, t, h):
+            return middle(f, y, t, h)
+        """, "step")
+    assert not kept(r) and r["passed_on"] is None, r
+    assert r["followed"] == ["middle at x.py:6"], r  # inner is a callee of a callee: never read
+
+
+def test_py_callee_in_another_repository_not_followed():
+    helper_repo = textwrap.dedent("""
+        def stages(f, y, t, h):
+            k1 = f(t, y)
+            return y + h * k1
+        """)
+    src = textwrap.dedent("""
+        from other import stages
+
+        def step(f, y, t, h):
+            return stages(f, y, t, h)
+        """)
+    other = g.index_python({"other.py": helper_repo})
+    # resolved in its own repository (this source alone): not defined there, not followed
+    r = g.gate_python_source(src, "x.py", 4, "step")
+    assert not kept(r) and r["followed"] == [], r
+    # the same call resolved against another repository's definitions would pass: the index is per repository
+    r2 = g.gate_python_source(src, "x.py", 4, "step", index=other)
+    assert kept(r2), r2
+
+
+def test_py_arity_mismatch_not_followed():
+    r = py("""
+        def stages(f, y, t, h, extra):
+            k1 = f(t, y)
+            return y + h * k1
+
+        def step(f, y, t, h):
+            return stages(f, y, t, h)
+        """, "step")
+    assert not kept(r) and r["followed"] == [], r
+
+
+def test_py_call_passing_no_entering_value_not_followed():
+    r = py("""
+        def stages(f, y, t, h):
+            k1 = f(t, y)
+            return y + h * k1
+
+        def step(f, y, t, h):
+            stages(None, 0.0, 0.0, 0.1)
+            return y
+        """, "step")
+    assert not kept(r) and r["followed"] == [], r
+
+
+def test_py_quadrature_that_delegates_still_excluded():
+    r = py("""
+        def _trapezoid(f, a, b, n):
+            h = (b - a) / n
+            s = 0.5 * (f(a) + f(b))
+            for i in range(1, n):
+                s += f(a + i * h)
+            return h * s
+
+        def integrate(f, a, b, n=100):
+            return _trapezoid(f, a, b, n)
+        """, "integrate")
+    assert r["followed"] == ["_trapezoid at x.py:2"], r
+    assert not (r["a"] and r["c"]) and not kept(r), r
+
+
+@julia
+def test_jl_perk_like_delegation_one_level_kept():
+    # the stepper's own body never calls the RHS; stage helpers do (the shape that failed the first gate)
+    r = jl("""
+        @inline function stage_k1!(integrator::AbstractInt, p)
+            integrator.f(integrator.k1, integrator.u, p, integrator.t)
+            return nothing
+        end
+
+        @inline function stage_ki!(integrator::AbstractInt, p, alg, stage)
+            for i in eachindex(integrator.u)
+                integrator.u_tmp[i] = integrator.u[i] + integrator.dt * alg.a[stage] * integrator.du[i]
+            end
+            integrator.f(integrator.du, integrator.u_tmp, p, integrator.t + alg.c[stage] * integrator.dt)
+            return nothing
+        end
+
+        function step!(integrator::SomeInt)
+            @unpack prob = integrator.sol
+            @unpack alg = integrator
+            stage_k1!(integrator, prob.p)
+            for stage in 2:(alg.num_stages)
+                stage_ki!(integrator, prob.p, alg, stage)
+            end
+            for i in eachindex(integrator.u)
+                integrator.u[i] += integrator.dt * (alg.b1 * integrator.k1[i] + alg.bS * integrator.du[i])
+            end
+            integrator.t += integrator.dt
+        end
+        """, "step!")
+    assert not r["own"]["b"], r
+    assert kept(r) and r["passed_on"] == "one level", r
+    assert r["via"]["b"]["callee"] == "stage_k1!" or r["via"]["b"]["callee"] == "stage_ki!", r
+    assert r["via"]["c"]["callee"] == "stage_ki!", r
+
+
+@julia
+def test_jl_two_levels_excluded():
+    r = jl("""
+        function inner!(integrator, p)
+            integrator.f(integrator.du, integrator.u, p, integrator.t)
+            @. integrator.u += integrator.dt * integrator.du
+        end
+        middle!(integrator, p) = inner!(integrator, p)
+        function step!(integrator)
+            middle!(integrator, integrator.p)
+        end
+        """, "step!")
+    assert not kept(r), r
+    assert [x.split(" at ")[0] for x in r["followed"]] == ["middle!"], r
+
+
+@julia
+def test_jl_arity_and_unresolvable_callee():
+    r = jl("""
+        function inner!(integrator, p, extra)
+            integrator.f(integrator.du, integrator.u, p, integrator.t)
+            @. integrator.u += integrator.dt * integrator.du
+        end
+        function step!(integrator)
+            inner!(integrator, integrator.p)
+            OtherPkg.kernel!(integrator)
+        end
+        """, "step!")
+    assert not kept(r) and r["followed"] == [], r
+
+
 # ---------------------------------------------------------------- pins untouched
 
 def test_population_py_unchanged():
