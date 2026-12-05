@@ -1,0 +1,442 @@
+{
+ "moose SSPRK.solveStep ssprk11": {
+  "verdict": "RK-FORM",
+  "table_kind": "COMPUTED",
+  "contract": "state",
+  "stages": 1,
+  "A": [
+   [
+    "0"
+   ]
+  ],
+  "b": [
+   "1"
+  ],
+  "c": [
+   "0"
+  ],
+  "c_read": [
+   "0"
+  ],
+  "alpha": [
+   "1"
+  ],
+  "c_note": null,
+  "gamma": [
+   "1"
+  ],
+  "gamma_out": "1",
+  "y_rule": [
+   {
+    "where": "stage 1",
+    "value": "1",
+    "target": "1",
+    "gap": "0",
+    "n": 0,
+    "S": "1",
+    "kind": "EXACT",
+    "bound": "0",
+    "status": "CONSISTENT"
+   },
+   {
+    "where": "output",
+    "value": "1",
+    "target": "1",
+    "gap": "0",
+    "n": 0,
+    "S": "1",
+    "kind": "EXACT",
+    "bound": "0",
+    "status": "CONSISTENT"
+   }
+  ],
+  "radius": {
+   "A": [
+    [
+     "0"
+    ]
+   ],
+   "b": [
+    "0"
+   ],
+   "c": [
+    "0"
+   ]
+  },
+  "inexact": {
+   "A": [
+    [
+     false
+    ]
+   ],
+   "b": [
+    false
+   ],
+   "c": [
+    false
+   ]
+  },
+  "used_float": true,
+  "problems": [],
+  "scope": "the executed path at the three probed (t, h) pairs only",
+  "rk_round2": {
+   "table_kind": "COMPUTED",
+   "orders": {
+    "1": {
+     "autonomous": "VERIFIED",
+     "nonautonomous": "VERIFIED"
+    },
+    "2": {
+     "autonomous": "COMPUTED-OUTSIDE-BOUND",
+     "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+    },
+    "3": {
+     "autonomous": "COMPUTED-OUTSIDE-BOUND",
+     "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+    },
+    "4": {
+     "autonomous": "COMPUTED-OUTSIDE-BOUND",
+     "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+    }
+   },
+   "stage_times": [
+    "CONSISTENT"
+   ],
+   "nonautonomous_exact_order": 1,
+   "nonautonomous_within_bound_order": 1
+  },
+  "adapter": "benchmark/stepmap/adapters/moose.py"
+ },
+ "moose SSPRK.solveStep ssprk22": {
+  "verdict": "RK-FORM",
+  "table_kind": "COMPUTED",
+  "contract": "state",
+  "stages": 2,
+  "A": [
+   [
+    "0",
+    "0"
+   ],
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "b": [
+   "1/2",
+   "1/2"
+  ],
+  "c": [
+   "0",
+   "1"
+  ],
+  "c_read": [
+   "0",
+   "1"
+  ],
+  "alpha": [
+   "1",
+   "1"
+  ],
+  "c_note": null,
+  "gamma": [
+   "1",
+   "1"
+  ],
+  "gamma_out": "1",
+  "y_rule": [
+   {
+    "where": "stage 1",
+    "value": "1",
+    "target": "1",
+    "gap": "0",
+    "n": 0,
+    "S": "1",
+    "kind": "EXACT",
+    "bound": "0",
+    "status": "CONSISTENT"
+   },
+   {
+    "where": "stage 2",
+    "value": "1",
+    "target": "1",
+    "gap": "0",
+    "n": 0,
+    "S": "1",
+    "kind": "EXACT",
+    "bound": "0",
+    "status": "CONSISTENT"
+   },
+   {
+    "where": "output",
+    "value": "1",
+    "target": "1",
+    "gap": "0",
+    "n": 0,
+    "S": "1",
+    "kind": "EXACT",
+    "bound": "0",
+    "status": "CONSISTENT"
+   }
+  ],
+  "radius": {
+   "A": [
+    [
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0"
+    ]
+   ],
+   "b": [
+    "0",
+    "0"
+   ],
+   "c": [
+    "0",
+    "0"
+   ]
+  },
+  "inexact": {
+   "A": [
+    [
+     false,
+     false
+    ],
+    [
+     false,
+     false
+    ]
+   ],
+   "b": [
+    false,
+    false
+   ],
+   "c": [
+    false,
+    false
+   ]
+  },
+  "used_float": true,
+  "problems": [],
+  "scope": "the executed path at the three probed (t, h) pairs only",
+  "rk_round2": {
+   "table_kind": "COMPUTED",
+   "orders": {
+    "1": {
+     "autonomous": "VERIFIED",
+     "nonautonomous": "VERIFIED"
+    },
+    "2": {
+     "autonomous": "VERIFIED",
+     "nonautonomous": "VERIFIED"
+    },
+    "3": {
+     "autonomous": "COMPUTED-OUTSIDE-BOUND",
+     "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+    },
+    "4": {
+     "autonomous": "COMPUTED-OUTSIDE-BOUND",
+     "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+    }
+   },
+   "stage_times": [
+    "CONSISTENT",
+    "CONSISTENT"
+   ],
+   "nonautonomous_exact_order": 2,
+   "nonautonomous_within_bound_order": 2
+  },
+  "adapter": "benchmark/stepmap/adapters/moose.py"
+ },
+ "moose SSPRK.solveStep ssprk33": {
+  "verdict": "RK-FORM",
+  "table_kind": "COMPUTED-WITHIN-BOUND",
+  "contract": "state",
+  "stages": 3,
+  "A": [
+   [
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "1",
+    "0",
+    "0"
+   ],
+   [
+    "1/4",
+    "1/4",
+    "0"
+   ]
+  ],
+  "b": [
+   "6004799503160661/36028797018963968",
+   "6004799503160661/36028797018963968",
+   "6004799503160661/9007199254740992"
+  ],
+  "c": [
+   "0",
+   "1",
+   "1/2"
+  ],
+  "c_read": [
+   "0",
+   "1",
+   "1/2"
+  ],
+  "alpha": [
+   "1",
+   "1",
+   "1"
+  ],
+  "c_note": null,
+  "gamma": [
+   "1",
+   "1",
+   "1"
+  ],
+  "gamma_out": "18014398509481983/18014398509481984",
+  "y_rule": [
+   {
+    "where": "stage 1",
+    "value": "1",
+    "target": "1",
+    "gap": "0",
+    "n": 0,
+    "S": "1",
+    "kind": "EXACT",
+    "bound": "0",
+    "status": "CONSISTENT"
+   },
+   {
+    "where": "stage 2",
+    "value": "1",
+    "target": "1",
+    "gap": "0",
+    "n": 0,
+    "S": "1",
+    "kind": "EXACT",
+    "bound": "0",
+    "status": "CONSISTENT"
+   },
+   {
+    "where": "stage 3",
+    "value": "1",
+    "target": "1",
+    "gap": "0",
+    "n": 0,
+    "S": "1",
+    "kind": "EXACT",
+    "bound": "0",
+    "status": "CONSISTENT"
+   },
+   {
+    "where": "output",
+    "value": "18014398509481983/18014398509481984",
+    "target": "1",
+    "gap": "1/18014398509481984",
+    "n": 2,
+    "S": "18014398509481983/18014398509481984",
+    "kind": "FLOATING",
+    "bound": "6004799503160661/27043212804868887893796831887360",
+    "status": "CONSISTENT-WITHIN-BOUND"
+   }
+  ],
+  "radius": {
+   "A": [
+    [
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0"
+    ]
+   ],
+   "b": [
+    "6004799503160661/324518553658426690754359001612288",
+    "6004799503160661/324518553658426690754359001612288",
+    "6004799503160661/81129638414606672688589750403072"
+   ],
+   "c": [
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  "inexact": {
+   "A": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ]
+   ],
+   "b": [
+    true,
+    true,
+    true
+   ],
+   "c": [
+    false,
+    false,
+    false
+   ]
+  },
+  "used_float": true,
+  "problems": [],
+  "scope": "the executed path at the three probed (t, h) pairs only",
+  "rk_round2": {
+   "table_kind": "COMPUTED",
+   "orders": {
+    "1": {
+     "autonomous": "COMPUTED-WITHIN-BOUND",
+     "nonautonomous": "COMPUTED-WITHIN-BOUND"
+    },
+    "2": {
+     "autonomous": "COMPUTED-WITHIN-BOUND",
+     "nonautonomous": "COMPUTED-WITHIN-BOUND"
+    },
+    "3": {
+     "autonomous": "COMPUTED-WITHIN-BOUND",
+     "nonautonomous": "COMPUTED-WITHIN-BOUND"
+    },
+    "4": {
+     "autonomous": "COMPUTED-OUTSIDE-BOUND",
+     "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+    }
+   },
+   "stage_times": [
+    "CONSISTENT",
+    "CONSISTENT",
+    "CONSISTENT"
+   ],
+   "nonautonomous_exact_order": 0,
+   "nonautonomous_within_bound_order": 3,
+   "verified_suppressed": [],
+   "table_kind_y_rule": "COMPUTED-WITHIN-BOUND"
+  },
+  "adapter": "benchmark/stepmap/adapters/moose.py"
+ }
+}

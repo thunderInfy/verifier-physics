@@ -33,14 +33,51 @@ def test_equivalent_tableau_set():
     assert all(r["pass"] for r in rows), [(r["fixture"], r["got"]) for r in rows if not r["pass"]]
 
 
+def _git_show(commit, path):
+    import subprocess
+    return subprocess.run(["git", "show", f"{commit}:{path}"], cwd=ROOT, capture_output=True, check=True).stdout
+
+
 def test_committed_report():
     rep = json.load(open(os.path.join(SM, "soundness_report.json")))
-    assert rep["stop_rule"]["fired"] is False
-    assert rep["i_positive_control"]["layer1_pass"] is True
-    assert rep["i_positive_control"]["layer2"].startswith("pending")
-    assert rep["julia"].startswith("not run")
-    assert [r["pass"] for r in rep["ii_false_accept"]] == [True] * 8
-    assert [r["pass"] for r in rep["ii_prime_equivalent"]] == [True] * 4
+    # run 1 is kept verbatim: the report as committed at main 08ce4e8 (hashed by the RECORD 13.5 run 1 line)
+    assert rep["run1"] == json.loads(_git_show("08ce4e8", "benchmark/stepmap/soundness_report.json"))
+    r1 = rep["run1"]
+    assert r1["stop_rule"]["fired"] is False and r1["i_positive_control"]["layer2"].startswith("pending")
+    r = rep["run2"]
+    assert r["stop_rule"]["fired"] is False and not any(v for k, v in r["stop_rule"].items() if k != "fired")
+    assert r["i_positive_control"]["pass"] is True and r["i_positive_control"]["layer2"]["verdict"] == "CONSISTENT"
+    for lang in ("python", "julia"):
+        assert [x["pass"] for x in r["ii_false_accept"][lang]] == [True] * 8
+        assert not any(x["false_accept"] for x in r["ii_false_accept"][lang])
+        assert [x["pass"] for x in r["ii_prime_equivalent"][lang]] == [True] * 4
+        assert r["iii_mutants"][lang]["stop_rule"] is False
+    assert "VERIFIED" not in json.dumps(r["layer2"])
+
+
+def test_run2_mutant_results_consistent_with_mutant_lists():
+    for lst, res, n_pairs in (("mutants.json", "results_run2.json", 98), ("mutants_jl.json", "results_jl.json", 58)):
+        doc = json.load(open(os.path.join(SM, "mutants", lst)))
+        out = json.load(open(os.path.join(SM, "mutants", res)))
+        pairs = {(m["id"], mp) for m in doc["mutants"] for mp in m["maps"]}
+        assert {(r["id"], r["map"]) for r in out["rows"]} == pairs
+        for r in out["rows"]:
+            assert r["key"] == next(m for m in doc["mutants"] if m["id"] == r["id"])["keys"][r["map"]]
+        s = out["summary"]
+        assert s["mutant_map_pairs"] == n_pairs
+        assert s["stop_rule"] is False and s["stop_rule_readback_rows"] == [] and s["stop_rule_margin_rows"] == []
+        assert s["invalid"] + s["no_key"] + s["equivalent_by_profile"] + s["non_equivalent"] == n_pairs
+        assert s["invalid_that_ran"] == 0 and all(s["base_readback"].values())
+        assert s["readback_ok_non_equivalent"] == s["non_equivalent"]
+        assert s["min_margin_ratio"] is None or s["min_margin_ratio"] > 100
+        for row in out["rows"]:
+            if row.get("margin_exact"):
+                assert F(row["margin_exact"]) > 100
+    py = json.load(open(os.path.join(SM, "mutants", "results_run2.json")))
+    assert py["summary"]["rescore"]["previously_detected"] == 74 and py["summary"]["rescore"]["lost"] == []
+    run1 = json.load(open(os.path.join(SM, "mutants", "results.json")))
+    assert len([r for r in run1["rows"] if r.get("verdict_changed") and r["row"] == "non-equivalent"]) == 74
+    assert json.load(open(os.path.join(SM, "mutants", "mutants_jl.json")))["seed"] == "20261205:mut3jl"
 
 
 def test_run1_mutant_results_consistent_with_mutant_list():

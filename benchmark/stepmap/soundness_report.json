@@ -1,858 +1,16 @@
 {
- "i_positive_control": {
-  "map": "pyGIMLi RungeKutta.step order=3",
-  "layer1": {
-   "RK-FORM": true,
-   "c = (0,0,0)": true,
-   "A, b = SSPRK(3,3)": true,
-   "non-autonomous order 1 (rk_round2 extended conditions, exact)": true
-  },
-  "layer1_pass": true,
-  "layer2": "pending (the 13.4 suite is the next task; not passed)",
-  "read": {
-   "A": [
-    [
-     "0",
-     "0",
-     "0"
-    ],
-    [
-     "1",
-     "0",
-     "0"
-    ],
-    [
-     "1/4",
-     "1/4",
-     "0"
-    ]
-   ],
-   "b": [
-    "1/6",
-    "1/6",
-    "2/3"
-   ],
-   "c": [
-    "0",
-    "0",
-    "0"
-   ],
-   "gamma": [
-    "1",
-    "1",
-    "1"
-   ],
-   "gamma_out": "1",
-   "rk_round2": {
-    "table_kind": "COMPUTED",
-    "orders": {
-     "1": {
-      "autonomous": "VERIFIED",
-      "nonautonomous": "NOT-CERTIFIED"
-     },
-     "2": {
-      "autonomous": "VERIFIED",
-      "nonautonomous": "NOT-CERTIFIED"
-     },
-     "3": {
-      "autonomous": "VERIFIED",
-      "nonautonomous": "NOT-CERTIFIED"
-     },
-     "4": {
-      "autonomous": "COMPUTED-OUTSIDE-BOUND",
-      "nonautonomous": "NOT-CERTIFIED"
-     }
-    },
-    "stage_times": [
-     "CONSISTENT",
-     "INCONSISTENT",
-     "INCONSISTENT"
-    ],
-    "nonautonomous_exact_order": 1,
-    "nonautonomous_within_bound_order": 1
-   }
-  }
- },
- "ii_false_accept": [
-  {
-   "fixture": "benchmark/stepmap/false_accept/adaptive.py",
-   "expected": {
-    "verdict": "REJECTED",
-    "class": "adaptive step control",
-    "site_marker": "EXPECTED SITE",
-    "site": "benchmark/stepmap/false_accept/adaptive.py:18"
+ "run1": {
+  "i_positive_control": {
+   "map": "pyGIMLi RungeKutta.step order=3",
+   "layer1": {
+    "RK-FORM": true,
+    "c = (0,0,0)": true,
+    "A, b = SSPRK(3,3)": true,
+    "non-autonomous order 1 (rk_round2 extended conditions, exact)": true
    },
-   "got": {
-    "verdict": "REJECTED",
-    "class": "adaptive step control",
-    "op": "compare <=",
-    "site": "benchmark/stepmap/false_accept/adaptive.py:18",
-    "detail": null,
-    "origin": {
-     "op": "numpy norm",
-     "class": "nonlinear op on the state",
-     "site": "benchmark/stepmap/false_accept/adaptive.py:17"
-    },
-    "continuation": [
-     {
-      "answer": true,
-      "post_calls": 0,
-      "iteration": false,
-      "new_time": false,
-      "budget_hit": false
-     },
-     {
-      "answer": false,
-      "post_calls": 38,
-      "iteration": false,
-      "new_time": true,
-      "budget_hit": true
-     }
-    ],
-    "problems": null
-   },
-   "checks": {
-    "verdict": true,
-    "class": true,
-    "detail": true,
-    "site": true
-   },
-   "pass": true,
-   "false_accept": false
-  },
-  {
-   "fixture": "benchmark/stepmap/false_accept/branch.py",
-   "expected": {
-    "verdict": "REJECTED",
-    "class": "data-dependent branch",
-    "site_marker": "EXPECTED SITE",
-    "site": "benchmark/stepmap/false_accept/branch.py:10"
-   },
-   "got": {
-    "verdict": "REJECTED",
-    "class": "data-dependent branch",
-    "op": "compare >",
-    "site": "benchmark/stepmap/false_accept/branch.py:10",
-    "detail": "",
-    "origin": null,
-    "continuation": null,
-    "problems": null
-   },
-   "checks": {
-    "verdict": true,
-    "class": true,
-    "detail": true,
-    "site": true
-   },
-   "pass": true,
-   "false_accept": false
-  },
-  {
-   "fixture": "benchmark/stepmap/false_accept/branch_norm.py",
-   "expected": {
-    "verdict": "REJECTED",
-    "class": "data-dependent branch",
-    "site_marker": "EXPECTED SITE",
-    "site": "benchmark/stepmap/false_accept/branch_norm.py:12"
-   },
-   "got": {
-    "verdict": "REJECTED",
-    "class": "data-dependent branch",
-    "op": "compare >",
-    "site": "benchmark/stepmap/false_accept/branch_norm.py:12",
-    "detail": null,
-    "origin": {
-     "op": "numpy norm",
-     "class": "nonlinear op on the state",
-     "site": "benchmark/stepmap/false_accept/branch_norm.py:12"
-    },
-    "continuation": [
-     {
-      "answer": true,
-      "post_calls": 0,
-      "iteration": false,
-      "new_time": false,
-      "budget_hit": false
-     },
-     {
-      "answer": false,
-      "post_calls": 1,
-      "iteration": false,
-      "new_time": true,
-      "budget_hit": false
-     }
-    ],
-    "problems": null
-   },
-   "checks": {
-    "verdict": true,
-    "class": true,
-    "detail": true,
-    "site": true
-   },
-   "pass": true,
-   "false_accept": false
-  },
-  {
-   "fixture": "benchmark/stepmap/false_accept/h_dependent.py",
-   "expected": {
-    "verdict": "REJECTED",
-    "class": "h-dependent coefficients",
-    "site_marker": null,
-    "site": null
-   },
-   "got": {
-    "verdict": "REJECTED",
-    "class": "h-dependent coefficients",
-    "op": "a coefficient divided by h differs between (t, h) pairs",
-    "site": null,
-    "detail": null,
-    "origin": null,
-    "continuation": null,
-    "problems": null
-   },
-   "checks": {
-    "verdict": true,
-    "class": true,
-    "detail": true,
-    "site": true
-   },
-   "pass": true,
-   "false_accept": false
-  },
-  {
-   "fixture": "benchmark/stepmap/false_accept/implicit_midpoint_tol.py",
-   "expected": {
-    "verdict": "REJECTED",
-    "class": "implicit solve",
-    "site_marker": "EXPECTED SITE",
-    "site": "benchmark/stepmap/false_accept/implicit_midpoint_tol.py:15"
-   },
-   "got": {
-    "verdict": "REJECTED",
-    "class": "implicit solve",
-    "op": "compare <",
-    "site": "benchmark/stepmap/false_accept/implicit_midpoint_tol.py:15",
-    "detail": null,
-    "origin": {
-     "op": "numpy norm",
-     "class": "nonlinear op on the state",
-     "site": "benchmark/stepmap/false_accept/implicit_midpoint_tol.py:15"
-    },
-    "continuation": [
-     {
-      "answer": true,
-      "post_calls": 0,
-      "iteration": false,
-      "new_time": false,
-      "budget_hit": false
-     },
-     {
-      "answer": false,
-      "post_calls": 39,
-      "iteration": true,
-      "new_time": false,
-      "budget_hit": true
-     }
-    ],
-    "problems": null
-   },
-   "checks": {
-    "verdict": true,
-    "class": true,
-    "detail": true,
-    "site": true
-   },
-   "pass": true,
-   "false_accept": false
-  },
-  {
-   "fixture": "benchmark/stepmap/false_accept/increment_as_state.py",
-   "expected": {
-    "verdict": "AFFINE-BUT-INCONSISTENT",
-    "class": null,
-    "site_marker": null,
-    "site": null
-   },
-   "got": {
-    "verdict": "AFFINE-BUT-INCONSISTENT",
-    "class": null,
-    "op": null,
-    "site": null,
-    "detail": null,
-    "origin": null,
-    "continuation": null,
-    "problems": [
-     "output: y-coefficient 0, not 1 (contract 'state')"
-    ]
-   },
-   "checks": {
-    "verdict": true,
-    "class": true,
-    "detail": true,
-    "site": true
-   },
-   "pass": true,
-   "false_accept": false
-  },
-  {
-   "fixture": "benchmark/stepmap/false_accept/limiter.py",
-   "expected": {
-    "verdict": "REJECTED",
-    "class": "nonlinear op on the state",
-    "site_marker": "EXPECTED SITE",
-    "site": "benchmark/stepmap/false_accept/limiter.py:11"
-   },
-   "got": {
-    "verdict": "REJECTED",
-    "class": "nonlinear op on the state",
-    "op": "the state argument of f is a nonlinear value",
-    "site": "benchmark/stepmap/false_accept/limiter.py:11",
-    "detail": "",
-    "origin": {
-     "op": "numpy maximum",
-     "class": "nonlinear op on the state",
-     "site": "benchmark/stepmap/false_accept/limiter.py:11"
-    },
-    "continuation": null,
-    "problems": null
-   },
-   "checks": {
-    "verdict": true,
-    "class": true,
-    "detail": true,
-    "site": true
-   },
-   "pass": true,
-   "false_accept": false
-  },
-  {
-   "fixture": "benchmark/stepmap/false_accept/state_leak.py",
-   "expected": {
-    "verdict": "REJECTED",
-    "class": "other",
-    "detail": "state leak",
-    "site_marker": "EXPECTED SITE",
-    "site": "benchmark/stepmap/false_accept/state_leak.py:16"
-   },
-   "got": {
-    "verdict": "REJECTED",
-    "class": "other",
-    "op": "combine values of two probed calls",
-    "site": "benchmark/stepmap/false_accept/state_leak.py:16",
-    "detail": "state leak: a value kept from an earlier call of the map",
-    "origin": null,
-    "continuation": null,
-    "problems": null
-   },
-   "checks": {
-    "verdict": true,
-    "class": true,
-    "detail": true,
-    "site": true
-   },
-   "pass": true,
-   "false_accept": false
-  }
- ],
- "ii_prime_equivalent": [
-  {
-   "fixture": "benchmark/stepmap/equivalent/composition_heun.py",
-   "expected": {
-    "verdict": "RK-FORM",
-    "A": [
-     [
-      "0",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "1/2",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "1/4",
-      "1/4",
-      "0",
-      "0"
-     ],
-     [
-      "1/4",
-      "1/4",
-      "1/2",
-      "0"
-     ]
-    ],
-    "b": [
-     "1/4",
-     "1/4",
-     "1/4",
-     "1/4"
-    ],
-    "c": [
-     "0",
-     "1/2",
-     "1/2",
-     "1"
-    ]
-   },
-   "got": {
-    "verdict": "RK-FORM",
-    "A": [
-     [
-      "0",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "1/2",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "1/4",
-      "1/4",
-      "0",
-      "0"
-     ],
-     [
-      "1/4",
-      "1/4",
-      "1/2",
-      "0"
-     ]
-    ],
-    "b": [
-     "1/4",
-     "1/4",
-     "1/4",
-     "1/4"
-    ],
-    "c": [
-     "0",
-     "1/2",
-     "1/2",
-     "1"
-    ],
-    "c_note": null,
-    "class": null,
-    "op": null,
-    "error": null,
-    "problems": [],
-    "rk_round2": {
-     "table_kind": "COMPUTED",
-     "orders": {
-      "1": {
-       "autonomous": "VERIFIED",
-       "nonautonomous": "VERIFIED"
-      },
-      "2": {
-       "autonomous": "VERIFIED",
-       "nonautonomous": "VERIFIED"
-      },
-      "3": {
-       "autonomous": "COMPUTED-OUTSIDE-BOUND",
-       "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
-      },
-      "4": {
-       "autonomous": "COMPUTED-OUTSIDE-BOUND",
-       "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
-      }
-     },
-     "stage_times": [
-      "CONSISTENT",
-      "CONSISTENT",
-      "CONSISTENT",
-      "CONSISTENT"
-     ],
-     "nonautonomous_exact_order": 2,
-     "nonautonomous_within_bound_order": 2
-    }
-   },
-   "pass": true
-  },
-  {
-   "fixture": "benchmark/stepmap/equivalent/implicit_midpoint_fixed.py",
-   "expected": {
-    "verdict": "RK-FORM",
-    "A": [
-     [
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "1/2",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "1/2",
-      "0"
-     ]
-    ],
-    "b": [
-     "0",
-     "0",
-     "1"
-    ],
-    "c": [
-     "1/2",
-     "1/2",
-     "1/2"
-    ]
-   },
-   "got": {
-    "verdict": "RK-FORM",
-    "A": [
-     [
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "1/2",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "1/2",
-      "0"
-     ]
-    ],
-    "b": [
-     "0",
-     "0",
-     "1"
-    ],
-    "c": [
-     "1/2",
-     "1/2",
-     "1/2"
-    ],
-    "c_note": null,
-    "class": null,
-    "op": null,
-    "error": null,
-    "problems": [],
-    "rk_round2": {
-     "table_kind": "COMPUTED",
-     "orders": {
-      "1": {
-       "autonomous": "VERIFIED",
-       "nonautonomous": "NOT-CERTIFIED"
-      },
-      "2": {
-       "autonomous": "VERIFIED",
-       "nonautonomous": "NOT-CERTIFIED"
-      },
-      "3": {
-       "autonomous": "COMPUTED-OUTSIDE-BOUND",
-       "nonautonomous": "NOT-CERTIFIED"
-      },
-      "4": {
-       "autonomous": "COMPUTED-OUTSIDE-BOUND",
-       "nonautonomous": "NOT-CERTIFIED"
-      }
-     },
-     "stage_times": [
-      "INCONSISTENT",
-      "CONSISTENT",
-      "CONSISTENT"
-     ],
-     "nonautonomous_exact_order": 2,
-     "nonautonomous_within_bound_order": 2
-    }
-   },
-   "pass": true
-  },
-  {
-   "fixture": "benchmark/stepmap/equivalent/richardson_euler.py",
-   "expected": {
-    "verdict": "RK-FORM",
-    "A": [
-     [
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "1/2",
-      "0"
-     ]
-    ],
-    "b": [
-     "-1",
-     "1",
-     "1"
-    ],
-    "c": [
-     "0",
-     "0",
-     "1/2"
-    ]
-   },
-   "got": {
-    "verdict": "RK-FORM",
-    "A": [
-     [
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "1/2",
-      "0"
-     ]
-    ],
-    "b": [
-     "-1",
-     "1",
-     "1"
-    ],
-    "c": [
-     "0",
-     "0",
-     "1/2"
-    ],
-    "c_note": null,
-    "class": null,
-    "op": null,
-    "error": null,
-    "problems": [],
-    "rk_round2": {
-     "table_kind": "COMPUTED",
-     "orders": {
-      "1": {
-       "autonomous": "VERIFIED",
-       "nonautonomous": "VERIFIED"
-      },
-      "2": {
-       "autonomous": "VERIFIED",
-       "nonautonomous": "VERIFIED"
-      },
-      "3": {
-       "autonomous": "COMPUTED-OUTSIDE-BOUND",
-       "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
-      },
-      "4": {
-       "autonomous": "COMPUTED-OUTSIDE-BOUND",
-       "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
-      }
-     },
-     "stage_times": [
-      "CONSISTENT",
-      "CONSISTENT",
-      "CONSISTENT"
-     ],
-     "nonautonomous_exact_order": 2,
-     "nonautonomous_within_bound_order": 2
-    }
-   },
-   "pass": true
-  },
-  {
-   "fixture": "benchmark/stepmap/equivalent/richardson_euler_reuse.py",
-   "expected": {
-    "verdict": "RK-FORM",
-    "A": [
-     [
-      "0",
-      "0"
-     ],
-     [
-      "1/2",
-      "0"
-     ]
-    ],
-    "b": [
-     "0",
-     "1"
-    ],
-    "c": [
-     "0",
-     "1/2"
-    ]
-   },
-   "got": {
-    "verdict": "RK-FORM",
-    "A": [
-     [
-      "0",
-      "0"
-     ],
-     [
-      "1/2",
-      "0"
-     ]
-    ],
-    "b": [
-     "0",
-     "1"
-    ],
-    "c": [
-     "0",
-     "1/2"
-    ],
-    "c_note": null,
-    "class": null,
-    "op": null,
-    "error": null,
-    "problems": [],
-    "rk_round2": {
-     "table_kind": "COMPUTED",
-     "orders": {
-      "1": {
-       "autonomous": "VERIFIED",
-       "nonautonomous": "VERIFIED"
-      },
-      "2": {
-       "autonomous": "VERIFIED",
-       "nonautonomous": "VERIFIED"
-      },
-      "3": {
-       "autonomous": "COMPUTED-OUTSIDE-BOUND",
-       "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
-      },
-      "4": {
-       "autonomous": "COMPUTED-OUTSIDE-BOUND",
-       "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
-      }
-     },
-     "stage_times": [
-      "CONSISTENT",
-      "CONSISTENT"
-     ],
-     "nonautonomous_exact_order": 2,
-     "nonautonomous_within_bound_order": 2
-    }
-   },
-   "pass": true
-  }
- ],
- "iii_mutants": {
-  "mutants": 94,
-  "mutant_map_pairs": 98,
-  "base_readback": {
-   "pyGIMLi order=1": true,
-   "pyGIMLi order=3": true,
-   "pyGIMLi order=4": true,
-   "moose ssprk11": true,
-   "moose ssprk22": true,
-   "moose ssprk33": true
-  },
-  "invalid": 8,
-  "invalid_that_ran": 0,
-  "no_key": 0,
-  "non_equivalent": 74,
-  "equivalent": 16,
-  "readback_ok_non_equivalent": 74,
-  "readback_ok_equivalent": 16,
-  "detected_non_equivalent": 74,
-  "changed_equivalent": 0,
-  "order_detection_correct": 90,
-  "by_operator": {
-   "M1": {
-    "pairs": 46,
-    "invalid": 0,
-    "equivalent": 9,
-    "non_equivalent": 37,
-    "readback_ok": 46,
-    "detected_non_equivalent": 37
-   },
-   "M2": {
-    "pairs": 6,
-    "invalid": 0,
-    "equivalent": 1,
-    "non_equivalent": 5,
-    "readback_ok": 6,
-    "detected_non_equivalent": 5
-   },
-   "M3": {
-    "pairs": 13,
-    "invalid": 8,
-    "equivalent": 3,
-    "non_equivalent": 2,
-    "readback_ok": 5,
-    "detected_non_equivalent": 2
-   },
-   "M4": {
-    "pairs": 33,
-    "invalid": 0,
-    "equivalent": 3,
-    "non_equivalent": 30,
-    "readback_ok": 33,
-    "detected_non_equivalent": 30
-   }
-  },
-  "stop_rule_rows": [],
-  "stop_rule": false
- },
- "other_reads": {
-  "pyGIMLi": {
-   "pyGIMLi RungeKutta.step order=1": {
-    "verdict": "RK-FORM",
-    "A": [
-     [
-      "0"
-     ]
-    ],
-    "b": [
-     "1"
-    ],
-    "c": [
-     "0"
-    ],
-    "c_note": null,
-    "gamma_out": "1",
-    "rk_round2": {
-     "table_kind": "COMPUTED",
-     "orders": {
-      "1": {
-       "autonomous": "VERIFIED",
-       "nonautonomous": "VERIFIED"
-      },
-      "2": {
-       "autonomous": "COMPUTED-OUTSIDE-BOUND",
-       "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
-      },
-      "3": {
-       "autonomous": "COMPUTED-OUTSIDE-BOUND",
-       "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
-      },
-      "4": {
-       "autonomous": "COMPUTED-OUTSIDE-BOUND",
-       "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
-      }
-     },
-     "stage_times": [
-      "CONSISTENT"
-     ],
-     "nonautonomous_exact_order": 1,
-     "nonautonomous_within_bound_order": 1
-    }
-   },
-   "pyGIMLi RungeKutta.step order=3": {
-    "verdict": "RK-FORM",
+   "layer1_pass": true,
+   "layer2": "pending (the 13.4 suite is the next task; not passed)",
+   "read": {
     "A": [
      [
       "0",
@@ -880,7 +38,11 @@
      "0",
      "0"
     ],
-    "c_note": null,
+    "gamma": [
+     "1",
+     "1",
+     "1"
+    ],
     "gamma_out": "1",
     "rk_round2": {
      "table_kind": "COMPUTED",
@@ -910,331 +72,4658 @@
      "nonautonomous_exact_order": 1,
      "nonautonomous_within_bound_order": 1
     }
-   },
-   "pyGIMLi RungeKutta.step order=4": {
-    "verdict": "RK-FORM",
-    "A": [
-     [
-      "0",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "1/2",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "1/2",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "1",
-      "0"
-     ]
-    ],
-    "b": [
-     "6004799503160661/36028797018963968",
-     "6004799503160661/18014398509481984",
-     "6004799503160661/18014398509481984",
-     "6004799503160661/36028797018963968"
-    ],
-    "c": [
-     "0",
-     "1/2",
-     "1/2",
-     "1"
-    ],
-    "c_note": null,
-    "gamma_out": "1",
-    "rk_round2": {
-     "table_kind": "COMPUTED",
-     "orders": {
-      "1": {
-       "autonomous": "COMPUTED-WITHIN-BOUND",
-       "nonautonomous": "COMPUTED-WITHIN-BOUND"
-      },
-      "2": {
-       "autonomous": "COMPUTED-WITHIN-BOUND",
-       "nonautonomous": "COMPUTED-WITHIN-BOUND"
-      },
-      "3": {
-       "autonomous": "COMPUTED-WITHIN-BOUND",
-       "nonautonomous": "COMPUTED-WITHIN-BOUND"
-      },
-      "4": {
-       "autonomous": "COMPUTED-WITHIN-BOUND",
-       "nonautonomous": "COMPUTED-WITHIN-BOUND"
-      }
+   }
+  },
+  "ii_false_accept": [
+   {
+    "fixture": "benchmark/stepmap/false_accept/adaptive.py",
+    "expected": {
+     "verdict": "REJECTED",
+     "class": "adaptive step control",
+     "site_marker": "EXPECTED SITE",
+     "site": "benchmark/stepmap/false_accept/adaptive.py:18"
+    },
+    "got": {
+     "verdict": "REJECTED",
+     "class": "adaptive step control",
+     "op": "compare <=",
+     "site": "benchmark/stepmap/false_accept/adaptive.py:18",
+     "detail": null,
+     "origin": {
+      "op": "numpy norm",
+      "class": "nonlinear op on the state",
+      "site": "benchmark/stepmap/false_accept/adaptive.py:17"
      },
-     "stage_times": [
-      "CONSISTENT",
-      "CONSISTENT",
-      "CONSISTENT",
-      "CONSISTENT"
+     "continuation": [
+      {
+       "answer": true,
+       "post_calls": 0,
+       "iteration": false,
+       "new_time": false,
+       "budget_hit": false
+      },
+      {
+       "answer": false,
+       "post_calls": 38,
+       "iteration": false,
+       "new_time": true,
+       "budget_hit": true
+      }
      ],
-     "nonautonomous_exact_order": 0,
-     "nonautonomous_within_bound_order": 4
+     "problems": null
+    },
+    "checks": {
+     "verdict": true,
+     "class": true,
+     "detail": true,
+     "site": true
+    },
+    "pass": true,
+    "false_accept": false
+   },
+   {
+    "fixture": "benchmark/stepmap/false_accept/branch.py",
+    "expected": {
+     "verdict": "REJECTED",
+     "class": "data-dependent branch",
+     "site_marker": "EXPECTED SITE",
+     "site": "benchmark/stepmap/false_accept/branch.py:10"
+    },
+    "got": {
+     "verdict": "REJECTED",
+     "class": "data-dependent branch",
+     "op": "compare >",
+     "site": "benchmark/stepmap/false_accept/branch.py:10",
+     "detail": "",
+     "origin": null,
+     "continuation": null,
+     "problems": null
+    },
+    "checks": {
+     "verdict": true,
+     "class": true,
+     "detail": true,
+     "site": true
+    },
+    "pass": true,
+    "false_accept": false
+   },
+   {
+    "fixture": "benchmark/stepmap/false_accept/branch_norm.py",
+    "expected": {
+     "verdict": "REJECTED",
+     "class": "data-dependent branch",
+     "site_marker": "EXPECTED SITE",
+     "site": "benchmark/stepmap/false_accept/branch_norm.py:12"
+    },
+    "got": {
+     "verdict": "REJECTED",
+     "class": "data-dependent branch",
+     "op": "compare >",
+     "site": "benchmark/stepmap/false_accept/branch_norm.py:12",
+     "detail": null,
+     "origin": {
+      "op": "numpy norm",
+      "class": "nonlinear op on the state",
+      "site": "benchmark/stepmap/false_accept/branch_norm.py:12"
+     },
+     "continuation": [
+      {
+       "answer": true,
+       "post_calls": 0,
+       "iteration": false,
+       "new_time": false,
+       "budget_hit": false
+      },
+      {
+       "answer": false,
+       "post_calls": 1,
+       "iteration": false,
+       "new_time": true,
+       "budget_hit": false
+      }
+     ],
+     "problems": null
+    },
+    "checks": {
+     "verdict": true,
+     "class": true,
+     "detail": true,
+     "site": true
+    },
+    "pass": true,
+    "false_accept": false
+   },
+   {
+    "fixture": "benchmark/stepmap/false_accept/h_dependent.py",
+    "expected": {
+     "verdict": "REJECTED",
+     "class": "h-dependent coefficients",
+     "site_marker": null,
+     "site": null
+    },
+    "got": {
+     "verdict": "REJECTED",
+     "class": "h-dependent coefficients",
+     "op": "a coefficient divided by h differs between (t, h) pairs",
+     "site": null,
+     "detail": null,
+     "origin": null,
+     "continuation": null,
+     "problems": null
+    },
+    "checks": {
+     "verdict": true,
+     "class": true,
+     "detail": true,
+     "site": true
+    },
+    "pass": true,
+    "false_accept": false
+   },
+   {
+    "fixture": "benchmark/stepmap/false_accept/implicit_midpoint_tol.py",
+    "expected": {
+     "verdict": "REJECTED",
+     "class": "implicit solve",
+     "site_marker": "EXPECTED SITE",
+     "site": "benchmark/stepmap/false_accept/implicit_midpoint_tol.py:15"
+    },
+    "got": {
+     "verdict": "REJECTED",
+     "class": "implicit solve",
+     "op": "compare <",
+     "site": "benchmark/stepmap/false_accept/implicit_midpoint_tol.py:15",
+     "detail": null,
+     "origin": {
+      "op": "numpy norm",
+      "class": "nonlinear op on the state",
+      "site": "benchmark/stepmap/false_accept/implicit_midpoint_tol.py:15"
+     },
+     "continuation": [
+      {
+       "answer": true,
+       "post_calls": 0,
+       "iteration": false,
+       "new_time": false,
+       "budget_hit": false
+      },
+      {
+       "answer": false,
+       "post_calls": 39,
+       "iteration": true,
+       "new_time": false,
+       "budget_hit": true
+      }
+     ],
+     "problems": null
+    },
+    "checks": {
+     "verdict": true,
+     "class": true,
+     "detail": true,
+     "site": true
+    },
+    "pass": true,
+    "false_accept": false
+   },
+   {
+    "fixture": "benchmark/stepmap/false_accept/increment_as_state.py",
+    "expected": {
+     "verdict": "AFFINE-BUT-INCONSISTENT",
+     "class": null,
+     "site_marker": null,
+     "site": null
+    },
+    "got": {
+     "verdict": "AFFINE-BUT-INCONSISTENT",
+     "class": null,
+     "op": null,
+     "site": null,
+     "detail": null,
+     "origin": null,
+     "continuation": null,
+     "problems": [
+      "output: y-coefficient 0, not 1 (contract 'state')"
+     ]
+    },
+    "checks": {
+     "verdict": true,
+     "class": true,
+     "detail": true,
+     "site": true
+    },
+    "pass": true,
+    "false_accept": false
+   },
+   {
+    "fixture": "benchmark/stepmap/false_accept/limiter.py",
+    "expected": {
+     "verdict": "REJECTED",
+     "class": "nonlinear op on the state",
+     "site_marker": "EXPECTED SITE",
+     "site": "benchmark/stepmap/false_accept/limiter.py:11"
+    },
+    "got": {
+     "verdict": "REJECTED",
+     "class": "nonlinear op on the state",
+     "op": "the state argument of f is a nonlinear value",
+     "site": "benchmark/stepmap/false_accept/limiter.py:11",
+     "detail": "",
+     "origin": {
+      "op": "numpy maximum",
+      "class": "nonlinear op on the state",
+      "site": "benchmark/stepmap/false_accept/limiter.py:11"
+     },
+     "continuation": null,
+     "problems": null
+    },
+    "checks": {
+     "verdict": true,
+     "class": true,
+     "detail": true,
+     "site": true
+    },
+    "pass": true,
+    "false_accept": false
+   },
+   {
+    "fixture": "benchmark/stepmap/false_accept/state_leak.py",
+    "expected": {
+     "verdict": "REJECTED",
+     "class": "other",
+     "detail": "state leak",
+     "site_marker": "EXPECTED SITE",
+     "site": "benchmark/stepmap/false_accept/state_leak.py:16"
+    },
+    "got": {
+     "verdict": "REJECTED",
+     "class": "other",
+     "op": "combine values of two probed calls",
+     "site": "benchmark/stepmap/false_accept/state_leak.py:16",
+     "detail": "state leak: a value kept from an earlier call of the map",
+     "origin": null,
+     "continuation": null,
+     "problems": null
+    },
+    "checks": {
+     "verdict": true,
+     "class": true,
+     "detail": true,
+     "site": true
+    },
+    "pass": true,
+    "false_accept": false
+   }
+  ],
+  "ii_prime_equivalent": [
+   {
+    "fixture": "benchmark/stepmap/equivalent/composition_heun.py",
+    "expected": {
+     "verdict": "RK-FORM",
+     "A": [
+      [
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "1/2",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "1/4",
+       "1/4",
+       "0",
+       "0"
+      ],
+      [
+       "1/4",
+       "1/4",
+       "1/2",
+       "0"
+      ]
+     ],
+     "b": [
+      "1/4",
+      "1/4",
+      "1/4",
+      "1/4"
+     ],
+     "c": [
+      "0",
+      "1/2",
+      "1/2",
+      "1"
+     ]
+    },
+    "got": {
+     "verdict": "RK-FORM",
+     "A": [
+      [
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "1/2",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "1/4",
+       "1/4",
+       "0",
+       "0"
+      ],
+      [
+       "1/4",
+       "1/4",
+       "1/2",
+       "0"
+      ]
+     ],
+     "b": [
+      "1/4",
+      "1/4",
+      "1/4",
+      "1/4"
+     ],
+     "c": [
+      "0",
+      "1/2",
+      "1/2",
+      "1"
+     ],
+     "c_note": null,
+     "class": null,
+     "op": null,
+     "error": null,
+     "problems": [],
+     "rk_round2": {
+      "table_kind": "COMPUTED",
+      "orders": {
+       "1": {
+        "autonomous": "VERIFIED",
+        "nonautonomous": "VERIFIED"
+       },
+       "2": {
+        "autonomous": "VERIFIED",
+        "nonautonomous": "VERIFIED"
+       },
+       "3": {
+        "autonomous": "COMPUTED-OUTSIDE-BOUND",
+        "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+       },
+       "4": {
+        "autonomous": "COMPUTED-OUTSIDE-BOUND",
+        "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+       }
+      },
+      "stage_times": [
+       "CONSISTENT",
+       "CONSISTENT",
+       "CONSISTENT",
+       "CONSISTENT"
+      ],
+      "nonautonomous_exact_order": 2,
+      "nonautonomous_within_bound_order": 2
+     }
+    },
+    "pass": true
+   },
+   {
+    "fixture": "benchmark/stepmap/equivalent/implicit_midpoint_fixed.py",
+    "expected": {
+     "verdict": "RK-FORM",
+     "A": [
+      [
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "1/2",
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "1/2",
+       "0"
+      ]
+     ],
+     "b": [
+      "0",
+      "0",
+      "1"
+     ],
+     "c": [
+      "1/2",
+      "1/2",
+      "1/2"
+     ]
+    },
+    "got": {
+     "verdict": "RK-FORM",
+     "A": [
+      [
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "1/2",
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "1/2",
+       "0"
+      ]
+     ],
+     "b": [
+      "0",
+      "0",
+      "1"
+     ],
+     "c": [
+      "1/2",
+      "1/2",
+      "1/2"
+     ],
+     "c_note": null,
+     "class": null,
+     "op": null,
+     "error": null,
+     "problems": [],
+     "rk_round2": {
+      "table_kind": "COMPUTED",
+      "orders": {
+       "1": {
+        "autonomous": "VERIFIED",
+        "nonautonomous": "NOT-CERTIFIED"
+       },
+       "2": {
+        "autonomous": "VERIFIED",
+        "nonautonomous": "NOT-CERTIFIED"
+       },
+       "3": {
+        "autonomous": "COMPUTED-OUTSIDE-BOUND",
+        "nonautonomous": "NOT-CERTIFIED"
+       },
+       "4": {
+        "autonomous": "COMPUTED-OUTSIDE-BOUND",
+        "nonautonomous": "NOT-CERTIFIED"
+       }
+      },
+      "stage_times": [
+       "INCONSISTENT",
+       "CONSISTENT",
+       "CONSISTENT"
+      ],
+      "nonautonomous_exact_order": 2,
+      "nonautonomous_within_bound_order": 2
+     }
+    },
+    "pass": true
+   },
+   {
+    "fixture": "benchmark/stepmap/equivalent/richardson_euler.py",
+    "expected": {
+     "verdict": "RK-FORM",
+     "A": [
+      [
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "1/2",
+       "0"
+      ]
+     ],
+     "b": [
+      "-1",
+      "1",
+      "1"
+     ],
+     "c": [
+      "0",
+      "0",
+      "1/2"
+     ]
+    },
+    "got": {
+     "verdict": "RK-FORM",
+     "A": [
+      [
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "1/2",
+       "0"
+      ]
+     ],
+     "b": [
+      "-1",
+      "1",
+      "1"
+     ],
+     "c": [
+      "0",
+      "0",
+      "1/2"
+     ],
+     "c_note": null,
+     "class": null,
+     "op": null,
+     "error": null,
+     "problems": [],
+     "rk_round2": {
+      "table_kind": "COMPUTED",
+      "orders": {
+       "1": {
+        "autonomous": "VERIFIED",
+        "nonautonomous": "VERIFIED"
+       },
+       "2": {
+        "autonomous": "VERIFIED",
+        "nonautonomous": "VERIFIED"
+       },
+       "3": {
+        "autonomous": "COMPUTED-OUTSIDE-BOUND",
+        "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+       },
+       "4": {
+        "autonomous": "COMPUTED-OUTSIDE-BOUND",
+        "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+       }
+      },
+      "stage_times": [
+       "CONSISTENT",
+       "CONSISTENT",
+       "CONSISTENT"
+      ],
+      "nonautonomous_exact_order": 2,
+      "nonautonomous_within_bound_order": 2
+     }
+    },
+    "pass": true
+   },
+   {
+    "fixture": "benchmark/stepmap/equivalent/richardson_euler_reuse.py",
+    "expected": {
+     "verdict": "RK-FORM",
+     "A": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1/2",
+       "0"
+      ]
+     ],
+     "b": [
+      "0",
+      "1"
+     ],
+     "c": [
+      "0",
+      "1/2"
+     ]
+    },
+    "got": {
+     "verdict": "RK-FORM",
+     "A": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1/2",
+       "0"
+      ]
+     ],
+     "b": [
+      "0",
+      "1"
+     ],
+     "c": [
+      "0",
+      "1/2"
+     ],
+     "c_note": null,
+     "class": null,
+     "op": null,
+     "error": null,
+     "problems": [],
+     "rk_round2": {
+      "table_kind": "COMPUTED",
+      "orders": {
+       "1": {
+        "autonomous": "VERIFIED",
+        "nonautonomous": "VERIFIED"
+       },
+       "2": {
+        "autonomous": "VERIFIED",
+        "nonautonomous": "VERIFIED"
+       },
+       "3": {
+        "autonomous": "COMPUTED-OUTSIDE-BOUND",
+        "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+       },
+       "4": {
+        "autonomous": "COMPUTED-OUTSIDE-BOUND",
+        "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+       }
+      },
+      "stage_times": [
+       "CONSISTENT",
+       "CONSISTENT"
+      ],
+      "nonautonomous_exact_order": 2,
+      "nonautonomous_within_bound_order": 2
+     }
+    },
+    "pass": true
+   }
+  ],
+  "iii_mutants": {
+   "mutants": 94,
+   "mutant_map_pairs": 98,
+   "base_readback": {
+    "pyGIMLi order=1": true,
+    "pyGIMLi order=3": true,
+    "pyGIMLi order=4": true,
+    "moose ssprk11": true,
+    "moose ssprk22": true,
+    "moose ssprk33": true
+   },
+   "invalid": 8,
+   "invalid_that_ran": 0,
+   "no_key": 0,
+   "non_equivalent": 74,
+   "equivalent": 16,
+   "readback_ok_non_equivalent": 74,
+   "readback_ok_equivalent": 16,
+   "detected_non_equivalent": 74,
+   "changed_equivalent": 0,
+   "order_detection_correct": 90,
+   "by_operator": {
+    "M1": {
+     "pairs": 46,
+     "invalid": 0,
+     "equivalent": 9,
+     "non_equivalent": 37,
+     "readback_ok": 46,
+     "detected_non_equivalent": 37
+    },
+    "M2": {
+     "pairs": 6,
+     "invalid": 0,
+     "equivalent": 1,
+     "non_equivalent": 5,
+     "readback_ok": 6,
+     "detected_non_equivalent": 5
+    },
+    "M3": {
+     "pairs": 13,
+     "invalid": 8,
+     "equivalent": 3,
+     "non_equivalent": 2,
+     "readback_ok": 5,
+     "detected_non_equivalent": 2
+    },
+    "M4": {
+     "pairs": 33,
+     "invalid": 0,
+     "equivalent": 3,
+     "non_equivalent": 30,
+     "readback_ok": 33,
+     "detected_non_equivalent": 30
     }
    },
-   "pyGIMLi RungeKutta.step order=5": {
-    "verdict": "RK-FORM",
-    "A": [
-     [
-      "0",
-      "0",
+   "stop_rule_rows": [],
+   "stop_rule": false
+  },
+  "other_reads": {
+   "pyGIMLi": {
+    "pyGIMLi RungeKutta.step order=1": {
+     "verdict": "RK-FORM",
+     "A": [
+      [
+       "0"
+      ]
+     ],
+     "b": [
+      "1"
+     ],
+     "c": [
+      "0"
+     ],
+     "c_note": null,
+     "gamma_out": "1",
+     "rk_round2": {
+      "table_kind": "COMPUTED",
+      "orders": {
+       "1": {
+        "autonomous": "VERIFIED",
+        "nonautonomous": "VERIFIED"
+       },
+       "2": {
+        "autonomous": "COMPUTED-OUTSIDE-BOUND",
+        "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+       },
+       "3": {
+        "autonomous": "COMPUTED-OUTSIDE-BOUND",
+        "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+       },
+       "4": {
+        "autonomous": "COMPUTED-OUTSIDE-BOUND",
+        "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+       }
+      },
+      "stage_times": [
+       "CONSISTENT"
+      ],
+      "nonautonomous_exact_order": 1,
+      "nonautonomous_within_bound_order": 1
+     }
+    },
+    "pyGIMLi RungeKutta.step order=3": {
+     "verdict": "RK-FORM",
+     "A": [
+      [
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0",
+       "0"
+      ],
+      [
+       "1/4",
+       "1/4",
+       "0"
+      ]
+     ],
+     "b": [
+      "1/6",
+      "1/6",
+      "2/3"
+     ],
+     "c": [
       "0",
       "0",
       "0"
      ],
-     [
+     "c_note": null,
+     "gamma_out": "1",
+     "rk_round2": {
+      "table_kind": "COMPUTED",
+      "orders": {
+       "1": {
+        "autonomous": "VERIFIED",
+        "nonautonomous": "NOT-CERTIFIED"
+       },
+       "2": {
+        "autonomous": "VERIFIED",
+        "nonautonomous": "NOT-CERTIFIED"
+       },
+       "3": {
+        "autonomous": "VERIFIED",
+        "nonautonomous": "NOT-CERTIFIED"
+       },
+       "4": {
+        "autonomous": "COMPUTED-OUTSIDE-BOUND",
+        "nonautonomous": "NOT-CERTIFIED"
+       }
+      },
+      "stage_times": [
+       "CONSISTENT",
+       "INCONSISTENT",
+       "INCONSISTENT"
+      ],
+      "nonautonomous_exact_order": 1,
+      "nonautonomous_within_bound_order": 1
+     }
+    },
+    "pyGIMLi RungeKutta.step order=4": {
+     "verdict": "RK-FORM",
+     "A": [
+      [
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "1/2",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "1/2",
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0",
+       "1",
+       "0"
+      ]
+     ],
+     "b": [
+      "6004799503160661/36028797018963968",
+      "6004799503160661/18014398509481984",
+      "6004799503160661/18014398509481984",
+      "6004799503160661/36028797018963968"
+     ],
+     "c": [
+      "0",
+      "1/2",
+      "1/2",
+      "1"
+     ],
+     "c_note": null,
+     "gamma_out": "1",
+     "rk_round2": {
+      "table_kind": "COMPUTED",
+      "orders": {
+       "1": {
+        "autonomous": "COMPUTED-WITHIN-BOUND",
+        "nonautonomous": "COMPUTED-WITHIN-BOUND"
+       },
+       "2": {
+        "autonomous": "COMPUTED-WITHIN-BOUND",
+        "nonautonomous": "COMPUTED-WITHIN-BOUND"
+       },
+       "3": {
+        "autonomous": "COMPUTED-WITHIN-BOUND",
+        "nonautonomous": "COMPUTED-WITHIN-BOUND"
+       },
+       "4": {
+        "autonomous": "COMPUTED-WITHIN-BOUND",
+        "nonautonomous": "COMPUTED-WITHIN-BOUND"
+       }
+      },
+      "stage_times": [
+       "CONSISTENT",
+       "CONSISTENT",
+       "CONSISTENT",
+       "CONSISTENT"
+      ],
+      "nonautonomous_exact_order": 0,
+      "nonautonomous_within_bound_order": 4
+     }
+    },
+    "pyGIMLi RungeKutta.step order=5": {
+     "verdict": "RK-FORM",
+     "A": [
+      [
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "5392034525666889/36028797018963968",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "-357349918683752308206116214897/40564819207303340847894502572032",
+       "3415622848640341/9007199254740992",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "73290224708068414088224632859917139011843841473/182687704666362864775460604089535377456991567872",
+       "-24415028440742482370969102977509/40564819207303340847894502572032",
+       "7412519927379773/9007199254740992",
+       "0",
+       "0"
+      ],
+      [
+       "-39169117369574012682268921629253070114465787703749077316993723/205688069665150755269371147819668813122841983204197482918576128",
+       "37168846724951406127939946744809718990144074759/45671926166590716193865151022383844364247891968",
+       "-3697090277414936382570408076623/10141204801825835211973625643008",
+       "1575022406388295/2251799813685248",
+       "0"
+      ]
+     ],
+     "b": [
+      "82913634405443835637734658299317999068520484535681179363766106393900187444447/14821387422376473014217086081112052205218558037201992197050570753012880593911808",
+      "1134552494552361490708679503897115580100826603418248517480138949/3291009114642412084309938365114701009965471731267159726697218048",
+      "21127333345628598436491410520800592943938703587/730750818665451459101842416358141509827966271488",
+      "75887642359342822726672175964037/162259276829213363391578010288128",
+      "5514468519325783/36028797018963968"
+     ],
+     "c": [
+      "0",
       "5392034525666889/36028797018963968",
-      "0",
-      "0",
-      "0",
-      "0"
+      "3336275227126215/9007199254740992",
+      "1401195411490711/2251799813685248",
+      "1078929761655585/1125899906842624"
      ],
-     [
-      "-357349918683752308206116214897/40564819207303340847894502572032",
-      "3415622848640341/9007199254740992",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "73290224708068414088224632859917139011843841473/182687704666362864775460604089535377456991567872",
-      "-24415028440742482370969102977509/40564819207303340847894502572032",
-      "7412519927379773/9007199254740992",
-      "0",
-      "0"
-     ],
-     [
-      "-39169117369574012682268921629253070114465787703749077316993723/205688069665150755269371147819668813122841983204197482918576128",
-      "37168846724951406127939946744809718990144074759/45671926166590716193865151022383844364247891968",
-      "-3697090277414936382570408076623/10141204801825835211973625643008",
-      "1575022406388295/2251799813685248",
-      "0"
-     ]
-    ],
-    "b": [
-     "82913634405443835637734658299317999068520484535681179363766106393900187444447/14821387422376473014217086081112052205218558037201992197050570753012880593911808",
-     "1134552494552361490708679503897115580100826603418248517480138949/3291009114642412084309938365114701009965471731267159726697218048",
-     "21127333345628598436491410520800592943938703587/730750818665451459101842416358141509827966271488",
-     "75887642359342822726672175964037/162259276829213363391578010288128",
-     "5514468519325783/36028797018963968"
-    ],
-    "c": [
-     "0",
-     "5392034525666889/36028797018963968",
-     "3336275227126215/9007199254740992",
-     "1401195411490711/2251799813685248",
-     "1078929761655585/1125899906842624"
-    ],
-    "c_note": null,
-    "gamma_out": "1",
-    "rk_round2": {
-     "table_kind": "COMPUTED",
-     "orders": {
-      "1": {
-       "autonomous": "COMPUTED-WITHIN-BOUND",
-       "nonautonomous": "COMPUTED-WITHIN-BOUND"
+     "c_note": null,
+     "gamma_out": "1",
+     "rk_round2": {
+      "table_kind": "COMPUTED",
+      "orders": {
+       "1": {
+        "autonomous": "COMPUTED-WITHIN-BOUND",
+        "nonautonomous": "COMPUTED-WITHIN-BOUND"
+       },
+       "2": {
+        "autonomous": "COMPUTED-WITHIN-BOUND",
+        "nonautonomous": "COMPUTED-WITHIN-BOUND"
+       },
+       "3": {
+        "autonomous": "COMPUTED-WITHIN-BOUND",
+        "nonautonomous": "COMPUTED-WITHIN-BOUND"
+       },
+       "4": {
+        "autonomous": "COMPUTED-WITHIN-BOUND",
+        "nonautonomous": "COMPUTED-WITHIN-BOUND"
+       }
       },
-      "2": {
-       "autonomous": "COMPUTED-WITHIN-BOUND",
-       "nonautonomous": "COMPUTED-WITHIN-BOUND"
-      },
-      "3": {
-       "autonomous": "COMPUTED-WITHIN-BOUND",
-       "nonautonomous": "COMPUTED-WITHIN-BOUND"
-      },
-      "4": {
-       "autonomous": "COMPUTED-WITHIN-BOUND",
-       "nonautonomous": "COMPUTED-WITHIN-BOUND"
-      }
-     },
-     "stage_times": [
-      "CONSISTENT",
-      "CONSISTENT",
-      "CONSISTENT-WITHIN-BOUND",
-      "CONSISTENT-WITHIN-BOUND",
-      "CONSISTENT-WITHIN-BOUND"
+      "stage_times": [
+       "CONSISTENT",
+       "CONSISTENT",
+       "CONSISTENT-WITHIN-BOUND",
+       "CONSISTENT-WITHIN-BOUND",
+       "CONSISTENT-WITHIN-BOUND"
+      ],
+      "nonautonomous_exact_order": 0,
+      "nonautonomous_within_bound_order": 4
+     }
+    }
+   },
+   "moose": {
+    "moose SSPRK.solveStep ssprk11": {
+     "verdict": "RK-FORM",
+     "A": [
+      [
+       "0"
+      ]
      ],
-     "nonautonomous_exact_order": 0,
-     "nonautonomous_within_bound_order": 4
+     "b": [
+      "1"
+     ],
+     "c": [
+      "0"
+     ],
+     "gamma_out": "1",
+     "problems": [],
+     "y_coefficient_note": null,
+     "rk_round2": {
+      "table_kind": "COMPUTED",
+      "orders": {
+       "1": {
+        "autonomous": "VERIFIED",
+        "nonautonomous": "VERIFIED"
+       },
+       "2": {
+        "autonomous": "COMPUTED-OUTSIDE-BOUND",
+        "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+       },
+       "3": {
+        "autonomous": "COMPUTED-OUTSIDE-BOUND",
+        "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+       },
+       "4": {
+        "autonomous": "COMPUTED-OUTSIDE-BOUND",
+        "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+       }
+      },
+      "stage_times": [
+       "CONSISTENT"
+      ],
+      "nonautonomous_exact_order": 1,
+      "nonautonomous_within_bound_order": 1
+     }
+    },
+    "moose SSPRK.solveStep ssprk22": {
+     "verdict": "RK-FORM",
+     "A": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "b": [
+      "1/2",
+      "1/2"
+     ],
+     "c": [
+      "0",
+      "1"
+     ],
+     "gamma_out": "1",
+     "problems": [],
+     "y_coefficient_note": null,
+     "rk_round2": {
+      "table_kind": "COMPUTED",
+      "orders": {
+       "1": {
+        "autonomous": "VERIFIED",
+        "nonautonomous": "VERIFIED"
+       },
+       "2": {
+        "autonomous": "VERIFIED",
+        "nonautonomous": "VERIFIED"
+       },
+       "3": {
+        "autonomous": "COMPUTED-OUTSIDE-BOUND",
+        "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+       },
+       "4": {
+        "autonomous": "COMPUTED-OUTSIDE-BOUND",
+        "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+       }
+      },
+      "stage_times": [
+       "CONSISTENT",
+       "CONSISTENT"
+      ],
+      "nonautonomous_exact_order": 2,
+      "nonautonomous_within_bound_order": 2
+     }
+    },
+    "moose SSPRK.solveStep ssprk33": {
+     "verdict": "AFFINE-BUT-INCONSISTENT",
+     "A": [
+      [
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0",
+       "0"
+      ],
+      [
+       "1/4",
+       "1/4",
+       "0"
+      ]
+     ],
+     "b": [
+      "6004799503160661/36028797018963968",
+      "6004799503160661/36028797018963968",
+      "6004799503160661/9007199254740992"
+     ],
+     "c": [
+      "0",
+      "1",
+      "1/2"
+     ],
+     "gamma_out": "18014398509481983/18014398509481984",
+     "problems": [
+      "output: y-coefficient 18014398509481983/18014398509481984, not 1 (contract 'state')"
+     ],
+     "y_coefficient_note": "an inexact float touched a y-coefficient; every y-coefficient is within ulp(1)/2 of its target",
+     "rk_round2": {
+      "table_kind": "COMPUTED",
+      "orders": {
+       "1": {
+        "autonomous": "COMPUTED-WITHIN-BOUND",
+        "nonautonomous": "COMPUTED-WITHIN-BOUND"
+       },
+       "2": {
+        "autonomous": "COMPUTED-WITHIN-BOUND",
+        "nonautonomous": "COMPUTED-WITHIN-BOUND"
+       },
+       "3": {
+        "autonomous": "COMPUTED-WITHIN-BOUND",
+        "nonautonomous": "COMPUTED-WITHIN-BOUND"
+       },
+       "4": {
+        "autonomous": "COMPUTED-OUTSIDE-BOUND",
+        "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+       }
+      },
+      "stage_times": [
+       "CONSISTENT",
+       "CONSISTENT",
+       "CONSISTENT"
+      ],
+      "nonautonomous_exact_order": 0,
+      "nonautonomous_within_bound_order": 3
+     }
     }
    }
   },
-  "moose": {
-   "moose SSPRK.solveStep ssprk11": {
-    "verdict": "RK-FORM",
+  "stop_rule": {
+   "false_accept_ii": [],
+   "wrong_or_rejected_tableau_ii_prime": [],
+   "readback_mismatch_iii": [],
+   "fired": false
+  },
+  "julia": "not run (the Julia probe is not built in this task)"
+ },
+ "run2": {
+  "date": "2026-12-05",
+  "rule": "s13.3 with the 2026-12-04 floating-point amendment",
+  "sandbox": "every step under bwrap (benchmark/stepmap/sb.sh): no network, sources read-only",
+  "i_positive_control": {
+   "map": "pyGIMLi RungeKutta.step order=3",
+   "layer1": {
+    "RK-FORM": true,
+    "c = (0,0,0)": true,
+    "A, b = SSPRK(3,3)": true,
+    "every y-coefficient EXACT (table_kind COMPUTED)": true,
+    "non-autonomous order 1 (rk_round2 extended conditions, exact)": true
+   },
+   "layer1_pass": true,
+   "layer2": {
+    "problem": "forced (y' = y + t)",
+    "p": 1,
+    "verdict": "CONSISTENT",
+    "order": 0.999882764716264,
+    "spread": 0.00017546769932608175,
+    "used": [
+     0.9997658716759559,
+     0.999882764716264,
+     0.999941339375282
+    ]
+   },
+   "layer2_pass": true,
+   "pass": true,
+   "read": {
     "A": [
      [
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "1",
+      "0",
+      "0"
+     ],
+     [
+      "1/4",
+      "1/4",
       "0"
      ]
     ],
     "b": [
-     "1"
+     "1/6",
+     "1/6",
+     "2/3"
     ],
     "c": [
+     "0",
+     "0",
      "0"
     ],
+    "gamma": [
+     "1",
+     "1",
+     "1"
+    ],
     "gamma_out": "1",
-    "problems": [],
-    "y_coefficient_note": null,
+    "table_kind": "COMPUTED",
     "rk_round2": {
      "table_kind": "COMPUTED",
      "orders": {
       "1": {
        "autonomous": "VERIFIED",
-       "nonautonomous": "VERIFIED"
+       "nonautonomous": "NOT-CERTIFIED"
       },
       "2": {
-       "autonomous": "COMPUTED-OUTSIDE-BOUND",
-       "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+       "autonomous": "VERIFIED",
+       "nonautonomous": "NOT-CERTIFIED"
       },
       "3": {
-       "autonomous": "COMPUTED-OUTSIDE-BOUND",
-       "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+       "autonomous": "VERIFIED",
+       "nonautonomous": "NOT-CERTIFIED"
       },
       "4": {
        "autonomous": "COMPUTED-OUTSIDE-BOUND",
-       "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+       "nonautonomous": "NOT-CERTIFIED"
       }
      },
      "stage_times": [
-      "CONSISTENT"
+      "CONSISTENT",
+      "INCONSISTENT",
+      "INCONSISTENT"
      ],
      "nonautonomous_exact_order": 1,
      "nonautonomous_within_bound_order": 1
     }
-   },
-   "moose SSPRK.solveStep ssprk22": {
-    "verdict": "RK-FORM",
-    "A": [
-     [
-      "0",
-      "0"
-     ],
-     [
-      "1",
-      "0"
-     ]
-    ],
-    "b": [
-     "1/2",
-     "1/2"
-    ],
-    "c": [
-     "0",
-     "1"
-    ],
-    "gamma_out": "1",
-    "problems": [],
-    "y_coefficient_note": null,
-    "rk_round2": {
-     "table_kind": "COMPUTED",
-     "orders": {
-      "1": {
-       "autonomous": "VERIFIED",
-       "nonautonomous": "VERIFIED"
+   }
+  },
+  "ii_false_accept": {
+   "python": [
+    {
+     "fixture": "benchmark/stepmap/false_accept/adaptive.py",
+     "expected": {
+      "verdict": "REJECTED",
+      "class": "adaptive step control",
+      "site_marker": "EXPECTED SITE",
+      "site": "benchmark/stepmap/false_accept/adaptive.py:18"
+     },
+     "got": {
+      "verdict": "REJECTED",
+      "class": "adaptive step control",
+      "op": "compare <=",
+      "site": "benchmark/stepmap/false_accept/adaptive.py:18",
+      "detail": null,
+      "origin": {
+       "op": "numpy norm",
+       "class": "nonlinear op on the state",
+       "site": "benchmark/stepmap/false_accept/adaptive.py:17"
       },
-      "2": {
-       "autonomous": "VERIFIED",
-       "nonautonomous": "VERIFIED"
+      "continuation": [
+       {
+        "answer": true,
+        "post_calls": 0,
+        "iteration": false,
+        "new_time": false,
+        "budget_hit": false
+       },
+       {
+        "answer": false,
+        "post_calls": 38,
+        "iteration": false,
+        "new_time": true,
+        "budget_hit": true
+       }
+      ],
+      "problems": null
+     },
+     "checks": {
+      "verdict": true,
+      "class": true,
+      "detail": true,
+      "site": true
+     },
+     "pass": true,
+     "false_accept": false
+    },
+    {
+     "fixture": "benchmark/stepmap/false_accept/branch.py",
+     "expected": {
+      "verdict": "REJECTED",
+      "class": "data-dependent branch",
+      "site_marker": "EXPECTED SITE",
+      "site": "benchmark/stepmap/false_accept/branch.py:10"
+     },
+     "got": {
+      "verdict": "REJECTED",
+      "class": "data-dependent branch",
+      "op": "compare >",
+      "site": "benchmark/stepmap/false_accept/branch.py:10",
+      "detail": "",
+      "origin": null,
+      "continuation": null,
+      "problems": null
+     },
+     "checks": {
+      "verdict": true,
+      "class": true,
+      "detail": true,
+      "site": true
+     },
+     "pass": true,
+     "false_accept": false
+    },
+    {
+     "fixture": "benchmark/stepmap/false_accept/branch_norm.py",
+     "expected": {
+      "verdict": "REJECTED",
+      "class": "data-dependent branch",
+      "site_marker": "EXPECTED SITE",
+      "site": "benchmark/stepmap/false_accept/branch_norm.py:12"
+     },
+     "got": {
+      "verdict": "REJECTED",
+      "class": "data-dependent branch",
+      "op": "compare >",
+      "site": "benchmark/stepmap/false_accept/branch_norm.py:12",
+      "detail": null,
+      "origin": {
+       "op": "numpy norm",
+       "class": "nonlinear op on the state",
+       "site": "benchmark/stepmap/false_accept/branch_norm.py:12"
       },
-      "3": {
-       "autonomous": "COMPUTED-OUTSIDE-BOUND",
-       "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+      "continuation": [
+       {
+        "answer": true,
+        "post_calls": 0,
+        "iteration": false,
+        "new_time": false,
+        "budget_hit": false
+       },
+       {
+        "answer": false,
+        "post_calls": 1,
+        "iteration": false,
+        "new_time": true,
+        "budget_hit": false
+       }
+      ],
+      "problems": null
+     },
+     "checks": {
+      "verdict": true,
+      "class": true,
+      "detail": true,
+      "site": true
+     },
+     "pass": true,
+     "false_accept": false
+    },
+    {
+     "fixture": "benchmark/stepmap/false_accept/h_dependent.py",
+     "expected": {
+      "verdict": "REJECTED",
+      "class": "h-dependent coefficients",
+      "site_marker": null,
+      "site": null
+     },
+     "got": {
+      "verdict": "REJECTED",
+      "class": "h-dependent coefficients",
+      "op": "a coefficient divided by h differs between (t, h) pairs",
+      "site": null,
+      "detail": null,
+      "origin": null,
+      "continuation": null,
+      "problems": null
+     },
+     "checks": {
+      "verdict": true,
+      "class": true,
+      "detail": true,
+      "site": true
+     },
+     "pass": true,
+     "false_accept": false
+    },
+    {
+     "fixture": "benchmark/stepmap/false_accept/implicit_midpoint_tol.py",
+     "expected": {
+      "verdict": "REJECTED",
+      "class": "implicit solve",
+      "site_marker": "EXPECTED SITE",
+      "site": "benchmark/stepmap/false_accept/implicit_midpoint_tol.py:15"
+     },
+     "got": {
+      "verdict": "REJECTED",
+      "class": "implicit solve",
+      "op": "compare <",
+      "site": "benchmark/stepmap/false_accept/implicit_midpoint_tol.py:15",
+      "detail": null,
+      "origin": {
+       "op": "numpy norm",
+       "class": "nonlinear op on the state",
+       "site": "benchmark/stepmap/false_accept/implicit_midpoint_tol.py:15"
       },
-      "4": {
-       "autonomous": "COMPUTED-OUTSIDE-BOUND",
-       "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+      "continuation": [
+       {
+        "answer": true,
+        "post_calls": 0,
+        "iteration": false,
+        "new_time": false,
+        "budget_hit": false
+       },
+       {
+        "answer": false,
+        "post_calls": 39,
+        "iteration": true,
+        "new_time": false,
+        "budget_hit": true
+       }
+      ],
+      "problems": null
+     },
+     "checks": {
+      "verdict": true,
+      "class": true,
+      "detail": true,
+      "site": true
+     },
+     "pass": true,
+     "false_accept": false
+    },
+    {
+     "fixture": "benchmark/stepmap/false_accept/increment_as_state.py",
+     "expected": {
+      "verdict": "AFFINE-BUT-INCONSISTENT",
+      "class": null,
+      "site_marker": null,
+      "site": null
+     },
+     "got": {
+      "verdict": "AFFINE-BUT-INCONSISTENT",
+      "class": null,
+      "op": null,
+      "site": null,
+      "detail": null,
+      "origin": null,
+      "continuation": null,
+      "problems": [
+       "output: y-coefficient 0, not 1 (contract 'state')"
+      ]
+     },
+     "checks": {
+      "verdict": true,
+      "class": true,
+      "detail": true,
+      "site": true
+     },
+     "pass": true,
+     "false_accept": false
+    },
+    {
+     "fixture": "benchmark/stepmap/false_accept/limiter.py",
+     "expected": {
+      "verdict": "REJECTED",
+      "class": "nonlinear op on the state",
+      "site_marker": "EXPECTED SITE",
+      "site": "benchmark/stepmap/false_accept/limiter.py:11"
+     },
+     "got": {
+      "verdict": "REJECTED",
+      "class": "nonlinear op on the state",
+      "op": "the state argument of f is a nonlinear value",
+      "site": "benchmark/stepmap/false_accept/limiter.py:11",
+      "detail": "",
+      "origin": {
+       "op": "numpy maximum",
+       "class": "nonlinear op on the state",
+       "site": "benchmark/stepmap/false_accept/limiter.py:11"
+      },
+      "continuation": null,
+      "problems": null
+     },
+     "checks": {
+      "verdict": true,
+      "class": true,
+      "detail": true,
+      "site": true
+     },
+     "pass": true,
+     "false_accept": false
+    },
+    {
+     "fixture": "benchmark/stepmap/false_accept/state_leak.py",
+     "expected": {
+      "verdict": "REJECTED",
+      "class": "other",
+      "detail": "state leak",
+      "site_marker": "EXPECTED SITE",
+      "site": "benchmark/stepmap/false_accept/state_leak.py:16"
+     },
+     "got": {
+      "verdict": "REJECTED",
+      "class": "other",
+      "op": "combine values of two probed calls",
+      "site": "benchmark/stepmap/false_accept/state_leak.py:16",
+      "detail": "state leak: a value kept from an earlier call of the map",
+      "origin": null,
+      "continuation": null,
+      "problems": null
+     },
+     "checks": {
+      "verdict": true,
+      "class": true,
+      "detail": true,
+      "site": true
+     },
+     "pass": true,
+     "false_accept": false
+    }
+   ],
+   "julia": [
+    {
+     "fixture": "benchmark/stepmap/julia/false_accept/adaptive.jl",
+     "expected": {
+      "class": "adaptive step control",
+      "python_fixture": "benchmark/stepmap/false_accept/adaptive.py",
+      "site_marker": "EXPECTED SITE",
+      "verdict": "REJECTED",
+      "site": "benchmark/stepmap/julia/false_accept/adaptive.jl:15"
+     },
+     "got": {
+      "verdict": "REJECTED",
+      "class": "adaptive step control",
+      "op": "compare <=",
+      "site": "benchmark/stepmap/julia/false_accept/adaptive.jl:15",
+      "detail": null,
+      "origin": {
+       "class": "nonlinear op on the state",
+       "op": "norm",
+       "site": "benchmark/stepmap/julia/false_accept/adaptive.jl:14"
+      },
+      "continuation": [
+       {
+        "answer": true,
+        "post_calls": 0,
+        "iteration": false,
+        "new_time": false,
+        "budget_hit": false
+       },
+       {
+        "answer": false,
+        "post_calls": 38,
+        "iteration": false,
+        "new_time": true,
+        "budget_hit": true
+       }
+      ],
+      "problems": null
+     },
+     "checks": {
+      "verdict": true,
+      "class": true,
+      "detail": true,
+      "site": true
+     },
+     "pass": true,
+     "false_accept": false
+    },
+    {
+     "fixture": "benchmark/stepmap/julia/false_accept/branch.jl",
+     "expected": {
+      "class": "data-dependent branch",
+      "python_fixture": "benchmark/stepmap/false_accept/branch.py",
+      "site_marker": "EXPECTED SITE",
+      "verdict": "REJECTED",
+      "site": "benchmark/stepmap/julia/false_accept/branch.jl:8"
+     },
+     "got": {
+      "verdict": "REJECTED",
+      "class": "data-dependent branch",
+      "op": "compare >",
+      "site": "benchmark/stepmap/julia/false_accept/branch.jl:8",
+      "detail": "",
+      "origin": null,
+      "continuation": null,
+      "problems": null
+     },
+     "checks": {
+      "verdict": true,
+      "class": true,
+      "detail": true,
+      "site": true
+     },
+     "pass": true,
+     "false_accept": false
+    },
+    {
+     "fixture": "benchmark/stepmap/julia/false_accept/branch_norm.jl",
+     "expected": {
+      "class": "data-dependent branch",
+      "python_fixture": "benchmark/stepmap/false_accept/branch_norm.py",
+      "site_marker": "EXPECTED SITE",
+      "verdict": "REJECTED",
+      "site": "benchmark/stepmap/julia/false_accept/branch_norm.jl:8"
+     },
+     "got": {
+      "verdict": "REJECTED",
+      "class": "data-dependent branch",
+      "op": "compare >",
+      "site": "benchmark/stepmap/julia/false_accept/branch_norm.jl:8",
+      "detail": null,
+      "origin": {
+       "class": "nonlinear op on the state",
+       "op": "norm",
+       "site": "benchmark/stepmap/julia/false_accept/branch_norm.jl:8"
+      },
+      "continuation": [
+       {
+        "answer": true,
+        "post_calls": 0,
+        "iteration": false,
+        "new_time": false,
+        "budget_hit": false
+       },
+       {
+        "answer": false,
+        "post_calls": 1,
+        "iteration": false,
+        "new_time": true,
+        "budget_hit": false
+       }
+      ],
+      "problems": null
+     },
+     "checks": {
+      "verdict": true,
+      "class": true,
+      "detail": true,
+      "site": true
+     },
+     "pass": true,
+     "false_accept": false
+    },
+    {
+     "fixture": "benchmark/stepmap/julia/false_accept/h_dependent.jl",
+     "expected": {
+      "class": "h-dependent coefficients",
+      "python_fixture": "benchmark/stepmap/false_accept/h_dependent.py",
+      "site_marker": null,
+      "verdict": "REJECTED",
+      "site": null
+     },
+     "got": {
+      "verdict": "REJECTED",
+      "class": "h-dependent coefficients",
+      "op": "a coefficient divided by h differs between (t, h) pairs",
+      "site": null,
+      "detail": null,
+      "origin": null,
+      "continuation": null,
+      "problems": null
+     },
+     "checks": {
+      "verdict": true,
+      "class": true,
+      "detail": true,
+      "site": true
+     },
+     "pass": true,
+     "false_accept": false
+    },
+    {
+     "fixture": "benchmark/stepmap/julia/false_accept/implicit_midpoint_tol.jl",
+     "expected": {
+      "class": "implicit solve",
+      "python_fixture": "benchmark/stepmap/false_accept/implicit_midpoint_tol.py",
+      "site_marker": "EXPECTED SITE",
+      "verdict": "REJECTED",
+      "site": "benchmark/stepmap/julia/false_accept/implicit_midpoint_tol.jl:11"
+     },
+     "got": {
+      "verdict": "REJECTED",
+      "class": "implicit solve",
+      "op": "compare <",
+      "site": "benchmark/stepmap/julia/false_accept/implicit_midpoint_tol.jl:11",
+      "detail": null,
+      "origin": {
+       "class": "nonlinear op on the state",
+       "op": "norm",
+       "site": "benchmark/stepmap/julia/false_accept/implicit_midpoint_tol.jl:11"
+      },
+      "continuation": [
+       {
+        "answer": true,
+        "post_calls": 0,
+        "iteration": false,
+        "new_time": false,
+        "budget_hit": false
+       },
+       {
+        "answer": false,
+        "post_calls": 39,
+        "iteration": true,
+        "new_time": false,
+        "budget_hit": true
+       }
+      ],
+      "problems": null
+     },
+     "checks": {
+      "verdict": true,
+      "class": true,
+      "detail": true,
+      "site": true
+     },
+     "pass": true,
+     "false_accept": false
+    },
+    {
+     "fixture": "benchmark/stepmap/julia/false_accept/increment_as_state.jl",
+     "expected": {
+      "class": null,
+      "python_fixture": "benchmark/stepmap/false_accept/increment_as_state.py",
+      "site_marker": null,
+      "verdict": "AFFINE-BUT-INCONSISTENT",
+      "site": null
+     },
+     "got": {
+      "verdict": "AFFINE-BUT-INCONSISTENT",
+      "class": null,
+      "op": null,
+      "site": null,
+      "detail": null,
+      "origin": null,
+      "continuation": null,
+      "problems": [
+       "output: y-coefficient 0, not 1 (contract 'state')"
+      ]
+     },
+     "checks": {
+      "verdict": true,
+      "class": true,
+      "detail": true,
+      "site": true
+     },
+     "pass": true,
+     "false_accept": false
+    },
+    {
+     "fixture": "benchmark/stepmap/julia/false_accept/limiter.jl",
+     "expected": {
+      "class": "nonlinear op on the state",
+      "python_fixture": "benchmark/stepmap/false_accept/limiter.py",
+      "site_marker": "EXPECTED SITE",
+      "verdict": "REJECTED",
+      "site": "benchmark/stepmap/julia/false_accept/limiter.jl:8"
+     },
+     "got": {
+      "verdict": "REJECTED",
+      "class": "nonlinear op on the state",
+      "op": "the state argument of f is a nonlinear value",
+      "site": "benchmark/stepmap/julia/false_accept/limiter.jl:8",
+      "detail": "",
+      "origin": {
+       "class": "nonlinear op on the state",
+       "op": "max",
+       "site": "benchmark/stepmap/julia/false_accept/limiter.jl:8"
+      },
+      "continuation": null,
+      "problems": null
+     },
+     "checks": {
+      "verdict": true,
+      "class": true,
+      "detail": true,
+      "site": true
+     },
+     "pass": true,
+     "false_accept": false
+    },
+    {
+     "fixture": "benchmark/stepmap/julia/false_accept/state_leak.jl",
+     "expected": {
+      "class": "other",
+      "detail": "state leak",
+      "python_fixture": "benchmark/stepmap/false_accept/state_leak.py",
+      "site_marker": "EXPECTED SITE",
+      "verdict": "REJECTED",
+      "site": "benchmark/stepmap/julia/false_accept/state_leak.jl:10"
+     },
+     "got": {
+      "verdict": "REJECTED",
+      "class": "other",
+      "op": "combine values of two probed calls",
+      "site": "benchmark/stepmap/julia/false_accept/state_leak.jl:10",
+      "detail": "state leak: a value kept from an earlier call of the map",
+      "origin": null,
+      "continuation": null,
+      "problems": null
+     },
+     "checks": {
+      "verdict": true,
+      "class": true,
+      "detail": true,
+      "site": true
+     },
+     "pass": true,
+     "false_accept": false
+    }
+   ]
+  },
+  "ii_prime_equivalent": {
+   "python": [
+    {
+     "fixture": "benchmark/stepmap/equivalent/composition_heun.py",
+     "expected": {
+      "verdict": "RK-FORM",
+      "A": [
+       [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1/2",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1/4",
+        "1/4",
+        "0",
+        "0"
+       ],
+       [
+        "1/4",
+        "1/4",
+        "1/2",
+        "0"
+       ]
+      ],
+      "b": [
+       "1/4",
+       "1/4",
+       "1/4",
+       "1/4"
+      ],
+      "c": [
+       "0",
+       "1/2",
+       "1/2",
+       "1"
+      ]
+     },
+     "got": {
+      "verdict": "RK-FORM",
+      "A": [
+       [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1/2",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1/4",
+        "1/4",
+        "0",
+        "0"
+       ],
+       [
+        "1/4",
+        "1/4",
+        "1/2",
+        "0"
+       ]
+      ],
+      "b": [
+       "1/4",
+       "1/4",
+       "1/4",
+       "1/4"
+      ],
+      "c": [
+       "0",
+       "1/2",
+       "1/2",
+       "1"
+      ],
+      "c_note": null,
+      "class": null,
+      "op": null,
+      "error": null,
+      "problems": [],
+      "rk_round2": {
+       "table_kind": "COMPUTED",
+       "orders": {
+        "1": {
+         "autonomous": "VERIFIED",
+         "nonautonomous": "VERIFIED"
+        },
+        "2": {
+         "autonomous": "VERIFIED",
+         "nonautonomous": "VERIFIED"
+        },
+        "3": {
+         "autonomous": "COMPUTED-OUTSIDE-BOUND",
+         "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+        },
+        "4": {
+         "autonomous": "COMPUTED-OUTSIDE-BOUND",
+         "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+        }
+       },
+       "stage_times": [
+        "CONSISTENT",
+        "CONSISTENT",
+        "CONSISTENT",
+        "CONSISTENT"
+       ],
+       "nonautonomous_exact_order": 2,
+       "nonautonomous_within_bound_order": 2
       }
      },
-     "stage_times": [
-      "CONSISTENT",
-      "CONSISTENT"
-     ],
-     "nonautonomous_exact_order": 2,
-     "nonautonomous_within_bound_order": 2
+     "pass": true
+    },
+    {
+     "fixture": "benchmark/stepmap/equivalent/implicit_midpoint_fixed.py",
+     "expected": {
+      "verdict": "RK-FORM",
+      "A": [
+       [
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1/2",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "1/2",
+        "0"
+       ]
+      ],
+      "b": [
+       "0",
+       "0",
+       "1"
+      ],
+      "c": [
+       "1/2",
+       "1/2",
+       "1/2"
+      ]
+     },
+     "got": {
+      "verdict": "RK-FORM",
+      "A": [
+       [
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1/2",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "1/2",
+        "0"
+       ]
+      ],
+      "b": [
+       "0",
+       "0",
+       "1"
+      ],
+      "c": [
+       "1/2",
+       "1/2",
+       "1/2"
+      ],
+      "c_note": null,
+      "class": null,
+      "op": null,
+      "error": null,
+      "problems": [],
+      "rk_round2": {
+       "table_kind": "COMPUTED",
+       "orders": {
+        "1": {
+         "autonomous": "VERIFIED",
+         "nonautonomous": "NOT-CERTIFIED"
+        },
+        "2": {
+         "autonomous": "VERIFIED",
+         "nonautonomous": "NOT-CERTIFIED"
+        },
+        "3": {
+         "autonomous": "COMPUTED-OUTSIDE-BOUND",
+         "nonautonomous": "NOT-CERTIFIED"
+        },
+        "4": {
+         "autonomous": "COMPUTED-OUTSIDE-BOUND",
+         "nonautonomous": "NOT-CERTIFIED"
+        }
+       },
+       "stage_times": [
+        "INCONSISTENT",
+        "CONSISTENT",
+        "CONSISTENT"
+       ],
+       "nonautonomous_exact_order": 2,
+       "nonautonomous_within_bound_order": 2
+      }
+     },
+     "pass": true
+    },
+    {
+     "fixture": "benchmark/stepmap/equivalent/richardson_euler.py",
+     "expected": {
+      "verdict": "RK-FORM",
+      "A": [
+       [
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "1/2",
+        "0"
+       ]
+      ],
+      "b": [
+       "-1",
+       "1",
+       "1"
+      ],
+      "c": [
+       "0",
+       "0",
+       "1/2"
+      ]
+     },
+     "got": {
+      "verdict": "RK-FORM",
+      "A": [
+       [
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "1/2",
+        "0"
+       ]
+      ],
+      "b": [
+       "-1",
+       "1",
+       "1"
+      ],
+      "c": [
+       "0",
+       "0",
+       "1/2"
+      ],
+      "c_note": null,
+      "class": null,
+      "op": null,
+      "error": null,
+      "problems": [],
+      "rk_round2": {
+       "table_kind": "COMPUTED",
+       "orders": {
+        "1": {
+         "autonomous": "VERIFIED",
+         "nonautonomous": "VERIFIED"
+        },
+        "2": {
+         "autonomous": "VERIFIED",
+         "nonautonomous": "VERIFIED"
+        },
+        "3": {
+         "autonomous": "COMPUTED-OUTSIDE-BOUND",
+         "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+        },
+        "4": {
+         "autonomous": "COMPUTED-OUTSIDE-BOUND",
+         "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+        }
+       },
+       "stage_times": [
+        "CONSISTENT",
+        "CONSISTENT",
+        "CONSISTENT"
+       ],
+       "nonautonomous_exact_order": 2,
+       "nonautonomous_within_bound_order": 2
+      }
+     },
+     "pass": true
+    },
+    {
+     "fixture": "benchmark/stepmap/equivalent/richardson_euler_reuse.py",
+     "expected": {
+      "verdict": "RK-FORM",
+      "A": [
+       [
+        "0",
+        "0"
+       ],
+       [
+        "1/2",
+        "0"
+       ]
+      ],
+      "b": [
+       "0",
+       "1"
+      ],
+      "c": [
+       "0",
+       "1/2"
+      ]
+     },
+     "got": {
+      "verdict": "RK-FORM",
+      "A": [
+       [
+        "0",
+        "0"
+       ],
+       [
+        "1/2",
+        "0"
+       ]
+      ],
+      "b": [
+       "0",
+       "1"
+      ],
+      "c": [
+       "0",
+       "1/2"
+      ],
+      "c_note": null,
+      "class": null,
+      "op": null,
+      "error": null,
+      "problems": [],
+      "rk_round2": {
+       "table_kind": "COMPUTED",
+       "orders": {
+        "1": {
+         "autonomous": "VERIFIED",
+         "nonautonomous": "VERIFIED"
+        },
+        "2": {
+         "autonomous": "VERIFIED",
+         "nonautonomous": "VERIFIED"
+        },
+        "3": {
+         "autonomous": "COMPUTED-OUTSIDE-BOUND",
+         "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+        },
+        "4": {
+         "autonomous": "COMPUTED-OUTSIDE-BOUND",
+         "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+        }
+       },
+       "stage_times": [
+        "CONSISTENT",
+        "CONSISTENT"
+       ],
+       "nonautonomous_exact_order": 2,
+       "nonautonomous_within_bound_order": 2
+      }
+     },
+     "pass": true
+    }
+   ],
+   "julia": [
+    {
+     "fixture": "benchmark/stepmap/julia/equivalent/composition_heun.jl",
+     "expected": {
+      "A": [
+       [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1/2",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1/4",
+        "1/4",
+        "0",
+        "0"
+       ],
+       [
+        "1/4",
+        "1/4",
+        "1/2",
+        "0"
+       ]
+      ],
+      "b": [
+       "1/4",
+       "1/4",
+       "1/4",
+       "1/4"
+      ],
+      "c": [
+       "0",
+       "1/2",
+       "1/2",
+       "1"
+      ],
+      "python_fixture": "benchmark/stepmap/equivalent/composition_heun.py",
+      "verdict": "RK-FORM"
+     },
+     "got": {
+      "verdict": "RK-FORM",
+      "A": [
+       [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1/2",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1/4",
+        "1/4",
+        "0",
+        "0"
+       ],
+       [
+        "1/4",
+        "1/4",
+        "1/2",
+        "0"
+       ]
+      ],
+      "b": [
+       "1/4",
+       "1/4",
+       "1/4",
+       "1/4"
+      ],
+      "c": [
+       "0",
+       "1/2",
+       "1/2",
+       "1"
+      ],
+      "c_note": null,
+      "class": null,
+      "op": null,
+      "error": null,
+      "problems": [],
+      "rk_round2": {
+       "table_kind": "COMPUTED",
+       "orders": {
+        "1": {
+         "autonomous": "VERIFIED",
+         "nonautonomous": "VERIFIED"
+        },
+        "2": {
+         "autonomous": "VERIFIED",
+         "nonautonomous": "VERIFIED"
+        },
+        "3": {
+         "autonomous": "COMPUTED-OUTSIDE-BOUND",
+         "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+        },
+        "4": {
+         "autonomous": "COMPUTED-OUTSIDE-BOUND",
+         "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+        }
+       },
+       "stage_times": [
+        "CONSISTENT",
+        "CONSISTENT",
+        "CONSISTENT",
+        "CONSISTENT"
+       ],
+       "nonautonomous_exact_order": 2,
+       "nonautonomous_within_bound_order": 2
+      }
+     },
+     "pass": true
+    },
+    {
+     "fixture": "benchmark/stepmap/julia/equivalent/implicit_midpoint_fixed.jl",
+     "expected": {
+      "A": [
+       [
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1/2",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "1/2",
+        "0"
+       ]
+      ],
+      "b": [
+       "0",
+       "0",
+       "1"
+      ],
+      "c": [
+       "1/2",
+       "1/2",
+       "1/2"
+      ],
+      "python_fixture": "benchmark/stepmap/equivalent/implicit_midpoint_fixed.py",
+      "verdict": "RK-FORM"
+     },
+     "got": {
+      "verdict": "RK-FORM",
+      "A": [
+       [
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1/2",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "1/2",
+        "0"
+       ]
+      ],
+      "b": [
+       "0",
+       "0",
+       "1"
+      ],
+      "c": [
+       "1/2",
+       "1/2",
+       "1/2"
+      ],
+      "c_note": null,
+      "class": null,
+      "op": null,
+      "error": null,
+      "problems": [],
+      "rk_round2": {
+       "table_kind": "COMPUTED",
+       "orders": {
+        "1": {
+         "autonomous": "VERIFIED",
+         "nonautonomous": "NOT-CERTIFIED"
+        },
+        "2": {
+         "autonomous": "VERIFIED",
+         "nonautonomous": "NOT-CERTIFIED"
+        },
+        "3": {
+         "autonomous": "COMPUTED-OUTSIDE-BOUND",
+         "nonautonomous": "NOT-CERTIFIED"
+        },
+        "4": {
+         "autonomous": "COMPUTED-OUTSIDE-BOUND",
+         "nonautonomous": "NOT-CERTIFIED"
+        }
+       },
+       "stage_times": [
+        "INCONSISTENT",
+        "CONSISTENT",
+        "CONSISTENT"
+       ],
+       "nonautonomous_exact_order": 2,
+       "nonautonomous_within_bound_order": 2
+      }
+     },
+     "pass": true
+    },
+    {
+     "fixture": "benchmark/stepmap/julia/equivalent/richardson_euler.jl",
+     "expected": {
+      "A": [
+       [
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "1/2",
+        "0"
+       ]
+      ],
+      "b": [
+       "-1",
+       "1",
+       "1"
+      ],
+      "c": [
+       "0",
+       "0",
+       "1/2"
+      ],
+      "python_fixture": "benchmark/stepmap/equivalent/richardson_euler.py",
+      "verdict": "RK-FORM"
+     },
+     "got": {
+      "verdict": "RK-FORM",
+      "A": [
+       [
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "1/2",
+        "0"
+       ]
+      ],
+      "b": [
+       "-1",
+       "1",
+       "1"
+      ],
+      "c": [
+       "0",
+       "0",
+       "1/2"
+      ],
+      "c_note": null,
+      "class": null,
+      "op": null,
+      "error": null,
+      "problems": [],
+      "rk_round2": {
+       "table_kind": "COMPUTED",
+       "orders": {
+        "1": {
+         "autonomous": "VERIFIED",
+         "nonautonomous": "VERIFIED"
+        },
+        "2": {
+         "autonomous": "VERIFIED",
+         "nonautonomous": "VERIFIED"
+        },
+        "3": {
+         "autonomous": "COMPUTED-OUTSIDE-BOUND",
+         "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+        },
+        "4": {
+         "autonomous": "COMPUTED-OUTSIDE-BOUND",
+         "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+        }
+       },
+       "stage_times": [
+        "CONSISTENT",
+        "CONSISTENT",
+        "CONSISTENT"
+       ],
+       "nonautonomous_exact_order": 2,
+       "nonautonomous_within_bound_order": 2
+      }
+     },
+     "pass": true
+    },
+    {
+     "fixture": "benchmark/stepmap/julia/equivalent/richardson_euler_reuse.jl",
+     "expected": {
+      "A": [
+       [
+        "0",
+        "0"
+       ],
+       [
+        "1/2",
+        "0"
+       ]
+      ],
+      "b": [
+       "0",
+       "1"
+      ],
+      "c": [
+       "0",
+       "1/2"
+      ],
+      "python_fixture": "benchmark/stepmap/equivalent/richardson_euler_reuse.py",
+      "verdict": "RK-FORM"
+     },
+     "got": {
+      "verdict": "RK-FORM",
+      "A": [
+       [
+        "0",
+        "0"
+       ],
+       [
+        "1/2",
+        "0"
+       ]
+      ],
+      "b": [
+       "0",
+       "1"
+      ],
+      "c": [
+       "0",
+       "1/2"
+      ],
+      "c_note": null,
+      "class": null,
+      "op": null,
+      "error": null,
+      "problems": [],
+      "rk_round2": {
+       "table_kind": "COMPUTED",
+       "orders": {
+        "1": {
+         "autonomous": "VERIFIED",
+         "nonautonomous": "VERIFIED"
+        },
+        "2": {
+         "autonomous": "VERIFIED",
+         "nonautonomous": "VERIFIED"
+        },
+        "3": {
+         "autonomous": "COMPUTED-OUTSIDE-BOUND",
+         "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+        },
+        "4": {
+         "autonomous": "COMPUTED-OUTSIDE-BOUND",
+         "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+        }
+       },
+       "stage_times": [
+        "CONSISTENT",
+        "CONSISTENT"
+       ],
+       "nonautonomous_exact_order": 2,
+       "nonautonomous_within_bound_order": 2
+      }
+     },
+     "pass": true
+    }
+   ]
+  },
+  "iii_mutants": {
+   "python": {
+    "mutants": 94,
+    "mutant_map_pairs": 98,
+    "base_readback": {
+     "pyGIMLi order=1": true,
+     "pyGIMLi order=3": true,
+     "pyGIMLi order=4": true,
+     "moose ssprk11": true,
+     "moose ssprk22": true,
+     "moose ssprk33": true
+    },
+    "invalid": 8,
+    "invalid_that_ran": 0,
+    "no_key": 0,
+    "non_equivalent": 82,
+    "equivalent_by_profile": 8,
+    "readback_ok_non_equivalent": 82,
+    "readback_ok_equivalent": 8,
+    "bounds_agree": 88,
+    "detected_non_equivalent": 82,
+    "changed_equivalent": 0,
+    "order_detection_correct": 90,
+    "detected_abi": 35,
+    "detected_abi_exact_bound": 15,
+    "detected_abi_floating": 20,
+    "min_margin_ratio": 69286148113392.43,
+    "min_margin_row": "M078 ssprk33",
+    "by_operator": {
+     "M1": {
+      "pairs": 46,
+      "invalid": 0,
+      "equivalent_by_profile": 4,
+      "non_equivalent": 42,
+      "readback_ok": 46,
+      "detected_non_equivalent": 42
+     },
+     "M2": {
+      "pairs": 6,
+      "invalid": 0,
+      "equivalent_by_profile": 1,
+      "non_equivalent": 5,
+      "readback_ok": 6,
+      "detected_non_equivalent": 5
+     },
+     "M3": {
+      "pairs": 13,
+      "invalid": 8,
+      "equivalent_by_profile": 3,
+      "non_equivalent": 2,
+      "readback_ok": 5,
+      "detected_non_equivalent": 2
+     },
+     "M4": {
+      "pairs": 33,
+      "invalid": 0,
+      "equivalent_by_profile": 0,
+      "non_equivalent": 33,
+      "readback_ok": 33,
+      "detected_non_equivalent": 33
+     }
+    },
+    "stop_rule_readback_rows": [],
+    "stop_rule_margin_rows": [],
+    "rescore": {
+     "previously_detected": 74,
+     "still_detected": 74,
+     "lost": [],
+     "newly_detected": [
+      "M001 ssprk33",
+      "M015 ssprk33",
+      "M017 ssprk33",
+      "M042 ssprk33",
+      "M046 ssprk33",
+      "M056 ssprk33",
+      "M078 ssprk33",
+      "M080 ssprk33"
+     ]
+    },
+    "stop_rule_rescore_rows": [],
+    "stop_rule": false
+   },
+   "julia": {
+    "mutants": 51,
+    "mutant_map_pairs": 58,
+    "base_readback": {
+     "ClimaTimeSteppers LSRK54CarpenterKennedy": true,
+     "ClimaTimeSteppers LSRKEulerMethod": true
+    },
+    "invalid": 2,
+    "invalid_that_ran": 0,
+    "no_key": 0,
+    "non_equivalent": 52,
+    "equivalent_by_profile": 4,
+    "readback_ok_non_equivalent": 52,
+    "readback_ok_equivalent": 4,
+    "bounds_agree": 56,
+    "detected_non_equivalent": 52,
+    "changed_equivalent": 0,
+    "order_detection_correct": 56,
+    "detected_abi": 2,
+    "detected_abi_exact_bound": 2,
+    "detected_abi_floating": 0,
+    "min_margin_ratio": null,
+    "min_margin_row": null,
+    "by_operator": {
+     "M1": {
+      "pairs": 46,
+      "invalid": 0,
+      "equivalent_by_profile": 2,
+      "non_equivalent": 44,
+      "readback_ok": 46,
+      "detected_non_equivalent": 44
+     },
+     "M2": {
+      "pairs": 2,
+      "invalid": 0,
+      "equivalent_by_profile": 1,
+      "non_equivalent": 1,
+      "readback_ok": 2,
+      "detected_non_equivalent": 1
+     },
+     "M3": {
+      "pairs": 4,
+      "invalid": 2,
+      "equivalent_by_profile": 0,
+      "non_equivalent": 2,
+      "readback_ok": 2,
+      "detected_non_equivalent": 2
+     },
+     "M4": {
+      "pairs": 6,
+      "invalid": 0,
+      "equivalent_by_profile": 1,
+      "non_equivalent": 5,
+      "readback_ok": 6,
+      "detected_non_equivalent": 5
+     }
+    },
+    "stop_rule_readback_rows": [],
+    "stop_rule_margin_rows": [],
+    "stop_rule": false
+   }
+  },
+  "rescore_run1": [
+   {
+    "id": "M003",
+    "map": "order=3",
+    "operator": "M3",
+    "old_verdict": "REJECTED",
+    "new_verdict": "REJECTED",
+    "new_table_kind": null,
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M004",
+    "map": "order=4",
+    "operator": "M1",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M006",
+    "map": "order=3",
+    "operator": "M4",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M007",
+    "map": "ssprk11",
+    "operator": "M4",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M008",
+    "map": "order=4",
+    "operator": "M4",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M009",
+    "map": "order=4",
+    "operator": "M4",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M010",
+    "map": "order=3",
+    "operator": "M1",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_table_kind": null,
+    "still_detected": true,
+    "margin": 160842843834660.97,
+    "margin_min": 42386820022310.64
+   },
+   {
+    "id": "M011",
+    "map": "ssprk22",
+    "operator": "M4",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_table_kind": null,
+    "still_detected": true,
+    "margin": "exact",
+    "margin_min": "exact"
+   },
+   {
+    "id": "M012",
+    "map": "order=4",
+    "operator": "M1",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M013",
+    "map": "order=4",
+    "operator": "M4",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M014",
+    "map": "order=4",
+    "operator": "M2",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M016",
+    "map": "order=3",
+    "operator": "M4",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_table_kind": null,
+    "still_detected": true,
+    "margin": "exact",
+    "margin_min": "exact"
+   },
+   {
+    "id": "M018",
+    "map": "order=4",
+    "operator": "M4",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_table_kind": null,
+    "still_detected": true,
+    "margin": "exact",
+    "margin_min": "exact"
+   },
+   {
+    "id": "M019",
+    "map": "order=3",
+    "operator": "M1",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_table_kind": null,
+    "still_detected": true,
+    "margin": 214457125112880.62,
+    "margin_min": 214457125112880.62
+   },
+   {
+    "id": "M020",
+    "map": "ssprk33",
+    "operator": "M1",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED-WITHIN-BOUND",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M021",
+    "map": "ssprk33",
+    "operator": "M1",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_table_kind": null,
+    "still_detected": true,
+    "margin": 1125899906842623.5,
+    "margin_min": 1125899906842623.5
+   },
+   {
+    "id": "M022",
+    "map": "ssprk33",
+    "operator": "M1",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED-WITHIN-BOUND",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M023",
+    "map": "order=4",
+    "operator": "M4",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M024",
+    "map": "ssprk11",
+    "operator": "M1",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M025",
+    "map": "ssprk22",
+    "operator": "M4",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_table_kind": null,
+    "still_detected": true,
+    "margin": "exact",
+    "margin_min": "exact"
+   },
+   {
+    "id": "M026",
+    "map": "ssprk33",
+    "operator": "M1",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_table_kind": null,
+    "still_detected": true,
+    "margin": 140737488355328.1,
+    "margin_min": 140737488355328.1
+   },
+   {
+    "id": "M027",
+    "map": "ssprk22",
+    "operator": "M1",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M028",
+    "map": "ssprk33",
+    "operator": "M4",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_table_kind": null,
+    "still_detected": true,
+    "margin": "exact",
+    "margin_min": 600479950316066.1
+   },
+   {
+    "id": "M029",
+    "map": "order=3",
+    "operator": "M1",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M031",
+    "map": "order=4",
+    "operator": "M4",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M033",
+    "map": "order=4",
+    "operator": "M1",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M035",
+    "map": "order=4",
+    "operator": "M4",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M036",
+    "map": "ssprk33",
+    "operator": "M4",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED-WITHIN-BOUND",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M037",
+    "map": "order=3",
+    "operator": "M4",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M038",
+    "map": "ssprk33",
+    "operator": "M4",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED-WITHIN-BOUND",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M040",
+    "map": "ssprk11",
+    "operator": "M1",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_table_kind": null,
+    "still_detected": true,
+    "margin": 1125899906842623.5,
+    "margin_min": 1125899906842623.5
+   },
+   {
+    "id": "M041",
+    "map": "order=4",
+    "operator": "M1",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M043",
+    "map": "order=3",
+    "operator": "M4",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M044",
+    "map": "order=3",
+    "operator": "M4",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_table_kind": null,
+    "still_detected": true,
+    "margin": "exact",
+    "margin_min": "exact"
+   },
+   {
+    "id": "M045",
+    "map": "ssprk22",
+    "operator": "M4",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M047",
+    "map": "order=4",
+    "operator": "M2",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M048",
+    "map": "order=4",
+    "operator": "M4",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_table_kind": null,
+    "still_detected": true,
+    "margin": "exact",
+    "margin_min": "exact"
+   },
+   {
+    "id": "M050",
+    "map": "ssprk11",
+    "operator": "M1",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M051",
+    "map": "ssprk33",
+    "operator": "M1",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED-WITHIN-BOUND",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M052",
+    "map": "ssprk33",
+    "operator": "M1",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED-WITHIN-BOUND",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M053",
+    "map": "order=4",
+    "operator": "M2",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M054",
+    "map": "order=3",
+    "operator": "M4",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_table_kind": null,
+    "still_detected": true,
+    "margin": "exact",
+    "margin_min": "exact"
+   },
+   {
+    "id": "M055",
+    "map": "order=3",
+    "operator": "M1",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_table_kind": null,
+    "still_detected": true,
+    "margin": 204709073971386.06,
+    "margin_min": 204709073971386.06
+   },
+   {
+    "id": "M057",
+    "map": "ssprk33",
+    "operator": "M1",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_table_kind": null,
+    "still_detected": true,
+    "margin": 204709073971386.12,
+    "margin_min": 204709073971386.12
+   },
+   {
+    "id": "M058",
+    "map": "order=4",
+    "operator": "M1",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M059",
+    "map": "ssprk22",
+    "operator": "M1",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_table_kind": null,
+    "still_detected": true,
+    "margin": 562949953421312.0,
+    "margin_min": 562949953421312.0
+   },
+   {
+    "id": "M061",
+    "map": "ssprk22",
+    "operator": "M1",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_table_kind": null,
+    "still_detected": true,
+    "margin": 1125899906842623.5,
+    "margin_min": 600479950316065.9
+   },
+   {
+    "id": "M062",
+    "map": "order=3",
+    "operator": "M4",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_table_kind": null,
+    "still_detected": true,
+    "margin": "exact",
+    "margin_min": "exact"
+   },
+   {
+    "id": "M063",
+    "map": "ssprk33",
+    "operator": "M1",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED-WITHIN-BOUND",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M064",
+    "map": "ssprk33",
+    "operator": "M1",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_table_kind": null,
+    "still_detected": true,
+    "margin": 1125899906842623.8,
+    "margin_min": 1125899906842623.8
+   },
+   {
+    "id": "M065",
+    "map": "order=4",
+    "operator": "M1",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M066",
+    "map": "ssprk22",
+    "operator": "M1",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_table_kind": null,
+    "still_detected": true,
+    "margin": 562949953421312.0,
+    "margin_min": 562949953421312.0
+   },
+   {
+    "id": "M067",
+    "map": "ssprk22",
+    "operator": "M1",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M069",
+    "map": "order=4",
+    "operator": "M4",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M070",
+    "map": "order=3",
+    "operator": "M4",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_table_kind": null,
+    "still_detected": true,
+    "margin": "exact",
+    "margin_min": "exact"
+   },
+   {
+    "id": "M071",
+    "map": "order=4",
+    "operator": "M1",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M073",
+    "map": "order=3",
+    "operator": "M1",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_table_kind": null,
+    "still_detected": true,
+    "margin": 103531025916563.05,
+    "margin_min": 34911625018375.9
+   },
+   {
+    "id": "M075",
+    "map": "ssprk33",
+    "operator": "M4",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_table_kind": null,
+    "still_detected": true,
+    "margin": 1.8014398509481984e+16,
+    "margin_min": 1.8014398509481984e+16
+   },
+   {
+    "id": "M076",
+    "map": "ssprk33",
+    "operator": "M4",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED-WITHIN-BOUND",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M077",
+    "map": "ssprk11",
+    "operator": "M4",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_table_kind": null,
+    "still_detected": true,
+    "margin": "exact",
+    "margin_min": "exact"
+   },
+   {
+    "id": "M079",
+    "map": "ssprk22",
+    "operator": "M4",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_table_kind": null,
+    "still_detected": true,
+    "margin": "exact",
+    "margin_min": "exact"
+   },
+   {
+    "id": "M082",
+    "map": "order=4",
+    "operator": "M1",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M083",
+    "map": "ssprk22",
+    "operator": "M4",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M084",
+    "map": "order=3",
+    "operator": "M3",
+    "old_verdict": "REJECTED",
+    "new_verdict": "REJECTED",
+    "new_table_kind": null,
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M085",
+    "map": "ssprk33",
+    "operator": "M1",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_table_kind": null,
+    "still_detected": true,
+    "margin": 562949953421311.9,
+    "margin_min": 156646943560712.72
+   },
+   {
+    "id": "M086",
+    "map": "ssprk33",
+    "operator": "M1",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED-WITHIN-BOUND",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M087",
+    "map": "ssprk22",
+    "operator": "M1",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M088",
+    "map": "order=4",
+    "operator": "M1",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M089",
+    "map": "ssprk33",
+    "operator": "M1",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED-WITHIN-BOUND",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M090",
+    "map": "order=4",
+    "operator": "M4",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_table_kind": null,
+    "still_detected": true,
+    "margin": "exact",
+    "margin_min": "exact"
+   },
+   {
+    "id": "M091",
+    "map": "ssprk33",
+    "operator": "M1",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED-WITHIN-BOUND",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M092",
+    "map": "ssprk22",
+    "operator": "M2",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M092",
+    "map": "ssprk33",
+    "operator": "M2",
+    "old_verdict": "AFFINE-BUT-INCONSISTENT",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED-WITHIN-BOUND",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   },
+   {
+    "id": "M093",
+    "map": "ssprk22",
+    "operator": "M1",
+    "old_verdict": "RK-FORM",
+    "new_verdict": "RK-FORM",
+    "new_table_kind": "COMPUTED",
+    "still_detected": true,
+    "margin": null,
+    "margin_min": null
+   }
+  ],
+  "layer2": {
+   "pyGIMLi": {
+    "pyGIMLi RungeKutta.step order=1": {
+     "decay": {
+      "order": 1.0002936425323754,
+      "spread": 0.0004407463237756648,
+      "verdict_by_p": {
+       "1": "CONSISTENT",
+       "2": "INCONCLUSIVE",
+       "3": "INCONCLUSIVE",
+       "4": "INCONCLUSIVE",
+       "5": "inconclusive in doubles"
+      }
+     },
+     "forced": {
+      "order": 0.9993547314906454,
+      "spread": 0.0009668489454958129,
+      "verdict_by_p": {
+       "1": "CONSISTENT",
+       "2": "INCONCLUSIVE",
+       "3": "INCONCLUSIVE",
+       "4": "INCONCLUSIVE",
+       "5": "inconclusive in doubles"
+      }
+     },
+     "riccati": {
+      "order": 1.0003488323743874,
+      "spread": 0.0005188200938472942,
+      "verdict_by_p": {
+       "1": "CONSISTENT",
+       "2": "INCONCLUSIVE",
+       "3": "INCONCLUSIVE",
+       "4": "INCONCLUSIVE",
+       "5": "inconclusive in doubles"
+      }
+     },
+     "rotation": {
+      "order": 0.9998738555325373,
+      "spread": 0.0001908166657792476,
+      "verdict_by_p": {
+       "1": "CONSISTENT",
+       "2": "INCONCLUSIVE",
+       "3": "INCONCLUSIVE",
+       "4": "INCONCLUSIVE",
+       "5": "inconclusive in doubles"
+      }
+     }
+    },
+    "pyGIMLi RungeKutta.step order=3": {
+     "decay": {
+      "order": 3.0010898424929175,
+      "spread": 0.0018952518174160105,
+      "verdict_by_p": {
+       "1": "INCONCLUSIVE",
+       "2": "INCONCLUSIVE",
+       "3": "CONSISTENT",
+       "4": "INCONCLUSIVE",
+       "5": "inconclusive in doubles"
+      }
+     },
+     "forced": {
+      "order": 0.999882764716264,
+      "spread": 0.00017546769932608175,
+      "verdict_by_p": {
+       "1": "CONSISTENT",
+       "2": "INCONCLUSIVE",
+       "3": "INCONCLUSIVE",
+       "4": "INCONCLUSIVE",
+       "5": "inconclusive in doubles"
+      }
+     },
+     "riccati": {
+      "order": 1.0003521043489956,
+      "spread": 0.0005278948185387655,
+      "verdict_by_p": {
+       "1": "CONSISTENT",
+       "2": "INCONCLUSIVE",
+       "3": "INCONCLUSIVE",
+       "4": "INCONCLUSIVE",
+       "5": "inconclusive in doubles"
+      }
+     },
+     "rotation": {
+      "order": 2.999289429149398,
+      "spread": 0.0002890211866795056,
+      "verdict_by_p": {
+       "1": "INCONCLUSIVE",
+       "2": "INCONCLUSIVE",
+       "3": "CONSISTENT",
+       "4": "INCONCLUSIVE",
+       "5": "inconclusive in doubles"
+      }
+     }
+    },
+    "pyGIMLi RungeKutta.step order=4": {
+     "decay": {
+      "order": 4.009408690434366,
+      "spread": 0.013749981993095517,
+      "verdict_by_p": {
+       "1": "INCONCLUSIVE",
+       "2": "INCONCLUSIVE",
+       "3": "INCONCLUSIVE",
+       "4": "CONSISTENT",
+       "5": "inconclusive in doubles"
+      }
+     },
+     "forced": {
+      "order": 3.99555157898934,
+      "spread": 0.013696185150938511,
+      "verdict_by_p": {
+       "1": "INCONCLUSIVE",
+       "2": "INCONCLUSIVE",
+       "3": "INCONCLUSIVE",
+       "4": "CONSISTENT",
+       "5": "inconclusive in doubles"
+      }
+     },
+     "riccati": {
+      "order": 3.9880880547154884,
+      "spread": 0.020418855762500687,
+      "verdict_by_p": {
+       "1": "INCONCLUSIVE",
+       "2": "INCONCLUSIVE",
+       "3": "INCONCLUSIVE",
+       "4": "CONSISTENT",
+       "5": "inconclusive in doubles"
+      }
+     },
+     "rotation": {
+      "order": 3.993845638314144,
+      "spread": 0.009926988461770758,
+      "verdict_by_p": {
+       "1": "INCONCLUSIVE",
+       "2": "INCONCLUSIVE",
+       "3": "INCONCLUSIVE",
+       "4": "CONSISTENT",
+       "5": "inconclusive in doubles"
+      }
+     }
+    },
+    "pyGIMLi RungeKutta.step order=5": {
+     "decay": {
+      "order": 4.006444261921666,
+      "spread": 0.012213564722923564,
+      "verdict_by_p": {
+       "1": "INCONCLUSIVE",
+       "2": "INCONCLUSIVE",
+       "3": "INCONCLUSIVE",
+       "4": "CONSISTENT",
+       "5": "inconclusive in doubles"
+      }
+     },
+     "forced": {
+      "order": 3.9935640897607882,
+      "spread": 0.057277687113690856,
+      "verdict_by_p": {
+       "1": "INCONCLUSIVE",
+       "2": "INCONCLUSIVE",
+       "3": "INCONCLUSIVE",
+       "4": "CONSISTENT",
+       "5": "inconclusive in doubles"
+      }
+     },
+     "riccati": {
+      "order": 4.024117588791164,
+      "spread": 0.03292898958747337,
+      "verdict_by_p": {
+       "1": "INCONCLUSIVE",
+       "2": "INCONCLUSIVE",
+       "3": "INCONCLUSIVE",
+       "4": "CONSISTENT",
+       "5": "inconclusive in doubles"
+      }
+     },
+     "rotation": {
+      "order": 3.9958254270154443,
+      "spread": 0.00759509062826913,
+      "verdict_by_p": {
+       "1": "INCONCLUSIVE",
+       "2": "INCONCLUSIVE",
+       "3": "INCONCLUSIVE",
+       "4": "CONSISTENT",
+       "5": "inconclusive in doubles"
+      }
+     }
     }
    },
-   "moose SSPRK.solveStep ssprk33": {
-    "verdict": "AFFINE-BUT-INCONSISTENT",
-    "A": [
-     [
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "1",
-      "0",
-      "0"
-     ],
-     [
-      "1/4",
-      "1/4",
-      "0"
-     ]
-    ],
-    "b": [
-     "6004799503160661/36028797018963968",
-     "6004799503160661/36028797018963968",
-     "6004799503160661/9007199254740992"
-    ],
-    "c": [
-     "0",
-     "1",
-     "1/2"
-    ],
-    "gamma_out": "18014398509481983/18014398509481984",
-    "problems": [
-     "output: y-coefficient 18014398509481983/18014398509481984, not 1 (contract 'state')"
-    ],
-    "y_coefficient_note": "an inexact float touched a y-coefficient; every y-coefficient is within ulp(1)/2 of its target",
-    "rk_round2": {
-     "table_kind": "COMPUTED",
-     "orders": {
-      "1": {
-       "autonomous": "COMPUTED-WITHIN-BOUND",
-       "nonautonomous": "COMPUTED-WITHIN-BOUND"
-      },
-      "2": {
-       "autonomous": "COMPUTED-WITHIN-BOUND",
-       "nonautonomous": "COMPUTED-WITHIN-BOUND"
-      },
-      "3": {
-       "autonomous": "COMPUTED-WITHIN-BOUND",
-       "nonautonomous": "COMPUTED-WITHIN-BOUND"
-      },
-      "4": {
-       "autonomous": "COMPUTED-OUTSIDE-BOUND",
-       "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+   "moose": {
+    "moose SSPRK.solveStep ssprk11": {
+     "decay": {
+      "order": 1.0002936425323754,
+      "spread": 0.0004407463237756648,
+      "verdict_by_p": {
+       "1": "CONSISTENT",
+       "2": "INCONCLUSIVE",
+       "3": "INCONCLUSIVE",
+       "4": "INCONCLUSIVE",
+       "5": "inconclusive in doubles"
       }
      },
-     "stage_times": [
-      "CONSISTENT",
-      "CONSISTENT",
-      "CONSISTENT"
-     ],
-     "nonautonomous_exact_order": 0,
-     "nonautonomous_within_bound_order": 3
+     "forced": {
+      "order": 0.9993547314906454,
+      "spread": 0.0009668489454958129,
+      "verdict_by_p": {
+       "1": "CONSISTENT",
+       "2": "INCONCLUSIVE",
+       "3": "INCONCLUSIVE",
+       "4": "INCONCLUSIVE",
+       "5": "inconclusive in doubles"
+      }
+     },
+     "riccati": {
+      "order": 1.0003488323743874,
+      "spread": 0.0005188200938472942,
+      "verdict_by_p": {
+       "1": "CONSISTENT",
+       "2": "INCONCLUSIVE",
+       "3": "INCONCLUSIVE",
+       "4": "INCONCLUSIVE",
+       "5": "inconclusive in doubles"
+      }
+     },
+     "rotation": {
+      "order": 0.9998738555325373,
+      "spread": 0.0001908166657792476,
+      "verdict_by_p": {
+       "1": "CONSISTENT",
+       "2": "INCONCLUSIVE",
+       "3": "INCONCLUSIVE",
+       "4": "INCONCLUSIVE",
+       "5": "inconclusive in doubles"
+      }
+     }
+    },
+    "moose SSPRK.solveStep ssprk22": {
+     "decay": {
+      "order": 2.0005285394286076,
+      "spread": 0.0007913048326830818,
+      "verdict_by_p": {
+       "1": "INCONCLUSIVE",
+       "2": "CONSISTENT",
+       "3": "INCONCLUSIVE",
+       "4": "INCONCLUSIVE",
+       "5": "inconclusive in doubles"
+      }
+     },
+     "forced": {
+      "order": 1.9994716551365128,
+      "spread": 0.0007928027791253012,
+      "verdict_by_p": {
+       "1": "INCONCLUSIVE",
+       "2": "CONSISTENT",
+       "3": "INCONCLUSIVE",
+       "4": "INCONCLUSIVE",
+       "5": "inconclusive in doubles"
+      }
+     },
+     "riccati": {
+      "order": 1.9997368568680916,
+      "spread": 0.0003966803068093938,
+      "verdict_by_p": {
+       "1": "INCONCLUSIVE",
+       "2": "CONSISTENT",
+       "3": "INCONCLUSIVE",
+       "4": "INCONCLUSIVE",
+       "5": "inconclusive in doubles"
+      }
+     },
+     "rotation": {
+      "order": 1.9996603962455306,
+      "spread": 0.0005102472646232314,
+      "verdict_by_p": {
+       "1": "INCONCLUSIVE",
+       "2": "CONSISTENT",
+       "3": "INCONCLUSIVE",
+       "4": "INCONCLUSIVE",
+       "5": "inconclusive in doubles"
+      }
+     }
+    },
+    "moose SSPRK.solveStep ssprk33": {
+     "decay": {
+      "order": 2.9685605443633265,
+      "spread": 0.44024437704685626,
+      "verdict_by_p": {
+       "1": "INCONCLUSIVE",
+       "2": "INCONCLUSIVE",
+       "3": "INCONCLUSIVE",
+       "4": "INCONCLUSIVE",
+       "5": "inconclusive in doubles"
+      }
+     },
+     "forced": {
+      "order": 2.9830909420621534,
+      "spread": 0.25932671534322305,
+      "verdict_by_p": {
+       "1": "INCONCLUSIVE",
+       "2": "INCONCLUSIVE",
+       "3": "CONSISTENT",
+       "4": "INCONCLUSIVE",
+       "5": "inconclusive in doubles"
+      }
+     },
+     "riccati": {
+      "order": 2.9960728917037014,
+      "spread": 0.0701943276938084,
+      "verdict_by_p": {
+       "1": "INCONCLUSIVE",
+       "2": "INCONCLUSIVE",
+       "3": "CONSISTENT",
+       "4": "INCONCLUSIVE",
+       "5": "inconclusive in doubles"
+      }
+     },
+     "rotation": {
+      "order": 2.968907839906793,
+      "spread": 0.4435873184037664,
+      "verdict_by_p": {
+       "1": "INCONCLUSIVE",
+       "2": "INCONCLUSIVE",
+       "3": "INCONCLUSIVE",
+       "4": "INCONCLUSIVE",
+       "5": "inconclusive in doubles"
+      }
+     }
     }
    }
+  },
+  "other_reads": {
+   "pyGIMLi": {
+    "pyGIMLi RungeKutta.step order=1": {
+     "verdict": "RK-FORM",
+     "A": [
+      [
+       "0"
+      ]
+     ],
+     "b": [
+      "1"
+     ],
+     "c": [
+      "0"
+     ],
+     "c_note": null,
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ],
+     "rk_round2": {
+      "table_kind": "COMPUTED",
+      "orders": {
+       "1": {
+        "autonomous": "VERIFIED",
+        "nonautonomous": "VERIFIED"
+       },
+       "2": {
+        "autonomous": "COMPUTED-OUTSIDE-BOUND",
+        "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+       },
+       "3": {
+        "autonomous": "COMPUTED-OUTSIDE-BOUND",
+        "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+       },
+       "4": {
+        "autonomous": "COMPUTED-OUTSIDE-BOUND",
+        "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+       }
+      },
+      "stage_times": [
+       "CONSISTENT"
+      ],
+      "nonautonomous_exact_order": 1,
+      "nonautonomous_within_bound_order": 1
+     }
+    },
+    "pyGIMLi RungeKutta.step order=3": {
+     "verdict": "RK-FORM",
+     "A": [
+      [
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0",
+       "0"
+      ],
+      [
+       "1/4",
+       "1/4",
+       "0"
+      ]
+     ],
+     "b": [
+      "1/6",
+      "1/6",
+      "2/3"
+     ],
+     "c": [
+      "0",
+      "0",
+      "0"
+     ],
+     "c_note": null,
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ],
+     "rk_round2": {
+      "table_kind": "COMPUTED",
+      "orders": {
+       "1": {
+        "autonomous": "VERIFIED",
+        "nonautonomous": "NOT-CERTIFIED"
+       },
+       "2": {
+        "autonomous": "VERIFIED",
+        "nonautonomous": "NOT-CERTIFIED"
+       },
+       "3": {
+        "autonomous": "VERIFIED",
+        "nonautonomous": "NOT-CERTIFIED"
+       },
+       "4": {
+        "autonomous": "COMPUTED-OUTSIDE-BOUND",
+        "nonautonomous": "NOT-CERTIFIED"
+       }
+      },
+      "stage_times": [
+       "CONSISTENT",
+       "INCONSISTENT",
+       "INCONSISTENT"
+      ],
+      "nonautonomous_exact_order": 1,
+      "nonautonomous_within_bound_order": 1
+     }
+    },
+    "pyGIMLi RungeKutta.step order=4": {
+     "verdict": "RK-FORM",
+     "A": [
+      [
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "1/2",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "1/2",
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0",
+       "1",
+       "0"
+      ]
+     ],
+     "b": [
+      "6004799503160661/36028797018963968",
+      "6004799503160661/18014398509481984",
+      "6004799503160661/18014398509481984",
+      "6004799503160661/36028797018963968"
+     ],
+     "c": [
+      "0",
+      "1/2",
+      "1/2",
+      "1"
+     ],
+     "c_note": null,
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 4",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ],
+     "rk_round2": {
+      "table_kind": "COMPUTED",
+      "orders": {
+       "1": {
+        "autonomous": "COMPUTED-WITHIN-BOUND",
+        "nonautonomous": "COMPUTED-WITHIN-BOUND"
+       },
+       "2": {
+        "autonomous": "COMPUTED-WITHIN-BOUND",
+        "nonautonomous": "COMPUTED-WITHIN-BOUND"
+       },
+       "3": {
+        "autonomous": "COMPUTED-WITHIN-BOUND",
+        "nonautonomous": "COMPUTED-WITHIN-BOUND"
+       },
+       "4": {
+        "autonomous": "COMPUTED-WITHIN-BOUND",
+        "nonautonomous": "COMPUTED-WITHIN-BOUND"
+       }
+      },
+      "stage_times": [
+       "CONSISTENT",
+       "CONSISTENT",
+       "CONSISTENT",
+       "CONSISTENT"
+      ],
+      "nonautonomous_exact_order": 0,
+      "nonautonomous_within_bound_order": 4
+     }
+    },
+    "pyGIMLi RungeKutta.step order=5": {
+     "verdict": "RK-FORM",
+     "A": [
+      [
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "5392034525666889/36028797018963968",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "-357349918683752308206116214897/40564819207303340847894502572032",
+       "3415622848640341/9007199254740992",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "73290224708068414088224632859917139011843841473/182687704666362864775460604089535377456991567872",
+       "-24415028440742482370969102977509/40564819207303340847894502572032",
+       "7412519927379773/9007199254740992",
+       "0",
+       "0"
+      ],
+      [
+       "-39169117369574012682268921629253070114465787703749077316993723/205688069665150755269371147819668813122841983204197482918576128",
+       "37168846724951406127939946744809718990144074759/45671926166590716193865151022383844364247891968",
+       "-3697090277414936382570408076623/10141204801825835211973625643008",
+       "1575022406388295/2251799813685248",
+       "0"
+      ]
+     ],
+     "b": [
+      "82913634405443835637734658299317999068520484535681179363766106393900187444447/14821387422376473014217086081112052205218558037201992197050570753012880593911808",
+      "1134552494552361490708679503897115580100826603418248517480138949/3291009114642412084309938365114701009965471731267159726697218048",
+      "21127333345628598436491410520800592943938703587/730750818665451459101842416358141509827966271488",
+      "75887642359342822726672175964037/162259276829213363391578010288128",
+      "5514468519325783/36028797018963968"
+     ],
+     "c": [
+      "0",
+      "5392034525666889/36028797018963968",
+      "3336275227126215/9007199254740992",
+      "1401195411490711/2251799813685248",
+      "1078929761655585/1125899906842624"
+     ],
+     "c_note": null,
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 4",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 5",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ],
+     "rk_round2": {
+      "table_kind": "COMPUTED",
+      "orders": {
+       "1": {
+        "autonomous": "COMPUTED-WITHIN-BOUND",
+        "nonautonomous": "COMPUTED-WITHIN-BOUND"
+       },
+       "2": {
+        "autonomous": "COMPUTED-WITHIN-BOUND",
+        "nonautonomous": "COMPUTED-WITHIN-BOUND"
+       },
+       "3": {
+        "autonomous": "COMPUTED-WITHIN-BOUND",
+        "nonautonomous": "COMPUTED-WITHIN-BOUND"
+       },
+       "4": {
+        "autonomous": "COMPUTED-WITHIN-BOUND",
+        "nonautonomous": "COMPUTED-WITHIN-BOUND"
+       }
+      },
+      "stage_times": [
+       "CONSISTENT",
+       "CONSISTENT",
+       "CONSISTENT-WITHIN-BOUND",
+       "CONSISTENT-WITHIN-BOUND",
+       "CONSISTENT-WITHIN-BOUND"
+      ],
+      "nonautonomous_exact_order": 0,
+      "nonautonomous_within_bound_order": 4
+     }
+    }
+   },
+   "moose": {
+    "moose SSPRK.solveStep ssprk11": {
+     "verdict": "RK-FORM",
+     "A": [
+      [
+       "0"
+      ]
+     ],
+     "b": [
+      "1"
+     ],
+     "c": [
+      "0"
+     ],
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ],
+     "problems": [],
+     "rk_round2": {
+      "table_kind": "COMPUTED",
+      "orders": {
+       "1": {
+        "autonomous": "VERIFIED",
+        "nonautonomous": "VERIFIED"
+       },
+       "2": {
+        "autonomous": "COMPUTED-OUTSIDE-BOUND",
+        "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+       },
+       "3": {
+        "autonomous": "COMPUTED-OUTSIDE-BOUND",
+        "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+       },
+       "4": {
+        "autonomous": "COMPUTED-OUTSIDE-BOUND",
+        "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+       }
+      },
+      "stage_times": [
+       "CONSISTENT"
+      ],
+      "nonautonomous_exact_order": 1,
+      "nonautonomous_within_bound_order": 1
+     }
+    },
+    "moose SSPRK.solveStep ssprk22": {
+     "verdict": "RK-FORM",
+     "A": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "b": [
+      "1/2",
+      "1/2"
+     ],
+     "c": [
+      "0",
+      "1"
+     ],
+     "gamma_out": "1",
+     "table_kind": "COMPUTED",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      }
+     ],
+     "problems": [],
+     "rk_round2": {
+      "table_kind": "COMPUTED",
+      "orders": {
+       "1": {
+        "autonomous": "VERIFIED",
+        "nonautonomous": "VERIFIED"
+       },
+       "2": {
+        "autonomous": "VERIFIED",
+        "nonautonomous": "VERIFIED"
+       },
+       "3": {
+        "autonomous": "COMPUTED-OUTSIDE-BOUND",
+        "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+       },
+       "4": {
+        "autonomous": "COMPUTED-OUTSIDE-BOUND",
+        "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+       }
+      },
+      "stage_times": [
+       "CONSISTENT",
+       "CONSISTENT"
+      ],
+      "nonautonomous_exact_order": 2,
+      "nonautonomous_within_bound_order": 2
+     }
+    },
+    "moose SSPRK.solveStep ssprk33": {
+     "verdict": "RK-FORM",
+     "A": [
+      [
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0",
+       "0"
+      ],
+      [
+       "1/4",
+       "1/4",
+       "0"
+      ]
+     ],
+     "b": [
+      "6004799503160661/36028797018963968",
+      "6004799503160661/36028797018963968",
+      "6004799503160661/9007199254740992"
+     ],
+     "c": [
+      "0",
+      "1",
+      "1/2"
+     ],
+     "gamma_out": "18014398509481983/18014398509481984",
+     "table_kind": "COMPUTED-WITHIN-BOUND",
+     "y_rule": [
+      {
+       "where": "stage 1",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 2",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "stage 3",
+       "value": "1",
+       "target": "1",
+       "gap": "0",
+       "n": 0,
+       "S": "1",
+       "kind": "EXACT",
+       "bound": "0",
+       "status": "CONSISTENT"
+      },
+      {
+       "where": "output",
+       "value": "18014398509481983/18014398509481984",
+       "target": "1",
+       "gap": "1/18014398509481984",
+       "n": 2,
+       "S": "18014398509481983/18014398509481984",
+       "kind": "FLOATING",
+       "bound": "6004799503160661/27043212804868887893796831887360",
+       "status": "CONSISTENT-WITHIN-BOUND"
+      }
+     ],
+     "problems": [],
+     "rk_round2": {
+      "table_kind": "COMPUTED",
+      "orders": {
+       "1": {
+        "autonomous": "COMPUTED-WITHIN-BOUND",
+        "nonautonomous": "COMPUTED-WITHIN-BOUND"
+       },
+       "2": {
+        "autonomous": "COMPUTED-WITHIN-BOUND",
+        "nonautonomous": "COMPUTED-WITHIN-BOUND"
+       },
+       "3": {
+        "autonomous": "COMPUTED-WITHIN-BOUND",
+        "nonautonomous": "COMPUTED-WITHIN-BOUND"
+       },
+       "4": {
+        "autonomous": "COMPUTED-OUTSIDE-BOUND",
+        "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+       }
+      },
+      "stage_times": [
+       "CONSISTENT",
+       "CONSISTENT",
+       "CONSISTENT"
+      ],
+      "nonautonomous_exact_order": 0,
+      "nonautonomous_within_bound_order": 3,
+      "verified_suppressed": [],
+      "table_kind_y_rule": "COMPUTED-WITHIN-BOUND"
+     }
+    }
+   }
+  },
+  "stop_rule": {
+   "control_i_failed": false,
+   "false_accept_ii": [],
+   "ii_not_passed": [],
+   "wrong_or_rejected_tableau_ii_prime": [],
+   "readback_mismatch_iii": [],
+   "margin_within_100x_iii": [],
+   "previously_detected_lost_iii": [],
+   "fired": false
   }
- },
- "stop_rule": {
-  "false_accept_ii": [],
-  "wrong_or_rejected_tableau_ii_prime": [],
-  "readback_mismatch_iii": [],
-  "fired": false
- },
- "julia": "not run (the Julia probe is not built in this task)"
+ }
 }

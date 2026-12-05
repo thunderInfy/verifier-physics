@@ -1,0 +1,818 @@
+{
+ "pyGIMLi RungeKutta.step order=1": {
+  "verdict": "RK-FORM",
+  "table_kind": "COMPUTED",
+  "contract": "state",
+  "stages": 1,
+  "A": [
+   [
+    "0"
+   ]
+  ],
+  "b": [
+   "1"
+  ],
+  "c": [
+   "0"
+  ],
+  "c_read": [
+   "0"
+  ],
+  "alpha": [
+   "1"
+  ],
+  "c_note": null,
+  "gamma": [
+   "1"
+  ],
+  "gamma_out": "1",
+  "y_rule": [
+   {
+    "where": "stage 1",
+    "value": "1",
+    "target": "1",
+    "gap": "0",
+    "n": 0,
+    "S": "1",
+    "kind": "EXACT",
+    "bound": "0",
+    "status": "CONSISTENT"
+   },
+   {
+    "where": "output",
+    "value": "1",
+    "target": "1",
+    "gap": "0",
+    "n": 0,
+    "S": "1",
+    "kind": "EXACT",
+    "bound": "0",
+    "status": "CONSISTENT"
+   }
+  ],
+  "radius": {
+   "A": [
+    [
+     "0"
+    ]
+   ],
+   "b": [
+    "0"
+   ],
+   "c": [
+    "0"
+   ]
+  },
+  "inexact": {
+   "A": [
+    [
+     false
+    ]
+   ],
+   "b": [
+    false
+   ],
+   "c": [
+    false
+   ]
+  },
+  "used_float": false,
+  "problems": [],
+  "scope": "the executed path at the three probed (t, h) pairs only",
+  "adapter": "benchmark/stepmap/adapters/pygimli.py",
+  "rk_round2": {
+   "table_kind": "COMPUTED",
+   "orders": {
+    "1": {
+     "autonomous": "VERIFIED",
+     "nonautonomous": "VERIFIED"
+    },
+    "2": {
+     "autonomous": "COMPUTED-OUTSIDE-BOUND",
+     "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+    },
+    "3": {
+     "autonomous": "COMPUTED-OUTSIDE-BOUND",
+     "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+    },
+    "4": {
+     "autonomous": "COMPUTED-OUTSIDE-BOUND",
+     "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+    }
+   },
+   "stage_times": [
+    "CONSISTENT"
+   ],
+   "nonautonomous_exact_order": 1,
+   "nonautonomous_within_bound_order": 1
+  }
+ },
+ "pyGIMLi RungeKutta.step order=3": {
+  "verdict": "RK-FORM",
+  "table_kind": "COMPUTED",
+  "contract": "state",
+  "stages": 3,
+  "A": [
+   [
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "1",
+    "0",
+    "0"
+   ],
+   [
+    "1/4",
+    "1/4",
+    "0"
+   ]
+  ],
+  "b": [
+   "1/6",
+   "1/6",
+   "2/3"
+  ],
+  "c": [
+   "0",
+   "0",
+   "0"
+  ],
+  "c_read": [
+   "0",
+   "0",
+   "0"
+  ],
+  "alpha": [
+   "1",
+   "1",
+   "1"
+  ],
+  "c_note": null,
+  "gamma": [
+   "1",
+   "1",
+   "1"
+  ],
+  "gamma_out": "1",
+  "y_rule": [
+   {
+    "where": "stage 1",
+    "value": "1",
+    "target": "1",
+    "gap": "0",
+    "n": 0,
+    "S": "1",
+    "kind": "EXACT",
+    "bound": "0",
+    "status": "CONSISTENT"
+   },
+   {
+    "where": "stage 2",
+    "value": "1",
+    "target": "1",
+    "gap": "0",
+    "n": 0,
+    "S": "1",
+    "kind": "EXACT",
+    "bound": "0",
+    "status": "CONSISTENT"
+   },
+   {
+    "where": "stage 3",
+    "value": "1",
+    "target": "1",
+    "gap": "0",
+    "n": 0,
+    "S": "1",
+    "kind": "EXACT",
+    "bound": "0",
+    "status": "CONSISTENT"
+   },
+   {
+    "where": "output",
+    "value": "1",
+    "target": "1",
+    "gap": "0",
+    "n": 0,
+    "S": "1",
+    "kind": "EXACT",
+    "bound": "0",
+    "status": "CONSISTENT"
+   }
+  ],
+  "radius": {
+   "A": [
+    [
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0"
+    ]
+   ],
+   "b": [
+    "0",
+    "0",
+    "0"
+   ],
+   "c": [
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  "inexact": {
+   "A": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ]
+   ],
+   "b": [
+    false,
+    false,
+    false
+   ],
+   "c": [
+    false,
+    false,
+    false
+   ]
+  },
+  "used_float": false,
+  "problems": [],
+  "scope": "the executed path at the three probed (t, h) pairs only",
+  "adapter": "benchmark/stepmap/adapters/pygimli.py",
+  "rk_round2": {
+   "table_kind": "COMPUTED",
+   "orders": {
+    "1": {
+     "autonomous": "VERIFIED",
+     "nonautonomous": "NOT-CERTIFIED"
+    },
+    "2": {
+     "autonomous": "VERIFIED",
+     "nonautonomous": "NOT-CERTIFIED"
+    },
+    "3": {
+     "autonomous": "VERIFIED",
+     "nonautonomous": "NOT-CERTIFIED"
+    },
+    "4": {
+     "autonomous": "COMPUTED-OUTSIDE-BOUND",
+     "nonautonomous": "NOT-CERTIFIED"
+    }
+   },
+   "stage_times": [
+    "CONSISTENT",
+    "INCONSISTENT",
+    "INCONSISTENT"
+   ],
+   "nonautonomous_exact_order": 1,
+   "nonautonomous_within_bound_order": 1
+  }
+ },
+ "pyGIMLi RungeKutta.step order=4": {
+  "verdict": "RK-FORM",
+  "table_kind": "COMPUTED",
+  "contract": "state",
+  "stages": 4,
+  "A": [
+   [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "0",
+    "1/2",
+    "0",
+    "0"
+   ],
+   [
+    "0",
+    "0",
+    "1",
+    "0"
+   ]
+  ],
+  "b": [
+   "6004799503160661/36028797018963968",
+   "6004799503160661/18014398509481984",
+   "6004799503160661/18014398509481984",
+   "6004799503160661/36028797018963968"
+  ],
+  "c": [
+   "0",
+   "1/2",
+   "1/2",
+   "1"
+  ],
+  "c_read": [
+   "0",
+   "1/2",
+   "1/2",
+   "1"
+  ],
+  "alpha": [
+   "1",
+   "1",
+   "1",
+   "1"
+  ],
+  "c_note": null,
+  "gamma": [
+   "1",
+   "1",
+   "1",
+   "1"
+  ],
+  "gamma_out": "1",
+  "y_rule": [
+   {
+    "where": "stage 1",
+    "value": "1",
+    "target": "1",
+    "gap": "0",
+    "n": 0,
+    "S": "1",
+    "kind": "EXACT",
+    "bound": "0",
+    "status": "CONSISTENT"
+   },
+   {
+    "where": "stage 2",
+    "value": "1",
+    "target": "1",
+    "gap": "0",
+    "n": 0,
+    "S": "1",
+    "kind": "EXACT",
+    "bound": "0",
+    "status": "CONSISTENT"
+   },
+   {
+    "where": "stage 3",
+    "value": "1",
+    "target": "1",
+    "gap": "0",
+    "n": 0,
+    "S": "1",
+    "kind": "EXACT",
+    "bound": "0",
+    "status": "CONSISTENT"
+   },
+   {
+    "where": "stage 4",
+    "value": "1",
+    "target": "1",
+    "gap": "0",
+    "n": 0,
+    "S": "1",
+    "kind": "EXACT",
+    "bound": "0",
+    "status": "CONSISTENT"
+   },
+   {
+    "where": "output",
+    "value": "1",
+    "target": "1",
+    "gap": "0",
+    "n": 0,
+    "S": "1",
+    "kind": "EXACT",
+    "bound": "0",
+    "status": "CONSISTENT"
+   }
+  ],
+  "radius": {
+   "A": [
+    [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0"
+    ]
+   ],
+   "b": [
+    "6004799503160661/324518553658426690754359001612288",
+    "6004799503160661/162259276829213345377179500806144",
+    "6004799503160661/162259276829213345377179500806144",
+    "6004799503160661/324518553658426690754359001612288"
+   ],
+   "c": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  "inexact": {
+   "A": [
+    [
+     false,
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   "b": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "c": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "used_float": true,
+  "problems": [],
+  "scope": "the executed path at the three probed (t, h) pairs only",
+  "adapter": "benchmark/stepmap/adapters/pygimli.py",
+  "rk_round2": {
+   "table_kind": "COMPUTED",
+   "orders": {
+    "1": {
+     "autonomous": "COMPUTED-WITHIN-BOUND",
+     "nonautonomous": "COMPUTED-WITHIN-BOUND"
+    },
+    "2": {
+     "autonomous": "COMPUTED-WITHIN-BOUND",
+     "nonautonomous": "COMPUTED-WITHIN-BOUND"
+    },
+    "3": {
+     "autonomous": "COMPUTED-WITHIN-BOUND",
+     "nonautonomous": "COMPUTED-WITHIN-BOUND"
+    },
+    "4": {
+     "autonomous": "COMPUTED-WITHIN-BOUND",
+     "nonautonomous": "COMPUTED-WITHIN-BOUND"
+    }
+   },
+   "stage_times": [
+    "CONSISTENT",
+    "CONSISTENT",
+    "CONSISTENT",
+    "CONSISTENT"
+   ],
+   "nonautonomous_exact_order": 0,
+   "nonautonomous_within_bound_order": 4
+  }
+ },
+ "pyGIMLi RungeKutta.step order=5": {
+  "verdict": "RK-FORM",
+  "table_kind": "COMPUTED",
+  "contract": "state",
+  "stages": 5,
+  "A": [
+   [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "5392034525666889/36028797018963968",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "-357349918683752308206116214897/40564819207303340847894502572032",
+    "3415622848640341/9007199254740992",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "73290224708068414088224632859917139011843841473/182687704666362864775460604089535377456991567872",
+    "-24415028440742482370969102977509/40564819207303340847894502572032",
+    "7412519927379773/9007199254740992",
+    "0",
+    "0"
+   ],
+   [
+    "-39169117369574012682268921629253070114465787703749077316993723/205688069665150755269371147819668813122841983204197482918576128",
+    "37168846724951406127939946744809718990144074759/45671926166590716193865151022383844364247891968",
+    "-3697090277414936382570408076623/10141204801825835211973625643008",
+    "1575022406388295/2251799813685248",
+    "0"
+   ]
+  ],
+  "b": [
+   "82913634405443835637734658299317999068520484535681179363766106393900187444447/14821387422376473014217086081112052205218558037201992197050570753012880593911808",
+   "1134552494552361490708679503897115580100826603418248517480138949/3291009114642412084309938365114701009965471731267159726697218048",
+   "21127333345628598436491410520800592943938703587/730750818665451459101842416358141509827966271488",
+   "75887642359342822726672175964037/162259276829213363391578010288128",
+   "5514468519325783/36028797018963968"
+  ],
+  "c": [
+   "0",
+   "5392034525666889/36028797018963968",
+   "3336275227126215/9007199254740992",
+   "1401195411490711/2251799813685248",
+   "1078929761655585/1125899906842624"
+  ],
+  "c_read": [
+   "0",
+   "5392034525666889/36028797018963968",
+   "3336275227126215/9007199254740992",
+   "1401195411490711/2251799813685248",
+   "1078929761655585/1125899906842624"
+  ],
+  "alpha": [
+   "1",
+   "1",
+   "1",
+   "1",
+   "1"
+  ],
+  "c_note": null,
+  "gamma": [
+   "1",
+   "1",
+   "1",
+   "1",
+   "1"
+  ],
+  "gamma_out": "1",
+  "y_rule": [
+   {
+    "where": "stage 1",
+    "value": "1",
+    "target": "1",
+    "gap": "0",
+    "n": 0,
+    "S": "1",
+    "kind": "EXACT",
+    "bound": "0",
+    "status": "CONSISTENT"
+   },
+   {
+    "where": "stage 2",
+    "value": "1",
+    "target": "1",
+    "gap": "0",
+    "n": 0,
+    "S": "1",
+    "kind": "EXACT",
+    "bound": "0",
+    "status": "CONSISTENT"
+   },
+   {
+    "where": "stage 3",
+    "value": "1",
+    "target": "1",
+    "gap": "0",
+    "n": 0,
+    "S": "1",
+    "kind": "EXACT",
+    "bound": "0",
+    "status": "CONSISTENT"
+   },
+   {
+    "where": "stage 4",
+    "value": "1",
+    "target": "1",
+    "gap": "0",
+    "n": 0,
+    "S": "1",
+    "kind": "EXACT",
+    "bound": "0",
+    "status": "CONSISTENT"
+   },
+   {
+    "where": "stage 5",
+    "value": "1",
+    "target": "1",
+    "gap": "0",
+    "n": 0,
+    "S": "1",
+    "kind": "EXACT",
+    "bound": "0",
+    "status": "CONSISTENT"
+   },
+   {
+    "where": "output",
+    "value": "1",
+    "target": "1",
+    "gap": "0",
+    "n": 0,
+    "S": "1",
+    "kind": "EXACT",
+    "bound": "0",
+    "status": "CONSISTENT"
+   }
+  ],
+  "radius": {
+   "A": [
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "5392034525666889/324518553658426690754359001612288",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "12499132258964877533342057568369/91343852333181391822911094741426840833993211904",
+     "3415622848640341/81129638414606672688589750403072",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "393572019157866619201716492523617922942892284227/822752278660602473014370592190080926109555664210657560699600896",
+     "55180224017492065946334420535781/91343852333181391822911094741426840833993211904",
+     "7412519927379773/81129638414606672688589750403072",
+     "0",
+     "0"
+    ],
+    [
+     "89798047036477234926797027620733524824608028669324444729278697/77194726158210728386357434955540182111797383220822668412310654606114446901248",
+     "380355402158378469035135610249633851813239643157/205688069665150618253592648047520231527388916052664390174900224",
+     "20388601268826897259149991765327/22835963083295347955727773685356710208498302976",
+     "1575022406388295/20282409603651668172147437600768",
+     "0"
+    ]
+   ],
+   "b": [
+    "111586198244529314338919928087702561153716878688388262139330059780111325318641755/66749594872528365967907316435433432495904110763384372968054864234483381177791252123814595657728",
+    "3559858964410857499454277920545612947762276917737865852955202153/1235115618531371654181718959288642913788758131533162694596970473697831150419968",
+    "5270052950722426320866168252206548349031485256361/3291009114642409892057482368760323704438222656842630242798403584",
+    "151097007960993410253910311854203/365375409332725567291644378965707363335972847616",
+    "5514468519325783/324518553658426690754359001612288"
+   ],
+   "c": [
+    "0",
+    "725967974904946249/162259276829213327362780991324160",
+    "36696052064389211/8112963841460666368139049566208",
+    "46437191685195671/10141204801825832960173811957760",
+    "4719385579701613/1014120480182583296017381195776"
+   ]
+  },
+  "inexact": {
+   "A": [
+    [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    [
+     true,
+     false,
+     false,
+     false,
+     false
+    ],
+    [
+     true,
+     true,
+     false,
+     false,
+     false
+    ],
+    [
+     true,
+     true,
+     true,
+     false,
+     false
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     false
+    ]
+   ],
+   "b": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "c": [
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "used_float": true,
+  "problems": [],
+  "scope": "the executed path at the three probed (t, h) pairs only",
+  "adapter": "benchmark/stepmap/adapters/pygimli.py",
+  "rk_round2": {
+   "table_kind": "COMPUTED",
+   "orders": {
+    "1": {
+     "autonomous": "COMPUTED-WITHIN-BOUND",
+     "nonautonomous": "COMPUTED-WITHIN-BOUND"
+    },
+    "2": {
+     "autonomous": "COMPUTED-WITHIN-BOUND",
+     "nonautonomous": "COMPUTED-WITHIN-BOUND"
+    },
+    "3": {
+     "autonomous": "COMPUTED-WITHIN-BOUND",
+     "nonautonomous": "COMPUTED-WITHIN-BOUND"
+    },
+    "4": {
+     "autonomous": "COMPUTED-WITHIN-BOUND",
+     "nonautonomous": "COMPUTED-WITHIN-BOUND"
+    }
+   },
+   "stage_times": [
+    "CONSISTENT",
+    "CONSISTENT",
+    "CONSISTENT-WITHIN-BOUND",
+    "CONSISTENT-WITHIN-BOUND",
+    "CONSISTENT-WITHIN-BOUND"
+   ],
+   "nonautonomous_exact_order": 0,
+   "nonautonomous_within_bound_order": 4
+  }
+ }
+}

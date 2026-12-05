@@ -1,0 +1,230 @@
+run 2 at 4fd69cdb3b2386f715b2baf3226ceaf1e5dba270 2026-12-05T02:12:15Z
+=== pyg-probe start 2026-12-05T02:12:15Z
+=== pyg-probe ok 2026-12-05T02:12:15Z
+=== pyg-judge start 2026-12-05T02:12:15Z
+=== pyg-judge ok 2026-12-05T02:12:16Z
+=== moose-probe start 2026-12-05T02:12:16Z
+SSPRK11: 0.684247900000000
+SSPRK22: 0.735714729975969
+SSPRK33: 0.731361247829440
+=== moose-probe ok 2026-12-05T02:12:16Z
+=== pyg-layer2 start 2026-12-05T02:12:16Z
+=== pyg-layer2 ok 2026-12-05T02:12:17Z
+=== moose-layer2 start 2026-12-05T02:12:17Z
+SSPRK11: 0.684247900000000
+SSPRK22: 0.735714729975969
+SSPRK33: 0.731361247829440
+=== moose-layer2 ok 2026-12-05T02:12:18Z
+=== py-mutate start 2026-12-05T02:12:18Z
+=== py-mutate ok 2026-12-05T02:12:19Z
+=== py-mutate-same start 2026-12-05T02:12:19Z
+=== py-mutate-same ok 2026-12-05T02:12:19Z
+=== py-mutants start 2026-12-05T02:12:19Z
+{
+ "mutants": 94,
+ "mutant_map_pairs": 98,
+ "base_readback": {
+  "pyGIMLi order=1": true,
+  "pyGIMLi order=3": true,
+  "pyGIMLi order=4": true,
+  "moose ssprk11": true,
+  "moose ssprk22": true,
+  "moose ssprk33": true
+ },
+ "invalid": 8,
+ "invalid_that_ran": 0,
+ "no_key": 0,
+ "non_equivalent": 82,
+ "equivalent_by_profile": 8,
+ "readback_ok_non_equivalent": 82,
+ "readback_ok_equivalent": 8,
+ "bounds_agree": 88,
+ "detected_non_equivalent": 82,
+ "changed_equivalent": 0,
+ "order_detection_correct": 90,
+ "detected_abi": 35,
+ "detected_abi_exact_bound": 15,
+ "detected_abi_floating": 20,
+ "min_margin_ratio": 69286148113392.43,
+ "min_margin_row": "M078 ssprk33",
+ "by_operator": {
+  "M1": {
+   "pairs": 46,
+   "invalid": 0,
+   "equivalent_by_profile": 4,
+   "non_equivalent": 42,
+   "readback_ok": 46,
+   "detected_non_equivalent": 42
+  },
+  "M2": {
+   "pairs": 6,
+   "invalid": 0,
+   "equivalent_by_profile": 1,
+   "non_equivalent": 5,
+   "readback_ok": 6,
+   "detected_non_equivalent": 5
+  },
+  "M3": {
+   "pairs": 13,
+   "invalid": 8,
+   "equivalent_by_profile": 3,
+   "non_equivalent": 2,
+   "readback_ok": 5,
+   "detected_non_equivalent": 2
+  },
+  "M4": {
+   "pairs": 33,
+   "invalid": 0,
+   "equivalent_by_profile": 0,
+   "non_equivalent": 33,
+   "readback_ok": 33,
+   "detected_non_equivalent": 33
+  }
+ },
+ "stop_rule_readback_rows": [],
+ "stop_rule_margin_rows": [],
+ "rescore": {
+  "previously_detected": 74,
+  "still_detected": 74,
+  "lost": [],
+  "newly_detected": [
+   "M001 ssprk33",
+   "M015 ssprk33",
+   "M017 ssprk33",
+   "M042 ssprk33",
+   "M046 ssprk33",
+   "M056 ssprk33",
+   "M078 ssprk33",
+   "M080 ssprk33"
+  ]
+ },
+ "stop_rule_rescore_rows": [],
+ "stop_rule": false
+}
+=== py-mutants ok 2026-12-05T02:12:22Z
+=== jl-fixtures start 2026-12-05T02:12:22Z
+=== jl-fixtures ok 2026-12-05T02:12:34Z
+=== jl-mutate start 2026-12-05T02:12:34Z
+=== jl-mutate ok 2026-12-05T02:12:35Z
+=== jl-mutate-same start 2026-12-05T02:12:35Z
+=== jl-mutate-same ok 2026-12-05T02:12:35Z
+=== jl-tasks start 2026-12-05T02:12:35Z
+60
+=== jl-tasks ok 2026-12-05T02:12:35Z
+=== jl-mutants start 2026-12-05T02:12:35Z
+=== jl-mutants ok 2026-12-05T02:12:46Z
+=== jl-score start 2026-12-05T02:12:46Z
+{
+ "mutants": 51,
+ "mutant_map_pairs": 58,
+ "base_readback": {
+  "ClimaTimeSteppers LSRK54CarpenterKennedy": true,
+  "ClimaTimeSteppers LSRKEulerMethod": true
+ },
+ "invalid": 2,
+ "invalid_that_ran": 0,
+ "no_key": 0,
+ "non_equivalent": 52,
+ "equivalent_by_profile": 4,
+ "readback_ok_non_equivalent": 52,
+ "readback_ok_equivalent": 4,
+ "bounds_agree": 56,
+ "detected_non_equivalent": 52,
+ "changed_equivalent": 0,
+ "order_detection_correct": 56,
+ "detected_abi": 2,
+ "detected_abi_exact_bound": 2,
+ "detected_abi_floating": 0,
+ "min_margin_ratio": null,
+ "min_margin_row": null,
+ "by_operator": {
+  "M1": {
+   "pairs": 46,
+   "invalid": 0,
+   "equivalent_by_profile": 2,
+   "non_equivalent": 44,
+   "readback_ok": 46,
+   "detected_non_equivalent": 44
+  },
+  "M2": {
+   "pairs": 2,
+   "invalid": 0,
+   "equivalent_by_profile": 1,
+   "non_equivalent": 1,
+   "readback_ok": 2,
+   "detected_non_equivalent": 1
+  },
+  "M3": {
+   "pairs": 4,
+   "invalid": 2,
+   "equivalent_by_profile": 0,
+   "non_equivalent": 2,
+   "readback_ok": 2,
+   "detected_non_equivalent": 2
+  },
+  "M4": {
+   "pairs": 6,
+   "invalid": 0,
+   "equivalent_by_profile": 1,
+   "non_equivalent": 5,
+   "readback_ok": 6,
+   "detected_non_equivalent": 5
+  }
+ },
+ "stop_rule_readback_rows": [],
+ "stop_rule_margin_rows": [],
+ "stop_rule": false
+}
+=== jl-score ok 2026-12-05T02:13:00Z
+=== assemble start 2026-12-05T02:13:00Z
+{
+ "i": true,
+ "ii": {
+  "python": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "julia": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "ii'": {
+  "python": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "julia": [
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "stop": {
+  "control_i_failed": false,
+  "false_accept_ii": [],
+  "ii_not_passed": [],
+  "wrong_or_rejected_tableau_ii_prime": [],
+  "readback_mismatch_iii": [],
+  "margin_within_100x_iii": [],
+  "previously_detected_lost_iii": [],
+  "fired": false
+ }
+}
+=== assemble ok 2026-12-05T02:13:00Z
+run 2 done 2026-12-05T02:13:00Z
