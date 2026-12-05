@@ -1,0 +1,60 @@
+start 2026-12-05T09:29:39Z harvest.py 5eb06a33e63e2633d65a52b432c72a5a5c2f2fe199a7a8ba81450e5cdecf6406 manifest 6ea0bfc9edee7ad121b629da8e0e509f5d037c5f483d4f4ae89b46f44f1dcbde pins ok (62 files); 0 maps already done
+map CliMA/ClimaTimeSteppers.jl:src/solvers/lsrk.jl:56:step_u! 2026-12-05T09:29:39Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-05T09:29:39Z
+  exit 0 2026-12-05T09:29:50Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-05T09:29:50Z
+  exit 0 2026-12-05T09:29:56Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-05T09:29:56Z
+  exit 0 2026-12-05T09:30:02Z
+  -> ACCEPTED 2026-12-05T09:30:02Z
+map CliMA/ClimaTimeSteppers.jl:src/solvers/rosenbrock.jl:154:step_u! 2026-12-05T09:30:02Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-05T09:30:02Z
+  exit 0 2026-12-05T09:30:15Z
+  -> ACCEPTED 2026-12-05T09:30:15Z
+map gimli-org/pyGIMLi:pygimli/solver/solver.py:2763:RungeKutta.step 2026-12-05T09:30:15Z
+  $ python -I harvest.py trace-py-map (timeout 600s) 2026-12-05T09:30:15Z
+  exit 0 2026-12-05T09:30:19Z
+  $ python -I run_layer2.py pygimli.py (timeout 300s) 2026-12-05T09:30:19Z
+  exit 0 2026-12-05T09:30:19Z
+  $ python -I harvest.py trace-py-map (timeout 600s) 2026-12-05T09:30:19Z
+  exit 0 2026-12-05T09:30:20Z
+  $ python -I run_layer2.py pygimli.py (timeout 300s) 2026-12-05T09:30:20Z
+  exit 0 2026-12-05T09:30:20Z
+  $ python -I harvest.py trace-py-map (timeout 600s) 2026-12-05T09:30:20Z
+  exit 0 2026-12-05T09:30:21Z
+  $ python -I run_layer2.py pygimli.py (timeout 300s) 2026-12-05T09:30:21Z
+  exit 0 2026-12-05T09:30:21Z
+  $ python -I harvest.py trace-py-map (timeout 600s) 2026-12-05T09:30:21Z
+  exit 0 2026-12-05T09:30:22Z
+  $ python -I run_layer2.py pygimli.py (timeout 300s) 2026-12-05T09:30:22Z
+  exit 0 2026-12-05T09:30:23Z
+  -> ACCEPTED 2026-12-05T09:30:23Z
+map idaholab/moose:test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35:SSPRK.solveStep 2026-12-05T09:30:23Z
+  $ python -I harvest.py trace-py-map (timeout 600s) 2026-12-05T09:30:23Z
+  exit 0 2026-12-05T09:30:24Z
+  $ python -I run_layer2.py moose.py (timeout 300s) 2026-12-05T09:30:24Z
+  exit 0 2026-12-05T09:30:24Z
+  $ python -I harvest.py trace-py-map (timeout 600s) 2026-12-05T09:30:24Z
+  exit 0 2026-12-05T09:30:24Z
+  $ python -I run_layer2.py moose.py (timeout 300s) 2026-12-05T09:30:24Z
+  exit 0 2026-12-05T09:30:25Z
+  $ python -I harvest.py trace-py-map (timeout 600s) 2026-12-05T09:30:25Z
+  exit 0 2026-12-05T09:30:25Z
+  $ python -I run_layer2.py moose.py (timeout 300s) 2026-12-05T09:30:25Z
+  exit 0 2026-12-05T09:30:26Z
+  -> ACCEPTED 2026-12-05T09:30:26Z
+map trixi-framework/Trixi.jl:src/time_integration/methods_2N.jl:131:step! 2026-12-05T09:30:28Z
+  $ julia --startup-file=no trixi-framework__Trixi.jl run_probe.jl (timeout 600s) 2026-12-05T09:30:28Z
+  exit 0 2026-12-05T09:30:57Z
+  $ julia --startup-file=no trixi-framework__Trixi.jl run_probe.jl (timeout 600s) 2026-12-05T09:30:57Z
+  exit 0 2026-12-05T09:31:08Z
+  -> UNKNOWN 2026-12-05T09:31:08Z
+map trixi-framework/Trixi.jl:src/time_integration/methods_SSP.jl:170:step! 2026-12-05T09:31:08Z
+  $ julia --startup-file=no trixi-framework__Trixi.jl run_probe.jl (timeout 600s) 2026-12-05T09:31:08Z
+  exit 0 2026-12-05T09:31:19Z
+  -> UNKNOWN 2026-12-05T09:31:19Z
+map trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:244:step! 2026-12-05T09:31:19Z
+  $ julia --startup-file=no trixi-framework__Trixi.jl run_probe.jl (timeout 600s) 2026-12-05T09:31:19Z
+  exit 0 2026-12-05T09:31:30Z
+  -> UNKNOWN 2026-12-05T09:31:30Z
+run done 2026-12-05T09:31:31Z (392 maps)

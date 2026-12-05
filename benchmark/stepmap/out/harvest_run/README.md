@@ -40,3 +40,16 @@ the explicit J = 0 reduction, not the Rosenbrock method or the W-method.
 600 s probe, 300 s layer 2; resumable through state.json), started with `office detach` and a log. Every start and
 restart is logged in `run.log` with the sha256 of harvest.py and of the manifest. A restart with no code change is
 the same run; any driver or adapter change after the start means stop, report, fix and re-run everything.
+
+## Result of the run (one start, 0 restarts; 2026-12-05 09:29:39Z to 09:31:31Z)
+
+`run.log`, `state.json` (one result per map, 392), `pins_start0.json` and `pins_after_last_map.json` (62 pinned files
+unchanged before the first and after the last harvested map), `detach.log` and `w/` (the traces, stderr, layer-2
+output and construction-error files of the 7 maps that were called; working directories named by the first 16 hex of
+sha256(id), then the configuration index). harvest.py sha256 at the start equals RUN_RECORD.json.
+
+4 maps ACCEPTED (ClimaTimeSteppers LSRK step_u!, ClimaTimeSteppers Rosenbrock step_u!, pyGIMLi RungeKutta.step,
+moose SSPRK.solveStep). The 3 Trixi maps are UNKNOWN: SimpleIntegrator2N (both configurations) crashes inside step!
+with `MethodError: no method matching decompose(::ExactNum)` (the probe's exact number type meets an operation it
+does not define); SimpleIntegratorSSP and PERK2 fail adapter construction with `MethodError: no method matching
+ExactNum(::Int64)`. Not patched (AMENDMENT D (ii)). The other 385 maps were not called.
