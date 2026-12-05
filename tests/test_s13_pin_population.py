@@ -1,7 +1,8 @@
 """s13: the 2026-12-05 AMENDMENT (strata and contract rule) and the PIN 13.2 round-3 population line
 (benchmark/ARTIFACT_PREREG.md, the last two bullets).
 
-Checks that both lines appear once, as the last two lines of the file, AMENDMENT first; that the AMENDMENT is the text
+Checks that both lines appear once, as consecutive lines, AMENDMENT first (only later dated lines, such as AMENDMENT C,
+may follow them); that the AMENDMENT is the text
 of the brief (sha256); that the file before them is byte-identical to the file at the parent of the commit that added
 them, and to main's file at MAINC; that benchmark/stepmap/PIN_POPULATION.md and every file it lists have, at MAINC,
 the stated sha256; and that the two sampler files have the stated sha256 at the commit that adds them, which is the
@@ -67,9 +68,17 @@ def _git(*args):
 
 
 def _lines():
+    """The file and its lines, cut after the PIN 13.2 population line: later dated lines (AMENDMENT C, checked by
+    tests/test_s13_amend_c.py) may follow it, and these tests judge only what comes up to it."""
     data = PREREG.read_bytes()
     assert data.endswith(b"\n")
-    return data, data.decode("utf-8").split("\n")[:-1]
+    lines = data.decode("utf-8").split("\n")[:-1]
+    pin = [i for i, l in enumerate(lines) if l.startswith(B_START)]
+    assert len(pin) == 1
+    lines = lines[: pin[0] + 1]
+    cut = "".join(l + "\n" for l in lines).encode("utf-8")
+    assert data.startswith(cut)
+    return cut, lines
 
 
 def _line_commit():
