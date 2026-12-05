@@ -277,6 +277,20 @@ def test_trace_list_includes_r0_adapter_candidate(R, state, tmp_path, monkeypatc
     assert (tmp_path / "out" / "trace_list.md").exists()
 
 
+def test_trace_list_header_carries_the_review_label(R, tmp_path):
+    # s14 R4 REVIEW WORDING: checks are labelled 'model-session review, founder-recorded', never a human or person
+    assert R.REVIEW_LABEL == "model-session review, founder-recorded"
+    rep = R.report(RUN, str(tmp_path))
+    md = (tmp_path / "trace_list.md").read_text()
+    head = md.split("\n## T1.")[0]
+    assert "Checks: model-session review, founder-recorded." in head
+    assert json.load(open(tmp_path / "trace_list.json"))["review"] == R.REVIEW_LABEL
+    assert all(it["to_check"].startswith(R.REVIEW_LABEL + ":") for it in rep["trace_list"])
+    for f in ("trace_list.md", "report_r4.md", "trace_list.json"):
+        low = (tmp_path / f).read_text().lower()
+        assert "human" not in low and "person" not in low, f
+
+
 # ---------------------------------------------------------------- round 3 unchanged; the 13.5 gate under C
 
 def test_harvest_py_is_the_run_record_version(R):
