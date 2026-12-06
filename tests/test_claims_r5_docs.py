@@ -285,6 +285,28 @@ def test_writer_brief_copies_15a1_and_reading_rules_verbatim():
         assert word not in brief, word
 
 
+SCOPE_BULLET = (
+    "Claim only a function, type or method that the package documents as its own: one its API reference or "
+    "docstrings document, or one that examples import or call from the package. Do not claim a function that a "
+    "tutorial, example or notebook defines itself for illustration. If the docs describe no time-stepping method the "
+    "package provides, write `[]`."
+)
+
+
+def test_writer_brief_scope_bullet_docs_checkable():
+    """The scope bullet (claim only what the package documents as its own, never a function a tutorial defines for
+    illustration) is present word for word (line breaks read as spaces), sits under 'What to write' before the
+    verbatim protocol passages, and does not mention the source, which writers never see."""
+    brief = (R5 / "WRITER_BRIEF.md").read_text(encoding="utf-8")
+    flat = " ".join(brief.split())
+    assert SCOPE_BULLET in flat
+    at = flat.index(SCOPE_BULLET)
+    assert flat.index("## What to write") < at < flat.index("- 15.A1 CLAIM LANGUAGE v0.")
+    assert "source" not in SCOPE_BULLET
+    # the verbatim 15.A1 / R5-1..R5-3 block is still copied unchanged
+    test_writer_brief_copies_15a1_and_reading_rules_verbatim()
+
+
 def test_brief_keys_match_check_evidence():
     brief = (R5 / "WRITER_BRIEF.md").read_text(encoding="utf-8")
     for key in ('"file"', '"lines"', '"quote"', '"fields"', '"kind"', '"text"'):

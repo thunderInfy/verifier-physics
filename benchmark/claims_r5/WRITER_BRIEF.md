@@ -15,6 +15,11 @@ Write one file, `claims.json`, in your working folder: a JSON list of claim obje
 documentation describes (a scheme the docs present for advancing a solution in time, e.g. a Runge-Kutta method, a
 multistep method, an IMEX scheme). If the docs describe no time stepping at all, write `[]`.
 
+- Claim only a function, type or method that the package documents as its own: one its API reference or
+  docstrings document, or one that examples import or call from the package. Do not claim a function that a
+  tutorial, example or notebook defines itself for illustration. If the docs describe no time-stepping method the
+  package provides, write `[]`.
+
 The claim language and the reading rules below are copied verbatim from the protocol; follow them exactly.
 
 - 15.A1 CLAIM LANGUAGE v0. One JSON object per claim; the loader refuses unknown fields. Fields:
