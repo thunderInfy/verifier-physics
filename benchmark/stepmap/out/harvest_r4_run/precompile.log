@@ -1,0 +1,8 @@
+== CliMA__ClimaTimeSteppers.jl (ClimaTimeSteppers) 2026-12-06T00:26:21Z
+  4.200671 seconds (689.75 k allocations: 39.839 MiB)
+elapsed 5.05 s
+== trixi-framework__Trixi.jl (Trixi) 2026-12-06T00:26:26Z
+ 29.376844 seconds (4.61 M allocations: 253.658 MiB, 2.90% gc time, 3.25% compilation time)
+elapsed 31.07 s
+== done 2026-12-06T00:26:58Z
+[office detach] exit 0

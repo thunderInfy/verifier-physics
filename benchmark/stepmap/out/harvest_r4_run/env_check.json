@@ -1,0 +1,67 @@
+{
+ "what": "round 4 environment check: the round-3 installs (out/harvest_env/status.json) re-checked for the 8 repositories of the 59 maps",
+ "at": "2026-12-06T00:26:07Z",
+ "status_json_sha256": "90c4a5eaa41d3ae1e6af1d0714d5b0c208a925444da0b7d0e5cfee6bc0e8b93b",
+ "repositories": {
+  "CliMA/ClimaTimeSteppers.jl": {
+   "status": "OK",
+   "round3_status": "OK",
+   "record_commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1",
+   "checked_out": "70702b2133e965d9c78f4d082e8b16a039b4efe1",
+   "reason": null
+  },
+  "WIAS-PDELib/VoronoiFVM.jl": {
+   "status": "OK",
+   "round3_status": "OK",
+   "record_commit": "d70822b02c9a66b37a8cd6551d7a95e79db3f71f",
+   "checked_out": "d70822b02c9a66b37a8cd6551d7a95e79db3f71f",
+   "reason": null
+  },
+  "gimli-org/pyGIMLi": {
+   "status": "OK",
+   "round3_status": "OK",
+   "record_commit": "70fbea8fa9422657524123203b232416d6af2627",
+   "checked_out": "70fbea8fa9422657524123203b232416d6af2627",
+   "reason": null
+  },
+  "idaholab/moose": {
+   "status": "OK",
+   "round3_status": "OK",
+   "record_commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+   "checked_out": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+   "reason": null
+  },
+  "mdolab/adflow": {
+   "status": "FAILED",
+   "round3_status": "FAILED",
+   "record_commit": "ecc311b5b698833c2fe5b2a8de4a98bad271f35c",
+   "checked_out": "ecc311b5b698833c2fe5b2a8de4a98bad271f35c",
+   "reason": "libmpi.so.40: cannot open shared object file: No such file or directory"
+  },
+  "simpeg/simpeg": {
+   "status": "OK",
+   "round3_status": "OK",
+   "record_commit": "fcfe6c4d207416d6cb58ffa03825129a04a008fc",
+   "checked_out": "fcfe6c4d207416d6cb58ffa03825129a04a008fc",
+   "reason": null
+  },
+  "trixi-framework/Trixi.jl": {
+   "status": "OK",
+   "round3_status": "OK",
+   "record_commit": "bf8b8f74d37311527e0cd5a83a212543689bb077",
+   "checked_out": "bf8b8f74d37311527e0cd5a83a212543689bb077",
+   "reason": null
+  },
+  "usnistgov/fipy": {
+   "status": "OK",
+   "round3_status": "OK",
+   "record_commit": "5a5ac4b187c06173235ab15ead3c9440d6f20ee2",
+   "checked_out": "5a5ac4b187c06173235ab15ead3c9440d6f20ee2",
+   "reason": null
+  }
+ },
+ "counts": {
+  "OK": 7,
+  "FAILED": 1
+ }
+}
