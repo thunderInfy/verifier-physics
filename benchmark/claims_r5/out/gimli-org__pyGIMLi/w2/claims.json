@@ -1,0 +1,57 @@
+[
+ {"repo": "gimli-org/pyGIMLi", "function": "solveFiniteElements", "scheme": "explicit Euler",
+  "tableau_source": {"kind": "unstated", "text": null}, "order": null, "contract": "unstated", "eltype": "unstated",
+  "time_dependence": "unstated", "method_class": "other",
+  "doc_evidence": [
+   {"file": "_docstrings/pygimli/solver/solver.py.md", "lines": [845, 845], "quote": "def solveFiniteElements(mesh, a=1.0, b=None, f=0.0, bc=None, times=None, c=1.0, userData={}, verbose=False, **kwargs):", "fields": ["function"]},
+   {"file": "_docstrings/pygimli/solver/solver.py.md", "lines": [916, 916], "quote": "explicit Euler, maybe stable for", "fields": ["scheme", "method_class"]}
+  ]},
+ {"repo": "gimli-org/pyGIMLi", "function": "solveFiniteElements", "scheme": "Crank-Nicolson scheme",
+  "tableau_source": {"kind": "unstated", "text": null}, "order": null, "contract": "unstated", "eltype": "unstated",
+  "time_dependence": "unstated", "method_class": "other",
+  "doc_evidence": [
+   {"file": "_docstrings/pygimli/solver/solver.py.md", "lines": [845, 845], "quote": "def solveFiniteElements(mesh, a=1.0, b=None, f=0.0, bc=None, times=None, c=1.0, userData={}, verbose=False, **kwargs):", "fields": ["function"]},
+   {"file": "_docstrings/pygimli/solver/solver.py.md", "lines": [918, 918], "quote": "Crank-Nicolson scheme, maybe instable", "fields": ["scheme", "method_class"]}
+  ]},
+ {"repo": "gimli-org/pyGIMLi", "function": "solveFiniteElements", "scheme": "Galerkin scheme",
+  "tableau_source": {"kind": "unstated", "text": null}, "order": null, "contract": "unstated", "eltype": "unstated",
+  "time_dependence": "unstated", "method_class": "other",
+  "doc_evidence": [
+   {"file": "_docstrings/pygimli/solver/solver.py.md", "lines": [845, 845], "quote": "def solveFiniteElements(mesh, a=1.0, b=None, f=0.0, bc=None, times=None, c=1.0, userData={}, verbose=False, **kwargs):", "fields": ["function"]},
+   {"file": "_docstrings/pygimli/solver/solver.py.md", "lines": [919, 919], "quote": "Galerkin scheme", "fields": ["scheme", "method_class"]}
+  ]},
+ {"repo": "gimli-org/pyGIMLi", "function": "solveFiniteElements", "scheme": "implicit Euler",
+  "tableau_source": {"kind": "unstated", "text": null}, "order": null, "contract": "unstated", "eltype": "unstated",
+  "time_dependence": "unstated", "method_class": "implicit",
+  "doc_evidence": [
+   {"file": "_docstrings/pygimli/solver/solver.py.md", "lines": [845, 845], "quote": "def solveFiniteElements(mesh, a=1.0, b=None, f=0.0, bc=None, times=None, c=1.0, userData={}, verbose=False, **kwargs):", "fields": ["function"]},
+   {"file": "_docstrings/pygimli/solver/solver.py.md", "lines": [920, 920], "quote": "implicit Euler", "fields": ["scheme", "method_class"]}
+  ]},
+ {"repo": "gimli-org/pyGIMLi", "function": "crankNicolson", "scheme": "Crank-Nicolson scheme",
+  "tableau_source": {"kind": "unstated", "text": null}, "order": null, "contract": "unstated", "eltype": "unstated",
+  "time_dependence": "unstated", "method_class": "other",
+  "doc_evidence": [
+   {"file": "_docstrings/pygimli/solver/solver.py.md", "lines": [982, 982], "quote": "def crankNicolson(times, S, I, f=None, u0=None, theta=1.0, dirichlet=None, solver=None, progress=None):", "fields": ["function"]},
+   {"file": "_docstrings/pygimli/solver/solver.py.md", "lines": [984, 984], "quote": "Solve time dependent problems using Crank-Nicolson scheme.", "fields": ["scheme", "method_class"]}
+  ]},
+ {"repo": "gimli-org/pyGIMLi", "function": "crankNicolson", "scheme": "Backward difference scheme",
+  "tableau_source": {"kind": "unstated", "text": null}, "order": null, "contract": "unstated", "eltype": "unstated",
+  "time_dependence": "unstated", "method_class": "implicit",
+  "doc_evidence": [
+   {"file": "_docstrings/pygimli/solver/solver.py.md", "lines": [982, 982], "quote": "def crankNicolson(times, S, I, f=None, u0=None, theta=1.0, dirichlet=None, solver=None, progress=None):", "fields": ["function"]},
+   {"file": "_docstrings/pygimli/solver/solver.py.md", "lines": [1005, 1005], "quote": "0: Backward difference scheme (implicit)", "fields": ["scheme", "method_class"]}
+  ]},
+ {"repo": "gimli-org/pyGIMLi", "function": "crankNicolson", "scheme": "Forward difference scheme",
+  "tableau_source": {"kind": "unstated", "text": null}, "order": null, "contract": "unstated", "eltype": "unstated",
+  "time_dependence": "unstated", "method_class": "other",
+  "doc_evidence": [
+   {"file": "_docstrings/pygimli/solver/solver.py.md", "lines": [982, 982], "quote": "def crankNicolson(times, S, I, f=None, u0=None, theta=1.0, dirichlet=None, solver=None, progress=None):", "fields": ["function"]},
+   {"file": "_docstrings/pygimli/solver/solver.py.md", "lines": [1006, 1006], "quote": "1: Forward difference scheme (explicit)", "fields": ["scheme", "method_class"]}
+  ]},
+ {"repo": "gimli-org/pyGIMLi", "function": "RungeKutta", "scheme": null,
+  "tableau_source": {"kind": "unstated", "text": null}, "order": null, "contract": "unstated", "eltype": "unstated",
+  "time_dependence": "unstated", "method_class": "other",
+  "doc_evidence": [
+   {"file": "_docstrings/pygimli/solver/solver.py.md", "lines": [1023, 1023], "quote": "class RungeKutta(object):", "fields": ["function", "method_class"]}
+  ]}
+]
