@@ -1,0 +1,12 @@
+Clean-room audit for w0816: 6 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: <office>/logs/sessions/w0816.jsonl
+
+   1. Grep: /work/benchmark/claims_r5/docs/cselab__aphros
+   2. Read: /work/benchmark/claims_r5/docs/cselab__aphros/doc/sphinx/src/convdiff.rst
+   3. Read: /work/benchmark/claims_r5/docs/cselab__aphros/doc/sphinx/src/fluid.rst
+   4. Bash: python3 - <<'E' ⏎ import json ⏎ R="cselab/aphros"; F="doc/sphinx/src/convdiff.rst" ⏎ c=[ ⏎ {"repo":R,"function":"ConvDiffVectImp","scheme":None, ⏎  "tableau_source":{"kind":"in_docs","text":"doc/sphinx/src/convdiff.rst lines 89-99 (discrete equation of the implicit solver)"}, ⏎  "order":None,"contra
+   5. Write: /work/claims.json
+   6. Bash: grep -o '"repo": *"[^"]*"' /work/benchmark/claims_r5/docs/cselab__aphros/MANIFEST.json | head -1; python3 -I -m json.tool /work/claims.json >/dev/null && echo ok
+
+Manifest: <office>/state/clean/w0816/manifest.json

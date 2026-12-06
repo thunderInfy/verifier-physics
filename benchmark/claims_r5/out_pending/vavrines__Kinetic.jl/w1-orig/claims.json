@@ -1,0 +1,27 @@
+[
+  {
+    "repo": "vavrines/Kinetic.jl",
+    "function": "step!",
+    "scheme": null,
+    "tableau_source": {"kind": "unstated", "text": null},
+    "order": null,
+    "contract": "unstated",
+    "eltype": "unstated",
+    "time_dependence": "unstated",
+    "method_class": "imex",
+    "doc_evidence": [
+      {"file": "docs/src/api_step.md",
+       "lines": [1, 6],
+       "quote": "Implicit-explicit step function",
+       "fields": ["function", "method_class"]},
+      {"file": "docs/src/solver_update.md",
+       "lines": [21, 21],
+       "quote": "The current solver adopts implicit-explicit (IMEX) uniformly.",
+       "fields": ["method_class"]},
+      {"file": "docs/src/eg_cavity.md",
+       "lines": [202, 202],
+       "quote": "KitBase.step!(",
+       "fields": ["function"]}
+    ]
+  }
+]

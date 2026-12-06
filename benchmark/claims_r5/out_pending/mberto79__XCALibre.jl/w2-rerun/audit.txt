@@ -1,0 +1,15 @@
+Clean-room audit for w0804: 7 tool calls, 1 naming a path outside /work.
+Full log: ~/dev/office/logs/sessions/w0804.jsonl
+
+   1. Grep: /work/benchmark/claims_r5/docs/mberto79__XCALibre.jl
+   2. Bash: cd /work/benchmark/claims_r5/docs/mberto79__XCALibre.jl; sed -n 10,40p docs/src/user_guide/3_numerical_setup.md; sed -n 90,135p docs/src/user_guide/3_numerical_setup.md; sed -n 30,130p _docstrings/src/Solvers/Solvers_4_Godunov.jl.md; sed -n 60,100p _docstrings/src/Discretise/Discretise_0_types.jl.md
+   3. Bash: grep -n "" _docstrings/src/Solvers/Solvers_4_Godunov.jl.md | sed -n 36,66p; grep -n "" _docstrings/src/Discretise/Discretise_0_types.jl.md | sed -n 74,84p; grep -n "RK2()\|FEuler()\|Jameson" docs/src/user_guide/3_numerical_setup.md _docstrings/src/Solvers/Solvers_4_Godunov.jl.md
+   4. Bash: cd /work && python3 - <<'EOF'
+import json
+R="mberto79/XCALibre.jl"
+NS="docs/src/user_guide/3_numerical_setup.md"; G="_docstrings/src/Solvers/Solvers_4_Godunov.jl.md"; D="_docstrings/src/Discretise/Discretise_0_types.jl.md"
+def E(f,a,b,q,fl): return {"file":f,"lines":[a,b],"quote":q,"fields":fl}
+def    <-- outside /work: /, /Δt
+   5. Write: /work/claims.json
+   6. Write: /tmp/chk.py
+   7. Bash: python3 -I /tmp/chk.py

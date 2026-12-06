@@ -1,0 +1,59 @@
+[
+ {
+  "repo": "code-saturne/code_saturne",
+  "function": "first_order",
+  "scheme": "Euler implicite 1er ordre",
+  "tableau_source": {"kind": "in_docs", "text": "doc/theory/timstp.tex lines 32-37 (theta-scheme with theta = 1)"},
+  "order": 1,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "implicit",
+  "doc_evidence": [
+   {"file": "doc/sphinx/model/timestepping/overview.rst", "lines": [15, 15],
+    "quote": "``first_order`` : Schema Euler implicite 1er ordre",
+    "fields": ["function", "scheme", "order", "method_class"]},
+   {"file": "doc/theory/timstp.tex", "lines": [32, 36],
+    "quote": "The time scheme is a $\\theta$-scheme:",
+    "fields": ["tableau_source"]},
+   {"file": "doc/theory/timstp.tex", "lines": [36, 36],
+    "quote": "for an implicit first order Euler scheme",
+    "fields": ["order", "method_class"]}
+  ]
+ },
+ {
+  "repo": "code-saturne/code_saturne",
+  "function": "second_order",
+  "scheme": "Crank-Nicolson",
+  "tableau_source": {"kind": "in_docs", "text": "doc/theory/timstp.tex lines 32-37 (theta-scheme with theta = 1/2)"},
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "other",
+  "doc_evidence": [
+   {"file": "doc/sphinx/model/timestepping/overview.rst", "lines": [16, 16],
+    "quote": "``second_order`` : Schema Crank-Nicolson 2eme ordre",
+    "fields": ["function", "scheme", "order", "method_class"]},
+   {"file": "doc/theory/timstp.tex", "lines": [32, 37],
+    "quote": "for second order Crank-Nicolson scheme",
+    "fields": ["tableau_source", "scheme", "order"]}
+  ]
+ },
+ {
+  "repo": "code-saturne/code_saturne",
+  "function": "CS_EQKEY_TIME_SCHEME",
+  "scheme": "first order implicit Euler scheme",
+  "tableau_source": {"kind": "unstated", "text": null},
+  "order": 1,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "implicit",
+  "doc_evidence": [
+   {"file": "doc/doxygen/user_guide/ug_cdo_hho_base.md", "lines": [532, 535],
+    "quote": "Available time schemes are listed in the description of the key \\ref CS_EQKEY_TIME_SCHEME By default, a first order implicit Euler scheme is used.",
+    "fields": ["function", "scheme", "order", "method_class"]}
+  ]
+ }
+]

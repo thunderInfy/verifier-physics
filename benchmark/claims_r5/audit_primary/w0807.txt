@@ -1,0 +1,11 @@
+Clean-room audit for w0807: 5 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: <office>/logs/sessions/w0807.jsonl
+
+   1. Bash: cd /work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl; cat MANIFEST.json | head -5; grep -rnoiE "(using [A-Za-z, ]+|TRBDF2|Tsit5|Rosenbrock|FBDF|KenCarp|Rodas|Euler|runge|implicit|explicit|time.?step|BDF|alg\b)" --include=*.md . | sort | uniq -c | sort -rn | head -80
+   2. Bash: cd /work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl; grep -rniE "TRBDF2|Tsit5|Rosenbrock|FBDF|KenCarp|Rodas|Euler|runge|implicit|explicit|time.?step|BDF|Saveat|using " . | grep -v MANIFEST | cut -c1-220 | head -100
+   3. Bash: cd /work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl; cat _docstrings/src/solve.jl.md; sed -n 40,70p _docstrings/src/specific_problems/abstract_templates.jl.md; grep -niE "time|ODE|integrat|step" docs/src/math.md docs/src/interface.md docs/src/wyos/*.md | cut -c1-200 | head -50
+   4. Bash: cd /work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl; sed -n 312,325p docs/src/math.md; sed -n 425,432p docs/src/interface.md
+   5. Bash: echo '[]' > /work/claims.json; cat /work/claims.json
+
+Manifest: <office>/state/clean/w0807/manifest.json

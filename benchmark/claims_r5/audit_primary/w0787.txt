@@ -1,0 +1,13 @@
+Clean-room audit for w0787: 7 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: <office>/logs/sessions/w0787.jsonl
+
+   1. Grep: /work/benchmark/claims_r5/docs/sintefmath__Jutul.jl
+   2. Grep: /work/benchmark/claims_r5/docs/sintefmath__Jutul.jl
+   3. Grep: /work/benchmark/claims_r5/docs/sintefmath__Jutul.jl
+   4. Read: /work/benchmark/claims_r5/docs/sintefmath__Jutul.jl/docs/src/usage.md
+   5. Read: /work/benchmark/claims_r5/docs/sintefmath__Jutul.jl/MANIFEST.json
+   6. Grep: /work/benchmark/claims_r5/docs/sintefmath__Jutul.jl/MANIFEST.json
+   7. Write: /work/claims.json
+
+Manifest: <office>/state/clean/w0787/manifest.json

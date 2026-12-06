@@ -1,0 +1,15 @@
+Clean-room audit for w0776: 9 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: <office>/logs/sessions/w0776.jsonl
+
+   1. Grep: /work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core
+   2. Grep: /work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core
+   3. Read: /work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/setup_anuga_script/flow_algorithms.rst
+   4. Read: /work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/_docstrings/anuga/abstract_2d_finite_volumes/generic_domain.py.md
+   5. Read: /work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/reference/index.rst
+   6. Read: /work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/reference/index.rst
+   7. Bash: grep -o '"repo": *"[^"]*"' benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/MANIFEST.json | head -1
+   8. Write: /work/claims.json
+   9. Bash: python3 -I -c " ⏎ import json,re ⏎ B='benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/' ⏎ n=lambda s:re.sub(r'\s+','',s) ⏎ for c in json.load(open('claims.json')): ⏎   for e in c['doc_evidence']: ⏎     L=open(B+e['file']).read().split('\n') ⏎     t=' '.join(L[e['lines'][0]-1:e['lines'][1]])
+
+Manifest: <office>/state/clean/w0776/manifest.json

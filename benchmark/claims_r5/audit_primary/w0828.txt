@@ -1,0 +1,7 @@
+Clean-room audit for w0828: 3 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: <office>/logs/sessions/w0828.jsonl
+
+   1. Bash: cd /work/benchmark/claims_r5/docs/jacobwilliams__Fortran-Astrodynamics-Toolkit; cat MANIFEST.json; cat -n README.md
+   2. Bash: cat > /work/claims.json <<'EOF' ⏎ [ ⏎   { ⏎     "repo": "jacobwilliams/Fortran-Astrodynamics-Toolkit", ⏎     "function": null, ⏎     "scheme": "Runge-Kutta", ⏎     "tableau_source": {"kind": "unstated", "text": null}, ⏎     "order": null, ⏎     "contract": "unstated", ⏎     "eltype": "unstated", ⏎  
+   3. Write: /work/claims.json

@@ -1,0 +1,20 @@
+Clean-room audit for w0771: 14 tool calls; 0 touch a path outside /work, 0 use the network, 6 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: <office>/logs/sessions/w0771.jsonl
+
+   1. Bash: cd /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl; cat MANIFEST.json | head -5; wc -l _docstrings/src/solvers/*.md docs/src/api/ode_solvers.md docs/src/algorithm_formulations/*.md; cat docs/src/api/ode_solvers.md
+   2. Bash: cd /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl; cat -n _docstrings/src/solvers/*.md
+   3. Read: /cfg/projects/-work/54fbe2d7-7f30-47d2-974d-e6e364902b06/tool-results/bfbsspoee.txt
+   4. Bash: cd /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl; grep -n "^\[docstring\|order\|^#" docs/src/api/ode_solvers.md | head -150; grep -rn "references.md" -l . ; head -60 docs/src/references.md
+   5. Bash: cd /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl; sed -n 755,772p docs/src/api/ode_solvers.md; sed -n 900,1128p docs/src/api/ode_solvers.md | grep -n "docstring\|order\|^#"; cat -n docs/src/algo_comparisons.md | head -80; grep -n "autonomous\|Float\|eltype" -r docs/src | head -30
+   6. Bash: cd /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl; sed -n 215,235p docs/src/api/ode_solvers.md; grep -n "^#\|order\|SSPKnoth\|Euler" docs/src/algorithm_formulations/*.md | head -60
+   7. Bash: cd /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl; cat -n docs/src/algorithm_formulations/lsrk.md | sed -n 37,51p; cat -n docs/src/algorithm_formulations/mrrk.md | sed -n 21,107p; cat -n docs/src/algorithm_formulations/ode_solvers.md | sed -n 270,311p
+   8. Bash: mkdir -p /tmp/gen && cat > /tmp/gen/gen.py <<'EOF' ⏎ import json,re,sys ⏎ root=sys.argv[1] ⏎ D="_docstrings/src/solvers/" ⏎ IT=D+"imex_tableaus.jl.md"; EX=D+"explicit_tableaus.jl.md"; LS=D+"lsrk.jl.md"; MIS=D+"mis.jl.md"; WS=D+"wickerskamarock.jl.md"; RB=D+"rosenbrock.jl.md" ⏎ MR="docs/src/algorithm   <-- tmp: /tmp/gen, /tmp/gen/gen.py
+   9. Bash: grep '"repo"' /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/MANIFEST.json
+  10. Write: /tmp/gen/gen.py   <-- tmp: /tmp/gen/gen.py
+  11. Bash: cd /tmp && python3 -I /tmp/gen/gen.py /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl && python3 -I -c " ⏎ import json;c=json.load(open('/work/claims.json'));print(len(c));print([ (x['function'],x['doc_evidence'][0]['lines']) for x in c][:40])"   <-- tmp: /tmp, /tmp/gen/gen.py
+  12. Bash: python3 -I /tmp/gen/gen.py /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl && python3 -I -c " ⏎ import json;c=json.load(open('/work/claims.json'));print([ (x['function'],x['doc_evidence'][0]['lines']) for x in c])"   <-- tmp: /tmp/gen/gen.py
+  13. Edit: /tmp/gen/gen.py   <-- tmp: /tmp/gen/gen.py
+  14. Bash: python3 -I /tmp/gen/gen.py /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl && python3 -I -c " ⏎ import json;c=json.load(open('/work/claims.json'));print([ (x['function'],[e['lines'] for e in x['doc_evidence']]) for x in c])"   <-- tmp: /tmp/gen/gen.py
+
+Manifest: <office>/state/clean/w0771/manifest.json

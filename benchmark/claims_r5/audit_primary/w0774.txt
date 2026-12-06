@@ -1,0 +1,13 @@
+Clean-room audit for w0774: 7 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: <office>/logs/sessions/w0774.jsonl
+
+   1. Bash: cd /work/benchmark/claims_r5/docs/usnistgov__fipy; grep repo MANIFEST.json | head -3; for f in _docstrings/fipy/steppers/*.md _docstrings/fipy/terms/transientTerm.py.md; do echo "=== $f"; cat -n $f; done
+   2. Bash: cd /work/benchmark/claims_r5/docs/usnistgov__fipy && grep '"repo"' MANIFEST.json && cat -n _docstrings/fipy/steppers/*.md _docstrings/fipy/terms/transientTerm.py.md
+   3. Grep: /work/benchmark/claims_r5/docs/usnistgov__fipy
+   4. Grep: /work/benchmark/claims_r5/docs/usnistgov__fipy
+   5. Bash: sed -n 1005,1040p docs/source/USAGE.rst; sed -n 415,435p docs/source/FAQ.rst
+   6. Write: /work/claims.json
+   7. Bash: python3 -I -c "import json;print(len(json.load(open('/work/claims.json'))))"
+
+Manifest: <office>/state/clean/w0774/manifest.json

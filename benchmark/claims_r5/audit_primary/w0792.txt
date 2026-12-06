@@ -1,0 +1,21 @@
+Clean-room audit for w0792: 15 tool calls; 0 touch a path outside /work, 0 use the network, 7 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: <office>/logs/sessions/w0792.jsonl
+
+   1. Bash: cd /work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl; cat MANIFEST.json | head -5; cat -n docs/src/time_integration.md
+   2. Bash: cd /work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl; sed -n '309,$p' docs/src/time_integration.md | cat -n | sed 's/^/+308 /'; grep -n '"repo"' MANIFEST.json; grep -rn -i "PairedExplicit\|Relaxation\|CarpenterKennedy\|RDPK3\|SSPRK\|RK4()\|ParsaniKetcheson\|Ralston\|CKL\|SimpleIntegrator\|tim
+   3. Read: /work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/time_integration.md
+   4. Grep: /work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl
+   5. Grep: /work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl
+   6. Bash: ls -R /work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src | head -30; sed -n 300,380p /work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/MANIFEST.json
+   7. Read: /work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/overview.md
+   8. Read: /work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/index.md
+   9. Bash: cat > /tmp/gen.py <<'EOF' ⏎ import json ⏎ R="trixi-framework/Trixi.jl"; T="docs/src/time_integration.md" ⏎ def ev(f,a,b,q,fl): return {"file":f,"lines":[a,b],"quote":q,"fields":fl} ⏎ claims=[] ⏎ perk={2:(218,"[`Trixi.PairedExplicitRK2`](@ref): Second-order PERK method with at least two stages.","htt   <-- tmp: /tmp/gen.py
+  10. Write: /tmp/gen/gen.py   <-- tmp: /tmp/gen/gen.py
+  11. Bash: python3 -I /tmp/gen/gen.py   <-- tmp: /tmp/gen/gen.py
+  12. Edit: /tmp/gen/gen.py   <-- tmp: /tmp/gen/gen.py
+  13. Bash: python3 -I /tmp/gen/gen.py   <-- tmp: /tmp/gen/gen.py
+  14. Edit: /tmp/gen/gen.py   <-- tmp: /tmp/gen/gen.py
+  15. Bash: python3 -I /tmp/gen/gen.py   <-- tmp: /tmp/gen/gen.py
+
+Manifest: <office>/state/clean/w0792/manifest.json

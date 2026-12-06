@@ -1,0 +1,8 @@
+Clean-room audit for w0773: 2 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: <office>/logs/sessions/w0773.jsonl
+
+   1. Bash: cd /work/benchmark/claims_r5/docs/SciML__RootedTrees.jl; cat MANIFEST.json | head -5; cat -n _docstrings/src/time_integration_methods.jl.md; grep -n -i "runge\|order\|method\|Rosenbrock\|scheme" docs/src/tutorials/*.md README.md docs/src/index.md | head -120
+   2. Bash: echo '[]' > /work/claims.json; cat /work/claims.json
+
+Manifest: <office>/state/clean/w0773/manifest.json

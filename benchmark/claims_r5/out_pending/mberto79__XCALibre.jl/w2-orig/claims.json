@@ -1,0 +1,292 @@
+[
+ {
+  "repo": "mberto79/XCALibre.jl",
+  "function": "Euler",
+  "scheme": "Euler",
+  "tableau_source": {
+   "kind": "unstated",
+   "text": null
+  },
+  "order": 1,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "implicit",
+  "doc_evidence": [
+   {
+    "file": "docs/src/user_guide/3_numerical_setup.md",
+    "lines": [
+     20,
+     20
+    ],
+    "quote": "| Euler | First order implicit Euler scheme (implicit)|",
+    "fields": [
+     "function",
+     "scheme",
+     "order",
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "mberto79/XCALibre.jl",
+  "function": "CrankNicolson",
+  "scheme": "CrankNicolson",
+  "tableau_source": {
+   "kind": "in_docs",
+   "text": "docs/src/user_guide/3_numerical_setup.md lines 23-29; _docstrings/src/Discretise/Discretise_0_types.jl.md lines 79-82"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "implicit",
+  "doc_evidence": [
+   {
+    "file": "docs/src/user_guide/3_numerical_setup.md",
+    "lines": [
+     21,
+     21
+    ],
+    "quote": "| CrankNicolson | Second order trapezoidal scheme (implicit); `CrankNicolson(ψ)` with an off-centring coefficient `ψ` |",
+    "fields": [
+     "function",
+     "scheme",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/user_guide/3_numerical_setup.md",
+    "lines": [
+     23,
+     23
+    ],
+    "quote": "`CrankNicolson` evaluates every term of an equation at the new time level ``t^{n+1}`` and takes the time derivative as",
+    "fields": [
+     "tableau_source"
+    ]
+   },
+   {
+    "file": "_docstrings/src/Discretise/Discretise_0_types.jl.md",
+    "lines": [
+     79,
+     81
+    ],
+    "quote": "`ψ = 1` is the second-order trapezoidal rule",
+    "fields": [
+     "tableau_source",
+     "order"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "mberto79/XCALibre.jl",
+  "function": "FEuler",
+  "scheme": "Forward Euler",
+  "tableau_source": {
+   "kind": "in_docs",
+   "text": "_docstrings/src/Solvers/Solvers_4_Godunov.jl.md line 108 (step! docstring)"
+  },
+  "order": 1,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "other",
+  "doc_evidence": [
+   {
+    "file": "_docstrings/src/Solvers/Solvers_4_Godunov.jl.md",
+    "lines": [
+     39,
+     39
+    ],
+    "quote": "Forward Euler (1st order) explicit time stepping.",
+    "fields": [
+     "function",
+     "scheme",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "_docstrings/src/Solvers/Solvers_4_Godunov.jl.md",
+    "lines": [
+     108,
+     108
+    ],
+    "quote": "Forward-Euler step: W^{n+1} = W^n - (dt/V)*R(W^n).",
+    "fields": [
+     "tableau_source"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "mberto79/XCALibre.jl",
+  "function": "RK2",
+  "scheme": "SSP-RK2 / Heun's method",
+  "tableau_source": {
+   "kind": "in_docs",
+   "text": "_docstrings/src/Solvers/Solvers_4_Godunov.jl.md lines 44-47 (RK2 docstring)"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "explicit_rk",
+  "doc_evidence": [
+   {
+    "file": "_docstrings/src/Solvers/Solvers_4_Godunov.jl.md",
+    "lines": [
+     44,
+     47
+    ],
+    "quote": "SSP-RK2 / Heun's method (2nd order) explicit time stepping. W^(1) = W^n - (dt/V)*R(W^n) W^(2) = W^(1) - (dt/V)*R(W^(1)) W^{n+1} = 0.5*(W^n + W^(2))",
+    "fields": [
+     "function",
+     "scheme",
+     "order",
+     "tableau_source"
+    ]
+   },
+   {
+    "file": "docs/src/user_guide/3_numerical_setup.md",
+    "lines": [
+     106,
+     106
+    ],
+    "quote": "| | `RK2()` | Explicit 2-stage SSP Runge-Kutta, 2nd order |",
+    "fields": [
+     "function",
+     "order",
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "mberto79/XCALibre.jl",
+  "function": "RK3",
+  "scheme": "Multistage Runge-Kutta schemes of Jameson",
+  "tableau_source": {
+   "kind": "in_docs",
+   "text": "_docstrings/src/Solvers/Solvers_4_Godunov.jl.md lines 52-55 (RKJST docstring)"
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "low_storage_rk",
+  "doc_evidence": [
+   {
+    "file": "_docstrings/src/Solvers/Solvers_4_Godunov.jl.md",
+    "lines": [
+     52,
+     53
+    ],
+    "quote": "Multistage Runge-Kutta schemes of Jameson (low storage, optimised for steady-state convergence): W^(0) = W^n, W^(k) = W^n - α_k*(dt/V)*R(W^(k-1)), W^{n+1} = W^(N)",
+    "fields": [
+     "scheme",
+     "method_class",
+     "tableau_source"
+    ]
+   },
+   {
+    "file": "_docstrings/src/Solvers/Solvers_4_Godunov.jl.md",
+    "lines": [
+     54,
+     54
+    ],
+    "quote": "with `RK3()` α = (0.1481, 0.4, 1)",
+    "fields": [
+     "function",
+     "tableau_source"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "mberto79/XCALibre.jl",
+  "function": "RK4",
+  "scheme": "Multistage Runge-Kutta schemes of Jameson",
+  "tableau_source": {
+   "kind": "in_docs",
+   "text": "_docstrings/src/Solvers/Solvers_4_Godunov.jl.md lines 52-55 (RKJST docstring)"
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "low_storage_rk",
+  "doc_evidence": [
+   {
+    "file": "_docstrings/src/Solvers/Solvers_4_Godunov.jl.md",
+    "lines": [
+     52,
+     53
+    ],
+    "quote": "Multistage Runge-Kutta schemes of Jameson (low storage, optimised for steady-state convergence): W^(0) = W^n, W^(k) = W^n - α_k*(dt/V)*R(W^(k-1)), W^{n+1} = W^(N)",
+    "fields": [
+     "scheme",
+     "method_class",
+     "tableau_source"
+    ]
+   },
+   {
+    "file": "_docstrings/src/Solvers/Solvers_4_Godunov.jl.md",
+    "lines": [
+     54,
+     54
+    ],
+    "quote": "`RK4()` α = (1/4, 1/3, 1/2, 1)",
+    "fields": [
+     "function",
+     "tableau_source"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "mberto79/XCALibre.jl",
+  "function": "RK5",
+  "scheme": "Multistage Runge-Kutta schemes of Jameson",
+  "tableau_source": {
+   "kind": "in_docs",
+   "text": "_docstrings/src/Solvers/Solvers_4_Godunov.jl.md lines 52-55 (RKJST docstring)"
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "low_storage_rk",
+  "doc_evidence": [
+   {
+    "file": "_docstrings/src/Solvers/Solvers_4_Godunov.jl.md",
+    "lines": [
+     52,
+     53
+    ],
+    "quote": "Multistage Runge-Kutta schemes of Jameson (low storage, optimised for steady-state convergence): W^(0) = W^n, W^(k) = W^n - α_k*(dt/V)*R(W^(k-1)), W^{n+1} = W^(N)",
+    "fields": [
+     "scheme",
+     "method_class",
+     "tableau_source"
+    ]
+   },
+   {
+    "file": "_docstrings/src/Solvers/Solvers_4_Godunov.jl.md",
+    "lines": [
+     54,
+     55
+    ],
+    "quote": "`RK5()` α = (1/4, 1/6, 3/8, 1/2, 1)",
+    "fields": [
+     "function",
+     "tableau_source"
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,9 @@
+Clean-room audit for w0772: 3 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: <office>/logs/sessions/w0772.jsonl
+
+   1. Bash: cd /work/benchmark/claims_r5/docs/SciML__RootedTrees.jl; cat MANIFEST.json | head -5; cat _docstrings/src/time_integration_methods.jl.md; grep -n -i "order\|SSP\|Heun\|Euler\|Runge" docs/src/tutorials/*.md README.md docs/src/index.md | head -80
+   2. Bash: cd /work; echo '[]' > claims.json; cat claims.json; grep -rn -i "solve\|step\|integrat" benchmark/claims_r5/docs/SciML__RootedTrees.jl/docs benchmark/claims_r5/docs/SciML__RootedTrees.jl/README.md | head
+   3. Write: /work/claims.json
+
+Manifest: <office>/state/clean/w0772/manifest.json

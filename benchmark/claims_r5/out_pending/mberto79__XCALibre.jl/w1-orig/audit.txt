@@ -1,0 +1,30 @@
+Clean-room audit for w0794: 9 tool calls, 1 naming a path outside /work.
+Full log: ~/dev/office/logs/sessions/w0794.jsonl
+
+   1. Grep: /work/benchmark/claims_r5/docs/mberto79__XCALibre.jl
+   2. Read: /work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/docs/src/user_guide/3_numerical_setup.md
+   3. Read: /work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Solvers/Solvers_4_Godunov.jl.md
+   4. Read: /work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Discretise/Discretise_0_types.jl.md
+   5. Bash: cat > /work/claims.json <<'EOF'
+[
+ {"repo": "REPO", "function": "Euler", "scheme": "Euler", "tableau_source": {"kind": "unstated", "text": null}, "order": 1, "contract": "unstated", "eltype": "unstated", "time_dependence": "unstated", "method_class": "implicit",
+  "doc_evidence": [{"file": "docs/src   <-- outside /work: /
+   6. Bash: python3 -c "import json;print(json.load(open('benchmark/claims_r5/docs/mberto79__XCALibre.jl/MANIFEST.json'))['repo'])"
+   7. Write: /work/claims.json
+   8. Bash: cat > /tmp/chk.py <<'EOF'
+import json,re
+base='benchmark/claims_r5/docs/mberto79__XCALibre.jl/'
+n=lambda s:re.sub(r'\s+','',s)
+for c in json.load(open('claims.json')):
+    for e in c['doc_evidence']:
+        L=open(base+e['file']).read().split('\n')
+        t=' '.join(L[e['lines'][0]-1:e['lines'][1]
+   9. Bash: python3 -I -c '
+import json,re
+base="benchmark/claims_r5/docs/mberto79__XCALibre.jl/"
+n=lambda s:re.sub(r"\s+","",s)
+for c in json.load(open("claims.json")):
+    for e in c["doc_evidence"]:
+        L=open(base+e["file"]).read().split("\n")
+        t=" ".join(L[e["lines"][0]-1:e["lines"][1]])
+       

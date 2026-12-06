@@ -1,0 +1,27 @@
+Clean-room audit for w0783: 21 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: <office>/logs/sessions/w0783.jsonl
+
+   1. Bash: cd /work/benchmark/claims_r5/docs/idaholab__moose; head -c 300 MANIFEST.json; echo; for f in framework/doc/content/source/timeintegrators/*.md; do echo "=== $f"; cat -n $f; done
+   2. Bash: cd /work/benchmark/claims_r5/docs/idaholab__moose; for f in framework/doc/content/syntax/Executioner/TimeIntegrator*/index.md modules/solid_mechanics/doc/content/source/timeintegrators/ExplicitMixedOrder.md tutorials/darcy_thermo_mech/doc/content/workshop/systems/timeintegrators.md; do echo "=== $f"
+   3. Bash: cd /work/benchmark/claims_r5/docs/idaholab__moose && head -c 300 MANIFEST.json && grep -n "" framework/doc/content/source/timeintegrators/*.md
+   4. Bash: wc -l framework/doc/content/source/timeintegrators/*.md framework/doc/content/syntax/Executioner/TimeIntegrator*/index.md modules/solid_mechanics/doc/content/source/timeintegrators/ExplicitMixedOrder.md tutorials/darcy_thermo_mech/doc/content/workshop/systems/timeintegrators.md
+   5. Bash: cd framework/doc/content/source/timeintegrators && for f in AStableDirk4 ActuallyExplicitEuler BDF2 CentralDifference CrankNicolson ExplicitEuler ExplicitMidpoint ExplicitTVDRK2 Heun; do echo "=== $f"; cat -n $f.md; done
+   6. Bash: cd framework/doc/content/source/timeintegrators && grep -n "" AStableDirk4.md ActuallyExplicitEuler.md BDF2.md CentralDifference.md CrankNicolson.md ExplicitEuler.md ExplicitMidpoint.md ExplicitTVDRK2.md Heun.md
+   7. Bash: grep -n "" ImplicitEuler.md ImplicitMidpoint.md LStableDirk2.md LStableDirk3.md LStableDirk4.md NewmarkBeta.md Ralston.md
+   8. Bash: grep -n "" ExplicitSSPRungeKutta.md ExplicitTimeIntegrator.md; cd /work/benchmark/claims_r5/docs/idaholab__moose; grep -n "" framework/doc/content/syntax/Executioner/TimeIntegrator*/index.md modules/solid_mechanics/doc/content/source/timeintegrators/ExplicitMixedOrder.md tutorials/darcy_thermo_mech/
+   9. Read: /work/benchmark/claims_r5/docs/idaholab__moose/framework/doc/content/source/timeintegrators/ExplicitSSPRungeKutta.md
+  10. Read: /work/benchmark/claims_r5/docs/idaholab__moose/framework/doc/content/syntax/Executioner/TimeIntegrator/index.md
+  11. Read: /work/benchmark/claims_r5/docs/idaholab__moose/modules/solid_mechanics/doc/content/source/timeintegrators/ExplicitMixedOrder.md
+  12. Read: /work/benchmark/claims_r5/docs/idaholab__moose/tutorials/darcy_thermo_mech/doc/content/workshop/systems/timeintegrators.md
+  13. Grep: Runge|BDF|Adams|IMEX|Crank|Newmark|HHT|Hilber
+  14. Grep: /work/benchmark/claims_r5/docs/idaholab__moose/framework/doc/content/source/timeintegrators/ExplicitSSPRungeKutta.md
+  15. Grep: /work/benchmark/claims_r5/docs/idaholab__moose
+  16. Read: /work/benchmark/claims_r5/docs/idaholab__moose/framework/doc/content/source/mfem/equation_systems/TimeDependentEquationSystem.md
+  17. Bash: mkdir -p /work/tmp && cat > /work/tmp/gen.py <<'EOF' ⏎ import json,re,sys ⏎ R="idaholab/moose" ⏎ TI="framework/doc/content/source/timeintegrators/" ⏎ def E(f,a,b,q,fl): return {"file":f,"lines":[a,b],"quote":q,"fields":fl} ⏎ def C(fn,sc,ts,order,td,mc,ev): ⏎     return {"repo":R,"function":fn,"schem
+  18. Bash: ls /work/tmp
+  19. Write: /work/tmp/gen.py
+  20. Bash: python3 -I /work/tmp/gen.py
+  21. Bash: rm -r /work/tmp && python3 -c "import json;print(len(json.load(open('/work/claims.json'))))"
+
+Manifest: <office>/state/clean/w0783/manifest.json

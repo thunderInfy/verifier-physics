@@ -1,0 +1,15 @@
+Clean-room audit for w0770: 9 tool calls; 0 touch a path outside /work, 0 use the network, 1 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: <office>/logs/sessions/w0770.jsonl
+
+   1. Bash: cd /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl; cat MANIFEST.json | head -5; wc -l _docstrings/src/solvers/*.md docs/src/api/ode_solvers.md docs/src/algo_comparisons.md README.md docs/src/algorithm_formulations/*.md
+   2. Bash: cd /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl; cat -n docs/src/api/ode_solvers.md; cat -n _docstrings/src/solvers/*.md
+   3. Read: /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/src/api/ode_solvers.md
+   4. Bash: cd /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl; grep -h "^signature: struct" _docstrings/src/solvers/*.md | sort > /tmp/a; grep -h "^signature: struct" docs/src/api/ode_solvers.md | sort > /tmp/b; diff /tmp/a /tmp/b; cat -n docs/src/algo_comparisons.md; grep -n -i "order\|autonom" doc   <-- tmp: /tmp/a, /tmp/b
+   5. Bash: cd /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl; grep -h "^signature: struct" _docstrings/src/solvers/*.md | sort > a.tmp; grep -h "^signature: struct" docs/src/api/ode_solvers.md | sort > b.tmp; diff a.tmp b.tmp; rm a.tmp b.tmp
+   6. Bash: cd /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl; cat -n docs/src/algo_comparisons.md; grep -n -i "order\|autonom\|SSP333\|returns" docs/src/algorithm_formulations/*.md README.md docs/src/index.md docs/src/tutorials/imex_diffusion.md | head -80
+   7. Bash: cd /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl; sed -n 270,311p docs/src/algorithm_formulations/ode_solvers.md | cat -n; sed -n 35,51p docs/src/algorithm_formulations/lsrk.md; sed -n 65,107p docs/src/algorithm_formulations/mrrk.md
+   8. Write: /work/scripts/gen.py
+   9. Bash: python3 -I /work/scripts/gen.py /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl /work/claims.json && python3 -c " ⏎ import json;c=json.load(open('/work/claims.json')) ⏎ for x in c: print(x['scheme'],x['order'],x['tableau_source']['text'],len(x['doc_evidence']))"
+
+Manifest: <office>/state/clean/w0770/manifest.json

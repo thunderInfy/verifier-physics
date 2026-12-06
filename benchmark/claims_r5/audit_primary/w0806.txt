@@ -1,0 +1,16 @@
+Clean-room audit for w0806: 10 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: <office>/logs/sessions/w0806.jsonl
+
+   1. Bash: cd /work/benchmark/claims_r5/docs/code-saturne__code_saturne; cat MANIFEST.json | head -20; wc -l doc/sphinx/model/timestepping/*.rst doc/sphinx/*.md doc/doxygen/user_guide/time_settings.md doc/theory/timstp.tex
+   2. Bash: cd /work/benchmark/claims_r5/docs/code-saturne__code_saturne; grep '"repo"' MANIFEST.json; for f in doc/sphinx/model/timestepping/*.rst; do echo "=== $f"; cat -n $f; done; cat -n doc/doxygen/user_guide/time_settings.md
+   3. Bash: cd /work/benchmark/claims_r5/docs/code-saturne__code_saturne; grep '"repo"' MANIFEST.json; cat -n doc/sphinx/model/timestepping/index.rst doc/sphinx/model/timestepping/overview.rst doc/sphinx/model/timestepping/theta.rst
+   4. Bash: cd /work/benchmark/claims_r5/docs/code-saturne__code_saturne; cat -n doc/sphinx/model/timestepping/reference.rst doc/sphinx/model/timestepping/limits.rst doc/sphinx/model/timestepping/validation.rst doc/doxygen/user_guide/time_settings.md
+   5. Bash: cd /work/benchmark/claims_r5/docs/code-saturne__code_saturne; grep -n -i "crank\|euler\|order\|ordre\|theta\|runge\|BDF\|Adams" doc/theory/timstp.tex | head -60; grep -rn -i "crank\|euler\|runge\|BDF\|second.order\|first.order" --include=*.md . | grep -v timstp | head -40
+   6. Bash: cd /work/benchmark/claims_r5/docs/code-saturne__code_saturne; sed -n 25,60p doc/theory/timstp.tex; sed -n 215,230p doc/theory/timstp.tex; grep -rn -i "crank\|euler\|runge\|BDF" _docstrings doc/doxygen doc/sphinx/*.md README.md | head -40
+   7. Bash: cd /work/benchmark/claims_r5/docs/code-saturne__code_saturne; sed -n 525,575p doc/doxygen/user_guide/ug_cdo_hho_base.md | cat -n | sed 's/^/+524 /'; grep -n -i "time_scheme\|theta\|crank\|bdf" doc/doxygen/user_guide/*.md | head -30
+   8. Bash: cd /work && cat > claims.json <<'EOF' ⏎ [ ⏎  { ⏎   "repo": "code-saturne/code_saturne", ⏎   "function": "first_order", ⏎   "scheme": "Euler implicite 1er ordre", ⏎   "tableau_source": {"kind": "in_docs", "text": "doc/theory/timstp.tex lines 32-37 (theta-scheme with theta = 1)"}, ⏎   "order": 1, ⏎   
+   9. Write: /work/claims.json
+  10. Bash: python3 -I -c ' ⏎ import json,re ⏎ n=lambda s:re.sub(r"\s+","",s) ⏎ for c in json.load(open("/work/claims.json")): ⏎   for e in c["doc_evidence"]: ⏎     L=open(e["file"]).read().split("\n"); a,b=e["lines"] ⏎     print(n(e["quote"]) in n("".join(L[a-1:b])), e["file"], a,b) ⏎ '
+
+Manifest: <office>/state/clean/w0806/manifest.json

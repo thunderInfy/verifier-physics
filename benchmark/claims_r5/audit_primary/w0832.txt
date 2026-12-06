@@ -1,0 +1,10 @@
+Clean-room audit for w0832: 6 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: <office>/logs/sessions/w0832.jsonl
+
+   1. Bash: cd /work/benchmark/claims_r5/docs/vavrines__Kinetic.jl; cat MANIFEST.json | head -5; grep -rniE "runge|kutta|euler|implicit|explicit|imex|order|step!|timestep|time integr|multistep|adams|bdf|rk[0-9]" --include=*.md . | grep -v MANIFEST | head -80
+   2. Bash: cd /work/benchmark/claims_r5/docs/vavrines__Kinetic.jl; grep '"repo"' MANIFEST.json; grep -rniE "runge|kutta|euler|implicit|explicit|imex|order|step|time integr|multistep|adams|bdf|rk[0-9]" . | grep -v MANIFEST | head -100
+   3. Bash: cd /work/benchmark/claims_r5/docs/vavrines__Kinetic.jl; cat -n docs/src/api_step.md docs/src/solver_update.md; sed -n 190,215p docs/src/eg_cavity.md; cat -n docs/src/solver.md | head -20; grep -n "Tsit5\|using\|import" docs/src/kitml2.md
+   4. Bash: cat > /work/claims.json <<'EOF' ⏎ [ ⏎   { ⏎     "repo": "vavrines/Kinetic.jl", ⏎     "function": "step!", ⏎     "scheme": null, ⏎     "tableau_source": {"kind": "unstated", "text": null}, ⏎     "order": null, ⏎     "contract": "unstated", ⏎     "eltype": "unstated", ⏎     "time_dependence": "unstate
+   5. Write: /work/claims.json
+   6. Bash: python3 -I -m json.tool /work/claims.json >/dev/null && echo ok

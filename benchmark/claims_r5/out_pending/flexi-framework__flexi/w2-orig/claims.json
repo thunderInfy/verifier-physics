@@ -1,0 +1,631 @@
+[
+ {
+  "repo": "flexi-framework/flexi",
+  "function": "TimeDiscMethod",
+  "scheme": "standardrk3-3",
+  "tableau_source": {
+   "kind": "unstated",
+   "text": null
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "explicit_rk",
+  "doc_evidence": [
+   {
+    "file": "docs/documentation/A1_parameter.md",
+    "lines": [
+     497,
+     497
+    ],
+    "quote": "TimeDiscMethod",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "docs/documentation/A1_parameter.md",
+    "lines": [
+     499,
+     499
+    ],
+    "quote": "standardrk3-3",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/documentation/03_workflow.md",
+    "lines": [
+     104,
+     104
+    ],
+    "quote": "Various explicit Runge-Kutta variants are available and listed in section {ref}`sec:parameter_file`.",
+    "fields": [
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "flexi-framework/flexi",
+  "function": "TimeDiscMethod",
+  "scheme": "CarpenterRK4-5",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "Carpenter1994"
+  },
+  "order": 4,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "low_storage_rk",
+  "doc_evidence": [
+   {
+    "file": "docs/documentation/A1_parameter.md",
+    "lines": [
+     497,
+     497
+    ],
+    "quote": "TimeDiscMethod",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "docs/documentation/A1_parameter.md",
+    "lines": [
+     497,
+     498
+    ],
+    "quote": "CarpenterRK4-5",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/documentation/03_workflow.md",
+    "lines": [
+     104,
+     104
+    ],
+    "quote": "By default, the low-storage fourth order Runge-Kutta scheme by {cite}`Carpenter1994` is employed.",
+    "fields": [
+     "order",
+     "tableau_source",
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "flexi-framework/flexi",
+  "function": "TimeDiscMethod",
+  "scheme": "niegemannrk4-14",
+  "tableau_source": {
+   "kind": "unstated",
+   "text": null
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "explicit_rk",
+  "doc_evidence": [
+   {
+    "file": "docs/documentation/A1_parameter.md",
+    "lines": [
+     497,
+     497
+    ],
+    "quote": "TimeDiscMethod",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "docs/documentation/A1_parameter.md",
+    "lines": [
+     499,
+     499
+    ],
+    "quote": "niegemannrk4-14",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/documentation/03_workflow.md",
+    "lines": [
+     104,
+     104
+    ],
+    "quote": "Various explicit Runge-Kutta variants are available and listed in section {ref}`sec:parameter_file`.",
+    "fields": [
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "flexi-framework/flexi",
+  "function": "TimeDiscMethod",
+  "scheme": "toulorgerk4-8c",
+  "tableau_source": {
+   "kind": "unstated",
+   "text": null
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "explicit_rk",
+  "doc_evidence": [
+   {
+    "file": "docs/documentation/A1_parameter.md",
+    "lines": [
+     497,
+     497
+    ],
+    "quote": "TimeDiscMethod",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "docs/documentation/A1_parameter.md",
+    "lines": [
+     499,
+     499
+    ],
+    "quote": "toulorgerk4-8c",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/documentation/03_workflow.md",
+    "lines": [
+     104,
+     104
+    ],
+    "quote": "Various explicit Runge-Kutta variants are available and listed in section {ref}`sec:parameter_file`.",
+    "fields": [
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "flexi-framework/flexi",
+  "function": "TimeDiscMethod",
+  "scheme": "toulorgerk3-7c",
+  "tableau_source": {
+   "kind": "unstated",
+   "text": null
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "explicit_rk",
+  "doc_evidence": [
+   {
+    "file": "docs/documentation/A1_parameter.md",
+    "lines": [
+     497,
+     497
+    ],
+    "quote": "TimeDiscMethod",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "docs/documentation/A1_parameter.md",
+    "lines": [
+     499,
+     499
+    ],
+    "quote": "toulorgerk3-7c",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/documentation/03_workflow.md",
+    "lines": [
+     104,
+     104
+    ],
+    "quote": "Various explicit Runge-Kutta variants are available and listed in section {ref}`sec:parameter_file`.",
+    "fields": [
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "flexi-framework/flexi",
+  "function": "TimeDiscMethod",
+  "scheme": "toulorgerk4-8f",
+  "tableau_source": {
+   "kind": "unstated",
+   "text": null
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "explicit_rk",
+  "doc_evidence": [
+   {
+    "file": "docs/documentation/A1_parameter.md",
+    "lines": [
+     497,
+     497
+    ],
+    "quote": "TimeDiscMethod",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "docs/documentation/A1_parameter.md",
+    "lines": [
+     499,
+     499
+    ],
+    "quote": "toulorgerk4-8f",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/documentation/03_workflow.md",
+    "lines": [
+     104,
+     104
+    ],
+    "quote": "Various explicit Runge-Kutta variants are available and listed in section {ref}`sec:parameter_file`.",
+    "fields": [
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "flexi-framework/flexi",
+  "function": "TimeDiscMethod",
+  "scheme": "ketchesonrk4-20",
+  "tableau_source": {
+   "kind": "unstated",
+   "text": null
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "explicit_rk",
+  "doc_evidence": [
+   {
+    "file": "docs/documentation/A1_parameter.md",
+    "lines": [
+     497,
+     497
+    ],
+    "quote": "TimeDiscMethod",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "docs/documentation/A1_parameter.md",
+    "lines": [
+     499,
+     499
+    ],
+    "quote": "ketchesonrk4-20",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/documentation/03_workflow.md",
+    "lines": [
+     104,
+     104
+    ],
+    "quote": "Various explicit Runge-Kutta variants are available and listed in section {ref}`sec:parameter_file`.",
+    "fields": [
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "flexi-framework/flexi",
+  "function": "TimeDiscMethod",
+  "scheme": "ketchesonrk4-18",
+  "tableau_source": {
+   "kind": "unstated",
+   "text": null
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "explicit_rk",
+  "doc_evidence": [
+   {
+    "file": "docs/documentation/A1_parameter.md",
+    "lines": [
+     497,
+     497
+    ],
+    "quote": "TimeDiscMethod",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "docs/documentation/A1_parameter.md",
+    "lines": [
+     499,
+     499
+    ],
+    "quote": "ketchesonrk4-18",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/documentation/03_workflow.md",
+    "lines": [
+     104,
+     104
+    ],
+    "quote": "Various explicit Runge-Kutta variants are available and listed in section {ref}`sec:parameter_file`.",
+    "fields": [
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "flexi-framework/flexi",
+  "function": "TimeDiscMethod",
+  "scheme": "eulerimplicit",
+  "tableau_source": {
+   "kind": "unstated",
+   "text": null
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "implicit",
+  "doc_evidence": [
+   {
+    "file": "docs/documentation/A1_parameter.md",
+    "lines": [
+     497,
+     497
+    ],
+    "quote": "TimeDiscMethod",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "docs/documentation/A1_parameter.md",
+    "lines": [
+     499,
+     499
+    ],
+    "quote": "eulerimplicit",
+    "fields": [
+     "scheme",
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "flexi-framework/flexi",
+  "function": "TimeDiscMethod",
+  "scheme": "cranknicolson2-2",
+  "tableau_source": {
+   "kind": "unstated",
+   "text": null
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "other",
+  "doc_evidence": [
+   {
+    "file": "docs/documentation/A1_parameter.md",
+    "lines": [
+     497,
+     497
+    ],
+    "quote": "TimeDiscMethod",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "docs/documentation/A1_parameter.md",
+    "lines": [
+     499,
+     499
+    ],
+    "quote": "cranknicolson2-2",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/documentation/A1_parameter.md",
+    "lines": [
+     499,
+     499
+    ],
+    "quote": "Specifies the type of time-discretization to be used",
+    "fields": [
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "flexi-framework/flexi",
+  "function": "TimeDiscMethod",
+  "scheme": "esdirk2-3",
+  "tableau_source": {
+   "kind": "unstated",
+   "text": null
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "other",
+  "doc_evidence": [
+   {
+    "file": "docs/documentation/A1_parameter.md",
+    "lines": [
+     497,
+     497
+    ],
+    "quote": "TimeDiscMethod",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "docs/documentation/A1_parameter.md",
+    "lines": [
+     499,
+     499
+    ],
+    "quote": "esdirk2-3",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/documentation/A1_parameter.md",
+    "lines": [
+     499,
+     499
+    ],
+    "quote": "Specifies the type of time-discretization to be used",
+    "fields": [
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "flexi-framework/flexi",
+  "function": "TimeDiscMethod",
+  "scheme": "esdirk3-4",
+  "tableau_source": {
+   "kind": "unstated",
+   "text": null
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "other",
+  "doc_evidence": [
+   {
+    "file": "docs/documentation/A1_parameter.md",
+    "lines": [
+     497,
+     497
+    ],
+    "quote": "TimeDiscMethod",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "docs/documentation/A1_parameter.md",
+    "lines": [
+     499,
+     499
+    ],
+    "quote": "esdirk3-4",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/documentation/A1_parameter.md",
+    "lines": [
+     499,
+     499
+    ],
+    "quote": "Specifies the type of time-discretization to be used",
+    "fields": [
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "flexi-framework/flexi",
+  "function": "TimeDiscMethod",
+  "scheme": "esdirk4-6",
+  "tableau_source": {
+   "kind": "unstated",
+   "text": null
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "other",
+  "doc_evidence": [
+   {
+    "file": "docs/documentation/A1_parameter.md",
+    "lines": [
+     497,
+     497
+    ],
+    "quote": "TimeDiscMethod",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "docs/documentation/A1_parameter.md",
+    "lines": [
+     499,
+     499
+    ],
+    "quote": "esdirk4-6",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/documentation/A1_parameter.md",
+    "lines": [
+     499,
+     499
+    ],
+    "quote": "Specifies the type of time-discretization to be used",
+    "fields": [
+     "method_class"
+    ]
+   }
+  ]
+ }
+]

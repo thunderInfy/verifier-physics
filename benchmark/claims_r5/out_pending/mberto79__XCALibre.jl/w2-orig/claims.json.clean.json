@@ -1,0 +1,620 @@
+{
+  "team": "founders",
+  "worker": "w0795",
+  "staged_at": "2026-12-06T09:58:21Z",
+  "repo_main": "426ff35e9bb56babe0b518fba892ec6bb1ce3bf7",
+  "files": [
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/MANIFEST.json",
+      "sha256": "82750417d6dee1b47b070261d78b0eb7925a3f1dcf7966ef9b67a2b838e53158"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/README.md",
+      "sha256": "c40d1926357b73f1cb50caee142113f6ecc17587fe2543edd33e5db7cf28b20c"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/changelog/assemble.jl.md",
+      "sha256": "c9cc7dcd1cab903dba4909ac392056e8b64e7736fbea8ac6f742c02297826aa2"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/ModelPhysics/2_fluid_models.jl.md",
+      "sha256": "683e1e5f8a1916914bdf4d989b8efdf3fefed4fcdd677aa218b6d10f7993a23b"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/ModelPhysics/3_physics_API.jl.md",
+      "sha256": "35fbd47471e003cd98b099c02614b3610a49da9f503552ab677ad2cdd7e28f85"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/ModelPhysics/2_thermophysical_models.jl.md",
+      "sha256": "4c6fd05b72a9b41138eca938fdbe296c16c7669175d1b8967075f628ec93dd1b"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/ModelPhysics/0_type_definition.jl.md",
+      "sha256": "175cfcdea545a1578b48f36a980e49549cf3591ea38ba90d1c97579a00d15d38"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/ModelPhysics/2_solid_models.jl.md",
+      "sha256": "d078874a24545fa377d391d11915a535c888d59e108e07e1512f8c853da4080e"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/ModelPhysics/Energy/Conduction.jl.md",
+      "sha256": "e916782653def807ee551938168ecc37c68699843741425b349f0bcffd11994c"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/ModelPhysics/Energy/he_energy.jl.md",
+      "sha256": "cf38d5e776cd1bf84c750100b1cb81a51459eaed07c6da47073c7d84cf5416e3"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/ModelPhysics/Turbulence/LES_KEquation.jl.md",
+      "sha256": "85281154dbb579cf67a1ae8db3573f24848e6e5f38a3f973b3a25475d1d0211e"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/ModelPhysics/Turbulence/RANS_kOmegaSST.jl.md",
+      "sha256": "86df39512c44cacef7eb00e5a13a1868c172c827adddf367e7ab374484ba257d"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/ModelPhysics/Turbulence/LES_KEquation_dynamic.jl.md",
+      "sha256": "27307a3578f55c494f63906e0aedbfec58985a766e500e0fa0471a4e6626faef"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/ModelPhysics/Turbulence/RANS_kOmegaLKE.jl.md",
+      "sha256": "97d7252f953da3746549f1205d6e7e49e8fc11902038516b30a37a8dfc772dc5"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/ModelPhysics/Turbulence/turbulence_types.jl.md",
+      "sha256": "2efdd4fdd3fb1af65b0583e6d03e5f8a788465e3f3e8768c63b36a58437614fb"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/ModelPhysics/Turbulence/LES_WALE.jl.md",
+      "sha256": "8ceea1d8d31b0bbf43ac779c15d5a25ee818ef7addb2d373f3c7e90ac8d7d944"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/ModelPhysics/Turbulence/LES_Smagorinsky.jl.md",
+      "sha256": "16580d856c47dbed73ac28c81273ef09228ebc0d4346672153202c611ea32e26"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/ModelPhysics/Turbulence/RANS_kOmega.jl.md",
+      "sha256": "526e91d63a9aeb4777bd8959061b0ffe0da328c056fcb95057351012a7029153"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/ModelPhysics/Turbulence/RANS_laminar.jl.md",
+      "sha256": "809e82a3a7ae1abbb9d103cede5e126cf4219e66e73ff2a305096f90dc43aa77"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/ModelPhysics/FluidProperties/HelmholtzEnergy/HelmholtzFunctions.jl.md",
+      "sha256": "41a0d1e581df4c40a5189808ba33a7855bf6a8c5762221f8ca61c31c6c82c80c"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Multithread/firsttouch.jl.md",
+      "sha256": "89948aaea3b4c07da662e6e1706f6527f508047116f14e76af9343ed2dcac3cb"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Multithread/spmvm.jl.md",
+      "sha256": "4ab67fc221d034eed96e0f0d2783081b1a6cb63d13781c8f033bbfed3191609c"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Mesh/Mesh_2_reorder.jl.md",
+      "sha256": "7364f363b2fe80a24cd7955a43d27471ebf27df6b974fe77b94d2f6acb32395c"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Mesh/Mesh_1_functions.jl.md",
+      "sha256": "5aa2dbfe0ab16bba3adf2ed53e21720d1b4a883f1345570e1ac80fe3696b2ecd"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Mesh/Mesh_0_types.jl.md",
+      "sha256": "bb561b91d6c9fcef706025d3a074f516e5d90857b9b2b8802656f8c857963a1c"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Solve/Solve_1_mixed_precision.jl.md",
+      "sha256": "ec29eff0915d0db6b2b227a3e942c7ab6bcc6d75570be5df15daee09c7d04138"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Solve/Solve_1_api.jl.md",
+      "sha256": "ff2ab9557d99dfa34562bb7421caab2e8a9fdca488cccc0bea13d62e59f16671"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Solve/Solve_2_lagged_terms.jl.md",
+      "sha256": "0d6af10b445daabb0f604a3e926009d0cab1d4b3cd5f9048fc525fe530c92a40"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Solve/Solve_1_Krylov_solvers.jl.md",
+      "sha256": "c632d41a4af508d284efd3606fedc23a9649fd8d4e5238306756547cd8024407"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Solve/Preconditioners/preconditioners_0_types.jl.md",
+      "sha256": "90155a537be28105080dd6d7cd033cffd58d5fe70a512e7f39cbd49e325f8db7"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Solve/AMG/0_AMG_types.jl.md",
+      "sha256": "19a384b7b9d7e46b1ca1e2c23ccd8271dbd2792a1c4b6749e665773d7123329d"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Solve/Smoothers/Smoothers_jacobi.jl.md",
+      "sha256": "b6f4ec88cee383dbe5fc3103de4d6e95eb3a88729cd2e366309838573b1a259e"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Discretise/Discretise_6_time_levels.jl.md",
+      "sha256": "80aabcd6022343f88b99f0f4166f06ff6c5ff36f91d8d204c360f9fe34804425"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Discretise/Discretise_0_types.jl.md",
+      "sha256": "5d0e3ae01ab31687da53241734c018e4e8279e1460a68965fed89e975e0872b4"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Discretise/boundary_conditions/outlet.jl.md",
+      "sha256": "10d7218749acf4b60efcd1ec07a41435c4788f1f1924747c05048726fbe36792"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Discretise/boundary_conditions/robin.jl.md",
+      "sha256": "4f95482bab33879b19262fe0b7c6c93889359ec842db603876bb08d813c38435"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Discretise/boundary_conditions/0_definition_macro.jl.md",
+      "sha256": "247cef841974278703d000d664e083bea7b3cacc12ee1f34789bb96ba63835ff"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Discretise/boundary_conditions/neumann.jl.md",
+      "sha256": "63c2d46bce7d4bd1d04bd57b14860a44671333a00c500f4ed98dea8cee959b59"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Discretise/boundary_conditions/fixedTemperature.jl.md",
+      "sha256": "38fccba6f570c5ca63159274f6f10170b432b3976f0e11081bf617e9da79f766"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Discretise/boundary_conditions/wall.jl.md",
+      "sha256": "05f5bcbd060eba7a37a1afdae04e8f17f83fa0e0a038c14bdeaccc2e14f5f46e"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Discretise/boundary_conditions/extrapolated.jl.md",
+      "sha256": "285f10b01c65851b698de197d27ce001656e647189369cf5891ffc1a3391c9e1"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Discretise/boundary_conditions/zerogradient.jl.md",
+      "sha256": "d2406d86f0efecce95466765ec6ef5fb31dbfb5dfd4615cc0dde1b6e5a79850f"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Discretise/boundary_conditions/fixedHeatFlux.jl.md",
+      "sha256": "66ed6684c6415b79a3cd922d728cdfc671a6521df75ee23a87f05b3a5f99cb71"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Discretise/boundary_conditions/symmetry.jl.md",
+      "sha256": "4930d0a401dfcb04541b0785ade17ef8c00dda9b0b25c5423909547550a6c301"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Discretise/boundary_conditions/empty.jl.md",
+      "sha256": "81ed23d9086d5c5c7afe93f04068412e96e0bb07c206b22e4d3acf14711a0ca5"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Discretise/boundary_conditions/rotating_wall.jl.md",
+      "sha256": "77991f16f8b40d6587345a58b36a96978c1b39b919de6e3e0f2578ef5988263f"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Discretise/boundary_conditions/neumannFunction.jl.md",
+      "sha256": "d2e7d2abc8deba71837c3e7b7bd2e8dfc208e1ebe3c9679214b4973b92b71b55"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Discretise/boundary_conditions/periodic.jl.md",
+      "sha256": "7110aa20c3b1ccb11c23f4567da619067c015a6578627cb7d95c56b54c972ba7"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Discretise/boundary_conditions/dirichlet.jl.md",
+      "sha256": "cea3c111327dcf5ad4330a785581d70cec7524683c39fbd6660449916f31fb7b"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Discretise/boundary_conditions/slip.jl.md",
+      "sha256": "7d3152f0d2a47b7fd498d6f171d1624613a3e680281b281f3b917a410714b9ba"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Discretise/boundary_conditions/dirichletFunction.jl.md",
+      "sha256": "cb1c2684f8da00840c83ba76dc71b58bddb9f4db2ce8efd332ca6dc380b6728f"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Preprocess/setFields.jl.md",
+      "sha256": "1abb12c71af70fd9b1339e0b2ad353dfa36eb63ff41038a85a1b02ca4c9e9846"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Solvers/Solvers_4_Godunov.jl.md",
+      "sha256": "549ecb900dd5410814c969fbed8fceae44e3c369aeaae479656984b6c081cd91"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Solvers/Solvers_6_potential_flow.jl.md",
+      "sha256": "c581ed39ea51a4ab5bdf06b44096265e30e551d9ddc246cc75b5a3050ed4c6e5"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Solvers/Solvers_1_SIMPLE.jl.md",
+      "sha256": "ef1cd7db56516831d76be638e956c8cdb2969e9b2262b30aac912526408edfed"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Solvers/Solvers_0_viscous_stress.jl.md",
+      "sha256": "0e6905e9a910dba8b984d2a51ffc53fed2260ddbfeea1018d2a38cc9d0f0451a"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Solvers/Solvers_1_CSIMPLE.jl.md",
+      "sha256": "ebacf71560182ac9f1f7a475572776d687d04ae0a4923935fbdeeea63ea30b2d"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Solvers/Solvers_1_LAPLACE.jl.md",
+      "sha256": "a3dd6a8c8a28054e2d2feb72c0f089a297c856f8f47694e71bf40ac17ab5df78"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Solvers/Solvers_1_SIMPLE-MRF.jl.md",
+      "sha256": "a5e5daf72d5588873b069db7b37a7db3218ae1f5768b67c4a9daf83f6e24c549"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Solvers/Solvers_5_Multiphase.jl.md",
+      "sha256": "3b39f853f3477d56d911b89af75e56b5cdf1f0ecc9794a1d66f9e7ac403add35"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Solvers/Solvers_2_PISO.jl.md",
+      "sha256": "ee34c880f0b0e485c03bdb7fb0b7e6ec4280e845e6a838f3feae6ffe0b6daa81"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Solvers/Solvers_2_CPISO.jl.md",
+      "sha256": "e4e6ca7a9d93e412a1132e01e4735f65ecfce1bea5a85e1736274cd27220cfe2"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Solvers/Solvers_3_solver_dispatch.jl.md",
+      "sha256": "262465063e7743efbc41e4f9ad79d85d51e17c173cddc35efcb37beadd17776a"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Postprocess/Postprocess_3_Q-criterion.jl.md",
+      "sha256": "3fef797fa1964867affa03727df1935263adee68b059e4541baa33ca7d764984"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Postprocess/Postprocess_2_reynolds_stress_tensor.jl.md",
+      "sha256": "3be37e88ea5230c0296e8b8d37d2934bf226f330164d689b5a39eec6277939e3"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Postprocess/Postprocess_1_field_rms.jl.md",
+      "sha256": "f9e4dfe04e2886f227a58dc27f54de3a8800c4c26753608da6c214b4aed1570f"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Postprocess/Postprocess_0_field_average.jl.md",
+      "sha256": "1de32b2cc8dde713e04993572f511e3f9dc99166b76a16bb18bdb65558a7d12a"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Postprocess/Postprocess_functions.jl.md",
+      "sha256": "fb51088be4d5a18444f9391077912e8e0b184016b78a6a73015cbe685f59daab"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Postprocess/Postprocess_4_probe.jl.md",
+      "sha256": "625bc7ec1cb493242ad1dcbb7a6f6f7f057e22ebcfb0a0caaecd06282d94d660"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/UNV3/UNV3_2_builder.jl.md",
+      "sha256": "715b17f65b822cb45571c7c9c53d5e0fb10783a72280d5d3d1cff01a83744850"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/IOFormats/OpenFOAM/OpenFOAM_writer.jl.md",
+      "sha256": "adef49eb9482a5496c31d13199714f59278072017aac6702a567ee57f785f16a"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/UNV2/UNV2_3_builder.jl.md",
+      "sha256": "828eb4c4ea8caf3d974d2d79049f79dac61bd01a12b482b6e84f14b8e4a18bbe"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Distribute/Distribute_0_types.jl.md",
+      "sha256": "13cf0afcb4bc21cb79f089e1a50e4f3def74769c66efc525c994e88a7e1aefc9"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Distribute/Distribute_9_repartition.jl.md",
+      "sha256": "36bcbec07f7088524fb74d576b334f298c952328602eb12019c25da558ed1524"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Distribute/Distribute_8_foam.jl.md",
+      "sha256": "73940506c4db6ed9b1c93fd42f07f5e214d1a39d00b5f5d94eff9d4c4e30b0db"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Distribute/Distribute_1_partition.jl.md",
+      "sha256": "a9b1ae2e96fc8c09c08dbf74890a08e3c32f4cbd872e8bf9b6bc2133e6b6fde6"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Distribute/Distribute_6_format.jl.md",
+      "sha256": "f8a159b1f19bf2b528940ecfd28d34be521a449d5d9ed82c669772a94110aa25"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Distribute/Distribute_7_io.jl.md",
+      "sha256": "710ef9a912ff4a0587a76b7cae422264589eb4c8be7b8237c2b95dad06b066bf"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/FoamMesh/FoamMesh_5_build.jl.md",
+      "sha256": "2d545cc1c0795e6d9d31f7823aa18ef16365036fc43d5dd26d1d2f177a87fbbe"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Calculate/Calculate_0_divergence.jl.md",
+      "sha256": "c14256b51699d9ac3d3890c9f27a5eadb83d8f09a37317b37cec421695c67418"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Calculate/Calculate_4_wall_distance.jl.md",
+      "sha256": "689ae2c2fc9e4b9234661928b0a4b769935fa9595a5314c28ef0ca92e52c6244"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Calculate/Calculate_6_integrals.jl.md",
+      "sha256": "a32a78c6959a0bc6ac4c8c23e423077b7786156f05ebe4ce10b67d081cc74e60"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Calculate/Calculate_0_gradient_venkat_limiter.jl.md",
+      "sha256": "b6da6f18359842f9ceb954c4eceee8f0f3d48fd533aa0ed2516a0b2de2077e39"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Calculate/Calculate_2_interpolation.jl.md",
+      "sha256": "98ba5a16b4076e95a4596134895ac6671afcb8ea0204056d4784c0009cb7a3a1"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Simulate/Simulate_0_types.jl.md",
+      "sha256": "848b850643acbc7299f3a76b3b5745c1810ef0a90cb0b21a11285d8d893c92f5"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Fields/Fields_0_types.jl.md",
+      "sha256": "1c9eb6080ca0491d53459dc1252e0f664aa24d6b86455b1b84a766ad9dd072a1"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/docs/src/quick_start.md",
+      "sha256": "b12ca6c8655220f8e7821a3b516a7144a4ef75944f6d1ad5cb51c27edcbd32b2"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/docs/src/benchmarks.md",
+      "sha256": "4133623f289205c164094f56ab390bc6ddb7bff12fe9e1e689522cb00ab63403"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/docs/src/contributor_guide.md",
+      "sha256": "73260bad6922c88a72ffb709a337833242d60cf61731fe5c6338ace23aa85013"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/docs/src/index.md",
+      "sha256": "06b10ddafdd5a20faa05a5174f664f9e10c30650187172b35811cf3cf71d3b2b"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/docs/src/release_notes.md",
+      "sha256": "1886f35768ff828f4ede82f47ece86fad5850d3b2a8df6490f4ee4c3245caf81"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/docs/src/reference.md",
+      "sha256": "b2e6f6e7e76b998f0d7a4ad769ca0751492b2ae795f397c85e4cd8634624d9b8"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/docs/src/user_guide/1_preprocessing.md",
+      "sha256": "c161bfc8d653775b251773e17fd5b35a36269868479134537f928c20f17c7827"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/docs/src/user_guide/4_runtime_and_solvers.md",
+      "sha256": "8de6acceb502cb645656d8f1b2f6472c6a34d45d3c93cbdd3e01251eb6c4c59f"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/docs/src/user_guide/5_postprocessing.md",
+      "sha256": "2f812ff9bc6a3d969f83f112498825d97ce42aa5bf26ff30dee8b75c6b967365"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/docs/src/user_guide/0_introduction_and_workflow.md",
+      "sha256": "a442f86bf90866c527e78d5615043cdf19306781c35c6c40608483d60a287559"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/docs/src/user_guide/6_distributed_mpi.md",
+      "sha256": "6708d5072a3304a65095fd044d3a0d21626497504c3fb2efdfe476f7b3aeb786"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/docs/src/user_guide/2_physics_and_models.md",
+      "sha256": "48cf43ccd1bc048efb8021060242874f026c2f117880932c3016cdbd8671dffd"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/docs/src/user_guide/3_numerical_setup.md",
+      "sha256": "4564b5c29a7e1eb79ff16d05559b9f6b710159b7a754c2a4f269f8dd78edb8f9"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+      "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/docs/src/theory_guide/introduction.md",
+      "sha256": "f843c1667ddd031c313bf154aa9a5c6f2031c974dc41df983afd1a3b0206c76e"
+    }
+  ],
+  "output": "claims.json",
+  "save_as": "benchmark/claims_r5/out/mberto79__XCALibre.jl/w2/claims.json",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "session_id": "6fbc2d22-6b40-4de9-945e-4bf01c53d683",
+  "started": "2026-12-06T09:58:26Z",
+  "allowed_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "Bash(python3:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(sort:*)",
+    "Bash(diff:*)",
+    "Bash(mkdir:*)",
+    "Bash(sha256sum:*)"
+  ],
+  "denied_tools": [
+    "WebSearch",
+    "WebFetch",
+    "Agent",
+    "Skill",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(pip:*)",
+    "Bash(pip3:*)",
+    "Bash(git:*)",
+    "Bash(ssh:*)",
+    "Bash(nc:*)"
+  ],
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "~/.local/share/claude/versions/2.1.332",
+    "/opt/claude",
+    "--bind",
+    "<clean-room>/w0795/cfg",
+    "/cfg",
+    "--bind",
+    "<clean-room>/w0795/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "/opt/claude",
+    "<claude args: see session log>"
+  ],
+  "env_names": [
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CONFIG_DIR",
+    "HOME",
+    "LANG",
+    "PATH"
+  ],
+  "brief_sha256": "bfc91f0a051723a5746654fe7defb43160e98fec6833cb69f03e5bffacfb3885",
+  "prompt_sha256": "5a2a541296baa5125c13d5fce314ab830ce6abb26591f3e207bed1019f72c941",
+  "ended": "2026-12-06T09:59:16Z",
+  "session_ok": true,
+  "tool_calls": 8,
+  "tool_calls_naming_outside_paths": 1,
+  "session_log": "w0795.jsonl",
+  "output_sha256": "55b55f8df364ed09281abfae7eeb23aa71330d73ee6c787857c8fd3809aba3d0"
+}

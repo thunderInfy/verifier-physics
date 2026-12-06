@@ -1,0 +1,19 @@
+Clean-room audit for w0778: 13 tool calls; 0 touch a path outside /work, 0 use the network, 6 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: <office>/logs/sessions/w0778.jsonl
+
+   1. Bash: cd /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl; cat MANIFEST.json | head -20; wc -l _docstrings/src/solvers/*.md docs/src/api/ode_solvers.md docs/src/algo_comparisons.md README.md docs/src/algorithm_formulations/*.md
+   2. Read: /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/src/api/ode_solvers.md
+   3. Bash: grep -n "^\[docstring" _docstrings/src/solvers/*.md; grep -n "SSP333\|ARS3\|SSPRK\|order" _docstrings/src/solvers/imex_tableaus.jl.md | head -60
+   4. Read: /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/_docstrings/src/solvers/imex_tableaus.jl.md
+   5. Bash: cat docs/src/algorithm_formulations/lsrk.md; cat docs/src/algo_comparisons.md; grep -n -i "autonom\|order\|eltype\|Float\|returns\|overwrit" docs/src/algorithm_formulations/*.md README.md docs/src/index.md docs/src/tutorials/imex_diffusion.md docs/clima_timesteppers_specific.md | head -80
+   6. Bash: sed -n 60,107p docs/src/algorithm_formulations/mrrk.md; echo ----; sed -n 260,311p docs/src/algorithm_formulations/ode_solvers.md
+   7. Bash: mkdir -p /tmp/gen && cat > /tmp/gen/gen.py <<'EOF' ⏎ import json,re ⏎ R="/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/" ⏎ repo=json.load(open(R+"MANIFEST.json"))["repo"] ⏎ API="docs/src/api/ode_solvers.md"; IT="_docstrings/src/solvers/imex_tableaus.jl.md" ⏎ L={} ⏎ def lines(f): ⏎     i   <-- tmp: /tmp/gen, /tmp/gen/gen.py
+   8. Write: /tmp/gen/gen.py   <-- tmp: /tmp/gen/gen.py
+   9. Bash: python3 -I /tmp/gen/gen.py   <-- tmp: /tmp/gen/gen.py
+  10. Bash: cd /tmp/gen && python3 -I - <<'X' ⏎ p='/tmp/gen/gen.py';s=open(p).read() ⏎ s=s.replace('h = find(f, "struct " + name + " ")','h = find(f, "struct " + name + ("{" if name == "SSP333" else " "))') ⏎ open(p,'w').write(s) ⏎ X ⏎ python3 -I /tmp/gen/gen.py   <-- tmp: /tmp/gen, /tmp/gen/gen.py
+  11. Edit: /tmp/gen/gen.py   <-- tmp: /tmp/gen/gen.py
+  12. Bash: python3 -I /tmp/gen/gen.py   <-- tmp: /tmp/gen/gen.py
+  13. Bash: python3 -I -c " ⏎ import json;d=json.load(open('/work/claims.json'));print(json.dumps(d[30],indent=1,ensure_ascii=False));print(json.dumps(d[34]['doc_evidence'],ensure_ascii=False))"
+
+Manifest: <office>/state/clean/w0778/manifest.json

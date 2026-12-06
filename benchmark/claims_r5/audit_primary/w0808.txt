@@ -1,0 +1,10 @@
+Clean-room audit for w0808: 4 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: <office>/logs/sessions/w0808.jsonl
+
+   1. Bash: cd /work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl; cat MANIFEST.json | head -5; grep -rnoiE ".{0,80}(TRBDF2|Tsit5|Rodas|FBDF|KenCarp|CVODE|Runge|time.?step|implicit|explicit|Euler|alg\b|solve\().{0,80}" --include=*.md . | grep -v "^./docs/src/tutorials" | head -60
+   2. Bash: cd /work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl; grep '"repo"' MANIFEST.json; grep -rnoiE ".{0,80}(TRBDF2|Tsit5|Rodas|FBDF|KenCarp|CVODE|Runge|time.?step|implicit|explicit|Euler|solve\().{0,80}" . | grep -v "tutorials/" | head -60
+   3. Bash: cd /work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl; sed -n 20,75p _docstrings/src/solve.jl.md; grep -rn "using " docs/src | grep -iE "OrdinaryDiffEq|Sundials|DifferentialEq" | head; grep -rniE "Euler|time.?step|Runge|method of lines" docs/src/math.md docs/src/index.md README.md docs/src/
+   4. Bash: echo '[]' > /work/claims.json; cat /work/claims.json
+
+Manifest: <office>/state/clean/w0808/manifest.json

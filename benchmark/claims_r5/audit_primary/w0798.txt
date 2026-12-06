@@ -1,0 +1,12 @@
+Clean-room audit for w0798: 6 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: <office>/logs/sessions/w0798.jsonl
+
+   1. Grep: /work/benchmark/claims_r5/docs/simpeg__simpeg
+   2. Grep: /work/benchmark/claims_r5/docs/simpeg__simpeg
+   3. Grep: /work/benchmark/claims_r5/docs/simpeg__simpeg/_docstrings/simpeg/base/pde_simulation.py.md
+   4. Grep: /work/benchmark/claims_r5/docs/simpeg__simpeg/docs/content/api/simpeg.electromagnetics.time_domain.rst
+   5. Grep: /work/benchmark/claims_r5/docs/simpeg__simpeg/_docstrings/simpeg/electromagnetics/time_domain/__init__.py.md
+   6. Write: /work/claims.json
+
+Manifest: <office>/state/clean/w0798/manifest.json

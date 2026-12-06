@@ -1,0 +1,10 @@
+Clean-room audit for w0824: 6 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: <office>/logs/sessions/w0824.jsonl
+
+   1. Bash: cd /work/benchmark/claims_r5/docs/INSIGNEO__openBF; cat MANIFEST.json; grep -rniE "runge|order|time.step|MUSCL|scheme|explicit|implicit|euler|stepping|CFL" --include=*.md . | head -60
+   2. Bash: cd /work/benchmark/claims_r5/docs/INSIGNEO__openBF; grep -rniE "runge|order|time.step|MUSCL|scheme|explicit|implicit|euler|stepping|CFL|integrat|numeric" . | grep -v MANIFEST
+   3. Bash: cd /work/benchmark/claims_r5/docs/INSIGNEO__openBF; cat -n docs/src/man/overview.md; cat docs/src/man/quickstart.md
+   4. Bash: cat > /work/claims.json <<'EOF' ⏎ [ ⏎   { ⏎     "repo": "INSIGNEO/openBF", ⏎     "function": null, ⏎     "scheme": "predictor-corrector time integration", ⏎     "tableau_source": {"kind": "unstated", "text": null}, ⏎     "order": null, ⏎     "contract": "unstated", ⏎     "eltype": "unstated", ⏎     
+   5. Write: /work/claims.json
+   6. Bash: python3 -I -m json.tool /work/claims.json > /dev/null && echo ok

@@ -1,0 +1,405 @@
+{
+  "team": "founders",
+  "worker": "w0805",
+  "staged_at": "2026-12-06T10:02:02Z",
+  "repo_main": "877a8e7548e14c5624f0b459e0f02d5b4cb2cd39",
+  "files": [
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/MANIFEST.json",
+      "sha256": "d7e7a3b999793dbab29d601f6c4e607a9f9bffbbd1014c7fab5700e806251474"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/README.md",
+      "sha256": "f2a14df6636cc47d83699ede3a0e977e76383e0ba2598624673fc2a2d00bb82b"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/_docstrings/libple/pyple/Coupling.py.md",
+      "sha256": "c0d2e6191764a0eb3651ee3f027253a856282ca1a498b082c3b0a6eacdfc38a3"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/_docstrings/libple/pyple/pyple_coupler.py.md",
+      "sha256": "560c68c0b02b33c2842c1a3f47406fd9923c6894531fceba0d6c8e35a4aaa980"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/_docstrings/data_model/docs/generate_doc.py.md",
+      "sha256": "2a80c0f9f78d2e6dce544b4d97334a0eccc5084a836c72c90ab25a7231f1076b"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/_docstrings/doc/tools/generate_callgraph.py.md",
+      "sha256": "94099b23863331d0ae2e437917733f3a5f3ae4e97c3ec28c1bc78c07c6e15f9c"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/_docstrings/extras/FMI/fmu_generator.py.md",
+      "sha256": "ae4d18e3ba802ee8f7390f24d66ef76368c236bdf0da798ec88bf4cf7c6c8d75"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/_docstrings/python/code_saturne/gui/case/NumericalParamEquationView.py.md",
+      "sha256": "51ea8acc2b4d98fe478b7759b55b1e6ce05683772334ab1ab5728567228e06a9"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/_docstrings/python/code_saturne/gui/case/InterfacialEnthalpyView.py.md",
+      "sha256": "f4c77be2beaa547bd505965a53ffe455abc3dbb0871dcd7f84065f8cd2a43ae7"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/_docstrings/python/code_saturne/gui/case/TimeTablesView.py.md",
+      "sha256": "d8c767cee0f0d602bd9a088cf6218bad6efd6e08431a9a7c3a06283b527d09f2"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/_docstrings/python/code_saturne/gui/case/SpeciesView.py.md",
+      "sha256": "d60b7d6261b0df93c3c36e1c044f45f385a0c5b894540c454e2900eb929cd3a5"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/_docstrings/python/code_saturne/gui/case/TimeStepViewNeptune.py.md",
+      "sha256": "21a92ddb9e377a93d58b9e1d5c4b702ad082f665373ffaba262d01852162cd90"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/_docstrings/python/code_saturne/gui/case/TimeAveragesView.py.md",
+      "sha256": "da28d6559115af951cf40eef8c36685970643f65293c73f23699ccbd01792f69"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/_docstrings/python/code_saturne/gui/case/StartRestartView.py.md",
+      "sha256": "08b3637e93c80fa6f54ca47de47c9b0fd086064f34f8c6b57d9def0e3ec1fe85"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/_docstrings/python/code_saturne/gui/case/NumericalParamEquationViewNeptune.py.md",
+      "sha256": "1fee353207f02aeed8ebd3a7170ef89e093e8b4bdfcec88d0da7b0c686be359b"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/_docstrings/python/code_saturne/gui/case/TimeStepView.py.md",
+      "sha256": "81732fb1b5954020b39f091e13ca2ddf07c102dddb2179f7ab0121f42d0d6373"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/_docstrings/python/code_saturne/gui/case/MeshViewerDialog.py.md",
+      "sha256": "b0e7545b8d8379b92e5fb7f72f4846d73d6cc1f5ff96d59d1029430007fc38eb"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/_docstrings/python/code_saturne/gui/case/GlobalNumericalParametersView.py.md",
+      "sha256": "491377a71761288b91aeb74761832974c030614e6716973d3182e1d547a8d887"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/_docstrings/python/code_saturne/gui/case/BoundaryConditionsMobileMeshView.py.md",
+      "sha256": "c15fa99ecae63721e5b2ad477711df87c67840261170770c03f42b16646e5d8e"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/_docstrings/python/code_saturne/gui/case/NumericalParamGlobalView.py.md",
+      "sha256": "85d23200a2f37e70b6d25faed57a0681910abfa53abbc011ae5e194ba8300f27"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/_docstrings/python/code_saturne/gui/case/MobileMeshView.py.md",
+      "sha256": "fc1b6edf0740ea72867c8c89f2bad6aaf4365c6c882e6d7e1dee908c232b459e"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/_docstrings/python/code_saturne/gui/case/TimeTablePlotDialog.py.md",
+      "sha256": "2f00f84918c734af32be638a7237af0e6891f1410565e4205decf1b4f77b3fde"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/_docstrings/python/code_saturne/gui/studymanager_gui/ManageCasesModel.py.md",
+      "sha256": "f3531af3d289bd47cf91305e867cb00843663fe28b07306f5770872b314a053f"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/_docstrings/python/code_saturne/base/cs_run_conf.py.md",
+      "sha256": "5135297ac8ca298888bbdbde55e28745aade3101f373eff968f52fbeae48a178"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/_docstrings/python/code_saturne/base/cs_parametric_setup.py.md",
+      "sha256": "cf08e0d7a3c4cff46bdaab9059a23fe4301204e6c6fe45aeb078250264a022af"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/_docstrings/python/code_saturne/base/cs_case_domain.py.md",
+      "sha256": "559c5b90f117048b9de1580cbee8ecf15f56279891eaf5d3790e9be8c51d5daa"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/_docstrings/python/code_saturne/base/cs_batch.py.md",
+      "sha256": "dd06ae2628ec336b9ebd16de54922f8e5fa9d4fec96be7c3bca42e2ab56e4561"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/_docstrings/python/code_saturne/base/cs_case.py.md",
+      "sha256": "387467433c678a6c73a37d2e6484bab9fdca64cb1a1c8079ed1cc833cc30332c"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/_docstrings/python/code_saturne/base/cs_exec_environment.py.md",
+      "sha256": "df6933f4daef87c8613db63bb411074b1828e0212905307b72e5c4057231731e"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/_docstrings/python/code_saturne/model/ThermalScalarModel.py.md",
+      "sha256": "c12be706200e9e9319a0f6bf2f9be3c4f99e6696ea7f11e595dcf9db7ec36c8d"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/data_model/docs/requirements.txt",
+      "sha256": "6e1b1af5df90fa628c54397537d8c31e67c1ff72f369c04f51814607ae1b952b"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/doc/sphinx/section_bpg.md",
+      "sha256": "403eb88eaa872338f4f6e242667e0d4c344d4a4e47c52c4a59c81f04dd4a7bb4"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/doc/sphinx/index.rst",
+      "sha256": "a9d1f8a1464814da4332b7372a011112880b33e976f2433acdc29184cfa97c03"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/doc/sphinx/section_model.md",
+      "sha256": "6671293e6125889634b0ac5bba8a27d293a2aba3444d596d345de668382f18ee"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/doc/sphinx/index.md",
+      "sha256": "72bfb566bd3335067bc0bcea5616e1863e2bcbca837712f9897c0e1dc2663dce"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/doc/sphinx/model/index.rst",
+      "sha256": "69060983f1ddb89e4ba23ebc73d93be5638243caf0cdb2e90979889133a32901"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/doc/sphinx/model/timestepping/index.rst",
+      "sha256": "5c15bcb80ee078d18ab467208c02ce4008ef97451eb7959905d52bbc32906099"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/doc/sphinx/model/timestepping/reference.rst",
+      "sha256": "d6662007ef20a26318d5555a599e25ed46fd29b907d8624400a7e1730c3e624a"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/doc/sphinx/model/timestepping/theta.rst",
+      "sha256": "facb06b56ed1562817a592fe683452ab0b9459948f039dcdf9d03734c449ec91"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/doc/sphinx/model/timestepping/limits.rst",
+      "sha256": "4e139900961e1fe4cb082b92e54802b5da49b1e93b81b172758055e083cb516f"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/doc/sphinx/model/timestepping/overview.rst",
+      "sha256": "9a241270894d9eebe398f04d174b71171e2e134827aa277af999cecd82659f3b"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/doc/sphinx/model/timestepping/validation.rst",
+      "sha256": "b1ffd4728acc6abbe90888e5ed86d39cd4d5484a4c832caaf50b642ba193aa62"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/doc/sphinx/model/boundary_conditions/index.rst",
+      "sha256": "f93f6151dfb61ace70f9da72352251ae24fc25e7a2fa827f5b9bbeafe30e1564"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/doc/doxygen/user_guide/quick_start.md",
+      "sha256": "fbf7f05d19836fd3c17f616beb7c563a13069dca658d60dba7edbe9186f6ccb1"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/doc/doxygen/user_guide/ug_output.md",
+      "sha256": "1c3a7187c121d2ad2190ba065d824378bcf78c7152cb2f8cb94379e7ddc91f1f"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/doc/doxygen/user_guide/ug_cdo_sles.md",
+      "sha256": "d8f42d06c7f6efe17d021b2b2a50e9f2ab55e31f5ff3c18ec74e54387cab70c3"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/doc/doxygen/user_guide/bpg_numerical_parameters.md",
+      "sha256": "db6eca956e154c41eb743a2955d217b6be29bf46fe8e6890b0bb9de2500ca90f"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/doc/doxygen/user_guide/ug_cdo_hho_base.md",
+      "sha256": "f2ce02fca3b2b5d1354527b89bdf34dd2645b1febad94f6680a2b479f932b67c"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/doc/doxygen/user_guide/bpg_analysis_of_results.md",
+      "sha256": "15ad2a01dac840a9fcf9b628be7afcf4415e974ee43087a57265efb32d5b3827"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/doc/doxygen/user_guide/calculation_environment.md",
+      "sha256": "35b69d988ba53683febe6198236cb636b0770ef11a5fc7aa6e7aa7ac859a7c85"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/doc/doxygen/user_guide/time_settings.md",
+      "sha256": "dd38c3f3e13e19ceafed357d6936b489e6fc749497666f4e4ee5fe41f3507892"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/doc/doxygen/user_guide/postprocessing.md",
+      "sha256": "4d1390d517fe05bd66bc722a2c88c17ecac77b86ef4a7431dae069f3f1be8acd"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/doc/theory/timstp.tex",
+      "sha256": "4c4b8775555423d30817afb90ebe03cc0daeca5ee67ba58743b8a74c0c096b58"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/doc/theory/cavitation.tex",
+      "sha256": "e76748755870e0435cb3628e494b262891a0a5decb36cc162aa76a24bc97d633"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/doc/theory/comprs.tex",
+      "sha256": "cfa2579ad96af7bdac1c404d46539cb0ae0625103a06dcf16efdf2df0db27b6a"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/doc/theory/turbul.tex",
+      "sha256": "383c69fb6495deb5ca0d32d0f9119795c77d3fef57aa6beb1d873a56acaaf02e"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/code-saturne__code_saturne",
+      "path": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne/doc/web/references/index.rst",
+      "sha256": "64805dc3e3b2136e63cb1f2ebe11dd18c0c521b9f927fb23ef50bd6aea0a42c7"
+    }
+  ],
+  "output": "claims.json",
+  "save_as": "benchmark/claims_r5/out/code-saturne__code_saturne/w1/claims.json",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "session_id": "1658daf3-9f98-489d-b19d-a1b77daab75b",
+  "started": "2026-12-06T10:04:02Z",
+  "allowed_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "Bash(python3:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(sort:*)",
+    "Bash(diff:*)",
+    "Bash(mkdir:*)",
+    "Bash(sha256sum:*)"
+  ],
+  "denied_tools": [
+    "WebSearch",
+    "WebFetch",
+    "Agent",
+    "Skill",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(pip:*)",
+    "Bash(pip3:*)",
+    "Bash(git:*)",
+    "Bash(ssh:*)",
+    "Bash(nc:*)"
+  ],
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "~/.local/share/claude/versions/2.1.332",
+    "/opt/claude",
+    "--bind",
+    "<clean-room>/w0805/cfg",
+    "/cfg",
+    "--bind",
+    "<clean-room>/w0805/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "/opt/claude",
+    "<claude args: see session log>"
+  ],
+  "env_names": [
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CONFIG_DIR",
+    "HOME",
+    "LANG",
+    "PATH"
+  ],
+  "brief_sha256": "bfc91f0a051723a5746654fe7defb43160e98fec6833cb69f03e5bffacfb3885",
+  "prompt_sha256": "fde5549f52048e2f328bce69b75f9c967c80d2dc4cde4a27a2c2085a17c2ef09",
+  "ended": "2026-12-06T10:05:03Z",
+  "session_ok": true,
+  "tool_calls": 8,
+  "tool_calls_naming_outside_paths": 1,
+  "session_log": "w0805.jsonl",
+  "output_sha256": "e914b9756fd7bcf324e407e1ef9b746fda410ef505afd278dc9af771f992afe3"
+}

@@ -1,0 +1,7 @@
+Clean-room audit for w0826: 3 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: <office>/logs/sessions/w0826.jsonl
+
+   1. Grep: /work/benchmark/claims_r5/docs/ITHACA-FV__ITHACA-FV
+   2. Grep: /work/benchmark/claims_r5/docs/ITHACA-FV__ITHACA-FV/README.md
+   3. Write: /work/claims.json

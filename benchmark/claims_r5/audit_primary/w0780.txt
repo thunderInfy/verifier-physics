@@ -1,0 +1,14 @@
+Clean-room audit for w0780: 8 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: <office>/logs/sessions/w0780.jsonl
+
+   1. Grep: /work/benchmark/claims_r5/docs/gimli-org__pyGIMLi
+   2. Read: /work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/solver/solver.py.md
+   3. Grep: /work/benchmark/claims_r5/docs/gimli-org__pyGIMLi
+   4. Grep: /work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/solver/solver.py.md
+   5. Read: /work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/solver/solverFiniteVolume.py.md
+   6. Bash: python3 - <<'EOF' ⏎ import json ⏎ R="gimli-org/pyGIMLi"; F="_docstrings/pygimli/solver/solver.py.md" ⏎ def ev(l,q,f): return {"file":F,"lines":l,"quote":q,"fields":f} ⏎ def c(fn,sch,mc,evs): ⏎     return {"repo":R,"function":fn,"scheme":sch,"tableau_source":{"kind":"unstated","text":None},"order":No
+   7. Write: /work/gen.py
+   8. Bash: python3 -I /work/gen.py && rm /work/gen.py
+
+Manifest: <office>/state/clean/w0780/manifest.json

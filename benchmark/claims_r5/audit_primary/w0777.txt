@@ -1,0 +1,15 @@
+Clean-room audit for w0777: 9 tool calls; 0 touch a path outside /work, 0 use the network, 3 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: <office>/logs/sessions/w0777.jsonl
+
+   1. Grep: /work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core
+   2. Read: /work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/setup_anuga_script/flow_algorithms.rst
+   3. Read: /work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/_docstrings/anuga/abstract_2d_finite_volumes/generic_domain.py.md
+   4. Read: /work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/reference/index.rst
+   5. Read: /work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/_docstrings/anuga/abstract_2d_finite_volumes/generic_domain.py.md
+   6. Read: /work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/reference/index.rst
+   7. Bash: cat > /tmp/gen.py <<'EOF' ⏎ import json ⏎ R="GeoscienceAustralia/anuga_core" ⏎ FA="docs/source/setup_anuga_script/flow_algorithms.rst" ⏎ GD="_docstrings/anuga/abstract_2d_finite_volumes/generic_domain.py.md" ⏎ RI="docs/source/reference/index.rst" ⏎ def ev(f,a,b,q,fs): return {"file":f,"lines":[a,b],   <-- tmp: /tmp/gen.py
+   8. Write: /tmp/gen.py   <-- tmp: /tmp/gen.py
+   9. Bash: python3 -I /tmp/gen.py   <-- tmp: /tmp/gen.py
+
+Manifest: <office>/state/clean/w0777/manifest.json

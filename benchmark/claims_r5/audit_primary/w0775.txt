@@ -1,0 +1,15 @@
+Clean-room audit for w0775: 9 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: <office>/logs/sessions/w0775.jsonl
+
+   1. Bash: cd /work/benchmark/claims_r5/docs/usnistgov__fipy; cat MANIFEST.json | head -5; for f in _docstrings/fipy/steppers/*.md _docstrings/fipy/terms/transientTerm.py.md; do echo "=== $f"; cat -n $f; done
+   2. Bash: cd /work/benchmark/claims_r5/docs/usnistgov__fipy && head -5 MANIFEST.json && cat -n _docstrings/fipy/steppers/*.md _docstrings/fipy/terms/transientTerm.py.md
+   3. Bash: grep -rn -i "crank\|euler\|backward\|fully implicit\|explicit scheme\|time.step\|Runge\|theta\b" --include=*.rst --include=*.md . | grep -v "^./_docstrings/fipy/solvers" | head -60; grep -c "" docs/source/numerical/index.rst
+   4. Grep: /work/benchmark/claims_r5/docs/usnistgov__fipy
+   5. Bash: sed -n 400,530p docs/source/FAQ.rst; cat docs/source/numerical/index.rst
+   6. Bash: grep -n '"repo"' MANIFEST.json && sed -n 1,12p _docstrings/fipy/terms/transientTerm.py.md && cat > /work/claims.json <<'EOF' ⏎ [ ⏎   { ⏎     "repo": "usnistgov/fipy", ⏎     "function": "TransientTerm", ⏎     "scheme": null, ⏎     "tableau_source": {"kind": "in_docs", "text": "_docstrings/fipy/terms/
+   7. Bash: grep -n '"repo"' MANIFEST.json && sed -n 1,12p _docstrings/fipy/terms/transientTerm.py.md
+   8. Write: /work/claims.json
+   9. Bash: python3 -m json.tool /work/claims.json > /dev/null && echo ok
+
+Manifest: <office>/state/clean/w0775/manifest.json

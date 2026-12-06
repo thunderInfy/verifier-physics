@@ -1,0 +1,27 @@
+Clean-room audit for w0805: 8 tool calls, 1 naming a path outside /work.
+Full log: ~/dev/office/logs/sessions/w0805.jsonl
+
+   1. Bash: cd /work/benchmark/claims_r5/docs/code-saturne__code_saturne; cat MANIFEST.json | head -5; wc -l doc/sphinx/model/timestepping/*.rst doc/doxygen/user_guide/time_settings.md doc/theory/timstp.tex; cat -n doc/sphinx/model/timestepping/*.rst
+   2. Bash: cd /work/benchmark/claims_r5/docs/code-saturne__code_saturne; grep -n '"repo"' MANIFEST.json; cat -n doc/doxygen/user_guide/time_settings.md; grep -rniE 'runge|crank|euler|BDF|adams|theta.scheme|ordre|second.order|first.order|ibdtso|time.scheme|time_scheme' --include=* . | grep -v MANIFEST | grep -v
+   3. Bash: cd /work/benchmark/claims_r5/docs/code-saturne__code_saturne; grep -rniE 'runge|crank|euler|BDF|adams|theta.scheme|second.order time|first.order time|time.scheme|time_scheme|ordre' . | grep -v MANIFEST | grep -v 'sphinx/model/timestepping' | cut -c1-250 | head -80
+   4. Bash: cd /work/benchmark/claims_r5/docs/code-saturne__code_saturne; sed -n 20,240p doc/theory/timstp.tex | cat -n | sed 's/^/+19 /'; sed -n 445,545p doc/doxygen/user_guide/ug_cdo_hho_base.md   <-- outside /work: /
+   5. Bash: cd /work/benchmark/claims_r5/docs/code-saturne__code_saturne; sed -n '15,16p' doc/sphinx/model/timestepping/overview.rst; sed -n '32p;36,37p;42p;158,159p;197,198p' doc/theory/timstp.tex; sed -n '533,535p' doc/doxygen/user_guide/ug_cdo_hho_base.md
+   6. Bash: cd /work && cat > claims.json <<'EOF'
+[
+{
+ "repo": "code-saturne/code_saturne",
+ "function": null,
+ "scheme": "implicit first order Euler scheme",
+ "tableau_source": {"kind": "in_docs", "text": "doc/theory/timstp.tex lines 32-37 and 197-198 (theta-scheme with theta = 1)"},
+ "order": 1,
+ "contract": 
+   7. Write: /work/claims.json
+   8. Bash: cd /work && python3 -I -c "
+import json,re
+d=json.load(open('claims.json'))
+base='benchmark/claims_r5/docs/code-saturne__code_saturne/'
+n=lambda s:re.sub(r'\s+','',s)
+for c in d:
+  for e in c['doc_evidence']:
+    L=open(base+e['file']).read().split('\n')
+    a,b=e['lines']; print(n(e['quote']) in n(

@@ -1,0 +1,14 @@
+Clean-room audit for w0781: 8 tool calls; 0 touch a path outside /work, 0 use the network, 1 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: <office>/logs/sessions/w0781.jsonl
+
+   1. Grep: /work/benchmark/claims_r5/docs/gimli-org__pyGIMLi
+   2. Read: /work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/solver/solver.py.md
+   3. Grep: /work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/solver/solverFiniteVolume.py.md
+   4. Grep: /work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/solver/solver.py.md
+   5. Bash: cat > /tmp/gen.py <<'EOF' ⏎ import json ⏎ R="gimli-org/pyGIMLi"; F="_docstrings/pygimli/solver/solver.py.md" ⏎ def ev(a,b,q,f): return {"file":F,"lines":[a,b],"quote":q,"fields":f} ⏎ def claim(fn,scheme,mc,evs): ⏎     return {"repo":R,"function":fn,"scheme":scheme,"tableau_source":{"kind":"unstated"   <-- tmp: /tmp/gen.py
+   6. Grep: /work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/MANIFEST.json
+   7. Write: /work/claims.json
+   8. Bash: python3 -I -m json.tool claims.json > /dev/null && echo ok
+
+Manifest: <office>/state/clean/w0781/manifest.json

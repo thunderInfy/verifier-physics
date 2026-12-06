@@ -1,0 +1,10 @@
+Clean-room audit for w0831: 6 tool calls; 0 touch a path outside /work, 0 use the network, 1 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: <office>/logs/sessions/w0831.jsonl
+
+   1. Grep: /work/benchmark/claims_r5/docs/mdolab__adflow
+   2. Bash: cd /work/benchmark/claims_r5/docs/mdolab__adflow; cat doc/options.rst | head -50; sed -n 1690,1715p _docstrings/adflow/pyADflow.py.md; sed -n 25,50p doc/introduction.rst; sed -n 20,50p doc/solvers.rst; grep -n '"repo"' MANIFEST.json
+   3. Bash: cd /work/benchmark/claims_r5/docs/mdolab__adflow; sed -n 56,90p doc/solvers.rst; sed -n 398,406p doc/solvers.rst; grep -n -i "time.spectral\|timespectral\|unsteady" -r doc README.md | head -30
+   4. Bash: cd /work; cat > /tmp/gen.py <<'EOF' ⏎ import json ⏎ R="mdolab/adflow" ⏎ def c(scheme,order,mc,ev,ts=None): ⏎     return {"repo":R,"function":None,"scheme":scheme,"tableau_source":{"kind":"unstated","text":None}, ⏎      "order":order,"contract":"unstated","eltype":"unstated","time_dependence":"unstat   <-- tmp: /tmp/gen.py
+   5. Write: /work/claims.json
+   6. Bash: python3 -I -m json.tool /work/claims.json >/dev/null && echo ok

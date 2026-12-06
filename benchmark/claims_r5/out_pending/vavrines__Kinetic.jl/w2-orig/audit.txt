@@ -1,0 +1,10 @@
+Clean-room audit for w0833: 6 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: ~/dev/office/logs/sessions/w0833.jsonl
+
+   1. Bash: cd /work/benchmark/claims_r5/docs/vavrines__Kinetic.jl; cat MANIFEST.json | head -5; grep -rniE "runge|euler|time.?step|bdf|implicit|explicit|order|step!|integrat|ode|rk[0-9]|tsit|midpoint" --include=*.md . | grep -v "^./MANIFEST" | head -100
+   2. Bash: cd /work/benchmark/claims_r5/docs/vavrines__Kinetic.jl; grep -m3 repo MANIFEST.json; grep -rniE "runge|euler|time.?step|bdf|implicit|explicit|order|step!|integrat|ode\b|rk[0-9]|tsit|midpoint|stiff|imex" . | grep -v "MANIFEST" | head -120
+   3. Bash: cd /work/benchmark/claims_r5/docs/vavrines__Kinetic.jl; cat -n docs/src/solver_update.md; cat -n docs/src/solver.md; sed -n 85,110p docs/src/kitml2.md; sed -n 60,80p docs/src/eg_cavity.md; sed -n 190,215p docs/src/eg_cavity.md; sed -n 40,60p docs/src/eg_shock.md; sed -n 105,125p _docstrings/example/
+   4. Bash: cat > /work/claims.json <<'EOF' ⏎ [ ⏎   { ⏎     "repo": "vavrines/Kinetic.jl", ⏎     "function": "update!", ⏎     "scheme": "implicit-explicit (IMEX)", ⏎     "tableau_source": {"kind": "unstated", "text": null}, ⏎     "order": null, ⏎     "contract": "unstated", ⏎     "eltype": "unstated", ⏎     "ti
+   5. Write: /work/claims.json
+   6. Bash: python3 -m json.tool /work/claims.json >/dev/null && echo ok

@@ -1,0 +1,16 @@
+Clean-room audit for w0803: 7 tool calls, 1 naming a path outside /work.
+Full log: ~/dev/office/logs/sessions/w0803.jsonl
+
+   1. Grep: /work/benchmark/claims_r5/docs/mberto79__XCALibre.jl
+   2. Bash: cd /work/benchmark/claims_r5/docs/mberto79__XCALibre.jl; cat MANIFEST.json | head -5; sed -n 10,40p docs/src/user_guide/3_numerical_setup.md; sed -n 95,125p docs/src/user_guide/3_numerical_setup.md; sed -n 30,130p _docstrings/src/Solvers/Solvers_4_Godunov.jl.md; sed -n 70,95p _docstrings/src/Discret
+   3. Bash: cd /work/benchmark/claims_r5/docs/mberto79__XCALibre.jl; grep -m1 '"repo"' MANIFEST.json; grep -n 'RK2\|RK3\|α\|Heun\|W^' _docstrings/src/Solvers/Solvers_4_Godunov.jl.md; grep -n 'trapezoidal\|Second order' docs/src/user_guide/3_numerical_setup.md | cut -c1-80; sed -n 103,106p docs/src/user_guide/3_
+   4. Bash: cd /work/benchmark/claims_r5/docs/mberto79__XCALibre.jl; sed -n 52p _docstrings/src/Solvers/Solvers_4_Godunov.jl.md; sed -n 25p docs/src/user_guide/3_numerical_setup.md
+   5. Bash: cd /work/benchmark/claims_r5/docs/mberto79__XCALibre.jl; python3 -I - <<'EOF'
+import json
+R="mberto79/XCALibre.jl"
+NS="docs/src/user_guide/3_numerical_setup.md"
+G="_docstrings/src/Solvers/Solvers_4_Godunov.jl.md"
+D="_docstrings/src/Discretise/Discretise_0_types.jl.md"
+def ev(f,a,b,q,fl): return {"fi   <-- outside /work: /, /Δt
+   6. Write: /work/scripts/make_claims.py
+   7. Bash: python3 -I /work/scripts/make_claims.py

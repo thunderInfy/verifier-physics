@@ -1,0 +1,17 @@
+Clean-room audit for w0811: 4 tool calls, 0 naming a path outside /work.
+Full log: ~/dev/office/logs/sessions/w0811.jsonl
+
+   1. Bash: cd /work/benchmark/claims_r5/docs/FiniteVolumeTransportPhenomena__JFVTool.jl; cat MANIFEST.json; wc -l README.md _docstrings/src/*; grep -n -i -E "time|transient|euler|implicit|explicit|step|dt" README.md _docstrings/src/*
+   2. Bash: cd /work/benchmark/claims_r5/docs/FiniteVolumeTransportPhenomena__JFVTool.jl; cat -n README.md | sed -n 1,165p; cat -n _docstrings/src/solveVisualizePDE.jl.md _docstrings/src/tools.jl.md
+   3. Bash: cat > /work/claims.json <<'EOF'
+[
+  {
+    "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+    "function": "transientTerm",
+    "scheme": null,
+    "tableau_source": {"kind": "unstated", "text": null},
+    "order": null,
+    "contract": "unstated",
+    "eltype": "unstated",
+    "time_dependence"
+   4. Write: /work/claims.json

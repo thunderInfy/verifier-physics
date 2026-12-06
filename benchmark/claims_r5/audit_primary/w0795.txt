@@ -1,0 +1,14 @@
+Clean-room audit for w0795: 8 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
+Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
+Full log: <office>/logs/sessions/w0795.jsonl
+
+   1. Grep: /work/benchmark/claims_r5/docs/mberto79__XCALibre.jl
+   2. Read: /work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Solvers/Solvers_4_Godunov.jl.md
+   3. Read: /work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/docs/src/user_guide/3_numerical_setup.md
+   4. Read: /work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Discretise/Discretise_0_types.jl.md
+   5. Bash: cd /work/benchmark/claims_r5/docs/mberto79__XCALibre.jl; sed -n 70,78p docs/src/index.md; echo ---; sed -n 130,138p _docstrings/src/ModelPhysics/2_fluid_models.jl.md; echo ---; sed -n 80,92p _docstrings/src/Solve/Solve_1_api.jl.md; echo; grep repo MANIFEST.json; grep -n "Euler" docs/src/release_note
+   6. Bash: cd /work && python3 - <<'EOF' ⏎ import json ⏎ R="mberto79/XCALibre.jl" ⏎ NS="docs/src/user_guide/3_numerical_setup.md" ⏎ G="_docstrings/src/Solvers/Solvers_4_Godunov.jl.md" ⏎ D="_docstrings/src/Discretise/Discretise_0_types.jl.md" ⏎ def ev(f,l,q,fs): return {"file":f,"lines":l,"quote":q,"fields":fs}
+   7. Write: /work/gen.py
+   8. Bash: python3 -I /work/gen.py && rm /work/gen.py
+
+Manifest: <office>/state/clean/w0795/manifest.json
