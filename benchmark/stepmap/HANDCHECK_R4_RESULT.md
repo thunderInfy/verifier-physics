@@ -1,6 +1,6 @@
 # Round 4 hand check result: T1 (trace_list_r4.md) and A1-A5 (HANDCHECK_R4.md)
 
-Status: model-session review, founder-recorded (pending founder record).
+Status: model-session review, founder-recorded (founder-recorded 2026-12-06 (ARTIFACT_PREREG s14 RECORD round-4 hand check)).
 
 A reviewing model session did these checks on 2026-12-06. A founder session reviews the result and records it.
 Nothing was rerun: no map, probe, layer-2 run or report. No code, pinned file or generated file was changed. This
