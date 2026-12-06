@@ -7,15 +7,471 @@
  ],
  "dropped_for_cap": [
   {
-   "bytes": 23724,
-   "path": "_docstrings/pygimli/frameworks/modelling.py.md",
-   "source": "pygimli/frameworks/modelling.py",
+   "bytes": 22059,
+   "path": "_docstrings/versioneer.py.md",
+   "source": "versioneer.py",
+   "tier": 4
+  },
+  {
+   "bytes": 1136,
+   "path": "doc/_templates/module.rst",
+   "source": "doc/_templates/module.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 5759,
+   "path": "doc/community/contribute.md",
+   "source": "doc/community/contribute.md",
+   "tier": 5
+  },
+  {
+   "bytes": 1939,
+   "path": "doc/community/development/cheatsheet.md",
+   "source": "doc/community/development/cheatsheet.md",
+   "tier": 5
+  },
+  {
+   "bytes": 1485,
+   "path": "doc/community/development/dependencies.md",
+   "source": "doc/community/development/dependencies.md",
+   "tier": 5
+  },
+  {
+   "bytes": 11716,
+   "path": "doc/community/development/guidelines.md",
+   "source": "doc/community/development/guidelines.md",
+   "tier": 5
+  },
+  {
+   "bytes": 7284,
+   "path": "doc/community/other-software.md",
+   "source": "doc/community/other-software.md",
+   "tier": 5
+  },
+  {
+   "bytes": 700,
+   "path": "doc/compilation.md",
+   "source": "doc/compilation.md",
+   "tier": 5
+  },
+  {
+   "bytes": 2746,
+   "path": "doc/design.rst",
+   "source": "doc/design.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 2895,
+   "path": "doc/glossary.md",
+   "source": "doc/glossary.md",
+   "tier": 5
+  },
+  {
+   "bytes": 147,
+   "path": "doc/references.md",
+   "source": "doc/references.md",
+   "tier": 5
+  },
+  {
+   "bytes": 146,
+   "path": "doc/tutorials/0_basics/README.txt",
+   "source": "doc/tutorials/0_basics/README.txt",
+   "tier": 5
+  },
+  {
+   "bytes": 154,
+   "path": "doc/tutorials/1_mesh/README.txt",
+   "source": "doc/tutorials/1_mesh/README.txt",
+   "tier": 5
+  },
+  {
+   "bytes": 130,
+   "path": "doc/tutorials/2_modelling/README.txt",
+   "source": "doc/tutorials/2_modelling/README.txt",
+   "tier": 5
+  },
+  {
+   "bytes": 87,
+   "path": "doc/tutorials/3_inversion/README.txt",
+   "source": "doc/tutorials/3_inversion/README.txt",
+   "tier": 5
+  },
+  {
+   "bytes": 1186,
+   "path": "doc/tutorials/README.txt",
+   "source": "doc/tutorials/README.txt",
+   "tier": 5
+  },
+  {
+   "bytes": 61,
+   "path": "doc/user-guide/advanced/custom-fop.md",
+   "source": "doc/user-guide/advanced/custom-fop.md",
+   "tier": 5
+  },
+  {
+   "bytes": 5502,
+   "path": "doc/user-guide/advanced/matrices.md",
+   "source": "doc/user-guide/advanced/matrices.md",
+   "tier": 5
+  },
+  {
+   "bytes": 10487,
+   "path": "doc/user-guide/data.md",
+   "source": "doc/user-guide/data.md",
+   "tier": 5
+  },
+  {
+   "bytes": 9252,
+   "path": "doc/user-guide/fundamentals.md",
+   "source": "doc/user-guide/fundamentals.md",
+   "tier": 5
+  },
+  {
+   "bytes": 4375,
+   "path": "doc/user-guide/getting-started/basics.md",
+   "source": "doc/user-guide/getting-started/basics.md",
+   "tier": 5
+  },
+  {
+   "bytes": 4551,
+   "path": "doc/user-guide/getting-started/first-inversion.md",
+   "source": "doc/user-guide/getting-started/first-inversion.md",
+   "tier": 5
+  },
+  {
+   "bytes": 2018,
+   "path": "doc/user-guide/getting-started/first-modelling.md",
+   "source": "doc/user-guide/getting-started/first-modelling.md",
+   "tier": 5
+  },
+  {
+   "bytes": 2681,
+   "path": "doc/user-guide/getting-started/how-to-continue.md",
+   "source": "doc/user-guide/getting-started/how-to-continue.md",
+   "tier": 5
+  },
+  {
+   "bytes": 42,
+   "path": "doc/user-guide/getting-started/installation.md",
+   "source": "doc/user-guide/getting-started/installation.md",
+   "tier": 5
+  },
+  {
+   "bytes": 20576,
+   "path": "doc/user-guide/inversion.md",
+   "source": "doc/user-guide/inversion.md",
+   "tier": 5
+  },
+  {
+   "bytes": 21908,
+   "path": "doc/user-guide/meshes.md",
+   "source": "doc/user-guide/meshes.md",
+   "tier": 5
+  },
+  {
+   "bytes": 10213,
+   "path": "doc/user-guide/modelling.md",
+   "source": "doc/user-guide/modelling.md",
+   "tier": 5
+  },
+  {
+   "bytes": 11079,
+   "path": "doc/user-guide/visualization.md",
+   "source": "doc/user-guide/visualization.md",
+   "tier": 5
+  },
+  {
+   "bytes": 541,
+   "path": "_docstrings/apps/ipynbToGalleryExample.py.md",
+   "source": "apps/ipynbToGalleryExample.py",
    "tier": 6
   },
   {
-   "bytes": 28746,
-   "path": "_docstrings/pygimli/math/matrix.py.md",
-   "source": "pygimli/math/matrix.py",
+   "bytes": 238,
+   "path": "_docstrings/core/pgcore/__init__.py.md",
+   "source": "core/pgcore/__init__.py",
+   "tier": 6
+  },
+  {
+   "bytes": 519,
+   "path": "_docstrings/core/python/apps/script_template.py.md",
+   "source": "core/python/apps/script_template.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1076,
+   "path": "_docstrings/core/python/doxygen.py.md",
+   "source": "core/python/doxygen.py",
+   "tier": 6
+  },
+  {
+   "bytes": 491,
+   "path": "_docstrings/core/python/generate_pygimli_code.py.md",
+   "source": "core/python/generate_pygimli_code.py",
+   "tier": 6
+  },
+  {
+   "bytes": 786,
+   "path": "_docstrings/doc/_sphinx-ext/pyvista_dirhtml_fix.py.md",
+   "source": "doc/_sphinx-ext/pyvista_dirhtml_fix.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1639,
+   "path": "_docstrings/doc/_sphinx-ext/srclinks.py.md",
+   "source": "doc/_sphinx-ext/srclinks.py",
+   "tier": 6
+  },
+  {
+   "bytes": 942,
+   "path": "_docstrings/doc/bib2html.py.md",
+   "source": "doc/bib2html.py",
+   "tier": 6
+  },
+  {
+   "bytes": 329,
+   "path": "_docstrings/doc/conf.py.md",
+   "source": "doc/conf.py",
+   "tier": 6
+  },
+  {
+   "bytes": 305,
+   "path": "_docstrings/doc/paper/cg17/example-1.py.md",
+   "source": "doc/paper/cg17/example-1.py",
+   "tier": 6
+  },
+  {
+   "bytes": 2496,
+   "path": "_docstrings/doc/paper/cg17/example-2.py.md",
+   "source": "doc/paper/cg17/example-2.py",
+   "tier": 6
+  },
+  {
+   "bytes": 731,
+   "path": "_docstrings/doc/paper/cg17/example-2_visualization.py.md",
+   "source": "doc/paper/cg17/example-2_visualization.py",
+   "tier": 6
+  },
+  {
+   "bytes": 519,
+   "path": "_docstrings/doc/sidebar_gallery.py.md",
+   "source": "doc/sidebar_gallery.py",
+   "tier": 6
+  },
+  {
+   "bytes": 804,
+   "path": "_docstrings/doc/tutorials/0_basics/plot_1-gimli_basics.py.md",
+   "source": "doc/tutorials/0_basics/plot_1-gimli_basics.py",
+   "tier": 6
+  },
+  {
+   "bytes": 745,
+   "path": "_docstrings/doc/tutorials/0_basics/plot_3-data_container.py.md",
+   "source": "doc/tutorials/0_basics/plot_3-data_container.py",
+   "tier": 6
+  },
+  {
+   "bytes": 643,
+   "path": "_docstrings/doc/tutorials/0_basics/plot_6-matrices.py.md",
+   "source": "doc/tutorials/0_basics/plot_6-matrices.py",
+   "tier": 6
+  },
+  {
+   "bytes": 934,
+   "path": "_docstrings/doc/tutorials/1_mesh/plot_2-anatomy_of_a_mesh.py.md",
+   "source": "doc/tutorials/1_mesh/plot_2-anatomy_of_a_mesh.py",
+   "tier": 6
+  },
+  {
+   "bytes": 817,
+   "path": "_docstrings/doc/tutorials/1_mesh/plot_3-mesh.py.md",
+   "source": "doc/tutorials/1_mesh/plot_3-mesh.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1079,
+   "path": "_docstrings/doc/tutorials/1_mesh/plot_5-mesh_interpolation.py.md",
+   "source": "doc/tutorials/1_mesh/plot_5-mesh_interpolation.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1044,
+   "path": "_docstrings/doc/tutorials/1_mesh/tmp_deactivated_plot_7-markers.py.md",
+   "source": "doc/tutorials/1_mesh/tmp_deactivated_plot_7-markers.py",
+   "tier": 6
+  },
+  {
+   "bytes": 500,
+   "path": "_docstrings/doc/tutorials/2_modelling/plot_5-mod-fem-heat-2d.py.md",
+   "source": "doc/tutorials/2_modelling/plot_5-mod-fem-heat-2d.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1674,
+   "path": "_docstrings/doc/tutorials/3_inversion/plot_0-expfit.py.md",
+   "source": "doc/tutorials/3_inversion/plot_0-expfit.py",
+   "tier": 6
+  },
+  {
+   "bytes": 3219,
+   "path": "_docstrings/doc/tutorials/3_inversion/plot_1-polyfit.py.md",
+   "source": "doc/tutorials/3_inversion/plot_1-polyfit.py",
+   "tier": 6
+  },
+  {
+   "bytes": 524,
+   "path": "_docstrings/doc/tutorials/3_inversion/plot_2-dc1dblock.py.md",
+   "source": "doc/tutorials/3_inversion/plot_2-dc1dblock.py",
+   "tier": 6
+  },
+  {
+   "bytes": 679,
+   "path": "_docstrings/doc/tutorials/3_inversion/plot_4-dc1dsmooth.py.md",
+   "source": "doc/tutorials/3_inversion/plot_4-dc1dsmooth.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1666,
+   "path": "_docstrings/doc/tutorials/3_inversion/plot_5_Regularization.py.md",
+   "source": "doc/tutorials/3_inversion/plot_5_Regularization.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1294,
+   "path": "_docstrings/doc/tutorials/3_inversion/plot_6-geostatConstraints.py.md",
+   "source": "doc/tutorials/3_inversion/plot_6-geostatConstraints.py",
+   "tier": 6
+  },
+  {
+   "bytes": 734,
+   "path": "_docstrings/doc/tutorials/3_inversion/plot_8-regionWise.py.md",
+   "source": "doc/tutorials/3_inversion/plot_8-regionWise.py",
+   "tier": 6
+  },
+  {
+   "bytes": 6610,
+   "path": "_docstrings/pygimli/_version.py.md",
+   "source": "pygimli/_version.py",
+   "tier": 6
+  },
+  {
+   "bytes": 6106,
+   "path": "_docstrings/pygimli/core/__init__.py.md",
+   "source": "pygimli/core/__init__.py",
+   "tier": 6
+  },
+  {
+   "bytes": 2918,
+   "path": "_docstrings/pygimli/core/base.py.md",
+   "source": "pygimli/core/base.py",
+   "tier": 6
+  },
+  {
+   "bytes": 804,
+   "path": "_docstrings/pygimli/core/config.py.md",
+   "source": "pygimli/core/config.py",
+   "tier": 6
+  },
+  {
+   "bytes": 5364,
+   "path": "_docstrings/pygimli/core/datacontainer.py.md",
+   "source": "pygimli/core/datacontainer.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1077,
+   "path": "_docstrings/pygimli/core/decorators.py.md",
+   "source": "pygimli/core/decorators.py",
+   "tier": 6
+  },
+  {
+   "bytes": 3768,
+   "path": "_docstrings/pygimli/core/load.py.md",
+   "source": "pygimli/core/load.py",
+   "tier": 6
+  },
+  {
+   "bytes": 5691,
+   "path": "_docstrings/pygimli/core/logger.py.md",
+   "source": "pygimli/core/logger.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1905,
+   "path": "_docstrings/pygimli/core/math.py.md",
+   "source": "pygimli/core/math.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1740,
+   "path": "_docstrings/pygimli/core/matrix.py.md",
+   "source": "pygimli/core/matrix.py",
+   "tier": 6
+  },
+  {
+   "bytes": 8349,
+   "path": "_docstrings/pygimli/core/mesh.py.md",
+   "source": "pygimli/core/mesh.py",
+   "tier": 6
+  },
+  {
+   "bytes": 3316,
+   "path": "_docstrings/pygimli/core/trans.py.md",
+   "source": "pygimli/core/trans.py",
+   "tier": 6
+  },
+  {
+   "bytes": 281,
+   "path": "_docstrings/pygimli/frameworks/__init__.py.md",
+   "source": "pygimli/frameworks/__init__.py",
+   "tier": 6
+  },
+  {
+   "bytes": 3711,
+   "path": "_docstrings/pygimli/frameworks/harmfit.py.md",
+   "source": "pygimli/frameworks/harmfit.py",
+   "tier": 6
+  },
+  {
+   "bytes": 40579,
+   "path": "_docstrings/pygimli/frameworks/inversion.py.md",
+   "source": "pygimli/frameworks/inversion.py",
+   "tier": 6
+  },
+  {
+   "bytes": 3487,
+   "path": "_docstrings/pygimli/frameworks/linesearch.py.md",
+   "source": "pygimli/frameworks/linesearch.py",
+   "tier": 6
+  },
+  {
+   "bytes": 20846,
+   "path": "_docstrings/pygimli/frameworks/methodManager.py.md",
+   "source": "pygimli/frameworks/methodManager.py",
+   "tier": 6
+  },
+  {
+   "bytes": 4276,
+   "path": "_docstrings/pygimli/frameworks/scci.py.md",
+   "source": "pygimli/frameworks/scci.py",
+   "tier": 6
+  },
+  {
+   "bytes": 233,
+   "path": "_docstrings/pygimli/math/__init__.py.md",
+   "source": "pygimli/math/__init__.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1291,
+   "path": "_docstrings/pygimli/math/bfgsmatrix.py.md",
+   "source": "pygimli/math/bfgsmatrix.py",
+   "tier": 6
+  },
+  {
+   "bytes": 415,
+   "path": "_docstrings/pygimli/meshtools/__init__.py.md",
+   "source": "pygimli/meshtools/__init__.py",
    "tier": 6
   },
   {
@@ -31,27 +487,15 @@
    "tier": 6
   },
   {
-   "bytes": 27724,
-   "path": "_docstrings/pygimli/meshtools/mesh.py.md",
-   "source": "pygimli/meshtools/mesh.py",
+   "bytes": 3419,
+   "path": "_docstrings/pygimli/meshtools/quality.py.md",
+   "source": "pygimli/meshtools/quality.py",
    "tier": 6
   },
   {
-   "bytes": 31069,
-   "path": "_docstrings/pygimli/meshtools/polytools.py.md",
-   "source": "pygimli/meshtools/polytools.py",
-   "tier": 6
-  },
-  {
-   "bytes": 3139,
-   "path": "_docstrings/pygimli/physics/SIP/importData.py.md",
-   "source": "pygimli/physics/SIP/importData.py",
-   "tier": 6
-  },
-  {
-   "bytes": 13794,
-   "path": "_docstrings/pygimli/physics/SIP/models.py.md",
-   "source": "pygimli/physics/SIP/models.py",
+   "bytes": 730,
+   "path": "_docstrings/pygimli/physics/SIP/__init__.py.md",
+   "source": "pygimli/physics/SIP/__init__.py",
    "tier": 6
   },
   {
@@ -61,21 +505,15 @@
    "tier": 6
   },
   {
-   "bytes": 15823,
-   "path": "_docstrings/pygimli/physics/SIP/sipspectrum.py.md",
-   "source": "pygimli/physics/SIP/sipspectrum.py",
-   "tier": 6
-  },
-  {
-   "bytes": 4181,
-   "path": "_docstrings/pygimli/physics/SIP/siptools.py.md",
-   "source": "pygimli/physics/SIP/siptools.py",
-   "tier": 6
-  },
-  {
    "bytes": 2033,
    "path": "_docstrings/pygimli/physics/SIP/tools.py.md",
    "source": "pygimli/physics/SIP/tools.py",
+   "tier": 6
+  },
+  {
+   "bytes": 278,
+   "path": "_docstrings/pygimli/physics/__init__.py.md",
+   "source": "pygimli/physics/__init__.py",
    "tier": 6
   },
   {
@@ -91,12 +529,6 @@
    "tier": 6
   },
   {
-   "bytes": 869,
-   "path": "_docstrings/pygimli/physics/em/__init__.py.md",
-   "source": "pygimli/physics/em/__init__.py",
-   "tier": 6
-  },
-  {
    "bytes": 6396,
    "path": "_docstrings/pygimli/physics/em/fdem.py.md",
    "source": "pygimli/physics/em/fdem.py",
@@ -106,12 +538,6 @@
    "bytes": 2469,
    "path": "_docstrings/pygimli/physics/em/fdemmodelling.py.md",
    "source": "pygimli/physics/em/fdemmodelling.py",
-   "tier": 6
-  },
-  {
-   "bytes": 6748,
-   "path": "_docstrings/pygimli/physics/em/hemmodelling.py.md",
-   "source": "pygimli/physics/em/hemmodelling.py",
    "tier": 6
   },
   {
@@ -127,12 +553,6 @@
    "tier": 6
   },
   {
-   "bytes": 5956,
-   "path": "_docstrings/pygimli/physics/em/tdem.py.md",
-   "source": "pygimli/physics/em/tdem.py",
-   "tier": 6
-  },
-  {
    "bytes": 1635,
    "path": "_docstrings/pygimli/physics/em/tools.py.md",
    "source": "pygimli/physics/em/tools.py",
@@ -145,27 +565,9 @@
    "tier": 6
   },
   {
-   "bytes": 1422,
-   "path": "_docstrings/pygimli/physics/ert/__init__.py.md",
-   "source": "pygimli/physics/ert/__init__.py",
-   "tier": 6
-  },
-  {
-   "bytes": 3458,
-   "path": "_docstrings/pygimli/physics/ert/crosshole.py.md",
-   "source": "pygimli/physics/ert/crosshole.py",
-   "tier": 6
-  },
-  {
-   "bytes": 7342,
+   "bytes": 8002,
    "path": "_docstrings/pygimli/physics/ert/ert.py.md",
    "source": "pygimli/physics/ert/ert.py",
-   "tier": 6
-  },
-  {
-   "bytes": 3987,
-   "path": "_docstrings/pygimli/physics/ert/ertIPManager.py.md",
-   "source": "pygimli/physics/ert/ertIPManager.py",
    "tier": 6
   },
   {
@@ -175,21 +577,9 @@
    "tier": 6
   },
   {
-   "bytes": 12945,
+   "bytes": 13340,
    "path": "_docstrings/pygimli/physics/ert/ertScheme.py.md",
    "source": "pygimli/physics/ert/ertScheme.py",
-   "tier": 6
-  },
-  {
-   "bytes": 3805,
-   "path": "_docstrings/pygimli/physics/ert/importData.py.md",
-   "source": "pygimli/physics/ert/importData.py",
-   "tier": 6
-  },
-  {
-   "bytes": 3196,
-   "path": "_docstrings/pygimli/physics/ert/ipModelling.py.md",
-   "source": "pygimli/physics/ert/ipModelling.py",
    "tier": 6
   },
   {
@@ -226,12 +616,6 @@
    "bytes": 1321,
    "path": "_docstrings/pygimli/physics/gravimetry/blakely.py.md",
    "source": "pygimli/physics/gravimetry/blakely.py",
-   "tier": 6
-  },
-  {
-   "bytes": 11073,
-   "path": "_docstrings/pygimli/physics/gravimetry/gravMagModelling.py.md",
-   "source": "pygimli/physics/gravimetry/gravMagModelling.py",
    "tier": 6
   },
   {
@@ -277,12 +661,6 @@
    "tier": 6
   },
   {
-   "bytes": 2535,
-   "path": "_docstrings/pygimli/physics/petro/velocity.py.md",
-   "source": "pygimli/physics/petro/velocity.py",
-   "tier": 6
-  },
-  {
    "bytes": 292,
    "path": "_docstrings/pygimli/physics/sNMR/__init__.py.md",
    "source": "pygimli/physics/sNMR/__init__.py",
@@ -292,24 +670,6 @@
    "bytes": 1067,
    "path": "_docstrings/pygimli/physics/sNMR/modelling.py.md",
    "source": "pygimli/physics/sNMR/modelling.py",
-   "tier": 6
-  },
-  {
-   "bytes": 9400,
-   "path": "_docstrings/pygimli/physics/sNMR/mrs.py.md",
-   "source": "pygimli/physics/sNMR/mrs.py",
-   "tier": 6
-  },
-  {
-   "bytes": 7959,
-   "path": "_docstrings/pygimli/physics/sNMR/mrsprofile.py.md",
-   "source": "pygimli/physics/sNMR/mrsprofile.py",
-   "tier": 6
-  },
-  {
-   "bytes": 3190,
-   "path": "_docstrings/pygimli/physics/sNMR/mrstools.py.md",
-   "source": "pygimli/physics/sNMR/mrstools.py",
    "tier": 6
   },
   {
@@ -325,45 +685,15 @@
    "tier": 6
   },
   {
-   "bytes": 3598,
-   "path": "_docstrings/pygimli/physics/seismics/seismics.py.md",
-   "source": "pygimli/physics/seismics/seismics.py",
-   "tier": 6
-  },
-  {
-   "bytes": 10859,
-   "path": "_docstrings/pygimli/physics/traveltime/TravelTimeManager.py.md",
-   "source": "pygimli/physics/traveltime/TravelTimeManager.py",
-   "tier": 6
-  },
-  {
    "bytes": 607,
    "path": "_docstrings/pygimli/physics/traveltime/__init__.py.md",
    "source": "pygimli/physics/traveltime/__init__.py",
    "tier": 6
   },
   {
-   "bytes": 3818,
-   "path": "_docstrings/pygimli/physics/traveltime/importData.py.md",
-   "source": "pygimli/physics/traveltime/importData.py",
-   "tier": 6
-  },
-  {
-   "bytes": 6069,
-   "path": "_docstrings/pygimli/physics/traveltime/modelling.py.md",
-   "source": "pygimli/physics/traveltime/modelling.py",
-   "tier": 6
-  },
-  {
    "bytes": 2349,
    "path": "_docstrings/pygimli/physics/traveltime/plotting.py.md",
    "source": "pygimli/physics/traveltime/plotting.py",
-   "tier": 6
-  },
-  {
-   "bytes": 3414,
-   "path": "_docstrings/pygimli/physics/traveltime/refraction1d.py.md",
-   "source": "pygimli/physics/traveltime/refraction1d.py",
    "tier": 6
   },
   {
@@ -439,12 +769,6 @@
    "tier": 6
   },
   {
-   "bytes": 4279,
-   "path": "_docstrings/pygimli/utils/gps.py.md",
-   "source": "pygimli/utils/gps.py",
-   "tier": 6
-  },
-  {
    "bytes": 714,
    "path": "_docstrings/pygimli/utils/hankel.py.md",
    "source": "pygimli/utils/hankel.py",
@@ -487,12 +811,6 @@
    "tier": 6
   },
   {
-   "bytes": 14663,
-   "path": "_docstrings/pygimli/utils/utils.py.md",
-   "source": "pygimli/utils/utils.py",
-   "tier": 6
-  },
-  {
    "bytes": 252,
    "path": "_docstrings/pygimli/viewer/__init__.py.md",
    "source": "pygimli/viewer/__init__.py",
@@ -523,15 +841,9 @@
    "tier": 6
   },
   {
-   "bytes": 1251,
+   "bytes": 2113,
    "path": "_docstrings/pygimli/viewer/mpl/matrixview.py.md",
    "source": "pygimli/viewer/mpl/matrixview.py",
-   "tier": 6
-  },
-  {
-   "bytes": 20989,
-   "path": "_docstrings/pygimli/viewer/mpl/meshview.py.md",
-   "source": "pygimli/viewer/mpl/meshview.py",
    "tier": 6
   },
   {
@@ -599,18 +911,6 @@
    "path": "_docstrings/pygimli/viewer/showmatrix.py.md",
    "source": "pygimli/viewer/showmatrix.py",
    "tier": 6
-  },
-  {
-   "bytes": 7103,
-   "path": "_docstrings/pygimli/viewer/showmesh.py.md",
-   "source": "pygimli/viewer/showmesh.py",
-   "tier": 6
-  },
-  {
-   "bytes": 22059,
-   "path": "_docstrings/versioneer.py.md",
-   "source": "versioneer.py",
-   "tier": 6
   }
  ],
  "excluded_counts": {
@@ -633,162 +933,6 @@
    "tier": 0
   },
   {
-   "bytes": 541,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/apps/ipynbToGalleryExample.py.md",
-   "sha256": "b4211c1be1945d0748c6d5d40b1aec876d30c17f240b96bb8707ad9cb17877e6",
-   "source": "apps/ipynbToGalleryExample.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 238,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/core/pgcore/__init__.py.md",
-   "sha256": "f8d437fc5a55e7c5a292c9c964e372ba8912725863d5ed715c551b6fc202c40b",
-   "source": "core/pgcore/__init__.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 519,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/core/python/apps/script_template.py.md",
-   "sha256": "8294070d841360aca5a9c93247af733cf1a139932666c79f1ff945e7aea6bef5",
-   "source": "core/python/apps/script_template.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 1076,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/core/python/doxygen.py.md",
-   "sha256": "d650a465349dc2f2696352a5d0fdd9e87a93ef54bd566d80dfc3d2f5a80b7ad8",
-   "source": "core/python/doxygen.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 491,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/core/python/generate_pygimli_code.py.md",
-   "sha256": "f4d55c9fa18d9dfc86b1831e4b63f648ada5a507afcfed4a18b45e4b3137f057",
-   "source": "core/python/generate_pygimli_code.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 786,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/doc/_sphinx-ext/pyvista_dirhtml_fix.py.md",
-   "sha256": "852135e721a9e003ed1e1883bc0764508ffe7427a523ac0e7a5d12213bf32ec9",
-   "source": "doc/_sphinx-ext/pyvista_dirhtml_fix.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 1639,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/doc/_sphinx-ext/srclinks.py.md",
-   "sha256": "fe141f773f40385e3761d87748b238caa4f21cd517e9f42060fcb2017d239140",
-   "source": "doc/_sphinx-ext/srclinks.py",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "class (Python)": 1
-   },
-   "tier": 6
-  },
-  {
-   "bytes": 942,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/doc/bib2html.py.md",
-   "sha256": "4131155ae5c115a238465b2e299bb664a95a82356600c05804d03d2144407256",
-   "source": "doc/bib2html.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 329,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/doc/conf.py.md",
-   "sha256": "7c1e240adff76513dff65d6772a8c4d96069d5e95de20ee5af2cc1f2382ab90f",
-   "source": "doc/conf.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 305,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/doc/paper/cg17/example-1.py.md",
-   "sha256": "4423df151fdd124fa487cbbbbb4f14ad26e7da52d4ee7d9bd2aedf62f3ddf1e5",
-   "source": "doc/paper/cg17/example-1.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 2496,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/doc/paper/cg17/example-2.py.md",
-   "sha256": "4ca98e267ea86140128ec4cda62bba977836342e222ec6e78991aedca1852e05",
-   "source": "doc/paper/cg17/example-2.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
    "bytes": 382,
    "directives_marked": 0,
    "directives_replaced": 0,
@@ -800,119 +944,7 @@
    "source": "doc/paper/cg17/example-2_modelling.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 731,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/doc/paper/cg17/example-2_visualization.py.md",
-   "sha256": "f75bd8795b2e8fb226d290850b2f3b1ff6bd34a1c37d72c374f36b74dcb19c55",
-   "source": "doc/paper/cg17/example-2_visualization.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 519,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/doc/sidebar_gallery.py.md",
-   "sha256": "10fc21d14c766b247fbe77712c45e924515ee9f759bb5650fac2ac55925eed8f",
-   "source": "doc/sidebar_gallery.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 804,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/doc/tutorials/0_basics/plot_1-gimli_basics.py.md",
-   "sha256": "ba9940d3addbb65c75663ed64739439c064b5cf43726b33f5ec8729a1e30cd3d",
-   "source": "doc/tutorials/0_basics/plot_1-gimli_basics.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 745,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/doc/tutorials/0_basics/plot_3-data_container.py.md",
-   "sha256": "e910872e8e563f029e0c5f694a92727c18b75bfd62d537c2a41d819bd08fc950",
-   "source": "doc/tutorials/0_basics/plot_3-data_container.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 643,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/doc/tutorials/0_basics/plot_6-matrices.py.md",
-   "sha256": "fed2a86b35691736f40f2af8d46bfb5589d13e9fbeab7ecace8eb6a95b73896d",
-   "source": "doc/tutorials/0_basics/plot_6-matrices.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 934,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/doc/tutorials/1_mesh/plot_2-anatomy_of_a_mesh.py.md",
-   "sha256": "3bffc58f206fcab0194e68d2ca41329d5c822bda28364d481c945920f06587ff",
-   "source": "doc/tutorials/1_mesh/plot_2-anatomy_of_a_mesh.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 817,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/doc/tutorials/1_mesh/plot_3-mesh.py.md",
-   "sha256": "97c9cc3bfdf00905acba100841bdee01e731c366b797c59634b9269887cda776",
-   "source": "doc/tutorials/1_mesh/plot_3-mesh.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 1079,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/doc/tutorials/1_mesh/plot_5-mesh_interpolation.py.md",
-   "sha256": "06110cae4cce1271d8bdff6d365ee8fa018fa8ceed4853a30d73c99a84a39783",
-   "source": "doc/tutorials/1_mesh/plot_5-mesh_interpolation.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 1416,
@@ -926,21 +958,7 @@
    "source": "doc/tutorials/1_mesh/plot_6-mesh-quality-inspection.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 1044,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/doc/tutorials/1_mesh/tmp_deactivated_plot_7-markers.py.md",
-   "sha256": "5f91333c2b3687730a51cafbca2a09a0b9c8338c827ec8c09e50e704e2bcf5d1",
-   "source": "doc/tutorials/1_mesh/tmp_deactivated_plot_7-markers.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 6679,
@@ -954,7 +972,7 @@
    "source": "doc/tutorials/2_modelling/plot_2-mod-fem.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 896,
@@ -968,119 +986,7 @@
    "source": "doc/tutorials/2_modelling/plot_3-mod-fem-BC.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 500,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/doc/tutorials/2_modelling/plot_5-mod-fem-heat-2d.py.md",
-   "sha256": "8c1050965472fd3855d84939c2c2aeea3366723dcc7f4db66bcd288ce867d2dc",
-   "source": "doc/tutorials/2_modelling/plot_5-mod-fem-heat-2d.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 1674,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/doc/tutorials/3_inversion/plot_0-expfit.py.md",
-   "sha256": "89c1712b027b84a2d5308d60505a723de64f3135c05f50ec0973a9c9f52fe532",
-   "source": "doc/tutorials/3_inversion/plot_0-expfit.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 3219,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/doc/tutorials/3_inversion/plot_1-polyfit.py.md",
-   "sha256": "9018b9bc3cc96bf7f7878c3eaad76ef4cb01ca0fccb2d5bb9a4231a9cbbd6a84",
-   "source": "doc/tutorials/3_inversion/plot_1-polyfit.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 524,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/doc/tutorials/3_inversion/plot_2-dc1dblock.py.md",
-   "sha256": "9234be5b9026bdf0e067bb587e1597450d5586d1abbf67c543c9a245cc7aad06",
-   "source": "doc/tutorials/3_inversion/plot_2-dc1dblock.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 679,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/doc/tutorials/3_inversion/plot_4-dc1dsmooth.py.md",
-   "sha256": "e1b3862da4d4a0cdf57514b6a258ba8421eb38298daa9367c896bf8710ab7f04",
-   "source": "doc/tutorials/3_inversion/plot_4-dc1dsmooth.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 1666,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/doc/tutorials/3_inversion/plot_5_Regularization.py.md",
-   "sha256": "524d56c6bfac807429ac0a08be366d6147a20d371407f727e8056cb837506f56",
-   "source": "doc/tutorials/3_inversion/plot_5_Regularization.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 1294,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/doc/tutorials/3_inversion/plot_6-geostatConstraints.py.md",
-   "sha256": "27b54a0d718456d721534f408f82664908aeda9c459c13c26ddfc44841fdf88f",
-   "source": "doc/tutorials/3_inversion/plot_6-geostatConstraints.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 734,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/doc/tutorials/3_inversion/plot_8-regionWise.py.md",
-   "sha256": "99dc68bb58e3ae1a8f3a4f1b60ab19c617ae9c5684a625592ba12b0f7a223e8e",
-   "source": "doc/tutorials/3_inversion/plot_8-regionWise.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 2018,
@@ -1094,237 +1000,7 @@
    "source": "pygimli/__init__.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 6610,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/pygimli/_version.py.md",
-   "sha256": "485ec9479cc9ce877b4782c7e7f6ef5ca5c8ed49bfc6be8d0d5cd6b28c3b9873",
-   "source": "pygimli/_version.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 6106,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 2,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/pygimli/core/__init__.py.md",
-   "sha256": "f4b708a34d4ace84778b5a82cd7f18413e32f15fd30df2b268f79957f0cdb8f6",
-   "source": "pygimli/core/__init__.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 2918,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 6,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/pygimli/core/base.py.md",
-   "sha256": "fc2b82b08b82bede86b2822743c9ae4af6d20a3f732a64dad52d21d7f5144714",
-   "source": "pygimli/core/base.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 804,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/pygimli/core/config.py.md",
-   "sha256": "d3abc6d75002de3600c20641544beb43a371e22f8ae036c464d9defb28e4ac72",
-   "source": "pygimli/core/config.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 5364,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 2,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/pygimli/core/datacontainer.py.md",
-   "sha256": "ca910b360a3b7403ce84de2e1d8beb2d7b2417be3b957a334c25ec5e8328600f",
-   "source": "pygimli/core/datacontainer.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 1077,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/pygimli/core/decorators.py.md",
-   "sha256": "3d1e4aeadd36e82dceafbe9a87224b75ed44a89a80c1add7f9b09096c82e8b53",
-   "source": "pygimli/core/decorators.py",
-   "stripped_blocks": 2,
-   "stripped_by_rule": {
-    "python def": 2
-   },
-   "tier": 6
-  },
-  {
-   "bytes": 3768,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 2,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/pygimli/core/load.py.md",
-   "sha256": "ef9c8b267bf4743a7b9e4a2a00f67e11496a96941e8529d3618dcc16dc4e051e",
-   "source": "pygimli/core/load.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 5691,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/pygimli/core/logger.py.md",
-   "sha256": "86d773902fa9fe807a457cd0024dfd10b9ed81c2e2214f3e31bd5f4e622763b8",
-   "source": "pygimli/core/logger.py",
-   "stripped_blocks": 2,
-   "stripped_by_rule": {
-    "python def": 2
-   },
-   "tier": 6
-  },
-  {
-   "bytes": 1905,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/pygimli/core/math.py.md",
-   "sha256": "1157df4a87392ceb6907c60bb09e1dda4ef172db4ef37c317a21c84deee5e754",
-   "source": "pygimli/core/math.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 1740,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/pygimli/core/matrix.py.md",
-   "sha256": "fb0b77bf38d3c75e7455397a841a9ca807974fc45cb34e4272bec3160d5e9953",
-   "source": "pygimli/core/matrix.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 7175,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 1,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/pygimli/core/mesh.py.md",
-   "sha256": "ad05fa8d6c09ea491102c291891216edccc9a00627814908e79e5ba727050b8c",
-   "source": "pygimli/core/mesh.py",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "for loop (Python)": 1
-   },
-   "tier": 6
-  },
-  {
-   "bytes": 3316,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/pygimli/core/trans.py.md",
-   "sha256": "511efd52bebfdcbaa2b76803563c260ea03bce1e3867da52299febac23f02396",
-   "source": "pygimli/core/trans.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 281,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/pygimli/frameworks/__init__.py.md",
-   "sha256": "4ed9b943a969ed60a673cbd4403c777e419c8e586daf707153b74530295c5a90",
-   "source": "pygimli/frameworks/__init__.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 3711,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/pygimli/frameworks/harmfit.py.md",
-   "sha256": "16f157fc667e016b06b4316f3aedefd94b7df0c02d682f29368f10a24fa63826",
-   "source": "pygimli/frameworks/harmfit.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 40579,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/pygimli/frameworks/inversion.py.md",
-   "sha256": "95784783369c9e092aff4ae83c3aa25a5fa59669fde339ef73e6ac33587a14ba",
-   "source": "pygimli/frameworks/inversion.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 3487,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/pygimli/frameworks/linesearch.py.md",
-   "sha256": "890ae906676c0a0ba457f4e8f3fc64f1392182b3e26b57f3c40dc9cd9b75f9ad",
-   "source": "pygimli/frameworks/linesearch.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 866,
@@ -1338,23 +1014,21 @@
    "source": "pygimli/frameworks/lsqrinversion.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
-   "bytes": 20846,
+   "bytes": 23724,
    "directives_marked": 0,
    "directives_replaced": 0,
    "kept_code_blocks": 0,
    "kind": "docstrings-python",
    "names_redacted": 0,
-   "path": "_docstrings/pygimli/frameworks/methodManager.py.md",
-   "sha256": "59c2365be458bf452abd7cb1c671a8d73d4b99871f89fe66bd68537c274ea9c1",
-   "source": "pygimli/frameworks/methodManager.py",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "lambda bound to a name": 1
-   },
-   "tier": 6
+   "path": "_docstrings/pygimli/frameworks/modelling.py.md",
+   "sha256": "ab49438669880c3bc27530a36a05ae222cba12e6d90aac5cca9f7be77331cd57",
+   "source": "pygimli/frameworks/modelling.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
   },
   {
    "bytes": 4474,
@@ -1368,21 +1042,7 @@
    "source": "pygimli/frameworks/resolution.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 4276,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/pygimli/frameworks/scci.py.md",
-   "sha256": "7d03340df1c1454006ecb973bec0ba42ede37e614c757f1213049e8e4d97ad53",
-   "source": "pygimli/frameworks/scci.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 2607,
@@ -1396,93 +1056,189 @@
    "source": "pygimli/frameworks/timelapse.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
-   "bytes": 233,
+   "bytes": 28746,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 3,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/pygimli/math/matrix.py.md",
+   "sha256": "eca2bd52b0645d92fc6777a8ab60f6a84116346b8844b053e0e12a0575e803d3",
+   "source": "pygimli/math/matrix.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 27724,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 8,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/pygimli/meshtools/mesh.py.md",
+   "sha256": "a23dfd49120ee307c4654d63c5625e83618c2123ac22154c77f37319a30fd6c5",
+   "source": "pygimli/meshtools/mesh.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 31416,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 11,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/pygimli/meshtools/polytools.py.md",
+   "sha256": "72a93c28c13c2f1623313fad1ad09e5442d6cca47bfbabd1b50d853e26114c1f",
+   "source": "pygimli/meshtools/polytools.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3139,
    "directives_marked": 0,
    "directives_replaced": 0,
    "kept_code_blocks": 0,
    "kind": "docstrings-python",
    "names_redacted": 0,
-   "path": "_docstrings/pygimli/math/__init__.py.md",
-   "sha256": "b0aa27700cf947f839cb8d9da40cf274b5383439fbcb1a476232f1530b38c2b7",
-   "source": "pygimli/math/__init__.py",
+   "path": "_docstrings/pygimli/physics/SIP/importData.py.md",
+   "sha256": "1b64ded6a4fe74539ed2dcb263720d44efe9e739e1bb1e862b9bd750b26f7d7f",
+   "source": "pygimli/physics/SIP/importData.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
-   "bytes": 1291,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/pygimli/math/bfgsmatrix.py.md",
-   "sha256": "f3ad9a1500f068b11a5ce3f89291d673c1130a4aee250d66b9186c5d5425a5a7",
-   "source": "pygimli/math/bfgsmatrix.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 415,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/pygimli/meshtools/__init__.py.md",
-   "sha256": "9769d9d171edb3595f457bf9cf4eb7e6aae65d7531654c9319db5fe0e34356aa",
-   "source": "pygimli/meshtools/__init__.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 3228,
+   "bytes": 15061,
    "directives_marked": 0,
    "directives_replaced": 0,
    "kept_code_blocks": 2,
    "kind": "docstrings-python",
    "names_redacted": 0,
-   "path": "_docstrings/pygimli/meshtools/quality.py.md",
-   "sha256": "7ee81ebcd6646b39bbb4cdb98a783c84a39d88cfd4633391443d9c2a0604e812",
-   "source": "pygimli/meshtools/quality.py",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "for loop (Python)": 1
-   },
-   "tier": 6
+   "path": "_docstrings/pygimli/physics/SIP/models.py.md",
+   "sha256": "f6fe47c8245a384988189cb243a21d629f1db58e381ebae01a8291a088a36b3c",
+   "source": "pygimli/physics/SIP/models.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
   },
   {
-   "bytes": 730,
+   "bytes": 15823,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/pygimli/physics/SIP/sipspectrum.py.md",
+   "sha256": "1b07d6e644c6947c95d9329bcecb5ceb5338636d10f1200c5dbf05974583aa55",
+   "source": "pygimli/physics/SIP/sipspectrum.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 4181,
    "directives_marked": 0,
    "directives_replaced": 0,
    "kept_code_blocks": 0,
    "kind": "docstrings-python",
    "names_redacted": 0,
-   "path": "_docstrings/pygimli/physics/SIP/__init__.py.md",
-   "sha256": "6c390b8a2c6ab664d65d541d8294c291b1f5256f08c07dd66c4c1a029b55a13f",
-   "source": "pygimli/physics/SIP/__init__.py",
+   "path": "_docstrings/pygimli/physics/SIP/siptools.py.md",
+   "sha256": "113a68c5999b6fb63fa2cc28a854ba42ccb4cadc164e05eb7b40b8cb4f3255ca",
+   "source": "pygimli/physics/SIP/siptools.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
-   "bytes": 278,
+   "bytes": 869,
    "directives_marked": 0,
    "directives_replaced": 0,
    "kept_code_blocks": 0,
    "kind": "docstrings-python",
    "names_redacted": 0,
-   "path": "_docstrings/pygimli/physics/__init__.py.md",
-   "sha256": "e20f5a231dd3d078e5259e31aded6a321d941fe3432d169758d0903f33810a90",
-   "source": "pygimli/physics/__init__.py",
+   "path": "_docstrings/pygimli/physics/em/__init__.py.md",
+   "sha256": "8d4e1ce0a0eb793e6520fd4fb641df8642b4f61ec3800a1ca47f77f777569fc7",
+   "source": "pygimli/physics/em/__init__.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
+  },
+  {
+   "bytes": 6748,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/pygimli/physics/em/hemmodelling.py.md",
+   "sha256": "9a0aabb64943094a89f47785640bd43ec21eaeca51b05f43c33b3e691e009b16",
+   "source": "pygimli/physics/em/hemmodelling.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 5956,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/pygimli/physics/em/tdem.py.md",
+   "sha256": "a113d062a0d1a94bbcc88d0c035471e8b7d534d7cd3385fe7242b8167ed78464",
+   "source": "pygimli/physics/em/tdem.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 1422,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/pygimli/physics/ert/__init__.py.md",
+   "sha256": "766b02e253b12194445f9c4aa914765d61724dff48c2d8938cd0aca3f20a7ed8",
+   "source": "pygimli/physics/ert/__init__.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3458,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/pygimli/physics/ert/crosshole.py.md",
+   "sha256": "7830d9cfc79672edfa82e3bf37659f8df6cbb8ddbacc711ae35cbe094f8ec7c6",
+   "source": "pygimli/physics/ert/crosshole.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3987,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/pygimli/physics/ert/ertIPManager.py.md",
+   "sha256": "18b4771c359d297e81ab0717165fe181f231c22366db381a05d6b52997aad90b",
+   "source": "pygimli/physics/ert/ertIPManager.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
   },
   {
    "bytes": 7157,
@@ -1496,7 +1252,35 @@
    "source": "pygimli/physics/ert/ertModelling.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
+  },
+  {
+   "bytes": 3805,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/pygimli/physics/ert/importData.py.md",
+   "sha256": "3d1cbadc43504ea830450c9fbef28e239ec51cebf42887056820ba18fdda18a6",
+   "source": "pygimli/physics/ert/importData.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3196,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/pygimli/physics/ert/ipModelling.py.md",
+   "sha256": "5d0ef96c6317771eecd28d1c1e62a9e621f010723d592d3599f3d87a61df7c83",
+   "source": "pygimli/physics/ert/ipModelling.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
   },
   {
    "bytes": 9902,
@@ -1510,7 +1294,147 @@
    "source": "pygimli/physics/ert/timelapse.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
+  },
+  {
+   "bytes": 11073,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/pygimli/physics/gravimetry/gravMagModelling.py.md",
+   "sha256": "fc533a4219b06e6f39704ba12bc481561aa48f65756cd4fbfad35d0d50d4a880",
+   "source": "pygimli/physics/gravimetry/gravMagModelling.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 2535,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/pygimli/physics/petro/velocity.py.md",
+   "sha256": "2b0b82995409c4cb3c54ddf84d05e951539a364a7be77a60290661a5bc57e797",
+   "source": "pygimli/physics/petro/velocity.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 9400,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/pygimli/physics/sNMR/mrs.py.md",
+   "sha256": "78d09a5d1ee3bff57e67e0c968ba4d3938d5678608c7c963c4f7275c705e1f58",
+   "source": "pygimli/physics/sNMR/mrs.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 7959,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/pygimli/physics/sNMR/mrsprofile.py.md",
+   "sha256": "b6958699fd2e928e41aa0ce13639854f90ee9bdf3dc34fcdd79d024d575556e4",
+   "source": "pygimli/physics/sNMR/mrsprofile.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3190,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/pygimli/physics/sNMR/mrstools.py.md",
+   "sha256": "ef8b531274a00397fd510562aff6654f949f075fb87ef2f6dde6ab451a58eecb",
+   "source": "pygimli/physics/sNMR/mrstools.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3598,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 2,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/pygimli/physics/seismics/seismics.py.md",
+   "sha256": "872835f022439dc3d64da43be03000c14e6afd843d2f503c99cb40cc0f4d4c37",
+   "source": "pygimli/physics/seismics/seismics.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 10859,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/pygimli/physics/traveltime/TravelTimeManager.py.md",
+   "sha256": "472893b29777057677f2ac49010d7b769a470998386f9f6a12b129024e05bc58",
+   "source": "pygimli/physics/traveltime/TravelTimeManager.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3818,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/pygimli/physics/traveltime/importData.py.md",
+   "sha256": "d92010b9a84dbf01bc55e8df01d472f8fc557f78ecc419a59f4ac8ebc15da89b",
+   "source": "pygimli/physics/traveltime/importData.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 6069,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/pygimli/physics/traveltime/modelling.py.md",
+   "sha256": "ee4a34e1a7840fc775487d3d41ae41109ff0340921e443656d5596c8b17efd02",
+   "source": "pygimli/physics/traveltime/modelling.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3414,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/pygimli/physics/traveltime/refraction1d.py.md",
+   "sha256": "04bf54a7ca2ecf82bb82b5b6c9d3e79619014699d93b2dcb86abb86acce479d7",
+   "source": "pygimli/physics/traveltime/refraction1d.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
   },
   {
    "bytes": 258,
@@ -1524,7 +1448,7 @@
    "source": "pygimli/solver/__init__.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 1500,
@@ -1538,7 +1462,7 @@
    "source": "pygimli/solver/green.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 3578,
@@ -1552,7 +1476,7 @@
    "source": "pygimli/solver/leastsquares.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 33481,
@@ -1569,7 +1493,7 @@
     "lambda bound to a name": 2,
     "python def": 2
    },
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 9564,
@@ -1583,7 +1507,7 @@
    "source": "pygimli/solver/solverFiniteVolume.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 1542,
@@ -1597,7 +1521,63 @@
    "source": "pygimli/solver/utils.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
+  },
+  {
+   "bytes": 4279,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/pygimli/utils/gps.py.md",
+   "sha256": "3c4a0af8a12c6a042517fde124b72a078e1d98db7d334a957a47c07dfdb7429d",
+   "source": "pygimli/utils/gps.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 14663,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 15,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/pygimli/utils/utils.py.md",
+   "sha256": "1bf284592711fa3170b87ec8c9f4024867baeb7946d5b69d01363d7ba4e432f2",
+   "source": "pygimli/utils/utils.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 21462,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 9,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/pygimli/viewer/mpl/meshview.py.md",
+   "sha256": "375509e4c10a60a490ce018fed09e8e72c6be97faab6e0ab738705903513bd7b",
+   "source": "pygimli/viewer/mpl/meshview.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 7103,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/pygimli/viewer/showmesh.py.md",
+   "sha256": "c8f6cf3802296af9e484ce39aa70e7a41802acc128608ebd6bcc81d8d93fe170",
+   "source": "pygimli/viewer/showmesh.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
   },
   {
    "bytes": 3673,
@@ -1611,7 +1591,7 @@
    "source": "doc/BUILD_LINUX.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 1831,
@@ -1625,7 +1605,7 @@
    "source": "doc/BUILD_MAC.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 4783,
@@ -1639,21 +1619,7 @@
    "source": "doc/BUILD_WIN.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 1136,
-   "directives_marked": 6,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/_templates/module.rst",
-   "sha256": "64205c9d358045c2a1040aac2a5f467415b2cfb069a33c7bf35823897b442efd",
-   "source": "doc/_templates/module.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 635,
@@ -1667,7 +1633,7 @@
    "source": "doc/about/authors.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 217,
@@ -1681,7 +1647,7 @@
    "source": "doc/about/citation.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 3106,
@@ -1723,67 +1689,7 @@
    "source": "doc/about/license.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 5759,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 7,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/community/contribute.md",
-   "sha256": "2bc9ccf9e6e547b6999c7e19707fabcd1c19252b1ecff10326378ca047f7b6c2",
-   "source": "doc/community/contribute.md",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "python def": 1
-   },
-   "tier": 4
-  },
-  {
-   "bytes": 1939,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 2,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/community/development/cheatsheet.md",
-   "sha256": "10f2a733bc8a286bc8f62b871bf87a2360418e312502533f973034717c52f8df",
-   "source": "doc/community/development/cheatsheet.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 1485,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/community/development/dependencies.md",
-   "sha256": "2304d66551824f5c7bf46969a8832cb971ca1374f2e1f4a8e37410fc6832ae34",
-   "source": "doc/community/development/dependencies.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 11716,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 19,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/community/development/guidelines.md",
-   "sha256": "5d94abbcb74569a9fb3495ffe9e914f5308e8398c2be86e97bfa79869e4e0740",
-   "source": "doc/community/development/guidelines.md",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "python def": 1
-   },
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 571,
@@ -1814,20 +1720,6 @@
    "tier": 1
   },
   {
-   "bytes": 7284,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 1,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/community/other-software.md",
-   "sha256": "8cc4d6a3eb9a18ddb71b76fa2f475930c5a1013becd7307dfa517705c929fc55",
-   "source": "doc/community/other-software.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
    "bytes": 65,
    "directives_marked": 0,
    "directives_replaced": 0,
@@ -1839,49 +1731,7 @@
    "source": "doc/community/publications.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 700,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/compilation.md",
-   "sha256": "0564998965746480852f3e95da8903e4c4ca901c27b13a5ea282ffa1165ad3ba",
-   "source": "doc/compilation.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 2746,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/design.rst",
-   "sha256": "3fa74f928b4d72bcdc0ff82c479d22006242dbd83778d7fb06c4acda0ba5f8d7",
-   "source": "doc/design.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 2895,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/glossary.md",
-   "sha256": "7eca46df7887be1503e9f4db7b4a0613c393bc181e4c185fc2c38063f80db79b",
-   "source": "doc/glossary.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 220,
@@ -1926,90 +1776,6 @@
    "tier": 1
   },
   {
-   "bytes": 147,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 1,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/references.md",
-   "sha256": "729f5c0f1493280aa26b35e2157d18d20ff8cedb8a01e2af9397a63682a4feb3",
-   "source": "doc/references.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 146,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/tutorials/0_basics/README.txt",
-   "sha256": "060c0f4196595e4020d5998e7f278ff49f6bb49a14ab47d4c9d7d8ae25df1cae",
-   "source": "doc/tutorials/0_basics/README.txt",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 154,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/tutorials/1_mesh/README.txt",
-   "sha256": "7528f8f4b0082045a7fd2ae923a4f11a384c04d6db08c18a60c4e046a3e6c869",
-   "source": "doc/tutorials/1_mesh/README.txt",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 130,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/tutorials/2_modelling/README.txt",
-   "sha256": "8e8dadeb2ede455f77ec4466072772c0f85df059cd5b42f59d02de34cf939d8e",
-   "source": "doc/tutorials/2_modelling/README.txt",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 87,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/tutorials/3_inversion/README.txt",
-   "sha256": "1f8fd4c87b309b12131d8426e384e39b34f56bdcb12d718c32b14e601ee59875",
-   "source": "doc/tutorials/3_inversion/README.txt",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 1186,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/tutorials/README.txt",
-   "sha256": "4f0638fbc080645cb5140c8491a6af87435dfa7a2fcb0387947998705229747b",
-   "source": "doc/tutorials/README.txt",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
    "bytes": 10,
    "directives_marked": 0,
    "directives_replaced": 0,
@@ -2021,21 +1787,7 @@
    "source": "doc/user-guide/advanced/caching.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 61,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/user-guide/advanced/custom-fop.md",
-   "sha256": "5365849d730aba8e79300ed5addc4e0f26913e879cc6dd0b515232cebeea4d87",
-   "source": "doc/user-guide/advanced/custom-fop.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 27,
@@ -2049,7 +1801,7 @@
    "source": "doc/user-guide/advanced/hpc-parallel.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 79,
@@ -2066,111 +1818,6 @@
    "tier": 1
   },
   {
-   "bytes": 5502,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 9,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/user-guide/advanced/matrices.md",
-   "sha256": "b68e0d6b16489f033ca697dbd243c707680e18b9c253591c265967b24f5f6020",
-   "source": "doc/user-guide/advanced/matrices.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 10167,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 15,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/user-guide/data.md",
-   "sha256": "3c5419f51ea8c4c65baa94d873b6d603408a666b05114c2b0957403493045ddf",
-   "source": "doc/user-guide/data.md",
-   "stripped_blocks": 2,
-   "stripped_by_rule": {
-    "for loop (Python)": 2
-   },
-   "tier": 4
-  },
-  {
-   "bytes": 9252,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 7,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/user-guide/fundamentals.md",
-   "sha256": "10c52a826838565ecbc0285964bbce006a8a9a9ef5e642b3dc806b941f39317c",
-   "source": "doc/user-guide/fundamentals.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 3898,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 10,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/user-guide/getting-started/basics.md",
-   "sha256": "34b257af88b0e41fdd7fe07116a7cc08c7874e60338637d54b61833aef1e9dad",
-   "source": "doc/user-guide/getting-started/basics.md",
-   "stripped_blocks": 3,
-   "stripped_by_rule": {
-    "for loop (Python)": 3
-   },
-   "tier": 4
-  },
-  {
-   "bytes": 4463,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 7,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/user-guide/getting-started/first-inversion.md",
-   "sha256": "fad1a4ea14ac56c49c465c9e68a64950219744415673f218629d825c35fa57fe",
-   "source": "doc/user-guide/getting-started/first-inversion.md",
-   "stripped_blocks": 2,
-   "stripped_by_rule": {
-    "class (Python)": 1,
-    "for loop (Python)": 1
-   },
-   "tier": 4
-  },
-  {
-   "bytes": 2018,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 4,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/user-guide/getting-started/first-modelling.md",
-   "sha256": "43fc176c98b9021414f353920412bf95ae3a73ff8d2dc68b5f70f8371c01fff7",
-   "source": "doc/user-guide/getting-started/first-modelling.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 2681,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 1,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/user-guide/getting-started/how-to-continue.md",
-   "sha256": "7f023ef05ecf8e3319f5a0503f86b9215f1a49b42e010635913c911b35cd265c",
-   "source": "doc/user-guide/getting-started/how-to-continue.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
    "bytes": 780,
    "directives_marked": 0,
    "directives_replaced": 0,
@@ -2185,20 +1832,6 @@
    "tier": 1
   },
   {
-   "bytes": 42,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 1,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/user-guide/getting-started/installation.md",
-   "sha256": "219540ed55cc5bad729f27c4459b4e9cc52f47fd973184234ee0d8612810bbc0",
-   "source": "doc/user-guide/getting-started/installation.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
    "bytes": 395,
    "directives_marked": 0,
    "directives_replaced": 0,
@@ -2211,76 +1844,13 @@
    "stripped_blocks": 0,
    "stripped_by_rule": {},
    "tier": 1
-  },
-  {
-   "bytes": 20576,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 11,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/user-guide/inversion.md",
-   "sha256": "4837b1bdac9ad959da11dd2d4f5a7670f6279aa268c2815d81b9ef8065dae070",
-   "source": "doc/user-guide/inversion.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 20099,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 11,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/user-guide/meshes.md",
-   "sha256": "224a6603f74541aa751ff8520780ee6ef63067cabb33d2f39167ab272f33e511",
-   "source": "doc/user-guide/meshes.md",
-   "stripped_blocks": 5,
-   "stripped_by_rule": {
-    "for loop (Python)": 4,
-    "python def": 1
-   },
-   "tier": 4
-  },
-  {
-   "bytes": 10213,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 7,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/user-guide/modelling.md",
-   "sha256": "3dd245154076e8bf009b96b6aab4edf9909297e103ae3a0c83a5a739b86862dc",
-   "source": "doc/user-guide/modelling.md",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "python def": 1
-   },
-   "tier": 4
-  },
-  {
-   "bytes": 9410,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 13,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/user-guide/visualization.md",
-   "sha256": "d41c3e2662af6805a0c09fd50bce7714e940a101fa59b60c9325f12be91e9e10",
-   "source": "doc/user-guide/visualization.md",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "for loop (Python)": 1
-   },
-   "tier": 4
   }
  ],
  "made_by": "benchmark/claims_r5/make_docs.py",
- "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 other pages, 5 docstring files matching them, 6 other docstring files; then path; greedy fit",
+ "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 docstring files whose source path, a qualified name or a docstring matches them, 5 other pages, 6 other docstring files; then path; greedy fit",
  "python_unparsed": [],
  "repo": "gimli-org/pyGIMLi",
  "rules": "Documentation only: README at the root, files under docs/ or doc/ (.md .rst .txt .tex; notebook markdown cells), and docstrings of Python and Julia sources (signature line and docstring, no bodies). Other languages: no docstrings extracted. Code blocks that define code are replaced by '[code block removed]'. Test, example and benchmark paths are excluded. A few names the repository may not contain are replaced by '[name removed]'.",
- "total_bytes": 399990,
+ "total_bytes": 399978,
  "tree_sha256": "66caaf8a1b409a4d21fdd2cce07e178cc4a79ad1cdbe5c7d6c95dd3d75d88fa2"
 }

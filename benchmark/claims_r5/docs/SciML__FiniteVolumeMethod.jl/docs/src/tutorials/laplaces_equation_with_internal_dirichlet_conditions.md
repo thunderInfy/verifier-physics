@@ -42,7 +42,15 @@ conditions are enforced only at points.
 [^1]: Of course, by defining the grid spacing appropriately we could have such points, but we just want to show here how we can add these points in if needed.
 Let us now add in the points.
 
-[code block removed]
+````@example laplaces_equation_with_internal_dirichlet_conditions
+using CairoMakie
+new_points = LinRange(0, 2 / 5, 250)
+for y in new_points
+    add_point!(tri, 1 / 2, y)
+end
+fig, ax, sc = triplot(tri)
+fig
+````
 
 It may also help to refine the mesh slightly.
 
@@ -91,7 +99,13 @@ one suitable guess is $u(x, y) = 100y$ with $u(1/2, y) = 0$ for $0 \leq y \leq 2
 in fact, $u(x, y) = 100y$ is the solution of the problem without the internal condition.
 Let us now use this to define our initial condition.
 
-[code block removed]
+````@example laplaces_equation_with_internal_dirichlet_conditions
+initial_condition = zeros(DelaunayTriangulation.num_points(tri))
+for i in each_solid_vertex(tri)
+    x, y = get_point(tri, i)
+    initial_condition[i] = ifelse(x == 1 / 2 && 0 ≤ y ≤ 2 / 5, 0, 100y)
+end
+````
 
 Now let's define the problem. The internal conditions are
 provided as the third argument of `FVMProblem`.

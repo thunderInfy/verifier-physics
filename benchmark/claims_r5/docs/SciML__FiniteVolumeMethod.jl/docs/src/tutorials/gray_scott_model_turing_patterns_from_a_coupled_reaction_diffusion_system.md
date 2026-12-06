@@ -59,7 +59,22 @@ sol |> tc #hide
 
 Here is an animation of the solution, looking only at the $v$ variable.
 
-[code block removed]
+````@example gray_scott_model_turing_patterns_from_a_coupled_reaction_diffusion_system
+using CairoMakie
+fig = Figure(fontsize = 33)
+ax = Axis(fig[1, 1], xlabel = L"x", ylabel = L"y")
+tightlimits!(ax)
+i = Observable(1)
+u = map(i -> reshape(sol.u[i][2, :], 200, 200), i)
+x = LinRange(-1, 1, 200)
+y = LinRange(-1, 1, 200)
+heatmap!(ax, x, y, u, colorrange = (0.0, 0.4))
+hidedecorations!(ax)
+record(fig, joinpath(@__DIR__, "../figures", "gray_scott_patterns.mp4"), eachindex(sol.u);
+    framerate = 60) do _i
+    i[] = _i
+end
+````
 
 ![Animation of the Gray-Scott model](../figures/gray_scott_patterns.mp4)
 

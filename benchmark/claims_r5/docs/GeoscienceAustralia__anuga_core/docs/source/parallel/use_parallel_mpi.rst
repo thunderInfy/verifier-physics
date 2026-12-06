@@ -140,7 +140,31 @@ quantities), then ``distribute`` partitions it and sends each rank its
 submesh.  All ranks can set boundary conditions and operators after the
 call.
 
-[code block removed]
+.. code-block:: python
+
+   import anuga
+
+   if anuga.myid == 0:
+       domain = anuga.rectangular_cross_domain(1000, 1000, len1=10.0, len2=10.0)
+       domain.set_quantity('elevation', lambda x, y: x / 10.0)
+       domain.set_quantity('stage', expression='elevation + 0.2')
+   else:
+       domain = None
+
+   # Rank 0 partitions; all ranks receive their submesh
+   domain = anuga.distribute(domain)
+
+   Br = anuga.Reflective_boundary(domain)
+   domain.set_boundary({'left': Br, 'right': Br, 'top': Br, 'bottom': Br})
+
+   rain = anuga.Rate_operator(domain, rate=lambda t: 0.001, factor=1.0)
+
+   for t in domain.evolve(yieldstep=1.0, finaltime=10.0):
+       if anuga.myid == 0:
+           domain.print_timestepping_statistics()
+
+   domain.sww_merge()
+   anuga.finalize()
 
 The main limitation is that rank 0 must hold the complete mesh **and**
 all quantity arrays before any MPI communication starts.  For very large
@@ -168,7 +192,30 @@ differently:
 The result is that topology is stored only once per node (not once per
 rank), and quantity communication scales as O(N/P) rather than O(N).
 
-[code block removed]
+.. code-block:: python
+
+   import anuga
+   from anuga.parallel.parallel_api import distribute_collaborative
+
+   if anuga.myid == 0:
+       domain = anuga.rectangular_cross_domain(1000, 1000, len1=10.0, len2=10.0)
+       domain.set_quantity('elevation', lambda x, y: x / 10.0)
+       domain.set_quantity('stage', expression='elevation + 0.2')
+   else:
+       domain = None
+
+   # Shared-memory broadcast + per-rank BFS ghost layer
+   domain = distribute_collaborative(domain)
+
+   Br = anuga.Reflective_boundary(domain)
+   domain.set_boundary({'left': Br, 'right': Br, 'top': Br, 'bottom': Br})
+
+   for t in domain.evolve(yieldstep=1.0, finaltime=10.0):
+       if anuga.myid == 0:
+           domain.print_timestepping_statistics()
+
+   domain.sww_merge()
+   anuga.finalize()
 
 Use ``distribute_collaborative`` when you have many MPI ranks sharing the
 same node (e.g. 32–64 ranks on a large-memory node) or when the mesh is
@@ -202,7 +249,32 @@ rank 0 is impractical, two *mesh-first* strategies are available:
 
 The online approach via :func:`distribute_basic_mesh` is described below.
 
-[code block removed]
+.. code-block:: python
+
+   import anuga
+   from anuga.abstract_2d_finite_volumes.basic_mesh import rectangular_cross_basic_mesh
+   from anuga.parallel.parallel_api import distribute_basic_mesh
+
+   if anuga.myid == 0:
+       bm = rectangular_cross_basic_mesh(1000, 1000, len1=10.0, len2=10.0)
+   else:
+       bm = None
+
+   # Only mesh topology is distributed; quantities are never on rank 0
+   domain = distribute_basic_mesh(bm)
+
+   domain.set_quantity('elevation', lambda x, y: x / 10.0)
+   domain.set_quantity('stage', expression='elevation + 0.2')
+
+   Br = anuga.Reflective_boundary(domain)
+   domain.set_boundary({'left': Br, 'right': Br, 'top': Br, 'bottom': Br})
+
+   for t in domain.evolve(yieldstep=1.0, finaltime=10.0):
+       if anuga.myid == 0:
+           domain.print_timestepping_statistics()
+
+   domain.sww_merge()
+   anuga.finalize()
 
 See :ref:`use_distribute_basic_mesh` for full details, including the
 shared-memory variant ``distribute_basic_mesh_collaborative``.
@@ -328,7 +400,12 @@ is a direct measure of load imbalance caused by the wet/dry distribution.
 ``load_balance_statistics`` and ``print_load_balance_statistics`` gather
 these per-rank numbers via ``MPI_Allgather`` and report them on rank 0.
 
-[code block removed]
+.. code-block:: python
+
+   for t in domain.evolve(yieldstep=60.0, finaltime=3600.0):
+       if anuga.myid == 0:
+           domain.print_timestepping_statistics()
+       domain.print_load_balance_statistics()   # all ranks participate
 
 Example output for a 2-rank inundation run where rank 0 owns the wet
 half and rank 1 owns the dry coastal floodplain::

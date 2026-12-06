@@ -52,4 +52,16 @@ named function needs no `@inline`.
 Returns the number of cells where `condition` returned `true`.
 
 # Example — Rayleigh-Taylor interface
-[code block removed]
+```julia
+interface = let Ly = 4.0, A = 0.05, λ = 1.0
+    (x, y, z) -> y > Ly/2 + A * cos(2π * x / λ)
+end
+setField_Expression!(
+    mesh      = mesh,
+    field     = model.fluid.alpha,
+    condition = interface,
+    value_true  = 1.0,
+    value_false = 0.0,
+    config      = config,
+)
+```

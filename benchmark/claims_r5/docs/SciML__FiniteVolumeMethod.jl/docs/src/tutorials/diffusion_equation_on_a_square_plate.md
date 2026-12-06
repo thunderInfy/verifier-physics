@@ -85,7 +85,20 @@ sol |> tc #hide
 
 To visualise the solution, we can use `tricontourf!` from Makie.jl.
 
-[code block removed]
+````@example diffusion_equation_on_a_square_plate
+fig = Figure(fontsize = 38)
+for (i, j) in zip(1:3, (1, 6, 11))
+    local ax
+    ax = Axis(fig[1, i], width = 600, height = 600,
+        xlabel = "x", ylabel = "y",
+        title = "t = $(sol.t[j])",
+        titlealign = :left)
+    tricontourf!(ax, tri, sol.u[j], levels = 0:5:50, colormap = :matter)
+    tightlimits!(ax)
+end
+resize_to_layout!(fig)
+fig
+````
 
 ## Just the code
 

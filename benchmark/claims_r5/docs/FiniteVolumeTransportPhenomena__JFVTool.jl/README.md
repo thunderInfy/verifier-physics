@@ -71,7 +71,19 @@ types in new code.
 `solveLinearPDE` and `solveLinearPDE!` accept a pluggable `solver` strategy
 (default behavior is unchanged):
 
-[code block removed]
+```julia
+solveLinearPDE(m, M, RHS)                              # DirectSolver() — sparse LU via `\`
+solveLinearPDE(m, M, RHS; solver = DirectSolver())    # explicit default
+
+# Reuse one factorization across a fixed-matrix transient loop (only RHS changes):
+fs = FactorizedSolver(M)
+for step in 1:nsteps
+    phi = solveLinearPDE(m, M, RHS; solver = fs)      # M is factored once
+    # ... update RHS ...
+end
+
+solveLinearPDE(m, M, RHS; solver = MUMPSSolver())     # optional MUMPS backend (import MUMPS first)
+```
 
 ## Installation
 
@@ -87,7 +99,34 @@ or, for the development version:
 
 ## In action
 Copy and paste the following to solve a transient diffusion equation:
-[code block removed]
+```julia
+using JFVTool
+Nx = 10
+Lx = 1.0
+m = createMesh1D(Nx, Lx)
+BC = createBC(m)                  # all-Neumann by default
+BC.left.a  .= 0.0                 # left boundary: Dirichlet c = 1
+BC.left.b  .= 1.0
+BC.left.c  .= 1.0
+BC.right.a .= 0.0                 # right boundary: Dirichlet c = 0
+BC.right.b .= 1.0
+BC.right.c .= 0.0
+c_old  = createCellVariable(m, 0.0, BC)      # initial condition
+D_val  = 1.0                                 # diffusion coefficient
+D_cell = createCellVariable(m, D_val)        # assigned to the cells
+D_face = harmonicMean(D_cell)                # averaged onto the faces
+N_steps = 20
+dt = sqrt(Lx^2 / D_val) / N_steps            # time step
+M_diff = diffusionTerm(D_face)               # matrix for the diffusion term
+M_bc, RHS_bc = boundaryConditionTerm(BC)     # matrix and RHS for the BCs
+for i = 1:5
+    M_t, RHS_t = transientTerm(c_old, dt, 1.0)
+    M   = M_t - M_diff + M_bc                # add up the sparse matrices ...
+    RHS = RHS_bc + RHS_t                     # ... and the right-hand sides
+    global c_old = solveLinearPDE(m, M, RHS)
+end
+internalCells(c_old)      # the solution on the physical cells
+```
 Change the mesh line to `m = createMesh2D(Nx, Nx, Lx, Lx)` and the same code
 solves the 2D problem:
 

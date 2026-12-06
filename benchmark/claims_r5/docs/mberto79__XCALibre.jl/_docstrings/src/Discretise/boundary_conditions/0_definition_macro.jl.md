@@ -30,6 +30,12 @@ Macro to reduce boilerplate code when defining boundary conditions (implemented 
 
 Below the use of this macro is illustrated for the implementation of a  `Dirichlet` boundary condition acting on the `Laplacian` using the `Linear` scheme:
 
-    [code block removed]
+    @define_boundary Dirichlet Laplacian{Linear} begin
+        J = term.flux[fID]      # extract operator flux
+        area, delta = faces.area[fID], faces.delta[fID] # boundary face information
+        flux = J*area/delta     # calculate the face flux
+        ap = term.sign*(-flux)  # diagonal (cell) matrix coefficient
+        ap, ap*bc.value         # return `ap` and `an`
+    end
 
 When called, this functor will return two values `ap` and `an`, where `ap` is the cell contribution for approximating the boundary face value, and `an` is the explicit part of the face value approximation i.e. `ap` contributes to the diagonal of the sparse matrix (left-hand side) and `an` is the explicit contribution assigned to the solution vector `b` on the right-hand of the linear system of equations ``Ax = b``

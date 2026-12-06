@@ -84,7 +84,20 @@ sol = solve(prob, TRBDF2(linsolve = KLUFactorization()), saveat = 0.2)
 sol |> tc #hide
 ````
 
-[code block removed]
+````@example diffusion_equation_on_an_annulus
+fig = Figure(fontsize = 38)
+for (i, j) in zip(1:3, (1, 6, 11))
+    local ax
+    ax = Axis(fig[1, i], width = 600, height = 600,
+        xlabel = "x", ylabel = "y",
+        title = "t = $(sol.t[j])",
+        titlealign = :left)
+    tricontourf!(ax, tri, sol.u[j], levels = -10:2:40, colormap = :matter)
+    tightlimits!(ax)
+end
+resize_to_layout!(fig)
+fig
+````
 
 To finish this example, let us consider how
 natural neighbour interpolation can be applied here. The
@@ -106,7 +119,26 @@ but we are just showing how you would add them back in if needed.)
 
 Now let's interpolate.
 
-[code block removed]
+````@example diffusion_equation_on_an_annulus
+x = LinRange(-R₂, R₂, 400)
+y = LinRange(-R₂, R₂, 400)
+interp_vals = zeros(length(x), length(y))
+u = sol.u[6]
+last_triangle = Ref((1, 1, 1))
+for (j, _y) in enumerate(y)
+    for (i, _x) in enumerate(x)
+        T = jump_and_march(tri, (_x, _y), try_points = last_triangle[])
+        last_triangle[] = triangle_vertices(T) # used to accelerate jump_and_march, since the points we're looking for are close to each other
+        if DelaunayTriangulation.is_ghost_triangle(T) # don't extrapolate
+            interp_vals[i, j] = NaN
+        else
+            interp_vals[i, j] = pl_interpolate(prob, T, sol.u[6], _x, _y)
+        end
+    end
+end
+fig, ax, sc = contourf(x, y, interp_vals, levels = -10:2:40, colormap = :matter)
+fig
+````
 
 Let's now consider applying NaturalNeighbours.jl. We apply it naively first to
 highlight some complications.

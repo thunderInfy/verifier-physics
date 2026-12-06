@@ -63,12 +63,32 @@ rk = RungeKuttaMethod(A, b)
 To verify that this method is at least fourth-order accurate, we can
 check the [`residual_order_condition`](@ref)s up to this order.
 
-[code block removed]
+```@example RK4
+using Test
+
+@testset "RK4, order 4" begin
+  for o in 1:4
+    for t in RootedTreeIterator(o)
+      @test iszero(residual_order_condition(t, rk))
+    end
+  end
+end
+nothing # hide
+```
 
 To verify that this method does not satisfy any of the order conditions
 for an order of accuracy of five, we can use the following code.
 
-[code block removed]
+```@example RK4
+using Test
+
+@testset "RK4, not order 5" begin
+  for t in RootedTreeIterator(5)
+    @test !iszero(residual_order_condition(t, rk))
+  end
+end
+nothing # hide
+```
 
 
 ## Symbolic computation and automatic differentiation
@@ -82,7 +102,25 @@ For example, you can determine the order conditions symbolically as follows.
 ```@setup rk_order_conditions
 using SymPy # download required python stuff silently
 ```
-[code block removed]
+```@example rk_order_conditions
+using RootedTrees, SymPy
+
+s = 3 # number of stages
+A = [symbols("a_$(i)$(j)", real=true) for i in 1:s, j in 1:s]
+b = [symbols("b_$(i)", real=true) for i in 1:s]
+rk = RungeKuttaMethod(A, b)
+
+for o in 1:3
+  println("Order ", o)
+  for t in RootedTreeIterator(o)
+    println("t = ", t)
+    println(residual_order_condition(t, rk))
+  end
+  println()
+end
+
+nothing # hide
+```
 
 ### Automatic differentiation
 

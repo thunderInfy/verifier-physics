@@ -64,9 +64,29 @@ ark = AdditiveRungeKuttaMethod(As, bs)
 To verify that this method is at least second-order accurate, we can
 check the [`residual_order_condition`](@ref)s up to this order.
 
-[code block removed]
+```@example Störmer-Verlet
+using Test
+
+@testset "Störmer-Verlet, order 2" begin
+  for o in 1:2
+    for t in BicoloredRootedTreeIterator(o)
+      @test iszero(residual_order_condition(t, ark))
+    end
+  end
+end
+nothing # hide
+```
 
 To verify that this method does not satisfy any of the order conditions
 for an order of accuracy of three, we can use the following code.
 
-[code block removed]
+```@example Störmer-Verlet
+using Test
+
+@testset "Störmer-Verlet, not order 3" begin
+  for t in BicoloredRootedTreeIterator(3)
+    @test !iszero(residual_order_condition(t, ark))
+  end
+end
+nothing # hide
+```

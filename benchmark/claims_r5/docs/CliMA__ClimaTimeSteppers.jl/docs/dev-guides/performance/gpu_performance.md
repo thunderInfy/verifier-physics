@@ -27,7 +27,23 @@ Three consequences follow:
 - **No `begin...end` blocks in arguments.** Statements inside `begin...end` run unconditionally.
 - **No recursion through `ifelse`.** Use a plain `if` for recursion; see [Branchless Code Guide §6](branchless_code.md).
 
-[code block removed]
+```julia
+# ❌ Bad: log(x) executes even when x ≤ 0; the begin-block runs unconditionally
+result = ifelse(x > 0,
+    begin
+        y = log(x)  # NaN when x ≤ 0
+        y + 1
+    end,
+    zero(x)
+)
+
+# ✅ Preferred: pre-compute safely, then select. The wrong log_term for x ≤ 0
+# is discarded by the ifelse, so max(x, eps) is acceptable here even though
+# it would not be a safe NaN-guard on its own (see Numerical Robustness §1).
+safe_x = max(x, eps(eltype(x)))
+log_term = log(safe_x) + one(x)
+result = ifelse(x > zero(x), log_term, zero(x))
+```
 
 ## 2. Functors over closures
 

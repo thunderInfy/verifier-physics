@@ -36,7 +36,9 @@ Read and distribute a mesh from a call every rank makes identically. Rank 0 runs
 build the global mesh and the other ranks skip it, so no `rank == 0` guard appears in the script
 and no value can differ in type between ranks:
 
-    [code block removed]
+    mesh = distribute() do
+        UNV3D_mesh(path, scale=0.001)
+    end
 
 With `dir`, the decomposition is written there once and every rank then loads only its own part,
 which removes rank 0's global-mesh memory ceiling from later runs. A decomposition already in
@@ -44,7 +46,9 @@ which removes rank 0's global-mesh memory ceiling from later runs. A decompositi
 otherwise it is replaced. Without a `key` only the rank count is compared, so pass one that names
 the mesh (any hashable value, e.g. the reader's arguments) whenever `dir` may hold another mesh's parts:
 
-    [code block removed]
+    mesh = distribute(dir="parts", key=(path, 0.001)) do
+        UNV3D_mesh(path, scale=0.001)
+    end
 
 MPI is initialised if it is not already.
 

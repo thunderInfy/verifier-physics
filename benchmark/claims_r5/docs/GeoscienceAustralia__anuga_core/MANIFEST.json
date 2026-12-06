@@ -7,201 +7,783 @@
  ],
  "dropped_for_cap": [
   {
-   "bytes": 6836,
-   "path": "docs/source/parallel/use_distribute_basic_mesh.rst",
-   "source": "docs/source/parallel/use_distribute_basic_mesh.rst",
+   "bytes": 14251,
+   "path": "_docstrings/anuga/file/sww.py.md",
+   "source": "anuga/file/sww.py",
    "tier": 4
   },
   {
-   "bytes": 16238,
-   "path": "docs/source/parallel/use_gpu_offloading.rst",
-   "source": "docs/source/parallel/use_gpu_offloading.rst",
+   "bytes": 2130,
+   "path": "_docstrings/anuga/file_conversion/csv2sts.py.md",
+   "source": "anuga/file_conversion/csv2sts.py",
    "tier": 4
   },
   {
-   "bytes": 11635,
-   "path": "docs/source/parallel/use_mesh_refinement.rst",
-   "source": "docs/source/parallel/use_mesh_refinement.rst",
+   "bytes": 1393,
+   "path": "_docstrings/anuga/file_conversion/esri2sww.py.md",
+   "source": "anuga/file_conversion/esri2sww.py",
    "tier": 4
   },
   {
-   "bytes": 4745,
-   "path": "docs/source/parallel/use_parallel_openmp.rst",
-   "source": "docs/source/parallel/use_parallel_openmp.rst",
+   "bytes": 2247,
+   "path": "_docstrings/anuga/file_conversion/ferret2sww.py.md",
+   "source": "anuga/file_conversion/ferret2sww.py",
    "tier": 4
-  },
-  {
-   "bytes": 12160,
-   "path": "docs/source/parallel/use_sequential_domain_io.rst",
-   "source": "docs/source/parallel/use_sequential_domain_io.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 11592,
-   "path": "docs/source/parallel/use_sequential_mesh_io.rst",
-   "source": "docs/source/parallel/use_sequential_mesh_io.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 1717,
-   "path": "docs/source/reference/anuga.Domain.rst",
-   "source": "docs/source/reference/anuga.Domain.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 3558,
-   "path": "docs/source/reference/anuga.Quantity.rst",
-   "source": "docs/source/reference/anuga.Quantity.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 24125,
-   "path": "docs/source/reference/validation.rst",
-   "source": "docs/source/reference/validation.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 6033,
-   "path": "docs/source/setup_anuga_script/boundaries.rst",
-   "source": "docs/source/setup_anuga_script/boundaries.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 5497,
-   "path": "docs/source/setup_anuga_script/coordinate_reference.rst",
-   "source": "docs/source/setup_anuga_script/coordinate_reference.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 12179,
-   "path": "docs/source/setup_anuga_script/domain.rst",
-   "source": "docs/source/setup_anuga_script/domain.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 1954,
-   "path": "docs/source/setup_anuga_script/initial_conditions.rst",
-   "source": "docs/source/setup_anuga_script/initial_conditions.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 3552,
-   "path": "docs/source/setup_anuga_script/logging.rst",
-   "source": "docs/source/setup_anuga_script/logging.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 17233,
-   "path": "docs/source/setup_anuga_script/operators.rst",
-   "source": "docs/source/setup_anuga_script/operators.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 6806,
-   "path": "docs/source/setup_anuga_script/riverwalls.rst",
-   "source": "docs/source/setup_anuga_script/riverwalls.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 50431,
-   "path": "docs/source/setup_anuga_script/sediment.rst",
-   "source": "docs/source/setup_anuga_script/sediment.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 3894,
-   "path": "docs/source/setup_anuga_script/vegetation.rst",
-   "source": "docs/source/setup_anuga_script/vegetation.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 10247,
-   "path": "docs/source/troubleshooting.rst",
-   "source": "docs/source/troubleshooting.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 1183,
-   "path": "docs/source/visualisation/anuga.SWW_plotter.rst",
-   "source": "docs/source/visualisation/anuga.SWW_plotter.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 600,
-   "path": "docs/source/visualisation/use_anuga_viewer.rst",
-   "source": "docs/source/visualisation/use_anuga_viewer.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 8940,
-   "path": "docs/source/visualisation/use_domain_plotter.rst",
-   "source": "docs/source/visualisation/use_domain_plotter.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 3527,
-   "path": "docs/source/visualisation/use_paraview.rst",
-   "source": "docs/source/visualisation/use_paraview.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 2698,
-   "path": "docs/source/visualisation/use_qgis.rst",
-   "source": "docs/source/visualisation/use_qgis.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 3848,
-   "path": "docs/source/visualisation/use_sww_plotter.rst",
-   "source": "docs/source/visualisation/use_sww_plotter.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 8154,
-   "path": "_docstrings/anuga/abstract_2d_finite_volumes/generic_boundary_conditions.py.md",
-   "source": "anuga/abstract_2d_finite_volumes/generic_boundary_conditions.py",
-   "tier": 5
-  },
-  {
-   "bytes": 39553,
-   "path": "_docstrings/anuga/abstract_2d_finite_volumes/generic_domain.py.md",
-   "source": "anuga/abstract_2d_finite_volumes/generic_domain.py",
-   "tier": 5
   },
   {
    "bytes": 3038,
    "path": "_docstrings/anuga/file_conversion/file_conversion.py.md",
    "source": "anuga/file_conversion/file_conversion.py",
-   "tier": 5
+   "tier": 4
+  },
+  {
+   "bytes": 1340,
+   "path": "_docstrings/anuga/file_conversion/sww2array.py.md",
+   "source": "anuga/file_conversion/sww2array.py",
+   "tier": 4
+  },
+  {
+   "bytes": 3070,
+   "path": "_docstrings/anuga/file_conversion/sww2dem.py.md",
+   "source": "anuga/file_conversion/sww2dem.py",
+   "tier": 4
+  },
+  {
+   "bytes": 3827,
+   "path": "_docstrings/anuga/file_conversion/sww2vtu.py.md",
+   "source": "anuga/file_conversion/sww2vtu.py",
+   "tier": 4
+  },
+  {
+   "bytes": 902,
+   "path": "_docstrings/anuga/file_conversion/tif2point_values.py.md",
+   "source": "anuga/file_conversion/tif2point_values.py",
+   "tier": 4
+  },
+  {
+   "bytes": 3765,
+   "path": "_docstrings/anuga/file_conversion/urs2sww.py.md",
+   "source": "anuga/file_conversion/urs2sww.py",
+   "tier": 4
+  },
+  {
+   "bytes": 1834,
+   "path": "_docstrings/anuga/fit_interpolate/benchmark_least_squares.py.md",
+   "source": "anuga/fit_interpolate/benchmark_least_squares.py",
+   "tier": 4
+  },
+  {
+   "bytes": 7897,
+   "path": "_docstrings/anuga/fit_interpolate/fit.py.md",
+   "source": "anuga/fit_interpolate/fit.py",
+   "tier": 4
+  },
+  {
+   "bytes": 1668,
+   "path": "_docstrings/anuga/fit_interpolate/general_fit_interpolate.py.md",
+   "source": "anuga/fit_interpolate/general_fit_interpolate.py",
+   "tier": 4
+  },
+  {
+   "bytes": 13225,
+   "path": "_docstrings/anuga/fit_interpolate/interpolate.py.md",
+   "source": "anuga/fit_interpolate/interpolate.py",
+   "tier": 4
+  },
+  {
+   "bytes": 3239,
+   "path": "_docstrings/anuga/geometry/quad.py.md",
+   "source": "anuga/geometry/quad.py",
+   "tier": 4
+  },
+  {
+   "bytes": 2189,
+   "path": "_docstrings/anuga/operators/barometric_pressure.py.md",
+   "source": "anuga/operators/barometric_pressure.py",
+   "tier": 4
+  },
+  {
+   "bytes": 1241,
+   "path": "_docstrings/anuga/operators/boundary_flux_integral_operator.py.md",
+   "source": "anuga/operators/boundary_flux_integral_operator.py",
+   "tier": 4
+  },
+  {
+   "bytes": 5034,
+   "path": "_docstrings/anuga/operators/collect_max_quantities_operator.py.md",
+   "source": "anuga/operators/collect_max_quantities_operator.py",
+   "tier": 4
+  },
+  {
+   "bytes": 1069,
+   "path": "_docstrings/anuga/operators/collect_max_stage_operator.py.md",
+   "source": "anuga/operators/collect_max_stage_operator.py",
+   "tier": 4
+  },
+  {
+   "bytes": 6111,
+   "path": "_docstrings/anuga/operators/erosion_operators.py.md",
+   "source": "anuga/operators/erosion_operators.py",
+   "tier": 4
+  },
+  {
+   "bytes": 12423,
+   "path": "_docstrings/anuga/operators/kinematic_viscosity_operator.py.md",
+   "source": "anuga/operators/kinematic_viscosity_operator.py",
+   "tier": 4
+  },
+  {
+   "bytes": 8121,
+   "path": "_docstrings/anuga/operators/rate_operators.py.md",
+   "source": "anuga/operators/rate_operators.py",
+   "tier": 4
+  },
+  {
+   "bytes": 5412,
+   "path": "_docstrings/anuga/operators/sanddune_erosion_operator.py.md",
+   "source": "anuga/operators/sanddune_erosion_operator.py",
+   "tier": 4
+  },
+  {
+   "bytes": 4389,
+   "path": "_docstrings/anuga/operators/sediment_operator.py.md",
+   "source": "anuga/operators/sediment_operator.py",
+   "tier": 4
+  },
+  {
+   "bytes": 1475,
+   "path": "_docstrings/anuga/operators/set_elevation.py.md",
+   "source": "anuga/operators/set_elevation.py",
+   "tier": 4
+  },
+  {
+   "bytes": 1646,
+   "path": "_docstrings/anuga/operators/set_elevation_operator.py.md",
+   "source": "anuga/operators/set_elevation_operator.py",
+   "tier": 4
+  },
+  {
+   "bytes": 1080,
+   "path": "_docstrings/anuga/operators/set_quantity.py.md",
+   "source": "anuga/operators/set_quantity.py",
+   "tier": 4
+  },
+  {
+   "bytes": 1488,
+   "path": "_docstrings/anuga/operators/set_quantity_operator.py.md",
+   "source": "anuga/operators/set_quantity_operator.py",
+   "tier": 4
+  },
+  {
+   "bytes": 1556,
+   "path": "_docstrings/anuga/operators/set_w_uh_vh_operator.py.md",
+   "source": "anuga/operators/set_w_uh_vh_operator.py",
+   "tier": 4
+  },
+  {
+   "bytes": 1788,
+   "path": "_docstrings/anuga/operators/tracer_flux_integral_operator.py.md",
+   "source": "anuga/operators/tracer_flux_integral_operator.py",
+   "tier": 4
+  },
+  {
+   "bytes": 2471,
+   "path": "_docstrings/anuga/operators/wind_stress_operator.py.md",
+   "source": "anuga/operators/wind_stress_operator.py",
+   "tier": 4
+  },
+  {
+   "bytes": 10210,
+   "path": "_docstrings/anuga/parallel/parallel_api.py.md",
+   "source": "anuga/parallel/parallel_api.py",
+   "tier": 4
+  },
+  {
+   "bytes": 3104,
+   "path": "_docstrings/anuga/parallel/parallel_generic_communications.py.md",
+   "source": "anuga/parallel/parallel_generic_communications.py",
+   "tier": 4
+  },
+  {
+   "bytes": 1922,
+   "path": "_docstrings/anuga/parallel/parallel_internal_boundary_operator.py.md",
+   "source": "anuga/parallel/parallel_internal_boundary_operator.py",
+   "tier": 4
+  },
+  {
+   "bytes": 10093,
+   "path": "_docstrings/anuga/parallel/parallel_meshes.py.md",
+   "source": "anuga/parallel/parallel_meshes.py",
+   "tier": 4
+  },
+  {
+   "bytes": 2276,
+   "path": "_docstrings/anuga/parallel/parallel_operator_factory.py.md",
+   "source": "anuga/parallel/parallel_operator_factory.py",
+   "tier": 4
+  },
+  {
+   "bytes": 5848,
+   "path": "_docstrings/anuga/parallel/parallel_shallow_water.py.md",
+   "source": "anuga/parallel/parallel_shallow_water.py",
+   "tier": 4
+  },
+  {
+   "bytes": 17075,
+   "path": "_docstrings/anuga/parallel/sequential_distribute.py.md",
+   "source": "anuga/parallel/sequential_distribute.py",
+   "tier": 4
+  },
+  {
+   "bytes": 37647,
+   "path": "_docstrings/anuga/pmesh/mesh.py.md",
+   "source": "anuga/pmesh/mesh.py",
+   "tier": 4
+  },
+  {
+   "bytes": 6260,
+   "path": "_docstrings/anuga/pmesh/mesh_interface.py.md",
+   "source": "anuga/pmesh/mesh_interface.py",
+   "tier": 4
+  },
+  {
+   "bytes": 2088,
+   "path": "_docstrings/anuga/pmesh/mesh_quadtree.py.md",
+   "source": "anuga/pmesh/mesh_quadtree.py",
+   "tier": 4
+  },
+  {
+   "bytes": 3699,
+   "path": "_docstrings/anuga/pmesh/mesh_relax.py.md",
+   "source": "anuga/pmesh/mesh_relax.py",
+   "tier": 4
+  },
+  {
+   "bytes": 7092,
+   "path": "_docstrings/anuga/pmesh/size_field.py.md",
+   "source": "anuga/pmesh/size_field.py",
+   "tier": 4
+  },
+  {
+   "bytes": 4216,
+   "path": "_docstrings/anuga/rain/arr_ifd_rain.py.md",
+   "source": "anuga/rain/arr_ifd_rain.py",
+   "tier": 4
+  },
+  {
+   "bytes": 5420,
+   "path": "_docstrings/anuga/rain/raster_rate_operator.py.md",
+   "source": "anuga/rain/raster_rate_operator.py",
+   "tier": 4
+  },
+  {
+   "bytes": 2450,
+   "path": "_docstrings/anuga/rain/raster_time_slice_data.py.md",
+   "source": "anuga/rain/raster_time_slice_data.py",
+   "tier": 4
+  },
+  {
+   "bytes": 2669,
+   "path": "_docstrings/anuga/scenario/make_spatially_averaged_function.py.md",
+   "source": "anuga/scenario/make_spatially_averaged_function.py",
+   "tier": 4
+  },
+  {
+   "bytes": 5970,
+   "path": "_docstrings/anuga/scenario/parse_input_data.py.md",
+   "source": "anuga/scenario/parse_input_data.py",
+   "tier": 4
+  },
+  {
+   "bytes": 3223,
+   "path": "_docstrings/anuga/scenario/raster_outputs.py.md",
+   "source": "anuga/scenario/raster_outputs.py",
+   "tier": 4
+  },
+  {
+   "bytes": 3911,
+   "path": "_docstrings/anuga/scenario/scenario_summary.py.md",
+   "source": "anuga/scenario/scenario_summary.py",
+   "tier": 4
+  },
+  {
+   "bytes": 519,
+   "path": "_docstrings/anuga/scenario/setup_inlets.py.md",
+   "source": "anuga/scenario/setup_inlets.py",
+   "tier": 4
+  },
+  {
+   "bytes": 2340,
+   "path": "_docstrings/anuga/scenario/spatially_averaged_function.py.md",
+   "source": "anuga/scenario/spatially_averaged_function.py",
+   "tier": 4
   },
   {
    "bytes": 928,
    "path": "_docstrings/anuga/scenario/timeseries.py.md",
    "source": "anuga/scenario/timeseries.py",
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 30695,
    "path": "_docstrings/anuga/shallow_water/boundaries.py.md",
    "source": "anuga/shallow_water/boundaries.py",
-   "tier": 5
+   "tier": 4
+  },
+  {
+   "bytes": 2728,
+   "path": "_docstrings/anuga/shallow_water/forcing.py.md",
+   "source": "anuga/shallow_water/forcing.py",
+   "tier": 4
   },
   {
    "bytes": 148390,
    "path": "_docstrings/anuga/shallow_water/shallow_water_domain.py.md",
    "source": "anuga/shallow_water/shallow_water_domain.py",
-   "tier": 5
+   "tier": 4
+  },
+  {
+   "bytes": 10754,
+   "path": "_docstrings/anuga/shallow_water/sw_domain_gpu_omp.py.md",
+   "source": "anuga/shallow_water/sw_domain_gpu_omp.py",
+   "tier": 4
+  },
+  {
+   "bytes": 9062,
+   "path": "_docstrings/anuga/shallow_water/sww_interrogate.py.md",
+   "source": "anuga/shallow_water/sww_interrogate.py",
+   "tier": 4
+  },
+  {
+   "bytes": 5425,
+   "path": "_docstrings/anuga/structures/boyd_box_operator.py.md",
+   "source": "anuga/structures/boyd_box_operator.py",
+   "tier": 4
+  },
+  {
+   "bytes": 6393,
+   "path": "_docstrings/anuga/structures/boyd_pipe_operator.py.md",
+   "source": "anuga/structures/boyd_pipe_operator.py",
+   "tier": 4
+  },
+  {
+   "bytes": 5000,
+   "path": "_docstrings/anuga/structures/gpu_culvert_manager.py.md",
+   "source": "anuga/structures/gpu_culvert_manager.py",
+   "tier": 4
+  },
+  {
+   "bytes": 4116,
+   "path": "_docstrings/anuga/structures/inlet.py.md",
+   "source": "anuga/structures/inlet.py",
+   "tier": 4
+  },
+  {
+   "bytes": 3446,
+   "path": "_docstrings/anuga/structures/inlet_operator.py.md",
+   "source": "anuga/structures/inlet_operator.py",
+   "tier": 4
+  },
+  {
+   "bytes": 5797,
+   "path": "_docstrings/anuga/structures/inlet_tracers.py.md",
+   "source": "anuga/structures/inlet_tracers.py",
+   "tier": 4
+  },
+  {
+   "bytes": 2534,
+   "path": "_docstrings/anuga/structures/internal_boundary_operator.py.md",
+   "source": "anuga/structures/internal_boundary_operator.py",
+   "tier": 4
+  },
+  {
+   "bytes": 16302,
+   "path": "_docstrings/anuga/structures/riverwall.py.md",
+   "source": "anuga/structures/riverwall.py",
+   "tier": 4
+  },
+  {
+   "bytes": 5298,
+   "path": "_docstrings/anuga/structures/weir_orifice_trapezoid_operator.py.md",
+   "source": "anuga/structures/weir_orifice_trapezoid_operator.py",
+   "tier": 4
+  },
+  {
+   "bytes": 2915,
+   "path": "_docstrings/anuga/tsunami_source/smf.py.md",
+   "source": "anuga/tsunami_source/smf.py",
+   "tier": 4
+  },
+  {
+   "bytes": 2894,
+   "path": "_docstrings/anuga/utilities/_sww_frames.py.md",
+   "source": "anuga/utilities/_sww_frames.py",
+   "tier": 4
+  },
+  {
+   "bytes": 16641,
+   "path": "_docstrings/anuga/utilities/animate.py.md",
+   "source": "anuga/utilities/animate.py",
+   "tier": 4
+  },
+  {
+   "bytes": 3924,
+   "path": "_docstrings/anuga/utilities/file_utils.py.md",
+   "source": "anuga/utilities/file_utils.py",
+   "tier": 4
+  },
+  {
+   "bytes": 1523,
+   "path": "_docstrings/anuga/utilities/function_utils.py.md",
+   "source": "anuga/utilities/function_utils.py",
+   "tier": 4
+  },
+  {
+   "bytes": 1242,
+   "path": "_docstrings/anuga/utilities/mem_time_equation.py.md",
+   "source": "anuga/utilities/mem_time_equation.py",
+   "tier": 4
+  },
+  {
+   "bytes": 434,
+   "path": "_docstrings/anuga/utilities/parse_time.py.md",
+   "source": "anuga/utilities/parse_time.py",
+   "tier": 4
+  },
+  {
+   "bytes": 16002,
+   "path": "_docstrings/anuga/utilities/plot_utils.py.md",
+   "source": "anuga/utilities/plot_utils.py",
+   "tier": 4
+  },
+  {
+   "bytes": 3555,
+   "path": "_docstrings/anuga/utilities/sww_merge.py.md",
+   "source": "anuga/utilities/sww_merge.py",
+   "tier": 4
+  },
+  {
+   "bytes": 9918,
+   "path": "_docstrings/anuga/utilities/system_tools.py.md",
+   "source": "anuga/utilities/system_tools.py",
+   "tier": 4
+  },
+  {
+   "bytes": 434,
+   "path": "_docstrings/archive/visualiser/numerical_dam_break_dry.py.md",
+   "source": "archive/visualiser/numerical_dam_break_dry.py",
+   "tier": 4
+  },
+  {
+   "bytes": 1107,
+   "path": "_docstrings/archive/visualiser_new/feature.py.md",
+   "source": "archive/visualiser_new/feature.py",
+   "tier": 4
+  },
+  {
+   "bytes": 2971,
+   "path": "_docstrings/archive/visualiser_new/visualiser.py.md",
+   "source": "archive/visualiser_new/visualiser.py",
+   "tier": 4
+  },
+  {
+   "bytes": 964,
+   "path": "_docstrings/docs/capture_gui_screenshots.py.md",
+   "source": "docs/capture_gui_screenshots.py",
+   "tier": 4
+  },
+  {
+   "bytes": 1566,
+   "path": "_docstrings/sandpit/sediment_examples/compare_with_anugased.py.md",
+   "source": "sandpit/sediment_examples/compare_with_anugased.py",
+   "tier": 4
+  },
+  {
+   "bytes": 13554,
+   "path": "_docstrings/scripts/anuga_sww_gui.py.md",
+   "source": "scripts/anuga_sww_gui.py",
+   "tier": 4
   },
   {
    "bytes": 4587,
    "path": "_docstrings/scripts/benchmark_distribute.py.md",
    "source": "scripts/benchmark_distribute.py",
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 2401,
    "path": "_docstrings/scripts/benchmark_distribute_mesh.py.md",
    "source": "scripts/benchmark_distribute_mesh.py",
+   "tier": 4
+  },
+  {
+   "bytes": 2006,
+   "path": "_docstrings/scripts/run_benchmark_grid.py.md",
+   "source": "scripts/run_benchmark_grid.py",
+   "tier": 4
+  },
+  {
+   "bytes": 12577,
+   "path": "docs/hold/boundaries.rst",
+   "source": "docs/hold/boundaries.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 2172,
+   "path": "docs/hold/domain.rst",
+   "source": "docs/hold/domain.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 1857,
+   "path": "docs/hold/operators.rst",
+   "source": "docs/hold/operators.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 358,
+   "path": "docs/requirements.txt",
+   "source": "docs/requirements.txt",
+   "tier": 5
+  },
+  {
+   "bytes": 314,
+   "path": "docs/source/appendices/advanced_script.rst",
+   "source": "docs/source/appendices/advanced_script.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 9991,
+   "path": "docs/source/appendices/arr_design_rainfall.rst",
+   "source": "docs/source/appendices/arr_design_rainfall.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 7898,
+   "path": "docs/source/appendices/checkpointing.rst",
+   "source": "docs/source/appendices/checkpointing.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 7729,
+   "path": "docs/source/appendices/compute_modes.rst",
+   "source": "docs/source/appendices/compute_modes.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 2605,
+   "path": "docs/source/appendices/contributing.rst",
+   "source": "docs/source/appendices/contributing.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 79682,
+   "path": "docs/source/appendices/physics_spec.md",
+   "source": "docs/source/appendices/physics_spec.md",
+   "tier": 5
+  },
+  {
+   "bytes": 48596,
+   "path": "docs/source/appendices/sediment_physics.rst",
+   "source": "docs/source/appendices/sediment_physics.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 3905,
+   "path": "docs/source/background.rst",
+   "source": "docs/source/background.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 4515,
+   "path": "docs/source/citing.rst",
+   "source": "docs/source/citing.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 2918,
+   "path": "docs/source/glossary.rst",
+   "source": "docs/source/glossary.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 2460,
+   "path": "docs/source/installation/install_anuga.rst",
+   "source": "docs/source/installation/install_anuga.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 51,
+   "path": "docs/source/installation/install_anuga_developers.rst",
+   "source": "docs/source/installation/install_anuga_developers.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 3073,
+   "path": "docs/source/installation/install_python.rst",
+   "source": "docs/source/installation/install_python.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 11195,
+   "path": "docs/source/mathematical_background.rst",
+   "source": "docs/source/mathematical_background.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 707,
+   "path": "docs/source/parallel/advanced.rst",
+   "source": "docs/source/parallel/advanced.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 6836,
+   "path": "docs/source/parallel/use_distribute_basic_mesh.rst",
+   "source": "docs/source/parallel/use_distribute_basic_mesh.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 16599,
+   "path": "docs/source/parallel/use_gpu_offloading.rst",
+   "source": "docs/source/parallel/use_gpu_offloading.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 12483,
+   "path": "docs/source/parallel/use_mesh_refinement.rst",
+   "source": "docs/source/parallel/use_mesh_refinement.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 4979,
+   "path": "docs/source/parallel/use_parallel_openmp.rst",
+   "source": "docs/source/parallel/use_parallel_openmp.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 14143,
+   "path": "docs/source/parallel/use_sequential_domain_io.rst",
+   "source": "docs/source/parallel/use_sequential_domain_io.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 12619,
+   "path": "docs/source/parallel/use_sequential_mesh_io.rst",
+   "source": "docs/source/parallel/use_sequential_mesh_io.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 1717,
+   "path": "docs/source/reference/anuga.Domain.rst",
+   "source": "docs/source/reference/anuga.Domain.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 3558,
+   "path": "docs/source/reference/anuga.Quantity.rst",
+   "source": "docs/source/reference/anuga.Quantity.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 24125,
+   "path": "docs/source/reference/validation.rst",
+   "source": "docs/source/reference/validation.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 6033,
+   "path": "docs/source/setup_anuga_script/boundaries.rst",
+   "source": "docs/source/setup_anuga_script/boundaries.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 5497,
+   "path": "docs/source/setup_anuga_script/coordinate_reference.rst",
+   "source": "docs/source/setup_anuga_script/coordinate_reference.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 12179,
+   "path": "docs/source/setup_anuga_script/domain.rst",
+   "source": "docs/source/setup_anuga_script/domain.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 1954,
+   "path": "docs/source/setup_anuga_script/initial_conditions.rst",
+   "source": "docs/source/setup_anuga_script/initial_conditions.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 3844,
+   "path": "docs/source/setup_anuga_script/logging.rst",
+   "source": "docs/source/setup_anuga_script/logging.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 18093,
+   "path": "docs/source/setup_anuga_script/operators.rst",
+   "source": "docs/source/setup_anuga_script/operators.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 9015,
+   "path": "docs/source/setup_anuga_script/riverwalls.rst",
+   "source": "docs/source/setup_anuga_script/riverwalls.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 53887,
+   "path": "docs/source/setup_anuga_script/sediment.rst",
+   "source": "docs/source/setup_anuga_script/sediment.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 3894,
+   "path": "docs/source/setup_anuga_script/vegetation.rst",
+   "source": "docs/source/setup_anuga_script/vegetation.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 10247,
+   "path": "docs/source/troubleshooting.rst",
+   "source": "docs/source/troubleshooting.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 2002,
+   "path": "docs/source/visualisation/anuga.SWW_plotter.rst",
+   "source": "docs/source/visualisation/anuga.SWW_plotter.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 600,
+   "path": "docs/source/visualisation/use_anuga_viewer.rst",
+   "source": "docs/source/visualisation/use_anuga_viewer.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 10481,
+   "path": "docs/source/visualisation/use_domain_plotter.rst",
+   "source": "docs/source/visualisation/use_domain_plotter.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 3527,
+   "path": "docs/source/visualisation/use_paraview.rst",
+   "source": "docs/source/visualisation/use_paraview.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 2698,
+   "path": "docs/source/visualisation/use_qgis.rst",
+   "source": "docs/source/visualisation/use_qgis.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 6798,
+   "path": "docs/source/visualisation/use_sww_plotter.rst",
+   "source": "docs/source/visualisation/use_sww_plotter.rst",
    "tier": 5
   },
   {
@@ -223,27 +805,9 @@
    "tier": 6
   },
   {
-   "bytes": 6009,
-   "path": "_docstrings/anuga/abstract_2d_finite_volumes/basic_mesh.py.md",
-   "source": "anuga/abstract_2d_finite_volumes/basic_mesh.py",
-   "tier": 6
-  },
-  {
    "bytes": 2662,
    "path": "_docstrings/anuga/abstract_2d_finite_volumes/ermapper_grids.py.md",
    "source": "anuga/abstract_2d_finite_volumes/ermapper_grids.py",
-   "tier": 6
-  },
-  {
-   "bytes": 3754,
-   "path": "_docstrings/anuga/abstract_2d_finite_volumes/file_function.py.md",
-   "source": "anuga/abstract_2d_finite_volumes/file_function.py",
-   "tier": 6
-  },
-  {
-   "bytes": 7804,
-   "path": "_docstrings/anuga/abstract_2d_finite_volumes/gauge.py.md",
-   "source": "anuga/abstract_2d_finite_volumes/gauge.py",
    "tier": 6
   },
   {
@@ -259,21 +823,9 @@
    "tier": 6
   },
   {
-   "bytes": 16735,
-   "path": "_docstrings/anuga/abstract_2d_finite_volumes/neighbour_mesh.py.md",
-   "source": "anuga/abstract_2d_finite_volumes/neighbour_mesh.py",
-   "tier": 6
-  },
-  {
    "bytes": 5788,
    "path": "_docstrings/anuga/abstract_2d_finite_volumes/pmesh2domain.py.md",
    "source": "anuga/abstract_2d_finite_volumes/pmesh2domain.py",
-   "tier": 6
-  },
-  {
-   "bytes": 27921,
-   "path": "_docstrings/anuga/abstract_2d_finite_volumes/quantity.py.md",
-   "source": "anuga/abstract_2d_finite_volumes/quantity.py",
    "tier": 6
   },
   {
@@ -289,21 +841,9 @@
    "tier": 6
   },
   {
-   "bytes": 17799,
-   "path": "_docstrings/anuga/abstract_2d_finite_volumes/util.py.md",
-   "source": "anuga/abstract_2d_finite_volumes/util.py",
-   "tier": 6
-  },
-  {
    "bytes": 296,
    "path": "_docstrings/anuga/advection/__init__.py.md",
    "source": "anuga/advection/__init__.py",
-   "tier": 6
-  },
-  {
-   "bytes": 3282,
-   "path": "_docstrings/anuga/advection/advection.py.md",
-   "source": "anuga/advection/advection.py",
    "tier": 6
   },
   {
@@ -313,21 +853,9 @@
    "tier": 6
   },
   {
-   "bytes": 2028,
-   "path": "_docstrings/anuga/anuga_exceptions.py.md",
-   "source": "anuga/anuga_exceptions.py",
-   "tier": 6
-  },
-  {
    "bytes": 479,
    "path": "_docstrings/anuga/caching/__init__.py.md",
    "source": "anuga/caching/__init__.py",
-   "tier": 6
-  },
-  {
-   "bytes": 19478,
-   "path": "_docstrings/anuga/caching/caching.py.md",
-   "source": "anuga/caching/caching.py",
    "tier": 6
   },
   {
@@ -367,51 +895,15 @@
    "tier": 6
   },
   {
-   "bytes": 3925,
-   "path": "_docstrings/anuga/damage_modelling/exposure.py.md",
-   "source": "anuga/damage_modelling/exposure.py",
-   "tier": 6
-  },
-  {
    "bytes": 4461,
    "path": "_docstrings/anuga/damage_modelling/inundation_damage.py.md",
    "source": "anuga/damage_modelling/inundation_damage.py",
    "tier": 6
   },
   {
-   "bytes": 15175,
-   "path": "_docstrings/anuga/extras.py.md",
-   "source": "anuga/extras.py",
-   "tier": 6
-  },
-  {
-   "bytes": 1743,
-   "path": "_docstrings/anuga/file/__init__.py.md",
-   "source": "anuga/file/__init__.py",
-   "tier": 6
-  },
-  {
-   "bytes": 5089,
-   "path": "_docstrings/anuga/file/csv_file.py.md",
-   "source": "anuga/file/csv_file.py",
-   "tier": 6
-  },
-  {
-   "bytes": 5791,
+   "bytes": 5938,
    "path": "_docstrings/anuga/file/gpkg.py.md",
    "source": "anuga/file/gpkg.py",
-   "tier": 6
-  },
-  {
-   "bytes": 941,
-   "path": "_docstrings/anuga/file/mux.py.md",
-   "source": "anuga/file/mux.py",
-   "tier": 6
-  },
-  {
-   "bytes": 2202,
-   "path": "_docstrings/anuga/file/netcdf.py.md",
-   "source": "anuga/file/netcdf.py",
    "tier": 6
   },
   {
@@ -421,27 +913,9 @@
    "tier": 6
   },
   {
-   "bytes": 3263,
-   "path": "_docstrings/anuga/file/sts.py.md",
-   "source": "anuga/file/sts.py",
-   "tier": 6
-  },
-  {
-   "bytes": 14251,
-   "path": "_docstrings/anuga/file/sww.py.md",
-   "source": "anuga/file/sww.py",
-   "tier": 6
-  },
-  {
    "bytes": 775,
    "path": "_docstrings/anuga/file/ungenerate.py.md",
    "source": "anuga/file/ungenerate.py",
-   "tier": 6
-  },
-  {
-   "bytes": 3030,
-   "path": "_docstrings/anuga/file/urs.py.md",
-   "source": "anuga/file/urs.py",
    "tier": 6
   },
   {
@@ -454,12 +928,6 @@
    "bytes": 1342,
    "path": "_docstrings/anuga/file_conversion/asc2dem.py.md",
    "source": "anuga/file_conversion/asc2dem.py",
-   "tier": 6
-  },
-  {
-   "bytes": 2130,
-   "path": "_docstrings/anuga/file_conversion/csv2sts.py.md",
-   "source": "anuga/file_conversion/csv2sts.py",
    "tier": 6
   },
   {
@@ -481,18 +949,6 @@
    "tier": 6
   },
   {
-   "bytes": 1393,
-   "path": "_docstrings/anuga/file_conversion/esri2sww.py.md",
-   "source": "anuga/file_conversion/esri2sww.py",
-   "tier": 6
-  },
-  {
-   "bytes": 2247,
-   "path": "_docstrings/anuga/file_conversion/ferret2sww.py.md",
-   "source": "anuga/file_conversion/ferret2sww.py",
-   "tier": 6
-  },
-  {
    "bytes": 1076,
    "path": "_docstrings/anuga/file_conversion/grd2array.py.md",
    "source": "anuga/file_conversion/grd2array.py",
@@ -511,36 +967,6 @@
    "tier": 6
   },
   {
-   "bytes": 1340,
-   "path": "_docstrings/anuga/file_conversion/sww2array.py.md",
-   "source": "anuga/file_conversion/sww2array.py",
-   "tier": 6
-  },
-  {
-   "bytes": 3070,
-   "path": "_docstrings/anuga/file_conversion/sww2dem.py.md",
-   "source": "anuga/file_conversion/sww2dem.py",
-   "tier": 6
-  },
-  {
-   "bytes": 808,
-   "path": "_docstrings/anuga/file_conversion/sww2pts.py.md",
-   "source": "anuga/file_conversion/sww2pts.py",
-   "tier": 6
-  },
-  {
-   "bytes": 3827,
-   "path": "_docstrings/anuga/file_conversion/sww2vtu.py.md",
-   "source": "anuga/file_conversion/sww2vtu.py",
-   "tier": 6
-  },
-  {
-   "bytes": 902,
-   "path": "_docstrings/anuga/file_conversion/tif2point_values.py.md",
-   "source": "anuga/file_conversion/tif2point_values.py",
-   "tier": 6
-  },
-  {
    "bytes": 1136,
    "path": "_docstrings/anuga/file_conversion/urs2nc.py.md",
    "source": "anuga/file_conversion/urs2nc.py",
@@ -550,12 +976,6 @@
    "bytes": 1776,
    "path": "_docstrings/anuga/file_conversion/urs2sts.py.md",
    "source": "anuga/file_conversion/urs2sts.py",
-   "tier": 6
-  },
-  {
-   "bytes": 3765,
-   "path": "_docstrings/anuga/file_conversion/urs2sww.py.md",
-   "source": "anuga/file_conversion/urs2sww.py",
    "tier": 6
   },
   {
@@ -574,30 +994,6 @@
    "bytes": 417,
    "path": "_docstrings/anuga/fit_interpolate/__init__.py.md",
    "source": "anuga/fit_interpolate/__init__.py",
-   "tier": 6
-  },
-  {
-   "bytes": 1834,
-   "path": "_docstrings/anuga/fit_interpolate/benchmark_least_squares.py.md",
-   "source": "anuga/fit_interpolate/benchmark_least_squares.py",
-   "tier": 6
-  },
-  {
-   "bytes": 7897,
-   "path": "_docstrings/anuga/fit_interpolate/fit.py.md",
-   "source": "anuga/fit_interpolate/fit.py",
-   "tier": 6
-  },
-  {
-   "bytes": 1668,
-   "path": "_docstrings/anuga/fit_interpolate/general_fit_interpolate.py.md",
-   "source": "anuga/fit_interpolate/general_fit_interpolate.py",
-   "tier": 6
-  },
-  {
-   "bytes": 13225,
-   "path": "_docstrings/anuga/fit_interpolate/interpolate.py.md",
-   "source": "anuga/fit_interpolate/interpolate.py",
    "tier": 6
   },
   {
@@ -649,19 +1045,13 @@
    "tier": 6
   },
   {
-   "bytes": 3239,
-   "path": "_docstrings/anuga/geometry/quad.py.md",
-   "source": "anuga/geometry/quad.py",
-   "tier": 6
-  },
-  {
    "bytes": 285,
    "path": "_docstrings/anuga/geospatial_data/__init__.py.md",
    "source": "anuga/geospatial_data/__init__.py",
    "tier": 6
   },
   {
-   "bytes": 20045,
+   "bytes": 20156,
    "path": "_docstrings/anuga/geospatial_data/geospatial_data.py.md",
    "source": "anuga/geospatial_data/geospatial_data.py",
    "tier": 6
@@ -715,33 +1105,9 @@
    "tier": 6
   },
   {
-   "bytes": 2189,
-   "path": "_docstrings/anuga/operators/barometric_pressure.py.md",
-   "source": "anuga/operators/barometric_pressure.py",
-   "tier": 6
-  },
-  {
    "bytes": 565,
    "path": "_docstrings/anuga/operators/base_operator.py.md",
    "source": "anuga/operators/base_operator.py",
-   "tier": 6
-  },
-  {
-   "bytes": 1241,
-   "path": "_docstrings/anuga/operators/boundary_flux_integral_operator.py.md",
-   "source": "anuga/operators/boundary_flux_integral_operator.py",
-   "tier": 6
-  },
-  {
-   "bytes": 5034,
-   "path": "_docstrings/anuga/operators/collect_max_quantities_operator.py.md",
-   "source": "anuga/operators/collect_max_quantities_operator.py",
-   "tier": 6
-  },
-  {
-   "bytes": 1069,
-   "path": "_docstrings/anuga/operators/collect_max_stage_operator.py.md",
-   "source": "anuga/operators/collect_max_stage_operator.py",
    "tier": 6
   },
   {
@@ -751,69 +1117,15 @@
    "tier": 6
   },
   {
-   "bytes": 6111,
-   "path": "_docstrings/anuga/operators/erosion_operators.py.md",
-   "source": "anuga/operators/erosion_operators.py",
-   "tier": 6
-  },
-  {
-   "bytes": 12423,
-   "path": "_docstrings/anuga/operators/kinematic_viscosity_operator.py.md",
-   "source": "anuga/operators/kinematic_viscosity_operator.py",
-   "tier": 6
-  },
-  {
    "bytes": 719,
    "path": "_docstrings/anuga/operators/mannings_operator.py.md",
    "source": "anuga/operators/mannings_operator.py",
    "tier": 6
   },
   {
-   "bytes": 8121,
-   "path": "_docstrings/anuga/operators/rate_operators.py.md",
-   "source": "anuga/operators/rate_operators.py",
-   "tier": 6
-  },
-  {
-   "bytes": 5412,
-   "path": "_docstrings/anuga/operators/sanddune_erosion_operator.py.md",
-   "source": "anuga/operators/sanddune_erosion_operator.py",
-   "tier": 6
-  },
-  {
-   "bytes": 4389,
-   "path": "_docstrings/anuga/operators/sediment_operator.py.md",
-   "source": "anuga/operators/sediment_operator.py",
-   "tier": 6
-  },
-  {
-   "bytes": 1475,
-   "path": "_docstrings/anuga/operators/set_elevation.py.md",
-   "source": "anuga/operators/set_elevation.py",
-   "tier": 6
-  },
-  {
-   "bytes": 1646,
-   "path": "_docstrings/anuga/operators/set_elevation_operator.py.md",
-   "source": "anuga/operators/set_elevation_operator.py",
-   "tier": 6
-  },
-  {
    "bytes": 1026,
    "path": "_docstrings/anuga/operators/set_friction_operators.py.md",
    "source": "anuga/operators/set_friction_operators.py",
-   "tier": 6
-  },
-  {
-   "bytes": 1080,
-   "path": "_docstrings/anuga/operators/set_quantity.py.md",
-   "source": "anuga/operators/set_quantity.py",
-   "tier": 6
-  },
-  {
-   "bytes": 1488,
-   "path": "_docstrings/anuga/operators/set_quantity_operator.py.md",
-   "source": "anuga/operators/set_quantity_operator.py",
    "tier": 6
   },
   {
@@ -829,24 +1141,6 @@
    "tier": 6
   },
   {
-   "bytes": 1556,
-   "path": "_docstrings/anuga/operators/set_w_uh_vh_operator.py.md",
-   "source": "anuga/operators/set_w_uh_vh_operator.py",
-   "tier": 6
-  },
-  {
-   "bytes": 1788,
-   "path": "_docstrings/anuga/operators/tracer_flux_integral_operator.py.md",
-   "source": "anuga/operators/tracer_flux_integral_operator.py",
-   "tier": 6
-  },
-  {
-   "bytes": 2471,
-   "path": "_docstrings/anuga/operators/wind_stress_operator.py.md",
-   "source": "anuga/operators/wind_stress_operator.py",
-   "tier": 6
-  },
-  {
    "bytes": 345,
    "path": "_docstrings/anuga/parallel/__init__.py.md",
    "source": "anuga/parallel/__init__.py",
@@ -859,12 +1153,6 @@
    "tier": 6
   },
   {
-   "bytes": 9591,
-   "path": "_docstrings/anuga/parallel/parallel_api.py.md",
-   "source": "anuga/parallel/parallel_api.py",
-   "tier": 6
-  },
-  {
    "bytes": 1135,
    "path": "_docstrings/anuga/parallel/parallel_boyd_box_operator.py.md",
    "source": "anuga/parallel/parallel_boyd_box_operator.py",
@@ -874,12 +1162,6 @@
    "bytes": 1146,
    "path": "_docstrings/anuga/parallel/parallel_boyd_pipe_operator.py.md",
    "source": "anuga/parallel/parallel_boyd_pipe_operator.py",
-   "tier": 6
-  },
-  {
-   "bytes": 3104,
-   "path": "_docstrings/anuga/parallel/parallel_generic_communications.py.md",
-   "source": "anuga/parallel/parallel_generic_communications.py",
    "tier": 6
   },
   {
@@ -901,30 +1183,6 @@
    "tier": 6
   },
   {
-   "bytes": 1922,
-   "path": "_docstrings/anuga/parallel/parallel_internal_boundary_operator.py.md",
-   "source": "anuga/parallel/parallel_internal_boundary_operator.py",
-   "tier": 6
-  },
-  {
-   "bytes": 10093,
-   "path": "_docstrings/anuga/parallel/parallel_meshes.py.md",
-   "source": "anuga/parallel/parallel_meshes.py",
-   "tier": 6
-  },
-  {
-   "bytes": 2276,
-   "path": "_docstrings/anuga/parallel/parallel_operator_factory.py.md",
-   "source": "anuga/parallel/parallel_operator_factory.py",
-   "tier": 6
-  },
-  {
-   "bytes": 5848,
-   "path": "_docstrings/anuga/parallel/parallel_shallow_water.py.md",
-   "source": "anuga/parallel/parallel_shallow_water.py",
-   "tier": 6
-  },
-  {
    "bytes": 4377,
    "path": "_docstrings/anuga/parallel/parallel_structure_operator.py.md",
    "source": "anuga/parallel/parallel_structure_operator.py",
@@ -943,12 +1201,6 @@
    "tier": 6
   },
   {
-   "bytes": 17075,
-   "path": "_docstrings/anuga/parallel/sequential_distribute.py.md",
-   "source": "anuga/parallel/sequential_distribute.py",
-   "tier": 6
-  },
-  {
    "bytes": 1540,
    "path": "_docstrings/anuga/pmesh/AppShell.py.md",
    "source": "anuga/pmesh/AppShell.py",
@@ -964,36 +1216,6 @@
    "bytes": 12030,
    "path": "_docstrings/anuga/pmesh/dem_mesh.py.md",
    "source": "anuga/pmesh/dem_mesh.py",
-   "tier": 6
-  },
-  {
-   "bytes": 37647,
-   "path": "_docstrings/anuga/pmesh/mesh.py.md",
-   "source": "anuga/pmesh/mesh.py",
-   "tier": 6
-  },
-  {
-   "bytes": 6260,
-   "path": "_docstrings/anuga/pmesh/mesh_interface.py.md",
-   "source": "anuga/pmesh/mesh_interface.py",
-   "tier": 6
-  },
-  {
-   "bytes": 2088,
-   "path": "_docstrings/anuga/pmesh/mesh_quadtree.py.md",
-   "source": "anuga/pmesh/mesh_quadtree.py",
-   "tier": 6
-  },
-  {
-   "bytes": 3699,
-   "path": "_docstrings/anuga/pmesh/mesh_relax.py.md",
-   "source": "anuga/pmesh/mesh_relax.py",
-   "tier": 6
-  },
-  {
-   "bytes": 7092,
-   "path": "_docstrings/anuga/pmesh/size_field.py.md",
-   "source": "anuga/pmesh/size_field.py",
    "tier": 6
   },
   {
@@ -1021,45 +1243,15 @@
    "tier": 6
   },
   {
-   "bytes": 4216,
-   "path": "_docstrings/anuga/rain/arr_ifd_rain.py.md",
-   "source": "anuga/rain/arr_ifd_rain.py",
-   "tier": 6
-  },
-  {
    "bytes": 984,
    "path": "_docstrings/anuga/rain/calibrated_radar_rain.py.md",
    "source": "anuga/rain/calibrated_radar_rain.py",
    "tier": 6
   },
   {
-   "bytes": 5420,
-   "path": "_docstrings/anuga/rain/raster_rate_operator.py.md",
-   "source": "anuga/rain/raster_rate_operator.py",
-   "tier": 6
-  },
-  {
-   "bytes": 2450,
-   "path": "_docstrings/anuga/rain/raster_time_slice_data.py.md",
-   "source": "anuga/rain/raster_time_slice_data.py",
-   "tier": 6
-  },
-  {
    "bytes": 1543,
    "path": "_docstrings/anuga/scenario/emit_script.py.md",
    "source": "anuga/scenario/emit_script.py",
-   "tier": 6
-  },
-  {
-   "bytes": 2669,
-   "path": "_docstrings/anuga/scenario/make_spatially_averaged_function.py.md",
-   "source": "anuga/scenario/make_spatially_averaged_function.py",
-   "tier": 6
-  },
-  {
-   "bytes": 5970,
-   "path": "_docstrings/anuga/scenario/parse_input_data.py.md",
-   "source": "anuga/scenario/parse_input_data.py",
    "tier": 6
   },
   {
@@ -1075,21 +1267,9 @@
    "tier": 6
   },
   {
-   "bytes": 3223,
-   "path": "_docstrings/anuga/scenario/raster_outputs.py.md",
-   "source": "anuga/scenario/raster_outputs.py",
-   "tier": 6
-  },
-  {
    "bytes": 2246,
    "path": "_docstrings/anuga/scenario/read_boundary_tags_line_shapefile.py.md",
    "source": "anuga/scenario/read_boundary_tags_line_shapefile.py",
-   "tier": 6
-  },
-  {
-   "bytes": 3911,
-   "path": "_docstrings/anuga/scenario/scenario_summary.py.md",
-   "source": "anuga/scenario/scenario_summary.py",
    "tier": 6
   },
   {
@@ -1120,12 +1300,6 @@
    "bytes": 653,
    "path": "_docstrings/anuga/scenario/setup_initial_conditions.py.md",
    "source": "anuga/scenario/setup_initial_conditions.py",
-   "tier": 6
-  },
-  {
-   "bytes": 519,
-   "path": "_docstrings/anuga/scenario/setup_inlets.py.md",
-   "source": "anuga/scenario/setup_inlets.py",
    "tier": 6
   },
   {
@@ -1165,12 +1339,6 @@
    "tier": 6
   },
   {
-   "bytes": 2340,
-   "path": "_docstrings/anuga/scenario/spatially_averaged_function.py.md",
-   "source": "anuga/scenario/spatially_averaged_function.py",
-   "tier": 6
-  },
-  {
    "bytes": 452,
    "path": "_docstrings/anuga/shallow_water/__init__.py.md",
    "source": "anuga/shallow_water/__init__.py",
@@ -1183,12 +1351,6 @@
    "tier": 6
   },
   {
-   "bytes": 2728,
-   "path": "_docstrings/anuga/shallow_water/forcing.py.md",
-   "source": "anuga/shallow_water/forcing.py",
-   "tier": 6
-  },
-  {
    "bytes": 1245,
    "path": "_docstrings/anuga/shallow_water/friction.py.md",
    "source": "anuga/shallow_water/friction.py",
@@ -1198,18 +1360,6 @@
    "bytes": 850,
    "path": "_docstrings/anuga/shallow_water/most2nc.py.md",
    "source": "anuga/shallow_water/most2nc.py",
-   "tier": 6
-  },
-  {
-   "bytes": 10754,
-   "path": "_docstrings/anuga/shallow_water/sw_domain_gpu_omp.py.md",
-   "source": "anuga/shallow_water/sw_domain_gpu_omp.py",
-   "tier": 6
-  },
-  {
-   "bytes": 9062,
-   "path": "_docstrings/anuga/shallow_water/sww_interrogate.py.md",
-   "source": "anuga/shallow_water/sww_interrogate.py",
    "tier": 6
   },
   {
@@ -1231,45 +1381,9 @@
    "tier": 6
   },
   {
-   "bytes": 5425,
-   "path": "_docstrings/anuga/structures/boyd_box_operator.py.md",
-   "source": "anuga/structures/boyd_box_operator.py",
-   "tier": 6
-  },
-  {
-   "bytes": 6393,
-   "path": "_docstrings/anuga/structures/boyd_pipe_operator.py.md",
-   "source": "anuga/structures/boyd_pipe_operator.py",
-   "tier": 6
-  },
-  {
-   "bytes": 5000,
-   "path": "_docstrings/anuga/structures/gpu_culvert_manager.py.md",
-   "source": "anuga/structures/gpu_culvert_manager.py",
-   "tier": 6
-  },
-  {
-   "bytes": 4116,
-   "path": "_docstrings/anuga/structures/inlet.py.md",
-   "source": "anuga/structures/inlet.py",
-   "tier": 6
-  },
-  {
    "bytes": 1171,
    "path": "_docstrings/anuga/structures/inlet_enquiry.py.md",
    "source": "anuga/structures/inlet_enquiry.py",
-   "tier": 6
-  },
-  {
-   "bytes": 3446,
-   "path": "_docstrings/anuga/structures/inlet_operator.py.md",
-   "source": "anuga/structures/inlet_operator.py",
-   "tier": 6
-  },
-  {
-   "bytes": 5797,
-   "path": "_docstrings/anuga/structures/inlet_tracers.py.md",
-   "source": "anuga/structures/inlet_tracers.py",
    "tier": 6
   },
   {
@@ -1279,27 +1393,9 @@
    "tier": 6
   },
   {
-   "bytes": 2534,
-   "path": "_docstrings/anuga/structures/internal_boundary_operator.py.md",
-   "source": "anuga/structures/internal_boundary_operator.py",
-   "tier": 6
-  },
-  {
-   "bytes": 16302,
-   "path": "_docstrings/anuga/structures/riverwall.py.md",
-   "source": "anuga/structures/riverwall.py",
-   "tier": 6
-  },
-  {
    "bytes": 4705,
    "path": "_docstrings/anuga/structures/structure_operator.py.md",
    "source": "anuga/structures/structure_operator.py",
-   "tier": 6
-  },
-  {
-   "bytes": 5298,
-   "path": "_docstrings/anuga/structures/weir_orifice_trapezoid_operator.py.md",
-   "source": "anuga/structures/weir_orifice_trapezoid_operator.py",
    "tier": 6
   },
   {
@@ -1327,12 +1423,6 @@
    "tier": 6
   },
   {
-   "bytes": 2915,
-   "path": "_docstrings/anuga/tsunami_source/smf.py.md",
-   "source": "anuga/tsunami_source/smf.py",
-   "tier": 6
-  },
-  {
    "bytes": 7106,
    "path": "_docstrings/anuga/tsunami_source/tsunami_okada.py.md",
    "source": "anuga/tsunami_source/tsunami_okada.py",
@@ -1348,18 +1438,6 @@
    "bytes": 1541,
    "path": "_docstrings/anuga/utilities/_animate_worker.py.md",
    "source": "anuga/utilities/_animate_worker.py",
-   "tier": 6
-  },
-  {
-   "bytes": 2894,
-   "path": "_docstrings/anuga/utilities/_sww_frames.py.md",
-   "source": "anuga/utilities/_sww_frames.py",
-   "tier": 6
-  },
-  {
-   "bytes": 15822,
-   "path": "_docstrings/anuga/utilities/animate.py.md",
-   "source": "anuga/utilities/animate.py",
    "tier": 6
   },
   {
@@ -1399,18 +1477,6 @@
    "tier": 6
   },
   {
-   "bytes": 3860,
-   "path": "_docstrings/anuga/utilities/file_utils.py.md",
-   "source": "anuga/utilities/file_utils.py",
-   "tier": 6
-  },
-  {
-   "bytes": 1523,
-   "path": "_docstrings/anuga/utilities/function_utils.py.md",
-   "source": "anuga/utilities/function_utils.py",
-   "tier": 6
-  },
-  {
    "bytes": 2886,
    "path": "_docstrings/anuga/utilities/interp.py.md",
    "source": "anuga/utilities/interp.py",
@@ -1426,12 +1492,6 @@
    "bytes": 680,
    "path": "_docstrings/anuga/utilities/log_analyser.py.md",
    "source": "anuga/utilities/log_analyser.py",
-   "tier": 6
-  },
-  {
-   "bytes": 1242,
-   "path": "_docstrings/anuga/utilities/mem_time_equation.py.md",
-   "source": "anuga/utilities/mem_time_equation.py",
    "tier": 6
   },
   {
@@ -1456,18 +1516,6 @@
    "bytes": 4395,
    "path": "_docstrings/anuga/utilities/parallel_abstraction.py.md",
    "source": "anuga/utilities/parallel_abstraction.py",
-   "tier": 6
-  },
-  {
-   "bytes": 434,
-   "path": "_docstrings/anuga/utilities/parse_time.py.md",
-   "source": "anuga/utilities/parse_time.py",
-   "tier": 6
-  },
-  {
-   "bytes": 16002,
-   "path": "_docstrings/anuga/utilities/plot_utils.py.md",
-   "source": "anuga/utilities/plot_utils.py",
    "tier": 6
   },
   {
@@ -1498,18 +1546,6 @@
    "bytes": 19193,
    "path": "_docstrings/anuga/utilities/spatialInputUtil.py.md",
    "source": "anuga/utilities/spatialInputUtil.py",
-   "tier": 6
-  },
-  {
-   "bytes": 3555,
-   "path": "_docstrings/anuga/utilities/sww_merge.py.md",
-   "source": "anuga/utilities/sww_merge.py",
-   "tier": 6
-  },
-  {
-   "bytes": 9918,
-   "path": "_docstrings/anuga/utilities/system_tools.py.md",
-   "source": "anuga/utilities/system_tools.py",
    "tier": 6
   },
   {
@@ -1579,12 +1615,6 @@
    "tier": 6
   },
   {
-   "bytes": 434,
-   "path": "_docstrings/archive/visualiser/numerical_dam_break_dry.py.md",
-   "source": "archive/visualiser/numerical_dam_break_dry.py",
-   "tier": 6
-  },
-  {
    "bytes": 1464,
    "path": "_docstrings/archive/visualiser/offline.py.md",
    "source": "archive/visualiser/offline.py",
@@ -1609,12 +1639,6 @@
    "tier": 6
   },
   {
-   "bytes": 1107,
-   "path": "_docstrings/archive/visualiser_new/feature.py.md",
-   "source": "archive/visualiser_new/feature.py",
-   "tier": 6
-  },
-  {
    "bytes": 694,
    "path": "_docstrings/archive/visualiser_new/height_quantity.py.md",
    "source": "archive/visualiser_new/height_quantity.py",
@@ -1624,12 +1648,6 @@
    "bytes": 396,
    "path": "_docstrings/archive/visualiser_new/sww_visualiser.py.md",
    "source": "archive/visualiser_new/sww_visualiser.py",
-   "tier": 6
-  },
-  {
-   "bytes": 2971,
-   "path": "_docstrings/archive/visualiser_new/visualiser.py.md",
-   "source": "archive/visualiser_new/visualiser.py",
    "tier": 6
   },
   {
@@ -1669,12 +1687,6 @@
    "tier": 6
   },
   {
-   "bytes": 964,
-   "path": "_docstrings/docs/capture_gui_screenshots.py.md",
-   "source": "docs/capture_gui_screenshots.py",
-   "tier": 6
-  },
-  {
    "bytes": 1872,
    "path": "_docstrings/docs/source/_ext/spec_label.py.md",
    "source": "docs/source/_ext/spec_label.py",
@@ -1690,12 +1702,6 @@
    "bytes": 806,
    "path": "_docstrings/docs/source/setup_anuga_script/make_sediment_decision_chart.py.md",
    "source": "docs/source/setup_anuga_script/make_sediment_decision_chart.py",
-   "tier": 6
-  },
-  {
-   "bytes": 1566,
-   "path": "_docstrings/sandpit/sediment_examples/compare_with_anugased.py.md",
-   "source": "sandpit/sediment_examples/compare_with_anugased.py",
    "tier": 6
   },
   {
@@ -1729,12 +1735,6 @@
    "tier": 6
   },
   {
-   "bytes": 13554,
-   "path": "_docstrings/scripts/anuga_sww_gui.py.md",
-   "source": "scripts/anuga_sww_gui.py",
-   "tier": 6
-  },
-  {
    "bytes": 286,
    "path": "_docstrings/scripts/anuga_sww_merge.py.md",
    "source": "scripts/anuga_sww_merge.py",
@@ -1744,12 +1744,6 @@
    "bytes": 2352,
    "path": "_docstrings/scripts/anuga_toml_run.py.md",
    "source": "scripts/anuga_toml_run.py",
-   "tier": 6
-  },
-  {
-   "bytes": 2006,
-   "path": "_docstrings/scripts/run_benchmark_grid.py.md",
-   "source": "scripts/run_benchmark_grid.py",
    "tier": 6
   },
   {
@@ -1794,29 +1788,281 @@
    "tier": 0
   },
   {
-   "bytes": 12577,
+   "bytes": 6009,
    "directives_marked": 0,
-   "directives_replaced": 12,
-   "kept_code_blocks": 0,
-   "kind": "doc",
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "docstrings-python",
    "names_redacted": 0,
-   "path": "docs/hold/boundaries.rst",
-   "sha256": "6a90ce632924cb715f9d8863ac90884cfde7e45216c0870bdae2d2d59a80ffa0",
-   "source": "docs/hold/boundaries.rst",
+   "path": "_docstrings/anuga/abstract_2d_finite_volumes/basic_mesh.py.md",
+   "sha256": "e5e01adc23eea9bc034e75c2b27390d5c8d6f1aed2fd140657395ca5acb58031",
+   "source": "anuga/abstract_2d_finite_volumes/basic_mesh.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
    "tier": 4
   },
   {
-   "bytes": 2172,
+   "bytes": 3754,
    "directives_marked": 0,
-   "directives_replaced": 3,
+   "directives_replaced": 0,
    "kept_code_blocks": 0,
-   "kind": "doc",
+   "kind": "docstrings-python",
    "names_redacted": 0,
-   "path": "docs/hold/domain.rst",
-   "sha256": "deead1d9c28e0eb2140e9fde794d4010c741002f1184a5835d2f702aeb032a91",
-   "source": "docs/hold/domain.rst",
+   "path": "_docstrings/anuga/abstract_2d_finite_volumes/file_function.py.md",
+   "sha256": "822514755b7228d5b01da31267eceeb6e07f07154ae3184ea25140deb6071898",
+   "source": "anuga/abstract_2d_finite_volumes/file_function.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 7804,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/anuga/abstract_2d_finite_volumes/gauge.py.md",
+   "sha256": "8ec502d23e045c71a9ca1c306cbac5e3b7c89abf2658a141f1486268dbeb099a",
+   "source": "anuga/abstract_2d_finite_volumes/gauge.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 8154,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/anuga/abstract_2d_finite_volumes/generic_boundary_conditions.py.md",
+   "sha256": "21f8d2e6513f218d5af5d133665c06e9e9bd3b14cec5c6db64486edb2a85cc56",
+   "source": "anuga/abstract_2d_finite_volumes/generic_boundary_conditions.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 39677,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/anuga/abstract_2d_finite_volumes/generic_domain.py.md",
+   "sha256": "14ae935e13d484bb297aaa9e06b20a608ef9d265271dde424fbb2de08d188281",
+   "source": "anuga/abstract_2d_finite_volumes/generic_domain.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 16735,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/anuga/abstract_2d_finite_volumes/neighbour_mesh.py.md",
+   "sha256": "bfe9dd63772d3253a5a70539df7f1d595afe3c39b3e7d788cced0b84c3a78151",
+   "source": "anuga/abstract_2d_finite_volumes/neighbour_mesh.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 27921,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 3,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/anuga/abstract_2d_finite_volumes/quantity.py.md",
+   "sha256": "e8677e2c8d1876dc0f9c8fd94e2126f0d04e6b407bd40dbe239cf4937de903c2",
+   "source": "anuga/abstract_2d_finite_volumes/quantity.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 17799,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/anuga/abstract_2d_finite_volumes/util.py.md",
+   "sha256": "4e112f6d2afbc48ee4b6be557f4ab6c44e2e3bf5f73678a31492577daa874ec2",
+   "source": "anuga/abstract_2d_finite_volumes/util.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3282,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/anuga/advection/advection.py.md",
+   "sha256": "c1eb0712103f6623deeda786b76557dcab67964e42c21a99ad038e6f34e6ff12",
+   "source": "anuga/advection/advection.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 2028,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/anuga/anuga_exceptions.py.md",
+   "sha256": "8b5d105adf4bc034e543dc02219569a8f736cc7a45c708e62acb3a0301f405f9",
+   "source": "anuga/anuga_exceptions.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 19478,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/anuga/caching/caching.py.md",
+   "sha256": "9e0cad2c5b34ed0426a75ae8db19945d839b1e4d0793268add8d7da4edd8ff21",
+   "source": "anuga/caching/caching.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3925,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/anuga/damage_modelling/exposure.py.md",
+   "sha256": "1d064a685a9a07ef8db45afe27a0f41a80c2773da122687b38d96c9b57215d9a",
+   "source": "anuga/damage_modelling/exposure.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 15175,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 2,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/anuga/extras.py.md",
+   "sha256": "54b9e77b9d325cbe14fb4f08ab02bb8db54ca447971230020a45096a1f152f8d",
+   "source": "anuga/extras.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 1743,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/anuga/file/__init__.py.md",
+   "sha256": "4eddedff2187b5fd7a0411013ec285ed9dba21fcf6e693aff7ce6eebf82a7340",
+   "source": "anuga/file/__init__.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 5089,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/anuga/file/csv_file.py.md",
+   "sha256": "81be0b1ea1f114e63c0bb429a88a5443f3dfacfdb7deb2842e4bc8bcfc1fe74e",
+   "source": "anuga/file/csv_file.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 941,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/anuga/file/mux.py.md",
+   "sha256": "c2d5d9ae03b8e8c7cd0f268a41376527dd48399f9f6a42e5037a6b23620442fc",
+   "source": "anuga/file/mux.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 2202,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/anuga/file/netcdf.py.md",
+   "sha256": "8b7f02d4540cf9f19e530d841fd4459076579c239f16a1914652b8f121a81e31",
+   "source": "anuga/file/netcdf.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3263,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/anuga/file/sts.py.md",
+   "sha256": "72caff25c47964917d48baf5942f1d9fccddd82e0aa45d79d61ae799cc7c242c",
+   "source": "anuga/file/sts.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3030,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/anuga/file/urs.py.md",
+   "sha256": "c72e352a2ff89bc43e270b7652f68c9c1f3f1062475e1fa199f9fe4ccd43dd2c",
+   "source": "anuga/file/urs.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 808,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/anuga/file_conversion/sww2pts.py.md",
+   "sha256": "6567abc44f38ad8f81b9f1294a0ba12baae663c64f40fd3c780f81229d621a1e",
+   "source": "anuga/file_conversion/sww2pts.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
    "tier": 4
@@ -1836,108 +2082,6 @@
    "tier": 1
   },
   {
-   "bytes": 1857,
-   "directives_marked": 1,
-   "directives_replaced": 1,
-   "kept_code_blocks": 2,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/hold/operators.rst",
-   "sha256": "f9c6772f1f34c67ae1d1aa885d8b3458c7a058b5e890fd241c613b5c4fdbb601",
-   "source": "docs/hold/operators.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 358,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/requirements.txt",
-   "sha256": "e6305f90c198116c4a2b09a1d087d14003e48d19b5b7d5b431d7de00709cd40d",
-   "source": "docs/requirements.txt",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 314,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/source/appendices/advanced_script.rst",
-   "sha256": "4111a65b1ac202157a4243da08dabd522c3a408fe6a50f9b56387bb6baabd8b3",
-   "source": "docs/source/appendices/advanced_script.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 9659,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 4,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/source/appendices/arr_design_rainfall.rst",
-   "sha256": "dd1421b2620a929835ab46260f3e6e13615dce1658c67ec9b1f42a03905db102",
-   "source": "docs/source/appendices/arr_design_rainfall.rst",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "for loop (Python)": 1
-   },
-   "tier": 4
-  },
-  {
-   "bytes": 5404,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 3,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/source/appendices/checkpointing.rst",
-   "sha256": "62c417bd167db4471f0d7fa57c4adedc42552d7336e43ee128d24195c5b8db14",
-   "source": "docs/source/appendices/checkpointing.rst",
-   "stripped_blocks": 2,
-   "stripped_by_rule": {
-    "for loop (Python)": 2
-   },
-   "tier": 4
-  },
-  {
-   "bytes": 7729,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 4,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/source/appendices/compute_modes.rst",
-   "sha256": "26e8ff463a3391a1d60b3b9e4a5fe75ca89b6064d819420f5e1985ca3fbf46b3",
-   "source": "docs/source/appendices/compute_modes.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 2605,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 3,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/source/appendices/contributing.rst",
-   "sha256": "7789f844d1514e3cb7fdf8f854222419d9644846bd8537e59a66df86e00ae550",
-   "source": "docs/source/appendices/contributing.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
    "bytes": 5861,
    "directives_marked": 0,
    "directives_replaced": 0,
@@ -1952,20 +2096,6 @@
    "tier": 3
   },
   {
-   "bytes": 79682,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 102,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/source/appendices/physics_spec.md",
-   "sha256": "3e3637e5e883ab3fc5e8eb2aefdebf522436b3bfd7801d8bdc549f2ca479d5d5",
-   "source": "docs/source/appendices/physics_spec.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
    "bytes": 4320,
    "directives_marked": 0,
    "directives_replaced": 0,
@@ -1978,62 +2108,6 @@
    "stripped_blocks": 0,
    "stripped_by_rule": {},
    "tier": 3
-  },
-  {
-   "bytes": 48596,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 4,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/source/appendices/sediment_physics.rst",
-   "sha256": "3d85ca93474b30ca6c8a94709722ccc88275ff3e3a3ab74c830e338fb6ba1f55",
-   "source": "docs/source/appendices/sediment_physics.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 3905,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/source/background.rst",
-   "sha256": "41f5ba75f164cce69b31a9a86656dc731b5f4d3560880baf84ab876a1f50ddee",
-   "source": "docs/source/background.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 4515,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 2,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/source/citing.rst",
-   "sha256": "61de74d88ffd9f61c54f825a5d023155688257682c969aebf83fc77784a26c88",
-   "source": "docs/source/citing.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 2918,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/source/glossary.rst",
-   "sha256": "eb0895f7ae6f8a7f7b1a7c183d81a8ba3e2527be4af0b28f1f76be90294a376d",
-   "source": "docs/source/glossary.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
   },
   {
    "bytes": 2170,
@@ -2064,78 +2138,6 @@
    "tier": 1
   },
   {
-   "bytes": 2460,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 5,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/source/installation/install_anuga.rst",
-   "sha256": "76b1a28b2921834524e3976dca6ce32fad2eee38575f9f6bae5d3a69761965d1",
-   "source": "docs/source/installation/install_anuga.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 51,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/source/installation/install_anuga_developers.rst",
-   "sha256": "3e16e2ff8918d0bb8b1297e8b4bbd601aae65ce45198ef2bc4bf2965d4d7f963",
-   "source": "docs/source/installation/install_anuga_developers.rst",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "python def": 1
-   },
-   "tier": 4
-  },
-  {
-   "bytes": 3073,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 5,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/source/installation/install_python.rst",
-   "sha256": "00a45f6aef7f3e44b9358fbb6249375a8d2bf98f02e35084af2fb3730c40d5c9",
-   "source": "docs/source/installation/install_python.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 11195,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/source/mathematical_background.rst",
-   "sha256": "5d9125f4faeb5373ba1e7a7ed10ebe864f690fe3d9ffde2c51e442424325b361",
-   "source": "docs/source/mathematical_background.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 707,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/source/parallel/advanced.rst",
-   "sha256": "e0557e633c968cd865c788789e535fd4968aafa99a8ef43cee23b7db0592159f",
-   "source": "docs/source/parallel/advanced.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
    "bytes": 1219,
    "directives_marked": 0,
    "directives_replaced": 0,
@@ -2150,51 +2152,45 @@
    "tier": 1
   },
   {
-   "bytes": 15841,
+   "bytes": 18377,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 7,
+   "kept_code_blocks": 11,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/source/parallel/use_parallel_mpi.rst",
-   "sha256": "5bfef89a9819cae6db9de79de8195631e59748298b9364a3994642f46bdb50bc",
+   "sha256": "462de360de653134958c0938ec0e0acfcee0e3fc6acac615ea7a22e5d2e11a5c",
    "source": "docs/source/parallel/use_parallel_mpi.rst",
-   "stripped_blocks": 4,
-   "stripped_by_rule": {
-    "for loop (Python)": 4
-   },
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
    "tier": 3
   },
   {
-   "bytes": 412,
+   "bytes": 832,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 1,
+   "kept_code_blocks": 2,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/source/quickstart.rst",
-   "sha256": "1a6e6b8dc0d972ee2d7c16097d6e68c148634840c670b88c98255a0adf71c16c",
+   "sha256": "b229db2bba077a1c445c2e7c69f3e6e664b5dd50550bdfcb0ee4c1e4f5cdacb4",
    "source": "docs/source/quickstart.rst",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "for loop (Python)": 1
-   },
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
    "tier": 1
   },
   {
-   "bytes": 11975,
+   "bytes": 12716,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 12,
+   "kept_code_blocks": 13,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/source/reference/file_formats.rst",
-   "sha256": "2e765731d72d8a7ca2af1b7ef2892fd11cfbe91d5cff50eb0265bc44822a6951",
+   "sha256": "c36dfe5e6f8ec23cc430d964ca654a50a7cc48d0b00ebf67ecbe727419bb5df9",
    "source": "docs/source/reference/file_formats.rst",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "for loop (Python)": 1
-   },
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
    "tier": 3
   },
   {
@@ -2226,19 +2222,17 @@
    "tier": 3
   },
   {
-   "bytes": 6856,
+   "bytes": 10363,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 6,
+   "kept_code_blocks": 13,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/source/setup_anuga_script/evolve.rst",
-   "sha256": "de36194803c3b92cd3f94d05fb64a1abb5f04a33b3aaf5cbf0dd8cd86506e585",
+   "sha256": "25212d0c32380dab0c11f635d763836e71af68373a8020c3f39e7d366c24c580",
    "source": "docs/source/setup_anuga_script/evolve.rst",
-   "stripped_blocks": 7,
-   "stripped_by_rule": {
-    "for loop (Python)": 7
-   },
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
    "tier": 3
   },
   {
@@ -2256,52 +2250,47 @@
    "tier": 3
   },
   {
-   "bytes": 1135,
+   "bytes": 2655,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/source/setup_anuga_script/index.rst",
-   "sha256": "7b629f916af83c779bde3ecce78b0f963cd817243f81c44372efca08a2a1bbad",
-   "source": "docs/source/setup_anuga_script/index.rst",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "for loop (Python)": 1
-   },
-   "tier": 1
-  },
-  {
-   "bytes": 11379,
-   "directives_marked": 0,
-   "directives_replaced": 7,
    "kept_code_blocks": 1,
    "kind": "doc",
    "names_redacted": 0,
+   "path": "docs/source/setup_anuga_script/index.rst",
+   "sha256": "e67d3973563c454866e1be24230582c36be5c69a7bf844e9b866109a308524dc",
+   "source": "docs/source/setup_anuga_script/index.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 1
+  },
+  {
+   "bytes": 12421,
+   "directives_marked": 0,
+   "directives_replaced": 7,
+   "kept_code_blocks": 3,
+   "kind": "doc",
+   "names_redacted": 0,
    "path": "docs/source/setup_anuga_script/rainfall.rst",
-   "sha256": "207809721e9b210099bfc3cf844ad3cc1994318e0e6ad3d1f2e5ea41bf59cd64",
+   "sha256": "9913e198b2d09e0e562e875a661e487c211d6e70272edb2af3e0a5a079823c1e",
    "source": "docs/source/setup_anuga_script/rainfall.rst",
-   "stripped_blocks": 3,
+   "stripped_blocks": 1,
    "stripped_by_rule": {
-    "for loop (Python)": 2,
     "lambda bound to a name": 1
    },
    "tier": 3
   },
   {
-   "bytes": 14076,
+   "bytes": 15257,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 10,
+   "kept_code_blocks": 11,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/source/setup_anuga_script/tracers.rst",
-   "sha256": "24545b71e880b271c5dfde4773f7e853e506a789b9dc54b2bb24cc5ba64cd765",
+   "sha256": "1a749f2f35ca9dd89d8efcbbd44bd710ab7bca62be9a7b86bac4c034b3a00a0e",
    "source": "docs/source/setup_anuga_script/tracers.rst",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "for loop (Python)": 1
-   },
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
    "tier": 3
   },
   {
@@ -2350,10 +2339,10 @@
   }
  ],
  "made_by": "benchmark/claims_r5/make_docs.py",
- "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 other pages, 5 docstring files matching them, 6 other docstring files; then path; greedy fit",
+ "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 docstring files whose source path, a qualified name or a docstring matches them, 5 other pages, 6 other docstring files; then path; greedy fit",
  "python_unparsed": [],
  "repo": "GeoscienceAustralia/anuga_core",
  "rules": "Documentation only: README at the root, files under docs/ or doc/ (.md .rst .txt .tex; notebook markdown cells), and docstrings of Python and Julia sources (signature line and docstring, no bodies). Other languages: no docstrings extracted. Code blocks that define code are replaced by '[code block removed]'. Test, example and benchmark paths are excluded. A few names the repository may not contain are replaced by '[name removed]'.",
- "total_bytes": 399982,
+ "total_bytes": 399969,
  "tree_sha256": "c61ac91da1528e2f181ea457d091749692455c49582b28d4c397f65e0f0b8b8d"
 }

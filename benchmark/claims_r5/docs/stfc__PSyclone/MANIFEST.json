@@ -7,130 +7,322 @@
  ],
  "dropped_for_cap": [
   {
+   "bytes": 51278,
+   "path": "_docstrings/src/psyclone/psyGen.py.md",
+   "source": "src/psyclone/psyGen.py",
+   "tier": 4
+  },
+  {
+   "bytes": 18343,
+   "path": "_docstrings/src/psyclone/psyir/backend/sympy_writer.py.md",
+   "source": "src/psyclone/psyir/backend/sympy_writer.py",
+   "tier": 4
+  },
+  {
+   "bytes": 78329,
+   "path": "_docstrings/src/psyclone/psyir/frontend/fparser2.py.md",
+   "source": "src/psyclone/psyir/frontend/fparser2.py",
+   "tier": 4
+  },
+  {
+   "bytes": 27220,
+   "path": "_docstrings/src/psyclone/psyir/nodes/acc_directives.py.md",
+   "source": "src/psyclone/psyir/nodes/acc_directives.py",
+   "tier": 4
+  },
+  {
+   "bytes": 13652,
+   "path": "_docstrings/src/psyclone/psyir/nodes/array_mixin.py.md",
+   "source": "src/psyclone/psyir/nodes/array_mixin.py",
+   "tier": 4
+  },
+  {
+   "bytes": 49958,
+   "path": "_docstrings/src/psyclone/psyir/nodes/omp_directives.py.md",
+   "source": "src/psyclone/psyir/nodes/omp_directives.py",
+   "tier": 4
+  },
+  {
+   "bytes": 3869,
+   "path": "_docstrings/src/psyclone/psyir/nodes/omp_task_directive.py.md",
+   "source": "src/psyclone/psyir/nodes/omp_task_directive.py",
+   "tier": 4
+  },
+  {
+   "bytes": 12061,
+   "path": "_docstrings/src/psyclone/psyir/nodes/psy_data_node.py.md",
+   "source": "src/psyclone/psyir/nodes/psy_data_node.py",
+   "tier": 4
+  },
+  {
+   "bytes": 7668,
+   "path": "_docstrings/src/psyclone/psyir/symbols/datasymbol.py.md",
+   "source": "src/psyclone/psyir/symbols/datasymbol.py",
+   "tier": 4
+  },
+  {
+   "bytes": 32320,
+   "path": "_docstrings/src/psyclone/psyir/symbols/datatypes.py.md",
+   "source": "src/psyclone/psyir/symbols/datatypes.py",
+   "tier": 4
+  },
+  {
+   "bytes": 3064,
+   "path": "_docstrings/src/psyclone/psyir/transformations/acc_loop_trans.py.md",
+   "source": "src/psyclone/psyir/transformations/acc_loop_trans.py",
+   "tier": 4
+  },
+  {
+   "bytes": 5684,
+   "path": "_docstrings/src/psyclone/psyir/transformations/acc_update_trans.py.md",
+   "source": "src/psyclone/psyir/transformations/acc_update_trans.py",
+   "tier": 4
+  },
+  {
+   "bytes": 2842,
+   "path": "_docstrings/src/psyclone/psyir/transformations/extract_trans.py.md",
+   "source": "src/psyclone/psyir/transformations/extract_trans.py",
+   "tier": 4
+  },
+  {
+   "bytes": 4162,
+   "path": "_docstrings/src/psyclone/psyir/transformations/omp_task_trans.py.md",
+   "source": "src/psyclone/psyir/transformations/omp_task_trans.py",
+   "tier": 4
+  },
+  {
+   "bytes": 7435,
+   "path": "_docstrings/src/psyclone/psyir/transformations/omp_taskloop_trans.py.md",
+   "source": "src/psyclone/psyir/transformations/omp_taskloop_trans.py",
+   "tier": 4
+  },
+  {
+   "bytes": 6313,
+   "path": "_docstrings/src/psyclone/psyir/transformations/parallel_loop_trans.py.md",
+   "source": "src/psyclone/psyir/transformations/parallel_loop_trans.py",
+   "tier": 4
+  },
+  {
+   "bytes": 2930,
+   "path": "_docstrings/src/psyclone/psyir/transformations/read_only_verify_trans.py.md",
+   "source": "src/psyclone/psyir/transformations/read_only_verify_trans.py",
+   "tier": 4
+  },
+  {
+   "bytes": 4710,
+   "path": "_docstrings/src/psyclone/psyir/transformations/replace_induction_variables_trans.py.md",
+   "source": "src/psyclone/psyir/transformations/replace_induction_variables_trans.py",
+   "tier": 4
+  },
+  {
+   "bytes": 2988,
+   "path": "_docstrings/src/psyclone/psyir/transformations/value_range_check_trans.py.md",
+   "source": "src/psyclone/psyir/transformations/value_range_check_trans.py",
+   "tier": 4
+  },
+  {
+   "bytes": 36217,
+   "path": "_docstrings/src/psyclone/transformations.py.md",
+   "source": "src/psyclone/transformations.py",
+   "tier": 4
+  },
+  {
+   "bytes": 922,
+   "path": "_docstrings/tutorial/practicals/LFRic/building_code/3_time_evolution/plot_xy_slices.py.md",
+   "source": "tutorial/practicals/LFRic/building_code/3_time_evolution/plot_xy_slices.py",
+   "tier": 4
+  },
+  {
+   "bytes": 1447,
+   "path": "doc/README.md",
+   "source": "doc/README.md",
+   "tier": 5
+  },
+  {
+   "bytes": 53345,
+   "path": "doc/developer_guide/APIs.rst",
+   "source": "doc/developer_guide/APIs.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 10713,
+   "path": "doc/developer_guide/coding-style.rst",
+   "source": "doc/developer_guide/coding-style.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 454,
+   "path": "doc/developer_guide/contribution_guidelines.rst",
+   "source": "doc/developer_guide/contribution_guidelines.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 26287,
+   "path": "doc/developer_guide/dependency.rst",
+   "source": "doc/developer_guide/dependency.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 8438,
+   "path": "doc/developer_guide/module_manager.rst",
+   "source": "doc/developer_guide/module_manager.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 29698,
+   "path": "doc/developer_guide/psy_data.rst",
+   "source": "doc/developer_guide/psy_data.rst",
+   "tier": 5
+  },
+  {
    "bytes": 52199,
    "path": "doc/developer_guide/psyir.rst",
    "source": "doc/developer_guide/psyir.rst",
-   "tier": 4
+   "tier": 5
+  },
+  {
+   "bytes": 14801,
+   "path": "doc/developer_guide/psyir_frontends_backends.rst",
+   "source": "doc/developer_guide/psyir_frontends_backends.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 21033,
+   "path": "doc/developer_guide/psyir_symbols.rst",
+   "source": "doc/developer_guide/psyir_symbols.rst",
+   "tier": 5
   },
   {
    "bytes": 18783,
    "path": "doc/developer_guide/psykal.rst",
    "source": "doc/developer_guide/psykal.rst",
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 10238,
    "path": "doc/developer_guide/sympy.rst",
    "source": "doc/developer_guide/sympy.rst",
-   "tier": 4
+   "tier": 5
   },
   {
-   "bytes": 25828,
+   "bytes": 26555,
    "path": "doc/developer_guide/transformations.rst",
    "source": "doc/developer_guide/transformations.rst",
-   "tier": 4
+   "tier": 5
+  },
+  {
+   "bytes": 6468,
+   "path": "doc/tutorials_and_examples/examples_intro.rst",
+   "source": "doc/tutorials_and_examples/examples_intro.rst",
+   "tier": 5
   },
   {
    "bytes": 9329,
    "path": "doc/tutorials_and_examples/gocean_examples.rst",
    "source": "doc/tutorials_and_examples/gocean_examples.rst",
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 14566,
    "path": "doc/tutorials_and_examples/lfric_examples.rst",
    "source": "doc/tutorials_and_examples/lfric_examples.rst",
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 3262,
    "path": "doc/tutorials_and_examples/nemo_examples.rst",
    "source": "doc/tutorials_and_examples/nemo_examples.rst",
-   "tier": 4
+   "tier": 5
+  },
+  {
+   "bytes": 1006,
+   "path": "doc/tutorials_and_examples/psyir_examples.rst",
+   "source": "doc/tutorials_and_examples/psyir_examples.rst",
+   "tier": 5
   },
   {
    "bytes": 1481,
    "path": "doc/tutorials_and_examples/tutorials.rst",
    "source": "doc/tutorials_and_examples/tutorials.rst",
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 9626,
    "path": "doc/user_guide/configuration.rst",
    "source": "doc/user_guide/configuration.rst",
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 13588,
    "path": "doc/user_guide/getting_going.rst",
    "source": "doc/user_guide/getting_going.rst",
-   "tier": 4
+   "tier": 5
   },
   {
-   "bytes": 33526,
+   "bytes": 34163,
    "path": "doc/user_guide/gocean1p0.rst",
    "source": "doc/user_guide/gocean1p0.rst",
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 14659,
    "path": "doc/user_guide/introduction_to_psykal.rst",
    "source": "doc/user_guide/introduction_to_psykal.rst",
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 8605,
    "path": "doc/user_guide/libraries.rst",
    "source": "doc/user_guide/libraries.rst",
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 22325,
    "path": "doc/user_guide/profiling.rst",
    "source": "doc/user_guide/profiling.rst",
-   "tier": 4
+   "tier": 5
   },
   {
-   "bytes": 29341,
+   "bytes": 29421,
    "path": "doc/user_guide/psyad.rst",
    "source": "doc/user_guide/psyad.rst",
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 22082,
    "path": "doc/user_guide/psyclone_command.rst",
    "source": "doc/user_guide/psyclone_command.rst",
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 19708,
    "path": "doc/user_guide/psyclone_kern.rst",
    "source": "doc/user_guide/psyclone_kern.rst",
-   "tier": 4
+   "tier": 5
   },
   {
-   "bytes": 41689,
+   "bytes": 42421,
    "path": "doc/user_guide/psyir.rst",
    "source": "doc/user_guide/psyir.rst",
-   "tier": 4
+   "tier": 5
   },
   {
-   "bytes": 23169,
+   "bytes": 25965,
    "path": "doc/user_guide/psyke.rst",
    "source": "doc/user_guide/psyke.rst",
-   "tier": 4
+   "tier": 5
   },
   {
-   "bytes": 69068,
+   "bytes": 75556,
    "path": "doc/user_guide/transformations.rst",
    "source": "doc/user_guide/transformations.rst",
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 5266,
    "path": "doc/user_guide/user_scripts.rst",
    "source": "doc/user_guide/user_scripts.rst",
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 1046,
@@ -166,12 +358,6 @@
    "bytes": 3925,
    "path": "_docstrings/src/psyclone/alg_gen.py.md",
    "source": "src/psyclone/alg_gen.py",
-   "tier": 6
-  },
-  {
-   "bytes": 19790,
-   "path": "_docstrings/src/psyclone/configuration.py.md",
-   "source": "src/psyclone/configuration.py",
    "tier": 6
   },
   {
@@ -214,6 +400,12 @@
    "bytes": 7790,
    "path": "_docstrings/src/psyclone/docstring_parser.py.md",
    "source": "src/psyclone/docstring_parser.py",
+   "tier": 6
+  },
+  {
+   "bytes": 296,
+   "path": "_docstrings/src/psyclone/domain/common/__init__.py.md",
+   "source": "src/psyclone/domain/common/__init__.py",
    "tier": 6
   },
   {
@@ -331,15 +523,9 @@
    "tier": 6
   },
   {
-   "bytes": 3526,
+   "bytes": 3672,
    "path": "_docstrings/src/psyclone/domain/gocean/transformations/gocean_const_loop_bounds_trans.py.md",
    "source": "src/psyclone/domain/gocean/transformations/gocean_const_loop_bounds_trans.py",
-   "tier": 6
-  },
-  {
-   "bytes": 2961,
-   "path": "_docstrings/src/psyclone/domain/gocean/transformations/gocean_extract_trans.py.md",
-   "source": "src/psyclone/domain/gocean/transformations/gocean_extract_trans.py",
    "tier": 6
   },
   {
@@ -349,13 +535,13 @@
    "tier": 6
   },
   {
-   "bytes": 3579,
+   "bytes": 4006,
    "path": "_docstrings/src/psyclone/domain/gocean/transformations/gocean_move_iteration_boundaries_inside_kernel_trans.py.md",
    "source": "src/psyclone/domain/gocean/transformations/gocean_move_iteration_boundaries_inside_kernel_trans.py",
    "tier": 6
   },
   {
-   "bytes": 13729,
+   "bytes": 14507,
    "path": "_docstrings/src/psyclone/domain/gocean/transformations/gocean_opencl_trans.py.md",
    "source": "src/psyclone/domain/gocean/transformations/gocean_opencl_trans.py",
    "tier": 6
@@ -595,12 +781,6 @@
    "tier": 6
   },
   {
-   "bytes": 19738,
-   "path": "_docstrings/src/psyclone/domain/lfric/kernel_interface.py.md",
-   "source": "src/psyclone/domain/lfric/kernel_interface.py",
-   "tier": 6
-  },
-  {
    "bytes": 12860,
    "path": "_docstrings/src/psyclone/domain/lfric/lfric_arg_descriptor.py.md",
    "source": "src/psyclone/domain/lfric/lfric_arg_descriptor.py",
@@ -622,12 +802,6 @@
    "bytes": 3054,
    "path": "_docstrings/src/psyclone/domain/lfric/lfric_collection.py.md",
    "source": "src/psyclone/domain/lfric/lfric_collection.py",
-   "tier": 6
-  },
-  {
-   "bytes": 2166,
-   "path": "_docstrings/src/psyclone/domain/lfric/lfric_constants.py.md",
-   "source": "src/psyclone/domain/lfric/lfric_constants.py",
    "tier": 6
   },
   {
@@ -715,12 +889,6 @@
    "tier": 6
   },
   {
-   "bytes": 3319,
-   "path": "_docstrings/src/psyclone/domain/lfric/lfric_run_time_checks.py.md",
-   "source": "src/psyclone/domain/lfric/lfric_run_time_checks.py",
-   "tier": 6
-  },
-  {
    "bytes": 2071,
    "path": "_docstrings/src/psyclone/domain/lfric/lfric_scalar_args.py.md",
    "source": "src/psyclone/domain/lfric/lfric_scalar_args.py",
@@ -772,12 +940,6 @@
    "bytes": 2877,
    "path": "_docstrings/src/psyclone/domain/lfric/transformations/lfric_colour_and_omp_trans.py.md",
    "source": "src/psyclone/domain/lfric/transformations/lfric_colour_and_omp_trans.py",
-   "tier": 6
-  },
-  {
-   "bytes": 2529,
-   "path": "_docstrings/src/psyclone/domain/lfric/transformations/lfric_extract_trans.py.md",
-   "source": "src/psyclone/domain/lfric/transformations/lfric_extract_trans.py",
    "tier": 6
   },
   {
@@ -835,21 +997,9 @@
    "tier": 6
   },
   {
-   "bytes": 34011,
-   "path": "_docstrings/src/psyclone/gocean1p0.py.md",
-   "source": "src/psyclone/gocean1p0.py",
-   "tier": 6
-  },
-  {
    "bytes": 1161,
    "path": "_docstrings/src/psyclone/kernel_tools.py.md",
    "source": "src/psyclone/kernel_tools.py",
-   "tier": 6
-  },
-  {
-   "bytes": 76671,
-   "path": "_docstrings/src/psyclone/lfric.py.md",
-   "source": "src/psyclone/lfric.py",
    "tier": 6
   },
   {
@@ -868,12 +1018,6 @@
    "bytes": 21276,
    "path": "_docstrings/src/psyclone/parse/algorithm.py.md",
    "source": "src/psyclone/parse/algorithm.py",
-   "tier": 6
-  },
-  {
-   "bytes": 4685,
-   "path": "_docstrings/src/psyclone/parse/file_info.py.md",
-   "source": "src/psyclone/parse/file_info.py",
    "tier": 6
   },
   {
@@ -904,12 +1048,6 @@
    "bytes": 2062,
    "path": "_docstrings/src/psyclone/profiler.py.md",
    "source": "src/psyclone/profiler.py",
-   "tier": 6
-  },
-  {
-   "bytes": 51278,
-   "path": "_docstrings/src/psyclone/psyGen.py.md",
-   "source": "src/psyclone/psyGen.py",
    "tier": 6
   },
   {
@@ -1051,12 +1189,6 @@
    "tier": 6
   },
   {
-   "bytes": 18343,
-   "path": "_docstrings/src/psyclone/psyir/backend/sympy_writer.py.md",
-   "source": "src/psyclone/psyir/backend/sympy_writer.py",
-   "tier": 6
-  },
-  {
    "bytes": 4330,
    "path": "_docstrings/src/psyclone/psyir/backend/visitor.py.md",
    "source": "src/psyclone/psyir/backend/visitor.py",
@@ -1081,12 +1213,6 @@
    "tier": 6
   },
   {
-   "bytes": 78288,
-   "path": "_docstrings/src/psyclone/psyir/frontend/fparser2.py.md",
-   "source": "src/psyclone/psyir/frontend/fparser2.py",
-   "tier": 6
-  },
-  {
    "bytes": 7832,
    "path": "_docstrings/src/psyclone/psyir/frontend/sympy_reader.py.md",
    "source": "src/psyclone/psyir/frontend/sympy_reader.py",
@@ -1105,12 +1231,6 @@
    "tier": 6
   },
   {
-   "bytes": 27220,
-   "path": "_docstrings/src/psyclone/psyir/nodes/acc_directives.py.md",
-   "source": "src/psyclone/psyir/nodes/acc_directives.py",
-   "tier": 6
-  },
-  {
    "bytes": 3728,
    "path": "_docstrings/src/psyclone/psyir/nodes/acc_mixins.py.md",
    "source": "src/psyclone/psyir/nodes/acc_mixins.py",
@@ -1126,12 +1246,6 @@
    "bytes": 1775,
    "path": "_docstrings/src/psyclone/psyir/nodes/array_member.py.md",
    "source": "src/psyclone/psyir/nodes/array_member.py",
-   "tier": 6
-  },
-  {
-   "bytes": 13652,
-   "path": "_docstrings/src/psyclone/psyir/nodes/array_mixin.py.md",
-   "source": "src/psyclone/psyir/nodes/array_mixin.py",
    "tier": 6
   },
   {
@@ -1273,7 +1387,7 @@
    "tier": 6
   },
   {
-   "bytes": 38443,
+   "bytes": 38781,
    "path": "_docstrings/src/psyclone/psyir/nodes/node.py.md",
    "source": "src/psyclone/psyir/nodes/node.py",
    "tier": 6
@@ -1282,18 +1396,6 @@
    "bytes": 15681,
    "path": "_docstrings/src/psyclone/psyir/nodes/omp_clauses.py.md",
    "source": "src/psyclone/psyir/nodes/omp_clauses.py",
-   "tier": 6
-  },
-  {
-   "bytes": 49958,
-   "path": "_docstrings/src/psyclone/psyir/nodes/omp_directives.py.md",
-   "source": "src/psyclone/psyir/nodes/omp_directives.py",
-   "tier": 6
-  },
-  {
-   "bytes": 3869,
-   "path": "_docstrings/src/psyclone/psyir/nodes/omp_task_directive.py.md",
-   "source": "src/psyclone/psyir/nodes/omp_task_directive.py",
    "tier": 6
   },
   {
@@ -1309,12 +1411,6 @@
    "tier": 6
   },
   {
-   "bytes": 12061,
-   "path": "_docstrings/src/psyclone/psyir/nodes/psy_data_node.py.md",
-   "source": "src/psyclone/psyir/nodes/psy_data_node.py",
-   "tier": 6
-  },
-  {
    "bytes": 6678,
    "path": "_docstrings/src/psyclone/psyir/nodes/ranges.py.md",
    "source": "src/psyclone/psyir/nodes/ranges.py",
@@ -1327,7 +1423,7 @@
    "tier": 6
   },
   {
-   "bytes": 7611,
+   "bytes": 7816,
    "path": "_docstrings/src/psyclone/psyir/nodes/reference.py.md",
    "source": "src/psyclone/psyir/nodes/reference.py",
    "tier": 6
@@ -1414,18 +1510,6 @@
    "bytes": 3814,
    "path": "_docstrings/src/psyclone/psyir/symbols/data_type_symbol.py.md",
    "source": "src/psyclone/psyir/symbols/data_type_symbol.py",
-   "tier": 6
-  },
-  {
-   "bytes": 7668,
-   "path": "_docstrings/src/psyclone/psyir/symbols/datasymbol.py.md",
-   "source": "src/psyclone/psyir/symbols/datasymbol.py",
-   "tier": 6
-  },
-  {
-   "bytes": 32320,
-   "path": "_docstrings/src/psyclone/psyir/symbols/datatypes.py.md",
-   "source": "src/psyclone/psyir/symbols/datatypes.py",
    "tier": 6
   },
   {
@@ -1525,18 +1609,6 @@
    "tier": 6
   },
   {
-   "bytes": 2440,
-   "path": "_docstrings/src/psyclone/psyir/transformations/acc_loop_trans.py.md",
-   "source": "src/psyclone/psyir/transformations/acc_loop_trans.py",
-   "tier": 6
-  },
-  {
-   "bytes": 5684,
-   "path": "_docstrings/src/psyclone/psyir/transformations/acc_update_trans.py.md",
-   "source": "src/psyclone/psyir/transformations/acc_update_trans.py",
-   "tier": 6
-  },
-  {
    "bytes": 2773,
    "path": "_docstrings/src/psyclone/psyir/transformations/allarrayaccess2loop_trans.py.md",
    "source": "src/psyclone/psyir/transformations/allarrayaccess2loop_trans.py",
@@ -1582,12 +1654,6 @@
    "bytes": 1457,
    "path": "_docstrings/src/psyclone/psyir/transformations/debug_checksum_trans.py.md",
    "source": "src/psyclone/psyir/transformations/debug_checksum_trans.py",
-   "tier": 6
-  },
-  {
-   "bytes": 2842,
-   "path": "_docstrings/src/psyclone/psyir/transformations/extract_trans.py.md",
-   "source": "src/psyclone/psyir/transformations/extract_trans.py",
    "tier": 6
   },
   {
@@ -1645,7 +1711,7 @@
    "tier": 6
   },
   {
-   "bytes": 3285,
+   "bytes": 3366,
    "path": "_docstrings/src/psyclone/psyir/transformations/intrinsics/dotproduct2code_trans.py.md",
    "source": "src/psyclone/psyir/transformations/intrinsics/dotproduct2code_trans.py",
    "tier": 6
@@ -1669,7 +1735,7 @@
    "tier": 6
   },
   {
-   "bytes": 4027,
+   "bytes": 4343,
    "path": "_docstrings/src/psyclone/psyir/transformations/intrinsics/maxval2loop_trans.py.md",
    "source": "src/psyclone/psyir/transformations/intrinsics/maxval2loop_trans.py",
    "tier": 6
@@ -1687,13 +1753,13 @@
    "tier": 6
   },
   {
-   "bytes": 3986,
+   "bytes": 4300,
    "path": "_docstrings/src/psyclone/psyir/transformations/intrinsics/minval2loop_trans.py.md",
    "source": "src/psyclone/psyir/transformations/intrinsics/minval2loop_trans.py",
    "tier": 6
   },
   {
-   "bytes": 4069,
+   "bytes": 4367,
    "path": "_docstrings/src/psyclone/psyir/transformations/intrinsics/product2loop_trans.py.md",
    "source": "src/psyclone/psyir/transformations/intrinsics/product2loop_trans.py",
    "tier": 6
@@ -1705,7 +1771,7 @@
    "tier": 6
   },
   {
-   "bytes": 3856,
+   "bytes": 4154,
    "path": "_docstrings/src/psyclone/psyir/transformations/intrinsics/sum2loop_trans.py.md",
    "source": "src/psyclone/psyir/transformations/intrinsics/sum2loop_trans.py",
    "tier": 6
@@ -1717,7 +1783,7 @@
    "tier": 6
   },
   {
-   "bytes": 2463,
+   "bytes": 2535,
    "path": "_docstrings/src/psyclone/psyir/transformations/loop_swap_trans.py.md",
    "source": "src/psyclone/psyir/transformations/loop_swap_trans.py",
    "tier": 6
@@ -1732,12 +1798,6 @@
    "bytes": 2802,
    "path": "_docstrings/src/psyclone/psyir/transformations/loop_trans.py.md",
    "source": "src/psyclone/psyir/transformations/loop_trans.py",
-   "tier": 6
-  },
-  {
-   "bytes": 2067,
-   "path": "_docstrings/src/psyclone/psyir/transformations/mark_routine_for_gpu_mixin.py.md",
-   "source": "src/psyclone/psyir/transformations/mark_routine_for_gpu_mixin.py",
    "tier": 6
   },
   {
@@ -1801,13 +1861,13 @@
    "tier": 6
   },
   {
-   "bytes": 1337,
+   "bytes": 1415,
    "path": "_docstrings/src/psyclone/psyir/transformations/omp_parallel_loop_trans.py.md",
    "source": "src/psyclone/psyir/transformations/omp_parallel_loop_trans.py",
    "tier": 6
   },
   {
-   "bytes": 2001,
+   "bytes": 2625,
    "path": "_docstrings/src/psyclone/psyir/transformations/omp_parallel_trans.py.md",
    "source": "src/psyclone/psyir/transformations/omp_parallel_trans.py",
    "tier": 6
@@ -1819,27 +1879,9 @@
    "tier": 6
   },
   {
-   "bytes": 4162,
-   "path": "_docstrings/src/psyclone/psyir/transformations/omp_task_trans.py.md",
-   "source": "src/psyclone/psyir/transformations/omp_task_trans.py",
-   "tier": 6
-  },
-  {
-   "bytes": 6240,
-   "path": "_docstrings/src/psyclone/psyir/transformations/omp_taskloop_trans.py.md",
-   "source": "src/psyclone/psyir/transformations/omp_taskloop_trans.py",
-   "tier": 6
-  },
-  {
-   "bytes": 5579,
+   "bytes": 6681,
    "path": "_docstrings/src/psyclone/psyir/transformations/omp_taskwait_trans.py.md",
    "source": "src/psyclone/psyir/transformations/omp_taskwait_trans.py",
-   "tier": 6
-  },
-  {
-   "bytes": 6256,
-   "path": "_docstrings/src/psyclone/psyir/transformations/parallel_loop_trans.py.md",
-   "source": "src/psyclone/psyir/transformations/parallel_loop_trans.py",
    "tier": 6
   },
   {
@@ -1861,12 +1903,6 @@
    "tier": 6
   },
   {
-   "bytes": 2930,
-   "path": "_docstrings/src/psyclone/psyir/transformations/read_only_verify_trans.py.md",
-   "source": "src/psyclone/psyir/transformations/read_only_verify_trans.py",
-   "tier": 6
-  },
-  {
    "bytes": 2924,
    "path": "_docstrings/src/psyclone/psyir/transformations/reference2arrayrange_trans.py.md",
    "source": "src/psyclone/psyir/transformations/reference2arrayrange_trans.py",
@@ -1876,12 +1912,6 @@
    "bytes": 3639,
    "path": "_docstrings/src/psyclone/psyir/transformations/region_trans.py.md",
    "source": "src/psyclone/psyir/transformations/region_trans.py",
-   "tier": 6
-  },
-  {
-   "bytes": 4710,
-   "path": "_docstrings/src/psyclone/psyir/transformations/replace_induction_variables_trans.py.md",
-   "source": "src/psyclone/psyir/transformations/replace_induction_variables_trans.py",
    "tier": 6
   },
   {
@@ -1903,18 +1933,6 @@
    "tier": 6
   },
   {
-   "bytes": 2988,
-   "path": "_docstrings/src/psyclone/psyir/transformations/value_range_check_trans.py.md",
-   "source": "src/psyclone/psyir/transformations/value_range_check_trans.py",
-   "tier": 6
-  },
-  {
-   "bytes": 34181,
-   "path": "_docstrings/src/psyclone/transformations.py.md",
-   "source": "src/psyclone/transformations.py",
-   "tier": 6
-  },
-  {
    "bytes": 5224,
    "path": "_docstrings/src/psyclone/utils.py.md",
    "source": "src/psyclone/utils.py",
@@ -1924,12 +1942,6 @@
    "bytes": 425,
    "path": "_docstrings/src/psyclone/version.py.md",
    "source": "src/psyclone/version.py",
-   "tier": 6
-  },
-  {
-   "bytes": 922,
-   "path": "_docstrings/tutorial/practicals/LFRic/building_code/3_time_evolution/plot_xy_slices.py.md",
-   "source": "tutorial/practicals/LFRic/building_code/3_time_evolution/plot_xy_slices.py",
    "tier": 6
   },
   {
@@ -2451,99 +2463,146 @@
    "source": "doc/_ext/apilinks.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
-   "bytes": 296,
+   "bytes": 19790,
    "directives_marked": 0,
    "directives_replaced": 0,
    "kept_code_blocks": 0,
    "kind": "docstrings-python",
    "names_redacted": 0,
-   "path": "_docstrings/src/psyclone/domain/common/__init__.py.md",
-   "sha256": "acaf50cefd825a773b6b0eb9dd56f71afc29ee8d1c77262830b67bc72ddc051e",
-   "source": "src/psyclone/domain/common/__init__.py",
+   "path": "_docstrings/src/psyclone/configuration.py.md",
+   "sha256": "e3833842b615a752f13a8e618869aa47107667b8663294728e2b2435f61da327",
+   "source": "src/psyclone/configuration.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
-   "bytes": 1447,
+   "bytes": 2961,
    "directives_marked": 0,
    "directives_replaced": 0,
    "kept_code_blocks": 1,
-   "kind": "doc",
+   "kind": "docstrings-python",
    "names_redacted": 0,
-   "path": "doc/README.md",
-   "sha256": "6cbf5a544184f6b779fc97a8454679f7cef0f8ae9d265adf0c7917e36dc78c67",
-   "source": "doc/README.md",
+   "path": "_docstrings/src/psyclone/domain/gocean/transformations/gocean_extract_trans.py.md",
+   "sha256": "e3ff34e5a862850eaf7ac973070cfb486d2d98cd40c963a4f71125dd76e3036a",
+   "source": "src/psyclone/domain/gocean/transformations/gocean_extract_trans.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
    "tier": 4
   },
   {
-   "bytes": 53345,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 8,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/developer_guide/APIs.rst",
-   "sha256": "f11ae8eb51000544f11b54bb35ebfa8081bafb9c87ee6ca752d28aca7e6f5b6d",
-   "source": "doc/developer_guide/APIs.rst",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "Julia short-form function": 1
-   },
-   "tier": 4
-  },
-  {
-   "bytes": 10713,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 5,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/developer_guide/coding-style.rst",
-   "sha256": "c31e1ea3744165f6433f11eee49c4d9e87982af3fb552f869c9ad457236f720c",
-   "source": "doc/developer_guide/coding-style.rst",
-   "stripped_blocks": 4,
-   "stripped_by_rule": {
-    "Fortran do loop": 1,
-    "python def": 3
-   },
-   "tier": 4
-  },
-  {
-   "bytes": 454,
+   "bytes": 19738,
    "directives_marked": 0,
    "directives_replaced": 0,
    "kept_code_blocks": 0,
-   "kind": "doc",
+   "kind": "docstrings-python",
    "names_redacted": 0,
-   "path": "doc/developer_guide/contribution_guidelines.rst",
-   "sha256": "db0454afc819778e0700489b6ca74fd5ffeb96a1b2b01b1702350ed850fa7463",
-   "source": "doc/developer_guide/contribution_guidelines.rst",
+   "path": "_docstrings/src/psyclone/domain/lfric/kernel_interface.py.md",
+   "sha256": "386c377cb5529279cc49eba188f15340484b542eac52736e9566ed2d5dc3ce0f",
+   "source": "src/psyclone/domain/lfric/kernel_interface.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
    "tier": 4
   },
   {
-   "bytes": 23605,
-   "directives_marked": 7,
-   "directives_replaced": 9,
-   "kept_code_blocks": 8,
-   "kind": "doc",
+   "bytes": 2166,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
    "names_redacted": 0,
-   "path": "doc/developer_guide/dependency.rst",
-   "sha256": "7f46f5a3beb1203c066c18c77da78b3b6ebe743d28282a092541e659974ca4ac",
-   "source": "doc/developer_guide/dependency.rst",
-   "stripped_blocks": 6,
-   "stripped_by_rule": {
-    "Fortran do loop": 1,
-    "Julia short-form function": 2,
-    "for loop (Python)": 3
-   },
+   "path": "_docstrings/src/psyclone/domain/lfric/lfric_constants.py.md",
+   "sha256": "a8379606d847093e075babbc0d800314b82ddeb36c2712933d3fa26dcee031c0",
+   "source": "src/psyclone/domain/lfric/lfric_constants.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3319,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/src/psyclone/domain/lfric/lfric_run_time_checks.py.md",
+   "sha256": "d1b35f362a34bb20cbf474bf21dc5f74c89ce51a27f13655033bfdea67cc9b67",
+   "source": "src/psyclone/domain/lfric/lfric_run_time_checks.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 2529,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/src/psyclone/domain/lfric/transformations/lfric_extract_trans.py.md",
+   "sha256": "b922e96c91e9cb5a7b7198041471029478eb173c8a5de2e5e08e5896ad3afe16",
+   "source": "src/psyclone/domain/lfric/transformations/lfric_extract_trans.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 34011,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 2,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/src/psyclone/gocean1p0.py.md",
+   "sha256": "45b41a90efc878e8bc637a52946bd0d5d3a1a62f4b29b976b49e1fc7d741a912",
+   "source": "src/psyclone/gocean1p0.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 76671,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/src/psyclone/lfric.py.md",
+   "sha256": "445f9453f45932d10e4d6336b1f34e935d33696b97b7fb3a38fad82195071e49",
+   "source": "src/psyclone/lfric.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 4685,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/src/psyclone/parse/file_info.py.md",
+   "sha256": "9006118f16d229806404537a912ebc39e67bc566593203f6a5b89856fbdc4916",
+   "source": "src/psyclone/parse/file_info.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 2067,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/src/psyclone/psyir/transformations/mark_routine_for_gpu_mixin.py.md",
+   "sha256": "751a4b798939f7ad11abb961b7d3b3a5f4e43a56f7f9227fbb8dc8e6427c459c",
+   "source": "src/psyclone/psyir/transformations/mark_routine_for_gpu_mixin.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
    "tier": 4
   },
   {
@@ -2561,86 +2620,19 @@
    "tier": 1
   },
   {
-   "bytes": 7789,
-   "directives_marked": 1,
-   "directives_replaced": 2,
-   "kept_code_blocks": 3,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/developer_guide/module_manager.rst",
-   "sha256": "fa013fe1ea9e73bd281f9a4ad7770760369e84396fae945f7670b8f046e1ed78",
-   "source": "doc/developer_guide/module_manager.rst",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "for loop (Python)": 1
-   },
-   "tier": 4
-  },
-  {
-   "bytes": 29002,
-   "directives_marked": 0,
-   "directives_replaced": 2,
-   "kept_code_blocks": 10,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/developer_guide/psy_data.rst",
-   "sha256": "7d05624b3c0c57f3fe76786f2a982d9d9b489e35732b16c649e24754835f5dd3",
-   "source": "doc/developer_guide/psy_data.rst",
-   "stripped_blocks": 3,
-   "stripped_by_rule": {
-    "Fortran do loop": 1,
-    "Fortran subroutine / interface": 1,
-    "module / program": 1
-   },
-   "tier": 4
-  },
-  {
-   "bytes": 14801,
+   "bytes": 30217,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 5,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/developer_guide/psyir_frontends_backends.rst",
-   "sha256": "662ce3b4ea6d98c93401d4a84e2030074e646fb4356996c4b606ee460fad7d70",
-   "source": "doc/developer_guide/psyir_frontends_backends.rst",
-   "stripped_blocks": 5,
-   "stripped_by_rule": {
-    "class (Python)": 5
-   },
-   "tier": 4
-  },
-  {
-   "bytes": 21033,
-   "directives_marked": 4,
-   "directives_replaced": 4,
-   "kept_code_blocks": 9,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/developer_guide/psyir_symbols.rst",
-   "sha256": "15957a708139d70d63bf4127d0333545a2c5ae423d5d9c6960353487b8397595",
-   "source": "doc/developer_guide/psyir_symbols.rst",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "Fortran subroutine / interface": 1
-   },
-   "tier": 4
-  },
-  {
-   "bytes": 29381,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 19,
+   "kept_code_blocks": 21,
    "kind": "doc",
    "names_redacted": 0,
    "path": "doc/developer_guide/working_practises.rst",
-   "sha256": "aaa778ede1210376e5bcaa263358d54c679b89f7affd130ae3e8d7153ef12b94",
+   "sha256": "39d6c7b1d3b357db76c2e7a135fb5e23bd0d46e62a83c294b79a10ed3cfe863f",
    "source": "doc/developer_guide/working_practises.rst",
-   "stripped_blocks": 4,
+   "stripped_blocks": 2,
    "stripped_by_rule": {
     "Julia short-form function": 1,
-    "class (Python)": 1,
-    "for loop (Python)": 2
+    "class (Python)": 1
    },
    "tier": 3
   },
@@ -2673,20 +2665,6 @@
    "tier": 1
   },
   {
-   "bytes": 6468,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 4,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/tutorials_and_examples/examples_intro.rst",
-   "sha256": "a9f854f00ba2d4eff4ec7fc538aa5688096bf7b9599a9dc373b943a311671f37",
-   "source": "doc/tutorials_and_examples/examples_intro.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
    "bytes": 625,
    "directives_marked": 0,
    "directives_replaced": 0,
@@ -2699,20 +2677,6 @@
    "stripped_blocks": 0,
    "stripped_by_rule": {},
    "tier": 1
-  },
-  {
-   "bytes": 1006,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/tutorials_and_examples/psyir_examples.rst",
-   "sha256": "d1881efc605ced71cc4a63566141f50e5d903102378d938f8baf8d2eb3883a87",
-   "source": "doc/tutorials_and_examples/psyir_examples.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
   },
   {
    "bytes": 950,
@@ -2729,21 +2693,20 @@
    "tier": 1
   },
   {
-   "bytes": 174171,
+   "bytes": 175160,
    "directives_marked": 0,
    "directives_replaced": 10,
-   "kept_code_blocks": 41,
+   "kept_code_blocks": 42,
    "kind": "doc",
    "names_redacted": 0,
    "path": "doc/user_guide/lfric.rst",
-   "sha256": "4c1225a709bd750b43bb7f794b952fdd743a862c79ec60240ef8978e95cbb2e2",
+   "sha256": "716ba87886c50d8800cb605317ff9a2f8fea5896402a12afeaf9dae52fae396b",
    "source": "doc/user_guide/lfric.rst",
-   "stripped_blocks": 86,
+   "stripped_blocks": 85,
    "stripped_by_rule": {
     "Fortran derived type": 10,
-    "Fortran do loop": 2,
     "Fortran subroutine / interface": 4,
-    "Julia short-form function": 67,
+    "Julia short-form function": 68,
     "class (C++)": 2,
     "module / program": 1
    },
@@ -2767,7 +2730,7 @@
   }
  ],
  "made_by": "benchmark/claims_r5/make_docs.py",
- "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 other pages, 5 docstring files matching them, 6 other docstring files; then path; greedy fit",
+ "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 docstring files whose source path, a qualified name or a docstring matches them, 5 other pages, 6 other docstring files; then path; greedy fit",
  "python_unparsed": [
   "tutorial/training/gocean/2.12-GameOfLife-value-range-check/value_range_check.py",
   "tutorial/training/gocean/2.14-GameOfLife-openacc/openacc.py",
@@ -2783,6 +2746,6 @@
  ],
  "repo": "stfc/PSyclone",
  "rules": "Documentation only: README at the root, files under docs/ or doc/ (.md .rst .txt .tex; notebook markdown cells), and docstrings of Python and Julia sources (signature line and docstring, no bodies). Other languages: no docstrings extracted. Code blocks that define code are replaced by '[code block removed]'. Test, example and benchmark paths are excluded. A few names the repository may not contain are replaced by '[name removed]'.",
- "total_bytes": 399997,
+ "total_bytes": 399800,
  "tree_sha256": "5c0e94b00ccaaa6fc20faa97556b4df1d6722f9f70f9235790411a23ac1cf486"
 }

@@ -122,7 +122,15 @@ XCALibre.Discretise.@define_boundary
 
 Every transient solver chooses its time step through one shared `TimeStepControl` (`src/Solvers/Solvers_0_time_step.jl`), so fixed, adaptive (`AdaptiveTimeStepping`) and local (`LocalTimeStepping`) time stepping, MPI reductions and the host copy of `dt` are implemented once. A solver lists its constraints and calls two functions:
 
-[code block removed]
+```julia
+dt_control = TimeStepControl((ConvectiveCo(), InterfaceCo(alpha, mdotf)), model, config)
+for iteration ∈ 1:iterations
+    dt = time_step(dt_control)          # host value: never read runtime.dt on the host
+    ...
+    update_time_step!(dt_control, model, config, iteration + 1)   # dt of the next iteration
+    courant, alphaCourant = courant_numbers(dt_control)
+end
+```
 
 A constraint is one of two kinds, defined next to the solver that needs it:
 

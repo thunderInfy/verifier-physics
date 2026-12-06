@@ -96,7 +96,22 @@ sol = solve(prob, TRBDF2(linsolve = KLUFactorization()), saveat = times)
 sol |> tc #hide
 ````
 
-[code block removed]
+````@example piecewise_linear_and_natural_neighbour_interpolation_for_an_advection_diffusion_equation
+using CairoMakie
+fig = Figure(fontsize = 38)
+for i in eachindex(sol.u)
+    ax = Axis(fig[1, i], width = 400, height = 400,
+        xlabel = "x", ylabel = "y",
+        title = "t = $(sol.t[i])",
+        titlealign = :left)
+    tricontourf!(ax, tri, sol.u[i], levels = 0:0.00001:0.001,
+        extendhigh = :auto, extendlow = :auto, colormap = :matter)
+    tightlimits!(ax)
+    ylims!(ax, -10, 10)
+end
+resize_to_layout!(fig)
+fig
+````
 
 ## Piecewise linear interpolation
 
@@ -117,12 +132,45 @@ We consider the times $t = 10, 25, 50, 100, 200, 250$. You could also of course
 amend the procedure so that you evaluate the interpolant at each time for a given point first,
 allowing you to avoid storing the triangle since you only consider each point a single time.
 
-[code block removed]
+````@example piecewise_linear_and_natural_neighbour_interpolation_for_an_advection_diffusion_equation
+x = LinRange(-L, L, 250)
+y = LinRange(-L, L, 250)
+triangles = Matrix{NTuple{3, Int}}(undef, length(x), length(y))
+for j in eachindex(y)
+    for i in eachindex(x)
+        triangles[i, j] = jump_and_march(tri, (x[i], y[j]))
+    end
+end
+interpolated_vals = zeros(length(x), length(y), length(sol.u))
+for k in eachindex(sol.u)
+    for j in eachindex(y)
+        for i in eachindex(x)
+            interpolated_vals[i, j, k] = pl_interpolate(
+                prob, triangles[i, j], sol.u[k], x[i], y[j])
+        end
+    end
+end
+````
 
 Let's visualise these results to check their accuracy. We compute the triangulation of
 our grid to make the `tricontourf` call faster.
 
-[code block removed]
+````@example piecewise_linear_and_natural_neighbour_interpolation_for_an_advection_diffusion_equation
+_tri = triangulate([[x for x in x, _ in y] |> vec [y for _ in x, y in y] |> vec]', rng = StableRNG(123))
+fig = Figure(fontsize = 38)
+for i in eachindex(sol.u)
+    ax = Axis(fig[1, i], width = 400, height = 400,
+        xlabel = "x", ylabel = "y",
+        title = "t = $(sol.t[i])",
+        titlealign = :left)
+    tricontourf!(ax, _tri, interpolated_vals[:, :, i] |> vec, levels = 0:0.00001:0.001,
+        extendhigh = :auto, extendlow = :auto, colormap = :matter)
+    tightlimits!(ax)
+    ylims!(ax, -10, 10)
+end
+resize_to_layout!(fig)
+fig
+````
 
 ## Natural neighbour interpolation
 
@@ -173,7 +221,46 @@ nothing #hide
 
 We visualise these results as follows.
 
-[code block removed]
+````@example piecewise_linear_and_natural_neighbour_interpolation_for_an_advection_diffusion_equation
+fig = Figure(fontsize = 38)
+all_vals = (sibson_vals, triangle_vals, laplace_vals, sibson_1_vals,
+    nearest_vals, farin_vals, hiyoshi_vals, pde_vals)
+titles = ("(a): Sibson", "(b): Triangle", "(c): Laplace", "(d): Sibson-1",
+    "(e): Nearest", "(f): Farin", "(g): Hiyoshi", "(h): PDE")
+fig = Figure(fontsize = 55, resolution = (6350, 1550)) # resolution from resize_to_layout!(fig) - had to manually adjust to fix missing ticks
+for (i, (vals, title)) in enumerate(zip(all_vals, titles))
+    ax2d = Axis(fig[1, i], xlabel = "x", ylabel = "y", width = 600,
+        height = 600, title = title, titlealign = :left)
+    ax3d = Axis3(fig[2, i], xlabel = "x", ylabel = "y", width = 600,
+        height = 600, title = title, titlealign = :left)
+    ax3d.zlabeloffset[] = 125
+    xlims!(ax2d, -4, 6)
+    ylims!(ax2d, -4, 4)
+    xlims!(ax3d, -4, 6)
+    ylims!(ax3d, -4, 4)
+    if vals ≠ pde_vals
+        contourf!(ax2d, _x, _y, vals, colormap = :matter,
+            levels = 0:0.001:0.1, extendlow = :auto, extendhigh = :auto)
+        vals = copy(vals)
+        vals[(_x .< -4) .| (_x .> 6)] .= NaN
+        vals[(_y .< -4) .| (_y .> 4)] .= NaN # This is the only way to fix the weird issues with Axis3 when changing the (x/y/z)lims...
+        surface!(
+            ax3d, _x, _y, vals, color = vals, colormap = :matter, colorrange = (0, 0.1))
+    else
+        tricontourf!(ax2d, tri, vals, colormap = :matter, levels = 0:0.001:0.1,
+            extendlow = :auto, extendhigh = :auto)
+        triangles = [T[j] for T in each_solid_triangle(tri), j in 1:3]
+        x = getx.(get_points(tri))
+        y = gety.(get_points(tri))
+        vals = copy(vals)
+        vals[(x .< -4) .| (x .> 6)] .= NaN
+        vals[(y .< -4) .| (y .> 4)] .= NaN # This is the only way to fix the weird issues with Axis3 when changing the (x/y/z)lims...
+        mesh!(ax3d, hcat(x, y, vals), triangles, color = vals,
+            colormap = :matter, colorrange = (0, 0.1))
+    end
+end
+fig
+````
 
 We note that natural neighbour interpolation is not technically well defined
 for constrained triangulations. In this case it is fine, but for regions

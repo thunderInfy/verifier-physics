@@ -257,4 +257,22 @@ PETSc and Trilinos, in parallel, can both take an extra iteration for unscaled
 >>> criteria["preconditioned"] = (bnorm, 0.6, 2, 2) # doctest: +PETSC_SOLVER
 >>> criteria["natural"] = (bnorm, 0.6, 6, 6) # doctest: +PETSC_SOLVER
 
-[code block removed]
+>>> satisfied = {}
+>>> for criterion, (target, lower_bound, iter_upper, iter_lower) in criteria.items():
+...     phi.setValue(phi_initial)
+...     with Solver(criterion=criterion, precon=None) as s:
+...         res = eq.sweep(var=phi, solver=s)
+...         error = (fp.numerix.L2norm(phi - phi_analytical)
+...                  / fp.numerix.L2norm(phi_analytical))
+...         checks = [isinstance(s.convergence, Convergence),
+...                   (lower_bound
+...                    < (s.convergence.residual
+...                       / (s.tolerance * target))
+...                    < 1.0),
+...                   (iter_lower
+...                    <= s.convergence.iterations
+...                    <= iter_upper),
+...                   error < enorm]
+...         satisfied[criterion] = all(checks)
+>>> print(all(satisfied.values())) # doctest: +NOT_PYAMGX_SOLVER
+True

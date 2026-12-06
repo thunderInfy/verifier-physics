@@ -94,7 +94,7 @@
    "source": "deploy/scripts/paratools/paratools.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 1542,
@@ -152,7 +152,7 @@
    "source": "doc/codeocean/README.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 323,
@@ -166,7 +166,7 @@
    "source": "doc/codeocean/code/README.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 21,
@@ -180,7 +180,7 @@
    "source": "doc/sphinx/requirements.txt",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 1590,
@@ -194,7 +194,7 @@
    "source": "doc/sphinx/src/bclist.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 1188,
@@ -210,7 +210,7 @@
    "stripped_by_rule": {
     "C/C++ function definition (typed)": 1
    },
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 4222,
@@ -254,7 +254,7 @@
    "source": "doc/sphinx/src/fluid.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 215,
@@ -296,7 +296,7 @@
    "source": "doc/sphinx/src/lib1/ap-cawk.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 379,
@@ -310,7 +310,7 @@
    "source": "doc/sphinx/src/lib1/ap-format.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 314,
@@ -324,7 +324,7 @@
    "source": "doc/sphinx/src/lib1/ap-hist.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 42,
@@ -338,7 +338,7 @@
    "source": "doc/sphinx/src/lib1/index.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 46,
@@ -352,7 +352,7 @@
    "source": "doc/sphinx/src/lib3/index.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 427,
@@ -366,7 +366,7 @@
    "source": "doc/sphinx/src/lib3/vof.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 30,
@@ -380,7 +380,7 @@
    "source": "doc/sphinx/src/log/index.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 7614,
@@ -408,7 +408,7 @@
    "source": "doc/sphinx/src/output.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 3550,
@@ -422,7 +422,7 @@
    "source": "doc/sphinx/src/primlist.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 101,
@@ -436,7 +436,7 @@
    "source": "doc/sphinx/src/references.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 270,
@@ -450,7 +450,7 @@
    "source": "doc/sphinx/src/styleguide.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 3314,
@@ -466,11 +466,11 @@
    "stripped_by_rule": {
     "C/C++ function definition (typed)": 5
    },
-   "tier": 4
+   "tier": 5
   }
  ],
  "made_by": "benchmark/claims_r5/make_docs.py",
- "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 other pages, 5 docstring files matching them, 6 other docstring files; then path; greedy fit",
+ "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 docstring files whose source path, a qualified name or a docstring matches them, 5 other pages, 6 other docstring files; then path; greedy fit",
  "python_unparsed": [],
  "repo": "cselab/aphros",
  "rules": "Documentation only: README at the root, files under docs/ or doc/ (.md .rst .txt .tex; notebook markdown cells), and docstrings of Python and Julia sources (signature line and docstring, no bodies). Other languages: no docstrings extracted. Code blocks that define code are replaced by '[code block removed]'. Test, example and benchmark paths are excluded. A few names the repository may not contain are replaced by '[name removed]'.",

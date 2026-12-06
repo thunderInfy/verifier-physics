@@ -7,9 +7,105 @@
  ],
  "dropped_for_cap": [
   {
-   "bytes": 74986,
-   "path": "_docstrings/discretize/operators/differential_operators.py.md",
-   "source": "discretize/operators/differential_operators.py",
+   "bytes": 2154,
+   "path": "docs/release/0.8.1-notes.rst",
+   "source": "docs/release/0.8.1-notes.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 473,
+   "path": "docs/release/0.8.2-notes.rst",
+   "source": "docs/release/0.8.2-notes.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 3260,
+   "path": "docs/release/0.8.3-notes.rst",
+   "source": "docs/release/0.8.3-notes.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 3200,
+   "path": "docs/release/0.9.0-notes.rst",
+   "source": "docs/release/0.9.0-notes.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 1106,
+   "path": "_docstrings/discretize/__init__.py.md",
+   "source": "discretize/__init__.py",
+   "tier": 6
+  },
+  {
+   "bytes": 564,
+   "path": "_docstrings/discretize/base/__init__.py.md",
+   "source": "discretize/base/__init__.py",
+   "tier": 6
+  },
+  {
+   "bytes": 18542,
+   "path": "_docstrings/discretize/base/base_regular_mesh.py.md",
+   "source": "discretize/base/base_regular_mesh.py",
+   "tier": 6
+  },
+  {
+   "bytes": 19167,
+   "path": "_docstrings/discretize/base/base_tensor_mesh.py.md",
+   "source": "discretize/base/base_tensor_mesh.py",
+   "tier": 6
+  },
+  {
+   "bytes": 33919,
+   "path": "_docstrings/discretize/cylindrical_mesh.py.md",
+   "source": "discretize/cylindrical_mesh.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1147,
+   "path": "_docstrings/discretize/mixins/__init__.py.md",
+   "source": "discretize/mixins/__init__.py",
+   "tier": 6
+  },
+  {
+   "bytes": 8798,
+   "path": "_docstrings/discretize/mixins/mesh_io.py.md",
+   "source": "discretize/mixins/mesh_io.py",
+   "tier": 6
+  },
+  {
+   "bytes": 6787,
+   "path": "_docstrings/discretize/mixins/omf_mod.py.md",
+   "source": "discretize/mixins/omf_mod.py",
+   "tier": 6
+  },
+  {
+   "bytes": 632,
+   "path": "_docstrings/discretize/operators/__init__.py.md",
+   "source": "discretize/operators/__init__.py",
+   "tier": 6
+  },
+  {
+   "bytes": 5182,
+   "path": "_docstrings/discretize/operators/inner_products.py.md",
+   "source": "discretize/operators/inner_products.py",
+   "tier": 6
+  },
+  {
+   "bytes": 4912,
+   "path": "_docstrings/discretize/tensor_cell.py.md",
+   "source": "discretize/tensor_cell.py",
+   "tier": 6
+  },
+  {
+   "bytes": 14151,
+   "path": "_docstrings/discretize/tensor_mesh.py.md",
+   "source": "discretize/tensor_mesh.py",
+   "tier": 6
+  },
+  {
+   "bytes": 17117,
+   "path": "_docstrings/discretize/tree_mesh.py.md",
+   "source": "discretize/tree_mesh.py",
    "tier": 6
   },
   {
@@ -31,12 +127,6 @@
    "tier": 6
   },
   {
-   "bytes": 11617,
-   "path": "_docstrings/discretize/utils/curvilinear_utils.py.md",
-   "source": "discretize/utils/curvilinear_utils.py",
-   "tier": 6
-  },
-  {
    "bytes": 6914,
    "path": "_docstrings/discretize/utils/interpolation_utils.py.md",
    "source": "discretize/utils/interpolation_utils.py",
@@ -49,15 +139,15 @@
    "tier": 6
   },
   {
-   "bytes": 47087,
+   "bytes": 49261,
    "path": "_docstrings/discretize/utils/matrix_utils.py.md",
    "source": "discretize/utils/matrix_utils.py",
    "tier": 6
   },
   {
-   "bytes": 24849,
-   "path": "_docstrings/discretize/utils/mesh_utils.py.md",
-   "source": "discretize/utils/mesh_utils.py",
+   "bytes": 261,
+   "path": "_docstrings/docs/conf.py.md",
+   "source": "docs/conf.py",
    "tier": 6
   },
   {
@@ -70,12 +160,6 @@
    "bytes": 2555,
    "path": "_docstrings/tutorials/inner_products/2_physical_properties.py.md",
    "source": "tutorials/inner_products/2_physical_properties.py",
-   "tier": 6
-  },
-  {
-   "bytes": 1035,
-   "path": "_docstrings/tutorials/inner_products/3_calculus.py.md",
-   "source": "tutorials/inner_products/3_calculus.py",
    "tier": 6
   },
   {
@@ -112,30 +196,6 @@
    "bytes": 888,
    "path": "_docstrings/tutorials/operators/1_averaging.py.md",
    "source": "tutorials/operators/1_averaging.py",
-   "tier": 6
-  },
-  {
-   "bytes": 1019,
-   "path": "_docstrings/tutorials/operators/2_differential.py.md",
-   "source": "tutorials/operators/2_differential.py",
-   "tier": 6
-  },
-  {
-   "bytes": 3725,
-   "path": "_docstrings/tutorials/pde/1_poisson.py.md",
-   "source": "tutorials/pde/1_poisson.py",
-   "tier": 6
-  },
-  {
-   "bytes": 5652,
-   "path": "_docstrings/tutorials/pde/2_advection_diffusion.py.md",
-   "source": "tutorials/pde/2_advection_diffusion.py",
-   "tier": 6
-  },
-  {
-   "bytes": 3636,
-   "path": "_docstrings/tutorials/pde/3_nodal_dirichlet_poisson.py.md",
-   "source": "tutorials/pde/3_nodal_dirichlet_poisson.py",
    "tier": 6
   }
  ],
@@ -175,78 +235,21 @@
    "tier": 6
   },
   {
-   "bytes": 1106,
-   "directives_marked": 7,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/discretize/__init__.py.md",
-   "sha256": "2d34f8092665e6a4708313b525def5ff9a814807896149cb19489b3560aeec59",
-   "source": "discretize/__init__.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 564,
-   "directives_marked": 4,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/discretize/base/__init__.py.md",
-   "sha256": "e841f172ddf25c2cda53c490d0890071ab7b811245d497b226e2410bfbc84114",
-   "source": "discretize/base/__init__.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 128729,
+   "bytes": 132649,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 174,
+   "kept_code_blocks": 180,
    "kind": "docstrings-python",
    "names_redacted": 0,
    "path": "_docstrings/discretize/base/base_mesh.py.md",
-   "sha256": "8d848c1fd0cfca93503754fef36e0a3f8494d880b9135e979e6ae22ef9d5d93b",
+   "sha256": "0f0beec3ef6340c09ca4deac23ef025dac1e91755cee39facbda7cdb9954c16e",
    "source": "discretize/base/base_mesh.py",
-   "stripped_blocks": 8,
+   "stripped_blocks": 2,
    "stripped_by_rule": {
-    "for loop (Python)": 6,
     "lambda bound to a name": 1,
     "python def": 1
    },
-   "tier": 6
-  },
-  {
-   "bytes": 18542,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 2,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/discretize/base/base_regular_mesh.py.md",
-   "sha256": "bccd20189262d748fd8b15064fbf7799dec2813ef1784dcf1cd018730cf9266b",
-   "source": "discretize/base/base_regular_mesh.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 19167,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 4,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/discretize/base/base_tensor_mesh.py.md",
-   "sha256": "61641e3f344b1e6f293a2fac056a40a647393469c6b22f152d3f775cc9fc4cf0",
-   "source": "discretize/base/base_tensor_mesh.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 11390,
@@ -260,49 +263,7 @@
    "source": "discretize/curvilinear_mesh.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 33919,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 7,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/discretize/cylindrical_mesh.py.md",
-   "sha256": "6c6c060f7f4638b4374bf4bf6507899486427227b4da9870f58cd0bc186019eb",
-   "source": "discretize/cylindrical_mesh.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 1147,
-   "directives_marked": 6,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/discretize/mixins/__init__.py.md",
-   "sha256": "cf8f67ed1db5c64439beb7ed127833e54cefdccd69f3b61a68626b9499beef67",
-   "source": "discretize/mixins/__init__.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 8798,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/discretize/mixins/mesh_io.py.md",
-   "sha256": "c6bafb6762e58f886410e40ecd8609c17e1ec0c49e55e196c119ac575f02d0d5",
-   "source": "discretize/mixins/mesh_io.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 16262,
@@ -316,21 +277,7 @@
    "source": "discretize/mixins/mpl_mod.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 6787,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 5,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/discretize/mixins/omf_mod.py.md",
-   "sha256": "c94555d477914c2c95dd3351c74308d38009fc0f7436acb785d92eb6a1cdff41",
-   "source": "discretize/mixins/omf_mod.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 17385,
@@ -344,79 +291,23 @@
    "source": "discretize/mixins/vtk_mod.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
-   "bytes": 632,
-   "directives_marked": 2,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/discretize/operators/__init__.py.md",
-   "sha256": "1f5aa52030b06290572ea7792f4bfb948a8ae20849713f56190cb3d0454dc86b",
-   "source": "discretize/operators/__init__.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 5182,
+   "bytes": 85275,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 0,
+   "kept_code_blocks": 127,
    "kind": "docstrings-python",
    "names_redacted": 0,
-   "path": "_docstrings/discretize/operators/inner_products.py.md",
-   "sha256": "580ed78d992f8c43e119c83323809522923765348ed41df8940dc5d1cb000c83",
-   "source": "discretize/operators/inner_products.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 4736,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 5,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/discretize/tensor_cell.py.md",
-   "sha256": "e49403730a0aaf62ae6af6302877f100102288c153f560976440b2c0365313ea",
-   "source": "discretize/tensor_cell.py",
-   "stripped_blocks": 1,
+   "path": "_docstrings/discretize/operators/differential_operators.py.md",
+   "sha256": "d58bf920b2dfa5fc1f73418430d5a5834f024995b6f4ee76c2d7074bec28065e",
+   "source": "discretize/operators/differential_operators.py",
+   "stripped_blocks": 2,
    "stripped_by_rule": {
-    "for loop (Python)": 1
+    "python def": 2
    },
-   "tier": 6
-  },
-  {
-   "bytes": 14151,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 14,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/discretize/tensor_mesh.py.md",
-   "sha256": "2156a63f7718d5b2653f2175acd9d7cc4a6d30173b4e52e6b5c814ffeba1cece",
-   "source": "discretize/tensor_mesh.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 17117,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 15,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/discretize/tree_mesh.py.md",
-   "sha256": "23267c812e31a0444f8d99593647d54ce6ef4cb12e568f802ca0a9959f0948f4",
-   "source": "discretize/tree_mesh.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 5018,
@@ -430,21 +321,107 @@
    "source": "discretize/unstructured_mesh.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
-   "bytes": 261,
+   "bytes": 11617,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 20,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/discretize/utils/curvilinear_utils.py.md",
+   "sha256": "224651d8711f68dd5b92eb930bf4bcedec066b4a0e989e17b23241adc02777c0",
+   "source": "discretize/utils/curvilinear_utils.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 24849,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 32,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/discretize/utils/mesh_utils.py.md",
+   "sha256": "9b4fccf532934f1312f5dfcfc65bdcaa5fa9cfeab41089357a59b5176567431d",
+   "source": "discretize/utils/mesh_utils.py",
+   "stripped_blocks": 1,
+   "stripped_by_rule": {
+    "lambda bound to a name": 1
+   },
+   "tier": 4
+  },
+  {
+   "bytes": 1035,
    "directives_marked": 0,
    "directives_replaced": 0,
    "kept_code_blocks": 0,
    "kind": "docstrings-python",
    "names_redacted": 0,
-   "path": "_docstrings/docs/conf.py.md",
-   "sha256": "f1aba8ae73efe52b1e6083623d1162cf670fe42c89055b36ed466a9b274cc63b",
-   "source": "docs/conf.py",
+   "path": "_docstrings/tutorials/inner_products/3_calculus.py.md",
+   "sha256": "62ef064a3ed8e8af32f15d2196861b04ed1530d32203f5080db563d48390d42a",
+   "source": "tutorials/inner_products/3_calculus.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
+  },
+  {
+   "bytes": 1019,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/tutorials/operators/2_differential.py.md",
+   "sha256": "8cc15f9ab3e79cdfc7038ead99b45939c1426cae06c085343b9bf18647d530ee",
+   "source": "tutorials/operators/2_differential.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3725,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/tutorials/pde/1_poisson.py.md",
+   "sha256": "bb5374e5ef41a30ab28353e4edb2fd460f11ebf52da20b4261c2ab75bbd69f48",
+   "source": "tutorials/pde/1_poisson.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 5652,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/tutorials/pde/2_advection_diffusion.py.md",
+   "sha256": "92ba27054aa97d3a5a5a74d867e58bf92993caf8ad9c0be3947a746fc279c9a0",
+   "source": "tutorials/pde/2_advection_diffusion.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3636,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/tutorials/pde/3_nodal_dirichlet_poisson.py.md",
+   "sha256": "1c076ea6f4b8801c512f73f6681e4109cf37f76dd49dabe9e3292c20da7af68d",
+   "source": "tutorials/pde/3_nodal_dirichlet_poisson.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
   },
   {
    "bytes": 116,
@@ -458,7 +435,7 @@
    "source": "docs/_templates/autosummary/attribute.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 159,
@@ -472,7 +449,7 @@
    "source": "docs/_templates/autosummary/base.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 262,
@@ -486,7 +463,7 @@
    "source": "docs/_templates/autosummary/class.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 213,
@@ -500,7 +477,7 @@
    "source": "docs/_templates/autosummary/function.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 116,
@@ -514,7 +491,7 @@
    "source": "docs/_templates/autosummary/method.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 450,
@@ -528,7 +505,7 @@
    "source": "docs/api/discretize.base.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 774,
@@ -542,7 +519,7 @@
    "source": "docs/api/discretize.mixins.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 513,
@@ -556,7 +533,7 @@
    "source": "docs/api/discretize.operators.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 997,
@@ -570,7 +547,7 @@
    "source": "docs/api/discretize.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 1753,
@@ -584,7 +561,7 @@
    "source": "docs/api/discretize.utils.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 846,
@@ -612,7 +589,7 @@
    "source": "docs/content/additional_resources.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 2227,
@@ -626,7 +603,7 @@
    "source": "docs/content/big_picture.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 794,
@@ -640,7 +617,7 @@
    "source": "docs/content/finite_volume.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 228,
@@ -657,20 +634,18 @@
    "tier": 1
   },
   {
-   "bytes": 9494,
+   "bytes": 10172,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 1,
+   "kept_code_blocks": 2,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/content/inner_products.rst",
-   "sha256": "43aa00b61c07da0496c269dc1e525f9b75640348e803943789e924ad8c06bdf4",
+   "sha256": "e03a436432e6acaf6616d31f57203538d464acec738442e11f3dc58681cdffda",
    "source": "docs/content/inner_products.rst",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "for loop (Python)": 1
-   },
-   "tier": 4
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
   },
   {
    "bytes": 5359,
@@ -684,7 +659,7 @@
    "source": "docs/content/installing.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 191,
@@ -698,7 +673,7 @@
    "source": "docs/content/theory.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 486,
@@ -712,7 +687,7 @@
    "source": "docs/content/user_guide.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 191,
@@ -740,7 +715,7 @@
    "source": "docs/release/0.10.0-notes.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 4454,
@@ -754,7 +729,7 @@
    "source": "docs/release/0.11.0-notes.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 1248,
@@ -768,7 +743,7 @@
    "source": "docs/release/0.11.1-notes.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 1488,
@@ -782,7 +757,7 @@
    "source": "docs/release/0.11.2-notes.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 1090,
@@ -796,7 +771,7 @@
    "source": "docs/release/0.11.3-notes.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 2053,
@@ -810,7 +785,7 @@
    "source": "docs/release/0.12.0-notes.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 4963,
@@ -824,7 +799,7 @@
    "source": "docs/release/0.13.0-notes.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 2270,
@@ -838,7 +813,7 @@
    "source": "docs/release/0.4.12-notes.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 1191,
@@ -852,7 +827,7 @@
    "source": "docs/release/0.4.13-notes.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 889,
@@ -866,7 +841,7 @@
    "source": "docs/release/0.4.14-notes.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 411,
@@ -880,7 +855,7 @@
    "source": "docs/release/0.4.15-notes.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 1271,
@@ -894,7 +869,7 @@
    "source": "docs/release/0.5.0-notes.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 645,
@@ -908,7 +883,7 @@
    "source": "docs/release/0.5.1-notes.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 9007,
@@ -922,7 +897,7 @@
    "source": "docs/release/0.6.0-notes.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 1081,
@@ -936,7 +911,7 @@
    "source": "docs/release/0.6.1-notes.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 585,
@@ -950,7 +925,7 @@
    "source": "docs/release/0.6.2-notes.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 1486,
@@ -964,7 +939,7 @@
    "source": "docs/release/0.6.3-notes.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 4086,
@@ -978,7 +953,7 @@
    "source": "docs/release/0.7.0-notes.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 1546,
@@ -992,7 +967,7 @@
    "source": "docs/release/0.7.1-notes.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 1106,
@@ -1006,7 +981,7 @@
    "source": "docs/release/0.7.2-notes.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 952,
@@ -1020,7 +995,7 @@
    "source": "docs/release/0.7.3-notes.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 766,
@@ -1034,7 +1009,7 @@
    "source": "docs/release/0.7.4-notes.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 2311,
@@ -1048,63 +1023,7 @@
    "source": "docs/release/0.8.0-notes.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 2154,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/release/0.8.1-notes.rst",
-   "sha256": "59701ab65b6cd9c05764815a42e2092910b22659fd61b7a6cc9aa374dd1c354c",
-   "source": "docs/release/0.8.1-notes.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 473,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/release/0.8.2-notes.rst",
-   "sha256": "0d478f3d7b51a50d0dd2c32ba51d231012b7f27d39077a130c26c881e219c4b1",
-   "source": "docs/release/0.8.2-notes.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 3260,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/release/0.8.3-notes.rst",
-   "sha256": "af6d594a03e4c6361cd20e1d04ac77b02f72309fbfb586dac65a40f4ab11ae2a",
-   "source": "docs/release/0.8.3-notes.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 3200,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/release/0.9.0-notes.rst",
-   "sha256": "8be650c044193c575436fa6f5cd676c87a6cd4b055842d71c387172c5b110a62",
-   "source": "docs/release/0.9.0-notes.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 725,
@@ -1122,10 +1041,10 @@
   }
  ],
  "made_by": "benchmark/claims_r5/make_docs.py",
- "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 other pages, 5 docstring files matching them, 6 other docstring files; then path; greedy fit",
+ "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 docstring files whose source path, a qualified name or a docstring matches them, 5 other pages, 6 other docstring files; then path; greedy fit",
  "python_unparsed": [],
  "repo": "simpeg/discretize",
  "rules": "Documentation only: README at the root, files under docs/ or doc/ (.md .rst .txt .tex; notebook markdown cells), and docstrings of Python and Julia sources (signature line and docstring, no bodies). Other languages: no docstrings extracted. Code blocks that define code are replaced by '[code block removed]'. Test, example and benchmark paths are excluded. A few names the repository may not contain are replaced by '[name removed]'.",
- "total_bytes": 399610,
+ "total_bytes": 399820,
  "tree_sha256": "94ddc757a1cdce659ae2ef3754acbebff74e675c2355fd34c7a4d93cab0a7bef"
 }

@@ -636,7 +636,15 @@ The following  cases provide some ideas  where to look for  reasons of
 the problem and possible remedies:
 
 Case 1: a parameter changes its value, and Julia is not sure about the type.
-[code block removed]
+```julia
+eps=1.0
+
+flux(f,u,edge)
+    f[1]=eps*(u[1,1]-[1,2])
+end
+... solve etc ...
+eps=2.0
+```
 Remedy: use a type annotation `eps::Float64=...` to signalize your intent to Julia.
 This behaviour is explained in the [Julia documentation](https://docs.julialang.org/en/v1/manual/performance-tips/#man-performance-captured).
 
@@ -644,7 +652,16 @@ This behaviour is explained in the [Julia documentation](https://docs.julialang.
 
 Case 2: variables in the closure have the same name as a variable
 introduced in a callback.
-[code block removed]
+```julia
+flux(f,u,edge)
+    x=(u[1,1]-[1,2])
+    f[1]=x
+end
+
+... create etc ...
+
+x=solve(...)
+```
 Remedy: rename e.g. `x=solve()` to `sol=solve()`
 
 

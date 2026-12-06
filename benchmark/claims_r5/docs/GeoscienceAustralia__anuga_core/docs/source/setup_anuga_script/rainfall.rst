@@ -34,7 +34,26 @@ and, when the time slice advances, a single :meth:`~Rate_operator.set_rate`
 call using a ``centroid_array`` rate type, which the GPU backend handles
 natively.
 
-[code block removed]
+.. code-block:: python
+
+   import anuga
+   from anuga.rain import Calibrated_radar_rain, Raster_rate_operator
+
+   # Load BoM radar grids covering the simulation period
+   radar = Calibrated_radar_rain(
+       radar_dir='/data/bom_radar',
+       start_time='20230101_0600',
+       final_time='20230101_1800',
+   )
+
+   domain = anuga.create_domain_from_regions(...)
+
+   # time_offset aligns raster epoch times with domain t=0
+   rain = Raster_rate_operator(domain, radar,
+                               time_offset=radar.start_time)
+
+   for t in domain.evolve(yieldstep=rain.time_step, finaltime=43200.0):
+       domain.print_timestepping_statistics()
 
 
 ARR 2016 design-storm rainfall
@@ -104,7 +123,16 @@ acts on.
 Running the simulation
 ~~~~~~~~~~~~~~~~~~~~~~
 
-[code block removed]
+.. code-block:: python
+
+   from anuga.rain import ARR_rate_operator
+
+   # ifd_duration warns if the IFD grid and the pattern have different durations
+   rain = ARR_rate_operator(domain, depth_array, pattern, ifd_duration=grd.dur)
+
+   finaltime = pattern.Ev_dur * 60 + 6 * 3600   # the storm, then 6 hours to drain
+   for t in domain.evolve(yieldstep=rain.time_step, finaltime=finaltime):
+       domain.print_timestepping_statistics()
 
 The operator switches rate arrays only at pattern time-step boundaries
 (every ``pattern.Tstep`` minutes), so the GPU execution path sees a

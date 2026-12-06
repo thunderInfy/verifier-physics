@@ -124,7 +124,21 @@ By default, the [`SummaryCallback`](@ref) resets the timer used internally by Tr
 initialized (when `solve` is called). If this step needs to be timed, e.g. to debug performance
 problems, explicit timings can be used as follows.
 
-[code block removed]
+```julia
+using Trixi
+
+begin
+  Trixi.reset_timer!(Trixi.timer())
+
+  equations = LinearScalarAdvectionEquation2D(0.2, -0.7)
+  mesh = TreeMesh((-1.0, -1.0), (1.0, 1.0), initial_refinement_level=5)
+  solver = DGSEM(3)
+  semi = SemidiscretizationHyperbolic(mesh, equations, initial_condition_convergence_test, solver;
+                                      boundary_conditions = boundary_condition_periodic)
+
+  Trixi.print_timer(Trixi.timer())
+end
+```
 
 
 ## MPI ranks are assigned zero cells in [`P4estMesh`](@ref) even though there are enough cells

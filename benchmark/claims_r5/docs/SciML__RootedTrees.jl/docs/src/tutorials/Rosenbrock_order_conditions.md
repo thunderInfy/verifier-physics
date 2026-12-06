@@ -63,9 +63,31 @@ ros = RosenbrockMethod(γ, A, b)
 To verify that this method is at least fourth-order accurate, we can
 check the [`residual_order_condition`](@ref)s up to this order.
 
-[code block removed]
+```@example GRK4A
+using Test
+
+@testset "GRK4A, order 4" begin
+  for o in 0:4
+    for t in RootedTreeIterator(o)
+      val = residual_order_condition(t, ros)
+      @test abs(val) < 3000 * eps()
+    end
+  end
+end
+nothing # hide
+```
 
 To verify that this method does not satisfy the order conditions
 for an order of accuracy of five, we can use the following code.
 
-[code block removed]
+```@example GRK4A
+
+@testset "GRK4A, not order 5" begin
+  s = 0.0
+  for t in RootedTreeIterator(5)
+    s += abs(residual_order_condition(t, ros))
+  end
+  @test s > 0.06
+end
+nothing # hide
+```

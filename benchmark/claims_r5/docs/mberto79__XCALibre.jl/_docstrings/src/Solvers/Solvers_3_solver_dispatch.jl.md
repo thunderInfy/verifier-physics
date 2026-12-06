@@ -51,7 +51,14 @@ residuals.p
 [docstring: run! (src/Solvers/Solvers_3_solver_dispatch.jl, line 106)]
 signature: run!(
 
-    [code block removed]
+    run!(
+        model::Physics{T,F,SO,M,Tu,E,D,BI}, config;
+        output=VTK(), pref=nothing, ncorrectors=0, inner_loops=0, progress=true
+        ) where{T,F,SO<:Uniform,M,Tu,E,D,BI} = 
+    begin
+        residuals = laplace!(model, config, pref=pref)
+        return residuals
+    end
 
 
 Top-level entry point for solving the Laplace (heat conduction) equation on `model.domain`.  
@@ -74,7 +81,14 @@ This function returns a `NamedTuple` for accessing the residuals (e.g. `residual
 [docstring: run! (src/Solvers/Solvers_3_solver_dispatch.jl, line 152)]
 signature: run!(
 
-    [code block removed]
+    run!(
+        model::Physics{T,F,M,Tu,E,D,BI}, config;
+        output=VTK(), pref=nothing, ncorrectors=0, inner_loops=0, progress=true
+        ) where{T<:Steady,F<:Incompressible,M,Tu,E,D,BI} = 
+    begin
+        residuals = simple!(model, config, pref=pref)
+        return residuals
+    end
 
 Calls the incompressible steady solver using the SIMPLE algorithm.
 
@@ -96,7 +110,14 @@ This function returns a `NamedTuple` for accessing the residuals (e.g. `residual
 [docstring: run! (src/Solvers/Solvers_3_solver_dispatch.jl, line 203)]
 signature: run!(
 
-    [code block removed]
+    run!(
+        model::Physics{T,F,M,Tu,E,D,BI}, config;
+        output=VTK(), pref=nothing, ncorrectors=0, inner_loops=0, progress=true
+        ) where{T<:Steady,F<:Incompressible,M,Tu,E,D,BI} = 
+    begin
+        residuals = simple!(model, config, pref=pref)
+        return residuals
+    end
 
 Calls the incompressible steady solver using the SIMPLE-MRF algorithm.
 
@@ -118,7 +139,14 @@ This function returns a `NamedTuple` for accessing the residuals (e.g. `residual
 [docstring: run! (src/Solvers/Solvers_3_solver_dispatch.jl, line 251)]
 signature: run!(
 
-    [code block removed]
+    run!(
+        model::Physics{T,F,M,Tu,E,D,BI}, config; 
+        output=VTK(), pref=nothing, ncorrectors=0, inner_loops=0, progress=true
+        ) where{T<:Transient,F<:Incompressible,M,Tu,E,D,BI} = 
+    begin
+        residuals = piso!(model, config, pref=pref); #, pref=0.0)
+        return residuals
+    end
 
 Calls the incompressible transient solver using the PISO algorithm.
 
@@ -141,7 +169,14 @@ This function returns a `NamedTuple` for accessing the residuals (e.g. `residual
 [docstring: run! (src/Solvers/Solvers_3_solver_dispatch.jl, line 316)]
 signature: run!(
 
-    [code block removed]
+    run!(
+        model::Physics{T,F,M,Tu,E,D,BI}, config; 
+        output=VTK(), pref=nothing, ncorrectors=0, inner_loops=0, progress=true
+        ) where{T<:Steady,F<:WeaklyCompressible,M,Tu,E,D,BI} = 
+    begin
+        residuals = csimple!(model, config, pref=pref); #, pref=0.0)
+        return residuals
+    end
 
 Calls the compressible steady solver using the SIMPLE algorithm for weakly compressible fluids.
 
@@ -165,7 +200,14 @@ This function returns a `NamedTuple` for accessing the residuals (e.g. `residual
 [docstring: run! (src/Solvers/Solvers_3_solver_dispatch.jl, line 382)]
 signature: run!(
 
-    [code block removed]
+    run!(
+        model::Physics{T,F,M,Tu,E,D,BI}; 
+        output=VTK(), pref=nothing, ncorrectors=0, inner_loops=0, progress=true
+        ) where{T<:Transient,F<:WeaklyCompressible,M,Tu,E,D,BI} = 
+    begin
+        residuals = cpiso!(model, config)
+        return residuals
+    end
 
 Calls the compressible transient solver using the PISO algorithm for weakly compressible fluids.
 

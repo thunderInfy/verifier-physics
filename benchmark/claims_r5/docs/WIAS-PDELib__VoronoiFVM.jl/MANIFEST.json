@@ -66,7 +66,7 @@
    "source": "src/gridvisualize.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 1042,
@@ -122,7 +122,7 @@
    "source": "src/vfvm_diffeq_interface.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 2907,
@@ -136,7 +136,7 @@
    "source": "src/vfvm_formfactors.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 2988,
@@ -164,7 +164,7 @@
    "source": "src/vfvm_geometryitems.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 4314,
@@ -178,7 +178,7 @@
    "source": "src/vfvm_history.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 3431,
@@ -192,7 +192,7 @@
    "source": "src/vfvm_impedance.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 2306,
@@ -206,7 +206,7 @@
    "source": "src/vfvm_logging_exceptions.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 12154,
@@ -222,7 +222,7 @@
    "stripped_by_rule": {
     "struct": 1
    },
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 6488,
@@ -236,7 +236,7 @@
    "source": "src/vfvm_postprocess.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 7276,
@@ -264,7 +264,7 @@
    "source": "src/vfvm_solver.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 9028,
@@ -278,7 +278,7 @@
    "source": "src/vfvm_solvercontrol.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 3233,
@@ -306,7 +306,7 @@
    "source": "src/vfvm_state.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 21006,
@@ -320,7 +320,7 @@
    "source": "src/vfvm_system.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 3077,
@@ -334,7 +334,7 @@
    "source": "src/vfvm_transientsolution.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 678,
@@ -362,7 +362,7 @@
    "source": "docs/src/allindex.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 80,
@@ -376,7 +376,7 @@
    "source": "docs/src/changes.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 1997,
@@ -390,7 +390,7 @@
    "source": "docs/src/devel.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 1689,
@@ -404,7 +404,7 @@
    "source": "docs/src/extensions.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 109,
@@ -418,7 +418,7 @@
    "source": "docs/src/grid.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 14509,
@@ -432,7 +432,7 @@
    "source": "docs/src/impedance-derivation.tex",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 275,
@@ -460,7 +460,7 @@
    "source": "docs/src/internal.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 11940,
@@ -488,7 +488,7 @@
    "source": "docs/src/misc.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 356,
@@ -502,7 +502,7 @@
    "source": "docs/src/notebooks.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 23176,
@@ -516,7 +516,7 @@
    "source": "docs/src/physics.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 24387,
@@ -530,7 +530,7 @@
    "source": "docs/src/post.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 207,
@@ -544,7 +544,7 @@
    "source": "docs/src/quantities.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 1012,
@@ -558,7 +558,7 @@
    "source": "docs/src/runexamples.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 390,
@@ -572,7 +572,7 @@
    "source": "docs/src/solutions.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 19906,
@@ -589,27 +589,25 @@
    "tier": 2
   },
   {
-   "bytes": 55651,
+   "bytes": 55802,
    "directives_marked": 0,
    "directives_replaced": 5,
-   "kept_code_blocks": 0,
+   "kept_code_blocks": 2,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/system.md",
-   "sha256": "3cf0fd96bc6489c3499c9c274b705d9d2d9ff826d3e93bd0a763d97c80ac44ab",
+   "sha256": "e7445918e48e171c5fb841df44f429e6e77634115a833e153c1221db91edd1fc",
    "source": "docs/src/system.md",
-   "stripped_blocks": 2,
-   "stripped_by_rule": {
-    "end of a compound statement": 2
-   },
-   "tier": 4
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
   }
  ],
  "made_by": "benchmark/claims_r5/make_docs.py",
- "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 other pages, 5 docstring files matching them, 6 other docstring files; then path; greedy fit",
+ "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 docstring files whose source path, a qualified name or a docstring matches them, 5 other pages, 6 other docstring files; then path; greedy fit",
  "python_unparsed": [],
  "repo": "WIAS-PDELib/VoronoiFVM.jl",
  "rules": "Documentation only: README at the root, files under docs/ or doc/ (.md .rst .txt .tex; notebook markdown cells), and docstrings of Python and Julia sources (signature line and docstring, no bodies). Other languages: no docstrings extracted. Code blocks that define code are replaced by '[code block removed]'. Test, example and benchmark paths are excluded. A few names the repository may not contain are replaced by '[name removed]'.",
- "total_bytes": 304907,
+ "total_bytes": 305058,
  "tree_sha256": "b8bdfb3d048dcb01c6475c3a28e536215dfbf62a4ece4b907ddd8f25286c3b75"
 }

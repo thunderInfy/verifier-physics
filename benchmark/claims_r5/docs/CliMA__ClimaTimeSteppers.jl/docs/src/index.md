@@ -55,7 +55,31 @@ Both methods track the exact solution closely at this timestep.
 We can verify that the methods converge at their expected orders by running
 with progressively smaller timesteps:
 
-[code block removed]
+```@example quickstart
+alg = ExplicitAlgorithm(RK4())       # 4th-order method
+dts = [0.5, 0.25, 0.125, 0.0625]
+errors = Float64[]
+
+for dt in dts
+    conv_prob = CTS.ODEProblem(f, [1.0], (0.0, 1.0), nothing)
+    sol = CTS.solve(conv_prob, alg; dt = dt, saveat = (1.0,))
+    push!(errors, abs(sol.u[end][1] - exp(-1.0)))
+end
+
+plt2 = plot(dts, errors;
+    xscale = :log10, yscale = :log10,
+    marker = :circle, lw = 2, color = :royalblue,
+    label = "RK4 error",
+    xlabel = "Δt", ylabel = "Error at t = 1",
+    title = "Convergence of RK4")
+
+# Reference slope for order 4
+plot!(plt2, dts, 0.5 * dts .^ 4;
+    ls = :dash, color = :gray, label = "O(Δt⁴) reference")
+
+savefig(plt2, "quickstart_convergence.png")
+nothing # hide
+```
 
 ![RK4 convergence](quickstart_convergence.png)
 

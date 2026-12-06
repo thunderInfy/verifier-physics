@@ -72,7 +72,22 @@ sol = solve(prob, TRBDF2(linsolve = KLUFactorization()); saveat = 3.0)
 sol |> tc #hide
 ````
 
-[code block removed]
+````@example porous_medium_equation
+# Step 5: Visualise
+using CairoMakie
+fig = Figure(fontsize = 38)
+for (i, j) in zip(1:3, (1, 3, 5))
+    ax = Axis(fig[1, i], width = 600, height = 600,
+        xlabel = "x", ylabel = "y",
+        title = "t = $(sol.t[j])",
+        titlealign = :left)
+    tricontourf!(
+        ax, tri, sol.u[j], levels = 0:0.005:0.05, colormap = :matter, extendhigh = :auto)
+    tightlimits!(ax)
+end
+resize_to_layout!(fig)
+fig
+````
 
 ## Linear source
 
@@ -122,7 +137,21 @@ sol = solve(prob, TRBDF2(linsolve = KLUFactorization()); saveat = 2.5)
 sol |> tc #hide
 ````
 
-[code block removed]
+````@example porous_medium_equation
+# Step 5: Visualise
+fig = Figure(fontsize = 38)
+for (i, j) in zip(1:3, (1, 3, 5))
+    ax = Axis(fig[1, i], width = 600, height = 600,
+        xlabel = "x", ylabel = "y",
+        title = "t = $(sol.t[j])",
+        titlealign = :left)
+    tricontourf!(ax, tri, sol.u[j], levels = 0:0.05:1, extendlow = :auto,
+        colormap = :matter, extendhigh = :auto)
+    tightlimits!(ax)
+end
+resize_to_layout!(fig)
+fig
+````
 
 ## Just the code
 

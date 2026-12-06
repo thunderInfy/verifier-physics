@@ -133,7 +133,24 @@ Schemes
 
 For example, below we set the schemes for the  `U` and `p` fields. Notice that in the first case the schemes will take their default values (entry for `p`). In the case of `U`, we are only changing the setting for the divergence scheme to `Upwind`.
 
-[code block removed]
+```@meta
+DocTestSetup = quote
+    using XCALibre
+    grids_dir = pkgdir(XCALibre, "examples/0_GRIDS")
+    grid = "backwardFacingStep_10mm.unv"
+    mesh_file = joinpath(grids_dir, grid)
+    mesh = UNV2D_mesh(mesh_file, scale=0.001)
+    mesh_dev = mesh # use this line to run on CPU
+    nu = 1e-3
+    model = Physics(
+        time = Steady(),
+        fluid = Fluid{Incompressible}(nu = nu),
+        turbulence = RANS{Laminar}(),
+        energy = Energy{Isothermal}(),
+        domain = mesh_dev
+    )
+end
+```
 
 ```jldoctest;  filter = r".*"s => s"", output = false
 using XCALibre

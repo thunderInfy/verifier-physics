@@ -25,7 +25,18 @@ The following sections localize the cause when the test fails.
 
 `@allocated` reports *that* an allocation happened; `Profile.Allocs` (in the `Profile` stdlib) reports *where*. The pattern used in `CloudMicrophysics.test/performance_tests.jl`:
 
-[code block removed]
+```julia
+import Profile
+
+Profile.clear()
+Profile.Allocs.@profile sample_rate = 1 my_hot_function(args...)
+results = Profile.Allocs.fetch()
+sorted = sort(results.allocs, by = x -> x.size)
+for a in sorted
+    println(a)            # type and size
+    println(a.stacktrace) # where it came from
+end
+```
 
 Tips:
 

@@ -73,7 +73,15 @@ ClimaComms.iamroot(context) && @info "Iteration $i complete"
 
 Functions like `ClimaComms.barrier`, `ClimaComms.allreduce`, and `ClimaComms.bcast` must be called by **every** rank or the program deadlocks. Keep them out of `iamroot` branches and of any conditional that can differ between ranks.
 
-[code block removed]
+```julia
+# ❌ Deadlock: only root reaches the barrier
+if ClimaComms.iamroot(context)
+    ClimaComms.barrier(context)
+end
+
+# ✅ All ranks call the barrier
+ClimaComms.barrier(context)
+```
 
 ### Determinism across rank counts
 
@@ -83,7 +91,23 @@ A global reduction sums in a different order at each rank count, so its floating
 
 Some test entry points select the array type from `ARGS`:
 
-[code block removed]
+```julia
+arg = get(ARGS, 1, "")
+if arg == "Array"
+    ArrayType = Array
+elseif arg == "CuArray"
+    import CUDA
+    ArrayType = CUDA.CuArray
+    CUDA.allowscalar(false)
+else
+    try
+        import CUDA
+        ArrayType = CUDA.functional() ? CUDA.CuArray : Array
+    catch
+        ArrayType = Array
+    end
+end
+```
 
 Use this pattern when adding a GPU test entry point to a package that already uses it; otherwise, select the device with `CLIMACOMMS_DEVICE` ([running_on_gpu.md §5](../workflow/running_on_gpu.md)).
 

@@ -50,7 +50,7 @@
    "source": "docs/documentation/00_quickstart.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 5261,
@@ -64,7 +64,7 @@
    "source": "docs/documentation/01_installation.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 6854,
@@ -78,7 +78,7 @@
    "source": "docs/documentation/02_codeoverview.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 22246,
@@ -106,7 +106,7 @@
    "source": "docs/documentation/04_tutorials/01_linadv/index.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 7284,
@@ -120,7 +120,7 @@
    "source": "docs/documentation/04_tutorials/02_freestream/index.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 26946,
@@ -137,7 +137,7 @@
     "Fortran subroutine / interface": 1,
     "Julia short-form function": 2
    },
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 11608,
@@ -165,7 +165,7 @@
    "source": "docs/documentation/04_tutorials/06_sod/index.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 11248,
@@ -179,7 +179,7 @@
    "source": "docs/documentation/04_tutorials/07_dmr/index.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 11373,
@@ -207,7 +207,7 @@
    "source": "docs/documentation/04_tutorials/09_cylinder/index.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 24747,
@@ -221,7 +221,7 @@
    "source": "docs/documentation/04_tutorials/10_naca0012/index.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 1300,
@@ -263,7 +263,7 @@
    "source": "docs/documentation/A1_parameter.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 2371,
@@ -291,7 +291,7 @@
    "source": "docs/documentation/references.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 160,
@@ -305,11 +305,11 @@
    "source": "docs/documentation/requirements.txt",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   }
  ],
  "made_by": "benchmark/claims_r5/make_docs.py",
- "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 other pages, 5 docstring files matching them, 6 other docstring files; then path; greedy fit",
+ "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 docstring files whose source path, a qualified name or a docstring matches them, 5 other pages, 6 other docstring files; then path; greedy fit",
  "python_unparsed": [],
  "repo": "flexi-framework/flexi",
  "rules": "Documentation only: README at the root, files under docs/ or doc/ (.md .rst .txt .tex; notebook markdown cells), and docstrings of Python and Julia sources (signature line and docstring, no bodies). Other languages: no docstrings extracted. Code blocks that define code are replaced by '[code block removed]'. Test, example and benchmark paths are excluded. A few names the repository may not contain are replaced by '[name removed]'.",

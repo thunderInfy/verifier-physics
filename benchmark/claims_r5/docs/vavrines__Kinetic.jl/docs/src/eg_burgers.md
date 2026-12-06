@@ -27,6 +27,20 @@ ctr, face = init_fvm(ks)
 ```
 
 The solution algorithm can be processed together with visualization.
-[code block removed]
+```julia
+t = 0.0
+dt = KitBase.timestep(ks, ctr, t)
+nt = ks.set.maxTime ÷ dt |> Int
+
+anim = @animate for iter = 1:nt
+    reconstruct!(ks, ctr)
+    evolve!(ks, ctr, face, dt)
+    update!(ks, ctr, face, dt, 0.0)
+
+    plot(ks, ctr, xlabel="x", label="u", ylims=[-1, 1])
+end
+
+gif(anim, "burgers.gif", fps = 45)
+```
 
 ![](./assets/burgers.gif)

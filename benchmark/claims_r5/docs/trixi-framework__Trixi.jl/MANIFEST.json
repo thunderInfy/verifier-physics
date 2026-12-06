@@ -7,39 +7,489 @@
  ],
  "dropped_for_cap": [
   {
+   "bytes": 16977,
+   "path": "_docstrings/src/equations/ideal_glm_mhd_2d.jl.md",
+   "source": "src/equations/ideal_glm_mhd_2d.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 7251,
+   "path": "_docstrings/src/equations/ideal_glm_mhd_multicomponent_2d.jl.md",
+   "source": "src/equations/ideal_glm_mhd_multicomponent_2d.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 11468,
+   "path": "_docstrings/src/equations/ideal_glm_mhd_multiion_2d.jl.md",
+   "source": "src/equations/ideal_glm_mhd_multiion_2d.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 7769,
+   "path": "_docstrings/src/equations/ideal_glm_mhd_multiion_3d.jl.md",
+   "source": "src/equations/ideal_glm_mhd_multiion_3d.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 6956,
+   "path": "_docstrings/src/equations/lattice_boltzmann_2d.jl.md",
+   "source": "src/equations/lattice_boltzmann_2d.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 7502,
+   "path": "_docstrings/src/equations/lattice_boltzmann_3d.jl.md",
+   "source": "src/equations/lattice_boltzmann_3d.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 4842,
+   "path": "_docstrings/src/equations/linear_scalar_advection_1d.jl.md",
+   "source": "src/equations/linear_scalar_advection_1d.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 5155,
+   "path": "_docstrings/src/equations/linear_scalar_advection_2d.jl.md",
+   "source": "src/equations/linear_scalar_advection_2d.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 3433,
+   "path": "_docstrings/src/equations/linear_scalar_advection_3d.jl.md",
+   "source": "src/equations/linear_scalar_advection_3d.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 2320,
+   "path": "_docstrings/src/equations/linearized_euler_1d.jl.md",
+   "source": "src/equations/linearized_euler_1d.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 3655,
+   "path": "_docstrings/src/equations/linearized_euler_2d.jl.md",
+   "source": "src/equations/linearized_euler_2d.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 2832,
+   "path": "_docstrings/src/equations/linearized_euler_3d.jl.md",
+   "source": "src/equations/linearized_euler_3d.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 1718,
+   "path": "_docstrings/src/equations/maxwell_1d.jl.md",
+   "source": "src/equations/maxwell_1d.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 19021,
+   "path": "_docstrings/src/equations/numerical_fluxes.jl.md",
+   "source": "src/equations/numerical_fluxes.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 5274,
+   "path": "_docstrings/src/equations/passive_tracers.jl.md",
+   "source": "src/equations/passive_tracers.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 2854,
+   "path": "_docstrings/src/equations/visco_resistive_mhd_2d.jl.md",
+   "source": "src/equations/visco_resistive_mhd_2d.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 13462,
+   "path": "_docstrings/src/meshes/p4est_mesh.jl.md",
+   "source": "src/meshes/p4est_mesh.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 24615,
+   "path": "_docstrings/src/meshes/t8code_mesh.jl.md",
+   "source": "src/meshes/t8code_mesh.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 2195,
+   "path": "_docstrings/src/postprocessing/spectral_analysis.jl.md",
+   "source": "src/postprocessing/spectral_analysis.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 1506,
+   "path": "_docstrings/src/postprocessing/spectral_analysis_2d.jl.md",
+   "source": "src/postprocessing/spectral_analysis_2d.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 1534,
+   "path": "_docstrings/src/postprocessing/spectral_analysis_3d.jl.md",
+   "source": "src/postprocessing/spectral_analysis_3d.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 10345,
+   "path": "_docstrings/src/semidiscretization/semidiscretization.jl.md",
+   "source": "src/semidiscretization/semidiscretization.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 4077,
+   "path": "_docstrings/src/semidiscretization/semidiscretization_coupled.jl.md",
+   "source": "src/semidiscretization/semidiscretization_coupled.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 3432,
+   "path": "_docstrings/src/semidiscretization/semidiscretization_coupled_p4est.jl.md",
+   "source": "src/semidiscretization/semidiscretization_coupled_p4est.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 1193,
+   "path": "_docstrings/src/semidiscretization/semidiscretization_euler_acoustics.jl.md",
+   "source": "src/semidiscretization/semidiscretization_euler_acoustics.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 3460,
+   "path": "_docstrings/src/semidiscretization/semidiscretization_euler_gravity.jl.md",
+   "source": "src/semidiscretization/semidiscretization_euler_gravity.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 1546,
+   "path": "_docstrings/src/semidiscretization/semidiscretization_hyperbolic.jl.md",
+   "source": "src/semidiscretization/semidiscretization_hyperbolic.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 9583,
+   "path": "_docstrings/src/semidiscretization/semidiscretization_hyperbolic_parabolic.jl.md",
+   "source": "src/semidiscretization/semidiscretization_hyperbolic_parabolic.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 1950,
+   "path": "_docstrings/src/semidiscretization/semidiscretization_parabolic.jl.md",
+   "source": "src/semidiscretization/semidiscretization_parabolic.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 2153,
+   "path": "_docstrings/src/semidiscretization/semidiscretization_split.jl.md",
+   "source": "src/semidiscretization/semidiscretization_split.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 1386,
+   "path": "_docstrings/src/solvers/blockfv/blockfv.jl.md",
+   "source": "src/solvers/blockfv/blockfv.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 21208,
+   "path": "_docstrings/src/solvers/dg.jl.md",
+   "source": "src/solvers/dg.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 2896,
+   "path": "_docstrings/src/solvers/dgmulti/dg.jl.md",
+   "source": "src/solvers/dgmulti/dg.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 1281,
+   "path": "_docstrings/src/solvers/dgmulti/sbp.jl.md",
+   "source": "src/solvers/dgmulti/sbp.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 6491,
+   "path": "_docstrings/src/solvers/dgmulti/types.jl.md",
+   "source": "src/solvers/dgmulti/types.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 2005,
+   "path": "_docstrings/src/solvers/dgsem/basis_gauss_legendre.jl.md",
+   "source": "src/solvers/dgsem/basis_gauss_legendre.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 4305,
+   "path": "_docstrings/src/solvers/dgsem/basis_lobatto_legendre.jl.md",
+   "source": "src/solvers/dgsem/basis_lobatto_legendre.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 634,
+   "path": "_docstrings/src/solvers/dgsem/dgsem.jl.md",
+   "source": "src/solvers/dgsem/dgsem.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 9832,
+   "path": "_docstrings/src/solvers/dgsem/indicators.jl.md",
+   "source": "src/solvers/dgsem/indicators.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 609,
+   "path": "_docstrings/src/solvers/dgsem/interpolation.jl.md",
+   "source": "src/solvers/dgsem/interpolation.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 1717,
+   "path": "_docstrings/src/solvers/dgsem/special_volume_integrals.jl.md",
+   "source": "src/solvers/dgsem/special_volume_integrals.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 980,
+   "path": "_docstrings/src/solvers/dgsem_p4est/subcell_limiters.jl.md",
+   "source": "src/solvers/dgsem_p4est/subcell_limiters.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 503,
+   "path": "_docstrings/src/solvers/dgsem_tree/containers.jl.md",
+   "source": "src/solvers/dgsem_tree/containers.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 8198,
+   "path": "_docstrings/src/solvers/dgsem_tree/subcell_finite_volume_O2.jl.md",
+   "source": "src/solvers/dgsem_tree/subcell_finite_volume_O2.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 4557,
+   "path": "_docstrings/src/solvers/dgsem_tree/subcell_limiters.jl.md",
+   "source": "src/solvers/dgsem_tree/subcell_limiters.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 538,
+   "path": "_docstrings/src/solvers/dgsem_unstructured/containers_2d.jl.md",
+   "source": "src/solvers/dgsem_unstructured/containers_2d.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 762,
+   "path": "_docstrings/src/solvers/dgsem_unstructured/unstructured_sorted_boundary_types.jl.md",
+   "source": "src/solvers/dgsem_unstructured/unstructured_sorted_boundary_types.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 847,
+   "path": "_docstrings/src/solvers/fdsbp_tree/fdsbp.jl.md",
+   "source": "src/solvers/fdsbp_tree/fdsbp.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 5037,
+   "path": "_docstrings/src/solvers/solvers.jl.md",
+   "source": "src/solvers/solvers.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 6369,
+   "path": "_docstrings/src/solvers/solvers_parabolic.jl.md",
+   "source": "src/solvers/solvers_parabolic.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 1242,
+   "path": "_docstrings/src/time_integration/methods_2N.jl.md",
+   "source": "src/time_integration/methods_2N.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 1437,
+   "path": "_docstrings/src/time_integration/methods_3Sstar.jl.md",
+   "source": "src/time_integration/methods_3Sstar.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 1456,
+   "path": "_docstrings/src/time_integration/methods_SSP.jl.md",
+   "source": "src/time_integration/methods_SSP.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 2589,
+   "path": "_docstrings/src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl.md",
+   "source": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl",
+   "tier": 4
+  },
+  {
    "bytes": 2914,
    "path": "_docstrings/src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl.md",
    "source": "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl",
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 2502,
    "path": "_docstrings/src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl.md",
    "source": "src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl",
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 1582,
    "path": "_docstrings/src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl.md",
    "source": "src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl",
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 4517,
    "path": "_docstrings/src/time_integration/relaxation_methods/entropy_relaxation.jl.md",
    "source": "src/time_integration/relaxation_methods/entropy_relaxation.jl",
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 4449,
    "path": "_docstrings/src/time_integration/relaxation_methods/methods_subdiagonal.jl.md",
    "source": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 4904,
    "path": "_docstrings/src/time_integration/relaxation_methods/methods_vanderHouwen.jl.md",
    "source": "src/time_integration/relaxation_methods/methods_vanderHouwen.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 493,
+   "path": "_docstrings/src/time_integration/time_integration.jl.md",
+   "source": "src/time_integration/time_integration.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 8185,
+   "path": "_docstrings/src/visualization/types.jl.md",
+   "source": "src/visualization/types.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 1188,
+   "path": "_docstrings/src/visualization/utilities.jl.md",
+   "source": "src/visualization/utilities.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 1515,
+   "path": "_docstrings/utils/trixi2tec.jl.md",
+   "source": "utils/trixi2tec.jl",
+   "tier": 4
+  },
+  {
+   "bytes": 3162,
+   "path": "docs/agents/julia_mcp.md",
+   "source": "docs/agents/julia_mcp.md",
+   "tier": 5
+  },
+  {
+   "bytes": 3538,
+   "path": "docs/agents/kaimon.md",
+   "source": "docs/agents/kaimon.md",
+   "tier": 5
+  },
+  {
+   "bytes": 3379,
+   "path": "docs/agents/run_agents.md",
+   "source": "docs/agents/run_agents.md",
+   "tier": 5
+  },
+  {
+   "bytes": 653,
+   "path": "docs/literate/src/files/behind_the_scenes_simulation_setup_plots/README.md",
+   "source": "docs/literate/src/files/behind_the_scenes_simulation_setup_plots/README.md",
+   "tier": 5
+  },
+  {
+   "bytes": 25333,
+   "path": "docs/src/development.md",
+   "source": "docs/src/development.md",
+   "tier": 5
+  },
+  {
+   "bytes": 10342,
+   "path": "docs/src/github-git.md",
+   "source": "docs/src/github-git.md",
+   "tier": 5
+  },
+  {
+   "bytes": 10524,
+   "path": "docs/src/heterogeneous.md",
+   "source": "docs/src/heterogeneous.md",
+   "tier": 5
+  },
+  {
+   "bytes": 1156,
+   "path": "docs/src/license.md",
+   "source": "docs/src/license.md",
+   "tier": 5
+  },
+  {
+   "bytes": 1283,
+   "path": "docs/src/meshes/mesh_constructor_comparison.md",
+   "source": "docs/src/meshes/mesh_constructor_comparison.md",
+   "tier": 5
+  },
+  {
+   "bytes": 1120,
+   "path": "docs/src/meshes/structured_mesh.md",
+   "source": "docs/src/meshes/structured_mesh.md",
+   "tier": 5
+  },
+  {
+   "bytes": 848,
+   "path": "docs/src/meshes/tree_mesh.md",
+   "source": "docs/src/meshes/tree_mesh.md",
+   "tier": 5
+  },
+  {
+   "bytes": 11529,
+   "path": "docs/src/meshes/unstructured_quad_mesh.md",
+   "source": "docs/src/meshes/unstructured_quad_mesh.md",
+   "tier": 5
+  },
+  {
+   "bytes": 3074,
+   "path": "docs/src/multi-physics_coupling.md",
+   "source": "docs/src/multi-physics_coupling.md",
+   "tier": 5
+  },
+  {
+   "bytes": 16538,
+   "path": "docs/src/parallelization.md",
+   "source": "docs/src/parallelization.md",
+   "tier": 5
+  },
+  {
+   "bytes": 17411,
+   "path": "docs/src/performance.md",
+   "source": "docs/src/performance.md",
+   "tier": 5
+  },
+  {
+   "bytes": 3443,
+   "path": "docs/src/restart.md",
+   "source": "docs/src/restart.md",
+   "tier": 5
+  },
+  {
+   "bytes": 5307,
+   "path": "docs/src/styleguide.md",
+   "source": "docs/src/styleguide.md",
    "tier": 5
   },
   {
@@ -49,15 +499,15 @@
    "tier": 6
   },
   {
-   "bytes": 1464,
-   "path": "_docstrings/src/Trixi.jl.md",
-   "source": "src/Trixi.jl",
+   "bytes": 332,
+   "path": "_docstrings/ext/TrixiMakieExt.jl.md",
+   "source": "ext/TrixiMakieExt.jl",
    "tier": 6
   },
   {
-   "bytes": 6673,
-   "path": "_docstrings/src/auxiliary/auxiliary.jl.md",
-   "source": "src/auxiliary/auxiliary.jl",
+   "bytes": 1464,
+   "path": "_docstrings/src/Trixi.jl.md",
+   "source": "src/Trixi.jl",
    "tier": 6
   },
   {
@@ -67,39 +517,15 @@
    "tier": 6
   },
   {
-   "bytes": 11049,
+   "bytes": 11282,
    "path": "_docstrings/src/auxiliary/math.jl.md",
    "source": "src/auxiliary/math.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 1820,
-   "path": "_docstrings/src/auxiliary/mpi.jl.md",
-   "source": "src/auxiliary/mpi.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 431,
-   "path": "_docstrings/src/auxiliary/p4est.jl.md",
-   "source": "src/auxiliary/p4est.jl",
    "tier": 6
   },
   {
    "bytes": 1622,
    "path": "_docstrings/src/auxiliary/special_elixirs.jl.md",
    "source": "src/auxiliary/special_elixirs.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 465,
-   "path": "_docstrings/src/auxiliary/t8code.jl.md",
-   "source": "src/auxiliary/t8code.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 3411,
-   "path": "_docstrings/src/basic_types.jl.md",
-   "source": "src/basic_types.jl",
    "tier": 6
   },
   {
@@ -121,51 +547,9 @@
    "tier": 6
   },
   {
-   "bytes": 2017,
-   "path": "_docstrings/src/callbacks_stage/entropy_bounded_limiter.jl.md",
-   "source": "src/callbacks_stage/entropy_bounded_limiter.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 3004,
-   "path": "_docstrings/src/callbacks_stage/positivity_liu_zhang.jl.md",
-   "source": "src/callbacks_stage/positivity_liu_zhang.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 1109,
-   "path": "_docstrings/src/callbacks_stage/positivity_zhang_shu.jl.md",
-   "source": "src/callbacks_stage/positivity_zhang_shu.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 1257,
-   "path": "_docstrings/src/callbacks_stage/subcell_bounds_check.jl.md",
-   "source": "src/callbacks_stage/subcell_bounds_check.jl",
-   "tier": 6
-  },
-  {
    "bytes": 1171,
    "path": "_docstrings/src/callbacks_stage/subcell_limiter_idp_correction.jl.md",
    "source": "src/callbacks_stage/subcell_limiter_idp_correction.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 557,
-   "path": "_docstrings/src/callbacks_step/alive.jl.md",
-   "source": "src/callbacks_step/alive.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 2866,
-   "path": "_docstrings/src/callbacks_step/amr.jl.md",
-   "source": "src/callbacks_step/amr.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 2316,
-   "path": "_docstrings/src/callbacks_step/analysis.jl.md",
-   "source": "src/callbacks_step/analysis.jl",
    "tier": 6
   },
   {
@@ -187,87 +571,9 @@
    "tier": 6
   },
   {
-   "bytes": 972,
-   "path": "_docstrings/src/callbacks_step/averaging.jl.md",
-   "source": "src/callbacks_step/averaging.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 4091,
-   "path": "_docstrings/src/callbacks_step/euler_acoustics_coupling.jl.md",
-   "source": "src/callbacks_step/euler_acoustics_coupling.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 1310,
-   "path": "_docstrings/src/callbacks_step/glm_speed.jl.md",
-   "source": "src/callbacks_step/glm_speed.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 420,
-   "path": "_docstrings/src/callbacks_step/lbm_collision.jl.md",
-   "source": "src/callbacks_step/lbm_collision.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 2039,
-   "path": "_docstrings/src/callbacks_step/save_solution.jl.md",
-   "source": "src/callbacks_step/save_solution.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 450,
-   "path": "_docstrings/src/callbacks_step/steady_state.jl.md",
-   "source": "src/callbacks_step/steady_state.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 1592,
-   "path": "_docstrings/src/callbacks_step/stepsize.jl.md",
-   "source": "src/callbacks_step/stepsize.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 1128,
-   "path": "_docstrings/src/callbacks_step/summary.jl.md",
-   "source": "src/callbacks_step/summary.jl",
-   "tier": 6
-  },
-  {
    "bytes": 358,
    "path": "_docstrings/src/callbacks_step/trivial.jl.md",
    "source": "src/callbacks_step/trivial.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 3395,
-   "path": "_docstrings/src/callbacks_step/visualization.jl.md",
-   "source": "src/callbacks_step/visualization.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 6805,
-   "path": "_docstrings/src/equations/acoustic_perturbation_2d.jl.md",
-   "source": "src/equations/acoustic_perturbation_2d.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 20070,
-   "path": "_docstrings/src/equations/compressible_euler_1d.jl.md",
-   "source": "src/equations/compressible_euler_1d.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 22886,
-   "path": "_docstrings/src/equations/compressible_euler_2d.jl.md",
-   "source": "src/equations/compressible_euler_2d.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 17611,
-   "path": "_docstrings/src/equations/compressible_euler_3d.jl.md",
-   "source": "src/equations/compressible_euler_3d.jl",
    "tier": 6
   },
   {
@@ -277,39 +583,9 @@
    "tier": 6
   },
   {
-   "bytes": 8255,
-   "path": "_docstrings/src/equations/compressible_euler_multicomponent_2d.jl.md",
-   "source": "src/equations/compressible_euler_multicomponent_2d.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 6187,
-   "path": "_docstrings/src/equations/compressible_euler_quasi_1d.jl.md",
-   "source": "src/equations/compressible_euler_quasi_1d.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 6201,
-   "path": "_docstrings/src/equations/compressible_navier_stokes.jl.md",
-   "source": "src/equations/compressible_navier_stokes.jl",
-   "tier": 6
-  },
-  {
    "bytes": 9203,
    "path": "_docstrings/src/equations/compressible_navier_stokes_1d.jl.md",
    "source": "src/equations/compressible_navier_stokes_1d.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 10319,
-   "path": "_docstrings/src/equations/compressible_navier_stokes_2d.jl.md",
-   "source": "src/equations/compressible_navier_stokes_2d.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 10690,
-   "path": "_docstrings/src/equations/compressible_navier_stokes_3d.jl.md",
-   "source": "src/equations/compressible_navier_stokes_3d.jl",
    "tier": 6
   },
   {
@@ -343,21 +619,9 @@
    "tier": 6
   },
   {
-   "bytes": 5486,
-   "path": "_docstrings/src/equations/equation_of_state_thermally_perfect_gas.jl.md",
-   "source": "src/equations/equation_of_state_thermally_perfect_gas.jl",
-   "tier": 6
-  },
-  {
    "bytes": 1918,
    "path": "_docstrings/src/equations/equation_of_state_vdw.jl.md",
    "source": "src/equations/equation_of_state_vdw.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 23697,
-   "path": "_docstrings/src/equations/equations.jl.md",
-   "source": "src/equations/equations.jl",
    "tier": 6
   },
   {
@@ -379,69 +643,15 @@
    "tier": 6
   },
   {
-   "bytes": 4762,
-   "path": "_docstrings/src/equations/hyperbolic_diffusion_1d.jl.md",
-   "source": "src/equations/hyperbolic_diffusion_1d.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 2603,
-   "path": "_docstrings/src/equations/hyperbolic_diffusion_2d.jl.md",
-   "source": "src/equations/hyperbolic_diffusion_2d.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 2974,
-   "path": "_docstrings/src/equations/hyperbolic_diffusion_3d.jl.md",
-   "source": "src/equations/hyperbolic_diffusion_3d.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 8395,
-   "path": "_docstrings/src/equations/ideal_glm_mhd_1d.jl.md",
-   "source": "src/equations/ideal_glm_mhd_1d.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 16977,
-   "path": "_docstrings/src/equations/ideal_glm_mhd_2d.jl.md",
-   "source": "src/equations/ideal_glm_mhd_2d.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 11791,
-   "path": "_docstrings/src/equations/ideal_glm_mhd_3d.jl.md",
-   "source": "src/equations/ideal_glm_mhd_3d.jl",
-   "tier": 6
-  },
-  {
    "bytes": 6048,
    "path": "_docstrings/src/equations/ideal_glm_mhd_multicomponent_1d.jl.md",
    "source": "src/equations/ideal_glm_mhd_multicomponent_1d.jl",
    "tier": 6
   },
   {
-   "bytes": 7251,
-   "path": "_docstrings/src/equations/ideal_glm_mhd_multicomponent_2d.jl.md",
-   "source": "src/equations/ideal_glm_mhd_multicomponent_2d.jl",
-   "tier": 6
-  },
-  {
    "bytes": 7419,
    "path": "_docstrings/src/equations/ideal_glm_mhd_multiion.jl.md",
    "source": "src/equations/ideal_glm_mhd_multiion.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 11468,
-   "path": "_docstrings/src/equations/ideal_glm_mhd_multiion_2d.jl.md",
-   "source": "src/equations/ideal_glm_mhd_multiion_2d.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 7769,
-   "path": "_docstrings/src/equations/ideal_glm_mhd_multiion_3d.jl.md",
-   "source": "src/equations/ideal_glm_mhd_multiion_3d.jl",
    "tier": 6
   },
   {
@@ -481,18 +691,6 @@
    "tier": 6
   },
   {
-   "bytes": 6956,
-   "path": "_docstrings/src/equations/lattice_boltzmann_2d.jl.md",
-   "source": "src/equations/lattice_boltzmann_2d.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 7502,
-   "path": "_docstrings/src/equations/lattice_boltzmann_3d.jl.md",
-   "source": "src/equations/lattice_boltzmann_3d.jl",
-   "tier": 6
-  },
-  {
    "bytes": 756,
    "path": "_docstrings/src/equations/linear_diffusion_equation_1d.jl.md",
    "source": "src/equations/linear_diffusion_equation_1d.jl",
@@ -502,54 +700,6 @@
    "bytes": 818,
    "path": "_docstrings/src/equations/linear_diffusion_equation_2d.jl.md",
    "source": "src/equations/linear_diffusion_equation_2d.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 3509,
-   "path": "_docstrings/src/equations/linear_elasticity_1d.jl.md",
-   "source": "src/equations/linear_elasticity_1d.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 4842,
-   "path": "_docstrings/src/equations/linear_scalar_advection_1d.jl.md",
-   "source": "src/equations/linear_scalar_advection_1d.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 5155,
-   "path": "_docstrings/src/equations/linear_scalar_advection_2d.jl.md",
-   "source": "src/equations/linear_scalar_advection_2d.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 3433,
-   "path": "_docstrings/src/equations/linear_scalar_advection_3d.jl.md",
-   "source": "src/equations/linear_scalar_advection_3d.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 2320,
-   "path": "_docstrings/src/equations/linearized_euler_1d.jl.md",
-   "source": "src/equations/linearized_euler_1d.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 3655,
-   "path": "_docstrings/src/equations/linearized_euler_2d.jl.md",
-   "source": "src/equations/linearized_euler_2d.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 2832,
-   "path": "_docstrings/src/equations/linearized_euler_3d.jl.md",
-   "source": "src/equations/linearized_euler_3d.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 1718,
-   "path": "_docstrings/src/equations/maxwell_1d.jl.md",
-   "source": "src/equations/maxwell_1d.jl",
    "tier": 6
   },
   {
@@ -583,18 +733,6 @@
    "tier": 6
   },
   {
-   "bytes": 19021,
-   "path": "_docstrings/src/equations/numerical_fluxes.jl.md",
-   "source": "src/equations/numerical_fluxes.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 5274,
-   "path": "_docstrings/src/equations/passive_tracers.jl.md",
-   "source": "src/equations/passive_tracers.jl",
-   "tier": 6
-  },
-  {
    "bytes": 4101,
    "path": "_docstrings/src/equations/polytropic_euler_2d.jl.md",
    "source": "src/equations/polytropic_euler_2d.jl",
@@ -604,12 +742,6 @@
    "bytes": 2119,
    "path": "_docstrings/src/equations/traffic_flow_lwr_1d.jl.md",
    "source": "src/equations/traffic_flow_lwr_1d.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 2854,
-   "path": "_docstrings/src/equations/visco_resistive_mhd_2d.jl.md",
-   "source": "src/equations/visco_resistive_mhd_2d.jl",
    "tier": 6
   },
   {
@@ -628,12 +760,6 @@
    "bytes": 405,
    "path": "_docstrings/src/meshes/mesh_io.jl.md",
    "source": "src/meshes/mesh_io.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 13462,
-   "path": "_docstrings/src/meshes/p4est_mesh.jl.md",
-   "source": "src/meshes/p4est_mesh.jl",
    "tier": 6
   },
   {
@@ -661,12 +787,6 @@
    "tier": 6
   },
   {
-   "bytes": 24615,
-   "path": "_docstrings/src/meshes/t8code_mesh.jl.md",
-   "source": "src/meshes/t8code_mesh.jl",
-   "tier": 6
-  },
-  {
    "bytes": 2703,
    "path": "_docstrings/src/meshes/tree_mesh.jl.md",
    "source": "src/meshes/tree_mesh.jl",
@@ -679,93 +799,9 @@
    "tier": 6
   },
   {
-   "bytes": 2195,
-   "path": "_docstrings/src/postprocessing/spectral_analysis.jl.md",
-   "source": "src/postprocessing/spectral_analysis.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 1506,
-   "path": "_docstrings/src/postprocessing/spectral_analysis_2d.jl.md",
-   "source": "src/postprocessing/spectral_analysis_2d.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 1534,
-   "path": "_docstrings/src/postprocessing/spectral_analysis_3d.jl.md",
-   "source": "src/postprocessing/spectral_analysis_3d.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 4077,
-   "path": "_docstrings/src/semidiscretization/semidiscretization_coupled.jl.md",
-   "source": "src/semidiscretization/semidiscretization_coupled.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 3432,
-   "path": "_docstrings/src/semidiscretization/semidiscretization_coupled_p4est.jl.md",
-   "source": "src/semidiscretization/semidiscretization_coupled_p4est.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 1193,
-   "path": "_docstrings/src/semidiscretization/semidiscretization_euler_acoustics.jl.md",
-   "source": "src/semidiscretization/semidiscretization_euler_acoustics.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 3460,
-   "path": "_docstrings/src/semidiscretization/semidiscretization_euler_gravity.jl.md",
-   "source": "src/semidiscretization/semidiscretization_euler_gravity.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 1546,
-   "path": "_docstrings/src/semidiscretization/semidiscretization_hyperbolic.jl.md",
-   "source": "src/semidiscretization/semidiscretization_hyperbolic.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 9583,
-   "path": "_docstrings/src/semidiscretization/semidiscretization_hyperbolic_parabolic.jl.md",
-   "source": "src/semidiscretization/semidiscretization_hyperbolic_parabolic.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 1950,
-   "path": "_docstrings/src/semidiscretization/semidiscretization_parabolic.jl.md",
-   "source": "src/semidiscretization/semidiscretization_parabolic.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 2153,
-   "path": "_docstrings/src/semidiscretization/semidiscretization_split.jl.md",
-   "source": "src/semidiscretization/semidiscretization_split.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 8185,
-   "path": "_docstrings/src/visualization/types.jl.md",
-   "source": "src/visualization/types.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 1188,
-   "path": "_docstrings/src/visualization/utilities.jl.md",
-   "source": "src/visualization/utilities.jl",
-   "tier": 6
-  },
-  {
    "bytes": 2760,
    "path": "_docstrings/src/visualization/visualization.jl.md",
    "source": "src/visualization/visualization.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 1515,
-   "path": "_docstrings/utils/trixi2tec.jl.md",
-   "source": "utils/trixi2tec.jl",
    "tier": 6
   }
  ],
@@ -791,18 +827,228 @@
    "tier": 0
   },
   {
-   "bytes": 332,
+   "bytes": 6673,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 0,
+   "kept_code_blocks": 14,
    "kind": "docstrings-julia",
    "names_redacted": 0,
-   "path": "_docstrings/ext/TrixiMakieExt.jl.md",
-   "sha256": "d2253be781ae37bb4ec4f4abea9e3dd28a1c8a99ba40720acea695b15e5fb31d",
-   "source": "ext/TrixiMakieExt.jl",
+   "path": "_docstrings/src/auxiliary/auxiliary.jl.md",
+   "sha256": "083cf6fee52c25e7d7fc3131bd9306a061613ef6ad2f0d2d00c1800883463ffe",
+   "source": "src/auxiliary/auxiliary.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
+  },
+  {
+   "bytes": 1820,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 3,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/auxiliary/mpi.jl.md",
+   "sha256": "384f628d3d5f04f9625857c5902c2372164c3d93287cdf3aae8396efbbb5efe3",
+   "source": "src/auxiliary/mpi.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 431,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/auxiliary/p4est.jl.md",
+   "sha256": "b63c450e017a31131bec685e0c87e0fffea2186079226bfc8ebb7ccf43aa5e58",
+   "source": "src/auxiliary/p4est.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 465,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/auxiliary/t8code.jl.md",
+   "sha256": "e2337d27000e52dd7f6395975677354a919e16d7110f9e8b0d53589a332d3785",
+   "source": "src/auxiliary/t8code.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3411,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 6,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/basic_types.jl.md",
+   "sha256": "4a48612b439539d1611ba026bfed7bea3dd00d0d68303ca2585ec7eb58f1e1d7",
+   "source": "src/basic_types.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 2017,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/callbacks_stage/entropy_bounded_limiter.jl.md",
+   "sha256": "c5288245c1c5e9e5d846ee1ff22b916ead87585d0ada58f270498bfb18151a7c",
+   "source": "src/callbacks_stage/entropy_bounded_limiter.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3004,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/callbacks_stage/positivity_liu_zhang.jl.md",
+   "sha256": "9b74f937cabb0c43dcf165a783b71a548bd68d2ff7ea5de33d4d03fb80ac9874",
+   "source": "src/callbacks_stage/positivity_liu_zhang.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 1109,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/callbacks_stage/positivity_zhang_shu.jl.md",
+   "sha256": "9ec669a22c3f67f397a4c5f0bd7e54f421c8f7cdc6601e350ca006137c5b99a7",
+   "source": "src/callbacks_stage/positivity_zhang_shu.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 1257,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/callbacks_stage/subcell_bounds_check.jl.md",
+   "sha256": "6c01b82bf1afe65e7e00451c56b5837c518ceb3220d74f16d700730a44b7f173",
+   "source": "src/callbacks_stage/subcell_bounds_check.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 557,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/callbacks_step/alive.jl.md",
+   "sha256": "f95265f9babfb62613984dabd157fc84ecd02b2023bed84452627e33dc524651",
+   "source": "src/callbacks_step/alive.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 2866,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 4,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/callbacks_step/amr.jl.md",
+   "sha256": "2f6149fa46cba8783058521aef1dc1f58f93ed0839db06e4d026acf8b4fe1408",
+   "source": "src/callbacks_step/amr.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 2316,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/callbacks_step/analysis.jl.md",
+   "sha256": "ad335fb78e40cf587ae1416242328de171d693f7df773a4edfc8e8d3c9c4ae01",
+   "source": "src/callbacks_step/analysis.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 972,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/callbacks_step/averaging.jl.md",
+   "sha256": "a2dd295619f5327ebefd8b639ebb9bba620db4266a90aeb4002c00b69469efa2",
+   "source": "src/callbacks_step/averaging.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 4091,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 3,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/callbacks_step/euler_acoustics_coupling.jl.md",
+   "sha256": "928d57467c3f2619b14e53d3774f3d9e1a68d3e5352864fd0770ba50b36eef59",
+   "source": "src/callbacks_step/euler_acoustics_coupling.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 1310,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/callbacks_step/glm_speed.jl.md",
+   "sha256": "111f1303e995e4b75e5552c13ff172337a66316adcd8597ca348f58e9588e384",
+   "source": "src/callbacks_step/glm_speed.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 420,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/callbacks_step/lbm_collision.jl.md",
+   "sha256": "276c1bc9cc43e21172011c9ac74862a874b6aab4c35734e69db2891bc87582d9",
+   "source": "src/callbacks_step/lbm_collision.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
   },
   {
    "bytes": 2002,
@@ -816,7 +1062,65 @@
    "source": "src/callbacks_step/save_restart.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
+  },
+  {
+   "bytes": 2039,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/callbacks_step/save_solution.jl.md",
+   "sha256": "b847aca96e330db2dccc6192296871bd462ba26fcbd441bf94ee6e00d4162e9d",
+   "source": "src/callbacks_step/save_solution.jl",
+   "stripped_blocks": 3,
+   "stripped_by_rule": {
+    "function (Julia, Fortran)": 3
+   },
+   "tier": 4
+  },
+  {
+   "bytes": 450,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/callbacks_step/steady_state.jl.md",
+   "sha256": "db7705b7deed1f4368e1dbea4b3c98e8a1916734ecfe11c7441aaebcab4c1683",
+   "source": "src/callbacks_step/steady_state.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 1592,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/callbacks_step/stepsize.jl.md",
+   "sha256": "011712f4fd8912ba39f8e11546a81b397ad6435bfb8b5b9d8420eec6c3dc0fd6",
+   "source": "src/callbacks_step/stepsize.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 1128,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 2,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/callbacks_step/summary.jl.md",
+   "sha256": "7bc66d696d4a339171478945dbf689d9e4e8e70395a64e9a4dbc92c754de141f",
+   "source": "src/callbacks_step/summary.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
   },
   {
    "bytes": 1384,
@@ -830,426 +1134,262 @@
    "source": "src/callbacks_step/time_series.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
-   "bytes": 10345,
+   "bytes": 3395,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 3,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/callbacks_step/visualization.jl.md",
+   "sha256": "5db4e3d77a12349216b6511e3dd2eddd1a4fd3155e2418b6001bfb986a9928e7",
+   "source": "src/callbacks_step/visualization.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 6805,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 9,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/equations/acoustic_perturbation_2d.jl.md",
+   "sha256": "161947859a633638eab1f3a9993c096a695dcb70ffcf4c948fefeeac518342b1",
+   "source": "src/equations/acoustic_perturbation_2d.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 20070,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 27,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/equations/compressible_euler_1d.jl.md",
+   "sha256": "b0bac1f794975434b63cd6869c7287ffb5c3d44d290f9234708ad1b1fb1bdbb9",
+   "source": "src/equations/compressible_euler_1d.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 22886,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 28,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/equations/compressible_euler_2d.jl.md",
+   "sha256": "1a4e3c01c28e80bfc85247621108c0554b5decb810a016d6b2d54a4ebd895f4a",
+   "source": "src/equations/compressible_euler_2d.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 17611,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 24,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/equations/compressible_euler_3d.jl.md",
+   "sha256": "3468f938cecf8ce2b16a6d46723ee6423cce88dc5446685372e35d0432e38507",
+   "source": "src/equations/compressible_euler_3d.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 8255,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 10,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/equations/compressible_euler_multicomponent_2d.jl.md",
+   "sha256": "d0e1d38c5fd7b0f1f2501c6b7e65120da86b3617da12b21f572b7619bec8bf5f",
+   "source": "src/equations/compressible_euler_multicomponent_2d.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 6187,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 6,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/equations/compressible_euler_quasi_1d.jl.md",
+   "sha256": "9fefbb64afa545b74b83f70b81a83fa3e30aadd41d66e596991545d7cc2d809b",
+   "source": "src/equations/compressible_euler_quasi_1d.jl",
+   "stripped_blocks": 1,
+   "stripped_by_rule": {
+    "function (Julia, Fortran)": 1
+   },
+   "tier": 4
+  },
+  {
+   "bytes": 6201,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 2,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/equations/compressible_navier_stokes.jl.md",
+   "sha256": "53328729c61b9d84c05eb91f0cc5bfcc34aa0d866413258d191f1f40a01463a6",
+   "source": "src/equations/compressible_navier_stokes.jl",
+   "stripped_blocks": 5,
+   "stripped_by_rule": {
+    "struct": 5
+   },
+   "tier": 4
+  },
+  {
+   "bytes": 10319,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 13,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/equations/compressible_navier_stokes_2d.jl.md",
+   "sha256": "6288c4519a3c88de62e3f24a075800a0c34a7f0afa1774d24f5c4e9069c9c3d1",
+   "source": "src/equations/compressible_navier_stokes_2d.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 10690,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 13,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/equations/compressible_navier_stokes_3d.jl.md",
+   "sha256": "66cd35d967f962662318111a042812bd0c80e117081c3b222f3f7650a783ee0c",
+   "source": "src/equations/compressible_navier_stokes_3d.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 5486,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 8,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/equations/equation_of_state_thermally_perfect_gas.jl.md",
+   "sha256": "dd289f8fa4cc192598e5e879d50adca2e2e10de208c95e6e13aac18c3c1e3e30",
+   "source": "src/equations/equation_of_state_thermally_perfect_gas.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 23697,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 49,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/equations/equations.jl.md",
+   "sha256": "5c344872734f664dd768d32fefe34f11a63b910cd0dc3ec7a9a02032b44df4ac",
+   "source": "src/equations/equations.jl",
+   "stripped_blocks": 2,
+   "stripped_by_rule": {
+    "Julia short-form function": 2
+   },
+   "tier": 4
+  },
+  {
+   "bytes": 4762,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 9,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/equations/hyperbolic_diffusion_1d.jl.md",
+   "sha256": "a265b1c941010e282a4ec29df0e0a855edc4e0ab60996cc9ea8fffcb465da82f",
+   "source": "src/equations/hyperbolic_diffusion_1d.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 2603,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 5,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/equations/hyperbolic_diffusion_2d.jl.md",
+   "sha256": "d0767f999f001890494ff2e5d3c69a29f145cefde8c85048fc3425c4cc1aea23",
+   "source": "src/equations/hyperbolic_diffusion_2d.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 2974,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 6,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/equations/hyperbolic_diffusion_3d.jl.md",
+   "sha256": "e23d8b22cb4f552c47802e69900b9f983b41cfe4462d75ec19db4e152015dfc4",
+   "source": "src/equations/hyperbolic_diffusion_3d.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 8395,
    "directives_marked": 0,
    "directives_replaced": 0,
    "kept_code_blocks": 14,
    "kind": "docstrings-julia",
    "names_redacted": 0,
-   "path": "_docstrings/src/semidiscretization/semidiscretization.jl.md",
-   "sha256": "15c0618dda730046fbf61f61425e5a848b99aee59ad1fb85b8027e596764b140",
-   "source": "src/semidiscretization/semidiscretization.jl",
+   "path": "_docstrings/src/equations/ideal_glm_mhd_1d.jl.md",
+   "sha256": "d08cc1a7e3c1e77ee2436128098a20ec4b2adbce91114a1c15aca6abbc58ac6a",
+   "source": "src/equations/ideal_glm_mhd_1d.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
-   "bytes": 1386,
+   "bytes": 11791,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 3,
+   "kept_code_blocks": 13,
    "kind": "docstrings-julia",
    "names_redacted": 0,
-   "path": "_docstrings/src/solvers/blockfv/blockfv.jl.md",
-   "sha256": "2789dd39272422d794460b7bafd77db0c3849e54a278bb023f2adbea3ea459d0",
-   "source": "src/solvers/blockfv/blockfv.jl",
+   "path": "_docstrings/src/equations/ideal_glm_mhd_3d.jl.md",
+   "sha256": "636d802ad8d4410335f5258c32d43ffa740e0fcc1211a01348ceb372c03c319f",
+   "source": "src/equations/ideal_glm_mhd_3d.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
-   "bytes": 21208,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 23,
-   "kind": "docstrings-julia",
-   "names_redacted": 0,
-   "path": "_docstrings/src/solvers/dg.jl.md",
-   "sha256": "5e22b270328e059077ea67d0d0e5af7383f2b2e3a0dbf0a6e696dc06b9e3ceb2",
-   "source": "src/solvers/dg.jl",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 5
-  },
-  {
-   "bytes": 2896,
+   "bytes": 3509,
    "directives_marked": 0,
    "directives_replaced": 0,
    "kept_code_blocks": 7,
    "kind": "docstrings-julia",
    "names_redacted": 0,
-   "path": "_docstrings/src/solvers/dgmulti/dg.jl.md",
-   "sha256": "c70daed342b01b4a9d9711604cc08f54c7ba781d406dddaa767cb2577f85d639",
-   "source": "src/solvers/dgmulti/dg.jl",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 5
-  },
-  {
-   "bytes": 1281,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 2,
-   "kind": "docstrings-julia",
-   "names_redacted": 0,
-   "path": "_docstrings/src/solvers/dgmulti/sbp.jl.md",
-   "sha256": "d7929fbc81de356b5fbb51df64df2c77fcf5ae68204addff6ea966bee9f6bd44",
-   "source": "src/solvers/dgmulti/sbp.jl",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 5
-  },
-  {
-   "bytes": 6491,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 8,
-   "kind": "docstrings-julia",
-   "names_redacted": 0,
-   "path": "_docstrings/src/solvers/dgmulti/types.jl.md",
-   "sha256": "fc9eca757578c76370d571bfbfabb7140f15dc471ded6c634e6e6daca9861797",
-   "source": "src/solvers/dgmulti/types.jl",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 5
-  },
-  {
-   "bytes": 2005,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 5,
-   "kind": "docstrings-julia",
-   "names_redacted": 0,
-   "path": "_docstrings/src/solvers/dgsem/basis_gauss_legendre.jl.md",
-   "sha256": "7c5d631d28b8c44b497594993ae70098c95d8f9a642429071cf9f8ca48e3dbca",
-   "source": "src/solvers/dgsem/basis_gauss_legendre.jl",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 5
-  },
-  {
-   "bytes": 4305,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 8,
-   "kind": "docstrings-julia",
-   "names_redacted": 0,
-   "path": "_docstrings/src/solvers/dgsem/basis_lobatto_legendre.jl.md",
-   "sha256": "3e9f3525ff4c0ed67043bf1e25118c570183d095c5198c4d81f668e81d86c628",
-   "source": "src/solvers/dgsem/basis_lobatto_legendre.jl",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 5
-  },
-  {
-   "bytes": 634,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 1,
-   "kind": "docstrings-julia",
-   "names_redacted": 0,
-   "path": "_docstrings/src/solvers/dgsem/dgsem.jl.md",
-   "sha256": "9960c02b66a5938bd0b71d2fba9873dc51bc04ec3581e0d08681fd5d6c83f5fb",
-   "source": "src/solvers/dgsem/dgsem.jl",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 5
-  },
-  {
-   "bytes": 9832,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 8,
-   "kind": "docstrings-julia",
-   "names_redacted": 0,
-   "path": "_docstrings/src/solvers/dgsem/indicators.jl.md",
-   "sha256": "c98957f028d90dfa5cc8c4fe3861abe979624ec0ddbb3298dffb97cc138d7946",
-   "source": "src/solvers/dgsem/indicators.jl",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 5
-  },
-  {
-   "bytes": 609,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 1,
-   "kind": "docstrings-julia",
-   "names_redacted": 0,
-   "path": "_docstrings/src/solvers/dgsem/interpolation.jl.md",
-   "sha256": "24e20b4aa4c4ecd4f0ab1ad81929f5957513e46e358bc6c93b221ff8afa04838",
-   "source": "src/solvers/dgsem/interpolation.jl",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 5
-  },
-  {
-   "bytes": 1717,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 1,
-   "kind": "docstrings-julia",
-   "names_redacted": 0,
-   "path": "_docstrings/src/solvers/dgsem/special_volume_integrals.jl.md",
-   "sha256": "c46b79e7bf5a9f940fbdb9ae32fb4381b411f19911fdec8b479ce277a230b215",
-   "source": "src/solvers/dgsem/special_volume_integrals.jl",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 5
-  },
-  {
-   "bytes": 980,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 1,
-   "kind": "docstrings-julia",
-   "names_redacted": 0,
-   "path": "_docstrings/src/solvers/dgsem_p4est/subcell_limiters.jl.md",
-   "sha256": "0dccd8e0b047f7cc3aef98afbfd00fe0deb20c823596a6952fe5974fee7f60da",
-   "source": "src/solvers/dgsem_p4est/subcell_limiters.jl",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 5
-  },
-  {
-   "bytes": 503,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 1,
-   "kind": "docstrings-julia",
-   "names_redacted": 0,
-   "path": "_docstrings/src/solvers/dgsem_tree/containers.jl.md",
-   "sha256": "83e5f9f71c07c4c5dc98810763de9e7dabf0254c0a0be6b88907bc7ea11059f1",
-   "source": "src/solvers/dgsem_tree/containers.jl",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 5
-  },
-  {
-   "bytes": 8198,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 11,
-   "kind": "docstrings-julia",
-   "names_redacted": 0,
-   "path": "_docstrings/src/solvers/dgsem_tree/subcell_finite_volume_O2.jl.md",
-   "sha256": "de80304f1a92803778b222270e7901be01fe22329f4a428e51ef15444dd351e1",
-   "source": "src/solvers/dgsem_tree/subcell_finite_volume_O2.jl",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 5
-  },
-  {
-   "bytes": 4557,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 2,
-   "kind": "docstrings-julia",
-   "names_redacted": 0,
-   "path": "_docstrings/src/solvers/dgsem_tree/subcell_limiters.jl.md",
-   "sha256": "d53bb9f127e8e98a9d0207182cd28cd14f1dcd2f88de398f57e5e7efc7acbf87",
-   "source": "src/solvers/dgsem_tree/subcell_limiters.jl",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 5
-  },
-  {
-   "bytes": 538,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 1,
-   "kind": "docstrings-julia",
-   "names_redacted": 0,
-   "path": "_docstrings/src/solvers/dgsem_unstructured/containers_2d.jl.md",
-   "sha256": "b174b8db45cf7f6f8f8ebd1be4341d4d96516f6e96e521603e73a8a0d2589144",
-   "source": "src/solvers/dgsem_unstructured/containers_2d.jl",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 5
-  },
-  {
-   "bytes": 762,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 1,
-   "kind": "docstrings-julia",
-   "names_redacted": 0,
-   "path": "_docstrings/src/solvers/dgsem_unstructured/unstructured_sorted_boundary_types.jl.md",
-   "sha256": "b8abaa6808bd8f9ce6a23007c0785ca469ecd4149142d4f579fae62292109ab0",
-   "source": "src/solvers/dgsem_unstructured/unstructured_sorted_boundary_types.jl",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 5
-  },
-  {
-   "bytes": 847,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 1,
-   "kind": "docstrings-julia",
-   "names_redacted": 0,
-   "path": "_docstrings/src/solvers/fdsbp_tree/fdsbp.jl.md",
-   "sha256": "ea307455b2891f4270a59bd28ef624e8aa015a0bd53b4e9aff3a14ce7f1371a8",
-   "source": "src/solvers/fdsbp_tree/fdsbp.jl",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 5
-  },
-  {
-   "bytes": 5037,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 5,
-   "kind": "docstrings-julia",
-   "names_redacted": 0,
-   "path": "_docstrings/src/solvers/solvers.jl.md",
-   "sha256": "01c4eda4c4a90e3ede358298c806f5a1beb567deaa7c10b97d9118612c476101",
-   "source": "src/solvers/solvers.jl",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 5
-  },
-  {
-   "bytes": 6369,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 5,
-   "kind": "docstrings-julia",
-   "names_redacted": 0,
-   "path": "_docstrings/src/solvers/solvers_parabolic.jl.md",
-   "sha256": "3ca85bbb32d6171e2e6583700cf69e17b90dd3dba82cd75910ba496f14b5218a",
-   "source": "src/solvers/solvers_parabolic.jl",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 5
-  },
-  {
-   "bytes": 1242,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 2,
-   "kind": "docstrings-julia",
-   "names_redacted": 0,
-   "path": "_docstrings/src/time_integration/methods_2N.jl.md",
-   "sha256": "7e7af1609878ff1eea3a16c6b76fb68941758d6e75f84c488aa3e581b69bfc28",
-   "source": "src/time_integration/methods_2N.jl",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 5
-  },
-  {
-   "bytes": 1437,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 3,
-   "kind": "docstrings-julia",
-   "names_redacted": 0,
-   "path": "_docstrings/src/time_integration/methods_3Sstar.jl.md",
-   "sha256": "a4528a36262c7e408d1fc5566a3d12bb32f6ef19904bde0400778df5510b43b1",
-   "source": "src/time_integration/methods_3Sstar.jl",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 5
-  },
-  {
-   "bytes": 1456,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 3,
-   "kind": "docstrings-julia",
-   "names_redacted": 0,
-   "path": "_docstrings/src/time_integration/methods_SSP.jl.md",
-   "sha256": "3f88a69c7eb2e98e7d09ca4b2ee00f73adee74712dcb277dbac4d12e058de237",
-   "source": "src/time_integration/methods_SSP.jl",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 5
-  },
-  {
-   "bytes": 2589,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 1,
-   "kind": "docstrings-julia",
-   "names_redacted": 0,
-   "path": "_docstrings/src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl.md",
-   "sha256": "bce6a433fa4be3b0f66afd186f4994d15d08037d2f12ed9a8cfbd4105e767fb7",
-   "source": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 5
-  },
-  {
-   "bytes": 493,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 1,
-   "kind": "docstrings-julia",
-   "names_redacted": 0,
-   "path": "_docstrings/src/time_integration/time_integration.jl.md",
-   "sha256": "dc9a58eeb3637d35a5fc7ac3da11a211c7d0b84ea0c0209aa596dd94f7fb371d",
-   "source": "src/time_integration/time_integration.jl",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 5
-  },
-  {
-   "bytes": 3162,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/agents/julia_mcp.md",
-   "sha256": "4f84e00c4d5bb6b2c4287f7287c0d8995353bc8e1e15ac95fdfbe6d351ab3d60",
-   "source": "docs/agents/julia_mcp.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 3344,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/agents/kaimon.md",
-   "sha256": "752a06eab0247b9a2e274877aad1b29fb127f3ecdad33e8ff4e875c8ddbce979",
-   "source": "docs/agents/kaimon.md",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "do block with arguments": 1
-   },
-   "tier": 4
-  },
-  {
-   "bytes": 3379,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/agents/run_agents.md",
-   "sha256": "76faa0d7d23a42784a2d956b3b890046eb7daef78f588203e0345a71de22e533",
-   "source": "docs/agents/run_agents.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 653,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 2,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/literate/src/files/behind_the_scenes_simulation_setup_plots/README.md",
-   "sha256": "e299afd6c6c83719c2ae9a1e54ff54bddee3e16a0b4b34a7f21224db05bc7ba3",
-   "source": "docs/literate/src/files/behind_the_scenes_simulation_setup_plots/README.md",
+   "path": "_docstrings/src/equations/linear_elasticity_1d.jl.md",
+   "sha256": "034a0852b63c559855153744e0d62778f62729f037155e06ca3e77831fc5fb69",
+   "source": "src/equations/linear_elasticity_1d.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
    "tier": 4
@@ -1285,54 +1425,6 @@
    "tier": 3
   },
   {
-   "bytes": 24936,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 26,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/src/development.md",
-   "sha256": "2472f4b46a1c6d09d0c257b49eba8e7e00d789dd8ee5efafd7815ab2ce7e48c5",
-   "source": "docs/src/development.md",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "end of a compound statement": 1
-   },
-   "tier": 4
-  },
-  {
-   "bytes": 10342,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 4,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/src/github-git.md",
-   "sha256": "63183c7917a0178b88f16e78e616a069c71a3067cfdea2cff3dd6eb0bc168f88",
-   "source": "docs/src/github-git.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 10435,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 8,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/src/heterogeneous.md",
-   "sha256": "576ae01d999a557ec015a82fceb007d90b2e8c46bddbf6b9c74bf306c59feb97",
-   "source": "docs/src/heterogeneous.md",
-   "stripped_blocks": 8,
-   "stripped_by_rule": {
-    "end of a compound statement": 1,
-    "function (Julia, Fortran)": 5,
-    "struct": 2
-   },
-   "tier": 4
-  },
-  {
    "bytes": 21890,
    "directives_marked": 0,
    "directives_replaced": 0,
@@ -1347,20 +1439,6 @@
    "tier": 1
   },
   {
-   "bytes": 1156,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/src/license.md",
-   "sha256": "724f81e1cd756f7cc6e0f47bd71960c458f28d8bf784d47986fbd1fe458f38c9",
-   "source": "docs/src/license.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
    "bytes": 12833,
    "directives_marked": 0,
    "directives_replaced": 0,
@@ -1373,22 +1451,6 @@
    "stripped_blocks": 0,
    "stripped_by_rule": {},
    "tier": 3
-  },
-  {
-   "bytes": 1053,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 1,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/src/meshes/mesh_constructor_comparison.md",
-   "sha256": "c6c517feaa85b95cc671772f51e8e1e55c5bd3c629b3c52a63b9cadd7a1c001a",
-   "source": "docs/src/meshes/mesh_constructor_comparison.md",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "end of a compound statement": 1
-   },
-   "tier": 4
   },
   {
    "bytes": 41033,
@@ -1407,62 +1469,6 @@
    "tier": 3
   },
   {
-   "bytes": 1120,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/src/meshes/structured_mesh.md",
-   "sha256": "b24767db0f5d1cc0315260e61c6b8cc1f3a0cda6d8f284f81fad6bc183ed5254",
-   "source": "docs/src/meshes/structured_mesh.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 848,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/src/meshes/tree_mesh.md",
-   "sha256": "7764e959e490f4b016a434893dfa063ca67c14dc535a1d05f57e95f66cf3f7c4",
-   "source": "docs/src/meshes/tree_mesh.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 11529,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 11,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/src/meshes/unstructured_quad_mesh.md",
-   "sha256": "37e326704645217a7dde5e5b7121a4b8b09aa1fe2b102ceebcf0f5f015960c77",
-   "source": "docs/src/meshes/unstructured_quad_mesh.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 3074,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/src/multi-physics_coupling.md",
-   "sha256": "c0b81f88e47cd66adc6e7313bd8278a7dc7f2ccbe2fa39ac0aaf800a90fe89d3",
-   "source": "docs/src/multi-physics_coupling.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
    "bytes": 7581,
    "directives_marked": 0,
    "directives_replaced": 0,
@@ -1477,36 +1483,6 @@
    "tier": 1
   },
   {
-   "bytes": 16488,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 19,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/src/parallelization.md",
-   "sha256": "57ccac2af7be762f6055b61fbbbfd970a1fd051e13b4e6f5c3331f5aaf5597da",
-   "source": "docs/src/parallelization.md",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "end of a compound statement": 1
-   },
-   "tier": 4
-  },
-  {
-   "bytes": 17411,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 4,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/src/performance.md",
-   "sha256": "ff3a19e5ad3e822d3c0f976352f85ddfa6c1876717bb9ce96aa4d626ea745062",
-   "source": "docs/src/performance.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
    "bytes": 73,
    "directives_marked": 1,
    "directives_replaced": 0,
@@ -1518,7 +1494,7 @@
    "source": "docs/src/reference-trixi.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 81,
@@ -1532,7 +1508,7 @@
    "source": "docs/src/reference-trixi2vtk.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 81,
@@ -1546,35 +1522,7 @@
    "source": "docs/src/reference-trixibase.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 3443,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 10,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/src/restart.md",
-   "sha256": "0b027b1a0600b103ebe88a7c6f28206b36fb39350dcfcc7d5711f25a093d41b3",
-   "source": "docs/src/restart.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 5307,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 4,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/src/styleguide.md",
-   "sha256": "b302c351e82412eaab893adf08c56bf6cf359c4a9f3a88e351425969a5255be5",
-   "source": "docs/src/styleguide.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 20931,
@@ -1591,45 +1539,41 @@
    "tier": 2
   },
   {
-   "bytes": 9220,
+   "bytes": 9645,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 6,
+   "kept_code_blocks": 7,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/troubleshooting.md",
-   "sha256": "f0c8f93b82a49807b5444d4f1eb66e82a0dac82fcfe098b0d1b98d4a09801b30",
+   "sha256": "e10e58b251b6a730ca67c196350f369e3d8c7c490a0c792b661a0e80bc24a927",
    "source": "docs/src/troubleshooting.md",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "begin block": 1
-   },
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
    "tier": 3
   },
   {
-   "bytes": 26227,
+   "bytes": 27895,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 43,
+   "kept_code_blocks": 47,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/visualization.md",
-   "sha256": "685a586b4e331479a243d46186467ded8be749281a557a0f08e30e22fe2e7c72",
+   "sha256": "089607062fc2a9851de1113ffc7fa66fbac6fda98e895782faa64b633b8e8a8b",
    "source": "docs/src/visualization.md",
-   "stripped_blocks": 6,
+   "stripped_blocks": 2,
    "stripped_by_rule": {
-    "do block with arguments": 4,
-    "end of a compound statement": 1,
-    "function (Julia, Fortran)": 1
+    "function (Julia, Fortran)": 2
    },
    "tier": 3
   }
  ],
  "made_by": "benchmark/claims_r5/make_docs.py",
- "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 other pages, 5 docstring files matching them, 6 other docstring files; then path; greedy fit",
+ "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 docstring files whose source path, a qualified name or a docstring matches them, 5 other pages, 6 other docstring files; then path; greedy fit",
  "python_unparsed": [],
  "repo": "trixi-framework/Trixi.jl",
  "rules": "Documentation only: README at the root, files under docs/ or doc/ (.md .rst .txt .tex; notebook markdown cells), and docstrings of Python and Julia sources (signature line and docstring, no bodies). Other languages: no docstrings extracted. Code blocks that define code are replaced by '[code block removed]'. Test, example and benchmark paths are excluded. A few names the repository may not contain are replaced by '[name removed]'.",
- "total_bytes": 399858,
+ "total_bytes": 399786,
  "tree_sha256": "e24cb997cd4c0f9e4e045ee83c2b682251e95ceab97622c2feea3e88c314ee40"
 }

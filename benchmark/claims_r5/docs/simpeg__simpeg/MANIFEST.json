@@ -7,63 +7,705 @@
  ],
  "dropped_for_cap": [
   {
-   "bytes": 2895,
-   "path": "_docstrings/simpeg/electromagnetics/time_domain/simulation_1d.py.md",
-   "source": "simpeg/electromagnetics/time_domain/simulation_1d.py",
-   "tier": 5
+   "bytes": 19618,
+   "path": "_docstrings/simpeg/electromagnetics/static/utils/static_utils.py.md",
+   "source": "simpeg/electromagnetics/static/utils/static_utils.py",
+   "tier": 4
+  },
+  {
+   "bytes": 8882,
+   "path": "_docstrings/simpeg/electromagnetics/time_domain/fields.py.md",
+   "source": "simpeg/electromagnetics/time_domain/fields.py",
+   "tier": 4
+  },
+  {
+   "bytes": 8433,
+   "path": "_docstrings/simpeg/electromagnetics/time_domain/receivers.py.md",
+   "source": "simpeg/electromagnetics/time_domain/receivers.py",
+   "tier": 4
+  },
+  {
+   "bytes": 91305,
+   "path": "_docstrings/simpeg/electromagnetics/time_domain/simulation.py.md",
+   "source": "simpeg/electromagnetics/time_domain/simulation.py",
+   "tier": 4
   },
   {
    "bytes": 34506,
    "path": "_docstrings/simpeg/electromagnetics/time_domain/sources.py.md",
    "source": "simpeg/electromagnetics/time_domain/sources.py",
-   "tier": 5
+   "tier": 4
+  },
+  {
+   "bytes": 5328,
+   "path": "_docstrings/simpeg/electromagnetics/utils/em1d_utils.py.md",
+   "source": "simpeg/electromagnetics/utils/em1d_utils.py",
+   "tier": 4
+  },
+  {
+   "bytes": 2396,
+   "path": "_docstrings/simpeg/electromagnetics/utils/waveform_utils.py.md",
+   "source": "simpeg/electromagnetics/utils/waveform_utils.py",
+   "tier": 4
   },
   {
    "bytes": 4431,
    "path": "_docstrings/simpeg/electromagnetics/viscous_remanent_magnetization/receivers.py.md",
    "source": "simpeg/electromagnetics/viscous_remanent_magnetization/receivers.py",
-   "tier": 5
+   "tier": 4
+  },
+  {
+   "bytes": 6133,
+   "path": "_docstrings/simpeg/electromagnetics/viscous_remanent_magnetization/simulation.py.md",
+   "source": "simpeg/electromagnetics/viscous_remanent_magnetization/simulation.py",
+   "tier": 4
+  },
+  {
+   "bytes": 6889,
+   "path": "_docstrings/simpeg/electromagnetics/viscous_remanent_magnetization/sources.py.md",
+   "source": "simpeg/electromagnetics/viscous_remanent_magnetization/sources.py",
+   "tier": 4
+  },
+  {
+   "bytes": 10076,
+   "path": "_docstrings/simpeg/electromagnetics/viscous_remanent_magnetization/waveforms.py.md",
+   "source": "simpeg/electromagnetics/viscous_remanent_magnetization/waveforms.py",
+   "tier": 4
   },
   {
    "bytes": 9508,
    "path": "_docstrings/simpeg/fields.py.md",
    "source": "simpeg/fields.py",
-   "tier": 5
+   "tier": 4
+  },
+  {
+   "bytes": 1929,
+   "path": "_docstrings/simpeg/flow/richards/receivers.py.md",
+   "source": "simpeg/flow/richards/receivers.py",
+   "tier": 4
+  },
+  {
+   "bytes": 3466,
+   "path": "_docstrings/simpeg/flow/richards/simulation.py.md",
+   "source": "simpeg/flow/richards/simulation.py",
+   "tier": 4
+  },
+  {
+   "bytes": 1874,
+   "path": "_docstrings/simpeg/flow/richards/survey.py.md",
+   "source": "simpeg/flow/richards/survey.py",
+   "tier": 4
+  },
+  {
+   "bytes": 28517,
+   "path": "_docstrings/simpeg/maps/_base.py.md",
+   "source": "simpeg/maps/_base.py",
+   "tier": 4
+  },
+  {
+   "bytes": 16152,
+   "path": "_docstrings/simpeg/maps/_injection.py.md",
+   "source": "simpeg/maps/_injection.py",
+   "tier": 4
+  },
+  {
+   "bytes": 35311,
+   "path": "_docstrings/simpeg/maps/_parametric.py.md",
+   "source": "simpeg/maps/_parametric.py",
+   "tier": 4
+  },
+  {
+   "bytes": 35013,
+   "path": "_docstrings/simpeg/maps/_property_maps.py.md",
+   "source": "simpeg/maps/_property_maps.py",
+   "tier": 4
+  },
+  {
+   "bytes": 13897,
+   "path": "_docstrings/simpeg/maps/_surjection.py.md",
+   "source": "simpeg/maps/_surjection.py",
+   "tier": 4
+  },
+  {
+   "bytes": 1588,
+   "path": "_docstrings/simpeg/maps/_utils.py.md",
+   "source": "simpeg/maps/_utils.py",
+   "tier": 4
+  },
+  {
+   "bytes": 6795,
+   "path": "_docstrings/simpeg/meta/simulation.py.md",
+   "source": "simpeg/meta/simulation.py",
+   "tier": 4
+  },
+  {
+   "bytes": 12583,
+   "path": "_docstrings/simpeg/objective_function.py.md",
+   "source": "simpeg/objective_function.py",
+   "tier": 4
+  },
+  {
+   "bytes": 15096,
+   "path": "_docstrings/simpeg/optimization.py.md",
+   "source": "simpeg/optimization.py",
+   "tier": 4
+  },
+  {
+   "bytes": 3612,
+   "path": "_docstrings/simpeg/potential_fields/gravity/survey.py.md",
+   "source": "simpeg/potential_fields/gravity/survey.py",
+   "tier": 4
+  },
+  {
+   "bytes": 49623,
+   "path": "_docstrings/simpeg/potential_fields/magnetics/_numba/_2d_mesh.py.md",
+   "source": "simpeg/potential_fields/magnetics/_numba/_2d_mesh.py",
+   "tier": 4
+  },
+  {
+   "bytes": 49004,
+   "path": "_docstrings/simpeg/potential_fields/magnetics/_numba/_3d_mesh.py.md",
+   "source": "simpeg/potential_fields/magnetics/_numba/_3d_mesh.py",
+   "tier": 4
   },
   {
    "bytes": 17582,
    "path": "_docstrings/simpeg/potential_fields/magnetics/simulation.py.md",
    "source": "simpeg/potential_fields/magnetics/simulation.py",
-   "tier": 5
+   "tier": 4
+  },
+  {
+   "bytes": 1061,
+   "path": "_docstrings/simpeg/props.py.md",
+   "source": "simpeg/props.py",
+   "tier": 4
+  },
+  {
+   "bytes": 6990,
+   "path": "_docstrings/simpeg/regularization/correspondence.py.md",
+   "source": "simpeg/regularization/correspondence.py",
+   "tier": 4
+  },
+  {
+   "bytes": 11690,
+   "path": "_docstrings/simpeg/regularization/cross_gradient.py.md",
+   "source": "simpeg/regularization/cross_gradient.py",
+   "tier": 4
+  },
+  {
+   "bytes": 8970,
+   "path": "_docstrings/simpeg/regularization/jtv.py.md",
+   "source": "simpeg/regularization/jtv.py",
+   "tier": 4
+  },
+  {
+   "bytes": 44138,
+   "path": "_docstrings/simpeg/regularization/vector.py.md",
+   "source": "simpeg/regularization/vector.py",
+   "tier": 4
   },
   {
    "bytes": 21787,
    "path": "_docstrings/simpeg/simulation.py.md",
    "source": "simpeg/simulation.py",
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 9782,
    "path": "_docstrings/simpeg/survey.py.md",
    "source": "simpeg/survey.py",
-   "tier": 5
+   "tier": 4
+  },
+  {
+   "bytes": 3094,
+   "path": "_docstrings/simpeg/utils/__init__.py.md",
+   "source": "simpeg/utils/__init__.py",
+   "tier": 4
+  },
+  {
+   "bytes": 17469,
+   "path": "_docstrings/simpeg/utils/code_utils.py.md",
+   "source": "simpeg/utils/code_utils.py",
+   "tier": 4
   },
   {
    "bytes": 2286,
    "path": "_docstrings/simpeg/utils/counter_utils.py.md",
    "source": "simpeg/utils/counter_utils.py",
+   "tier": 4
+  },
+  {
+   "bytes": 1611,
+   "path": "_docstrings/simpeg/utils/io_utils/io_utils_general.py.md",
+   "source": "simpeg/utils/io_utils/io_utils_general.py",
+   "tier": 4
+  },
+  {
+   "bytes": 26025,
+   "path": "_docstrings/simpeg/utils/pgi_utils.py.md",
+   "source": "simpeg/utils/pgi_utils.py",
+   "tier": 4
+  },
+  {
+   "bytes": 1003,
+   "path": "_docstrings/tutorials/07-fdem/plot_fwd_2_fem_cyl.py.md",
+   "source": "tutorials/07-fdem/plot_fwd_2_fem_cyl.py",
+   "tier": 4
+  },
+  {
+   "bytes": 1201,
+   "path": "_docstrings/tutorials/07-fdem/plot_fwd_3_fem_3d.py.md",
+   "source": "tutorials/07-fdem/plot_fwd_3_fem_3d.py",
+   "tier": 4
+  },
+  {
+   "bytes": 953,
+   "path": "_docstrings/tutorials/08-tdem/plot_fwd_1_em1dtm.py.md",
+   "source": "tutorials/08-tdem/plot_fwd_1_em1dtm.py",
+   "tier": 4
+  },
+  {
+   "bytes": 1128,
+   "path": "_docstrings/tutorials/08-tdem/plot_fwd_1_em1dtm_dispersive.py.md",
+   "source": "tutorials/08-tdem/plot_fwd_1_em1dtm_dispersive.py",
+   "tier": 4
+  },
+  {
+   "bytes": 950,
+   "path": "_docstrings/tutorials/08-tdem/plot_fwd_1_em1dtm_waveforms.py.md",
+   "source": "tutorials/08-tdem/plot_fwd_1_em1dtm_waveforms.py",
+   "tier": 4
+  },
+  {
+   "bytes": 1180,
+   "path": "_docstrings/tutorials/08-tdem/plot_fwd_2_tem_cyl.py.md",
+   "source": "tutorials/08-tdem/plot_fwd_2_tem_cyl.py",
+   "tier": 4
+  },
+  {
+   "bytes": 1173,
+   "path": "_docstrings/tutorials/08-tdem/plot_fwd_3_tem_3d.py.md",
+   "source": "tutorials/08-tdem/plot_fwd_3_tem_3d.py",
+   "tier": 4
+  },
+  {
+   "bytes": 1064,
+   "path": "_docstrings/tutorials/08-tdem/plot_inv_1_em1dtm.py.md",
+   "source": "tutorials/08-tdem/plot_inv_1_em1dtm.py",
+   "tier": 4
+  },
+  {
+   "bytes": 1286,
+   "path": "_docstrings/tutorials/10-vrm/plot_fwd_3_vrm_tem.py.md",
+   "source": "tutorials/10-vrm/plot_fwd_3_vrm_tem.py",
+   "tier": 4
+  },
+  {
+   "bytes": 710,
+   "path": "_docstrings/tutorials/12-seismic/plot_fwd_1_tomography_2D.py.md",
+   "source": "tutorials/12-seismic/plot_fwd_1_tomography_2D.py",
+   "tier": 4
+  },
+  {
+   "bytes": 293,
+   "path": "docs/README.md",
+   "source": "docs/README.md",
+   "tier": 5
+  },
+  {
+   "bytes": 208,
+   "path": "docs/_templates/autosummary/class.rst",
+   "source": "docs/_templates/autosummary/class.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 213,
+   "path": "docs/_templates/autosummary/function.rst",
+   "source": "docs/_templates/autosummary/function.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 116,
+   "path": "docs/_templates/autosummary/method.rst",
+   "source": "docs/_templates/autosummary/method.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 2160,
+   "path": "docs/content/api/simpeg.directives.rst",
+   "source": "docs/content/api/simpeg.directives.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 770,
+   "path": "docs/content/api/simpeg.electromagnetics.base.rst",
+   "source": "docs/content/api/simpeg.electromagnetics.base.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 1920,
+   "path": "docs/content/api/simpeg.electromagnetics.frequency_domain.rst",
+   "source": "docs/content/api/simpeg.electromagnetics.frequency_domain.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 967,
+   "path": "docs/content/api/simpeg.electromagnetics.natural_source.rst",
+   "source": "docs/content/api/simpeg.electromagnetics.natural_source.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 706,
+   "path": "docs/content/api/simpeg.electromagnetics.rst",
+   "source": "docs/content/api/simpeg.electromagnetics.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 875,
+   "path": "docs/content/api/simpeg.electromagnetics.static.induced_polarization.rst",
+   "source": "docs/content/api/simpeg.electromagnetics.static.induced_polarization.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 1167,
+   "path": "docs/content/api/simpeg.electromagnetics.static.resistivity.rst",
+   "source": "docs/content/api/simpeg.electromagnetics.static.resistivity.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 926,
+   "path": "docs/content/api/simpeg.electromagnetics.static.self_potential.rst",
+   "source": "docs/content/api/simpeg.electromagnetics.static.self_potential.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 1077,
+   "path": "docs/content/api/simpeg.electromagnetics.static.spectral_induced_polarization.rst",
+   "source": "docs/content/api/simpeg.electromagnetics.static.spectral_induced_polarization.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 21,
+   "path": "docs/content/api/simpeg.electromagnetics.static.spontaneous_potential.rst",
+   "source": "docs/content/api/simpeg.electromagnetics.static.spontaneous_potential.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 960,
+   "path": "docs/content/api/simpeg.electromagnetics.static.utils.rst",
+   "source": "docs/content/api/simpeg.electromagnetics.static.utils.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 643,
+   "path": "docs/content/api/simpeg.electromagnetics.utils.rst",
+   "source": "docs/content/api/simpeg.electromagnetics.utils.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 1137,
+   "path": "docs/content/api/simpeg.electromagnetics.viscous_remanent_magnetization.rst",
+   "source": "docs/content/api/simpeg.electromagnetics.viscous_remanent_magnetization.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 812,
+   "path": "docs/content/api/simpeg.flow.richards.rst",
+   "source": "docs/content/api/simpeg.flow.richards.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 152,
+   "path": "docs/content/api/simpeg.flow.rst",
+   "source": "docs/content/api/simpeg.flow.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 1535,
+   "path": "docs/content/api/simpeg.meta.rst",
+   "source": "docs/content/api/simpeg.meta.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 1218,
+   "path": "docs/content/api/simpeg.optimization.rst",
+   "source": "docs/content/api/simpeg.optimization.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 545,
+   "path": "docs/content/api/simpeg.potential_fields.base.rst",
+   "source": "docs/content/api/simpeg.potential_fields.base.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 719,
+   "path": "docs/content/api/simpeg.potential_fields.gravity.rst",
+   "source": "docs/content/api/simpeg.potential_fields.gravity.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 772,
+   "path": "docs/content/api/simpeg.potential_fields.magnetics.rst",
+   "source": "docs/content/api/simpeg.potential_fields.magnetics.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 274,
+   "path": "docs/content/api/simpeg.potential_fields.rst",
+   "source": "docs/content/api/simpeg.potential_fields.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 5716,
+   "path": "docs/content/api/simpeg.regularization.rst",
+   "source": "docs/content/api/simpeg.regularization.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 21,
+   "path": "docs/content/api/simpeg.rst",
+   "source": "docs/content/api/simpeg.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 164,
+   "path": "docs/content/api/simpeg.seismic.rst",
+   "source": "docs/content/api/simpeg.seismic.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 632,
+   "path": "docs/content/api/simpeg.seismic.straight_ray_tomography.rst",
+   "source": "docs/content/api/simpeg.seismic.straight_ray_tomography.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 362,
+   "path": "docs/content/api/simpeg.typing.rst",
+   "source": "docs/content/api/simpeg.typing.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 18852,
+   "path": "docs/content/release/0.14.0-notes.rst",
+   "source": "docs/content/release/0.14.0-notes.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 3785,
+   "path": "docs/content/release/0.14.1-notes.rst",
+   "source": "docs/content/release/0.14.1-notes.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 2754,
+   "path": "docs/content/release/0.14.2-notes.rst",
+   "source": "docs/content/release/0.14.2-notes.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 3051,
+   "path": "docs/content/release/0.14.3-notes.rst",
+   "source": "docs/content/release/0.14.3-notes.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 6607,
+   "path": "docs/content/release/0.15.0-notes.rst",
+   "source": "docs/content/release/0.15.0-notes.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 2628,
+   "path": "docs/content/release/0.15.1-notes.rst",
+   "source": "docs/content/release/0.15.1-notes.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 2584,
+   "path": "docs/content/release/0.15.2-notes.rst",
+   "source": "docs/content/release/0.15.2-notes.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 2156,
+   "path": "docs/content/release/0.16.0-notes.rst",
+   "source": "docs/content/release/0.16.0-notes.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 2701,
+   "path": "docs/content/release/0.17.0-notes.rst",
+   "source": "docs/content/release/0.17.0-notes.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 6316,
+   "path": "docs/content/release/0.18.0-notes.rst",
+   "source": "docs/content/release/0.18.0-notes.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 1910,
+   "path": "docs/content/release/0.18.1-notes.rst",
+   "source": "docs/content/release/0.18.1-notes.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 9760,
+   "path": "docs/content/release/0.19.0-notes.rst",
+   "source": "docs/content/release/0.19.0-notes.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 6918,
+   "path": "docs/content/release/0.20.0-notes.rst",
+   "source": "docs/content/release/0.20.0-notes.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 14498,
+   "path": "docs/content/release/0.21.0-notes.rst",
+   "source": "docs/content/release/0.21.0-notes.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 617,
+   "path": "docs/content/release/0.21.1-notes.rst",
+   "source": "docs/content/release/0.21.1-notes.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 13416,
+   "path": "docs/content/release/0.22.0-notes.rst",
+   "source": "docs/content/release/0.22.0-notes.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 1085,
+   "path": "docs/content/release/0.22.1-notes.rst",
+   "source": "docs/content/release/0.22.1-notes.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 1527,
+   "path": "docs/content/release/0.22.2-notes.rst",
+   "source": "docs/content/release/0.22.2-notes.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 11809,
+   "path": "docs/content/release/0.24.0-notes.rst",
+   "source": "docs/content/release/0.24.0-notes.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 4276,
+   "path": "docs/content/release/0.25.1-notes.rst",
+   "source": "docs/content/release/0.25.1-notes.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 862,
+   "path": "docs/content/release/0.25.2-notes.rst",
+   "source": "docs/content/release/0.25.2-notes.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 16546,
+   "path": "docs/content/release/0.26.0-notes.rst",
+   "source": "docs/content/release/0.26.0-notes.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 2060,
+   "path": "docs/content/user-guide/contributing/code-style.rst",
+   "source": "docs/content/user-guide/contributing/code-style.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 2241,
+   "path": "docs/content/user-guide/contributing/deprecations.rst",
+   "source": "docs/content/user-guide/contributing/deprecations.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 1691,
+   "path": "docs/content/user-guide/contributing/documentation.rst",
+   "source": "docs/content/user-guide/contributing/documentation.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 2914,
+   "path": "docs/content/user-guide/contributing/introduction.rst",
+   "source": "docs/content/user-guide/contributing/introduction.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 2580,
+   "path": "docs/content/user-guide/contributing/pull-requests.rst",
+   "source": "docs/content/user-guide/contributing/pull-requests.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 4697,
+   "path": "docs/content/user-guide/contributing/setting-up-environment.rst",
+   "source": "docs/content/user-guide/contributing/setting-up-environment.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 1715,
+   "path": "docs/content/user-guide/contributing/working-with-github.rst",
+   "source": "docs/content/user-guide/contributing/working-with-github.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 1275,
+   "path": "docs/content/user-guide/getting-started/about-simpeg.rst",
+   "source": "docs/content/user-guide/getting-started/about-simpeg.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 9414,
+   "path": "docs/content/user-guide/getting-started/big_picture.rst",
+   "source": "docs/content/user-guide/getting-started/big_picture.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 51,
+   "path": "docs/content/user-guide/getting-started/citing.rst",
+   "source": "docs/content/user-guide/getting-started/citing.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 5014,
+   "path": "docs/content/user-guide/getting-started/installing.rst",
+   "source": "docs/content/user-guide/getting-started/installing.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 1106,
+   "path": "docs/content/user-guide/getting-started/version-compatibility.rst",
+   "source": "docs/content/user-guide/getting-started/version-compatibility.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 7223,
+   "path": "docs/content/user-guide/how-to-guide/move-mesh-to-survey.rst",
+   "source": "docs/content/user-guide/how-to-guide/move-mesh-to-survey.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 8104,
+   "path": "docs/old-docs-files.txt",
+   "source": "docs/old-docs-files.txt",
    "tier": 5
   },
   {
    "bytes": 736,
    "path": "_docstrings/docs/conf.py.md",
    "source": "docs/conf.py",
-   "tier": 6
-  },
-  {
-   "bytes": 2424,
-   "path": "_docstrings/simpeg/__init__.py.md",
-   "source": "simpeg/__init__.py",
    "tier": 6
   },
   {
@@ -103,27 +745,9 @@
    "tier": 6
   },
   {
-   "bytes": 7231,
-   "path": "_docstrings/simpeg/data.py.md",
-   "source": "simpeg/data.py",
-   "tier": 6
-  },
-  {
-   "bytes": 7181,
-   "path": "_docstrings/simpeg/data_misfit.py.md",
-   "source": "simpeg/data_misfit.py",
-   "tier": 6
-  },
-  {
    "bytes": 2276,
    "path": "_docstrings/simpeg/directives/__init__.py.md",
    "source": "simpeg/directives/__init__.py",
-   "tier": 6
-  },
-  {
-   "bytes": 35689,
-   "path": "_docstrings/simpeg/directives/_directives.py.md",
-   "source": "simpeg/directives/_directives.py",
    "tier": 6
   },
   {
@@ -169,57 +793,15 @@
    "tier": 6
   },
   {
-   "bytes": 1695,
-   "path": "_docstrings/simpeg/electromagnetics/analytics/NSEM.py.md",
-   "source": "simpeg/electromagnetics/analytics/NSEM.py",
-   "tier": 6
-  },
-  {
    "bytes": 421,
    "path": "_docstrings/simpeg/electromagnetics/analytics/TDEM.py.md",
    "source": "simpeg/electromagnetics/analytics/TDEM.py",
    "tier": 6
   },
   {
-   "bytes": 3972,
-   "path": "_docstrings/simpeg/electromagnetics/base_1d.py.md",
-   "source": "simpeg/electromagnetics/base_1d.py",
-   "tier": 6
-  },
-  {
-   "bytes": 2059,
-   "path": "_docstrings/simpeg/electromagnetics/frequency_domain/__init__.py.md",
-   "source": "simpeg/electromagnetics/frequency_domain/__init__.py",
-   "tier": 6
-  },
-  {
-   "bytes": 45752,
-   "path": "_docstrings/simpeg/electromagnetics/frequency_domain/fields.py.md",
-   "source": "simpeg/electromagnetics/frequency_domain/fields.py",
-   "tier": 6
-  },
-  {
-   "bytes": 8600,
-   "path": "_docstrings/simpeg/electromagnetics/frequency_domain/receivers.py.md",
-   "source": "simpeg/electromagnetics/frequency_domain/receivers.py",
-   "tier": 6
-  },
-  {
-   "bytes": 75491,
-   "path": "_docstrings/simpeg/electromagnetics/frequency_domain/simulation.py.md",
-   "source": "simpeg/electromagnetics/frequency_domain/simulation.py",
-   "tier": 6
-  },
-  {
    "bytes": 2959,
    "path": "_docstrings/simpeg/electromagnetics/frequency_domain/simulation_1d.py.md",
    "source": "simpeg/electromagnetics/frequency_domain/simulation_1d.py",
-   "tier": 6
-  },
-  {
-   "bytes": 20833,
-   "path": "_docstrings/simpeg/electromagnetics/frequency_domain/sources.py.md",
-   "source": "simpeg/electromagnetics/frequency_domain/sources.py",
    "tier": 6
   },
   {
@@ -238,12 +820,6 @@
    "bytes": 16933,
    "path": "_docstrings/simpeg/electromagnetics/natural_source/fields.py.md",
    "source": "simpeg/electromagnetics/natural_source/fields.py",
-   "tier": 6
-  },
-  {
-   "bytes": 37575,
-   "path": "_docstrings/simpeg/electromagnetics/natural_source/receivers.py.md",
-   "source": "simpeg/electromagnetics/natural_source/receivers.py",
    "tier": 6
   },
   {
@@ -283,12 +859,6 @@
    "tier": 6
   },
   {
-   "bytes": 3465,
-   "path": "_docstrings/simpeg/electromagnetics/natural_source/utils/data_utils.py.md",
-   "source": "simpeg/electromagnetics/natural_source/utils/data_utils.py",
-   "tier": 6
-  },
-  {
    "bytes": 2370,
    "path": "_docstrings/simpeg/electromagnetics/natural_source/utils/data_viewer.py.md",
    "source": "simpeg/electromagnetics/natural_source/utils/data_viewer.py",
@@ -310,12 +880,6 @@
    "bytes": 403,
    "path": "_docstrings/simpeg/electromagnetics/natural_source/utils/solutions_1d.py.md",
    "source": "simpeg/electromagnetics/natural_source/utils/solutions_1d.py",
-   "tier": 6
-  },
-  {
-   "bytes": 7062,
-   "path": "_docstrings/simpeg/electromagnetics/natural_source/utils/source_utils.py.md",
-   "source": "simpeg/electromagnetics/natural_source/utils/source_utils.py",
    "tier": 6
   },
   {
@@ -355,27 +919,9 @@
    "tier": 6
   },
   {
-   "bytes": 2597,
-   "path": "_docstrings/simpeg/electromagnetics/static/resistivity/fields_2d.py.md",
-   "source": "simpeg/electromagnetics/static/resistivity/fields_2d.py",
-   "tier": 6
-  },
-  {
-   "bytes": 9618,
-   "path": "_docstrings/simpeg/electromagnetics/static/resistivity/receivers.py.md",
-   "source": "simpeg/electromagnetics/static/resistivity/receivers.py",
-   "tier": 6
-  },
-  {
    "bytes": 529,
    "path": "_docstrings/simpeg/electromagnetics/static/resistivity/run.py.md",
    "source": "simpeg/electromagnetics/static/resistivity/run.py",
-   "tier": 6
-  },
-  {
-   "bytes": 29660,
-   "path": "_docstrings/simpeg/electromagnetics/static/resistivity/simulation.py.md",
-   "source": "simpeg/electromagnetics/static/resistivity/simulation.py",
    "tier": 6
   },
   {
@@ -433,24 +979,6 @@
    "tier": 6
   },
   {
-   "bytes": 736,
-   "path": "_docstrings/simpeg/electromagnetics/static/spectral_induced_polarization/data.py.md",
-   "source": "simpeg/electromagnetics/static/spectral_induced_polarization/data.py",
-   "tier": 6
-  },
-  {
-   "bytes": 10037,
-   "path": "_docstrings/simpeg/electromagnetics/static/spectral_induced_polarization/receivers.py.md",
-   "source": "simpeg/electromagnetics/static/spectral_induced_polarization/receivers.py",
-   "tier": 6
-  },
-  {
-   "bytes": 1641,
-   "path": "_docstrings/simpeg/electromagnetics/static/spectral_induced_polarization/run.py.md",
-   "source": "simpeg/electromagnetics/static/spectral_induced_polarization/run.py",
-   "tier": 6
-  },
-  {
    "bytes": 4295,
    "path": "_docstrings/simpeg/electromagnetics/static/spectral_induced_polarization/simulation.py.md",
    "source": "simpeg/electromagnetics/static/spectral_induced_polarization/simulation.py",
@@ -469,21 +997,9 @@
    "tier": 6
   },
   {
-   "bytes": 2775,
-   "path": "_docstrings/simpeg/electromagnetics/static/spectral_induced_polarization/survey.py.md",
-   "source": "simpeg/electromagnetics/static/spectral_induced_polarization/survey.py",
-   "tier": 6
-  },
-  {
    "bytes": 1095,
    "path": "_docstrings/simpeg/electromagnetics/static/utils/__init__.py.md",
    "source": "simpeg/electromagnetics/static/utils/__init__.py",
-   "tier": 6
-  },
-  {
-   "bytes": 19618,
-   "path": "_docstrings/simpeg/electromagnetics/static/utils/static_utils.py.md",
-   "source": "simpeg/electromagnetics/static/utils/static_utils.py",
    "tier": 6
   },
   {
@@ -499,45 +1015,9 @@
    "tier": 6
   },
   {
-   "bytes": 5328,
-   "path": "_docstrings/simpeg/electromagnetics/utils/em1d_utils.py.md",
-   "source": "simpeg/electromagnetics/utils/em1d_utils.py",
-   "tier": 6
-  },
-  {
-   "bytes": 2396,
-   "path": "_docstrings/simpeg/electromagnetics/utils/waveform_utils.py.md",
-   "source": "simpeg/electromagnetics/utils/waveform_utils.py",
-   "tier": 6
-  },
-  {
    "bytes": 1290,
    "path": "_docstrings/simpeg/electromagnetics/viscous_remanent_magnetization/__init__.py.md",
    "source": "simpeg/electromagnetics/viscous_remanent_magnetization/__init__.py",
-   "tier": 6
-  },
-  {
-   "bytes": 6133,
-   "path": "_docstrings/simpeg/electromagnetics/viscous_remanent_magnetization/simulation.py.md",
-   "source": "simpeg/electromagnetics/viscous_remanent_magnetization/simulation.py",
-   "tier": 6
-  },
-  {
-   "bytes": 6889,
-   "path": "_docstrings/simpeg/electromagnetics/viscous_remanent_magnetization/sources.py.md",
-   "source": "simpeg/electromagnetics/viscous_remanent_magnetization/sources.py",
-   "tier": 6
-  },
-  {
-   "bytes": 1209,
-   "path": "_docstrings/simpeg/electromagnetics/viscous_remanent_magnetization/survey.py.md",
-   "source": "simpeg/electromagnetics/viscous_remanent_magnetization/survey.py",
-   "tier": 6
-  },
-  {
-   "bytes": 10076,
-   "path": "_docstrings/simpeg/electromagnetics/viscous_remanent_magnetization/waveforms.py.md",
-   "source": "simpeg/electromagnetics/viscous_remanent_magnetization/waveforms.py",
    "tier": 6
   },
   {
@@ -553,24 +1033,6 @@
    "tier": 6
   },
   {
-   "bytes": 1929,
-   "path": "_docstrings/simpeg/flow/richards/receivers.py.md",
-   "source": "simpeg/flow/richards/receivers.py",
-   "tier": 6
-  },
-  {
-   "bytes": 3466,
-   "path": "_docstrings/simpeg/flow/richards/simulation.py.md",
-   "source": "simpeg/flow/richards/simulation.py",
-   "tier": 6
-  },
-  {
-   "bytes": 1874,
-   "path": "_docstrings/simpeg/flow/richards/survey.py.md",
-   "source": "simpeg/flow/richards/survey.py",
-   "tier": 6
-  },
-  {
    "bytes": 2653,
    "path": "_docstrings/simpeg/inverse_problem.py.md",
    "source": "simpeg/inverse_problem.py",
@@ -583,45 +1045,9 @@
    "tier": 6
   },
   {
-   "bytes": 28517,
-   "path": "_docstrings/simpeg/maps/_base.py.md",
-   "source": "simpeg/maps/_base.py",
-   "tier": 6
-  },
-  {
    "bytes": 2011,
    "path": "_docstrings/simpeg/maps/_clustering.py.md",
    "source": "simpeg/maps/_clustering.py",
-   "tier": 6
-  },
-  {
-   "bytes": 16152,
-   "path": "_docstrings/simpeg/maps/_injection.py.md",
-   "source": "simpeg/maps/_injection.py",
-   "tier": 6
-  },
-  {
-   "bytes": 35311,
-   "path": "_docstrings/simpeg/maps/_parametric.py.md",
-   "source": "simpeg/maps/_parametric.py",
-   "tier": 6
-  },
-  {
-   "bytes": 35013,
-   "path": "_docstrings/simpeg/maps/_property_maps.py.md",
-   "source": "simpeg/maps/_property_maps.py",
-   "tier": 6
-  },
-  {
-   "bytes": 13897,
-   "path": "_docstrings/simpeg/maps/_surjection.py.md",
-   "source": "simpeg/maps/_surjection.py",
-   "tier": 6
-  },
-  {
-   "bytes": 1588,
-   "path": "_docstrings/simpeg/maps/_utils.py.md",
-   "source": "simpeg/maps/_utils.py",
    "tier": 6
   },
   {
@@ -640,24 +1066,6 @@
    "bytes": 6960,
    "path": "_docstrings/simpeg/meta/multiprocessing.py.md",
    "source": "simpeg/meta/multiprocessing.py",
-   "tier": 6
-  },
-  {
-   "bytes": 5888,
-   "path": "_docstrings/simpeg/meta/simulation.py.md",
-   "source": "simpeg/meta/simulation.py",
-   "tier": 6
-  },
-  {
-   "bytes": 12583,
-   "path": "_docstrings/simpeg/objective_function.py.md",
-   "source": "simpeg/objective_function.py",
-   "tier": 6
-  },
-  {
-   "bytes": 15096,
-   "path": "_docstrings/simpeg/optimization.py.md",
-   "source": "simpeg/optimization.py",
    "tier": 6
   },
   {
@@ -727,27 +1135,9 @@
    "tier": 6
   },
   {
-   "bytes": 3612,
-   "path": "_docstrings/simpeg/potential_fields/gravity/survey.py.md",
-   "source": "simpeg/potential_fields/gravity/survey.py",
-   "tier": 6
-  },
-  {
    "bytes": 904,
    "path": "_docstrings/simpeg/potential_fields/magnetics/__init__.py.md",
    "source": "simpeg/potential_fields/magnetics/__init__.py",
-   "tier": 6
-  },
-  {
-   "bytes": 49623,
-   "path": "_docstrings/simpeg/potential_fields/magnetics/_numba/_2d_mesh.py.md",
-   "source": "simpeg/potential_fields/magnetics/_numba/_2d_mesh.py",
-   "tier": 6
-  },
-  {
-   "bytes": 49004,
-   "path": "_docstrings/simpeg/potential_fields/magnetics/_numba/_3d_mesh.py.md",
-   "source": "simpeg/potential_fields/magnetics/_numba/_3d_mesh.py",
    "tier": 6
   },
   {
@@ -781,12 +1171,6 @@
    "tier": 6
   },
   {
-   "bytes": 1061,
-   "path": "_docstrings/simpeg/props.py.md",
-   "source": "simpeg/props.py",
-   "tier": 6
-  },
-  {
    "bytes": 5836,
    "path": "_docstrings/simpeg/regularization/__init__.py.md",
    "source": "simpeg/regularization/__init__.py",
@@ -802,24 +1186,6 @@
    "bytes": 60887,
    "path": "_docstrings/simpeg/regularization/base.py.md",
    "source": "simpeg/regularization/base.py",
-   "tier": 6
-  },
-  {
-   "bytes": 6990,
-   "path": "_docstrings/simpeg/regularization/correspondence.py.md",
-   "source": "simpeg/regularization/correspondence.py",
-   "tier": 6
-  },
-  {
-   "bytes": 11690,
-   "path": "_docstrings/simpeg/regularization/cross_gradient.py.md",
-   "source": "simpeg/regularization/cross_gradient.py",
-   "tier": 6
-  },
-  {
-   "bytes": 8970,
-   "path": "_docstrings/simpeg/regularization/jtv.py.md",
-   "source": "simpeg/regularization/jtv.py",
    "tier": 6
   },
   {
@@ -841,12 +1207,6 @@
    "tier": 6
   },
   {
-   "bytes": 44138,
-   "path": "_docstrings/simpeg/regularization/vector.py.md",
-   "source": "simpeg/regularization/vector.py",
-   "tier": 6
-  },
-  {
    "bytes": 769,
    "path": "_docstrings/simpeg/seismic/straight_ray_tomography/__init__.py.md",
    "source": "simpeg/seismic/straight_ray_tomography/__init__.py",
@@ -865,18 +1225,6 @@
    "tier": 6
   },
   {
-   "bytes": 3094,
-   "path": "_docstrings/simpeg/utils/__init__.py.md",
-   "source": "simpeg/utils/__init__.py",
-   "tier": 6
-  },
-  {
-   "bytes": 17378,
-   "path": "_docstrings/simpeg/utils/code_utils.py.md",
-   "source": "simpeg/utils/code_utils.py",
-   "tier": 6
-  },
-  {
    "bytes": 882,
    "path": "_docstrings/simpeg/utils/drivers/gravity_driver.py.md",
    "source": "simpeg/utils/drivers/gravity_driver.py",
@@ -892,12 +1240,6 @@
    "bytes": 11441,
    "path": "_docstrings/simpeg/utils/io_utils/io_utils_electromagnetics.py.md",
    "source": "simpeg/utils/io_utils/io_utils_electromagnetics.py",
-   "tier": 6
-  },
-  {
-   "bytes": 1611,
-   "path": "_docstrings/simpeg/utils/io_utils/io_utils_general.py.md",
-   "source": "simpeg/utils/io_utils/io_utils_general.py",
    "tier": 6
   },
   {
@@ -934,12 +1276,6 @@
    "bytes": 6512,
    "path": "_docstrings/simpeg/utils/model_utils.py.md",
    "source": "simpeg/utils/model_utils.py",
-   "tier": 6
-  },
-  {
-   "bytes": 26025,
-   "path": "_docstrings/simpeg/utils/pgi_utils.py.md",
-   "source": "simpeg/utils/pgi_utils.py",
    "tier": 6
   },
   {
@@ -1129,57 +1465,9 @@
    "tier": 6
   },
   {
-   "bytes": 1003,
-   "path": "_docstrings/tutorials/07-fdem/plot_fwd_2_fem_cyl.py.md",
-   "source": "tutorials/07-fdem/plot_fwd_2_fem_cyl.py",
-   "tier": 6
-  },
-  {
-   "bytes": 1201,
-   "path": "_docstrings/tutorials/07-fdem/plot_fwd_3_fem_3d.py.md",
-   "source": "tutorials/07-fdem/plot_fwd_3_fem_3d.py",
-   "tier": 6
-  },
-  {
    "bytes": 1060,
    "path": "_docstrings/tutorials/07-fdem/plot_inv_1_em1dfm.py.md",
    "source": "tutorials/07-fdem/plot_inv_1_em1dfm.py",
-   "tier": 6
-  },
-  {
-   "bytes": 953,
-   "path": "_docstrings/tutorials/08-tdem/plot_fwd_1_em1dtm.py.md",
-   "source": "tutorials/08-tdem/plot_fwd_1_em1dtm.py",
-   "tier": 6
-  },
-  {
-   "bytes": 1128,
-   "path": "_docstrings/tutorials/08-tdem/plot_fwd_1_em1dtm_dispersive.py.md",
-   "source": "tutorials/08-tdem/plot_fwd_1_em1dtm_dispersive.py",
-   "tier": 6
-  },
-  {
-   "bytes": 950,
-   "path": "_docstrings/tutorials/08-tdem/plot_fwd_1_em1dtm_waveforms.py.md",
-   "source": "tutorials/08-tdem/plot_fwd_1_em1dtm_waveforms.py",
-   "tier": 6
-  },
-  {
-   "bytes": 1180,
-   "path": "_docstrings/tutorials/08-tdem/plot_fwd_2_tem_cyl.py.md",
-   "source": "tutorials/08-tdem/plot_fwd_2_tem_cyl.py",
-   "tier": 6
-  },
-  {
-   "bytes": 1173,
-   "path": "_docstrings/tutorials/08-tdem/plot_fwd_3_tem_3d.py.md",
-   "source": "tutorials/08-tdem/plot_fwd_3_tem_3d.py",
-   "tier": 6
-  },
-  {
-   "bytes": 1064,
-   "path": "_docstrings/tutorials/08-tdem/plot_inv_1_em1dtm.py.md",
-   "source": "tutorials/08-tdem/plot_inv_1_em1dtm.py",
    "tier": 6
   },
   {
@@ -1192,18 +1480,6 @@
    "bytes": 1142,
    "path": "_docstrings/tutorials/10-vrm/plot_fwd_2_vrm_topsoil.py.md",
    "source": "tutorials/10-vrm/plot_fwd_2_vrm_topsoil.py",
-   "tier": 6
-  },
-  {
-   "bytes": 1286,
-   "path": "_docstrings/tutorials/10-vrm/plot_fwd_3_vrm_tem.py.md",
-   "source": "tutorials/10-vrm/plot_fwd_3_vrm_tem.py",
-   "tier": 6
-  },
-  {
-   "bytes": 710,
-   "path": "_docstrings/tutorials/12-seismic/plot_fwd_1_tomography_2D.py.md",
-   "source": "tutorials/12-seismic/plot_fwd_1_tomography_2D.py",
    "tier": 6
   },
   {
@@ -1271,6 +1547,20 @@
    "tier": 0
   },
   {
+   "bytes": 2424,
+   "directives_marked": 75,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/simpeg/__init__.py.md",
+   "sha256": "b22d1fcace06475190d179f6446658d0fdbeacbe8aff9337da9ba934560d2b80",
+   "source": "simpeg/__init__.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
    "bytes": 10941,
    "directives_marked": 0,
    "directives_replaced": 0,
@@ -1282,7 +1572,63 @@
    "source": "simpeg/base/pde_simulation.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
+  },
+  {
+   "bytes": 7456,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 8,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/simpeg/data.py.md",
+   "sha256": "9c2d0b2d8a7da4673cbb8fe43459cc79455f563c3c451b42d249c6d4984b12a5",
+   "source": "simpeg/data.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 7181,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/simpeg/data_misfit.py.md",
+   "sha256": "31b25ad04580a431b44b479d64f3d19c81f804d8b5782d2026a50d95416f0a6d",
+   "source": "simpeg/data_misfit.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 35689,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/simpeg/directives/_directives.py.md",
+   "sha256": "53b28d1792c3f556440c7645e14d124a54744a455e7e7dddeac13b9b7125e147",
+   "source": "simpeg/directives/_directives.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 1695,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/simpeg/electromagnetics/analytics/NSEM.py.md",
+   "sha256": "ac86f98c0d7b2e74f694ef122d9e31cceff6603a2514df3d3870b8fa8e649a0a",
+   "source": "simpeg/electromagnetics/analytics/NSEM.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
   },
   {
    "bytes": 4439,
@@ -1296,7 +1642,133 @@
    "source": "simpeg/electromagnetics/base.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
+  },
+  {
+   "bytes": 3972,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 2,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/simpeg/electromagnetics/base_1d.py.md",
+   "sha256": "911ad8010b3cd96ebd05096b153ef346d3d424d2fe2fb241b090717c416b48c0",
+   "source": "simpeg/electromagnetics/base_1d.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 2059,
+   "directives_marked": 31,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/simpeg/electromagnetics/frequency_domain/__init__.py.md",
+   "sha256": "72c70339101f57de900e8814c9b96f4130639fd022fe596a873987bac8bfd0b1",
+   "source": "simpeg/electromagnetics/frequency_domain/__init__.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 45752,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 10,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/simpeg/electromagnetics/frequency_domain/fields.py.md",
+   "sha256": "af811ad6520bb4c5b005f3251d71c19a6d97209312461e9af2f7ded189807515",
+   "source": "simpeg/electromagnetics/frequency_domain/fields.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 8600,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/simpeg/electromagnetics/frequency_domain/receivers.py.md",
+   "sha256": "afb2c4b6c8d97b452515bf2ed177726d77d9a1e943386808ba77719acfd23913",
+   "source": "simpeg/electromagnetics/frequency_domain/receivers.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 75491,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/simpeg/electromagnetics/frequency_domain/simulation.py.md",
+   "sha256": "22e05c0cb8edc6582a9a20d2a3f262c0a7916faf0fd79a0e05511100a98a68a5",
+   "source": "simpeg/electromagnetics/frequency_domain/simulation.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 20833,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/simpeg/electromagnetics/frequency_domain/sources.py.md",
+   "sha256": "3ad80e790d351774dbcb91bf30f1aff02c125e8995f02b01f1602fdcd3752743",
+   "source": "simpeg/electromagnetics/frequency_domain/sources.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 37575,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 4,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/simpeg/electromagnetics/natural_source/receivers.py.md",
+   "sha256": "cf9e0899a1d339007038aaf397f52af99a6c4b1e81fa45b077bd10af87e311eb",
+   "source": "simpeg/electromagnetics/natural_source/receivers.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3465,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/simpeg/electromagnetics/natural_source/utils/data_utils.py.md",
+   "sha256": "666d7a5d2bbf0a61d961426e650a80c347ae52ddaa2e85c42859b44696a1028e",
+   "source": "simpeg/electromagnetics/natural_source/utils/data_utils.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 7062,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/simpeg/electromagnetics/natural_source/utils/source_utils.py.md",
+   "sha256": "1a8a22168fe88aaa8e09e1461147828f68cb07ee783dbaf7f1583ca2db3998a9",
+   "source": "simpeg/electromagnetics/natural_source/utils/source_utils.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
   },
   {
    "bytes": 10995,
@@ -1310,7 +1782,105 @@
    "source": "simpeg/electromagnetics/static/resistivity/IODC.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
+  },
+  {
+   "bytes": 2597,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 2,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/simpeg/electromagnetics/static/resistivity/fields_2d.py.md",
+   "sha256": "b3ac40938f606182ee15d320bf293e618e8e699043ef6cec3345eb9af36ed5f0",
+   "source": "simpeg/electromagnetics/static/resistivity/fields_2d.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 9618,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/simpeg/electromagnetics/static/resistivity/receivers.py.md",
+   "sha256": "5f16bee244e84aed0f7caa89815cd58a8037a4cc60106b560576df1c71c06433",
+   "source": "simpeg/electromagnetics/static/resistivity/receivers.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 29660,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/simpeg/electromagnetics/static/resistivity/simulation.py.md",
+   "sha256": "bfec0c6c349fb1600cd16cd7235ad7b613f81240fbc0b6d6a7daa7a13016f358",
+   "source": "simpeg/electromagnetics/static/resistivity/simulation.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 951,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/simpeg/electromagnetics/static/spectral_induced_polarization/data.py.md",
+   "sha256": "b5a9a3d4c9d21532751e5c75e4362ac47e99008b5b1b3064012d7a8a483bf7d0",
+   "source": "simpeg/electromagnetics/static/spectral_induced_polarization/data.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 10037,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/simpeg/electromagnetics/static/spectral_induced_polarization/receivers.py.md",
+   "sha256": "6222a0f1f4e2934be0095167d958882bfc9b176540eaff5e4a95ad6922bfea4b",
+   "source": "simpeg/electromagnetics/static/spectral_induced_polarization/receivers.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 1641,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/simpeg/electromagnetics/static/spectral_induced_polarization/run.py.md",
+   "sha256": "3d2400a17f65573d113908a981b87965cd243084c74e1fd1873f6aff6f669d41",
+   "source": "simpeg/electromagnetics/static/spectral_induced_polarization/run.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 2775,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/simpeg/electromagnetics/static/spectral_induced_polarization/survey.py.md",
+   "sha256": "aae87c12d5e6087c76b081f5f90bf3f1e1789d8b87467d7a52bb572264554527",
+   "source": "simpeg/electromagnetics/static/spectral_induced_polarization/survey.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
   },
   {
    "bytes": 2160,
@@ -1324,49 +1894,21 @@
    "source": "simpeg/electromagnetics/time_domain/__init__.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
-   "bytes": 8882,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 10,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/simpeg/electromagnetics/time_domain/fields.py.md",
-   "sha256": "d4cf25e982731b3035e59f264f741fd48d02c8c5ec9888bd9e064a5c028f2b3e",
-   "source": "simpeg/electromagnetics/time_domain/fields.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 5
-  },
-  {
-   "bytes": 8433,
+   "bytes": 2895,
    "directives_marked": 0,
    "directives_replaced": 0,
    "kept_code_blocks": 0,
    "kind": "docstrings-python",
    "names_redacted": 0,
-   "path": "_docstrings/simpeg/electromagnetics/time_domain/receivers.py.md",
-   "sha256": "0266d483cb45d81e9d6deeaae3ad8e18abe463ba2f7a1d88a2004d6b499905f1",
-   "source": "simpeg/electromagnetics/time_domain/receivers.py",
+   "path": "_docstrings/simpeg/electromagnetics/time_domain/simulation_1d.py.md",
+   "sha256": "ef494627ec219ef58235f7d841e8197830b95c2a5def4278e81a96d28976c1db",
+   "source": "simpeg/electromagnetics/time_domain/simulation_1d.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
-  },
-  {
-   "bytes": 91305,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-python",
-   "names_redacted": 0,
-   "path": "_docstrings/simpeg/electromagnetics/time_domain/simulation.py.md",
-   "sha256": "e5a092434b7dfe66e3e7e8ba8e3cfce3a5ce20a0abdca9827054e637b08b30c4",
-   "source": "simpeg/electromagnetics/time_domain/simulation.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 762,
@@ -1380,7 +1922,21 @@
    "source": "simpeg/electromagnetics/time_domain/survey.py",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
+  },
+  {
+   "bytes": 1209,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/simpeg/electromagnetics/viscous_remanent_magnetization/survey.py.md",
+   "sha256": "59d3674f9d4a8688c3f6a329dcd29a13492eede6c107f6640020d846d02daf8f",
+   "source": "simpeg/electromagnetics/viscous_remanent_magnetization/survey.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
   },
   {
    "bytes": 747,
@@ -1392,20 +1948,6 @@
    "path": "_docstrings/simpeg/utils/solver_utils.py.md",
    "sha256": "028bd9b46dc8079eb7a5e02912f29507ea6d7ff626983f95f62b9c416ce0f0c0",
    "source": "simpeg/utils/solver_utils.py",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 5
-  },
-  {
-   "bytes": 293,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/README.md",
-   "sha256": "fc9d169dc252a6fac1096f123904c69f73a06b60967a099df75696353a445f1e",
-   "source": "docs/README.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
    "tier": 4
@@ -1422,7 +1964,7 @@
    "source": "docs/_templates/autosummary/attribute.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 159,
@@ -1436,49 +1978,7 @@
    "source": "docs/_templates/autosummary/base.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 208,
-   "directives_marked": 1,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/_templates/autosummary/class.rst",
-   "sha256": "f773dd6da632da3f73a7e12b2f47cecd9d46bcf23bc39939f2d9e085d6279fd2",
-   "source": "docs/_templates/autosummary/class.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 213,
-   "directives_marked": 1,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/_templates/autosummary/function.rst",
-   "sha256": "9c921099bdde0478c99c80a5deaa5586480c24ded4cef9792f9df63181bacb8f",
-   "source": "docs/_templates/autosummary/function.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 116,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/_templates/autosummary/method.rst",
-   "sha256": "ddb7ea8d1a24d90f52fb8e45816884a26ab341ee9afbfce3f78ac05689b17a2b",
-   "source": "docs/_templates/autosummary/method.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 938,
@@ -1495,160 +1995,6 @@
    "tier": 1
   },
   {
-   "bytes": 2160,
-   "directives_marked": 0,
-   "directives_replaced": 1,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/api/simpeg.directives.rst",
-   "sha256": "4a626ea65d6c1b95c7bc4257950346d6f6a04293e2bd4694c2b2b77009a902e0",
-   "source": "docs/content/api/simpeg.directives.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 770,
-   "directives_marked": 0,
-   "directives_replaced": 1,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/api/simpeg.electromagnetics.base.rst",
-   "sha256": "14af74cd68b2955908694f3322ef7273693fe07c7c56de74954aad9486b7febf",
-   "source": "docs/content/api/simpeg.electromagnetics.base.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 1920,
-   "directives_marked": 0,
-   "directives_replaced": 1,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/api/simpeg.electromagnetics.frequency_domain.rst",
-   "sha256": "38e15028a59c27194fb745ea6a7ffb21d3fb98c580be28f14f684597665af55a",
-   "source": "docs/content/api/simpeg.electromagnetics.frequency_domain.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 967,
-   "directives_marked": 0,
-   "directives_replaced": 1,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/api/simpeg.electromagnetics.natural_source.rst",
-   "sha256": "b2806191b080d61c6178da93d20e37a30ad8a4ab7fa21b48b4c6b308b0176355",
-   "source": "docs/content/api/simpeg.electromagnetics.natural_source.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 706,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/api/simpeg.electromagnetics.rst",
-   "sha256": "4de3980a649b72ae3bea05745bdc19bfe5641b24cf77c36931d8e384eaadfce4",
-   "source": "docs/content/api/simpeg.electromagnetics.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 875,
-   "directives_marked": 0,
-   "directives_replaced": 1,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/api/simpeg.electromagnetics.static.induced_polarization.rst",
-   "sha256": "4f504525a64ec61e5d7c693367894f447c4bcbe40e73241d884bfa48a3b4508a",
-   "source": "docs/content/api/simpeg.electromagnetics.static.induced_polarization.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 1167,
-   "directives_marked": 0,
-   "directives_replaced": 1,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/api/simpeg.electromagnetics.static.resistivity.rst",
-   "sha256": "f43d31ca72809d3712f910c92136c6427efddb8ca093c668073fdf18d6234987",
-   "source": "docs/content/api/simpeg.electromagnetics.static.resistivity.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 926,
-   "directives_marked": 0,
-   "directives_replaced": 1,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/api/simpeg.electromagnetics.static.self_potential.rst",
-   "sha256": "adb138d77c5e6a055b574f3dbbf97a85e4cd7dedc89ad70a756a95c1db2147a5",
-   "source": "docs/content/api/simpeg.electromagnetics.static.self_potential.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 1077,
-   "directives_marked": 0,
-   "directives_replaced": 1,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/api/simpeg.electromagnetics.static.spectral_induced_polarization.rst",
-   "sha256": "30d2081344e2d097b34b69e3ef0d14564381ece755108f42c49cda8fc456f6f5",
-   "source": "docs/content/api/simpeg.electromagnetics.static.spectral_induced_polarization.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 21,
-   "directives_marked": 1,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/api/simpeg.electromagnetics.static.spontaneous_potential.rst",
-   "sha256": "05fb328ef09606f20186910e2d0fa51a7959995a1583abd8df8d54c4652077ab",
-   "source": "docs/content/api/simpeg.electromagnetics.static.spontaneous_potential.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 960,
-   "directives_marked": 0,
-   "directives_replaced": 1,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/api/simpeg.electromagnetics.static.utils.rst",
-   "sha256": "252c5342d04e7e06badf4ba905ef918317a4a95941493314c2fbeadc0499b2a8",
-   "source": "docs/content/api/simpeg.electromagnetics.static.utils.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
    "bytes": 2026,
    "directives_marked": 0,
    "directives_replaced": 1,
@@ -1661,216 +2007,6 @@
    "stripped_blocks": 0,
    "stripped_by_rule": {},
    "tier": 2
-  },
-  {
-   "bytes": 643,
-   "directives_marked": 0,
-   "directives_replaced": 1,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/api/simpeg.electromagnetics.utils.rst",
-   "sha256": "0beca42bfd18b2098a30f71c9a1f872e037d9a8f628c0bcf890025acde238122",
-   "source": "docs/content/api/simpeg.electromagnetics.utils.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 1137,
-   "directives_marked": 0,
-   "directives_replaced": 1,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/api/simpeg.electromagnetics.viscous_remanent_magnetization.rst",
-   "sha256": "83196fd970c688be92a2cc229bbdef7f231de52b2cf9a01c80d4ab985a8eaa4a",
-   "source": "docs/content/api/simpeg.electromagnetics.viscous_remanent_magnetization.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 812,
-   "directives_marked": 0,
-   "directives_replaced": 1,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/api/simpeg.flow.richards.rst",
-   "sha256": "4fbe378e5b63ac571a9f947ff060cdc0ad21b1933c798e1f113a562b7777c735",
-   "source": "docs/content/api/simpeg.flow.richards.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 152,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/api/simpeg.flow.rst",
-   "sha256": "dc56e0c6984a52f977463f325b0301aab1e6267cbddfe5ce93aee88818e6b494",
-   "source": "docs/content/api/simpeg.flow.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 1535,
-   "directives_marked": 0,
-   "directives_replaced": 1,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/api/simpeg.meta.rst",
-   "sha256": "9160525e5fc68ac078bbba639f632374d0bbacb00fd10453c1e136255f41dfd1",
-   "source": "docs/content/api/simpeg.meta.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 1218,
-   "directives_marked": 0,
-   "directives_replaced": 1,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/api/simpeg.optimization.rst",
-   "sha256": "471fd88ed9b9e42754a6a2826b6af9e67475c09600397ca4e140064c9bf17069",
-   "source": "docs/content/api/simpeg.optimization.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 545,
-   "directives_marked": 0,
-   "directives_replaced": 1,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/api/simpeg.potential_fields.base.rst",
-   "sha256": "30a29d618b1f20162ff65b2c1acb9e03be0643c5acf62c10cc363b0c8ff10abd",
-   "source": "docs/content/api/simpeg.potential_fields.base.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 719,
-   "directives_marked": 0,
-   "directives_replaced": 1,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/api/simpeg.potential_fields.gravity.rst",
-   "sha256": "af4d701a707a5b27f70eaee4e0fe12061a247333b0e408d61b117f13e1857f7e",
-   "source": "docs/content/api/simpeg.potential_fields.gravity.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 772,
-   "directives_marked": 0,
-   "directives_replaced": 1,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/api/simpeg.potential_fields.magnetics.rst",
-   "sha256": "efb1a951dfee68423326b6939306590b905ea40138c8896651e635b90bb0a995",
-   "source": "docs/content/api/simpeg.potential_fields.magnetics.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 274,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/api/simpeg.potential_fields.rst",
-   "sha256": "1c61b362b4bf5936f81a6e59b5c56bcb45a1bd325fd80fe86a626105650ed6f1",
-   "source": "docs/content/api/simpeg.potential_fields.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 5716,
-   "directives_marked": 0,
-   "directives_replaced": 1,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/api/simpeg.regularization.rst",
-   "sha256": "05c3760c88cdb9e0b749680b0ca720824580f701ab3f793cd89ad46ff7574e2f",
-   "source": "docs/content/api/simpeg.regularization.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 21,
-   "directives_marked": 1,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/api/simpeg.rst",
-   "sha256": "05fb328ef09606f20186910e2d0fa51a7959995a1583abd8df8d54c4652077ab",
-   "source": "docs/content/api/simpeg.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 164,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/api/simpeg.seismic.rst",
-   "sha256": "3a5ee41c4ede2746eea4415df67ffe539cb540294c1249a2f8146e73d98838ef",
-   "source": "docs/content/api/simpeg.seismic.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 632,
-   "directives_marked": 0,
-   "directives_replaced": 1,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/api/simpeg.seismic.straight_ray_tomography.rst",
-   "sha256": "a416379a1827d6e17e76c80a540a20d7c7f80a919625f047fef4848e01dcaf88",
-   "source": "docs/content/api/simpeg.seismic.straight_ray_tomography.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 362,
-   "directives_marked": 0,
-   "directives_replaced": 1,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/api/simpeg.typing.rst",
-   "sha256": "714d88ba14e9870f5c0e08e6b1bc6458c55be5b4a729ac71c1eba9852db19c0e",
-   "source": "docs/content/api/simpeg.typing.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
   },
   {
    "bytes": 2983,
@@ -1887,258 +2023,6 @@
    "tier": 3
   },
   {
-   "bytes": 18852,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 11,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/release/0.14.0-notes.rst",
-   "sha256": "9c118992822ef81bb65b6fcb5cd083adfd984285229e59c4cefc2ef68d2eed21",
-   "source": "docs/content/release/0.14.0-notes.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 3785,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 4,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/release/0.14.1-notes.rst",
-   "sha256": "e701d91dda3e0fad63bd4d7778d94284098edc62253bfc0893418b9a4fa5343d",
-   "source": "docs/content/release/0.14.1-notes.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 2754,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/release/0.14.2-notes.rst",
-   "sha256": "26d0a7ee70bca7561ed0d3c1e01bad5a1ac16b922deadf29e4c5f472317e012a",
-   "source": "docs/content/release/0.14.2-notes.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 3051,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/release/0.14.3-notes.rst",
-   "sha256": "16bcb5f18d66ddec7bd56445b06bdf3b0e4c48f564191af0efd79fe0392762e7",
-   "source": "docs/content/release/0.14.3-notes.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 6607,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/release/0.15.0-notes.rst",
-   "sha256": "d800a4375f62908d4ed3729927824eac9322a8283d99d385af29d051a6668ca8",
-   "source": "docs/content/release/0.15.0-notes.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 2628,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 2,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/release/0.15.1-notes.rst",
-   "sha256": "c1fd6ac3340040bddf2e045ca9393c778a8a82001657be71a9db03a4fc74bedf",
-   "source": "docs/content/release/0.15.1-notes.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 2584,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/release/0.15.2-notes.rst",
-   "sha256": "eb6a4a8365adc177dc072fd856d35007834a94cd8470737ea9e4fd23033a3475",
-   "source": "docs/content/release/0.15.2-notes.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 2156,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/release/0.16.0-notes.rst",
-   "sha256": "e66b22efaaea4f1b4ae6d3166ddf8015300aff3cd8abae506a0cab0b973f6e64",
-   "source": "docs/content/release/0.16.0-notes.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 2701,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/release/0.17.0-notes.rst",
-   "sha256": "8f0ef09a9a8457c1c752b2e3a0fba9981cbfd3a888b7ce4434a6b41d6e41510b",
-   "source": "docs/content/release/0.17.0-notes.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 6316,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/release/0.18.0-notes.rst",
-   "sha256": "ace373491309aaa7cf5c7884d1e03793de408e493a05bff772015e78fd4687b5",
-   "source": "docs/content/release/0.18.0-notes.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 1910,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/release/0.18.1-notes.rst",
-   "sha256": "21843f4bc0657c561971d4e14ffdf22f4ccd7126d20af0ced4304bc5f4a8e068",
-   "source": "docs/content/release/0.18.1-notes.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 9760,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/release/0.19.0-notes.rst",
-   "sha256": "c04b8beec1d6d27e5229be7a44318a57af46d9f655d76391168cd85155ccb87f",
-   "source": "docs/content/release/0.19.0-notes.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 6918,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/release/0.20.0-notes.rst",
-   "sha256": "77a56af8d39d368102115bbf464b7a9d7a99918cc96d62aae440889126cc6029",
-   "source": "docs/content/release/0.20.0-notes.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 14498,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 2,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/release/0.21.0-notes.rst",
-   "sha256": "4adc26a0317bff36dff14673a4dfb19cfc9eefaacdbb425a6eb084a809d1286a",
-   "source": "docs/content/release/0.21.0-notes.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 617,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/release/0.21.1-notes.rst",
-   "sha256": "751a5db97c0b21c8df73cb040b04fe3e525e7e99da0727add8cae48343de1014",
-   "source": "docs/content/release/0.21.1-notes.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 13416,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 4,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/release/0.22.0-notes.rst",
-   "sha256": "d1ede6cd11735db93cce222c93db12fdb710337cdb5bec2192d7b6a0e06e60d5",
-   "source": "docs/content/release/0.22.0-notes.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 1085,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/release/0.22.1-notes.rst",
-   "sha256": "982123f69d632777acc536430f5944289095c95d0e31135a273d54ac17cca009",
-   "source": "docs/content/release/0.22.1-notes.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 1527,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/release/0.22.2-notes.rst",
-   "sha256": "ac234d490e6107cbd49cabdde92390a46a1c6f2c32afb122033c6b587be6fe07",
-   "source": "docs/content/release/0.22.2-notes.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
    "bytes": 10338,
    "directives_marked": 0,
    "directives_replaced": 0,
@@ -2153,20 +2037,6 @@
    "tier": 3
   },
   {
-   "bytes": 11809,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 2,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/release/0.24.0-notes.rst",
-   "sha256": "19b061f3f0764daba315e7acca47906a729b952f0a4fa2c292faddf79d44778c",
-   "source": "docs/content/release/0.24.0-notes.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
    "bytes": 17959,
    "directives_marked": 0,
    "directives_replaced": 0,
@@ -2179,48 +2049,6 @@
    "stripped_blocks": 0,
    "stripped_by_rule": {},
    "tier": 3
-  },
-  {
-   "bytes": 4276,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/release/0.25.1-notes.rst",
-   "sha256": "6f1bf3f7d9544f361cbc832a6097741ccacc0780cd57aef9f5409fb2d90a7f36",
-   "source": "docs/content/release/0.25.1-notes.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 862,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/release/0.25.2-notes.rst",
-   "sha256": "febc113ae63d5724bff7bdaa8a2ddfb1d5f9a5197c9376cc03792a3389c74f86",
-   "source": "docs/content/release/0.25.2-notes.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 16546,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 3,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/release/0.26.0-notes.rst",
-   "sha256": "fa9ce302b2205440f2194dac04fdaba5e9e94498f436b12e2ece7d64a0b516d5",
-   "source": "docs/content/release/0.26.0-notes.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
   },
   {
    "bytes": 718,
@@ -2251,178 +2079,6 @@
    "tier": 3
   },
   {
-   "bytes": 2060,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 3,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/user-guide/contributing/code-style.rst",
-   "sha256": "800212d16432083f4a9801ea3d8e98216a130d6d27635b329cedeaaa22a72ec4",
-   "source": "docs/content/user-guide/contributing/code-style.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 2241,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/user-guide/contributing/deprecations.rst",
-   "sha256": "5b177e6db7fa8395497702b176620950536c35b90e1e63559102a624db991baa",
-   "source": "docs/content/user-guide/contributing/deprecations.rst",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "python def": 1
-   },
-   "tier": 4
-  },
-  {
-   "bytes": 1691,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 2,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/user-guide/contributing/documentation.rst",
-   "sha256": "0ed2e4f60f12267c4df19a3dea99b1c337ef760a7e561bbc10f94bfcfcd8b174",
-   "source": "docs/content/user-guide/contributing/documentation.rst",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "class (Python)": 1
-   },
-   "tier": 4
-  },
-  {
-   "bytes": 2914,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 2,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/user-guide/contributing/introduction.rst",
-   "sha256": "de857ce8cfd4a2a48ccf940356ec6fe1aec85e1ace7fe616325bbf43ed55967e",
-   "source": "docs/content/user-guide/contributing/introduction.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 2580,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/user-guide/contributing/pull-requests.rst",
-   "sha256": "aab2fc1e9e98df64cc23db606f2663b800cd392957f85d4073b8fff77cac5631",
-   "source": "docs/content/user-guide/contributing/pull-requests.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 4697,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 10,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/user-guide/contributing/setting-up-environment.rst",
-   "sha256": "459188f84f0d76d4b0e42b2f20108fe636a570a0013bab8a93bba6661ce0a662",
-   "source": "docs/content/user-guide/contributing/setting-up-environment.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 1715,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 1,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/user-guide/contributing/working-with-github.rst",
-   "sha256": "a8ae29ebcf26528ed90d8f764144ec8c98f6d6e247df45b4afde21e7104ef3aa",
-   "source": "docs/content/user-guide/contributing/working-with-github.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 1275,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/user-guide/getting-started/about-simpeg.rst",
-   "sha256": "14c06d78fc89299a12283744e063e1347531420dc7ef6104406d2ed7e6a5a0d1",
-   "source": "docs/content/user-guide/getting-started/about-simpeg.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 9414,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/user-guide/getting-started/big_picture.rst",
-   "sha256": "a63134350536093fe261cc1e106ce589a1863375e1ab74a787fc6f1fbdd984d3",
-   "source": "docs/content/user-guide/getting-started/big_picture.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 51,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/user-guide/getting-started/citing.rst",
-   "sha256": "8c230b496a016a7eb70905dffeac072f8cfc1a3197c6d44aed53a8e4dbb7d07d",
-   "source": "docs/content/user-guide/getting-started/citing.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 5014,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 6,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/user-guide/getting-started/installing.rst",
-   "sha256": "6efccf600a301e46470360a16c504a157cea0b195bc5ad134df41ae3e82e5c27",
-   "source": "docs/content/user-guide/getting-started/installing.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 1106,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/user-guide/getting-started/version-compatibility.rst",
-   "sha256": "ca3a21cad29af26c488ab1c819a860b72b823a38692d732c15287d2f2ad37bdb",
-   "source": "docs/content/user-guide/getting-started/version-compatibility.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
    "bytes": 3785,
    "directives_marked": 0,
    "directives_replaced": 0,
@@ -2435,20 +2091,6 @@
    "stripped_blocks": 0,
    "stripped_by_rule": {},
    "tier": 2
-  },
-  {
-   "bytes": 7223,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 13,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/content/user-guide/how-to-guide/move-mesh-to-survey.rst",
-   "sha256": "dd917809a6876ccd182cb62378ae7041e44fc403ea72a51a4afefdf89e68c145",
-   "source": "docs/content/user-guide/how-to-guide/move-mesh-to-survey.rst",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
   },
   {
    "bytes": 1183,
@@ -2477,27 +2119,13 @@
    "stripped_blocks": 0,
    "stripped_by_rule": {},
    "tier": 1
-  },
-  {
-   "bytes": 8104,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/old-docs-files.txt",
-   "sha256": "e4ddcb4f1c5718d7994764ae41d84524bfe49dcdc9ea9e9a565be70703004788",
-   "source": "docs/old-docs-files.txt",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
   }
  ],
  "made_by": "benchmark/claims_r5/make_docs.py",
- "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 other pages, 5 docstring files matching them, 6 other docstring files; then path; greedy fit",
+ "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 docstring files whose source path, a qualified name or a docstring matches them, 5 other pages, 6 other docstring files; then path; greedy fit",
  "python_unparsed": [],
  "repo": "simpeg/simpeg",
  "rules": "Documentation only: README at the root, files under docs/ or doc/ (.md .rst .txt .tex; notebook markdown cells), and docstrings of Python and Julia sources (signature line and docstring, no bodies). Other languages: no docstrings extracted. Code blocks that define code are replaced by '[code block removed]'. Test, example and benchmark paths are excluded. A few names the repository may not contain are replaced by '[name removed]'.",
- "total_bytes": 399792,
+ "total_bytes": 399985,
  "tree_sha256": "1b634852f86650db30c92b4cfd2067bc23cb40795f38bbabd9f45952451d9c3b"
 }

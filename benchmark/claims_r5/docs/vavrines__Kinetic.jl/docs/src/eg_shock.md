@@ -75,7 +75,16 @@ t = solve!(set, ctr, face, t)
 
 The computational setup is stored in `set` and the control volume solutions are stored in `ctr` and `face`. 
 The high-level solver `solve!` is equivalent as the following low-level procedures
-[code block removed]
+```julia
+dt = timestep(ks, ctr, t)
+nt = Int(floor(ks.set.maxTime / dt))
+res = zeros(3)
+for iter = 1:nt
+    reconstruct!(ks, ctr)
+    evolve!(ks, ctr, face, dt)
+    update!(ks, ctr, face, dt, res)
+end
+```
 
 The result can be visualized with built-in function `plot_line`, which presents the profiles of gas density, velocity and temperature inside the tube.
 ```julia

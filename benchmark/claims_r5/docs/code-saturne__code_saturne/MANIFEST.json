@@ -7,777 +7,891 @@
  ],
  "dropped_for_cap": [
   {
-   "bytes": 83193,
-   "path": "doc/doxygen/user_guide/advanced_setup.md",
-   "source": "doc/doxygen/user_guide/advanced_setup.md",
-   "tier": 4
-  },
-  {
-   "bytes": 32887,
-   "path": "doc/doxygen/user_guide/boundary_conditions.md",
-   "source": "doc/doxygen/user_guide/boundary_conditions.md",
-   "tier": 4
-  },
-  {
-   "bytes": 35934,
-   "path": "doc/doxygen/user_guide/bpg_basic_phenomena.md",
-   "source": "doc/doxygen/user_guide/bpg_basic_phenomena.md",
-   "tier": 4
-  },
-  {
-   "bytes": 32493,
-   "path": "doc/doxygen/user_guide/case_structure.md",
-   "source": "doc/doxygen/user_guide/case_structure.md",
-   "tier": 4
-  },
-  {
-   "bytes": 26087,
-   "path": "doc/doxygen/user_guide/file_formats.md",
-   "source": "doc/doxygen/user_guide/file_formats.md",
-   "tier": 4
-  },
-  {
-   "bytes": 3676,
-   "path": "doc/doxygen/user_guide/global_user_settings.md",
-   "source": "doc/doxygen/user_guide/global_user_settings.md",
-   "tier": 4
-  },
-  {
-   "bytes": 23022,
-   "path": "doc/doxygen/user_guide/mesh.md",
-   "source": "doc/doxygen/user_guide/mesh.md",
-   "tier": 4
-  },
-  {
-   "bytes": 13741,
-   "path": "doc/doxygen/user_guide/mesh_preprocessing.md",
-   "source": "doc/doxygen/user_guide/mesh_preprocessing.md",
-   "tier": 4
-  },
-  {
-   "bytes": 6087,
-   "path": "doc/doxygen/user_guide/parallelism.md",
-   "source": "doc/doxygen/user_guide/parallelism.md",
-   "tier": 4
-  },
-  {
-   "bytes": 31229,
-   "path": "doc/doxygen/user_guide/running_a_computation.md",
-   "source": "doc/doxygen/user_guide/running_a_computation.md",
-   "tier": 4
-  },
-  {
-   "bytes": 7759,
-   "path": "doc/doxygen/user_guide/smgr_slurm.md",
-   "source": "doc/doxygen/user_guide/smgr_slurm.md",
-   "tier": 4
-  },
-  {
-   "bytes": 49107,
-   "path": "doc/doxygen/user_guide/studymanager.md",
-   "source": "doc/doxygen/user_guide/studymanager.md",
-   "tier": 4
-  },
-  {
-   "bytes": 15451,
-   "path": "doc/doxygen/user_guide/ug_bpg_mesh_generation.md",
-   "source": "doc/doxygen/user_guide/ug_bpg_mesh_generation.md",
-   "tier": 4
-  },
-  {
-   "bytes": 27658,
-   "path": "doc/doxygen/user_guide/ug_catalyst.md",
-   "source": "doc/doxygen/user_guide/ug_catalyst.md",
-   "tier": 4
-  },
-  {
-   "bytes": 15124,
-   "path": "doc/doxygen/user_guide/ug_cdo_gwf.md",
-   "source": "doc/doxygen/user_guide/ug_cdo_gwf.md",
-   "tier": 4
-  },
-  {
-   "bytes": 8987,
-   "path": "doc/doxygen/user_guide/ug_cdo_navsto.md",
-   "source": "doc/doxygen/user_guide/ug_cdo_navsto.md",
-   "tier": 4
-  },
-  {
-   "bytes": 15440,
-   "path": "doc/doxygen/user_guide/ug_cdo_solidification.md",
-   "source": "doc/doxygen/user_guide/ug_cdo_solidification.md",
-   "tier": 4
-  },
-  {
-   "bytes": 9134,
-   "path": "doc/doxygen/user_guide/ug_troubleshooting.md",
-   "source": "doc/doxygen/user_guide/ug_troubleshooting.md",
-   "tier": 4
-  },
-  {
-   "bytes": 1314,
-   "path": "doc/doxygen/user_guide/user_basics.md",
-   "source": "doc/doxygen/user_guide/user_basics.md",
-   "tier": 4
-  },
-  {
-   "bytes": 11829,
-   "path": "doc/doxygen/user_guide/user_defined_functions.md",
-   "source": "doc/doxygen/user_guide/user_defined_functions.md",
-   "tier": 4
-  },
-  {
-   "bytes": 1568,
-   "path": "doc/doxygen/user_guide/variables_and_properties.md",
-   "source": "doc/doxygen/user_guide/variables_and_properties.md",
-   "tier": 4
-  },
-  {
-   "bytes": 10739,
-   "path": "doc/doxygen/user_guide/volume_conditions.md",
-   "source": "doc/doxygen/user_guide/volume_conditions.md",
-   "tier": 4
-  },
-  {
-   "bytes": 1008,
-   "path": "doc/sphinx/model/boundary_conditions/natures.rst",
-   "source": "doc/sphinx/model/boundary_conditions/natures.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 723,
-   "path": "doc/sphinx/model/boundary_conditions/overview.rst",
-   "source": "doc/sphinx/model/boundary_conditions/overview.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 859,
-   "path": "doc/sphinx/model/boundary_conditions/reference.rst",
-   "source": "doc/sphinx/model/boundary_conditions/reference.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 508,
-   "path": "doc/sphinx/model/boundary_conditions/scalars.rst",
-   "source": "doc/sphinx/model/boundary_conditions/scalars.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 1293,
-   "path": "doc/sphinx/model/boundary_conditions/turbulence_inlet.rst",
-   "source": "doc/sphinx/model/boundary_conditions/turbulence_inlet.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 436,
-   "path": "doc/sphinx/model/boundary_conditions/validation.rst",
-   "source": "doc/sphinx/model/boundary_conditions/validation.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 1261,
-   "path": "doc/sphinx/model/fields/base.rst",
-   "source": "doc/sphinx/model/fields/base.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 331,
-   "path": "doc/sphinx/model/fields/index.rst",
-   "source": "doc/sphinx/model/fields/index.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 1045,
-   "path": "doc/sphinx/model/fields/overview.rst",
-   "source": "doc/sphinx/model/fields/overview.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 2744,
-   "path": "doc/sphinx/model/fields/properties.rst",
-   "source": "doc/sphinx/model/fields/properties.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 3366,
-   "path": "doc/sphinx/model/fields/reference.rst",
-   "source": "doc/sphinx/model/fields/reference.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 2957,
-   "path": "doc/sphinx/model/fields/thermal.rst",
-   "source": "doc/sphinx/model/fields/thermal.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 3695,
-   "path": "doc/sphinx/model/fields/turbulence.rst",
-   "source": "doc/sphinx/model/fields/turbulence.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 852,
-   "path": "doc/sphinx/model/thermal/fields.rst",
-   "source": "doc/sphinx/model/thermal/fields.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 323,
-   "path": "doc/sphinx/model/thermal/index.rst",
-   "source": "doc/sphinx/model/thermal/index.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 536,
-   "path": "doc/sphinx/model/thermal/overview.rst",
-   "source": "doc/sphinx/model/thermal/overview.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 471,
-   "path": "doc/sphinx/model/thermal/reference.rst",
-   "source": "doc/sphinx/model/thermal/reference.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 572,
-   "path": "doc/sphinx/model/thermal/validation.rst",
-   "source": "doc/sphinx/model/thermal/validation.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 597,
-   "path": "doc/sphinx/model/thermal/variables.rst",
-   "source": "doc/sphinx/model/thermal/variables.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 352,
-   "path": "doc/sphinx/model/turbulence/groups.rst",
-   "source": "doc/sphinx/model/turbulence/groups.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 337,
-   "path": "doc/sphinx/model/turbulence/index.rst",
-   "source": "doc/sphinx/model/turbulence/index.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 2628,
-   "path": "doc/sphinx/model/turbulence/models.rst",
-   "source": "doc/sphinx/model/turbulence/models.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 659,
-   "path": "doc/sphinx/model/turbulence/overview.rst",
-   "source": "doc/sphinx/model/turbulence/overview.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 2132,
-   "path": "doc/sphinx/model/turbulence/reference.rst",
-   "source": "doc/sphinx/model/turbulence/reference.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 517,
-   "path": "doc/sphinx/model/turbulence/rules.rst",
-   "source": "doc/sphinx/model/turbulence/rules.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 714,
-   "path": "doc/sphinx/model/turbulence/variables.rst",
-   "source": "doc/sphinx/model/turbulence/variables.rst",
-   "tier": 4
-  },
-  {
-   "bytes": 46088,
-   "path": "doc/sphinx/section_api.md",
-   "source": "doc/sphinx/section_api.md",
-   "tier": 4
-  },
-  {
-   "bytes": 170,
-   "path": "doc/sphinx/section_bug_report.md",
-   "source": "doc/sphinx/section_bug_report.md",
-   "tier": 4
-  },
-  {
-   "bytes": 326,
-   "path": "doc/sphinx/section_developer_guide.md",
-   "source": "doc/sphinx/section_developer_guide.md",
-   "tier": 4
-  },
-  {
-   "bytes": 151,
-   "path": "doc/sphinx/section_general_information.md",
-   "source": "doc/sphinx/section_general_information.md",
-   "tier": 4
-  },
-  {
-   "bytes": 111,
-   "path": "doc/sphinx/section_general_principles.md",
-   "source": "doc/sphinx/section_general_principles.md",
-   "tier": 4
-  },
-  {
-   "bytes": 129,
-   "path": "doc/sphinx/section_installation.md",
-   "source": "doc/sphinx/section_installation.md",
-   "tier": 4
-  },
-  {
-   "bytes": 52,
-   "path": "doc/sphinx/section_model.md",
-   "source": "doc/sphinx/section_model.md",
-   "tier": 4
-  },
-  {
-   "bytes": 144,
-   "path": "doc/sphinx/section_running_computations.md",
-   "source": "doc/sphinx/section_running_computations.md",
-   "tier": 4
-  },
-  {
-   "bytes": 565,
-   "path": "doc/sphinx/section_setting_up.md",
-   "source": "doc/sphinx/section_setting_up.md",
-   "tier": 4
-  },
-  {
-   "bytes": 153,
-   "path": "doc/sphinx/section_source_code.md",
-   "source": "doc/sphinx/section_source_code.md",
-   "tier": 4
-  },
-  {
-   "bytes": 260,
-   "path": "doc/sphinx/section_user_examples.md",
-   "source": "doc/sphinx/section_user_examples.md",
-   "tier": 4
-  },
-  {
-   "bytes": 1300,
-   "path": "doc/theory/algebr.tex",
-   "source": "doc/theory/algebr.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 6732,
-   "path": "doc/theory/apintr.tex",
-   "source": "doc/theory/apintr.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 66905,
-   "path": "doc/theory/atmo.tex",
-   "source": "doc/theory/atmo.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 55135,
-   "path": "doc/theory/bndcnd.tex",
-   "source": "doc/theory/bndcnd.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 12228,
-   "path": "doc/theory/cdo.tex",
-   "source": "doc/theory/cdo.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 43805,
-   "path": "doc/theory/cfbase.tex",
-   "source": "doc/theory/cfbase.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 15905,
-   "path": "doc/theory/cfener.tex",
-   "source": "doc/theory/cfener.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 16714,
-   "path": "doc/theory/cfmsvl.tex",
-   "source": "doc/theory/cfmsvl.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 10363,
-   "path": "doc/theory/cfqdmv.tex",
-   "source": "doc/theory/cfqdmv.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 69201,
-   "path": "doc/theory/cfxtcl.tex",
-   "source": "doc/theory/cfxtcl.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 29930,
-   "path": "doc/theory/clptrg.tex",
-   "source": "doc/theory/clptrg.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 22871,
-   "path": "doc/theory/clsyvt.tex",
-   "source": "doc/theory/clsyvt.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 51506,
-   "path": "doc/theory/combustion_coal.tex",
-   "source": "doc/theory/combustion_coal.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 26894,
-   "path": "doc/theory/combustion_gas.tex",
-   "source": "doc/theory/combustion_gas.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 9631,
-   "path": "doc/theory/combustion_intro.tex",
-   "source": "doc/theory/combustion_intro.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 4430,
-   "path": "doc/theory/combustion_thermo.tex",
-   "source": "doc/theory/combustion_thermo.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 34108,
-   "path": "doc/theory/cs_balance.tex",
-   "source": "doc/theory/cs_balance.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 25900,
-   "path": "doc/theory/cs_boundary_conditions.tex",
-   "source": "doc/theory/cs_boundary_conditions.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 52484,
-   "path": "doc/theory/cs_boundary_conditions_set_coeffs_turb.tex",
-   "source": "doc/theory/cs_boundary_conditions_set_coeffs_turb.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 22455,
-   "path": "doc/theory/cs_equation_iterative_solve.tex",
-   "source": "doc/theory/cs_equation_iterative_solve.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 8838,
-   "path": "doc/theory/cs_face_orthotropic_viscosity_vector.tex",
-   "source": "doc/theory/cs_face_orthotropic_viscosity_vector.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 6640,
-   "path": "doc/theory/cs_face_viscosity.tex",
-   "source": "doc/theory/cs_face_viscosity.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 9858,
-   "path": "doc/theory/cs_mass_flux.tex",
-   "source": "doc/theory/cs_mass_flux.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 14123,
-   "path": "doc/theory/cs_pressure_correction.tex",
-   "source": "doc/theory/cs_pressure_correction.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 60552,
-   "path": "doc/theory/cs_solve_equation.tex",
-   "source": "doc/theory/cs_solve_equation.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 35145,
-   "path": "doc/theory/cs_solve_navier_stokes.tex",
-   "source": "doc/theory/cs_solve_navier_stokes.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 21164,
-   "path": "doc/theory/cs_turbulence_ke.tex",
-   "source": "doc/theory/cs_turbulence_ke.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 51121,
-   "path": "doc/theory/cs_turbulence_rij.tex",
-   "source": "doc/theory/cs_turbulence_rij.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 43384,
-   "path": "doc/theory/cs_velocity_prediction.tex",
-   "source": "doc/theory/cs_velocity_prediction.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 5714,
-   "path": "doc/theory/cs_vof.tex",
-   "source": "doc/theory/cs_vof.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 60492,
-   "path": "doc/theory/elbase.tex",
-   "source": "doc/theory/elbase.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 9489,
-   "path": "doc/theory/ext_neighborhood.tex",
-   "source": "doc/theory/ext_neighborhood.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 29830,
-   "path": "doc/theory/goveqn.tex",
-   "source": "doc/theory/goveqn.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 6786,
-   "path": "doc/theory/gradrc.tex",
-   "source": "doc/theory/gradrc.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 6698,
-   "path": "doc/theory/graphics/cdo_dofs.tex",
-   "source": "doc/theory/graphics/cdo_dofs.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 1663,
-   "path": "doc/theory/graphics/facebord.tex",
-   "source": "doc/theory/graphics/facebord.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 2737,
-   "path": "doc/theory/graphics/facette.tex",
-   "source": "doc/theory/graphics/facette.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 1784,
-   "path": "doc/theory/graphics/staggered.tex",
-   "source": "doc/theory/graphics/staggered.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 34790,
-   "path": "doc/theory/ground_water.tex",
-   "source": "doc/theory/ground_water.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 4076,
-   "path": "doc/theory/introd.tex",
-   "source": "doc/theory/introd.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 6167,
-   "path": "doc/theory/itrmas.tex",
-   "source": "doc/theory/itrmas.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 11930,
-   "path": "doc/theory/lagrangian.tex",
-   "source": "doc/theory/lagrangian.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 20658,
-   "path": "doc/theory/matrix.tex",
-   "source": "doc/theory/matrix.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 36616,
-   "path": "doc/theory/mesh_algo.tex",
-   "source": "doc/theory/mesh_algo.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 5806,
-   "path": "doc/theory/mesh_quality.tex",
-   "source": "doc/theory/mesh_quality.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 6922,
-   "path": "doc/theory/operat.tex",
-   "source": "doc/theory/operat.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 76713,
-   "path": "doc/theory/spadis.tex",
-   "source": "doc/theory/spadis.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 4914,
-   "path": "doc/theory/summary.tex",
-   "source": "doc/theory/summary.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 7449,
-   "path": "doc/theory/theory.tex",
-   "source": "doc/theory/theory.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 10542,
-   "path": "doc/theory/visecv.tex",
-   "source": "doc/theory/visecv.tex",
-   "tier": 4
-  },
-  {
-   "bytes": 760,
-   "path": "doc/web/references/README.md",
-   "source": "doc/web/references/README.md",
-   "tier": 4
-  },
-  {
-   "bytes": 8826,
-   "path": "_docstrings/python/code_saturne/base/cs_case.py.md",
-   "source": "python/code_saturne/base/cs_case.py",
-   "tier": 5
-  },
-  {
-   "bytes": 13967,
-   "path": "_docstrings/python/code_saturne/base/cs_case_domain.py.md",
-   "source": "python/code_saturne/base/cs_case_domain.py",
-   "tier": 5
-  },
-  {
-   "bytes": 8850,
-   "path": "_docstrings/python/code_saturne/gui/case/BoundaryConditionsMobileMeshView.py.md",
-   "source": "python/code_saturne/gui/case/BoundaryConditionsMobileMeshView.py",
-   "tier": 5
-  },
-  {
-   "bytes": 1765,
-   "path": "_docstrings/python/code_saturne/gui/case/MobileMeshView.py.md",
-   "source": "python/code_saturne/gui/case/MobileMeshView.py",
-   "tier": 5
-  },
-  {
-   "bytes": 5491,
-   "path": "_docstrings/python/code_saturne/gui/case/NumericalParamEquationView.py.md",
-   "source": "python/code_saturne/gui/case/NumericalParamEquationView.py",
-   "tier": 5
-  },
-  {
-   "bytes": 2948,
-   "path": "_docstrings/python/code_saturne/gui/case/NumericalParamEquationViewNeptune.py.md",
-   "source": "python/code_saturne/gui/case/NumericalParamEquationViewNeptune.py",
-   "tier": 5
-  },
-  {
-   "bytes": 4753,
-   "path": "_docstrings/python/code_saturne/gui/case/TimeAveragesView.py.md",
-   "source": "python/code_saturne/gui/case/TimeAveragesView.py",
-   "tier": 5
-  },
-  {
-   "bytes": 3937,
-   "path": "_docstrings/python/code_saturne/gui/case/TimeStepView.py.md",
-   "source": "python/code_saturne/gui/case/TimeStepView.py",
-   "tier": 5
-  },
-  {
-   "bytes": 3536,
-   "path": "_docstrings/python/code_saturne/gui/case/TimeStepViewNeptune.py.md",
-   "source": "python/code_saturne/gui/case/TimeStepViewNeptune.py",
-   "tier": 5
-  },
-  {
-   "bytes": 2252,
-   "path": "_docstrings/python/code_saturne/gui/case/TimeTablePlotDialog.py.md",
-   "source": "python/code_saturne/gui/case/TimeTablePlotDialog.py",
-   "tier": 5
-  },
-  {
-   "bytes": 5732,
-   "path": "_docstrings/python/code_saturne/gui/case/TimeTablesView.py.md",
-   "source": "python/code_saturne/gui/case/TimeTablesView.py",
-   "tier": 5
-  },
-  {
    "bytes": 71979,
    "path": "_docstrings/python/code_saturne/model/Boundary.py.md",
    "source": "python/code_saturne/model/Boundary.py",
-   "tier": 5
+   "tier": 4
+  },
+  {
+   "bytes": 23306,
+   "path": "_docstrings/python/code_saturne/model/FluidCharacteristicsModel.py.md",
+   "source": "python/code_saturne/model/FluidCharacteristicsModel.py",
+   "tier": 4
+  },
+  {
+   "bytes": 15753,
+   "path": "_docstrings/python/code_saturne/model/FluidStructureInteractionModel.py.md",
+   "source": "python/code_saturne/model/FluidStructureInteractionModel.py",
+   "tier": 4
+  },
+  {
+   "bytes": 15934,
+   "path": "_docstrings/python/code_saturne/model/GlobalNumericalParametersModel.py.md",
+   "source": "python/code_saturne/model/GlobalNumericalParametersModel.py",
+   "tier": 4
+  },
+  {
+   "bytes": 8410,
+   "path": "_docstrings/python/code_saturne/model/InterfacialEnthalpyModel.py.md",
+   "source": "python/code_saturne/model/InterfacialEnthalpyModel.py",
+   "tier": 4
+  },
+  {
+   "bytes": 13490,
+   "path": "_docstrings/python/code_saturne/model/LagrangianOutputModel.py.md",
+   "source": "python/code_saturne/model/LagrangianOutputModel.py",
+   "tier": 4
   },
   {
    "bytes": 7279,
    "path": "_docstrings/python/code_saturne/model/MobileMeshModel.py.md",
    "source": "python/code_saturne/model/MobileMeshModel.py",
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 22520,
    "path": "_docstrings/python/code_saturne/model/NumericalParamEquationModel.py.md",
    "source": "python/code_saturne/model/NumericalParamEquationModel.py",
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 8116,
    "path": "_docstrings/python/code_saturne/model/NumericalParamEquationModelNeptune.py.md",
    "source": "python/code_saturne/model/NumericalParamEquationModelNeptune.py",
-   "tier": 5
+   "tier": 4
+  },
+  {
+   "bytes": 10046,
+   "path": "_docstrings/python/code_saturne/model/NumericalParamGlobalModel.py.md",
+   "source": "python/code_saturne/model/NumericalParamGlobalModel.py",
+   "tier": 4
+  },
+  {
+   "bytes": 6161,
+   "path": "_docstrings/python/code_saturne/model/OpenTurnsModel.py.md",
+   "source": "python/code_saturne/model/OpenTurnsModel.py",
+   "tier": 4
+  },
+  {
+   "bytes": 25528,
+   "path": "_docstrings/python/code_saturne/model/OutputControlModel.py.md",
+   "source": "python/code_saturne/model/OutputControlModel.py",
+   "tier": 4
+  },
+  {
+   "bytes": 14698,
+   "path": "_docstrings/python/code_saturne/model/OutputVolumicVariablesModel.py.md",
+   "source": "python/code_saturne/model/OutputVolumicVariablesModel.py",
+   "tier": 4
+  },
+  {
+   "bytes": 6132,
+   "path": "_docstrings/python/code_saturne/model/SpeciesModel.py.md",
+   "source": "python/code_saturne/model/SpeciesModel.py",
+   "tier": 4
+  },
+  {
+   "bytes": 5607,
+   "path": "_docstrings/python/code_saturne/model/StartRestartModel.py.md",
+   "source": "python/code_saturne/model/StartRestartModel.py",
+   "tier": 4
   },
   {
    "bytes": 5974,
    "path": "_docstrings/python/code_saturne/model/TimeAveragesModel.py.md",
    "source": "python/code_saturne/model/TimeAveragesModel.py",
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 10835,
    "path": "_docstrings/python/code_saturne/model/TimeStepModel.py.md",
    "source": "python/code_saturne/model/TimeStepModel.py",
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 8404,
    "path": "_docstrings/python/code_saturne/model/TimeStepModelNeptune.py.md",
    "source": "python/code_saturne/model/TimeStepModelNeptune.py",
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 4718,
    "path": "_docstrings/python/code_saturne/model/TimeTablesModel.py.md",
    "source": "python/code_saturne/model/TimeTablesModel.py",
+   "tier": 4
+  },
+  {
+   "bytes": 9773,
+   "path": "_docstrings/python/code_saturne/model/XMLinitialize.py.md",
+   "source": "python/code_saturne/model/XMLinitialize.py",
+   "tier": 4
+  },
+  {
+   "bytes": 7484,
+   "path": "_docstrings/python/code_saturne/model/XMLinitializeNeptune.py.md",
+   "source": "python/code_saturne/model/XMLinitializeNeptune.py",
+   "tier": 4
+  },
+  {
+   "bytes": 19067,
+   "path": "_docstrings/python/code_saturne/studymanager/cs_studymanager_study.py.md",
+   "source": "python/code_saturne/studymanager/cs_studymanager_study.py",
+   "tier": 4
+  },
+  {
+   "bytes": 2402,
+   "path": "doc/doxygen/cs_math_macros.tex",
+   "source": "doc/doxygen/cs_math_macros.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 12548,
+   "path": "doc/doxygen/developer_guide/build_system.md",
+   "source": "doc/doxygen/developer_guide/build_system.md",
+   "tier": 5
+  },
+  {
+   "bytes": 23913,
+   "path": "doc/doxygen/developer_guide/coding_style.md",
+   "source": "doc/doxygen/developer_guide/coding_style.md",
+   "tier": 5
+  },
+  {
+   "bytes": 15359,
+   "path": "doc/doxygen/developer_guide/common_constructs.md",
+   "source": "doc/doxygen/developer_guide/common_constructs.md",
+   "tier": 5
+  },
+  {
+   "bytes": 28032,
+   "path": "doc/doxygen/developer_guide/debugging.md",
+   "source": "doc/doxygen/developer_guide/debugging.md",
+   "tier": 5
+  },
+  {
+   "bytes": 1279,
+   "path": "doc/doxygen/developer_guide/developer_guide.md",
+   "source": "doc/doxygen/developer_guide/developer_guide.md",
+   "tier": 5
+  },
+  {
+   "bytes": 3949,
+   "path": "doc/doxygen/developer_guide/dispatch-queue-doc.md",
+   "source": "doc/doxygen/developer_guide/dispatch-queue-doc.md",
+   "tier": 5
+  },
+  {
+   "bytes": 29604,
+   "path": "doc/doxygen/developer_guide/further_reading.md",
+   "source": "doc/doxygen/developer_guide/further_reading.md",
+   "tier": 5
+  },
+  {
+   "bytes": 7687,
+   "path": "doc/doxygen/developer_guide/node_level_parallelism.md",
+   "source": "doc/doxygen/developer_guide/node_level_parallelism.md",
+   "tier": 5
+  },
+  {
+   "bytes": 11989,
+   "path": "doc/doxygen/developer_guide/profiling.md",
+   "source": "doc/doxygen/developer_guide/profiling.md",
+   "tier": 5
+  },
+  {
+   "bytes": 2846,
+   "path": "doc/doxygen/developer_guide/programming_languages.md",
+   "source": "doc/doxygen/developer_guide/programming_languages.md",
+   "tier": 5
+  },
+  {
+   "bytes": 8189,
+   "path": "doc/doxygen/developer_guide/write_theory.md",
+   "source": "doc/doxygen/developer_guide/write_theory.md",
+   "tier": 5
+  },
+  {
+   "bytes": 83193,
+   "path": "doc/doxygen/user_guide/advanced_setup.md",
+   "source": "doc/doxygen/user_guide/advanced_setup.md",
+   "tier": 5
+  },
+  {
+   "bytes": 8892,
+   "path": "doc/doxygen/user_guide/base_setup.md",
+   "source": "doc/doxygen/user_guide/base_setup.md",
+   "tier": 5
+  },
+  {
+   "bytes": 32887,
+   "path": "doc/doxygen/user_guide/boundary_conditions.md",
+   "source": "doc/doxygen/user_guide/boundary_conditions.md",
+   "tier": 5
+  },
+  {
+   "bytes": 35934,
+   "path": "doc/doxygen/user_guide/bpg_basic_phenomena.md",
+   "source": "doc/doxygen/user_guide/bpg_basic_phenomena.md",
+   "tier": 5
+  },
+  {
+   "bytes": 8994,
+   "path": "doc/doxygen/user_guide/bpg_cell_size_at_the_wall.md",
+   "source": "doc/doxygen/user_guide/bpg_cell_size_at_the_wall.md",
+   "tier": 5
+  },
+  {
+   "bytes": 32493,
+   "path": "doc/doxygen/user_guide/case_structure.md",
+   "source": "doc/doxygen/user_guide/case_structure.md",
+   "tier": 5
+  },
+  {
+   "bytes": 1046,
+   "path": "doc/doxygen/user_guide/coupling_parameters.md",
+   "source": "doc/doxygen/user_guide/coupling_parameters.md",
+   "tier": 5
+  },
+  {
+   "bytes": 26087,
+   "path": "doc/doxygen/user_guide/file_formats.md",
+   "source": "doc/doxygen/user_guide/file_formats.md",
+   "tier": 5
+  },
+  {
+   "bytes": 3676,
+   "path": "doc/doxygen/user_guide/global_user_settings.md",
+   "source": "doc/doxygen/user_guide/global_user_settings.md",
+   "tier": 5
+  },
+  {
+   "bytes": 23022,
+   "path": "doc/doxygen/user_guide/mesh.md",
+   "source": "doc/doxygen/user_guide/mesh.md",
+   "tier": 5
+  },
+  {
+   "bytes": 13741,
+   "path": "doc/doxygen/user_guide/mesh_preprocessing.md",
+   "source": "doc/doxygen/user_guide/mesh_preprocessing.md",
+   "tier": 5
+  },
+  {
+   "bytes": 1399,
+   "path": "doc/doxygen/user_guide/numerical_parameters.md",
+   "source": "doc/doxygen/user_guide/numerical_parameters.md",
+   "tier": 5
+  },
+  {
+   "bytes": 6087,
+   "path": "doc/doxygen/user_guide/parallelism.md",
+   "source": "doc/doxygen/user_guide/parallelism.md",
+   "tier": 5
+  },
+  {
+   "bytes": 972,
+   "path": "doc/doxygen/user_guide/performance_settings.md",
+   "source": "doc/doxygen/user_guide/performance_settings.md",
+   "tier": 5
+  },
+  {
+   "bytes": 31229,
+   "path": "doc/doxygen/user_guide/running_a_computation.md",
+   "source": "doc/doxygen/user_guide/running_a_computation.md",
+   "tier": 5
+  },
+  {
+   "bytes": 7759,
+   "path": "doc/doxygen/user_guide/smgr_slurm.md",
+   "source": "doc/doxygen/user_guide/smgr_slurm.md",
+   "tier": 5
+  },
+  {
+   "bytes": 49107,
+   "path": "doc/doxygen/user_guide/studymanager.md",
+   "source": "doc/doxygen/user_guide/studymanager.md",
+   "tier": 5
+  },
+  {
+   "bytes": 15451,
+   "path": "doc/doxygen/user_guide/ug_bpg_mesh_generation.md",
+   "source": "doc/doxygen/user_guide/ug_bpg_mesh_generation.md",
+   "tier": 5
+  },
+  {
+   "bytes": 27934,
+   "path": "doc/doxygen/user_guide/ug_catalyst.md",
+   "source": "doc/doxygen/user_guide/ug_catalyst.md",
+   "tier": 5
+  },
+  {
+   "bytes": 15124,
+   "path": "doc/doxygen/user_guide/ug_cdo_gwf.md",
+   "source": "doc/doxygen/user_guide/ug_cdo_gwf.md",
+   "tier": 5
+  },
+  {
+   "bytes": 8987,
+   "path": "doc/doxygen/user_guide/ug_cdo_navsto.md",
+   "source": "doc/doxygen/user_guide/ug_cdo_navsto.md",
+   "tier": 5
+  },
+  {
+   "bytes": 15440,
+   "path": "doc/doxygen/user_guide/ug_cdo_solidification.md",
+   "source": "doc/doxygen/user_guide/ug_cdo_solidification.md",
+   "tier": 5
+  },
+  {
+   "bytes": 9134,
+   "path": "doc/doxygen/user_guide/ug_troubleshooting.md",
+   "source": "doc/doxygen/user_guide/ug_troubleshooting.md",
+   "tier": 5
+  },
+  {
+   "bytes": 1314,
+   "path": "doc/doxygen/user_guide/user_basics.md",
+   "source": "doc/doxygen/user_guide/user_basics.md",
+   "tier": 5
+  },
+  {
+   "bytes": 11829,
+   "path": "doc/doxygen/user_guide/user_defined_functions.md",
+   "source": "doc/doxygen/user_guide/user_defined_functions.md",
+   "tier": 5
+  },
+  {
+   "bytes": 1568,
+   "path": "doc/doxygen/user_guide/variables_and_properties.md",
+   "source": "doc/doxygen/user_guide/variables_and_properties.md",
+   "tier": 5
+  },
+  {
+   "bytes": 10739,
+   "path": "doc/doxygen/user_guide/volume_conditions.md",
+   "source": "doc/doxygen/user_guide/volume_conditions.md",
+   "tier": 5
+  },
+  {
+   "bytes": 1008,
+   "path": "doc/sphinx/model/boundary_conditions/natures.rst",
+   "source": "doc/sphinx/model/boundary_conditions/natures.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 723,
+   "path": "doc/sphinx/model/boundary_conditions/overview.rst",
+   "source": "doc/sphinx/model/boundary_conditions/overview.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 859,
+   "path": "doc/sphinx/model/boundary_conditions/reference.rst",
+   "source": "doc/sphinx/model/boundary_conditions/reference.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 508,
+   "path": "doc/sphinx/model/boundary_conditions/scalars.rst",
+   "source": "doc/sphinx/model/boundary_conditions/scalars.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 1293,
+   "path": "doc/sphinx/model/boundary_conditions/turbulence_inlet.rst",
+   "source": "doc/sphinx/model/boundary_conditions/turbulence_inlet.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 436,
+   "path": "doc/sphinx/model/boundary_conditions/validation.rst",
+   "source": "doc/sphinx/model/boundary_conditions/validation.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 1261,
+   "path": "doc/sphinx/model/fields/base.rst",
+   "source": "doc/sphinx/model/fields/base.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 331,
+   "path": "doc/sphinx/model/fields/index.rst",
+   "source": "doc/sphinx/model/fields/index.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 1045,
+   "path": "doc/sphinx/model/fields/overview.rst",
+   "source": "doc/sphinx/model/fields/overview.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 2744,
+   "path": "doc/sphinx/model/fields/properties.rst",
+   "source": "doc/sphinx/model/fields/properties.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 3366,
+   "path": "doc/sphinx/model/fields/reference.rst",
+   "source": "doc/sphinx/model/fields/reference.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 2957,
+   "path": "doc/sphinx/model/fields/thermal.rst",
+   "source": "doc/sphinx/model/fields/thermal.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 3695,
+   "path": "doc/sphinx/model/fields/turbulence.rst",
+   "source": "doc/sphinx/model/fields/turbulence.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 852,
+   "path": "doc/sphinx/model/thermal/fields.rst",
+   "source": "doc/sphinx/model/thermal/fields.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 323,
+   "path": "doc/sphinx/model/thermal/index.rst",
+   "source": "doc/sphinx/model/thermal/index.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 536,
+   "path": "doc/sphinx/model/thermal/overview.rst",
+   "source": "doc/sphinx/model/thermal/overview.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 471,
+   "path": "doc/sphinx/model/thermal/reference.rst",
+   "source": "doc/sphinx/model/thermal/reference.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 572,
+   "path": "doc/sphinx/model/thermal/validation.rst",
+   "source": "doc/sphinx/model/thermal/validation.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 597,
+   "path": "doc/sphinx/model/thermal/variables.rst",
+   "source": "doc/sphinx/model/thermal/variables.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 352,
+   "path": "doc/sphinx/model/turbulence/groups.rst",
+   "source": "doc/sphinx/model/turbulence/groups.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 337,
+   "path": "doc/sphinx/model/turbulence/index.rst",
+   "source": "doc/sphinx/model/turbulence/index.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 2628,
+   "path": "doc/sphinx/model/turbulence/models.rst",
+   "source": "doc/sphinx/model/turbulence/models.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 659,
+   "path": "doc/sphinx/model/turbulence/overview.rst",
+   "source": "doc/sphinx/model/turbulence/overview.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 2132,
+   "path": "doc/sphinx/model/turbulence/reference.rst",
+   "source": "doc/sphinx/model/turbulence/reference.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 517,
+   "path": "doc/sphinx/model/turbulence/rules.rst",
+   "source": "doc/sphinx/model/turbulence/rules.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 714,
+   "path": "doc/sphinx/model/turbulence/variables.rst",
+   "source": "doc/sphinx/model/turbulence/variables.rst",
+   "tier": 5
+  },
+  {
+   "bytes": 46088,
+   "path": "doc/sphinx/section_api.md",
+   "source": "doc/sphinx/section_api.md",
+   "tier": 5
+  },
+  {
+   "bytes": 170,
+   "path": "doc/sphinx/section_bug_report.md",
+   "source": "doc/sphinx/section_bug_report.md",
+   "tier": 5
+  },
+  {
+   "bytes": 326,
+   "path": "doc/sphinx/section_developer_guide.md",
+   "source": "doc/sphinx/section_developer_guide.md",
+   "tier": 5
+  },
+  {
+   "bytes": 151,
+   "path": "doc/sphinx/section_general_information.md",
+   "source": "doc/sphinx/section_general_information.md",
+   "tier": 5
+  },
+  {
+   "bytes": 111,
+   "path": "doc/sphinx/section_general_principles.md",
+   "source": "doc/sphinx/section_general_principles.md",
+   "tier": 5
+  },
+  {
+   "bytes": 129,
+   "path": "doc/sphinx/section_installation.md",
+   "source": "doc/sphinx/section_installation.md",
+   "tier": 5
+  },
+  {
+   "bytes": 144,
+   "path": "doc/sphinx/section_running_computations.md",
+   "source": "doc/sphinx/section_running_computations.md",
+   "tier": 5
+  },
+  {
+   "bytes": 565,
+   "path": "doc/sphinx/section_setting_up.md",
+   "source": "doc/sphinx/section_setting_up.md",
+   "tier": 5
+  },
+  {
+   "bytes": 153,
+   "path": "doc/sphinx/section_source_code.md",
+   "source": "doc/sphinx/section_source_code.md",
+   "tier": 5
+  },
+  {
+   "bytes": 260,
+   "path": "doc/sphinx/section_user_examples.md",
+   "source": "doc/sphinx/section_user_examples.md",
+   "tier": 5
+  },
+  {
+   "bytes": 1300,
+   "path": "doc/theory/algebr.tex",
+   "source": "doc/theory/algebr.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 6732,
+   "path": "doc/theory/apintr.tex",
+   "source": "doc/theory/apintr.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 66905,
+   "path": "doc/theory/atmo.tex",
+   "source": "doc/theory/atmo.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 55135,
+   "path": "doc/theory/bndcnd.tex",
+   "source": "doc/theory/bndcnd.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 12228,
+   "path": "doc/theory/cdo.tex",
+   "source": "doc/theory/cdo.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 43805,
+   "path": "doc/theory/cfbase.tex",
+   "source": "doc/theory/cfbase.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 15905,
+   "path": "doc/theory/cfener.tex",
+   "source": "doc/theory/cfener.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 16714,
+   "path": "doc/theory/cfmsvl.tex",
+   "source": "doc/theory/cfmsvl.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 10363,
+   "path": "doc/theory/cfqdmv.tex",
+   "source": "doc/theory/cfqdmv.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 69201,
+   "path": "doc/theory/cfxtcl.tex",
+   "source": "doc/theory/cfxtcl.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 29930,
+   "path": "doc/theory/clptrg.tex",
+   "source": "doc/theory/clptrg.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 22871,
+   "path": "doc/theory/clsyvt.tex",
+   "source": "doc/theory/clsyvt.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 51506,
+   "path": "doc/theory/combustion_coal.tex",
+   "source": "doc/theory/combustion_coal.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 26894,
+   "path": "doc/theory/combustion_gas.tex",
+   "source": "doc/theory/combustion_gas.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 9631,
+   "path": "doc/theory/combustion_intro.tex",
+   "source": "doc/theory/combustion_intro.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 4430,
+   "path": "doc/theory/combustion_thermo.tex",
+   "source": "doc/theory/combustion_thermo.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 34108,
+   "path": "doc/theory/cs_balance.tex",
+   "source": "doc/theory/cs_balance.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 25900,
+   "path": "doc/theory/cs_boundary_conditions.tex",
+   "source": "doc/theory/cs_boundary_conditions.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 52484,
+   "path": "doc/theory/cs_boundary_conditions_set_coeffs_turb.tex",
+   "source": "doc/theory/cs_boundary_conditions_set_coeffs_turb.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 22455,
+   "path": "doc/theory/cs_equation_iterative_solve.tex",
+   "source": "doc/theory/cs_equation_iterative_solve.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 8838,
+   "path": "doc/theory/cs_face_orthotropic_viscosity_vector.tex",
+   "source": "doc/theory/cs_face_orthotropic_viscosity_vector.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 6640,
+   "path": "doc/theory/cs_face_viscosity.tex",
+   "source": "doc/theory/cs_face_viscosity.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 9858,
+   "path": "doc/theory/cs_mass_flux.tex",
+   "source": "doc/theory/cs_mass_flux.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 14123,
+   "path": "doc/theory/cs_pressure_correction.tex",
+   "source": "doc/theory/cs_pressure_correction.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 60552,
+   "path": "doc/theory/cs_solve_equation.tex",
+   "source": "doc/theory/cs_solve_equation.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 35145,
+   "path": "doc/theory/cs_solve_navier_stokes.tex",
+   "source": "doc/theory/cs_solve_navier_stokes.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 21164,
+   "path": "doc/theory/cs_turbulence_ke.tex",
+   "source": "doc/theory/cs_turbulence_ke.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 51121,
+   "path": "doc/theory/cs_turbulence_rij.tex",
+   "source": "doc/theory/cs_turbulence_rij.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 43384,
+   "path": "doc/theory/cs_velocity_prediction.tex",
+   "source": "doc/theory/cs_velocity_prediction.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 5714,
+   "path": "doc/theory/cs_vof.tex",
+   "source": "doc/theory/cs_vof.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 60492,
+   "path": "doc/theory/elbase.tex",
+   "source": "doc/theory/elbase.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 9489,
+   "path": "doc/theory/ext_neighborhood.tex",
+   "source": "doc/theory/ext_neighborhood.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 29830,
+   "path": "doc/theory/goveqn.tex",
+   "source": "doc/theory/goveqn.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 6786,
+   "path": "doc/theory/gradrc.tex",
+   "source": "doc/theory/gradrc.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 6698,
+   "path": "doc/theory/graphics/cdo_dofs.tex",
+   "source": "doc/theory/graphics/cdo_dofs.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 1663,
+   "path": "doc/theory/graphics/facebord.tex",
+   "source": "doc/theory/graphics/facebord.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 2737,
+   "path": "doc/theory/graphics/facette.tex",
+   "source": "doc/theory/graphics/facette.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 1784,
+   "path": "doc/theory/graphics/staggered.tex",
+   "source": "doc/theory/graphics/staggered.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 34790,
+   "path": "doc/theory/ground_water.tex",
+   "source": "doc/theory/ground_water.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 4076,
+   "path": "doc/theory/introd.tex",
+   "source": "doc/theory/introd.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 6167,
+   "path": "doc/theory/itrmas.tex",
+   "source": "doc/theory/itrmas.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 11930,
+   "path": "doc/theory/lagrangian.tex",
+   "source": "doc/theory/lagrangian.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 20658,
+   "path": "doc/theory/matrix.tex",
+   "source": "doc/theory/matrix.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 36616,
+   "path": "doc/theory/mesh_algo.tex",
+   "source": "doc/theory/mesh_algo.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 5806,
+   "path": "doc/theory/mesh_quality.tex",
+   "source": "doc/theory/mesh_quality.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 6922,
+   "path": "doc/theory/operat.tex",
+   "source": "doc/theory/operat.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 76713,
+   "path": "doc/theory/spadis.tex",
+   "source": "doc/theory/spadis.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 4914,
+   "path": "doc/theory/summary.tex",
+   "source": "doc/theory/summary.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 7449,
+   "path": "doc/theory/theory.tex",
+   "source": "doc/theory/theory.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 10542,
+   "path": "doc/theory/visecv.tex",
+   "source": "doc/theory/visecv.tex",
+   "tier": 5
+  },
+  {
+   "bytes": 760,
+   "path": "doc/web/references/README.md",
+   "source": "doc/web/references/README.md",
    "tier": 5
   },
   {
@@ -817,12 +931,6 @@
    "tier": 6
   },
   {
-   "bytes": 892,
-   "path": "_docstrings/data_model/docs/generate_doc.py.md",
-   "source": "data_model/docs/generate_doc.py",
-   "tier": 6
-  },
-  {
    "bytes": 7818,
    "path": "_docstrings/doc/doxygen/doxypypy.py.md",
    "source": "doc/doxygen/doxypypy.py",
@@ -841,45 +949,15 @@
    "tier": 6
   },
   {
-   "bytes": 3130,
-   "path": "_docstrings/doc/tools/generate_callgraph.py.md",
-   "source": "doc/tools/generate_callgraph.py",
-   "tier": 6
-  },
-  {
-   "bytes": 488,
-   "path": "_docstrings/extras/FMI/fmu_generator.py.md",
-   "source": "extras/FMI/fmu_generator.py",
-   "tier": 6
-  },
-  {
    "bytes": 753,
    "path": "_docstrings/install_saturne.py.md",
    "source": "install_saturne.py",
    "tier": 6
   },
   {
-   "bytes": 2333,
-   "path": "_docstrings/libple/pyple/Coupling.py.md",
-   "source": "libple/pyple/Coupling.py",
-   "tier": 6
-  },
-  {
    "bytes": 520,
    "path": "_docstrings/libple/pyple/Init.py.md",
    "source": "libple/pyple/Init.py",
-   "tier": 6
-  },
-  {
-   "bytes": 4266,
-   "path": "_docstrings/libple/pyple/pyple_coupler.py.md",
-   "source": "libple/pyple/pyple_coupler.py",
-   "tier": 6
-  },
-  {
-   "bytes": 5313,
-   "path": "_docstrings/python/code_saturne/base/cs_batch.py.md",
-   "source": "python/code_saturne/base/cs_batch.py",
    "tier": 6
   },
   {
@@ -937,12 +1015,6 @@
    "tier": 6
   },
   {
-   "bytes": 17865,
-   "path": "_docstrings/python/code_saturne/base/cs_exec_environment.py.md",
-   "source": "python/code_saturne/base/cs_exec_environment.py",
-   "tier": 6
-  },
-  {
    "bytes": 1983,
    "path": "_docstrings/python/code_saturne/base/cs_info.py.md",
    "source": "python/code_saturne/base/cs_info.py",
@@ -967,12 +1039,6 @@
    "tier": 6
   },
   {
-   "bytes": 10887,
-   "path": "_docstrings/python/code_saturne/base/cs_parametric_setup.py.md",
-   "source": "python/code_saturne/base/cs_parametric_setup.py",
-   "tier": 6
-  },
-  {
    "bytes": 1875,
    "path": "_docstrings/python/code_saturne/base/cs_parametric_study.py.md",
    "source": "python/code_saturne/base/cs_parametric_study.py",
@@ -982,12 +1048,6 @@
    "bytes": 2284,
    "path": "_docstrings/python/code_saturne/base/cs_run.py.md",
    "source": "python/code_saturne/base/cs_run.py",
-   "tier": 6
-  },
-  {
-   "bytes": 3417,
-   "path": "_docstrings/python/code_saturne/base/cs_run_conf.py.md",
-   "source": "python/code_saturne/base/cs_run_conf.py",
    "tier": 6
   },
   {
@@ -1423,12 +1483,6 @@
    "tier": 6
   },
   {
-   "bytes": 6168,
-   "path": "_docstrings/python/code_saturne/gui/case/GlobalNumericalParametersView.py.md",
-   "source": "python/code_saturne/gui/case/GlobalNumericalParametersView.py",
-   "tier": 6
-  },
-  {
    "bytes": 2147,
    "path": "_docstrings/python/code_saturne/gui/case/GroundwaterLawView.py.md",
    "source": "python/code_saturne/gui/case/GroundwaterLawView.py",
@@ -1525,12 +1579,6 @@
    "tier": 6
   },
   {
-   "bytes": 3675,
-   "path": "_docstrings/python/code_saturne/gui/case/InterfacialEnthalpyView.py.md",
-   "source": "python/code_saturne/gui/case/InterfacialEnthalpyView.py",
-   "tier": 6
-  },
-  {
    "bytes": 1643,
    "path": "_docstrings/python/code_saturne/gui/case/InterfacialForcesView.py.md",
    "source": "python/code_saturne/gui/case/InterfacialForcesView.py",
@@ -1591,12 +1639,6 @@
    "tier": 6
   },
   {
-   "bytes": 19747,
-   "path": "_docstrings/python/code_saturne/gui/case/MeshViewerDialog.py.md",
-   "source": "python/code_saturne/gui/case/MeshViewerDialog.py",
-   "tier": 6
-  },
-  {
    "bytes": 462,
    "path": "_docstrings/python/code_saturne/gui/case/NeptuneWallTransferView.py.md",
    "source": "python/code_saturne/gui/case/NeptuneWallTransferView.py",
@@ -1618,12 +1660,6 @@
    "bytes": 3758,
    "path": "_docstrings/python/code_saturne/gui/case/NucleateBoilingView.py.md",
    "source": "python/code_saturne/gui/case/NucleateBoilingView.py",
-   "tier": 6
-  },
-  {
-   "bytes": 3121,
-   "path": "_docstrings/python/code_saturne/gui/case/NumericalParamGlobalView.py.md",
-   "source": "python/code_saturne/gui/case/NumericalParamGlobalView.py",
    "tier": 6
   },
   {
@@ -1720,18 +1756,6 @@
    "bytes": 2604,
    "path": "_docstrings/python/code_saturne/gui/case/SourceTermsView.py.md",
    "source": "python/code_saturne/gui/case/SourceTermsView.py",
-   "tier": 6
-  },
-  {
-   "bytes": 4040,
-   "path": "_docstrings/python/code_saturne/gui/case/SpeciesView.py.md",
-   "source": "python/code_saturne/gui/case/SpeciesView.py",
-   "tier": 6
-  },
-  {
-   "bytes": 4060,
-   "path": "_docstrings/python/code_saturne/gui/case/StartRestartView.py.md",
-   "source": "python/code_saturne/gui/case/StartRestartView.py",
    "tier": 6
   },
   {
@@ -1852,12 +1876,6 @@
    "bytes": 9154,
    "path": "_docstrings/python/code_saturne/gui/studymanager_gui/MainView.py.md",
    "source": "python/code_saturne/gui/studymanager_gui/MainView.py",
-   "tier": 6
-  },
-  {
-   "bytes": 13276,
-   "path": "_docstrings/python/code_saturne/gui/studymanager_gui/ManageCasesModel.py.md",
-   "source": "python/code_saturne/gui/studymanager_gui/ManageCasesModel.py",
    "tier": 6
   },
   {
@@ -2017,27 +2035,9 @@
    "tier": 6
   },
   {
-   "bytes": 23306,
-   "path": "_docstrings/python/code_saturne/model/FluidCharacteristicsModel.py.md",
-   "source": "python/code_saturne/model/FluidCharacteristicsModel.py",
-   "tier": 6
-  },
-  {
-   "bytes": 15753,
-   "path": "_docstrings/python/code_saturne/model/FluidStructureInteractionModel.py.md",
-   "source": "python/code_saturne/model/FluidStructureInteractionModel.py",
-   "tier": 6
-  },
-  {
    "bytes": 18359,
    "path": "_docstrings/python/code_saturne/model/GasCombustionModel.py.md",
    "source": "python/code_saturne/model/GasCombustionModel.py",
-   "tier": 6
-  },
-  {
-   "bytes": 15934,
-   "path": "_docstrings/python/code_saturne/model/GlobalNumericalParametersModel.py.md",
-   "source": "python/code_saturne/model/GlobalNumericalParametersModel.py",
    "tier": 6
   },
   {
@@ -2095,12 +2095,6 @@
    "tier": 6
   },
   {
-   "bytes": 8410,
-   "path": "_docstrings/python/code_saturne/model/InterfacialEnthalpyModel.py.md",
-   "source": "python/code_saturne/model/InterfacialEnthalpyModel.py",
-   "tier": 6
-  },
-  {
    "bytes": 11783,
    "path": "_docstrings/python/code_saturne/model/InterfacialForcesModel.py.md",
    "source": "python/code_saturne/model/InterfacialForcesModel.py",
@@ -2122,12 +2116,6 @@
    "bytes": 14869,
    "path": "_docstrings/python/code_saturne/model/LagrangianModel.py.md",
    "source": "python/code_saturne/model/LagrangianModel.py",
-   "tier": 6
-  },
-  {
-   "bytes": 13490,
-   "path": "_docstrings/python/code_saturne/model/LagrangianOutputModel.py.md",
-   "source": "python/code_saturne/model/LagrangianOutputModel.py",
    "tier": 6
   },
   {
@@ -2191,24 +2179,6 @@
    "tier": 6
   },
   {
-   "bytes": 10046,
-   "path": "_docstrings/python/code_saturne/model/NumericalParamGlobalModel.py.md",
-   "source": "python/code_saturne/model/NumericalParamGlobalModel.py",
-   "tier": 6
-  },
-  {
-   "bytes": 6161,
-   "path": "_docstrings/python/code_saturne/model/OpenTurnsModel.py.md",
-   "source": "python/code_saturne/model/OpenTurnsModel.py",
-   "tier": 6
-  },
-  {
-   "bytes": 25528,
-   "path": "_docstrings/python/code_saturne/model/OutputControlModel.py.md",
-   "source": "python/code_saturne/model/OutputControlModel.py",
-   "tier": 6
-  },
-  {
    "bytes": 6153,
    "path": "_docstrings/python/code_saturne/model/OutputFieldsModel.py.md",
    "source": "python/code_saturne/model/OutputFieldsModel.py",
@@ -2224,12 +2194,6 @@
    "bytes": 5081,
    "path": "_docstrings/python/code_saturne/model/OutputSurfacicVariablesModel.py.md",
    "source": "python/code_saturne/model/OutputSurfacicVariablesModel.py",
-   "tier": 6
-  },
-  {
-   "bytes": 14698,
-   "path": "_docstrings/python/code_saturne/model/OutputVolumicVariablesModel.py.md",
-   "source": "python/code_saturne/model/OutputVolumicVariablesModel.py",
    "tier": 6
   },
   {
@@ -2275,18 +2239,6 @@
    "tier": 6
   },
   {
-   "bytes": 6132,
-   "path": "_docstrings/python/code_saturne/model/SpeciesModel.py.md",
-   "source": "python/code_saturne/model/SpeciesModel.py",
-   "tier": 6
-  },
-  {
-   "bytes": 5607,
-   "path": "_docstrings/python/code_saturne/model/StartRestartModel.py.md",
-   "source": "python/code_saturne/model/StartRestartModel.py",
-   "tier": 6
-  },
-  {
    "bytes": 769,
    "path": "_docstrings/python/code_saturne/model/ThermalParticlesRadiationModel.py.md",
    "source": "python/code_saturne/model/ThermalParticlesRadiationModel.py",
@@ -2296,12 +2248,6 @@
    "bytes": 8299,
    "path": "_docstrings/python/code_saturne/model/ThermalRadiationModel.py.md",
    "source": "python/code_saturne/model/ThermalRadiationModel.py",
-   "tier": 6
-  },
-  {
-   "bytes": 4267,
-   "path": "_docstrings/python/code_saturne/model/ThermalScalarModel.py.md",
-   "source": "python/code_saturne/model/ThermalScalarModel.py",
    "tier": 6
   },
   {
@@ -2347,18 +2293,6 @@
    "tier": 6
   },
   {
-   "bytes": 9773,
-   "path": "_docstrings/python/code_saturne/model/XMLinitialize.py.md",
-   "source": "python/code_saturne/model/XMLinitialize.py",
-   "tier": 6
-  },
-  {
-   "bytes": 7484,
-   "path": "_docstrings/python/code_saturne/model/XMLinitializeNeptune.py.md",
-   "source": "python/code_saturne/model/XMLinitializeNeptune.py",
-   "tier": 6
-  },
-  {
    "bytes": 3408,
    "path": "_docstrings/python/code_saturne/model/XMLmodel.py.md",
    "source": "python/code_saturne/model/XMLmodel.py",
@@ -2401,12 +2335,6 @@
    "tier": 6
   },
   {
-   "bytes": 19067,
-   "path": "_docstrings/python/code_saturne/studymanager/cs_studymanager_study.py.md",
-   "source": "python/code_saturne/studymanager/cs_studymanager_study.py",
-   "tier": 6
-  },
-  {
    "bytes": 1333,
    "path": "_docstrings/python/code_saturne/studymanager/cs_studymanager_texmaker.py.md",
    "source": "python/code_saturne/studymanager/cs_studymanager_texmaker.py",
@@ -2446,6 +2374,398 @@
    "tier": 0
   },
   {
+   "bytes": 892,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/data_model/docs/generate_doc.py.md",
+   "sha256": "2a80c0f9f78d2e6dce544b4d97334a0eccc5084a836c72c90ab25a7231f1076b",
+   "source": "data_model/docs/generate_doc.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3130,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/doc/tools/generate_callgraph.py.md",
+   "sha256": "94099b23863331d0ae2e437917733f3a5f3ae4e97c3ec28c1bc78c07c6e15f9c",
+   "source": "doc/tools/generate_callgraph.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 488,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/extras/FMI/fmu_generator.py.md",
+   "sha256": "ae4d18e3ba802ee8f7390f24d66ef76368c236bdf0da798ec88bf4cf7c6c8d75",
+   "source": "extras/FMI/fmu_generator.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 2333,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/libple/pyple/Coupling.py.md",
+   "sha256": "c0d2e6191764a0eb3651ee3f027253a856282ca1a498b082c3b0a6eacdfc38a3",
+   "source": "libple/pyple/Coupling.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 4266,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/libple/pyple/pyple_coupler.py.md",
+   "sha256": "560c68c0b02b33c2842c1a3f47406fd9923c6894531fceba0d6c8e35a4aaa980",
+   "source": "libple/pyple/pyple_coupler.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 5313,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/python/code_saturne/base/cs_batch.py.md",
+   "sha256": "dd06ae2628ec336b9ebd16de54922f8e5fa9d4fec96be7c3bca42e2ab56e4561",
+   "source": "python/code_saturne/base/cs_batch.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 8826,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/python/code_saturne/base/cs_case.py.md",
+   "sha256": "387467433c678a6c73a37d2e6484bab9fdca64cb1a1c8079ed1cc833cc30332c",
+   "source": "python/code_saturne/base/cs_case.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 13967,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/python/code_saturne/base/cs_case_domain.py.md",
+   "sha256": "559c5b90f117048b9de1580cbee8ecf15f56279891eaf5d3790e9be8c51d5daa",
+   "source": "python/code_saturne/base/cs_case_domain.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 17865,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/python/code_saturne/base/cs_exec_environment.py.md",
+   "sha256": "df6933f4daef87c8613db63bb411074b1828e0212905307b72e5c4057231731e",
+   "source": "python/code_saturne/base/cs_exec_environment.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 10887,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/python/code_saturne/base/cs_parametric_setup.py.md",
+   "sha256": "cf08e0d7a3c4cff46bdaab9059a23fe4301204e6c6fe45aeb078250264a022af",
+   "source": "python/code_saturne/base/cs_parametric_setup.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3417,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/python/code_saturne/base/cs_run_conf.py.md",
+   "sha256": "5135297ac8ca298888bbdbde55e28745aade3101f373eff968f52fbeae48a178",
+   "source": "python/code_saturne/base/cs_run_conf.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 8850,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/python/code_saturne/gui/case/BoundaryConditionsMobileMeshView.py.md",
+   "sha256": "c15fa99ecae63721e5b2ad477711df87c67840261170770c03f42b16646e5d8e",
+   "source": "python/code_saturne/gui/case/BoundaryConditionsMobileMeshView.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 6168,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/python/code_saturne/gui/case/GlobalNumericalParametersView.py.md",
+   "sha256": "491377a71761288b91aeb74761832974c030614e6716973d3182e1d547a8d887",
+   "source": "python/code_saturne/gui/case/GlobalNumericalParametersView.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3675,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/python/code_saturne/gui/case/InterfacialEnthalpyView.py.md",
+   "sha256": "f4c77be2beaa547bd505965a53ffe455abc3dbb0871dcd7f84065f8cd2a43ae7",
+   "source": "python/code_saturne/gui/case/InterfacialEnthalpyView.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 19747,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/python/code_saturne/gui/case/MeshViewerDialog.py.md",
+   "sha256": "b0e7545b8d8379b92e5fb7f72f4846d73d6cc1f5ff96d59d1029430007fc38eb",
+   "source": "python/code_saturne/gui/case/MeshViewerDialog.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 1765,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/python/code_saturne/gui/case/MobileMeshView.py.md",
+   "sha256": "fc1b6edf0740ea72867c8c89f2bad6aaf4365c6c882e6d7e1dee908c232b459e",
+   "source": "python/code_saturne/gui/case/MobileMeshView.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 5491,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/python/code_saturne/gui/case/NumericalParamEquationView.py.md",
+   "sha256": "51ea8acc2b4d98fe478b7759b55b1e6ce05683772334ab1ab5728567228e06a9",
+   "source": "python/code_saturne/gui/case/NumericalParamEquationView.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 2948,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/python/code_saturne/gui/case/NumericalParamEquationViewNeptune.py.md",
+   "sha256": "1fee353207f02aeed8ebd3a7170ef89e093e8b4bdfcec88d0da7b0c686be359b",
+   "source": "python/code_saturne/gui/case/NumericalParamEquationViewNeptune.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3121,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/python/code_saturne/gui/case/NumericalParamGlobalView.py.md",
+   "sha256": "85d23200a2f37e70b6d25faed57a0681910abfa53abbc011ae5e194ba8300f27",
+   "source": "python/code_saturne/gui/case/NumericalParamGlobalView.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 4040,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/python/code_saturne/gui/case/SpeciesView.py.md",
+   "sha256": "d60b7d6261b0df93c3c36e1c044f45f385a0c5b894540c454e2900eb929cd3a5",
+   "source": "python/code_saturne/gui/case/SpeciesView.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 4060,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/python/code_saturne/gui/case/StartRestartView.py.md",
+   "sha256": "08b3637e93c80fa6f54ca47de47c9b0fd086064f34f8c6b57d9def0e3ec1fe85",
+   "source": "python/code_saturne/gui/case/StartRestartView.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 4753,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/python/code_saturne/gui/case/TimeAveragesView.py.md",
+   "sha256": "da28d6559115af951cf40eef8c36685970643f65293c73f23699ccbd01792f69",
+   "source": "python/code_saturne/gui/case/TimeAveragesView.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3937,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/python/code_saturne/gui/case/TimeStepView.py.md",
+   "sha256": "81732fb1b5954020b39f091e13ca2ddf07c102dddb2179f7ab0121f42d0d6373",
+   "source": "python/code_saturne/gui/case/TimeStepView.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3536,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/python/code_saturne/gui/case/TimeStepViewNeptune.py.md",
+   "sha256": "21a92ddb9e377a93d58b9e1d5c4b702ad082f665373ffaba262d01852162cd90",
+   "source": "python/code_saturne/gui/case/TimeStepViewNeptune.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 2252,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/python/code_saturne/gui/case/TimeTablePlotDialog.py.md",
+   "sha256": "2f00f84918c734af32be638a7237af0e6891f1410565e4205decf1b4f77b3fde",
+   "source": "python/code_saturne/gui/case/TimeTablePlotDialog.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 5732,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/python/code_saturne/gui/case/TimeTablesView.py.md",
+   "sha256": "d8c767cee0f0d602bd9a088cf6218bad6efd6e08431a9a7c3a06283b527d09f2",
+   "source": "python/code_saturne/gui/case/TimeTablesView.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 13276,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/python/code_saturne/gui/studymanager_gui/ManageCasesModel.py.md",
+   "sha256": "f3531af3d289bd47cf91305e867cb00843663fe28b07306f5770872b314a053f",
+   "source": "python/code_saturne/gui/studymanager_gui/ManageCasesModel.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 4267,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/python/code_saturne/model/ThermalScalarModel.py.md",
+   "sha256": "c12be706200e9e9319a0f6bf2f9be3c4f99e6696ea7f11e595dcf9db7ec36c8d",
+   "source": "python/code_saturne/model/ThermalScalarModel.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
    "bytes": 71,
    "directives_marked": 0,
    "directives_replaced": 0,
@@ -2457,197 +2777,7 @@
    "source": "data_model/docs/requirements.txt",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 2402,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/doxygen/cs_math_macros.tex",
-   "sha256": "9b187d7a5d84c61d35f0d2974710d1b521881181334771cb6c038ecec885a8c9",
-   "source": "doc/doxygen/cs_math_macros.tex",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 12548,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/doxygen/developer_guide/build_system.md",
-   "sha256": "26db8c74f85603228bfbc16548526cf355e298b01c48360520f82ce32e403ef9",
-   "source": "doc/doxygen/developer_guide/build_system.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 23913,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 9,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/doxygen/developer_guide/coding_style.md",
-   "sha256": "1a2a8c79300b8a52c70095dda8bb2a1eb68f41ecd87bcaa09a232134159784d0",
-   "source": "doc/doxygen/developer_guide/coding_style.md",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "C/C++ template / namespace / #define": 1
-   },
-   "tier": 4
-  },
-  {
-   "bytes": 15359,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 16,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/doxygen/developer_guide/common_constructs.md",
-   "sha256": "8547358c4094661ebf960aaa4ff63ff5b5a2bb2656bd8353c78383c26eb7be52",
-   "source": "doc/doxygen/developer_guide/common_constructs.md",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "class (C++)": 1
-   },
-   "tier": 4
-  },
-  {
-   "bytes": 28032,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 31,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/doxygen/developer_guide/debugging.md",
-   "sha256": "df179fe727f6791552412593ff95a633bfb45bf2e1e3fd507d63e44f81115125",
-   "source": "doc/doxygen/developer_guide/debugging.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 1279,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/doxygen/developer_guide/developer_guide.md",
-   "sha256": "4ff97c5834faa79184f2c04f37e8f1d43801492ef3d555f08bae4ecdc65edb49",
-   "source": "doc/doxygen/developer_guide/developer_guide.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 3949,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 1,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/doxygen/developer_guide/dispatch-queue-doc.md",
-   "sha256": "3f618bdd2df4ebf050891c891534324c9241a942084f8c96aba2a5e13e21146e",
-   "source": "doc/doxygen/developer_guide/dispatch-queue-doc.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 29604,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 33,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/doxygen/developer_guide/further_reading.md",
-   "sha256": "7d41868adf0a6a3e15879f29a82360adffcac356747b44192ced459a43341cd7",
-   "source": "doc/doxygen/developer_guide/further_reading.md",
-   "stripped_blocks": 7,
-   "stripped_by_rule": {
-    "C/C++ definition opening a brace": 1,
-    "C/C++ function definition (typed)": 5,
-    "class (C++)": 1
-   },
-   "tier": 4
-  },
-  {
-   "bytes": 7687,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/doxygen/developer_guide/node_level_parallelism.md",
-   "sha256": "e5596250aa7906f71662fec330c4b80c1291e87808ff65182386c6ae8991200e",
-   "source": "doc/doxygen/developer_guide/node_level_parallelism.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 11989,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 7,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/doxygen/developer_guide/profiling.md",
-   "sha256": "35dae62c2031027981979496a2cadfaad043ee06d13590ff22a71577b984c115",
-   "source": "doc/doxygen/developer_guide/profiling.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 2846,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/doxygen/developer_guide/programming_languages.md",
-   "sha256": "08fd4e35590f2d60b2d2ccf177f1ea5e834ab1464eda4ce0bdf2f266caef9609",
-   "source": "doc/doxygen/developer_guide/programming_languages.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 8189,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 2,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/doxygen/developer_guide/write_theory.md",
-   "sha256": "0e56126611f9846c4a71b83b96d4b4b43e8f2a0f82610802e96c913cd3e690c0",
-   "source": "doc/doxygen/developer_guide/write_theory.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 8892,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 3,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/doxygen/user_guide/base_setup.md",
-   "sha256": "a934a7ec60d2cc29e2a456a009eb14d2d14c6a28a3671c59a73b3d965a25f48b",
-   "source": "doc/doxygen/user_guide/base_setup.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 12713,
@@ -2662,20 +2792,6 @@
    "stripped_blocks": 0,
    "stripped_by_rule": {},
    "tier": 3
-  },
-  {
-   "bytes": 8994,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/doxygen/user_guide/bpg_cell_size_at_the_wall.md",
-   "sha256": "90177b3c4b6673aaf6c6e14c8e73d2494a07bd4532a18ec18e90d3dd62afecfb",
-   "source": "doc/doxygen/user_guide/bpg_cell_size_at_the_wall.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
   },
   {
    "bytes": 33357,
@@ -2704,48 +2820,6 @@
    "stripped_blocks": 0,
    "stripped_by_rule": {},
    "tier": 3
-  },
-  {
-   "bytes": 1046,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/doxygen/user_guide/coupling_parameters.md",
-   "sha256": "ae9cdbd3def1b5053eda21c56ec6df8350760cd00c2e5a24355faaf38eeacc75",
-   "source": "doc/doxygen/user_guide/coupling_parameters.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 1399,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/doxygen/user_guide/numerical_parameters.md",
-   "sha256": "4844a63aaccbcffae572bb0e320965b71143a027ee47c1cdb048a5439014439c",
-   "source": "doc/doxygen/user_guide/numerical_parameters.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 972,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "doc/doxygen/user_guide/performance_settings.md",
-   "sha256": "8f82008ed9ee858c4018c52587e1718a55b01d099045214a178d28e5611a5303",
-   "source": "doc/doxygen/user_guide/performance_settings.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
   },
   {
    "bytes": 18079,
@@ -2871,7 +2945,7 @@
    "source": "doc/sphinx/model/boundary_conditions/index.rst",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 864,
@@ -2983,7 +3057,21 @@
    "source": "doc/sphinx/section_bpg.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
+  },
+  {
+   "bytes": 52,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "doc/sphinx/section_model.md",
+   "sha256": "6671293e6125889634b0ac5bba8a27d293a2aba3444d596d345de668382f18ee",
+   "source": "doc/sphinx/section_model.md",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
   },
   {
    "bytes": 6088,
@@ -3057,10 +3145,10 @@
   }
  ],
  "made_by": "benchmark/claims_r5/make_docs.py",
- "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 other pages, 5 docstring files matching them, 6 other docstring files; then path; greedy fit",
+ "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 docstring files whose source path, a qualified name or a docstring matches them, 5 other pages, 6 other docstring files; then path; greedy fit",
  "python_unparsed": [],
  "repo": "code-saturne/code_saturne",
  "rules": "Documentation only: README at the root, files under docs/ or doc/ (.md .rst .txt .tex; notebook markdown cells), and docstrings of Python and Julia sources (signature line and docstring, no bodies). Other languages: no docstrings extracted. Code blocks that define code are replaced by '[code block removed]'. Test, example and benchmark paths are excluded. A few names the repository may not contain are replaced by '[name removed]'.",
- "total_bytes": 399992,
+ "total_bytes": 399946,
  "tree_sha256": "c9e274f55b55a5e1a94d76b81f74768780d2ef5b924292aed9774b138e833cfa"
 }

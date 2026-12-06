@@ -73,7 +73,27 @@ let us get these travelling wave values.
 
 Now we are in a position to plot.
 
-[code block removed]
+````@example porous_fisher_equation_and_travelling_waves
+using CairoMakie
+fig = Figure(resolution = (3200.72f0, 800.64f0), fontsize = 38)
+for (i, j) in zip(1:3, (1, 51, 101))
+    ax = Axis(fig[1, i], width = 600, height = 600,
+        xlabel = "x", ylabel = "y",
+        title = "t = $(sol.t[j])",
+        titlealign = :left)
+    tricontourf!(ax, tri, sol.u[j], levels = 0:0.05:1, colormap = :matter)
+    tightlimits!(ax)
+end
+ax = Axis(fig[1, 4], width = 900, height = 600)
+colors = cgrad(:matter, length(sol.u) - large_time_idx + 1; categorical = false)
+[lines!(ax, z_vals[:, i], travelling_wave_values[:, i], color = colors[i], linewidth = 2)
+ for i in 1:(length(sol.u) - large_time_idx + 1)]
+exact_z_vals = collect(LinRange(extrema(z_vals)..., 500))
+exact_travelling_wave_values = exact_solution.(exact_z_vals)
+lines!(ax, exact_z_vals, exact_travelling_wave_values,
+    color = :red, linewidth = 4, linestyle = :dash)
+fig
+````
 
 ## Just the code
 

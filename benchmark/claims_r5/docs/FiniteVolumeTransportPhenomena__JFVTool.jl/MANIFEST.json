@@ -14,20 +14,17 @@
  },
  "files": [
   {
-   "bytes": 5884,
+   "bytes": 7512,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 4,
+   "kept_code_blocks": 6,
    "kind": "readme",
    "names_redacted": 0,
    "path": "README.md",
-   "sha256": "7862870432e6a6b003c5c7c5713fe33b1c626e50eb2248ab8ff74bd5b12e9cc2",
+   "sha256": "b00ab9239f24ecffa65a38693ef3390258092d95dfeeefa39675ace1ebd6a324",
    "source": "README.md",
-   "stripped_blocks": 2,
-   "stripped_by_rule": {
-    "end of a compound statement": 1,
-    "for loop (Julia)": 1
-   },
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
    "tier": 0
   },
   {
@@ -84,7 +81,7 @@
    "source": "src/solveVisualizePDE.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 2265,
@@ -98,14 +95,14 @@
    "source": "src/tools.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   }
  ],
  "made_by": "benchmark/claims_r5/make_docs.py",
- "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 other pages, 5 docstring files matching them, 6 other docstring files; then path; greedy fit",
+ "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 docstring files whose source path, a qualified name or a docstring matches them, 5 other pages, 6 other docstring files; then path; greedy fit",
  "python_unparsed": [],
  "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
  "rules": "Documentation only: README at the root, files under docs/ or doc/ (.md .rst .txt .tex; notebook markdown cells), and docstrings of Python and Julia sources (signature line and docstring, no bodies). Other languages: no docstrings extracted. Code blocks that define code are replaced by '[code block removed]'. Test, example and benchmark paths are excluded. A few names the repository may not contain are replaced by '[name removed]'.",
- "total_bytes": 12734,
+ "total_bytes": 14362,
  "tree_sha256": "251ab69b54dfd820445d47d51b39aaa00cee27e540171f7841954049e10802dc"
 }

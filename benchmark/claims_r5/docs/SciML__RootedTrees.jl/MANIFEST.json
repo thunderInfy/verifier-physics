@@ -37,7 +37,7 @@
    "source": "src/RootedTrees.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 7034,
@@ -51,22 +51,20 @@
    "source": "src/colored_trees.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
-   "bytes": 1330,
+   "bytes": 2220,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 3,
+   "kept_code_blocks": 4,
    "kind": "docstrings-julia",
    "names_redacted": 0,
    "path": "_docstrings/src/latexify.jl.md",
-   "sha256": "7037102b7c9eeffd965855beb8a6ccf9e68d611a35bb1882c137c14474a2d1e0",
+   "sha256": "831e12922503d7c18c19442433bdee0c9a186477485f2fc55cdc1243bf8507af",
    "source": "src/latexify.jl",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "for loop (Julia)": 1
-   },
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
    "tier": 6
   },
   {
@@ -81,7 +79,7 @@
    "source": "src/time_integration_methods.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 85,
@@ -95,7 +93,7 @@
    "source": "docs/src/api_reference.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 3504,
@@ -111,7 +109,7 @@
    "stripped_by_rule": {
     "function (Julia, Fortran)": 1
    },
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 2300,
@@ -142,76 +140,69 @@
    "tier": 1
   },
   {
-   "bytes": 2245,
+   "bytes": 2643,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 1,
+   "kept_code_blocks": 3,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/tutorials/ARK_order_conditions.md",
-   "sha256": "6877b4947a84295cea2cde5bd1d4b75000c2da914aa6ab79662b38f1d3c5a069",
+   "sha256": "288938992e207e9d9dfac4910c58fe5798baf82d435b287f38f0a3fb8e995bc5",
    "source": "docs/src/tutorials/ARK_order_conditions.md",
-   "stripped_blocks": 2,
-   "stripped_by_rule": {
-    "end of a compound statement": 2
-   },
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
    "tier": 3
   },
   {
-   "bytes": 2931,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 4,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/src/tutorials/RK_order_conditions.md",
-   "sha256": "dd7c684aa631b57d280ddb12c0cd0fbd59d3ac7d8c8bce029838a9f84d7ea782",
-   "source": "docs/src/tutorials/RK_order_conditions.md",
-   "stripped_blocks": 4,
-   "stripped_by_rule": {
-    "end of a compound statement": 3,
-    "function (Julia, Fortran)": 1
-   },
-   "tier": 3
-  },
-  {
-   "bytes": 2154,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 1,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/src/tutorials/Rosenbrock_order_conditions.md",
-   "sha256": "5a4ad5feed85b61ebe25bb12c1d368f9f9c4655c522927df13d886b0b2dd06cf",
-   "source": "docs/src/tutorials/Rosenbrock_order_conditions.md",
-   "stripped_blocks": 2,
-   "stripped_by_rule": {
-    "end of a compound statement": 2
-   },
-   "tier": 4
-  },
-  {
-   "bytes": 5574,
+   "bytes": 3641,
    "directives_marked": 0,
    "directives_replaced": 0,
    "kept_code_blocks": 7,
    "kind": "doc",
    "names_redacted": 0,
-   "path": "docs/src/tutorials/basics.md",
-   "sha256": "2d3cb8f7ca9f37f8aa063732bfb33a831fd9200b7052fdfd2e2cc78d49e23cee",
-   "source": "docs/src/tutorials/basics.md",
-   "stripped_blocks": 10,
+   "path": "docs/src/tutorials/RK_order_conditions.md",
+   "sha256": "a78be0dda33ac2e49564b17af4a70f321b35c2e2f9cc70be580fb23196dfc139",
+   "source": "docs/src/tutorials/RK_order_conditions.md",
+   "stripped_blocks": 1,
    "stripped_by_rule": {
-    "end of a compound statement": 10
+    "function (Julia, Fortran)": 1
    },
-   "tier": 4
+   "tier": 3
+  },
+  {
+   "bytes": 2533,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 3,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/src/tutorials/Rosenbrock_order_conditions.md",
+   "sha256": "e48c7e43f48e83e2e368394f340fbe7ccc99ac453219a748facff99e6137d6af",
+   "source": "docs/src/tutorials/Rosenbrock_order_conditions.md",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 6644,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 17,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/src/tutorials/basics.md",
+   "sha256": "6d5c87fd2a16f24e368d9388f08d717e912b9c1314f1c46fbf7b53f3a3a6d7f5",
+   "source": "docs/src/tutorials/basics.md",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
   }
  ],
  "made_by": "benchmark/claims_r5/make_docs.py",
- "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 other pages, 5 docstring files matching them, 6 other docstring files; then path; greedy fit",
+ "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 docstring files whose source path, a qualified name or a docstring matches them, 5 other pages, 6 other docstring files; then path; greedy fit",
  "python_unparsed": [],
  "repo": "SciML/RootedTrees.jl",
  "rules": "Documentation only: README at the root, files under docs/ or doc/ (.md .rst .txt .tex; notebook markdown cells), and docstrings of Python and Julia sources (signature line and docstring, no bodies). Other languages: no docstrings extracted. Code blocks that define code are replaced by '[code block removed]'. Test, example and benchmark paths are excluded. A few names the repository may not contain are replaced by '[name removed]'.",
- "total_bytes": 77773,
+ "total_bytes": 81220,
  "tree_sha256": "3cfb1a8bd1f9e01a8de2e100c174990f19519ba1ee0817de6233e165acb1e1b4"
 }

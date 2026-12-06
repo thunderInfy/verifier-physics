@@ -59,7 +59,20 @@ sol = solve(prob, Tsit5(); saveat = 2)
 sol |> tc #hide
 ````
 
-[code block removed]
+````@example linear_reaction_diffusion_equations
+using CairoMakie
+fig = Figure(fontsize = 38)
+for j in eachindex(sol.u)
+    ax = Axis(fig[1, j], width = 600, height = 600,
+        xlabel = "x", ylabel = "y",
+        title = "t = $(sol.t[j])")
+    tricontourf!(ax, tri, sol.u[j], levels = 0:0.1:1, extendlow = :auto,
+        extendhigh = :auto, colormap = :turbo)
+    tightlimits!(ax)
+end
+resize_to_layout!(fig)
+fig
+````
 
 Here is how we could convert this into an `FVMProblem`. Note that the Neumann
 boundary conditions are expressed as $\grad T\vdot\vu n = 1$ above, but for `FVMProblem`

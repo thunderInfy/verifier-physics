@@ -10,7 +10,24 @@ A barrier is placed at the end of the loop which waits for all tasks to finish e
 
 In Kinetic, `@threads` is set in front of the loops for reconstruction, evolution and update.
 For example, the evaluation of fluxes is conducted as follows.
-[code block removed]
+```julia
+@inbounds Threads.@threads for i = idx0:idx1
+    flux_gks!(
+        face[i].fw,
+        ctr[i-1].w .+ 0.5 .* ctr[i-1].dx .* ctr[i-1].sw,
+        ctr[i].w .- 0.5 .* ctr[i].dx .* ctr[i].sw,
+        KS.gas.γ,
+        KS.gas.K,
+        KS.gas.μᵣ,
+        KS.gas.ω,
+        dt,
+        0.5 * ctr[i-1].dx,
+        0.5 * ctr[i].dx,
+        ctr[i-1].sw,
+        ctr[i].sw,
+    )
+end
+```
 It automatically makes use of multiple threading if Julia is initialized with
 ```bash
 julia -t n

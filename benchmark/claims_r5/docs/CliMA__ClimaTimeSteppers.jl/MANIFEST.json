@@ -7,63 +7,99 @@
  ],
  "dropped_for_cap": [
   {
-   "bytes": 17538,
-   "path": "_docstrings/src/nl_solvers/newtons_method.jl.md",
-   "source": "src/nl_solvers/newtons_method.jl",
+   "bytes": 5281,
+   "path": "docs/dev-guides/performance/numerical_robustness.md",
+   "source": "docs/dev-guides/performance/numerical_robustness.md",
    "tier": 5
   },
   {
-   "bytes": 2045,
-   "path": "_docstrings/src/solvers/explicit_tableaus.jl.md",
-   "source": "src/solvers/explicit_tableaus.jl",
+   "bytes": 4358,
+   "path": "docs/dev-guides/performance/type_stability.md",
+   "source": "docs/dev-guides/performance/type_stability.md",
    "tier": 5
   },
   {
-   "bytes": 2785,
-   "path": "_docstrings/src/solvers/imex_ark.jl.md",
-   "source": "src/solvers/imex_ark.jl",
+   "bytes": 3186,
+   "path": "docs/dev-guides/workflow/agent_autonomy.md",
+   "source": "docs/dev-guides/workflow/agent_autonomy.md",
    "tier": 5
   },
   {
-   "bytes": 12384,
-   "path": "_docstrings/src/solvers/imex_tableaus.jl.md",
-   "source": "src/solvers/imex_tableaus.jl",
+   "bytes": 9165,
+   "path": "docs/dev-guides/workflow/ci_triage.md",
+   "source": "docs/dev-guides/workflow/ci_triage.md",
    "tier": 5
   },
   {
-   "bytes": 2469,
-   "path": "_docstrings/src/solvers/lsrk.jl.md",
-   "source": "src/solvers/lsrk.jl",
+   "bytes": 6529,
+   "path": "docs/dev-guides/workflow/debugging.md",
+   "source": "docs/dev-guides/workflow/debugging.md",
    "tier": 5
   },
   {
-   "bytes": 2875,
-   "path": "_docstrings/src/solvers/mis.jl.md",
-   "source": "src/solvers/mis.jl",
+   "bytes": 7755,
+   "path": "docs/dev-guides/workflow/onboarding.md",
+   "source": "docs/dev-guides/workflow/onboarding.md",
    "tier": 5
   },
   {
-   "bytes": 1773,
-   "path": "_docstrings/src/solvers/multirate.jl.md",
-   "source": "src/solvers/multirate.jl",
+   "bytes": 12102,
+   "path": "docs/dev-guides/workflow/review.md",
+   "source": "docs/dev-guides/workflow/review.md",
    "tier": 5
   },
   {
-   "bytes": 3761,
-   "path": "_docstrings/src/solvers/rosenbrock.jl.md",
-   "source": "src/solvers/rosenbrock.jl",
+   "bytes": 6331,
+   "path": "docs/src/algorithm_formulations/rosenbrock.md",
+   "source": "docs/src/algorithm_formulations/rosenbrock.md",
    "tier": 5
   },
   {
-   "bytes": 1821,
-   "path": "_docstrings/src/solvers/wickerskamarock.jl.md",
-   "source": "src/solvers/wickerskamarock.jl",
+   "bytes": 5654,
+   "path": "docs/src/algorithm_properties/convergence.md",
+   "source": "docs/src/algorithm_properties/convergence.md",
    "tier": 5
   },
   {
-   "bytes": 1130,
-   "path": "_docstrings/docs/src/dev/compute_convergence.jl.md",
-   "source": "docs/src/dev/compute_convergence.jl",
+   "bytes": 3989,
+   "path": "docs/src/algorithm_properties/stability.md",
+   "source": "docs/src/algorithm_properties/stability.md",
+   "tier": 5
+  },
+  {
+   "bytes": 4346,
+   "path": "docs/src/api/callbacks.md",
+   "source": "docs/src/api/callbacks.md",
+   "tier": 5
+  },
+  {
+   "bytes": 2522,
+   "path": "docs/src/dev/report_gen.md",
+   "source": "docs/src/dev/report_gen.md",
+   "tier": 5
+  },
+  {
+   "bytes": 1621,
+   "path": "docs/src/tutorials/automatic_differentiation.md",
+   "source": "docs/src/tutorials/automatic_differentiation.md",
+   "tier": 5
+  },
+  {
+   "bytes": 6169,
+   "path": "docs/src/tutorials/diffusion.md",
+   "source": "docs/src/tutorials/diffusion.md",
+   "tier": 5
+  },
+  {
+   "bytes": 398,
+   "path": "_docstrings/docs/src/dev/limiter_analysis.jl.md",
+   "source": "docs/src/dev/limiter_analysis.jl",
+   "tier": 6
+  },
+  {
+   "bytes": 199,
+   "path": "_docstrings/docs/src/dev/report_gen_alg.jl.md",
+   "source": "docs/src/dev/report_gen_alg.jl",
    "tier": 6
   },
   {
@@ -85,33 +121,9 @@
    "tier": 6
   },
   {
-   "bytes": 2816,
-   "path": "_docstrings/src/Callbacks.jl.md",
-   "source": "src/Callbacks.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 7760,
-   "path": "_docstrings/src/functions.jl.md",
-   "source": "src/functions.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 3578,
-   "path": "_docstrings/src/problems.jl.md",
-   "source": "src/problems.jl",
-   "tier": 6
-  },
-  {
    "bytes": 624,
    "path": "_docstrings/src/sparse_containers.jl.md",
    "source": "src/sparse_containers.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 1538,
-   "path": "_docstrings/src/utilities/async_utils.jl.md",
-   "source": "src/utilities/async_utils.jl",
    "tier": 6
   },
   {
@@ -121,33 +133,9 @@
    "tier": 6
   },
   {
-   "bytes": 3707,
-   "path": "_docstrings/src/utilities/convergence_condition.jl.md",
-   "source": "src/utilities/convergence_condition.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 2910,
-   "path": "_docstrings/src/utilities/fused_increment.jl.md",
-   "source": "src/utilities/fused_increment.jl",
-   "tier": 6
-  },
-  {
    "bytes": 1065,
    "path": "_docstrings/src/utilities/line_search.jl.md",
    "source": "src/utilities/line_search.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 495,
-   "path": "_docstrings/src/utilities/sparse_coeffs.jl.md",
-   "source": "src/utilities/sparse_coeffs.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 3552,
-   "path": "_docstrings/src/utilities/update_signal_handler.jl.md",
-   "source": "src/utilities/update_signal_handler.jl",
    "tier": 6
   }
  ],
@@ -172,32 +160,18 @@
    "tier": 0
   },
   {
-   "bytes": 398,
+   "bytes": 1130,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 0,
+   "kept_code_blocks": 1,
    "kind": "docstrings-julia",
    "names_redacted": 0,
-   "path": "_docstrings/docs/src/dev/limiter_analysis.jl.md",
-   "sha256": "79ceba2aac56318536bce9b69d05df9b277b2d3f46bc344551cbc657e0f4a220",
-   "source": "docs/src/dev/limiter_analysis.jl",
+   "path": "_docstrings/docs/src/dev/compute_convergence.jl.md",
+   "sha256": "9adaf447f3bd8c0f33febabcab292a937802d091146e38a6805713cf70246d52",
+   "source": "docs/src/dev/compute_convergence.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
-  },
-  {
-   "bytes": 199,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "docstrings-julia",
-   "names_redacted": 0,
-   "path": "_docstrings/docs/src/dev/report_gen_alg.jl.md",
-   "sha256": "160a1338a823fed68e4a934a584bbdfbbbd11d351601dead845574bb029a9c5b",
-   "source": "docs/src/dev/report_gen_alg.jl",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 1136,
@@ -211,7 +185,21 @@
    "source": "ext/ClimaTimeSteppersBenchmarkToolsExt.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
+  },
+  {
+   "bytes": 2816,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 6,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/Callbacks.jl.md",
+   "sha256": "24035d430d9441f9856edbe13bba0ba23f341c9251bab85ef32e381cce634ccb",
+   "source": "src/Callbacks.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
   },
   {
    "bytes": 5087,
@@ -225,7 +213,23 @@
    "source": "src/ClimaTimeSteppers.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
+  },
+  {
+   "bytes": 7760,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 5,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/functions.jl.md",
+   "sha256": "b9d03c997a14fd08085af0f95c1708158d9a971071e09e42af87afc639bafb7a",
+   "source": "src/functions.jl",
+   "stripped_blocks": 1,
+   "stripped_by_rule": {
+    "Julia short-form function": 1
+   },
+   "tier": 4
   },
   {
    "bytes": 6107,
@@ -239,7 +243,63 @@
    "source": "src/integrators.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
+  },
+  {
+   "bytes": 17538,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 27,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/nl_solvers/newtons_method.jl.md",
+   "sha256": "96fb1ae63be4e5e8d94b83d834be811c0198a9ae8ff78ffc14df47e7457a62fb",
+   "source": "src/nl_solvers/newtons_method.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3578,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 7,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/problems.jl.md",
+   "sha256": "f994a794328f1e482c7da216386f0c01b4f7e1537d9589560e0852a414e44a78",
+   "source": "src/problems.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 2045,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 6,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/solvers/explicit_tableaus.jl.md",
+   "sha256": "b7d7ccf38b4b6e02e7f4327511484f3aac111f92e14bb4afee3926ca6d3461c3",
+   "source": "src/solvers/explicit_tableaus.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 2785,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 5,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/solvers/imex_ark.jl.md",
+   "sha256": "d627dcb469661052bc5bf69260bdbd81285f73536fc6d0cc7b9606edbe99e654",
+   "source": "src/solvers/imex_ark.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
   },
   {
    "bytes": 910,
@@ -253,7 +313,161 @@
    "source": "src/solvers/imex_ssprk.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
+  },
+  {
+   "bytes": 12384,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 36,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/solvers/imex_tableaus.jl.md",
+   "sha256": "f9fb0ca157e5225e7a023d51a8075e9b24b917ff812e4abf0656f667aeb96e32",
+   "source": "src/solvers/imex_tableaus.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 2469,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 6,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/solvers/lsrk.jl.md",
+   "sha256": "cac57ecc97f797fc171abe286f96f81553e65d5a7426862bcd7ba51d40e255e9",
+   "source": "src/solvers/lsrk.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 2875,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 9,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/solvers/mis.jl.md",
+   "sha256": "bf0e3bb1678b8782de73684f86cbdb09397ebc5b6f3f98ce0678a7c38ddd2bb2",
+   "source": "src/solvers/mis.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 1773,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 4,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/solvers/multirate.jl.md",
+   "sha256": "8b16bf47dc6273cfb881c4ca7989d9929ef1468322660f51779382635de94288",
+   "source": "src/solvers/multirate.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3761,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 7,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/solvers/rosenbrock.jl.md",
+   "sha256": "c4e716b3d242f6663dc51bd334ff2cbec5f7c8d4506a04eb455cf9685f4d8465",
+   "source": "src/solvers/rosenbrock.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 1821,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 5,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/solvers/wickerskamarock.jl.md",
+   "sha256": "1365136014c5f159c9c5d201a8590b4516d84cb42a8f23e22c1925d1534dac71",
+   "source": "src/solvers/wickerskamarock.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 1538,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 3,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/utilities/async_utils.jl.md",
+   "sha256": "0ac4be85fc2c58c6c29d92432b5adca7935984e1fad086dfdd97b494631c2362",
+   "source": "src/utilities/async_utils.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3707,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 6,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/utilities/convergence_condition.jl.md",
+   "sha256": "051ab6dc8c9343eb063cfa8c40b207b10384be722892eb93157d52964c1685d9",
+   "source": "src/utilities/convergence_condition.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3083,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 11,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/utilities/fused_increment.jl.md",
+   "sha256": "4bea0d6ef9cc06781e00f81667fab2ecc79b3c2fd94caf8e8d046d69a37f35e8",
+   "source": "src/utilities/fused_increment.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 495,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/utilities/sparse_coeffs.jl.md",
+   "sha256": "4e90eb1f3fba3732397d2d76c417112817b0ec4b062f564c53597e71705730a9",
+   "source": "src/utilities/sparse_coeffs.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3552,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 11,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/utilities/update_signal_handler.jl.md",
+   "sha256": "c220d7e9dca3c64b3dc585e0308bcb4734bbef4076ae62abdca4b3e6cbd2063c",
+   "source": "src/utilities/update_signal_handler.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
   },
   {
    "bytes": 10450,
@@ -281,7 +495,7 @@
    "source": "docs/dev-guides/AGENTS.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 10306,
@@ -295,7 +509,7 @@
    "source": "docs/dev-guides/README.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 6306,
@@ -309,7 +523,7 @@
    "source": "docs/dev-guides/architecture/architectural_boundaries.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 4271,
@@ -323,7 +537,7 @@
    "source": "docs/dev-guides/architecture/cross_repo_contracts.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 7149,
@@ -337,7 +551,7 @@
    "source": "docs/dev-guides/architecture/dependency_management.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 9461,
@@ -351,7 +565,7 @@
    "source": "docs/dev-guides/architecture/ecosystem_conventions.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 3627,
@@ -365,7 +579,7 @@
    "source": "docs/dev-guides/architecture/repo_structure.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 9094,
@@ -379,7 +593,7 @@
    "source": "docs/dev-guides/code-quality/changelogs_and_versions.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 12499,
@@ -393,7 +607,7 @@
    "source": "docs/dev-guides/code-quality/code_comments.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 6554,
@@ -409,7 +623,7 @@
    "stripped_by_rule": {
     "function (Julia, Fortran)": 1
    },
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 25718,
@@ -427,7 +641,7 @@
     "function (Julia, Fortran)": 2,
     "struct": 3
    },
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 1756,
@@ -457,7 +671,7 @@
    "source": "docs/dev-guides/code-quality/glossary.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 10756,
@@ -493,19 +707,17 @@
    "tier": 3
   },
   {
-   "bytes": 4836,
+   "bytes": 5297,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 4,
+   "kept_code_blocks": 6,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/dev-guides/infrastructure/clima_comms.md",
-   "sha256": "3a0074310ea1fe01192d44f668077be69a4b3615e7a018e7286a42dc4cf790a6",
+   "sha256": "c7fb7b015115954fc4831c64ba04a51d718076497ee3b8336c881f0848eb6ccb",
    "source": "docs/dev-guides/infrastructure/clima_comms.md",
-   "stripped_blocks": 2,
-   "stripped_by_rule": {
-    "end of a compound statement": 2
-   },
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
    "tier": 3
   },
   {
@@ -522,115 +734,51 @@
    "stripped_by_rule": {
     "Julia short-form function": 3
    },
-   "tier": 4
+   "tier": 5
   },
   {
-   "bytes": 7435,
+   "bytes": 7714,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 5,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/dev-guides/performance/allocation_debugging.md",
+   "sha256": "dadf8ca9d651ab0ed0f4d1389f749d1d9f2659a8ceb64b08c83c605bdcfecfe9",
+   "source": "docs/dev-guides/performance/allocation_debugging.md",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 3
+  },
+  {
+   "bytes": 10111,
    "directives_marked": 0,
    "directives_replaced": 0,
    "kept_code_blocks": 4,
    "kind": "doc",
    "names_redacted": 0,
-   "path": "docs/dev-guides/performance/allocation_debugging.md",
-   "sha256": "a1a1670f7ff2604cda558c35a0240caa0d3ec93a95a24ab9de14e1138a458604",
-   "source": "docs/dev-guides/performance/allocation_debugging.md",
+   "path": "docs/dev-guides/performance/branchless_code.md",
+   "sha256": "fe7ebd32567e8a3bbc17aa2980cefa6e42339553dbb78e648872b2fc372c8d48",
+   "source": "docs/dev-guides/performance/branchless_code.md",
    "stripped_blocks": 1,
    "stripped_by_rule": {
-    "end of a compound statement": 1
-   },
-   "tier": 3
-  },
-  {
-   "bytes": 9354,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 1,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/dev-guides/performance/branchless_code.md",
-   "sha256": "63e8ce0ed5d42d8a1ab1f00998849a29d23077a15a3ed2f8e87fdf4d931a1af5",
-   "source": "docs/dev-guides/performance/branchless_code.md",
-   "stripped_blocks": 4,
-   "stripped_by_rule": {
-    "end of a compound statement": 3,
     "function (Julia, Fortran)": 1
    },
    "tier": 3
   },
   {
-   "bytes": 13796,
+   "bytes": 14328,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 7,
+   "kept_code_blocks": 8,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/dev-guides/performance/gpu_performance.md",
-   "sha256": "f12d78235ece6104e541926ad42dab523437a9b891a39114ee92eeef2468742e",
+   "sha256": "f5e67d59ee410d4258162c77e5b4deb719e1201c5a63ebe7f0a8c749f25be37b",
    "source": "docs/dev-guides/performance/gpu_performance.md",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "begin block": 1
-   },
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
    "tier": 3
-  },
-  {
-   "bytes": 5281,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 6,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/dev-guides/performance/numerical_robustness.md",
-   "sha256": "91a8394a5bb0b6bfbf355b33618a0c98750fa2c3b8daf7fc1b6920b9acbc662b",
-   "source": "docs/dev-guides/performance/numerical_robustness.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 4045,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 3,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/dev-guides/performance/type_stability.md",
-   "sha256": "f5375dd34f004619c55ff53b2d5a61ce2469487cace24a7309ebbd2e7d3cb319",
-   "source": "docs/dev-guides/performance/type_stability.md",
-   "stripped_blocks": 3,
-   "stripped_by_rule": {
-    "end of a compound statement": 2,
-    "struct": 1
-   },
-   "tier": 4
-  },
-  {
-   "bytes": 3186,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/dev-guides/workflow/agent_autonomy.md",
-   "sha256": "95e594d0f00acfa22cab3781369397dbe09a9b107050b0af71fd1b8b133de67d",
-   "source": "docs/dev-guides/workflow/agent_autonomy.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 9165,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/dev-guides/workflow/ci_triage.md",
-   "sha256": "2dee2ef4e20a639bd627f1a95b31964db20fd3bece8af85ec77f4fdefc7f65f9",
-   "source": "docs/dev-guides/workflow/ci_triage.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
   },
   {
    "bytes": 2508,
@@ -644,51 +792,7 @@
    "source": "docs/dev-guides/workflow/cross_repo_issue_pr_search.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 6529,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 5,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/dev-guides/workflow/debugging.md",
-   "sha256": "68b3a19656535b229dd415040e59b1376e9b7eac1c623c12c583489d41daffe1",
-   "source": "docs/dev-guides/workflow/debugging.md",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "function (Julia, Fortran)": 1
-   },
-   "tier": 4
-  },
-  {
-   "bytes": 7755,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 9,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/dev-guides/workflow/onboarding.md",
-   "sha256": "14d0f3a06ce3e855b15963087d9c2c543e97f73601fddb9cffb61b2bde79bfe1",
-   "source": "docs/dev-guides/workflow/onboarding.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 12102,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/dev-guides/workflow/review.md",
-   "sha256": "93ccd40e217407164ed94e0c228e3a7d29f42a7cae7de54bb20cae4b770f4e32",
-   "source": "docs/dev-guides/workflow/review.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 4164,
@@ -775,62 +879,6 @@
    "tier": 2
   },
   {
-   "bytes": 6331,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/src/algorithm_formulations/rosenbrock.md",
-   "sha256": "0c261ddbe1539dbbcf1072546e5c00b0d4395b659c011aa8c9d375c6d5e9f83a",
-   "source": "docs/src/algorithm_formulations/rosenbrock.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 5654,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/src/algorithm_properties/convergence.md",
-   "sha256": "b8c87cf92943f5de08354a7a6c75f76e42409743a5e0d13721e322604d0d410f",
-   "source": "docs/src/algorithm_properties/convergence.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 3989,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/src/algorithm_properties/stability.md",
-   "sha256": "d19461e25fbe9478c5e5b11005fbab9c8b6382336c0223542c30c27f5e264de0",
-   "source": "docs/src/algorithm_properties/stability.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 4346,
-   "directives_marked": 0,
-   "directives_replaced": 3,
-   "kept_code_blocks": 3,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/src/api/callbacks.md",
-   "sha256": "cf559753aa2300ffa3ae63dc7a32b8f366a34d1efb196eb13c34f0c1a5689585",
-   "source": "docs/src/api/callbacks.md",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
    "bytes": 16287,
    "directives_marked": 1,
    "directives_replaced": 5,
@@ -873,22 +921,6 @@
    "tier": 3
   },
   {
-   "bytes": 2522,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 3,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/src/dev/report_gen.md",
-   "sha256": "1d6cb3141c5871fdf04b4fbceb5d3300989ecf8f355417da43d830f2e40f9ec5",
-   "source": "docs/src/dev/report_gen.md",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "function (Julia, Fortran)": 1
-   },
-   "tier": 4
-  },
-  {
    "bytes": 2745,
    "directives_marked": 0,
    "directives_replaced": 1,
@@ -905,19 +937,18 @@
    "tier": 3
   },
   {
-   "bytes": 4930,
+   "bytes": 5643,
    "directives_marked": 1,
    "directives_replaced": 0,
-   "kept_code_blocks": 2,
+   "kept_code_blocks": 3,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/index.md",
-   "sha256": "779f77eed67553d353a59bef447fec379b448fb21880fd9506eb0229f28ee773",
+   "sha256": "7d70d6baf39da949545b83fceb54fc16db91031e705795086954b3555e0fc31c",
    "source": "docs/src/index.md",
-   "stripped_blocks": 2,
+   "stripped_blocks": 1,
    "stripped_by_rule": {
-    "Julia short-form function": 1,
-    "end of a compound statement": 1
+    "Julia short-form function": 1
    },
    "tier": 1
   },
@@ -933,65 +964,31 @@
    "source": "docs/src/references.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
-   "bytes": 1621,
+   "bytes": 8747,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/src/tutorials/automatic_differentiation.md",
-   "sha256": "619373b4f95a8097f403a72756002751d2d827508fedd8ce2e3fd4a5ba23fb38",
-   "source": "docs/src/tutorials/automatic_differentiation.md",
-   "stripped_blocks": 3,
-   "stripped_by_rule": {
-    "function (Julia, Fortran)": 3
-   },
-   "tier": 4
-  },
-  {
-   "bytes": 6169,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 9,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/src/tutorials/diffusion.md",
-   "sha256": "5d0d8f463b616ddbf589eb245132741e192c4d833cdbff5acc1fc7436019f344",
-   "source": "docs/src/tutorials/diffusion.md",
-   "stripped_blocks": 5,
-   "stripped_by_rule": {
-    "function (Julia, Fortran)": 5
-   },
-   "tier": 4
-  },
-  {
-   "bytes": 7245,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 9,
+   "kept_code_blocks": 12,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/tutorials/imex_diffusion.md",
-   "sha256": "4cfe0f234d7dea577bee3c2709b3f32cb875077ab4ec2c16e6c1b2f213fd7aa9",
+   "sha256": "f9329244acdd4a173effb7aca50dacc8ed85ddf60f0b03f67b45c76245c0813e",
    "source": "docs/src/tutorials/imex_diffusion.md",
-   "stripped_blocks": 7,
+   "stripped_blocks": 4,
    "stripped_by_rule": {
     "Julia short-form function": 1,
-    "do block with arguments": 2,
-    "end of a compound statement": 1,
     "function (Julia, Fortran)": 3
    },
    "tier": 3
   }
  ],
  "made_by": "benchmark/claims_r5/make_docs.py",
- "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 other pages, 5 docstring files matching them, 6 other docstring files; then path; greedy fit",
+ "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 docstring files whose source path, a qualified name or a docstring matches them, 5 other pages, 6 other docstring files; then path; greedy fit",
  "python_unparsed": [],
  "repo": "CliMA/ClimaTimeSteppers.jl",
  "rules": "Documentation only: README at the root, files under docs/ or doc/ (.md .rst .txt .tex; notebook markdown cells), and docstrings of Python and Julia sources (signature line and docstring, no bodies). Other languages: no docstrings extracted. Code blocks that define code are replaced by '[code block removed]'. Test, example and benchmark paths are excluded. A few names the repository may not contain are replaced by '[name removed]'.",
- "total_bytes": 399897,
+ "total_bytes": 399959,
  "tree_sha256": "fd7470d8450e677fc8b1096f6ae1fbb6da34c639e9577416362e8ccc1119c582"
 }

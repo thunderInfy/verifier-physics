@@ -712,7 +712,25 @@ the original discrete quantity :math:`\mathbf{u}` and its
 discrete divergence :math:`\boldsymbol{\phi}` as well as a
 spy plot.
 
-[code block removed]
+>>> mesh = TensorMesh([[(1, 6)], [(1, 3)]])
+>>> fig = plt.figure(figsize=(10, 10))
+>>> ax1 = fig.add_subplot(211)
+>>> mesh.plot_grid(ax=ax1)
+>>> ax1.plot(
+...     mesh.cell_centers[:, 0], mesh.cell_centers[:, 1], "ro", markersize=8
+... )
+>>> for ii, loc in zip(range(mesh.nC), mesh.cell_centers):
+...     ax1.text(loc[0]+0.05, loc[1]+0.02, "{0:d}".format(ii), color="r")
+>>> ax1.plot(
+...     mesh.faces_x[:, 0], mesh.faces_x[:, 1], "g>", markersize=8
+... )
+>>> for ii, loc in zip(range(mesh.nFx), mesh.faces_x):
+...     ax1.text(loc[0]+0.05, loc[1]+0.02, "{0:d}".format(ii), color="g")
+>>> ax1.plot(
+...     mesh.faces_y[:, 0], mesh.faces_y[:, 1], "g^", markersize=8
+... )
+>>> for ii, loc in zip(range(mesh.nFy), mesh.faces_y):
+...     ax1.text(loc[0] + 0.05, loc[1] + 0.1, "{0:d}".format((ii + mesh.nFx)), color="g")
 
 >>> ax1.set_xticks([])
 >>> ax1.set_yticks([])
@@ -837,11 +855,22 @@ a small 2D mesh. We then show the ordering of the elements in
 the original discrete quantity :math:`\boldsymbol{\phi}` and its
 discrete gradient as well as a spy plot.
 
-[code block removed]
+>>> mesh = TensorMesh([[(1, 3)], [(1, 6)]])
+>>> fig = plt.figure(figsize=(12, 10))
+>>> ax1 = fig.add_subplot(121)
+>>> mesh.plot_grid(ax=ax1)
+>>> ax1.set_title("Mapping of Gradient Operator", fontsize=14, pad=15)
+>>> ax1.plot(mesh.nodes[:, 0], mesh.nodes[:, 1], "ro", markersize=8)
+>>> for ii, loc in zip(range(mesh.nN), mesh.nodes):
+>>>     ax1.text(loc[0] + 0.05, loc[1] + 0.02, "{0:d}".format(ii), color="r")
 
-[code block removed]
+>>> ax1.plot(mesh.edges_x[:, 0], mesh.edges_x[:, 1], "g>", markersize=8)
+>>> for ii, loc in zip(range(mesh.nEx), mesh.edges_x):
+>>>     ax1.text(loc[0] + 0.05, loc[1] + 0.02, "{0:d}".format(ii), color="g")
 
-[code block removed]
+>>> ax1.plot(mesh.edges_y[:, 0], mesh.edges_y[:, 1], "g^", markersize=8)
+>>> for ii, loc in zip(range(mesh.nEy), mesh.edges_y):
+>>>     ax1.text(loc[0] + 0.05, loc[1] + 0.02, "{0:d}".format((ii + mesh.nEx)), color="g")
 
 >>> ax1.set_xticks([])
 >>> ax1.set_yticks([])
@@ -964,7 +993,33 @@ Then we choose a *face* for illustration purposes:
 
 Plot the curve and its mapping for a single face.
 
-[code block removed]
+>>> fig = plt.figure(figsize=(10, 15))
+>>> ax1 = fig.add_axes([0, 0.35, 1, 0.6], projection='3d', elev=25, azim=-60)
+>>> mesh.plot_grid(ax=ax1)
+>>> ax1.plot(
+...     mesh.edges[edge_ind, 0], mesh.edges[edge_ind, 1], mesh.edges[edge_ind, 2],
+...     "go", markersize=10
+... )
+>>> ax1.plot(
+...     mesh.faces[face_ind, 0], mesh.faces[face_ind, 1], mesh.faces[face_ind, 2],
+...     "rs", markersize=10
+... )
+>>> poly = mp3d.art3d.Poly3DCollection(
+...     [poly], alpha=0.1, facecolor='r', linewidth=None
+... )
+>>> ax1.add_collection(poly)
+>>> ax1.quiver(
+...     edges[:, 0], edges[:, 1], edges[:, 2],
+...     0.5*edge_tan[:, 0], 0.5*edge_tan[:, 1], 0.5*edge_tan[:, 2],
+...     edgecolor='g', pivot='middle', linewidth=4, arrow_length_ratio=0.25
+... )
+>>> ax1.text(face[0]+ds[0], face[1]+ds[1], face[2]+ds[2], "{0:d}".format(face_ind), color="r")
+>>> for ii, loc in zip(range(len(edge_ind)), edges):
+...     ax1.text(loc[0]+ds[0], loc[1]+ds[1], loc[2]+ds[2], "{0:d}".format(edge_ind[ii]), color="g")
+>>> ax1.legend(
+...     ['Mesh', r'$\mathbf{u}$ (edges)', r'$\mathbf{w}$ (face)'],
+...     loc='upper right', fontsize=14
+... )
 
 Manually make axis properties invisible
 
@@ -1208,7 +1263,31 @@ and a spy plot.
 >>> mesh = TensorMesh([[(1, 3)], [(1, 6)]])
 >>> mesh.set_cell_gradient_BC('neumann')
 
-[code block removed]
+>>> fig = plt.figure(figsize=(12, 10))
+>>> ax1 = fig.add_subplot(121)
+>>> mesh.plot_grid(ax=ax1)
+>>> ax1.set_title("Mapping of Stencil", fontsize=14, pad=15)
+>>> ax1.plot(mesh.cell_centers[:, 0], mesh.cell_centers[:, 1], "ro", markersize=8)
+>>> for ii, loc in zip(range(mesh.nC), mesh.cell_centers):
+...     ax1.text(loc[0] + 0.05, loc[1] + 0.02, "{0:d}".format(ii), color="r")
+>>> ax1.plot(mesh.faces_x[:, 0], mesh.faces_x[:, 1], "g>", markersize=8)
+>>> for ii, loc in zip(range(mesh.nFx), mesh.faces_x):
+...     ax1.text(loc[0] + 0.05, loc[1] + 0.02, "{0:d}".format(ii), color="g")
+>>> ax1.plot(mesh.faces_y[:, 0], mesh.faces_y[:, 1], "g^", markersize=8)
+>>> for ii, loc in zip(range(mesh.nFy), mesh.faces_y):
+...     ax1.text(loc[0] + 0.05, loc[1] + 0.02, "{0:d}".format((ii + mesh.nFx)), color="g")
+>>> ax1.set_xticks([])
+>>> ax1.set_yticks([])
+>>> ax1.spines['bottom'].set_color('white')
+>>> ax1.spines['top'].set_color('white')
+>>> ax1.spines['left'].set_color('white')
+>>> ax1.spines['right'].set_color('white')
+>>> ax1.set_xlabel('X', fontsize=16, labelpad=-5)
+>>> ax1.set_ylabel('Y', fontsize=16, labelpad=-15)
+>>> ax1.legend(
+...     ['Mesh', r'$\mathbf{\phi}$ (centers)', r'$\mathbf{G^\ast \phi}$ (faces)'],
+...     loc='upper right', fontsize=14
+... )
 
 >>> ax2 = fig.add_subplot(122)
 >>> ax2.spy(mesh.stencil_cell_gradient)

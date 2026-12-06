@@ -66,7 +66,7 @@
    "source": "ext/JutulWriteVTKExt/JutulWriteVTKExt.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 1306,
@@ -94,7 +94,7 @@
    "source": "src/ConvergenceMonitors/cutting_criterions.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 1255,
@@ -150,7 +150,7 @@
    "source": "src/DictOptimization/interface.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 5019,
@@ -164,7 +164,7 @@
    "source": "src/DictOptimization/types.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 269,
@@ -290,7 +290,7 @@
    "source": "src/KAPreconditioners/types.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 3048,
@@ -304,7 +304,7 @@
    "source": "src/KernelExecution/context.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 487,
@@ -374,7 +374,7 @@
    "source": "src/LBFGS/constrained_optimizer.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 3644,
@@ -472,7 +472,7 @@
    "source": "src/ad/gradients.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 1002,
@@ -612,7 +612,7 @@
    "source": "src/core_types/core_types.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 2731,
@@ -710,7 +710,7 @@
    "source": "src/equations.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 452,
@@ -752,7 +752,7 @@
    "source": "src/ext/klu_ext.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 448,
@@ -836,7 +836,7 @@
    "source": "src/linsolve/krylov.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 3831,
@@ -850,7 +850,7 @@
    "source": "src/linsolve/precond/amg.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 287,
@@ -920,7 +920,7 @@
    "source": "src/linsolve/scalar_cpu.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 331,
@@ -948,7 +948,7 @@
    "source": "src/meshes/CutCellMeshes/cutting.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 2623,
@@ -1256,7 +1256,7 @@
    "source": "src/models.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 307,
@@ -1312,7 +1312,7 @@
    "source": "src/simulator/config.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 1450,
@@ -1326,7 +1326,7 @@
    "source": "src/simulator/helper.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 1335,
@@ -1340,7 +1340,7 @@
    "source": "src/simulator/optimization.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 425,
@@ -1368,7 +1368,7 @@
    "source": "src/simulator/simulator.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 1289,
@@ -1396,7 +1396,7 @@
    "source": "src/simulator/utils.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 3070,
@@ -1410,7 +1410,7 @@
    "source": "src/timesteps.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 2054,
@@ -1452,7 +1452,7 @@
    "source": "src/utils.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 2900,
@@ -1524,22 +1524,20 @@
    "source": "docs/src/docstrings.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
-   "bytes": 2295,
+   "bytes": 3016,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 7,
+   "kept_code_blocks": 8,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/index.md",
-   "sha256": "0d2521f47ac587a34c944996f05fdaeeda11578cb46805cef946bdb2f73dbe92",
+   "sha256": "dfab7e87b5da31acb3b7f49a74820e9798b102d36e0596553625e1cfedea307e",
    "source": "docs/src/index.md",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "end of a compound statement": 1
-   },
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
    "tier": 1
   },
   {
@@ -1554,23 +1552,21 @@
    "source": "docs/src/internals.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
-   "bytes": 19738,
+   "bytes": 22041,
    "directives_marked": 0,
    "directives_replaced": 10,
-   "kept_code_blocks": 13,
+   "kept_code_blocks": 18,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/mesh.md",
-   "sha256": "88d1de27fef482f7718c7231454ae0f6e6cabebc8569fa2185a3634fe36900df",
+   "sha256": "c12968ed2682cca19cf4340fa92a2b33967ce0783ff5aeb12dc4183544cb1c38",
    "source": "docs/src/mesh.md",
-   "stripped_blocks": 5,
-   "stripped_by_rule": {
-    "end of a compound statement": 5
-   },
-   "tier": 4
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
   },
   {
    "bytes": 27322,
@@ -1584,7 +1580,7 @@
    "source": "docs/src/optimization.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 3249,
@@ -1598,7 +1594,7 @@
    "source": "docs/src/units.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 22853,
@@ -1616,10 +1612,10 @@
   }
  ],
  "made_by": "benchmark/claims_r5/make_docs.py",
- "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 other pages, 5 docstring files matching them, 6 other docstring files; then path; greedy fit",
+ "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 docstring files whose source path, a qualified name or a docstring matches them, 5 other pages, 6 other docstring files; then path; greedy fit",
  "python_unparsed": [],
  "repo": "sintefmath/Jutul.jl",
  "rules": "Documentation only: README at the root, files under docs/ or doc/ (.md .rst .txt .tex; notebook markdown cells), and docstrings of Python and Julia sources (signature line and docstring, no bodies). Other languages: no docstrings extracted. Code blocks that define code are replaced by '[code block removed]'. Test, example and benchmark paths are excluded. A few names the repository may not contain are replaced by '[name removed]'.",
- "total_bytes": 323245,
+ "total_bytes": 326269,
  "tree_sha256": "d31c3642adaac029290e5653139f509c6f2dc3f54eb9afce829cae4895773760"
 }

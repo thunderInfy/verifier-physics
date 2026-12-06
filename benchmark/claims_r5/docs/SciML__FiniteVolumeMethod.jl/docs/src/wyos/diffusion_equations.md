@@ -185,7 +185,22 @@ So, the solution is in `sol[begin:end-1, :]`, and you should ignore `sol[end, :]
 
 Let's now plot.
 
-[code block removed]
+````@example diffusion_equations
+using CairoMakie
+fig = Figure(fontsize = 38)
+for (i, j) in zip(1:3, (1, 6, 11))
+    ax = Axis(fig[1, i], width = 600, height = 600,
+        xlabel = "x", ylabel = "y",
+        title = "t = $(sol.t[j])",
+        titlealign = :left)
+    u = j == 1 ? initial_condition : sol.u[j] # sol.u[1] is modified slightly to force the Dirichlet conditions at t = 0
+    tricontourf!(ax, tri, u, levels = 0:5:50, colormap = :matter,
+        extendlow = :auto, extendhigh = :auto) # don't need to do u[begin:end-1], since tri doesn't have that extra vertex.
+    tightlimits!(ax)
+end
+resize_to_layout!(fig)
+fig
+````
 
 This is exactly the solution we expect!
 
@@ -257,14 +272,51 @@ sol = solve(prob, Tsit5(); saveat = 100.0)
 sol |> tc #hide
 ````
 
-[code block removed]
+````@example diffusion_equations
+fig = Figure(fontsize = 38)
+for j in eachindex(sol.u)
+    ax = Axis(fig[1, j], width = 600, height = 600,
+        xlabel = "x", ylabel = "y",
+        title = "t = $(sol.t[j])",
+        titlealign = :left)
+    u = j == 1 ? initial_condition : sol.u[j]
+    tricontourf!(ax, tri, u, levels = 0:0.1:1, colormap = :turbo,
+        extendlow = :auto, extendhigh = :auto)
+    tightlimits!(ax)
+end
+resize_to_layout!(fig)
+fig
+````
 
 For the corresponding `FVMProblem`, note that the Neumann boundary conditions need to be
 defined in terms of $\vb q = -D(\vb x)\grad u$ rather than $\grad u \vdot \vu n$. So,
 since $\grad u \vdot \vu n = 2$, we have $-D\grad u \vdot \vu n = -2D = -4$, so
 $\vb q \vdot \vu n = -4$. Here is a comparison of the two solutions.
 
-[code block removed]
+````@example diffusion_equations
+BCs_prob = BoundaryConditions(mesh, (x, y, t, u, p) -> -4, Neumann)
+fvm_prob = FVMProblem(mesh, BCs_prob;
+    diffusion_function = let D = diffusion_function
+        (x, y, t, u, p) -> D(x, y, p)
+    end,
+    initial_condition,
+    final_time)
+fvm_sol = solve(fvm_prob, TRBDF2(linsolve = KLUFactorization()); saveat = 100.0)
+fvm_sol |> tc #hide
+
+for j in eachindex(fvm_sol.u)
+    ax = Axis(fig[2, j], width = 600, height = 600,
+        xlabel = "x", ylabel = "y",
+        title = "t = $(fvm_sol.t[j])",
+        titlealign = :left)
+    u = j == 1 ? initial_condition : fvm_sol.u[j]
+    tricontourf!(ax, tri, u, levels = 0:0.1:1, colormap = :turbo,
+        extendlow = :auto, extendhigh = :auto)
+    tightlimits!(ax)
+end
+resize_to_layout!(fig)
+fig
+````
 
 Here is a benchmark comparison.
 

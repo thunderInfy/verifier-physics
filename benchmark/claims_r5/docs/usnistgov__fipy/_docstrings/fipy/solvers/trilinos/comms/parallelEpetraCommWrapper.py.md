@@ -15,7 +15,9 @@ mpi4py `allgather`
 Communicates copies of each `sendobj` to every rank in the comm, creating
 a rank-dimensional list of `sendobj` objects.
 
-[code block removed]
+>>> m4count = self.mpi4py_comm.allgather(self.mpi4py_comm.Get_rank())
+>>> for i in range(self.mpi4py_comm.Get_size()):
+...     assert m4count[i] == i
 
 [docstring: fipy.solvers.trilinos.comms.parallelEpetraCommWrapper.ParallelEpetraCommWrapper.MaxAll (fipy/solvers/trilinos/comms/parallelEpetraCommWrapper.py, line 49)]
 signature: def MaxAll(self, obj):

@@ -169,7 +169,15 @@ nothing # hide
 
 ### Snapshots at selected times
 
-[code block removed]
+```@example imex
+plt2 = plot(; xlabel = "z", ylabel = "T(z,t)", title = "Temperature profiles")
+for t_snap in [0.0, 0.25, 0.5, 1.0, 2.0]
+    idx = argmin(abs.(sol.t .- t_snap))
+    plot!(plt2, z, sol.u[idx]; label = "t = $t_snap", lw = 2)
+end
+savefig(plt2, "imex_profiles.png")
+nothing # hide
+```
 
 ![Temperature profiles](imex_profiles.png)
 
@@ -192,7 +200,26 @@ println("Speedup factor:           ", round(0.02 / dt_explicit_stable; sigdigits
 Callbacks let you run diagnostics, I/O, or checkpointing during the
 integration. Here we track the peak temperature over time:
 
-[code block removed]
+```@example imex
+peak_temps = Float64[]
+peak_times = Float64[]
+
+tracker = EveryXSimulationTime(0.1) do integrator
+    push!(peak_times, integrator.t)
+    push!(peak_temps, maximum(integrator.u))
+end
+
+prob2 = CTS.ODEProblem(ode_function, zeros(N), tspan, p)
+sol2 = CTS.solve(prob2, alg; dt = 0.02, callback = tracker)
+
+plt3 = plot(peak_times, peak_temps;
+    xlabel = "t", ylabel = "max(T)",
+    title = "Peak temperature over time",
+    marker = :circle, lw = 2, label = "max(T)",
+)
+savefig(plt3, "imex_peak.png")
+nothing # hide
+```
 
 ![Peak temperature](imex_peak.png)
 
@@ -202,7 +229,30 @@ We verify that ARS343 achieves its expected 3rd-order convergence by
 running at four timestep sizes and measuring the error against a
 fine-resolution reference:
 
-[code block removed]
+```@example imex
+ref_prob = CTS.ODEProblem(ode_function, zeros(N), tspan, p)
+ref_sol = CTS.solve(ref_prob, alg; dt = 0.0005, saveat = (tspan[2],))
+u_ref = ref_sol.u[end]
+
+dts = [0.08, 0.04, 0.02, 0.01]
+errs = map(dts) do dt
+    s = CTS.solve(CTS.ODEProblem(ode_function, zeros(N), tspan, p), alg; dt = dt, saveat = (tspan[2],))
+    norm(s.u[end] .- u_ref)
+end
+
+plt4 = plot(dts, errs;
+    xscale = :log10, yscale = :log10,
+    marker = :circle, lw = 2, color = :royalblue,
+    label = "ARS343 error",
+    xlabel = "Δt", ylabel = "‖error‖₂",
+    title = "IMEX convergence",
+)
+plot!(plt4, dts, 3e2 .* dts .^ 3;
+    ls = :dash, color = :gray, label = "O(Δt³) reference",
+)
+savefig(plt4, "imex_convergence.png")
+nothing # hide
+```
 
 ![IMEX convergence](imex_convergence.png)
 

@@ -111,7 +111,21 @@ using Test #hide
 sol |> tc #hide
 ````
 
-[code block removed]
+````@example diffusion_equation_in_a_wedge_with_mixed_boundary_conditions
+using CairoMakie
+fig = Figure(fontsize = 38)
+for (i, j) in zip(1:3, (1, 6, 11))
+    local ax
+    ax = Axis(fig[1, i], width = 600, height = 600,
+        xlabel = "x", ylabel = "y",
+        title = "t = $(sol.t[j])",
+        titlealign = :left)
+    tricontourf!(ax, tri, sol.u[j], levels = 0:0.01:1, colormap = :matter)
+    tightlimits!(ax)
+end
+resize_to_layout!(fig)
+fig
+````
 
 ## Just the code
 

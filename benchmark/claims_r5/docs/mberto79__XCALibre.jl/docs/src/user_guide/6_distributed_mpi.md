@@ -191,7 +191,19 @@ Wrap the mesh read in [`distribute`](@ref). Every rank makes the same call. The 
 rank 0, and the partitioned mesh is scattered so that each rank gets its own `DistributedMesh`.
 You do not need to call `MPI.Init()` or write a `rank == 0` guard:
 
-[code block removed]
+```jldoctest distributed; filter = r".*"s => s"", output = false
+using XCALibre, PETSc
+
+grids_dir = pkgdir(XCALibre, "examples/0_GRIDS")
+mesh_file = joinpath(grids_dir, "backwardFacingStep_10mm.unv")
+
+mesh = distribute() do
+    UNV2D_mesh(mesh_file, scale=0.001)
+end
+
+# output
+
+```
 
 !!! warning
     Do not assign the mesh, or any value that selects a method, inside a `rank == 0` branch of
@@ -202,7 +214,11 @@ You do not need to call `MPI.Init()` or write a `rank == 0` guard:
 For a large mesh, also give `dir`. Rank 0 decomposes the mesh into that directory once, and every
 rank then loads only its own part, so after the first run no rank ever holds the global mesh:
 
-[code block removed]
+```julia
+mesh = distribute(dir="parts", key=("path/to/mesh.unv", 0.001)) do
+    UNV3D_mesh("path/to/mesh.unv", scale=0.001)
+end
+```
 
 If `dir` already holds a decomposition for the same number of ranks and the same `key`, it is reused
 and the reader is never called; one for a different number of ranks, another key, or an older file
@@ -231,7 +247,17 @@ cell order, and results written with `output=OpenFOAM()` from the case directory
 `reconstructPar`. A distributed run with `output=OpenFOAM()` also writes this layout, so its case can
 be read back the same way. The example below writes a one-rank case and reads it:
 
-[code block removed]
+```jldoctest distributed; filter = r".*"s => s"", output = false
+box_file = joinpath(grids_dir, "3d_box_1000x1000x1000mm_5.unv")
+case_dir = mktempdir()
+cd(case_dir) do
+    initialise_writer(OpenFOAM(), distribute(() -> UNV3D_mesh(box_file, scale=0.001)))
+end
+box_mesh = distribute(FOAMCase(case_dir))
+
+# output
+
+```
 
 !!! note
     Writing results into a case read with `scale` other than 1 rewrites its processor meshes in

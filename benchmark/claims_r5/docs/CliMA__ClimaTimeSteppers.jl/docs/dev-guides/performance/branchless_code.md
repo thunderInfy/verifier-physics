@@ -57,7 +57,19 @@ subsaturated, laminar vs. turbulent. The instinct is `if T > T_freeze … else �
 In a kernel, evaluate **both** cases unconditionally and combine them with
 `ifelse`:
 
-[code block removed]
+```julia
+# ❌ Divergent: warps straddling the freezing line run both arms serially
+if T > T_freeze
+    rate = liquid_process(T, q)
+else
+    rate = ice_process(T, q)
+end
+
+# ✅ Branchless: both arms always evaluated; ifelse selects
+rate_liquid = liquid_process(T, q)
+rate_ice    = ice_process(T, q)
+rate = ifelse(T > T_freeze, rate_liquid, rate_ice)
+```
 
 Because `ifelse` evaluates both arguments on every thread, this trades a divergent
 branch for the cost of the *un-taken* arm. In a warp that straddles the split the
@@ -91,12 +103,25 @@ Three things to keep correct:
 
 A convergence-based loop is the most damaging branch in a kernel:
 
-[code block removed]
+```julia
+# ❌ Divergent: each point needs a different number of iterations; the whole
+#    warp waits for the slowest point, and the `break` is a data-dependent branch
+T = T_guess
+while abs(residual(T)) > tol
+    T -= residual(T) / dresidual_dT(T)
+end
+```
 
 Replace it with a **fixed number of iterations**, identical for every point, so
 every thread runs the same straight-line code:
 
-[code block removed]
+```julia
+# ✅ Branchless: same iteration count on every thread, no convergence test
+T = T_guess
+for _ in 1:maxiter          # maxiter is a fixed, small constant
+    T -= residual(T) / dresidual_dT(T)
+end
+```
 
 The canonical CliMA example is `Thermodynamics.saturation_adjustment`. Its
 GPU-default path, `saturation_adjustment_fixed_iters`, is a safeguarded Newton

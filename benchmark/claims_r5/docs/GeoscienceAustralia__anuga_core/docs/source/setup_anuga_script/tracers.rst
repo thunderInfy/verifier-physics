@@ -18,7 +18,38 @@ page applies to sediment too. See :ref:`sediment`.
 The shortest useful program
 ---------------------------
 
-[code block removed]
+.. code-block:: python
+
+   import numpy as np
+
+   import anuga
+
+   domain = anuga.rectangular_cross_domain(20, 20, len1=100.0, len2=100.0)
+   domain.set_quantity('elevation', 0.0)
+   domain.set_quantity('stage', 1.0)
+   domain.set_quantity('xmomentum', 2.0)          # 2 m/s of flow to carry it
+
+   Br = anuga.Reflective_boundary(domain)
+   Bt = anuga.Transmissive_boundary(domain)
+   domain.set_boundary({'left': anuga.Dirichlet_boundary([1.0, 2.0, 0.0]),
+                        'top': Br, 'bottom': Br, 'right': Bt})
+
+   # A tracer, released as a patch in the upstream half
+   domain.add_tracer('dye')
+   x = domain.centroid_coordinates[:, 0]
+   domain.set_tracer('dye', np.where(x < 50.0, 1.0, 0.0))
+
+   # The water flowing in at 'left' is clean. Say so: an unset inflow
+   # boundary would also bring c = 0, but silently -- see below.
+   domain.set_tracer_boundary('dye', 'left', 0.0)
+
+   domain.set_name('dye_release')
+   for t in domain.evolve(yieldstep=1.0, finaltime=60.0):
+       print(domain.timestepping_statistics())
+
+   change, flux, discrepancy = domain.check_tracer_conservation('dye')
+   print('mass change %g, boundary flux %g, discrepancy %g'
+         % (change, flux, discrepancy))
 
 The plume advects downstream and leaves through the open right-hand boundary,
 so the mass falls and the boundary flux accounts for it exactly::

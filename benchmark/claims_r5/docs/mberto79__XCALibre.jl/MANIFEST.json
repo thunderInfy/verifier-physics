@@ -52,7 +52,7 @@
    "source": "src/Calculate/Calculate_0_divergence.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 1331,
@@ -94,7 +94,7 @@
    "source": "src/Calculate/Calculate_4_wall_distance.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 1812,
@@ -122,7 +122,7 @@
    "source": "src/Discretise/Discretise_0_types.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 995,
@@ -136,24 +136,23 @@
    "source": "src/Discretise/Discretise_6_time_levels.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
-   "bytes": 2290,
+   "bytes": 2650,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 0,
+   "kept_code_blocks": 1,
    "kind": "docstrings-julia",
    "names_redacted": 0,
    "path": "_docstrings/src/Discretise/boundary_conditions/0_definition_macro.jl.md",
-   "sha256": "d4810cdfe3a6f72d444612597a742694f86125bdd788b0c6c460be4d3d64fd4f",
+   "sha256": "247cef841974278703d000d664e083bea7b3cacc12ee1f34789bb96ba63835ff",
    "source": "src/Discretise/boundary_conditions/0_definition_macro.jl",
-   "stripped_blocks": 2,
+   "stripped_blocks": 1,
    "stripped_by_rule": {
-    "end of a compound statement": 1,
     "macro": 1
    },
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 547,
@@ -183,7 +182,7 @@
    "stripped_by_rule": {
     "Julia short-form function": 2
    },
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 496,
@@ -225,7 +224,7 @@
    "source": "src/Discretise/boundary_conditions/fixedHeatFlux.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 1351,
@@ -267,7 +266,7 @@
    "source": "src/Discretise/boundary_conditions/neumannFunction.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 847,
@@ -281,7 +280,7 @@
    "source": "src/Discretise/boundary_conditions/outlet.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 2084,
@@ -311,7 +310,7 @@
    "source": "src/Discretise/boundary_conditions/robin.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 827,
@@ -398,19 +397,17 @@
    "tier": 6
   },
   {
-   "bytes": 3598,
+   "bytes": 3724,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 6,
+   "kept_code_blocks": 8,
    "kind": "docstrings-julia",
    "names_redacted": 0,
    "path": "_docstrings/src/Distribute/Distribute_1_partition.jl.md",
-   "sha256": "e74965b6d715eabcdd9c88f9b7b1bfb591a05fb12e43b654408bc33dc305b474",
+   "sha256": "a9b1ae2e96fc8c09c08dbf74890a08e3c32f4cbd872e8bf9b6bc2133e6b6fde6",
    "source": "src/Distribute/Distribute_1_partition.jl",
-   "stripped_blocks": 2,
-   "stripped_by_rule": {
-    "do block with arguments": 2
-   },
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
    "tier": 6
   },
   {
@@ -467,7 +464,7 @@
    "source": "src/Distribute/Distribute_9_repartition.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 1785,
@@ -572,7 +569,7 @@
    "stripped_by_rule": {
     "struct": 2
    },
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 5700,
@@ -586,7 +583,7 @@
    "source": "src/ModelPhysics/2_fluid_models.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 347,
@@ -628,7 +625,7 @@
    "source": "src/ModelPhysics/3_physics_API.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 479,
@@ -656,7 +653,7 @@
    "source": "src/ModelPhysics/Energy/he_energy.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 5926,
@@ -670,7 +667,7 @@
    "source": "src/ModelPhysics/FluidProperties/HelmholtzEnergy/HelmholtzFunctions.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 1906,
@@ -684,7 +681,7 @@
    "source": "src/ModelPhysics/Turbulence/LES_KEquation.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 1969,
@@ -698,7 +695,7 @@
    "source": "src/ModelPhysics/Turbulence/LES_KEquation_dynamic.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 1922,
@@ -712,7 +709,7 @@
    "source": "src/ModelPhysics/Turbulence/LES_Smagorinsky.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 2180,
@@ -726,7 +723,7 @@
    "source": "src/ModelPhysics/Turbulence/LES_WALE.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 1906,
@@ -740,7 +737,7 @@
    "source": "src/ModelPhysics/Turbulence/RANS_kOmega.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 2442,
@@ -754,7 +751,7 @@
    "source": "src/ModelPhysics/Turbulence/RANS_kOmegaLKE.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 1999,
@@ -768,7 +765,7 @@
    "source": "src/ModelPhysics/Turbulence/RANS_kOmegaSST.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 1566,
@@ -784,7 +781,7 @@
    "stripped_by_rule": {
     "function (Julia, Fortran)": 1
    },
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 946,
@@ -798,7 +795,7 @@
    "source": "src/ModelPhysics/Turbulence/turbulence_types.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 910,
@@ -826,7 +823,7 @@
    "source": "src/Multithread/spmvm.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 1725,
@@ -840,7 +837,7 @@
    "source": "src/Postprocess/Postprocess_0_field_average.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 1718,
@@ -854,7 +851,7 @@
    "source": "src/Postprocess/Postprocess_1_field_rms.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 1667,
@@ -868,7 +865,7 @@
    "source": "src/Postprocess/Postprocess_2_reynolds_stress_tensor.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 1763,
@@ -882,7 +879,7 @@
    "source": "src/Postprocess/Postprocess_3_Q-criterion.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 2219,
@@ -896,39 +893,36 @@
    "source": "src/Postprocess/Postprocess_4_probe.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 4634,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 4,
+   "kept_code_blocks": 5,
    "kind": "docstrings-julia",
    "names_redacted": 0,
    "path": "_docstrings/src/Postprocess/Postprocess_functions.jl.md",
    "sha256": "fb51088be4d5a18444f9391077912e8e0b184016b78a6a73015cbe685f59daab",
    "source": "src/Postprocess/Postprocess_functions.jl",
-   "stripped_blocks": 2,
+   "stripped_blocks": 1,
    "stripped_by_rule": {
-    "end of a compound statement": 1,
     "function (Julia, Fortran)": 1
    },
-   "tier": 6
+   "tier": 4
   },
   {
-   "bytes": 2807,
+   "bytes": 3078,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 4,
+   "kept_code_blocks": 5,
    "kind": "docstrings-julia",
    "names_redacted": 0,
    "path": "_docstrings/src/Preprocess/setFields.jl.md",
-   "sha256": "505a19b68c0343f840f8b7786b3ae65323a85414bd218086c93a29e6f8d80436",
+   "sha256": "1abb12c71af70fd9b1339e0b2ad353dfa36eb63ff41038a85a1b02ca4c9e9846",
    "source": "src/Preprocess/setFields.jl",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "end of a compound statement": 1
-   },
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
    "tier": 6
   },
   {
@@ -945,7 +939,7 @@
    "stripped_by_rule": {
     "struct": 1
    },
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 6469,
@@ -959,7 +953,7 @@
    "source": "src/Solve/AMG/0_AMG_types.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 2806,
@@ -1003,23 +997,21 @@
    "source": "src/Solve/Solve_1_Krylov_solvers.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
-   "bytes": 7481,
+   "bytes": 8440,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 4,
+   "kept_code_blocks": 6,
    "kind": "docstrings-julia",
    "names_redacted": 0,
    "path": "_docstrings/src/Solve/Solve_1_api.jl.md",
-   "sha256": "7b7f644b507f7fe6a0e795d538248e97392ce135f9b5abc84d8ca39c567a1307",
+   "sha256": "ff2ab9557d99dfa34562bb7421caab2e8a9fdca488cccc0bea13d62e59f16671",
    "source": "src/Solve/Solve_1_api.jl",
-   "stripped_blocks": 2,
-   "stripped_by_rule": {
-    "begin block": 2
-   },
-   "tier": 5
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
   },
   {
    "bytes": 2532,
@@ -1033,7 +1025,7 @@
    "source": "src/Solve/Solve_1_mixed_precision.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 1202,
@@ -1047,7 +1039,7 @@
    "source": "src/Solve/Solve_2_lagged_terms.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 2752,
@@ -1061,7 +1053,7 @@
    "source": "src/Solvers/Solvers_0_viscous_stress.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 2302,
@@ -1075,7 +1067,7 @@
    "source": "src/Solvers/Solvers_1_CSIMPLE.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 1378,
@@ -1089,7 +1081,7 @@
    "source": "src/Solvers/Solvers_1_LAPLACE.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 1569,
@@ -1103,7 +1095,7 @@
    "source": "src/Solvers/Solvers_1_SIMPLE-MRF.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 2192,
@@ -1117,7 +1109,7 @@
    "source": "src/Solvers/Solvers_1_SIMPLE.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 1615,
@@ -1131,7 +1123,7 @@
    "source": "src/Solvers/Solvers_2_CPISO.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 1440,
@@ -1145,24 +1137,23 @@
    "source": "src/Solvers/Solvers_2_PISO.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
-   "bytes": 10211,
+   "bytes": 11853,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 2,
+   "kept_code_blocks": 8,
    "kind": "docstrings-julia",
    "names_redacted": 0,
    "path": "_docstrings/src/Solvers/Solvers_3_solver_dispatch.jl.md",
-   "sha256": "b194cafd838ea74f0b5eb898011d1414288e73efb3d6c5b861268199f2aa78d1",
+   "sha256": "262465063e7743efbc41e4f9ad79d85d51e17c173cddc35efcb37beadd17776a",
    "source": "src/Solvers/Solvers_3_solver_dispatch.jl",
-   "stripped_blocks": 7,
+   "stripped_blocks": 1,
    "stripped_by_rule": {
-    "begin block": 6,
     "function (Julia, Fortran)": 1
    },
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 5088,
@@ -1176,7 +1167,7 @@
    "source": "src/Solvers/Solvers_4_Godunov.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 6748,
@@ -1190,7 +1181,7 @@
    "source": "src/Solvers/Solvers_5_Multiphase.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 1184,
@@ -1204,7 +1195,7 @@
    "source": "src/Solvers/Solvers_6_potential_flow.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 895,
@@ -1249,19 +1240,17 @@
    "tier": 3
   },
   {
-   "bytes": 13962,
+   "bytes": 14323,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 5,
+   "kept_code_blocks": 6,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/contributor_guide.md",
-   "sha256": "582bfa911818007df3ff7005f4dc85867aa30d988b587340e94c4716af678f79",
+   "sha256": "73260bad6922c88a72ffb709a337833242d60cf61731fe5c6338ace23aa85013",
    "source": "docs/src/contributor_guide.md",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "for loop (Julia)": 1
-   },
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
    "tier": 3
   },
   {
@@ -1304,7 +1293,7 @@
    "source": "docs/src/reference.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 48578,
@@ -1318,7 +1307,7 @@
    "source": "docs/src/release_notes.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 19,
@@ -1346,7 +1335,7 @@
    "source": "docs/src/user_guide/0_introduction_and_workflow.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 9781,
@@ -1360,7 +1349,7 @@
    "source": "docs/src/user_guide/1_preprocessing.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 25502,
@@ -1374,25 +1363,23 @@
    "source": "docs/src/user_guide/2_physics_and_models.md",
    "stripped_blocks": 4,
    "stripped_by_rule": {
-    "Julia short-form function": 3,
-    "begin block": 1
+    "Julia short-form function": 4
    },
    "tier": 3
   },
   {
-   "bytes": 25916,
+   "bytes": 26401,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 11,
+   "kept_code_blocks": 12,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/user_guide/3_numerical_setup.md",
-   "sha256": "02291dbdf28a2da561bc168777f27f6dcf986de957825b2d342d873c32312c30",
+   "sha256": "4564b5c29a7e1eb79ff16d05559b9f6b710159b7a754c2a4f269f8dd78edb8f9",
    "source": "docs/src/user_guide/3_numerical_setup.md",
-   "stripped_blocks": 3,
+   "stripped_blocks": 2,
    "stripped_by_rule": {
-    "Julia short-form function": 2,
-    "end of a compound statement": 1
+    "Julia short-form function": 2
    },
    "tier": 3
   },
@@ -1422,31 +1409,30 @@
    "source": "docs/src/user_guide/5_postprocessing.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
-   "bytes": 39215,
+   "bytes": 39882,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 22,
+   "kept_code_blocks": 25,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/user_guide/6_distributed_mpi.md",
-   "sha256": "7ea1cdfac622f5b501057c621ba3e3119e52531cc7a495e039b550883e262400",
+   "sha256": "6708d5072a3304a65095fd044d3a0d21626497504c3fb2efdfe476f7b3aeb786",
    "source": "docs/src/user_guide/6_distributed_mpi.md",
-   "stripped_blocks": 4,
+   "stripped_blocks": 1,
    "stripped_by_rule": {
-    "do block with arguments": 3,
     "module / program": 1
    },
    "tier": 3
   }
  ],
  "made_by": "benchmark/claims_r5/make_docs.py",
- "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 other pages, 5 docstring files matching them, 6 other docstring files; then path; greedy fit",
+ "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 docstring files whose source path, a qualified name or a docstring matches them, 5 other pages, 6 other docstring files; then path; greedy fit",
  "python_unparsed": [],
  "repo": "mberto79/XCALibre.jl",
  "rules": "Documentation only: README at the root, files under docs/ or doc/ (.md .rst .txt .tex; notebook markdown cells), and docstrings of Python and Julia sources (signature line and docstring, no bodies). Other languages: no docstrings extracted. Code blocks that define code are replaced by '[code block removed]'. Test, example and benchmark paths are excluded. A few names the repository may not contain are replaced by '[name removed]'.",
- "total_bytes": 384506,
+ "total_bytes": 389377,
  "tree_sha256": "2302d0d70aac120a042f57926f92133afaecd9e85b94a112b12bfad34c6403dd"
 }

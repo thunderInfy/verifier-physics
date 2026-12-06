@@ -2658,7 +2658,10 @@ actually performed on the data of the *field proxies* (e.g.
 ``field1_proxy%data(:)``). For instance, ``X_plus_Y`` Built-in adds the
 values of two fields accessed via their proxies in a loop over DoFs:
 
-[code block removed]
+.. code-block:: fortran
+
+  DO df=loop0_start,loop0_stop
+     field3_proxy%data(df) = field1_proxy%data(df) + field2_proxy%data(df)
 
 where the precise values of the loop limits depend on the use of
 :ref:`distributed memory <psykal_usage>`,
@@ -4127,7 +4130,24 @@ signature: class LFRicColourTrans(ColourTrans):
 Split an LFRic loop over cells into colours so that it can be
 parallelised. For example:
 
-[code block removed]
+>>> from psyclone.tests.utilities import get_psylayer_schedule
+>>> filename = "4.6_multikernel_invokes.f90"
+>>> schedule = get_psylayer_schedule(filename, api="lfric")
+>>>
+>>> from psyclone.psyir.nodes import Loop
+>>> from psyclone.transformations import (
+...     LFRicColourTrans, LFRicOMPParallelLoopTrans)
+>>>
+>>> ctrans = LFRicColourTrans()
+>>> otrans = LFRicOMPParallelLoopTrans()
+>>>
+>>> # Colour all of the loops
+>>> for child in schedule.walk(Loop, stop_type=Loop):
+...     ctrans.apply(child)
+>>>
+>>> # Then apply OpenMP to each of the colour loops
+>>> for child in schedule.walk(Loop, stop_type=Loop):
+...     otrans.apply(child.loop_body[0])
 
 Colouring in the LFRic API is subject to the following rules:
 
@@ -4156,7 +4176,13 @@ Modifies a kernel so that the number of dofs, number of layers and
 number of quadrature points are fixed in the kernel rather than
 being passed in by argument.
 
-[code block removed]
+.. code-block:: python
+
+    from psyclone.transformations import LFRicKernelConstTrans
+    trans = LFRicKernelConstTrans()
+    for kernel in schedule.coded_kernels():
+        trans.apply(kernel, number_of_layers=150)
+        kernel_schedule = kernel.get_callees()[0]
 
 
 [docstring: src.psyclone.transformations.LFRicOMPLoopTrans (src/psyclone/transformations.py, line 89)]

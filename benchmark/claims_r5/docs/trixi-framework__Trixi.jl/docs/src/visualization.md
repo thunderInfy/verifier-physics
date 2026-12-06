@@ -170,7 +170,25 @@ yields the following plot of vorticity:
 
 `ScalarPlotData2D` objects can also be used with Makie through `iplot`. For example, the
 following code plots two surfaces:
-[code block removed]
+```jldoctest iplot_with_ScalarPlotData2D
+julia> using Trixi, CairoMakie
+
+julia> redirect_stdout(devnull) do
+         # runs the elixir without any output from callbacks etc.
+         trixi_include(@__MODULE__,
+           joinpath(examples_dir(), "unstructured_2d_dgsem", "elixir_euler_wall_bc.jl"))
+       end;
+[ Info: You just called `trixi_include`. Julia may now compile the code, please be patient.
+
+julia> x = view(semi.cache.elements.node_coordinates, 1, :, :, :); # extracts the node x coordinates
+
+julia> y = view(semi.cache.elements.node_coordinates, 2, :, :, :); # extracts the node y coordinates
+
+julia> fig_ax_plt = iplot(ScalarPlotData2D((@. 1 - .25*(x^2 + y^2)), semi), plot_mesh=true, colormap=:viridis);
+
+julia> fig_ax_plt2 = iplot!(fig_ax_plt, ScalarPlotData2D((@. .125*(x+y)), semi), plot_mesh=true, colormap=:blues)
+FigureAxisPlot()
+```
 This creates the following plot:
 
 ![ScalarPlotData2D_example](https://user-images.githubusercontent.com/1156048/133856590-a9f0be02-8200-483b-af96-eab4a69bf2c7.png)
@@ -191,7 +209,20 @@ appropriate keyword arguments:
 
 For example, to plot the velocity field orthogonal to the yz-plane at different
 x-axis locations, you can execute
-[code block removed]
+```julia
+julia> trixi_include(joinpath(examples_dir(), "tree_3d_dgsem", "elixir_euler_taylor_green_vortex.jl"), tspan=(0.0, 1.0))
+[...]
+
+julia> plots = []
+Any[]
+
+julia> for x in range(0, stop=pi/2, length=6)
+         pd = PlotData2D(sol, slice=:yz, point=(x, 0.0, 0.0))
+         push!(plots, plot(pd["v1"], clims=(-1,1), title="x = "*string(round(x, digits=2))))
+       end
+
+julia> plot(plots..., layout=(2, 3), size=(750,350))
+```
 which results in a 2x3 grid of slices of the `yz`-plane:
 
 ![plot-v1-0.0-to-0.5pi](https://user-images.githubusercontent.com/72009492/130953841-58df57b2-aa96-4130-9b70-30151856f68f.PNG)
@@ -443,7 +474,15 @@ Trixi.jl's Makie support provides two interface levels:
 ### 1D visualization
 
 After running a 1D simulation, visualize the solution with
-[code block removed]
+```@example makie-1d
+using Trixi, CairoMakie
+redirect_stdout(devnull) do
+    trixi_include(@__MODULE__,
+        joinpath(examples_dir(), "tree_1d_dgsem", "elixir_advection_basic.jl"))
+end
+pd = PlotData1D(sol)
+plot(pd["scalar"])
+```
 
 The figure can be customized with any attributes from Makie:
 ```@example makie-1d
@@ -473,7 +512,15 @@ forwarded to the underlying Makie plot.
 ### 2D visualization
 
 After running a 2D simulation, visualize a single variable with
-[code block removed]
+```@example makie-2d
+using Trixi, CairoMakie
+redirect_stdout(devnull) do
+    trixi_include(@__MODULE__,
+        joinpath(examples_dir(), "tree_2d_dgsem", "elixir_euler_source_terms.jl"))
+end
+pd = PlotData2D(sol)
+plot(pd["rho"])
+```
 
 All variables at once:
 ```@example makie-2d

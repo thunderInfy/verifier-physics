@@ -3,7 +3,28 @@
 [docstring: SolverSetup (src/Solve/Solve_1_api.jl, line 79)]
 signature: SolverSetup(;
 
-    [code block removed]
+    SolverSetup(; 
+            # required keyword arguments 
+
+            solver::S, 
+            preconditioner::PT, 
+            convergence, 
+            relax,
+
+            # optional keyword arguments
+
+            float_type=Float64,
+            smoother=nothing,
+            limit=nothing,
+            itmax::Integer=1000, 
+            atol=(eps(float_type))^0.9,
+            rtol=float_type(1e-1),
+            precision=FullPrecision()
+
+        ) where {S,PT<:PreconditionerType} = begin
+
+            return SolverSetup(kwargs...)  
+    end
 
 This function is used to provide solver settings that will be used internally in XCALibre.jl. It returns a `SolverSetup` object with solver settings that are used internally by the flow solvers. 
 
@@ -103,7 +124,24 @@ runtime = Runtime(iterations=1000, write_interval=100,
 [docstring: Schemes (src/Solve/Solve_1_api.jl, line 290)]
 signature: @kwdef struct Schemes
 
-    [code block removed]
+    Schemes(;
+        # keyword arguments and their default values
+        time=SteadyState,
+        divergence=Linear, 
+        laplacian=Linear, 
+        gradient=Gauss,
+        limiter=nothing) = begin
+
+        # Returns Schemes struct used to configure discretisation
+
+        Schemes(
+            time=time,
+            divergence=divergence,
+            laplacian=laplacian,
+            gradient=gradient,
+            limiter=limiter
+        )   
+    end
 
 The `Schemes` struct is used at the top-level API to help users define discretisation schemes for every field solved.
 

@@ -35,7 +35,20 @@ fig #hide
 
 Key to the FVM are the _control volumes_, which are used to define volumes $\Omega_i$ around individual vertices $\vb x_i$ that we integrate the PDE over. To define these volumes, take $\vb x_i \in \Omega$, which is a vertex of $\mathcal T(\Omega)$, and take the set of triangles $\mathcal T_i = \{T_k\}$ that have $\vb x_i$ as a vertex. For each of these triangles $T_{k'} \in \mathcal T_i$, connect its centroid to the midpoints of the triangle's edges. Once this procedure is complete, we obtain a closed polygon around $\vb x_i$ that we denote by $\partial\Omega_i$ and whose interior defines the control volume $\Omega_i$. We show the result of this procedure, applied to the above domain, below, where we show the centroids in red and the control volume boundaries in blue.
 
-[code block removed]
+```@setup ex_tri
+centroids = NTuple{2,Float64}[]
+linesegments = NTuple{2,Float64}[]
+for T in each_solid_triangle(tri)
+    i, j, k = triangle_vertices(T)
+    p, q, r = get_point(tri, i, j, k)
+    cent = DelaunayTriangulation.triangle_centroid(p, q, r)
+    push!(centroids, cent)
+    u, v, w = DelaunayTriangulation.triangle_edge_midpoints(p, q, r)
+    push!(linesegments, cent, u, cent, v, cent, w)
+end
+linesegments!(ax, linesegments, color=:blue)
+scatter!(ax, centroids, color=:red, markersize=8)
+```
 
 ```@example ex_tri
 fig #hide
@@ -57,7 +70,80 @@ as a reference.
 | $\mathcal T_i$         | The set of triangles that have $\vb x_i$ as a vertex        | The black triangles surrounding $\vb x_i$ below                                                 |
 | $L_\sigma$             | The length of $\sigma \in \mathcal E_i$                     | The length of the magenta edge below                                                            |
 
-[code block removed]
+```@setup cv_notation
+using DelaunayTriangulation, CairoMakie, LinearAlgebra
+a, b, c, d, e, f = (0.0, 0.0),
+(2.0, 3.0),
+(4.0, -1.0),
+(1.0, -4.0),
+(-4.0, -2.0),
+(-4.0, 2.0)
+points = [a, b, c, d, e, f]
+tri = triangulate(points)
+
+centroids = NTuple{2,Float64}[]
+linesegments = NTuple{2,Float64}[]
+other_linesegments = NTuple{2,Float64}[]
+non_cv_midpoints = collect.([
+    (f .+ b) ./ 2,
+    (b .+ c) ./ 2,
+    (c .+ d) ./ 2,
+    (d .+ e) ./ 2,
+    (e .+ f) ./ 2
+])
+for T in each_solid_triangle(tri)
+    i, j, k = triangle_vertices(T)
+    p, q, r = get_point(tri, i, j, k)
+    cent = DelaunayTriangulation.triangle_centroid(p, q, r)
+    push!(centroids, cent)
+    u, v, w = DelaunayTriangulation.triangle_edge_midpoints(p, q, r)
+    any(≈(collect(u)), non_cv_midpoints) ? push!(other_linesegments, cent, u) : push!(linesegments, cent, u)
+    any(≈(collect(v)), non_cv_midpoints) ? push!(other_linesegments, cent, v) : push!(linesegments, cent, v)
+    any(≈(collect(w)), non_cv_midpoints) ? push!(other_linesegments, cent, w) : push!(linesegments, cent, w)
+end
+
+control_volume_verts = vcat(linesegments, centroids)
+cv_idx = collect(eachindex(control_volume_verts))
+DelaunayTriangulation.sort_convex_polygon!(cv_idx, control_volume_verts)
+fig, ax, sc = poly(control_volume_verts[cv_idx],
+    color=:lightgreen,
+    axis=(width=400, height=400))
+triplot!(tri,
+    show_convex_hull=false,
+    show_constrained_edges=false,
+    show_points=true,
+    markercolor=:black,
+    markersize=11)
+scatter!(ax, [a, b, c], color=:cyan, markersize=11, strokecolor=:black, strokewidth=1)
+linesegments!(ax, linesegments, color=:blue, linewidth=3)
+linesegments!(ax, other_linesegments, color=(:grey, 0.5))
+
+cidx = findfirst(≈(collect((f .+ a .+ b) ./ 3)), collect.(centroids))
+lidx = findfirst(≈(collect((f .+ a) ./ 2)), collect.(linesegments))
+u, v = centroids[cidx], linesegments[lidx]
+rot90_uv = [0 -1; 1 0] * collect(u .- v)
+rot90_uv = 0.8rot90_uv ./ norm(rot90_uv)
+m = (u .+ v) ./ 2
+p = scatter!(ax, [m], color=:blue, markersize=11, strokecolor=:black, strokewidth=1)
+arrows!(ax, [m[1]], [m[2]], [rot90_uv[1]], [rot90_uv[2]], color=:black)
+lines!(ax, [u, v], color=:magenta, linewidth=3)
+translate!(p, 0, 0, 1)
+
+scatter!(ax, centroids, color=:red, markersize=11, strokecolor=:black, strokewidth=1)
+text!(ax, -0.8, -1.7, text=L"\Omega_i", fontsize=24)
+text!(ax, -3.2, -1.0, text=L"\partial\Omega_i", fontsize=24)
+text!(ax, -2.0, 1.1, text=L"\sigma", fontsize=24)
+text!(ax, -2.4, 1.6, text=L"\hat{\mathbf{n}}_{\sigma}", fontsize=24)
+text!(ax, -1.4, 0.8, text=L"\mathbf{x}_{\sigma}", fontsize=24)
+text!(ax, 0.2, 0.0, text=L"\mathbf{x}_{i}", fontsize=24)
+text!(ax, 0.2, -0.5, text=L"v_{k1}", fontsize=24)
+text!(ax, 3.1, -1.3, text=L"v_{k2}", fontsize=24)
+text!(ax, 2.1, 2.9, text=L"v_{k3}", fontsize=24)
+text!(ax, 1.7, 1.5, text=L"T_k", fontsize=24)
+
+hidedecorations!(ax)
+resize_to_layout!(fig)
+```
 
 ```@example cv_notation
 fig #hide
@@ -264,7 +350,32 @@ When we apply the procedure above to each triangle, we will have computed the co
 
 To understand how to pick up contributions from a single edge, consider the figure below which shows some control volumes in the corner of a domain:
 
-[code block removed]
+```@setup ex_focus
+tri = triangulate_rectangle(0, 1, 0, 1, 10, 10, single_boundary = false)
+add_ghost_triangles!(tri)
+linesegs = NTuple{2, Float64}[]
+fig = Figure()
+ax = Axis(fig[1, 1], width=400, height=400)
+triplot!(tri,
+    show_convex_hull=false,
+    show_constrained_edges=false)
+for i in each_solid_vertex(tri)
+    cv = get_control_volume(tri, i)
+    L = lines!(ax, cv, color=:blue, linewidth=3)
+    translate!(L, 0, 0, 1)
+end
+xlims!(ax, -0.05, 0.2)
+ylims!(ax, -0.05, 0.2)
+lin = lines!(ax, [get_point(tri, 1, 2)...], color=:red, linewidth=6)
+translate!(lin, 0, 0, 2)
+sc = scatter!(ax, [get_point(tri, 1, 2)...], color=:red, markersize=12)
+translate!(sc, 0, 0, 2)
+text!(ax, (get_point(tri, 1) .- (0, 0.015))..., text = L"v_i", fontsize=24)
+text!(ax, (get_point(tri, 2) .- (0, 0.015))..., text = L"v_j", fontsize=24)
+fig
+hidedecorations!(ax)
+resize_to_layout!(fig)
+```
 
 ```@example ex_focus
 fig #hide

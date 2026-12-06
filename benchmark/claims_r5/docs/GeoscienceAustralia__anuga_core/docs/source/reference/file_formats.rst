@@ -316,7 +316,23 @@ a model's geometry can be drawn and edited in a GIS. Needs ``fiona`` and
 ``shapely`` (``pip install "anuga[data]"``); they are imported only when
 these functions are called.
 
-[code block removed]
+.. code-block:: python
+
+   import anuga
+
+   # Read a layer: one (N, 2) array per feature plus its attributes.
+   # A MultiPolygon gives one entry per part. Rings come back un-closed,
+   # as ANUGA holds polygons.
+   houses, attrs = anuga.gpkg2polygons('houses.gpkg')          # first layer
+   walls, _ = anuga.gpkg2polygons('model.gpkg', layer='riverwalls')
+   for poly, a in zip(houses, attrs):
+       domain.set_quantity('elevation', a['floors'] * 3.0, polygon=poly)
+
+   # Write polygons with attributes and a CRS (EPSG code, 'EPSG:32756' or WKT)
+   anuga.polygons2gpkg([poly1, poly2], 'regions.gpkg',
+                       attributes=[{'name': 'pond'}, {'name': 'weir'}],
+                       crs=32756, layer='regions')
+   anuga.gpkg_layers('model.gpkg')
 
 The two CSV conventions ANUGA already reads convert both ways:
 

@@ -7,64 +7,10 @@
  ],
  "dropped_for_cap": [
   {
-   "bytes": 10314,
-   "path": "docs/src/wyos/poissons_equation.md",
-   "source": "docs/src/wyos/poissons_equation.md",
-   "tier": 4
-  },
-  {
-   "bytes": 12632,
-   "path": "_docstrings/src/conditions.jl.md",
-   "source": "src/conditions.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 6266,
-   "path": "_docstrings/src/problem.jl.md",
-   "source": "src/problem.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 3221,
-   "path": "_docstrings/src/solve.jl.md",
-   "source": "src/solve.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 8863,
-   "path": "_docstrings/src/specific_problems/abstract_templates.jl.md",
-   "source": "src/specific_problems/abstract_templates.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 2752,
-   "path": "_docstrings/src/specific_problems/diffusion_equation.jl.md",
-   "source": "src/specific_problems/diffusion_equation.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 3083,
-   "path": "_docstrings/src/specific_problems/linear_reaction_diffusion_equations.jl.md",
-   "source": "src/specific_problems/linear_reaction_diffusion_equations.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 2216,
-   "path": "_docstrings/src/specific_problems/mean_exit_time.jl.md",
-   "source": "src/specific_problems/mean_exit_time.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 2209,
-   "path": "_docstrings/src/specific_problems/poissons_equation.jl.md",
-   "source": "src/specific_problems/poissons_equation.jl",
-   "tier": 6
-  },
-  {
-   "bytes": 912,
-   "path": "_docstrings/src/utils.jl.md",
-   "source": "src/utils.jl",
-   "tier": 6
+   "bytes": 193127,
+   "path": "docs/src/tutorials/maze.txt",
+   "source": "docs/src/tutorials/maze.txt",
+   "tier": 5
   }
  ],
  "excluded_counts": {
@@ -87,6 +33,20 @@
     "anonymous function bound to a name": 1
    },
    "tier": 0
+  },
+  {
+   "bytes": 12632,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 32,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/conditions.jl.md",
+   "sha256": "c86b278b62945ac71b3cab1569d514859c6979cae479eb4cb1e821f6e171dcce",
+   "source": "src/conditions.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
   },
   {
    "bytes": 1728,
@@ -114,7 +74,7 @@
    "source": "src/equations/main_equations.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 6
+   "tier": 4
   },
   {
    "bytes": 3003,
@@ -131,6 +91,66 @@
    "tier": 6
   },
   {
+   "bytes": 6266,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 8,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/problem.jl.md",
+   "sha256": "6970c5bc6a51decf6dc6cfb49e3164875b47b169a439d2b29a82a8382b09e9e1",
+   "source": "src/problem.jl",
+   "stripped_blocks": 1,
+   "stripped_by_rule": {
+    "abstract / primitive type": 1
+   },
+   "tier": 4
+  },
+  {
+   "bytes": 3221,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 5,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/solve.jl.md",
+   "sha256": "9c7452691fd51b0500cc6ccf123e7f02ba7aaec86b4bf191656784da3788795e",
+   "source": "src/solve.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 8863,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 13,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/specific_problems/abstract_templates.jl.md",
+   "sha256": "bc9ee361354d24bec79b966782840c2cb025fbdd0bf9420a27cca99ea2d8fdc0",
+   "source": "src/specific_problems/abstract_templates.jl",
+   "stripped_blocks": 1,
+   "stripped_by_rule": {
+    "abstract / primitive type": 1
+   },
+   "tier": 4
+  },
+  {
+   "bytes": 2752,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 3,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/specific_problems/diffusion_equation.jl.md",
+   "sha256": "84f3400e0352340dcffcf0b161867abb72ef3cb54eb0f69cae7ad524080912f4",
+   "source": "src/specific_problems/diffusion_equation.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
    "bytes": 1948,
    "directives_marked": 0,
    "directives_replaced": 0,
@@ -144,6 +164,64 @@
    "stripped_by_rule": {
     "anonymous function bound to a name": 1
    },
+   "tier": 6
+  },
+  {
+   "bytes": 3083,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 3,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/specific_problems/linear_reaction_diffusion_equations.jl.md",
+   "sha256": "d2cc54f43c799afeda3d5263691dd9c0c9e57e83d88a6f120487d025aeee9a65",
+   "source": "src/specific_problems/linear_reaction_diffusion_equations.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 2216,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 2,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/specific_problems/mean_exit_time.jl.md",
+   "sha256": "1f2284d45392884bb4f3b9e82e397ba1a488dfe32b032a46772925bedc3dee08",
+   "source": "src/specific_problems/mean_exit_time.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 2209,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/specific_problems/poissons_equation.jl.md",
+   "sha256": "82cd133e45f7a634d88db37edd2199c8b9e3343a6046cbf70fd8afe5877c8738",
+   "source": "src/specific_problems/poissons_equation.jl",
+   "stripped_blocks": 1,
+   "stripped_by_rule": {
+    "anonymous function bound to a name": 1
+   },
+   "tier": 6
+  },
+  {
+   "bytes": 912,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 2,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/utils.jl.md",
+   "sha256": "4fe5a9fc6e3d9257011f147d01a77228bb9703d1929d5012250a7ebbb5c596a3",
+   "source": "src/utils.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
    "tier": 6
   },
   {
@@ -172,76 +250,72 @@
    "source": "docs/src/interface.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
-   "bytes": 23210,
+   "bytes": 27408,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 6,
+   "kept_code_blocks": 9,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/math.md",
-   "sha256": "5a24451089cbaf90636fb3d88a36bf3980b3034dfa207cfecb2a6b08f1068b07",
+   "sha256": "24947f38fe53118005f84e6bbf89a478f1c95dd626c02433b15f9291244b9360",
    "source": "docs/src/math.md",
-   "stripped_blocks": 5,
+   "stripped_blocks": 2,
    "stripped_by_rule": {
     "anonymous function bound to a name": 1,
-    "end of a compound statement": 3,
     "function (Julia, Fortran)": 1
    },
    "tier": 3
   },
   {
-   "bytes": 4784,
+   "bytes": 5213,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 7,
+   "kept_code_blocks": 8,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/tutorials/diffusion_equation_in_a_wedge_with_mixed_boundary_conditions.md",
-   "sha256": "f37ab2d566d36ce6ea4081f05390fe4862e0c55ebcca7e020af480a5a664b17a",
+   "sha256": "83cf9ea953f6c68432b46707522378f2e0c7260f13de2d6f7befde559a0aafee",
    "source": "docs/src/tutorials/diffusion_equation_in_a_wedge_with_mixed_boundary_conditions.md",
-   "stripped_blocks": 4,
+   "stripped_blocks": 3,
    "stripped_by_rule": {
-    "anonymous function bound to a name": 3,
-    "end of a compound statement": 1
+    "anonymous function bound to a name": 3
    },
-   "tier": 4
+   "tier": 5
   },
   {
-   "bytes": 3108,
+   "bytes": 3494,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 7,
+   "kept_code_blocks": 8,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/tutorials/diffusion_equation_on_a_square_plate.md",
-   "sha256": "a8177ebf1ab6e5c7928330a5edbbfb8b3e953265403e003e1ab7d1a2091e3d51",
+   "sha256": "610fe2c8704af27716a760d3c35e9755cbb3c3da0253f42259e3f4f5479240df",
    "source": "docs/src/tutorials/diffusion_equation_on_a_square_plate.md",
-   "stripped_blocks": 4,
+   "stripped_blocks": 3,
    "stripped_by_rule": {
-    "anonymous function bound to a name": 3,
-    "end of a compound statement": 1
+    "anonymous function bound to a name": 3
    },
-   "tier": 4
+   "tier": 5
   },
   {
-   "bytes": 4993,
+   "bytes": 6136,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 12,
+   "kept_code_blocks": 14,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/tutorials/diffusion_equation_on_an_annulus.md",
-   "sha256": "80388d0044ccb0613fd25c44670bfe55fb39b7a9aa78a3e67ebb23df5e900a42",
+   "sha256": "0154d1856c590766af37d93d97088d39544781c96cfa32d47e40438e3aa69941",
    "source": "docs/src/tutorials/diffusion_equation_on_an_annulus.md",
-   "stripped_blocks": 5,
+   "stripped_blocks": 3,
    "stripped_by_rule": {
-    "anonymous function bound to a name": 2,
-    "end of a compound statement": 3
+    "anonymous function bound to a name": 3
    },
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 4171,
@@ -257,24 +331,23 @@
    "stripped_by_rule": {
     "anonymous function bound to a name": 3
    },
-   "tier": 4
+   "tier": 5
   },
   {
-   "bytes": 2441,
+   "bytes": 2946,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 5,
+   "kept_code_blocks": 6,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/tutorials/gray_scott_model_turing_patterns_from_a_coupled_reaction_diffusion_system.md",
-   "sha256": "268e301e09160966998a9648fac8713fe6cf8821aa656f764d9b078c6ca562c9",
+   "sha256": "8de0e577a0e42551e2a0482afe9f09838d50ff866f396a20f59ec2901157a159",
    "source": "docs/src/tutorials/gray_scott_model_turing_patterns_from_a_coupled_reaction_diffusion_system.md",
-   "stripped_blocks": 3,
+   "stripped_blocks": 2,
    "stripped_by_rule": {
-    "anonymous function bound to a name": 2,
-    "do block with arguments": 1
+    "anonymous function bound to a name": 2
    },
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 3861,
@@ -290,71 +363,52 @@
    "stripped_by_rule": {
     "anonymous function bound to a name": 2
    },
-   "tier": 4
+   "tier": 5
   },
   {
-   "bytes": 881,
+   "bytes": 5627,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 0,
+   "kept_code_blocks": 3,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/tutorials/keller_segel_chemotaxis.md",
-   "sha256": "2257af98473615880963b1b09186385ed5d7f28f0479ffbf28ed8efa339db442",
+   "sha256": "286131cdea33ffa85b58fdce3f71b6d014ec09994a0dd597de365203ab0ea4ea",
    "source": "docs/src/tutorials/keller_segel_chemotaxis.md",
-   "stripped_blocks": 3,
-   "stripped_by_rule": {
-    "do block with arguments": 1,
-    "end of a compound statement": 2
-   },
-   "tier": 4
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
   },
   {
-   "bytes": 4544,
+   "bytes": 4989,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 9,
+   "kept_code_blocks": 11,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/tutorials/laplaces_equation_with_internal_dirichlet_conditions.md",
-   "sha256": "193e25a7519dc6ae966883461a0a9a4742850baa3a16d8341f3f856b7e92d2ac",
+   "sha256": "db3a86a61a9359245f5555a4d39eb5e48158dfc20214f4a8941f28cf1823afea",
    "source": "docs/src/tutorials/laplaces_equation_with_internal_dirichlet_conditions.md",
-   "stripped_blocks": 6,
+   "stripped_blocks": 4,
    "stripped_by_rule": {
-    "anonymous function bound to a name": 2,
-    "end of a compound statement": 3,
+    "anonymous function bound to a name": 3,
     "function (Julia, Fortran)": 1
    },
-   "tier": 4
+   "tier": 5
   },
   {
-   "bytes": 193127,
+   "bytes": 12827,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 0,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/src/tutorials/maze.txt",
-   "sha256": "bb3f83fd212aa3c1679ed1e7d2cf930cdbe2344752b923fcf6f5cc9e4220e8e6",
-   "source": "docs/src/tutorials/maze.txt",
-   "stripped_blocks": 0,
-   "stripped_by_rule": {},
-   "tier": 4
-  },
-  {
-   "bytes": 10481,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 13,
+   "kept_code_blocks": 16,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/tutorials/mean_exit_time.md",
-   "sha256": "0a8c643dfa309a21b86f3e7b45d9ecab3e5b33730f5d97ad600e0b09e5ca802a",
+   "sha256": "ce49d09e5a054360f4ea612f7f53fb3af45ced126ffdcade3bd5012e8d38b95b",
    "source": "docs/src/tutorials/mean_exit_time.md",
-   "stripped_blocks": 11,
+   "stripped_blocks": 8,
    "stripped_by_rule": {
-    "anonymous function bound to a name": 6,
-    "end of a compound statement": 4,
+    "anonymous function bound to a name": 7,
     "function (Julia, Fortran)": 1
    },
    "tier": 3
@@ -374,88 +428,83 @@
    "tier": 1
   },
   {
-   "bytes": 8378,
+   "bytes": 12165,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 8,
+   "kept_code_blocks": 12,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/tutorials/piecewise_linear_and_natural_neighbour_interpolation_for_an_advection_diffusion_equation.md",
-   "sha256": "44816db7a4b508ec60d9505c07d04d0d7bdd181cdfbc5718b1b1dd76514c8cfe",
+   "sha256": "d4956abc6ce4ce7d7d9da425e8f3454c5e68de69d2560f31caaf3bf9a51b419b",
    "source": "docs/src/tutorials/piecewise_linear_and_natural_neighbour_interpolation_for_an_advection_diffusion_equation.md",
-   "stripped_blocks": 7,
+   "stripped_blocks": 3,
    "stripped_by_rule": {
-    "anonymous function bound to a name": 3,
-    "end of a compound statement": 4
+    "anonymous function bound to a name": 3
    },
-   "tier": 4
+   "tier": 5
   },
   {
-   "bytes": 3438,
+   "bytes": 4347,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 2,
+   "kept_code_blocks": 3,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/tutorials/porous_fisher_equation_and_travelling_waves.md",
-   "sha256": "8a41da517a07c57dee5a0cfae1fc815494be72ad097205c6c6eeacf9a37b5ce1",
+   "sha256": "49bc2cd92cb809664ca9498b735ac2c58bb885f33ec63240ccd5e86740336f38",
    "source": "docs/src/tutorials/porous_fisher_equation_and_travelling_waves.md",
-   "stripped_blocks": 4,
+   "stripped_blocks": 3,
    "stripped_by_rule": {
     "Julia short-form function": 1,
-    "anonymous function bound to a name": 2,
-    "end of a compound statement": 1
+    "anonymous function bound to a name": 2
    },
-   "tier": 4
+   "tier": 5
   },
   {
-   "bytes": 3714,
-   "directives_marked": 0,
-   "directives_replaced": 0,
-   "kept_code_blocks": 7,
-   "kind": "doc",
-   "names_redacted": 0,
-   "path": "docs/src/tutorials/porous_medium_equation.md",
-   "sha256": "a953c4c8509e9282b403fbae7222ddd6b5074039b740af82438d3c23aab3872a",
-   "source": "docs/src/tutorials/porous_medium_equation.md",
-   "stripped_blocks": 6,
-   "stripped_by_rule": {
-    "anonymous function bound to a name": 4,
-    "end of a compound statement": 2
-   },
-   "tier": 4
-  },
-  {
-   "bytes": 6573,
+   "bytes": 4571,
    "directives_marked": 0,
    "directives_replaced": 0,
    "kept_code_blocks": 9,
    "kind": "doc",
    "names_redacted": 0,
-   "path": "docs/src/tutorials/reaction_diffusion_brusselator_system_of_pdes.md",
-   "sha256": "eed9ee96527145de125af94df138c6cd2711bd1f88ed63e9c9cf75a234d1132c",
-   "source": "docs/src/tutorials/reaction_diffusion_brusselator_system_of_pdes.md",
-   "stripped_blocks": 6,
+   "path": "docs/src/tutorials/porous_medium_equation.md",
+   "sha256": "737530c24936ae2a3adf19eb2f8627a79b0fe35324b895bf809d5b7ec57d4c10",
+   "source": "docs/src/tutorials/porous_medium_equation.md",
+   "stripped_blocks": 4,
    "stripped_by_rule": {
-    "anonymous function bound to a name": 5,
-    "end of a compound statement": 1
+    "anonymous function bound to a name": 4
    },
-   "tier": 4
+   "tier": 5
   },
   {
-   "bytes": 2923,
+   "bytes": 7189,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 6,
+   "kept_code_blocks": 10,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/src/tutorials/reaction_diffusion_brusselator_system_of_pdes.md",
+   "sha256": "5a4f3715c2d1add2e552af72e86eb08f81cd025b365f34472ff72de5b72f624d",
+   "source": "docs/src/tutorials/reaction_diffusion_brusselator_system_of_pdes.md",
+   "stripped_blocks": 5,
+   "stripped_by_rule": {
+    "anonymous function bound to a name": 5
+   },
+   "tier": 5
+  },
+  {
+   "bytes": 3352,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 7,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/tutorials/reaction_diffusion_equation_with_a_time_dependent_dirichlet_boundary_condition_on_a_disk.md",
-   "sha256": "e4dbbea46a1b04889a1850ea3937ab44e5e88fdce8cf104461722986b9677a46",
+   "sha256": "be7c5fe2eab37a86f3bd6c78fe16c6c2b0f92e7cbe2117649bcdb2843b70b9ff",
    "source": "docs/src/tutorials/reaction_diffusion_equation_with_a_time_dependent_dirichlet_boundary_condition_on_a_disk.md",
-   "stripped_blocks": 3,
+   "stripped_blocks": 2,
    "stripped_by_rule": {
-    "anonymous function bound to a name": 2,
-    "end of a compound statement": 1
+    "anonymous function bound to a name": 2
    },
    "tier": 3
   },
@@ -474,25 +523,24 @@
     "Julia short-form function": 1,
     "anonymous function bound to a name": 2
    },
-   "tier": 4
+   "tier": 5
   },
   {
-   "bytes": 10417,
+   "bytes": 12224,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 18,
+   "kept_code_blocks": 21,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/wyos/diffusion_equations.md",
-   "sha256": "9676842fad8c41d7ee700d4d829bba2c0ef63ccf1b50da64e0def86f992cdd59",
+   "sha256": "0c194daa63a945842070708b122d955e3818ee6238c258d44a67f3204d806e45",
    "source": "docs/src/wyos/diffusion_equations.md",
-   "stripped_blocks": 11,
+   "stripped_blocks": 8,
    "stripped_by_rule": {
     "anonymous function bound to a name": 2,
-    "end of a compound statement": 3,
     "function (Julia, Fortran)": 6
    },
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 5548,
@@ -509,25 +557,24 @@
     "anonymous function bound to a name": 4,
     "function (Julia, Fortran)": 2
    },
-   "tier": 4
+   "tier": 5
   },
   {
-   "bytes": 4343,
+   "bytes": 4742,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 10,
+   "kept_code_blocks": 11,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/wyos/linear_reaction_diffusion_equations.md",
-   "sha256": "24a026157084a889ea5d642f1abf4a73f9597e7db256e29e23d15b89600911fc",
+   "sha256": "49eaae3140dd10a095910befff2267a1167d2ed018a94136bbab65327e348c3f",
    "source": "docs/src/wyos/linear_reaction_diffusion_equations.md",
-   "stripped_blocks": 4,
+   "stripped_blocks": 3,
    "stripped_by_rule": {
     "anonymous function bound to a name": 1,
-    "end of a compound statement": 1,
     "function (Julia, Fortran)": 2
    },
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 5711,
@@ -559,13 +606,30 @@
    "stripped_blocks": 0,
    "stripped_by_rule": {},
    "tier": 1
+  },
+  {
+   "bytes": 10314,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 23,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/src/wyos/poissons_equation.md",
+   "sha256": "65e0be44912730faecb6bd86a906d52f92f71c8119678f139d526eaf216c9ec1",
+   "source": "docs/src/wyos/poissons_equation.md",
+   "stripped_blocks": 13,
+   "stripped_by_rule": {
+    "anonymous function bound to a name": 3,
+    "function (Julia, Fortran)": 10
+   },
+   "tier": 5
   }
  ],
  "made_by": "benchmark/claims_r5/make_docs.py",
- "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 other pages, 5 docstring files matching them, 6 other docstring files; then path; greedy fit",
+ "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 docstring files whose source path, a qualified name or a docstring matches them, 5 other pages, 6 other docstring files; then path; greedy fit",
  "python_unparsed": [],
  "repo": "SciML/FiniteVolumeMethod.jl",
  "rules": "Documentation only: README at the root, files under docs/ or doc/ (.md .rst .txt .tex; notebook markdown cells), and docstrings of Python and Julia sources (signature line and docstring, no bodies). Other languages: no docstrings extracted. Code blocks that define code are replaced by '[code block removed]'. Test, example and benchmark paths are excluded. A few names the repository may not contain are replaced by '[name removed]'.",
- "total_bytes": 399667,
+ "total_bytes": 282010,
  "tree_sha256": "37166a598f3e40bffd8593bcfdcb7a91f27b5294811f8506a8ca177f43aec551"
 }

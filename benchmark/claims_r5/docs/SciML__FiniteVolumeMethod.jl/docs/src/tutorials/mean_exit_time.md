@@ -141,7 +141,26 @@ The mesh is defined as follows. To help the accuracy of the solution,
 we add more triangles around the interior circle by putting some constrained
 edges there.
 
-[code block removed]
+````@example mean_exit_time
+using DelaunayTriangulation, FiniteVolumeMethod, CairoMakie
+R₁, R₂ = 2.0, 3.0
+circle = CircularArc((0.0, R₂), (0.0, R₂), (0.0, 0.0))
+points = NTuple{2, Float64}[]
+tri = triangulate(points; boundary_nodes = [circle])
+θ = LinRange(0, 2π, 250)
+xin = @views @. R₁ * cos(θ)[begin:(end - 1)]
+yin = @views @. R₁ * sin(θ)[begin:(end - 1)]
+add_point!(tri, xin[1], yin[1])
+for i in 2:length(xin)
+    add_point!(tri, xin[i], yin[i])
+    n = DelaunayTriangulation.num_points(tri)
+    add_segment!(tri, n - 1, n)
+end
+n = DelaunayTriangulation.num_points(tri)
+add_segment!(tri, n - 1, n)
+refine!(tri; max_area = 1e-3get_area(tri))
+triplot(tri)
+````
 
 ````@example mean_exit_time
 mesh = FVMGeometry(tri)
@@ -262,7 +281,30 @@ we only allow particles to exit through a small part of the boundary,
 reflecting off all other parts. For the reflecting boundary condition,
 this is enforced by using Neumann boundary conditions.
 
-[code block removed]
+````@example mean_exit_time
+ϵr = 0.25
+dirichlet_circle = CircularArc((R₂ * cos(ϵr), R₂ * sin(ϵr)), (
+    R₂ * cos(2π - ϵr), R₂ * sin(2π - ϵr)), (0.0, 0.0))
+neumann_circle = CircularArc((R₂ * cos(2π - ϵr), R₂ * sin(2π - ϵr)), (
+    R₂ * cos(ϵr), R₂ * sin(ϵr)), (0.0, 0.0))
+boundary_nodes = [[dirichlet_circle], [neumann_circle]]
+points = NTuple{2, Float64}[]
+tri = triangulate(points; boundary_nodes)
+xin = @views (@. R1_f(θ) * cos(θ))[begin:(end - 1)]
+yin = @views (@. R1_f(θ) * sin(θ))[begin:(end - 1)]
+add_point!(tri, xin[1], yin[1])
+for i in 2:length(xin)
+    add_point!(tri, xin[i], yin[i])
+    n = DelaunayTriangulation.num_points(tri)
+    add_segment!(tri, n - 1, n)
+end
+n = DelaunayTriangulation.num_points(tri)
+add_segment!(tri, n - 1, n)
+add_point!(tri, 0.0, 0.0)
+origin_idx = DelaunayTriangulation.num_points(tri)
+refine!(tri; max_area = 1e-3get_area(tri))
+triplot(tri)
+````
 
 [code block removed]
 
@@ -270,7 +312,28 @@ Now, as a last constraint, let's add a hole. We'll put hole at the origin,  and 
 move the point hole to $(-2, 0)$ rather than at the origin, and we'll also put a hole at
 $(0, 2.95)$.
 
-[code block removed]
+````@example mean_exit_time
+hole = CircularArc((0.0, 1.0), (0.0, 1.0), (0.0, 0.0), positive = false)
+boundary_nodes = [[[dirichlet_circle], [neumann_circle]], [[hole]]]
+points = NTuple{2, Float64}[]
+tri = triangulate(points; boundary_nodes)
+xin = @views (@. R1_f(θ) * cos(θ))[begin:(end - 1)]
+yin = @views (@. R1_f(θ) * sin(θ))[begin:(end - 1)]
+add_point!(tri, xin[1], yin[1])
+for i in 2:length(xin)
+    add_point!(tri, xin[i], yin[i])
+    n = DelaunayTriangulation.num_points(tri)
+    add_segment!(tri, n - 1, n)
+end
+n = DelaunayTriangulation.num_points(tri)
+add_segment!(tri, n - 1, n)
+add_point!(tri, -2.0, 0.0)
+add_point!(tri, 0.0, 2.95)
+pointhole_idxs = [
+    DelaunayTriangulation.num_points(tri), DelaunayTriangulation.num_points(tri) - 1]
+refine!(tri; max_area = 1e-3get_area(tri))
+triplot(tri)
+````
 
 The boundary condition we'll use at the new interior hole
 will be an absorbing boundary condition.

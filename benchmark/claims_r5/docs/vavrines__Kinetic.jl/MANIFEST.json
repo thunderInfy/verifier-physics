@@ -12,19 +12,17 @@
  },
  "files": [
   {
-   "bytes": 8250,
+   "bytes": 9214,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 2,
+   "kept_code_blocks": 3,
    "kind": "readme",
    "names_redacted": 0,
    "path": "README.md",
-   "sha256": "f72f5d0f273c2ec651f0858909916e38373913991c996bc5591798f492e30476",
+   "sha256": "0ef6f031b939ff16acdf1b6564e82770b6ff9205453b7c8c02c106acbbea7fc2",
    "source": "README.md",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "end of a compound statement": 1
-   },
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
    "tier": 0
   },
   {
@@ -39,7 +37,7 @@
    "source": "example/gas/sod_from_scratch.jl",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 5
+   "tier": 4
   },
   {
    "bytes": 389,
@@ -95,7 +93,7 @@
    "source": "docs/src/api_config.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 39,
@@ -109,7 +107,7 @@
    "source": "docs/src/api_geo.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 31,
@@ -123,7 +121,7 @@
    "source": "docs/src/api_io.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 335,
@@ -137,7 +135,7 @@
    "source": "docs/src/api_math.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 36,
@@ -151,7 +149,7 @@
    "source": "docs/src/api_phase.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 207,
@@ -179,7 +177,7 @@
    "source": "docs/src/api_theory.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 5417,
@@ -193,72 +191,63 @@
    "source": "docs/src/contribution.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
-   "bytes": 1433,
+   "bytes": 1725,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 5,
+   "kept_code_blocks": 6,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/eg_advection.md",
-   "sha256": "d3b026ebde55bda4e58f052f95d6e2d7a6e6724eed73f3497103003640acaae3",
+   "sha256": "70c6e5c5a557bbad134c2d859289cbfcafadc4ba69284f588c8a25bcd89bb66d",
    "source": "docs/src/eg_advection.md",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "end of a compound statement": 1
-   },
-   "tier": 4
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
   },
   {
-   "bytes": 941,
+   "bytes": 1231,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 1,
+   "kept_code_blocks": 2,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/eg_burgers.md",
-   "sha256": "dc6324ed5c5acc70f088f3179d03d763ed105078dff11bbb57e4560e565dae3e",
+   "sha256": "e1d3eb9d71052d38aeb909f436754b17542c7f62e9f7fefe038cec8dfe815032",
    "source": "docs/src/eg_burgers.md",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "end of a compound statement": 1
-   },
-   "tier": 4
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
   },
   {
-   "bytes": 1451,
+   "bytes": 6403,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 3,
+   "kept_code_blocks": 6,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/eg_cavity.md",
-   "sha256": "d5a8c3a50318dbdf6e3e8ac5b490fa7da1800b7b9ff0c77d1cad5e9944987207",
+   "sha256": "d8cb09a330571696e1045754af9d459b8aa4694de156528cc782d88e032c9077",
    "source": "docs/src/eg_cavity.md",
-   "stripped_blocks": 3,
-   "stripped_by_rule": {
-    "begin block": 1,
-    "for loop (Julia)": 2
-   },
-   "tier": 4
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
   },
   {
-   "bytes": 2575,
+   "bytes": 2758,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 3,
+   "kept_code_blocks": 4,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/eg_shock.md",
-   "sha256": "7ab0b58781ea326abbefcd255c65b41de3b6386ccfb4495f11ae89a5ac0534d7",
+   "sha256": "357e00bcdc65624510fb93a65a93deec7b441fcdf8784a014de759742722b1cf",
    "source": "docs/src/eg_shock.md",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "for loop (Julia)": 1
-   },
-   "tier": 4
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
   },
   {
    "bytes": 1781,
@@ -272,23 +261,21 @@
    "source": "docs/src/fortran1.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
-   "bytes": 819,
+   "bytes": 3110,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 0,
+   "kept_code_blocks": 1,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/fortran2.md",
-   "sha256": "5dc24e9b0fb288fa5f6d06b87f6dc2d5403cde255dc2deea28a24415f73c732f",
+   "sha256": "943d581ea87e7fcb6bec70209dd7a75a03ed4f18a450e6105a64998c0501487a",
    "source": "docs/src/fortran2.md",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "begin block": 1
-   },
-   "tier": 4
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
   },
   {
    "bytes": 44,
@@ -302,7 +289,7 @@
    "source": "docs/src/function_index.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 3307,
@@ -330,7 +317,7 @@
    "source": "docs/src/install.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 3276,
@@ -344,23 +331,23 @@
    "source": "docs/src/kitml1.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
-   "bytes": 2250,
+   "bytes": 4274,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 1,
+   "kept_code_blocks": 3,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/kitml2.md",
-   "sha256": "99fac6f53b6b89029be930ed72ad9efc20d1d9aca24fdb8273ca1466cfb5b633",
+   "sha256": "a67bc66f5ca774f40f49e6e3d79c1a1d4544be00ddd2f6eccc47759179b004ad",
    "source": "docs/src/kitml2.md",
-   "stripped_blocks": 3,
+   "stripped_blocks": 1,
    "stripped_by_rule": {
-    "begin block": 3
+    "function (Julia, Fortran)": 1
    },
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 2928,
@@ -374,41 +361,35 @@
    "source": "docs/src/para_cuda.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
-   "bytes": 1486,
+   "bytes": 4192,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 0,
+   "kept_code_blocks": 4,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/para_dist.md",
-   "sha256": "00f734be7b86da445ad1896a7e13f5cafa7d215223403a47b93f1d9001b64b5f",
+   "sha256": "00c491259787a49daf0fe2630863359d7bad613dae843d7a758d4508a4b16e60",
    "source": "docs/src/para_dist.md",
-   "stripped_blocks": 4,
-   "stripped_by_rule": {
-    "begin block": 1,
-    "end of a compound statement": 2,
-    "for loop (Julia)": 1
-   },
-   "tier": 4
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
   },
   {
-   "bytes": 1315,
+   "bytes": 1687,
    "directives_marked": 0,
    "directives_replaced": 0,
-   "kept_code_blocks": 3,
+   "kept_code_blocks": 4,
    "kind": "doc",
    "names_redacted": 0,
    "path": "docs/src/para_thread.md",
-   "sha256": "9b97b0197d661d5388c446469adfd15cf9a517b27d1e761189feb4b2ddd496a9",
+   "sha256": "01d879ff01c6341fdb7e3273b50f377162732827ec3c2b59bf945fbee4b9264d",
    "source": "docs/src/para_thread.md",
-   "stripped_blocks": 1,
-   "stripped_by_rule": {
-    "end of a compound statement": 1
-   },
-   "tier": 4
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
   },
   {
    "bytes": 472,
@@ -424,7 +405,7 @@
    "stripped_by_rule": {
     "function (Julia, Fortran)": 1
    },
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 5394,
@@ -438,7 +419,7 @@
    "source": "docs/src/physics.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 1436,
@@ -452,7 +433,7 @@
    "source": "docs/src/python.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 1664,
@@ -466,7 +447,7 @@
    "source": "docs/src/reference.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 458,
@@ -578,7 +559,7 @@
    "source": "docs/src/tutorial.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 885,
@@ -606,7 +587,7 @@
    "source": "docs/src/type_domain.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 811,
@@ -620,7 +601,7 @@
    "source": "docs/src/type_fvm.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 407,
@@ -634,7 +615,7 @@
    "source": "docs/src/type_ib.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 1051,
@@ -648,7 +629,7 @@
    "source": "docs/src/type_property.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 758,
@@ -662,7 +643,7 @@
    "source": "docs/src/type_setup.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   },
   {
    "bytes": 1156,
@@ -676,14 +657,14 @@
    "source": "docs/src/type_velocity.md",
    "stripped_blocks": 0,
    "stripped_by_rule": {},
-   "tier": 4
+   "tier": 5
   }
  ],
  "made_by": "benchmark/claims_r5/make_docs.py",
- "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 other pages, 5 docstring files matching them, 6 other docstring files; then path; greedy fit",
+ "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 docstring files whose source path, a qualified name or a docstring matches them, 5 other pages, 6 other docstring files; then path; greedy fit",
  "python_unparsed": [],
  "repo": "vavrines/Kinetic.jl",
  "rules": "Documentation only: README at the root, files under docs/ or doc/ (.md .rst .txt .tex; notebook markdown cells), and docstrings of Python and Julia sources (signature line and docstring, no bodies). Other languages: no docstrings extracted. Code blocks that define code are replaced by '[code block removed]'. Test, example and benchmark paths are excluded. A few names the repository may not contain are replaced by '[name removed]'.",
- "total_bytes": 66586,
+ "total_bytes": 80660,
  "tree_sha256": "b60056b1380ca44e6e41014009a325a447cfd87cc370c6bd3dd85691eed9f842"
 }
