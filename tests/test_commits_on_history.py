@@ -56,8 +56,9 @@ OFF_HISTORY = {
 }
 
 # Upstream commit ids written as "commit <hex>" in files we may not edit: each is hashed by a PIN line, a manifest, a
-# Lean store key, a receipt sidecar or the numbers.tex input hashes (every file under benchmark/ is a known_faults
-# input). They name other projects' commits, verbatim as a tool printed them or as the adapter pinned its source.
+# Lean store key, a receipt sidecar or (until 2026-12-06) the numbers.tex input hashes (every file under benchmark/
+# was a known_faults input; numbers.tex now records values, checked by recomputing them). They name other projects'
+# commits, verbatim as a tool printed them or as the adapter pinned its source.
 # path glob -> (the ids allowed there, why). Only these ids, only in these files; a new one fails.
 FROZEN_UPSTREAM = {
     "benchmark/artifact_harvest/exec_*/adapters/*.jl": (

@@ -55,10 +55,40 @@ def _paper_numbers():
     return mod
 
 
+# What each function run through _out touched, from Python's audit events: the files it opened ("open") and the
+# directories it listed ("os.scandir", "os.listdir"; glob and rglob list through these), as paths relative to ROOT.
+_TOUCHED: dict[str, dict[str, set]] = {}
+_TRACING: list = []          # [function name] while _out runs one; the hook records nothing otherwise
+
+
+def _audit(event, args):
+    if not _TRACING or event not in ("open", "os.scandir", "os.listdir") or not args:
+        return
+    path = args[0]
+    if isinstance(path, bytes):
+        path = path.decode(errors="replace")
+    if not isinstance(path, (str, Path)):
+        return                                  # a file descriptor
+    p = Path(path)
+    p = (p if p.is_absolute() else Path.cwd() / p).resolve()
+    if p.is_relative_to(ROOT):
+        kind = "open" if event == "open" else "list"
+        _TOUCHED.setdefault(_TRACING[-1], {"open": set(), "list": set()})[kind].add(str(p.relative_to(ROOT)))
+
+
+import sys as _sys        # noqa: E402
+_sys.addaudithook(_audit)
+
+
 @functools.cache
 def _out(name: str) -> dict:
-    """paper_numbers.py's function `name`, run once per test session (several take minutes)."""
-    return _paper_numbers().ALL[name]()
+    """paper_numbers.py's function `name`, run once per test session (several take minutes); what it touched is in
+    _TOUCHED[name]."""
+    _TRACING.append(name)
+    try:
+        return _paper_numbers().ALL[name]()
+    finally:
+        _TRACING.pop()
 
 
 def test_every_repro_target_resolves():
@@ -109,30 +139,39 @@ def test_every_rn_key_is_one_paper_numbers_defines():
 
 
 def test_numbers_tex_is_what_paper_numbers_gives_now():
-    """numbers.tex is what paper_numbers.py generates now from the data files and the checker. A function runs
-    only if a file it reads changed since numbers.tex was generated (its recorded inputs sha256); otherwise its
-    recorded values are the ones these files gave. The commit of the data files is recomputed every time.
-    After a rebase over checker or data changes, run --write-table to restore the fast path (the check stays
-    correct if you don't, only slower: every function whose inputs moved reruns)."""
+    """numbers.tex is what paper_numbers.py generates now from the data files and the checker: every function runs
+    again (most are run by other tests of the session anyway) and each value must equal the recorded one exactly.
+    Only the functions of paper_numbers.HASHED (lean_replay: too slow to run each time, and no other test runs it)
+    are skipped while the files they read hash as recorded; after a rebase over a change to one of those files,
+    run --write-table to restore the fast path (the check stays correct if you don't, only slower)."""
     pn = _paper_numbers()
     differ, ran = pn._numbers_differing((PAPER / "numbers.tex").read_text(), compute=_out)
     assert not differ, (differ, HINT)
-    assert "data_commit" in ran
-    if set(ran) - pn.ALWAYS:
-        warnings.warn(f"inputs of {sorted(set(ran) - pn.ALWAYS)} changed but not their numbers; {HINT} to record "
-                      "the new inputs, or this test recomputes them on every run")
+    fns = set(dict.fromkeys(fn for fn, *_ in pn.NUMBERS.values()))
+    assert fns - set(pn.HASHED) <= set(ran)
+    if set(ran) & set(pn.HASHED):
+        warnings.warn(f"inputs of {sorted(set(ran) & set(pn.HASHED))} changed but not their numbers; {HINT} to "
+                      "record the new inputs, or this test recomputes them on every run")
+
+
+class _Ran(Exception):
+    pass
 
 
 def test_numbers_check_recomputes_when_an_input_changes(tmp_path):
-    """On a copy of the files paper_numbers.py reads, with numbers.tex's input hashes recorded afresh from the
-    copy: unchanged, the check runs nothing but the git log; after an
-    edit to heldout_verdicts.json it reruns the functions that read benchmark/outside/ and reports the changed
-    number; a value edited by hand in numbers.tex is refused."""
+    """On a copy of the files paper_numbers.py reads, with lean_replay's input hash recorded afresh from the copy:
+    unchanged, the check runs every function but lean_replay and finds nothing; after an edit to
+    heldout_verdicts.json it reports the changed number; a value edited by hand is reported as differing (or, for
+    lean_replay, refused by the values sha256 of its line); an edit to a file lean_replay reads makes it run."""
     import importlib.util
     import shutil
     pn = _paper_numbers()
     skip = shutil.ignore_patterns(*pn._SKIP, "*.pyc")
-    for rel in dict.fromkeys(pn.CODE + pn._OUTSIDE + ("papers/scheme-claims/numbers.tex",)):
+    copied = pn.HASHED["lean_replay"] + (
+        "data", "papers/scheme-claims/numbers.tex", "benchmark/scheme-claims", "benchmark/outside",
+        "benchmark/outside_v2", "benchmark/outside_v3", "benchmark/reconstruction", "benchmark/tally.py",
+        "benchmark/outside_special_unscored.py")
+    for rel in dict.fromkeys(copied):
         (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
         if (ROOT / rel).is_dir():
             shutil.copytree(ROOT / rel, tmp_path / rel, ignore=skip)
@@ -142,42 +181,71 @@ def test_numbers_check_recomputes_when_an_input_changes(tmp_path):
     copy = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(copy)
     assert copy.ROOT == tmp_path
-    # record the copy's own input hashes (and the data commit now), so the test does not depend on numbers.tex
-    # having been regenerated since the last rebase; the recorded values are kept and nothing runs
+    # record the copy's own lean_replay input hash, so the test does not depend on numbers.tex having been
+    # regenerated since the last rebase; the recorded values are kept
     recorded = {k: (v, fn) for k, v, fn in copy._PNSET.findall((PAPER / "numbers.tex").read_text())}
-    recorded |= {k: (copy._value(k, _out(fn)), fn) for k, (_, fn) in recorded.items() if fn in copy.ALWAYS}
     text = copy._numbers_tex(numbers=recorded)
     ran = []
 
-    def compute(fn):     # the copy has no git history: the data commit and the unchanged functions come from here
+    def compute(fn):     # the copy has no git history: every function but the edited one comes from the real tree
         ran.append(fn)
+        if fn == "lean_replay":
+            raise _Ran(fn)
         return copy.ALL[fn]() if fn == "outside_heldout" else _out(fn)
 
-    assert copy._numbers_differing(text, compute) == ({}, ["data_commit"])
+    fns = list(dict.fromkeys(fn for fn, *_ in copy.NUMBERS.values()))
+    differ, did = copy._numbers_differing(text, compute)
+    assert differ == {} and did == ran == [fn for fn in fns if fn != "lean_replay"]
     f = tmp_path / "benchmark/outside/heldout_verdicts.json"
     v = json.loads(f.read_text())
     v["pin"]["checker"] = "0" * 40
     f.write_text(json.dumps(v))
-    ran.clear()
-    differ, stale = copy._numbers_differing(text, compute)
-    # every function that reads benchmark/outside/ (outside_v4 reads only its own directory's freeze record)
-    # (nor do the trust section's functions, which read benchmark/mutation, benchmark/policy_dev, two test files,
-    # the stored measurement of the quantifier rule and docs/TRUST.md)
-    elsewhere = {"bench_counts", "bench_lean_labels", "outside_v4", "mutation", "zero_denominator_table", "iv_rounding",
-                 "reading_policy", "reading_policy_round2", "quantifier_rule", "trust_size", "claim_families",
-                 "judge_size", "replay_module", "empty_set_fault",      # the sweep's table and docs/FAULTS.md
-                 "differential", "differential_fix1",                    # benchmark/differential only
-                 "set3_layer_b",             # the two layer-B copies of set 3, reading_layer_b.py and the policy
-                 "outside_v4_result",        # the generated pages, verdicts, bins and view of set 4 (later_readings)
-                 "lean_current",             # V4_PIN.md and RESULTS_v4.md, for the row of the pin's Lean run
-                 "crosscheck_rk",            # benchmark/crosscheck_rk/RESULTS.md and numbers.json
-                 "ssp54_source"}             # benchmark/ssp54_source_check.md
-    assert set(stale) == set(copy.READS) - elsewhere | copy.ALWAYS == set(ran)
+    differ, _ = copy._numbers_differing(text, compute)
     assert differ == {"heldout.pin": (_out("outside_heldout")["pin"], "0000000")}
     edited = text.replace("\\pnset{bench.wrong}{0}", "\\pnset{bench.wrong}{1}")
     assert edited != text
-    with pytest.raises(ValueError):
-        copy._numbers_differing(edited, compute)
+    assert copy._numbers_differing(edited, compute)[0]["bench.wrong"] == ("1", "0")
+    key = next(k for k, (_, fn) in recorded.items() if fn == "lean_replay")
+    line = copy._pnset(key, recorded[key][0], "lean_replay")
+    assert line in text
+    with pytest.raises(ValueError):          # a hand edit of a value the check does not recompute
+        copy._numbers_differing(text.replace(line, copy._pnset(key, recorded[key][0] + "0", "lean_replay")), compute)
+    store = tmp_path / "papers/scheme-claims/lean_measured_b2cafbe.json"
+    store.write_bytes(store.read_bytes() + b"\n")
+    with pytest.raises(_Ran):
+        copy._numbers_differing(text, compute)
+
+
+def test_a_prereg_entry_moves_no_number(tmp_path):
+    """A commit that adds only an entry file under benchmark/prereg/ needs no change to numbers.tex: (1) no file
+    under benchmark/ is in the input hash numbers.tex still records (lean_replay's, paper_numbers.HASHED), so no
+    line of it moves; (2) no function the check runs opens a file under benchmark/prereg/ or the frozen
+    ARTIFACT_PREREG.md, and the only one that lists that directory is known_faults, which keeps only *.json and
+    *.jsonl files (an entry is a .md file, tests/test_prereg_layout.py); (3) data_commit's git log does not name
+    it. (2) is read from the audit events of the functions run in this session (`_out`); a throwaway entry is
+    then shown to leave known_faults' file list as it is."""
+    pn = _paper_numbers()
+    assert not [rel for rels in pn.HASHED.values() for rel in rels if rel.startswith("benchmark")]
+    assert not [rel for rel in pn.DATA if "benchmark/prereg".startswith(rel) or rel.startswith("benchmark/prereg")]
+    fns = [fn for fn in dict.fromkeys(fn for fn, *_ in pn.NUMBERS.values()) if fn not in pn.HASHED]
+    for fn in fns:
+        _out(fn)                 # run already by the numbers check in a full session: free here
+    prereg = ("benchmark/prereg/", "benchmark/ARTIFACT_PREREG.md")
+    opened = {fn: sorted(p for p in _TOUCHED.get(fn, {}).get("open", ()) if p.startswith(prereg)) for fn in fns}
+    assert not any(opened.values()), {fn: p for fn, p in opened.items() if p}
+    listed = {fn for fn in fns if any(p == "benchmark/prereg" or p.startswith(prereg)
+                                      for p in _TOUCHED.get(fn, {}).get("list", ()))}
+    assert listed <= {"known_faults"}, listed
+    # known_faults' search over benchmark/ with a throwaway entry beside the real ones (a copy of the tree's
+    # benchmark/prereg/, read by the same glob): the file list it builds does not change
+    def json_files(top: Path):
+        return sorted(p.relative_to(top) for p in top.rglob("*.json*") if p.suffix in (".json", ".jsonl"))
+    import shutil
+    d = tmp_path / "benchmark" / "prereg"
+    shutil.copytree(ROOT / "benchmark" / "prereg", d, ignore=shutil.ignore_patterns("__pycache__"))
+    before = json_files(tmp_path / "benchmark")
+    (d / "20991231T235959Z-throwaway-fixture.md").write_text("- 2099-12-31 RECORD throwaway: a test fixture\n")
+    assert json_files(tmp_path / "benchmark") == before
 
 
 def test_lean_stores_are_named_explicitly():

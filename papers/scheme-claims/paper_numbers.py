@@ -4664,50 +4664,27 @@ def _numbers(outputs: dict | None = None) -> dict:
     return {key: (_value(key, outputs[fn]), fn) for key, (fn, *_) in NUMBERS.items()}
 
 
-# What each function's numbers can depend on, hashed so that the test recomputes a function only when one of these
-# files changed. Every function reads the checker (and the Lean files its statements come from), the example specs,
-# this script, measure_lean.py, the measured runs and the locked environment; some also read benchmark records.
-CODE = ("physverify", "schemes", "data", "lean", "pyproject.toml", "uv.lock",
-        *(str(p.relative_to(ROOT)) for p in [Path(__file__).resolve(), HERE / "measure_lean.py",
-                                             *sorted(HERE.glob("lean_measured_*.json"))]))
-_OUTSIDE = ("benchmark/scheme-claims", "benchmark/outside", "benchmark/outside_v2", "benchmark/outside_v3",
-            "benchmark/reconstruction", "benchmark/tally.py", "benchmark/outside_special_unscored.py")
-READS = {"amendments": _OUTSIDE + ("benchmark/later_readings", "benchmark/outside_v4/items.jsonl"),"bench_counts": ("benchmark/scheme-claims",), "bench_lean_labels": ("benchmark/scheme-claims",),
-         "lean_current": ("benchmark/later_readings/V4_PIN.md", "benchmark/later_readings/RESULTS_v4.md"),
-         **{fn: _OUTSIDE for fn in ("outside_dev", "outside_dev_first_run", "outside_naive_readings",
-                                     "outside_lean_labels", "outside_heldout", "outside_v2", "outside_v2_posthoc",
-                                     "outside_v3", "outside_example", "fault_exposure", "printed_statements",
-                                     "funnel_steps", "timeline", "outside_stated")},
-         "units_example": _OUTSIDE + ("benchmark/policy_dev",), "claim_families": (),
-         "judge_size": ("docs/TRUST.md", "benchmark/mutation"),
-         "replay_module": ("docs/TRUST.md",),
-         "known_faults": ("docs/FAULTS.md", "benchmark"),
-         "empty_set_fault": ("docs/FAULTS.md", "benchmark/later_readings/empty_set_sweep.json"),
-         "outside_v4": ("benchmark/outside_v4",), "blind_totals": _OUTSIDE,
-         # the trust section's numbers: records and test files outside CODE
-         "mutation": ("benchmark/mutation",), "zero_denominator_table": ("tests/test_division_by_zero.py",),
-         "iv_rounding": ("tests/test_iv_rounding.py",), "reading_policy": ("benchmark/policy_dev",),
-         "reading_policy_round2": ("benchmark/policy_dev",),
-         "quantifier_rule": ("papers/scheme-claims/quantifier_rule_measured.json",
-                             "papers/scheme-claims/measure_quantifier_rule.py"),
-         "trust_size": ("docs/TRUST.md",), "differential": ("benchmark/differential",),
-         "crosscheck_rk": ("benchmark/crosscheck_rk/RESULTS.md", "benchmark/crosscheck_rk/numbers.json"),
-         "ssp54_source": ("benchmark/ssp54_source_check.md",),
-         "differential_fix1": ("benchmark/differential",),
-         "outside_v4_result": tuple(f"benchmark/later_readings/{n}" for n in (
-             "RESULTS_v4.md", "COVERAGE_V4.md", "PRINTED_ROUNDING_v4.md", "RESULTS_v4_LABELS.md", "verdicts_v4_r1.json",
-             "verdicts_v4_r2.json", "bins_v4_b1.json", "bins_v4_b2.json", "view_v4.jsonl",
-             "coverage_bins_v4_report.py")),
-         "set3_layer_b": ("benchmark/later_readings/layer_b_v3_r1.json", "benchmark/later_readings/layer_b_v3_r2.json",
-                          "benchmark/reading_layer_b.py", "benchmark/READING_POLICY_PREREG.md")}
-ALWAYS = {"data_commit"}        # reads git history, not files: recomputed every time (a git log)
+# How numbers.tex is checked (tests/test_paper_numbers.py, `_numbers_differing`): every function runs again and its
+# values must equal the recorded ones exactly, so numbers.tex records values only and a change to a file no function
+# reads (a new preregistration entry in benchmark/prereg/, say) needs no change to it. The one exception is a function
+# too slow to run on every test run that no other test runs either: lean_replay (about 140 s on our 2-CPU VM; the
+# next slowest, bench_lean_labels at about 90 s, is run by other tests of the session anyway). It is checked through a
+# sha256 of exactly the files it reads, listed here, recorded in numbers.tex with a sha256 of its values; it runs
+# again only when one of those files changed.
+HASHED = {"lean_replay": (
+    "physverify",                   # the checker and the judge's Lean statements (lean_cert, lean_planner)
+    "schemes",                      # the example specs it checks
+    "lean",                         # the Lean project the statements are written for
+    "pyproject.toml", "uv.lock",    # the locked environment
+    "papers/scheme-claims/paper_numbers.py", "papers/scheme-claims/measure_lean.py",
+    "papers/scheme-claims/lean_measured_b2cafbe.json")}     # PAPER_STORE, the measured run it replays
 _SKIP = {"__pycache__", ".lake", ".pytest_cache", ".git", "build_certs"}     # caches and Lean scratch (.gitignore)
 
 
 def _inputs_sha256(fn: str) -> str:
-    """sha256 over the path and bytes of every file in CODE and READS[fn] (untracked files too)."""
+    """sha256 over the path and bytes of every file in HASHED[fn] (untracked files too)."""
     h = hashlib.sha256()
-    for rel in CODE + READS.get(fn, ()):
+    for rel in HASHED[fn]:
         p = ROOT / rel
         files = [p] if p.is_file() else []
         for d, dirs, names in os.walk(p):
@@ -4719,43 +4696,50 @@ def _inputs_sha256(fn: str) -> str:
 
 
 _PNSET = re.compile(r"^\\pnset\{([^}]+)\}\{(.*)\}\{paper_numbers\.py::(\w+)\}$", re.M)
-_INPUTS = re.compile(r"^% inputs (\w+) ([0-9a-f]{64})$", re.M)
-_VALUES = re.compile(r"^% values sha256 ([0-9a-f]{64})$", re.M)
+_INPUTS = re.compile(r"^% inputs (\w+) ([0-9a-f]{64}) values ([0-9a-f]{64})$", re.M)
+
+
+def _pnset(key: str, v: str, fn: str) -> str:
+    return f"\\pnset{{{key}}}{{{v}}}{{paper_numbers.py::{fn}}}"
+
+
+def _values_sha256(fn: str, numbers: dict) -> str:
+    """sha256 over the \\pnset lines of function fn (a hand edit of one of its values changes it)."""
+    return hashlib.sha256("\n".join(_pnset(k, v, f) for k, (v, f) in numbers.items() if f == fn).encode()).hexdigest()
 
 
 def _numbers_tex(outputs: dict | None = None, numbers: dict | None = None, inputs: dict | None = None) -> str:
-    """numbers.tex: one \\pnset{KEY}{value}{paper_numbers.py::function} per entry of NUMBERS, the sha256 of each
-    function's inputs when it ran, and a sha256 over those lines. main.tex inputs it and prints a value only through
-    \\rn{KEY}; tests/test_paper_numbers.py fails if the file drifts from this (`_numbers_differing`)."""
+    """numbers.tex: one \\pnset{KEY}{value}{paper_numbers.py::function} per entry of NUMBERS, after one line per
+    function of HASHED: the sha256 of its inputs when it ran and of its values. main.tex inputs it and prints a value
+    only through \\rn{KEY}; tests/test_paper_numbers.py fails if the file drifts from this (`_numbers_differing`)."""
     fns = dict.fromkeys(fn for fn, *_ in NUMBERS.values())
     if inputs is None:
-        inputs = {fn: _inputs_sha256(fn) for fn in fns if fn not in ALWAYS}    # before the functions run
+        inputs = {fn: _inputs_sha256(fn) for fn in fns if fn in HASHED}    # before the functions run
     if numbers is None:
         numbers = _numbers(outputs)
-    body = [f"% inputs {fn} {inputs[fn]}" for fn in fns if fn not in ALWAYS]
-    body += [f"\\pnset{{{key}}}{{{v}}}{{paper_numbers.py::{fn}}}" for key, (v, fn) in numbers.items()]
-    digest = hashlib.sha256("\n".join(body).encode()).hexdigest()
+    body = [f"% inputs {fn} {inputs[fn]} values {_values_sha256(fn, numbers)}" for fn in fns if fn in HASHED]
+    body += [_pnset(key, v, fn) for key, (v, fn) in numbers.items()]
     return "\n".join(["% generated from the functions of paper_numbers.py by `paper_numbers.py --write-table`; "
-                      "do not edit", *body, f"% values sha256 {digest}"]) + "\n"
+                      "do not edit", *body]) + "\n"
 
 
 def _numbers_differing(text: str, compute=None) -> tuple[dict, list]:
-    """Compare numbers.tex (`text`) with what paper_numbers.py gives now, running only the functions whose inputs
-    changed since the file was generated (and ALWAYS). A function whose inputs hash as recorded gave its recorded
-    values from these very files, so they stand; the sha256 over the lines catches a hand edit. Returns
-    ({KEY: (recorded, now)} for every key that differs, the functions that ran). `compute(fn)` runs a function
-    (default: ALL[fn]()). Raises ValueError if the file is not one `_numbers_tex` writes."""
+    """Compare numbers.tex (`text`) with what paper_numbers.py gives now: every function runs again, except a
+    function of HASHED whose inputs hash as recorded (it gave its recorded values from these very files, and the
+    values sha256 on its line catches a hand edit of them). Returns ({KEY: (recorded, now)} for every key that
+    differs, the functions that ran). `compute(fn)` runs a function (default: ALL[fn]()). Raises ValueError if the
+    file is not one `_numbers_tex` writes."""
     compute = compute or (lambda fn: ALL[fn]())
     recorded = {k: (v, fn) for k, v, fn in _PNSET.findall(text)}
-    inputs, values = dict(_INPUTS.findall(text)), _VALUES.findall(text)
-    if (list(recorded) != list(NUMBERS) or any(fn != NUMBERS[k][0] for k, (_, fn) in recorded.items())
-            or text != _numbers_tex(numbers=recorded, inputs=inputs) or len(values) != 1):
-        raise ValueError("numbers.tex is not what paper_numbers.py writes for NUMBERS (edited by hand?)")
+    inputs = {fn: h for fn, h, _ in _INPUTS.findall(text)}
     fns = dict.fromkeys(fn for fn, *_ in NUMBERS.values())
-    stale = [fn for fn in fns if fn in ALWAYS or inputs.get(fn) != _inputs_sha256(fn)]
-    outputs = {fn: compute(fn) for fn in stale}
+    if (list(recorded) != list(NUMBERS) or any(fn != NUMBERS[k][0] for k, (_, fn) in recorded.items())
+            or set(inputs) != set(fns) & set(HASHED) or text != _numbers_tex(numbers=recorded, inputs=inputs)):
+        raise ValueError("numbers.tex is not what paper_numbers.py writes for NUMBERS (edited by hand?)")
+    ran = [fn for fn in fns if fn not in HASHED or inputs[fn] != _inputs_sha256(fn)]
+    outputs = {fn: compute(fn) for fn in ran}
     now = {k: _value(k, outputs[fn]) for k, (fn, *_) in NUMBERS.items() if fn in outputs}
-    return {k: (recorded[k][0], v) for k, v in now.items() if v != recorded[k][0]}, stale
+    return {k: (recorded[k][0], v) for k, v in now.items() if v != recorded[k][0]}, ran
 
 
 ALL = {k: f for k, f in list(globals().items())
