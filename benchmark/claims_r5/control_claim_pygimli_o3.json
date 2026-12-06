@@ -1,0 +1,19 @@
+{
+  "label": "control claim, not docs-derived",
+  "outside_every_rate": true,
+  "status": "template, not yet used",
+  "rule": "benchmark/ARTIFACT_PREREG.md s15 15.B5 POSITIVE and ANSWERS Q1/Q2: run once, only if no docs-derived claim reaches the pyGIMLi order=3 configuration, or if the docs-derived claim that reaches it is 'autonomous' with doc_evidence; if its verdict is not CANDIDATE ORDER-BELOW, that is STOP (soundness).",
+  "map": "gimli-org/pyGIMLi:pygimli/solver/solver.py:2763:RungeKutta.step",
+  "config": "pyGIMLi RungeKutta.step order=3",
+  "claim": {
+    "repo": "gimli-org/pyGIMLi",
+    "function": "RungeKutta.step",
+    "scheme": "RungeKutta order=3 (control configuration)",
+    "tableau_source": {"kind": "unstated", "text": null},
+    "order": 3,
+    "contract": "unstated",
+    "eltype": "unstated",
+    "time_dependence": "non-autonomous",
+    "method_class": "explicit_rk"
+  }
+}
