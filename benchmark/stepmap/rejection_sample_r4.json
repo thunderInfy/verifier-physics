@@ -1,0 +1,80 @@
+{
+ "seed": "20261205:rej4",
+ "rejections": 0,
+ "n": 0,
+ "allocation": {},
+ "rejection_items": [],
+ "accepted_adapter_choice_items": [
+  {
+   "id": "CliMA/ClimaTimeSteppers.jl:src/solvers/rosenbrock.jl:154:step_u!",
+   "stratum": "DIRECT",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "choices": [
+    "algorithm: RosenbrockAlgorithm(tableau(SSPKnoth())) (rosenbrock.jl:277, the only RosenbrockAlgorithmName subtype)",
+    "f enters as the explicit tendency T_exp! of ClimaODEFunction (T_imp! = nothing: the source takes W = nothing, rosenbrock.jl:121-125, and k = -fU, 249, i.e. the tableau's method with J = 0); the repository's own Rosenbrock tests pass T_imp! with a Jacobian (Wfact), which the five inputs do not give",
+    "f!(du, u, p, t) = (du .= f(t, u)); p = nothing",
+    "tspan = (t0, t0 + h); init(prob, alg; dt = h, save = false); int.u is prob.u0, so y0 is copied",
+    "state shape (2,), the probe's element type"
+   ],
+   "mark": "accepted, adapter choice",
+   "label": null
+  },
+  {
+   "id": "idaholab/moose:test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35:SSPRK.solveStep",
+   "stratum": "DIRECT",
+   "repo": "idaholab/moose",
+   "choices": [
+    "tables ssprk11, ssprk22, ssprk33 (every SSPRK instance the file defines)"
+   ],
+   "mark": "accepted, adapter choice",
+   "label": null
+  },
+  {
+   "id": "trixi-framework/Trixi.jl:src/time_integration/methods_SSP.jl:170:step!",
+   "stratum": "DIRECT",
+   "repo": "trixi-framework/Trixi.jl",
+   "choices": [
+    "algorithm: SimpleSSPRK33() (methods_SSP.jl:23, the only SimpleAlgorithmSSP subtype), default stage_callbacks = ()",
+    "f!(du, u, p, t) = (du .= f(t, u)): step! calls integrator.f(du, u, p, t) (in place forced; the wrapper is ours)",
+    "p omitted (SciMLBase NullParameters; step! only forwards it to f)",
+    "callback = nothing (the default; no callback runs)",
+    "tspan = (t0, t0 + 10h): only limit_dt! and tstops read the end; dt stays h",
+    "state shape (2,), the probe's element type (no Float64 conversion)"
+   ],
+   "mark": "accepted, adapter choice",
+   "label": "probe extended after observing this repo's failure sites; no outcome observed"
+  },
+  {
+   "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+   "stratum": "DELEGATE",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "choices": [
+    "algorithm: every algorithm type CTS.init pairs with step_u!(integrator) from the five inputs, one config each: the 26 Unconstrained IMEXARKAlgorithmName types and the 4 IMEXSSPRKAlgorithmName types as IMEXAlgorithm(name, NewtonsMethod()), RK4 / SSP22Heuns / SSP33ShuOsher as ExplicitAlgorithm(name), SSPKnoth as RosenbrockAlgorithm(tableau(SSPKnoth()))",
+    "excluded algorithm family: LowStorageRungeKutta2N (LSRKEulerMethod, LSRK54CarpenterKennedy, LSRK144NiegemannDiehlBusch): not instantiated; init_cache builds the tableau in the state's element type, tableau(alg, eltype(du)) (lsrk.jl:49-51), and the step calls f in the incrementing form f(du, u, p, t, 1, A) (lsrk.jl:65), so through CTS.init the tableau would be converted to the probe's form type; the 2-argument map step_u!(int, ::LowStorageRungeKutta2NIncCache) (lsrk.jl:56) is probed by its own round-3 R0 adapter (RT = Float64)",
+    "excluded algorithm family: Multirate (multirate.jl:31), MultirateInfinitesimalStep (mis.jl:17) and WickerSkamarockRungeKutta (wickerskamarock.jl:15): not instantiated; their caches need a split right-hand side (prob.f isa SplitFunction, multirate.jl:71; prob.f.f1, mis.jl:95, wickerskamarock.jl:55), a fast/slow split that is not one of the five inputs",
+    "f enters as the explicit tendency T_exp! of ClimaODEFunction only (T_imp! = nothing: no Newton cache, imex_ark.jl:53-55, implicit increments NullBroadcasted, imex_ark.jl:82-83, so an IMEX algorithm runs its explicit tableau alone; for SSPKnoth W = nothing and J = 0, rosenbrock.jl:121-125, as in round 3)",
+    "NewtonsMethod() with its defaults for the IMEX constructors (unused without T_imp!)",
+    "f!(du, u, p, t) = (du .= f(t, u)); p = nothing",
+    "tspan = (t0, t0 + h); init(prob, alg; dt = h, save = false); int.u is prob.u0, so y0 is copied",
+    "state shape (2,), the probe's element type"
+   ],
+   "mark": "accepted, adapter choice",
+   "label": null
+  },
+  {
+   "id": "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:244:step!",
+   "stratum": "DELEGATE",
+   "repo": "trixi-framework/Trixi.jl",
+   "choices": [
+    "algorithm: PairedExplicitRK2(2, \"\") (methods_PERK2.jl:152): num_stages = 2 is the only instance built without a coefficient file, a semidiscretization or the Convex/ECOS extension (num_coeffs_max = 0, methods_PERK2.jl:76-81); default bS = 1.0, cS = 0.5",
+    "f!(du, u, p, t) = (du .= f(t, u)): step! calls integrator.f(du, u, p, t) (in place forced; the wrapper is ours)",
+    "p omitted (SciMLBase NullParameters; step! only forwards it to f)",
+    "callback = nothing (the default; no callback runs)",
+    "tspan = (t0, t0 + 10h): only limit_dt! and tstops read the end; dt stays h",
+    "state shape (2,), the probe's element type (no Float64 conversion)"
+   ],
+   "mark": "accepted, adapter choice",
+   "label": "probe extended after observing this repo's failure sites; no outcome observed"
+  }
+ ]
+}

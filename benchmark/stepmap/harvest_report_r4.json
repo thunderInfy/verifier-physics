@@ -1,0 +1,5136 @@
+{
+ "what": "round 4 scored report (s14; report_r4.scored)",
+ "report_r4_py_sha256": "1bcfe0020713203e87dd64d0c91e22794972e6d8620141d970e6001450dac7cc",
+ "harvest_py_sha256": "5eb06a33e63e2633d65a52b432c72a5a5c2f2fe199a7a8ba81450e5cdecf6406",
+ "harvest_r4_py_sha256": "cb6a4d11c551962d93180d78614f3c089bada8ddc19240b7c0201016ca3aa269",
+ "manifest_sha256": "54ee1030a543d124a0cfa12d640178a9f109af9f75be90e0c8be9935b8754842",
+ "starts": [
+  {
+   "at": "2026-12-06T00:28:02Z",
+   "harvest_r4_py": "cb6a4d11c551962d93180d78614f3c089bada8ddc19240b7c0201016ca3aa269",
+   "harvest_py": "5eb06a33e63e2633d65a52b432c72a5a5c2f2fe199a7a8ba81450e5cdecf6406",
+   "manifest": "54ee1030a543d124a0cfa12d640178a9f109af9f75be90e0c8be9935b8754842",
+   "done_before": 0
+  }
+ ],
+ "restarts": 0,
+ "notes": {
+  "low_recall": "Recall is low by construction: callee matching is liberal (simple name and arity, no Julia type resolution) and the population still came out at 59, with 0 kept in sintefmath/Jutul.jl (371 in scope), code-saturne/code_saturne (134) and GeoscienceAustralia/anuga_core (111), so the miss is the gate's structure, not its matching; the recall gap goes to round 5 under its own dated line and predictions.",
+  "rule_artefact": "KNOWN RULE ARTEFACT (disclosed, not fixed this round): the frozen own-body rule counts a loop index over an RHS buffer (for i in eachindex(integrator.du)) as an RHS result; it is the (c) evidence recorded for PERK_k2!.",
+  "ambiguous_contract": "AMBIGUOUS-CONTRACT: not applicable under AMENDMENT C. The both-contract rule (b) and AMBIGUOUS-CONTRACT were withdrawn by s13 AMENDMENT C, which s14 keeps (the 13.5 gate under C, implemented by harvest.py); every verdict is the STATE verdict, and a map that is RK-FORM only when read as an increment is reported as INCREMENT-ONLY.",
+  "trixi_label": "probe extended after observing this repo's failure sites; no outcome observed",
+  "review": "model-session review, founder-recorded",
+  "already_known": "already known (findings/pygimli_rk3_stage_time.md), not a round-4 discovery"
+ },
+ "step_map_bounds_r4": {
+  "DIRECT": {
+   "maps": 14,
+   "at_least": 6,
+   "at_most": 7,
+   "not_a_step_map": 7,
+   "no_adapter_by_reason": {
+    "not a step map": 7,
+    "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)": 1,
+    "f is not a right-hand side of y": 0,
+    "signature unreadable": 0
+   }
+  },
+  "DELEGATE": {
+   "maps": 45,
+   "at_least": 3,
+   "at_most": 11,
+   "not_a_step_map": 34,
+   "no_adapter_by_reason": {
+    "not a step map": 34,
+    "needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)": 7,
+    "f is not a right-hand side of y": 1,
+    "signature unreadable": 0
+   }
+  }
+ },
+ "strata": {
+  "DIRECT": {
+   "all": {
+    "maps": 14,
+    "ACCEPTED": 6,
+    "INCREMENT-ONLY": 0,
+    "AFFINE-BUT-INCONSISTENT": 0,
+    "REJECTED": 0,
+    "UNKNOWN": 8,
+    "accepted_computed_exact": 5,
+    "accepted_computed_within_bound": 1,
+    "ambiguous_contract": "not applicable under AMENDMENT C",
+    "rejections_by_class": {},
+    "unknown_by_cause": {
+     "no adapter: not a step map": 7,
+     "no adapter: needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)": 1
+    },
+    "accepted_rate": {
+     "k": 6,
+     "n": 14,
+     "share": 0.42857142857142855,
+     "wilson95": [
+      0.21380798904474121,
+      0.6740935542034926
+     ]
+    },
+    "accepted_exact_rate": {
+     "k": 5,
+     "n": 14,
+     "share": 0.35714285714285715,
+     "wilson95": [
+      0.1634473175355414,
+      0.612355768960926
+     ]
+    },
+    "accepted_within_bound_rate": {
+     "k": 1,
+     "n": 14,
+     "share": 0.07142857142857142,
+     "wilson95": [
+      0.012722215247890939,
+      0.31468704424151117
+     ]
+    },
+    "x13_8": {
+     "n": 14,
+     "if_none_confirm": {
+      "k": 6,
+      "n": 14,
+      "share": 0.42857142857142855,
+      "wilson95": [
+       0.21380798904474121,
+       0.6740935542034926
+      ]
+     },
+     "if_all_sampled_confirm": {
+      "k": 6,
+      "n": 14,
+      "share": 0.42857142857142855,
+      "wilson95": [
+       0.21380798904474121,
+       0.6740935542034926
+      ]
+     },
+     "interpretation": "both bounds are under 50%: the recogniser is the bottleneck (13.8)"
+    }
+   },
+   "excluding gimli-org/pyGIMLi": {
+    "maps": 13,
+    "ACCEPTED": 5,
+    "INCREMENT-ONLY": 0,
+    "AFFINE-BUT-INCONSISTENT": 0,
+    "REJECTED": 0,
+    "UNKNOWN": 8,
+    "accepted_computed_exact": 4,
+    "accepted_computed_within_bound": 1,
+    "ambiguous_contract": "not applicable under AMENDMENT C",
+    "rejections_by_class": {},
+    "unknown_by_cause": {
+     "no adapter: not a step map": 7,
+     "no adapter: needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)": 1
+    },
+    "accepted_rate": {
+     "k": 5,
+     "n": 13,
+     "share": 0.38461538461538464,
+     "wilson95": [
+      0.17709707797762575,
+      0.6447710848733431
+     ]
+    },
+    "accepted_exact_rate": {
+     "k": 4,
+     "n": 13,
+     "share": 0.3076923076923077,
+     "wilson95": [
+      0.12680703655710515,
+      0.5763065681945096
+     ]
+    },
+    "accepted_within_bound_rate": {
+     "k": 1,
+     "n": 13,
+     "share": 0.07692307692307693,
+     "wilson95": [
+      0.013710421242556586,
+      0.3331395092109959
+     ]
+    },
+    "x13_8": {
+     "n": 13,
+     "if_none_confirm": {
+      "k": 5,
+      "n": 13,
+      "share": 0.38461538461538464,
+      "wilson95": [
+       0.17709707797762575,
+       0.6447710848733431
+      ]
+     },
+     "if_all_sampled_confirm": {
+      "k": 5,
+      "n": 13,
+      "share": 0.38461538461538464,
+      "wilson95": [
+       0.17709707797762575,
+       0.6447710848733431
+      ]
+     },
+     "interpretation": "both bounds are under 50%: the recogniser is the bottleneck (13.8)"
+    }
+   },
+   "by_entry": {
+    "own body": {
+     "maps": 9,
+     "ACCEPTED": 6,
+     "INCREMENT-ONLY": 0,
+     "AFFINE-BUT-INCONSISTENT": 0,
+     "REJECTED": 0,
+     "UNKNOWN": 3,
+     "accepted_computed_exact": 5,
+     "accepted_computed_within_bound": 1,
+     "ambiguous_contract": "not applicable under AMENDMENT C",
+     "rejections_by_class": {},
+     "unknown_by_cause": {
+      "no adapter: not a step map": 3
+     }
+    },
+    "one level": {
+     "maps": 5,
+     "ACCEPTED": 0,
+     "INCREMENT-ONLY": 0,
+     "AFFINE-BUT-INCONSISTENT": 0,
+     "REJECTED": 0,
+     "UNKNOWN": 5,
+     "accepted_computed_exact": 0,
+     "accepted_computed_within_bound": 0,
+     "ambiguous_contract": "not applicable under AMENDMENT C",
+     "rejections_by_class": {},
+     "unknown_by_cause": {
+      "no adapter: not a step map": 4,
+      "no adapter: needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)": 1
+     }
+    }
+   },
+   "by_round3": {
+    "seen in round 3": {
+     "maps": 14,
+     "ACCEPTED": 6,
+     "INCREMENT-ONLY": 0,
+     "AFFINE-BUT-INCONSISTENT": 0,
+     "REJECTED": 0,
+     "UNKNOWN": 8,
+     "accepted_computed_exact": 5,
+     "accepted_computed_within_bound": 1,
+     "ambiguous_contract": "not applicable under AMENDMENT C",
+     "rejections_by_class": {},
+     "unknown_by_cause": {
+      "no adapter: not a step map": 7,
+      "no adapter: needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)": 1
+     }
+    },
+    "new": {
+     "maps": 0,
+     "ACCEPTED": 0,
+     "INCREMENT-ONLY": 0,
+     "AFFINE-BUT-INCONSISTENT": 0,
+     "REJECTED": 0,
+     "UNKNOWN": 0,
+     "accepted_computed_exact": 0,
+     "accepted_computed_within_bound": 0,
+     "ambiguous_contract": "not applicable under AMENDMENT C",
+     "rejections_by_class": {},
+     "unknown_by_cause": {}
+    }
+   },
+   "by_entry_excluding_pygimli": {
+    "own body": {
+     "maps": 8,
+     "ACCEPTED": 5,
+     "INCREMENT-ONLY": 0,
+     "AFFINE-BUT-INCONSISTENT": 0,
+     "REJECTED": 0,
+     "UNKNOWN": 3,
+     "accepted_computed_exact": 4,
+     "accepted_computed_within_bound": 1,
+     "ambiguous_contract": "not applicable under AMENDMENT C",
+     "rejections_by_class": {},
+     "unknown_by_cause": {
+      "no adapter: not a step map": 3
+     }
+    },
+    "one level": {
+     "maps": 5,
+     "ACCEPTED": 0,
+     "INCREMENT-ONLY": 0,
+     "AFFINE-BUT-INCONSISTENT": 0,
+     "REJECTED": 0,
+     "UNKNOWN": 5,
+     "accepted_computed_exact": 0,
+     "accepted_computed_within_bound": 0,
+     "ambiguous_contract": "not applicable under AMENDMENT C",
+     "rejections_by_class": {},
+     "unknown_by_cause": {
+      "no adapter: not a step map": 4,
+      "no adapter: needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)": 1
+     }
+    }
+   },
+   "by_round3_excluding_pygimli": {
+    "seen in round 3": {
+     "maps": 13,
+     "ACCEPTED": 5,
+     "INCREMENT-ONLY": 0,
+     "AFFINE-BUT-INCONSISTENT": 0,
+     "REJECTED": 0,
+     "UNKNOWN": 8,
+     "accepted_computed_exact": 4,
+     "accepted_computed_within_bound": 1,
+     "ambiguous_contract": "not applicable under AMENDMENT C",
+     "rejections_by_class": {},
+     "unknown_by_cause": {
+      "no adapter: not a step map": 7,
+      "no adapter: needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)": 1
+     }
+    },
+    "new": {
+     "maps": 0,
+     "ACCEPTED": 0,
+     "INCREMENT-ONLY": 0,
+     "AFFINE-BUT-INCONSISTENT": 0,
+     "REJECTED": 0,
+     "UNKNOWN": 0,
+     "accepted_computed_exact": 0,
+     "accepted_computed_within_bound": 0,
+     "ambiguous_contract": "not applicable under AMENDMENT C",
+     "rejections_by_class": {},
+     "unknown_by_cause": {}
+    }
+   }
+  },
+  "DELEGATE": {
+   "all": {
+    "maps": 45,
+    "ACCEPTED": 3,
+    "INCREMENT-ONLY": 0,
+    "AFFINE-BUT-INCONSISTENT": 0,
+    "REJECTED": 0,
+    "UNKNOWN": 42,
+    "accepted_computed_exact": 1,
+    "accepted_computed_within_bound": 2,
+    "ambiguous_contract": "not applicable under AMENDMENT C",
+    "rejections_by_class": {},
+    "unknown_by_cause": {
+     "no adapter: not a step map": 33,
+     "no adapter: needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)": 7,
+     "no adapter: f is not a right-hand side of y": 1,
+     "environment": 1
+    },
+    "accepted_rate": {
+     "k": 3,
+     "n": 45,
+     "share": 0.06666666666666667,
+     "wilson95": [
+      0.022932032599250987,
+      0.17856601963591895
+     ]
+    },
+    "accepted_exact_rate": {
+     "k": 1,
+     "n": 45,
+     "share": 0.022222222222222223,
+     "wilson95": [
+      0.003933598882833428,
+      0.1156668176841488
+     ]
+    },
+    "accepted_within_bound_rate": {
+     "k": 2,
+     "n": 45,
+     "share": 0.044444444444444446,
+     "wilson95": [
+      0.012274126706719846,
+      0.14827510769435623
+     ]
+    },
+    "x13_8": {
+     "n": 45,
+     "if_none_confirm": {
+      "k": 3,
+      "n": 45,
+      "share": 0.06666666666666667,
+      "wilson95": [
+       0.022932032599250987,
+       0.17856601963591895
+      ]
+     },
+     "if_all_sampled_confirm": {
+      "k": 3,
+      "n": 45,
+      "share": 0.06666666666666667,
+      "wilson95": [
+       0.022932032599250987,
+       0.17856601963591895
+      ]
+     },
+     "interpretation": "both bounds are under 50%: the recogniser is the bottleneck (13.8)"
+    }
+   },
+   "excluding gimli-org/pyGIMLi": {
+    "maps": 25,
+    "ACCEPTED": 3,
+    "INCREMENT-ONLY": 0,
+    "AFFINE-BUT-INCONSISTENT": 0,
+    "REJECTED": 0,
+    "UNKNOWN": 22,
+    "accepted_computed_exact": 1,
+    "accepted_computed_within_bound": 2,
+    "ambiguous_contract": "not applicable under AMENDMENT C",
+    "rejections_by_class": {},
+    "unknown_by_cause": {
+     "no adapter: not a step map": 14,
+     "no adapter: needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)": 7,
+     "environment": 1
+    },
+    "accepted_rate": {
+     "k": 3,
+     "n": 25,
+     "share": 0.12,
+     "wilson95": [
+      0.04166817150440358,
+      0.2995579392092732
+     ]
+    },
+    "accepted_exact_rate": {
+     "k": 1,
+     "n": 25,
+     "share": 0.04,
+     "wilson95": [
+      0.007096233501987265,
+      0.19544063736193734
+     ]
+    },
+    "accepted_within_bound_rate": {
+     "k": 2,
+     "n": 25,
+     "share": 0.08,
+     "wilson95": [
+      0.022220401284847563,
+      0.24966108950395313
+     ]
+    },
+    "x13_8": {
+     "n": 25,
+     "if_none_confirm": {
+      "k": 3,
+      "n": 25,
+      "share": 0.12,
+      "wilson95": [
+       0.04166817150440358,
+       0.2995579392092732
+      ]
+     },
+     "if_all_sampled_confirm": {
+      "k": 3,
+      "n": 25,
+      "share": 0.12,
+      "wilson95": [
+       0.04166817150440358,
+       0.2995579392092732
+      ]
+     },
+     "interpretation": "both bounds are under 50%: the recogniser is the bottleneck (13.8)"
+    }
+   },
+   "by_entry": {
+    "own body": {
+     "maps": 10,
+     "ACCEPTED": 1,
+     "INCREMENT-ONLY": 0,
+     "AFFINE-BUT-INCONSISTENT": 0,
+     "REJECTED": 0,
+     "UNKNOWN": 9,
+     "accepted_computed_exact": 0,
+     "accepted_computed_within_bound": 1,
+     "ambiguous_contract": "not applicable under AMENDMENT C",
+     "rejections_by_class": {},
+     "unknown_by_cause": {
+      "no adapter: not a step map": 7,
+      "no adapter: needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)": 2
+     }
+    },
+    "one level": {
+     "maps": 35,
+     "ACCEPTED": 2,
+     "INCREMENT-ONLY": 0,
+     "AFFINE-BUT-INCONSISTENT": 0,
+     "REJECTED": 0,
+     "UNKNOWN": 33,
+     "accepted_computed_exact": 1,
+     "accepted_computed_within_bound": 1,
+     "ambiguous_contract": "not applicable under AMENDMENT C",
+     "rejections_by_class": {},
+     "unknown_by_cause": {
+      "no adapter: not a step map": 26,
+      "no adapter: needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)": 5,
+      "no adapter: f is not a right-hand side of y": 1,
+      "environment": 1
+     }
+    }
+   },
+   "by_round3": {
+    "seen in round 3": {
+     "maps": 9,
+     "ACCEPTED": 1,
+     "INCREMENT-ONLY": 0,
+     "AFFINE-BUT-INCONSISTENT": 0,
+     "REJECTED": 0,
+     "UNKNOWN": 8,
+     "accepted_computed_exact": 1,
+     "accepted_computed_within_bound": 0,
+     "ambiguous_contract": "not applicable under AMENDMENT C",
+     "rejections_by_class": {},
+     "unknown_by_cause": {
+      "no adapter: not a step map": 6,
+      "no adapter: f is not a right-hand side of y": 1,
+      "no adapter: needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)": 1
+     }
+    },
+    "new": {
+     "maps": 36,
+     "ACCEPTED": 2,
+     "INCREMENT-ONLY": 0,
+     "AFFINE-BUT-INCONSISTENT": 0,
+     "REJECTED": 0,
+     "UNKNOWN": 34,
+     "accepted_computed_exact": 0,
+     "accepted_computed_within_bound": 2,
+     "ambiguous_contract": "not applicable under AMENDMENT C",
+     "rejections_by_class": {},
+     "unknown_by_cause": {
+      "no adapter: not a step map": 27,
+      "no adapter: needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)": 6,
+      "environment": 1
+     }
+    }
+   },
+   "by_entry_excluding_pygimli": {
+    "own body": {
+     "maps": 6,
+     "ACCEPTED": 1,
+     "INCREMENT-ONLY": 0,
+     "AFFINE-BUT-INCONSISTENT": 0,
+     "REJECTED": 0,
+     "UNKNOWN": 5,
+     "accepted_computed_exact": 0,
+     "accepted_computed_within_bound": 1,
+     "ambiguous_contract": "not applicable under AMENDMENT C",
+     "rejections_by_class": {},
+     "unknown_by_cause": {
+      "no adapter: not a step map": 3,
+      "no adapter: needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)": 2
+     }
+    },
+    "one level": {
+     "maps": 19,
+     "ACCEPTED": 2,
+     "INCREMENT-ONLY": 0,
+     "AFFINE-BUT-INCONSISTENT": 0,
+     "REJECTED": 0,
+     "UNKNOWN": 17,
+     "accepted_computed_exact": 1,
+     "accepted_computed_within_bound": 1,
+     "ambiguous_contract": "not applicable under AMENDMENT C",
+     "rejections_by_class": {},
+     "unknown_by_cause": {
+      "no adapter: not a step map": 11,
+      "no adapter: needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)": 5,
+      "environment": 1
+     }
+    }
+   },
+   "by_round3_excluding_pygimli": {
+    "seen in round 3": {
+     "maps": 6,
+     "ACCEPTED": 1,
+     "INCREMENT-ONLY": 0,
+     "AFFINE-BUT-INCONSISTENT": 0,
+     "REJECTED": 0,
+     "UNKNOWN": 5,
+     "accepted_computed_exact": 1,
+     "accepted_computed_within_bound": 0,
+     "ambiguous_contract": "not applicable under AMENDMENT C",
+     "rejections_by_class": {},
+     "unknown_by_cause": {
+      "no adapter: not a step map": 4,
+      "no adapter: needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)": 1
+     }
+    },
+    "new": {
+     "maps": 19,
+     "ACCEPTED": 2,
+     "INCREMENT-ONLY": 0,
+     "AFFINE-BUT-INCONSISTENT": 0,
+     "REJECTED": 0,
+     "UNKNOWN": 17,
+     "accepted_computed_exact": 0,
+     "accepted_computed_within_bound": 2,
+     "ambiguous_contract": "not applicable under AMENDMENT C",
+     "rejections_by_class": {},
+     "unknown_by_cause": {
+      "no adapter: not a step map": 10,
+      "no adapter: needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)": 6,
+      "environment": 1
+     }
+    }
+   }
+  }
+ },
+ "totals_counts_only": {
+  "all": {
+   "maps": 59,
+   "ACCEPTED": 9,
+   "INCREMENT-ONLY": 0,
+   "AFFINE-BUT-INCONSISTENT": 0,
+   "REJECTED": 0,
+   "UNKNOWN": 50,
+   "accepted_computed_exact": 6,
+   "accepted_computed_within_bound": 3,
+   "ambiguous_contract": "not applicable under AMENDMENT C",
+   "rejections_by_class": {},
+   "unknown_by_cause": {
+    "no adapter: not a step map": 40,
+    "no adapter: needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)": 8,
+    "no adapter: f is not a right-hand side of y": 1,
+    "environment": 1
+   }
+  },
+  "excluding gimli-org/pyGIMLi": {
+   "maps": 38,
+   "ACCEPTED": 8,
+   "INCREMENT-ONLY": 0,
+   "AFFINE-BUT-INCONSISTENT": 0,
+   "REJECTED": 0,
+   "UNKNOWN": 30,
+   "accepted_computed_exact": 5,
+   "accepted_computed_within_bound": 3,
+   "ambiguous_contract": "not applicable under AMENDMENT C",
+   "rejections_by_class": {},
+   "unknown_by_cause": {
+    "no adapter: not a step map": 21,
+    "no adapter: needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)": 8,
+    "environment": 1
+   }
+  }
+ },
+ "totals_by_entry": {
+  "own body": {
+   "maps": 19,
+   "ACCEPTED": 7,
+   "INCREMENT-ONLY": 0,
+   "AFFINE-BUT-INCONSISTENT": 0,
+   "REJECTED": 0,
+   "UNKNOWN": 12,
+   "accepted_computed_exact": 5,
+   "accepted_computed_within_bound": 2,
+   "ambiguous_contract": "not applicable under AMENDMENT C",
+   "rejections_by_class": {},
+   "unknown_by_cause": {
+    "no adapter: not a step map": 10,
+    "no adapter: needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)": 2
+   }
+  },
+  "one level": {
+   "maps": 40,
+   "ACCEPTED": 2,
+   "INCREMENT-ONLY": 0,
+   "AFFINE-BUT-INCONSISTENT": 0,
+   "REJECTED": 0,
+   "UNKNOWN": 38,
+   "accepted_computed_exact": 1,
+   "accepted_computed_within_bound": 1,
+   "ambiguous_contract": "not applicable under AMENDMENT C",
+   "rejections_by_class": {},
+   "unknown_by_cause": {
+    "no adapter: not a step map": 30,
+    "no adapter: needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)": 6,
+    "no adapter: f is not a right-hand side of y": 1,
+    "environment": 1
+   }
+  }
+ },
+ "totals_by_round3": {
+  "seen in round 3": {
+   "maps": 23,
+   "ACCEPTED": 7,
+   "INCREMENT-ONLY": 0,
+   "AFFINE-BUT-INCONSISTENT": 0,
+   "REJECTED": 0,
+   "UNKNOWN": 16,
+   "accepted_computed_exact": 6,
+   "accepted_computed_within_bound": 1,
+   "ambiguous_contract": "not applicable under AMENDMENT C",
+   "rejections_by_class": {},
+   "unknown_by_cause": {
+    "no adapter: not a step map": 13,
+    "no adapter: f is not a right-hand side of y": 1,
+    "no adapter: needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)": 2
+   }
+  },
+  "new": {
+   "maps": 36,
+   "ACCEPTED": 2,
+   "INCREMENT-ONLY": 0,
+   "AFFINE-BUT-INCONSISTENT": 0,
+   "REJECTED": 0,
+   "UNKNOWN": 34,
+   "accepted_computed_exact": 0,
+   "accepted_computed_within_bound": 2,
+   "ambiguous_contract": "not applicable under AMENDMENT C",
+   "rejections_by_class": {},
+   "unknown_by_cause": {
+    "no adapter: not a step map": 27,
+    "no adapter: needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)": 6,
+    "environment": 1
+   }
+  }
+ },
+ "by_repository": {
+  "CliMA/ClimaTimeSteppers.jl": {
+   "maps": 12,
+   "DIRECT": 4,
+   "DELEGATE": 8,
+   "own body": 4,
+   "one level": 8,
+   "seen": 6,
+   "new": 6,
+   "ACCEPTED": 3,
+   "INCREMENT-ONLY": 0,
+   "AFFINE-BUT-INCONSISTENT": 0,
+   "REJECTED": 0,
+   "UNKNOWN": 9,
+   "candidates": 0,
+   "candidates_already_known": 0,
+   "no_stated_claim_configs": 0,
+   "label": null
+  },
+  "WIAS-PDELib/VoronoiFVM.jl": {
+   "maps": 3,
+   "DIRECT": 0,
+   "DELEGATE": 3,
+   "own body": 2,
+   "one level": 1,
+   "seen": 0,
+   "new": 3,
+   "ACCEPTED": 0,
+   "INCREMENT-ONLY": 0,
+   "AFFINE-BUT-INCONSISTENT": 0,
+   "REJECTED": 0,
+   "UNKNOWN": 3,
+   "candidates": 0,
+   "candidates_already_known": 0,
+   "no_stated_claim_configs": 0,
+   "label": null
+  },
+  "gimli-org/pyGIMLi": {
+   "maps": 21,
+   "DIRECT": 1,
+   "DELEGATE": 20,
+   "own body": 5,
+   "one level": 16,
+   "seen": 4,
+   "new": 17,
+   "ACCEPTED": 1,
+   "INCREMENT-ONLY": 0,
+   "AFFINE-BUT-INCONSISTENT": 0,
+   "REJECTED": 0,
+   "UNKNOWN": 20,
+   "candidates": 0,
+   "candidates_already_known": 1,
+   "no_stated_claim_configs": 1,
+   "label": null
+  },
+  "idaholab/moose": {
+   "maps": 2,
+   "DIRECT": 1,
+   "DELEGATE": 1,
+   "own body": 1,
+   "one level": 1,
+   "seen": 2,
+   "new": 0,
+   "ACCEPTED": 1,
+   "INCREMENT-ONLY": 0,
+   "AFFINE-BUT-INCONSISTENT": 0,
+   "REJECTED": 0,
+   "UNKNOWN": 1,
+   "candidates": 0,
+   "candidates_already_known": 0,
+   "no_stated_claim_configs": 3,
+   "label": null
+  },
+  "mdolab/adflow": {
+   "maps": 1,
+   "DIRECT": 0,
+   "DELEGATE": 1,
+   "own body": 0,
+   "one level": 1,
+   "seen": 0,
+   "new": 1,
+   "ACCEPTED": 0,
+   "INCREMENT-ONLY": 0,
+   "AFFINE-BUT-INCONSISTENT": 0,
+   "REJECTED": 0,
+   "UNKNOWN": 1,
+   "candidates": 0,
+   "candidates_already_known": 0,
+   "no_stated_claim_configs": 0,
+   "label": null
+  },
+  "simpeg/simpeg": {
+   "maps": 5,
+   "DIRECT": 1,
+   "DELEGATE": 4,
+   "own body": 1,
+   "one level": 4,
+   "seen": 2,
+   "new": 3,
+   "ACCEPTED": 0,
+   "INCREMENT-ONLY": 0,
+   "AFFINE-BUT-INCONSISTENT": 0,
+   "REJECTED": 0,
+   "UNKNOWN": 5,
+   "candidates": 0,
+   "candidates_already_known": 0,
+   "no_stated_claim_configs": 0,
+   "label": null
+  },
+  "trixi-framework/Trixi.jl": {
+   "maps": 13,
+   "DIRECT": 6,
+   "DELEGATE": 7,
+   "own body": 6,
+   "one level": 7,
+   "seen": 8,
+   "new": 5,
+   "ACCEPTED": 4,
+   "INCREMENT-ONLY": 0,
+   "AFFINE-BUT-INCONSISTENT": 0,
+   "REJECTED": 0,
+   "UNKNOWN": 9,
+   "candidates": 0,
+   "candidates_already_known": 0,
+   "no_stated_claim_configs": 2,
+   "label": "probe extended after observing this repo's failure sites; no outcome observed"
+  },
+  "usnistgov/fipy": {
+   "maps": 2,
+   "DIRECT": 1,
+   "DELEGATE": 1,
+   "own body": 0,
+   "one level": 2,
+   "seen": 1,
+   "new": 1,
+   "ACCEPTED": 0,
+   "INCREMENT-ONLY": 0,
+   "AFFINE-BUT-INCONSISTENT": 0,
+   "REJECTED": 0,
+   "UNKNOWN": 2,
+   "candidates": 0,
+   "candidates_already_known": 0,
+   "no_stated_claim_configs": 0,
+   "label": null
+  }
+ },
+ "maps": [
+  {
+   "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+   "stratum": "DELEGATE",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "passed_on": "one level",
+   "seen_in_round3": false,
+   "category": "ACCEPTED",
+   "verdict": "ACCEPTED",
+   "flag": null,
+   "table_kind": "COMPUTED-WITHIN-BOUND",
+   "class": null,
+   "site": null,
+   "cause": null,
+   "detail": null,
+   "adapter_rule": "R2'",
+   "adapter_mediated": true,
+   "adapter_source": "round-4 reading (new template from cts__RosenbrockCache.jl)",
+   "choices": [
+    "algorithm: every algorithm type CTS.init pairs with step_u!(integrator) from the five inputs, one config each: the 26 Unconstrained IMEXARKAlgorithmName types and the 4 IMEXSSPRKAlgorithmName types as IMEXAlgorithm(name, NewtonsMethod()), RK4 / SSP22Heuns / SSP33ShuOsher as ExplicitAlgorithm(name), SSPKnoth as RosenbrockAlgorithm(tableau(SSPKnoth()))",
+    "excluded algorithm family: LowStorageRungeKutta2N (LSRKEulerMethod, LSRK54CarpenterKennedy, LSRK144NiegemannDiehlBusch): not instantiated; init_cache builds the tableau in the state's element type, tableau(alg, eltype(du)) (lsrk.jl:49-51), and the step calls f in the incrementing form f(du, u, p, t, 1, A) (lsrk.jl:65), so through CTS.init the tableau would be converted to the probe's form type; the 2-argument map step_u!(int, ::LowStorageRungeKutta2NIncCache) (lsrk.jl:56) is probed by its own round-3 R0 adapter (RT = Float64)",
+    "excluded algorithm family: Multirate (multirate.jl:31), MultirateInfinitesimalStep (mis.jl:17) and WickerSkamarockRungeKutta (wickerskamarock.jl:15): not instantiated; their caches need a split right-hand side (prob.f isa SplitFunction, multirate.jl:71; prob.f.f1, mis.jl:95, wickerskamarock.jl:55), a fast/slow split that is not one of the five inputs",
+    "f enters as the explicit tendency T_exp! of ClimaODEFunction only (T_imp! = nothing: no Newton cache, imex_ark.jl:53-55, implicit increments NullBroadcasted, imex_ark.jl:82-83, so an IMEX algorithm runs its explicit tableau alone; for SSPKnoth W = nothing and J = 0, rosenbrock.jl:121-125, as in round 3)",
+    "NewtonsMethod() with its defaults for the IMEX constructors (unused without T_imp!)",
+    "f!(du, u, p, t) = (du .= f(t, u)); p = nothing",
+    "tspan = (t0, t0 + h); init(prob, alg; dt = h, save = false); int.u is prob.u0, so y0 is copied",
+    "state shape (2,), the probe's element type"
+   ],
+   "label": null,
+   "configs": [
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS111",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 1,
+      "cite": "src/solvers/imex_tableaus.jl:189",
+      "text": "1 explicit stage and 1st order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": "the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim applies to the configuration as run",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 1,
+      "at_least": false,
+      "basis": "autonomous profile: 1..1 VERIFIED, 2 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 1,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold exactly up to 1, order 2 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS121",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 1,
+      "cite": "src/solvers/imex_tableaus.jl:201",
+      "text": "explicit stages, and 1st order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": "the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim applies to the configuration as run",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 1,
+      "at_least": false,
+      "basis": "autonomous profile: 1..1 VERIFIED, 2 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 1,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold exactly up to 1, order 2 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS122",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 2,
+      "cite": "src/solvers/imex_tableaus.jl:217",
+      "text": "explicit stages, and 2nd order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": "the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim applies to the configuration as run",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "autonomous profile: 1..2 VERIFIED, 3 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold exactly up to 2, order 3 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS233",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 3,
+      "cite": "src/solvers/imex_tableaus.jl:233",
+      "text": "3 explicit stages, and 3rd order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": "the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim applies to the configuration as run",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 3,
+      "at_least": false,
+      "basis": "autonomous profile: 1..3 VERIFIED, 4 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 3,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold within bound (exactly on the doubles: up to 2) up to 3, order 4 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS232",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 2,
+      "cite": "src/solvers/imex_tableaus.jl:258",
+      "text": "3 explicit stages, and 2nd order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": "the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim applies to the configuration as run",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "autonomous profile: 1..2 VERIFIED, 3 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold within bound (exactly on the doubles: up to 1) up to 2, order 3 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS222",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 2,
+      "cite": "src/solvers/imex_tableaus.jl:283",
+      "text": "2 explicit stages, and 2nd order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": "the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim applies to the configuration as run",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "autonomous profile: 1..2 VERIFIED, 3 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold within bound (exactly on the doubles: up to 1) up to 2, order 3 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS343",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 3,
+      "cite": "src/solvers/imex_tableaus.jl:307",
+      "text": "4 explicit stages, and 3rd order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": "the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim applies to the configuration as run",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": true,
+      "basis": "autonomous profile: 1..2 COMPUTED-WITHIN-BOUND, 3 UNDECIDED (undecided above)"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold within bound (exactly on the doubles: up to 0) up to 2, order 3 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS443",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 3,
+      "cite": "src/solvers/imex_tableaus.jl:345",
+      "text": "4 explicit stages, and 3rd order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": "the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim applies to the configuration as run",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 3,
+      "at_least": false,
+      "basis": "autonomous profile: 1..3 VERIFIED, 4 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 3,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold within bound (exactly on the doubles: up to 1) up to 3, order 4 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG232a",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 2,
+      "cite": "src/solvers/imex_tableaus.jl:413",
+      "text": "3 explicit stages, and 2nd order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": "the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim applies to the configuration as run",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "autonomous profile: 1..2 VERIFIED, 3 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold exactly up to 2, order 3 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG232b",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 2,
+      "cite": "src/solvers/imex_tableaus.jl:424",
+      "text": "3 explicit stages, and 2nd order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": "the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim applies to the configuration as run",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "autonomous profile: 1..2 VERIFIED, 3 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold exactly up to 2, order 3 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG242a",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 2,
+      "cite": "src/solvers/imex_tableaus.jl:435",
+      "text": "4 explicit stages, and 2nd order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": "the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim applies to the configuration as run",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "autonomous profile: 1..2 VERIFIED, 3 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold exactly up to 2, order 3 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG242b",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 2,
+      "cite": "src/solvers/imex_tableaus.jl:450",
+      "text": "4 explicit stages, and 2nd order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": "the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim applies to the configuration as run",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "autonomous profile: 1..2 VERIFIED, 3 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold exactly up to 2, order 3 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG243a",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 2,
+      "cite": "src/solvers/imex_tableaus.jl:465",
+      "text": "4 explicit stages, and 2nd order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": "the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim applies to the configuration as run",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "autonomous profile: 1..2 VERIFIED, 3 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold exactly up to 2, order 3 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG252a",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 2,
+      "cite": "src/solvers/imex_tableaus.jl:481",
+      "text": "5 explicit stages, and 2nd order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": "the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim applies to the configuration as run",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "autonomous profile: 1..2 VERIFIED, 3 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold exactly up to 2, order 3 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG252b",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 2,
+      "cite": "src/solvers/imex_tableaus.jl:496",
+      "text": "5 explicit stages, and 2nd order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": "the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim applies to the configuration as run",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "autonomous profile: 1..2 VERIFIED, 3 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold exactly up to 2, order 3 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG253a",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 2,
+      "cite": "src/solvers/imex_tableaus.jl:511",
+      "text": "5 explicit stages, and 2nd order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": "the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim applies to the configuration as run",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "autonomous profile: 1..2 VERIFIED, 3 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold exactly up to 2, order 3 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG253b",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 2,
+      "cite": "src/solvers/imex_tableaus.jl:527",
+      "text": "5 explicit stages, and 2nd order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": "the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim applies to the configuration as run",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "autonomous profile: 1..2 VERIFIED, 3 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold exactly up to 2, order 3 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG254a",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 2,
+      "cite": "src/solvers/imex_tableaus.jl:543",
+      "text": "5 explicit stages, and 2nd order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": "the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim applies to the configuration as run",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "autonomous profile: 1..2 VERIFIED, 3 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold exactly up to 2, order 3 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG254b",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 2,
+      "cite": "src/solvers/imex_tableaus.jl:558",
+      "text": "5 explicit stages, and 2nd order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": "the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim applies to the configuration as run",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "autonomous profile: 1..2 VERIFIED, 3 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold exactly up to 2, order 3 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG254c",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 2,
+      "cite": "src/solvers/imex_tableaus.jl:573",
+      "text": "5 explicit stages, and 2nd order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": "the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim applies to the configuration as run",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "autonomous profile: 1..2 VERIFIED, 3 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold exactly up to 2, order 3 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG342a",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 3,
+      "cite": "src/solvers/imex_tableaus.jl:588",
+      "text": "4 explicit stages, and 3rd order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": "the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim applies to the configuration as run",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 3,
+      "at_least": false,
+      "basis": "autonomous profile: 1..3 VERIFIED, 4 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 3,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold within bound (exactly on the doubles: up to 1) up to 3, order 4 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG343a",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 3,
+      "cite": "src/solvers/imex_tableaus.jl:613",
+      "text": "4 explicit stages, and 3rd order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": "the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim applies to the configuration as run",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 3,
+      "at_least": false,
+      "basis": "autonomous profile: 1..3 VERIFIED, 4 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 3,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold within bound (exactly on the doubles: up to 1) up to 3, order 4 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) DBM453",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 3,
+      "cite": "src/solvers/imex_tableaus.jl:803",
+      "text": "stages, 5 explicit stages, and 3rd order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": "the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim applies to the configuration as run",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 3,
+      "at_least": false,
+      "basis": "autonomous profile: 1..3 COMPUTED-WITHIN-BOUND, 4 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 3,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold within bound (exactly on the doubles: up to 0) up to 3, order 4 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) HOMMEM1",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 2,
+      "cite": "src/solvers/imex_tableaus.jl:841",
+      "text": "stages, 6 explicit stages, and 2nd order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": "the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim applies to the configuration as run",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "autonomous profile: 1..2 VERIFIED, 3 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold exactly up to 2, order 3 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) ARK437L2SA1",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 4,
+      "cite": "src/solvers/imex_tableaus.jl:901",
+      "text": "explicit stages, and 4th order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": "the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim applies to the configuration as run",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 4,
+      "at_least": true,
+      "basis": "autonomous profile: 1..4 COMPUTED-WITHIN-BOUND; the checker decides orders 1..4 only"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 4,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold within bound (exactly on the doubles: up to 0) up to 4, order 5 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) ARK548L2SA2",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 5,
+      "cite": "src/solvers/imex_tableaus.jl:988",
+      "text": "explicit stages, and 5th order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": "the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim applies to the configuration as run",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 4,
+      "at_least": true,
+      "basis": "autonomous profile: 1..4 COMPUTED-WITHIN-BOUND; the checker decides orders 1..4 only"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 5,
+      "at_least": true,
+      "basis": "extended non-autonomous conditions hold within bound (exactly on the doubles: up to 0) up to 5, the highest decided"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) SSP222",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 2,
+      "cite": "src/solvers/imex_tableaus.jl:668",
+      "text": "stages, and 2nd order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": "the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim applies to the configuration as run",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "autonomous profile: 1..2 VERIFIED, 3 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold exactly up to 2, order 3 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) SSP322",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 2,
+      "cite": "src/solvers/imex_tableaus.jl:691",
+      "text": "stages, and 2nd order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": "the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim applies to the configuration as run",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "autonomous profile: 1..2 VERIFIED, 3 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold exactly up to 2, order 3 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) SSP332",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 2,
+      "cite": "src/solvers/imex_tableaus.jl:715",
+      "text": "stages, and 2nd order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": "the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim applies to the configuration as run",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 3,
+      "at_least": false,
+      "basis": "autonomous profile: 1..3 COMPUTED-WITHIN-BOUND, 4 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 3,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold within bound (exactly on the doubles: up to 0) up to 3, order 4 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) SSP433",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 3,
+      "cite": "src/solvers/imex_tableaus.jl:770",
+      "text": "stages, and 3rd order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": "the stated order is that of the IMEX pair; the adapter runs the explicit tableau alone (T_imp! = nothing), and an additive RK method of order p has an explicit tableau of order p, so the claim applies to the configuration as run",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 3,
+      "at_least": false,
+      "basis": "autonomous profile: 1..3 COMPUTED-WITHIN-BOUND, 4 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 3,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold within bound (exactly on the doubles: up to 0) up to 3, order 4 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) RK4",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 4,
+      "cite": "src/solvers/explicit_tableaus.jl:119",
+      "text": "4 stages and 4th order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": null,
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 4,
+      "at_least": true,
+      "basis": "autonomous profile: 1..4 COMPUTED-WITHIN-BOUND; the checker decides orders 1..4 only"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 4,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold within bound (exactly on the doubles: up to 0) up to 4, order 5 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) SSP22Heuns",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 2,
+      "cite": "src/solvers/explicit_tableaus.jl:87",
+      "text": "with 2 stages and 2nd order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": null,
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "autonomous profile: 1..2 VERIFIED, 3 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold exactly up to 2, order 3 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) SSP33ShuOsher",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 3,
+      "cite": "src/solvers/explicit_tableaus.jl:101",
+      "text": "with 3 stages and 3rd order accuracy"
+     },
+     "round3_claim": null,
+     "caveat": null,
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 3,
+      "at_least": false,
+      "basis": "autonomous profile: 1..3 COMPUTED-WITHIN-BOUND, 4 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 3,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold within bound (exactly on the doubles: up to 0) up to 3, order 4 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) SSPKnoth",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 2,
+      "cite": "src/solvers/rosenbrock.jl:269",
+      "text": "A 3-stage, 2nd-order Rosenbrock method (a Rosenbrock order; the J = 0 rule of round 3 applies: never a CANDIDATE)"
+     },
+     "round3_claim": null,
+     "caveat": "the adapter runs with T_imp! = nothing, so W = nothing and the tableau acts with J = 0: a verdict here is about that explicit reduction, not the Rosenbrock method or the W-method",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 3,
+      "at_least": false,
+      "basis": "autonomous profile: 1..3 COMPUTED-WITHIN-BOUND, 4 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 3,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold within bound (exactly on the doubles: up to 0) up to 3, order 4 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    }
+   ],
+   "config_results": [
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS111",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS121",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS122",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS233",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS232",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS222",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS343",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS443",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG232a",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG232b",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG242a",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG242b",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG243a",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG252a",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG252b",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG253a",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG253b",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG254a",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG254b",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG254c",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG342a",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG343a",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) DBM453",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) HOMMEM1",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) ARK437L2SA1",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) ARK548L2SA2",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) SSP222",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) SSP322",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) SSP332",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED-WITHIN-BOUND",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) SSP433",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED-WITHIN-BOUND",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) RK4",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) SSP22Heuns",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) SSP33ShuOsher",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED-WITHIN-BOUND",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u!(integrator) SSPKnoth",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    }
+   ]
+  },
+  {
+   "id": "CliMA/ClimaTimeSteppers.jl:src/nl_solvers/newtons_method.jl:567:solve_krylov!",
+   "stratum": "DELEGATE",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "passed_on": "one level",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': src/nl_solvers/newtons_method.jl:567: Krylov solve for the Newton correction Δx inside NewtonsMethod; no state is advanced in time",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "CliMA/ClimaTimeSteppers.jl:src/nl_solvers/newtons_method.jl:745:solve_newton!",
+   "stratum": "DIRECT",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "passed_on": "one level",
+   "seen_in_round3": true,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': src/nl_solvers/newtons_method.jl:753: solve_newton! iterates Newton's method on the residual f!(x) = 0 with Jacobian j! (max_iters, update_j, krylov_method, line_search).",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "CliMA/ClimaTimeSteppers.jl:src/solvers/imex_ark.jl:108:update_stage!",
+   "stratum": "DELEGATE",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "passed_on": "one level",
+   "seen_in_round3": true,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': src/solvers/imex_ark.jl:109: update_stage!(integrator, cache, is::Tuple{Any}) runs a single IMEX-ARK stage (stage value, implicit solve, stage tendencies); the step's final combination is done in step_u! (imex_ark.jl:81-90).",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "CliMA/ClimaTimeSteppers.jl:src/solvers/imex_ark.jl:110:update_stage!",
+   "stratum": "DELEGATE",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "passed_on": "one level",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': src/solvers/imex_ark.jl:110: recursion over a tuple of stage indices, one stage update each (111-112); the step is step_u! (imex_ark.jl:69)",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "CliMA/ClimaTimeSteppers.jl:src/solvers/imex_ark.jl:114:update_stage!",
+   "stratum": "DELEGATE",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "passed_on": "one level",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': src/solvers/imex_ark.jl:114: one stage of the IMEX ARK step (stage value, implicit solve, stage tendencies); the step is step_u! (imex_ark.jl:69)",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "CliMA/ClimaTimeSteppers.jl:src/solvers/imex_ark.jl:177:solve_stage_implicit!",
+   "stratum": "DELEGATE",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "passed_on": "own body",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': src/solvers/imex_ark.jl:177: implicit solve of one stage equation (Newton on the stage value), not a step",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "CliMA/ClimaTimeSteppers.jl:src/solvers/imex_ark.jl:298:solve_implicit_equation!",
+   "stratum": "DIRECT",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "passed_on": "one level",
+   "seen_in_round3": true,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': src/solvers/imex_ark.jl:314: solve_implicit_equation! solves the stage equation U = U₀ + dtγ*T(U) with solve_newton! using T!.Wfact as Jacobian.",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "CliMA/ClimaTimeSteppers.jl:src/solvers/imex_ssprk.jl:141:update_stage!",
+   "stratum": "DELEGATE",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "passed_on": "own body",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': src/solvers/imex_ssprk.jl:141: one stage of the IMEX SSPRK step; the step is step_u! of IMEXSSPRKCache",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "CliMA/ClimaTimeSteppers.jl:src/solvers/lsrk.jl:56:step_u!",
+   "stratum": "DIRECT",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "passed_on": "own body",
+   "seen_in_round3": true,
+   "category": "ACCEPTED",
+   "verdict": "ACCEPTED",
+   "flag": null,
+   "table_kind": "COMPUTED",
+   "class": null,
+   "site": null,
+   "cause": null,
+   "detail": null,
+   "adapter_rule": "R0",
+   "adapter_mediated": false,
+   "adapter_source": "round-3 manifest (adapters/harvest/manifest.json sha256 6ea0bfc9edee7ad121b629da8e0e509f5d037c5f483d4f4ae89b46f44f1dcbde), entry and files reused byte-identical",
+   "choices": [
+    "algorithm: each of the 3 LowStorageRungeKutta2N subtypes in lsrk.jl, one config each",
+    "tableau(alg, Float64) (RT = Float64)",
+    "state shape (2,)",
+    "p = nothing",
+    "integrator = NamedTuple stub (u, p, t, dt, sol.prob.f) of the pinned 13.5 harness",
+    "f!(du, u, p, t, a, b): du .= a .* f(t, u) .+ b .* du (the incrementing call form the lsrk.jl docstring states)"
+   ],
+   "label": null,
+   "configs": [
+    {
+     "config": "ClimaTimeSteppers step_u! LSRK144NiegemannDiehlBusch",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 4,
+      "cite": "src/solvers/lsrk.jl:13",
+      "text": "14 stages, order 4 (wide stability region)"
+     },
+     "round3_claim": [
+      4,
+      "lsrk.jl:13 docstring '14 stages, order 4'"
+     ],
+     "caveat": null,
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Inconclusive",
+      "reason": "checker refusal: Unsupported: 14 stages: this module decides 1..8"
+     },
+     "nonautonomous": {
+      "tag": "Inconclusive",
+      "reason": "checker refusal: Unsupported: 14 stages: this module decides 1..8"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u! LSRK54CarpenterKennedy",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 4,
+      "cite": "src/solvers/lsrk.jl:12",
+      "text": "5 stages, order 4"
+     },
+     "round3_claim": [
+      4,
+      "lsrk.jl:12 docstring '5 stages, order 4'"
+     ],
+     "caveat": null,
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 4,
+      "at_least": true,
+      "basis": "autonomous profile: 1..4 COMPUTED-WITHIN-BOUND; the checker decides orders 1..4 only"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 4,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold within bound (exactly on the doubles: up to 0) up to 4, order 5 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "ClimaTimeSteppers step_u! LSRKEulerMethod",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 1,
+      "cite": "src/solvers/lsrk.jl:11",
+      "text": "forward Euler (1 stage, order 1; for debugging)"
+     },
+     "round3_claim": [
+      1,
+      "lsrk.jl:11 docstring 'forward Euler (1 stage, order 1)'"
+     ],
+     "caveat": null,
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 1,
+      "at_least": false,
+      "basis": "autonomous profile: 1..1 VERIFIED, 2 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 1,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold exactly up to 1, order 2 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    }
+   ],
+   "config_results": [
+    {
+     "config": "ClimaTimeSteppers step_u! LSRK144NiegemannDiehlBusch",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u! LSRK54CarpenterKennedy",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "ClimaTimeSteppers step_u! LSRKEulerMethod",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    }
+   ]
+  },
+  {
+   "id": "CliMA/ClimaTimeSteppers.jl:src/solvers/rosenbrock.jl:154:step_u!",
+   "stratum": "DIRECT",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "passed_on": "own body",
+   "seen_in_round3": true,
+   "category": "ACCEPTED",
+   "verdict": "ACCEPTED",
+   "flag": null,
+   "table_kind": "COMPUTED",
+   "class": null,
+   "site": null,
+   "cause": null,
+   "detail": null,
+   "adapter_rule": "R2'",
+   "adapter_mediated": true,
+   "adapter_source": "round-3 manifest (adapters/harvest/manifest.json sha256 6ea0bfc9edee7ad121b629da8e0e509f5d037c5f483d4f4ae89b46f44f1dcbde), entry and files reused byte-identical",
+   "choices": [
+    "algorithm: RosenbrockAlgorithm(tableau(SSPKnoth())) (rosenbrock.jl:277, the only RosenbrockAlgorithmName subtype)",
+    "f enters as the explicit tendency T_exp! of ClimaODEFunction (T_imp! = nothing: the source takes W = nothing, rosenbrock.jl:121-125, and k = -fU, 249, i.e. the tableau's method with J = 0); the repository's own Rosenbrock tests pass T_imp! with a Jacobian (Wfact), which the five inputs do not give",
+    "f!(du, u, p, t) = (du .= f(t, u)); p = nothing",
+    "tspan = (t0, t0 + h); init(prob, alg; dt = h, save = false); int.u is prob.u0, so y0 is copied",
+    "state shape (2,), the probe's element type"
+   ],
+   "label": null,
+   "configs": [
+    {
+     "config": "ClimaTimeSteppers step_u! RosenbrockCache SSPKnoth",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 2,
+      "cite": "src/solvers/rosenbrock.jl:269",
+      "text": "A 3-stage, 2nd-order Rosenbrock method (a Rosenbrock order; the J = 0 rule of round 3 applies: never a CANDIDATE)"
+     },
+     "round3_claim": [
+      2,
+      "rosenbrock.jl:269 docstring 'A 3-stage, 2nd-order Rosenbrock method' (claimed for the Rosenbrock method; the adapter runs it with J = 0)"
+     ],
+     "caveat": "the adapter runs with T_imp! = nothing, so W = nothing and the tableau acts with J = 0: a verdict here is about that explicit reduction, not the Rosenbrock method or the W-method",
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 3,
+      "at_least": false,
+      "basis": "autonomous profile: 1..3 COMPUTED-WITHIN-BOUND, 4 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 3,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold within bound (exactly on the doubles: up to 0) up to 3, order 4 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    }
+   ],
+   "config_results": [
+    {
+     "config": "ClimaTimeSteppers step_u! RosenbrockCache SSPKnoth",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    }
+   ]
+  },
+  {
+   "id": "CliMA/ClimaTimeSteppers.jl:src/utilities/async_utils.jl:55:step_stages!",
+   "stratum": "DELEGATE",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "passed_on": "one level",
+   "seen_in_round3": true,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': src/utilities/async_utils.jl:67: step_stages! refreshes the Jacobian and runs update_stage! for all stages; the final combination u += dt*sum b*T is done afterwards in step_u! (imex_ark.jl:81-90).",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_solver.jl:13:solve_step!",
+   "stratum": "DELEGATE",
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "passed_on": "own body",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)",
+   "detail": "R2': src/vfvm_solver.jl:13: one implicit time step of a VoronoiFVM SystemState (a PDE system discretised on a grid, solved by Newton); the state and its right-hand side come from the system, not from a user f of y",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_solver.jl:267:solve_transient!",
+   "stratum": "DELEGATE",
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "passed_on": "own body",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)",
+   "detail": "R2': src/vfvm_solver.jl:267: transient driver over a VoronoiFVM SystemState (grid-discretised PDE system); no user f of y",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "WIAS-PDELib/VoronoiFVM.jl:src/vfvm_solver.jl:551:CommonSolve.solve!",
+   "stratum": "DELEGATE",
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "passed_on": "one level",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)",
+   "detail": "R2': src/vfvm_solver.jl:551: solve! of a VoronoiFVM SystemState (state::SystemState, 552); needs the discretised system and grid",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "gimli-org/pyGIMLi:doc/paper/cg17/example-2.py:69:solveERT",
+   "stratum": "DELEGATE",
+   "repo": "gimli-org/pyGIMLi",
+   "passed_on": "one level",
+   "seen_in_round3": true,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': doc/paper/cg17/example-2.py:96: Builds an ERT scheme and mesh and maps concentration to resistivity with resistivityArchie; a geophysical forward simulation, not a time step.",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "gimli-org/pyGIMLi:pygimli/frameworks/inversion.py:376:InversionBase.oneStep",
+   "stratum": "DELEGATE",
+   "repo": "gimli-org/pyGIMLi",
+   "passed_on": "one level",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': pygimli/frameworks/inversion.py:376: one iteration of an inversion (modelUpdate, lineSearch, 378-381), not a time step",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "gimli-org/pyGIMLi:pygimli/frameworks/inversion.py:731:GaussNewtonInversion.modelUpdate",
+   "stratum": "DELEGATE",
+   "repo": "gimli-org/pyGIMLi",
+   "passed_on": "own body",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': pygimli/frameworks/inversion.py:731: Gauss-Newton model update of an inversion (Jacobian, 738)",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "gimli-org/pyGIMLi:pygimli/frameworks/lsqrinversion.py:28:LSQRInversion.oneStep",
+   "stratum": "DELEGATE",
+   "repo": "gimli-org/pyGIMLi",
+   "passed_on": "own body",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': pygimli/frameworks/lsqrinversion.py:28: one LSQR inversion step (Jacobian, 35), not a time step",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "gimli-org/pyGIMLi:pygimli/frameworks/methodManager.py:416:MethodManager.invert",
+   "stratum": "DELEGATE",
+   "repo": "gimli-org/pyGIMLi",
+   "passed_on": "one level",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': pygimli/frameworks/methodManager.py:416: runs a data inversion (docstring 417-420)",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "gimli-org/pyGIMLi:pygimli/frameworks/methodManager.py:809:MeshMethodManager.invert",
+   "stratum": "DELEGATE",
+   "repo": "gimli-org/pyGIMLi",
+   "passed_on": "one level",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': pygimli/frameworks/methodManager.py:809: runs a mesh-based data inversion (docstring 810)",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "gimli-org/pyGIMLi:pygimli/frameworks/methodManager.py:892:MeshMethodManager.showFit",
+   "stratum": "DELEGATE",
+   "repo": "gimli-org/pyGIMLi",
+   "passed_on": "one level",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': pygimli/frameworks/methodManager.py:892: plots data and the inversion response (GUI)",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "gimli-org/pyGIMLi:pygimli/frameworks/modelling.py:119:Modelling.__call__",
+   "stratum": "DELEGATE",
+   "repo": "gimli-org/pyGIMLi",
+   "passed_on": "one level",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': pygimli/frameworks/modelling.py:119: calls the forward operator's response (121)",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "gimli-org/pyGIMLi:pygimli/physics/em/hemmodelling.py:79:HEMmodelling.response_mt",
+   "stratum": "DELEGATE",
+   "repo": "gimli-org/pyGIMLi",
+   "passed_on": "one level",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': pygimli/physics/em/hemmodelling.py:79: forward response of an EM model (81)",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "gimli-org/pyGIMLi:pygimli/physics/em/mt1dmodelling.py:81:MT1dSmoothModelling.response",
+   "stratum": "DELEGATE",
+   "repo": "gimli-org/pyGIMLi",
+   "passed_on": "one level",
+   "seen_in_round3": true,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: f is not a right-hand side of y",
+   "detail": "R2': pygimli/physics/em/mt1dmodelling.py:83: Returns self.fwd.response(model), an MT forward-operator response.",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "gimli-org/pyGIMLi:pygimli/physics/em/vmd.py:262:VMDTimeDomainModelling.calcRhoa",
+   "stratum": "DELEGATE",
+   "repo": "gimli-org/pyGIMLi",
+   "passed_on": "one level",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': pygimli/physics/em/vmd.py:262: apparent resistivity from a transient EM field (264-273)",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "gimli-org/pyGIMLi:pygimli/physics/em/vmd.py:279:VMDTimeDomainModelling.calcEphiT",
+   "stratum": "DELEGATE",
+   "repo": "gimli-org/pyGIMLi",
+   "passed_on": "own body",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': pygimli/physics/em/vmd.py:279: radial electric field on a time grid by a Hankel transform (282-290), not a step of an ODE",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "gimli-org/pyGIMLi:pygimli/physics/em/vmd.py:72:VMDModelling.calcEPhiF",
+   "stratum": "DELEGATE",
+   "repo": "gimli-org/pyGIMLi",
+   "passed_on": "own body",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': pygimli/physics/em/vmd.py:72: frequency-domain EM field of a vertical magnetic dipole (73-78)",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "gimli-org/pyGIMLi:pygimli/physics/ert/ertModelling.py:204:ERTModelling.response",
+   "stratum": "DELEGATE",
+   "repo": "gimli-org/pyGIMLi",
+   "passed_on": "one level",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': pygimli/physics/ert/ertModelling.py:204: ERT forward response (apparent resistivity, 205)",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "gimli-org/pyGIMLi:pygimli/physics/ert/ertModelling.py:347:ERTModellingReference.createJacobian",
+   "stratum": "DELEGATE",
+   "repo": "gimli-org/pyGIMLi",
+   "passed_on": "one level",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': pygimli/physics/ert/ertModelling.py:347: builds the ERT Jacobian matrix (348)",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "gimli-org/pyGIMLi:pygimli/physics/ert/ipModelling.py:73:DCIPMModelling.__init__",
+   "stratum": "DELEGATE",
+   "repo": "gimli-org/pyGIMLi",
+   "passed_on": "one level",
+   "seen_in_round3": true,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': pygimli/physics/ert/ipModelling.py:76: Constructor: sets a mesh, stores the DC forward operator f and computes f.response(rho) and its Jacobian.",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "gimli-org/pyGIMLi:pygimli/physics/ert/ipModelling.py:8:IPSeigelModelling.__init__",
+   "stratum": "DELEGATE",
+   "repo": "gimli-org/pyGIMLi",
+   "passed_on": "one level",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': pygimli/physics/ert/ipModelling.py:8: constructor of an IP forward operator (9-19)",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "gimli-org/pyGIMLi:pygimli/physics/traveltime/modelling.py:102:TravelTimeDijkstraModelling.response",
+   "stratum": "DELEGATE",
+   "repo": "gimli-org/pyGIMLi",
+   "passed_on": "one level",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': pygimli/physics/traveltime/modelling.py:102: travel-time forward response (103-106)",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "gimli-org/pyGIMLi:pygimli/physics/ves/vesModelling.py:442:VESRhoModelling.response",
+   "stratum": "DELEGATE",
+   "repo": "gimli-org/pyGIMLi",
+   "passed_on": "one level",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': pygimli/physics/ves/vesModelling.py:442: VES forward response (443-444)",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "gimli-org/pyGIMLi:pygimli/solver/solver.py:2739:RungeKutta.run",
+   "stratum": "DELEGATE",
+   "repo": "gimli-org/pyGIMLi",
+   "passed_on": "one level",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': pygimli/solver/solver.py:2739: driver loop: start() then nSteps calls of step() (2741-2744); start() sets time = 0 (2752), so no t0 can be given; the step map is step() (2763), probed by its own round-3 R0 adapter",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "gimli-org/pyGIMLi:pygimli/solver/solver.py:2763:RungeKutta.step",
+   "stratum": "DIRECT",
+   "repo": "gimli-org/pyGIMLi",
+   "passed_on": "own body",
+   "seen_in_round3": true,
+   "category": "ACCEPTED",
+   "verdict": "ACCEPTED",
+   "flag": null,
+   "table_kind": "COMPUTED",
+   "class": null,
+   "site": null,
+   "cause": null,
+   "detail": null,
+   "adapter_rule": "R0",
+   "adapter_mediated": false,
+   "adapter_source": "round-3 manifest (adapters/harvest/manifest.json sha256 6ea0bfc9edee7ad121b629da8e0e509f5d037c5f483d4f4ae89b46f44f1dcbde), entry and files reused byte-identical",
+   "choices": [
+    "orders 1, 3, 4, 5 (rk.order is set by the adapter; the 13.5 adapter's set, reused)",
+    "solver = SimpleNamespace(explicitRHS=lambda u, t: f(t, u)) (argument order from the call site solver.py, glue)",
+    "start() not called: time, dt, tMax = 1, u, resU = 0 set on the instance as start() would"
+   ],
+   "label": null,
+   "configs": [
+    {
+     "config": "pyGIMLi RungeKutta.step order=1",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 1,
+      "cite": "pygimli/solver/solver.py:2769",
+      "text": "# explicit Euler"
+     },
+     "round3_claim": [
+      1,
+      "solver.py:2763-2815, the order attribute (step() branches on it)"
+     ],
+     "caveat": null,
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 1,
+      "at_least": false,
+      "basis": "autonomous profile: 1..1 VERIFIED, 2 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 1,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold exactly up to 1, order 2 excluded"
+     },
+     "layer2": {
+      "decay": {
+       "tag": "Measured",
+       "order": 1,
+       "fit": 1.0002936425323754,
+       "basis": "13.4 fit CONSISTENT with exactly this p"
+      },
+      "forced": {
+       "tag": "Measured",
+       "order": 1,
+       "fit": 0.9993547314906454,
+       "basis": "13.4 fit CONSISTENT with exactly this p"
+      },
+      "riccati": {
+       "tag": "Measured",
+       "order": 1,
+       "fit": 1.0003488323743874,
+       "basis": "13.4 fit CONSISTENT with exactly this p"
+      },
+      "rotation": {
+       "tag": "Measured",
+       "order": 1,
+       "fit": 0.9998738555325373,
+       "basis": "13.4 fit CONSISTENT with exactly this p"
+      }
+     }
+    },
+    {
+     "config": "pyGIMLi RungeKutta.step order=3",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "NoStatedClaim",
+      "note": "no comment or docstring on the branch pygimli/solver/solver.py:2774-2783 (class docstring 'TODO DOCUMENT ME', pygimli/solver/solver.py:2710); order == 3 (pygimli/solver/solver.py:2774) is a branch selector; no listed method name on the class, step or this branch (rk4a/rk4b/rk4c, pygimli/solver/solver.py:2711-2725, are not the token 'rk4')"
+     },
+     "round3_claim": [
+      3,
+      "solver.py:2763-2815, the order attribute"
+     ],
+     "caveat": null,
+     "known": "benchmark/artifact_harvest/findings/pygimli_rk3_stage_time.md (round 2; the 13.5 positive control)",
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 3,
+      "at_least": false,
+      "basis": "autonomous profile: 1..3 VERIFIED, 4 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 1,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold exactly up to 1, order 2 excluded"
+     },
+     "layer2": {
+      "decay": {
+       "tag": "Measured",
+       "order": 3,
+       "fit": 3.0010898424929175,
+       "basis": "13.4 fit CONSISTENT with exactly this p"
+      },
+      "forced": {
+       "tag": "Measured",
+       "order": 1,
+       "fit": 0.999882764716264,
+       "basis": "13.4 fit CONSISTENT with exactly this p"
+      },
+      "riccati": {
+       "tag": "Measured",
+       "order": 1,
+       "fit": 1.0003521043489956,
+       "basis": "13.4 fit CONSISTENT with exactly this p"
+      },
+      "rotation": {
+       "tag": "Measured",
+       "order": 3,
+       "fit": 2.999289429149398,
+       "basis": "13.4 fit CONSISTENT with exactly this p"
+      }
+     }
+    },
+    {
+     "config": "pyGIMLi RungeKutta.step order=4",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 4,
+      "cite": "pygimli/solver/solver.py:2786",
+      "text": "# classical 4 step Runge-Kutta rk4"
+     },
+     "round3_claim": [
+      4,
+      "solver.py:2763-2815, the order attribute"
+     ],
+     "caveat": null,
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 4,
+      "at_least": true,
+      "basis": "autonomous profile: 1..4 COMPUTED-WITHIN-BOUND; the checker decides orders 1..4 only"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 4,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold within bound (exactly on the doubles: up to 0) up to 4, order 5 excluded"
+     },
+     "layer2": {
+      "decay": {
+       "tag": "Measured",
+       "order": 4,
+       "fit": 4.009408690434366,
+       "basis": "13.4 fit CONSISTENT with exactly this p"
+      },
+      "forced": {
+       "tag": "Measured",
+       "order": 4,
+       "fit": 3.99555157898934,
+       "basis": "13.4 fit CONSISTENT with exactly this p"
+      },
+      "riccati": {
+       "tag": "Measured",
+       "order": 4,
+       "fit": 3.9880880547154884,
+       "basis": "13.4 fit CONSISTENT with exactly this p"
+      },
+      "rotation": {
+       "tag": "Measured",
+       "order": 4,
+       "fit": 3.993845638314144,
+       "basis": "13.4 fit CONSISTENT with exactly this p"
+      }
+     }
+    },
+    {
+     "config": "pyGIMLi RungeKutta.step order=5",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 4,
+      "cite": "pygimli/solver/solver.py:2798",
+      "text": "# low storage Version of rk4"
+     },
+     "round3_claim": [
+      5,
+      "solver.py:2763-2815, the order attribute"
+     ],
+     "caveat": null,
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 4,
+      "at_least": true,
+      "basis": "autonomous profile: 1..4 COMPUTED-WITHIN-BOUND; the checker decides orders 1..4 only"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 4,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold within bound (exactly on the doubles: up to 0) up to 4, order 5 excluded"
+     },
+     "layer2": {
+      "decay": {
+       "tag": "Measured",
+       "order": 4,
+       "fit": 4.006444261921666,
+       "basis": "13.4 fit CONSISTENT with exactly this p"
+      },
+      "forced": {
+       "tag": "Measured",
+       "order": 4,
+       "fit": 3.9935640897607882,
+       "basis": "13.4 fit CONSISTENT with exactly this p"
+      },
+      "riccati": {
+       "tag": "Measured",
+       "order": 4,
+       "fit": 4.024117588791164,
+       "basis": "13.4 fit CONSISTENT with exactly this p"
+      },
+      "rotation": {
+       "tag": "Measured",
+       "order": 4,
+       "fit": 3.9958254270154443,
+       "basis": "13.4 fit CONSISTENT with exactly this p"
+      }
+     }
+    }
+   ],
+   "config_results": [
+    {
+     "config": "pyGIMLi RungeKutta.step order=1",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "pyGIMLi RungeKutta.step order=3",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "pyGIMLi RungeKutta.step order=4",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "pyGIMLi RungeKutta.step order=5",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    }
+   ]
+  },
+  {
+   "id": "idaholab/moose:test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:25:SSPRK.solve",
+   "stratum": "DELEGATE",
+   "repo": "idaholab/moose",
+   "passed_on": "one level",
+   "seen_in_round3": true,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:28: A while t < t_final loop calls self.solveStep repeatedly from t = 0 to t_final.",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "idaholab/moose:test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35:SSPRK.solveStep",
+   "stratum": "DIRECT",
+   "repo": "idaholab/moose",
+   "passed_on": "own body",
+   "seen_in_round3": true,
+   "category": "ACCEPTED",
+   "verdict": "ACCEPTED",
+   "flag": null,
+   "table_kind": "COMPUTED-WITHIN-BOUND",
+   "class": null,
+   "site": null,
+   "cause": null,
+   "detail": null,
+   "adapter_rule": "R0",
+   "adapter_mediated": false,
+   "adapter_source": "round-3 manifest (adapters/harvest/manifest.json sha256 6ea0bfc9edee7ad121b629da8e0e509f5d037c5f483d4f4ae89b46f44f1dcbde), entry and files reused byte-identical",
+   "choices": [
+    "tables ssprk11, ssprk22, ssprk33 (every SSPRK instance the file defines)"
+   ],
+   "label": null,
+   "configs": [
+    {
+     "config": "moose SSPRK.solveStep ssprk11",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "NoStatedClaim",
+      "note": "no listed method name on the code that runs: class SSPRK (test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:17-45) has no docstring or comment and its identifiers hold none ('SSPRK' alone is not listed); solveStep (test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35-45) has no branch on the method, the table is data; 'SSPRK11' occurs only at test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:61, a string argument and the module-level name of the script's gold-value driver, which is not the code that runs (s14 R4-(i) DATA)"
+     },
+     "round3_claim": [
+      1,
+      "compute_gold_values.py:61, name SSPRK11 (SSPRK(s, p): p = 1)"
+     ],
+     "caveat": null,
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 1,
+      "at_least": false,
+      "basis": "autonomous profile: 1..1 VERIFIED, 2 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 1,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold exactly up to 1, order 2 excluded"
+     },
+     "layer2": {
+      "decay": {
+       "tag": "Measured",
+       "order": 1,
+       "fit": 1.0002936425323754,
+       "basis": "13.4 fit CONSISTENT with exactly this p"
+      },
+      "forced": {
+       "tag": "Measured",
+       "order": 1,
+       "fit": 0.9993547314906454,
+       "basis": "13.4 fit CONSISTENT with exactly this p"
+      },
+      "riccati": {
+       "tag": "Measured",
+       "order": 1,
+       "fit": 1.0003488323743874,
+       "basis": "13.4 fit CONSISTENT with exactly this p"
+      },
+      "rotation": {
+       "tag": "Measured",
+       "order": 1,
+       "fit": 0.9998738555325373,
+       "basis": "13.4 fit CONSISTENT with exactly this p"
+      }
+     }
+    },
+    {
+     "config": "moose SSPRK.solveStep ssprk22",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "NoStatedClaim",
+      "note": "no listed method name on the code that runs: class SSPRK (test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:17-45) has no docstring or comment and its identifiers hold none ('SSPRK' alone is not listed); solveStep (test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35-45) has no branch on the method, the table is data; 'SSPRK22' occurs only at test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:62, a string argument and the module-level name of the script's gold-value driver, which is not the code that runs (s14 R4-(i) DATA)"
+     },
+     "round3_claim": [
+      2,
+      "compute_gold_values.py:62, name SSPRK22 (p = 2)"
+     ],
+     "caveat": null,
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "autonomous profile: 1..2 VERIFIED, 3 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold exactly up to 2, order 3 excluded"
+     },
+     "layer2": {
+      "decay": {
+       "tag": "Measured",
+       "order": 2,
+       "fit": 2.0005285394286076,
+       "basis": "13.4 fit CONSISTENT with exactly this p"
+      },
+      "forced": {
+       "tag": "Measured",
+       "order": 2,
+       "fit": 1.9994716551365128,
+       "basis": "13.4 fit CONSISTENT with exactly this p"
+      },
+      "riccati": {
+       "tag": "Measured",
+       "order": 2,
+       "fit": 1.9997368568680916,
+       "basis": "13.4 fit CONSISTENT with exactly this p"
+      },
+      "rotation": {
+       "tag": "Measured",
+       "order": 2,
+       "fit": 1.9996603962455306,
+       "basis": "13.4 fit CONSISTENT with exactly this p"
+      }
+     }
+    },
+    {
+     "config": "moose SSPRK.solveStep ssprk33",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "NoStatedClaim",
+      "note": "no listed method name on the code that runs: class SSPRK (test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:17-45) has no docstring or comment and its identifiers hold none ('SSPRK' alone is not listed); solveStep (test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35-45) has no branch on the method, the table is data; 'SSPRK33' occurs only at test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:63-64, a string argument and the module-level name of the script's gold-value driver, which is not the code that runs (s14 R4-(i) DATA)"
+     },
+     "round3_claim": [
+      3,
+      "compute_gold_values.py:63, name SSPRK33 (p = 3)"
+     ],
+     "caveat": null,
+     "known": null,
+     "label": null,
+     "autonomous": {
+      "tag": "Certified",
+      "order": 3,
+      "at_least": false,
+      "basis": "autonomous profile: 1..3 COMPUTED-WITHIN-BOUND, 4 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 3,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold within bound (exactly on the doubles: up to 0) up to 3, order 4 excluded"
+     },
+     "layer2": {
+      "decay": {
+       "tag": "Inconclusive",
+       "reason": "13.4 fit 2.9685605443633265 (spread 0.44024437704685626) CONSISTENT with no p"
+      },
+      "forced": {
+       "tag": "Measured",
+       "order": 3,
+       "fit": 2.9830909420621534,
+       "basis": "13.4 fit CONSISTENT with exactly this p"
+      },
+      "riccati": {
+       "tag": "Measured",
+       "order": 3,
+       "fit": 2.9960728917037014,
+       "basis": "13.4 fit CONSISTENT with exactly this p"
+      },
+      "rotation": {
+       "tag": "Inconclusive",
+       "reason": "13.4 fit 2.968907839906793 (spread 0.4435873184037664) CONSISTENT with no p"
+      }
+     }
+    }
+   ],
+   "config_results": [
+    {
+     "config": "moose SSPRK.solveStep ssprk11",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "moose SSPRK.solveStep ssprk22",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "moose SSPRK.solveStep ssprk33",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED-WITHIN-BOUND",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    }
+   ]
+  },
+  {
+   "id": "mdolab/adflow:adflow/pyADflow.py:1847:ADFLOW.solveCL",
+   "stratum": "DELEGATE",
+   "repo": "mdolab/adflow",
+   "passed_on": "one level",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "environment",
+   "detail": "libmpi.so.40: cannot open shared object file: No such file or directory",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "simpeg/simpeg:examples/20-published/plot_heagyetal2017_casing.py:432:PrimSecCasingExample.solvePrimary",
+   "stratum": "DELEGATE",
+   "repo": "simpeg/simpeg",
+   "passed_on": "one level",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)",
+   "detail": "R2': examples/20-published/plot_heagyetal2017_casing.py:432: computes the fields of a primary simulation on a mesh (primaryProblem.fields(m), 437); round 3 read its sibling solveSecondary (605) the same way",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "simpeg/simpeg:examples/20-published/plot_heagyetal2017_casing.py:605:PrimSecCasingExample.solveSecondary",
+   "stratum": "DELEGATE",
+   "repo": "simpeg/simpeg",
+   "passed_on": "one level",
+   "seen_in_round3": true,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)",
+   "detail": "R2': examples/20-published/plot_heagyetal2017_casing.py:610: Calls sec_problem.fields(m) and sec_problem.dpred on a supplied EM simulation (mesh, survey, sources); a frequency-domain forward solve, not a step.",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "simpeg/simpeg:simpeg/electromagnetics/static/induced_polarization/simulation.py:130:BaseIPSimulation.forward",
+   "stratum": "DELEGATE",
+   "repo": "simpeg/simpeg",
+   "passed_on": "one level",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': simpeg/electromagnetics/static/induced_polarization/simulation.py:130: predicted IP data, Jvec(m, m) (131), not a time step",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "simpeg/simpeg:simpeg/electromagnetics/static/spectral_induced_polarization/simulation.py:428:BaseSIPSimulation.forward",
+   "stratum": "DELEGATE",
+   "repo": "simpeg/simpeg",
+   "passed_on": "own body",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': simpeg/electromagnetics/static/spectral_induced_polarization/simulation.py:428: predicted spectral IP data (429-438), not a time step",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "simpeg/simpeg:simpeg/models.py:32:Model.transformDeriv",
+   "stratum": "DIRECT",
+   "repo": "simpeg/simpeg",
+   "passed_on": "one level",
+   "seen_in_round3": true,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': simpeg/models.py:34: Property returning the cached mapping derivative self.mapping.deriv of the model vector.",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "trixi-framework/Trixi.jl:src/callbacks_step/euler_acoustics_coupling.jl:171:(::EulerAcousticsCouplingCallback)",
+   "stratum": "DIRECT",
+   "repo": "trixi-framework/Trixi.jl",
+   "passed_on": "one level",
+   "seen_in_round3": true,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': src/callbacks_step/euler_acoustics_coupling.jl:200: Step callback of the acoustics integrator: syncs dt, calls step!(integrator_euler) (line 191) and then reads semi = integrator_acoustics.p and semi.cache to compute acoustic source terms (lines 200-204).",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "choices": null,
+   "label": "probe extended after observing this repo's failure sites; no outcome observed",
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "trixi-framework/Trixi.jl:src/semidiscretization/semidiscretization_euler_gravity.jl:238:rhs_hyperbolic!",
+   "stratum": "DELEGATE",
+   "repo": "trixi-framework/Trixi.jl",
+   "passed_on": "one level",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': src/semidiscretization/semidiscretization_euler_gravity.jl:238: the semidiscretization's right-hand side du = RHS(u, t) (Euler solver plus gravity update, 249-252), not a step",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": "probe extended after observing this repo's failure sites; no outcome observed",
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "trixi-framework/Trixi.jl:src/time_integration/methods_2N.jl:131:step!",
+   "stratum": "DIRECT",
+   "repo": "trixi-framework/Trixi.jl",
+   "passed_on": "own body",
+   "seen_in_round3": true,
+   "category": "ACCEPTED",
+   "verdict": "ACCEPTED",
+   "flag": null,
+   "table_kind": "COMPUTED",
+   "class": null,
+   "site": null,
+   "cause": null,
+   "detail": null,
+   "adapter_rule": "R2'",
+   "adapter_mediated": true,
+   "adapter_source": "round-3 manifest (adapters/harvest/manifest.json sha256 6ea0bfc9edee7ad121b629da8e0e509f5d037c5f483d4f4ae89b46f44f1dcbde), entry and files reused byte-identical",
+   "choices": [
+    "algorithm: each SimpleAlgorithm2N subtype in methods_2N.jl (CarpenterKennedy2N54 :24, CarpenterKennedy2N43 :63), one config each",
+    "f!(du, u, p, t) = (du .= f(t, u)): step! calls integrator.f(du, u, p, t) (in place forced; the wrapper is ours)",
+    "p omitted (SciMLBase NullParameters; step! only forwards it to f)",
+    "callback = nothing (the default; no callback runs)",
+    "tspan = (t0, t0 + 10h): only limit_dt! and tstops read the end; dt stays h",
+    "state shape (2,), the probe's element type (no Float64 conversion)"
+   ],
+   "label": "probe extended after observing this repo's failure sites; no outcome observed",
+   "configs": [
+    {
+     "config": "Trixi step! SimpleIntegrator2N CarpenterKennedy2N54",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 4,
+      "cite": "src/time_integration/methods_2N.jl:18",
+      "text": "Fourth-order 2N-storage Runge-Kutta schemes (carried from round 3, not re-read)"
+     },
+     "round3_claim": [
+      4,
+      "methods_2N.jl:18 docstring 'Fourth-order 2N-storage Runge-Kutta schemes' (the name: 5 stages, order 4)"
+     ],
+     "caveat": null,
+     "known": null,
+     "label": "probe extended after observing this repo's failure sites; no outcome observed",
+     "autonomous": {
+      "tag": "Certified",
+      "order": 4,
+      "at_least": true,
+      "basis": "autonomous profile: 1..4 COMPUTED-WITHIN-BOUND; the checker decides orders 1..4 only"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 4,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold within bound (exactly on the doubles: up to 0) up to 4, order 5 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "Trixi step! SimpleIntegrator2N CarpenterKennedy2N43",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 3,
+      "cite": "src/time_integration/methods_2N.jl:57",
+      "text": "Third-order 2N-storage Runge-Kutta schemes (carried from round 3, not re-read)"
+     },
+     "round3_claim": [
+      3,
+      "methods_2N.jl:57 docstring 'Third-order 2N-storage Runge-Kutta schemes' (the name: 4 stages, order 3)"
+     ],
+     "caveat": null,
+     "known": null,
+     "label": "probe extended after observing this repo's failure sites; no outcome observed",
+     "autonomous": {
+      "tag": "Certified",
+      "order": 3,
+      "at_least": false,
+      "basis": "autonomous profile: 1..3 COMPUTED-WITHIN-BOUND, 4 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 3,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold within bound (exactly on the doubles: up to 0) up to 3, order 4 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    }
+   ],
+   "config_results": [
+    {
+     "config": "Trixi step! SimpleIntegrator2N CarpenterKennedy2N54",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "Trixi step! SimpleIntegrator2N CarpenterKennedy2N43",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    }
+   ]
+  },
+  {
+   "id": "trixi-framework/Trixi.jl:src/time_integration/methods_3Sstar.jl:175:step!",
+   "stratum": "DELEGATE",
+   "repo": "trixi-framework/Trixi.jl",
+   "passed_on": "own body",
+   "seen_in_round3": false,
+   "category": "ACCEPTED",
+   "verdict": "ACCEPTED",
+   "flag": null,
+   "table_kind": "COMPUTED-WITHIN-BOUND",
+   "class": null,
+   "site": null,
+   "cause": null,
+   "detail": null,
+   "adapter_rule": "R2'",
+   "adapter_mediated": true,
+   "adapter_source": "round-4 reading (new template from trixi__SimpleIntegrator2N.jl)",
+   "choices": [
+    "algorithm: each SimpleAlgorithm3Sstar subtype in methods_3Sstar.jl (HypDiffN3Erk3Sstar52 :17, ParsaniKetchesonDeconinck3Sstar94 :57, ParsaniKetchesonDeconinck3Sstar32 :109), one config each",
+    "f!(du, u, p, t) = (du .= f(t, u)): step! calls prob.f(du, u, p, t_stage) (methods_3Sstar.jl:193; the wrapper is ours)",
+    "p omitted (SciMLBase NullParameters; step! only forwards it to f)",
+    "callback = nothing (the default; no callback runs)",
+    "tspan = (t0, t0 + 10h): only limit_dt! and tstops read the end; dt stays h",
+    "state shape (2,), the probe's element type (no Float64 conversion)"
+   ],
+   "label": "probe extended after observing this repo's failure sites; no outcome observed",
+   "configs": [
+    {
+     "config": "Trixi step! SimpleIntegrator3Sstar HypDiffN3Erk3Sstar52",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 2,
+      "cite": "src/time_integration/methods_3Sstar.jl:13",
+      "text": "Five stage, second-order accurate explicit Runge-Kutta scheme"
+     },
+     "round3_claim": null,
+     "caveat": null,
+     "known": null,
+     "label": "probe extended after observing this repo's failure sites; no outcome observed",
+     "autonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "autonomous profile: 1..2 COMPUTED-WITHIN-BOUND, 3 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold within bound (exactly on the doubles: up to 0) up to 2, order 3 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "Trixi step! SimpleIntegrator3Sstar ParsaniKetchesonDeconinck3Sstar94",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "NoStatedClaim",
+      "note": "the docstring (src/time_integration/methods_3Sstar.jl:49-56) cites a paper only; no order is stated on the type, its fields or step!, and no convention in the source gives the digits of the name a meaning"
+     },
+     "round3_claim": null,
+     "caveat": null,
+     "known": null,
+     "label": "probe extended after observing this repo's failure sites; no outcome observed",
+     "autonomous": {
+      "tag": "Inconclusive",
+      "reason": "checker refusal: Unsupported: 9 stages: this module decides 1..8"
+     },
+     "nonautonomous": {
+      "tag": "Inconclusive",
+      "reason": "checker refusal: Unsupported: 9 stages: this module decides 1..8"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    },
+    {
+     "config": "Trixi step! SimpleIntegrator3Sstar ParsaniKetchesonDeconinck3Sstar32",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "NoStatedClaim",
+      "note": "the docstring (src/time_integration/methods_3Sstar.jl:101-108) cites a paper only; no order is stated on the type, its fields or step!, and no convention in the source gives the digits of the name a meaning"
+     },
+     "round3_claim": null,
+     "caveat": null,
+     "known": null,
+     "label": "probe extended after observing this repo's failure sites; no outcome observed",
+     "autonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "autonomous profile: 1..2 COMPUTED-WITHIN-BOUND, 3 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold within bound (exactly on the doubles: up to 0) up to 2, order 3 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    }
+   ],
+   "config_results": [
+    {
+     "config": "Trixi step! SimpleIntegrator3Sstar HypDiffN3Erk3Sstar52",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED-WITHIN-BOUND",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "Trixi step! SimpleIntegrator3Sstar ParsaniKetchesonDeconinck3Sstar94",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED-WITHIN-BOUND",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    },
+    {
+     "config": "Trixi step! SimpleIntegrator3Sstar ParsaniKetchesonDeconinck3Sstar32",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED-WITHIN-BOUND",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    }
+   ]
+  },
+  {
+   "id": "trixi-framework/Trixi.jl:src/time_integration/methods_SSP.jl:147:solve!",
+   "stratum": "DELEGATE",
+   "repo": "trixi-framework/Trixi.jl",
+   "passed_on": "one level",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': src/time_integration/methods_SSP.jl:147: driver loop: step!(integrator) until finalstep (152-154); round 3 read solve! (time_integration.jl:111) the same way; the step map is step! (methods_SSP.jl:170), probed by its own adapter",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": "probe extended after observing this repo's failure sites; no outcome observed",
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "trixi-framework/Trixi.jl:src/time_integration/methods_SSP.jl:170:step!",
+   "stratum": "DIRECT",
+   "repo": "trixi-framework/Trixi.jl",
+   "passed_on": "own body",
+   "seen_in_round3": true,
+   "category": "ACCEPTED",
+   "verdict": "ACCEPTED",
+   "flag": null,
+   "table_kind": "COMPUTED",
+   "class": null,
+   "site": null,
+   "cause": null,
+   "detail": null,
+   "adapter_rule": "R2'",
+   "adapter_mediated": true,
+   "adapter_source": "round-3 manifest (adapters/harvest/manifest.json sha256 6ea0bfc9edee7ad121b629da8e0e509f5d037c5f483d4f4ae89b46f44f1dcbde), entry and files reused byte-identical",
+   "choices": [
+    "algorithm: SimpleSSPRK33() (methods_SSP.jl:23, the only SimpleAlgorithmSSP subtype), default stage_callbacks = ()",
+    "f!(du, u, p, t) = (du .= f(t, u)): step! calls integrator.f(du, u, p, t) (in place forced; the wrapper is ours)",
+    "p omitted (SciMLBase NullParameters; step! only forwards it to f)",
+    "callback = nothing (the default; no callback runs)",
+    "tspan = (t0, t0 + 10h): only limit_dt! and tstops read the end; dt stays h",
+    "state shape (2,), the probe's element type (no Float64 conversion)"
+   ],
+   "label": "probe extended after observing this repo's failure sites; no outcome observed",
+   "configs": [
+    {
+     "config": "Trixi step! SimpleIntegratorSSP SimpleSSPRK33",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 3,
+      "cite": "src/time_integration/methods_SSP.jl:15",
+      "text": "The third-order SSP Runge-Kutta method of Shu and Osher (carried from round 3, not re-read)"
+     },
+     "round3_claim": [
+      3,
+      "methods_SSP.jl:15 docstring 'The third-order SSP Runge-Kutta method of Shu and Osher'"
+     ],
+     "caveat": null,
+     "known": null,
+     "label": "probe extended after observing this repo's failure sites; no outcome observed",
+     "autonomous": {
+      "tag": "Certified",
+      "order": 3,
+      "at_least": false,
+      "basis": "autonomous profile: 1..3 VERIFIED, 4 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 3,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold exactly up to 3, order 4 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    }
+   ],
+   "config_results": [
+    {
+     "config": "Trixi step! SimpleIntegratorSSP SimpleSSPRK33",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    }
+   ]
+  },
+  {
+   "id": "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:244:step!",
+   "stratum": "DELEGATE",
+   "repo": "trixi-framework/Trixi.jl",
+   "passed_on": "one level",
+   "seen_in_round3": true,
+   "category": "ACCEPTED",
+   "verdict": "ACCEPTED",
+   "flag": null,
+   "table_kind": "COMPUTED",
+   "class": null,
+   "site": null,
+   "cause": null,
+   "detail": null,
+   "adapter_rule": "R2'",
+   "adapter_mediated": true,
+   "adapter_source": "round-3 manifest (adapters/harvest/manifest.json sha256 6ea0bfc9edee7ad121b629da8e0e509f5d037c5f483d4f4ae89b46f44f1dcbde), entry and files reused byte-identical",
+   "choices": [
+    "algorithm: PairedExplicitRK2(2, \"\") (methods_PERK2.jl:152): num_stages = 2 is the only instance built without a coefficient file, a semidiscretization or the Convex/ECOS extension (num_coeffs_max = 0, methods_PERK2.jl:76-81); default bS = 1.0, cS = 0.5",
+    "f!(du, u, p, t) = (du .= f(t, u)): step! calls integrator.f(du, u, p, t) (in place forced; the wrapper is ours)",
+    "p omitted (SciMLBase NullParameters; step! only forwards it to f)",
+    "callback = nothing (the default; no callback runs)",
+    "tspan = (t0, t0 + 10h): only limit_dt! and tstops read the end; dt stays h",
+    "state shape (2,), the probe's element type (no Float64 conversion)"
+   ],
+   "label": "probe extended after observing this repo's failure sites; no outcome observed",
+   "configs": [
+    {
+     "config": "Trixi step! PairedExplicitRK2Integrator PairedExplicitRK2",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "claim": {
+      "tag": "StatedClaim",
+      "order": 2,
+      "cite": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:107",
+      "text": "the second-order paired explicit Runge-Kutta (carried from round 3, not re-read; 2-stage instance only)"
+     },
+     "round3_claim": [
+      2,
+      "methods_PERK2.jl:107 docstring 'the second-order paired explicit Runge-Kutta'; checked for the 2-stage instance only (explicit midpoint), nothing said about other stage counts"
+     ],
+     "caveat": "the adapter covers only the 2-stage instance (explicit midpoint), built without a coefficient file (PairedExplicitRK2(2, \"\")); the verdict and the claim say nothing about other stage counts",
+     "known": null,
+     "label": "probe extended after observing this repo's failure sites; no outcome observed",
+     "autonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "autonomous profile: 1..2 VERIFIED, 3 COMPUTED-OUTSIDE-BOUND"
+     },
+     "nonautonomous": {
+      "tag": "Certified",
+      "order": 2,
+      "at_least": false,
+      "basis": "extended non-autonomous conditions hold exactly up to 2, order 3 excluded"
+     },
+     "layer2": {
+      "status": "not run"
+     }
+    }
+   ],
+   "config_results": [
+    {
+     "config": "Trixi step! PairedExplicitRK2Integrator PairedExplicitRK2",
+     "verdict": "ACCEPTED",
+     "flag": null,
+     "table_kind": "COMPUTED",
+     "cause": null,
+     "class": null,
+     "site": null,
+     "detail": null,
+     "stacktrace": null
+    }
+   ]
+  },
+  {
+   "id": "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl:241:step!",
+   "stratum": "DELEGATE",
+   "repo": "trixi-framework/Trixi.jl",
+   "passed_on": "one level",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)",
+   "detail": "R2': src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl:152: the algorithm object PairedExplicitRK3 cannot be built from the five inputs: its file constructor asserts a coefficient file a_<S>.txt for every stage count (methods_PERK3.jl:152-160, 82-86), and the other constructors need a semidiscretization or eigenvalues and the Convex/ECOS stability optimisation (methods_PERK3.jl:164-182, 42; ext/TrixiConvexECOSExt.jl:113); the step map itself is not reached",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": "probe extended after observing this repo's failure sites; no outcome observed",
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl:240:PERK4_kS2_to_kS!",
+   "stratum": "DIRECT",
+   "repo": "trixi-framework/Trixi.jl",
+   "passed_on": "own body",
+   "seen_in_round3": true,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl:240: Stage helper of the PERK step!: it computes only the last three PERK4 stages and the final update; it needs k1 and du from the earlier stages computed by step! (methods_PERK4.jl:298-306); one call does not advance y_n -> y_{n+1}.",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "choices": null,
+   "label": "probe extended after observing this repo's failure sites; no outcome observed",
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl:282:step!",
+   "stratum": "DELEGATE",
+   "repo": "trixi-framework/Trixi.jl",
+   "passed_on": "one level",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)",
+   "detail": "R2': src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl:152: the algorithm object PairedExplicitRK4 cannot be built from the five inputs: its file constructor asserts a coefficient file a_<S>.txt for every stage count (methods_PERK4.jl:152-160, 80-83 (the assert at 83 runs for S = 5 too)), and the other constructors need a semidiscretization or eigenvalues and the Convex/ECOS stability optimisation (methods_PERK4.jl:164-182, 42; ext/TrixiConvexECOSExt.jl:113); the step map itself is not reached",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": "probe extended after observing this repo's failure sites; no outcome observed",
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:108:PERK_ki!",
+   "stratum": "DIRECT",
+   "repo": "trixi-framework/Trixi.jl",
+   "passed_on": "own body",
+   "seen_in_round3": true,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:108: Stage helper of the PERK step!: it forms one stage value from k1 and du and evaluates stage `stage` into integrator.du; one call does not advance y_n -> y_{n+1}.",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "choices": null,
+   "label": "probe extended after observing this repo's failure sites; no outcome observed",
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:96:PERK_k2!",
+   "stratum": "DIRECT",
+   "repo": "trixi-framework/Trixi.jl",
+   "passed_on": "own body",
+   "seen_in_round3": true,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:96: Stage helper of the PERK step!: it forms u_tmp = u + c2*dt*k1 and evaluates the second stage into integrator.du; one call does not advance y_n -> y_{n+1}.",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "choices": null,
+   "label": "probe extended after observing this repo's failure sites; no outcome observed",
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "trixi-framework/Trixi.jl:src/time_integration/time_integration.jl:111:solve!",
+   "stratum": "DELEGATE",
+   "repo": "trixi-framework/Trixi.jl",
+   "passed_on": "one level",
+   "seen_in_round3": true,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': src/time_integration/time_integration.jl:116: while !integrator.finalstep; step!(integrator); end: a whole-run driver loop, then finalize_callbacks.",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "choices": null,
+   "label": "probe extended after observing this repo's failure sites; no outcome observed",
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "usnistgov/fipy:fipy/steppers/stepper.py:42:Stepper.step",
+   "stratum": "DIRECT",
+   "repo": "usnistgov/fipy",
+   "passed_on": "one level",
+   "seen_in_round3": true,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: needs mesh/domain/solver set-up beyond (f, alg, y0, h, t0)",
+   "detail": "R2': fipy/steppers/stepper.py:18: Each sub-step calls eqn.sweep(var=var, dt=dt, boundaryConditions=bcs) over self.vardata triples of FiPy variable, PDE equation and boundary conditions, none of which can be built from (f, alg, y0, h, t0).",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "carried from the round-3 reading (adapters/harvest/reasons.json), unchanged",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  },
+  {
+   "id": "usnistgov/fipy:fipy/terms/__init__.py:6:ExplicitVariableError.__init__",
+   "stratum": "DELEGATE",
+   "repo": "usnistgov/fipy",
+   "passed_on": "one level",
+   "seen_in_round3": false,
+   "category": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "flag": null,
+   "table_kind": null,
+   "class": null,
+   "site": null,
+   "cause": "no adapter: not a step map",
+   "detail": "R2': fipy/terms/__init__.py:6: exception constructor (7)",
+   "adapter_rule": null,
+   "adapter_mediated": false,
+   "adapter_source": "round-4 reading",
+   "choices": null,
+   "label": null,
+   "configs": null,
+   "config_results": null
+  }
+ ],
+ "candidates": [
+  {
+   "config": "pyGIMLi RungeKutta.step order=3",
+   "kind": "AUTONOMOUS-VS-NONAUTONOMOUS",
+   "status": "CANDIDATE",
+   "text": "non-autonomous order 1 (extended non-autonomous conditions hold exactly up to 1, order 2 excluded) < autonomous order 3 (autonomous profile: 1..3 VERIFIED, 4 COMPUTED-OUTSIDE-BOUND); stage times inconsistent in rows [2, 3] (c_i != sum_j a_ij; c = ['0', '0', '0'])",
+   "label": null,
+   "id": "gimli-org/pyGIMLi:pygimli/solver/solver.py:2763:RungeKutta.step",
+   "stratum": "DIRECT",
+   "repo": "gimli-org/pyGIMLi",
+   "known": "already known (findings/pygimli_rk3_stage_time.md), not a round-4 discovery"
+  }
+ ],
+ "candidate_counts": {
+  "DIRECT": {
+   "discoveries": 0,
+   "already_known": 1
+  },
+  "DELEGATE": {
+   "discoveries": 0,
+   "already_known": 0
+  }
+ },
+ "inconclusive_by_reason": {
+  "DELEGATE": {
+   "layer 2 not run (no pinned Julia layer-2 code)": [
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS111",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS121",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS122",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS233",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS232",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS222",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS343",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS443",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG232a",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG232b",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG242a",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG242b",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG243a",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG252a",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG252b",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG253a",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG253b",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG254a",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG254b",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG254c",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG342a",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) IMKG343a",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) DBM453",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) HOMMEM1",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) ARK437L2SA1",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) ARK548L2SA2",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) SSP222",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) SSP322",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) SSP332",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) SSP433",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) RK4",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) SSP22Heuns",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) SSP33ShuOsher",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) SSPKnoth",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "trixi-framework/Trixi.jl:src/time_integration/methods_3Sstar.jl:175:step!",
+     "config": "Trixi step! SimpleIntegrator3Sstar HypDiffN3Erk3Sstar52",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": "probe extended after observing this repo's failure sites; no outcome observed"
+    },
+    {
+     "id": "trixi-framework/Trixi.jl:src/time_integration/methods_3Sstar.jl:175:step!",
+     "config": "Trixi step! SimpleIntegrator3Sstar ParsaniKetchesonDeconinck3Sstar94",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": "probe extended after observing this repo's failure sites; no outcome observed"
+    },
+    {
+     "id": "trixi-framework/Trixi.jl:src/time_integration/methods_3Sstar.jl:175:step!",
+     "config": "Trixi step! SimpleIntegrator3Sstar ParsaniKetchesonDeconinck3Sstar32",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": "probe extended after observing this repo's failure sites; no outcome observed"
+    },
+    {
+     "id": "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:244:step!",
+     "config": "Trixi step! PairedExplicitRK2Integrator PairedExplicitRK2",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": "probe extended after observing this repo's failure sites; no outcome observed"
+    }
+   ],
+   "claim above the decided range": [
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) ARS343",
+     "kind": "CLAIM",
+     "text": "stated claim 3 (src/solvers/imex_tableaus.jl:307) is above the highest decided order: certified >= 2 (autonomous profile: 1..2 COMPUTED-WITHIN-BOUND, 3 UNDECIDED (undecided above))",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+     "config": "ClimaTimeSteppers step_u!(integrator) ARK548L2SA2",
+     "kind": "CLAIM",
+     "text": "stated claim 5 (src/solvers/imex_tableaus.jl:988) is above the highest decided order: certified >= 4 (autonomous profile: 1..4 COMPUTED-WITHIN-BOUND; the checker decides orders 1..4 only)",
+     "label": null
+    }
+   ]
+  },
+  "DIRECT": {
+   "checker refusal": [
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/solvers/lsrk.jl:56:step_u!",
+     "config": "ClimaTimeSteppers step_u! LSRK144NiegemannDiehlBusch",
+     "kind": "CLAIM",
+     "text": "claim 4 (src/solvers/lsrk.jl:13): checker refusal: Unsupported: 14 stages: this module decides 1..8",
+     "label": null
+    }
+   ],
+   "layer 2 not run (no pinned Julia layer-2 code)": [
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/solvers/lsrk.jl:56:step_u!",
+     "config": "ClimaTimeSteppers step_u! LSRK144NiegemannDiehlBusch",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/solvers/lsrk.jl:56:step_u!",
+     "config": "ClimaTimeSteppers step_u! LSRK54CarpenterKennedy",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/solvers/lsrk.jl:56:step_u!",
+     "config": "ClimaTimeSteppers step_u! LSRKEulerMethod",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "CliMA/ClimaTimeSteppers.jl:src/solvers/rosenbrock.jl:154:step_u!",
+     "config": "ClimaTimeSteppers step_u! RosenbrockCache SSPKnoth",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": null
+    },
+    {
+     "id": "trixi-framework/Trixi.jl:src/time_integration/methods_2N.jl:131:step!",
+     "config": "Trixi step! SimpleIntegrator2N CarpenterKennedy2N54",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": "probe extended after observing this repo's failure sites; no outcome observed"
+    },
+    {
+     "id": "trixi-framework/Trixi.jl:src/time_integration/methods_2N.jl:131:step!",
+     "config": "Trixi step! SimpleIntegrator2N CarpenterKennedy2N43",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": "probe extended after observing this repo's failure sites; no outcome observed"
+    },
+    {
+     "id": "trixi-framework/Trixi.jl:src/time_integration/methods_SSP.jl:170:step!",
+     "config": "Trixi step! SimpleIntegratorSSP SimpleSSPRK33",
+     "kind": "LAYERS",
+     "text": "layer 2 not run: no pinned Julia layer-2 code (13.4 code is Python)",
+     "label": "probe extended after observing this repo's failure sites; no outcome observed"
+    }
+   ],
+   "13.4 fit consistent with no p": [
+    {
+     "id": "idaholab/moose:test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35:SSPRK.solveStep",
+     "config": "moose SSPRK.solveStep ssprk33",
+     "kind": "LAYERS",
+     "text": "decay: layer 2: 13.4 fit 2.9685605443633265 (spread 0.44024437704685626) CONSISTENT with no p",
+     "label": null
+    },
+    {
+     "id": "idaholab/moose:test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35:SSPRK.solveStep",
+     "config": "moose SSPRK.solveStep ssprk33",
+     "kind": "LAYERS",
+     "text": "rotation: layer 2: 13.4 fit 2.968907839906793 (spread 0.4435873184037664) CONSISTENT with no p",
+     "label": null
+    }
+   ]
+  }
+ },
+ "notes_lines": [],
+ "no_stated_claim_configs": [
+  {
+   "id": "gimli-org/pyGIMLi:pygimli/solver/solver.py:2763:RungeKutta.step",
+   "stratum": "DIRECT",
+   "repo": "gimli-org/pyGIMLi",
+   "config": "pyGIMLi RungeKutta.step order=3",
+   "note": "no comment or docstring on the branch pygimli/solver/solver.py:2774-2783 (class docstring 'TODO DOCUMENT ME', pygimli/solver/solver.py:2710); order == 3 (pygimli/solver/solver.py:2774) is a branch selector; no listed method name on the class, step or this branch (rk4a/rk4b/rk4c, pygimli/solver/solver.py:2711-2725, are not the token 'rk4')"
+  },
+  {
+   "id": "idaholab/moose:test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35:SSPRK.solveStep",
+   "stratum": "DIRECT",
+   "repo": "idaholab/moose",
+   "config": "moose SSPRK.solveStep ssprk11",
+   "note": "no listed method name on the code that runs: class SSPRK (test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:17-45) has no docstring or comment and its identifiers hold none ('SSPRK' alone is not listed); solveStep (test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35-45) has no branch on the method, the table is data; 'SSPRK11' occurs only at test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:61, a string argument and the module-level name of the script's gold-value driver, which is not the code that runs (s14 R4-(i) DATA)"
+  },
+  {
+   "id": "idaholab/moose:test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35:SSPRK.solveStep",
+   "stratum": "DIRECT",
+   "repo": "idaholab/moose",
+   "config": "moose SSPRK.solveStep ssprk22",
+   "note": "no listed method name on the code that runs: class SSPRK (test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:17-45) has no docstring or comment and its identifiers hold none ('SSPRK' alone is not listed); solveStep (test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35-45) has no branch on the method, the table is data; 'SSPRK22' occurs only at test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:62, a string argument and the module-level name of the script's gold-value driver, which is not the code that runs (s14 R4-(i) DATA)"
+  },
+  {
+   "id": "idaholab/moose:test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35:SSPRK.solveStep",
+   "stratum": "DIRECT",
+   "repo": "idaholab/moose",
+   "config": "moose SSPRK.solveStep ssprk33",
+   "note": "no listed method name on the code that runs: class SSPRK (test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:17-45) has no docstring or comment and its identifiers hold none ('SSPRK' alone is not listed); solveStep (test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35-45) has no branch on the method, the table is data; 'SSPRK33' occurs only at test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:63-64, a string argument and the module-level name of the script's gold-value driver, which is not the code that runs (s14 R4-(i) DATA)"
+  },
+  {
+   "id": "trixi-framework/Trixi.jl:src/time_integration/methods_3Sstar.jl:175:step!",
+   "stratum": "DELEGATE",
+   "repo": "trixi-framework/Trixi.jl",
+   "config": "Trixi step! SimpleIntegrator3Sstar ParsaniKetchesonDeconinck3Sstar94",
+   "note": "the docstring (src/time_integration/methods_3Sstar.jl:49-56) cites a paper only; no order is stated on the type, its fields or step!, and no convention in the source gives the digits of the name a meaning"
+  },
+  {
+   "id": "trixi-framework/Trixi.jl:src/time_integration/methods_3Sstar.jl:175:step!",
+   "stratum": "DELEGATE",
+   "repo": "trixi-framework/Trixi.jl",
+   "config": "Trixi step! SimpleIntegrator3Sstar ParsaniKetchesonDeconinck3Sstar32",
+   "note": "the docstring (src/time_integration/methods_3Sstar.jl:101-108) cites a paper only; no order is stated on the type, its fields or step!, and no convention in the source gives the digits of the name a meaning"
+  }
+ ],
+ "moved_to_no_stated_claim": {
+  "gimli-org/pyGIMLi": {
+   "count": 1,
+   "configs": [
+    "pyGIMLi RungeKutta.step order=3"
+   ]
+  },
+  "idaholab/moose": {
+   "count": 3,
+   "configs": [
+    "moose SSPRK.solveStep ssprk11",
+    "moose SSPRK.solveStep ssprk22",
+    "moose SSPRK.solveStep ssprk33"
+   ]
+  }
+ },
+ "layer2": {
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) ARS111": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) ARS121": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) ARS122": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) ARS233": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) ARS232": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) ARS222": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) ARS343": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) ARS443": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) IMKG232a": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) IMKG232b": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) IMKG242a": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) IMKG242b": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) IMKG243a": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) IMKG252a": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) IMKG252b": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) IMKG253a": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) IMKG253b": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) IMKG254a": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) IMKG254b": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) IMKG254c": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) IMKG342a": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) IMKG343a": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) DBM453": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) HOMMEM1": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) ARK437L2SA1": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) ARK548L2SA2": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) SSP222": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) SSP322": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) SSP332": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) SSP433": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) RK4": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) SSP22Heuns": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) SSP33ShuOsher": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! | ClimaTimeSteppers step_u!(integrator) SSPKnoth": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/lsrk.jl:56:step_u! | ClimaTimeSteppers step_u! LSRK144NiegemannDiehlBusch": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/lsrk.jl:56:step_u! | ClimaTimeSteppers step_u! LSRK54CarpenterKennedy": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/lsrk.jl:56:step_u! | ClimaTimeSteppers step_u! LSRKEulerMethod": "not run",
+  "CliMA/ClimaTimeSteppers.jl:src/solvers/rosenbrock.jl:154:step_u! | ClimaTimeSteppers step_u! RosenbrockCache SSPKnoth": "not run",
+  "gimli-org/pyGIMLi:pygimli/solver/solver.py:2763:RungeKutta.step | pyGIMLi RungeKutta.step order=1": "CONSISTENT",
+  "gimli-org/pyGIMLi:pygimli/solver/solver.py:2763:RungeKutta.step | pyGIMLi RungeKutta.step order=3": "INCONCLUSIVE",
+  "gimli-org/pyGIMLi:pygimli/solver/solver.py:2763:RungeKutta.step | pyGIMLi RungeKutta.step order=4": "CONSISTENT",
+  "gimli-org/pyGIMLi:pygimli/solver/solver.py:2763:RungeKutta.step | pyGIMLi RungeKutta.step order=5": "CONSISTENT",
+  "idaholab/moose:test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35:SSPRK.solveStep | moose SSPRK.solveStep ssprk11": "CONSISTENT",
+  "idaholab/moose:test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35:SSPRK.solveStep | moose SSPRK.solveStep ssprk22": "CONSISTENT",
+  "idaholab/moose:test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35:SSPRK.solveStep | moose SSPRK.solveStep ssprk33": "INCONCLUSIVE",
+  "trixi-framework/Trixi.jl:src/time_integration/methods_2N.jl:131:step! | Trixi step! SimpleIntegrator2N CarpenterKennedy2N54": "not run",
+  "trixi-framework/Trixi.jl:src/time_integration/methods_2N.jl:131:step! | Trixi step! SimpleIntegrator2N CarpenterKennedy2N43": "not run",
+  "trixi-framework/Trixi.jl:src/time_integration/methods_3Sstar.jl:175:step! | Trixi step! SimpleIntegrator3Sstar HypDiffN3Erk3Sstar52": "not run",
+  "trixi-framework/Trixi.jl:src/time_integration/methods_3Sstar.jl:175:step! | Trixi step! SimpleIntegrator3Sstar ParsaniKetchesonDeconinck3Sstar94": "not run",
+  "trixi-framework/Trixi.jl:src/time_integration/methods_3Sstar.jl:175:step! | Trixi step! SimpleIntegrator3Sstar ParsaniKetchesonDeconinck3Sstar32": "not run",
+  "trixi-framework/Trixi.jl:src/time_integration/methods_SSP.jl:170:step! | Trixi step! SimpleIntegratorSSP SimpleSSPRK33": "not run",
+  "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:244:step! | Trixi step! PairedExplicitRK2Integrator PairedExplicitRK2": "not run"
+ },
+ "sample": {
+  "seed": "20261205:rej4",
+  "rejections": 0,
+  "n": 0,
+  "allocation": {},
+  "rejection_items": [],
+  "accepted_adapter_choice_items": [
+   {
+    "id": "CliMA/ClimaTimeSteppers.jl:src/solvers/rosenbrock.jl:154:step_u!",
+    "stratum": "DIRECT",
+    "repo": "CliMA/ClimaTimeSteppers.jl",
+    "choices": [
+     "algorithm: RosenbrockAlgorithm(tableau(SSPKnoth())) (rosenbrock.jl:277, the only RosenbrockAlgorithmName subtype)",
+     "f enters as the explicit tendency T_exp! of ClimaODEFunction (T_imp! = nothing: the source takes W = nothing, rosenbrock.jl:121-125, and k = -fU, 249, i.e. the tableau's method with J = 0); the repository's own Rosenbrock tests pass T_imp! with a Jacobian (Wfact), which the five inputs do not give",
+     "f!(du, u, p, t) = (du .= f(t, u)); p = nothing",
+     "tspan = (t0, t0 + h); init(prob, alg; dt = h, save = false); int.u is prob.u0, so y0 is copied",
+     "state shape (2,), the probe's element type"
+    ],
+    "mark": "accepted, adapter choice",
+    "label": null
+   },
+   {
+    "id": "idaholab/moose:test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35:SSPRK.solveStep",
+    "stratum": "DIRECT",
+    "repo": "idaholab/moose",
+    "choices": [
+     "tables ssprk11, ssprk22, ssprk33 (every SSPRK instance the file defines)"
+    ],
+    "mark": "accepted, adapter choice",
+    "label": null
+   },
+   {
+    "id": "trixi-framework/Trixi.jl:src/time_integration/methods_SSP.jl:170:step!",
+    "stratum": "DIRECT",
+    "repo": "trixi-framework/Trixi.jl",
+    "choices": [
+     "algorithm: SimpleSSPRK33() (methods_SSP.jl:23, the only SimpleAlgorithmSSP subtype), default stage_callbacks = ()",
+     "f!(du, u, p, t) = (du .= f(t, u)): step! calls integrator.f(du, u, p, t) (in place forced; the wrapper is ours)",
+     "p omitted (SciMLBase NullParameters; step! only forwards it to f)",
+     "callback = nothing (the default; no callback runs)",
+     "tspan = (t0, t0 + 10h): only limit_dt! and tstops read the end; dt stays h",
+     "state shape (2,), the probe's element type (no Float64 conversion)"
+    ],
+    "mark": "accepted, adapter choice",
+    "label": "probe extended after observing this repo's failure sites; no outcome observed"
+   },
+   {
+    "id": "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!",
+    "stratum": "DELEGATE",
+    "repo": "CliMA/ClimaTimeSteppers.jl",
+    "choices": [
+     "algorithm: every algorithm type CTS.init pairs with step_u!(integrator) from the five inputs, one config each: the 26 Unconstrained IMEXARKAlgorithmName types and the 4 IMEXSSPRKAlgorithmName types as IMEXAlgorithm(name, NewtonsMethod()), RK4 / SSP22Heuns / SSP33ShuOsher as ExplicitAlgorithm(name), SSPKnoth as RosenbrockAlgorithm(tableau(SSPKnoth()))",
+     "excluded algorithm family: LowStorageRungeKutta2N (LSRKEulerMethod, LSRK54CarpenterKennedy, LSRK144NiegemannDiehlBusch): not instantiated; init_cache builds the tableau in the state's element type, tableau(alg, eltype(du)) (lsrk.jl:49-51), and the step calls f in the incrementing form f(du, u, p, t, 1, A) (lsrk.jl:65), so through CTS.init the tableau would be converted to the probe's form type; the 2-argument map step_u!(int, ::LowStorageRungeKutta2NIncCache) (lsrk.jl:56) is probed by its own round-3 R0 adapter (RT = Float64)",
+     "excluded algorithm family: Multirate (multirate.jl:31), MultirateInfinitesimalStep (mis.jl:17) and WickerSkamarockRungeKutta (wickerskamarock.jl:15): not instantiated; their caches need a split right-hand side (prob.f isa SplitFunction, multirate.jl:71; prob.f.f1, mis.jl:95, wickerskamarock.jl:55), a fast/slow split that is not one of the five inputs",
+     "f enters as the explicit tendency T_exp! of ClimaODEFunction only (T_imp! = nothing: no Newton cache, imex_ark.jl:53-55, implicit increments NullBroadcasted, imex_ark.jl:82-83, so an IMEX algorithm runs its explicit tableau alone; for SSPKnoth W = nothing and J = 0, rosenbrock.jl:121-125, as in round 3)",
+     "NewtonsMethod() with its defaults for the IMEX constructors (unused without T_imp!)",
+     "f!(du, u, p, t) = (du .= f(t, u)); p = nothing",
+     "tspan = (t0, t0 + h); init(prob, alg; dt = h, save = false); int.u is prob.u0, so y0 is copied",
+     "state shape (2,), the probe's element type"
+    ],
+    "mark": "accepted, adapter choice",
+    "label": null
+   },
+   {
+    "id": "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:244:step!",
+    "stratum": "DELEGATE",
+    "repo": "trixi-framework/Trixi.jl",
+    "choices": [
+     "algorithm: PairedExplicitRK2(2, \"\") (methods_PERK2.jl:152): num_stages = 2 is the only instance built without a coefficient file, a semidiscretization or the Convex/ECOS extension (num_coeffs_max = 0, methods_PERK2.jl:76-81); default bS = 1.0, cS = 0.5",
+     "f!(du, u, p, t) = (du .= f(t, u)): step! calls integrator.f(du, u, p, t) (in place forced; the wrapper is ours)",
+     "p omitted (SciMLBase NullParameters; step! only forwards it to f)",
+     "callback = nothing (the default; no callback runs)",
+     "tspan = (t0, t0 + 10h): only limit_dt! and tstops read the end; dt stays h",
+     "state shape (2,), the probe's element type (no Float64 conversion)"
+    ],
+    "mark": "accepted, adapter choice",
+    "label": "probe extended after observing this repo's failure sites; no outcome observed"
+   }
+  ]
+ },
+ "trace_list": [
+  {
+   "id": "gimli-org/pyGIMLi:pygimli/solver/solver.py:2763:RungeKutta.step",
+   "stratum": "DIRECT",
+   "repo": "gimli-org/pyGIMLi",
+   "adapter_rule": "R0",
+   "adapter_mediated": false,
+   "config": "pyGIMLi RungeKutta.step order=3",
+   "kind": "AUTONOMOUS-VS-NONAUTONOMOUS",
+   "reason": "non-autonomous order 1 (extended non-autonomous conditions hold exactly up to 1, order 2 excluded) < autonomous order 3 (autonomous profile: 1..3 VERIFIED, 4 COMPUTED-OUTSIDE-BOUND); stage times inconsistent in rows [2, 3] (c_i != sum_j a_ij; c = ['0', '0', '0'])",
+   "report_code_path": "report_r4.compare_self",
+   "claim": "NO STATED CLAIM (no comment or docstring on the branch pygimli/solver/solver.py:2774-2783 (class docstring 'TODO DOCUMENT ME', pygimli/solver/solver.py:2710); order == 3 (pygimli/solver/solver.py:2774) is a branch selector; no listed method name on the class, step or this branch (rk4a/rk4b/rk4c, pygimli/solver/solver.py:2711-2725, are not the token 'rk4'))",
+   "constants": "gimli-org/pyGIMLi pygimli/solver/solver.py:2709-2726 (class attributes rk4a, rk4b, rk4c) and 2763-2815 (step(): the per-order literals)",
+   "known": "benchmark/artifact_harvest/findings/pygimli_rk3_stage_time.md (round 2; the 13.5 positive control)",
+   "label": null,
+   "to_check": "model-session review, founder-recorded: report-code path traced; repository source at the cited lines read; constants provenance checked as PIN 13.9 requires (s14 R4-(i) (f))",
+   "already_known": "already known (findings/pygimli_rk3_stage_time.md), not a round-4 discovery"
+  }
+ ]
+}
