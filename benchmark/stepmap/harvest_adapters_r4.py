@@ -49,7 +49,7 @@ CTS_MAP = "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!"
 TRIXI3S_MAP = "trixi-framework/Trixi.jl:src/time_integration/methods_3Sstar.jl:175:step!"
 
 # Algorithm types CTS.init pairs with step_u!(integrator) from the five inputs, each with its definition line
-# (record commit 70702b2133e965d9c78f4d082e8b16a039b4efe1, src/solvers/).
+# (its record commit (out/harvest_env/status.json), src/solvers/).
 CTS_ALGS = (
     # IMEXARKAlgorithmName, Unconstrained (IMEXARKCache, imex_ark.jl:69)
     ("ARS111", "imex_tableaus.jl:192"), ("ARS121", "imex_tableaus.jl:204"), ("ARS122", "imex_tableaus.jl:219"),

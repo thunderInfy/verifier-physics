@@ -280,14 +280,14 @@ CLAIMS_R4 = {
 # Claims of the configurations the round-4 adapters add (adapters/harvest_r4/, harvest_adapters_r4.py), translated
 # under (c) BEFORE the round-4 scored run from the sources at the record commits (/tmp/w0708/h3/src, the round-3
 # checkouts): the docstring of the algorithm type the configuration runs, whose order sentence is cited path:line.
-# ClimaTimeSteppers.jl (record commit 70702b21...), step_u!(integrator) at src/integrators.jl:449 with each algorithm
+# ClimaTimeSteppers.jl (its record commit (out/harvest_env/status.json)), step_u!(integrator) at src/integrators.jl:449 with each algorithm
 # type: every docstring states 'N-th order accuracy' (imex_tableaus.jl, explicit_tableaus.jl) or the Rosenbrock
 # order (rosenbrock.jl:269). For the IMEX types the stated order is that of the IMEX pair, and the adapter runs the
 # explicit tableau alone (T_imp! = nothing); an additive Runge-Kutta method of order p has an explicit tableau of
 # order p (the additive order conditions contain the explicit tableau's classical ones), so the stated order is a
 # claim about the configuration as run; the caveat says so. SSPKnoth keeps the round-3 J = 0 rule (J0_R4): only a
 # stated W-method order could make it a CANDIDATE, and the source states none.
-# Trixi.jl (record commit bf8b8f74...), step! of SimpleIntegrator3Sstar: HypDiffN3Erk3Sstar52's docstring states
+# Trixi.jl (its record commit (out/harvest_env/status.json)), step! of SimpleIntegrator3Sstar: HypDiffN3Erk3Sstar52's docstring states
 # 'second-order accurate' (methods_3Sstar.jl:13); the two ParsaniKetchesonDeconinck3Sstar docstrings cite a paper
 # only, and no convention in the source gives the digits of the name a meaning: NO STATED CLAIM.
 CTS_SOLVERS = "src/solvers"
