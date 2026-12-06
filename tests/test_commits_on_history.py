@@ -14,11 +14,20 @@ In CI the rebased-away commits are absent, so the check above cannot see them th
 named in benchmark/ARTIFACT_PREREG.md, failed in every work tree and passed in CI). So a word written as a commit
 ("commit 87cf0a0", "commit `87cf0a0`") whose object is missing also fails, unless it is in OFF_HISTORY. Other hex
 words with no object are not judged: most are sha256 prefixes. CI checks out the full history (fetch-depth 0); in a
-shallow clone a missing object proves nothing, so that check is skipped there."""
+shallow clone a missing object proves nothing, so that check is skipped there.
+
+Since 2026-12-06 the scan covers every text source type we commit, not only .py/.md, because upstream ids written as
+commits in .jl adapter templates had gone unnoticed: .py .md .jl .tex .bib .toml .yml .yaml .sh .txt .json .jsonl
+.log .lean .f90 .F90 .c .h .cpp .hpp .sha256 .lock, LICENSE and lean/lean-toolchain (SCANNED; files git treats as
+binary are skipped). In the types other than .py/.md, which hold upstream ids as data, only a word written as a commit
+in prose ("commit <hex>", not a JSON field "commit": "<hex>") is judged, and the upstream ids in files we may not edit
+are listed in FROZEN_UPSTREAM with the files they are allowed in."""
 
 from __future__ import annotations
 
+import fnmatch
 import re
+import secrets
 import subprocess
 from pathlib import Path
 
@@ -42,10 +51,48 @@ OFF_HISTORY = {
                 "as benchmark/artifact_harvest/source_list_v1.py, pinned in section 12 of that document"),
     "41312c3": ("benchmark/artifact_harvest/exec_r2/RUN.md: the route (b) amendment commit as recorded then, on the "
                 "work branch; carried onto main as c7f9e01 (same message, author date and ARTIFACT_PREREG.md line)"),
+    "16025b9": ("papers/scheme-claims/lean_measured_fee9d14.json file_commit_note: the store was collected at this "
+                "branch commit, rebased to fee9d14 on main"),
 }
+
+# Upstream commit ids written as "commit <hex>" in files we may not edit: each is hashed by a PIN line, a manifest, a
+# Lean store key, a receipt sidecar or the numbers.tex input hashes (every file under benchmark/ is a known_faults
+# input). They name other projects' commits, verbatim as a tool printed them or as the adapter pinned its source.
+# path glob -> (the ids allowed there, why). Only these ids, only in these files; a new one fails.
+FROZEN_UPSTREAM = {
+    "benchmark/artifact_harvest/exec_*/adapters/*.jl": (
+        ("0242c75", "70702b2", "e22f1a3"),
+        "the upstream commit each adapter was written against; adapters pinned in ARTIFACT_PREREG.md and hashed by "
+        "exec_spike/results.json and exec_r2/control.json"),
+    "benchmark/stepmap/adapters/harvest/*.jl": (
+        ("70702b2", "bf8b8f7"),
+        "the upstream commit of the harvested step function; hashed by adapters/harvest/manifest.json and "
+        "PIN_CANDIDATE_R4.md"),
+    "benchmark/stepmap/out/harvest_env/install.log": (
+        ("70ed2f2", "70fbea8", "3ecc5d2", "6fc6b04", "5a5ac4b", "0242c75", "70702b2", "4723294","c763fd3",
+         "d70822b", "e22f1a3", "4bb89d8", "bf8b8f7", "2eb1c9b", "73504b2", "fcfe6c4"),
+        "the install log of the harvest environment: the upstream commit each repository was checked out at"),
+    "benchmark/stepmap/out/harvest_env/logs/vavrines__Kinetic.jl.log": (
+        ("c1ac32a",),
+        "Julia's own build commit, as `versioninfo()` printed it in the install log"),
+    "*lean_measured_*.json": (
+        ("714601b",),
+        "the Lean toolchain's build commit in `lean --version`; the measured Lean stores feed numbers.tex"),
+    "theories/receipts/*.json": (
+        ("714601b",),
+        "the Lean toolchain's build commit in `lean --version`, in judge receipt sidecars recorded on the Lean machine"),
+}
+
+# every text source type we commit (from `git ls-files` extensions on 2026-12-06, plus the source types we may add)
+SCANNED = tuple(f"*.{ext}" for ext in (
+    "py", "md", "jl", "tex", "bib", "toml", "yml", "yaml", "sh", "txt", "json", "jsonl", "log", "lean",
+    "f90", "F90", "c", "h", "cpp", "hpp", "sha256", "lock")) + ("LICENSE", "lean/lean-toolchain")
 
 # a hex word written as a commit: "commit 87cf0a0", "commits `87cf0a0`", "commit (87cf0a0"
 NAMED_AS_COMMIT = re.compile(r"\bcommits?[\s`(:\"']+([0-9a-f]{7,40})\b", re.I)
+# the same in prose only, for the types other than .py/.md: a JSON field `"commit": "<hex>"` is data (an upstream pin
+# or archive record), not a claim about our history, so quotes and colons do not join the word to the hex
+NAMED_AS_COMMIT_PROSE = re.compile(r"\bcommits?[ \t`(]+([0-9a-f]{7,40})\b", re.I)
 
 
 def _git(*args: str, data: bytes | None = None) -> subprocess.CompletedProcess:
@@ -61,9 +108,15 @@ def off_history(texts: dict[str, str], check_missing: bool = True) -> list[str]:
     where: dict[str, set[str]] = {}
     as_commit: set[str] = set()
     for rel, text in texts.items():
-        for tok in set(re.findall(r"\b[0-9a-f]{7,40}\b", text)):
+        if rel.endswith((".py", ".md")):
+            named = NAMED_AS_COMMIT.findall(text)
+            words = re.findall(r"\b[0-9a-f]{7,40}\b", text)
+        else:  # other types hold upstream ids as data (pins, archives): only words named as commits in prose
+            frozen = {c for glob, (ids, _) in FROZEN_UPSTREAM.items() if fnmatch.fnmatchcase(rel, glob) for c in ids}
+            named = words = [t for t in NAMED_AS_COMMIT_PROSE.findall(text) if t[:7] not in frozen]
+        for tok in set(words):
             where.setdefault(tok, set()).add(rel)
-        as_commit.update(NAMED_AS_COMMIT.findall(text))
+        as_commit.update(named)
     toks = sorted(where)
     # one git process for all words: "<word>^{commit}" is either "<sha> commit" or "missing"/"ambiguous"
     out = _git("cat-file", "--batch-check=%(objectname) %(objecttype)",
@@ -83,9 +136,19 @@ def off_history(texts: dict[str, str], check_missing: bool = True) -> list[str]:
     return bad
 
 
+def _tracked_paths() -> list[str]:
+    """Tracked files of the SCANNED types that git does not treat as binary (`git ls-files --eol`: i/-text)."""
+    out = _git("ls-files", "-z", "--eol", *SCANNED).stdout.decode().split("\0")
+    paths = []
+    for entry in filter(None, out):
+        info, rel = entry.split("\t", 1)
+        if info.split()[0] != "i/-text":
+            paths.append(rel)
+    return paths
+
+
 def _tracked_texts() -> dict[str, str]:
-    files = _git("ls-files", "-z", "*.py", "*.md").stdout.decode().split("\0")
-    return {rel: (ROOT / rel).read_text(errors="replace") for rel in filter(None, files) if (ROOT / rel).is_file()}
+    return {rel: (ROOT / rel).read_text(errors="replace") for rel in _tracked_paths() if (ROOT / rel).is_file()}
 
 
 def test_every_named_commit_is_on_the_history_or_a_listed_record():
@@ -106,7 +169,32 @@ def test_a_missing_commit_fails_unless_listed():
 
 def test_the_listed_records_are_still_named():
     """OFF_HISTORY lists only what some file still names."""
-    files = [ROOT / rel for rel in _git("ls-files", "-z", "*.py", "*.md").stdout.decode().split("\0") if rel]
+    files = [ROOT / rel for rel in _tracked_paths()]
     text = "\n".join(p.read_text(errors="replace") for p in files
                      if p.is_file() and p.name != Path(__file__).name)
     assert [c for c in OFF_HISTORY if c not in text] == []
+
+
+def test_the_frozen_upstream_ids_are_still_named_where_listed():
+    """Each FROZEN_UPSTREAM id is still written as a commit in some file its glob matches."""
+    texts = {rel: t for rel, t in _tracked_texts().items() if not rel.endswith((".py", ".md"))}
+    stale = [(glob, c) for glob, (ids, _) in FROZEN_UPSTREAM.items() for c in ids
+             if not any(fnmatch.fnmatchcase(rel, glob) and c in {t[:7] for t in NAMED_AS_COMMIT_PROSE.findall(text)}
+                        for rel, text in texts.items())]
+    assert stale == []
+
+
+def test_newly_scanned_types_are_judged_on_prose_only():
+    """Since 2026-12-06 every committed text type is scanned. In them a missing commit written in prose fails; a JSON
+    field "commit": "<hex>" (an upstream pin recorded as data) and a frozen upstream id in its listed file do not."""
+    assert {"*.jl", "*.json", "*.tex", "*.sh", "*.lean", "*.toml", "*.yml", "*.txt"} <= set(SCANNED)
+    if _shallow():
+        pytest.skip("shallow clone: a missing object may be an old commit not fetched, so it proves nothing")
+    fake = secrets.token_hex(20)  # 40 random hex digits: no such object
+    for name in ("adapter.jl", "notes.tex", "run.sh", "Proof.lean", "data.json"):
+        assert off_history({name: "pinned at commit " + fake}) == [f"{fake} in {name}"], name
+    assert off_history({"data.json": '{"commit": "' + fake + '"}'}) == []
+    assert off_history({"data.json": "sha " + fake}) == []
+    frozen = "0242c75c60cfa055015d81006060893b8a78bde9"
+    assert off_history({"benchmark/artifact_harvest/exec_r2/adapters/X.jl": "commit " + frozen}) == []
+    assert off_history({"benchmark/other.jl": "commit " + frozen}) == [f"{frozen} in benchmark/other.jl"]
