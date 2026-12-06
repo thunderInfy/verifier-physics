@@ -709,9 +709,27 @@ LOW_RECALL = ("Recall is low by construction: callee matching is liberal (simple
 RULE_ARTEFACT = ("KNOWN RULE ARTEFACT (disclosed, not fixed this round): the frozen own-body rule counts a loop index "
                  "over an RHS buffer (for i in eachindex(integrator.du)) as an RHS result; it is the (c) evidence "
                  "recorded for PERK_k2!.")
-AMBIGUOUS_NOTE = ("AMBIGUOUS-CONTRACT: 0 by definition. The both-contract rule (b) and AMBIGUOUS-CONTRACT were "
-                  "withdrawn by s13 AMENDMENT C, which s14 keeps (the 13.5 gate under C); every verdict is the STATE "
-                  "verdict, and a map that is RK-FORM only when read as an increment is reported as INCREMENT-ONLY.")
+AMBIGUOUS_NA = "not applicable under AMENDMENT C"
+AMBIGUOUS_NOTE = (f"AMBIGUOUS-CONTRACT: {AMBIGUOUS_NA}. The both-contract rule (b) and AMBIGUOUS-CONTRACT were "
+                  "withdrawn by s13 AMENDMENT C, which s14 keeps (the 13.5 gate under C, implemented by harvest.py); "
+                  "every verdict is the STATE verdict, and a map that is RK-FORM only when read as an increment is "
+                  "reported as INCREMENT-ONLY.")
+# Choices made before the first round-4 run and kept unchanged since; each is listed under 'Choices and caveats'.
+CHOICES_CAVEATS = (
+    "Round-3 'no adapter' readings carried over: every map seen in round 3 without a round-3 adapter keeps its "
+    "round-3 'no adapter' reason, cite and evidence (adapters/harvest/reasons.json), unchanged and not re-read in "
+    "round 4 (harvest_adapters_r4.py; listed per map below as UNKNOWN 'no adapter').",
+    "ClimaTimeSteppers step_u!(integrator) template (cts__TimeStepperIntegrator.jl): the LowStorageRungeKutta2N "
+    "family and the Multirate / MultirateInfinitesimalStep / WickerSkamarockRungeKutta families are excluded "
+    "(not instantiated); the reasons are in the map's adapter choices below. The 2-argument LSRK step_u! is probed "
+    "by its own round-3 R0 adapter.",
+    "IMEX claim argument: for the ClimaTimeSteppers IMEX algorithm types the stated order is that of the IMEX pair, "
+    "and the adapter runs the explicit tableau alone (T_imp! = nothing). An additive Runge-Kutta method of order p "
+    "has an explicit tableau of order p (the additive order conditions contain the explicit tableau's classical "
+    "ones), so the stated order is read as a claim about the configuration as run.",
+    "COMPUTED vs COMPUTED-WITHIN-BOUND (harvest.py): a map is labelled COMPUTED only if every one of its "
+    "configurations is COMPUTED (exact); one COMPUTED-WITHIN-BOUND configuration makes the whole map "
+    "COMPUTED-WITHIN-BOUND. The per-map split is below.")
 CATS = ("ACCEPTED", "INCREMENT-ONLY", "AFFINE-BUT-INCONSISTENT", "REJECTED", "UNKNOWN")
 
 
@@ -809,7 +827,7 @@ def rejection_sample_r4(maps):
 def _count_block(ms):
     """Counts of one group of maps: categories, accepted split by table_kind, rejections by class, UNKNOWN by cause."""
     out = {"maps": len(ms), **{c: 0 for c in CATS}, "accepted_computed_exact": 0,
-           "accepted_computed_within_bound": 0, "ambiguous_contract": 0, "rejections_by_class": {},
+           "accepted_computed_within_bound": 0, "ambiguous_contract": AMBIGUOUS_NA, "rejections_by_class": {},
            "unknown_by_cause": {}}
     for r in ms:
         cat = category(r)
@@ -1053,7 +1071,7 @@ def _blk_md(b):
     unk = ", ".join(f"{k} {v}" for k, v in sorted(b["unknown_by_cause"].items())) or "none"
     return (f"{b['maps']} maps: ACCEPTED {b['ACCEPTED']} (COMPUTED exact {b['accepted_computed_exact']}, "
             f"COMPUTED-WITHIN-BOUND {b['accepted_computed_within_bound']}); AMBIGUOUS-CONTRACT "
-            f"{b['ambiguous_contract']}; INCREMENT-ONLY {b['INCREMENT-ONLY']}; AFFINE-BUT-INCONSISTENT (not flagged) "
+            f"{AMBIGUOUS_NA}; INCREMENT-ONLY {b['INCREMENT-ONLY']}; AFFINE-BUT-INCONSISTENT (not flagged) "
             f"{b['AFFINE-BUT-INCONSISTENT']}; REJECTED {b['REJECTED']} ({rej}); UNKNOWN {b['UNKNOWN']} ({unk})")
 
 
@@ -1070,6 +1088,17 @@ def render_scored_md(rep):
          "- Rates are given per stratum only (DIRECT n = 14, DELEGATE n = 45), each also excluding gimli-org/pyGIMLi; "
          "they are never pooled (R4-(iii)(5)). DELEGATE has 45 maps, all taken (no draw), so its counts are exact "
          "counts of the stratum; the Wilson intervals are given as REPORT RULE (ii) asks.", ""]
+    carried = [m for m in rep["maps"] if m["category"] == "UNKNOWN" and m["seen_in_round3"]
+               and str(m.get("cause", "")).startswith("no adapter")]
+    L += ["## Choices and caveats", "", f"- {CHOICES_CAVEATS[0]} Maps: {len(carried)}."]
+    L += [f"- {x}" for x in CHOICES_CAVEATS[1:]]
+    for m in rep["maps"]:
+        kinds = [c.get("table_kind") for c in (m.get("config_results") or []) if c.get("verdict") == ACCEPTED]
+        if m["category"] == "ACCEPTED" and kinds:
+            wb = sum(k == "COMPUTED-WITHIN-BOUND" for k in kinds)
+            L.append(f"  - {m['id']}: {m['table_kind']} ({len(kinds) - wb} configurations COMPUTED exact, {wb} "
+                     f"COMPUTED-WITHIN-BOUND){_tl(m['repo'])}")
+    L.append("")
     b = rep["step_map_bounds_r4"]
     L += ["## Step-map bounds from the frozen adapter decisions ((d); adapters/harvest_r4/manifest.json)", ""]
     for s in STRATA:

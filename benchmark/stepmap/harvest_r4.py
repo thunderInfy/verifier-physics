@@ -27,7 +27,7 @@ Commands:
   gate RUN / gate-score RUN OUT_JSON   Step 0 traces and score (harvest.py's, unchanged), then compare
   step0 RUN OUT_JSON                   the full Step-0 check (items 1-3 of the round-4 brief)
   check-pins [OUT_JSON]                the pinned files
-  env-check OUT_JSON                   the environments of the 10 repositories of the 59 maps
+  env-check OUT_JSON                   the environments of the 8 repositories of the 59 maps
   run-record                           write out/harvest_r4_run/RUN_RECORD.json (committed before the run)
   run RUN                              the scored run, resumable through RUN/state.json
 """
@@ -143,7 +143,7 @@ def env_check(out_json):
                       "record_commit": s.get("record_commit"), "checked_out": checked,
                       "reason": None if ok else (s.get("reason") or "checkout or marker differs from round 3")}
     doc = {"what": "round 4 environment check: the round-3 installs (out/harvest_env/status.json) re-checked for the "
-                   "10 repositories of the 59 maps", "at": now(), "status_json_sha256": sha256(ENV_STATUS),
+                   f"{len(rows)} repositories of the 59 maps", "at": now(), "status_json_sha256": sha256(ENV_STATUS),
            "repositories": rows,
            "counts": {"OK": sum(v["status"] == "OK" for v in rows.values()),
                       "FAILED": sum(v["status"] != "OK" for v in rows.values())}}
