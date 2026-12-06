@@ -1,5 +1,6 @@
 """Round 5 slot table under PRIMARY / AS-RUN / SECONDARY (benchmark/claims_r5/slots.py; ARTIFACT_PREREG.md s15 AUDIT
 PRIMARY CORRECTED). Synthetic inputs, plus a check that the committed SLOTS.json/SLOTS.md match the committed files."""
+import hashlib
 import json
 import os
 import sys
@@ -26,6 +27,14 @@ def _w(path, obj):
             json.dump(obj, f)
 
 
+def CLAIMS(i):
+    return f'[{{"function": "f_{i}"}}]\n'
+
+
+def _sha(i):
+    return hashlib.sha256(CLAIMS(i).encode()).hexdigest()
+
+
 def make_root(tmp, sessions, secondary, pending_audit):
     """sessions: (id, repo, slot, kind, started, where, primary). pending_audit: id -> audit.txt text."""
     repos = ["a/one", "b/two", "c/three", "d/four"]
@@ -41,9 +50,12 @@ def make_root(tmp, sessions, secondary, pending_audit):
         d = f"{r.replace('/', '__')}/{s}"
         if w == "out":
             _w(os.path.join(tmp, "out", d, "claims.json.clean.json"), {"worker": i})
+            _w(os.path.join(tmp, "out", d, "claims.json"), CLAIMS(i))
         elif w == "out_void":
-            void.append({"id": i})
+            void.append({"id": i, "dir": f"{d}-{k}"})
+            _w(os.path.join(tmp, "out_void", f"{d}-{k}", "claims.json"), CLAIMS(i))
         else:
+            _w(os.path.join(tmp, "out_pending", f"{d}-{k}", "claims.json"), CLAIMS(i))
             pend.append({"id": i, "dir": f"{d}-{k}"})
             _w(os.path.join(tmp, "out_pending", f"{d}-{k}", "audit.txt"), pending_audit[i])
     _w(os.path.join(tmp, "out_void", "INDEX.json"), {"sessions": void})
@@ -82,16 +94,40 @@ def _rd(t, repo, slot):
 def test_primary_earliest_pass(table):
     t, _ = table
     assert _rd(t, "a/one", "w1")["PRIMARY"]["id"] == "x1"
-    assert _rd(t, "a/one", "w2")["PRIMARY"] == {"state": "filled", "id": "x3", "kind": "rerun"}
+    assert _rd(t, "a/one", "w2")["PRIMARY"] == {"state": "filled", "id": "x3", "kind": "rerun", "source": "out_void",
+                                                "path": "out_void/a__one/w2-rerun/claims.json", "sha256": _sha("x3")}
     assert [s["id"] for s in t["a/one"]["slots"]["w2"]["sessions"]] == ["x2", "x3"]
+
+
+def test_every_reading_names_its_file(table):
+    t, d = table
+    for row in t.values():
+        for c in row["slots"].values():
+            for r in S.READINGS:
+                rd = c["readings"][r]
+                assert {"source", "path", "sha256"} <= set(rd)
+                if rd["state"] == "filled":
+                    assert rd["source"] in S.SOURCES and rd["path"].startswith(rd["source"] + "/")
+                    assert rd["sha256"] == _sha(rd["id"])
+                else:
+                    assert rd["source"] is None and rd["path"] is None and rd["sha256"] is None
+    assert _rd(t, "a/one", "w1")["PRIMARY"]["path"] == "out/a__one/w1/claims.json"
+    assert _rd(t, "b/two", "w2")["PRIMARY"]["path"] == "out_pending/b__two/w2-orig/claims.json"
+    # PRIMARY: x1 (out), x3 (out_void), x4 + x5 (out_pending); d/four void x2; c/three pending x2
+    assert d["primary_by_source"] == {"out": 1, "out_void": 1, "out_pending": 2, "void": 2, "pending": 2}
+    assert "PRIMARY slots by source: out 1, out_void 1, out_pending 2 (not filled: void 2, pending 2)" in S.render_md(d)
 
 
 def test_as_run_kept_void_and_pending(table):
     t, _ = table
-    assert _rd(t, "a/one", "w1")["AS-RUN"] == {"state": "filled", "id": "x1", "kind": "orig", "merged": True}
+    assert _rd(t, "a/one", "w1")["AS-RUN"] == {"state": "filled", "id": "x1", "kind": "orig", "merged": True,
+                                               "source": "out", "path": "out/a__one/w1/claims.json",
+                                               "sha256": _sha("x1")}
     assert _rd(t, "a/one", "w2")["AS-RUN"]["state"] == "void"
     assert _rd(t, "b/two", "w1")["AS-RUN"]["state"] == "flagged, no rerun"
-    assert _rd(t, "b/two", "w2")["AS-RUN"] == {"state": "filled", "id": "x5", "kind": "orig", "merged": False}
+    assert _rd(t, "b/two", "w2")["AS-RUN"] == {"state": "filled", "id": "x5", "kind": "orig", "merged": False,
+                                               "source": "out_pending",
+                                               "path": "out_pending/b__two/w2-orig/claims.json", "sha256": _sha("x5")}
     # as run, out/ is kept whatever the corrected verdict says
     assert _rd(t, "d/four", "w1")["AS-RUN"]["id"] == "x6"
 

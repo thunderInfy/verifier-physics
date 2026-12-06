@@ -18,10 +18,15 @@ Readings per repository and writer slot (sessions in start order: the original, 
   one has no SECONDARY verdict yet, 'no verdict'.
 A slot with no session at all is 'pending' under every reading. A repository with both slots void is 'stage A void'.
 
+Every reading of every slot carries `source` (out | out_void | out_pending: where the filling session's output sits),
+`path` (its claims.json, relative to the root, '/'-separated) and `sha256` (of that file); all three are null when
+the slot is not filled. Nothing is moved: where an output sits records which audit voided what.
+
 CLI: slots.py [--root benchmark/claims_r5]   (writes <root>/SLOTS.json and <root>/SLOTS.md)
 """
 import argparse
 import glob
+import hashlib
 import json
 import os
 import re
@@ -29,8 +34,14 @@ import sys
 
 SLOTS = ("w1", "w2")
 READINGS = ("PRIMARY", "AS-RUN", "SECONDARY")
+SOURCES = ("out", "out_void", "out_pending")
 OLD_FLAG = re.compile(r"^Clean-room audit for \S+: \d+ tool calls, (\d+) naming a path outside /work\.")
 NEW_FLAG = re.compile(r"^Clean-room audit for \S+: \d+ tool calls; (\d+) touch a path outside /work, (\d+) use the network")
+
+
+def file_sha256(path):
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
 
 
 def _load(path):
@@ -69,7 +80,7 @@ def load_sessions(root):
         parts = p.split(os.sep)
         kept[_load(p)["worker"]] = (parts[-3].replace("__", "/", 1), parts[-2])
     void_p = os.path.join(root, "out_void", "INDEX.json")
-    void = {s["id"] for s in _load(void_p)["sessions"]} if os.path.exists(void_p) else set()
+    void = {s["id"]: s for s in _load(void_p)["sessions"]} if os.path.exists(void_p) else {}
     pend_p = os.path.join(root, "out_pending", "INDEX.json")
     pend = {s["id"]: s for s in _load(pend_p)["sessions"]} if os.path.exists(pend_p) else {}
     out = []
@@ -88,24 +99,33 @@ def load_sessions(root):
                 as_run = "flagged" if stored_flag(f.read()) else "kept"
         else:
             as_run = "kept" if where == "out" else "void"
+        if where == "out":
+            rel = "/".join(("out", s["repo"].replace("/", "__", 1), s["slot"], "claims.json"))
+        else:
+            rel = "/".join((where, (void if where == "out_void" else pend)[sid]["dir"], "claims.json"))
         out.append({"id": sid, "repo": s["repo"], "slot": s["slot"], "kind": s["kind"], "started": s["started"],
                     "where": where, "as_run": as_run, "primary": s["verdict"],
-                    "secondary": sec.get(sid, {}).get("verdict")})
+                    "secondary": sec.get(sid, {}).get("verdict"), "path": rel,
+                    "sha256": file_sha256(os.path.join(root, *rel.split("/")))})
     return out
+
+
+NO_FILE = {"source": None, "path": None, "sha256": None}
 
 
 def _fill(ss, ok, none_state):
     for s in ss:
         if ok(s):
-            return {"state": "filled", "id": s["id"], "kind": s["kind"]}
-    return {"state": none_state(ss), "id": None, "kind": None}
+            return {"state": "filled", "id": s["id"], "kind": s["kind"],
+                    "source": s["where"], "path": s["path"], "sha256": s["sha256"]}
+    return {"state": none_state(ss), "id": None, "kind": None, **NO_FILE}
 
 
 def slot_readings(ss):
     """ss: the sessions of one repository slot."""
     ss = sorted(ss, key=lambda s: (s["started"], s["id"]))
     if not ss:
-        return {r: {"state": "pending", "id": None, "kind": None} for r in READINGS}
+        return {r: {"state": "pending", "id": None, "kind": None, **NO_FILE} for r in READINGS}
     prim = _fill(ss, lambda s: s["primary"] == "PASS", lambda _: "void")
     asrun = _fill(ss, lambda s: s["as_run"] == "kept",
                   lambda xs: "void" if any(x["kind"] == "rerun" for x in xs) else "flagged, no rerun")
@@ -153,7 +173,10 @@ def build(root):
         row["status"] = {r: repo_status([row["slots"][s]["readings"][r] for s in SLOTS]) for r in READINGS}
         row["status_differ"] = len(set(row["status"].values())) > 1
         table.append(row)
-    return {"readings": list(READINGS), "n_sessions": len(sessions), "repos": table,
+    prim = [r["slots"][s]["readings"]["PRIMARY"] for r in table for s in SLOTS]
+    by_source = {src: sum(p["source"] == src for p in prim) for src in SOURCES}
+    by_source.update({st: sum(p["state"] == st for p in prim) for st in ("void", "pending")})
+    return {"readings": list(READINGS), "n_sessions": len(sessions), "repos": table, "primary_by_source": by_source,
             "n_slots_differ": sum(r["slots"][s]["differ"] for r in table for s in SLOTS),
             "n_repos_status_differ": sum(r["status_differ"] for r in table)}
 
@@ -174,9 +197,13 @@ def render_md(d):
          "Predictions, rates and STOP checks are judged on PRIMARY; the other two are reported beside it.", "",
          f"Sessions: {d['n_sessions']}. Slots where the readings differ: {d['n_slots_differ']}. Repositories whose "
          f"status differs: {d['n_repos_status_differ']}.", "",
+         "PRIMARY slots by source: " + ", ".join(f"{k} {d['primary_by_source'][k]}" for k in SOURCES)
+         + f" (not filled: void {d['primary_by_source']['void']}, pending {d['primary_by_source']['pending']}). "
+         "Stage B reads each PRIMARY slot's claims file in place, where SLOTS.json names it (`source`, `path`, "
+         "`sha256`), through `slot_inputs.py`.", "",
          "## Per slot", "",
-         "| repository | slot | sessions (start order: PRIMARY / AS-RUN / SECONDARY) | PRIMARY | AS-RUN | SECONDARY | differ |",
-         "|---|---|---|---|---|---|---|"]
+         "| repository | slot | sessions (start order: PRIMARY / AS-RUN / SECONDARY) | PRIMARY | source | AS-RUN | SECONDARY | differ |",
+         "|---|---|---|---|---|---|---|---|"]
     for row in d["repos"]:
         for slot in SLOTS:
             c = row["slots"][slot]
@@ -184,7 +211,8 @@ def render_md(d):
                            for s in c["sessions"]) or "-"
             rd = c["readings"]
             diff = ("yes: " + ", ".join(c["differ_from_primary"])) if c["differ"] else ""
-            L.append(f"| {row['repo']} | {slot} | {ss} | {_cell(rd['PRIMARY'])} | {_cell(rd['AS-RUN'])} | "
+            L.append(f"| {row['repo']} | {slot} | {ss} | {_cell(rd['PRIMARY'])} | "
+                     f"{rd['PRIMARY']['source'] or '-'} | {_cell(rd['AS-RUN'])} | "
                      f"{_cell(rd['SECONDARY'])} | {diff} |")
     L += ["", "## Per repository", "", "| repository | PRIMARY | AS-RUN | SECONDARY | differ |", "|---|---|---|---|---|"]
     for row in d["repos"]:
@@ -211,7 +239,8 @@ def main(argv=None):
     ap.add_argument("--root", default=os.path.dirname(os.path.abspath(__file__)))
     a = ap.parse_args(argv)
     d = write(a.root)
-    print(f"sessions={d['n_sessions']} slots_differ={d['n_slots_differ']} repos_status_differ={d['n_repos_status_differ']}")
+    print(f"sessions={d['n_sessions']} slots_differ={d['n_slots_differ']} repos_status_differ={d['n_repos_status_differ']} "
+          f"primary_by_source={json.dumps(d['primary_by_source'], sort_keys=True)}")
     return 0
 
 
