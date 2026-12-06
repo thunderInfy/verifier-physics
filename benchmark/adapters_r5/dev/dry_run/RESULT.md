@@ -45,3 +45,14 @@ resolution.json:
   `two_half_steps` as an alternative; wording differs. Within contract.
 - `notes`: a sentence (no end time needed; step() returns self.u) vs our null. Within contract.
 - Formatting: the file is pretty-printed by unpack; ours is hand-written compact JSON.
+
+## 2026-12-06: smoke re-run after the tooling fix
+- Tooling fix: commit 0e6d0c1 (`smoke.py` makes a fixture `--src` absolute before building the runner command; the
+  log's `src` stays relative; the population path is unchanged). Test:
+  `tests/test_adapters_r5_dev.py::test_fixture_smoke_with_relative_src_passes` (fails without the fix with the same
+  `No module named 'halfheun'`).
+- Re-run: the dry_run.md smoke command exactly, with `--out .../attempt1/smoke_after_fix.json`:
+  `{"status": "pass", "wall_s": 0.12}`, exit 0; sandbox exit `ok`, stage `check`, constructs/called/shape_ok/finite
+  true, returned `scalar`, contract_declared `state`.
+- The adapter is unchanged (adapter_sha256 b0f570f1d06de9dc9210191c8aea7e583db3cfff1fab4031b84690a859ba6bbe in
+  both logs); `attempt1/smoke.json` (the failed run) is kept as produced.
