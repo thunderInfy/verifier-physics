@@ -14,7 +14,7 @@ import math
 import sys
 import traceback
 
-T0, DT = 0.0, 0.125
+T0, DT = 0.0, 0.125  # S15-OPEN: the smoke harness values (t0, dt, a state of ones) are ours; s15 names none
 MAX_TB = 20000
 
 

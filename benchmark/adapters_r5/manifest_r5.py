@@ -30,8 +30,9 @@ CHECK refuses (exit 1, every reason listed) if: the manifest differs from a fres
 adapter file's sha256 differs from the one its smoke log names; any smoke log, adapter, resolution or attempt file
 is uncommitted or modified in the working tree; any of them was last changed by a commit that is not an ancestor of
 the freeze commit (git order); a smoke log was last changed in the freeze commit itself (the smoke result must be
-committed BEFORE the freeze); or the manifest at the freeze commit differs from the one checked. The freeze commit is
---freeze, else the last commit that changed the manifest file.
+committed BEFORE the freeze; # S15-OPEN: 'before' read as a strictly earlier commit); or the manifest at the
+freeze commit differs from the one checked. The freeze commit is --freeze, else the last commit that changed the
+manifest file.
 """
 from __future__ import annotations
 

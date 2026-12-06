@@ -16,7 +16,7 @@ OUT_SCHEMA = "adapters_r5/output v1"
 KEYS = ("schema", "function", "status", "reason", "step_site", "language", "call_path", "adapter_file",
         "no_adapter_reason", "contract", "choices", "notes")
 LANGS = ("python", "julia", "cython", "c", "c++", "fortran", "cuda", "other")
-COMPILED = ("cython", "c", "c++", "fortran", "cuda", "other")
+COMPILED = ("cython", "c", "c++", "fortran", "cuda", "other")  # S15-OPEN: Cython and "other" count as compiled
 ADAPTER_OF = {"python": "adapter.py", "julia": "adapter.jl"}
 EXT_LANGS = {".py": ("python",), ".jl": ("julia",), ".pyx": ("cython",), ".pxd": ("cython",), ".pxi": ("cython",),
              ".c": ("c", "c++"), ".h": ("c", "c++"), ".cc": ("c++",), ".cpp": ("c++",), ".cxx": ("c++",),
