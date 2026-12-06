@@ -1,0 +1,176 @@
+start 2026-12-06T00:27:13Z harvest_r4.py cb6a4d11c551962d93180d78614f3c089bada8ddc19240b7c0201016ca3aa269 harvest.py 5eb06a33e63e2633d65a52b432c72a5a5c2f2fe199a7a8ba81450e5cdecf6406 manifest 54ee1030a543d124a0cfa12d640178a9f109af9f75be90e0c8be9935b8754842 pins ok (82 files); 0 maps already done
+map CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! 2026-12-06T00:27:13Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:13Z
+  exit 1 2026-12-06T00:27:13Z
+  [0] ClimaTimeSteppers step_u!(integrator) ARS111: UNKNOWN (crash) 2026-12-06T00:27:13Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:13Z
+  exit 1 2026-12-06T00:27:13Z
+  [1] ClimaTimeSteppers step_u!(integrator) ARS121: UNKNOWN (crash) 2026-12-06T00:27:13Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:13Z
+  exit 1 2026-12-06T00:27:13Z
+  [2] ClimaTimeSteppers step_u!(integrator) ARS122: UNKNOWN (crash) 2026-12-06T00:27:13Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:13Z
+  exit 1 2026-12-06T00:27:13Z
+  [3] ClimaTimeSteppers step_u!(integrator) ARS233: UNKNOWN (crash) 2026-12-06T00:27:13Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:13Z
+  exit 1 2026-12-06T00:27:13Z
+  [4] ClimaTimeSteppers step_u!(integrator) ARS232: UNKNOWN (crash) 2026-12-06T00:27:13Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:13Z
+  exit 1 2026-12-06T00:27:13Z
+  [5] ClimaTimeSteppers step_u!(integrator) ARS222: UNKNOWN (crash) 2026-12-06T00:27:13Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:13Z
+  exit 1 2026-12-06T00:27:13Z
+  [6] ClimaTimeSteppers step_u!(integrator) ARS343: UNKNOWN (crash) 2026-12-06T00:27:13Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:13Z
+  exit 1 2026-12-06T00:27:13Z
+  [7] ClimaTimeSteppers step_u!(integrator) ARS443: UNKNOWN (crash) 2026-12-06T00:27:13Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:13Z
+  exit 1 2026-12-06T00:27:13Z
+  [8] ClimaTimeSteppers step_u!(integrator) IMKG232a: UNKNOWN (crash) 2026-12-06T00:27:13Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:13Z
+  exit 1 2026-12-06T00:27:14Z
+  [9] ClimaTimeSteppers step_u!(integrator) IMKG232b: UNKNOWN (crash) 2026-12-06T00:27:14Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:14Z
+  exit 1 2026-12-06T00:27:14Z
+  [10] ClimaTimeSteppers step_u!(integrator) IMKG242a: UNKNOWN (crash) 2026-12-06T00:27:14Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:14Z
+  exit 1 2026-12-06T00:27:14Z
+  [11] ClimaTimeSteppers step_u!(integrator) IMKG242b: UNKNOWN (crash) 2026-12-06T00:27:14Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:14Z
+  exit 1 2026-12-06T00:27:14Z
+  [12] ClimaTimeSteppers step_u!(integrator) IMKG243a: UNKNOWN (crash) 2026-12-06T00:27:14Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:14Z
+  exit 1 2026-12-06T00:27:14Z
+  [13] ClimaTimeSteppers step_u!(integrator) IMKG252a: UNKNOWN (crash) 2026-12-06T00:27:14Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:14Z
+  exit 1 2026-12-06T00:27:14Z
+  [14] ClimaTimeSteppers step_u!(integrator) IMKG252b: UNKNOWN (crash) 2026-12-06T00:27:14Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:14Z
+  exit 1 2026-12-06T00:27:14Z
+  [15] ClimaTimeSteppers step_u!(integrator) IMKG253a: UNKNOWN (crash) 2026-12-06T00:27:14Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:14Z
+  exit 1 2026-12-06T00:27:14Z
+  [16] ClimaTimeSteppers step_u!(integrator) IMKG253b: UNKNOWN (crash) 2026-12-06T00:27:14Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:14Z
+  exit 1 2026-12-06T00:27:14Z
+  [17] ClimaTimeSteppers step_u!(integrator) IMKG254a: UNKNOWN (crash) 2026-12-06T00:27:14Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:14Z
+  exit 1 2026-12-06T00:27:14Z
+  [18] ClimaTimeSteppers step_u!(integrator) IMKG254b: UNKNOWN (crash) 2026-12-06T00:27:14Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:14Z
+  exit 1 2026-12-06T00:27:14Z
+  [19] ClimaTimeSteppers step_u!(integrator) IMKG254c: UNKNOWN (crash) 2026-12-06T00:27:14Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:14Z
+  exit 1 2026-12-06T00:27:14Z
+  [20] ClimaTimeSteppers step_u!(integrator) IMKG342a: UNKNOWN (crash) 2026-12-06T00:27:14Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:14Z
+  exit 1 2026-12-06T00:27:14Z
+  [21] ClimaTimeSteppers step_u!(integrator) IMKG343a: UNKNOWN (crash) 2026-12-06T00:27:14Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:14Z
+  exit 1 2026-12-06T00:27:14Z
+  [22] ClimaTimeSteppers step_u!(integrator) DBM453: UNKNOWN (crash) 2026-12-06T00:27:14Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:14Z
+  exit 1 2026-12-06T00:27:14Z
+  [23] ClimaTimeSteppers step_u!(integrator) HOMMEM1: UNKNOWN (crash) 2026-12-06T00:27:14Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:14Z
+  exit 1 2026-12-06T00:27:14Z
+  [24] ClimaTimeSteppers step_u!(integrator) ARK437L2SA1: UNKNOWN (crash) 2026-12-06T00:27:14Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:14Z
+  exit 1 2026-12-06T00:27:14Z
+  [25] ClimaTimeSteppers step_u!(integrator) ARK548L2SA2: UNKNOWN (crash) 2026-12-06T00:27:14Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:14Z
+  exit 1 2026-12-06T00:27:14Z
+  [26] ClimaTimeSteppers step_u!(integrator) SSP222: UNKNOWN (crash) 2026-12-06T00:27:14Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:14Z
+  exit 1 2026-12-06T00:27:14Z
+  [27] ClimaTimeSteppers step_u!(integrator) SSP322: UNKNOWN (crash) 2026-12-06T00:27:14Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:14Z
+  exit 1 2026-12-06T00:27:14Z
+  [28] ClimaTimeSteppers step_u!(integrator) SSP332: UNKNOWN (crash) 2026-12-06T00:27:14Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:14Z
+  exit 1 2026-12-06T00:27:14Z
+  [29] ClimaTimeSteppers step_u!(integrator) SSP433: UNKNOWN (crash) 2026-12-06T00:27:14Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:14Z
+  exit 1 2026-12-06T00:27:14Z
+  [30] ClimaTimeSteppers step_u!(integrator) RK4: UNKNOWN (crash) 2026-12-06T00:27:14Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:14Z
+  exit 1 2026-12-06T00:27:14Z
+  [31] ClimaTimeSteppers step_u!(integrator) SSP22Heuns: UNKNOWN (crash) 2026-12-06T00:27:14Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:14Z
+  exit 1 2026-12-06T00:27:14Z
+  [32] ClimaTimeSteppers step_u!(integrator) SSP33ShuOsher: UNKNOWN (crash) 2026-12-06T00:27:14Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:14Z
+  exit 1 2026-12-06T00:27:14Z
+  [33] ClimaTimeSteppers step_u!(integrator) SSPKnoth: UNKNOWN (crash) 2026-12-06T00:27:14Z
+  -> UNKNOWN 2026-12-06T00:27:14Z
+map CliMA/ClimaTimeSteppers.jl:src/solvers/lsrk.jl:56:step_u! 2026-12-06T00:27:14Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:14Z
+  exit 1 2026-12-06T00:27:14Z
+  [0] ClimaTimeSteppers step_u! LSRK144NiegemannDiehlBusch: UNKNOWN (crash) 2026-12-06T00:27:14Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:14Z
+  exit 1 2026-12-06T00:27:14Z
+  [1] ClimaTimeSteppers step_u! LSRK54CarpenterKennedy: UNKNOWN (crash) 2026-12-06T00:27:14Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:14Z
+  exit 1 2026-12-06T00:27:15Z
+  [2] ClimaTimeSteppers step_u! LSRKEulerMethod: UNKNOWN (crash) 2026-12-06T00:27:15Z
+  -> UNKNOWN 2026-12-06T00:27:15Z
+map CliMA/ClimaTimeSteppers.jl:src/solvers/rosenbrock.jl:154:step_u! 2026-12-06T00:27:15Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:15Z
+  exit 1 2026-12-06T00:27:15Z
+  [0] ClimaTimeSteppers step_u! RosenbrockCache SSPKnoth: UNKNOWN (crash) 2026-12-06T00:27:15Z
+  -> UNKNOWN 2026-12-06T00:27:15Z
+map gimli-org/pyGIMLi:pygimli/solver/solver.py:2763:RungeKutta.step 2026-12-06T00:27:15Z
+  $ python -I harvest.py trace-py-map (timeout 600s) 2026-12-06T00:27:15Z
+  exit 1 2026-12-06T00:27:15Z
+  [0] pyGIMLi RungeKutta.step order=1: UNKNOWN (crash) 2026-12-06T00:27:15Z
+  $ python -I harvest.py trace-py-map (timeout 600s) 2026-12-06T00:27:15Z
+  exit 1 2026-12-06T00:27:15Z
+  [1] pyGIMLi RungeKutta.step order=3: UNKNOWN (crash) 2026-12-06T00:27:15Z
+  $ python -I harvest.py trace-py-map (timeout 600s) 2026-12-06T00:27:15Z
+  exit 1 2026-12-06T00:27:15Z
+  [2] pyGIMLi RungeKutta.step order=4: UNKNOWN (crash) 2026-12-06T00:27:15Z
+  $ python -I harvest.py trace-py-map (timeout 600s) 2026-12-06T00:27:15Z
+  exit 1 2026-12-06T00:27:15Z
+  [3] pyGIMLi RungeKutta.step order=5: UNKNOWN (crash) 2026-12-06T00:27:15Z
+  -> UNKNOWN 2026-12-06T00:27:15Z
+map idaholab/moose:test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35:SSPRK.solveStep 2026-12-06T00:27:15Z
+  $ python -I harvest.py trace-py-map (timeout 600s) 2026-12-06T00:27:15Z
+  exit 1 2026-12-06T00:27:15Z
+  [0] moose SSPRK.solveStep ssprk11: UNKNOWN (crash) 2026-12-06T00:27:15Z
+  $ python -I harvest.py trace-py-map (timeout 600s) 2026-12-06T00:27:15Z
+  exit 1 2026-12-06T00:27:15Z
+  [1] moose SSPRK.solveStep ssprk22: UNKNOWN (crash) 2026-12-06T00:27:15Z
+  $ python -I harvest.py trace-py-map (timeout 600s) 2026-12-06T00:27:15Z
+  exit 1 2026-12-06T00:27:15Z
+  [2] moose SSPRK.solveStep ssprk33: UNKNOWN (crash) 2026-12-06T00:27:15Z
+  -> UNKNOWN 2026-12-06T00:27:15Z
+map trixi-framework/Trixi.jl:src/time_integration/methods_2N.jl:131:step! 2026-12-06T00:27:15Z
+  $ julia --startup-file=no trixi-framework__Trixi.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:15Z
+  exit 1 2026-12-06T00:27:15Z
+  [0] Trixi step! SimpleIntegrator2N CarpenterKennedy2N54: UNKNOWN (crash) 2026-12-06T00:27:15Z
+  $ julia --startup-file=no trixi-framework__Trixi.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:15Z
+  exit 1 2026-12-06T00:27:15Z
+  [1] Trixi step! SimpleIntegrator2N CarpenterKennedy2N43: UNKNOWN (crash) 2026-12-06T00:27:15Z
+  -> UNKNOWN 2026-12-06T00:27:15Z
+map trixi-framework/Trixi.jl:src/time_integration/methods_3Sstar.jl:175:step! 2026-12-06T00:27:15Z
+  $ julia --startup-file=no trixi-framework__Trixi.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:15Z
+  exit 1 2026-12-06T00:27:15Z
+  [0] Trixi step! SimpleIntegrator3Sstar HypDiffN3Erk3Sstar52: UNKNOWN (crash) 2026-12-06T00:27:15Z
+  $ julia --startup-file=no trixi-framework__Trixi.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:15Z
+  exit 1 2026-12-06T00:27:15Z
+  [1] Trixi step! SimpleIntegrator3Sstar ParsaniKetchesonDeconinck3Sstar94: UNKNOWN (crash) 2026-12-06T00:27:15Z
+  $ julia --startup-file=no trixi-framework__Trixi.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:15Z
+  exit 1 2026-12-06T00:27:15Z
+  [2] Trixi step! SimpleIntegrator3Sstar ParsaniKetchesonDeconinck3Sstar32: UNKNOWN (crash) 2026-12-06T00:27:15Z
+  -> UNKNOWN 2026-12-06T00:27:15Z
+map trixi-framework/Trixi.jl:src/time_integration/methods_SSP.jl:170:step! 2026-12-06T00:27:15Z
+  $ julia --startup-file=no trixi-framework__Trixi.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:15Z
+  exit 1 2026-12-06T00:27:15Z
+  [0] Trixi step! SimpleIntegratorSSP SimpleSSPRK33: UNKNOWN (crash) 2026-12-06T00:27:15Z
+  -> UNKNOWN 2026-12-06T00:27:15Z
+map trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:244:step! 2026-12-06T00:27:15Z
+  $ julia --startup-file=no trixi-framework__Trixi.jl run_probe.jl (timeout 600s) 2026-12-06T00:27:15Z
+  exit 1 2026-12-06T00:27:15Z
+  [0] Trixi step! PairedExplicitRK2Integrator PairedExplicitRK2: UNKNOWN (crash) 2026-12-06T00:27:15Z
+  -> UNKNOWN 2026-12-06T00:27:15Z
+run done 2026-12-06T00:27:15Z (59 maps); pins after the last map: ok
