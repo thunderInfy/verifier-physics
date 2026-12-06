@@ -266,6 +266,16 @@ def test_default_config_positive_control_waits_for_hand_check():
     assert not pos["stop"] and pos["docs"][0]["status"].startswith("CANDIDATE ORDER-BELOW")
 
 
+def test_default_config_order_below_on_negative_control_is_traced():
+    """An unchecked DEFAULT-CONFIG ORDER-BELOW is INCONCLUSIVE, not CANDIDATE, but on a negative control it is still
+    traced before anything else is reported (15.B5 NEGATIVE)."""
+    repos, outcomes, k0, k1 = _dc_scenario()
+    outcomes[k1] = {**outcomes[k1], "config": "cts1-default"}   # map id != config id (per_map files under both)
+    rep = RP.build(repos, outcomes, negative_ids={"CTS step_u!": outcomes[k1]["map"]})
+    neg = {r["control"]: r for r in rep["controls"]["negative"]}["CTS step_u!"]
+    assert neg["trace_first"] and neg["status"].startswith("ORDER-BELOW on 1 claim(s)")
+
+
 def test_excluded_dir_counts_and_cause_apart():
     repos, outcomes = scenario()
     outcomes[RP.claim_key(RP.CODE_SATURNE, 0)] = {"reached": False, "cause": "NOT REACHED (excluded_dir)"}
@@ -276,3 +286,33 @@ def test_excluded_dir_counts_and_cause_apart():
     assert b[RP.CODE_SATURNE]["in_domain"]["not_reached_causes"] == {"NOT REACHED (excluded_dir)": 1}
     md = RP.render_md(rep)
     assert "population candidates inside excluded directories: 46 of 205" in md
+
+
+def test_report_rows_and_counts_equal_verdict_r5():
+    """report_r5 is presentation only (STAGE A INPUTS line (f)): every verdict, class and count it reports equals
+    what verdict_r5.verdict gives on the same resolved claim and checker result, recomputed here without report_r5."""
+    import domain as D
+    repos, outcomes = scenario()
+    rep = RP.build(repos, outcomes)
+    classes = D.repo_classes()
+    for e, blk in zip(repos, rep["repos"]):
+        rr = RS.resolve_repo(e["repo"], e.get("writer_a"), e.get("writer_b"))
+        expect = {}
+        for i, c in enumerate(rr.claims):
+            o = outcomes.get(RP.claim_key(rr.repo, i))
+            if (D.classify(c, classes[rr.repo]).status == D.IN_DOMAIN and c.order is not None
+                    and o is not None and o["reached"]):
+                expect[RP.claim_key(rr.repo, i)] = (c.order_source, V.verdict(c, o["result"]))
+        got = {r["key"]: r for r in blk["rows"]}
+        assert set(got) == set(expect), rr.repo
+        for k, (src, v) in expect.items():
+            assert (got[k]["order_source"], got[k]["verdict"], tuple(got[k]["classes"])) == \
+                (src, v.verdict, tuple(v.classes)), k
+            assert got[k]["lines"] == V.render(v), k
+        for src in (RS.ORDER_STATED, RS.ORDER_VIA_LIST):
+            vs = [v for s, v in expect.values() if s == src]
+            row = blk["verdicts"][src]
+            assert row["n"] == len(vs)
+            assert {k: row[k] for k in RP.VERDICTS} == {k: sum(v.verdict == k for v in vs) for k in RP.VERDICTS}
+            assert row["classes"] == {k: sum(k in v.classes for v in vs) for k in V.CLASSES}
+    assert sum(len(blk["rows"]) for blk in rep["repos"]) >= 10
