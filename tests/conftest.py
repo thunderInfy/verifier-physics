@@ -46,6 +46,19 @@ def show_on_history(rev: str, rel: str) -> bytes:
     return got.stdout
 
 
+def prereg_index():
+    """benchmark/prereg/index.py as a module: `entries()`, `lines()` and `text()` give the dated entries of the
+    preregistration in order (the frozen ARTIFACT_PREREG.md's dated lines, then the files of benchmark/prereg/)."""
+    import importlib.util
+    import sys
+    if "prereg_index" not in sys.modules:
+        spec = importlib.util.spec_from_file_location("prereg_index", ROOT / "benchmark" / "prereg" / "index.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        sys.modules["prereg_index"] = mod
+    return sys.modules["prereg_index"]
+
+
 @pytest.fixture(scope="session")
 def scored_tree(tmp_path_factory):
     """The repository as it was at SCORED_COMMIT, exported with `git archive` into a temporary directory: the
