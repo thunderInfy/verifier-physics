@@ -2341,11 +2341,12 @@ def test_pass5_overclaims_definitions_and_one_unit_per_count():
     # statements; the benchmark's count and its caveat are in the body (sec:bench)
     # 2026-12-01: the garbled "and part of the verifications an exact identity. ... Our claim is" rewritten, one
     # clean sentence each, the meaning unchanged
+    # rev2 (2026-12-06): the claim sentence is the labels of the one list of "What we claim", in the same words
     for said in ("an exact refutation prints a counterexample in rational numbers, and some verifications print an "
                  "exact identity.", "The other verifications rest on our exact computation alone.",
-                 "What we claim is an exact checker for a stated class of claims whose holds/fails answers agree "
-                 "with two independent decision procedures on generated cases, together with the places where it "
-                 "stops.",
+                 "\\item \\emph{An exact checker for a stated class of claims}",
+                 "\\item \\emph{Its holds/fails answers agree with two independent decision procedures on generated "
+                 "cases}", "\\item \\emph{The places where it stops}",
                  "theorems that our code wrote from the certificates; our Python writes those statements."):
         assert said in abstract, said
     assert abstract.index("\\rn{lean.pin.accepted}") < abstract.index("our Python writes those statements")
@@ -3282,7 +3283,9 @@ def test_the_fault_of_the_empty_set_is_counted_from_the_sweep():
                  "one padded and not proven.",
                  "and a claim verified over an empty set (fixed: the \\rn{emptyset.wrong.main} such verdicts",
                  "(tested, not proven), fault 6, fixed in the key-path batch (now ill-posed), and fault 7, latent and fixed.",
-                 "flags in all \\rn{diff.empty.flagged}; the checker now answers such input as ill-posed."):
+                 # rev2: the abstract's clause, compressed; the count flagged is in sec:differential's generated sentence
+                 "the solvers share the checker's wrong \\V{}; the checker now answers such input as ill-posed.",
+                 "the well-formedness rule flags all \\rn{diff.empty.flagged}"):
         assert said in body, said
 
 
@@ -3451,15 +3454,18 @@ def test_pass7_the_fourth_outside_read():
     # what a reader gets: after the result, three things and no more. The editorial pass merged the paragraph "What a
     # reader gets" into "What we claim" (it said the same three things), which now also holds the old abstract's
     # sentences on certificates, Lean and the faults
-    got = intro[intro.index("\\paragraph{What we claim.}"):intro.index("\\label{par:who}")]
-    assert intro.index("\\paragraph{What the experiments established.}") < intro.index("\\paragraph{What we claim.}")
+    # rev2 (2026-12-06): "What the experiments established", "What we claim" and the plan (about 740 words) are one
+    # list, "What we claim", with the same four things; "Why both results hold at once" follows it
+    got = intro[intro.index("\\paragraph{What we claim.}"):intro.index("\\paragraph{Why both results hold at once.}")]
+    assert "What the experiments established" not in intro and "\\paragraph{Plan.}" not in intro
     for said in ("an exact refutation prints a counterexample in rational numbers, and some verifications print an "
                  "exact identity.",
-                 "agree with two independent decision procedures on generated cases, together with the places where it stops",
+                 "\\emph{Its holds/fails answers agree with two independent decision procedures on generated cases}",
+                 "\\emph{The places where it stops}",
                  "the \\rn{faults.told} faults we know of in the checking itself (Section~\\ref{sec:trust})",
-                 "And a pilot of how much of what papers print can be stated at all."):
+                 "\\emph{A pilot of how much of what papers print can be stated at all}"):
         assert said in got, said
-    assert len(got.split()) <= 200
+    assert len(got.split()) <= 350
     for praise in ("accura", "reliab", "robust", "novel", "first ", "sound", "powerful", "rigorous"):
         assert praise not in got.replace("fixed first", ""), praise
     # the words of the table of names stand before it; "contaminated" and SSP are defined there (moved with the
@@ -4069,11 +4075,14 @@ def test_the_differential_sentences_are_the_generated_ones():
     # to the one table of every outcome (tab:diff); the scope paragraph points there instead of repeating (i)
     abstract = _rendered(body[:body.index("\\section{Introduction}")])
     front = body[:body.index("\\section{One claim from its wording to a verdict}")]
+    # rev2 (2026-12-06): the abstract stops at the three counts with their denominator; the split of the 57 (and of
+    # the 20 UNKNOWN) is in sec:differential, in Table~\\ref{tab:diff} and the generated sentences (below)
     for said in ("on 486 generated cases in 8 of the 27 claim kinds its update-formula layer then had, no answer disagreed: "
-                 "428 agreed, 1 was consistent on a weaker sentence, and 57 could not be compared, 20 of them because the checker said UNKNOWN (11 a "
-                 "coverage loss, 9 an invalid entropy pair in our encoding)",
+                 "428 agreed, 1 was consistent on a weaker sentence, and 57 could not be compared.",
+                 "This tests only the logic of a sentence already stated",
                  "on 12 of 30 claims over an empty domain the solvers share the checker's wrong VERIFIED"):
         assert said in abstract, said
+    assert "coverage loss" not in abstract and "entropy pair" not in abstract
     intro = _section("sec:differential")
     rintro = _rendered(intro)
     for s in generated:
@@ -4123,8 +4132,10 @@ def test_the_differential_sentences_are_the_generated_ones():
     inv = (ROOT / "benchmark" / "differential" / "UNKNOWN_INVESTIGATION.md").read_text()
     assert "**The encoding's \"equivalent\" is in doubt for all 9 class-B cases.**" in inv
     assert "\\code{UNKNOWN\\_INVESTIGATION.md}" in intro and "an investigation after the" in intro
-    # the generated sentence of power and of the blind spot are in the abstract with what they are
-    assert "That is in sample: the rule was written after those faults were known." in front
+    # the generated sentence of power and of the blind spot are in sec:differential with what they are (rev2: the
+    # introduction's copy of "in sample" went with the merged list; the section says it where the counts are)
+    assert ("They were known before the well-formedness rule was written, and the rule was written with them in view"
+            in intro)
     assert "report in progress" not in body and "In outside set 4, the confirmatory set" in front
 
 
@@ -4143,8 +4154,9 @@ def test_the_cases_the_checker_left_unknown_are_printed_split():
     # editorial pass: the abstract is ~200 words; the old abstract's sentences stand in the introduction
     abstract = body[:body.index("\\section{One claim from its wording to a verdict}")]
     assert "there they did better" not in abstract and "the solvers did better there" not in abstract
-    assert ("The invalid pairs are a fault of our encoding; the preregistration set that reading before the run, "
-            "so we record it and do not change it.") in abstract
+    # rev2: the introduction's copy of this clause went with the merged list; sec:differential says it with the count
+    assert ("a fault of our encoding (\\code{docs/FAULTS.md}); the preregistration set that reading before the run, "
+            "and we have not changed it.") in _section("sec:differential")
     for typed in ("in 11 a coverage loss", "(9 a missing procedure", "2 a witness search", "in 9 the declared"):
         assert typed not in body, typed                                     # numbers only through \\rn
     intro = _rendered(_section("sec:differential"))                     # editorial pass: the clauses moved there
