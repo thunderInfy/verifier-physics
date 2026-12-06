@@ -1,0 +1,27 @@
+[
+  {
+    "repo": "WIAS-PDELib/VoronoiFVM.jl",
+    "function": "solve",
+    "scheme": "implicit Euler",
+    "tableau_source": {"kind": "in_docs", "text": "docs/src/method.md, lines 109-112 (semidiscretization in time for implicit Euler)"},
+    "order": null,
+    "contract": "unstated",
+    "eltype": "unstated",
+    "time_dependence": "unstated",
+    "method_class": "implicit",
+    "doc_evidence": [
+      {"file": "docs/src/solver.md",
+       "lines": [3, 5],
+       "quote": "The package comes with a [built-in solve method](@ref \"Built-in solver\") which solves stationary problems, homotopy embedding problems and transient problems via the implicit Euler method.",
+       "fields": ["function", "scheme", "method_class"]},
+      {"file": "docs/src/solver.md",
+       "lines": [54, 56],
+       "quote": "__Implicit Euler transient solver__: Invoked if `times` kwarg is given. Use implicit Euler method + damped Newton's method to solve time dependent problem.",
+       "fields": ["scheme", "method_class"]},
+      {"file": "docs/src/method.md",
+       "lines": [109, 111],
+       "quote": "Semidiscretization in time (for implicit Euler) leads to",
+       "fields": ["tableau_source", "scheme"]}
+    ]
+  }
+]
