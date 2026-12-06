@@ -1,0 +1,19 @@
+[
+  {
+    "repo": "jacobwilliams/Fortran-Astrodynamics-Toolkit",
+    "function": null,
+    "scheme": "Runge-Kutta",
+    "tableau_source": {"kind": "unstated", "text": null},
+    "order": null,
+    "contract": "unstated",
+    "eltype": "unstated",
+    "time_dependence": "unstated",
+    "method_class": "other",
+    "doc_evidence": [
+      {"file": "README.md",
+       "lines": [23, 24],
+       "quote": "* ODE solvers (with event-finding) - [x] Runge-Kutta",
+       "fields": ["scheme", "method_class"]}
+    ]
+  }
+]
