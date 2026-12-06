@@ -1,0 +1,320 @@
+{
+  "team": "founders",
+  "worker": "w0807",
+  "staged_at": "2026-12-06T10:02:03Z",
+  "repo_main": "877a8e7548e14c5624f0b459e0f02d5b4cb2cd39",
+  "files": [
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/MANIFEST.json",
+      "sha256": "c35147dc792b63c1f1bf056773840071663f67c9a293daf7d82400907c35b788"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/README.md",
+      "sha256": "9756bc82ed0f0361bdd1590f24ba0a4aabdf17bfdd0c3becfa07d6c985b38fc0"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/_docstrings/src/utils.jl.md",
+      "sha256": "4fe5a9fc6e3d9257011f147d01a77228bb9703d1929d5012250a7ebbb5c596a3"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/_docstrings/src/problem.jl.md",
+      "sha256": "6970c5bc6a51decf6dc6cfb49e3164875b47b169a439d2b29a82a8382b09e9e1"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/_docstrings/src/solve.jl.md",
+      "sha256": "9c7452691fd51b0500cc6ccf123e7f02ba7aaec86b4bf191656784da3788795e"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/_docstrings/src/conditions.jl.md",
+      "sha256": "c86b278b62945ac71b3cab1569d514859c6979cae479eb4cb1e821f6e171dcce"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/_docstrings/src/geometry.jl.md",
+      "sha256": "5293f52151b3f13f8ba7e9e279c6e59992168a20ba22070f42541469966c609f"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/_docstrings/src/specific_problems/diffusion_equation.jl.md",
+      "sha256": "84f3400e0352340dcffcf0b161867abb72ef3cb54eb0f69cae7ad524080912f4"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/_docstrings/src/specific_problems/poissons_equation.jl.md",
+      "sha256": "82cd133e45f7a634d88db37edd2199c8b9e3343a6046cbf70fd8afe5877c8738"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/_docstrings/src/specific_problems/abstract_templates.jl.md",
+      "sha256": "bc9ee361354d24bec79b966782840c2cb025fbdd0bf9420a27cca99ea2d8fdc0"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/_docstrings/src/specific_problems/mean_exit_time.jl.md",
+      "sha256": "1f2284d45392884bb4f3b9e82e397ba1a488dfe32b032a46772925bedc3dee08"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/_docstrings/src/specific_problems/linear_reaction_diffusion_equations.jl.md",
+      "sha256": "d2cc54f43c799afeda3d5263691dd9c0c9e57e83d88a6f120487d025aeee9a65"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/_docstrings/src/specific_problems/laplaces_equation.jl.md",
+      "sha256": "8b9ae5c83679f63cb50718a5ca2b5a612a4e61baf93558e16e1ebd3fc58b407a"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/_docstrings/src/equations/control_volumes.jl.md",
+      "sha256": "76ab9666859837f604707e96b73ff90c931d2cf1d82114f5daa4c862d3898300"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/_docstrings/src/equations/main_equations.jl.md",
+      "sha256": "6787ffb2f1e36fb4a76fd30ccf40906e37db2cb182a09c7c7b0e3ea6221afa0c"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/index.md",
+      "sha256": "eb4277272d22cc311f42c35b0f1ddff0afedadbc42b1034a985f3572d67905fa"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/math.md",
+      "sha256": "24947f38fe53118005f84e6bbf89a478f1c95dd626c02433b15f9291244b9360"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/interface.md",
+      "sha256": "ca255ebcaf63f87799e9557e72cf279cefd1d45eae11df13745484d6385b256f"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/laplaces_equation_with_internal_dirichlet_conditions.md",
+      "sha256": "db3a86a61a9359245f5555a4d39eb5e48158dfc20214f4a8941f28cf1823afea"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/diffusion_equation_on_a_square_plate.md",
+      "sha256": "610fe2c8704af27716a760d3c35e9755cbb3c3da0253f42259e3f4f5479240df"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/diffusion_equation_on_an_annulus.md",
+      "sha256": "0154d1856c590766af37d93d97088d39544781c96cfa32d47e40438e3aa69941"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/reaction_diffusion_equation_with_a_time_dependent_dirichlet_boundary_condition_on_a_disk.md",
+      "sha256": "be7c5fe2eab37a86f3bd6c78fe16c6c2b0f92e7cbe2117649bcdb2843b70b9ff"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/gray_scott_model_turing_patterns_from_a_coupled_reaction_diffusion_system.md",
+      "sha256": "8de0e577a0e42551e2a0482afe9f09838d50ff866f396a20f59ec2901157a159"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/mean_exit_time.md",
+      "sha256": "ce49d09e5a054360f4ea612f7f53fb3af45ced126ffdcade3bd5012e8d38b95b"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/piecewise_linear_and_natural_neighbour_interpolation_for_an_advection_diffusion_equation.md",
+      "sha256": "d4956abc6ce4ce7d7d9da425e8f3454c5e68de69d2560f31caaf3bf9a51b419b"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/equilibrium_temperature_distribution_with_mixed_boundary_conditions_and_using_ensembleproblems.md",
+      "sha256": "269948f2c129cf7997b84037a6311a80d5c0621a78e2f398df1850d3423b411a"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/reaction_diffusion_brusselator_system_of_pdes.md",
+      "sha256": "5a4f3715c2d1add2e552af72e86eb08f81cd025b365f34472ff72de5b72f624d"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/helmholtz_equation_with_inhomogeneous_boundary_conditions.md",
+      "sha256": "9861885e0b29c3307e4108d906490af977ee4c45d6721012b70f517b86786384"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/overview.md",
+      "sha256": "e85aae649dbcda00d355c0cfef072b9a63405e8aad510cf51b1d125ddb45e78b"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/porous_medium_equation.md",
+      "sha256": "737530c24936ae2a3adf19eb2f8627a79b0fe35324b895bf809d5b7ec57d4c10"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/solving_mazes_with_laplaces_equation.md",
+      "sha256": "3e1c46620d2fa38817ed792047462449e706a8b328737d00f6f09df4c80ef5a0"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/keller_segel_chemotaxis.md",
+      "sha256": "286131cdea33ffa85b58fdce3f71b6d014ec09994a0dd597de365203ab0ea4ea"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/diffusion_equation_in_a_wedge_with_mixed_boundary_conditions.md",
+      "sha256": "83cf9ea953f6c68432b46707522378f2e0c7260f13de2d6f7befde559a0aafee"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/porous_fisher_equation_and_travelling_waves.md",
+      "sha256": "49bc2cd92cb809664ca9498b735ac2c58bb885f33ec63240ccd5e86740336f38"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/wyos/mean_exit_time.md",
+      "sha256": "37461db6c542b8ea3837ae1ee096efdaa9ebab0f6dce6ede19822ea0f3e7f8b9"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/wyos/linear_reaction_diffusion_equations.md",
+      "sha256": "49eaae3140dd10a095910befff2267a1167d2ed018a94136bbab65327e348c3f"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/wyos/overview.md",
+      "sha256": "d1176fd99a027aee8a867a897b88025fa0f0a4562eeae017d6f04ca48200affe"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/wyos/diffusion_equations.md",
+      "sha256": "0c194daa63a945842070708b122d955e3818ee6238c258d44a67f3204d806e45"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/wyos/laplaces_equation.md",
+      "sha256": "b165a9babf445bcfaec780c991dc48b30698c692c096853c56e9542845be9de9"
+    },
+    {
+      "from": "main@877a8e7548e1:benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+      "path": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/wyos/poissons_equation.md",
+      "sha256": "65e0be44912730faecb6bd86a906d52f92f71c8119678f139d526eaf216c9ec1"
+    }
+  ],
+  "output": "claims.json",
+  "save_as": "benchmark/claims_r5/out/SciML__FiniteVolumeMethod.jl/w1/claims.json",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "session_id": "7227242f-1193-4cca-b841-7016ad9fea18",
+  "started": "2026-12-06T10:05:54Z",
+  "allowed_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "Bash(python3:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(sort:*)",
+    "Bash(diff:*)",
+    "Bash(mkdir:*)",
+    "Bash(sha256sum:*)"
+  ],
+  "denied_tools": [
+    "WebSearch",
+    "WebFetch",
+    "Agent",
+    "Skill",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(pip:*)",
+    "Bash(pip3:*)",
+    "Bash(git:*)",
+    "Bash(ssh:*)",
+    "Bash(nc:*)"
+  ],
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "~/.local/share/claude/versions/2.1.332",
+    "/opt/claude",
+    "--bind",
+    "<clean-room>/w0807/cfg",
+    "/cfg",
+    "--bind",
+    "<clean-room>/w0807/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "/opt/claude",
+    "<claude args: see session log>"
+  ],
+  "env_names": [
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CONFIG_DIR",
+    "HOME",
+    "LANG",
+    "PATH"
+  ],
+  "brief_sha256": "bfc91f0a051723a5746654fe7defb43160e98fec6833cb69f03e5bffacfb3885",
+  "prompt_sha256": "22c978c7bc7f0360cb87c04841eb29f98ab5d5eadb7df1e6f28f089b7aa63745",
+  "ended": "2026-12-06T10:06:14Z",
+  "session_ok": true,
+  "tool_calls": 5,
+  "tool_calls_naming_outside_paths": 0,
+  "session_log": "w0807.jsonl",
+  "output_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}
