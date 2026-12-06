@@ -1,0 +1,690 @@
+{
+  "team": "founders",
+  "worker": "w0774",
+  "staged_at": "2026-12-06T08:17:28Z",
+  "repo_main": "7b1deece8ea1f1f78dd2e1815b5e1cc86b3d6b1f",
+  "files": [
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/MANIFEST.json",
+      "sha256": "3304d5089e8c6c2192872845124c11e6bde70cd8ff415838a562fd08776d8695"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/README.rst",
+      "sha256": "d05dc4216cc5dc165a0c577bb3605b75957128ae51422f0cb36779216e5a4946"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/versioneer.py.md",
+      "sha256": "5db84e10c6711d8641328b3b22442dbbf903187c6cb60c9fc09b17988b3301ba"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/setup.py.md",
+      "sha256": "3da8f79402a671a76362e145b335a615e13ed259de8d6592280b8c5e643a895c"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/__init__.py.md",
+      "sha256": "daf2fc0c462be33ca33e9fab1925302440ce92ec7b9f40bfd8173183b45cf3ee"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/terms/coupledBinaryTerm.py.md",
+      "sha256": "6bec0abb1e913f0b405b37510745101ad239c0dceadb0b8c0f72857827adc5d8"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/terms/term.py.md",
+      "sha256": "300b2e0e45c893340e8a1a22b94cc508d8cd908e97f1603fadca9d2b625e3534"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/terms/diffusionTerm.py.md",
+      "sha256": "953083adee74285a96a1fe99bb4da4e097fa3e4fd5290a5e78b299f1c1ba2638"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/terms/binaryTerm.py.md",
+      "sha256": "dd17e7b9d56741190733d0cba376b9eee404e997661a7f0bda7884edb2482fa3"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/terms/advectionTerm.py.md",
+      "sha256": "858e056f18ec98489b9a0be02c076b9c2b95db4f129c4aacac29bb7d28528c7f"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/terms/asymmetricConvectionTerm.py.md",
+      "sha256": "c206529b0a4a5a33a6eccf29d66d01c019ab788952fa7e3fb9862127f4863024"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/terms/transientTerm.py.md",
+      "sha256": "fc05232fe2545528a573ffb2b67d4ac3b5a2663c63459edfaa2b95906bb909d8"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/terms/abstractConvectionTerm.py.md",
+      "sha256": "dfc5c12d7eb204152dd33a8aa055cdad9a66b67839437de182a0508a35f04992"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/terms/firstOrderAdvectionTerm.py.md",
+      "sha256": "1011515eabdc6539a1cd9d1334597d9ac679598cd50ffddc7dbf7eee8fde0aa0"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/terms/abstractDiffusionTerm.py.md",
+      "sha256": "0c76a33430682120e1fadce3cc8656e5c8fd3d26158ddd9aea0aa1fff91057ae"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/terms/unaryTerm.py.md",
+      "sha256": "7a0cf5e359eb6c30184a1f3845e8db1c241a2ab2cd36464f7b82deed9fce9ea4"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/tools/timer.py.md",
+      "sha256": "930cf1e9ac4f7179aa544abb9fefc18a94b6cbbfbbbe9660c36e4130e8b6d153"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/viewers/__init__.py.md",
+      "sha256": "922e527f807afdc17e9dbe9080fbfca3429b41eb2b98713c87efd5ad62ba5179"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/variables/meshVariable.py.md",
+      "sha256": "b9aba7e8a8e139ff26107840752f0ef4f34aa84fde076aef26b90922b470080e"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/variables/gaussianNoiseVariable.py.md",
+      "sha256": "4b91efd54beb0459e83d980baaa122d096b64f88e86b0790cf210b81d0821785"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/matrices/petscMatrix.py.md",
+      "sha256": "136884b3cfbbaaa954dc48a71eb4518250f4988bdaa9c0cd6d4a7c14b6a02c1b"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/matrices/scipyMatrix.py.md",
+      "sha256": "14a854d9c0abbe2902a57b5e455507a1daf9a7e1791475b643ca34a4c8f934b8"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/boundaryConditions/fixedValue.py.md",
+      "sha256": "41d6710ac808dff7365887f0d8b1b53d815250b0936ea8b439c1274b19503efc"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/meshes/cylindricalUniformGrid2D.py.md",
+      "sha256": "ab7e89d0fa95275f66f5e726baa317fe01ebe0549fcb61fac256282097bfe0b0"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/meshes/mesh2D.py.md",
+      "sha256": "1ad522753377b97717923fb6465f5cbfee894c35794223f00489899ab0d42c75"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/meshes/uniformGrid2D.py.md",
+      "sha256": "3e19e5a4ffe307bc80b06122502050d530e227f2f3d16d1a4d295d83d2bcabd5"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/meshes/uniformGrid1D.py.md",
+      "sha256": "2952f07b6e03fc32b0504f6b56a68e90d2c118fb78f10535d8378522a15ffebc"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/convergence.py.md",
+      "sha256": "1b1f823157049b3f633f1aed766dd935d73aac83cf561e586182bf529917fce2"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/preconditioner.py.md",
+      "sha256": "324ec4bdf5df169ca7478fc0f5c6f506feeb6de848f2b65b608fac2c93ee9eed"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/solver.py.md",
+      "sha256": "cf90f92e677e6a245784bb5095ec99e8bd3888bb8e4adaf3ed0b5fac6bf0d071"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/__init__.py.md",
+      "sha256": "bdab8cf90cd14696b66e242018574460244e3dd965141d5fdce5167b2b984b13"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/pyAMG/preconditioners/smoothedAggregationPreconditioner.py.md",
+      "sha256": "5f4582775b3498d2bfc514ad6009fa8b383d403408df253de4c90702e2421496"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/scipy/linearCGSolver.py.md",
+      "sha256": "419f729bb73417b6c9b7153e61da3dad4925e03e8e0e3a1060968374d6e57950"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/scipy/scipyConvergence.py.md",
+      "sha256": "84da478873fda30e02ba821a8f962a644181139916ba81ba859129cf361fbe3a"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/scipy/linearGMRESSolver.py.md",
+      "sha256": "88c29529bc0041117e96b54927b3c1da44c3a1178e094311d06d4cffeb67c92f"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/scipy/linearCGSSolver.py.md",
+      "sha256": "134f106f0d572d1541b68cb0307e603eb70f05d6df61ee670b55c1a8d8f0e5f7"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/scipy/linearLUSolver.py.md",
+      "sha256": "79ff313dc3b2691a024407ff6381190611074c95ece22d68ac4baeca9146be81"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/scipy/linearBicgstabSolver.py.md",
+      "sha256": "3a76858d976f1c105d026d641ffa2117066a161d38189beefb6a22503b8d6302"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/scipy/scipySolver.py.md",
+      "sha256": "3f1fccc0e3f4a480a562fc12213c6e8f775f3f349c333c33c90f701381164656"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/scipy/scipyKrylovSolver.py.md",
+      "sha256": "fd6931441c0d2623df69c7883c38ac9570a73f47e6eabdc591f0ae772bc519e6"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/scipy/preconditioners/iluPreconditioner.py.md",
+      "sha256": "63be1529b55bcf511b6af5a8dd2877382ac8da571c126f9e5eda0382acc7b05c"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/scipy/preconditioners/jacobiPreconditioner.py.md",
+      "sha256": "69a5ad62326d07dacac7546ac171d251c7308f18c0fd0d4213a38cb57039d49b"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/scipy/preconditioners/scipyPreconditioner.py.md",
+      "sha256": "e376af6b834e53fc4f8153f367e472dc5ede71a4d1aab5d7c986703a7083eb75"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/pyamgx/smoothers.py.md",
+      "sha256": "b6f950f12552f6c647e9404feb081f8d052b4b199abb9e741e7d2c9c2a5fa31b"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/pyamgx/linearCGSolver.py.md",
+      "sha256": "379c158efdd12b6909bb1334344c50843bb8c255886483f2a09fceab9185b27a"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/pyamgx/linearGMRESSolver.py.md",
+      "sha256": "e8562f2fc7bf2b937dcfcf7911d5c6c61dbb6cdad3083b0cd8b5366aa439994f"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/pyamgx/preconditioners.py.md",
+      "sha256": "70a0399150c613f758ff93ebaa2c7b3bac9b76a6046c4ed3e55548c81b10ca77"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/pyamgx/classicalAMGSolver.py.md",
+      "sha256": "08b3069b3c36455fba05362015ec2cf57a49a4fbb182e68612ab2e649c8c742a"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/pyamgx/pyAMGXSolver.py.md",
+      "sha256": "788f20f34cd45f7b8d54532e7724c6929f05ff7d1734c2e3094201b134fc9b8b"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/pyamgx/linearFGMRESSolver.py.md",
+      "sha256": "399c1bee4cb846e56f80a1ef85a4dcb9b076fc559430aa1e85e13e16f0922691"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/pyamgx/linearBiCGStabSolver.py.md",
+      "sha256": "065b3ed3251e0426bdee3ffbd997da08f19d924a8290f1c7694394f12903a905"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/pyamgx/pyamgxConvergence.py.md",
+      "sha256": "c95361c141c79d0e253592c9c02cd7afd755ba2773072098f90acb5dc749d3ce"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/pyamgx/aggregationAMGSolver.py.md",
+      "sha256": "e308a9c378e6f369603b2743e4cc2987f9c29f61351e5c47ae4d118ef4337281"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/trilinos/trilinosSolver.py.md",
+      "sha256": "d69065f4d3d7d065702d9571480c8da98ec050903a5995d4b89ac1a3f3701f8d"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/trilinos/linearCGSolver.py.md",
+      "sha256": "97bab186fb94b7a8c4a9ae22557ab79cbf4bcd6072e19f76b0a9a75939662878"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/trilinos/linearGMRESSolver.py.md",
+      "sha256": "20d6cfceb515f1427f411ae4aa64878b7b72dedd8297dd00e997274633f96751"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/trilinos/linearCGSSolver.py.md",
+      "sha256": "c76f1135c7535f9f24b5177956c351781a8991edbd4aedf6ea5a06284f24fe74"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/trilinos/aztecConvergence.py.md",
+      "sha256": "d15afbc0754227b79fdf80277c60bc7985b424ef777ca35fa1a645b7c6809c6d"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/trilinos/linearLUSolver.py.md",
+      "sha256": "cc4b4b6e82ca5e41d2618d990d86e3a6ea41a775d3307d775e70f3cab820d1ba"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/trilinos/linearBicgstabSolver.py.md",
+      "sha256": "8ed784d2d7c5bdd305fd38ae68f1e9a6d6acab025f47b53213d2a7863b7b15f2"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/trilinos/trilinosAztecOOSolver.py.md",
+      "sha256": "201c503bad0a79959e73cb803ea74d077c76f7c07da411cb437b00b1816cf69e"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/trilinos/preconditioners/multilevelSolverSmootherPreconditioner.py.md",
+      "sha256": "e2b13b70712931861bb61f4f0d65ff4180c4997b3a83df5d0a07d9db7f5ade4e"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/trilinos/preconditioners/multilevelPreconditioner.py.md",
+      "sha256": "21218b2b570ea75a24fa3a30f9decccda6e6776209c47538a5b424c36ed186d4"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/trilinos/preconditioners/icPreconditioner.py.md",
+      "sha256": "592c7940f51b8313085df9d038c2dbe213020e9f3d270767af1e7001f5cd782d"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/trilinos/preconditioners/iluPreconditioner.py.md",
+      "sha256": "ee9729aeda551f770e45723f2dff90d5718bb15dd7abf29a39694bcf60d1112d"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/trilinos/preconditioners/multilevelDDMLPreconditioner.py.md",
+      "sha256": "9078048179114c066cbccd9ec45fb343ef17f2aae98ca73936e33744bb50a316"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/trilinos/preconditioners/multilevelNSSAPreconditioner.py.md",
+      "sha256": "614de310fa26a8f2dce8033b66c221ae21f3742bf14cdebed10eb3b88b66842c"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/trilinos/preconditioners/jacobiPreconditioner.py.md",
+      "sha256": "5ed7264c920369d2960a7f32ecb5ef4dbec9f68c84487628d6358314f0f444d1"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/trilinos/preconditioners/trilinosPreconditioner.py.md",
+      "sha256": "da6c734e5b90e3744e78f3fafc7c53eeb11c1cd75ac774bda8c1c44d399e399c"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/trilinos/preconditioners/domDecompPreconditioner.py.md",
+      "sha256": "8067654cea8638c6c787b75152f87e875020229eb9849ee149e0c537500037d0"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/trilinos/preconditioners/multilevelSAPreconditioner.py.md",
+      "sha256": "b209e29ea08568e1aff277e7f5969125f593f94b406fa3f5dae167294637a7cc"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/trilinos/preconditioners/multilevelSGSPreconditioner.py.md",
+      "sha256": "ccc1205ab3995b52157063ef8914df3844af29f19274a5d407904ef51bfc6871"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/trilinos/preconditioners/multilevelDDPreconditioner.py.md",
+      "sha256": "ebc98de748c6807a4fac1383e9a47f0e740b722361d2c27a6c808f04139dc74a"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/trilinos/comms/epetraCommWrapper.py.md",
+      "sha256": "ea1306e5ab72089f93cb5f2f65c39b9c3dea73d86f7c08dccd947a74ce1329a8"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/trilinos/comms/parallelEpetraCommWrapper.py.md",
+      "sha256": "a1c2cc6f3a4931b14e480a1f7299342026b65d3af0d8bfae9f58c02a3e303915"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/petsc/linearCGSolver.py.md",
+      "sha256": "7e842a14b92722e86984b4ac4337b0b1aecff28f58ca2d086ef3207224771432"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/petsc/linearGMRESSolver.py.md",
+      "sha256": "d8cb3220f22521a4841beada56ec4555a40e3e133ef8a9c03c7e262537b51538"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/petsc/linearBicgSolver.py.md",
+      "sha256": "0883596b7cadfda6bfb9718e15d39655def64223ccbb74a96e50c43b7c78bfb0"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/petsc/linearCGSSolver.py.md",
+      "sha256": "c4bc25dba8c714b7382d04855f1577ac867d30a26b8b6fa54e3a774f8ee8cd34"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/petsc/dummySolver.py.md",
+      "sha256": "47c9add24a72608d5f143fc1df711e2007cdf743848d42f8a2eb3a2b55befeef"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/petsc/petscKrylovSolver.py.md",
+      "sha256": "2881bbd0125bfbb6faa1c4de45a1dc16470b5bd4b47042016957259d7f1978bc"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/petsc/linearLUSolver.py.md",
+      "sha256": "1e1cefca15cb40fc049cb4514fb701b4555c6f4571fd1abab4a4d13ce6002919"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/petsc/petscConvergence.py.md",
+      "sha256": "3ba945e14765d9c15323cec568a0d5ba52f703a0df28bf97dc0becdcc0cf6928"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/petsc/petscSolver.py.md",
+      "sha256": "e6cea5e675f85be380a9225f7cdd997c76b6131065093094169b18e95f29c25a"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/petsc/preconditioners/icPreconditioner.py.md",
+      "sha256": "20f2968054d2bf0aaf2780d88cb6dc1dd3bd3bbc77ed52c02c13ec51799d59bc"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/petsc/preconditioners/iluPreconditioner.py.md",
+      "sha256": "9dec7ddebf0e1e6f1332af1670fd7e2f38e853eda15afc293cfe87eb9bd38c9d"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/petsc/preconditioners/defaultPreconditioner.py.md",
+      "sha256": "1b60955f7da1bd955811a3252cce45ddb33c1201c88124a73a7eac04282a4f9b"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/petsc/preconditioners/petscPreconditioner.py.md",
+      "sha256": "14548f9dfc1047fed737f3a34b3b9be162317067d8520e5eb17209d383edfe02"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/petsc/preconditioners/ssorPreconditioner.py.md",
+      "sha256": "ca271a8cc3b41812787e2fd800c2056fb3e4a9a954824c6a14f7e13b68ba9073"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/petsc/preconditioners/luPreconditioner.py.md",
+      "sha256": "9ef13267067a96d9caf7b77aa0b98340640d6e455fbd97e7fb4d36172c947660"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/petsc/preconditioners/jacobiPreconditioner.py.md",
+      "sha256": "66e875f911213f3eaefc50599df29ca6e7b0905efe0e207a5c6832c67adb1cdf"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/petsc/preconditioners/hyprePreconditioner.py.md",
+      "sha256": "d06d526a30f7aec5703263f1bf0cecaf20b3e4ba676e837e3e526a4f9dbc8ba1"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/petsc/comms/parallelPETScCommWrapper.py.md",
+      "sha256": "8198780e775cca5d31d6fea179dfaf5d0b9ff66b6923e5334577c0311c923bb2"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/solvers/petsc/comms/petscCommWrapper.py.md",
+      "sha256": "d3b908bcbfb151633d6b11f54f2bc41fcab20ae6fce41d623e8db39a05918897"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/steppers/stepper.py.md",
+      "sha256": "3004e88c4395ca358ebe1b9af2586b2b7d834994209d9632cd7e9c9046ec358d"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/steppers/__init__.py.md",
+      "sha256": "0f175dfe10032d5b12eb97132c235488e138a8b913235daecc1114beb3cc332a"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/steppers/pidStepper.py.md",
+      "sha256": "593a1dd81a7de82bebcd2fe46c83ca7dad8c8509225c55487421165000585968"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/steppers/pseudoRKQSStepper.py.md",
+      "sha256": "d25694a942219a1030c80a338e3788c3aa3bd3779a70e9a6e5d308d5b4d97441"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/docs/requirements.txt",
+      "sha256": "4221bc9e0cd8d4ad874ccb88de45bec2c916ac0e691d3e4c9da1f910e3e3ec6a"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/docs/source/contents.rst",
+      "sha256": "414e12629c9b6dca10909f692bc60b8591e83a013a72549f55866b986bc6dfe8"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/docs/source/SOLVERS.rst",
+      "sha256": "55ec1993276cf2c258887a5ccd4ee7cc3c2a6f837c282cd3c4d96d06a51b2cf6"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/docs/source/introduction.rst",
+      "sha256": "08f46a4cbf25c1998e86d5b402c8789a01be371ccd1f7fe07dd40df70771b97c"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/docs/source/DISCLAIMER.rst",
+      "sha256": "aaf3ab928da663d058d17fb913f8dd6b7f62398d75cb146ed50d5f4965e9a843"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/docs/source/NIX-README.rst",
+      "sha256": "d9bc6fbdc254cb445c5eb32207116d164c39ddd0177b033e20956cabbb13ffbc"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/docs/source/FAQ.rst",
+      "sha256": "c286063e61f64b5ae83251fe8da3a337af46f7ad0a8cbcfdbc4e2669d7607521"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/docs/source/requirements.txt",
+      "sha256": "0cac0e472eba3359aa79e9674ff11a5fd0484b9c465fc1cb774c30938edcc5d7"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/docs/source/USAGE.rst",
+      "sha256": "cb6b4b776086d8b9b3c594220db51d686f81c6fd9a81e28e0806bbcaf03fdda7"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/docs/source/ADMINISTRATA.rst",
+      "sha256": "d9fb63dc22bcdc22bbf7119859e2de2f9f180a050bbe2f35bc492acdbb1ae0ea"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/docs/source/LICENSE.rst",
+      "sha256": "2cc78a7bef282f9752f37bd1836f54ff619c935e25164dbde1b35aa4418e064b"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/docs/source/AI_POLICY.rst",
+      "sha256": "1da60fde34c0ac08f70fb5790a75b4e70e2393f554f82597d593de945d8a2458"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/docs/source/tutorial/index.rst",
+      "sha256": "df6b099fc1b4129ff710471f2df0ec9834cb967307ebab98fb02d469316b60c3"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/docs/source/numerical/index.rst",
+      "sha256": "f77b7f7b41b8bc172aff2b8570fdb09c868cf5a990e33c6622953609eeaa96fe"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/docs/source/_templates/empty.tex",
+      "sha256": "6cd9034d5f1bc8b687326f48b8f48230aff8bb41f1dff59cbb52258c2f472304"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/usnistgov__fipy",
+      "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy/docs/source/_templates/example.rst",
+      "sha256": "aaea68da0e9d8141dda77151b568bfbc76a8894547c232ac366d2319963fc87e"
+    }
+  ],
+  "output": "claims.json",
+  "save_as": "benchmark/claims_r5/out/usnistgov__fipy/w1/claims.json",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "session_id": "e4c56d72-96a0-438c-a131-7ca45c6b26e0",
+  "started": "2026-12-06T08:21:46Z",
+  "allowed_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "Bash(python3:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(sort:*)",
+    "Bash(diff:*)",
+    "Bash(mkdir:*)",
+    "Bash(sha256sum:*)"
+  ],
+  "denied_tools": [
+    "WebSearch",
+    "WebFetch",
+    "Agent",
+    "Skill",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(pip:*)",
+    "Bash(pip3:*)",
+    "Bash(git:*)",
+    "Bash(ssh:*)",
+    "Bash(nc:*)"
+  ],
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "~/.local/share/claude/versions/2.1.332",
+    "/opt/claude",
+    "--bind",
+    "<clean-room>/w0774/cfg",
+    "/cfg",
+    "--bind",
+    "<clean-room>/w0774/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "/opt/claude",
+    "<claude args: see session log>"
+  ],
+  "env_names": [
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CONFIG_DIR",
+    "HOME",
+    "LANG",
+    "PATH"
+  ],
+  "brief_sha256": "bfc91f0a051723a5746654fe7defb43160e98fec6833cb69f03e5bffacfb3885",
+  "prompt_sha256": "bbc2445e6ce250f3ee78046dce445cad2adcc4ff8b6d172a673a20b9dd4a1454",
+  "ended": "2026-12-06T08:22:16Z",
+  "session_ok": true,
+  "tool_calls": 7,
+  "tool_calls_naming_outside_paths": 0,
+  "session_log": "w0774.jsonl",
+  "output_sha256": "de19eaa31eae2e7e17b7db9ca3f3269c8f6a36d97330c4eb9c90350369be489a"
+}
