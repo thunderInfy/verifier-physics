@@ -1,0 +1,30 @@
+[
+  {
+    "repo": "WIAS-PDELib/VoronoiFVM.jl",
+    "function": "solve",
+    "scheme": "implicit Euler",
+    "tableau_source": {"kind": "in_docs", "text": "docs/src/method.md lines 109-112 (semidiscretization in time for implicit Euler)"},
+    "order": null,
+    "contract": "STATE",
+    "eltype": "unstated",
+    "time_dependence": "unstated",
+    "method_class": "implicit",
+    "doc_evidence": [
+      {"file": "docs/src/solver.md", "lines": [29, 31],
+       "quote": "solve(system; kwargs...) Built-in solution method for [`VoronoiFVM.System`](@ref).",
+       "fields": ["function"]},
+      {"file": "docs/src/solver.md", "lines": [54, 56],
+       "quote": "__Implicit Euler transient solver__: Invoked if `times` kwarg is given. Use implicit Euler method + damped Newton's method to solve time dependent problem.",
+       "fields": ["function", "scheme", "method_class"]},
+      {"file": "docs/src/solver.md", "lines": [69, 72],
+       "quote": "Solve one time step of the implicit Euler method. - `time` (default: `0`): Set time value. - `tstep`: time step Returns a [`DenseSolutionArray`](@ref) or [`SparseSolutionArray`](@ref)",
+       "fields": ["contract", "scheme"]},
+      {"file": "docs/src/method.md", "lines": [109, 112],
+       "quote": "Semidiscretization in time (for implicit Euler) leads to",
+       "fields": ["tableau_source", "scheme"]},
+      {"file": "docs/src/method.md", "lines": [121, 121],
+       "quote": "The implicit Euler method is the default solver for time dependent problems.",
+       "fields": ["scheme", "method_class"]}
+    ]
+  }
+]
