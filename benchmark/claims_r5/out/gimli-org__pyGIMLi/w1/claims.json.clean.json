@@ -1,0 +1,455 @@
+{
+  "team": "founders",
+  "worker": "w0780",
+  "staged_at": "2026-12-06T08:28:15Z",
+  "repo_main": "60ef67bc5dc0eb9e869131ccff3b3e5dbce75d21",
+  "files": [
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/MANIFEST.json",
+      "sha256": "4439280d753c0d66b092ad002b7cc5bbcd4fe1542c06594da407ba770458ea6a"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/README.md",
+      "sha256": "d6c82bd8db7a0f8bea6823d5995c0df5d1050c64f63d3ad096406df72131e3b9"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/doc/paper/cg17/example-2_modelling.py.md",
+      "sha256": "272c6ac2e4b18283218f6880054edc1e507320ea15daa342a8c8d68dd193b94b"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/doc/tutorials/2_modelling/plot_3-mod-fem-BC.py.md",
+      "sha256": "ba8a5d425c25f58d2d847fa0990b54c3dbc3bb746cf83b84c62428f6f4fd1f79"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/doc/tutorials/2_modelling/plot_2-mod-fem.py.md",
+      "sha256": "28044603bf04fe3ca017ea88e37a93f0d7790517a0fda8f1535ff18a9155e7be"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/doc/tutorials/1_mesh/plot_6-mesh-quality-inspection.py.md",
+      "sha256": "bdef9329552d5aaa210d346d69d74011ca46332f1893361c8224bdbb259b41fe"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/__init__.py.md",
+      "sha256": "a67e984a7a97a885bf22da114ab968c3e9ff583ebfce786833e3eb3839f5c99f"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/math/matrix.py.md",
+      "sha256": "eca2bd52b0645d92fc6777a8ab60f6a84116346b8844b053e0e12a0575e803d3"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/utils/gps.py.md",
+      "sha256": "3c4a0af8a12c6a042517fde124b72a078e1d98db7d334a957a47c07dfdb7429d"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/utils/utils.py.md",
+      "sha256": "1bf284592711fa3170b87ec8c9f4024867baeb7946d5b69d01363d7ba4e432f2"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/solver/solverFiniteVolume.py.md",
+      "sha256": "789f9412762b0da3cf8d475c20e308e5fc7fdbfc392719d7482d710c63d83222"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/solver/solver.py.md",
+      "sha256": "0c8f5a63fd0f0d4453d40bf154e899b316ae52d5b3ac7cfd0bfef5a1ff28f1f0"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/solver/green.py.md",
+      "sha256": "ac4784142b948b1b51cef5e28020c764f6cafa268a966861176aaab0f8125d2f"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/solver/leastsquares.py.md",
+      "sha256": "d142a9abe0acf0cb4b80c9f308fe97ff31fdb7f430e0f669d75e0ddbe08ffa96"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/solver/__init__.py.md",
+      "sha256": "cc6060eb43f63ec7e726abaf247de40e54ee8923977605a48ee8cfbfd8676d08"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/solver/utils.py.md",
+      "sha256": "a128b239140d974b0f338857dd547dbc87ea1f3c29173174d0ee10caba18a194"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/physics/SIP/importData.py.md",
+      "sha256": "1b64ded6a4fe74539ed2dcb263720d44efe9e739e1bb1e862b9bd750b26f7d7f"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/physics/SIP/siptools.py.md",
+      "sha256": "113a68c5999b6fb63fa2cc28a854ba42ccb4cadc164e05eb7b40b8cb4f3255ca"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/physics/SIP/sipspectrum.py.md",
+      "sha256": "1b07d6e644c6947c95d9329bcecb5ceb5338636d10f1200c5dbf05974583aa55"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/physics/SIP/models.py.md",
+      "sha256": "f6fe47c8245a384988189cb243a21d629f1db58e381ebae01a8291a088a36b3c"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/physics/petro/velocity.py.md",
+      "sha256": "2b0b82995409c4cb3c54ddf84d05e951539a364a7be77a60290661a5bc57e797"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/physics/em/hemmodelling.py.md",
+      "sha256": "9a0aabb64943094a89f47785640bd43ec21eaeca51b05f43c33b3e691e009b16"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/physics/em/__init__.py.md",
+      "sha256": "8d4e1ce0a0eb793e6520fd4fb641df8642b4f61ec3800a1ca47f77f777569fc7"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/physics/em/tdem.py.md",
+      "sha256": "a113d062a0d1a94bbcc88d0c035471e8b7d534d7cd3385fe7242b8167ed78464"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/physics/ert/crosshole.py.md",
+      "sha256": "7830d9cfc79672edfa82e3bf37659f8df6cbb8ddbacc711ae35cbe094f8ec7c6"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/physics/ert/ipModelling.py.md",
+      "sha256": "5d0ef96c6317771eecd28d1c1e62a9e621f010723d592d3599f3d87a61df7c83"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/physics/ert/importData.py.md",
+      "sha256": "3d1cbadc43504ea830450c9fbef28e239ec51cebf42887056820ba18fdda18a6"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/physics/ert/timelapse.py.md",
+      "sha256": "0056c6fa69cc551da8ea86c2af616702f2bd94ceff1b1d996fad749e339c0f0c"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/physics/ert/__init__.py.md",
+      "sha256": "766b02e253b12194445f9c4aa914765d61724dff48c2d8938cd0aca3f20a7ed8"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/physics/ert/ertModelling.py.md",
+      "sha256": "b3c4fe7640fef058f84e8443a1365ef049f0e25e6ccd9d2ef6338215e1e85c10"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/physics/ert/ertIPManager.py.md",
+      "sha256": "18b4771c359d297e81ab0717165fe181f231c22366db381a05d6b52997aad90b"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/physics/gravimetry/gravMagModelling.py.md",
+      "sha256": "fc533a4219b06e6f39704ba12bc481561aa48f65756cd4fbfad35d0d50d4a880"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/physics/seismics/seismics.py.md",
+      "sha256": "872835f022439dc3d64da43be03000c14e6afd843d2f503c99cb40cc0f4d4c37"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/physics/traveltime/refraction1d.py.md",
+      "sha256": "04bf54a7ca2ecf82bb82b5b6c9d3e79619014699d93b2dcb86abb86acce479d7"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/physics/traveltime/importData.py.md",
+      "sha256": "d92010b9a84dbf01bc55e8df01d472f8fc557f78ecc419a59f4ac8ebc15da89b"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/physics/traveltime/modelling.py.md",
+      "sha256": "ee4a34e1a7840fc775487d3d41ae41109ff0340921e443656d5596c8b17efd02"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/physics/traveltime/TravelTimeManager.py.md",
+      "sha256": "472893b29777057677f2ac49010d7b769a470998386f9f6a12b129024e05bc58"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/physics/sNMR/mrsprofile.py.md",
+      "sha256": "b6958699fd2e928e41aa0ce13639854f90ee9bdf3dc34fcdd79d024d575556e4"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/physics/sNMR/mrs.py.md",
+      "sha256": "78d09a5d1ee3bff57e67e0c968ba4d3938d5678608c7c963c4f7275c705e1f58"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/physics/sNMR/mrstools.py.md",
+      "sha256": "ef8b531274a00397fd510562aff6654f949f075fb87ef2f6dde6ab451a58eecb"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/meshtools/polytools.py.md",
+      "sha256": "72a93c28c13c2f1623313fad1ad09e5442d6cca47bfbabd1b50d853e26114c1f"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/meshtools/mesh.py.md",
+      "sha256": "a23dfd49120ee307c4654d63c5625e83618c2123ac22154c77f37319a30fd6c5"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/viewer/showmesh.py.md",
+      "sha256": "c8f6cf3802296af9e484ce39aa70e7a41802acc128608ebd6bcc81d8d93fe170"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/viewer/mpl/meshview.py.md",
+      "sha256": "375509e4c10a60a490ce018fed09e8e72c6be97faab6e0ab738705903513bd7b"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/frameworks/lsqrinversion.py.md",
+      "sha256": "47bd6370e512779204000bcd24596b708c093156332a6199b16e3b61134c1b23"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/frameworks/timelapse.py.md",
+      "sha256": "66d35c70d999c485fedf5e433e5f22761bc1672d83595d0e15b3417d2ffa6e59"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/frameworks/resolution.py.md",
+      "sha256": "4562b69f04067b99c8dcb736548377cfcb26504d63726622753117edda431af3"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/frameworks/modelling.py.md",
+      "sha256": "ab49438669880c3bc27530a36a05ae222cba12e6d90aac5cca9f7be77331cd57"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/doc/BUILD_WIN.md",
+      "sha256": "b42c86038458ec37f08525e8cd9836043597375e65d3e426bc91fe3ebf569cc6"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/doc/index.md",
+      "sha256": "1b206a61938a71effa2cea296c570f07631c948aad6f7d6f5ea4170cb37064e7"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/doc/BUILD_LINUX.md",
+      "sha256": "0ee8ec6d72c5bcc8681cf554e3ed64aa2aa1bb2065d813e256a2ccf0d34c0be4"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/doc/BUILD_MAC.md",
+      "sha256": "c85e86c66e7e95c7fc209cd8c2f5b50c2cd08d303a6ec13f015afa72a7425bfe"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/doc/pygimliapi/index.rst",
+      "sha256": "6244f8c6efc284639147514660a52e6d29f428937446d222cae522f9b2d25d91"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/doc/paper/cg17/index.rst",
+      "sha256": "873988e065bacb5da2e79d3a16b5c046f7a4f560b0f9f097b3a19ae26647577c"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/doc/community/publications.md",
+      "sha256": "b18b82148856a31d091358b3e27bb1178740b71005c08148f8479bf002fd466e"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/doc/community/index.md",
+      "sha256": "bcce7dc1cbc072fe295e06264c63169dcee514ed5b8d780a93ac838bb004fe77"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/doc/community/development/index.md",
+      "sha256": "2adf2f354706113d7bd501d90a684fca67785b60f9fcecb1408ff713193b7ad9"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/doc/user-guide/index.md",
+      "sha256": "746bec4fc46b2a7740fa5e805c42804ed4cc21713a756875a4561bf7e3517767"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/doc/user-guide/getting-started/index.md",
+      "sha256": "34a67726e1049d736b6822bcb468e88f2d2b4db7ec28f9acd3f9540e5624708a"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/doc/user-guide/advanced/caching.md",
+      "sha256": "71b934db3fb5ec95750111a2332c717d03fb6e510eb24c949fb9e2b45ee06cc7"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/doc/user-guide/advanced/index.md",
+      "sha256": "01a4f144b81942703e68f22a4323447c179cd4dd9d36ba81b7d4a373d9c49b18"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/doc/user-guide/advanced/hpc-parallel.md",
+      "sha256": "23e04d5ac9500b493596067ef34dcd4085314ac3dedbf9d5abab69622231f0a2"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/doc/about/citation.md",
+      "sha256": "a6a92bb26c74e9fa0268c45f431307ee24f8273298df1de6b6f135489580df11"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/doc/about/license.md",
+      "sha256": "192f0442bb820fd040019e7d8341d1bf7e8e9c8d6d1e29ec750f876ed04fd662"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/doc/about/index.md",
+      "sha256": "119f8d73763e156f06eeb6d967ae7349b60edacbcc87c576352117671fc284a0"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/doc/about/introduction.md",
+      "sha256": "41e330d76120b6eca9d7bd906ca1cbe5b0fddf3eedd7744b167650fea65ff02c"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+      "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/doc/about/authors.md",
+      "sha256": "a75986ff04b3ac91dc4064dfeb74a0b7ba1c1d72626ba0cd702428e7dd8da0a9"
+    }
+  ],
+  "output": "claims.json",
+  "save_as": "benchmark/claims_r5/out/gimli-org__pyGIMLi/w1/claims.json",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "session_id": "2e9054c5-c933-4b0b-b6c1-4b90a47df62c",
+  "started": "2026-12-06T08:30:59Z",
+  "allowed_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "Bash(python3:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(sort:*)",
+    "Bash(diff:*)",
+    "Bash(mkdir:*)",
+    "Bash(sha256sum:*)"
+  ],
+  "denied_tools": [
+    "WebSearch",
+    "WebFetch",
+    "Agent",
+    "Skill",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(pip:*)",
+    "Bash(pip3:*)",
+    "Bash(git:*)",
+    "Bash(ssh:*)",
+    "Bash(nc:*)"
+  ],
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "~/.local/share/claude/versions/2.1.332",
+    "/opt/claude",
+    "--bind",
+    "<clean-room>/w0780/cfg",
+    "/cfg",
+    "--bind",
+    "<clean-room>/w0780/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "/opt/claude",
+    "<claude args: see session log>"
+  ],
+  "env_names": [
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CONFIG_DIR",
+    "HOME",
+    "LANG",
+    "PATH"
+  ],
+  "brief_sha256": "bfc91f0a051723a5746654fe7defb43160e98fec6833cb69f03e5bffacfb3885",
+  "prompt_sha256": "8bf54805dceaa1c50f68ae9639b142e15fdec7b625fc92b4dde1a15df99bade4",
+  "ended": "2026-12-06T08:31:45Z",
+  "session_ok": true,
+  "tool_calls": 8,
+  "tool_calls_naming_outside_paths": 0,
+  "session_log": "w0780.jsonl",
+  "output_sha256": "05c7fb0396f74416aab1d2a5025f6c5f39aaa36f724344ce88ff6294cc9428a2"
+}
