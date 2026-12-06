@@ -1,0 +1,225 @@
+{
+  "team": "founders",
+  "worker": "w0797",
+  "staged_at": "2026-12-06T09:58:22Z",
+  "repo_main": "426ff35e9bb56babe0b518fba892ec6bb1ce3bf7",
+  "files": [
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/stfc__PSyclone",
+      "path": "/work/benchmark/claims_r5/docs/stfc__PSyclone/MANIFEST.json",
+      "sha256": "647a6d0e2b89f64c9dd0a8359723535b9d1c8fdf63003be1152b89d74f487aac"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/stfc__PSyclone",
+      "path": "/work/benchmark/claims_r5/docs/stfc__PSyclone/README.md",
+      "sha256": "e5394333abf7e22c7d0ad15adc0b2bff22c2fad85dbbc4debb816e283b46a104"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/stfc__PSyclone",
+      "path": "/work/benchmark/claims_r5/docs/stfc__PSyclone/_docstrings/doc/_ext/apilinks.py.md",
+      "sha256": "1dc7f16affa1ce5b63d92c9f2cf7576b725e1bea453ca26a7499e4d8253757d4"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/stfc__PSyclone",
+      "path": "/work/benchmark/claims_r5/docs/stfc__PSyclone/_docstrings/src/psyclone/configuration.py.md",
+      "sha256": "e3833842b615a752f13a8e618869aa47107667b8663294728e2b2435f61da327"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/stfc__PSyclone",
+      "path": "/work/benchmark/claims_r5/docs/stfc__PSyclone/_docstrings/src/psyclone/lfric.py.md",
+      "sha256": "445f9453f45932d10e4d6336b1f34e935d33696b97b7fb3a38fad82195071e49"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/stfc__PSyclone",
+      "path": "/work/benchmark/claims_r5/docs/stfc__PSyclone/_docstrings/src/psyclone/gocean1p0.py.md",
+      "sha256": "45b41a90efc878e8bc637a52946bd0d5d3a1a62f4b29b976b49e1fc7d741a912"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/stfc__PSyclone",
+      "path": "/work/benchmark/claims_r5/docs/stfc__PSyclone/_docstrings/src/psyclone/domain/gocean/transformations/gocean_extract_trans.py.md",
+      "sha256": "e3ff34e5a862850eaf7ac973070cfb486d2d98cd40c963a4f71125dd76e3036a"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/stfc__PSyclone",
+      "path": "/work/benchmark/claims_r5/docs/stfc__PSyclone/_docstrings/src/psyclone/domain/lfric/kernel_interface.py.md",
+      "sha256": "386c377cb5529279cc49eba188f15340484b542eac52736e9566ed2d5dc3ce0f"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/stfc__PSyclone",
+      "path": "/work/benchmark/claims_r5/docs/stfc__PSyclone/_docstrings/src/psyclone/domain/lfric/lfric_constants.py.md",
+      "sha256": "a8379606d847093e075babbc0d800314b82ddeb36c2712933d3fa26dcee031c0"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/stfc__PSyclone",
+      "path": "/work/benchmark/claims_r5/docs/stfc__PSyclone/_docstrings/src/psyclone/domain/lfric/lfric_run_time_checks.py.md",
+      "sha256": "d1b35f362a34bb20cbf474bf21dc5f74c89ce51a27f13655033bfdea67cc9b67"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/stfc__PSyclone",
+      "path": "/work/benchmark/claims_r5/docs/stfc__PSyclone/_docstrings/src/psyclone/domain/lfric/transformations/lfric_extract_trans.py.md",
+      "sha256": "b922e96c91e9cb5a7b7198041471029478eb173c8a5de2e5e08e5896ad3afe16"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/stfc__PSyclone",
+      "path": "/work/benchmark/claims_r5/docs/stfc__PSyclone/_docstrings/src/psyclone/parse/file_info.py.md",
+      "sha256": "9006118f16d229806404537a912ebc39e67bc566593203f6a5b89856fbdc4916"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/stfc__PSyclone",
+      "path": "/work/benchmark/claims_r5/docs/stfc__PSyclone/_docstrings/src/psyclone/psyir/transformations/mark_routine_for_gpu_mixin.py.md",
+      "sha256": "751a4b798939f7ad11abb961b7d3b3a5f4e43a56f7f9227fbb8dc8e6427c459c"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/stfc__PSyclone",
+      "path": "/work/benchmark/claims_r5/docs/stfc__PSyclone/doc/index.rst",
+      "sha256": "af15652ad81fa1e3169ef0e1382b49841294882248c06004250bc522cd4d4da4"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/stfc__PSyclone",
+      "path": "/work/benchmark/claims_r5/docs/stfc__PSyclone/doc/user_guide/index.rst",
+      "sha256": "eddb3cb1cc4b2af0d2bc8af106ff3e4f9ef767bb2412ddcfd697856066ae92da"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/stfc__PSyclone",
+      "path": "/work/benchmark/claims_r5/docs/stfc__PSyclone/doc/user_guide/psy_data.rst",
+      "sha256": "396f61f5e46eb354c870aa09cb0f25b206243f089a42a6cfe7c723f7dcfb3d7d"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/stfc__PSyclone",
+      "path": "/work/benchmark/claims_r5/docs/stfc__PSyclone/doc/user_guide/lfric.rst",
+      "sha256": "716ba87886c50d8800cb605317ff9a2f8fea5896402a12afeaf9dae52fae396b"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/stfc__PSyclone",
+      "path": "/work/benchmark/claims_r5/docs/stfc__PSyclone/doc/reference_guide/index.rst",
+      "sha256": "4fc4f319ba0fb5531978c98e2fce471bbd13c91f7816673fe3979ca37fbce3b3"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/stfc__PSyclone",
+      "path": "/work/benchmark/claims_r5/docs/stfc__PSyclone/doc/tutorials_and_examples/index.rst",
+      "sha256": "fbaea07089059c78034b279dc66650e6ccbfd357c6affc3583d25a667af9553e"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/stfc__PSyclone",
+      "path": "/work/benchmark/claims_r5/docs/stfc__PSyclone/doc/developer_guide/index.rst",
+      "sha256": "f968ded85f01f119235c660f6414d153741af8d08dcb18d6abfe0254fc8fd993"
+    },
+    {
+      "from": "main@426ff35e9bb5:benchmark/claims_r5/docs/stfc__PSyclone",
+      "path": "/work/benchmark/claims_r5/docs/stfc__PSyclone/doc/developer_guide/working_practises.rst",
+      "sha256": "39d6c7b1d3b357db76c2e7a135fb5e23bd0d46e62a83c294b79a10ed3cfe863f"
+    }
+  ],
+  "output": "claims.json",
+  "save_as": "benchmark/claims_r5/out/stfc__PSyclone/w2/claims.json",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "session_id": "f104c1a8-396c-4494-8084-d2e1e1150ddb",
+  "started": "2026-12-06T09:59:30Z",
+  "allowed_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "Bash(python3:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(sort:*)",
+    "Bash(diff:*)",
+    "Bash(mkdir:*)",
+    "Bash(sha256sum:*)"
+  ],
+  "denied_tools": [
+    "WebSearch",
+    "WebFetch",
+    "Agent",
+    "Skill",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(pip:*)",
+    "Bash(pip3:*)",
+    "Bash(git:*)",
+    "Bash(ssh:*)",
+    "Bash(nc:*)"
+  ],
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "~/.local/share/claude/versions/2.1.332",
+    "/opt/claude",
+    "--bind",
+    "<clean-room>/w0797/cfg",
+    "/cfg",
+    "--bind",
+    "<clean-room>/w0797/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "/opt/claude",
+    "<claude args: see session log>"
+  ],
+  "env_names": [
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CONFIG_DIR",
+    "HOME",
+    "LANG",
+    "PATH"
+  ],
+  "brief_sha256": "bfc91f0a051723a5746654fe7defb43160e98fec6833cb69f03e5bffacfb3885",
+  "prompt_sha256": "f059396147d1063dd688764ed71c3045df92f270c76b166dbc6f774935c5863f",
+  "ended": "2026-12-06T09:59:42Z",
+  "session_ok": true,
+  "tool_calls": 2,
+  "tool_calls_naming_outside_paths": 0,
+  "session_log": "w0797.jsonl",
+  "output_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}
