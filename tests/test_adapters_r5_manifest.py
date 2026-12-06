@@ -192,3 +192,76 @@ def test_check_refuses_pending_and_uncommitted(tmp_path, root):
     (kdir(root) / "attempt1/notes.txt").write_text("x")
     bad = MF.check(root)
     assert any("uncommitted changes" in b for b in bad), bad
+
+
+# ------------------------------------------------------------------ s15 ADAPTER RULES (EXCLUDED DIRECTORY, DEFAULT-CONFIG)
+
+EXCL = {REPO: {"in_scope": 3, "outside": 2, "kept_names": ["kept", "pkg"],
+               "outside_candidates": [{"qualname": "Demo.step", "path": "examples/demo.py", "line": 1,
+                                       "dir": "examples"},
+                                      {"qualname": "kept", "path": "test/k.py", "line": 1, "dir": "test"}]}}
+
+
+def test_function_name():
+    assert MF.function_name("Pkg.Mod.f!(x; order=3)") == "f!"
+    assert MF.function_name("solve(prob, M())") == "solve"
+    assert MF.function_name("Fake.step") == "step" and MF.function_name("  ") is None
+
+
+def test_excluded_dir_code():
+    assert MF.excluded_dir_code(REPO, "Fake.step", EXCL) == "excluded_dir: examples"
+    assert MF.excluded_dir_code(REPO, "Demo", EXCL) == "excluded_dir: examples"
+    # the name is also a kept candidate's: the step map does not live ONLY in an excluded directory
+    assert MF.excluded_dir_code(REPO, "kept()", EXCL) is None
+    assert MF.excluded_dir_code(REPO, "other", EXCL) is None
+    assert MF.excluded_dir_code("own/else", "Fake.step", EXCL) is None
+
+
+def _not_reached(tmp_path, root):
+    inp = inputs(tmp_path, "in1")
+    nr = resolution(status="NOT REACHED", reason="no such API in src/", step_site=None, language=None,
+                    adapter_file=None, contract=None, call_path=[], choices=[])
+    MF.unpack(packed(tmp_path, inp, nr, None, "n"), inp, kdir(root) / "attempt1")
+
+
+def test_collect_excluded_dir_sub_code(tmp_path, root):
+    _not_reached(tmp_path, root)
+    e = MF.collect(root, excluded=EXCL)["entries"][kdir(root).name]
+    assert e["status"] == MF.NOT_REACHED_EXCLUDED and e["sub_code"] == "excluded_dir: examples"
+    doc = MF.collect(root, excluded={})
+    e = doc["entries"][kdir(root).name]
+    assert e["status"] == MF.NOT_REACHED and e["sub_code"] == "resolution"
+    assert doc["counts"] == {MF.NOT_REACHED: 1}
+    assert MF.collect(root, excluded=EXCL)["counts"] == {MF.NOT_REACHED_EXCLUDED: 1}
+
+
+def test_collect_excluded_counts_exposed(root):
+    c = MF.collect(root)["excluded_dir_candidates"]
+    assert c["vavrines/Kinetic.jl"] == {"outside": 2, "in_scope": 2}
+    assert c["GeoscienceAustralia/anuga_core"] == {"outside": 85, "in_scope": 111}
+    assert c["trixi-framework/Trixi.jl"] == {"outside": 46, "in_scope": 205}
+
+
+def test_collect_default_config_flag(tmp_path, root):
+    inp = inputs(tmp_path, "in1")
+    ch = resolution()["choices"] + [{"what": P.DEFAULT_CONFIG_WHAT, "value": "order 2 (default)",
+                                     "cite": "pkg/stepper.py:1", "why_not_forced": "string names no order"}]
+    MF.unpack(packed(tmp_path, inp, resolution(choices=ch), "CONTRACT = 'state'\n", "d"), inp,
+              kdir(root) / "attempt1")
+    assert MF.collect(root)["entries"][kdir(root).name]["default_config"] is True
+
+
+def test_collect_no_default_config_flag(tmp_path, root):
+    _attempt1(tmp_path, root, None)
+    assert MF.collect(root)["entries"][kdir(root).name]["default_config"] is False
+
+
+def test_pack_default_config_choice_needs_cite_and_resolved():
+    dc = {"what": P.DEFAULT_CONFIG_WHAT, "value": "order 2", "cite": None, "why_not_forced": "no order named"}
+    r = resolution(choices=resolution()["choices"] + [dc])
+    assert any(P.DEFAULT_CONFIG_WHAT in p for p in P.problems(r, FN, None, "x"))
+    ok = resolution(choices=resolution()["choices"] + [{**dc, "cite": "pkg/stepper.py:1"}])
+    assert P.problems(ok, FN, None, "x") == []
+    nr = resolution(status="NOT REACHED", reason="r", step_site=None, language=None, adapter_file=None,
+                    contract=None, call_path=[], choices=[{**dc, "cite": "pkg/stepper.py:1"}])
+    assert any(P.DEFAULT_CONFIG_WHAT in p for p in P.problems(nr, FN, None, None))

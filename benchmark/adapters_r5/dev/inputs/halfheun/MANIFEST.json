@@ -2,9 +2,9 @@
  "dev": "DEV ONLY: dry run of the clean-room adapter writer on a fake repository",
  "files": [
   {
-   "bytes": 5153,
+   "bytes": 5431,
    "path": "CONTRACT.md",
-   "sha256": "2d8359d753de9569bd21be3287bf397ffbe3893a9e2927790d3dd4897ae7a558"
+   "sha256": "b1878f108e6a82802fdee89f07ab4b14991f11fd7d5608786f47c5d3c84d16f7"
   },
   {
    "bytes": 12,
@@ -17,9 +17,9 @@
    "sha256": "bb25433dfc8aea1f12186e8fee7e57931e7785fa623eed5785e9b49da4dd9637"
   },
   {
-   "bytes": 9251,
+   "bytes": 9688,
    "path": "pack_output.py",
-   "sha256": "93cd3d9bd010a76c44478500cd7dcf6fdcf8523b83c63ea90acc9ed670044c52"
+   "sha256": "ae1c7a233a7fe16b4f2a3ff9150847df5007e3386fa819e18b125f3fe778f276"
   },
   {
    "bytes": 82,

@@ -54,14 +54,21 @@ search, not what it must read; the copy into /work is the main cost (54 MB for m
 2. Excluded directories: test(s), example(s), doc(s), benchmark(s) at any depth, case-insensitive, and hidden
    directories; files are not excluded by name (a `test_*.py` outside those directories stays). Rule S cuts
    population candidates that live in those directories (e.g. all of Kinetic.jl's 2 and 85 of anuga_core's 111);
-   listed in SUBTREE_SIZES.md.
+   listed in SUBTREE_SIZES.md. The 2026-12-06 s15 ADAPTER RULES line fixes this subtree. EXCLUDED DIRECTORY:
+   `make_adapter_inputs.py excluded` writes EXCLUDED_CANDIDATES.json from population.json (never handed to a
+   writer); `manifest_r5.py collect` gives a NOT REACHED resolution the status `NOT REACHED (excluded_dir)` with
+   sub-code `excluded_dir: <dir>` when the function string's name (last component of its leading dotted name;
+   # S15-OPEN) matches a candidate inside an excluded directory and none the subtree keeps; otherwise sub-code
+   `resolution`. The manifest carries SUBTREE_SIZES.json's per-repository counts (`excluded_dir_candidates`).
 3. Template language from the subtree (rule L), both templates when it holds both or neither; not from the
    population's candidates (Kinetic.jl's are Python files under example/, its package source is Julia).
 4. Cython (.pyx/.pxd) and "other" step sites count as compiled (pack_output.py COMPILED): no adapter, OUT OF
    DOMAIN 'compiled'.
 5. Method/order the string does not name (CONTRACT.md "What the adapter must not choose"): the code's default is
    used and recorded as a non-forced choice; no default means NOT REACHED with reason "step needs a method/order the
-   function string does not name". The resolution is always recorded as a choice (`what: "resolution"`).
+   function string does not name". The resolution is always recorded as a choice (`what: "resolution"`). A
+   default taken this way is recorded as `what: "default method/order"` with a cite; the manifest entry then has
+   `default_config: true` and the verdict is labelled DEFAULT-CONFIG (s15 ADAPTER RULES; claims_r5/verdict_r5.py).
 6. One configuration per adapter (`maps(src)` returns exactly one entry).
 7. Smoke harness values: t0 = 0.0, dt = 0.125, a Float64 state of ones (1.0 for a scalar SHAPE); pass = state
    built, one call returned, output shape-correct and finite. The declared CONTRACT is recorded, not checked.

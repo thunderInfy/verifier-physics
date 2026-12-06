@@ -1,0 +1,2427 @@
+{
+ "excluded_dirs": [
+  "test",
+  "tests",
+  "example",
+  "examples",
+  "doc",
+  "docs",
+  "benchmark",
+  "benchmarks"
+ ],
+ "hidden_dirs_excluded": true,
+ "repositories": {
+  "CliMA/ClimaTimeSteppers.jl": {
+   "in_scope": 60,
+   "kept_names": [
+    "(::ForwardEulerODEFunction{F})",
+    "(::IncrementingODEFunction)",
+    "(::ODEFunction)",
+    "(::OffsetODEFunction)",
+    "EveryXSimulationSteps",
+    "ForwardEulerODEFunction",
+    "RosenbrockAlgorithm",
+    "compute_stage_value!",
+    "cts_remake",
+    "evaluate_stage_tendencies!",
+    "init",
+    "init_cache",
+    "init_inner",
+    "initialize_function!",
+    "make_integrator",
+    "maybe_update_jacobian!",
+    "mis_update!",
+    "solve",
+    "solve!",
+    "solve_implicit_equation!",
+    "solve_krylov!",
+    "solve_newton!",
+    "solve_stage_implicit!",
+    "step!",
+    "step_stages!",
+    "step_u!",
+    "tableau",
+    "update_inner!",
+    "update_stage!"
+   ],
+   "outside": 5,
+   "outside_candidates": [
+    {
+     "dir": "test",
+     "line": 148,
+     "path": "test/integration/single_column_ars.jl",
+     "qualname": "linsolve_direct"
+    },
+    {
+     "dir": "test",
+     "line": 224,
+     "path": "test/integration/single_column_ars.jl",
+     "qualname": "f_imp_solve"
+    },
+    {
+     "dir": "test",
+     "line": 90,
+     "path": "test/performance/allocations.jl",
+     "qualname": "test_step_allocations"
+    },
+    {
+     "dir": "test",
+     "line": 90,
+     "path": "test/utils/convergence_utils.jl",
+     "qualname": "predicted_convergence_order"
+    },
+    {
+     "dir": "test",
+     "line": 18,
+     "path": "test/utils/test_case_utils.jl",
+     "qualname": "ClimaIntegratorTestCase"
+    }
+   ]
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl": {
+   "in_scope": 33,
+   "kept_names": [
+    "convectionTvdRHS",
+    "convectionTvdRHS1D",
+    "convectionTvdRHS2D",
+    "convectionTvdRHS3D",
+    "convectionTvdRHSCylindrical1D",
+    "convectionTvdRHSCylindrical2D",
+    "convectionTvdRHSCylindrical3D",
+    "convectionTvdRHSRadial2D",
+    "convectionTvdTerm",
+    "convectionTvdTerm1D",
+    "convectionTvdTerm2D",
+    "convectionTvdTerm3D",
+    "convectionTvdTermCylindrical1D",
+    "convectionTvdTermCylindrical2D",
+    "convectionTvdTermCylindrical3D",
+    "convectionTvdTermRadial2D",
+    "solveExplicitPDE",
+    "solveLinearPDE",
+    "solveLinearPDE!",
+    "solveMUMPSLinearPDE",
+    "solvePDE",
+    "tvdMean"
+   ],
+   "outside": 1,
+   "outside_candidates": [
+    {
+     "dir": "examples",
+     "line": 17,
+     "path": "examples/tutorial/convection_tvd_1d.jl",
+     "qualname": "compare_upwind_tvd"
+    }
+   ]
+  },
+  "GeoscienceAustralia/anuga_core": {
+   "in_scope": 111,
+   "kept_names": [
+    "Advection_Domain",
+    "Bed_shear_erosion_operator",
+    "Domain_plotter",
+    "Elliptic_operator",
+    "Erosion_operator",
+    "Inlet_operator",
+    "Kinematic_viscosity_operator",
+    "Operator",
+    "Parallel_Inlet_operator",
+    "Parallel_Structure_operator",
+    "Parallel_domain",
+    "SWW_plotter",
+    "Set_depth_friction_operator",
+    "addRandomNoiseToStage",
+    "apply_protection_against_isolated_degenerate_timesteps",
+    "elliptic_solve",
+    "get_interpolated_quantities_at_multiple_polyline_midpoints",
+    "get_interpolated_quantities_at_polyline_midpoints",
+    "level_stages_to_average",
+    "log_timestepping_statistics",
+    "max_stage",
+    "parabolic_solve",
+    "plot_stage_frame",
+    "print_timestepping_statisitics",
+    "print_timestepping_statistics",
+    "save_max_stage_frame",
+    "save_stage_frame",
+    "stage_init",
+    "timestepping_statistics",
+    "update_quantities",
+    "update_timestep"
+   ],
+   "outside": 85,
+   "outside_candidates": [
+    {
+     "dir": "anuga/abstract_2d_finite_volumes/tests",
+     "line": 594,
+     "path": "anuga/abstract_2d_finite_volumes/tests/test_gauge.py",
+     "qualname": "Test_quantities2csv.test_stage"
+    },
+    {
+     "dir": "anuga/abstract_2d_finite_volumes/tests",
+     "line": 533,
+     "path": "anuga/abstract_2d_finite_volumes/tests/test_generic_boundary_conditions.py",
+     "qualname": "Test_Boundary_evaluate_segment.test_dirichlet_evaluate_segment_evolved_quantities"
+    },
+    {
+     "dir": "anuga/abstract_2d_finite_volumes/tests",
+     "line": 972,
+     "path": "anuga/abstract_2d_finite_volumes/tests/test_generic_domain.py",
+     "qualname": "Test_Domain_extra.test_get_evolved_quantities_vertex"
+    },
+    {
+     "dir": "anuga/abstract_2d_finite_volumes/tests",
+     "line": 978,
+     "path": "anuga/abstract_2d_finite_volumes/tests/test_generic_domain.py",
+     "qualname": "Test_Domain_extra.test_get_evolved_quantities_edge"
+    },
+    {
+     "dir": "anuga/abstract_2d_finite_volumes/tests",
+     "line": 984,
+     "path": "anuga/abstract_2d_finite_volumes/tests/test_generic_domain.py",
+     "qualname": "Test_Domain_extra.test_get_evolved_quantities_both_raises"
+    },
+    {
+     "dir": "anuga/abstract_2d_finite_volumes/tests",
+     "line": 1370,
+     "path": "anuga/abstract_2d_finite_volumes/tests/test_generic_domain.py",
+     "qualname": "Test_Domain_delegation.test_get_timestep"
+    },
+    {
+     "dir": "anuga/abstract_2d_finite_volumes/tests",
+     "line": 1376,
+     "path": "anuga/abstract_2d_finite_volumes/tests/test_generic_domain.py",
+     "qualname": "Test_Domain_delegation.test_get_evolve_max_timestep"
+    },
+    {
+     "dir": "anuga/file_conversion/tests",
+     "line": 1582,
+     "path": "anuga/file_conversion/tests/test_sww2dem.py",
+     "qualname": "Test_Sww2Dem.test_sww2dem_asc_stage_time"
+    },
+    {
+     "dir": "anuga/fit_interpolate/tests",
+     "line": 2065,
+     "path": "anuga/fit_interpolate/tests/test_interpolate.py",
+     "qualname": "Test_Interpolation_function.test_call_spatial_at_last_timestep"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 74,
+     "path": "anuga/operators/tests/test_base_operator.py",
+     "qualname": "Test_Operator_extra.test_print_timestepping_statistics"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 80,
+     "path": "anuga/operators/tests/test_base_operator.py",
+     "qualname": "Test_Operator_extra.test_log_timestepping_statistics_when_logging"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 176,
+     "path": "anuga/operators/tests/test_boundary_flux_integral_operator.py",
+     "qualname": "Test_boundary_flux_integral_operator_extra.test_timestepping_statistics"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 42,
+     "path": "anuga/operators/tests/test_collect_operators.py",
+     "qualname": "Test_collect_max_stage_operator.test_max_stage_quantity_initialised"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 51,
+     "path": "anuga/operators/tests/test_collect_operators.py",
+     "qualname": "Test_collect_max_stage_operator.test_call_updates_max_stage"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 85,
+     "path": "anuga/operators/tests/test_collect_operators.py",
+     "qualname": "Test_collect_max_quantities_operator.test_update_frequency_and_start_time_stored"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 92,
+     "path": "anuga/operators/tests/test_collect_operators.py",
+     "qualname": "Test_collect_max_quantities_operator.test_call_updates_max_stage_when_time_exceeds_start"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 105,
+     "path": "anuga/operators/tests/test_collect_operators.py",
+     "qualname": "Test_collect_max_quantities_operator.test_call_no_update_before_start_time"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 145,
+     "path": "anuga/operators/tests/test_collect_operators.py",
+     "qualname": "Test_collect_max_quantities_operator_extra.test_timestepping_statistics_quantities"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 217,
+     "path": "anuga/operators/tests/test_collect_operators.py",
+     "qualname": "Test_collect_max_quantities_sync_and_velocity_height.test_store_timestep_syncs_max_quantities"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 275,
+     "path": "anuga/operators/tests/test_collect_operators.py",
+     "qualname": "Test_collect_max_stage_operator_extra.test_timestepping_statistics"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 88,
+     "path": "anuga/operators/tests/test_elliptic_operator.py",
+     "qualname": "Test_elliptic_operator.test_update_elliptic_matrix_runs"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 381,
+     "path": "anuga/operators/tests/test_erosion_operators.py",
+     "qualname": "Test_circular_operators.test_circular_set_stage_operator"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 414,
+     "path": "anuga/operators/tests/test_erosion_operators.py",
+     "qualname": "Test_set_quantity_operator_extra.test_timestepping_statistics"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 1709,
+     "path": "anuga/operators/tests/test_rate_operators.py",
+     "qualname": "Test_set_friction_operator.test_timestepping_statistics_all"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 1720,
+     "path": "anuga/operators/tests/test_rate_operators.py",
+     "qualname": "Test_set_friction_operator.test_timestepping_statistics_indices"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 752,
+     "path": "anuga/operators/tests/test_set_elevation_operator.py",
+     "qualname": "Test_set_elevation_operator_extra.test_timestepping_statistics"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 344,
+     "path": "anuga/operators/tests/test_set_quantity.py",
+     "qualname": "Test_set_quantity.test_set_stage_operator_line"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 438,
+     "path": "anuga/operators/tests/test_set_quantity.py",
+     "qualname": "Test_set_quantity_extra.test_update_valueerror_no_indices"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 449,
+     "path": "anuga/operators/tests/test_set_quantity.py",
+     "qualname": "Test_set_quantity_extra.test_update_valueerror_with_indices"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 33,
+     "path": "anuga/operators/tests/test_set_stage_operator.py",
+     "qualname": "Test_set_stage_operators.test_set_stage_operator_simple"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 87,
+     "path": "anuga/operators/tests/test_set_stage_operator.py",
+     "qualname": "Test_set_stage_operators.test_set_stage_operator_negative"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 146,
+     "path": "anuga/operators/tests/test_set_stage_operator.py",
+     "qualname": "Test_set_stage_operators.test_set_stage_operator_function"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 223,
+     "path": "anuga/operators/tests/test_set_stage_operator.py",
+     "qualname": "Test_set_stage_operators.test_set_stage_operator_large_function"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 324,
+     "path": "anuga/operators/tests/test_set_stage_operator.py",
+     "qualname": "Test_set_stage_operators.test_set_stage_operator_line"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 425,
+     "path": "anuga/operators/tests/test_set_stage_operator.py",
+     "qualname": "Test_set_stage_operator_extra.test_timestepping_statistics"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 240,
+     "path": "anuga/operators/tests/test_set_w_uh_vh_operators.py",
+     "qualname": "Test_set_w_uh_vh_operator_extra.test_timestepping_statistics"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 29,
+     "path": "anuga/operators/tests/test_wind_barometric_operators.py",
+     "qualname": "TestBarometricPressureOperator.test_constant_pressure_no_update"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 42,
+     "path": "anuga/operators/tests/test_wind_barometric_operators.py",
+     "qualname": "TestBarometricPressureOperator.test_callable_pressure_updates_xmom"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 110,
+     "path": "anuga/operators/tests/test_wind_barometric_operators.py",
+     "qualname": "TestWindStressOperator.test_east_wind_updates_xmom_only"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 128,
+     "path": "anuga/operators/tests/test_wind_barometric_operators.py",
+     "qualname": "TestWindStressOperator.test_north_wind_updates_ymom_only"
+    },
+    {
+     "dir": "anuga/operators/tests",
+     "line": 168,
+     "path": "anuga/operators/tests/test_wind_barometric_operators.py",
+     "qualname": "TestWindStressOperator.test_zero_speed_no_update"
+    },
+    {
+     "dir": "anuga/parallel/tests",
+     "line": 269,
+     "path": "anuga/parallel/tests/test_sequential_dist_sw_flow.py",
+     "qualname": "setup_and_evolve"
+    },
+    {
+     "dir": "anuga/rain/tests",
+     "line": 314,
+     "path": "anuga/rain/tests/test_rain_operators.py",
+     "qualname": "TestRasterRateOperator.test_call_advances_slice"
+    },
+    {
+     "dir": "anuga/rain/tests",
+     "line": 348,
+     "path": "anuga/rain/tests/test_rain_operators.py",
+     "qualname": "TestRasterRateOperator.test_adds_water_to_stage"
+    },
+    {
+     "dir": "anuga/rain/tests",
+     "line": 426,
+     "path": "anuga/rain/tests/test_rain_operators.py",
+     "qualname": "TestARRRateOperator.test_call_advances_step"
+    },
+    {
+     "dir": "anuga/scenario/tests",
+     "line": 102,
+     "path": "anuga/scenario/tests/test_scenario_integration.py",
+     "qualname": "TestSetupInitialConditions.test_sets_constant_stage"
+    },
+    {
+     "dir": "anuga/scenario/tests",
+     "line": 109,
+     "path": "anuga/scenario/tests/test_scenario_integration.py",
+     "qualname": "TestSetupInitialConditions.test_stage_below_elevation_sets_dry_cell"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 2333,
+     "path": "anuga/shallow_water/tests/test_DE_gpu_omp.py",
+     "qualname": "Test_TimestepTimeAdvance.test_DE0_euler"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 2337,
+     "path": "anuga/shallow_water/tests/test_DE_gpu_omp.py",
+     "qualname": "Test_TimestepTimeAdvance.test_DE1_rk2"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 2341,
+     "path": "anuga/shallow_water/tests/test_DE_gpu_omp.py",
+     "qualname": "Test_TimestepTimeAdvance.test_DE2_rk3"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 2345,
+     "path": "anuga/shallow_water/tests/test_DE_gpu_omp.py",
+     "qualname": "Test_TimestepTimeAdvance.test_DE_ader2"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 2402,
+     "path": "anuga/shallow_water/tests/test_DE_gpu_omp.py",
+     "qualname": "Test_GPU_TimeBoundarySubstep.test_DE1_rk2_time_boundary"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 2405,
+     "path": "anuga/shallow_water/tests/test_DE_gpu_omp.py",
+     "qualname": "Test_GPU_TimeBoundarySubstep.test_DE2_rk3_time_boundary"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 2581,
+     "path": "anuga/shallow_water/tests/test_DE_gpu_omp.py",
+     "qualname": "Test_GPU_NonGPUBoundaryFallback.test_DE0_euler"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 2585,
+     "path": "anuga/shallow_water/tests/test_DE_gpu_omp.py",
+     "qualname": "Test_GPU_NonGPUBoundaryFallback.test_DE1_rk2"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 2588,
+     "path": "anuga/shallow_water/tests/test_DE_gpu_omp.py",
+     "qualname": "Test_GPU_NonGPUBoundaryFallback.test_DE2_rk3"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 3475,
+     "path": "anuga/shallow_water/tests/test_DE_gpu_omp.py",
+     "qualname": "Test_GPU_DegenerateTimestepProtection.test_warns_when_enabled_in_mode2"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 3488,
+     "path": "anuga/shallow_water/tests/test_DE_gpu_omp.py",
+     "qualname": "Test_GPU_DegenerateTimestepProtection.test_quiet_when_disabled"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 3499,
+     "path": "anuga/shallow_water/tests/test_DE_gpu_omp.py",
+     "qualname": "Test_GPU_DegenerateTimestepProtection.test_quiet_in_mode1"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 3508,
+     "path": "anuga/shallow_water/tests/test_DE_gpu_omp.py",
+     "qualname": "Test_GPU_DegenerateTimestepProtection.test_routine_skips_rather_than_acting_on_stale_max_speed"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 3541,
+     "path": "anuga/shallow_water/tests/test_DE_gpu_omp.py",
+     "qualname": "Test_GPU_DegenerateTimestepProtection.test_warning_is_issued_once"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 3915,
+     "path": "anuga/shallow_water/tests/test_DE_gpu_omp.py",
+     "qualname": "Test_GPU_PrescribedBoundaryLimiter.test_set_stage"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 75,
+     "path": "anuga/shallow_water/tests/test_active_set.py",
+     "qualname": "Test_active_set.test_active_matches_full_stepping"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 1082,
+     "path": "anuga/shallow_water/tests/test_boundaries_sw.py",
+     "qualname": "Test_Prescribed_Boundary_Limiter.test_first_step_after_set_boundary_sees_the_new_values"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 1124,
+     "path": "anuga/shallow_water/tests/test_boundaries_sw.py",
+     "qualname": "Test_Prescribed_Boundary_Limiter.test_outflow_at_a_set_stage_boundary_stays_stable"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 79,
+     "path": "anuga/shallow_water/tests/test_domain_c_struct.py",
+     "qualname": "TestPerDomainSubstepCounters.test_second_substep_survives_a_call_from_another_domain"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 940,
+     "path": "anuga/shallow_water/tests/test_forcing.py",
+     "qualname": "Test_Forcing.test_constant_wind_stress_from_file_evolve"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 947,
+     "path": "anuga/shallow_water/tests/test_forcing.py",
+     "qualname": "Test_Forcing.test_temporally_varying_wind_stress_from_file_evolve"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 955,
+     "path": "anuga/shallow_water/tests/test_forcing.py",
+     "qualname": "Test_Forcing.test_spatially_varying_wind_stress_from_file_evolve"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 963,
+     "path": "anuga/shallow_water/tests/test_forcing.py",
+     "qualname": "Test_Forcing.test_temporally_varying_pressure_stress_from_file_evolve"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 971,
+     "path": "anuga/shallow_water/tests/test_forcing.py",
+     "qualname": "Test_Forcing.test_spatially_varying_pressure_stress_from_file_evolve"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 76,
+     "path": "anuga/shallow_water/tests/test_regression_snapshots.py",
+     "qualname": "test_dam_break_DE0_stage_snapshot"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 86,
+     "path": "anuga/shallow_water/tests/test_regression_snapshots.py",
+     "qualname": "test_dam_break_DE1_stage_snapshot"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 140,
+     "path": "anuga/shallow_water/tests/test_regression_snapshots.py",
+     "qualname": "test_timestep_sequence_snapshot"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 36,
+     "path": "anuga/shallow_water/tests/test_sediment_morfac.py",
+     "qualname": "one_step"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 50,
+     "path": "anuga/shallow_water/tests/test_sediment_paths.py",
+     "qualname": "evolve"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 292,
+     "path": "anuga/shallow_water/tests/test_sediment_source.py",
+     "qualname": "test_the_no_grain_size_warning_is_raised_once_not_per_timestep"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 73,
+     "path": "anuga/shallow_water/tests/test_sediment_source_gpu_invalidation.py",
+     "qualname": "test_the_source_reaches_the_solver"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 63,
+     "path": "anuga/shallow_water/tests/test_sediment_sww_output.py",
+     "qualname": "test_it_is_written_every_timestep"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 3496,
+     "path": "anuga/shallow_water/tests/test_shallow_water_domain.py",
+     "qualname": "Test_OMP_Num_Threads.test_module_level_propagates_to_existing_and_new_domains"
+    },
+    {
+     "dir": "anuga/shallow_water/tests",
+     "line": 51,
+     "path": "anuga/shallow_water/tests/test_tracers_sww.py",
+     "qualname": "test_a_tracer_is_written_every_timestep"
+    },
+    {
+     "dir": "anuga/structures/tests",
+     "line": 430,
+     "path": "anuga/structures/tests/test_inlet_operator.py",
+     "qualname": "Test_inlet_operator.test_timestepping_statistics"
+    },
+    {
+     "dir": "benchmarks",
+     "line": 383,
+     "path": "benchmarks/distribute_benchmarks.py",
+     "qualname": "run_evolve_check"
+    },
+    {
+     "dir": "examples",
+     "line": 38,
+     "path": "examples/cairns_toml_excel/xlrd/compdoc.py",
+     "qualname": "DirNode.__init__"
+    },
+    {
+     "dir": "examples",
+     "line": 57,
+     "path": "examples/cairns_toml_excel/xlrd/compdoc.py",
+     "qualname": "DirNode.dump"
+    }
+   ]
+  },
+  "INSIGNEO/openBF": {
+   "in_scope": 2,
+   "kept_names": [
+    "solve!",
+    "solveAnastomosis"
+   ],
+   "outside": 0,
+   "outside_candidates": []
+  },
+  "SciML/FiniteVolumeMethod.jl": {
+   "in_scope": 10,
+   "kept_names": [
+    "CommonSolve",
+    "parallel_update_dirichlet_nodes!",
+    "serial_update_dirichlet_nodes!",
+    "solve",
+    "update_dirichlet_nodes!",
+    "update_dirichlet_nodes_single!"
+   ],
+   "outside": 0,
+   "outside_candidates": []
+  },
+  "SciML/RootedTrees.jl": {
+   "in_scope": 9,
+   "kept_names": [
+    "derivative_weight",
+    "elementary_weight",
+    "residual_order_condition"
+   ],
+   "outside": 0,
+   "outside_candidates": []
+  },
+  "WIAS-PDELib/VoronoiFVM.jl": {
+   "in_scope": 33,
+   "kept_names": [
+    "Base",
+    "CommonSolve",
+    "ODESolver",
+    "assemble_res",
+    "assemble_res_jac",
+    "edgeintegrate",
+    "getindex",
+    "integrate",
+    "integrate_TxEdgefunc",
+    "integrate_TxFunc",
+    "integrate_TxSrc",
+    "integrate_stdy",
+    "integrate_tran",
+    "integrate_∇TxFlux",
+    "mysolve",
+    "rhs",
+    "setindex!",
+    "solve",
+    "solve!",
+    "solve_step!",
+    "solve_transient!"
+   ],
+   "outside": 1,
+   "outside_candidates": [
+    {
+     "dir": "test",
+     "line": 36,
+     "path": "test/test030_cachesol.jl",
+     "qualname": "solve_problem"
+    }
+   ]
+  },
+  "code-saturne/code_saturne": {
+   "in_scope": 134,
+   "kept_names": [
+    "BalanceModelNeptune",
+    "CaseStandardItemModel",
+    "CathareCouplingModel",
+    "DefineZonesTableModel",
+    "DropletCondensationEvaporationModel",
+    "FileSystemModel",
+    "FluidCharacteristicsView",
+    "FluidStructureInteractionModel",
+    "ImmersedBoundariesBoundaryConditionsWallView",
+    "ImmersedBoundariesFSIView",
+    "ImmersedBoundariesModel",
+    "ImmersedBoundariesThermodynamicsFieldView",
+    "ImmersedBoundariesViewNeptune",
+    "MainFieldsInitializationModel",
+    "NeptuneWallTransferView",
+    "NucleateBoilingModel",
+    "PostScriptItemModel",
+    "SolidModel",
+    "StandardItemModel",
+    "StandardItemModelAssociatedWriter",
+    "StandardItemModelAverage",
+    "StandardItemModelBoundariesNames",
+    "StandardItemModelCalculator",
+    "StandardItemModelCase",
+    "StandardItemModelCathare",
+    "StandardItemModelClasses",
+    "StandardItemModelClipping",
+    "StandardItemModelCoal",
+    "StandardItemModelCoalMass",
+    "StandardItemModelCoals",
+    "StandardItemModelCourantFourier",
+    "StandardItemModelExtrude",
+    "StandardItemModelFaces",
+    "StandardItemModelFans",
+    "StandardItemModelFigure",
+    "StandardItemModelGlobalVariables",
+    "StandardItemModelGradient",
+    "StandardItemModelLagrangianMesh",
+    "StandardItemModelLocalization",
+    "StandardItemModelMainFields",
+    "StandardItemModelMeasurement",
+    "StandardItemModelMesh",
+    "StandardItemModelMeshes",
+    "StandardItemModelMonitoring",
+    "StandardItemModelNonCondensable",
+    "StandardItemModelOutput",
+    "StandardItemModelOxidant",
+    "StandardItemModelPressureDrop",
+    "StandardItemModelProfile",
+    "StandardItemModelProperty",
+    "StandardItemModelRefusal",
+    "StandardItemModelRotor",
+    "StandardItemModelSTLPoints",
+    "StandardItemModelScalarBalance",
+    "StandardItemModelScalars",
+    "StandardItemModelScheme",
+    "StandardItemModelSolver",
+    "StandardItemModelSpecies",
+    "StandardItemModelSubplot",
+    "StandardItemModelSyrthes",
+    "StandardItemModelTables",
+    "StandardItemModelThinWall",
+    "StandardItemModelTurbulence",
+    "StandardItemModelUserScalar",
+    "StandardItemModelUsersControl",
+    "StandardItemModelVariance",
+    "StandardItemModelVolumicNames",
+    "StandardItemModelWriter",
+    "ThermalScalarModel",
+    "ThermodynamicsInteractionModel",
+    "TimeStepView",
+    "TimeTablePlotDialog",
+    "TreeModel",
+    "VariableStandardItemModel",
+    "VolumicOutputStandardItemModel",
+    "__init__",
+    "getCathareCouplingList",
+    "getCathareEltName",
+    "getCathareFCell",
+    "getCathareLCell",
+    "getDisplacementAccelerationMethodCA",
+    "getDisplacementPredictionAlpha",
+    "getDisplacementPredictionAlphaCA",
+    "getDisplacementPredictionBeta",
+    "getDisplacementPredictionBetaCA",
+    "getDisplacementPredictionMethodCA",
+    "getDisplacementRelaxationCoefficientCA",
+    "getInternalStructuresTimePlot",
+    "getMaxIterations",
+    "getMesh",
+    "getNeptune1dZone",
+    "getNeptuneBc",
+    "getObjectBlockDX",
+    "getObjectBlockDY",
+    "getObjectBlockDZ",
+    "getObjectBlockRX",
+    "getObjectBlockRY",
+    "getObjectBlockRZ",
+    "getObjectBoundaryConditionNature",
+    "getObjectBoundaryEnergyMode",
+    "getObjectBoundaryTemperature",
+    "getObjectBoundaryThermalFlux",
+    "getObjectBoundaryVelocityMode",
+    "getObjectCHT",
+    "getObjectCvCriteria",
+    "getObjectDamping",
+    "getObjectDensity",
+    "getObjectFSI",
+    "getObjectInit",
+    "getObjectMass",
+    "getObjectMaxCycle",
+    "getObjectMethod",
+    "getObjectMinCycle",
+    "getObjectModelingMode",
+    "getObjectMoving",
+    "getObjectName",
+    "getObjectNumFromName",
+    "getObjectPhysicalProperties",
+    "getObjectPropertyMode",
+    "getObjectSpecificHeat",
+    "getObjectStiffness",
+    "getObjectThermalConductivity",
+    "getObjectThermalSourceTerm",
+    "getObjectsNameList",
+    "getPrecision",
+    "getStressPredictionAlpha",
+    "getVerbosityCA",
+    "getVisualizationCA",
+    "master_script",
+    "setFormulaPressure",
+    "update",
+    "updatePageView",
+    "updateTypeChoice",
+    "update_plot",
+    "update_view"
+   ],
+   "outside": 0,
+   "outside_candidates": []
+  },
+  "gimli-org/pyGIMLi": {
+   "in_scope": 116,
+   "kept_names": [
+    "Block1DModelling",
+    "CacheManager",
+    "DCIPMModelling",
+    "DataSchemeDipoleDipole",
+    "DataSchemeHalfWenner",
+    "DataSchemeMultipleGradient",
+    "DataSchemePoleDipole",
+    "DataSchemePolePole",
+    "DataSchemeSchlumberger",
+    "DataSchemeWennerAlpha",
+    "DataSchemeWennerBeta",
+    "DebyeModelling",
+    "DescentInversion",
+    "DoubleColeColeModelling",
+    "ERTModelling",
+    "ERTModellingBase",
+    "ERTModellingReference",
+    "FDEMResSusModelling",
+    "GaussNewtonInversion",
+    "HEMRhoModelling",
+    "HEMRhoSusModelling",
+    "HEMmodelling",
+    "IPSeigelModelling",
+    "InversionBase",
+    "JointMRSModelling",
+    "JointModelling",
+    "LSQRInversion",
+    "LinSolver",
+    "MRS1dBlockQTModelling",
+    "MT1dBlockModelling",
+    "MT1dSmoothModelling",
+    "MeshMethodManager",
+    "MeshModelling",
+    "MethodManager",
+    "Modelling",
+    "ModellingBaseMT__",
+    "ModellingMT",
+    "MultiFrameModelling",
+    "NLCGInversion",
+    "ParameterModelling",
+    "PetroJointModelling",
+    "PetroModelling",
+    "RungeKutta",
+    "SpectrumModelling",
+    "TravelTimeDijkstraModelling",
+    "VESCModelling",
+    "VESModelling",
+    "VESRhoModelling",
+    "VMDModelling",
+    "VMDTimeDomainModelling",
+    "__call__",
+    "__hash__",
+    "__init__",
+    "btp",
+    "cache",
+    "calcEPhiF",
+    "calcEphiT",
+    "calcRhoa",
+    "createJacobian",
+    "createMesh",
+    "data",
+    "drawData",
+    "drawModel",
+    "freqs",
+    "funcInfo",
+    "hash",
+    "invert",
+    "linSolve",
+    "modelUpdate",
+    "oneStep",
+    "pointSource",
+    "response",
+    "response_mt",
+    "run",
+    "setData",
+    "setDataContainer",
+    "setDataPost",
+    "setDataSpace",
+    "showData",
+    "showFit",
+    "showModel",
+    "showResult",
+    "showResultAndFit",
+    "simulate",
+    "solve",
+    "solveFiniteElements",
+    "solveFiniteVolume",
+    "solvePressureWave",
+    "step"
+   ],
+   "outside": 6,
+   "outside_candidates": [
+    {
+     "dir": "doc",
+     "line": 21,
+     "path": "doc/paper/cg17/example-2.py",
+     "qualname": "solveDarcy"
+    },
+    {
+     "dir": "doc",
+     "line": 40,
+     "path": "doc/paper/cg17/example-2.py",
+     "qualname": "solveAdvection"
+    },
+    {
+     "dir": "doc",
+     "line": 69,
+     "path": "doc/paper/cg17/example-2.py",
+     "qualname": "solveERT"
+    },
+    {
+     "dir": "doc",
+     "line": 135,
+     "path": "doc/paper/cg17/example-2.py",
+     "qualname": "HydroGeophysicalModelling.__init__"
+    },
+    {
+     "dir": "doc",
+     "line": 163,
+     "path": "doc/paper/cg17/example-2.py",
+     "qualname": "HydroGeophysicalModelling.response"
+    },
+    {
+     "dir": "doc",
+     "line": 170,
+     "path": "doc/paper/cg17/example-2.py",
+     "qualname": "HydroGeophysicalModelling.response_mt"
+    }
+   ]
+  },
+  "idaholab/moose": {
+   "in_scope": 114,
+   "kept_names": [
+    "ActionNode",
+    "AlgorithmCommand",
+    "AlgorithmComponentBase",
+    "AlgorithmExtension",
+    "BackgroundPlugin",
+    "BlockPlugin",
+    "ChiggerObject",
+    "ChiggerResult",
+    "CodeBlock",
+    "ColorBar",
+    "ColorbarPlugin",
+    "ConfigObject",
+    "ExodusColorBar",
+    "ExodusResult",
+    "ExodusSource",
+    "FileCache",
+    "FilePlugin",
+    "GoldDiffPlugin",
+    "Graph",
+    "InputParameters",
+    "JobDAG",
+    "LabelExodusSource",
+    "MaterializeRenderer",
+    "MediaControlPlugin",
+    "MediaControlWidgetBase",
+    "MeshPlugin",
+    "MooseDataFrame",
+    "MooseObjectActionNode",
+    "MooseObjectNode",
+    "Node",
+    "NodeBase",
+    "ObjectNodeBase",
+    "Options",
+    "Page",
+    "PerfGraphNode",
+    "RecentlyUsedMenu",
+    "RenderAlgorithm",
+    "RenderAlgorithmComponent",
+    "RenderCode",
+    "RenderWindow",
+    "ReporterReader",
+    "RunPBS",
+    "RunSlurm",
+    "SubprocessPortRunner",
+    "SyntaxNode",
+    "Translator",
+    "VTKWindowPlugin",
+    "VolumeAxes",
+    "__init__",
+    "__repr__",
+    "__str__",
+    "actions",
+    "add",
+    "checkUpdateState",
+    "cleanup",
+    "clearAll",
+    "comment",
+    "createHTML",
+    "createMaterialize",
+    "createReveal",
+    "createToken",
+    "createTokenHelper",
+    "delete_port_file",
+    "descendants",
+    "estimateTimeSteps",
+    "extend",
+    "finalize",
+    "findTimeSteps",
+    "get",
+    "getJobsAndAdvance",
+    "groups",
+    "initialize",
+    "insert",
+    "objects",
+    "onUpdateWindow",
+    "onWindowRequiresUpdate",
+    "parameters",
+    "parent",
+    "recursive_update",
+    "removeCacheFile",
+    "resolve_port",
+    "siblings",
+    "syntax",
+    "timerUpdate",
+    "update",
+    "updateColorbarOptions",
+    "updateControls",
+    "updateHPCJobs",
+    "updateOptions",
+    "updateRecentlyUsed",
+    "updateResultOptions",
+    "update_config_with_sqa",
+    "update_count",
+    "update_gold_helper"
+   ],
+   "outside": 28,
+   "outside_candidates": [
+    {
+     "dir": "modules/porous_flow/examples",
+     "line": 108,
+     "path": "modules/porous_flow/examples/thm_example/paper_solns.py",
+     "qualname": "integrate_over_r"
+    },
+    {
+     "dir": "python/MooseDocs/test",
+     "line": 536,
+     "path": "python/MooseDocs/test/extensions/test_alert.py",
+     "qualname": "TestAlertWithCode.testAST"
+    },
+    {
+     "dir": "python/MooseDocs/test",
+     "line": 552,
+     "path": "python/MooseDocs/test/extensions/test_alert.py",
+     "qualname": "TestAlertWithCode.testHTML"
+    },
+    {
+     "dir": "python/MooseDocs/test",
+     "line": 564,
+     "path": "python/MooseDocs/test/extensions/test_alert.py",
+     "qualname": "TestAlertWithCode.testMaterialize"
+    },
+    {
+     "dir": "python/MooseDocs/test",
+     "line": 609,
+     "path": "python/MooseDocs/test/extensions/test_alert.py",
+     "qualname": "TestAlertWithCode.testLatex"
+    },
+    {
+     "dir": "python/MooseDocs/test",
+     "line": 78,
+     "path": "python/MooseDocs/test/extensions/test_algorithm.py",
+     "qualname": "TestAlgorithm.testAST"
+    },
+    {
+     "dir": "python/TestHarness/tests",
+     "line": 54,
+     "path": "python/TestHarness/tests/common.py",
+     "qualname": "TestHarnessResultCache.get_testharness_result"
+    },
+    {
+     "dir": "python/TestHarness/tests",
+     "line": 51,
+     "path": "python/TestHarness/tests/test_FailedTests.py",
+     "qualname": "TestHarnessTester.testFailedTestsUpdate"
+    },
+    {
+     "dir": "python/civet_ci_failures/tests",
+     "line": 615,
+     "path": "python/civet_ci_failures/tests/test_civet_ci_failures.py",
+     "qualname": "TestPrintErrorsAndSteps.testPrintStepListShowsSizeInKB"
+    },
+    {
+     "dir": "python/civet_ci_failures/tests",
+     "line": 620,
+     "path": "python/civet_ci_failures/tests/test_civet_ci_failures.py",
+     "qualname": "TestPrintErrorsAndSteps.testPrintStepLogTailWhenNoPattern"
+    },
+    {
+     "dir": "python/civet_ci_failures/tests",
+     "line": 625,
+     "path": "python/civet_ci_failures/tests/test_civet_ci_failures.py",
+     "qualname": "TestPrintErrorsAndSteps.testPrintStepLogGrepsAndMarksGaps"
+    },
+    {
+     "dir": "python/moosecontrol/tests",
+     "line": 114,
+     "path": "python/moosecontrol/tests/test_runners_subprocessportrunner.py",
+     "qualname": "TestSubprocessPortRunner.test_initialize"
+    },
+    {
+     "dir": "python/moosecontrol/tests",
+     "line": 125,
+     "path": "python/moosecontrol/tests/test_runners_subprocessportrunner.py",
+     "qualname": "TestSubprocessPortRunner.test_initialize_given_port"
+    },
+    {
+     "dir": "python/moosecontrol/tests",
+     "line": 136,
+     "path": "python/moosecontrol/tests/test_runners_subprocessportrunner.py",
+     "qualname": "TestSubprocessPortRunner.test_finalize"
+    },
+    {
+     "dir": "python/moosecontrol/tests",
+     "line": 146,
+     "path": "python/moosecontrol/tests/test_runners_subprocessportrunner.py",
+     "qualname": "TestSubprocessPortRunner.test_cleanup"
+    },
+    {
+     "dir": "python/moosetree/tests",
+     "line": 19,
+     "path": "python/moosetree/tests/test_Node.py",
+     "qualname": "TestNodeInitTime.AnytreeNode.__init__"
+    },
+    {
+     "dir": "python/moosetree/tests",
+     "line": 35,
+     "path": "python/moosetree/tests/test_Node.py",
+     "qualname": "TestNodeInitTime.testTime"
+    },
+    {
+     "dir": "python/mooseutils/tests",
+     "line": 91,
+     "path": "python/mooseutils/tests/test_VectorPostprocessorReader.py",
+     "qualname": "TestVectorPostprocessorReader.testEmptyUpdateRemove"
+    },
+    {
+     "dir": "python/peacock/tests",
+     "line": 122,
+     "path": "python/peacock/tests/exodus_tab/test_MediaControlPlugin.py",
+     "qualname": "TestMediaControlPlugin.testForwardButton"
+    },
+    {
+     "dir": "python/peacock/tests",
+     "line": 163,
+     "path": "python/peacock/tests/exodus_tab/test_MediaControlPlugin.py",
+     "qualname": "TestMediaControlPlugin.testTimeStepEdit"
+    },
+    {
+     "dir": "python/peacock/tests",
+     "line": 117,
+     "path": "python/peacock/tests/postprocessor_tab/test_MediaControlPlugin.py",
+     "qualname": "TestMediaControlPlugin.testForwardButton"
+    },
+    {
+     "dir": "python/peacock/tests",
+     "line": 130,
+     "path": "python/peacock/tests/postprocessor_tab/test_MediaControlPlugin.py",
+     "qualname": "TestMediaControlPlugin.testTimeStepEdit"
+    },
+    {
+     "dir": "python/peacock/tests",
+     "line": 93,
+     "path": "python/peacock/tests/postprocessor_tab/test_PostprocessorSelectPlugin.py",
+     "qualname": "TestPostprocessorSelectPlugin.testUpdateData"
+    },
+    {
+     "dir": "python/peacock/tests",
+     "line": 106,
+     "path": "python/peacock/tests/postprocessor_tab/test_VectorPostprocessorSelectPlugin.py",
+     "qualname": "TestVectorPostprocessorSelectPlugin.testUpdateData"
+    },
+    {
+     "dir": "test",
+     "line": 70,
+     "path": "test/tests/controls/moose_fmu/MooseTest.py",
+     "qualname": "MooseTest.do_step"
+    },
+    {
+     "dir": "test",
+     "line": 91,
+     "path": "test/tests/controls/moose_fmu/moose_fmu_tester_pyfmi.py",
+     "qualname": "moose_fmu_step_by_step"
+    },
+    {
+     "dir": "test",
+     "line": 25,
+     "path": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+     "qualname": "SSPRK.solve"
+    },
+    {
+     "dir": "test",
+     "line": 35,
+     "path": "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py",
+     "qualname": "SSPRK.solveStep"
+    }
+   ]
+  },
+  "mberto79/XCALibre.jl": {
+   "in_scope": 76,
+   "kept_names": [
+    "MixedWorkspace",
+    "PETScSolver",
+    "Solve",
+    "SolverSetup",
+    "advance_alpha!",
+    "amg_bicgstab_solve!",
+    "amg_cg_solve!",
+    "amg_solve!",
+    "apply!",
+    "apply_boundary_conditions_kernel!",
+    "discretise!",
+    "eddy_viscosity!",
+    "energy!",
+    "find_density_advanced",
+    "mixed_solve!",
+    "passemble!",
+    "psolve!",
+    "psolve_transpose!",
+    "refresh_stage!",
+    "set_preconditioner",
+    "setup_FilmModel_Solver",
+    "setup_compressible_solvers",
+    "setup_incompressible_solvers",
+    "setup_incompressible_solvers_MRF",
+    "setup_laplace_solver",
+    "setup_multiphase_solvers",
+    "setup_unsteady_compressible_solvers",
+    "solve_coarsest_level!",
+    "solve_equation!",
+    "solve_film_h_equation!",
+    "solve_system!",
+    "step!",
+    "turbulence!",
+    "update!",
+    "update_convection_gradient!",
+    "update_curvature!",
+    "update_effective_viscosity!",
+    "update_film_fluxes!",
+    "update_film_pressure_fields!",
+    "update_mesh_format",
+    "update_nu_eff_cell!",
+    "update_recon_gradients!",
+    "update_viscosity!",
+    "update_viscosity_face!",
+    "update_wetting_fields!"
+   ],
+   "outside": 11,
+   "outside_candidates": [
+    {
+     "dir": "test",
+     "line": 14,
+     "path": "test/distributed/test_reorder.jl",
+     "qualname": "solve_T"
+    },
+    {
+     "dir": "test",
+     "line": 98,
+     "path": "test/distributed/test_solve_warning.jl",
+     "qualname": "solve_warm"
+    },
+    {
+     "dir": "test",
+     "line": 161,
+     "path": "test/unit/Discretise/test_linear_upwind.jl",
+     "qualname": "solve_step"
+    },
+    {
+     "dir": "test",
+     "line": 279,
+     "path": "test/unit/Discretise/test_linear_upwind.jl",
+     "qualname": "solver"
+    },
+    {
+     "dir": "test",
+     "line": 11,
+     "path": "test/unit/Mesh/test_mesh_reorder.jl",
+     "qualname": "reorder_solve_T"
+    },
+    {
+     "dir": "test",
+     "line": 19,
+     "path": "test/unit/Solve/test_krylov_breakdown.jl",
+     "qualname": "breakdown_solve"
+    },
+    {
+     "dir": "test",
+     "line": 69,
+     "path": "test/unit/Solve/test_krylov_breakdown.jl",
+     "qualname": "coarse_breakdown_solve"
+    },
+    {
+     "dir": "test",
+     "line": 20,
+     "path": "test/unit/Solve/test_mixed_precision.jl",
+     "qualname": "mp_solve_T"
+    },
+    {
+     "dir": "test",
+     "line": 41,
+     "path": "test/unit/Solve/test_solve_warning.jl",
+     "qualname": "laplace_solve"
+    },
+    {
+     "dir": "test",
+     "line": 66,
+     "path": "test/unit/Solve/test_stop_criterion.jl",
+     "qualname": "solve_warm!"
+    },
+    {
+     "dir": "test",
+     "line": 138,
+     "path": "test/unit/Solve/test_stop_criterion.jl",
+     "qualname": "check_amg_solver"
+    }
+   ]
+  },
+  "mdolab/adflow": {
+   "in_scope": 16,
+   "kept_names": [
+    "ADFLOW",
+    "ADflowSolver",
+    "addIntegrationSurface",
+    "apply_nonlinear",
+    "linearize",
+    "propagateUncertainty",
+    "solveAdjoint",
+    "solveAdjointForRHS",
+    "solveCL",
+    "solveDirectForRHS",
+    "solveSep",
+    "solveTargetFuncs",
+    "solveTrimCL",
+    "solve_linear"
+   ],
+   "outside": 4,
+   "outside_candidates": [
+    {
+     "dir": "tests",
+     "line": 59,
+     "path": "tests/reg_tests/test_cl_solve.py",
+     "qualname": "TestSolve.test_basic_solve"
+    },
+    {
+     "dir": "tests",
+     "line": 87,
+     "path": "tests/reg_tests/test_cl_solve.py",
+     "qualname": "TestSolve.test_clsolve_l2_failure"
+    },
+    {
+     "dir": "tests",
+     "line": 113,
+     "path": "tests/reg_tests/test_cl_solve.py",
+     "qualname": "TestSolve.test_clsolve_cl_failure"
+    },
+    {
+     "dir": "tests",
+     "line": 133,
+     "path": "tests/reg_tests/test_cl_solve.py",
+     "qualname": "TestSolve.test_clsolve_cfd_stall"
+    }
+   ]
+  },
+  "simpeg/discretize": {
+   "in_scope": 3,
+   "kept_names": [],
+   "outside": 3,
+   "outside_candidates": [
+    {
+     "dir": "tests",
+     "line": 314,
+     "path": "tests/base/test_tensor.py",
+     "qualname": "TestPoissonEqn.test_orderForward"
+    },
+    {
+     "dir": "tests",
+     "line": 901,
+     "path": "tests/simplex/test_inner_products.py",
+     "qualname": "TestBadModels.test_bad_model_size"
+    },
+    {
+     "dir": "tests",
+     "line": 909,
+     "path": "tests/simplex/test_inner_products.py",
+     "qualname": "TestBadModels.test_cant_invert"
+    }
+   ]
+  },
+  "simpeg/simpeg": {
+   "in_scope": 28,
+   "kept_names": [
+    "BaseIPSimulation",
+    "BaseSIPSimulation",
+    "CrossProductAmplitude",
+    "GaussianMixtureWithPrior",
+    "Model",
+    "Sparse",
+    "SparseSmoothness",
+    "UpdateSensitivityWeights",
+    "eval",
+    "evalDeriv",
+    "forward",
+    "transformDeriv",
+    "update",
+    "update_gmm_with_priors",
+    "update_weights"
+   ],
+   "outside": 19,
+   "outside_candidates": [
+    {
+     "dir": "examples",
+     "line": 69,
+     "path": "examples/20-published/plot_booky_1Dstitched_resolve_inv.py",
+     "qualname": "resolve_1Dinversions"
+    },
+    {
+     "dir": "examples",
+     "line": 432,
+     "path": "examples/20-published/plot_heagyetal2017_casing.py",
+     "qualname": "PrimSecCasingExample.solvePrimary"
+    },
+    {
+     "dir": "examples",
+     "line": 605,
+     "path": "examples/20-published/plot_heagyetal2017_casing.py",
+     "qualname": "PrimSecCasingExample.solveSecondary"
+    },
+    {
+     "dir": "tests",
+     "line": 894,
+     "path": "tests/base/test_base_pde_sim.py",
+     "qualname": "TestSimSurfaceProperties.test_forward_expected_shapes"
+    },
+    {
+     "dir": "tests",
+     "line": 1235,
+     "path": "tests/base/test_base_pde_sim.py",
+     "qualname": "TestSimEdgeProperties.test_forward_expected_shapes"
+    },
+    {
+     "dir": "tests",
+     "line": 63,
+     "path": "tests/em/nsem/forward/test_fields_1d_vs_propagator_pytest.py",
+     "qualname": "test_propagator_fv1d_crosscheck"
+    },
+    {
+     "dir": "tests",
+     "line": 18,
+     "path": "tests/flow/test_Richards_empirical.py",
+     "qualname": "TestModels.test_haverkamp_theta_u"
+    },
+    {
+     "dir": "tests",
+     "line": 29,
+     "path": "tests/flow/test_Richards_empirical.py",
+     "qualname": "TestModels.test_haverkamp_theta_m"
+    },
+    {
+     "dir": "tests",
+     "line": 63,
+     "path": "tests/flow/test_Richards_empirical.py",
+     "qualname": "TestModels.test_vangenuchten_theta_u"
+    },
+    {
+     "dir": "tests",
+     "line": 74,
+     "path": "tests/flow/test_Richards_empirical.py",
+     "qualname": "TestModels.test_vangenuchten_theta_m"
+    },
+    {
+     "dir": "tests",
+     "line": 108,
+     "path": "tests/flow/test_Richards_empirical.py",
+     "qualname": "TestModels.test_haverkamp_k_u"
+    },
+    {
+     "dir": "tests",
+     "line": 121,
+     "path": "tests/flow/test_Richards_empirical.py",
+     "qualname": "TestModels.test_haverkamp_k_m"
+    },
+    {
+     "dir": "tests",
+     "line": 170,
+     "path": "tests/flow/test_Richards_empirical.py",
+     "qualname": "TestModels.test_vangenuchten_k_u"
+    },
+    {
+     "dir": "tests",
+     "line": 184,
+     "path": "tests/flow/test_Richards_empirical.py",
+     "qualname": "TestModels.test_vangenuchten_k_m"
+    },
+    {
+     "dir": "tests",
+     "line": 114,
+     "path": "tests/pf/test_base_pf_simulation.py",
+     "qualname": "TestGetActiveNodes.test_no_inactive_cells_tensor"
+    },
+    {
+     "dir": "tests",
+     "line": 123,
+     "path": "tests/pf/test_base_pf_simulation.py",
+     "qualname": "TestGetActiveNodes.test_no_inactive_cells_tree"
+    },
+    {
+     "dir": "tests",
+     "line": 132,
+     "path": "tests/pf/test_base_pf_simulation.py",
+     "qualname": "TestGetActiveNodes.test_inactive_cells_tensor"
+    },
+    {
+     "dir": "tests",
+     "line": 149,
+     "path": "tests/pf/test_base_pf_simulation.py",
+     "qualname": "TestGetActiveNodes.test_inactive_cells_tree"
+    },
+    {
+     "dir": "tests",
+     "line": 344,
+     "path": "tests/utils/test_gmm_utils.py",
+     "qualname": "TestCustomPrintMethod.test_custom_print_verbose_method"
+    }
+   ]
+  },
+  "sintefmath/Jutul.jl": {
+   "in_scope": 371,
+   "kept_names": [
+    "Adapt",
+    "Base",
+    "IterativeSolverConfig",
+    "Jutul",
+    "JutulCase",
+    "adapt_structure",
+    "add_cross_term!",
+    "adjoint_model_copy",
+    "align_cross_terms_to_linearized_system!",
+    "align_equations_to_linearized_system!",
+    "align_to_jacobian!",
+    "apply_boundary_conditions!",
+    "apply_forces!",
+    "apply_forces_to_cross_terms!",
+    "as_cell_major_matrix",
+    "backend_copyto!",
+    "benchmark_secondary_variables",
+    "bsolver_setup!",
+    "check_convergence",
+    "clear_linear_solver_storage",
+    "coarse_solve!",
+    "compress_timesteps",
+    "convert_state_ad",
+    "copy",
+    "cpu_csr_model",
+    "declare_pattern",
+    "determine_sparsity_simple",
+    "devectorize_state_and_parameters!",
+    "devectorize_variable_inner!",
+    "devectorize_variable_values!",
+    "devectorize_variables!",
+    "evaluate_all_secondary_variables",
+    "fill_crossterm_entries!",
+    "fill_equation_entries!",
+    "forces_for_timestep",
+    "forward_simulate_for_optimization",
+    "forward_substitute!",
+    "fvm_update_face_fluxes!",
+    "fvm_update_face_fluxes_inner!",
+    "generic_cache_declare_pattern",
+    "get_equation_offset",
+    "get_jacobian_pos",
+    "get_objective_sparsity_evaluation_steps",
+    "get_output_state",
+    "get_prepare_step_handler",
+    "get_sparse_arguments",
+    "get_submodel_offsets",
+    "get_variable",
+    "getindex",
+    "getproperty",
+    "group_linearized_system_offset",
+    "ilu_solve!",
+    "ilu_solve_cpu!",
+    "ilu_solve_levels!",
+    "initialize_before_first_timestep!",
+    "initialize_storage!",
+    "injective_alignment!",
+    "inner_update_equation_for_entity",
+    "internal_multimodel_setup_state",
+    "linear_solve!",
+    "linear_solver_context",
+    "linear_solver_tolerance",
+    "linear_timestep_selection",
+    "merge_step_report_errors",
+    "ministep_report_stats!",
+    "model_accumulation_internal!",
+    "number_of_degrees_of_freedom",
+    "number_of_parameters",
+    "number_of_values",
+    "optimization_config",
+    "optimization_limits!",
+    "outer_step_report_stats!",
+    "parray_linear_solve!",
+    "parray_update_preconditioners!",
+    "parray_update_preconditioners_outer!",
+    "partial_update_preconditioner!",
+    "perform_step!",
+    "perform_step_check_convergence_impl!",
+    "perform_step_per_process_initial_update!",
+    "perform_step_solve_impl!",
+    "perturb_parameter!",
+    "pick_first_timestep",
+    "pick_next_timestep",
+    "pick_timestep",
+    "pivoted_sparse_lu_solve_kernel!",
+    "plot_cumulative_solve",
+    "plot_cumulative_solve!",
+    "plot_interactive_impl",
+    "plot_model_graph",
+    "plot_solve_breakdown",
+    "prepare_distributed_solve!",
+    "prepare_linear_solve!",
+    "prepared_cross_term_source",
+    "prepared_cross_term_target",
+    "print_step_report_convergence_matrix",
+    "print_step_report_convergence_matrix!",
+    "reset_context_and_groups",
+    "reset_previous_state!",
+    "reset_state_to_previous_state!",
+    "reset_variables!",
+    "schur_dx_update!",
+    "secondary_variable_update_kernel!",
+    "select_equations!",
+    "select_parameters!",
+    "select_primary_variables!",
+    "select_secondary_variables!",
+    "set_jacobian_pos!",
+    "set_objective_helper_step_index!",
+    "setup_helper_equation_storage!",
+    "setup_linearized_system!",
+    "setup_parameters",
+    "setup_state",
+    "setup_state!",
+    "setup_state_and_parameters",
+    "setup_storage",
+    "setup_storage!",
+    "setup_storage_equations",
+    "setup_storage_equations!",
+    "show",
+    "simulate",
+    "solve!",
+    "solve_active_set_qp",
+    "solve_adjoint_forces",
+    "solve_adjoint_forces!",
+    "solve_adjoint_generic",
+    "solve_adjoint_generic!",
+    "solve_adjoint_sensitivities",
+    "solve_adjoint_sensitivities!",
+    "solve_and_differentiate_for_optimization",
+    "solve_and_update!",
+    "solve_ministep",
+    "solve_numerical_sensitivities",
+    "solve_rough_qp",
+    "solve_timestep!",
+    "solve_vendor_ilu_factor!",
+    "sparse_lu_solve_kernel!",
+    "state_gradient_outer!",
+    "store_sensitivities",
+    "store_sensitivities!",
+    "sub_block_sizes",
+    "sub_number_of_degrees_of_freedom",
+    "sub_number_of_equations",
+    "subdiscretization",
+    "subforces",
+    "submodel",
+    "submodel_evaluation_pair",
+    "swap_variables",
+    "synchronize_cross_term_states!",
+    "synchronize_host_equations!",
+    "synchronize_host_models_to_backend!",
+    "timing_breakdown_ministep",
+    "transfer",
+    "transfer_adjoint_simulator",
+    "transfer_cross_term_evaluation!",
+    "transfer_gradient!",
+    "unit_sum_update!",
+    "unit_update_direction!",
+    "unit_update_direction_local!",
+    "unit_update_magnitude!",
+    "unit_update_magnitude_local!",
+    "unit_update_pairs!",
+    "update_accumulation!",
+    "update_after_step!",
+    "update_before_step!",
+    "update_cross_term!",
+    "update_cross_term_for_entity!",
+    "update_cross_term_helper_impl!",
+    "update_cross_term_impl!",
+    "update_cross_term_inner_source!",
+    "update_cross_term_inner_target!",
+    "update_cross_terms!",
+    "update_diagonal_blocks!",
+    "update_dx_from_vector!",
+    "update_equation!",
+    "update_equation_for_entity!",
+    "update_equation_from_states!",
+    "update_equation_in_entity!",
+    "update_equations!",
+    "update_equations_and_apply_forces!",
+    "update_extra_state_fields!",
+    "update_factor!",
+    "update_half_face_flux!",
+    "update_half_face_flux_tpfa!",
+    "update_jacobian_block!",
+    "update_jacobian_entry!",
+    "update_jutul_variable_internal!",
+    "update_ka_amg!",
+    "update_ka_smoother!",
+    "update_level_smoother!",
+    "update_linearized_system!",
+    "update_linearized_system_cross_term!",
+    "update_linearized_system_cross_terms!",
+    "update_linearized_system_equation!",
+    "update_linearized_system_subset_conservation_accumulation!",
+    "update_linearized_system_subset_conservation_fused!",
+    "update_linearized_system_subset_face_flux!",
+    "update_lsys_face_flux_threaded!",
+    "update_main_linearized_system_subgroup!",
+    "update_objective_new_parameters!",
+    "update_objective_sparsity!",
+    "update_offdiagonal_block_pair!",
+    "update_offdiagonal_blocks!",
+    "update_offdiagonal_linearized_system_cross_term!",
+    "update_parameters_before_step!",
+    "update_permuted_ilu!",
+    "update_preconditioner!",
+    "update_primary_variable!",
+    "update_primary_variables!",
+    "update_secondary_variable!",
+    "update_secondary_variable_tile!",
+    "update_secondary_variable_tiles!",
+    "update_secondary_variables!",
+    "update_secondary_variables_state!",
+    "update_sensitivities!",
+    "update_sensitivities_generic!",
+    "update_smoother!",
+    "update_state0_sensitivities!",
+    "update_state_dependents!",
+    "update_trust_region!",
+    "update_value",
+    "update_values!",
+    "updated_state_value",
+    "variable_mapper",
+    "vectorize_forces",
+    "vectorize_forces!",
+    "vectorize_variable_values!",
+    "vectorize_variables!",
+    "vendor_ilu_solve!"
+   ],
+   "outside": 9,
+   "outside_candidates": [
+    {
+     "dir": "test",
+     "line": 32,
+     "path": "test/adjoints/basic_adjoint.jl",
+     "qualname": "solve_adjoint_forward_test_system"
+    },
+    {
+     "dir": "test",
+     "line": 139,
+     "path": "test/adjoints/basic_adjoint.jl",
+     "qualname": "solve_in_place!"
+    },
+    {
+     "dir": "test",
+     "line": 144,
+     "path": "test/adjoints/basic_adjoint.jl",
+     "qualname": "solve_out_of_place"
+    },
+    {
+     "dir": "test",
+     "line": 236,
+     "path": "test/adjoints/basic_adjoint.jl",
+     "qualname": "test_for_timesteps"
+    },
+    {
+     "dir": "test",
+     "line": 287,
+     "path": "test/adjoints/basic_adjoint.jl",
+     "qualname": "test_for_split_timesteps"
+    },
+    {
+     "dir": "test",
+     "line": 358,
+     "path": "test/adjoints/basic_adjoint.jl",
+     "qualname": "solve_forward"
+    },
+    {
+     "dir": "test",
+     "line": 45,
+     "path": "test/adjoints/force_adjoint.jl",
+     "qualname": "forward"
+    },
+    {
+     "dir": "test",
+     "line": 14,
+     "path": "test/adjoints/report_ministeps.jl",
+     "qualname": "forward"
+    },
+    {
+     "dir": "test",
+     "line": 66,
+     "path": "test/test_systems/io.jl",
+     "qualname": "update_test_function"
+    }
+   ]
+  },
+  "stfc/PSyclone": {
+   "in_scope": 33,
+   "kept_names": [
+    "Abs2CodeTrans",
+    "CodeBlock",
+    "CodedKern",
+    "DataNodeToTempTrans",
+    "DotProduct2CodeTrans",
+    "ExtractNode",
+    "Intrinsic2CodeTrans",
+    "Matmul2CodeTrans",
+    "MinOrMax2CodeTrans",
+    "PSyDataNode",
+    "Sign2CodeTrans",
+    "__init__",
+    "apply",
+    "bring_external_symbols",
+    "create",
+    "generate_symbols",
+    "lower_to_language_level"
+   ],
+   "outside": 19,
+   "outside_candidates": [
+    {
+     "dir": "src/psyclone/tests",
+     "line": 398,
+     "path": "src/psyclone/tests/domain/nemo/transformations/acc_update_test.py",
+     "qualname": "test_if_update_device"
+    },
+    {
+     "dir": "src/psyclone/tests",
+     "line": 287,
+     "path": "src/psyclone/tests/psyir/backend/fortran_routine_test.py",
+     "qualname": "test_fw_routine_flatten_tables_unresolved_sym"
+    },
+    {
+     "dir": "src/psyclone/tests",
+     "line": 597,
+     "path": "src/psyclone/tests/psyir/frontend/fparser2_select_case_test.py",
+     "qualname": "test_unresolved_types_case"
+    },
+    {
+     "dir": "src/psyclone/tests",
+     "line": 2557,
+     "path": "src/psyclone/tests/psyir/frontend/fparser2_test.py",
+     "qualname": "test_codeblock_symbol_propagation"
+    },
+    {
+     "dir": "src/psyclone/tests",
+     "line": 638,
+     "path": "src/psyclone/tests/psyir/nodes/acc_directives_test.py",
+     "qualname": "test_accdatadirective_update_data_movement_clauses"
+    },
+    {
+     "dir": "src/psyclone/tests",
+     "line": 164,
+     "path": "src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py",
+     "qualname": "test_omp_task_directive_full_step_input_access"
+    },
+    {
+     "dir": "src/psyclone/tests",
+     "line": 208,
+     "path": "src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py",
+     "qualname": "test_omp_task_directive_sub_step_input_access"
+    },
+    {
+     "dir": "src/psyclone/tests",
+     "line": 259,
+     "path": "src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py",
+     "qualname": "test_omp_task_directive_sub_step_access_chunked_loop"
+    },
+    {
+     "dir": "src/psyclone/tests",
+     "line": 306,
+     "path": "src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py",
+     "qualname": "test_omp_task_directive_sub_step_access_double_chunked_loop"
+    },
+    {
+     "dir": "src/psyclone/tests",
+     "line": 364,
+     "path": "src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py",
+     "qualname": "test_omp_task_directive_multi_step_access_chunked_loops"
+    },
+    {
+     "dir": "src/psyclone/tests",
+     "line": 415,
+     "path": "src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py",
+     "qualname": "test_omp_task_directive_output_sub_step_access_chunked_loop"
+    },
+    {
+     "dir": "src/psyclone/tests",
+     "line": 461,
+     "path": "src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py",
+     "qualname": "test_omp_task_directive_output_sub_step_access_double_chunked_loop"
+    },
+    {
+     "dir": "src/psyclone/tests",
+     "line": 511,
+     "path": "src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py",
+     "qualname": "test_omp_task_directive_output_multi_step_access_double_chunked_loop"
+    },
+    {
+     "dir": "src/psyclone/tests",
+     "line": 663,
+     "path": "src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py",
+     "qualname": "test_omp_task_directive_input_sub_step_access_parameter_ignored"
+    },
+    {
+     "dir": "src/psyclone/tests",
+     "line": 1266,
+     "path": "src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py",
+     "qualname": "test_omp_task_directive_stepval_not_yet_firstprivate"
+    },
+    {
+     "dir": "src/psyclone/tests",
+     "line": 2818,
+     "path": "src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py",
+     "qualname": "test_omp_task_directive_multi_step_if_indirection"
+    },
+    {
+     "dir": "src/psyclone/tests",
+     "line": 384,
+     "path": "src/psyclone/tests/psyir/transformations/inline_trans_test.py",
+     "qualname": "test_apply_unresolved_struct_arg"
+    },
+    {
+     "dir": "src/psyclone/tests",
+     "line": 289,
+     "path": "src/psyclone/tests/psyir/transformations/loop_fusion_test.py",
+     "qualname": "test_fuse_incorrect_bounds_step"
+    },
+    {
+     "dir": "src/psyclone/tests",
+     "line": 151,
+     "path": "src/psyclone/tests/psyir/transformations/replace_induction_variables_trans_test.py",
+     "qualname": "test_riv_other_step_size"
+    }
+   ]
+  },
+  "trixi-framework/Trixi.jl": {
+   "in_scope": 205,
+   "kept_names": [
+    "(::AMRCallback)",
+    "(::DiscreteCallback{Condition, Affect!})",
+    "(::EulerAcousticsCouplingCallback)",
+    "(::SubcellLimiterIDPCorrection)",
+    "Base",
+    "EulerAcousticsCouplingCallback",
+    "Makie",
+    "PERK4_kS2_to_kS!",
+    "PERK_k1!",
+    "PERK_k2!",
+    "PERK_ki!",
+    "PairedExplicitRK2",
+    "PairedExplicitRK3",
+    "PairedExplicitRK4",
+    "PlotData1D",
+    "PlotData2D",
+    "PlotData2DTriangulated",
+    "SemidiscretizationEulerAcoustics",
+    "SemidiscretizationEulerGravity",
+    "adapt!",
+    "adapt_to_mesh_level",
+    "boundary_condition_slip_wall",
+    "boundary_condition_wall",
+    "calc_error_norms",
+    "calc_forward_lower",
+    "calc_forward_upper",
+    "calculate_cfl",
+    "compute_coefficients",
+    "compute_coefficients!",
+    "compute_kinetic_energy_spectrum",
+    "contour",
+    "contourf",
+    "create_cache_euler_acoustics",
+    "create_cache_hyperbolic",
+    "flux_hllc",
+    "init",
+    "initialize_callbacks!",
+    "integrate",
+    "integrate_reference_element",
+    "integrate_via_indices",
+    "integrate_w_dot_stage",
+    "interpolate_lgl_to_uniform_cartesian",
+    "iplot",
+    "jacobian_ad_forward",
+    "jacobian_ad_forward_parabolic",
+    "plot",
+    "rebalance_solver!",
+    "reinit_containers!",
+    "relaxation_solver!",
+    "remake",
+    "rhs_hyperbolic!",
+    "save_solution_file",
+    "show",
+    "solve",
+    "solve!",
+    "splitting_lax_friedrichs",
+    "step!",
+    "timestep_gravity_2N!",
+    "timestep_gravity_3Sstar!",
+    "timestep_gravity_carpenter_kennedy_erk54_2N!",
+    "timestep_gravity_erk51_3Sstar!",
+    "timestep_gravity_erk52_3Sstar!",
+    "timestep_gravity_erk53_3Sstar!"
+   ],
+   "outside": 46,
+   "outside_candidates": [
+    {
+     "dir": "benchmark",
+     "line": 24,
+     "path": "benchmark/benchmark_ec.jl",
+     "qualname": "benchmark_euler"
+    },
+    {
+     "dir": "examples",
+     "line": 25,
+     "path": "examples/p4est_2d_blockfv/elixir_euler_NACA6412airfoil_mach2.jl",
+     "qualname": "boundary_condition_supersonic_inflow"
+    },
+    {
+     "dir": "examples",
+     "line": 37,
+     "path": "examples/p4est_2d_blockfv/elixir_euler_NACA6412airfoil_mach2.jl",
+     "qualname": "boundary_condition_supersonic_outflow"
+    },
+    {
+     "dir": "examples",
+     "line": 25,
+     "path": "examples/p4est_2d_dgsem/elixir_euler_NACA6412airfoil_mach2.jl",
+     "qualname": "boundary_condition_supersonic_inflow"
+    },
+    {
+     "dir": "examples",
+     "line": 37,
+     "path": "examples/p4est_2d_dgsem/elixir_euler_NACA6412airfoil_mach2.jl",
+     "qualname": "boundary_condition_supersonic_outflow"
+    },
+    {
+     "dir": "examples",
+     "line": 89,
+     "path": "examples/p4est_2d_dgsem/elixir_euler_cylinder_bowshock_mach3.jl",
+     "qualname": "boundary_condition_supersonic_inflow"
+    },
+    {
+     "dir": "examples",
+     "line": 49,
+     "path": "examples/p4est_2d_dgsem/elixir_euler_double_mach_amr.jl",
+     "qualname": "boundary_condition_outflow"
+    },
+    {
+     "dir": "examples",
+     "line": 59,
+     "path": "examples/p4est_2d_dgsem/elixir_euler_double_mach_amr.jl",
+     "qualname": "boundary_condition_mixed_dirichlet_wall"
+    },
+    {
+     "dir": "examples",
+     "line": 49,
+     "path": "examples/p4est_2d_dgsem/elixir_euler_double_mach_amr_adaptive_vol_int.jl",
+     "qualname": "boundary_condition_outflow"
+    },
+    {
+     "dir": "examples",
+     "line": 59,
+     "path": "examples/p4est_2d_dgsem/elixir_euler_double_mach_amr_adaptive_vol_int.jl",
+     "qualname": "boundary_condition_mixed_dirichlet_wall"
+    },
+    {
+     "dir": "examples",
+     "line": 45,
+     "path": "examples/p4est_2d_dgsem/elixir_euler_forward_step_amr.jl",
+     "qualname": "boundary_condition_outflow"
+    },
+    {
+     "dir": "examples",
+     "line": 55,
+     "path": "examples/p4est_2d_dgsem/elixir_euler_imex_warm_bubble.jl",
+     "qualname": "boundary_condition_slip_wall_simple"
+    },
+    {
+     "dir": "examples",
+     "line": 104,
+     "path": "examples/p4est_2d_dgsem/elixir_euler_rayleigh_taylor_instability.jl",
+     "qualname": "boundary_condition_subsonic"
+    },
+    {
+     "dir": "examples",
+     "line": 41,
+     "path": "examples/p4est_2d_dgsem/elixir_euler_riemannproblem_quadrants.jl",
+     "qualname": "boundary_condition_subsonic"
+    },
+    {
+     "dir": "examples",
+     "line": 34,
+     "path": "examples/p4est_2d_dgsem/elixir_euler_subsonic_constant.jl",
+     "qualname": "boundary_condition_outflow_general"
+    },
+    {
+     "dir": "examples",
+     "line": 64,
+     "path": "examples/p4est_2d_dgsem/elixir_euler_subsonic_cylinder.jl",
+     "qualname": "boundary_condition_subsonic_constant"
+    },
+    {
+     "dir": "examples",
+     "line": 41,
+     "path": "examples/p4est_2d_dgsem/elixir_euler_supersonic_cylinder.jl",
+     "qualname": "boundary_condition_supersonic_inflow"
+    },
+    {
+     "dir": "examples",
+     "line": 52,
+     "path": "examples/p4est_2d_dgsem/elixir_euler_supersonic_cylinder.jl",
+     "qualname": "boundary_condition_outflow"
+    },
+    {
+     "dir": "examples",
+     "line": 39,
+     "path": "examples/p4est_2d_dgsem/elixir_euler_supersonic_cylinder_scO2.jl",
+     "qualname": "boundary_condition_supersonic_inflow"
+    },
+    {
+     "dir": "examples",
+     "line": 50,
+     "path": "examples/p4est_2d_dgsem/elixir_euler_supersonic_cylinder_scO2.jl",
+     "qualname": "boundary_condition_outflow"
+    },
+    {
+     "dir": "examples",
+     "line": 40,
+     "path": "examples/p4est_2d_dgsem/elixir_euler_supersonic_cylinder_sc_subcell.jl",
+     "qualname": "boundary_condition_supersonic_inflow"
+    },
+    {
+     "dir": "examples",
+     "line": 64,
+     "path": "examples/p4est_2d_dgsem/elixir_euler_supersonic_cylinder_sc_subcell.jl",
+     "qualname": "boundary_condition_outflow"
+    },
+    {
+     "dir": "examples",
+     "line": 51,
+     "path": "examples/p4est_2d_dgsem/elixir_navierstokes_couette_flow.jl",
+     "qualname": "boundary_condition_outflow"
+    },
+    {
+     "dir": "examples",
+     "line": 53,
+     "path": "examples/p4est_2d_dgsem/elixir_navierstokes_poiseuille_flow.jl",
+     "qualname": "boundary_condition_outflow"
+    },
+    {
+     "dir": "examples",
+     "line": 113,
+     "path": "examples/p4est_2d_dgsem/elixir_navierstokes_viscous_shock.jl",
+     "qualname": "boundary_condition_inflow"
+    },
+    {
+     "dir": "examples",
+     "line": 121,
+     "path": "examples/p4est_2d_dgsem/elixir_navierstokes_viscous_shock.jl",
+     "qualname": "boundary_condition_outflow"
+    },
+    {
+     "dir": "examples",
+     "line": 116,
+     "path": "examples/p4est_2d_dgsem/elixir_navierstokes_viscous_shock_newton_krylov.jl",
+     "qualname": "boundary_condition_inflow"
+    },
+    {
+     "dir": "examples",
+     "line": 45,
+     "path": "examples/p4est_3d_dgsem/elixir_euler_ONERA_M6_wing.jl",
+     "qualname": "bc_symmetry"
+    },
+    {
+     "dir": "examples",
+     "line": 113,
+     "path": "examples/p4est_3d_dgsem/elixir_navierstokes_viscous_shock.jl",
+     "qualname": "boundary_condition_inflow"
+    },
+    {
+     "dir": "examples",
+     "line": 121,
+     "path": "examples/p4est_3d_dgsem/elixir_navierstokes_viscous_shock.jl",
+     "qualname": "boundary_condition_outflow"
+    },
+    {
+     "dir": "examples",
+     "line": 109,
+     "path": "examples/p4est_3d_dgsem/elixir_navierstokes_viscous_shock_dirichlet_bc.jl",
+     "qualname": "boundary_condition_inflow"
+    },
+    {
+     "dir": "examples",
+     "line": 117,
+     "path": "examples/p4est_3d_dgsem/elixir_navierstokes_viscous_shock_dirichlet_bc.jl",
+     "qualname": "boundary_condition_outflow"
+    },
+    {
+     "dir": "examples",
+     "line": 135,
+     "path": "examples/paper_self_gravitating_gas_dynamics/elixir_eulergravity_jeans_instability.jl",
+     "qualname": "Trixi.analyze"
+    },
+    {
+     "dir": "examples",
+     "line": 66,
+     "path": "examples/paper_self_gravitating_gas_dynamics/elixir_eulergravity_sedov_blast_wave.jl",
+     "qualname": "boundary_condition_sedov_self_gravity"
+    },
+    {
+     "dir": "examples",
+     "line": 45,
+     "path": "examples/tree_1d_dgsem/elixir_eulermulti_two_interacting_blast_waves.jl",
+     "qualname": "boundary_condition_two_interacting_blast_waves"
+    },
+    {
+     "dir": "examples",
+     "line": 110,
+     "path": "examples/tree_1d_dgsem/elixir_navierstokes_viscous_shock.jl",
+     "qualname": "boundary_condition_inflow"
+    },
+    {
+     "dir": "examples",
+     "line": 118,
+     "path": "examples/tree_1d_dgsem/elixir_navierstokes_viscous_shock.jl",
+     "qualname": "boundary_condition_outflow"
+    },
+    {
+     "dir": "examples",
+     "line": 112,
+     "path": "examples/tree_1d_dgsem/elixir_navierstokes_viscous_shock_imex.jl",
+     "qualname": "boundary_condition_inflow"
+    },
+    {
+     "dir": "examples",
+     "line": 41,
+     "path": "examples/tree_2d_dgsem/elixir_euler_riemannproblem_quadrants_amr.jl",
+     "qualname": "boundary_condition_subsonic"
+    },
+    {
+     "dir": "examples",
+     "line": 31,
+     "path": "examples/tree_2d_dgsem/elixir_euler_subsonic_constant.jl",
+     "qualname": "boundary_condition_outflow_general"
+    },
+    {
+     "dir": "examples",
+     "line": 186,
+     "path": "examples/tree_2d_dgsem/elixir_euleracoustics_co-rotating_vortex_pair.jl",
+     "qualname": "(::BoundaryCondition)"
+    },
+    {
+     "dir": "examples",
+     "line": 112,
+     "path": "examples/tree_2d_dgsem/elixir_navierstokes_viscous_shock.jl",
+     "qualname": "boundary_condition_inflow"
+    },
+    {
+     "dir": "examples",
+     "line": 120,
+     "path": "examples/tree_2d_dgsem/elixir_navierstokes_viscous_shock.jl",
+     "qualname": "boundary_condition_outflow"
+    },
+    {
+     "dir": "examples",
+     "line": 67,
+     "path": "examples/tree_3d_dgsem/elixir_euler_sedov_blast_wave.jl",
+     "qualname": "boundary_condition_sedov_self_gravity"
+    },
+    {
+     "dir": "examples",
+     "line": 112,
+     "path": "examples/tree_3d_dgsem/elixir_navierstokes_viscous_shock.jl",
+     "qualname": "boundary_condition_inflow"
+    },
+    {
+     "dir": "examples",
+     "line": 120,
+     "path": "examples/tree_3d_dgsem/elixir_navierstokes_viscous_shock.jl",
+     "qualname": "boundary_condition_outflow"
+    }
+   ]
+  },
+  "usnistgov/fipy": {
+   "in_scope": 9,
+   "kept_names": [
+    "ExplicitVariableError",
+    "PIDStepper",
+    "PseudoRKQSStepper",
+    "Stepper",
+    "Term",
+    "TrilinosNonlinearSolver",
+    "__init__",
+    "solve",
+    "step",
+    "sweepFn"
+   ],
+   "outside": 1,
+   "outside_candidates": [
+    {
+     "dir": "examples",
+     "line": 285,
+     "path": "examples/levelSet/electroChem/adsorbingSurfactantEquation.py",
+     "qualname": "AdsorbingSurfactantEquation.solve"
+    }
+   ]
+  },
+  "vavrines/Kinetic.jl": {
+   "in_scope": 2,
+   "kept_names": [],
+   "outside": 2,
+   "outside_candidates": [
+    {
+     "dir": "example",
+     "line": 269,
+     "path": "example/gas/sod_from_scratch.py",
+     "qualname": "update"
+    },
+    {
+     "dir": "example",
+     "line": 91,
+     "path": "example/python/advection.py",
+     "qualname": "step"
+    }
+   ]
+  }
+ },
+ "schema": "adapters_r5/excluded candidates v1",
+ "what": "in-scope population candidates (benchmark/stepmap/population.json) inside directories rule S of make_adapter_inputs.py excludes, per repository; kept_names = dotted-name components of the in-scope candidates the subtree keeps (s15 ADAPTER RULES, EXCLUDED DIRECTORY)"
+}

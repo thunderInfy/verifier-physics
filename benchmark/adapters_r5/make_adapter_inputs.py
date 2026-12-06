@@ -174,6 +174,58 @@ def candidates_outside(repo: str) -> dict:
             "outside_paths": out}
 
 
+EXCLUDED_JSON = HERE / "EXCLUDED_CANDIDATES.json"
+EXCLUDED_SCHEMA = "adapters_r5/excluded candidates v1"
+
+
+def excluded_dir_of(path: str) -> str | None:
+    """The directory prefix of a path up to and including the first directory rule S excludes (an EXCLUDED_DIRS name
+    or a hidden directory), e.g. 'pkg/tests'; None if no directory component is excluded."""
+    parts = path.split("/")[:-1]
+    for i, d in enumerate(parts):
+        if d.startswith(".") or d.lower() in EXCLUDED_DIRS:
+            return "/".join(parts[: i + 1])
+    return None
+
+
+def name_parts(qualname: str) -> list[str]:
+    """The dotted components of a candidate's qualname (the names a function string can match)."""
+    return [p for p in qualname.split(".") if p]
+
+
+def excluded_candidates(population: dict | None = None) -> dict:
+    """s15 ADAPTER RULES, EXCLUDED DIRECTORY: per repository, the in-scope population candidates whose file rule S
+    cuts (with the excluded directory) and the names of the in-scope candidates the subtree keeps. Read from
+    population.json only: no clone, no repository code. Kept out of the writer's input folder (the writer sees only
+    the subtree); manifest_r5.py collect reads it to give a NOT REACHED resolution its sub-code."""
+    pop = population if population is not None else json.loads(POPULATION_JSON.read_text())
+    rows: dict[str, dict] = {}
+    for c in pop["candidates"]:
+        if not c["in_scope"]:
+            continue
+        r = rows.setdefault(c["repo"], {"in_scope": 0, "outside": 0, "outside_candidates": [], "kept_names": set()})
+        r["in_scope"] += 1
+        d = excluded_dir_of(c["path"])
+        if d is None:
+            r["kept_names"].update(name_parts(c["qualname"]))
+        else:
+            r["outside"] += 1
+            r["outside_candidates"].append({"qualname": c["qualname"], "path": c["path"], "line": c["line"], "dir": d})
+    for r in rows.values():
+        r["outside_candidates"].sort(key=lambda x: (x["path"], x["line"], x["qualname"]))
+        r["kept_names"] = sorted(r["kept_names"])
+    return {"schema": EXCLUDED_SCHEMA,
+            "what": "in-scope population candidates (benchmark/stepmap/population.json) inside directories rule S of "
+                    "make_adapter_inputs.py excludes, per repository; kept_names = dotted-name components of the "
+                    "in-scope candidates the subtree keeps (s15 ADAPTER RULES, EXCLUDED DIRECTORY)",
+            "excluded_dirs": list(EXCLUDED_DIRS), "hidden_dirs_excluded": True,
+            "repositories": dict(sorted(rows.items(), key=lambda kv: kv[0].lower()))}
+
+
+def render_excluded(doc: dict) -> str:
+    return json.dumps(doc, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
+
+
 def _write(path: Path, data: bytes):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(data)
@@ -399,6 +451,8 @@ def main(argv=None) -> int:
     d.add_argument("--out", required=True)
     c = sub.add_parser("check")
     c.add_argument("folder")
+    x = sub.add_parser("excluded", help="write EXCLUDED_CANDIDATES.json from population.json (no clones needed)")
+    x.add_argument("--json", default=str(EXCLUDED_JSON))
     a = ap.parse_args(argv)
     socket.socket = _no_network
     socket.create_connection = _no_network
@@ -419,6 +473,8 @@ def main(argv=None) -> int:
         bad = check_folder(Path(a.folder))
         print(json.dumps({"ok": not bad, "differ": bad}))
         return 1 if bad else 0
+    elif a.cmd == "excluded":
+        Path(a.json).write_text(render_excluded(excluded_candidates()), encoding="utf-8")
     return 0
 
 

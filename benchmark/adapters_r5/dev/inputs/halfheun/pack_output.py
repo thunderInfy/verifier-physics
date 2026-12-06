@@ -25,6 +25,8 @@ EXT_LANGS = {".py": ("python",), ".jl": ("julia",), ".pyx": ("cython",), ".pxd":
              ".f95": ("fortran",), ".f03": ("fortran",), ".f08": ("fortran",), ".fpp": ("fortran",),
              ".cu": ("cuda",), ".cuh": ("cuda",)}
 CHOICE_KEYS = ("what", "value", "cite", "why_not_forced")
+# a method/order the function string does not name, taken from the code's default (s15 ADAPTER RULES, DEFAULT-CONFIG)
+DEFAULT_CONFIG_WHAT = "default method/order"
 HOP_KEYS = ("path", "line", "what")
 
 
@@ -80,6 +82,9 @@ def problems(res, function, src=None, adapter_text=None):
             elif not all(isinstance(c[k], str) and c[k] for k in ("what", "value", "why_not_forced")) or \
                     not (c["cite"] is None or isinstance(c["cite"], str)):
                 out.append(f"choices[{i}]: what, value, why_not_forced are non-empty strings; cite a string or null")
+            elif c["what"] == DEFAULT_CONFIG_WHAT and (res.get("status") != "RESOLVED" or not c["cite"]):
+                out.append(f"choices[{i}]: a '{DEFAULT_CONFIG_WHAT}' choice needs status RESOLVED and a cite "
+                           "(path:line of the default)")
     if not (res["notes"] is None or isinstance(res["notes"], str)):
         out.append("notes must be a string or null")
     st = res["status"]

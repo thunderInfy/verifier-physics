@@ -157,6 +157,42 @@ def test_population_languages():
     assert c["in_scope"] == 2 and c["outside"] == 2
 
 
+def test_excluded_dir_of():
+    assert M.excluded_dir_of("pkg/Tests/sub/a.py") == "pkg/Tests"
+    assert M.excluded_dir_of(".ci/a.jl") == ".ci"
+    assert M.excluded_dir_of("pkg/test_x.py") is None and M.excluded_dir_of("a.py") is None
+    for p in ("pkg/Tests/sub/a.py", ".ci/a.jl", "pkg/test_x.py", "x/examples/y/z.jl"):
+        assert (M.excluded_dir_of(p) is None) == (M.excluded_reason(p) is None)
+
+
+def test_excluded_candidates_synthetic():
+    pop = {"candidates": [
+        {"repo": "o/r", "in_scope": True, "qualname": "Mod.step", "path": "src/mod.py", "line": 3},
+        {"repo": "o/r", "in_scope": True, "qualname": "Demo.run", "path": "examples/d/demo.py", "line": 9},
+        {"repo": "o/r", "in_scope": False, "qualname": "Gone", "path": "test/g.py", "line": 1}]}
+    r = M.excluded_candidates(pop)["repositories"]["o/r"]
+    assert r["in_scope"] == 2 and r["outside"] == 1 and r["kept_names"] == ["Mod", "step"]
+    assert r["outside_candidates"] == [{"qualname": "Demo.run", "path": "examples/d/demo.py", "line": 9,
+                                        "dir": "examples"}]
+
+
+def test_excluded_candidates_file_is_fresh_and_matches_subtree_sizes():
+    """EXCLUDED_CANDIDATES.json is what `make_adapter_inputs.py excluded` writes from population.json, and its counts
+    are SUBTREE_SIZES.json's 'cands cut' (the figures the s15 ADAPTER RULES line quotes)."""
+    doc = M.excluded_candidates()
+    assert M.EXCLUDED_JSON.read_text(encoding="utf-8") == M.render_excluded(doc)
+    sizes = json.loads((A5 / "SUBTREE_SIZES.json").read_text())["repositories"]
+    assert set(sizes) == set(doc["repositories"])
+    for repo, s in sizes.items():
+        r = doc["repositories"][repo]
+        assert (r["outside"], r["in_scope"]) == (s["candidates"]["outside"], s["candidates"]["in_scope"]), repo
+        assert sorted({c["path"] for c in r["outside_candidates"]}) == s["candidates"]["outside_paths"], repo
+    got = {k: (doc["repositories"][k]["outside"], doc["repositories"][k]["in_scope"])
+           for k in ("vavrines/Kinetic.jl", "GeoscienceAustralia/anuga_core", "trixi-framework/Trixi.jl")}
+    assert got == {"vavrines/Kinetic.jl": (2, 2), "GeoscienceAustralia/anuga_core": (85, 111),
+                   "trixi-framework/Trixi.jl": (46, 205)}
+
+
 def test_templates_are_neutral():
     """The templates and the contract name no repository, package or scheme of the population."""
     arch = json.loads((ROOT / "benchmark/stepmap/population_archives.json").read_text())["archives"]

@@ -46,7 +46,8 @@ names. Where the code needs such a value:
 
 - the function string names it (a type, a constructor, a keyword value written in the string): use it;
 - the string does not name it and the code has a default (a default argument, a default constructor): use the
-  default and record it as a non-forced choice, citing the path:line of the default;
+  default and record it as a non-forced choice with `"what": "default method/order"`, the default in `value` and
+  the path:line of the default in `cite` (never null);
 - the string does not name it and the code has no default: do not pick one. Write NOT REACHED with the reason
   `step needs a method/order the function string does not name`.
 
@@ -70,7 +71,7 @@ One JSON object, exactly these keys:
 | `adapter_file` | `"adapter.py"` (python), `"adapter.jl"` (julia) or `null` |
 | `no_adapter_reason` | `null` when there is an adapter file or the status is NOT REACHED; otherwise `"compiled"` (the step site is in a cython, c, c++, fortran, cuda or other file) or `"no fixed-dt entry"` (the code offers no way to take one step of a given size) |
 | `contract` | the adapter's `CONTRACT` (`"state"` or `"increment"`); `null` when there is no adapter file |
-| `choices` | list of `{"what", "value", "cite", "why_not_forced"}`: every non-forced choice (`cite` is a path:line or `null`). A RESOLVED record always has one entry with `"what": "resolution"`: the mapping of the function string to the step site, with the alternatives you saw in `why_not_forced` |
+| `choices` | list of `{"what", "value", "cite", "why_not_forced"}`: every non-forced choice (`cite` is a path:line or `null`). A RESOLVED record always has one entry with `"what": "resolution"`: the mapping of the function string to the step site, with the alternatives you saw in `why_not_forced`. A method, tableau, coefficient set or order the string does not name and you took from the code's default has one entry with `"what": "default method/order"` (RESOLVED only, `cite` a path:line) |
 | `notes` | a string or `null` |
 
 `pack_output.py` checks these rules and refuses a record that breaks one.

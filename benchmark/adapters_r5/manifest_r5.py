@@ -15,7 +15,10 @@ adapter.jl, byte-identical to the source in the clean-room output) and smoke.jso
 check has run. <key> = <owner>__<name>__<slug of the function>__<first 10 hex of sha256(function)>.
 
 STATUS of an entry (from its attempts, in order; no other outcome):
-  NOT REACHED (resolution)     the last attempt's resolution is NOT REACHED
+  NOT REACHED (resolution)     the last attempt's resolution is NOT REACHED (sub_code 'resolution')
+  NOT REACHED (excluded_dir)   the same, and the function string's name matches only population candidates inside
+                               directories the subtree excludes (EXCLUDED_CANDIDATES.json; sub_code
+                               'excluded_dir: <dir>'); counted apart from resolution failures (s15 ADAPTER RULES)
   NO ADAPTER: compiled         the resolution cites a compiled-language file (OUT OF DOMAIN 'compiled', 15.A5)
   UNKNOWN (adapter): no fixed-dt entry
   PENDING SMOKE                an adapter without a smoke log (check refuses)
@@ -23,6 +26,9 @@ STATUS of an entry (from its attempts, in order; no other outcome):
   READY                        the smoke check of the last attempt passed: this adapter is the one frozen
   UNKNOWN (adapter)            attempt2's smoke check failed too (the CLARIFICATION: a second failure)
   NOT RUN (environment)        smoke.py could not run it (environment not OK); no rewrite. # S15-OPEN
+An entry resolved with a '"what": "default method/order"' choice (CONTRACT.md) has default_config true: the stage B
+verdict labels it DEFAULT-CONFIG (s15 ADAPTER RULES; benchmark/claims_r5/verdict_r5.py). The manifest also carries,
+per repository, the population candidates inside excluded directories (SUBTREE_SIZES.json) for the report.
 A second attempt is allowed only after a failed first smoke check, must be a rewrite (its inputs had TRACEBACK.txt)
 and there is never a third.
 
@@ -57,9 +63,13 @@ TOOLING = ("benchmark/adapters_r5/make_adapter_inputs.py", "benchmark/adapters_r
            "benchmark/adapters_r5/templates/adapter_template.jl", "benchmark/adapters_r5/ADAPTER_WRITER_BRIEF.md",
            "benchmark/adapters_r5/REWRITE_BRIEF.md", "benchmark/adapters_r5/smoke.py",
            "benchmark/adapters_r5/smoke_run.py", "benchmark/adapters_r5/smoke_run.jl",
-           "benchmark/adapters_r5/manifest_r5.py", "benchmark/stepmap/sb.sh")
+           "benchmark/adapters_r5/manifest_r5.py", "benchmark/adapters_r5/EXCLUDED_CANDIDATES.json",
+           "benchmark/adapters_r5/SUBTREE_SIZES.json", "benchmark/stepmap/sb.sh")
 
 NOT_REACHED = "NOT REACHED (resolution)"
+NOT_REACHED_EXCLUDED = "NOT REACHED (excluded_dir)"
+EXCLUDED_JSON = HERE / "EXCLUDED_CANDIDATES.json"
+SUBTREE_SIZES_JSON = HERE / "SUBTREE_SIZES.json"
 COMPILED = "NO ADAPTER: compiled"
 NO_FIXED_DT = "UNKNOWN (adapter): no fixed-dt entry"
 PENDING_SMOKE = "PENDING SMOKE"
@@ -207,7 +217,41 @@ def entry_status(atts: list[dict]) -> tuple[str, int | None, list[str]]:
     return PENDING_SMOKE, None, probs + ["unreachable"]
 
 
-def collect(root: Path = ROOT) -> dict:
+def function_name(function: str) -> str | None:
+    """The name a function string calls: the last component of its leading dotted name, before any '(' or space
+    ('Pkg.Mod.f!(x; order=3)' -> 'f!', 'solve(prob, M())' -> 'solve'). S15-OPEN: this one name is what is matched
+    against population candidates for EXCLUDED DIRECTORY."""
+    m = re.match(r"\s*([A-Za-z_][A-Za-z0-9_!]*(?:\.[A-Za-z_][A-Za-z0-9_!]*)*)", function or "")
+    return m.group(1).split(".")[-1] if m else None
+
+
+def load_excluded(path: Path = EXCLUDED_JSON) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))["repositories"] if path.exists() else {}
+
+
+def excluded_dir_code(repo: str, function: str, excluded: dict) -> str | None:
+    """s15 ADAPTER RULES, EXCLUDED DIRECTORY: 'excluded_dir: <dir>' when the function string's name matches a dotted
+    component of an in-scope population candidate inside an excluded directory and of no candidate the subtree keeps
+    (the step map lives ONLY in an excluded directory); several directories are joined with ', '. None otherwise."""
+    r = excluded.get(repo)
+    name = function_name(function)
+    if not r or not name or name in r["kept_names"]:
+        return None
+    dirs = sorted({c["dir"] for c in r["outside_candidates"] if name in c["qualname"].split(".")})
+    return f"excluded_dir: {', '.join(dirs)}" if dirs else None
+
+
+def excluded_counts(path: Path = SUBTREE_SIZES_JSON) -> dict:
+    """Per repository: population candidates inside excluded directories / in-scope candidates (SUBTREE_SIZES.json,
+    the counts the ADAPTER RULES line quotes); for report_r5."""
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    return {repo: {"outside": r["candidates"]["outside"], "in_scope": r["candidates"]["in_scope"]}
+            for repo, r in sorted(doc["repositories"].items())}
+
+
+def collect(root: Path = ROOT, excluded: dict | None = None) -> dict:
+    """excluded: EXCLUDED_CANDIDATES.json's repositories (default: the committed file beside this script)."""
+    excluded = load_excluded() if excluded is None else excluded
     base = root / ADAPTERS_REL
     entries = {}
     for kd in sorted(p for p in base.iterdir() if p.is_dir()) if base.exists() else []:
@@ -217,11 +261,18 @@ def collect(root: Path = ROOT) -> dict:
         e = {"key": kd.name, "repo": att0.get("repo"), "record_commit": att0.get("record_commit"),
              "function": att0.get("function"), "status": status, "problems": probs,
              "attempts": [{k: v for k, v in a.items() if not k.startswith("_")} for a in atts]}
+        if status == NOT_REACHED:
+            code = excluded_dir_code(e["repo"], e["function"], excluded)
+            e["sub_code"] = code or "resolution"
+            if code:
+                e["status"] = NOT_REACHED_EXCLUDED
         if idx is not None:
             a = atts[idx]
             res = a["_res"]
+            dflt = [c for c in res["choices"] if c.get("what") == PACK.DEFAULT_CONFIG_WHAT]
             e.update({"final_attempt": idx + 1, "language": res["language"], "step_site": res["step_site"],
                       "call_path": res["call_path"], "contract": res["contract"], "choices": res["choices"],
+                      "default_config": bool(dflt) and res["status"] == "RESOLVED",
                       "adapter": a["adapter"] if status == READY else None,
                       "adapter_sha256": a["adapter_sha256"] if status == READY else None,
                       "language_label": "language from resolution, not docs"})
@@ -234,7 +285,8 @@ def collect(root: Path = ROOT) -> dict:
     return {"schema": SCHEMA, "what": "round 5 adapters: every (repository, function string) with its attempts, "
                                       "resolution, adapter and smoke log (benchmark/adapters_r5/manifest_r5.py)",
             "tooling_sha256": {p: sha256(root / p) for p in TOOLING if (root / p).exists()},
-            "counts": dict(sorted(counts.items())), "entries": entries}
+            "counts": dict(sorted(counts.items())), "entries": entries,
+            "excluded_dir_candidates": excluded_counts()}
 
 
 def write_manifest(root: Path = ROOT, out: Path | None = None) -> dict:
