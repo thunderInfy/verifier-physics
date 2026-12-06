@@ -180,6 +180,42 @@ def test_negative_controls_and_cts_configs():
     assert cts["SSP333"].startswith("ACCEPTED") and "not STOP" in cts["ARK2GKC"] and not rep["stop"]
 
 
+def test_negative_control_map_equal_config_counted_once():
+    # CTS claim 0: map id == config id ("cts0"), ORDER-BELOW (stated 3, measured 2)
+    repos, outcomes = scenario()
+    k = RP.claim_key(RP.CTS, 0)
+    outcomes[k] = {**outcomes[k], "result": acc(exact(2), exact(2))}
+    assert outcomes[k]["map"] == outcomes[k]["config"] == "cts0"
+    neg = {r["control"]: r for r in RP.build(repos, outcomes, negative_ids={"CTS step_u!": "cts0"})[
+        "controls"]["negative"]}
+    assert neg["CTS step_u!"]["claims"] == 1
+    assert neg["CTS step_u!"]["status"].startswith("ORDER-BELOW on 1 claim(s)")
+
+
+def test_positive_control_map_equal_config_one_docs_row():
+    repos, outcomes = scenario()
+    k = RP.claim_key(RP.PYGIMLI, 0)
+    outcomes[k] = {**outcomes[k], "map": RP.O3_CONFIG}
+    pos = RP.build(repos, outcomes)["controls"]["positive"]
+    assert len(pos["docs"]) == 1 and pos["docs"][0]["status"].startswith("CANDIDATE ORDER-BELOW")
+
+
+def test_distinct_map_and_config_ids_both_filed():
+    repos, outcomes = scenario()
+    k = RP.claim_key(RP.CTS, 0)
+    outcomes[k] = {**outcomes[k], "map": "cts-map", "config": "cts-config", "result": acc(exact(2), exact(2))}
+    rep = RP.build(repos, outcomes, negative_ids={"CTS step_u!": "cts-map", "Trixi 2N": "cts-config"})
+    neg = {r["control"]: r for r in rep["controls"]["negative"]}
+    for lab in ("CTS step_u!", "Trixi 2N"):
+        assert neg[lab]["claims"] == 1 and neg[lab]["status"].startswith("ORDER-BELOW on 1 claim(s)")
+    # Trixi: shared map id across 6 claims, distinct config ids
+    rep = build(negative_ids={"Trixi SSP": "trixi-ssp", "Trixi 2N": "t0"})
+    neg = {r["control"]: r for r in rep["controls"]["negative"]}
+    assert neg["Trixi SSP"]["claims"] == 6 and neg["Trixi 2N"]["claims"] == 1
+    # positive control: map id distinct from O3_CONFIG -> still one docs row
+    assert len(rep["controls"]["positive"]["docs"]) == 1
+
+
 def test_gate_difference_is_stop():
     assert "13.5 gate" in build(gate_differences=["python mutant x"])["stop"][0]
 

@@ -249,8 +249,9 @@ def repo_block(entry, repo_class, outcomes, spike_lines=None, hand_checked=froze
                          "map": o.get("map"), "config": o.get("config"), "verdict": v.verdict,
                          "classes": list(v.classes), "default_config": v.default_config,
                          "dc_unchecked": v.dc_unchecked, "lines": V.render(v)})
-            per_map.setdefault(o.get("map"), []).append((rr.repo, c, v))
-            per_map.setdefault(o.get("config"), []).append((rr.repo, c, v))
+            # once per distinct id: a map id equal to its config id would otherwise count the claim twice
+            for k in dict.fromkeys((o.get("map"), o.get("config"))):
+                per_map.setdefault(k, []).append((rr.repo, c, v))
     blk["rows"] = rows
     # s15 ADAPTER RULES, EXCLUDED DIRECTORY: population candidates inside excluded directories (manifest_r5.py
     # excluded_counts, from SUBTREE_SIZES.json); None when not given
