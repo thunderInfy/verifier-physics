@@ -1,0 +1,1985 @@
+{
+ "repositories": {
+  "CliMA/ClimaTimeSteppers.jl": {
+   "by_ext": [
+    {
+     "bytes": 209911,
+     "ext": ".jl",
+     "files": 29
+    }
+   ],
+   "candidate_rules": {
+    "A_probe_language_only": {
+     "bytes": 209911,
+     "files": 29
+    },
+    "B_probe_language_plus_listing": {
+     "bytes": 209911,
+     "files": 29,
+     "listed": 0
+    }
+   },
+   "candidates": {
+    "in_scope": 60,
+    "outside": 5,
+    "outside_paths": [
+     "test/integration/single_column_ars.jl",
+     "test/performance/allocations.jl",
+     "test/utils/convergence_utils.jl",
+     "test/utils/test_case_utils.jl"
+    ]
+   },
+   "excluded": {
+    "directory docs/": {
+     "bytes": 930278,
+     "files": 72
+    },
+    "directory test/": {
+     "bytes": 171567,
+     "files": 45
+    },
+    "hidden directory": {
+     "bytes": 29189,
+     "files": 16
+    },
+    "not a source extension": {
+     "bytes": 31502,
+     "files": 10
+    }
+   },
+   "kept_bytes": 209911,
+   "kept_files": 29,
+   "population_language": "julia",
+   "record_commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1",
+   "symlinks_skipped": 0,
+   "template_languages": [
+    "julia"
+   ],
+   "top_dirs": [
+    {
+     "bytes": 193856,
+     "dir": "src/",
+     "files": 23
+    },
+    {
+     "bytes": 9593,
+     "dir": "ext/",
+     "files": 3
+    },
+    {
+     "bytes": 6462,
+     "dir": "perf/",
+     "files": 3
+    }
+   ],
+   "tracked_blobs": 172,
+   "tracked_bytes": 1372447,
+   "tree_ok": true
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl": {
+   "by_ext": [
+    {
+     "bytes": 301615,
+     "ext": ".jl",
+     "files": 15
+    }
+   ],
+   "candidate_rules": {
+    "A_probe_language_only": {
+     "bytes": 301615,
+     "files": 15
+    },
+    "B_probe_language_plus_listing": {
+     "bytes": 301615,
+     "files": 15,
+     "listed": 0
+    }
+   },
+   "candidates": {
+    "in_scope": 33,
+    "outside": 1,
+    "outside_paths": [
+     "examples/tutorial/convection_tvd_1d.jl"
+    ]
+   },
+   "excluded": {
+    "directory benchmarks/": {
+     "bytes": 3067,
+     "files": 2
+    },
+    "directory examples/": {
+     "bytes": 68930,
+     "files": 14
+    },
+    "directory test/": {
+     "bytes": 7832,
+     "files": 2
+    },
+    "hidden directory": {
+     "bytes": 3659,
+     "files": 3
+    },
+    "not a source extension": {
+     "bytes": 60963,
+     "files": 9
+    }
+   },
+   "kept_bytes": 301615,
+   "kept_files": 15,
+   "population_language": "julia",
+   "record_commit": "47232945e569a440c14bc6dd7d169c1eaf47d0fc",
+   "symlinks_skipped": 0,
+   "template_languages": [
+    "julia"
+   ],
+   "top_dirs": [
+    {
+     "bytes": 301615,
+     "dir": "src/",
+     "files": 15
+    }
+   ],
+   "tracked_blobs": 45,
+   "tracked_bytes": 446066,
+   "tree_ok": true
+  },
+  "GeoscienceAustralia/anuga_core": {
+   "by_ext": [
+    {
+     "bytes": 5610459,
+     "ext": ".py",
+     "files": 602
+    },
+    {
+     "bytes": 702157,
+     "ext": ".c",
+     "files": 24
+    },
+    {
+     "bytes": 315160,
+     "ext": ".pyx",
+     "files": 21
+    },
+    {
+     "bytes": 207393,
+     "ext": ".h",
+     "files": 18
+    },
+    {
+     "bytes": 67892,
+     "ext": ".cu",
+     "files": 1
+    },
+    {
+     "bytes": 61908,
+     "ext": ".f",
+     "files": 2
+    }
+   ],
+   "candidate_rules": {
+    "A_probe_language_only": {
+     "bytes": 5610459,
+     "files": 602
+    },
+    "B_probe_language_plus_listing": {
+     "bytes": 5613520,
+     "files": 603,
+     "listed": 66
+    }
+   },
+   "candidates": {
+    "in_scope": 111,
+    "outside": 85,
+    "outside_paths": [
+     "anuga/abstract_2d_finite_volumes/tests/test_gauge.py",
+     "anuga/abstract_2d_finite_volumes/tests/test_generic_boundary_conditions.py",
+     "anuga/abstract_2d_finite_volumes/tests/test_generic_domain.py",
+     "anuga/file_conversion/tests/test_sww2dem.py",
+     "anuga/fit_interpolate/tests/test_interpolate.py",
+     "anuga/operators/tests/test_base_operator.py",
+     "anuga/operators/tests/test_boundary_flux_integral_operator.py",
+     "anuga/operators/tests/test_collect_operators.py",
+     "anuga/operators/tests/test_elliptic_operator.py",
+     "anuga/operators/tests/test_erosion_operators.py",
+     "anuga/operators/tests/test_rate_operators.py",
+     "anuga/operators/tests/test_set_elevation_operator.py",
+     "anuga/operators/tests/test_set_quantity.py",
+     "anuga/operators/tests/test_set_stage_operator.py",
+     "anuga/operators/tests/test_set_w_uh_vh_operators.py",
+     "anuga/operators/tests/test_wind_barometric_operators.py",
+     "anuga/parallel/tests/test_sequential_dist_sw_flow.py",
+     "anuga/rain/tests/test_rain_operators.py",
+     "anuga/scenario/tests/test_scenario_integration.py",
+     "anuga/shallow_water/tests/test_DE_gpu_omp.py",
+     "anuga/shallow_water/tests/test_active_set.py",
+     "anuga/shallow_water/tests/test_boundaries_sw.py",
+     "anuga/shallow_water/tests/test_domain_c_struct.py",
+     "anuga/shallow_water/tests/test_forcing.py",
+     "anuga/shallow_water/tests/test_regression_snapshots.py",
+     "anuga/shallow_water/tests/test_sediment_morfac.py",
+     "anuga/shallow_water/tests/test_sediment_paths.py",
+     "anuga/shallow_water/tests/test_sediment_source.py",
+     "anuga/shallow_water/tests/test_sediment_source_gpu_invalidation.py",
+     "anuga/shallow_water/tests/test_sediment_sww_output.py",
+     "anuga/shallow_water/tests/test_shallow_water_domain.py",
+     "anuga/shallow_water/tests/test_tracers_sww.py",
+     "anuga/structures/tests/test_inlet_operator.py",
+     "benchmarks/distribute_benchmarks.py",
+     "examples/cairns_toml_excel/xlrd/compdoc.py"
+    ]
+   },
+   "excluded": {
+    "directory benchmarks/": {
+     "bytes": 97036,
+     "files": 8
+    },
+    "directory doc/": {
+     "bytes": 3875730,
+     "files": 1
+    },
+    "directory docs/": {
+     "bytes": 12649621,
+     "files": 148
+    },
+    "directory examples/": {
+     "bytes": 34059388,
+     "files": 268
+    },
+    "directory tests/": {
+     "bytes": 5513004,
+     "files": 527
+    },
+    "hidden directory": {
+     "bytes": 77935,
+     "files": 12
+    },
+    "not a source extension": {
+     "bytes": 10491536,
+     "files": 439
+    }
+   },
+   "kept_bytes": 6964969,
+   "kept_files": 668,
+   "population_language": "python",
+   "record_commit": "2eb1c9b8731cb3a9999128c81de49762d22be3e0",
+   "symlinks_skipped": 0,
+   "template_languages": [
+    "python"
+   ],
+   "top_dirs": [
+    {
+     "bytes": 5201684,
+     "dir": "anuga/",
+     "files": 321
+    },
+    {
+     "bytes": 1005229,
+     "dir": "validation_tests/",
+     "files": 302
+    },
+    {
+     "bytes": 331677,
+     "dir": "scripts/",
+     "files": 13
+    },
+    {
+     "bytes": 254929,
+     "dir": "archive/",
+     "files": 16
+    },
+    {
+     "bytes": 135783,
+     "dir": "cdac_script/",
+     "files": 6
+    },
+    {
+     "bytes": 15655,
+     "dir": "sandpit/",
+     "files": 4
+    },
+    {
+     "bytes": 11453,
+     "dir": "tools/",
+     "files": 3
+    },
+    {
+     "bytes": 6699,
+     "dir": "(files at depth < 2)",
+     "files": 2
+    }
+   ],
+   "tracked_blobs": 2071,
+   "tracked_bytes": 73729219,
+   "tree_ok": true
+  },
+  "INSIGNEO/openBF": {
+   "by_ext": [
+    {
+     "bytes": 40721,
+     "ext": ".jl",
+     "files": 10
+    },
+    {
+     "bytes": 24349,
+     "ext": ".py",
+     "files": 11
+    }
+   ],
+   "candidate_rules": {
+    "A_probe_language_only": {
+     "bytes": 65070,
+     "files": 21
+    },
+    "B_probe_language_plus_listing": {
+     "bytes": 65070,
+     "files": 21,
+     "listed": 0
+    }
+   },
+   "candidates": {
+    "in_scope": 2,
+    "outside": 0,
+    "outside_paths": []
+   },
+   "excluded": {
+    "directory benchmark/": {
+     "bytes": 3803,
+     "files": 2
+    },
+    "directory docs/": {
+     "bytes": 51640,
+     "files": 10
+    },
+    "directory test/": {
+     "bytes": 1678260,
+     "files": 10
+    },
+    "hidden directory": {
+     "bytes": 2356,
+     "files": 4
+    },
+    "not a source extension": {
+     "bytes": 88484,
+     "files": 23
+    }
+   },
+   "kept_bytes": 65070,
+   "kept_files": 21,
+   "population_language": "julia",
+   "record_commit": "fae58658e060640fb523141e47001e1522b88b0b",
+   "symlinks_skipped": 0,
+   "template_languages": [
+    "julia",
+    "python"
+   ],
+   "top_dirs": [
+    {
+     "bytes": 40721,
+     "dir": "src/",
+     "files": 10
+    },
+    {
+     "bytes": 12658,
+     "dir": "models/",
+     "files": 3
+    },
+    {
+     "bytes": 11691,
+     "dir": "dashboard/",
+     "files": 8
+    }
+   ],
+   "tracked_blobs": 70,
+   "tracked_bytes": 1889613,
+   "tree_ok": true
+  },
+  "SciML/FiniteVolumeMethod.jl": {
+   "by_ext": [
+    {
+     "bytes": 124903,
+     "ext": ".jl",
+     "files": 20
+    }
+   ],
+   "candidate_rules": {
+    "A_probe_language_only": {
+     "bytes": 124903,
+     "files": 20
+    },
+    "B_probe_language_plus_listing": {
+     "bytes": 124903,
+     "files": 20,
+     "listed": 0
+    }
+   },
+   "candidates": {
+    "in_scope": 10,
+    "outside": 0,
+    "outside_paths": []
+   },
+   "excluded": {
+    "directory benchmark/": {
+     "bytes": 2982,
+     "files": 1
+    },
+    "directory docs/": {
+     "bytes": 78042949,
+     "files": 152
+    },
+    "directory test/": {
+     "bytes": 768534,
+     "files": 17
+    },
+    "hidden directory": {
+     "bytes": 4322,
+     "files": 11
+    },
+    "not a source extension": {
+     "bytes": 8622023,
+     "files": 7
+    }
+   },
+   "kept_bytes": 124903,
+   "kept_files": 20,
+   "population_language": "julia",
+   "record_commit": "c763fd3f7d1ada547265ed1484e128c2537cd6de",
+   "symlinks_skipped": 0,
+   "template_languages": [
+    "julia"
+   ],
+   "top_dirs": [
+    {
+     "bytes": 124903,
+     "dir": "src/",
+     "files": 20
+    }
+   ],
+   "tracked_blobs": 208,
+   "tracked_bytes": 87565713,
+   "tree_ok": true
+  },
+  "SciML/RootedTrees.jl": {
+   "by_ext": [
+    {
+     "bytes": 129039,
+     "ext": ".jl",
+     "files": 7
+    }
+   ],
+   "candidate_rules": {
+    "A_probe_language_only": {
+     "bytes": 129039,
+     "files": 7
+    },
+    "B_probe_language_plus_listing": {
+     "bytes": 129039,
+     "files": 7,
+     "listed": 0
+    }
+   },
+   "candidates": {
+    "in_scope": 9,
+    "outside": 0,
+    "outside_paths": []
+   },
+   "excluded": {
+    "directory benchmark/": {
+     "bytes": 2073,
+     "files": 1
+    },
+    "directory docs/": {
+     "bytes": 31702,
+     "files": 10
+    },
+    "directory test/": {
+     "bytes": 68956,
+     "files": 10
+    },
+    "hidden directory": {
+     "bytes": 5715,
+     "files": 11
+    },
+    "not a source extension": {
+     "bytes": 13691,
+     "files": 9
+    }
+   },
+   "kept_bytes": 129039,
+   "kept_files": 7,
+   "population_language": "julia",
+   "record_commit": "0242c75c60cfa055015d81006060893b8a78bde9",
+   "symlinks_skipped": 0,
+   "template_languages": [
+    "julia"
+   ],
+   "top_dirs": [
+    {
+     "bytes": 128883,
+     "dir": "src/",
+     "files": 6
+    },
+    {
+     "bytes": 156,
+     "dir": "ext/",
+     "files": 1
+    }
+   ],
+   "tracked_blobs": 48,
+   "tracked_bytes": 251176,
+   "tree_ok": true
+  },
+  "WIAS-PDELib/VoronoiFVM.jl": {
+   "by_ext": [
+    {
+     "bytes": 511581,
+     "ext": ".jl",
+     "files": 41
+    }
+   ],
+   "candidate_rules": {
+    "A_probe_language_only": {
+     "bytes": 511581,
+     "files": 41
+    },
+    "B_probe_language_plus_listing": {
+     "bytes": 511581,
+     "files": 41,
+     "listed": 0
+    }
+   },
+   "candidates": {
+    "in_scope": 33,
+    "outside": 1,
+    "outside_paths": [
+     "test/test030_cachesol.jl"
+    ]
+   },
+   "excluded": {
+    "directory docs/": {
+     "bytes": 199934,
+     "files": 23
+    },
+    "directory examples/": {
+     "bytes": 253170,
+     "files": 49
+    },
+    "directory test/": {
+     "bytes": 26691,
+     "files": 15
+    },
+    "hidden directory": {
+     "bytes": 8030,
+     "files": 7
+    },
+    "not a source extension": {
+     "bytes": 122637,
+     "files": 12
+    }
+   },
+   "kept_bytes": 511581,
+   "kept_files": 41,
+   "population_language": "julia",
+   "record_commit": "d70822b02c9a66b37a8cd6551d7a95e79db3f71f",
+   "symlinks_skipped": 0,
+   "template_languages": [
+    "julia"
+   ],
+   "top_dirs": [
+    {
+     "bytes": 266677,
+     "dir": "src/",
+     "files": 25
+    },
+    {
+     "bytes": 234158,
+     "dir": "pluto-examples/",
+     "files": 14
+    },
+    {
+     "bytes": 10746,
+     "dir": "ext/",
+     "files": 2
+    }
+   ],
+   "tracked_blobs": 147,
+   "tracked_bytes": 1122043,
+   "tree_ok": true
+  },
+  "code-saturne/code_saturne": {
+   "by_ext": [
+    {
+     "bytes": 28429258,
+     "ext": ".cpp",
+     "files": 649
+    },
+    {
+     "bytes": 7192855,
+     "ext": ".h",
+     "files": 635
+    },
+    {
+     "bytes": 6071300,
+     "ext": ".py",
+     "files": 302
+    },
+    {
+     "bytes": 1453502,
+     "ext": ".c",
+     "files": 45
+    },
+    {
+     "bytes": 708850,
+     "ext": ".cxx",
+     "files": 31
+    },
+    {
+     "bytes": 398877,
+     "ext": ".f90",
+     "files": 4
+    },
+    {
+     "bytes": 295978,
+     "ext": ".cu",
+     "files": 8
+    },
+    {
+     "bytes": 20049,
+     "ext": ".hxx",
+     "files": 3
+    },
+    {
+     "bytes": 10899,
+     "ext": ".cuh",
+     "files": 1
+    }
+   ],
+   "candidate_rules": {
+    "A_probe_language_only": {
+     "bytes": 6071300,
+     "files": 302
+    },
+    "B_probe_language_plus_listing": {
+     "bytes": 6127732,
+     "files": 303,
+     "listed": 1376
+    }
+   },
+   "candidates": {
+    "in_scope": 134,
+    "outside": 0,
+    "outside_paths": []
+   },
+   "excluded": {
+    "directory doc/": {
+     "bytes": 17814359,
+     "files": 494
+    },
+    "directory docs/": {
+     "bytes": 52239,
+     "files": 4
+    },
+    "directory examples/": {
+     "bytes": 195099,
+     "files": 6
+    },
+    "directory tests/": {
+     "bytes": 591987,
+     "files": 40
+    },
+    "hidden directory": {
+     "bytes": 800,
+     "files": 2
+    },
+    "not a source extension": {
+     "bytes": 9602611,
+     "files": 350
+    }
+   },
+   "kept_bytes": 44581568,
+   "kept_files": 1678,
+   "population_language": "python",
+   "record_commit": "70ed2f2418912c97fafdd633f78a7ee79e07c8f6",
+   "symlinks_skipped": 0,
+   "template_languages": [
+    "python"
+   ],
+   "top_dirs": [
+    {
+     "bytes": 36236614,
+     "dir": "src/",
+     "files": 1268
+    },
+    {
+     "bytes": 5916297,
+     "dir": "python/",
+     "files": 286
+    },
+    {
+     "bytes": 1482083,
+     "dir": "preprocessor/",
+     "files": 89
+    },
+    {
+     "bytes": 398877,
+     "dir": "external/",
+     "files": 4
+    },
+    {
+     "bytes": 303184,
+     "dir": "libple/",
+     "files": 12
+    },
+    {
+     "bytes": 131164,
+     "dir": "extras/",
+     "files": 8
+    },
+    {
+     "bytes": 64028,
+     "dir": "build-aux/",
+     "files": 9
+    },
+    {
+     "bytes": 42649,
+     "dir": "(files at depth < 2)",
+     "files": 1
+    }
+   ],
+   "top_dirs_depth2": [
+    {
+     "bytes": 9649217,
+     "dir": "src/base/",
+     "files": 324
+    },
+    {
+     "bytes": 6562876,
+     "dir": "src/cdo/",
+     "files": 169
+    },
+    {
+     "bytes": 5904354,
+     "dir": "python/code_saturne/",
+     "files": 285
+    },
+    {
+     "bytes": 5575713,
+     "dir": "src/alge/",
+     "files": 122
+    },
+    {
+     "bytes": 3096076,
+     "dir": "src/mesh/",
+     "files": 85
+    },
+    {
+     "bytes": 2508813,
+     "dir": "src/fvm/",
+     "files": 82
+    },
+    {
+     "bytes": 1719528,
+     "dir": "src/lagr/",
+     "files": 70
+    },
+    {
+     "bytes": 1224065,
+     "dir": "src/turb/",
+     "files": 37
+    },
+    {
+     "bytes": 1199524,
+     "dir": "src/user_examples/",
+     "files": 118
+    },
+    {
+     "bytes": 922201,
+     "dir": "src/atmo/",
+     "files": 31
+    },
+    {
+     "bytes": 838414,
+     "dir": "preprocessor/pre-post/",
+     "files": 47
+    },
+    {
+     "bytes": 654988,
+     "dir": "src/gui/",
+     "files": 23
+    }
+   ],
+   "tracked_blobs": 2574,
+   "tracked_bytes": 72838663,
+   "tree_ok": true
+  },
+  "gimli-org/pyGIMLi": {
+   "by_ext": [
+    {
+     "bytes": 1989032,
+     "ext": ".py",
+     "files": 172
+    },
+    {
+     "bytes": 965418,
+     "ext": ".cpp",
+     "files": 51
+    },
+    {
+     "bytes": 682516,
+     "ext": ".h",
+     "files": 58
+    },
+    {
+     "bytes": 76861,
+     "ext": ".hpp",
+     "files": 7
+    }
+   ],
+   "candidate_rules": {
+    "A_probe_language_only": {
+     "bytes": 1989032,
+     "files": 172
+    },
+    "B_probe_language_plus_listing": {
+     "bytes": 1992891,
+     "files": 173,
+     "listed": 116
+    }
+   },
+   "candidates": {
+    "in_scope": 116,
+    "outside": 6,
+    "outside_paths": [
+     "doc/paper/cg17/example-2.py"
+    ]
+   },
+   "excluded": {
+    "directory doc/": {
+     "bytes": 8532920,
+     "files": 205
+    },
+    "directory tests/": {
+     "bytes": 90992,
+     "files": 13
+    },
+    "hidden directory": {
+     "bytes": 8035,
+     "files": 4
+    },
+    "not a source extension": {
+     "bytes": 745347,
+     "files": 193
+    }
+   },
+   "kept_bytes": 3713827,
+   "kept_files": 288,
+   "population_language": "python",
+   "record_commit": "70fbea8fa9422657524123203b232416d6af2627",
+   "symlinks_skipped": 0,
+   "template_languages": [
+    "python"
+   ],
+   "top_dirs": [
+    {
+     "bytes": 1849380,
+     "dir": "pygimli/",
+     "files": 163
+    },
+    {
+     "bytes": 1775018,
+     "dir": "core/",
+     "files": 123
+    },
+    {
+     "bytes": 86677,
+     "dir": "(files at depth < 2)",
+     "files": 1
+    },
+    {
+     "bytes": 2752,
+     "dir": "apps/",
+     "files": 1
+    }
+   ],
+   "tracked_blobs": 703,
+   "tracked_bytes": 13091121,
+   "tree_ok": true
+  },
+  "idaholab/moose": {
+   "by_ext": [
+    {
+     "bytes": 32621762,
+     "ext": ".c",
+     "files": 5254
+    },
+    {
+     "bytes": 15693320,
+     "ext": ".h",
+     "files": 5438
+    },
+    {
+     "bytes": 3337876,
+     "ext": ".py",
+     "files": 502
+    },
+    {
+     "bytes": 953436,
+     "ext": ".hpp",
+     "files": 1
+    },
+    {
+     "bytes": 904613,
+     "ext": ".cpp",
+     "files": 1
+    },
+    {
+     "bytes": 550917,
+     "ext": ".cc",
+     "files": 18
+    },
+    {
+     "bytes": 11877,
+     "ext": ".pyx",
+     "files": 1
+    },
+    {
+     "bytes": 4098,
+     "ext": ".pxd",
+     "files": 1
+    }
+   ],
+   "candidate_rules": {
+    "A_probe_language_only": {
+     "bytes": 3337876,
+     "files": 502
+    },
+    "B_probe_language_plus_listing": {
+     "bytes": 4056150,
+     "files": 503,
+     "listed": 10714
+    }
+   },
+   "candidates": {
+    "in_scope": 114,
+    "outside": 28,
+    "outside_paths": [
+     "modules/porous_flow/examples/thm_example/paper_solns.py",
+     "python/MooseDocs/test/extensions/test_alert.py",
+     "python/MooseDocs/test/extensions/test_algorithm.py",
+     "python/TestHarness/tests/common.py",
+     "python/TestHarness/tests/test_FailedTests.py",
+     "python/civet_ci_failures/tests/test_civet_ci_failures.py",
+     "python/moosecontrol/tests/test_runners_subprocessportrunner.py",
+     "python/moosetree/tests/test_Node.py",
+     "python/mooseutils/tests/test_VectorPostprocessorReader.py",
+     "python/peacock/tests/exodus_tab/test_MediaControlPlugin.py",
+     "python/peacock/tests/postprocessor_tab/test_MediaControlPlugin.py",
+     "python/peacock/tests/postprocessor_tab/test_PostprocessorSelectPlugin.py",
+     "python/peacock/tests/postprocessor_tab/test_VectorPostprocessorSelectPlugin.py",
+     "test/tests/controls/moose_fmu/MooseTest.py",
+     "test/tests/controls/moose_fmu/moose_fmu_tester_pyfmi.py",
+     "test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py"
+    ]
+   },
+   "excluded": {
+    "directory doc/": {
+     "bytes": 77861463,
+     "files": 6510
+    },
+    "directory docs/": {
+     "bytes": 86799,
+     "files": 3
+    },
+    "directory examples/": {
+     "bytes": 48352119,
+     "files": 1146
+    },
+    "directory test/": {
+     "bytes": 584171802,
+     "files": 27094
+    },
+    "directory tests/": {
+     "bytes": 34056730,
+     "files": 1116
+    },
+    "hidden directory": {
+     "bytes": 206700,
+     "files": 44
+    },
+    "not a source extension": {
+     "bytes": 14651483,
+     "files": 1303
+    },
+    "submodule": {
+     "bytes": 0,
+     "files": 19
+    },
+    "symbolic link": {
+     "bytes": 5658,
+     "files": 102
+    }
+   },
+   "kept_bytes": 54077899,
+   "kept_files": 11216,
+   "population_language": "python",
+   "record_commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+   "symlinks_skipped": 183,
+   "template_languages": [
+    "python"
+   ],
+   "top_dirs": [
+    {
+     "bytes": 24771474,
+     "dir": "framework/",
+     "files": 4382
+    },
+    {
+     "bytes": 24384494,
+     "dir": "modules/",
+     "files": 6076
+    },
+    {
+     "bytes": 2756054,
+     "dir": "python/",
+     "files": 421
+    },
+    {
+     "bytes": 1745199,
+     "dir": "unit/",
+     "files": 205
+    },
+    {
+     "bytes": 236917,
+     "dir": "scripts/",
+     "files": 17
+    },
+    {
+     "bytes": 178720,
+     "dir": "tutorials/",
+     "files": 107
+    },
+    {
+     "bytes": 2822,
+     "dir": "stork/",
+     "files": 4
+    },
+    {
+     "bytes": 2219,
+     "dir": "conda/",
+     "files": 4
+    }
+   ],
+   "top_dirs_depth2": [
+    {
+     "bytes": 11240294,
+     "dir": "framework/src/",
+     "files": 1941
+    },
+    {
+     "bytes": 7677059,
+     "dir": "framework/include/",
+     "files": 2285
+    },
+    {
+     "bytes": 5757889,
+     "dir": "framework/contrib/",
+     "files": 142
+    },
+    {
+     "bytes": 4211658,
+     "dir": "modules/solid_mechanics/",
+     "files": 986
+    },
+    {
+     "bytes": 3171576,
+     "dir": "modules/navier_stokes/",
+     "files": 951
+    },
+    {
+     "bytes": 2058773,
+     "dir": "modules/thermal_hydraulics/",
+     "files": 904
+    },
+    {
+     "bytes": 1854975,
+     "dir": "modules/porous_flow/",
+     "files": 373
+    },
+    {
+     "bytes": 1825438,
+     "dir": "modules/phase_field/",
+     "files": 678
+    },
+    {
+     "bytes": 1682490,
+     "dir": "unit/src/",
+     "files": 171
+    },
+    {
+     "bytes": 1534516,
+     "dir": "modules/fluid_properties/",
+     "files": 215
+    },
+    {
+     "bytes": 1509301,
+     "dir": "modules/geochemistry/",
+     "files": 93
+    },
+    {
+     "bytes": 1422687,
+     "dir": "modules/stochastic_tools/",
+     "files": 366
+    }
+   ],
+   "tracked_blobs": 48534,
+   "tracked_bytes": 813470653,
+   "tree_ok": true
+  },
+  "mberto79/XCALibre.jl": {
+   "by_ext": [
+    {
+     "bytes": 1569790,
+     "ext": ".jl",
+     "files": 233
+    }
+   ],
+   "candidate_rules": {
+    "A_probe_language_only": {
+     "bytes": 1569790,
+     "files": 233
+    },
+    "B_probe_language_plus_listing": {
+     "bytes": 1569790,
+     "files": 233,
+     "listed": 0
+    }
+   },
+   "candidates": {
+    "in_scope": 76,
+    "outside": 11,
+    "outside_paths": [
+     "test/distributed/test_reorder.jl",
+     "test/distributed/test_solve_warning.jl",
+     "test/unit/Discretise/test_linear_upwind.jl",
+     "test/unit/Mesh/test_mesh_reorder.jl",
+     "test/unit/Solve/test_krylov_breakdown.jl",
+     "test/unit/Solve/test_mixed_precision.jl",
+     "test/unit/Solve/test_solve_warning.jl",
+     "test/unit/Solve/test_stop_criterion.jl"
+    ]
+   },
+   "excluded": {
+    "directory docs/": {
+     "bytes": 30189559,
+     "files": 47
+    },
+    "directory examples/": {
+     "bytes": 298089188,
+     "files": 132
+    },
+    "directory test/": {
+     "bytes": 1917308,
+     "files": 188
+    },
+    "hidden directory": {
+     "bytes": 5080,
+     "files": 5
+    },
+    "not a source extension": {
+     "bytes": 4939212,
+     "files": 18
+    }
+   },
+   "kept_bytes": 1569790,
+   "kept_files": 233,
+   "population_language": "julia",
+   "record_commit": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45",
+   "symlinks_skipped": 0,
+   "template_languages": [
+    "julia"
+   ],
+   "top_dirs": [
+    {
+     "bytes": 1496986,
+     "dir": "src/",
+     "files": 228
+    },
+    {
+     "bytes": 68644,
+     "dir": "ext/",
+     "files": 4
+    },
+    {
+     "bytes": 4160,
+     "dir": "changelog/",
+     "files": 1
+    }
+   ],
+   "tracked_blobs": 623,
+   "tracked_bytes": 336710137,
+   "tree_ok": true
+  },
+  "mdolab/adflow": {
+   "by_ext": [
+    {
+     "bytes": 10785149,
+     "ext": ".f90",
+     "files": 177
+    },
+    {
+     "bytes": 633112,
+     "ext": ".c",
+     "files": 5
+    },
+    {
+     "bytes": 473190,
+     "ext": ".py",
+     "files": 22
+    },
+    {
+     "bytes": 62159,
+     "ext": ".h",
+     "files": 9
+    }
+   ],
+   "candidate_rules": {
+    "A_probe_language_only": {
+     "bytes": 473190,
+     "files": 22
+    },
+    "B_probe_language_plus_listing": {
+     "bytes": 481487,
+     "files": 23,
+     "listed": 191
+    }
+   },
+   "candidates": {
+    "in_scope": 16,
+    "outside": 4,
+    "outside_paths": [
+     "tests/reg_tests/test_cl_solve.py"
+    ]
+   },
+   "excluded": {
+    "directory doc/": {
+     "bytes": 4528973,
+     "files": 31
+    },
+    "directory examples/": {
+     "bytes": 3252,
+     "files": 1
+    },
+    "directory tests/": {
+     "bytes": 840671,
+     "files": 67
+    },
+    "hidden directory": {
+     "bytes": 1255,
+     "files": 7
+    },
+    "not a source extension": {
+     "bytes": 133229,
+     "files": 23
+    }
+   },
+   "kept_bytes": 11953610,
+   "kept_files": 213,
+   "population_language": "python",
+   "record_commit": "ecc311b5b698833c2fe5b2a8de4a98bad271f35c",
+   "symlinks_skipped": 0,
+   "template_languages": [
+    "python"
+   ],
+   "top_dirs": [
+    {
+     "bytes": 11502260,
+     "dir": "src/",
+     "files": 198
+    },
+    {
+     "bytes": 445401,
+     "dir": "adflow/",
+     "files": 13
+    },
+    {
+     "bytes": 4520,
+     "dir": "src_cs/",
+     "files": 1
+    },
+    {
+     "bytes": 1429,
+     "dir": "(files at depth < 2)",
+     "files": 1
+    }
+   ],
+   "tracked_blobs": 342,
+   "tracked_bytes": 17460990,
+   "tree_ok": true
+  },
+  "simpeg/discretize": {
+   "by_ext": [
+    {
+     "bytes": 1176043,
+     "ext": ".py",
+     "files": 49
+    },
+    {
+     "bytes": 299251,
+     "ext": ".pyx",
+     "files": 3
+    },
+    {
+     "bytes": 73085,
+     "ext": ".cpp",
+     "files": 2
+    },
+    {
+     "bytes": 10721,
+     "ext": ".h",
+     "files": 3
+    },
+    {
+     "bytes": 3972,
+     "ext": ".pxd",
+     "files": 3
+    }
+   ],
+   "candidate_rules": {
+    "A_probe_language_only": {
+     "bytes": 1176043,
+     "files": 49
+    },
+    "B_probe_language_plus_listing": {
+     "bytes": 1176535,
+     "files": 50,
+     "listed": 11
+    }
+   },
+   "candidates": {
+    "in_scope": 3,
+    "outside": 3,
+    "outside_paths": [
+     "tests/base/test_tensor.py",
+     "tests/simplex/test_inner_products.py"
+    ]
+   },
+   "excluded": {
+    "directory docs/": {
+     "bytes": 964271,
+     "files": 63
+    },
+    "directory examples/": {
+     "bytes": 25418,
+     "files": 10
+    },
+    "directory tests/": {
+     "bytes": 577754,
+     "files": 55
+    },
+    "hidden directory": {
+     "bytes": 16847,
+     "files": 10
+    },
+    "not a source extension": {
+     "bytes": 25211,
+     "files": 22
+    }
+   },
+   "kept_bytes": 1563072,
+   "kept_files": 60,
+   "population_language": "python",
+   "record_commit": "73504b213d47551c89d1b42e6feea37626fa9f2b",
+   "symlinks_skipped": 0,
+   "template_languages": [
+    "python"
+   ],
+   "top_dirs": [
+    {
+     "bytes": 1469733,
+     "dir": "discretize/",
+     "files": 47
+    },
+    {
+     "bytes": 93339,
+     "dir": "tutorials/",
+     "files": 13
+    }
+   ],
+   "tracked_blobs": 220,
+   "tracked_bytes": 3172573,
+   "tree_ok": true
+  },
+  "simpeg/simpeg": {
+   "by_ext": [
+    {
+     "bytes": 3424521,
+     "ext": ".py",
+     "files": 242
+    }
+   ],
+   "candidate_rules": {
+    "A_probe_language_only": {
+     "bytes": 3424521,
+     "files": 242
+    },
+    "B_probe_language_plus_listing": {
+     "bytes": 3424521,
+     "files": 242,
+     "listed": 0
+    }
+   },
+   "candidates": {
+    "in_scope": 28,
+    "outside": 19,
+    "outside_paths": [
+     "examples/20-published/plot_booky_1Dstitched_resolve_inv.py",
+     "examples/20-published/plot_heagyetal2017_casing.py",
+     "tests/base/test_base_pde_sim.py",
+     "tests/em/nsem/forward/test_fields_1d_vs_propagator_pytest.py",
+     "tests/flow/test_Richards_empirical.py",
+     "tests/pf/test_base_pf_simulation.py",
+     "tests/utils/test_gmm_utils.py"
+    ]
+   },
+   "excluded": {
+    "directory docs/": {
+     "bytes": 2302054,
+     "files": 105
+    },
+    "directory examples/": {
+     "bytes": 348505,
+     "files": 57
+    },
+    "directory tests/": {
+     "bytes": 1613240,
+     "files": 205
+    },
+    "hidden directory": {
+     "bytes": 35144,
+     "files": 25
+    },
+    "not a source extension": {
+     "bytes": 33318,
+     "files": 30
+    }
+   },
+   "kept_bytes": 3424521,
+   "kept_files": 242,
+   "population_language": "python",
+   "record_commit": "fcfe6c4d207416d6cb58ffa03825129a04a008fc",
+   "symlinks_skipped": 0,
+   "template_languages": [
+    "python"
+   ],
+   "top_dirs": [
+    {
+     "bytes": 3056824,
+     "dir": "simpeg/",
+     "files": 192
+    },
+    {
+     "bytes": 367499,
+     "dir": "tutorials/",
+     "files": 49
+    },
+    {
+     "bytes": 198,
+     "dir": "(files at depth < 2)",
+     "files": 1
+    }
+   ],
+   "tracked_blobs": 664,
+   "tracked_bytes": 7756782,
+   "tree_ok": true
+  },
+  "sintefmath/Jutul.jl": {
+   "by_ext": [
+    {
+     "bytes": 1994834,
+     "ext": ".jl",
+     "files": 243
+    }
+   ],
+   "candidate_rules": {
+    "A_probe_language_only": {
+     "bytes": 1994834,
+     "files": 243
+    },
+    "B_probe_language_plus_listing": {
+     "bytes": 1994834,
+     "files": 243,
+     "listed": 0
+    }
+   },
+   "candidates": {
+    "in_scope": 371,
+    "outside": 9,
+    "outside_paths": [
+     "test/adjoints/basic_adjoint.jl",
+     "test/adjoints/force_adjoint.jl",
+     "test/adjoints/report_ministeps.jl",
+     "test/test_systems/io.jl"
+    ]
+   },
+   "excluded": {
+    "directory docs/": {
+     "bytes": 234924,
+     "files": 13
+    },
+    "directory test/": {
+     "bytes": 395924,
+     "files": 47
+    },
+    "hidden directory": {
+     "bytes": 3960,
+     "files": 5
+    },
+    "not a source extension": {
+     "bytes": 9986,
+     "files": 7
+    }
+   },
+   "kept_bytes": 1994834,
+   "kept_files": 243,
+   "population_language": "julia",
+   "record_commit": "4bb89d804d4f4cde0bcef24edc603de455e00c11",
+   "symlinks_skipped": 0,
+   "template_languages": [
+    "julia"
+   ],
+   "top_dirs": [
+    {
+     "bytes": 1740212,
+     "dir": "src/",
+     "files": 212
+    },
+    {
+     "bytes": 254622,
+     "dir": "ext/",
+     "files": 31
+    }
+   ],
+   "tracked_blobs": 315,
+   "tracked_bytes": 2639628,
+   "tree_ok": true
+  },
+  "stfc/PSyclone": {
+   "by_ext": [
+    {
+     "bytes": 5263667,
+     "ext": ".py",
+     "files": 401
+    },
+    {
+     "bytes": 2988579,
+     "ext": ".f90",
+     "files": 302
+    }
+   ],
+   "candidate_rules": {
+    "A_probe_language_only": {
+     "bytes": 5263667,
+     "files": 401
+    },
+    "B_probe_language_plus_listing": {
+     "bytes": 5286425,
+     "files": 402,
+     "listed": 302
+    }
+   },
+   "candidates": {
+    "in_scope": 33,
+    "outside": 19,
+    "outside_paths": [
+     "src/psyclone/tests/domain/nemo/transformations/acc_update_test.py",
+     "src/psyclone/tests/psyir/backend/fortran_routine_test.py",
+     "src/psyclone/tests/psyir/frontend/fparser2_select_case_test.py",
+     "src/psyclone/tests/psyir/frontend/fparser2_test.py",
+     "src/psyclone/tests/psyir/nodes/acc_directives_test.py",
+     "src/psyclone/tests/psyir/nodes/dynamic_omp_task_directive_test.py",
+     "src/psyclone/tests/psyir/transformations/inline_trans_test.py",
+     "src/psyclone/tests/psyir/transformations/loop_fusion_test.py",
+     "src/psyclone/tests/psyir/transformations/replace_induction_variables_trans_test.py"
+    ]
+   },
+   "excluded": {
+    "directory doc/": {
+     "bytes": 1696663,
+     "files": 75
+    },
+    "directory examples/": {
+     "bytes": 1849014,
+     "files": 465
+    },
+    "directory tests/": {
+     "bytes": 7942802,
+     "files": 986
+    },
+    "hidden directory": {
+     "bytes": 101327,
+     "files": 12
+    },
+    "not a source extension": {
+     "bytes": 18852308,
+     "files": 383
+    },
+    "submodule": {
+     "bytes": 0,
+     "files": 3
+    },
+    "symbolic link": {
+     "bytes": 93,
+     "files": 1
+    }
+   },
+   "kept_bytes": 8252246,
+   "kept_files": 703,
+   "population_language": "python",
+   "record_commit": "6fc6b04ab4cf0a369b549797c406b2debf94efa9",
+   "symlinks_skipped": 1,
+   "template_languages": [
+    "python"
+   ],
+   "top_dirs": [
+    {
+     "bytes": 5086635,
+     "dir": "src/",
+     "files": 304
+    },
+    {
+     "bytes": 2087082,
+     "dir": "external/",
+     "files": 135
+    },
+    {
+     "bytes": 640579,
+     "dir": "tutorial/",
+     "files": 238
+    },
+    {
+     "bytes": 418473,
+     "dir": "lib/",
+     "files": 24
+    },
+    {
+     "bytes": 16229,
+     "dir": "utils/",
+     "files": 1
+    },
+    {
+     "bytes": 3248,
+     "dir": "(files at depth < 2)",
+     "files": 1
+    }
+   ],
+   "tracked_blobs": 2625,
+   "tracked_bytes": 38694453,
+   "tree_ok": true
+  },
+  "trixi-framework/Trixi.jl": {
+   "by_ext": [
+    {
+     "bytes": 6072861,
+     "ext": ".jl",
+     "files": 333
+    },
+    {
+     "bytes": 1396,
+     "ext": ".py",
+     "files": 1
+    }
+   ],
+   "candidate_rules": {
+    "A_probe_language_only": {
+     "bytes": 6074257,
+     "files": 334
+    },
+    "B_probe_language_plus_listing": {
+     "bytes": 6074257,
+     "files": 334,
+     "listed": 0
+    }
+   },
+   "candidates": {
+    "in_scope": 205,
+    "outside": 46,
+    "outside_paths": [
+     "benchmark/benchmark_ec.jl",
+     "examples/p4est_2d_blockfv/elixir_euler_NACA6412airfoil_mach2.jl",
+     "examples/p4est_2d_dgsem/elixir_euler_NACA6412airfoil_mach2.jl",
+     "examples/p4est_2d_dgsem/elixir_euler_cylinder_bowshock_mach3.jl",
+     "examples/p4est_2d_dgsem/elixir_euler_double_mach_amr.jl",
+     "examples/p4est_2d_dgsem/elixir_euler_double_mach_amr_adaptive_vol_int.jl",
+     "examples/p4est_2d_dgsem/elixir_euler_forward_step_amr.jl",
+     "examples/p4est_2d_dgsem/elixir_euler_imex_warm_bubble.jl",
+     "examples/p4est_2d_dgsem/elixir_euler_rayleigh_taylor_instability.jl",
+     "examples/p4est_2d_dgsem/elixir_euler_riemannproblem_quadrants.jl",
+     "examples/p4est_2d_dgsem/elixir_euler_subsonic_constant.jl",
+     "examples/p4est_2d_dgsem/elixir_euler_subsonic_cylinder.jl",
+     "examples/p4est_2d_dgsem/elixir_euler_supersonic_cylinder.jl",
+     "examples/p4est_2d_dgsem/elixir_euler_supersonic_cylinder_scO2.jl",
+     "examples/p4est_2d_dgsem/elixir_euler_supersonic_cylinder_sc_subcell.jl",
+     "examples/p4est_2d_dgsem/elixir_navierstokes_couette_flow.jl",
+     "examples/p4est_2d_dgsem/elixir_navierstokes_poiseuille_flow.jl",
+     "examples/p4est_2d_dgsem/elixir_navierstokes_viscous_shock.jl",
+     "examples/p4est_2d_dgsem/elixir_navierstokes_viscous_shock_newton_krylov.jl",
+     "examples/p4est_3d_dgsem/elixir_euler_ONERA_M6_wing.jl",
+     "examples/p4est_3d_dgsem/elixir_navierstokes_viscous_shock.jl",
+     "examples/p4est_3d_dgsem/elixir_navierstokes_viscous_shock_dirichlet_bc.jl",
+     "examples/paper_self_gravitating_gas_dynamics/elixir_eulergravity_jeans_instability.jl",
+     "examples/paper_self_gravitating_gas_dynamics/elixir_eulergravity_sedov_blast_wave.jl",
+     "examples/tree_1d_dgsem/elixir_eulermulti_two_interacting_blast_waves.jl",
+     "examples/tree_1d_dgsem/elixir_navierstokes_viscous_shock.jl",
+     "examples/tree_1d_dgsem/elixir_navierstokes_viscous_shock_imex.jl",
+     "examples/tree_2d_dgsem/elixir_euler_riemannproblem_quadrants_amr.jl",
+     "examples/tree_2d_dgsem/elixir_euler_subsonic_constant.jl",
+     "examples/tree_2d_dgsem/elixir_euleracoustics_co-rotating_vortex_pair.jl",
+     "examples/tree_2d_dgsem/elixir_navierstokes_viscous_shock.jl",
+     "examples/tree_3d_dgsem/elixir_euler_sedov_blast_wave.jl",
+     "examples/tree_3d_dgsem/elixir_navierstokes_viscous_shock.jl"
+    ]
+   },
+   "excluded": {
+    "directory benchmark/": {
+     "bytes": 83948,
+     "files": 24
+    },
+    "directory docs/": {
+     "bytes": 899745,
+     "files": 74
+    },
+    "directory examples/": {
+     "bytes": 2427869,
+     "files": 612
+    },
+    "directory test/": {
+     "bytes": 2192130,
+     "files": 89
+    },
+    "hidden directory": {
+     "bytes": 30757,
+     "files": 18
+    },
+    "not a source extension": {
+     "bytes": 139363,
+     "files": 23
+    }
+   },
+   "kept_bytes": 6074257,
+   "kept_files": 334,
+   "population_language": "julia",
+   "record_commit": "bf8b8f74d37311527e0cd5a83a212543689bb077",
+   "symlinks_skipped": 0,
+   "template_languages": [
+    "julia",
+    "python"
+   ],
+   "top_dirs": [
+    {
+     "bytes": 5964858,
+     "dir": "src/",
+     "files": 316
+    },
+    {
+     "bytes": 71924,
+     "dir": "ext/",
+     "files": 9
+    },
+    {
+     "bytes": 37475,
+     "dir": "utils/",
+     "files": 9
+    }
+   ],
+   "tracked_blobs": 1174,
+   "tracked_bytes": 11848069,
+   "tree_ok": true
+  },
+  "usnistgov/fipy": {
+   "by_ext": [
+    {
+     "bytes": 1679601,
+     "ext": ".py",
+     "files": 274
+    }
+   ],
+   "candidate_rules": {
+    "A_probe_language_only": {
+     "bytes": 1679601,
+     "files": 274
+    },
+    "B_probe_language_plus_listing": {
+     "bytes": 1679601,
+     "files": 274,
+     "listed": 0
+    }
+   },
+   "candidates": {
+    "in_scope": 9,
+    "outside": 1,
+    "outside_paths": [
+     "examples/levelSet/electroChem/adsorbingSurfactantEquation.py"
+    ]
+   },
+   "excluded": {
+    "directory docs/": {
+     "bytes": 93578000,
+     "files": 250
+    },
+    "directory examples/": {
+     "bytes": 1541235,
+     "files": 193
+    },
+    "directory tests/": {
+     "bytes": 26368,
+     "files": 5
+    },
+    "hidden directory": {
+     "bytes": 12079,
+     "files": 4
+    },
+    "not a source extension": {
+     "bytes": 1327683,
+     "files": 37
+    }
+   },
+   "kept_bytes": 1679601,
+   "kept_files": 274,
+   "population_language": "python",
+   "record_commit": "5a5ac4b187c06173235ab15ead3c9440d6f20ee2",
+   "symlinks_skipped": 0,
+   "template_languages": [
+    "python"
+   ],
+   "top_dirs": [
+    {
+     "bytes": 1592332,
+     "dir": "fipy/",
+     "files": 272
+    },
+    {
+     "bytes": 87269,
+     "dir": "(files at depth < 2)",
+     "files": 2
+    }
+   ],
+   "tracked_blobs": 763,
+   "tracked_bytes": 98164966,
+   "tree_ok": true
+  },
+  "vavrines/Kinetic.jl": {
+   "by_ext": [
+    {
+     "bytes": 343,
+     "ext": ".jl",
+     "files": 1
+    }
+   ],
+   "candidate_rules": {
+    "A_probe_language_only": {
+     "bytes": 343,
+     "files": 1
+    },
+    "B_probe_language_plus_listing": {
+     "bytes": 343,
+     "files": 1,
+     "listed": 0
+    }
+   },
+   "candidates": {
+    "in_scope": 2,
+    "outside": 2,
+    "outside_paths": [
+     "example/gas/sod_from_scratch.py",
+     "example/python/advection.py"
+    ]
+   },
+   "excluded": {
+    "directory benchmark/": {
+     "bytes": 5332,
+     "files": 4
+    },
+    "directory docs/": {
+     "bytes": 1501464,
+     "files": 52
+    },
+    "directory example/": {
+     "bytes": 99756,
+     "files": 34
+    },
+    "directory test/": {
+     "bytes": 1905,
+     "files": 2
+    },
+    "hidden directory": {
+     "bytes": 4465,
+     "files": 4
+    },
+    "not a source extension": {
+     "bytes": 1829673,
+     "files": 21
+    }
+   },
+   "kept_bytes": 343,
+   "kept_files": 1,
+   "population_language": "python",
+   "record_commit": "b60b2ee05333409d0ec62c9d26d12ddcaa6ef1aa",
+   "symlinks_skipped": 0,
+   "template_languages": [
+    "julia"
+   ],
+   "top_dirs": [
+    {
+     "bytes": 343,
+     "dir": "src/",
+     "files": 1
+    }
+   ],
+   "tracked_blobs": 118,
+   "tracked_bytes": 3442938,
+   "tree_ok": true
+  }
+ },
+ "rule": {
+  "excluded_dirs": [
+   "test",
+   "tests",
+   "example",
+   "examples",
+   "doc",
+   "docs",
+   "benchmark",
+   "benchmarks"
+  ],
+  "hidden_dirs_excluded": true,
+  "size_rule": null,
+  "source_exts": [
+   ".py",
+   ".pyx",
+   ".pxd",
+   ".pxi",
+   ".jl",
+   ".c",
+   ".h",
+   ".cc",
+   ".cpp",
+   ".cxx",
+   ".hpp",
+   ".hh",
+   ".hxx",
+   ".inl",
+   ".tpp",
+   ".f",
+   ".for",
+   ".f77",
+   ".f90",
+   ".f95",
+   ".f03",
+   ".f08",
+   ".fpp",
+   ".cu",
+   ".cuh"
+  ],
+  "symlinks_excluded": true
+ },
+ "what": "round 5 adapter inputs: the source subtree (rule S of make_adapter_inputs.py) of each of the 19 in-scope repositories at its record commit, and the effect of two candidate size rules (not applied)"
+}
